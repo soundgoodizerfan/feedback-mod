@@ -1391,6 +1391,8 @@ Jet and freewheel art pass (2026-11-16), from `malcolmriley/unused-textures` (CC
 
 Powder-route item sprites (2026-11-25), from `malcolmriley/unused-textures` (CC BY 4.0, Malcolm Riley), recoloured (hue and lightness remapped, a few fleck pixels added): `item/iridium_powder.png` and `item/molybdenum_calcine.png` (`items/material_dust_pale.png`), `item/iridium_sponge.png` and `item/gold_amalgam.png` (`items/material_dust_pale_glittery.png`, amalgam with gold flecks), `item/iridium_residue.png` (`items/material_crystal_black_shards.png`), `item/iridium_green_compact.png` and `item/rhenium_green_compact.png` (`items/material_crystal_flat.png`, flecked), `item/rhenium_oxide.png` (`items/material_crystal_sulfur_embedded.png`), `item/rhenium_powder.png` (`items/material_dust_metal_zinc.png`), `item/rhenium_sponge.png` (`items/material_dust_ore_galena.png`).
 
+Farm, glaze and note item sprites (2026-11-25), from `malcolmriley/unused-textures` (CC BY 4.0, Malcolm Riley), recoloured with a few pixels added: `item/straw.png` (`items/material_fiber_straw.png`), `item/chaff.png` (`items/material_fiber_chaff.png`), `item/taint_glaze.png` (`items/artifact_smallpot.png`, violet glaze drip added), `item/sky_notebook.png` (`items/book_grimoire_celestial.png`, recoloured blue and brass, emblem replaced by three dots). `item/treatise_aerospace_4.png` is the existing `item/paper_note_clean.png` with a few points drawn on it.
+
 ## CC: Tweaked
 
 MPL-2.0. Design only, no code or assets copied (`control/computer/ComputerStore`, `ComputerFile`, `ComputerMedia`, 2026-11-17).
