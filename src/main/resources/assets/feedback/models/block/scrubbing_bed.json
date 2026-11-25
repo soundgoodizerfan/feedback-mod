@@ -1,6 +1,8 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/cube_bottom_top",
   "textures": {
-    "all": "feedback:block/hydride_bed"
+    "top": "feedback:block/scrubbing_bed_top",
+    "side": "feedback:block/scrubbing_bed_side",
+    "bottom": "feedback:block/scrubbing_bed_bottom"
   }
 }
