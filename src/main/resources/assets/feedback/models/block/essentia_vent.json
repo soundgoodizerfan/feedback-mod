@@ -1,6 +1,8 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/cube_bottom_top",
   "textures": {
-    "all": "feedback:block/vent_valve"
+    "top": "feedback:block/essentia_vent_top",
+    "side": "feedback:block/essentia_vent_side",
+    "bottom": "feedback:block/essentia_vent_bottom"
   }
 }
