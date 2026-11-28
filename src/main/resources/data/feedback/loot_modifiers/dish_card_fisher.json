@@ -1,0 +1,40 @@
+{
+  "type": "feedback:dish_card",
+  "conditions": [
+    {
+      "condition": "minecraft:any_of",
+      "terms": [
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:chests/village/village_fisher"
+        }
+      ]
+    },
+    {
+      "condition": "minecraft:random_chance",
+      "chance": 0.4
+    }
+  ],
+  "cards": [
+    {
+      "type": "feedback:dish",
+      "slots": [
+        {
+          "role": "M",
+          "kind": "seafood"
+        },
+        {
+          "role": "B",
+          "kind": "grain"
+        }
+      ],
+      "profile": {
+        "DISH_COOK": 1.0,
+        "SHARE_SEAFOOD": 0.5,
+        "SHARE_STARCH": 0.5
+      },
+      "cuisine": "CUISINE_EAST_ASIAN",
+      "title": "Fish and rice"
+    }
+  ]
+}

@@ -462,6 +462,13 @@ public class FDataComponents {
                     .networkSynchronized(io.github.soundgoodizerfan.feedback.process.MadeOf.STREAM_CODEC)
                     .build());
 
+    /** A recipe card's layout, target and cuisine -- see {@code modular/prep/DishCard}. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.modular.prep.DishCard>> DISH_CARD =
+            COMPONENTS.register("dish_card", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.modular.prep.DishCard>builder()
+                    .persistent(io.github.soundgoodizerfan.feedback.modular.prep.DishCard.CODEC)
+                    .networkSynchronized(io.github.soundgoodizerfan.feedback.modular.prep.DishCard.STREAM_CODEC)
+                    .build());
+
     /** The voltage band the insulation on a cable holds off; absent on a bare one -- see {@code machine/cable/CableBlockEntity}. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.core.unit.VoltageBand>> INSULATION =
             COMPONENTS.register("insulation", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.core.unit.VoltageBand>builder()

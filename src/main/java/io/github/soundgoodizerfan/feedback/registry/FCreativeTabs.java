@@ -98,7 +98,7 @@ public class FCreativeTabs {
             FModular.BOOTS, FModular.RESPIRATOR, FModular.SUIT_MODULE, FModular.BACKPACK, FModular.BED);
 
     /** Knowledge: blank, then written, then what holds it. */
-    private static final List<DeferredItem<?>> KNOWLEDGE = of(FModular.BLANK_TREATISE, FModular.BLANK_RITE, FModular.BLUEPRINT,
+    private static final List<DeferredItem<?>> KNOWLEDGE = of(FModular.BLANK_TREATISE, FModular.BLANK_RITE, FModular.BLUEPRINT, FModular.DISH_CARD,
             FModular.BLUEPRINT_BOOK, FModular.TREATISE_BINDER, FItems.UNLEARNING_TOKEN);
 
     // ---- Weapons & Combat ----

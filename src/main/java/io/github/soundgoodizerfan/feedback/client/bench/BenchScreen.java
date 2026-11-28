@@ -78,6 +78,7 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
     /** The Prep Table's Blueprint tab (null at the other benches). */
     private final RecipePanel blueprint;
     private Button printButton;
+    private Button cardButton;
     private Button shingleButton;
     private final BenchFan fan = new BenchFan();
     private final AxisPanel axis;
@@ -242,6 +243,11 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
         if (blueprint != null) {
             printButton = addRenderableWidget(blueprint.printButton(leftPos, topPos));
             printButton.visible = false;
+            cardButton = addRenderableWidget(GuiStyle.button(skin, Component.translatable("gui.feedback.recipe.write_card"), b -> {
+                skin.cue(GuiSkin.Cue.FINISH);
+                Minecraft.getInstance().gameMode.handleInventoryButtonClick(menu.containerId, PartBenchMenu.BTN_WRITE_CARD);
+            }, leftPos + PartBenchMenu.PAPER_X + 62, topPos + PartBenchMenu.PAPER_Y, 56, 16));
+            cardButton.visible = false;
         }
         readKey = Integer.MIN_VALUE;
     }
@@ -315,6 +321,8 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
         }
         if (printButton != null)
             printButton.visible = drafting();
+        if (cardButton != null)
+            cardButton.visible = drafting();
         if (drafting()) {
             blueprint.tick();
             shingleButton.visible = false;

@@ -56,12 +56,18 @@ public final class DishProfile {
         for (Fig s : shares)
             if (f.get(s) > f.get(top))
                 top = s;
+        Fig cuisine = cuisine(f);
+        String done = f.get(Fig.CHARRED) >= 0.5f ? "burnt" : f.get(Fig.DISH_COOK) >= 1f ? "done" : "raw";
+        return top.name() + "|" + (cuisine == null ? "-" : cuisine.name()) + "|" + done;
+    }
+
+    /** The cuisine figure a dish leans to most, or null when no part votes. */
+    public static Fig cuisine(ModularFigures f) {
         Fig cuisine = null;
         for (Fig c : CUISINE_FIGS)
             if (f.get(c) > 0f && (cuisine == null || f.get(c) > f.get(cuisine)))
                 cuisine = c;
-        String done = f.get(Fig.CHARRED) >= 0.5f ? "burnt" : f.get(Fig.DISH_COOK) >= 1f ? "done" : "raw";
-        return top.name() + "|" + (cuisine == null ? "-" : cuisine.name()) + "|" + done;
+        return cuisine;
     }
 
     /** The cuisines a dish can vote for, in the figure order. */

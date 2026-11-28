@@ -109,6 +109,12 @@ public class PartBenchMenu extends AbstractContainerMenu {
     /** Most stock slots a composed part takes beside the centre's (a bedroll's three layers want two). */
     public static final int MAX_EXTRA_SLOTS = 2;
 
+    /** The recipe card's index in the Prep Table's {@code paper} container. */
+    private static final int CARD = 1;
+
+    /** Write a recipe card from the dish in the centre onto the paper (Blueprint tab; a knife in the hammer's slot). */
+    public static final int BTN_WRITE_CARD = 9;
+
     /** Whether the stock slot for slot {@code i + 1} of the picked part is on show: not on the other tabs, and only while the picked shape has that many slots. */
     private java.util.function.BooleanSupplier extraShown(int i) {
         return () -> !trim() && !repairTab() && !cutTab() && !blueprintTab() && extraSlots(player.level()) > i;
@@ -116,8 +122,8 @@ public class PartBenchMenu extends AbstractContainerMenu {
 
     private final Container table;
     private final SimpleContainer output = new SimpleContainer(1);
-    /** The Prep Table's Blueprint tab's paper; empty and unused elsewhere. */
-    private final SimpleContainer paper = new SimpleContainer(1);
+    /** The Prep Table's own two small slots: the Blueprint tab's paper (0) and the recipe card (1); empty and unused elsewhere. */
+    private final SimpleContainer paper = new SimpleContainer(2);
     private final BlockPos pos;
     private final Player player;
     private final DataSlot mode = DataSlot.standalone();
@@ -224,6 +230,23 @@ public class PartBenchMenu extends AbstractContainerMenu {
                 @Override
                 public boolean isActive() {
                     return blueprintTab();
+                }
+            });
+            // The recipe card: kept while the bench is open, never consumed; it narrows the fan and picks the dish type.
+            addSlot(new Slot(paper, CARD, PLAN_X, PLAN_Y + 22) {
+                @Override
+                public boolean mayPlace(ItemStack stack) {
+                    return stack.has(FDataComponents.DISH_CARD.get());
+                }
+
+                @Override
+                public int getMaxStackSize() {
+                    return 1;
+                }
+
+                @Override
+                public boolean isActive() {
+                    return !trim() && !blueprintTab();
                 }
             });
         }
@@ -394,7 +417,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
 
     /** The menu slot index where the player's inventory begins. */
     public int inv() {
-        return EXTRA + (dish ? 1 : 0) + (station.smiths() ? 3 : 0);
+        return EXTRA + (dish ? 2 : 0) + (station.smiths() ? 3 : 0);
     }
 
     /** Which bench this is: {@link Station#TOOL} at the Prep Table (its menu carries the kind). */
@@ -598,12 +621,29 @@ public class PartBenchMenu extends AbstractContainerMenu {
     }
 
     /** The dish types the Prep Table's picker offers, in the picker's order. */
+    /** The recipe card in the card slot, or null. */
+    public io.github.soundgoodizerfan.feedback.modular.prep.DishCard card() {
+        return dish ? paper.getItem(CARD).get(FDataComponents.DISH_CARD.get()) : null;
+    }
+
+    /** Whether the card in the slot has nothing against this food or part: a container, or food of a kind the card names. Display only; fitting is never refused. */
+    private boolean fitsCard(ItemStack stack, Map<ResourceLocation, Material> materials) {
+        var card = card();
+        if (card == null)
+            return true;
+        Optional<Material.Located> what = Material.find(materials, stack);
+        return what.isEmpty() || what.get().material().food().isEmpty() || what.get().material().kind().map(card::takes).orElse(true);
+    }
+
     public List<ResourceLocation> dishTypes(Level level) {
         return new ArrayList<>(types(level).keySet());
     }
 
     /** Which dish type is picked, kept inside the list. */
     public int typePicked(Level level) {
+        var card = card();
+        if (card != null && dishTypes(level).contains(card.type()))
+            return dishTypes(level).indexOf(card.type());
         return Math.max(0, Math.min(dishType.get(), dishTypes(level).size() - 1));
     }
 
@@ -1005,7 +1045,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
                 out.add(new Add(Add.Source.FITTED, asm.get(i), i, ""));
         for (int s = inv(); s < slots.size(); s++) {
             ItemStack held = slots.get(s).getItem();
-            if (!held.isEmpty() && attaches(held, cur, materials, types))
+            if (!held.isEmpty() && fitsCard(held, materials) && attaches(held, cur, materials, types))
                 out.add(new Add(Add.Source.HELD, held, s, ""));
         }
         // Everything else that could attach: each shaped part some reachable type has a role for, once.
@@ -1021,7 +1061,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
                 continue;
             ItemStack stand = new ItemStack(item);
             stand.set(FDataComponents.MADE_OF.get(), sideStuff.map(l -> new MadeOf(l.id(), l.form(), o.cells())).orElse(first));
-            if (attaches(stand, cur, materials, types))
+            if (fitsCard(stand, materials) && attaches(stand, cur, materials, types))
                 out.add(new Add(Add.Source.SHAPE, new ItemStack(item), i, ""));
         }
         return out;
@@ -1214,6 +1254,8 @@ public class PartBenchMenu extends AbstractContainerMenu {
             if (!dish || id - BTN_TYPE >= dishTypes(level).size())
                 return false;
             dishType.set(id - BTN_TYPE);
+        } else if (id == BTN_WRITE_CARD && dish) {
+            writeCard(server);
         } else if (id == BTN_MACHINE && !dish) {
             machineForge(server);
         } else if (id == BTN_DESELECT) {
@@ -1761,6 +1803,8 @@ public class PartBenchMenu extends AbstractContainerMenu {
             // From the inventory: a tool to the hammer slot, a seasoning to the seasoning slot, else the centre, then the stock slot.
             if (blueprintTab() && held.is(io.github.soundgoodizerfan.feedback.registry.FTags.BLUEPRINT_PAPER))
                 return moveItemStackTo(held, EXTRA, EXTRA + 1, false) ? moved : ItemStack.EMPTY;
+            if (dish && held.has(FDataComponents.DISH_CARD.get()))
+                return moveItemStackTo(held, EXTRA + 1, EXTRA + 2, false) ? moved : ItemStack.EMPTY;
             boolean plan = dish && isSeasoning(player.level(), held);
             if (trim() || repairTab() ? !moveItemStackTo(held, EXTRA, EXTRA + (repairTab() ? 2 : 3), false)
                     : !(plan && moveItemStackTo(held, PLAN, PLAN + 1, false))
@@ -1793,6 +1837,30 @@ public class PartBenchMenu extends AbstractContainerMenu {
         }
         if (BlueprintTableMenu.write(paper, design, variants, title, player))
             broadcastChanges();
+    }
+
+    /**
+     * Write a recipe card from the dish in the centre: needs paper in the Blueprint tab's slot and a knife in the hammer's slot, and costs the knife a
+     * point. The card is not copyable: another card is written from a dish. The server reads everything; the client sends only the button.
+     */
+    private void writeCard(ServerPlayer server) {
+        if (!blueprintTab() || !paper.getItem(0).is(io.github.soundgoodizerfan.feedback.registry.FTags.BLUEPRINT_PAPER) || paper.getItem(0).has(FDataComponents.DISH_CARD.get()))
+            return;
+        if (!hasHammer()) {
+            BlueprintTableMenu.send(server, Component.translatable("message.feedback.prep_table.card_no_knife"));
+            return;
+        }
+        var card = io.github.soundgoodizerfan.feedback.modular.prep.DishCard.from(centreStack(), server.level(), centreStack().getHoverName().getString());
+        if (card == null) {
+            BlueprintTableMenu.send(server, Component.translatable("message.feedback.prep_table.card_no_dish"));
+            return;
+        }
+        ItemStack made = new ItemStack(FModular.DISH_CARD.get());
+        made.set(FDataComponents.DISH_CARD.get(), card);
+        paper.setItem(0, made);
+        hammer().hurtAndBreak(1, server, EquipmentSlot.MAINHAND);
+        BlueprintTableMenu.send(server, Component.translatable("message.feedback.prep_table.card_written"));
+        broadcastChanges();
     }
 
     /** The Blueprint tab's paper, or a blueprint printed onto it. */
