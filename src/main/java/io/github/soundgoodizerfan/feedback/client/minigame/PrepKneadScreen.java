@@ -78,6 +78,8 @@ public class PrepKneadScreen extends Screen {
     private final float stick, follow, spring, damp;
     /** One press sample per {@link ModularTuning#KNEAD_STEP_TICKS} ticks, the very ints the server is sent. */
     private final int[] samples = new int[ModularTuning.KNEAD_MAX_SAMPLES];
+    private int idle;
+    private boolean worked;
     private int count, ticks, flourish, judge, phase, mouseX, mouseY, px, py, cx, cy, squeakGap, grade, wasTearing;
     private float depth, squash, squashV, partial;
     private boolean pressing, sent, tense;
@@ -207,7 +209,10 @@ public class PrepKneadScreen extends Screen {
                 GuiSkin.play(SoundEvents.AMETHYST_BLOCK_CHIME, 0.7f);
             }
             done.active = count >= ModularTuning.KNEAD_MIN_SAMPLES;
-            if (count >= samples.length)
+            // Hands off the dough for a while: it is finished, as if Done was pressed.
+            worked |= pressing;
+            idle = pressing || !worked ? 0 : idle + 1;
+            if (count >= samples.length || idle >= ModularTuning.KNEAD_IDLE_TICKS)
                 lock();
         }
         specks.tick(0.16f);

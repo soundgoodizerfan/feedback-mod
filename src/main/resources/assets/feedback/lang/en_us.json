@@ -5381,7 +5381,7 @@
   "perk.feedback.hearth": "Hearth",
   "perk.feedback.hearth.gloss": "A warm meal with this keeps you regenerating for longer; cold meals get nothing.",
   "perk.feedback.keen_edge": "Keen Edge",
-  "perk.feedback.keen_edge.gloss": "Your blows land harder for a short while, but you are hurt more too.",
+  "perk.feedback.keen_edge.gloss": "Your blows land harder for a short while, but you are hurt more too. Each landed blow uses up some of the time, the heat of the Nether stretches it, and open daylight dulls the edge.",
   "food.feedback.name.borscht": "%s Borscht",
   "food.feedback.name.soup_stew": "%s Stew",
   "food.feedback.name.soup_veg": "%s Soup",

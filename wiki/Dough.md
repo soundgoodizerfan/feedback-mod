@@ -15,7 +15,7 @@ Put one dough in the work slot of the Prepare tab and press **Knead**. No knife 
 - **Hold the left button to press.** Lower on screen is harder. Let go to rest.
 - Pressing builds **gluten**, which is what makes dough smooth and good to eat, but it also **tires** the dough. Tense dough takes work badly, and only resting lets it relax. So the game is when to push and when to wait.
 - You read the dough, not a number. It **smooths and turns glossy** as the gluten builds, **reddens and shakes** as it tenses, and **cracks** when it tears. A dry, unworked dough is flaky with crumbs.
-- Press **Done** when you are satisfied (the time runs out on its own). The dough rests under a cloth while music plays for how it went, then the cloth lifts.
+- Press **Done** when you are satisfied. The time runs out on its own, and so does leaving the dough alone for about 5 seconds after you have pressed it at least once: that finishes the knead as if you had pressed Done. The dough rests under a cloth while music plays for how it went, then the cloth lifts.
 
 | Result | What it is | Loaf |
 | :--- | :--- | :--- |
