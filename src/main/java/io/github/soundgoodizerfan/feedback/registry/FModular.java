@@ -98,6 +98,9 @@ public final class FModular {
     public static final DeferredHolder<com.mojang.serialization.MapCodec<? extends net.neoforged.neoforge.common.loot.IGlobalLootModifier>,
             com.mojang.serialization.MapCodec<io.github.soundgoodizerfan.feedback.modular.blueprint.ModularBlueprints.StarterLoot>> STARTER_BLUEPRINT_LOOT =
             LOOT_MODIFIERS.register("starter_blueprint", () -> io.github.soundgoodizerfan.feedback.modular.blueprint.ModularBlueprints.StarterLoot.CODEC);
+    public static final net.neoforged.neoforge.registries.DeferredHolder<com.mojang.serialization.MapCodec<? extends net.neoforged.neoforge.common.loot.IGlobalLootModifier>,
+            com.mojang.serialization.MapCodec<io.github.soundgoodizerfan.feedback.modular.prep.DishCardLoot>> DISH_CARD_LOOT =
+            LOOT_MODIFIERS.register("dish_card", () -> io.github.soundgoodizerfan.feedback.modular.prep.DishCardLoot.CODEC);
 
     /** Adds a gun blueprint from the pool to a chest. */
     public static final DeferredHolder<com.mojang.serialization.MapCodec<? extends net.neoforged.neoforge.common.loot.IGlobalLootModifier>,
@@ -399,6 +402,10 @@ public final class FModular {
 
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.blueprint.ModularBlueprintItem> BLUEPRINT = ITEMS.register("modular_blueprint",
             () -> new io.github.soundgoodizerfan.feedback.modular.blueprint.ModularBlueprintItem(new Item.Properties().stacksTo(16)));
+
+    /** A recipe card: a blueprint for food in kinds, written from a dish or found in a village house. */
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.prep.DishCardItem> DISH_CARD = ITEMS.register("dish_card",
+            () -> new io.github.soundgoodizerfan.feedback.modular.prep.DishCardItem(new Item.Properties().stacksTo(1)));
 
     /** The volumes of each {@link io.github.soundgoodizerfan.feedback.modular.treatise.School}'s treatise, in order: holding one lets the Blueprint Table draw the types that name that volume. */
     public static final java.util.Map<io.github.soundgoodizerfan.feedback.modular.treatise.School, java.util.List<DeferredItem<io.github.soundgoodizerfan.feedback.modular.treatise.TreatiseItem>>> TREATISES;

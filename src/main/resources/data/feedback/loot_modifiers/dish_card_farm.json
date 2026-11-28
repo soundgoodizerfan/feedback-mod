@@ -1,0 +1,40 @@
+{
+  "type": "feedback:dish_card",
+  "conditions": [
+    {
+      "condition": "minecraft:any_of",
+      "terms": [
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:chests/village/village_plains_house"
+        }
+      ]
+    },
+    {
+      "condition": "minecraft:random_chance",
+      "chance": 0.25
+    }
+  ],
+  "cards": [
+    {
+      "type": "feedback:dish",
+      "slots": [
+        {
+          "role": "B",
+          "kind": "grain"
+        },
+        {
+          "role": "S",
+          "kind": "vegetable"
+        }
+      ],
+      "profile": {
+        "DISH_COOK": 1.0,
+        "SHARE_PLANT": 0.5,
+        "SHARE_STARCH": 0.5
+      },
+      "cuisine": "CUISINE_ITALIAN",
+      "title": "Vegetable plate"
+    }
+  ]
+}

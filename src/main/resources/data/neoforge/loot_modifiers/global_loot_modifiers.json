@@ -10,6 +10,11 @@
     "feedback:ghast_organs",
     "feedback:piglin_trash",
     "feedback:piglin_brute_trash",
-    "feedback:bastion_debris"
+    "feedback:bastion_debris",
+    "feedback:dish_card_farm",
+    "feedback:dish_card_dry",
+    "feedback:dish_card_cold",
+    "feedback:dish_card_butcher",
+    "feedback:dish_card_fisher"
   ]
 }

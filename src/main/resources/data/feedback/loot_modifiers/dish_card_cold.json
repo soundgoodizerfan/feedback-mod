@@ -1,0 +1,44 @@
+{
+  "type": "feedback:dish_card",
+  "conditions": [
+    {
+      "condition": "minecraft:any_of",
+      "terms": [
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:chests/village/village_snowy_house"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:chests/village/village_taiga_house"
+        }
+      ]
+    },
+    {
+      "condition": "minecraft:random_chance",
+      "chance": 0.25
+    }
+  ],
+  "cards": [
+    {
+      "type": "feedback:pie",
+      "slots": [
+        {
+          "role": "M",
+          "kind": "animal"
+        },
+        {
+          "role": "S",
+          "kind": "vegetable"
+        }
+      ],
+      "profile": {
+        "DISH_COOK": 1.0,
+        "SHARE_MEAT": 0.5,
+        "SHARE_PLANT": 0.5
+      },
+      "cuisine": "CUISINE_EASTERN_EUROPEAN",
+      "title": "Meat pie"
+    }
+  ]
+}
