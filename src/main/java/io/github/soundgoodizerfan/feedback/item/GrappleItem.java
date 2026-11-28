@@ -65,6 +65,8 @@ public class GrappleItem extends Item {
     public InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();
+        if (level.getBlockEntity(pos) instanceof io.github.soundgoodizerfan.feedback.combat.tether.SheaveBlockEntity sheave)
+            return hoist(context, sheave);
         if (FixedLines.host(level, pos) == null)
             return InteractionResult.PASS;
         if (level.isClientSide)
@@ -100,6 +102,33 @@ public class GrappleItem extends Item {
             level.playSound(null, pos, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 1f, 1f);
             player.displayClientMessage(Component.translatable("feedback.grapple.tie.done"), true);
         }
+        return InteractionResult.CONSUME;
+    }
+
+    /**
+     * Used on a sheave: lays the grapple's whole line over the wheel, hanging evenly with both ends free, in the grapple's line material (wool
+     * when none), and wears the grapple as a fixed line does. Sneaking takes the rope off.
+     */
+    private InteractionResult hoist(UseOnContext context, io.github.soundgoodizerfan.feedback.combat.tether.SheaveBlockEntity sheave) {
+        Level level = context.getLevel();
+        if (level.isClientSide)
+            return InteractionResult.sidedSuccess(true);
+        Player player = context.getPlayer();
+        ItemStack stack = context.getItemInHand();
+        if (player == null)
+            return InteractionResult.PASS;
+        if (player.isShiftKeyDown()) {
+            sheave.cut();
+            player.displayClientMessage(Component.translatable("feedback.grapple.hoist.cut"), true);
+            return InteractionResult.CONSUME;
+        }
+        int fittings = stack.getOrDefault(FDataComponents.GRAPPLE_FITTINGS.get(), 0);
+        float length = (fittings & GrappleHook.ROPE) != 0 ? ModularTuning.GRAPPLE_ROPE_LONG : ModularTuning.GRAPPLE_ROPE;
+        var line = stack.get(FDataComponents.GRAPPLE_LINE.get());
+        sheave.lay(length, line != null ? line : Feedback.id("wool"));
+        stack.hurtAndBreak(Math.max(1, Math.round(length / ModularTuning.FIXED_LINE_BLOCKS_PER_WEAR)), player, LivingEntity.getSlotForHand(context.getHand()));
+        level.playSound(null, context.getClickedPos(), SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 1f, 1f);
+        player.displayClientMessage(Component.translatable("feedback.grapple.hoist.laid"), true);
         return InteractionResult.CONSUME;
     }
 

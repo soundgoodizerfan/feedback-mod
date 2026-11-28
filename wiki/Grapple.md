@@ -107,3 +107,12 @@ _ P _
 ```
 
 P is an Iron Plate and I an Iron Ingot.
+
+### Counterweight hoist
+
+Use a grapple on a sheave to lay the grapple's whole line over the wheel (16 blocks, 28 with the extra coil), both ends hanging free and even on either side. The line is made of the grapple's line material, wool if it has none. The grapple takes 1 wear for every 4 blocks of line, as when tying a [fixed line](#fixed-lines). Sneak and use the grapple on the sheave to take the rope off.
+
+- **Take hold.** In the air, not sneaking, within about a block of a hanging end, you take hold of it. Sneak to let go; you cannot take hold again at once. While you hold an end you do not fall.
+- **Weights.** Each player holding an end is a weight on that side. The heavier side sinks and lifts the lighter one. If the two weights differ by less than the wheel's friction, nothing moves. A side with nobody on it weighs nothing, so one player alone drops to the ground.
+- **Stops.** An end stops where it meets a solid block.
+- **Load.** The rope carries the pull of the two weights together, which is less than the heavier one alone and more than the lighter. Over the line's [rating](#the-line-has-a-rating) it gains strain until it parts and the rope falls off the wheel; rain weakens wool and string lines as it does a grapple's. The sheave itself holds anything. Only players count as weights.
