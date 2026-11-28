@@ -81,7 +81,7 @@ Fifteen of these metals have their own page: see [Metals](Metals.md).
 | [Osmium](Heavy_Core.md) | 39 | 22.59 | 30 | 3033 Tu | The densest metal. Its only forms are powder, sponge, compact and the [Heavy Core](Heavy_Core.md). |
 | [Iridium](#iridium-and-rhenium) | 18 | 22.56 | 20 | 2446 Tu | Nearly as dense as osmium, and it stands 2300 Tu. Its only forms are powder, sponge, compact and slug. |
 | [Rhenium](#iridium-and-rhenium) | 25 | 21.02 | 15 | 3186 Tu | Stands 2500 Tu. Its only forms are powder, sponge, compact and slug. |
-| [Netherite](Netherite.md) | 130 | 7.5 | 100 | 2200 Tu | **Magnetic.** Harder than a drill bit; only a lathe bit or a grinding wheel cuts it. |
+| [Netherite](Netherite.md) | 130 | 7.5 | 100 | 2200 Tu | **Magnetic.** A cermet: hard carbide grains in a magnetic metal binder, so it is magnetic and stands lava, and only a lathe bit or a grinding wheel cuts it. Ancient debris is the corroded remains of old cermet metalwork. |
 | Cast Netherite | 83 | 7.5 | 60 | 1380 Tu | **Magnetic.** The ingot before soul quenching ([Netherite](Netherite.md#soul-quenching)). |
 
 What the columns mean in play:
