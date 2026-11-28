@@ -13,6 +13,8 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -24,6 +26,8 @@ public class SmelteryFaucetBlockEntity extends BlockEntity {
 
     @Nullable
     private BlockPos controller;
+    /** Whether the last pour step moved melt, so the stream's first drop gets a sound and the lull between pours does not. */
+    private boolean pouring;
 
     public SmelteryFaucetBlockEntity(BlockPos pos, BlockState state) {
         super(FBlockEntities.SMELTERY_FAUCET.get(), pos, state);
@@ -55,12 +59,24 @@ public class SmelteryFaucetBlockEntity extends BlockEntity {
             IFluidHandler handler = level.getCapability(Capabilities.FluidHandler.BLOCK, target, Direction.UP);
             took = handler == null ? 0 : handler.fill(offered, IFluidHandler.FluidAction.EXECUTE);
         }
-        if (took <= 0)
+        if (took <= 0) {
+            pouring = false;
             return;
+        }
         smeltery.onDrained(tank.drain(took, IFluidHandler.FluidAction.EXECUTE));
-        if (level instanceof ServerLevel server)
-            server.sendParticles(ParticleTypes.FALLING_LAVA, worldPosition.getX() + 0.5 + out.getStepX() * 0.7,
-                    worldPosition.getY() + 0.2, worldPosition.getZ() + 0.5 + out.getStepZ() * 0.7, 1, 0.0, 0.0, 0.0, 0.0);
+        if (level instanceof ServerLevel server) {
+            // A stream, not a drop: a falling line from the spout to the pool, a flash where it lands, and its sound.
+            double x = worldPosition.getX() + 0.5 + out.getStepX() * 0.7, z = worldPosition.getZ() + 0.5 + out.getStepZ() * 0.7;
+            double top = worldPosition.getY() + 0.2, bottom = target.getY() + 0.9;
+            for (double y = top; y > bottom; y -= 0.25)
+                server.sendParticles(ParticleTypes.FALLING_LAVA, x, y, z, 1, 0.02, 0.0, 0.02, 0.0);
+            server.sendParticles(ParticleTypes.LAVA, x, bottom, z, 2, 0.1, 0.0, 0.1, 0.0);
+            if (!pouring)
+                server.playSound(null, worldPosition, SoundEvents.BUCKET_EMPTY_LAVA, SoundSource.BLOCKS, 0.7f, 0.8f);
+            else if (server.random.nextInt(3) == 0)
+                server.playSound(null, target, SoundEvents.LAVA_POP, SoundSource.BLOCKS, 0.4f, 0.9f + server.random.nextFloat() * 0.3f);
+        }
+        pouring = true;
     }
 
     @Override

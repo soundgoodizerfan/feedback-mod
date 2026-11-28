@@ -44,6 +44,9 @@ public final class SmelteryTuning {
     /** Condition at which the limiting wall block gives way. */
     public static final float WALL_BREAK = 0.1f;
 
+    /** Ticks between the pit's rumble and crackle (they play only while a melt is hot). */
+    public static final int AMBIENT_SOUND_TICKS = 40;
+
     /** What escapes through a breach, mB per tick. */
     public static final int BREACH_MB_PER_TICK = 20;
 

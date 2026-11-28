@@ -31,6 +31,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
@@ -344,6 +345,8 @@ public class SmelteryControllerBlockEntity extends ThermalVesselCore implements 
         wear();
         if (time % SWEEP_TICKS == 0L)
             sweep();
+        if (time % SmelteryTuning.AMBIENT_SOUND_TICKS == 0L)
+            roar();
         boilOff();
         runProcess();
         glow();
@@ -356,8 +359,11 @@ public class SmelteryControllerBlockEntity extends ThermalVesselCore implements 
         if (excess <= 0f || limitPos == null)
             return;
         wall = Math.max(0f, wall - SmelteryTuning.WEAR_PER_TU_EXCESS * excess);
-        if (level instanceof ServerLevel server && level.getGameTime() % SWEEP_TICKS == 0L && wall < 0.7f)
+        if (level instanceof ServerLevel server && level.getGameTime() % SWEEP_TICKS == 0L && wall < 0.7f) {
             server.sendParticles(ParticleTypes.LARGE_SMOKE, limitPos.getX() + 0.5, limitPos.getY() + 1.0, limitPos.getZ() + 0.5, 3, 0.3, 0.3, 0.3, 0.01);
+            server.sendParticles(ParticleTypes.LAVA, limitPos.getX() + 0.5, limitPos.getY() + 0.5, limitPos.getZ() + 0.5, 2, 0.4, 0.4, 0.4, 0.0);
+            server.playSound(null, limitPos, SoundEvents.FIRE_AMBIENT, SoundSource.BLOCKS, 0.7f, 0.6f + (1f - wall));
+        }
         if (wall > SmelteryTuning.WALL_BREAK)
             return;
         BlockPos hole = limitPos;
@@ -374,9 +380,12 @@ public class SmelteryControllerBlockEntity extends ThermalVesselCore implements 
         AABB pit = new AABB(boxMin.getX(), boxMin.getY(), boxMin.getZ(), boxMax.getX() + 1, boxMax.getY() + 1, boxMax.getZ() + 1);
         for (ItemEntity dropped : level.getEntitiesOfClass(ItemEntity.class, pit)) {
             ItemStack stack = dropped.getItem();
+            int before = stack.getCount();
             while (!stack.isEmpty() && insert(stack)) {
                 // one at a time, as a hand does
             }
+            if (stack.getCount() != before)
+                splash(dropped.position().x, surfaceY(), dropped.position().z, stack.getFoodProperties(null) != null);
             if (stack.isEmpty())
                 dropped.discard();
             else
@@ -385,6 +394,53 @@ public class SmelteryControllerBlockEntity extends ThermalVesselCore implements 
         if (temperature >= ThermalTuning.CONTACT_PAIN_TU.value() && fill() > 0f)
             for (LivingEntity inside : level.getEntitiesOfClass(LivingEntity.class, pit))
                 HotContact.burn(inside, new Tu(temperature));
+    }
+
+    /** World height of the melt's surface, or the floor when the pit is dry. */
+    private double surfaceY() {
+        return boxMin.getY() + (boxMax.getY() - boxMin.getY() + 1) * Math.max(fill(), 0.03f);
+    }
+
+    /** What something dropped into the melt does: a hiss, a burst of sparks, and steam where it was wet or organic. */
+    private void splash(double x, double y, double z, boolean wet) {
+        if (!(level instanceof ServerLevel server) || temperature < ThermalTuning.CONTACT_PAIN_TU.value())
+            return;
+        server.playSound(null, x, y, z, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.5f, 1.3f + server.random.nextFloat() * 0.3f);
+        server.sendParticles(ParticleTypes.LAVA, x, y + 0.1, z, 6, 0.15, 0.05, 0.15, 0.0);
+        server.sendParticles(wet ? ParticleTypes.CLOUD : ParticleTypes.LARGE_SMOKE, x, y + 0.2, z, wet ? 8 : 3, 0.2, 0.1, 0.2, 0.03);
+    }
+
+    /** The pit's voice: a lava rumble and a fire crackle that grow with how hot and how full it is, louder for a bigger room. */
+    private void roar() {
+        if (!(level instanceof ServerLevel server) || fill() <= 0f
+                || temperature < ThermalTuning.CONTACT_PAIN_TU.value())
+            return;
+        float heat = Math.min(1f, (temperature - ThermalTuning.CONTACT_PAIN_TU.value()) / 1500f);
+        float size = Math.min(1f, (boxMax.getX() - boxMin.getX() + boxMax.getZ() - boxMin.getZ() + 2) / 18f);
+        double x = (boxMin.getX() + boxMax.getX() + 1) / 2.0, z = (boxMin.getZ() + boxMax.getZ() + 1) / 2.0;
+        server.playSound(null, x, surfaceY(), z, SoundEvents.LAVA_AMBIENT, SoundSource.BLOCKS, 0.3f + 0.6f * size, 0.6f + 0.5f * heat);
+        if (heat > 0.2f)
+            server.playSound(null, x, surfaceY(), z, SoundEvents.FIRE_AMBIENT, SoundSource.BLOCKS, 0.4f + 0.5f * heat, 0.8f + 0.4f * heat);
+    }
+
+    /** Client only: embers and smoke lifting off a glowing melt, thicker the hotter it is. */
+    public void tickClient() {
+        if (!formed || level == null || fill() <= 0f)
+            return;
+        int glow = getBlockState().getValue(io.github.soundgoodizerfan.feedback.core.thermal.Incandescence.GLOW);
+        if (glow < 2)
+            return;
+        RandomSource r = level.random;
+        if (r.nextInt(Math.max(1, 7 - glow / 3)) != 0)
+            return;
+        double x = boxMin.getX() + r.nextDouble() * (boxMax.getX() - boxMin.getX() + 1);
+        double z = boxMin.getZ() + r.nextDouble() * (boxMax.getZ() - boxMin.getZ() + 1);
+        double y = surfaceY() + 0.05;
+        level.addParticle(ParticleTypes.LAVA, x, y, z, 0.0, 0.0, 0.0);
+        if (r.nextInt(3) == 0)
+            level.addParticle(ParticleTypes.SMOKE, x, y + 0.1, z, 0.0, 0.04, 0.0);
+        if (glow > 8 && r.nextInt(4) == 0)
+            level.addParticle(ParticleTypes.FLAME, x, y, z, (r.nextDouble() - 0.5) * 0.02, 0.05, (r.nextDouble() - 0.5) * 0.02);
     }
 
     /** A wall has gone: the tank runs out of the hole, a block's worth at a time setting down as real molten metal. */
@@ -433,6 +489,8 @@ public class SmelteryControllerBlockEntity extends ThermalVesselCore implements 
         tag.putLong("BoxMin", boxMin.asLong());
         tag.putLong("BoxMax", boxMax.asLong());
         tag.putFloat("Wall", wall);
+        if (limitPos != null)
+            tag.putLong("LimitPos", limitPos.asLong());
         if (wornPos != null)
             tag.putLong("WornPos", wornPos.asLong());
         tag.putInt("Spilled", spilled);
@@ -455,6 +513,7 @@ public class SmelteryControllerBlockEntity extends ThermalVesselCore implements 
         boxMin = BlockPos.of(tag.getLong("BoxMin"));
         boxMax = BlockPos.of(tag.getLong("BoxMax"));
         wall = tag.contains("Wall") ? tag.getFloat("Wall") : 1f;
+        limitPos = tag.contains("LimitPos") ? BlockPos.of(tag.getLong("LimitPos")) : null;
         wornPos = tag.contains("WornPos") ? BlockPos.of(tag.getLong("WornPos")) : null;
         spilled = tag.getInt("Spilled");
         breach = tag.contains("Breach") ? BlockPos.of(tag.getLong("Breach")) : null;
