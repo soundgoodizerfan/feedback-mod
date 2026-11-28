@@ -120,7 +120,11 @@ public enum Quantity implements StringRepresentable {
     /** Where a body is east or south of the world's origin, in blocks, to a coarse step: a flight sensor reads it. Appended, never inserted. */
     POSITION("position"),
     /** What a sample is made of, as shares of its constituents in percent: read by the spectrometer. */
-    COMPOSITION("composition");
+    COMPOSITION("composition"),
+    /** How far a food has cooked, 0 raw to 1 done through. A fraction, like condition. Appended. */
+    COOK("cook"),
+    /** How much of a food has charred, 0 to 1. A fraction. Appended. */
+    CHAR("char");
 
     private final String key;
 

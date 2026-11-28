@@ -94,6 +94,10 @@ public class FoodTooltip {
             return out;
         Cooking.findPerishable(level, stack).ifPresent(entry -> {
             FoodState now = Cooking.current(stack, entry, level, io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable.at(level).value());
+            if (Readout.instrumented(Quantity.COOK))
+                out.add(Readout.reading(Quantity.COOK, "feedback.readout.cook", Readout.figure(Quantity.COOK, now.cook())));
+            if (Readout.instrumented(Quantity.CHAR))
+                out.add(Readout.reading(Quantity.CHAR, "feedback.readout.char", Readout.figure(Quantity.CHAR, now.charred())));
             if (Readout.instrumented(Quantity.MOISTURE))
                 out.add(Readout.reading(Quantity.MOISTURE, "feedback.readout.moisture", Readout.figure(Quantity.MOISTURE, now.moisture())));
             if (Readout.instrumented(Quantity.PATHOGEN))

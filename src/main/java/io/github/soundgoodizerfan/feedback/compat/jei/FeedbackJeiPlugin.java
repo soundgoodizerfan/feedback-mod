@@ -423,6 +423,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, FItems.MORTAR.get(), "mortar");
         info(registration, FModular.BATTERY.get(), "battery");
         info(registration, FItems.HYDROMETER.get(), "hydrometer");
+        info(registration, FItems.COOK_PROBE.get(), "cook_probe");
         info(registration, FItems.DISH_CODEX.get(), "dish_codex");
         info(registration, FItems.LIDDED_POT.get(), "lidded_pot");
         info(registration, FItems.RECTIFIER.get(), "rectifier");

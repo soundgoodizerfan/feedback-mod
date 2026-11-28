@@ -14,6 +14,7 @@ Nothing is locked behind an instrument; they are how you do on purpose what you 
 | [Impact Pendulum](#impact-pendulum) | Toughness of a made tool's edge, or of a made armor piece | Nearest 5; nearest 1 when the piece is broken |
 | [Strike Post](#strike-post) | Work a blow carries and the damage it deals | Nearest 0.5 |
 | [Test Strip](#test-strip) | Toxin in a food | Steps of 0.025 Qu/mB |
+| [Cook Probe](#cook-probe) | How far a food has cooked and charred, and its water | Nearest 0.1% |
 | [Thermometer](#thermometer) | Temperature of items and blocks | 25 Tu steps |
 | [Pyrometer](Optics.md#pyrometer) | Temperature of a vessel up to 24 blocks away | 10 Tu steps |
 | [Temperature Sensor](#temperature-sensor) | Temperature of a crucible or Improved Furnace, to a program | 10 Tu steps |
@@ -169,6 +170,22 @@ Shapeless: Paper and a Beetroot.
 Carry it anywhere in your inventory. A food or dish's tooltip, and the held-item card (key H), gain a line like *"Test strip: Toxin: 0.050 Qu/mB"*. It reads in quarter steps of a full dose, so it tells a trace from a lot and no more.
 
 It reads toxin only. Heat does not clear a toxin, and your senses do not show one until it is deep in the food, so this is how you check a dish before you eat it. A live organism (cooking cures it) the strip does not read; the bite tells you. You can also [bite](Food.md#reading-what-you-made) the food and find out the hard way.
+
+## Cook Probe
+
+A spike pushed into food: it reads how far the food has cooked, how much of it has charred and how much water is left.
+
+```
+ N
+ S
+ W
+```
+
+N is an iron nugget, S is a stick and W is [Copper Wire](Wire_Drawer.md).
+
+Carry it anywhere in your inventory. A food's tooltip gains *Cooked* and *Charred* lines beside the water line, each in percent to the nearest tenth.
+
+**Right-click a [Skillet](Skillet.md) or a [Campfire](Campfire.md)** and it reads every piece on it at once: the name, then cooked, charred and water percent for each. An empty pan or fire says *"Nothing on it to read."* The probe only reads; it does not mark or change the food. See [Food](Food.md#reading-what-you-made).
 
 ## Thermometer
 

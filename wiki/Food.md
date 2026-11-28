@@ -42,7 +42,7 @@ Every animal and seafood material (beef, pork, mutton, chicken, rabbit, cod, sal
 
 A tooltip shows how far a food is cooked through, dried out, smoked, salted or frozen, but not what has gone wrong in it; the bite and the Test Strip do that. A dish shows adjectives worked out from what is in it, and holding Shift says what each one means: *soggy* or *dry* (how much water the parts blend to), *rich* (fat), *dense* or *light* (hunger for the size of the container), *bright* (a strong compound in it) or *bland* (none), and *risky* (something live is in it). Nothing is set per dish; change the parts and the words change. A dish never gets a tool's *brittle* or *soft*.
 
-Figures cost an instrument, carried in your inventory. A [Test Strip](Instruments.md#test-strip) reads a food's toxin in four bands. Water and live load have no instrument and only show as adjectives and in the bite.
+Figures cost an instrument, carried in your inventory. A [Test Strip](Instruments.md#test-strip) reads a food's toxin in four bands. A [Cook Probe](Instruments.md#cook-probe) adds *Cooked*, *Charred* and water lines to the tooltip, and reads every piece on a skillet or campfire at once. Live load has no instrument and only shows in the bite.
 
 **The bite.** Sneak and tap right-click on a food or dish to take a nibble (sneak and hold eats it as usual; if you are too full to eat, the tap nibbles as well). It eats nothing, but you take a small share of whatever it would do to you, and the screen says which kind of bad it is: *fine*, *something live in it*, *poisonous*, *spoiled* or *burnt*. You can nibble again after a second. While sneaking you cannot eat; stand up to eat.
 

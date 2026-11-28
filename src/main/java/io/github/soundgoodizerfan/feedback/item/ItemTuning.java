@@ -76,6 +76,9 @@ public final class ItemTuning {
      */
     public static final Tu THERMOMETER_RESOLUTION_TU = new Tu(25f);
 
+    /** The cook probe's step, as a share (cook, char and water are fractions). Invented. */
+    public static final float COOK_PROBE_RESOLUTION = 0.1f;
+
     /** The pyrometer's step: finer than the thermometer because a lens gathers the glow onto a sensor. Invented. */
     public static final Tu PYROMETER_RESOLUTION_TU = new Tu(10f);
 
