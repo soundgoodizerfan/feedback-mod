@@ -2,6 +2,10 @@
 
 The hardest metal, made from Nether scrap or synthesized from powders. Both routes end the same way: a **Cast Netherite Ingot**, soul-quenched into a netherite ingot.
 
+## What netherite is
+
+Netherite is a **cermet**: hard carbide grains held in a ferromagnetic metal binder. The grains make it the hardest metal there is, so only a lathe bit or a grinding wheel cuts it. The binder makes it magnetic, and the carbide makes it stand lava's heat. **Ancient debris** is the corroded remains of old cermet metalwork, a buried archaeological deposit. The powder route under [Synthesis](#synthesis) (a cermet blend from the Mixer, sintered under heat) makes the same material from scratch.
+
 ## Getting the scrap
 
 - **Ancient debris** is mined as in vanilla. Hardness of at least 40 digs it ([Tools and Weapons](Tools_and_Weapons.md)).
