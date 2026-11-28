@@ -31,6 +31,10 @@ public class FMenus {
     public static final DeferredHolder<MenuType<?>, MenuType<CrucibleMenu>> CRUCIBLE =
             MENUS.register("crucible", () -> IMenuTypeExtension.create((id, inv, buf) -> CrucibleMenu.sized(id, inv, buf.readVarInt(), buf.readVarInt())));
 
+    /** The smeltery's menu: slot count and tank are read off the formed structure and sent with the open. */
+    public static final DeferredHolder<MenuType<?>, MenuType<CrucibleMenu>> SMELTERY =
+            MENUS.register("smeltery", () -> IMenuTypeExtension.create((id, inv, buf) -> CrucibleMenu.sizedSmeltery(id, inv, buf.readVarInt(), buf.readVarInt())));
+
     public static final DeferredHolder<MenuType<?>, MenuType<io.github.soundgoodizerfan.feedback.control.computer.ComputerMenu>> COMPUTER =
             MENUS.register("computer",
                     () -> IMenuTypeExtension.create((id, inv, buf) -> new io.github.soundgoodizerfan.feedback.control.computer.ComputerMenu(id, inv, buf.readBlockPos())));

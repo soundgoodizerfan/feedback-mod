@@ -81,7 +81,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  * arrived at by stacking blocks against it. Neither is "+50% anything"; both are things you could
  * point at.
  */
-public class CrucibleBlockEntity extends io.github.soundgoodizerfan.feedback.machine.vessel.ThermalVesselCore implements net.minecraft.world.MenuProvider, io.github.soundgoodizerfan.feedback.machine.Wearing {
+public class CrucibleBlockEntity extends io.github.soundgoodizerfan.feedback.machine.vessel.ThermalVesselCore implements net.minecraft.world.MenuProvider, io.github.soundgoodizerfan.feedback.machine.Wearing, ChargeVessel {
 
     /** How often the vessel looks around to see what has been built against it. */
     private static final int INSULATION_RECHECK_INTERVAL = 20;

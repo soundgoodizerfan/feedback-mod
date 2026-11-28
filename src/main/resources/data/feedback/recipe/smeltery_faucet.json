@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "feedback:smeltery_brick"
+    },
+    "R": {
+      "item": "feedback:wrought_iron_rod"
+    }
+  },
+  "pattern": [
+    "BRB",
+    " B "
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:smeltery_faucet"
+  }
+}

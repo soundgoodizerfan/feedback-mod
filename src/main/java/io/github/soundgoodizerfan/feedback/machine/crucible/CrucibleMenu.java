@@ -31,6 +31,8 @@ public class CrucibleMenu extends AbstractContainerMenu {
     public static final int SLOTS_X = 26, SLOTS_Y = 36, SLOT_PX = 18;
     public static final int HEAT_X = 80, TANK_X = 102, GAUGE_Y = 18, GAUGE_W = 10, TANK_W = 18, GAUGE_H = 54;
     public static final int INV_Y = GAUGE_Y + GAUGE_H + 18;
+    /** More slots than this sit in a nine-wide grid above the gauges, as a smeltery's do; fewer keep the three-wide block beside them. */
+    private static final int GRID_FROM = 9;
 
     private final Container container;
     private final ContainerData data;
@@ -46,13 +48,19 @@ public class CrucibleMenu extends AbstractContainerMenu {
                 new SimpleContainerData(slots), tankMb);
     }
 
+    /** The smeltery's menu: the same screen, its slots in a grid when there are many. */
+    public static CrucibleMenu sizedSmeltery(int id, Inventory inventory, int slots, int tankMb) {
+        return new CrucibleMenu(FMenus.SMELTERY.get(), id, inventory, new SimpleContainer(slots), new SimpleContainerData(3),
+                new SimpleContainerData(slots), tankMb);
+    }
+
     /** The arc hearth's menu: the same screen with more slots and a deeper tank. */
     public static CrucibleMenu arcHearth(int id, Inventory inventory) {
         return new CrucibleMenu(FMenus.ARC_HEARTH.get(), id, inventory, new SimpleContainer(MachineTuning.ARC_CHARGE_SLOTS),
                 new SimpleContainerData(3), new SimpleContainerData(MachineTuning.ARC_CHARGE_SLOTS), VesselTuning.ARC_TANK_MB);
     }
 
-    public CrucibleMenu(MenuType<?> type, int id, Inventory inventory, CrucibleBlockEntity crucible) {
+    public CrucibleMenu(MenuType<?> type, int id, Inventory inventory, ChargeVessel crucible) {
         this(type, id, inventory, new View(crucible), new ContainerData() {
             @Override
             public int get(int index) {
@@ -84,9 +92,9 @@ public class CrucibleMenu extends AbstractContainerMenu {
             addSlot(new Slot(container, slot, slotX(slot, size), slotY(slot, size)));
         for (int row = 0; row < 3; row++)
             for (int column = 0; column < 9; column++)
-                addSlot(new Slot(inventory, column + row * 9 + 9, 8 + column * 18, INV_Y + row * 18));
+                addSlot(new Slot(inventory, column + row * 9 + 9, 8 + column * 18, invY(size) + row * 18));
         for (int column = 0; column < 9; column++)
-            addSlot(new Slot(inventory, column, 8 + column * 18, INV_Y + 58));
+            addSlot(new Slot(inventory, column, 8 + column * 18, invY(size) + 58));
         this.slotHeat = slotHeat;
         addDataSlots(data);
         addDataSlots(slotHeat);
@@ -99,11 +107,24 @@ public class CrucibleMenu extends AbstractContainerMenu {
 
     /** Slots sit in one row when there are few, in rows of three when there are many. */
     public static int slotX(int slot, int size) {
+        if (size > GRID_FROM)
+            return 8 + (slot % 9) * SLOT_PX;
         return SLOTS_X + (size > 3 ? slot % 3 : slot) * SLOT_PX;
     }
 
     public static int slotY(int slot, int size) {
+        if (size > GRID_FROM)
+            return GAUGE_Y + (slot / 9) * SLOT_PX;
         return size > 3 ? SLOTS_Y - SLOT_PX / 2 + (slot / 3) * SLOT_PX : SLOTS_Y;
+    }
+
+    /** Where the gauges start: below the grid when the slots are laid out in one. */
+    public static int gaugeY(int size) {
+        return size > GRID_FROM ? GAUGE_Y + ((size + 8) / 9) * SLOT_PX + 6 : GAUGE_Y;
+    }
+
+    public static int invY(int size) {
+        return gaugeY(size) + GAUGE_H + 18;
     }
 
     public int size() {
@@ -140,8 +161,8 @@ public class CrucibleMenu extends AbstractContainerMenu {
         ItemStack moved = held.copy();
         int own = size;
         // Shift-click moves the crucible's own stack without going through takeFrom, so stamp the vessel's heat here.
-        if (index < own && container instanceof View view && view.crucible().getLevel() != null)
-            ItemHeat.set(held, view.crucible().slotTemperature(index), view.crucible().getLevel());
+        if (index < own && container instanceof View view && view.crucible().entity().getLevel() != null)
+            ItemHeat.set(held, view.crucible().slotTemperature(index), view.crucible().entity().getLevel());
         if (index < own ? !moveItemStackTo(held, own, slots.size(), true) : !moveItemStackTo(held, 0, own, false))
             return ItemStack.EMPTY;
         if (held.isEmpty())
@@ -155,7 +176,7 @@ public class CrucibleMenu extends AbstractContainerMenu {
     }
 
     /** The crucible's contents as a container; every change goes through the block entity so it syncs and stamps heat. */
-    private record View(CrucibleBlockEntity crucible) implements Container {
+    private record View(ChargeVessel crucible) implements Container {
         @Override
         public int getContainerSize() {
             return crucible.getContents().size();
@@ -193,7 +214,7 @@ public class CrucibleMenu extends AbstractContainerMenu {
 
         @Override
         public boolean stillValid(Player player) {
-            return io.github.soundgoodizerfan.feedback.vehicle.micro.FineHosts.stillValid(crucible, player);
+            return io.github.soundgoodizerfan.feedback.vehicle.micro.FineHosts.stillValid(crucible.entity(), player);
         }
 
         @Override

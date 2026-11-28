@@ -1,0 +1,40 @@
+// Copyright (C) 2026 soundgoodizerfan
+// SPDX-License-Identifier: GPL-3.0-or-later
+package io.github.soundgoodizerfan.feedback.machine.crucible;
+
+import java.util.List;
+
+import io.github.soundgoodizerfan.feedback.process.MoltenVessel;
+
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
+
+/**
+ * A melt vessel with charge slots a {@link CrucibleMenu} can show: the crucible, and a smeltery's controller. Every change to a slot goes
+ * through it so the vessel syncs and stamps the heat a piece has soaked.
+ */
+public interface ChargeVessel extends MoltenVessel {
+
+    List<ItemStack> getContents();
+
+    ItemStack getItem(int slot);
+
+    /** Takes up to {@code count} from a slot, at the vessel's heat. */
+    ItemStack takeFrom(int slot, int count);
+
+    /** Puts a stack into a slot by hand. */
+    void putItem(int slot, ItemStack stack);
+
+    /** Puts one item of the stack in a free slot; false when none is free. */
+    boolean insert(ItemStack stack);
+
+    /** Takes a whole slot out, at the vessel's heat. */
+    ItemStack removeItem(int slot);
+
+    void sync();
+
+    /** The block entity behind it, for reach checks and the level. */
+    default BlockEntity entity() {
+        return (BlockEntity) this;
+    }
+}

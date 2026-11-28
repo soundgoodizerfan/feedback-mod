@@ -84,6 +84,7 @@ final class ThermalContainers {
     private static void vessels(List<ItemLike> out, float need, boolean airless, boolean rabble) {
         if (!airless && !rabble) {
             out.add(FModular.CRUCIBLE.get());
+            out.add(FItems.SMELTERY_CONTROLLER.get());
             if (need <= ElectricMachineTuning.ARC_MAX_TU.value())
                 out.add(FItems.ARC_HEARTH.get());
         }

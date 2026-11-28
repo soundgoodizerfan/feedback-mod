@@ -1,0 +1,54 @@
+{
+  "kind": "ceramic",
+  "traits": [
+    "porous"
+  ],
+  "hardness": 49,
+  "density": 1.9,
+  "thermal": {
+    "expansion": 6e-06,
+    "melting_point": 1600,
+    "cooling_rate": 2.46,
+    "conductivity": 8.75e-05,
+    "service_temperature": 1000,
+    "specific_heat": 0.84,
+    "latent_heat_fusion": 400,
+    "boiling_point": 2800,
+    "latent_heat_vaporisation": 5000,
+    "oxidation_temperature": 1600,
+    "shock_limit": 150
+  },
+  "mechanical": {
+    "toughness": 1,
+    "yield_strength": 1,
+    "friction": 0.7,
+    "abrasiveness": 0.518
+  },
+  "separation": {
+    "reflectivity": 0.2
+  },
+  "corrosion_resistance": 0.9,
+  "forms": {
+    "brick": "feedback:smeltery_brick",
+    "block": "feedback:smeltery_bricks"
+  },
+  "electrical": {
+    "insulation": "mv"
+  },
+  "exclude": [
+    "shard"
+  ],
+  "catalyst": {
+    "activity": 1.0,
+    "sulfur_tolerance": 2.0,
+    "regeneration_temperature": 450,
+    "sinter_temperature": 700
+  },
+  "toxicity": 0,
+  "molten": {
+    "viscosity": 100,
+    "density": 1.71,
+    "shear_thickening": 0
+  },
+  "enchantability": 5
+}

@@ -243,6 +243,16 @@ public class FBlockEntities {
                     .of(CrucibleBlockEntity::new, FBlocks.CRUCIBLE.get(), FBlocks.ARC_HEARTH.get())
                     .build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.smeltery.SmelteryControllerBlockEntity>> SMELTERY =
+            BLOCK_ENTITIES.register("smeltery", () -> BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.machine.smeltery.SmelteryControllerBlockEntity::new, FBlocks.SMELTERY_CONTROLLER.get())
+                    .build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.smeltery.SmelteryFaucetBlockEntity>> SMELTERY_FAUCET =
+            BLOCK_ENTITIES.register("smeltery_faucet", () -> BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.machine.smeltery.SmelteryFaucetBlockEntity::new, FBlocks.SMELTERY_FAUCET.get())
+                    .build(null));
+
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.fusion.FusionChamberBlockEntity>> FUSION_CHAMBER =
             BLOCK_ENTITIES.register("fusion_chamber", () -> BlockEntityType.Builder
                     .of(io.github.soundgoodizerfan.feedback.machine.fusion.FusionChamberBlockEntity::new, FBlocks.FUSION_CHAMBER.get())

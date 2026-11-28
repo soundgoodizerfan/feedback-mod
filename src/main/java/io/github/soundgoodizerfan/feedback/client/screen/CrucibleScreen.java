@@ -37,8 +37,8 @@ public class CrucibleScreen extends SkinnedScreen<CrucibleMenu> {
         titleLabelX = 12;
         titleLabelY = 6;
         imageWidth = 176;
-        imageHeight = CrucibleMenu.INV_Y + 58 + 18 + 8;
-        inventoryLabelY = CrucibleMenu.INV_Y - 12;
+        imageHeight = CrucibleMenu.invY(menu.size()) + 58 + 18 + 8;
+        inventoryLabelY = CrucibleMenu.invY(menu.size()) - 12;
     }
 
     /** Sparks off glowing stock and bubbles in a hot melt, panel-relative. */
@@ -55,7 +55,7 @@ public class CrucibleScreen extends SkinnedScreen<CrucibleMenu> {
                         menu.getSlot(slot).getItem());
         if (menu.tankMb() > 0 && tu >= 480) {
             int h = Math.round(CrucibleMenu.GAUGE_H * (float) (menu.tankMb() / (double) menu.tankCapacity()));
-            HeatGlow.bubble(specks, CrucibleMenu.TANK_X, CrucibleMenu.GAUGE_Y + CrucibleMenu.GAUGE_H - h, CrucibleMenu.TANK_W, h,
+            HeatGlow.bubble(specks, CrucibleMenu.TANK_X, CrucibleMenu.gaugeY(menu.size()) + CrucibleMenu.GAUGE_H - h, CrucibleMenu.TANK_W, h,
                     IClientFluidTypeExtensions.of(menu.tankFluid()).getTintColor() & 0xFFFFFF);
         }
     }
@@ -77,7 +77,7 @@ public class CrucibleScreen extends SkinnedScreen<CrucibleMenu> {
         skin.panel(graphics, leftPos, topPos, imageWidth, imageHeight);
         float tu = menu.temperatureTu();
         // The chamber's own light, drawn first so it bleeds past the gauges' edge.
-        BenchFire.halo(graphics, leftPos + CrucibleMenu.HEAT_X - 2, topPos + CrucibleMenu.GAUGE_Y - 2,
+        BenchFire.halo(graphics, leftPos + CrucibleMenu.HEAT_X - 2, topPos + CrucibleMenu.gaugeY(menu.size()) - 2,
                 CrucibleMenu.TANK_X + CrucibleMenu.TANK_W - CrucibleMenu.HEAT_X + 4, CrucibleMenu.GAUGE_H + 4, tu * HeatGlow.pulse());
         for (int slot = 0; slot < menu.size(); slot++) {
             int sx = leftPos + CrucibleMenu.slotX(slot, menu.size()), sy = topPos + CrucibleMenu.slotY(slot, menu.size());
@@ -89,14 +89,14 @@ public class CrucibleScreen extends SkinnedScreen<CrucibleMenu> {
         int band = band();
         Gauge.of(() -> (band + 1f) / ThermalVesselScreen.BAND_COLORS.length).lead(() -> ThermalVesselScreen.BAND_COLORS[band])
                 .ticks(ThermalVesselScreen.BAND_COLORS.length).vertical()
-                .render(graphics, skin, leftPos + CrucibleMenu.HEAT_X, topPos + CrucibleMenu.GAUGE_Y, CrucibleMenu.GAUGE_W, CrucibleMenu.GAUGE_H);
+                .render(graphics, skin, leftPos + CrucibleMenu.HEAT_X, topPos + CrucibleMenu.gaugeY(menu.size()), CrucibleMenu.GAUGE_W, CrucibleMenu.GAUGE_H);
 
         var fluid = menu.tankFluid();
         // The melt shines toward the glow colour as hot as the chamber is, flickering with the fire.
         int colour = GlowColours.heated(IClientFluidTypeExtensions.of(fluid).getTintColor() & 0xFFFFFF, tu * HeatGlow.pulse()) | 0xFF000000;
         Gauge.of(() -> menu.tankMb() / (double) menu.tankCapacity()).liquid(menu::tankFluid).lead(() -> colour).vertical()
-                .render(graphics, skin, leftPos + CrucibleMenu.TANK_X, topPos + CrucibleMenu.GAUGE_Y, CrucibleMenu.TANK_W, CrucibleMenu.GAUGE_H);
-        inventory(graphics, 8, CrucibleMenu.INV_Y);
+                .render(graphics, skin, leftPos + CrucibleMenu.TANK_X, topPos + CrucibleMenu.gaugeY(menu.size()), CrucibleMenu.TANK_W, CrucibleMenu.GAUGE_H);
+        inventory(graphics, 8, CrucibleMenu.invY(menu.size()));
     }
 
     @Override
@@ -104,7 +104,7 @@ public class CrucibleScreen extends SkinnedScreen<CrucibleMenu> {
         super.renderTooltip(graphics, mouseX, mouseY);
         if (hoveredSlot != null && hoveredSlot.hasItem())
             return;
-        int top = topPos + CrucibleMenu.GAUGE_Y, bottom = top + CrucibleMenu.GAUGE_H;
+        int top = topPos + CrucibleMenu.gaugeY(menu.size()), bottom = top + CrucibleMenu.GAUGE_H;
         if (mouseY < top || mouseY >= bottom)
             return;
         if (mouseX >= leftPos + CrucibleMenu.HEAT_X && mouseX < leftPos + CrucibleMenu.HEAT_X + CrucibleMenu.GAUGE_W)

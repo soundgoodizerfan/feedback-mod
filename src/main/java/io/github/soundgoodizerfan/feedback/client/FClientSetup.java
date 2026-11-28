@@ -153,6 +153,7 @@ public class FClientSetup {
         event.registerBlockEntityRenderer(FBlockEntities.STOCKPOT.get(), StockpotRenderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.CRUCIBLE.get(), io.github.soundgoodizerfan.feedback.client.render.CrucibleRenderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.THERMAL_VESSEL.get(), GlowRenderer::new);
+        event.registerBlockEntityRenderer(FBlockEntities.SMELTERY.get(), io.github.soundgoodizerfan.feedback.client.render.SmelteryRenderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.CASTING_BASIN.get(), GlowRenderer::new);
         event.registerBlockEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FLogistics.BELT_ENTITY.get(), BeltModuleRenderer::new);
         event.registerBlockEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FLogistics.HEAD_ENTITY.get(), BeltHeadRenderer::new);
@@ -231,6 +232,7 @@ public class FClientSetup {
         event.register(FMenus.THERMAL_VESSEL.get(), ThermalVesselScreen::new);
         event.register(FMenus.CRUCIBLE.get(), CrucibleScreen::new);
         event.register(FMenus.ARC_HEARTH.get(), CrucibleScreen::new);
+        event.register(FMenus.SMELTERY.get(), CrucibleScreen::new);
         event.register(FMenus.MIXER.get(), MixerScreen::new);
         event.register(FMenus.BREWING_STAND.get(), StandScreen::new);
         event.register(FMenus.PROGRAMMER.get(), ProgrammerScreen::new);

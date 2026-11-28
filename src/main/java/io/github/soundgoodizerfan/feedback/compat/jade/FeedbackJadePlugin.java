@@ -49,6 +49,7 @@ public class FeedbackJadePlugin implements IWailaPlugin {
         registration.registerBlockDataProvider(StoreServerData.INSTANCE, io.github.soundgoodizerfan.feedback.logistics.store.DeskBlockEntity.class);
         registration.registerBlockDataProvider(BeltServerData.INSTANCE, io.github.soundgoodizerfan.feedback.logistics.belt.BeltBlockEntity.class);
         registration.registerBlockDataProvider(BeltServerData.INSTANCE, io.github.soundgoodizerfan.feedback.logistics.belt.BeltHeadBlockEntity.class);
+        registration.registerBlockDataProvider(SmelteryServerData.INSTANCE, io.github.soundgoodizerfan.feedback.machine.smeltery.SmelteryControllerBlockEntity.class);
         registration.registerBlockDataProvider(PenServerData.INSTANCE, io.github.soundgoodizerfan.feedback.machine.creeper.CreeperPenBlockEntity.class);
         registration.registerBlockDataProvider(AirServerData.INSTANCE, io.github.soundgoodizerfan.feedback.vehicle.air.GasCellBlockEntity.class);
         registration.registerBlockDataProvider(AirServerData.INSTANCE, io.github.soundgoodizerfan.feedback.vehicle.air.BallastTankBlockEntity.class);
@@ -93,6 +94,7 @@ public class FeedbackJadePlugin implements IWailaPlugin {
         registration.registerBlockComponent(AirComponent.INSTANCE, Block.class);
         registration.registerBlockComponent(AttuneComponent.INSTANCE, Block.class);
         registration.registerBlockComponent(PenComponent.INSTANCE, Block.class);
+        registration.registerBlockComponent(SmelteryComponent.INSTANCE, Block.class);
         registration.registerBlockComponent(ArcComponent.INSTANCE, Block.class);
         registration.registerBlockComponent(DowseComponent.INSTANCE, Block.class);
         registration.registerBlockComponent(RadiationComponent.INSTANCE, Block.class);

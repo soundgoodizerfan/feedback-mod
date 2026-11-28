@@ -14,22 +14,15 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /**
  * Molten metal, and Steam, as real {@link Fluid}s rather than lightweight stand-ins.
  *
- * <h2>Never placed, on purpose, for now</h2>
- * {@link BaseFlowingFluid.Properties#bucket} and {@code #block} are left unset. Nothing here is
- * wrong for it -- {@code BaseFlowingFluid} treats both as optional and falls back to no bucket
- * and no world block -- it is simply not needed yet: nothing pours molten metal into the world,
- * nothing hands a player a bucket of it, and there is no pipe to carry it. It is registered as a
- * real, standard fluid anyway (a {@code SizedFluidIngredient}, a tank, a future pipe mod's own
- * fluid handling all already work against it) because pipes and tanks are committed, not
- * speculative -- see the "JEI take-over" / melting spec conversation. Placement and a bucket are
- * a real design question of their own (does it ignite things? flow? cool into a block?) and stay
- * `[OPEN]` rather than falling out of this as a side effect.
+ * <h2>Placed, for the molten metals</h2>
+ * Every molten fluid has a world block ({@link FMoltenBlocks}, {@code process/MoltenBlock}) through the properties helpers below, so a
+ * smeltery breach and a copper bucket can set a melt down: it burns, lights what can burn and sets into slag. The other fluids here
+ * (steam, petroleum cuts, gases) still have neither a block nor a bucket: placing one is a design question of its own and stays `[OPEN]`.
  *
- * <h2>Still and flowing, even though flowing is never reached</h2>
+ * <h2>Still and flowing</h2>
  * {@code BaseFlowingFluid} models a fluid as a source/flowing pair unconditionally, the same
- * shape {@code Fluids.WATER}/{@code Fluids.LAVA} use -- the flowing variant is simply dead code
- * until something places this fluid in the world, and costs one extra registry entry to keep
- * that door open rather than closed.
+ * shape {@code Fluids.WATER}/{@code Fluids.LAVA} use. The flowing variant is reached only for the molten metals, where a placed source
+ * spreads.
  */
 public final class FFluids {
 
@@ -359,45 +352,45 @@ public final class FFluids {
     // time either supplier actually runs (a registry event, well after class init), every
     // DeferredHolder referenced here is already assigned. Standard fluid-registration idiom.
     private static BaseFlowingFluid.Properties moltenWroughtIron() {
-        return new BaseFlowingFluid.Properties(FFluidTypes.MOLTEN_WROUGHT_IRON, MOLTEN_WROUGHT_IRON, MOLTEN_WROUGHT_IRON_FLOWING);
+        return FMoltenBlocks.placed(new BaseFlowingFluid.Properties(FFluidTypes.MOLTEN_WROUGHT_IRON, MOLTEN_WROUGHT_IRON, MOLTEN_WROUGHT_IRON_FLOWING), "molten_wrought_iron");
     }
 
     private static BaseFlowingFluid.Properties moltenCastIron() {
-        return new BaseFlowingFluid.Properties(FFluidTypes.MOLTEN_CAST_IRON, MOLTEN_CAST_IRON, MOLTEN_CAST_IRON_FLOWING);
+        return FMoltenBlocks.placed(new BaseFlowingFluid.Properties(FFluidTypes.MOLTEN_CAST_IRON, MOLTEN_CAST_IRON, MOLTEN_CAST_IRON_FLOWING), "molten_cast_iron");
     }
 
     private static BaseFlowingFluid.Properties moltenCastNetherite() {
-        return new BaseFlowingFluid.Properties(FFluidTypes.MOLTEN_CAST_NETHERITE, MOLTEN_CAST_NETHERITE, MOLTEN_CAST_NETHERITE_FLOWING);
+        return FMoltenBlocks.placed(new BaseFlowingFluid.Properties(FFluidTypes.MOLTEN_CAST_NETHERITE, MOLTEN_CAST_NETHERITE, MOLTEN_CAST_NETHERITE_FLOWING), "molten_cast_netherite");
     }
 
 
 
     private static BaseFlowingFluid.Properties moltenSlag() {
-        return new BaseFlowingFluid.Properties(FFluidTypes.MOLTEN_SLAG, MOLTEN_SLAG, MOLTEN_SLAG_FLOWING);
+        return FMoltenBlocks.placed(new BaseFlowingFluid.Properties(FFluidTypes.MOLTEN_SLAG, MOLTEN_SLAG, MOLTEN_SLAG_FLOWING), "molten_slag");
     }
 
     private static BaseFlowingFluid.Properties moltenBronze() {
-        return new BaseFlowingFluid.Properties(FFluidTypes.MOLTEN_BRONZE, MOLTEN_BRONZE, MOLTEN_BRONZE_FLOWING);
+        return FMoltenBlocks.placed(new BaseFlowingFluid.Properties(FFluidTypes.MOLTEN_BRONZE, MOLTEN_BRONZE, MOLTEN_BRONZE_FLOWING), "molten_bronze");
     }
 
     private static BaseFlowingFluid.Properties moltenBrass() {
-        return new BaseFlowingFluid.Properties(FFluidTypes.MOLTEN_BRASS, MOLTEN_BRASS, MOLTEN_BRASS_FLOWING);
+        return FMoltenBlocks.placed(new BaseFlowingFluid.Properties(FFluidTypes.MOLTEN_BRASS, MOLTEN_BRASS, MOLTEN_BRASS_FLOWING), "molten_brass");
     }
 
     private static BaseFlowingFluid.Properties moltenSolderLeaded() {
-        return new BaseFlowingFluid.Properties(FFluidTypes.MOLTEN_SOLDER_LEADED, MOLTEN_SOLDER_LEADED, MOLTEN_SOLDER_LEADED_FLOWING);
+        return FMoltenBlocks.placed(new BaseFlowingFluid.Properties(FFluidTypes.MOLTEN_SOLDER_LEADED, MOLTEN_SOLDER_LEADED, MOLTEN_SOLDER_LEADED_FLOWING), "molten_solder_leaded");
     }
 
     private static BaseFlowingFluid.Properties moltenSolderFree() {
-        return new BaseFlowingFluid.Properties(FFluidTypes.MOLTEN_SOLDER_FREE, MOLTEN_SOLDER_FREE, MOLTEN_SOLDER_FREE_FLOWING);
+        return FMoltenBlocks.placed(new BaseFlowingFluid.Properties(FFluidTypes.MOLTEN_SOLDER_FREE, MOLTEN_SOLDER_FREE, MOLTEN_SOLDER_FREE_FLOWING), "molten_solder_free");
     }
 
     private static BaseFlowingFluid.Properties moltenGlass() {
-        return new BaseFlowingFluid.Properties(FFluidTypes.MOLTEN_GLASS, MOLTEN_GLASS, MOLTEN_GLASS_FLOWING);
+        return FMoltenBlocks.placed(new BaseFlowingFluid.Properties(FFluidTypes.MOLTEN_GLASS, MOLTEN_GLASS, MOLTEN_GLASS_FLOWING), "molten_glass");
     }
 
     private static BaseFlowingFluid.Properties moltenQuartzGlass() {
-        return new BaseFlowingFluid.Properties(FFluidTypes.MOLTEN_QUARTZ_GLASS, MOLTEN_QUARTZ_GLASS, MOLTEN_QUARTZ_GLASS_FLOWING);
+        return FMoltenBlocks.placed(new BaseFlowingFluid.Properties(FFluidTypes.MOLTEN_QUARTZ_GLASS, MOLTEN_QUARTZ_GLASS, MOLTEN_QUARTZ_GLASS_FLOWING), "molten_quartz_glass");
     }
 
     private static BaseFlowingFluid.Properties steam() {
@@ -410,6 +403,7 @@ public final class FFluids {
     public static void register(IEventBus modBus) {
         FLUIDS.register(modBus);
         MoltenMetals.register(modBus);
+        FMoltenBlocks.register(modBus);
         DyeFluids.register(modBus);
         Liquors.register(modBus);
     }
