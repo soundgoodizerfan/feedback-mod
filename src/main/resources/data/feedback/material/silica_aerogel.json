@@ -47,6 +47,5 @@
   "electrical": {
     "insulation": "hv"
   },
-  "toxicity": 0,
-  "perks": {"featherlight": 1}
+  "toxicity": 0
 }

@@ -21,7 +21,7 @@ A weapon's tooltip lists its perks in gold. All numbers are per level.
 | Sculk | **Siphon** | a melee kill drops 3 extra experience | Sculk is a fungus-like organism with echo-shard crystals in its body that hold experience; a kill draws some of it out. |
 | Ender pearl | **Blink** | a melee kill within 6 blocks steps you into the victim's place | The ender pearl is the stuff of ender travel; a kill carries you to where the victim stood. |
 | Uranium, thorium, plutonium, uraninite, monazite, uranium glass, fuel rod, enriched fuel rod, breeder rod, thorium fuel rod, plutonium fuel rod, spent fuel rod | **Radiant** | a struck target withers for 3 seconds and glows for 5 (and the part is [radioactive](Radiation.md)) | These are radioactive: the part throws radiation at what it strikes. |
-| Breeze rod, feather down, phantom membrane, aluminum foam, silica aerogel | **Featherlight** | the swing feels **40% less** of that part's mass (never below a fifth). The real mass is unchanged, so a [balance scale](Instruments.md#balance-scale) still reads it in full; the weapon swings quicker | These are very low in density, so they weigh little against their size. |
+| Breeze rod, phantom membrane | **Featherlight** | the swing feels **40% less** of that part's mass (never below a fifth). The real mass is unchanged, so a [balance scale](Instruments.md#balance-scale) still reads it in full; the weapon swings quicker | These are lighter in the hand than their density says: the breeze rod holds a little of the wind, and the phantom membrane wants to float. |
 
 Not every material suits every part role.
 
