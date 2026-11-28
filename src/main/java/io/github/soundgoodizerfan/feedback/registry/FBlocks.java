@@ -1460,6 +1460,24 @@ public class FBlocks {
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.reactor.CoreSlagBlock> CORE_SLAG = BLOCKS.register("core_slag",
             () -> new io.github.soundgoodizerfan.feedback.machine.reactor.CoreSlagBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_BLACK).strength(2.0f, 3.0f).sound(SoundType.NETHER_BRICKS).requiresCorrectToolForDrops()));
+    /** Bricks made for smelteries: a wall block of the {@code smeltery_brick} material, a poor conductor, so a wall of them keeps its heat. */
+    public static final DeferredBlock<Block> SMELTERY_BRICKS = BLOCKS.registerSimpleBlock("smeltery_bricks",
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(2.0f, 6.0f).sound(SoundType.STONE).requiresCorrectToolForDrops());
+
+    /** The block set into a smeltery's wall: it finds the cavity behind it and is the vessel (see {@code machine/smeltery}). */
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.smeltery.SmelteryControllerBlock> SMELTERY_CONTROLLER = BLOCKS.register("smeltery_controller",
+            () -> new io.github.soundgoodizerfan.feedback.machine.smeltery.SmelteryControllerBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GRAY).strength(3.5f, 6.0f).sound(SoundType.STONE).requiresCorrectToolForDrops()
+                    .lightLevel(s -> s.getValue(io.github.soundgoodizerfan.feedback.core.thermal.Incandescence.GLOW))));
+
+    /** A spout set into a smeltery's wall: open, it pours the melt into the basin or handler below its face. */
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.smeltery.SmelteryFaucetBlock> SMELTERY_FAUCET = BLOCKS.register("smeltery_faucet",
+            () -> new io.github.soundgoodizerfan.feedback.machine.smeltery.SmelteryFaucetBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GRAY).strength(3.5f, 6.0f).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+
+    /** What a spilled melt sets into ({@code process/MoltenBlock}): inert, no value. */
+    public static final DeferredBlock<Block> SLAG = BLOCKS.registerSimpleBlock("slag_block",
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(1.5f, 3.0f).sound(SoundType.NETHER_BRICKS).requiresCorrectToolForDrops());
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.derrick.MagmaHeadBlock> MAGMA_HEAD = BLOCKS.register("magma_head",
             () -> new io.github.soundgoodizerfan.feedback.machine.derrick.MagmaHeadBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.METAL)

@@ -1,4 +1,4 @@
-// 1.21.1	2026-11-27T23:26:32.674113122	Item Models: feedback
+// 1.21.1	2026-11-28T14:12:41.608971506	Item Models: feedback
 65f5ba7f72e4fca87b13d4ce890377b47b0160dd assets/feedback/models/item/acacia_grip.json
 1cbe171cef7392663517643cbe471f06b808ce0b assets/feedback/models/item/acacia_shaving.json
 73e726da459876a2f12985c5cd3247f952c6eb88 assets/feedback/models/item/alnico_birdshot.json
@@ -2735,6 +2735,8 @@ ecea29d296fea14e23e84fd85988b769c9a17560 assets/feedback/models/item/silver_rive
 65f5ba7f72e4fca87b13d4ce890377b47b0160dd assets/feedback/models/item/silverwood_grip.json
 1cbe171cef7392663517643cbe471f06b808ce0b assets/feedback/models/item/silverwood_shaving.json
 94405843f6403f879bec90012bcb581772bbbf76 assets/feedback/models/item/slag_dust.json
+94405843f6403f879bec90012bcb581772bbbf76 assets/feedback/models/item/smeltery_brick_dust.json
+e3991f2d463c3b0cfad870541bc54976c80e4422 assets/feedback/models/item/smeltery_brick_substrate.json
 73e726da459876a2f12985c5cd3247f952c6eb88 assets/feedback/models/item/sodium_birdshot.json
 49daa5676c97ca3e81e097077fcde704793d52a1 assets/feedback/models/item/sodium_bullet.json
 ff79ab50270fe1b648f4bd4de325622d80debbc7 assets/feedback/models/item/sodium_case.json

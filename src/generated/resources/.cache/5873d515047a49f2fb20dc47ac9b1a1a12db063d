@@ -1,4 +1,4 @@
-// 1.21.1	2026-11-27T23:26:32.699320058	Tags for minecraft:item mod id feedback
+// 1.21.1	2026-11-28T14:12:41.638643142	Tags for minecraft:item mod id feedback
 3073a61ba898ee96262dfccbc399f1d5818039eb data/c/tags/item/birdshots/alnico.json
 574ad0a0f2ff288ea1128b7267ecde3cdd2af387 data/c/tags/item/birdshots/aluminium.json
 3b858b2b1f82950d60df7edc28f511d16bcaa4d0 data/c/tags/item/birdshots/aluminium_foam.json
@@ -1574,6 +1574,7 @@ aca7793febb3c0c5d87942bcbdb943b985cce936 data/c/tags/item/dusts/silica_glass.jso
 c3a1ffe1ac2610aa9904a10deee895d3d084be52 data/c/tags/item/dusts/silicon_crude.json
 8ae2aa8a70ab4c320712fedbf3bd7aa504b3213c data/c/tags/item/dusts/silver.json
 9ec559b18b5c31c7e0c7f90a289672df4f48a3f4 data/c/tags/item/dusts/slag.json
+9826520eb53a2aaf77296a3e9a1412154ee2bbba data/c/tags/item/dusts/smeltery_brick.json
 1896e3fe6b43083615eaa51a12a1244787ee3669 data/c/tags/item/dusts/snow.json
 68fe83279e05d3e1195b48104d614e0c8355c555 data/c/tags/item/dusts/sodium.json
 0dc9c3e2a8d332a6e4b18c87632313a79c300a73 data/c/tags/item/dusts/solder_free.json
@@ -5010,6 +5011,7 @@ a51ced254fa7c06e88aa6c31d50f597429985a4d data/c/tags/item/storage_blocks/sandsto
 1c45725c3d27d6bbebcc3652d2761080346fa8e9 data/c/tags/item/storage_blocks/silica_glass.json
 a239cabdb1411527d7eacb96d0bb16fd49626027 data/c/tags/item/storage_blocks/silver.json
 995a07c518903890174cd04fac668ad48f279d2e data/c/tags/item/storage_blocks/slime.json
+dda46b3a8784a22a64402d1eb12d90acd1cd608f data/c/tags/item/storage_blocks/smeltery_brick.json
 a9d582264a2c43fa7e46bff6b6330dd464fba1f6 data/c/tags/item/storage_blocks/snow.json
 de80dec47757bf460e6ec82fb05177831338d25c data/c/tags/item/storage_blocks/sodium.json
 192f4eda298d3be7e6f8bfb012d4f5a92673eb83 data/c/tags/item/storage_blocks/soul_resin.json
@@ -5109,6 +5111,7 @@ a0b27992ee8f61fd60a55ae745b4a659a1d99059 data/c/tags/item/substrates/polyethylen
 01388db89b61518569394f3ac502ea5631288a9b data/c/tags/item/substrates/polypropylene.json
 bc66b219b93eef093e3fa7acc30b4a1981a878f1 data/c/tags/item/substrates/polytetrafluoroethylene.json
 b624a09b0995aa2546891e8b5fb3fc241fc48201 data/c/tags/item/substrates/pvc.json
+c593c32422e245367b92fec8f57828a0f42c9c3d data/c/tags/item/substrates/smeltery_brick.json
 b919584cd95ab134b1482d084f4fa400f700271c data/c/tags/item/substrates/soul_resin.json
 59a1fab4dde6015772541bba4c4d6176783773ee data/c/tags/item/substrates/synthetic_rubber.json
 2edb5471b59b39a2e5a7e056903f6af4e9ba33db data/c/tags/item/substrates/terracotta.json

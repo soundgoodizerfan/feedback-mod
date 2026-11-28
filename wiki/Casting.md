@@ -104,7 +104,7 @@ A trough that takes the pour from a [Crucible](Crucible.md) or vessel set above 
 
 B is any brick.
 
-- **Place a crucible or vessel directly above it.** Its melt runs down into the basin.
+- **Place a crucible or vessel directly above it.** Its melt runs down into the basin. A [Smeltery Faucet](Smeltery.md#faucet) pours into it from the side.
 - **Right-click** the basin to open its four mold slots. Only molds fit.
 - **Sneak and right-click with an empty hand** to knock out whatever has set. Anything still molten stays.
 - **Right-click with a Water Bucket** to quench: everything in the basin drops to room temperature at once. A pour in an [Atomising Mold](#atomising-mold) shatters into dust.

@@ -21,9 +21,9 @@ import net.neoforged.neoforge.items.IItemHandler;
  */
 public class CrucibleItemHandler implements IItemHandler {
 
-    private final CrucibleBlockEntity crucible;
+    private final ChargeVessel crucible;
 
-    public CrucibleItemHandler(CrucibleBlockEntity crucible) {
+    public CrucibleItemHandler(ChargeVessel crucible) {
         this.crucible = crucible;
     }
 

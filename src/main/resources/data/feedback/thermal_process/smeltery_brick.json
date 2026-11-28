@@ -1,0 +1,25 @@
+{
+  "inputs": [
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "tag": "c:sands"
+    }
+  ],
+  "min_temperature": 800,
+  "optimal_temperature": 900,
+  "max_temperature": 1100,
+  "required_tpu": 300,
+  "result": {
+    "id": "feedback:smeltery_brick",
+    "count": 2
+  },
+  "spoil_temperature": 1300,
+  "spoiled": {
+    "id": "feedback:cracked_ceramic"
+  }
+}

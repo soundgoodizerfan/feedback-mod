@@ -81,6 +81,8 @@ public class FCapabilities {
         // first rather than a sensor that knows when the steel is ready.
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, FBlockEntities.CRUCIBLE.get(),
                 (crucible, side) -> new CrucibleItemHandler(crucible));
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, FBlockEntities.SMELTERY.get(),
+                (smeltery, side) -> new CrucibleItemHandler(smeltery));
 
         // The Mixer's ports: pour and fill in, take the drawn output, never the drum -- a hopper learns nothing of how mixed it is.
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, io.github.soundgoodizerfan.feedback.registry.FWeapons.MIXER_ENTITY.get(), (mixer, side) -> mixer.itemPort());
@@ -105,6 +107,8 @@ public class FCapabilities {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FBlockEntities.CRUCIBLE.get(),
                 (vessel, side) -> vessel.isArcHearth() ? new io.github.soundgoodizerfan.feedback.machine.crucible.HearthFluidFace(vessel)
                         : new io.github.soundgoodizerfan.feedback.process.MoltenReadout((io.github.soundgoodizerfan.feedback.process.MoltenVessel) vessel));
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FBlockEntities.SMELTERY.get(),
+                (smeltery, side) -> new io.github.soundgoodizerfan.feedback.process.MoltenReadout(smeltery));
         // The vessel's own face: crude in, the vapour above it out (spec 3.4); a melt is still readable through it.
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FBlockEntities.THERMAL_VESSEL.get(),
                 (vessel, side) -> new io.github.soundgoodizerfan.feedback.machine.vessel.VesselFluidHandler(vessel));

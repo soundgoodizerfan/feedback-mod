@@ -75,6 +75,8 @@ The crucible notices what's built against it:
 
 Jade shows how hot it is in words, or as a figure with a [Thermometer](Instruments.md#thermometer) in your inventory. It also shows how many sides are insulated and what's inside.
 
+For melting by the block, build a [Smeltery](Smeltery.md): a crucible made of a room.
+
 Because it's open, a crucible can always be watched. The sealed furnaces can't; see [Furnaces](Furnaces.md).
 
 ## Boiling

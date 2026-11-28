@@ -86,12 +86,13 @@ public final class MoltenMetals {
                     .canHydrate(false)
                     .supportsBoating(false)));
             TYPE_HOLDERS.put(id, type);
+            FMoltenBlocks.add(name);
             // The three holders refer to each other, so the properties are built lazily from a shared box.
             DeferredHolder<Fluid, Fluid>[] box = new DeferredHolder[2];
             BaseFlowingFluid.Properties[] props = new BaseFlowingFluid.Properties[1];
             java.util.function.Supplier<BaseFlowingFluid.Properties> properties = () -> {
                 if (props[0] == null)
-                    props[0] = new BaseFlowingFluid.Properties(type, box[0], box[1]);
+                    props[0] = FMoltenBlocks.placed(new BaseFlowingFluid.Properties(type, box[0], box[1]), name);
                 return props[0];
             };
             box[0] = FLUIDS.register(name, () -> new BaseFlowingFluid.Source(properties.get()));

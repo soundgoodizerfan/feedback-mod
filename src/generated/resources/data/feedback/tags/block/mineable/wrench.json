@@ -287,6 +287,8 @@
     "feedback:small_cog",
     "feedback:small_pulley",
     "feedback:smelter_tap",
+    "feedback:smeltery_controller",
+    "feedback:smeltery_faucet",
     "feedback:smithing_table",
     "feedback:smoker",
     "feedback:sodium_pipe",

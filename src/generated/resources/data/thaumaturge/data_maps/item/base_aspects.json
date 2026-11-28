@@ -46370,6 +46370,62 @@
         "aspect": "thaumaturge:metallum"
       }
     ],
+    "feedback:smeltery_brick_dust": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:terra"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:smeltery_brick_substrate": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:terra"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:smeltery_bricks": [
+      {
+        "amount": 35,
+        "aspect": "thaumaturge:terra"
+      },
+      {
+        "amount": 90,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:smeltery_controller": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 15,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 12,
+        "aspect": "thaumaturge:motus"
+      },
+      {
+        "amount": 500,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 210,
+        "aspect": "thaumaturge:terra"
+      }
+    ],
     "feedback:smithing_table": [
       {
         "amount": 6,

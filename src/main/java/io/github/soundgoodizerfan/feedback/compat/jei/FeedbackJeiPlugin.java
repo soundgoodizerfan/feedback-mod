@@ -358,6 +358,10 @@ public class FeedbackJeiPlugin implements IModPlugin {
         registration.addIngredientInfo(FItems.GRAPPLE.get(), Component.translatable("feedback.jei.info.grapple"));
         registration.addIngredientInfo(FItems.GRAPPLE_WINCH.get(), Component.translatable("feedback.jei.info.grapple_winch"));
         registration.addIngredientInfo(FItems.ARC_HEARTH.get(), Component.translatable("feedback.jei.info.arc_hearth"));
+        registration.addIngredientInfo(FItems.SMELTERY_CONTROLLER.get(), Component.translatable("feedback.jei.info.smeltery_controller"));
+        registration.addIngredientInfo(FItems.SMELTERY_FAUCET.get(), Component.translatable("feedback.jei.info.smeltery_faucet"));
+        registration.addIngredientInfo(FItems.SMELTERY_BRICKS.get(), Component.translatable("feedback.jei.info.smeltery_bricks"));
+        registration.addIngredientInfo(FItems.SLAG.get(), Component.translatable("feedback.jei.info.slag_block"));
         registration.addIngredientInfo(net.minecraft.world.item.Items.HEAVY_CORE, Component.translatable("feedback.jei.info.heavy_core"));
         registration.addIngredientInfo(FItems.INDUCTION_COIL.get(), Component.translatable("feedback.jei.info.induction_coil"));
         registration.addIngredientInfo(FItems.INDUCTION_STOVE.get(), Component.translatable("feedback.jei.info.induction_stove"));
