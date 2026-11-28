@@ -573,6 +573,11 @@ public class FItems {
             ITEMS.registerItem("lidded_pot", io.github.soundgoodizerfan.feedback.item.LiddedPotItem::new,
                     new Item.Properties().stacksTo(1));
 
+    /** A spike that reads a food's cook, char and water. See {@code CookProbeItem}. */
+    public static final DeferredItem<Item> COOK_PROBE =
+            ITEMS.registerItem("cook_probe", io.github.soundgoodizerfan.feedback.item.CookProbeItem::new,
+                    new Item.Properties().stacksTo(1));
+
     public static final DeferredItem<Item> HYDROMETER =
             ITEMS.registerItem("hydrometer", io.github.soundgoodizerfan.feedback.item.HydrometerItem::new,
                     new Item.Properties().stacksTo(1));
