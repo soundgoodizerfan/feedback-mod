@@ -120,7 +120,7 @@ public class FCreativeTabs {
             FItems.BREWING_STAND, FModular.SPATULA, FModular.SPOON, FItems.JAR);
 
     /** Staples and dishes, raw to made. */
-    private static final List<DeferredItem<?>> FOOD_ITEMS = of(FItems.DOUGH, FItems.LOAF, FItems.FLATBREAD_DOUGH,
+    private static final List<DeferredItem<?>> FOOD_ITEMS = of(FItems.DISH_CODEX, FItems.DOUGH, FItems.LOAF, FItems.FLATBREAD_DOUGH,
             FItems.FLATBREAD, FItems.PASTRY_DOUGH, FItems.PASTRY_SHELL, FItems.NOODLES, FItems.COOKED_NOODLES,
             FItems.RICE, FItems.STEAMED_RICE, FItems.FRIED_EGG, FItems.ROASTED_PUMPKIN,
             FModular.DISH, FModular.SKEWER, FModular.SOUP, FModular.WRAP, FModular.PIE, FModular.BREAD);

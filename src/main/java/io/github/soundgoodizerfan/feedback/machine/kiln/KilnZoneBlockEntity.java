@@ -167,7 +167,7 @@ public class KilnZoneBlockEntity extends RotationNode implements Switchable, Dat
         ItemHeat.set(s, here, level);
         var food = Cooking.findCookable(level, s);
         if (food.isPresent()) {
-            car[i] = Cooking.tick(s, food.get(), here, 0f, level);
+            car[i] = Cooking.tick(s, food.get(), here, 0f, level, "baked");
             hold[i] = 0f;
             return;
         }

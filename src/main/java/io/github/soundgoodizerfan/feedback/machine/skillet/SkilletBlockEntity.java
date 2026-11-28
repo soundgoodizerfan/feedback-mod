@@ -273,7 +273,7 @@ public class SkilletBlockEntity extends BlockEntity {
             foodTu[i] = SkilletBlock.warm(foodTu[i], panTu, entry.get().food().mass());
             FoodState before = Cooking.state(stack, entry.get());
             Cooking.Doneness was = Cooking.doneness(entry.get(), before);
-            pieces[i] = Cooking.tick(stack, entry.get(), new Tu(foodTu[i]), level);
+            pieces[i] = Cooking.tick(stack, entry.get(), new Tu(foodTu[i]), 0f, level, "fried");
             FoodState after = Cooking.state(pieces[i], entry.get());
             Cooking.Doneness is = Cooking.doneness(entry.get(), after);
             if (was != is && level instanceof ServerLevel sl) {

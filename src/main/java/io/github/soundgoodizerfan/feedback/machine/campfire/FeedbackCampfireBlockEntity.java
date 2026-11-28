@@ -136,7 +136,7 @@ public class FeedbackCampfireBlockEntity extends CampfireBlockEntity implements 
             var entry = Cooking.findCookable(level, in);
             if (entry.isEmpty())
                 continue;
-            ItemStack out = Cooking.tick(in, entry.get(), new Tu(fire.tu[i]), level);
+            ItemStack out = Cooking.tick(in, entry.get(), new Tu(fire.tu[i]), 0f, level, "roasted");
             if (out != in) {
                 fire.getItems().set(i, out);
                 changed = true;

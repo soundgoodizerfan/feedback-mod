@@ -469,7 +469,7 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
         // Food is a material, not a recipe: the ladder takes it past done to dried and charred (food spec 4.3).
         var food = io.github.soundgoodizerfan.feedback.process.Cooking.findCookable(level, input);
         if (food.isPresent()) {
-            ItemStack cooked = io.github.soundgoodizerfan.feedback.process.Cooking.tick(input, food.get(), new Tu(temperature), smoke(), level);
+            ItemStack cooked = io.github.soundgoodizerfan.feedback.process.Cooking.tick(input, food.get(), new Tu(temperature), smoke(), level, "boiled");
             contents.set(slot, cooked);
             slotTpu[slot] = 0f;
             // The food finished into another item (dough to bread): it stacks with a batch of that already held, if a little apart.
