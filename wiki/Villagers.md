@@ -34,7 +34,7 @@ Higher-level villagers order more kinds of piece and pay more.
 
 ### Reading an order
 
-A tool, weapon or armor order lists the parts it cares about, one line each: "Head: bronze" asks for that material, "Head: any metal" asks for any material of that kind. A novice asks about one part and only soft materials such as copper, tin, wood or bronze; a villager asks about more parts and harder materials (iron, then steel, then gems and netherite) as it rises. Name the right material and the part scores in full; a different material scores by how alike it is (same kind, similar hardness and density), never in full. A missed kind scores nothing, and so does a missing part. The villager's complaint names the part that is wrong.
+A tool, weapon or armor order lists the parts it cares about, one line each: "Head: bronze" asks for that material, "Head: any metal" asks for any material of that kind. A novice asks about one part and only soft materials such as copper, tin, wood or bronze; a villager asks about more parts and harder materials (iron, then steel, then gems and netherite) as it rises. Name the right material and the part scores in full; a different material scores by how alike it is (same kind, similar hardness and density), never in full. A missed kind counts as a far miss, and so does a missing part. The villager's complaint names the part that is wrong.
 
 A dish order's stated term reads "Noun: word", for example "Richness: at least rich". Next to it a four-cell bar shows where in the usual range the target sits; a hard requirement fills every cell it allows. Hover a term to see what the figure means. A term line wider than its box slides back and forth so the whole text can be read. One term is a hard requirement, shown as "at least" or "no more than" a word. Some wants are never said; the complaint after a delivery is how you find them out.
 
@@ -50,7 +50,9 @@ The **Hint** button on the Orders tab explains a selected dish order; tool order
 2. Put it in the delivery slot and press **Deliver**. The delivery thumps the counter and coins fly up, more of them for a better grade.
 3. The villager grades it as **Rejected**, **Poor**, **Fair**, **Good** or **Exceptional**, pays emeralds by grade, and names the one thing furthest off, for example "Not enough bite." or "Too much weight."
 
-Worn pieces are graded as worn. On a dish, missing the hard requirement costs a grade. An order can be delivered once a day, and then shows as done. A piece of the wrong type is refused and nothing happens.
+A villager judges each figure the way a person notices things: by how big the difference feels against the figure's size, so a small miss on a large figure goes unnoticed and the same miss on a small figure does not. A figure inside the wanted range costs nothing; past it, the miss is counted in differences the villager can notice. The grade follows the combined misses, and a few large ones weigh more than many small ones. A wanted range is wider for a novice and narrows as the villager rises. The villager names the worst miss only when it is large enough to notice.
+
+Worn pieces are graded as worn. On a dish, missing the hard requirement costs a grade, and the shortfall counts against the closeness as well. An order can be delivered once a day, and then shows as done. A piece of the wrong type is refused and nothing happens.
 
 A Rejected piece is handed back and the order stays open, but the villager thinks less of you.
 

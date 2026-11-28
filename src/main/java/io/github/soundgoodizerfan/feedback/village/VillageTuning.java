@@ -35,8 +35,12 @@ public final class VillageTuning {
 
     /** Half-width of a band term, as a share of the figure's range: novice, then less each level, to a floor. */
     public static final float TOLERANCE_NOVICE = 0.36f, TOLERANCE_STEP = 0.06f, TOLERANCE_FLOOR = 0.14f;
-    /** How far under a must the figure may fall, as a share of the range, before that term scores nothing. */
-    public static final float MUST_SLACK = 0.3f;
+    /** Weber fraction: a villager notices a change of this share of a figure's size (real senses run 2 to 10 per cent). */
+    public static final float WEBER_FRACTION = 0.08f;
+    /** The smallest difference a villager notices, as a share of the figure's span, however small the figure. */
+    public static final float JND_FLOOR = 0.03f;
+    /** How many just-noticeable differences off a part ask that is wholly missed counts for (a fair match costs fewer). */
+    public static final float ASK_MISS_JNDS = 4f;
     /** A biome's lean counts for this much against a stated term's one (stated carries the most, lean next, quirk least). */
     public static final float LEAN_WEIGHT = 0.75f;
     /** A hidden quirk counts for this much against a stated term's one. */
@@ -47,8 +51,8 @@ public final class VillageTuning {
     public static final float[] ASK_HARDNESS_CAP = {5f, 12f, 20f, 40f, Float.MAX_VALUE};
     /** Share of tool-order asks that name a material class (its kind) instead of one material. */
     public static final float CLASS_ASK_SHARE = 0.35f;
-    /** Least miss (weight times shortfall) the villager bothers to name. */
-    public static final float COMPLAINT_FLOOR = 0.05f;
+    /** Least miss (weight times deviation, in just-noticeable differences) the villager bothers to name. */
+    public static final float COMPLAINT_FLOOR = 1f;
 
     /** Pay lost for each recent delivery in the same bin (type and material kind). */
     public static final float SATURATION_STEP = 0.25f;
