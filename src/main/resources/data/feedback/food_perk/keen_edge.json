@@ -3,6 +3,9 @@
   "ticks": 600,
   "traits": {
     "strike": 0.3,
-    "frail": 0.2
+    "frail": 0.2,
+    "warm_stretch": 0.5,
+    "dazzle": 0.3,
+    "spend": 40
   }
 }

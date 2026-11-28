@@ -89,6 +89,10 @@ public final class ModularTuning {
     public static final float TIP_SHARE = 0.3f;
     /** A knife blade's reference lengths in cm (boning, chef, slicer) and the cut feel each gives: pull toward the grain and slide on fat. */
     public static final float[] KNIFE_LENGTH_CM = {12f, 20f, 30f}, KNIFE_GRAIN = {1.3f, 1f, 0.4f}, KNIFE_SLIDE = {0.2f, 1f, 1.6f};
+    /** Ticks with the dough left alone (after the least samples) before the knead finishes itself. */
+    public static final int KNEAD_IDLE_TICKS = 100;
+    /** The blade metal's hardness (copper, bronze, steel, obsidian) and what it does to the cut: a soft blade drags in the grain and skids on fat, a hard one holds its edge. Multiplies the length's figures. */
+    public static final float[] KNIFE_HARDNESS = {4f, 10f, 15f, 60f}, KNIFE_HARDNESS_GRAIN = {1.4f, 1f, 0.85f, 0.6f}, KNIFE_HARDNESS_SLIDE = {1.3f, 1f, 0.9f, 0.7f};
     /** The sliding friction a bearing's balls are read against (a bearing's drag scales by its balls' friction over this), and a grip's wrap likewise. */
     public static final float BEARING_REF_FRICTION = 0.4f, GRIP_REF_FRICTION = 0.6f;
     /** A tip thinner than the first draws as a needle, thicker than the second as a cap (the hafted sprites). */

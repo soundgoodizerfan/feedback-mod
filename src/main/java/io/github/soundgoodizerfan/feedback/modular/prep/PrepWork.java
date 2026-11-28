@@ -83,8 +83,12 @@ public final class PrepWork {
             if (!role.axesFor(blade).containsKey("length"))
                 return PLAIN;
             float length = role.axis(blade, "length");
-            return new Edge(ModularBake.interp(length, ModularTuning.KNIFE_LENGTH_CM, ModularTuning.KNIFE_GRAIN),
-                    ModularBake.interp(length, ModularTuning.KNIFE_LENGTH_CM, ModularTuning.KNIFE_SLIDE));
+            Material metal = io.github.soundgoodizerfan.feedback.process.ClientMaterials.known().get(blade.material());
+            float hardness = metal == null ? ModularTuning.KNIFE_HARDNESS[1] : metal.hardness().value();
+            return new Edge(ModularBake.interp(length, ModularTuning.KNIFE_LENGTH_CM, ModularTuning.KNIFE_GRAIN)
+                    * ModularBake.interp(hardness, ModularTuning.KNIFE_HARDNESS, ModularTuning.KNIFE_HARDNESS_GRAIN),
+                    ModularBake.interp(length, ModularTuning.KNIFE_LENGTH_CM, ModularTuning.KNIFE_SLIDE)
+                            * ModularBake.interp(hardness, ModularTuning.KNIFE_HARDNESS, ModularTuning.KNIFE_HARDNESS_SLIDE));
         }
     }
 

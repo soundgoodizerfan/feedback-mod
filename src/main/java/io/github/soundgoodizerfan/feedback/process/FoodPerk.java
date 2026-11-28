@@ -53,7 +53,9 @@ import net.minecraft.world.entity.player.Player;
  * @param grant        vanilla effects given when the dose arrives, their ticks at strength 1.
  * @param drawbacks    the cost, in the same form: effects given the same way.
  * @param traits       timed or dose-shaping behaviours by name and size at strength 1: freeze_relief, cool_burn,
- *                     natural_regen, air, stamina_regen, knockback_ward, strike, frail, rest, absorb, duration, warm_regen.
+ *                     natural_regen, air, stamina_regen, knockback_ward, strike, frail, rest, absorb, duration, warm_regen;
+ *                     modifiers of the perk's own timer: {@code warm_stretch} (share the window grows in an ultra-warm dimension),
+ *                     {@code dazzle} (share every trait but {@code frail} is lost under an open daytime sky), {@code spend} (ticks one landed {@code strike} uses).
  */
 public class FoodPerk extends SimpleJsonResourceReloadListener {
 
@@ -142,7 +144,8 @@ public class FoodPerk extends SimpleJsonResourceReloadListener {
         if (def.kind().equals("cleanse"))
             cleanse(player, def, strength);
         if (def.ticks() > 0)
-            arm(player, name, strength, Math.round(def.ticks() * strength));
+            arm(player, name, strength, Math.round(def.ticks() * strength
+                    * (1f + (player.level().dimensionType().ultraWarm() ? def.traits().getOrDefault("warm_stretch", 0f) : 0f))));
         def.grant().forEach(g -> give(player, g, strength));
         def.drawbacks().forEach(g -> give(player, g, strength));
         float rest = def.traits().getOrDefault("rest", 0f);
@@ -213,9 +216,30 @@ public class FoodPerk extends SimpleJsonResourceReloadListener {
             CompoundTag t = list.getCompound(i);
             Def def = INSTANCE.perks.get(t.getString("perk"));
             if (def != null && t.getLong("until") > now)
-                sum += def.traits().getOrDefault(trait, 0f) * t.getFloat("strength");
+                sum += def.traits().getOrDefault(trait, 0f) * t.getFloat("strength") * (trait.equals("frail") ? 1f : 1f - def.traits().getOrDefault("dazzle", 0f) * sun(player));
         }
         return sum;
+    }
+
+    /** 1 under an open daytime sky (not in rain), else 0: what a {@code dazzle} perk loses its edge to. */
+    private static float sun(Player player) {
+        var level = player.level();
+        return level.isDay() && !level.isRaining() && level.canSeeSky(player.blockPosition().above()) ? 1f : 0f;
+    }
+
+    /** Each landed use of {@code trait} spends the live timers' {@code spend} ticks of their window; call once per hit. */
+    public static void spend(Player player, String trait) {
+        CompoundTag data = player.getPersistentData();
+        if (!data.contains(TIMERS))
+            return;
+        long now = player.level().getGameTime();
+        ListTag list = data.getList(TIMERS, Tag.TAG_COMPOUND);
+        for (int i = 0; i < list.size(); i++) {
+            CompoundTag t = list.getCompound(i);
+            Def def = INSTANCE.perks.get(t.getString("perk"));
+            if (def != null && t.getLong("until") > now && def.traits().getOrDefault(trait, 0f) > 0f)
+                t.putLong("until", t.getLong("until") - Math.round(def.traits().getOrDefault("spend", 0f)));
+        }
     }
 
     /** Whether a live ward blocks this effect landing. */
