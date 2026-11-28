@@ -112,6 +112,7 @@ public class SmelteryControllerBlock extends Block implements EntityBlock {
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide ? null : (l, p, s, be) -> ((SmelteryControllerBlockEntity) be).tickServer();
+        return level.isClientSide ? (l, p, s, be) -> ((SmelteryControllerBlockEntity) be).tickClient()
+                : (l, p, s, be) -> ((SmelteryControllerBlockEntity) be).tickServer();
     }
 }
