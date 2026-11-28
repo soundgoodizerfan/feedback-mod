@@ -7,6 +7,7 @@
   ],
   "color": "#b04fe0",
   "kind": "crystal",
+  "set_in": "feedback:electrum",
   "refractive_index": 1.76,
   "traits": [
     "transparent",

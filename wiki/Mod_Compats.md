@@ -539,7 +539,7 @@ The [Energy Fitting](Energy_Fitting.md) is the one place Forge Energy (FE) leave
 - Zanite and Ambrosium are transparent crystals; Zanite is a gemstone.
 - Gravitite is **diamagnetic**: it floats over an [Electromagnet](Electromagnet.md).
 - The Aether's own ores, blocks, gems and shards count as these materials in every process.
-- Zanite and Gravitite tools and armor (swords, pickaxes, axes, shovels, hoes, helmets, chestplates, leggings and boots) are converted on the spot into the modular item of that kind in that material, like vanilla tools (see [Old vanilla tools](Tools_and_Weapons.md#old-vanilla-tools)).
+- Zanite and Gravitite tools and armor (swords, pickaxes, axes, shovels, hoes, helmets, chestplates, leggings and boots) are converted on the spot into the modular item of that kind in that material, like vanilla tools (see [Old vanilla tools](Tools_and_Weapons.md#old-vanilla-tools)). A Zanite tool is a Zanite crystal set in an electrum body; a Gravitite tool is plain Gravitite.
 - The Holy, Flaming, Lightning and Candy Cane swords convert to a modular sword with the matching [relic](Relics.md) blade.
 - The Aether slows tools that are not its own when they dig its blocks. A modular tool whose digging head is made of an Aether material (Zanite, Gravitite, Ambrosium or a relic blade material) digs them at full speed; heads of other materials, such as iron, are slowed.
 - The Aether has its own air and warmth: the air is thinner than the Overworld's and thins further with height, and the room temperature is cool at **8 Tu**.
