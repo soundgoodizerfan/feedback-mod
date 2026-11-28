@@ -13,10 +13,13 @@ import net.minecraft.resources.ResourceLocation;
 
 /**
  * Grades a delivered item against an {@link Order}, on the item's true figures. A pure function:
- * no villager, no world. A band scores full inside half its width and falls to nothing at two and
- * a half; a must scores full or falls away over {@link VillageTuning#MUST_SLACK} of its span, and
- * a failed must also costs a class. The closeness is the weighted mean, and the single worst miss
- * is what the villager complains about.
+ * no villager, no world. Every term and ask is a deviation measured in just-noticeable differences
+ * (Weber: the smallest change a villager notices scales with the figure's size, never under
+ * {@link VillageTuning#JND_FLOOR} of its span): zero inside a band, the distance past the band's edge
+ * over the JND outside it, the shortfall over the JND for a must (a failed must also costs a class), and
+ * {@link VillageTuning#ASK_MISS_JNDS} times the miss for a part ask. The closeness is
+ * {@code 1 / (1 + sqrt(weighted mean of d^2))}, and the single worst weighted deviation is what the
+ * villager complains about.
  */
 public final class CommissionJudge {
 
@@ -77,10 +80,11 @@ public final class CommissionJudge {
             ModularDesign.Part part = design == null ? null : design.part(a.role());
             float score = score(a, part == null ? null : materials.get(part.material()), part == null ? null : part.material(),
                     a.material() == null ? null : materials.get(a.material()));
-            sum += score;
+            float d = (1f - score) * VillageTuning.ASK_MISS_JNDS;
+            sum += d * d;
             weights += 1f;
-            if (1f - score > worstMiss) {
-                worstMiss = 1f - score;
+            if (d > worstMiss) {
+                worstMiss = d;
                 worstAsk = i;
             }
         }
@@ -88,21 +92,19 @@ public final class CommissionJudge {
             float w = pass == 0 ? 1f : pass == 1 ? VillageTuning.LEAN_WEIGHT : VillageTuning.QUIRK_WEIGHT;
             for (Order.Term t : pass == 0 ? order.terms() : pass == 1 ? order.leans() : order.quirks()) {
                 float v = figures.get(t.fig());
-                float score;
+                float d;
                 boolean high = v > t.target();
+                float jnd = Math.max(VillageTuning.JND_FLOOR * t.range(), VillageTuning.WEBER_FRACTION * Math.abs(v));
                 if (t.must()) {
                     float short_ = t.above() ? t.target() - v : v - t.target();
-                    boolean met = short_ <= 0;
-                    mustFailed |= !met;
-                    score = met ? 1f : Math.max(0f, 1f - short_ / t.range() / VillageTuning.MUST_SLACK);
+                    mustFailed |= short_ > 0;
+                    d = Math.max(0f, short_) / jnd;
                     high = !t.above();
-                } else {
-                    float dev = Math.abs(v - t.target()) / t.range();
-                    score = dev <= t.tol() * 0.5f ? 1f : Math.max(0f, 1f - (dev - t.tol() * 0.5f) / (t.tol() * 2f));
-                }
-                sum += w * score;
+                } else
+                    d = Math.max(0f, Math.abs(v - t.target()) - t.tol() * 0.5f * t.range()) / jnd;
+                sum += w * d * d;
                 weights += w;
-                float miss = w * (1f - score);
+                float miss = w * d;
                 if (miss > worstMiss) {
                     worstMiss = miss;
                     worstAsk = -1;
@@ -111,7 +113,7 @@ public final class CommissionJudge {
                 }
             }
         }
-        float closeness = weights == 0 ? 1f : sum / weights;
+        float closeness = weights == 0 ? 1f : 1f / (1f + (float) Math.sqrt(sum / weights));
         int g = 0;
         for (float cut : VillageTuning.CLASS_CUTS)
             if (closeness >= cut)
