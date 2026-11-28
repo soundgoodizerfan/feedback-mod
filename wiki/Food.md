@@ -56,6 +56,10 @@ To seal it, put it in a [Pressure Vessel](Pressure_Vessel.md) on a fire. The ves
 
 Food last held at or under 0 Tu is **Frozen solid** (the tooltip says so). It does not rot. It thaws about a minute after it has sat above 0 Tu. Eating it while it is frozen deals 1 cold damage. A [Refrigeration Unit](Refrigeration_Unit.md) with a [Condenser](Condenser.md) against it holds an [Ice Box](Ice_Box.md) or a [Cold Room](Cold_Room.md) at -18 Tu, cold enough to freeze food.
 
+## Lidded Pot
+
+A sealed [Lidded Pot](Lidded_Pot.md) holds one dish and stops its spoilage while the lid is on. Set down on a block, the dish becomes a Feast eaten a helping at a time.
+
 ## Smoke and salt
 
 - **Smoke.** Food cooked in a [Smoker](Furnaces.md) picks up a smoke coat (the tooltip says *Smoked*). It slows spoilage, but it wears off over a few minutes of game time, so it buys time and does not replace drying. Other furnaces vent their smoke and leave none.

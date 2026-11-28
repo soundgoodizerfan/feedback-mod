@@ -424,6 +424,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, FModular.BATTERY.get(), "battery");
         info(registration, FItems.HYDROMETER.get(), "hydrometer");
         info(registration, FItems.DISH_CODEX.get(), "dish_codex");
+        info(registration, FItems.LIDDED_POT.get(), "lidded_pot");
         info(registration, FItems.RECTIFIER.get(), "rectifier");
         info(registration, FItems.CONVERTER.get(), "converter");
         info(registration, FItems.TUNED_EYE.get(), "tuned_eye");
