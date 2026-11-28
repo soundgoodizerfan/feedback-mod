@@ -16,7 +16,7 @@
     {
       "level": 1,
       "item": "feedback:sword_blade",
-      "material": "feedback:iron",
+      "material": "feedback:wrought_iron",
       "price": 5,
       "stock": 2
     },
@@ -30,7 +30,7 @@
     {
       "level": 2,
       "item": "feedback:sword_guard",
-      "material": "feedback:iron",
+      "material": "feedback:wrought_iron",
       "price": 3,
       "stock": 3
     },

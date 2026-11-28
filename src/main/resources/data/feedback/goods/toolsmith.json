@@ -29,14 +29,14 @@
     {
       "level": 1,
       "item": "feedback:pickaxe_head",
-      "material": "feedback:iron",
+      "material": "feedback:wrought_iron",
       "price": 4,
       "stock": 2
     },
     {
       "level": 1,
       "item": "feedback:axe_head",
-      "material": "feedback:iron",
+      "material": "feedback:wrought_iron",
       "price": 4,
       "stock": 2
     },
@@ -50,7 +50,7 @@
     {
       "level": 2,
       "item": "feedback:hoe_head",
-      "material": "feedback:iron",
+      "material": "feedback:wrought_iron",
       "price": 4,
       "stock": 2
     },
