@@ -444,6 +444,11 @@ public class FBlockEntities {
                     .of(io.github.soundgoodizerfan.feedback.machine.winch.WinchBlockEntity::new, FBlocks.WINCH.get())
                     .build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.feast.FeastBlockEntity>> FEAST =
+            BLOCK_ENTITIES.register("feast", () -> BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.machine.feast.FeastBlockEntity::new, FBlocks.FEAST.get())
+                    .build(null));
+
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.combat.tether.SheaveBlockEntity>> SHEAVE =
             BLOCK_ENTITIES.register("sheave", () -> BlockEntityType.Builder
                     .of(io.github.soundgoodizerfan.feedback.combat.tether.SheaveBlockEntity::new, FBlocks.SHEAVE.get())

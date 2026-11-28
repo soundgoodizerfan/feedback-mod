@@ -337,6 +337,7 @@ public final class FormData {
                     .add(io.github.soundgoodizerfan.feedback.registry.FBlocks.NITROGEN_ICE.get())
                     .add(io.github.soundgoodizerfan.feedback.registry.FBlocks.SULFUR_CRUST.get())
                     .add(io.github.soundgoodizerfan.feedback.registry.FBlocks.LOUDSPEAKER.get())
+                    .add(io.github.soundgoodizerfan.feedback.registry.FBlocks.FEAST.get())
                     .add(io.github.soundgoodizerfan.feedback.registry.FBlocks.CRYSTAL_ROCK.get())
                     .add(io.github.soundgoodizerfan.feedback.registry.FBlocks.GRAPHITE_ORE.get())
                     .add(io.github.soundgoodizerfan.feedback.registry.FBlocks.DEEPSLATE_GRAPHITE_ORE.get())

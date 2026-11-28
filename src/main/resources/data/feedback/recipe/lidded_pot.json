@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BHB",
+    "BBB"
+  ],
+  "key": {
+    "B": {"item": "minecraft:brick"},
+    "H": {"item": "minecraft:honeycomb"}
+  },
+  "result": {
+    "count": 1,
+    "id": "feedback:lidded_pot"
+  }
+}

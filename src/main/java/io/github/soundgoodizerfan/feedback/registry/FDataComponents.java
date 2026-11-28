@@ -588,6 +588,13 @@ public class FDataComponents {
                     .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.FLOAT)
                     .build());
 
+    /** The dish a lidded pot carries and when it was shut: see {@code LiddedPotItem}. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.item.LiddedPotItem.LiddedDish>> LIDDED =
+            COMPONENTS.register("lidded", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.item.LiddedPotItem.LiddedDish>builder()
+                    .persistent(io.github.soundgoodizerfan.feedback.item.LiddedPotItem.LiddedDish.CODEC)
+                    .networkSynchronized(io.github.soundgoodizerfan.feedback.item.LiddedPotItem.LiddedDish.STREAM_CODEC)
+                    .build());
+
     /** The name rule a named food or dish answers to (the key under {@code food.feedback.name.}): what a dish codex records on eating it. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> FOOD_DISH =
             COMPONENTS.register("food_dish", () -> DataComponentType.<String>builder()
