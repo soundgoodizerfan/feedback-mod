@@ -852,6 +852,12 @@ public final class ModularTuning {
     public static final float FIXED_LINE_BLOCKS_PER_WEAR = 4f;
     /** Longest span between two pitons as a share of the grapple's longest line (the line hangs slack along the way). */
     public static final float FIXED_LINE_SPAN = 1f;
+    /** Blocks from a hoist rope's hanging end within which an airborne player takes hold of it. */
+    public static final double HOIST_REACH = 1.0;
+    /** Blocks per tick the hoist runs when one side outweighs the other without limit. */
+    public static final float HOIST_SPEED = 0.25f;
+    /** Mass difference, in Mu, the sheave's friction holds without turning. */
+    public static final float HOIST_FRICTION_MU = 8f;
 
     // --- attuning (EnchantGame, docs/specs/feedback_enchanting_spec.md): every figure [OPEN] until played ----
     /** Coercive field, loop width and lag (ticks) of a material with no {@code attuning} block. */
