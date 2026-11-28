@@ -25,7 +25,7 @@ A [Block Camera](Block_Camera.md) beside a road can report a player carrying Bad
 
 ## House chests
 
-About 1 chest in 6 in a village house, workshop or temple holds a [blueprint](Blueprint_Table.md) of a random type's starting design: any tool, weapon, armor piece, machine part or similar, but never a gun, dish, face or suit module. Open it at the Blueprint Table, change it and print it. Villagers sell more blueprints (see [Villagers](Villagers.md#blueprints)).
+About 1 chest in 6 in a village house, workshop or temple holds a [blueprint](Blueprint_Table.md) of a random type's starting design: any tool, weapon, armor piece, machine part or similar, but never a gun, dish, face or suit module. Open it at the Blueprint Table, change it and print it. Villagers sell more blueprints (see [Villagers](Villagers.md#blueprints)). The same chests can hold a [Recipe Card](Prep_Table.md#recipe-cards) in the village's cuisine.
 
 ## Guilds
 
