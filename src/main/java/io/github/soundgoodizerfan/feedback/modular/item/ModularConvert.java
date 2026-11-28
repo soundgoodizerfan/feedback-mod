@@ -159,14 +159,14 @@ public final class ModularConvert {
             String role = c.getKey();
             ModularType.Role r = type.roles().get(role);
             ResourceLocation material = r.set() ? located.id()
-                    : role.equals(type.primary()) ? (set ? ModularTuning.CRYSTAL_BODY : located.id()) : type.defaults().getOrDefault(located.form() + ":" + role, type.defaults().get(role));
+                    : role.equals(type.primary()) ? (set ? located.material().setIn().orElse(ModularTuning.CRYSTAL_BODY) : located.id()) : type.defaults().getOrDefault(located.form() + ":" + role, type.defaults().get(role));
             // A default keyed "<vanilla form>:<role>" (a mace's breeze-rod handle) beats the role's own. A variant named for the vanilla form (a trident, a mace) is the shape that form was; else the standard.
             PartBenchShaping.Option shape = ToolDesigns.shapes(r, types).stream()
                     .filter(o -> o.variant().name().equals(located.form())).findFirst().orElse(ToolDesigns.standard(r, types));
             // A role that follows the vanilla material is rolled like the primary one, and falls back to its own default if the stock does not take it.
             boolean same = SAME.equals(material);
             if (same)
-                material = set ? ModularTuning.CRYSTAL_BODY : located.id();
+                material = set ? located.material().setIn().orElse(ModularTuning.CRYSTAL_BODY) : located.id();
             Material m = material == null ? null : materials.get(material);
             if (m == null)
                 return vanilla;
