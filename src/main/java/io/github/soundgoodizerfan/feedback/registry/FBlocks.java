@@ -1466,13 +1466,6 @@ public class FBlocks {
                     .strength(4.0f)
                     .sound(SoundType.METAL)
                     .noOcclusion()));
-    /** Discarded netherite pieces piled where piglins left them; broken for worn bits. */
-    public static final DeferredBlock<Block> BASTION_RUBBLE = BLOCKS.register("bastion_rubble",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_BLACK)
-                    .strength(2.0f, 6.0f)
-                    .sound(SoundType.NETHER_BRICKS)
-                    .requiresCorrectToolForDrops()));
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.geology.SeepBlock> SEEP = BLOCKS.register("seep",
             () -> new io.github.soundgoodizerfan.feedback.geology.SeepBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_BLACK)

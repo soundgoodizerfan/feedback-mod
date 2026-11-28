@@ -16,7 +16,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "feedback:bastion_rubble",
+          "name": "minecraft:ancient_debris",
           "functions": [
             {
               "function": "minecraft:set_count",

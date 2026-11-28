@@ -478,7 +478,6 @@ public class FItems {
     public static final DeferredItem<BlockItem> DERRICK_BASE = ITEMS.registerSimpleBlockItem(FBlocks.DERRICK_BASE);
     public static final DeferredItem<BlockItem> DERRICK_CASING = ITEMS.registerSimpleBlockItem(FBlocks.DERRICK_CASING);
     public static final DeferredItem<BlockItem> WELLHEAD = ITEMS.registerSimpleBlockItem(FBlocks.WELLHEAD);
-    public static final DeferredItem<BlockItem> BASTION_RUBBLE = ITEMS.registerSimpleBlockItem(FBlocks.BASTION_RUBBLE);
     public static final DeferredItem<Item> GHAST_BLADDER = ITEMS.registerSimpleItem("ghast_bladder");
     /** Netherite as it comes from the mould: soft until it is soul-tempered. */
     public static final DeferredItem<Item> CAST_NETHERITE_INGOT = ITEMS.registerSimpleItem("cast_netherite_ingot");

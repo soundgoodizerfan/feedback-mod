@@ -8,9 +8,9 @@ Netherite is a **cermet**: hard carbide grains held in a ferromagnetic metal bin
 
 ## Getting the scrap
 
-- **Ancient debris** is mined as in vanilla. Hardness of at least 40 digs it ([Tools and Weapons](Tools_and_Weapons.md)).
-- **Bastion chests** hold Bastion Rubble: any of a bastion's chests (treasure, bridge, hoglin stable and the rest) may hold one to three, in about six chests in ten.
-- **Worn Netherite Bits** drop from **Bastion Rubble**, a rare block in the Nether (1 to 3 per block), and from piglins and piglin brutes killed by a player (15% of kills, 1 or 2 bits).
+- **Ancient debris** is mined as in vanilla and drops itself. Hardness of at least 40 digs it ([Tools and Weapons](Tools_and_Weapons.md)). It lies in small, rare patches in the Nether between y 30 and 110 ([Ore Deposits](Ore_Deposits.md)).
+- **Bastion chests** hold ancient debris: any of a bastion's chests (treasure, bridge, hoglin stable and the rest) may hold some, in about six chests in ten.
+- **Worn Netherite Bits** drop from piglins and piglin brutes killed by a player (15% of kills, 1 or 2 bits).
 - Vanilla's smelting of debris into scrap, the scrap-and-gold recipe and the smithing-table upgrades do not exist here. See [Ancient Debris](Vanilla_Changes.md#ancient-debris).
 
 ## Melting
