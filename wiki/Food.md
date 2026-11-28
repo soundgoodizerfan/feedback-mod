@@ -91,6 +91,16 @@ Every name a food or a dish can earn (fries, chips, croutons, kebab, ramen, pizz
 
 Stale, spoiled, burnt and chunky (a ragged cut) put a word in front of any name: "Stale Fries", "Burnt Croutons". Spoiled wins over stale, then burnt, then chunky. A cleanly worked food earns a word too, when nothing worse applies: a dough's knead (glossy, crumbly, tough), a runny finish poured cleanly to the line ("Silky"), and an evenly cut food ("Hand-cut Carrot"). A cooked potato mashed in a bowl is Mashed Potatoes.
 
+A food remembers how it was cooked: fried in a [Skillet](Skillet.md), boiled in a thermal vessel such as the [Stockpot](Stockpot.md), baked in a kiln, roasted on a [Campfire](Campfire.md). Some names depend on it: an egg cooked through in a vessel is a Boiled Egg and a potato is a Boiled Potato, while the same egg from a Skillet is a Fried Egg.
+
+### Dish Codex
+
+A notebook for the dishes you have tried. It records and gives no bonus.
+
+Crafting (shapeless): leather + 3 paper + string + ink sac.
+
+Carry it in your inventory. Each named food or dish you eat is written into it once, and the screen says *Written in the codex: Name*. Its tooltip shows how many dishes you have tried and lists them.
+
 ## Bread
 
 Bread is a dish: formed raw at the Prep Table from a dough, optional enrichments and a shape, then baked whole in a heated vessel like a pie. There is one Bread item; what it is called comes from what went in.

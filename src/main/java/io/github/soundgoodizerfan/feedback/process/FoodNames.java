@@ -80,10 +80,13 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
         Optional<Named> named = stack.has(FDataComponents.DISH_FIGURES.get()) ? dish(stack)
                 : single(stack, entry, state).map(r -> new Named(r, Component.translatable("food.feedback.name." + r.name()), cutOf(stack).ragged(), -1,
                         cutOf(stack).level() > 0 && cutOf(stack).grade() == FoodCut.EVEN ? "hand_cut" : null));
-        if (named.isPresent())
+        if (named.isPresent()) {
             stack.set(DataComponents.ITEM_NAME, prefixed(named.get(), state));
-        else
+            stack.set(FDataComponents.FOOD_DISH.get(), named.get().rule().name());
+        } else {
             stack.remove(DataComponents.ITEM_NAME);
+            stack.remove(FDataComponents.FOOD_DISH.get());
+        }
         if (named.isPresent() && named.get().rule().model() > 0)
             stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(named.get().rule().model()));
         else
@@ -233,6 +236,9 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
         int level = cut == null ? 0 : cut.level();
         // Salt and smoke past half a coat are facts a rule may test (biltong, cured meat, pickles).
         Map<String, String> facts = new java.util.HashMap<>(Map.of("doneness", Cooking.doneness(entry, state).name().toLowerCase(java.util.Locale.ROOT)));
+        String method = stack.get(FDataComponents.FOOD_METHOD.get());
+        if (method != null)
+            facts.put("method", method);
         if (state.salt() >= 0.5f)
             facts.put("salted", "yes");
         if (state.smoke() >= 0.5f)

@@ -316,6 +316,11 @@ public final class Cooking {
 
     /** As {@link #tick(ItemStack, Entry, Tu, Level)}, in a vessel that lays down {@code smoke} (its kind's figure) while the food cooks. */
     public static ItemStack tick(ItemStack stack, Entry entry, Tu temperature, float vesselSmoke, Level level) {
+        return tick(stack, entry, temperature, vesselSmoke, level, "");
+    }
+
+    /** As above, cooked by {@code method} (what the heat source does to food: fried, boiled, baked, roasted); it is kept on the food while it cooks through. */
+    public static ItemStack tick(ItemStack stack, Entry entry, Tu temperature, float vesselSmoke, Level level, String method) {
         float t = temperature.value();
         float ambient = AmbientTable.at(level).value();
         FoodState before = current(stack, entry, level, ambient);
@@ -358,6 +363,8 @@ public final class Cooking {
         if (done)
             out = stack.transmuteCopy(entry.cooked().get(), stack.getCount());
         out.set(FDataComponents.FOOD_STATE.get(), after);
+        if (!method.isEmpty() && t > FTuning.FOOD_COOK_TU.value() && before.cook() < 1f)
+            out.set(FDataComponents.FOOD_METHOD.get(), method);
         if (done || level.getGameTime() % 20 == 0 || doneness(entry, before) != doneness(entry, after))
             apply(out, entry, after);
         return out;

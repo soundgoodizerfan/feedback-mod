@@ -326,6 +326,8 @@ A single food is named from its material, its cut, whether it is raw, cooked or 
 | **Pasta al (side)** | in a bowl, Italian cuisine, base: noodles, side: a sharp vegetable |
 | **Hardtack** | a starch, dried, no tuber, no noodles |
 | **Potato Chips** | a tuber, dried, sliced or finer |
+| **Boiled Egg** | a protein and an enriching food (egg, honey, sugar), cooked through in a thermal vessel |
+| **Boiled Potato** | a tuber, cooked through in a thermal vessel |
 | **Fried Egg** | a protein and an enriching food (egg, honey, sugar), cooked |
 | **Hash Browns** | a tuber, cooked, minced |
 | **Stir-fried (main) Noodles** | in a bowl, East Asian cuisine, main: a protein, base: noodles |

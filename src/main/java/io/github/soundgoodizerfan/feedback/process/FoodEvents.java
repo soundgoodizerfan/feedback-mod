@@ -252,6 +252,19 @@ public final class FoodEvents {
         var food = event.getItem().get(DataComponents.FOOD);
         if (food == null || !(event.getEntity() instanceof ServerPlayer player))
             return;
+        String dish = event.getItem().get(FDataComponents.FOOD_DISH.get());
+        if (dish != null)
+            for (ItemStack book : player.getInventory().items)
+                if (book.is(io.github.soundgoodizerfan.feedback.registry.FItems.DISH_CODEX.get())) {
+                    var tried = new java.util.ArrayList<>(book.getOrDefault(FDataComponents.DISH_CODEX.get(), java.util.List.<String>of()));
+                    if (!tried.contains(dish)) {
+                        tried.add(dish);
+                        book.set(FDataComponents.DISH_CODEX.get(), java.util.List.copyOf(tried));
+                        player.displayClientMessage(net.minecraft.network.chat.Component.translatable("feedback.codex.recorded",
+                                net.minecraft.network.chat.Component.translatable("food.feedback.name." + dish)), true);
+                    }
+                    break;
+                }
         FoodState state = event.getItem().get(FDataComponents.FOOD_STATE.get());
         if (state != null && state.cook() > 0f)
             io.github.soundgoodizerfan.feedback.combat.skill.SkillEarning.ate(player,

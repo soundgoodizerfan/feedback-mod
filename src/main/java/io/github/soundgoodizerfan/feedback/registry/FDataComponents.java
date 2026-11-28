@@ -588,6 +588,28 @@ public class FDataComponents {
                     .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.FLOAT)
                     .build());
 
+    /** The name rule a named food or dish answers to (the key under {@code food.feedback.name.}): what a dish codex records on eating it. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> FOOD_DISH =
+            COMPONENTS.register("food_dish", () -> DataComponentType.<String>builder()
+                    .persistent(com.mojang.serialization.Codec.STRING)
+                    .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.STRING_UTF8)
+                    .build());
+
+    /** The dishes a codex has recorded, by name rule. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<java.util.List<String>>> DISH_CODEX =
+            COMPONENTS.register("dish_codex", () -> DataComponentType.<java.util.List<String>>builder()
+                    .persistent(com.mojang.serialization.Codec.STRING.listOf())
+                    .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.STRING_UTF8
+                            .apply(net.minecraft.network.codec.ByteBufCodecs.list()))
+                    .build());
+
+    /** How a food was last cooked (a skillet fries, a vessel boils, a kiln bakes, a campfire roasts): a fact a food name may test. Absent when it has not been cooked. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> FOOD_METHOD =
+            COMPONENTS.register("food_method", () -> DataComponentType.<String>builder()
+                    .persistent(com.mojang.serialization.Codec.STRING)
+                    .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.STRING_UTF8)
+                    .build());
+
     /** How a food was cut at the Prep Table -- see {@code process/FoodCut}. Absent is whole. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.process.FoodCut>> FOOD_CUT =
             COMPONENTS.register("food_cut", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.process.FoodCut>builder()
