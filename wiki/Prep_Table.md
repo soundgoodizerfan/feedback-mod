@@ -86,6 +86,14 @@ The sheet beside the steps reads the dish as a drawing: hunger and saturation of
 
 A recipe is named from what is in it. Type in the name box to name it yourself instead. Put paper in the paper slot at the bench's lower right and press **Write** to get a **Recipe**; a written recipe put back in the paper slot reopens in the tab. Right-click a recipe to read it as a card. A recipe is never required to make a dish.
 
+### Recipe cards
+
+A **Recipe Card** is a recipe for food written in kinds of food (animal, vegetable, grain and so on), never in particular items. To write one, finish a dish and leave it in the center of the Recipe tab, put paper in the paper slot and a knife in the knife slot, and press **Write card** beside **Write**. It costs the knife a point. The card records the dish type, the kind of food in each food slot, the cuisine the dish leans to and how it was cooked. A card cannot be copied and carries no accuracy.
+
+Put a card in the card slot, below the seasoning slot on the Prep tab. The table picks the card's dish type and the fan shows only foods of the kinds the card names. The card stays in its slot and is not used up. Its tooltip lists the dish type, the kinds it takes, its cuisine and the target (heartiness, doneness, saltiness and the like) in the words of the tasting spoon. A card never locks the table: any dish that is legal still builds.
+
+Village house chests (plains, desert, savanna, snowy and taiga houses, butchers and fishers) can hold a card for a dish in the cuisine of the village's biome.
+
 ### Honey on a skewer
 
 A skewer is still something you can hit with. Material perks on a dish's parts apply to a struck target, so a skewer with honey on it slows what you hit, as honey does everywhere else. This is deliberate. Other foods whose material has a perk do the same.
