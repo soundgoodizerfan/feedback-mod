@@ -83,7 +83,8 @@
         "cells": 1,
         "stock": [
           "nugget",
-          "@gem"
+          "@gem",
+          "@lump"
         ],
         "slots": [
           {
