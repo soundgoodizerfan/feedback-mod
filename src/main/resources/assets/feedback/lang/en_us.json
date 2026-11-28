@@ -5817,8 +5817,6 @@
   "feedback.jei.info.spent_fuel_rod": "A burnt-out rod. Very radioactive: store it in a lead-lined chest.",
   "feedback.jei.info.core_slag": "What a breached core leaves behind. It stays radioactive for a long time and drops nothing.",
   "item.feedback.magma_head": "Magma Head",
-  "block.feedback.bastion_rubble": "Bastion Rubble",
-  "item.feedback.bastion_rubble": "Bastion Rubble",
   "item.feedback.ghast_bladder": "Ghast Bladder",
   "item.feedback.worn_netherite_bits": "Worn Netherite Bits",
   "item.feedback.cast_netherite_ingot": "Cast Netherite Ingot",

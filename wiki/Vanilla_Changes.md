@@ -6,7 +6,7 @@ Vanilla blocks and fluids that Feedback changes in a way that is not a page of i
 
 **What vanilla does:** ancient debris is smelted or blasted into netherite scrap. Four scrap and four gold ingots make a netherite ingot, and a netherite ingot, a template and diamond gear in a smithing table make netherite gear.
 
-**What Feedback does:** the block is mined as before (a pick of hardness 40 digs it) and found where vanilla puts it ([Ore Deposits](Ore_Deposits.md#what-did-not-change)). Furnaces and blast furnaces do not turn it into scrap, the scrap-and-gold recipe does not exist, and the [Smithing Table](Smithing_Table.md) does not upgrade gear to netherite. Debris and scrap are metal to melt: at 2600 Tu they become Molten Cast Netherite, which is cast and soul-quenched into a netherite ingot. See [Netherite](Netherite.md).
+**What Feedback does:** the block is mined as before (a pick of hardness 40 digs it) and found in small, rare Nether patches ([Ore Deposits](Ore_Deposits.md)). Furnaces and blast furnaces do not turn it into scrap, the scrap-and-gold recipe does not exist, and the [Smithing Table](Smithing_Table.md) does not upgrade gear to netherite. Debris and scrap are metal to melt: at 2600 Tu they become Molten Cast Netherite, which is cast and soul-quenched into a netherite ingot. See [Netherite](Netherite.md).
 
 ## Beds
 

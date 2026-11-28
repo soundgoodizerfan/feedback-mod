@@ -4872,16 +4872,6 @@
         "aspect": "thaumaturge:machina"
       }
     ],
-    "feedback:bastion_rubble": [
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:terra"
-      },
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:perditio"
-      }
-    ],
     "feedback:battery": [
       {
         "amount": 7,

@@ -25,7 +25,7 @@ Dig, as before. Each ore sits where it always did.
 - **Saltpetre** in cave deposits from Y -16 to 64, with a loose rock on the surface.
 - **Deep Dark uraninite** in the deepslate between y -64 and -16, only where the Deep Dark lies; the sculk concentrates the isotope. It is [radioactive](Radiation.md).
 - **Nether ores**: **pentlandite**, **wolframite**, **chromite**, **cobaltite**, **uraninite** and **monazite** grow in the netherrack all through the Nether, richer in the hot Nether belt, with the same signs as their Overworld kin. Uraninite and monazite are [radioactive](Radiation.md).
-- **Bastion Rubble** in small, rare patches in the Nether between y 30 and 110. Each block breaks into 1 to 3 Worn Netherite Bits, the scrap of [Netherite](Netherite.md#getting-the-scrap).
+- **Ancient debris** in small, rare patches in the Nether between y 30 and 110. It is the scrap of [Netherite](Netherite.md#getting-the-scrap).
 - **Sulfur** in the Nether, in the netherrack, with a loose rock above, and in the Overworld between y -16 and 64 in the sulfide belt, with a loose rock above.
 - **Ilmenite** (titanium) in the netherrack.
 - **Thorianite** (thorium) in the netherrack between y 10 and 117, in the hot Nether belt, with a loose rock above.
@@ -126,6 +126,6 @@ JEI's **Ore Vein** page lists every vein: its dimension, depth, size and richnes
 
 ## What did not change
 
-Vanilla's two huge veins, the ones that hold raw iron and raw copper blocks, still form in the ground and still hold vanilla's ore blocks. Ancient debris is still vanilla's ([Ancient Debris](Vanilla_Changes.md#ancient-debris)), and so are the other Nether deposits (gravel, magma, soul sand, blackstone).
+Vanilla's two huge veins, the ones that hold raw iron and raw copper blocks, still form in the ground and still hold vanilla's ore blocks. Ancient debris is vanilla's block ([Ancient Debris](Vanilla_Changes.md#ancient-debris)), and so are the other Nether deposits (gravel, magma, soul sand, blackstone).
 
 See also [Ores](Ores.md), [Ore Processing](Ore_Processing.md), [Guide: Making Wrought Iron](Guide_Making_Wrought_Iron.md), [Graphite](Materials.md#graphite), [Materials](Materials.md) and [Heat](Heat.md).

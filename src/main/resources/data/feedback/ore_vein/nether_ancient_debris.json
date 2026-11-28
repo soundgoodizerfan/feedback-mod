@@ -1,6 +1,6 @@
 {
-  "ore": "feedback:bastion_rubble",
-  "deepslate_ore": "feedback:bastion_rubble",
+  "ore": "minecraft:ancient_debris",
+  "deepslate_ore": "minecraft:ancient_debris",
   "host": "feedback:netherrack_ore_replaceables",
   "radius": 4,
   "thickness": 2,

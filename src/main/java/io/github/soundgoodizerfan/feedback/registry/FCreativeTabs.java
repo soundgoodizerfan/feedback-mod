@@ -253,7 +253,7 @@ public class FCreativeTabs {
             FItems.SULFUR_ORE, FItems.GALENA_ORE, FItems.PYRITE_ORE, FItems.KAOLINITE_DEPOSIT, FItems.SALT_DEPOSIT, FItems.REGOLITH, FItems.SULFUR_CRUST, FItems.CRYSTAL_ROCK,
             FItems.COPPER_FLOWER, FItems.ZINC_VIOLET, FItems.BLADDER_CAMPION, FItems.RUSTY_SOIL,
             FItems.BLEACHED_SOIL, FItems.SOOTY_SOIL, FItems.TARNISHED_SOIL, FItems.BLACK_SAND,
-            FItems.GOSSAN_RUBBLE, FItems.BASTION_RUBBLE);
+            FItems.GOSSAN_RUBBLE);
 
     /** Reagents and refined minerals. */
     private static final List<DeferredItem<?>> CHEMICALS = of(FItems.SALT, FItems.SALTPETRE, FItems.SULFUR,
