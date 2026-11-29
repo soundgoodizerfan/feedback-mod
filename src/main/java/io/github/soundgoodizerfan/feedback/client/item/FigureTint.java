@@ -7,12 +7,13 @@ import java.util.Map;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.bake.FigureHolder;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.part.ModularBlockItem;
 import io.github.soundgoodizerfan.feedback.modular.type.MaterialColors;
+import io.github.soundgoodizerfan.feedback.modular.type.Modular;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.registry.FBlocks;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.api.distmarker.Dist;
@@ -44,6 +45,8 @@ public final class FigureTint {
                 Map.entry(FBlocks.MODULAR_PISTON.get(), PISTON),               // 0 the cylinder, 1 the rod
                 Map.entry(FBlocks.GAS_TANK.get(), new String[]{"S"}),          // 0 the tank shell
                 Map.entry(FBlocks.BOILER.get(), new String[]{"S"}),            // 0 the boiler shell
+                Map.entry(FBlocks.DYNAMOTOR.get(), new String[]{"F", "W"}),     // 0 the frame, 1 the winding
+                Map.entry(FBlocks.GALVANIC_CELL.get(), new String[]{"S:anode", "S:cathode"}), // 0 the anode can, 1 the cathode rod
                 Map.entry(FBlocks.FLYWHEEL.get(), new String[]{"S:core", "S:surface"}), // 0 the wheel, 1 its running edge
                 Map.entry(FBlocks.CRUCIBLE.get(), new String[]{"S"}),          // 0 the crucible shell (the item; placed, CrucibleRenderer draws it)
                 Map.entry(FBlocks.COMPRESSOR.get(), new String[]{"S"}),        // 0 the compressor casing, the rotor's metal
@@ -92,8 +95,9 @@ public final class FigureTint {
     @SubscribeEvent
     public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
         roles().forEach((block, roles) -> event.register((state, level, pos, tintIndex) -> {
-            ModularDesign design = level != null && pos != null && level.getBlockEntity(pos) instanceof FigureHolder holder
-                    ? holder.figures().design() : null;
+            var entity = level != null && pos != null ? level.getBlockEntity(pos) : null;
+            ModularDesign design = entity instanceof FigureHolder holder ? holder.figures().design()
+                    : entity instanceof io.github.soundgoodizerfan.feedback.machine.dynamo.DynamotorBlockEntity dynamotor ? dynamotor.design() : null;
             return colour(design, roles, tintIndex, block == FBlocks.LAMP.get());
         }, block));
         // The head and the rod blocks hold no design: they take the rod metal of the cylinder at the end of the line behind them.
@@ -115,7 +119,7 @@ public final class FigureTint {
     public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
         Map<Block, String[]> roles = roles();
         for (Item item : BuiltInRegistries.ITEM)
-            if (item instanceof ModularBlockItem block && roles.containsKey(block.getBlock())) {
+            if (item instanceof BlockItem block && item instanceof Modular && roles.containsKey(block.getBlock())) {
                 String[] r = roles.get(block.getBlock());
                 event.register((stack, layer) -> colour(ModularStacks.design(stack), r, layer, block.getBlock() == FBlocks.LAMP.get()), item);
             }

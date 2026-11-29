@@ -1,1 +1,3 @@
-{ "parent": "feedback:block/dynamotor" }
+{
+ "parent": "feedback:block/dynamotor_item"
+}

@@ -414,6 +414,21 @@ public class DynamotorBlockEntity extends ElectricNode implements ThermalBody, W
         coolTicks = tag.getInt("CoolTicks");
     }
 
+    /** The design it was built as, or null: the client colours the frame and windings from it. */
+    public ModularDesign design() {
+        return design;
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
+    }
+
+    @Override
+    public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+    }
+
     @Override
     protected void applyImplicitComponents(DataComponentInput input) {
         super.applyImplicitComponents(input);

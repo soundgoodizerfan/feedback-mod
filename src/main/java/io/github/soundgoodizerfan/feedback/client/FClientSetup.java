@@ -144,8 +144,9 @@ public class FClientSetup {
         event.registerBlockEntityRenderer(FBlockEntities.PULLEY.get(), PulleyRenderer::new);
 
         event.registerBlockEntityRenderer(FBlockEntities.MECHANICAL_PRESS.get(), WorkpieceRenderer::new);
-        event.registerBlockEntityRenderer(FBlockEntities.ROLLING_MILL.get(), WorkpieceRenderer::new);
-        event.registerBlockEntityRenderer(FBlockEntities.WIRE_DRAWER.get(), WorkpieceRenderer::new);
+        event.registerBlockEntityRenderer(FBlockEntities.ROLLING_MILL.get(), io.github.soundgoodizerfan.feedback.client.render.ShapedPartsRenderer.Mill::new);
+        event.registerBlockEntityRenderer(FBlockEntities.WIRE_DRAWER.get(), io.github.soundgoodizerfan.feedback.client.render.ShapedPartsRenderer.Drawer::new);
+        event.registerBlockEntityRenderer(FBlockEntities.DYNAMOTOR.get(), io.github.soundgoodizerfan.feedback.client.render.ShapedPartsRenderer.Armature::new);
         event.registerBlockEntityRenderer(FBlockEntities.LATHE.get(), WorkpieceRenderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.VICE.get(), io.github.soundgoodizerfan.feedback.client.render.ViceRenderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.FIREBOX.get(), io.github.soundgoodizerfan.feedback.client.render.FireboxRenderer::new);
