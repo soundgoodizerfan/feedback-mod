@@ -78,9 +78,9 @@ These Feedback items scan exactly as the vanilla thing they replace, whatever th
 
 ### Scanning modular items and parts
 
-A [modular item](Tools_and_Weapons.md) or part is a separate scan subject for each combination of materials in its part roles. Each combination on a given item can be scanned once, granting its aspects, and shows those aspects once you have scanned it. A hafted tool with a different head or handle material is therefore another thing to scan.
+A [modular item](Tools_and_Weapons.md) or part is a separate scan subject for each combination of materials, part kinds and variants in its part roles. Each combination on a given item can be scanned once, granting its aspects, and shows those aspects once you have scanned it. A hafted tool with a different head, a different head or handle material, or a part in another variant is therefore another thing to scan.
 
-Part counts, shapes, forging quality and wear make no difference: two items that differ only in these count as the same subject. The [replacements for vanilla items](#vanilla-items-and-replacements) scan once each, whatever they are built from.
+Part counts, stock forms, forging quality and wear make no difference: two items that differ only in these count as the same subject. The [replacements for vanilla items](#vanilla-items-and-replacements) scan once each, whatever they are built from.
 
 ### Crafted items
 
