@@ -15,6 +15,12 @@
         "custom_model_data": 3
       },
       "model": "feedback:item/dough_roll"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4
+      },
+      "model": "feedback:item/dough_laminated"
     }
   ]
 }

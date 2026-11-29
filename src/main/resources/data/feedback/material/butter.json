@@ -1,0 +1,25 @@
+{
+  "kind": "dairy",
+  "color": "#f3dc7a",
+  "traits": [
+    "fat",
+    "enriching"
+  ],
+  "exclude": [
+    "block",
+    "rod"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "feedback:butter"
+  },
+  "food": {
+    "moisture": 0.16,
+    "pathogen": 0.01,
+    "fat": 0.8,
+    "compounds": {
+      "mineral": 0.005
+    }
+  },
+  "parent": "_kind_dairy"
+}

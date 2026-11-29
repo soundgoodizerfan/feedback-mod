@@ -247,6 +247,8 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         COMPOSITE,
         /** Foodstuffs are classed as finely as stone and metal are, by what they are: */
         GRAIN, VEGETABLE, FRUIT, FUNGUS, ANIMAL, SEAFOOD, DOUGH, DISH,
+        /** What an animal gives without dying: milk and what is made of it (butter). Its fat is the useful part. */
+        DAIRY,
         /** Plants that carry a path for the brewing stand (potions spec 15): a flower, and a herb or fern. */
         FLOWER, HERB;
 
@@ -303,7 +305,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         PASTRY,
         /** Worked into a dough to make it rich (egg, sugar, honey): what a bread's enrichment roles take, and what names a loaf enriched, not lean (foods spec 10). */
         ENRICHING,
-        /** A fat (butter, lard): what lets a dough be laminated. No fat item exists yet. */
+        /** A fat (butter, lard): what lets a dough be laminated. */
         FAT,
         /** A pot serving (broth, stew) a soup is poured from: what a soup's base role takes. */
         BROTH,
@@ -450,7 +452,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
      */
     public Optional<Tu> failureTemperature() {
         boolean burns = combustion.isPresent() || kind.map(k -> switch (k) {
-            case ORGANIC, POLYMER, FLOWER, HERB, GRAIN, VEGETABLE, FRUIT, FUNGUS, ANIMAL, SEAFOOD, DOUGH, DISH -> true;
+            case ORGANIC, POLYMER, FLOWER, HERB, GRAIN, VEGETABLE, FRUIT, FUNGUS, ANIMAL, SEAFOOD, DOUGH, DISH, DAIRY -> true;
             default -> false;
         }).orElse(false);
         return burns ? thermal.oxidationTemperature().or(thermal::meltingPoint) : thermal.meltingPoint().or(thermal::oxidationTemperature);

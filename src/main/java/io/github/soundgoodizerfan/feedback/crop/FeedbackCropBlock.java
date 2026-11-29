@@ -22,11 +22,15 @@ public class FeedbackCropBlock extends CropBlock {
 
     public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
 
+    /** A wild plant grew where the world made it: it roots in any natural soil (a patch of {@code worldgen/configured_feature/wild_*}); a sown one needs farmland. */
+    public static final net.minecraft.world.level.block.state.properties.BooleanProperty WILD = net.minecraft.world.level.block.state.properties.BooleanProperty.create("wild");
+
     private final Supplier<? extends Item> seed;
 
     public FeedbackCropBlock(Properties properties, Supplier<? extends Item> seed) {
         super(properties);
         this.seed = seed;
+        registerDefaultState(stateDefinition.any().setValue(AGE, 0).setValue(WILD, false));
     }
 
     @Override
@@ -41,7 +45,14 @@ public class FeedbackCropBlock extends CropBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(AGE);
+        builder.add(AGE, WILD);
+    }
+
+    @Override
+    protected boolean canSurvive(BlockState state, net.minecraft.world.level.LevelReader level, net.minecraft.core.BlockPos pos) {
+        if (!state.getValue(WILD))
+            return super.canSurvive(state, level, pos);
+        return level.getRawBrightness(pos, 0) >= 8 && level.getBlockState(pos.below()).is(net.minecraft.tags.BlockTags.DIRT);
     }
 
     @Override

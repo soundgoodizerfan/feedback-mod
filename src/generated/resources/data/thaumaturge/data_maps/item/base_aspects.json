@@ -10164,6 +10164,12 @@
         "aspect": "thaumaturge:perditio"
       }
     ],
+    "feedback:butter": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:victus"
+      }
+    ],
     "feedback:cabbage": [
       {
         "amount": 4,

@@ -222,6 +222,9 @@ public class FItems {
     public static final DeferredItem<BlockItem> REFRIGERATION_UNIT = ITEMS.registerSimpleBlockItem(FBlocks.REFRIGERATION_UNIT);
     public static final DeferredItem<BlockItem> CRYOCOOLER = ITEMS.registerSimpleBlockItem(FBlocks.CRYOCOOLER);
     public static final DeferredItem<BlockItem> DRYING_RACK = ITEMS.registerSimpleBlockItem(FBlocks.DRYING_RACK);
+    public static final DeferredItem<BlockItem> CHURN = ITEMS.registerSimpleBlockItem(FBlocks.CHURN);
+    /** Churned from milk; the fat of milk, a food and a cooking fat (kind dairy). */
+    public static final DeferredItem<net.minecraft.world.item.Item> BUTTER = ITEMS.registerSimpleItem("butter");
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.machine.stockpot.StockpotItem> STOCKPOT = ITEMS.register("stockpot",
             () -> new io.github.soundgoodizerfan.feedback.machine.stockpot.StockpotItem(FBlocks.STOCKPOT.get(), new Item.Properties()));
     /** The brewing stand (replaces vanilla's, VanillaVesselSwap): a pot of water, a map to steer a marker over, bottles out. */

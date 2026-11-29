@@ -417,6 +417,14 @@ public class FBlocks {
                     .sound(SoundType.WOOD)
                     .noOcclusion()));
 
+    /** A churn: milk in, work the dasher, butter out (food spec 8). */
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.churn.ChurnBlock> CHURN = BLOCKS.register("churn",
+            () -> new io.github.soundgoodizerfan.feedback.machine.churn.ChurnBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .strength(1.5f)
+                    .sound(SoundType.WOOD)
+                    .noOcclusion()));
+
     /** A pot on a fire that cooks a batch (food spec 5). */
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.stockpot.StockpotBlock> STOCKPOT = BLOCKS.register("stockpot",
             () -> new io.github.soundgoodizerfan.feedback.machine.stockpot.StockpotBlock(BlockBehaviour.Properties.of()
