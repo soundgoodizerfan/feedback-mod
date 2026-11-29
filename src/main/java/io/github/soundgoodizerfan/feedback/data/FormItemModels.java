@@ -37,6 +37,12 @@ public class FormItemModels extends ItemModelProvider {
             return "string_polymer";
         if ((kind == Material.Kind.ANIMAL || kind == Material.Kind.SEAFOOD) && generated.form().equals("rod"))
             return "rod_meat";
-        return generated.form();
+        return own(generated, "item/form/");
+    }
+
+    /** A material with its own sprite (grain no tint can draw) ships {@code <form>_<material>.png} beside the form's. */
+    private static String own(FormItems.Generated generated, String dir) {
+        String named = generated.form() + "_" + generated.material().getPath();
+        return FormItemModels.class.getResource("/assets/feedback/textures/" + dir + named + ".png") != null ? named : generated.form();
     }
 }

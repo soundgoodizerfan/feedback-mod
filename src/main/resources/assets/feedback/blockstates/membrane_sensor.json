@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "feedback:block/membrane_sensor"
+    },
+    "facing=east": {
+      "model": "feedback:block/membrane_sensor",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "feedback:block/membrane_sensor",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "feedback:block/membrane_sensor",
+      "y": 270
     }
   }
 }

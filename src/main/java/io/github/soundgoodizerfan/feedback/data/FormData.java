@@ -88,7 +88,8 @@ public final class FormData {
                 else if (g.block() != null)
                 {
                     var rule = FormTexture.find(FormItems.materials().get(g.material()), g.form());
-                    ResourceLocation sprite = rule.map(FormTexture::sprite).orElse(Feedback.id("block/form/block"));
+                    ResourceLocation sprite = rule.map(FormTexture::sprite).orElse(Feedback.id(FormData.class.getResource("/assets/feedback/textures/block/form/block_" + g.material().getPath() + ".png") != null
+                            ? "block/form/block_" + g.material().getPath() : "block/form/block"));
                     var model = models().getBuilder(g.block().getId().getPath()).parent(models().getExistingFile(mcLoc("block/block")))
                             .texture("particle", sprite).texture("all", sprite);
                     rule.flatMap(FormTexture::renderType).ifPresent(model::renderType);

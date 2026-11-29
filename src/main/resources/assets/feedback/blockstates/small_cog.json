@@ -1,7 +1,28 @@
 {
   "variants": {
-    "axis=y": { "model": "feedback:block/small_cog" },
-    "axis=z": { "model": "feedback:block/small_cog", "x": 90 },
-    "axis=x": { "model": "feedback:block/small_cog", "x": 90, "y": 90 }
+    "axis=y,teeth=t8": {
+      "model": "feedback:block/small_cog_t8"
+    },
+    "axis=z,teeth=t8": {
+      "model": "feedback:block/small_cog_t8",
+      "x": 90
+    },
+    "axis=x,teeth=t8": {
+      "model": "feedback:block/small_cog_t8",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,teeth=t12": {
+      "model": "feedback:block/small_cog_t12"
+    },
+    "axis=z,teeth=t12": {
+      "model": "feedback:block/small_cog_t12",
+      "x": 90
+    },
+    "axis=x,teeth=t12": {
+      "model": "feedback:block/small_cog_t12",
+      "x": 90,
+      "y": 90
+    }
   }
 }

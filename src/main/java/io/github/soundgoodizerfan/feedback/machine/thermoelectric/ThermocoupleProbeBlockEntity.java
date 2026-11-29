@@ -27,7 +27,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * is the Seebeck gap of its two metals: the bigger the gap, the more bands a controller card sees. Nothing is stored but the figures; the
  * reading is taken from the world when a card asks.
  */
-public class ThermocoupleProbeBlockEntity extends BlockEntity implements DataNode, ChannelSource {
+public class ThermocoupleProbeBlockEntity extends BlockEntity implements DataNode, ChannelSource, io.github.soundgoodizerfan.feedback.modular.bake.FigureHolder {
 
     /** Seebeck gap (microvolts a kelvin) one band of reading needs; a copper and constantan pair (about 43) reads in about eight. */
     private static final float GAP_PER_BAND = 5f;
@@ -77,6 +77,22 @@ public class ThermocoupleProbeBlockEntity extends BlockEntity implements DataNod
     @Override
     public BlockEntity getNodeOwner() {
         return this;
+    }
+
+    @Override
+    public FigureStore figures() {
+        return figures;
+    }
+
+    /** The design rides to the client so the legs take their metals' colours. */
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
+    }
+
+    @Override
+    public net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
     }
 
     @Override

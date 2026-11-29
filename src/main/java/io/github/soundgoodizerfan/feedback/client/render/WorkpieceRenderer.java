@@ -40,6 +40,15 @@ public class WorkpieceRenderer<T extends ShopMachineBlockEntity> implements Bloc
                     machine.getLevel(), 0);
             pose.popPose();
         }
+        // The lathe's carriage screw lies along the rail in front of the cutting bit; its own item model carries the metal tint and the thread form.
+        if (machine instanceof io.github.soundgoodizerfan.feedback.machine.lathe.LatheBlockEntity lathe && !lathe.getScrew().isEmpty()) {
+            pose.pushPose();
+            pose.translate(0.59f, 0.86f, 0.66f);
+            pose.mulPose(Axis.ZP.rotationDegrees(-45)); // the rod sprite runs along its diagonal; turn it level
+            pose.scale(0.4f, 0.4f, 0.4f);
+            itemRenderer.renderStatic(lathe.getScrew(), ItemDisplayContext.FIXED, light, overlay, pose, buffers, machine.getLevel(), 0);
+            pose.popPose();
+        }
         ItemStack workpiece = machine.getWorkpiece();
         if (workpiece.isEmpty())
             return;

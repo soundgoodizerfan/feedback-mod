@@ -11,6 +11,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
@@ -32,12 +33,13 @@ public class PitonBlock extends Block implements EntityBlock {
     public static final MapCodec<PitonBlock> CODEC = simpleCodec(PitonBlock::new);
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
 
-    private static final VoxelShape UP = Block.box(6, 0, 6, 10, 9, 10);
-    private static final VoxelShape DOWN = Block.box(6, 7, 6, 10, 16, 10);
-    private static final VoxelShape NORTH = Block.box(6, 6, 7, 10, 10, 16);
-    private static final VoxelShape SOUTH = Block.box(6, 6, 0, 10, 10, 9);
-    private static final VoxelShape WEST = Block.box(7, 6, 6, 16, 10, 10);
-    private static final VoxelShape EAST = Block.box(0, 6, 6, 9, 10, 10);
+    /** Mirror models/block/piton.json (shank, then the 4x4 eye) turned per facing like the blockstate. */
+    private static final VoxelShape UP = Shapes.or(Block.box(7, 0, 7, 9, 7, 9), Block.box(6, 7, 6, 10, 9, 10));
+    private static final VoxelShape DOWN = Shapes.or(Block.box(7, 9, 7, 9, 16, 9), Block.box(6, 7, 6, 10, 9, 10));
+    private static final VoxelShape NORTH = Shapes.or(Block.box(7, 7, 9, 9, 9, 16), Block.box(6, 6, 7, 10, 10, 9));
+    private static final VoxelShape SOUTH = Shapes.or(Block.box(7, 7, 0, 9, 9, 7), Block.box(6, 6, 7, 10, 10, 9));
+    private static final VoxelShape WEST = Shapes.or(Block.box(9, 7, 7, 16, 9, 9), Block.box(7, 6, 6, 9, 10, 10));
+    private static final VoxelShape EAST = Shapes.or(Block.box(0, 7, 7, 7, 9, 9), Block.box(7, 6, 6, 9, 10, 10));
 
     public PitonBlock(Properties properties) {
         super(properties);

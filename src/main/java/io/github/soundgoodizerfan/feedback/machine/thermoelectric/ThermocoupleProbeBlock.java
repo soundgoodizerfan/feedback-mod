@@ -25,6 +25,10 @@ public class ThermocoupleProbeBlock extends Block implements EntityBlock {
 
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
 
+    /** Mirrors models/block/thermocouple_probe.json (and scripts/art_slice_thermo.py), tip toward north: the base, then the wires and bead. */
+    private static final int[][] BOXES = {{4, 4, 8, 12, 12, 16}, {6, 7, 0, 10, 9, 8}};
+    private static final net.minecraft.world.phys.shapes.VoxelShape[] SHAPES = io.github.soundgoodizerfan.feedback.core.FacingShapes.all(BOXES);
+
     public ThermocoupleProbeBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
@@ -33,6 +37,12 @@ public class ThermocoupleProbeBlock extends Block implements EntityBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING);
+    }
+
+    @Override
+    protected net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
+                                                                  net.minecraft.world.phys.shapes.CollisionContext context) {
+        return SHAPES[state.getValue(FACING).get3DDataValue()];
     }
 
     @Nullable

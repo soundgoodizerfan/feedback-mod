@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "feedback:item/form/nugget"
+    "layer0": "feedback:item/form/nugget_wrought_iron"
   }
 }

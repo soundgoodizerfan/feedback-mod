@@ -28,8 +28,18 @@ import net.minecraft.world.phys.BlockHitResult;
  */
 public class RubGeneratorBlock extends Block implements EntityBlock {
 
+    /** Mirrors models/block/rub_generator.json: frame, wool pad, copper brush, wire lead. */
+    private static final net.minecraft.world.phys.shapes.VoxelShape SHAPE = net.minecraft.world.phys.shapes.Shapes.or(
+            Block.box(0, 0, 0, 16, 3, 16), Block.box(2, 3, 2, 13, 5, 14), Block.box(13, 3, 6, 15, 8, 10), Block.box(15, 3, 7, 16, 4, 9));
+
     public RubGeneratorBlock(Properties properties) {
         super(properties);
+    }
+
+    @Override
+    protected net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
+                                                                   net.minecraft.world.phys.shapes.CollisionContext ctx) {
+        return SHAPE;
     }
 
     @Override
