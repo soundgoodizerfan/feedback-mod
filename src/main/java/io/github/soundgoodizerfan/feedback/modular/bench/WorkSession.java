@@ -30,7 +30,7 @@ public final class WorkSession {
     }
 
     /** Most blows one session asks for; beyond it the hammer is too weak for the metal. */
-    public static final int MAX_BLOWS = 20;
+    public static final int MAX_BLOWS = 30;
     /** The share of a blow's grade that is the blows and the share the pull adds on top (pull 0 still keeps the lower share). */
     public static final float PULL_LOW = 0.6f, PULL_SPAN = 0.4f;
     /** The sweet spot is never under this charge, and sits this far over the charge that first lands on the metal. */
@@ -93,6 +93,12 @@ public final class WorkSession {
         return Deformation.landed(new io.github.soundgoodizerfan.feedback.core.unit.St(strength(setup, charge)), setup.material().hardness());
     }
 
+    /** The work a blow of {@code charge} puts into this metal: St over hardness, none if the blow is under the hardness (the digest's rule, not rounded). */
+    public static float work(Setup setup, int charge) {
+        float st = strength(setup, charge), hardness = setup.material().hardness().value();
+        return st < hardness ? 0f : st / hardness;
+    }
+
     /** Whether the stock has a working window to pull in. */
     public static boolean hot(Material material) {
         return material.minTemperature().value() > 0;
@@ -135,20 +141,21 @@ public final class WorkSession {
     public static Result replay(Setup setup, int pullTick, List<Blow> blows) {
         float pull = hot(setup.material()) ? (pullTick < 0 ? 0f : pullGrade(setup, pullTick)) : 1f;
         int start = Math.max(0, pullTick);
-        int wu = 0, landed = 0, wasted = 0;
+        float work = 0;
+        int landed = 0, wasted = 0;
         float sum = 0;
         for (Blow b : blows) {
             int at = start + b.tick();
-            int got = live(setup, at) ? landed(setup, b.charge()) : 0;
+            float got = live(setup, at) ? work(setup, b.charge()) : 0f;
             if (got > 0) {
-                wu += got;
+                work += got;
                 landed++;
             } else
                 wasted++;
             sum += blowGrade(setup, b.charge());
         }
         float mean = blows.isEmpty() ? 0f : sum / blows.size();
-        return new Result(Math.min(1f, mean * (PULL_LOW + PULL_SPAN * pull)), wu, landed, wasted, pull);
+        return new Result(Math.min(1f, mean * (PULL_LOW + PULL_SPAN * pull)), Math.round(work), landed, wasted, pull);
     }
 
     /** The as-built spread a grade earns: the best play reaches {@link ModularTuning#AXIS_ERROR_BEST}, the worst {@link ModularTuning#AXIS_ERROR_SLOPPY}. */
@@ -164,8 +171,8 @@ public final class WorkSession {
 
     /** How many blows turning a piece through {@code entry} asks for at the sweet spot; over {@link #MAX_BLOWS} the hammer is too weak. */
     public static int stockBlows(Setup setup, Deformation entry) {
-        int per = Math.max(1, landed(setup, Math.round(sweet(setup) * FULL)));
-        return (entry.work() + per - 1) / per;
+        float per = Math.max(0.5f, work(setup, Math.round(sweet(setup) * FULL)));
+        return (int) Math.ceil(entry.work() / per);
     }
 
     /** Ticks an Auto session of {@code count} items plays for on the screen, and the least the server accepts. */

@@ -915,7 +915,7 @@ public final class ModularTuning {
     /** Placeholder [OPEN]. A piece laid along one axis at the bench: that axis's share of the spread, and every other axis's. */
     public static final float ALONG_SPREAD = 0.5f, ACROSS_SPREAD = 1.25f;
     /** Placeholder [OPEN]. The clamp at a bench work session: a loose hold shifts a share of each blow; a firm clamp holds it and wicks heat away, cooling the stock faster. */
-    public static final float CLAMP_LOOSE_WOBBLE = 0.12f, CLAMP_FIRM_WOBBLE = 0.02f, CLAMP_FIRM_COOLING = 1.6f;
+    public static final float CLAMP_LOOSE_WOBBLE = 0.06f, CLAMP_FIRM_WOBBLE = 0.0f, CLAMP_FIRM_COOLING = 1.6f;
     /** Placeholder [OPEN]. An Auto bench session on stock overshoots the work by this share of what the form needs (the surplus runs into the next form). */
     public static final float AUTO_OVERSHOOT = 0.2f;
     /** Placeholder [OPEN]. How far the work ratio may stray from 1 before the spread is the poor one, and the spread each flaw adds (share of range). */
