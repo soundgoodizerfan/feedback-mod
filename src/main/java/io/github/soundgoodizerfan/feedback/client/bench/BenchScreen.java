@@ -369,7 +369,7 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
         List<ItemStack> all = new ArrayList<>();
         for (int i = 0; i < menu.slots.size(); i++)
             all.add(menu.getSlot(i).getItem());
-        int key = java.util.Objects.hash(menu.mode(), menu.picked(), menu.cutPicked(), menu.typePicked(level()), menu.tab(), ItemStack.hashStackList(all),
+        int key = java.util.Objects.hash(menu.mode(), menu.picked(), menu.cutPicked(), menu.typePicked(level()), menu.tab(), PartBenchMenu.contentsHash(all),
                 ModularTypes.generation(), ClientMaterials.get().size(), search, menu.treatiseMask(level()));
         if (key == readKey)
             return;
