@@ -1,0 +1,8938 @@
+{
+  "values": {
+    "feedback:air_intake": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:air_valve": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:aer"
+      }
+    ],
+    "feedback:alnico_block": [
+      {
+        "amount": 44,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 90,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:alnico_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:alnico_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:aluminium_block": [
+      {
+        "amount": 28,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 45,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 54,
+        "aspect": "thaumaturge:lux"
+      }
+    ],
+    "feedback:aluminium_foam_block": [
+      {
+        "amount": 19,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:aluminium_foam_ingot": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:aluminium_foam_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:aluminium_ingot": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:lux"
+      }
+    ],
+    "feedback:aluminium_lead_block": [
+      {
+        "amount": 31,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 43,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 45,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 23,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:aluminium_lead_ingot": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:aluminium_lead_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:aluminium_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:lux"
+      }
+    ],
+    "feedback:amber_block": [
+      {
+        "amount": 29,
+        "aspect": "thaumaturge:vitreus"
+      },
+      {
+        "amount": 35,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 22,
+        "aspect": "thaumaturge:praemunio"
+      }
+    ],
+    "feedback:amber_ingot": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:vitreus"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:praemunio"
+      }
+    ],
+    "feedback:amethyst_bronze_block": [
+      {
+        "amount": 45,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 29,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 46,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:amethyst_bronze_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:amethyst_bronze_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:analog_adapter": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:annealing_furnace": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:antimony_block": [
+      {
+        "amount": 42,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 36,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:antimony_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:antimony_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:aramid_block": [
+      {
+        "amount": 33,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 21,
+        "aspect": "thaumaturge:praemunio"
+      }
+    ],
+    "feedback:aramid_ingot": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:praemunio"
+      }
+    ],
+    "feedback:arc_electrode": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arc_head": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:arc_hearth": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:arc_welder": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:atomising_mold": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:terra"
+      }
+    ],
+    "feedback:aura_sensor": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:auto_engineer": [
+      {
+        "amount": 9,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:cognitio"
+      }
+    ],
+    "feedback:axe_head_mold": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:terra"
+      }
+    ],
+    "feedback:babbitt_block": [
+      {
+        "amount": 44,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 24,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:babbitt_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:babbitt_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:bakelite_block": [
+      {
+        "amount": 36,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 23,
+        "aspect": "thaumaturge:praemunio"
+      }
+    ],
+    "feedback:bakelite_ingot": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:praemunio"
+      }
+    ],
+    "feedback:balance_scale": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:ball_joint": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:motus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:vinculum"
+      }
+    ],
+    "feedback:ball_mold": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:terra"
+      }
+    ],
+    "feedback:ballast_tank": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ignis"
+      }
+    ],
+    "feedback:basalt_fibre_block": [
+      {
+        "amount": 45,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 27,
+        "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:basalt_fibre_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:bearing": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:bearing_sensor": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:bell_metal_block": [
+      {
+        "amount": 50,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 63,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:bell_metal_ingot": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:bell_metal_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:bellows": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:aer"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:belt": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:belt_head": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:belt_module_air_jet": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:belt_module_chute": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:belt_module_cooler": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:belt_module_counter": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:belt_module_diverter": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:belt_module_electromagnet": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:belt_module_fan": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:belt_module_funnel_in": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:belt_module_funnel_out": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:belt_module_gate": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:belt_module_hood": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:belt_module_linear": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:belt_module_magnet": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:belt_module_optical": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:belt_module_screen": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:belt_module_splitter": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:belt_module_weigher": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:beryllium_block": [
+      {
+        "amount": 25,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 39,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 72,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 55,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:beryllium_copper_block": [
+      {
+        "amount": 48,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 90,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:beryllium_copper_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:beryllium_copper_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:beryllium_ingot": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:beryllium_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:bimetallic_strip": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:permutatio"
+      }
+    ],
+    "feedback:bismuth_block": [
+      {
+        "amount": 53,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:bismuth_ingot": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:bismuth_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:bitumen_block": [
+      {
+        "amount": 29,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 19,
+        "aspect": "thaumaturge:praemunio"
+      }
+    ],
+    "feedback:bitumen_ingot": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:praemunio"
+      }
+    ],
+    "feedback:blank_rite": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:desiderium"
+      }
+    ],
+    "feedback:blank_treatise": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:desiderium"
+      }
+    ],
+    "feedback:blueprint_book": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:desiderium"
+      }
+    ],
+    "feedback:blueprint_table": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:cognitio"
+      }
+    ],
+    "feedback:boron_ingot": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:boron_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:borosilicate_glass_block": [
+      {
+        "amount": 69,
+        "aspect": "thaumaturge:vitreus"
+      },
+      {
+        "amount": 90,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:borosilicate_glass_ingot": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:vitreus"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:brass_block": [
+      {
+        "amount": 49,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 27,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 36,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:brass_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:brass_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:breaker": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:breeder_rod": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 9,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:bronze_block": [
+      {
+        "amount": 50,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 29,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 41,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:bronze_ingot": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:bronze_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:bullet_mold": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:terra"
+      }
+    ],
+    "feedback:cadmium_block": [
+      {
+        "amount": 49,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 22,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 47,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:cadmium_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:cadmium_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:calipers": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:camera": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:carbon_carbon_block": [
+      {
+        "amount": 41,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 57,
+        "aspect": "thaumaturge:fabrico"
+      }
+    ],
+    "feedback:carbon_carbon_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:fabrico"
+      }
+    ],
+    "feedback:carbon_carbon_porous_block": [
+      {
+        "amount": 45,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:carbon_carbon_porous_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:carbon_fibre_block": [
+      {
+        "amount": 42,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 29,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:carbon_fibre_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:card_rack": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:carrier": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:fabrico"
+      }
+    ],
+    "feedback:casting_basin": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ignis"
+      }
+    ],
+    "feedback:catalyst_tap": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:alkimia"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:ceramic_steel_armour_block": [
+      {
+        "amount": 90,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 90,
+        "aspect": "thaumaturge:fabrico"
+      }
+    ],
+    "feedback:ceramic_steel_armour_ingot": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:fabrico"
+      }
+    ],
+    "feedback:cermet_block": [
+      {
+        "amount": 40,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 90,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cermet_ingot": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cermet_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:charge_cell": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:perditio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:aversio"
+      }
+    ],
+    "feedback:charger": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:permutatio"
+      }
+    ],
+    "feedback:charging_gantry": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:chromium_block": [
+      {
+        "amount": 44,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 63,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:chromium_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:chromium_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:clutch": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:motus"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:vinculum"
+      }
+    ],
+    "feedback:cob_block": [
+      {
+        "amount": 28,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 19,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:cob_ingot": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:cobalt_block": [
+      {
+        "amount": 50,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 59,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cobalt_ingot": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cobalt_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:coherer": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:component_tester": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:computer": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      }
+    ],
+    "feedback:condenser": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:aqua"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:gelum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:constantan_block": [
+      {
+        "amount": 50,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 45,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:constantan_ingot": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:constantan_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:control_assembly": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:praemunio"
+      }
+    ],
+    "feedback:controller": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:cognitio"
+      }
+    ],
+    "feedback:converter": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:permutatio"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:converter_tap": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:permutatio"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:vinculum"
+      }
+    ],
+    "feedback:cook_probe": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:coolant_channel": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:aqua"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:gelum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:coolant_port": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:aqua"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:gelum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:vinculum"
+      }
+    ],
+    "feedback:copper_bucket": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:copper_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:potentia"
+      }
+    ],
+    "feedback:copper_tubing": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:terra"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:ignis"
+      }
+    ],
+    "feedback:counter": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:fabrico"
+      }
+    ],
+    "feedback:crank_linkage": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:permutatio"
+      }
+    ],
+    "feedback:creel": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:creeper_pen": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:bestia"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:potentia"
+      }
+    ],
+    "feedback:crush_head": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:cryocooler": [
+      {
+        "amount": 9,
+        "aspect": "thaumaturge:gelum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:vacuos"
+      }
+    ],
+    "feedback:crystal_holder": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:vitreus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:culture_dish": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:vitreus"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:victus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:alkimia"
+      }
+    ],
+    "feedback:cupronickel_block": [
+      {
+        "amount": 50,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 45,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:cupronickel_ingot": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:cupronickel_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:current_sensor": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:damper": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:aer"
+      }
+    ],
+    "feedback:dark_cell": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:bestia"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:vinculum"
+      }
+    ],
+    "feedback:data_connector": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:data_sensor": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:data_stick": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:depot": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:depot_link_card": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:derrick_base": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:terra"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:derrick_bit": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:derrick_casing": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:terra"
+      }
+    ],
+    "feedback:diamond_seed": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:fabrico"
+      }
+    ],
+    "feedback:differential": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:permutatio"
+      }
+    ],
+    "feedback:disenchant_stone": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:praecantatio"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:perditio"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:terra"
+      }
+    ],
+    "feedback:dispenser_actuator": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ignis"
+      }
+    ],
+    "feedback:dosimeter": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:dough": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:herba"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:victus"
+      }
+    ],
+    "feedback:draw_gauge": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:drill_press": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:fabrico"
+      }
+    ],
+    "feedback:driver_seat": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:fabrico"
+      }
+    ],
+    "feedback:drying_rack": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:aer"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:herba"
+      }
+    ],
+    "feedback:duralumin_block": [
+      {
+        "amount": 28,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 45,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 48,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:duralumin_ingot": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:duralumin_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:electric_controller": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:potentia"
+      }
+    ],
+    "feedback:electric_programmer": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:potentia"
+      }
+    ],
+    "feedback:electrolyser": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:alkimia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:aqua"
+      }
+    ],
+    "feedback:electrolytic_cell": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:alkimia"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:aqua"
+      }
+    ],
+    "feedback:electroscope": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:electrostatic_generator": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:motus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:vitreus"
+      }
+    ],
+    "feedback:electrum_block": [
+      {
+        "amount": 75,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 29,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:electrum_ingot": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:electrum_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:ender_anchor": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:praecantatio"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:vitreus"
+      }
+    ],
+    "feedback:energy_fitting": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:permutatio"
+      }
+    ],
+    "feedback:engineering_table": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:cognitio"
+      }
+    ],
+    "feedback:enriched_fuel_rod": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 9,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:escapement": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:evacuated_tube": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:motus"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:vacuos"
+      }
+    ],
+    "feedback:fall_plate": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:feedbacker": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:fibreglass_block": [
+      {
+        "amount": 38,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 23,
+        "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 26,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:fibreglass_ingot": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:fire_plate": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:firebox": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:terra"
+      }
+    ],
+    "feedback:fission_device": [
+      {
+        "amount": 12,
+        "aspect": "thaumaturge:perditio"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ignis"
+      }
+    ],
+    "feedback:flare": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:aer"
+      }
+    ],
+    "feedback:floppy_disk": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:flux_meter": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:freewheel": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:motus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:permutatio"
+      }
+    ],
+    "feedback:fuel_channel": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:vinculum"
+      }
+    ],
+    "feedback:fuel_rod": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 9,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:fume_port": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ignis"
+      }
+    ],
+    "feedback:function_card": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:fuse": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ignis"
+      }
+    ],
+    "feedback:fusion_chamber": [
+      {
+        "amount": 12,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:galinstan_block": [
+      {
+        "amount": 41,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 27,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 18,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:galinstan_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:galinstan_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:gallium_block": [
+      {
+        "amount": 39,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 27,
+        "aspect": "thaumaturge:lux"
+      }
+    ],
+    "feedback:gallium_ingot": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:lux"
+      }
+    ],
+    "feedback:gallium_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:lux"
+      }
+    ],
+    "feedback:galvanic_cell_pack": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:alkimia"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:galvanometer": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:gas_cell_bladder": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:aer"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:volatus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:vinculum"
+      }
+    ],
+    "feedback:gas_cell_cloth": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:aer"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:volatus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:vinculum"
+      }
+    ],
+    "feedback:gas_cell_membrane": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:aer"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:volatus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:vinculum"
+      }
+    ],
+    "feedback:gas_cell_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:aer"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:volatus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:vinculum"
+      }
+    ],
+    "feedback:gas_cell_rubber": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:aer"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:volatus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:vinculum"
+      }
+    ],
+    "feedback:gear_cutter": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:fabrico"
+      }
+    ],
+    "feedback:gearbox": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:motus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:geiger_counter": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:glass_block_mold": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:terra"
+      }
+    ],
+    "feedback:glass_bottle_mold": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:terra"
+      }
+    ],
+    "feedback:glass_pane_mold": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:terra"
+      }
+    ],
+    "feedback:graphite_moderator": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:terra"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:praemunio"
+      }
+    ],
+    "feedback:grapple": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:aversio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:grapple_winch": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:aversio"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:gravitite_ingot": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:gravitite_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:grinding_wheel": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:hammer_head_mold": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:terra"
+      }
+    ],
+    "feedback:hearth": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:terra"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:humanus"
+      }
+    ],
+    "feedback:heatsink": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:gelum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:permutatio"
+      }
+    ],
+    "feedback:high_speed_steel_block": [
+      {
+        "amount": 47,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 74,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:high_speed_steel_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:high_speed_steel_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:hoe_head_mold": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:terra"
+      }
+    ],
+    "feedback:hydride_bed": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:alkimia"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:aer"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:vinculum"
+      }
+    ],
+    "feedback:hydrometer": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:ice_box": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:gelum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:terra"
+      }
+    ],
+    "feedback:impact_pendulum": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:motus"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:improved_furnace": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:terra"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:indium_block": [
+      {
+        "amount": 44,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:indium_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:indium_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:induction_coil": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:induction_stove": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:ingot_mold": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:terra"
+      }
+    ],
+    "feedback:instrument_bag": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:humanus"
+      }
+    ],
+    "feedback:insulation": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:gelum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:interferometer": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:invar_block": [
+      {
+        "amount": 47,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 28,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 48,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:invar_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:invar_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:iron_block": [
+      {
+        "amount": 46,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 36,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:iron_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:iron_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:jar": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:jar_baton": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:joint_link": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:fabrico"
+      }
+    ],
+    "feedback:kiln": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:terra"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:fabrico"
+      }
+    ],
+    "feedback:kiln_zone": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:terra"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ignis"
+      }
+    ],
+    "feedback:knuckleblaster": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:aversio"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:large_cog": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:large_pulley": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:motus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:vinculum"
+      }
+    ],
+    "feedback:large_ring_gear": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:lathe": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:fabrico"
+      }
+    ],
+    "feedback:lead_block": [
+      {
+        "amount": 59,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 41,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:lead_chest": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:lead_ingot": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:lead_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:ledger_board": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:lift": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:light_meter": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:lined_tube": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:motus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:praemunio"
+      }
+    ],
+    "feedback:lithium_block": [
+      {
+        "amount": 20,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 56,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 41,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:lithium_ingot": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:lithium_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:locked_joint": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:lumen_glass_block": [
+      {
+        "amount": 65,
+        "aspect": "thaumaturge:vitreus"
+      },
+      {
+        "amount": 90,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:lumen_glass_ingot": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:vitreus"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:magazine": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:aversio"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:magnesium_block": [
+      {
+        "amount": 24,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 36,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 22,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 88,
+        "aspect": "thaumaturge:ignis"
+      }
+    ],
+    "feedback:magnesium_ingot": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ignis"
+      }
+    ],
+    "feedback:magnesium_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ignis"
+      }
+    ],
+    "feedback:magnetic_carrier": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:fabrico"
+      }
+    ],
+    "feedback:manganese_block": [
+      {
+        "amount": 44,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 63,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:manganese_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:manganese_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:manganese_steel_block": [
+      {
+        "amount": 46,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 68,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:manganese_steel_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:manganese_steel_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:market_cross": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:fabrico"
+      }
+    ],
+    "feedback:mechanical_hammer": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:fabrico"
+      }
+    ],
+    "feedback:mechanical_press": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:fabrico"
+      }
+    ],
+    "feedback:membrane_sensor": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:memory_board": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:memory_drum": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:mercury_block": [
+      {
+        "amount": 67,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 36,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 72,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:mercury_ingot": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:mercury_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:micarta_block": [
+      {
+        "amount": 36,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 23,
+        "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 25,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:micarta_ingot": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:micro_core": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:micro_wedge": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:mixer": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:molybdenum_block": [
+      {
+        "amount": 55,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 31,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 52,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:molybdenum_ingot": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:molybdenum_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:mortar": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:mote": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:mud_brick_shard": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:terra"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:nacre_laminate_block": [
+      {
+        "amount": 52,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 72,
+        "aspect": "thaumaturge:fabrico"
+      }
+    ],
+    "feedback:nacre_laminate_ingot": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:fabrico"
+      }
+    ],
+    "feedback:natural_rubber_block": [
+      {
+        "amount": 28,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 18,
+        "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 33,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:natural_rubber_ingot": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:netherite_blend_block": [
+      {
+        "amount": 40,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 90,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:netherite_blend_ingot": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:netherite_blend_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:netherite_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:neutron_reflector": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:nichrome_block": [
+      {
+        "amount": 48,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 57,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:nichrome_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:nichrome_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:nickel_block": [
+      {
+        "amount": 50,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 28,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 38,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:nickel_ingot": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:nickel_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:optical_glass_block": [
+      {
+        "amount": 71,
+        "aspect": "thaumaturge:vitreus"
+      },
+      {
+        "amount": 90,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:optical_glass_ingot": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:vitreus"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:orb_absorber": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:praecantatio"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:ore_pickup": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:ore_tap": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:terra"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:oscilloscope": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:lux"
+      }
+    ],
+    "feedback:overspeed_trip": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:praemunio"
+      }
+    ],
+    "feedback:palladium_block": [
+      {
+        "amount": 61,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 22,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 31,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:palladium_ingot": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:palladium_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:pastry_dough": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:herba"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:victus"
+      }
+    ],
+    "feedback:pewter_block": [
+      {
+        "amount": 44,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 21,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:pewter_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:pewter_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:phantom_ripstop_block": [
+      {
+        "amount": 29,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 19,
+        "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 19,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:phantom_ripstop_ingot": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:phosphor_screen": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:vitreus"
+      }
+    ],
+    "feedback:photocell": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:pickaxe_head_mold": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:terra"
+      }
+    ],
+    "feedback:piston_joint": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:motus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:vinculum"
+      }
+    ],
+    "feedback:pivot_arm_long": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:pivot_arm_medium": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:pivot_arm_short": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:pivot_mast": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:pivot_tip_break": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:fabrico"
+      }
+    ],
+    "feedback:pivot_tip_collect": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:fabrico"
+      }
+    ],
+    "feedback:pivot_tip_cut": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:fabrico"
+      }
+    ],
+    "feedback:pivot_tip_feed": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:fabrico"
+      }
+    ],
+    "feedback:pivot_tip_plant": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:fabrico"
+      }
+    ],
+    "feedback:pivot_tip_strike": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:fabrico"
+      }
+    ],
+    "feedback:plasma_head": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:platinum_block": [
+      {
+        "amount": 90,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:platinum_ingot": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:platinum_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:plutonium_block": [
+      {
+        "amount": 89,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 63,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 77,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:plutonium_fuel_rod": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 9,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:plutonium_ingot": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 9,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:plutonium_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:plywood_block": [
+      {
+        "amount": 35,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 35,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 24,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:plywood_ingot": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:pod": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:fabrico"
+      }
+    ],
+    "feedback:polyester_block": [
+      {
+        "amount": 33,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 21,
+        "aspect": "thaumaturge:praemunio"
+      }
+    ],
+    "feedback:polyester_ingot": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:praemunio"
+      }
+    ],
+    "feedback:polyethylene_block": [
+      {
+        "amount": 29,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 19,
+        "aspect": "thaumaturge:praemunio"
+      }
+    ],
+    "feedback:polyethylene_ingot": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:praemunio"
+      }
+    ],
+    "feedback:polypropylene_block": [
+      {
+        "amount": 30,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 20,
+        "aspect": "thaumaturge:praemunio"
+      }
+    ],
+    "feedback:polypropylene_ingot": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:praemunio"
+      }
+    ],
+    "feedback:polytetrafluoroethylene_block": [
+      {
+        "amount": 29,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 19,
+        "aspect": "thaumaturge:praemunio"
+      }
+    ],
+    "feedback:polytetrafluoroethylene_ingot": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:praemunio"
+      }
+    ],
+    "feedback:power_cutter": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:potentia"
+      }
+    ],
+    "feedback:preheat_coil": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:prep_table": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:cognitio"
+      }
+    ],
+    "feedback:presence_plate": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:pressure_gauge": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:programmed_junction": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:permutatio"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:cognitio"
+      }
+    ],
+    "feedback:programmer": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:puddling_furnace": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:alkimia"
+      }
+    ],
+    "feedback:punch_card": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:pvc_block": [
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 20,
+        "aspect": "thaumaturge:praemunio"
+      }
+    ],
+    "feedback:pvc_ingot": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:praemunio"
+      }
+    ],
+    "feedback:pyrometer": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:quartz_glass_block": [
+      {
+        "amount": 86,
+        "aspect": "thaumaturge:vitreus"
+      },
+      {
+        "amount": 90,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:quartz_glass_ingot": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:vitreus"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:radiation_sensor": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:radiation_source": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:radiator_panel": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:permutatio"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:reach_probe": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:reactor": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:alkimia"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ignis"
+      }
+    ],
+    "feedback:reactor_core": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ignis"
+      }
+    ],
+    "feedback:rectifier": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:permutatio"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:redstone_chromium_block": [
+      {
+        "amount": 34,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 90,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 40,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 83,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:redstone_chromium_ingot": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 9,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:redstone_chromium_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:redstone_emitter": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:potentia"
+      }
+    ],
+    "feedback:redstone_receiver": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:potentia"
+      }
+    ],
+    "feedback:reflow_oven": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:potentia"
+      }
+    ],
+    "feedback:refractory_lining": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:terra"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ignis"
+      }
+    ],
+    "feedback:refrigeration_unit": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:gelum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:potentia"
+      }
+    ],
+    "feedback:relay": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:vinculum"
+      }
+    ],
+    "feedback:relief_valve": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:reloading_press": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:aversio"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:research_table": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:cognitio"
+      }
+    ],
+    "feedback:resonarium_block": [
+      {
+        "amount": 74,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 90,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 56,
+        "aspect": "thaumaturge:praemunio"
+      }
+    ],
+    "feedback:resonarium_ingot": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:praemunio"
+      }
+    ],
+    "feedback:ring_gear": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:ripeness_probe": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:robot_arm": [
+      {
+        "amount": 9,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:robot_beacon": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:lux"
+      }
+    ],
+    "feedback:robot_dock": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:vinculum"
+      }
+    ],
+    "feedback:robot_mast": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:sensus"
+      }
+    ],
+    "feedback:robot_reel": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:motus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:vinculum"
+      }
+    ],
+    "feedback:robot_tether": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:rolling_mill": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:fabrico"
+      }
+    ],
+    "feedback:rotary_bearing": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:vinculum"
+      }
+    ],
+    "feedback:rotation_adapter": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:motus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:permutatio"
+      }
+    ],
+    "feedback:saw_blade_mold": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:terra"
+      }
+    ],
+    "feedback:saw_head": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:scram_trip": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:sensus"
+      }
+    ],
+    "feedback:scratch_files": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:sculk_relay": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:praecantatio"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:tenebrae"
+      }
+    ],
+    "feedback:shaft": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:shakudo_block": [
+      {
+        "amount": 50,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 36,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 36,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:shakudo_ingot": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:shakudo_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:sheathed_billet": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:sheave": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:motus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:vinculum"
+      }
+    ],
+    "feedback:shock_capsule": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:aversio"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:shock_plate": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:shovel_head_mold": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:terra"
+      }
+    ],
+    "feedback:sickle_head_mold": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:terra"
+      }
+    ],
+    "feedback:silica_aerogel_block": [
+      {
+        "amount": 27,
+        "aspect": "thaumaturge:vitreus"
+      }
+    ],
+    "feedback:silica_aerogel_ingot": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:vitreus"
+      }
+    ],
+    "feedback:silica_glass_block": [
+      {
+        "amount": 86,
+        "aspect": "thaumaturge:vitreus"
+      },
+      {
+        "amount": 90,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:silica_glass_ingot": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:vitreus"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:silicon_crude_ingot": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:silicon_crude_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:silicon_ingot": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:silicon_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:silver_block": [
+      {
+        "amount": 56,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 65,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 63,
+        "aspect": "thaumaturge:lux"
+      }
+    ],
+    "feedback:silver_ingot": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:lux"
+      }
+    ],
+    "feedback:silver_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:lux"
+      }
+    ],
+    "feedback:slider_joint": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:vinculum"
+      }
+    ],
+    "feedback:small_cog": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:small_pulley": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:motus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:vinculum"
+      }
+    ],
+    "feedback:smelter_tap": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:smeltery_bricks": [
+      {
+        "amount": 35,
+        "aspect": "thaumaturge:terra"
+      },
+      {
+        "amount": 90,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:sodium_block": [
+      {
+        "amount": 21,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 34,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 54,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:sodium_ingot": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:sodium_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:soldering_iron": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:sort_gauge": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:sorting_station": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:soul_resin_block": [
+      {
+        "amount": 35,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 22,
+        "aspect": "thaumaturge:praemunio"
+      }
+    ],
+    "feedback:soul_resin_ingot": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:praemunio"
+      }
+    ],
+    "feedback:spectrometer": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:spent_fuel_pool": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:aqua"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:praemunio"
+      }
+    ],
+    "feedback:stainless_steel_block": [
+      {
+        "amount": 46,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 63,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:stainless_steel_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:stainless_steel_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:star_burner": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:star_seat": [
+      {
+        "amount": 9,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:lux"
+      }
+    ],
+    "feedback:steam_engine": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:motus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:aqua"
+      }
+    ],
+    "feedback:steam_turbine": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:motus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:aqua"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:aer"
+      }
+    ],
+    "feedback:steel_block": [
+      {
+        "amount": 46,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 52,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:steel_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:steel_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:stellite_block": [
+      {
+        "amount": 48,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 90,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:stellite_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:stellite_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:stoker": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:stone_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:terra"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:strike_post": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:aversio"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:herba"
+      }
+    ],
+    "feedback:survey_meter": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:sword_blade": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:synthetic_rubber_block": [
+      {
+        "amount": 29,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 19,
+        "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:synthetic_rubber_ingot": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:temperature_sensor": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:tension_gauge": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:terracotta_shard": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:terra"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:test_strip": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:thaumium_aer_block": [
+      {
+        "amount": 40,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 34,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_aer_ingot": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_aer_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_alienis_block": [
+      {
+        "amount": 39,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:thaumium_alienis_ingot": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:thaumium_alienis_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:thaumium_alkimia_block": [
+      {
+        "amount": 41,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 36,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_alkimia_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_alkimia_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_aqua_block": [
+      {
+        "amount": 41,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 29,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_aqua_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_aqua_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_auram_block": [
+      {
+        "amount": 41,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 36,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_auram_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_auram_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_aversio_block": [
+      {
+        "amount": 41,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 61,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_aversio_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_aversio_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_bestia_block": [
+      {
+        "amount": 41,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 45,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_bestia_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_bestia_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_cognitio_block": [
+      {
+        "amount": 41,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 41,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_cognitio_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_cognitio_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_desiderium_block": [
+      {
+        "amount": 45,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 31,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 36,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_desiderium_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_desiderium_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_exanimis_block": [
+      {
+        "amount": 42,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 31,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 41,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_exanimis_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_exanimis_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_fabrico_block": [
+      {
+        "amount": 43,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 54,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_fabrico_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_fabrico_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_gelum_block": [
+      {
+        "amount": 42,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 36,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_gelum_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_gelum_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_herba_block": [
+      {
+        "amount": 40,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_herba_ingot": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_herba_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_humanus_block": [
+      {
+        "amount": 42,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 43,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_humanus_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_humanus_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_ignis_block": [
+      {
+        "amount": 42,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 41,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_ignis_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_ignis_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_instrumentum_block": [
+      {
+        "amount": 44,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 65,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_instrumentum_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_instrumentum_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_lux_block": [
+      {
+        "amount": 42,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 41,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 36,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_lux_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_lux_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_machina_block": [
+      {
+        "amount": 43,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 54,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_machina_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_machina_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_metallum_block": [
+      {
+        "amount": 45,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 33,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 56,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_metallum_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_metallum_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_mortuus_block": [
+      {
+        "amount": 43,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 36,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 36,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_mortuus_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_mortuus_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_motus_block": [
+      {
+        "amount": 42,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 43,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_motus_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_motus_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_ordo_block": [
+      {
+        "amount": 43,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 54,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_ordo_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_ordo_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_perditio_block": [
+      {
+        "amount": 42,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 29,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:thaumium_perditio_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:thaumium_perditio_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:thaumium_permutatio_block": [
+      {
+        "amount": 43,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 41,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:thaumium_permutatio_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:thaumium_permutatio_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:thaumium_potentia_block": [
+      {
+        "amount": 43,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 36,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 47,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_potentia_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_potentia_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_praecantatio_block": [
+      {
+        "amount": 42,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 41,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_praecantatio_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_praecantatio_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_praemunio_block": [
+      {
+        "amount": 43,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 50,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_praemunio_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_praemunio_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_sensus_block": [
+      {
+        "amount": 39,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 36,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:thaumium_sensus_ingot": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:thaumium_sensus_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:thaumium_spiritus_block": [
+      {
+        "amount": 39,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 41,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_spiritus_ingot": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_spiritus_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_tenebrae_block": [
+      {
+        "amount": 40,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 34,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_tenebrae_ingot": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_tenebrae_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_terra_block": [
+      {
+        "amount": 44,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 59,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_terra_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_terra_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_vacuos_block": [
+      {
+        "amount": 39,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_vacuos_ingot": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_vacuos_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_victus_block": [
+      {
+        "amount": 43,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 45,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_victus_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_victus_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_vinculum_block": [
+      {
+        "amount": 42,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 36,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_vinculum_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_vinculum_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_vitium_block": [
+      {
+        "amount": 42,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 43,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 34,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_vitium_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_vitium_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_vitreus_block": [
+      {
+        "amount": 43,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 27,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 63,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_vitreus_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_vitreus_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_volatus_block": [
+      {
+        "amount": 39,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 38,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_volatus_ingot": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_volatus_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thermometer": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:thorium_block": [
+      {
+        "amount": 60,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 36,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:thorium_fuel_rod": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 9,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:thorium_ingot": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:thorium_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:thorium_tungsten_block": [
+      {
+        "amount": 86,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 90,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:thorium_tungsten_ingot": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:thorium_tungsten_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:thresher": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:herba"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:timer": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:tin_block": [
+      {
+        "amount": 44,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 36,
+        "aspect": "thaumaturge:lux"
+      }
+    ],
+    "feedback:tin_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:lux"
+      }
+    ],
+    "feedback:tin_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:lux"
+      }
+    ],
+    "feedback:tire_hub_large": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:tire_hub_medium": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:motus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:tire_hub_small": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:tire_rubber": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:titanium_6al_4v_block": [
+      {
+        "amount": 34,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 90,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_6al_4v_ingot": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_6al_4v_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_block": [
+      {
+        "amount": 34,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 52,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_carbide_block": [
+      {
+        "amount": 36,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 90,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_carbide_ingot": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_carbide_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_ingot": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:token_reader": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:trade_tap": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:permutatio"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:humanus"
+      }
+    ],
+    "feedback:treatise_binder": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:desiderium"
+      }
+    ],
+    "feedback:treatise_shelf": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:desiderium"
+      }
+    ],
+    "feedback:tube": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:motus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:vinculum"
+      }
+    ],
+    "feedback:tube_junction": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:permutatio"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:tube_mold": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:terra"
+      }
+    ],
+    "feedback:tube_station": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:motus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tuned_eye": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:tungsten_block": [
+      {
+        "amount": 87,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 90,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_carbide_block": [
+      {
+        "amount": 74,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 90,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_carbide_ingot": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_carbide_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_ingot": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:unlearning_token": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:desiderium"
+      }
+    ],
+    "feedback:uranium_block": [
+      {
+        "amount": 87,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 49,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 63,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 18,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:uranium_depleted_block": [
+      {
+        "amount": 87,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 49,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 63,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 18,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:uranium_depleted_ingot": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:uranium_depleted_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:uranium_enriched_block": [
+      {
+        "amount": 87,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 49,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 63,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 18,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:uranium_enriched_ingot": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:uranium_enriched_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:uranium_glass_block": [
+      {
+        "amount": 68,
+        "aspect": "thaumaturge:vitreus"
+      },
+      {
+        "amount": 90,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:uranium_glass_ingot": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:vitreus"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:uranium_ingot": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:uranium_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:usb_drive": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:usb_port": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:vacuum_dryer": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:vacuos"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:aer"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:vacuum_pump": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:vacuos"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:valve": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:aqua"
+      }
+    ],
+    "feedback:vanadium_block": [
+      {
+        "amount": 40,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 33,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:vanadium_ingot": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:vanadium_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:vent_valve": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:vessel_port": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ignis"
+      }
+    ],
+    "feedback:vice": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:vis_tap": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:auram"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:voxel_case": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:whiplash": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:whisker": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:wick": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:wide_tube": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:vinculum"
+      }
+    ],
+    "feedback:wire_drawer": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:fabrico"
+      }
+    ],
+    "feedback:woods_metal_block": [
+      {
+        "amount": 52,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 43,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 20,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:woods_metal_ingot": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:woods_metal_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:woodworking_table": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:cognitio"
+      }
+    ],
+    "feedback:wrench": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:wrought_iron_block": [
+      {
+        "amount": 46,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 41,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 32,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:wrought_iron_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:wrought_iron_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:xp_meter": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:instrumentum"
+      }
+    ],
+    "feedback:zinc_block": [
+      {
+        "amount": 44,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:zinc_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:zinc_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ]
+  }
+}
