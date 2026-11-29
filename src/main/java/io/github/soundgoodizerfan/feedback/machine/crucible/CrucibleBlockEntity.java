@@ -81,7 +81,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  * arrived at by stacking blocks against it. Neither is "+50% anything"; both are things you could
  * point at.
  */
-public class CrucibleBlockEntity extends io.github.soundgoodizerfan.feedback.machine.vessel.ThermalVesselCore implements net.minecraft.world.MenuProvider, io.github.soundgoodizerfan.feedback.machine.Wearing, ChargeVessel {
+public class CrucibleBlockEntity extends io.github.soundgoodizerfan.feedback.machine.vessel.ThermalVesselCore implements net.minecraft.world.MenuProvider, io.github.soundgoodizerfan.feedback.machine.Wearing, ChargeVessel, io.github.soundgoodizerfan.feedback.modular.bake.FigureHolder {
 
     /** How often the vessel looks around to see what has been built against it. */
     private static final int INSULATION_RECHECK_INTERVAL = 20;
@@ -101,6 +101,11 @@ public class CrucibleBlockEntity extends io.github.soundgoodizerfan.feedback.mac
 
     public CrucibleBlockEntity(BlockPos pos, BlockState state) {
         super(FBlockEntities.CRUCIBLE.get(), pos, state);
+    }
+
+    @Override
+    public io.github.soundgoodizerfan.feedback.modular.bake.FigureStore figures() {
+        return figures;
     }
 
     /** The slots and tank a built crucible's figures give, applied once they are known: the charge list is resized, keeping what it held. */

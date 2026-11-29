@@ -15,11 +15,13 @@ C is a [Small Cog](Cogs.md), P is a [Bronze Plate](Mechanical_Hammer.md) and S i
 
 The shaft goes in the **back** and the machine sits at the **front**. If you place it next to a shaft, it automatically faces away from the shaft so it's the right way round. Otherwise its front faces away from the block you clicked.
 
+It is an open frame, so you can watch it work. The shaft and cog at the back turn with the shaft behind them. A disc turns once per stroke, and a pin on it works a rod and a **ram** that slides into the machine in front.
+
 The linkage puts the load of whatever it's driving onto your shaft network. A hammer behind a linkage costs as much power as it would anywhere else.
 
 ## Throw
 
-The linkage has one setting: its **throw**, **long** or **short**. **Right-click** it to switch. New linkages start on **long**. Jade shows the current throw.
+The linkage has one setting: its **throw**, **long** or **short**. **Right-click** it to switch. A linkage you place starts on **long**. The disc has two pin holes, and switching moves the pin to the other one: on long the ram travels farther. Jade shows the current throw.
 
 Throw doesn't change how much work gets done over time. It changes **how hard each stroke lands**:
 

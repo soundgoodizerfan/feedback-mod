@@ -842,7 +842,8 @@ public class FBlocks {
             () -> new GalvanicCellBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_ORANGE)
                     .strength(1.5f)
-                    .sound(SoundType.COPPER), Feedback.id("zinc"), Feedback.id("copper")));
+                    .sound(SoundType.COPPER)
+                    .noOcclusion(), Feedback.id("zinc"), Feedback.id("copper")));
 
     /**
      * Cells in series come as a pre-built pack per band, never as a stack of any size (user ruling, 2026-10-23): this
@@ -906,7 +907,8 @@ public class FBlocks {
             () -> new DynamotorBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_ORANGE)
                     .strength(2.0f)
-                    .sound(SoundType.METAL)));
+                    .sound(SoundType.METAL)
+                    .noOcclusion()));
 
     /** Eu to Thermal: a heating element built from a wire (a modular block). See {@code CoilBlockEntity}. */
     public static final DeferredBlock<CoilBlock> HEATING_COIL = BLOCKS.register("heating_coil",
@@ -920,7 +922,8 @@ public class FBlocks {
             () -> new BreakerBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_GRAY)
                     .strength(1.5f)
-                    .sound(SoundType.METAL)));
+                    .sound(SoundType.METAL)
+                    .noOcclusion()));
 
     /** Redstone coherer: a spark welds it into a wire, a tap frees it. See {@code CohererBlockEntity}. */
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.detector.CohererBlock> COHERER = BLOCKS.register("coherer",

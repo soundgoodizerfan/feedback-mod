@@ -313,6 +313,11 @@ public class FBlockEntities {
                     .of(BellowsBlockEntity::new, FBlocks.BELLOWS.get())
                     .build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.bellows.HandBellowsBlockEntity>> HAND_BELLOWS =
+            BLOCK_ENTITIES.register("hand_bellows", () -> BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.machine.bellows.HandBellowsBlockEntity::new, FBlocks.HAND_BELLOWS.get())
+                    .build(null));
+
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BimetallicStripBlockEntity>> BIMETALLIC_STRIP =
             BLOCK_ENTITIES.register("bimetallic_strip", () -> BlockEntityType.Builder
                     .of(BimetallicStripBlockEntity::new, FBlocks.BIMETALLIC_STRIP.get())

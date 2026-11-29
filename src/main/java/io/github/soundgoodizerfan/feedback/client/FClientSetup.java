@@ -94,7 +94,7 @@ public class FClientSetup {
         event.registerBlockEntityRenderer(FBlockEntities.CABLE.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.VALVE.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.BOILER.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
-        event.registerBlockEntityRenderer(FBlockEntities.COMPRESSOR.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
+        event.registerBlockEntityRenderer(FBlockEntities.COMPRESSOR.get(), io.github.soundgoodizerfan.feedback.client.render.MachinePartsRenderer.Renderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.ROTARY_BEARING.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.CONTROLLER.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.ELECTRIC_CONTROLLER.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
@@ -102,6 +102,9 @@ public class FClientSetup {
         event.registerBlockEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FVehicles.ENGINE_ENTITY.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
         event.registerBlockEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FVehicles.TRANSMISSION_ENTITY.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.MECHANICAL_HAMMER.get(), MechanicalHammerRenderer::new);
+        event.registerBlockEntityRenderer(FBlockEntities.CRANK_LINKAGE.get(), io.github.soundgoodizerfan.feedback.client.render.CrankLinkageRenderer::new);
+        event.registerBlockEntityRenderer(FBlockEntities.BELLOWS.get(), io.github.soundgoodizerfan.feedback.client.render.BellowsRenderer::new);
+        event.registerBlockEntityRenderer(FBlockEntities.HAND_BELLOWS.get(), io.github.soundgoodizerfan.feedback.client.render.HandBellowsRenderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.PHOSPHOR_SCREEN.get(), io.github.soundgoodizerfan.feedback.client.render.PhosphorTraceRenderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.PITON.get(), io.github.soundgoodizerfan.feedback.client.combat.LineRenderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.FEAST.get(), io.github.soundgoodizerfan.feedback.client.render.FeastRenderer::new);
@@ -128,9 +131,9 @@ public class FClientSetup {
         event.registerBlockEntityRenderer(FBlockEntities.CLUTCH.get(), io.github.soundgoodizerfan.feedback.client.render.ClutchRenderer::new);
         event.registerBlockEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FWeapons.MIXER_ENTITY.get(), io.github.soundgoodizerfan.feedback.client.render.MixerRenderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.OVERSPEED_TRIP.get(), RotatingRenderer::new);
-        event.registerBlockEntityRenderer(FBlockEntities.STEAM_ENGINE.get(), RotatingRenderer::new);
-        event.registerBlockEntityRenderer(FBlockEntities.STEAM_TURBINE.get(), RotatingRenderer::new);
-        event.registerBlockEntityRenderer(FBlockEntities.PUMP.get(), RotatingRenderer::new);
+        event.registerBlockEntityRenderer(FBlockEntities.STEAM_ENGINE.get(), io.github.soundgoodizerfan.feedback.client.render.MachinePartsRenderer.Renderer::new);
+        event.registerBlockEntityRenderer(FBlockEntities.STEAM_TURBINE.get(), io.github.soundgoodizerfan.feedback.client.render.MachinePartsRenderer.Renderer::new);
+        event.registerBlockEntityRenderer(FBlockEntities.PUMP.get(), io.github.soundgoodizerfan.feedback.client.render.MachinePartsRenderer.Renderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.GEARBOX.get(), SpinningParts.Renderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.ROTATION_ADAPTER.get(), SpinningParts.Renderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.ROBOT_ARM.get(),
@@ -141,8 +144,9 @@ public class FClientSetup {
         event.registerBlockEntityRenderer(FBlockEntities.PULLEY.get(), PulleyRenderer::new);
 
         event.registerBlockEntityRenderer(FBlockEntities.MECHANICAL_PRESS.get(), WorkpieceRenderer::new);
-        event.registerBlockEntityRenderer(FBlockEntities.ROLLING_MILL.get(), WorkpieceRenderer::new);
-        event.registerBlockEntityRenderer(FBlockEntities.WIRE_DRAWER.get(), WorkpieceRenderer::new);
+        event.registerBlockEntityRenderer(FBlockEntities.ROLLING_MILL.get(), io.github.soundgoodizerfan.feedback.client.render.ShapedPartsRenderer.Mill::new);
+        event.registerBlockEntityRenderer(FBlockEntities.WIRE_DRAWER.get(), io.github.soundgoodizerfan.feedback.client.render.ShapedPartsRenderer.Drawer::new);
+        event.registerBlockEntityRenderer(FBlockEntities.DYNAMOTOR.get(), io.github.soundgoodizerfan.feedback.client.render.ShapedPartsRenderer.Armature::new);
         event.registerBlockEntityRenderer(FBlockEntities.LATHE.get(), WorkpieceRenderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.VICE.get(), io.github.soundgoodizerfan.feedback.client.render.ViceRenderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.FIREBOX.get(), io.github.soundgoodizerfan.feedback.client.render.FireboxRenderer::new);
@@ -176,9 +180,6 @@ public class FClientSetup {
         rotatingVisual(FBlockEntities.WATER_WHEEL.get());
         rotatingVisual(io.github.soundgoodizerfan.feedback.registry.FAutomation.FISH_WHEEL_ENTITY.get());
         rotatingVisual(FBlockEntities.OVERSPEED_TRIP.get());
-        rotatingVisual(FBlockEntities.STEAM_ENGINE.get());
-        rotatingVisual(FBlockEntities.STEAM_TURBINE.get());
-        rotatingVisual(FBlockEntities.PUMP.get());
         rotatingVisual(FBlockEntities.PULLEY.get());
     }
 

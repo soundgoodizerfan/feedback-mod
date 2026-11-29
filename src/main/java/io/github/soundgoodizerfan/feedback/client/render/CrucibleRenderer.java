@@ -5,8 +5,10 @@ package io.github.soundgoodizerfan.feedback.client.render;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
+import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.core.thermal.Incandescence;
 import io.github.soundgoodizerfan.feedback.machine.crucible.CrucibleBlockEntity;
+import io.github.soundgoodizerfan.feedback.modular.type.MaterialColors;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
@@ -35,10 +37,10 @@ import java.util.List;
  */
 public class CrucibleRenderer implements BlockEntityRenderer<CrucibleBlockEntity> {
 
-    private static final ResourceLocation SIDE = ResourceLocation.parse("feedback:block/terracotta_tile_large");
-    private static final ResourceLocation INSIDE = ResourceLocation.parse("feedback:block/brick_refractory");
+    private static final ResourceLocation SIDE = ResourceLocation.parse("feedback:block/crucible_wall");
+    private static final ResourceLocation INSIDE = ResourceLocation.parse("feedback:block/crucible_inside");
     private static final ResourceLocation WHITE = ResourceLocation.withDefaultNamespace("block/white_concrete");
-    private static final int CLAY = 0xFFFFFF, LUMP = 0x8C8C8C;
+    private static final int LUMP = 0x8C8C8C;
     private static final float U = 1f / 16f;
     /** Lump spots on the floor, in units from the pot's centre; one per charge slot, first slots first. */
     private static final int[][] LUMPS = {{-2, -2}, {1, -2}, {-2, 1}, {1, 1}, {-1, -1}, {0, 0}};
@@ -75,13 +77,16 @@ public class CrucibleRenderer implements BlockEntityRenderer<CrucibleBlockEntity
         Matrix4f m = pose.last().pose();
         CrucibleShape shape = CrucibleShape.of(crucible.shownTankMb(), crucible.shownWallMass());
         int w = shape.width(), h = shape.height(), t = shape.wall();
-        int clay = SkilletRenderer.lerp(CLAY, tint, mix);
+        // The shell's own material; a pot built from nothing takes FigureTint's fallback, as its item does.
+        var design = crucible.figures().design();
+        var part = design == null ? null : design.part("S");
+        int clay = SkilletRenderer.lerp(MaterialColors.of(part == null ? Feedback.id("copper") : part.material()), tint, mix);
 
         // Mirrors scripts/crucible_model.py: a square box, straight walls, flat rim, floor slab the full width.
         int ow = w + 2;
         slab(quads, m, side, 8 - ow / 2, 0, 8 + ow / 2, 2 + t, clay, lit);
         ring(quads, m, side, 2 + t, h, ow, t, clay, lit);
-        slab(quads, m, inside, 8 - (ow - 2 * t) / 2, 2 + t, 8 + (ow - 2 * t) / 2, 2 + t, SkilletRenderer.lerp(0xC8C8C8, tint, mix), lit);
+        slab(quads, m, inside, 8 - (ow - 2 * t) / 2, 2 + t, 8 + (ow - 2 * t) / 2, 2 + t, clay, lit);
 
         // The charge, one lump a slot, sitting on the floor.
         List<ItemStack> charge = crucible.getContents();

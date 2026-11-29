@@ -1,6 +1,34 @@
 {
-  "variants": {
-    "tripped=false": { "model": "feedback:block/bimetallic_strip" },
-    "tripped=true":  { "model": "feedback:block/bimetallic_strip_tripped" }
+ "variants": {
+  "facing=north,tripped=false": {
+   "model": "feedback:block/bimetallic_strip"
+  },
+  "facing=north,tripped=true": {
+   "model": "feedback:block/bimetallic_strip_tripped"
+  },
+  "facing=south,tripped=false": {
+   "model": "feedback:block/bimetallic_strip",
+   "y": 180
+  },
+  "facing=south,tripped=true": {
+   "model": "feedback:block/bimetallic_strip_tripped",
+   "y": 180
+  },
+  "facing=west,tripped=false": {
+   "model": "feedback:block/bimetallic_strip",
+   "y": 270
+  },
+  "facing=west,tripped=true": {
+   "model": "feedback:block/bimetallic_strip_tripped",
+   "y": 270
+  },
+  "facing=east,tripped=false": {
+   "model": "feedback:block/bimetallic_strip",
+   "y": 90
+  },
+  "facing=east,tripped=true": {
+   "model": "feedback:block/bimetallic_strip_tripped",
+   "y": 90
   }
+ }
 }

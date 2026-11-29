@@ -71,12 +71,6 @@ public class MechanicalHammerBlock extends Block implements EntityBlock {
         return SHAPE;
     }
 
-    /** A block event for the stroke animation: Block does not hand these to its block entity the way BaseEntityBlock does. */
-    @Override
-    protected boolean triggerEvent(BlockState state, Level level, BlockPos pos, int id, int param) {
-        return level.getBlockEntity(pos) instanceof MechanicalHammerBlockEntity hammer && hammer.triggerEvent(id, param);
-    }
-
     /**
      * Vanilla calls this even when the hand is empty, and only falls through to
      * {@link #useWithoutItem} when told to with PASS_TO_DEFAULT_BLOCK_INTERACTION. Returning
