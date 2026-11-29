@@ -72,7 +72,7 @@ public final class VesselTuning {
     public static final Conductance HEARTH_LEAK = new Conductance(0.06f);
 
     /** Invented. Chance per tick, per unit of how far over its oxidation temperature (as a share of it) a piece of raw stock sits in a Hearth, that one piece scales away. */
-    public static final float HEARTH_SCALE_RATE = 0.0085f;
+    public static final float HEARTH_SCALE_RATE = 0.0008f;
 
     /** Invented. How many items a crucible holds. Two, because carburizing needs iron and carbon. */
     public static final int CRUCIBLE_SLOTS = 2;
