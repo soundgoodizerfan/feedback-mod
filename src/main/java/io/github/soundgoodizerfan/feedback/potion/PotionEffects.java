@@ -101,7 +101,7 @@ public final class PotionEffects {
         } else if (is(id, FEffects.SECOND_WIND)) {
             // Only a player has stamina: an instant refill, no wind to repay.
             if (body instanceof net.minecraft.server.level.ServerPlayer sp)
-                Stamina.gain(sp, Stamina.MAX * PotionTuning.SECOND_WIND_REFILL * (amplifier + 1) * near);
+                Stamina.gain(sp, Stamina.max(sp) * PotionTuning.SECOND_WIND_REFILL * (amplifier + 1) * near);
         } else if (is(id, FEffects.SLIPSTREAM) && !player)
             body.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN,
                     PotionTuning.SLIPSTREAM_STUMBLE * (amplifier + 1), 0));

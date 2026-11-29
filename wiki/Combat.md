@@ -69,7 +69,11 @@ The radial opens with its five wedges arriving one after another, clockwise, eac
 
 A cast needs the skill, to be rearmed (each lists its own rearm: a timer, a landed blow, a stagger, a parry) and enough **stamina**.
 
-Stamina is the one meter in the combat kit. It runs to **100**. A second and a quarter after you last spent any, it refills at **0.6 a tick** (about 12 a second), and refilling costs hunger: a full bar is about 3 hunger points. A wall kick spends 10, a kick spends stamina too, and most casts 15 to 30.
+Stamina is the one meter in the combat kit. The bar starts at **100** and [grows with training](#training-stamina). A second and a quarter after you last spent any, it refills at **0.6 a tick** (about 12 a second), and refilling costs hunger: every 100 stamina refilled is about 3 hunger points. A bigger bar refills at the same speed, so it takes longer to fill. A wall kick spends 10, a kick spends stamina too, and most casts 15 to 30.
+
+### Training stamina
+
+Spending stamina, on casts, held casts, kicks, wall kicks or anything else that uses it, trains the bar. Each point of size it gains takes more spending than the one before, up to a ceiling of **150**. Only the stamina you actually pay counts, so a discounted cost trains by the discounted amount. The action bar reads "Your stamina has grown to" and the size each time it grows. The growth is permanent and survives death.
 
 ## Roll
 

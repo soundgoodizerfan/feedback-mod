@@ -31,7 +31,7 @@ Every landed blow pays the pool of the weapon's strongest suit (the words on its
 Many nodes unlock a **cast**: a technique you slot into one of five **cast slots** (keys default to **Z**, **Y** and **G** for the first three; the radial on **C** also fires them) on the Equip tab of the skill screen, then fire with that key. Nodes that are not casts are **riders** (they change what a blow, parry or roll does) or plain **figures** (a number nudged). Nodes in the skill screen show their own icons.
 
 - **Gun casts kick.** Every cast that fires a gun (Walking fire, Snap volley, Suppressing fire, Quick draw, Called shot, Point blank, Muzzle flash, Disarm shot, and the free shot from Chamber) kicks your view like a pulled trigger, on top of spending the round and heating the barrel. Mark and fire turns your camera to each mark itself and gives no view kick.
-- **Stamina** is the one meter. It runs to 100; each cast spends some (its cost is in its description). After about a second without spending it refills, and refilling costs a little hunger.
+- **Stamina** is the one meter. Each cast spends some (its cost is in its description), and spending it [trains a bigger bar](Combat.md#training-stamina). After about a second without spending it refills, and refilling costs a little hunger.
 - **Rearm.** A cast that fires is *spent* until its rearm happens: a timer, a landed blow, a landed parry or staggering something. Each node lists its own; a node with none shares the clock of the node it requires.
 - Some nodes sit in an **exclusive group**: you can own only one of them at a time (respec to swap). Some need a **trait** on the weapon and do nothing without it.
 
@@ -245,7 +245,7 @@ Proficiency: survive. Healing, breath, heat, getting out of trouble. Pool `profi
 
 | Node | Cost | Needs | Does |
 | --- | --- | --- | --- |
-| Field dressing | 25 |  | Held cast: stand still and hold the key to bind your wounds. Health comes back while you hold it, and stamina drains 25 a second, so a full bar buys about four hearts. Moving, taking damage, full health or an empty bar ends it: it is for between fights. Rearms on the clock. *(once used, rearms on a timer.)* |
+| Field dressing | 25 |  | Held cast: stand still and hold the key to bind your wounds. Health comes back while you hold it, and stamina drains 25 a second, so 100 stamina buys about four hearts. Moving, taking damage, full health or an empty bar ends it: it is for between fights. Rearms on the clock. *(once used, rearms on a timer.)* |
 | Quarry breath | 45 | Field dressing | Killing at range with a bow or crossbow, 6 blocks or more away, gives stamina back by the arrow's energy. |
 | Blood up | 35 | Field dressing | Warm muscles: three hits in a row, each within three seconds of the last, with no damage taken between, raise your stamina regain for eight seconds. It heals nothing. Taking a hit breaks the run. Rearms on the clock. *(once used, rearms on a timer.)* |
 | Second breath | 40 | Field dressing | Cast: a deep breath that refills stamina to sixty and pauses its regen, as a rest does. Worn armor presses on the chest: heavy plate breathes to about forty. Costs no stamina; rearms when you land a blow. *(once used, rearms on a landed blow.)* |
