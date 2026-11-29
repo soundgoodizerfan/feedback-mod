@@ -87,6 +87,7 @@ if (thaumaturgeApi.exists()) {
     dependencies { compileOnly files(thaumaturgeApi) }
 } else {
     sourceSets.main.java.exclude 'io/github/soundgoodizerfan/feedback/compat/thaumaturge/api/**'
+    logger.warn('\n!!! libs/thaumaturge-api.jar MISSING: this build has NO Thaumaturge integration (wand parts, aspects). Run scripts/build_thaumaturge_api.sh <Thaumaturge source>.\n')
 }
 
 // Mods we want present in the dev client but never in our jar and never in our
