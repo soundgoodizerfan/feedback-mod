@@ -68,13 +68,19 @@ Readouts follow the instrument rule: a requirement printed on a part shows exact
 
 ## Thaumaturge
 
-**Optional.** With the **Thaumaturge** mod installed (a Thaumcraft port with aspects and a Thaumometer for scanning), nearly every Feedback item carries Thaumaturge aspects, so scanning them works as it does for any other item. Amounts differ from item to item. Without Thaumaturge, nothing changes.
+**Optional.** With the **Thaumaturge** mod installed (a Thaumcraft port with aspects and a Thaumometer for scanning), nearly every Feedback item carries Thaumaturge aspects, so you can scan it with the Thaumometer. Amounts differ from item to item. [Modular items and parts](#scanning-modular-items-and-parts) are scanned build by build. Without Thaumaturge, nothing changes.
 
 ### Vanilla items and replacements
 
 Vanilla items carry the aspects Thaumaturge gives them. A vanilla item whose vanilla recipe Feedback removes scans with the aspects that recipe gives.
 
 These Feedback items scan exactly as the vanilla thing they replace, whatever they are built from: [Furnace, Smoker and Blast Furnace](Furnaces.md), [Enchanting Table](Enchanting_Table.md), [campfires](Campfire.md), [Smithing Table](Smithing_Table.md), [Stonecutter](Stonecutter.md), [Brewing Stand](Brewing_Stand.md), [Anvil](Anvil.md), [Lamp](Lamp.md), [Hopper](Hopper.md), [Dropper and Dispenser](Dropper_and_Dispenser.md), [Note Block](Note_Block.md), [Piston](Piston.md), Observer, Fill Gauge (as the comparator), [Bed](Bed.md), bow, crossbow, shield and shears.
+
+### Scanning modular items and parts
+
+A [modular item](Tools_and_Weapons.md) or part is a separate scan subject for each combination of materials in its part roles. Each combination on a given item can be scanned once, granting its aspects, and shows those aspects once you have scanned it. A hafted tool with a different head or handle material is therefore another thing to scan.
+
+Part counts, shapes, forging quality and wear make no difference: two items that differ only in these count as the same subject. The [replacements for vanilla items](#vanilla-items-and-replacements) scan once each, whatever they are built from.
 
 ### Crafted items
 
