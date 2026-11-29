@@ -62,6 +62,8 @@ public class BlueprintTableMenu extends AbstractContainerMenu {
     private final Container round = new SimpleContainer(1);
     /** The treatise volumes the player holds here (bits of {@link School#bit}), kept by the server and synced, so the screen can leave out what cannot be drawn. */
     private final net.minecraft.world.inventory.DataSlot schools = net.minecraft.world.inventory.DataSlot.standalone();
+    /** The blueprints on shelves touching the table: one may be picked as the copy source and to open on the sheet. */
+    private final ShelfBlueprints shelf = new ShelfBlueprints();
     private final Player player;
     /** Which role rows the screen draws a material for; the other sample slots are inactive. Client side only. */
     private List<Boolean> shown = List.of();
@@ -131,6 +133,14 @@ public class BlueprintTableMenu extends AbstractContainerMenu {
         });
         for (int column = 0; column < 9; column++)
             addSlot(new Slot(inventory, column, HOTBAR_X + column * 18, HOTBAR_Y));
+        shelf.register(this::addSlot, this::addDataSlot);
+        if (!player.level().isClientSide)
+            shelf.refresh(access);
+    }
+
+    /** The shelved blueprints and the pick. */
+    public ShelfBlueprints shelf() {
+        return shelf;
     }
 
     /** The schools the player holds a treatise of, as the server last said. */
@@ -140,8 +150,10 @@ public class BlueprintTableMenu extends AbstractContainerMenu {
 
     @Override
     public void broadcastChanges() {
-        if (player instanceof net.minecraft.server.level.ServerPlayer)
+        if (player instanceof net.minecraft.server.level.ServerPlayer) {
             schools.set(Treatises.mask(player, access));
+            shelf.refresh(access);
+        }
         super.broadcastChanges();
     }
 
@@ -248,13 +260,18 @@ public class BlueprintTableMenu extends AbstractContainerMenu {
     public boolean clickMenuButton(Player player, int id) {
         if (id == BTN_COPY) {
             // Copying needs no treatise: it is the same drawing, onto blank paper. The original stays.
-            ItemStack from = source.getItem(0), onto = paper.getItem(0);
+            ItemStack from = shelf.resolve(source.getItem(0)), onto = paper.getItem(0);
             if (!from.isEmpty() && !onto.isEmpty() && onto.is(net.minecraft.world.item.Items.PAPER)) {
                 paper.setItem(0, from.copyWithCount(1));
                 broadcastChanges();
                 send(player, Component.translatable("message.feedback.blueprint_table.copied"));
             } else
                 send(player, Component.translatable("message.feedback.blueprint_table.cannot_copy"));
+            return true;
+        }
+        if (id >= ShelfBlueprints.BTN_PICK && id < ShelfBlueprints.BTN_PICK + ShelfBlueprints.MAX) {
+            shelf.choose(id - ShelfBlueprints.BTN_PICK);
+            broadcastChanges();
             return true;
         }
         if (id != BTN_CLEAR)
@@ -287,8 +304,10 @@ public class BlueprintTableMenu extends AbstractContainerMenu {
         ItemStack held = slot.getItem();
         ItemStack moved = held.copy();
         int hotbar = 3 + ROLE_SLOTS;
+        if (index >= hotbar + 9)
+            return ItemStack.EMPTY; // a shelf mirror slot
         if (index < hotbar) {
-            if (!moveItemStackTo(held, hotbar, slots.size(), true))
+            if (!moveItemStackTo(held, hotbar, hotbar + 9, true))
                 return ItemStack.EMPTY;
         } else if (held.is(FTags.BLUEPRINT_PAPER)) {
             if (!moveItemStackTo(held, 0, 1, false))

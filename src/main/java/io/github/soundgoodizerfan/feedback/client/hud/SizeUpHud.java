@@ -9,7 +9,9 @@ import io.github.soundgoodizerfan.feedback.client.ClientSettings;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiStyle;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.math.Axis;
+import net.minecraft.resources.ResourceLocation;
 import org.joml.Matrix4f;
 import org.joml.Vector4f;
 
@@ -46,6 +48,8 @@ public final class SizeUpHud {
 
     private static final GuiSkin SKIN = GuiSkin.VANILLA;
     private static final int SNAP_MS = 180, CARD_W = 104;
+    private static final ResourceLocation ARMOUR_FULL = ResourceLocation.withDefaultNamespace("hud/armor_full"),
+            ARMOUR_HALF = ResourceLocation.withDefaultNamespace("hud/armor_half"), TOUGHNESS = Feedback.id("hud/toughness");
     private static final Map<Integer, Snap> SNAPS = new HashMap<>();
     private static final Matrix4f VIEW = new Matrix4f();
     private static boolean haveView;
@@ -203,14 +207,18 @@ public final class SizeUpHud {
         float hp = t.getHealth(), max = Math.max(1f, t.getMaxHealth());
         SKIN.bar(g, x + 6, y + 16, CARD_W - 12, 6, Mth.clamp(hp / max, 0f, 1f), -1f, 0xFFB03030);
         g.drawString(mc.font, Math.round(hp) + "/" + Math.round(max), x + 6, y + 24, dim, false);
-        // Armour in pips of two points; toughness in diamonds.
-        int armour = Math.min(10, Math.round(t.getArmorValue() / 2f)), tough = Math.min(6, Math.round((float) t.getAttributeValue(Attributes.ARMOR_TOUGHNESS)));
-        int px = x + CARD_W - 6 - armour * 5 - (tough > 0 ? tough * 4 + 4 : 0);
-        for (int i = 0; i < armour; i++)
-            g.fill(px + i * 5, y + 25, px + i * 5 + 4, y + 31, (Math.round(255 * alpha) << 24) | 0x6E7C8C);
-        px += armour * 5 + 4;
+        // Armour as the HUD's armour icons (a half icon for an odd point), toughness as small shields, all drawn 6 px.
+        int points = Math.min(20, t.getArmorValue()), tough = Math.min(6, Math.round((float) t.getAttributeValue(Attributes.ARMOR_TOUGHNESS)));
+        int icons = (points + 1) / 2;
+        int px = x + CARD_W - 6 - icons * 5 - (tough > 0 ? tough * 5 + 3 : 0) - 1;
+        RenderSystem.enableBlend();
+        g.setColor(1f, 1f, 1f, alpha);
+        for (int i = 0; i < icons; i++)
+            g.blitSprite(i == icons - 1 && (points & 1) == 1 ? ARMOUR_HALF : ARMOUR_FULL, px + i * 5, y + 24, 6, 6);
+        px += icons * 5 + 3;
         for (int i = 0; i < tough; i++)
-            g.fill(px + i * 4, y + 26, px + i * 4 + 3, y + 30, (Math.round(255 * alpha) << 24) | 0xE0C060);
+            g.blitSprite(TOUGHNESS, px + i * 5, y + 24, 6, 6);
+        g.setColor(1f, 1f, 1f, 1f);
         int cy = y + 34;
         if (chips.isEmpty())
             g.drawString(mc.font, Component.translatable("hud.feedback.size_up.closed"), x + 6, cy, dim, false);

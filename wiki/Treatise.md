@@ -93,7 +93,7 @@ Without a volume, the types it covers are left out of the Blueprint Table's type
 
 ## Treatise Binder and Shelf
 
-The Treatise Binder and the Treatise Shelf carry treatises so that the [Blueprint Table](Blueprint_Table.md) and the [Engineering Table](Engineering_Table.md) count them as held. Both take only treatises.
+The Treatise Binder and the Treatise Shelf carry treatises so that the [Blueprint Table](Blueprint_Table.md) and the [Engineering Table](Engineering_Table.md) count them as held. The binder takes only treatises; the shelf also holds binders and blueprints.
 
 ### Treatise Binder
 
@@ -110,7 +110,7 @@ Click a treatise onto the binder to put it in. Click the binder on an empty slot
 
 ### Treatise Shelf
 
-A shelf of 9 slots that opens like a chest. It takes only treatises and binders. Placed touching a Blueprint Table or an Engineering Table, what it holds counts as held by whoever draws or assembles there. Its contents drop when it is broken.
+A shelf of 18 slots that opens like a chest. It takes treatises, binders and blueprints (blueprint sheets and [Blueprint Books](Blueprint_Table.md#blueprint-book)) in any slot. Placed touching a Blueprint Table or an Engineering Table, the treatises it holds count as held by whoever draws or assembles there, and its blueprints are listed on the table to pick from (see [Blueprint Table](Blueprint_Table.md#blueprints-on-shelves)). Its contents drop when it is broken.
 
 ```
 P P P
