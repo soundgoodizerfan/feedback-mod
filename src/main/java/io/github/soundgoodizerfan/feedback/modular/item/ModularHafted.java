@@ -105,18 +105,13 @@ public class ModularHafted extends MaceItem implements Modular, HandTool {
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         ModularTooltip.add(stack, tooltip);
         if (ModularHandTool.blow(stack) > 0)
-            tooltip.add(Component.translatable("tooltip.feedback.hand_swing",
-                    Component.translatable("tooltip.feedback.hand_swing." + ModularHandTool.swing(stack).name().toLowerCase(Locale.ROOT)),
-                    Units.figure(getStrength(stack))).withStyle(ChatFormatting.GRAY));
+            tooltip.add(Component.translatable("tooltip.feedback.hand_swing", Units.figure(getStrength(stack))).withStyle(ChatFormatting.GRAY));
     }
 
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
         ModularStacks.tick(stack, level);
         HandWork.sweep(stack, entity);
-        if (!level.isClientSide && entity instanceof Player player && ModularHandTool.blow(stack) > 0
-                && ModularHandTool.swing(stack).within(player) != ModularHandTool.swing(stack))
-            stack.set(FDataComponents.HAND_SWING, ModularHandTool.swing(stack).within(player));
     }
 
     @Override
@@ -367,7 +362,7 @@ public class ModularHafted extends MaceItem implements Modular, HandTool {
 
     @Override
     public St getStrength(ItemStack stack) {
-        return ModularHandTool.of(stack, ModularHandTool.swing(stack));
+        return ModularHandTool.of(stack, io.github.soundgoodizerfan.feedback.item.ItemTuning.HAND_SWING_ST);
     }
 
     @Override

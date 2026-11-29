@@ -27,8 +27,7 @@ public final class ToolScroll {
     public static void onScroll(InputEvent.MouseScrollingEvent event) {
         Player player = Minecraft.getInstance().player;
         if (player == null || Minecraft.getInstance().screen != null || !player.isShiftKeyDown()
-                || !(player.getMainHandItem().getItem() instanceof io.github.soundgoodizerfan.feedback.item.DataConnectorItem
-                        || io.github.soundgoodizerfan.feedback.modular.item.ModularHandTool.strikes(player.getMainHandItem()))
+                || !(player.getMainHandItem().getItem() instanceof io.github.soundgoodizerfan.feedback.item.DataConnectorItem)
                 || event.getScrollDeltaY() == 0)
             return;
         event.setCanceled(true);

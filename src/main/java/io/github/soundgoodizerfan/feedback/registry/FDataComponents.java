@@ -285,13 +285,6 @@ public class FDataComponents {
                     .networkSynchronized(ByteBufCodecs.FLOAT)
                     .build());
 
-    /** How hard a hand tool is being swung; chosen by sneak-scroll. Absent is an ordinary blow. */
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.item.HandSwing>> HAND_SWING =
-            COMPONENTS.register("hand_swing", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.item.HandSwing>builder()
-                    .persistent(io.github.soundgoodizerfan.feedback.item.HandSwing.CODEC)
-                    .networkSynchronized(io.github.soundgoodizerfan.feedback.item.HandSwing.STREAM_CODEC)
-                    .build());
-
     /** The workpiece a hand tool holds while its use is held ({@code item/HandWork}); absent when the tool is idle. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.world.item.ItemStack>> HAND_WORK =
             COMPONENTS.register("hand_work", () -> DataComponentType.<net.minecraft.world.item.ItemStack>builder()

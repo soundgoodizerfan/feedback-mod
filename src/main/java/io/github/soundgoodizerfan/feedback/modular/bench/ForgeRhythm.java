@@ -10,7 +10,8 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 import io.github.soundgoodizerfan.feedback.core.unit.St;
-import io.github.soundgoodizerfan.feedback.item.HandSwing;
+import io.github.soundgoodizerfan.feedback.core.FTuning;
+import io.github.soundgoodizerfan.feedback.item.ItemTuning;
 import io.github.soundgoodizerfan.feedback.process.Deformation;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
@@ -157,12 +158,12 @@ public final class ForgeRhythm {
 
         /** A player's: the blow swing for a tap and the heavy swing for a heavy, a mighty one under Strength. */
         public static Strikes hand(Player player) {
-            return new Strikes(HandSwing.BLOW.strength(), HandSwing.MIGHTY.within(player).strength());
+            return new Strikes(FTuning.HAND_SWING_BLOW_ST, player.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_BOOST) ? ItemTuning.HAND_SWING_STRENGTH_ST : ItemTuning.HAND_SWING_ST);
         }
 
         /** The same swings with this hammer's head behind them: a heavier, harder one lands harder at every swing. */
         public static Strikes hand(Player player, net.minecraft.world.item.ItemStack hammer) {
-            return new Strikes(ModularHandTool.of(hammer, HandSwing.BLOW), ModularHandTool.of(hammer, HandSwing.MIGHTY.within(player)));
+            return new Strikes(ModularHandTool.of(hammer, FTuning.HAND_SWING_BLOW_ST), ModularHandTool.charged(hammer, player));
         }
 
         St of(boolean heavy) {
