@@ -1622,6 +1622,45 @@ public class PartBenchMenu extends AbstractContainerMenu {
         scene = on;
     }
 
+    /**
+     * What {@code operation} turns {@code stack} into. The deformation table is datapack data: the server reads it, and a client reads the copy
+     * the server sent ({@link io.github.soundgoodizerfan.feedback.process.ClientDeformations}), never the table itself, which a client that
+     * joined a server has not compiled.
+     */
+    public static Optional<Deformation> blowEntry(Level level, ItemStack stack, Operation operation) {
+        if (!level.isClientSide)
+            return DeformationTable.get().find(stack, operation);
+        for (Deformation d : io.github.soundgoodizerfan.feedback.process.ClientDeformations.get())
+            if (d.operation() == operation && d.input().test(stack))
+                return Optional.of(d);
+        return Optional.empty();
+    }
+
+    /** What the stock in the centre becomes under the die's operation: the fan's 'hammer out' node reads this. */
+    public Optional<Deformation> workEntry(Level level) {
+        return blowEntry(level, centreStack(), workOperation(level));
+    }
+
+    /** Why the stock in the centre cannot be worked now, as the last part of a lang key under {@code work.feedback.refusal.}, or empty when it can. */
+    public String workRefusal(Level level) {
+        if (workKind() != WorkKind.HEAT)
+            return "no_bench";
+        if (!hasHammer())
+            return "no_tool";
+        if (stuff(level).isEmpty())
+            return "no_stock";
+        Optional<Deformation> entry = workEntry(level);
+        if (entry.isEmpty())
+            return "no_form";
+        Material material = stuff(level).get().material();
+        if (!dieHolds(level, material))
+            return "die";
+        if (Deformation.landed(strikes().heavy(), material.hardness()) <= 0)
+            return "weak";
+        WorkSession.Setup setup = new WorkSession.Setup(material, strikes(), 0f, hold(), WorkSession.wobble(0), 1f);
+        return WorkSession.stockBlows(setup, entry.get()) > WorkSession.MAX_BLOWS ? "long" : "";
+    }
+
     /** The die in the die slot. */
     public ItemStack dieStack() {
         return station.smiths() ? table.getItem(PartBenchBlockEntity.DIE) : ItemStack.EMPTY;
@@ -1668,7 +1707,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
                 return Optional.empty();
             Optional<Material.Located> stuff = stuff(level);
             Operation op = workOperation(level);
-            Optional<Deformation> entry = DeformationTable.get().find(centreStack(), op);
+            Optional<Deformation> entry = blowEntry(level, centreStack(), op);
             if (stuff.isEmpty() || entry.isEmpty() || !entry.get().byproduct().isEmpty())
                 return Optional.empty();
             Material material = stuff.get().material();
