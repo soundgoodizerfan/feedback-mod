@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "minecraft:item/iron_sword"
+    "layer0": "feedback:item/cook_probe"
   }
 }

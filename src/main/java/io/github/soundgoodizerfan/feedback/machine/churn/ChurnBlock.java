@@ -13,6 +13,7 @@ import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -20,6 +21,9 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.common.Tags;
 
 /**
@@ -34,6 +38,11 @@ public class ChurnBlock extends Block {
     /** Butter one bucket of milk makes: milk is a few percent fat, so a bucket (1 Mu per mB) holds a couple of ingots' worth of it. Invented figure. */
     public static final int BUTTER_PER_BUCKET = 2;
 
+    /** Mirrors models/block/churn_*.json (scripts/churn_feast_models.py): belly, shoulder with the lid, then the dasher (16 high up, 14 down). */
+    private static final VoxelShape BODY = Shapes.or(Block.box(3, 0, 3, 13, 6, 13), Block.box(4, 6, 4, 12, 13, 12));
+    private static final VoxelShape UP = Shapes.or(BODY, Block.box(7, 13, 7, 9, 16, 9));
+    private static final VoxelShape DOWN = Shapes.or(BODY, Block.box(7, 13, 7, 9, 14, 9));
+
     public ChurnBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FILLED, false).setValue(STROKES, 0));
@@ -42,6 +51,11 @@ public class ChurnBlock extends Block {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FILLED, STROKES);
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return state.getValue(STROKES) % 2 == 0 ? UP : DOWN;
     }
 
     @Override

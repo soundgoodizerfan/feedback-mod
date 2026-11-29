@@ -1,0 +1,32 @@
+{
+  "textures": {
+    "glow": "feedback:block/smeltery_controller_glow",
+    "particle": "feedback:block/smeltery_bricks"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        -0.05
+      ],
+      "to": [
+        16,
+        16,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#glow",
+          "light_emission": 15
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "feedback:block/churn_staves",
+    "staves": "feedback:block/churn_staves",
+    "dasher": "feedback:block/churn_dasher",
+    "milk": "feedback:block/churn_milk",
+    "baked": "feedback:block/churn_empty_down_faces"
+  },
+  "elements": [
+    {
+      "name": "belly",
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        6,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#baked",
+          "uv": [
+            0.0,
+            0.0,
+            1.25,
+            5.052631578947368
+          ]
+        },
+        "south": {
+          "texture": "#baked",
+          "uv": [
+            1.375,
+            0.0,
+            2.625,
+            5.052631578947368
+          ]
+        },
+        "east": {
+          "texture": "#baked",
+          "uv": [
+            2.75,
+            0.0,
+            4.0,
+            5.052631578947368
+          ]
+        },
+        "west": {
+          "texture": "#baked",
+          "uv": [
+            4.125,
+            0.0,
+            5.375,
+            5.052631578947368
+          ]
+        },
+        "up": {
+          "texture": "#baked",
+          "uv": [
+            5.5,
+            0.0,
+            6.75,
+            8.421052631578947
+          ]
+        },
+        "down": {
+          "texture": "#baked",
+          "uv": [
+            6.875,
+            0.0,
+            8.125,
+            8.421052631578947
+          ]
+        }
+      }
+    },
+    {
+      "name": "shoulder",
+      "from": [
+        4,
+        6,
+        4
+      ],
+      "to": [
+        12,
+        11,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#baked",
+          "uv": [
+            8.25,
+            0.0,
+            9.25,
+            4.2105263157894735
+          ]
+        },
+        "south": {
+          "texture": "#baked",
+          "uv": [
+            9.375,
+            0.0,
+            10.375,
+            4.2105263157894735
+          ]
+        },
+        "east": {
+          "texture": "#baked",
+          "uv": [
+            10.5,
+            0.0,
+            11.5,
+            4.2105263157894735
+          ]
+        },
+        "west": {
+          "texture": "#baked",
+          "uv": [
+            11.625,
+            0.0,
+            12.625,
+            4.2105263157894735
+          ]
+        },
+        "up": {
+          "texture": "#baked",
+          "uv": [
+            12.75,
+            0.0,
+            13.75,
+            6.7368421052631575
+          ]
+        },
+        "down": {
+          "texture": "#baked",
+          "uv": [
+            13.875,
+            0.0,
+            14.875,
+            6.7368421052631575
+          ]
+        }
+      }
+    },
+    {
+      "name": "neck",
+      "from": [
+        5,
+        11,
+        5
+      ],
+      "to": [
+        11,
+        12,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#staves"
+        },
+        "south": {
+          "texture": "#staves"
+        },
+        "east": {
+          "texture": "#staves"
+        },
+        "west": {
+          "texture": "#staves"
+        },
+        "up": {
+          "texture": "#baked",
+          "uv": [
+            15.0,
+            0.0,
+            15.75,
+            5.052631578947368
+          ]
+        },
+        "down": {
+          "texture": "#baked",
+          "uv": [
+            0.0,
+            9.263157894736842,
+            0.75,
+            14.31578947368421
+          ]
+        }
+      }
+    },
+    {
+      "name": "lid",
+      "from": [
+        4,
+        12,
+        4
+      ],
+      "to": [
+        12,
+        13,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#staves"
+        },
+        "south": {
+          "texture": "#staves"
+        },
+        "east": {
+          "texture": "#staves"
+        },
+        "west": {
+          "texture": "#staves"
+        },
+        "up": {
+          "texture": "#baked",
+          "uv": [
+            0.875,
+            9.263157894736842,
+            1.875,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#baked",
+          "uv": [
+            2.0,
+            9.263157894736842,
+            3.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "dasher",
+      "from": [
+        7,
+        13,
+        7
+      ],
+      "to": [
+        9,
+        14,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dasher"
+        },
+        "south": {
+          "texture": "#dasher"
+        },
+        "east": {
+          "texture": "#dasher"
+        },
+        "west": {
+          "texture": "#dasher"
+        },
+        "up": {
+          "texture": "#baked",
+          "uv": [
+            3.125,
+            9.263157894736842,
+            3.375,
+            10.947368421052632
+          ]
+        },
+        "down": {
+          "texture": "#baked",
+          "uv": [
+            3.5,
+            9.263157894736842,
+            3.75,
+            10.947368421052632
+          ]
+        }
+      }
+    }
+  ]
+}

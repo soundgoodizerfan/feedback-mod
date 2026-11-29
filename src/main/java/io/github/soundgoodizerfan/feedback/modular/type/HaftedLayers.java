@@ -128,7 +128,7 @@ public final class HaftedLayers {
             Map.entry("driver_bit", "screwdriver"), Map.entry("drill_tip", "hand_drill"),
             Map.entry("pry_head", "pry_bar"));
     /** The kinds whose edge runs with the haft rather than across it. */
-    private static final Set<String> ALONG = Set.of("sword", "knife", "spear");
+    private static final Set<String> ALONG = Set.of("sword", "knife", "spear", "hand_drill");
 
     /** The file name of a head kind (a form such as {@code pickaxe_head}), or empty. */
     public static Optional<String> kindFile(String form) {
@@ -144,12 +144,15 @@ public final class HaftedLayers {
      * head); the same for every variant of the kind.
      */
     private static final Map<String, int[]> SEAT = Map.of("axe", new int[] {-1, -1}, "pickaxe", new int[] {-1, -1}, "hoe", new int[] {-1, -1},
-            "cleaver", new int[] {-1, 0}, "screwdriver", new int[] {1, 1}, "hand_drill", new int[] {1, 1},
+            "cleaver", new int[] {-1, 0}, "screwdriver", new int[] {1, 1},
             // A sword's blade is seated one step down its own haft (along (-1,+1)), so its base meets the guard and binding and no bare haft shows between them.
             "sword", new int[] {-1, 1});
 
     /** One head on the plan: its file kind ({@code pickaxe}), variant, extra edge slices, and the letter of the mount it sits on ({@code H}, {@code J}, {@code K}). */
-    public record Face(String letter, String kind, String variant, int edge) {
+    public record Face(String letter, String kind, String variant, int edge, String material) {
+        public Face(String letter, String kind, String variant, int edge) {
+            this(letter, kind, variant, edge, "");
+        }
     }
 
     /**
@@ -179,7 +182,7 @@ public final class HaftedLayers {
                 front = kind.orElse(null);
             first = false;
             if (kind.isPresent())
-                faces.add(new Face(letter, kind.get(), faceVariant(kind.get(), face.variant(), face.measures()), edgeSteps(face, role)));
+                faces.add(new Face(letter, kind.get(), faceVariant(kind.get(), face.variant(), face.measures()), edgeSteps(face, role), face.material().getPath()));
         }
         Map<String, String> parts = new java.util.HashMap<>();
         for (String r : List.of("Z", "Y", "R", "P", "G", "B", "T")) {
@@ -327,7 +330,10 @@ public final class HaftedLayers {
         String kind = face.kind();
         String stem = "head_" + kind;
         String named = face.variant().isEmpty() ? null : stem + "_" + face.variant();
-        String use = named != null && cuts(sprites, named, mirrored) ? named : cuts(sprites, stem, mirrored) ? stem : null;
+        // A relic (a mod's named blade) has its own cuts, named by its material, drawn before the kind's variant or plain cuts.
+        String relic = face.material().isEmpty() ? null : stem + "_relic_" + face.material();
+        String use = relic != null && cuts(sprites, relic, mirrored) ? relic
+                : named != null && cuts(sprites, named, mirrored) ? named : cuts(sprites, stem, mirrored) ? stem : null;
         if (use == null)
             return -1;
         String r = mirrored ? "_r" : "";
@@ -421,8 +427,13 @@ public final class HaftedLayers {
      * the canvas. Empty when the kind's layer files are missing.
      */
     public static List<Placement> headAlone(String kind, String variant, int edge, Sprites sprites, boolean full) {
+        return headAlone(kind, variant, edge, "", sprites, full);
+    }
+
+    /** As above, for a head made of {@code material} (a path), which may have a sprite of its own ({@code head_<kind>_relic_<material>}). */
+    public static List<Placement> headAlone(String kind, String variant, int edge, String material, Sprites sprites, boolean full) {
         List<Placement> out = new ArrayList<>();
-        if (head(out, sprites, new Face("H", kind, variant, edge), 0, false, 0, !full) < 0)
+        if (head(out, sprites, new Face("H", kind, variant, edge, material), 0, false, 0, !full) < 0)
             return List.of();
         return centred(out, sprites);
     }

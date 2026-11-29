@@ -1,20 +1,80 @@
 {
-  "variants": {
-    "facing=north": {
-      "model": "feedback:block/smeltery_controller",
-      "y": 0
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "feedback:block/smeltery_controller",
+        "y": 0
+      }
     },
-    "facing=east": {
-      "model": "feedback:block/smeltery_controller",
-      "y": 90
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "feedback:block/smeltery_controller",
+        "y": 90
+      }
     },
-    "facing=south": {
-      "model": "feedback:block/smeltery_controller",
-      "y": 180
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "feedback:block/smeltery_controller",
+        "y": 180
+      }
     },
-    "facing=west": {
-      "model": "feedback:block/smeltery_controller",
-      "y": 270
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "feedback:block/smeltery_controller",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "glow": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15"
+      },
+      "apply": {
+        "model": "feedback:block/smeltery_controller_glow",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "glow": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15"
+      },
+      "apply": {
+        "model": "feedback:block/smeltery_controller_glow",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "glow": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15"
+      },
+      "apply": {
+        "model": "feedback:block/smeltery_controller_glow",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "glow": "1|2|3|4|5|6|7|8|9|10|11|12|13|14|15"
+      },
+      "apply": {
+        "model": "feedback:block/smeltery_controller_glow",
+        "y": 270
+      }
     }
-  }
+  ]
 }
