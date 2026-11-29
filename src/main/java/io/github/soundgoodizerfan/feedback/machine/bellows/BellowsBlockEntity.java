@@ -55,6 +55,20 @@ public class BellowsBlockEntity extends BlockEntity implements Reciprocating, St
     }
 
     /**
+     * One bagful, shared among whatever touches {@code pos} -- not a full bagful each. Shared by
+     * the powered and the hand bellows. True if anything took air.
+     */
+    public static boolean blowAround(net.minecraft.world.level.Level level, BlockPos pos, Mb air) {
+        List<Blown> targets = new ArrayList<>(6);
+        for (Direction face : Direction.values())
+            if (level.getBlockEntity(pos.relative(face)) instanceof Blown blown)
+                targets.add(blown);
+        for (Blown blown : targets)
+            blown.addAir(new Mb(air.value() / targets.size()));
+        return !targets.isEmpty();
+    }
+
+    /**
      * A stroke here is air, in {@code mB}, the unit the fire consumes it in.
      * <p>
      * The pair is still called strength because on the hammer that is what it is. Renaming it to
@@ -74,14 +88,7 @@ public class BellowsBlockEntity extends BlockEntity implements Reciprocating, St
         // surplus, out of the same stroke, which is why the ceiling belongs to the machine.
         float air = Math.min(getStrength(installed).value() * gearAdvantage, getMaxStrength().value());
 
-        // One stroke is one bagful, shared among whatever it blows into -- not a full bagful each.
-        List<Blown> targets = new ArrayList<>(6);
-        for (Direction face : Direction.values())
-            if (level.getBlockEntity(worldPosition.relative(face)) instanceof Blown blown)
-                targets.add(blown);
-        for (Blown blown : targets)
-            blown.addAir(new Mb(air / targets.size()));
-        boolean blew = !targets.isEmpty();
+        boolean blew = blowAround(level, worldPosition, new Mb(air));
 
         // A bellows squeezing at nothing still makes the noise. It has no way to know it is
         // pointed at a wall, and a machine that fell silent when it was useless would be telling

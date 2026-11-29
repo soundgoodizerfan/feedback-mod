@@ -647,10 +647,12 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
         for (int slot = 0; slot < contents.size(); slot++) {
             ItemStack existing = contents.get(slot);
             if (existing.isEmpty()) {
+                // Held products read the vessel's heat and are stamped as they leave (see removeItem), so the stamp placeHot just put on is dropped here.
+                soakStart(slot, stack);
                 contents.set(slot, stack);
                 return;
             }
-            if (ItemStack.isSameItemSameComponents(existing, stack)
+            if (sameApartFromHeat(existing, stack)
                     && existing.getCount() + stack.getCount() <= existing.getMaxStackSize()) {
                 existing.grow(stack.getCount());
                 return;
@@ -658,6 +660,13 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
         }
         if (level != null)
             net.minecraft.world.Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY() + 1, worldPosition.getZ(), stack);
+    }
+
+    /** A product stamped at the vessel's heat this tick differs from the batch beside it only by that stamp, which a held stack does not carry. */
+    private static boolean sameApartFromHeat(ItemStack held, ItemStack product) {
+        ItemStack bare = product.copy();
+        ItemHeat.clear(bare);
+        return ItemStack.isSameItemSameComponents(held, bare);
     }
 
     private static void cleanEmpties(List<ItemStack> contents) {

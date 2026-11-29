@@ -22,6 +22,7 @@
       "feedback:firebox",
       "feedback:insulation",
       "feedback:bellows",
+      "feedback:hand_bellows",
       "feedback:bimetallic_strip",
       "feedback:thermometer",
       "feedback:kiln"

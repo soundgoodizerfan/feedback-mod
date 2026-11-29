@@ -166,6 +166,7 @@ What isn't caught up is **progress**. A batch in the crucible doesn't finish whi
 | [Crucible](Crucible.md) | The open, measurable vessel for steel, melting and alloys |
 | [Furnaces](Furnaces.md) | Furnace, Smoker, Crude Blast Furnace, Improved Furnace, Kiln, Annealing Furnace |
 | [Powered Bellows](Powered_Bellows.md) | Makes a fire hotter |
+| [Hand Bellows](Hand_Bellows.md) | Makes a fire hotter, worked by hand |
 | [Insulation](Insulation.md) / [Damper](Damper.md) | Keep heat in / let heat out |
 | [Bimetallic Strip](Bimetallic_Strip.md) | A built-in thermostat |
 | [Thermometer](Instruments.md#thermometer) / [Temperature Sensor](Instruments.md#temperature-sensor) | Measuring |

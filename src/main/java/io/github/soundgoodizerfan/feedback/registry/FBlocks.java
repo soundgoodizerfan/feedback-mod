@@ -1131,6 +1131,14 @@ public class FBlocks {
                     .sound(SoundType.WOOD)
                     .noOcclusion()));
 
+    /** The Bellows worked by hand: no shaft, one squeeze a right-click. */
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.bellows.HandBellowsBlock> HAND_BELLOWS = BLOCKS.register("hand_bellows",
+            () -> new io.github.soundgoodizerfan.feedback.machine.bellows.HandBellowsBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .strength(2.0f)
+                    .sound(SoundType.WOOD)
+                    .noOcclusion()));
+
     public static final DeferredBlock<BimetallicStripBlock> BIMETALLIC_STRIP = BLOCKS.register("bimetallic_strip",
             () -> new BimetallicStripBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.METAL)

@@ -22,6 +22,8 @@ The bellows is driven by strokes from a [Crank Linkage](Crank_Linkage.md), the s
 
 It blows into everything it touches, sharing each stroke between them.
 
+A hand crank cannot drive it: the load below is more than a crank supplies. Without a shaft, the [Hand Bellows](Hand_Bellows.md) does the same job when you right-click it, at about half the air a full fire burns.
+
 ## Throw: long is better here
 
 On the bellows, the linkage's **long throw** moves **30 mB** of air per stroke and the short throw only **10 mB**. That's the opposite of the hammer, where short is the strong one.

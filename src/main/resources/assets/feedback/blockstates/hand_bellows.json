@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "squeezed=false": { "model": "feedback:block/hand_bellows" },
+    "squeezed=true": { "model": "feedback:block/hand_bellows_squeezed" }
+  }
+}
