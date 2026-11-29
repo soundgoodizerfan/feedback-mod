@@ -5,8 +5,10 @@ package io.github.soundgoodizerfan.feedback.client.render;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
+import io.github.soundgoodizerfan.feedback.client.item.HandWorkView;
 import io.github.soundgoodizerfan.feedback.machine.firebox.FireboxBlockEntity;
 
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -33,7 +35,11 @@ public class FireboxRenderer implements BlockEntityRenderer<FireboxBlockEntity> 
         pose.translate(0.5f, 0.8f, 0.5f);
         pose.mulPose(Axis.XP.rotationDegrees(90));
         pose.scale(0.5f, 0.5f, 0.5f);
-        itemRenderer.renderStatic(piece, ItemDisplayContext.FIXED, light, overlay, pose, buffers, firebox.getLevel(), 0);
+        // A hot piece glows by its heat, the same ramp a held one uses.
+        int tint = GlowColours.heated(0xFFFFFF, piece);
+        boolean hot = tint != 0xFFFFFF;
+        itemRenderer.renderStatic(piece, ItemDisplayContext.FIXED, hot ? LightTexture.FULL_BRIGHT : light, overlay, pose,
+                hot ? HandWorkView.tinted(buffers, tint) : buffers, firebox.getLevel(), 0);
         pose.popPose();
     }
 }

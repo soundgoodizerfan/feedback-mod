@@ -1,5 +1,6 @@
 {
   "kind": "ceramic",
+  "color": "#9a7ba6",
   "traits": [
     "rollable"
   ],

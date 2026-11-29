@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "thaumaturge:item/wand_cap_silver"
+    "layer0": "feedback:item/wand_cap_titanium"
   }
 }

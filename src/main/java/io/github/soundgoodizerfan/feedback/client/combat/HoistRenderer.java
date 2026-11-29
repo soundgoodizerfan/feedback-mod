@@ -4,7 +4,9 @@ package io.github.soundgoodizerfan.feedback.client.combat;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
+import io.github.soundgoodizerfan.feedback.client.render.RopeTube;
 import io.github.soundgoodizerfan.feedback.combat.tether.SheaveBlockEntity;
+import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -13,6 +15,9 @@ import net.minecraft.world.phys.AABB;
 
 /** Draws the two legs of a hoist rope hanging from a sheave, each from the wheel's side down to its free end. */
 public class HoistRenderer implements BlockEntityRenderer<SheaveBlockEntity> {
+
+    private static final int ROPE = 0x7A5A32;
+    private static final float HALF = 0.02f, LOOP = 0.07f;
 
     public HoistRenderer(BlockEntityRendererProvider.Context context) {
     }
@@ -26,7 +31,12 @@ public class HoistRenderer implements BlockEntityRenderer<SheaveBlockEntity> {
             float length = leg == 0 ? sheave.drop() : sheave.rope() - sheave.drop();
             pose.pushPose();
             pose.translate(x, 0.5, 0.5);
-            TetherRopes.strip(buffer.getBuffer(RenderType.lineStrip()), pose.last(), 0f, -length, 0f, 0f);
+            var vc = buffer.getBuffer(RenderType.leash());
+            // The line's own colour, rope brown when its material has none; a hand loop hangs at the free end.
+            var m = ClientMaterials.get().get(sheave.line());
+            int rgb = m != null ? m.color().orElse(ROPE) : ROPE;
+            RopeTube.hanging(vc, pose.last(), 0f, -length, 0f, 0f, 8, HALF, rgb, light);
+            RopeTube.ring(vc, pose.last(), 0f, -length - LOOP, 0f, LOOP, HALF, rgb, light);
             pose.popPose();
         }
     }
