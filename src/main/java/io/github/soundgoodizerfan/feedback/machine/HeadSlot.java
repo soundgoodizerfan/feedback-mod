@@ -12,7 +12,17 @@ import io.github.soundgoodizerfan.feedback.modular.item.ModularHandTool;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 
+import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns;
+import io.github.soundgoodizerfan.feedback.modular.item.ModularHafted;
+import io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem;
+import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
+import io.github.soundgoodizerfan.feedback.process.MadeOf;
+
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 
@@ -36,16 +46,67 @@ public final class HeadSlot {
         return head.isEmpty();
     }
 
+    /** Whether {@code stack} is a loose hammer head part: the head a Hammer, Press, Pivot Mast or crush head takes, with no handle. */
+    public static boolean takes(ItemStack stack) {
+        return stack.getItem() instanceof ModularPartItem && stack.has(FDataComponents.MADE_OF.get())
+                && BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(HEAD_PART);
+    }
+
+    private static final ResourceLocation HEAD_PART = Feedback.id("head_blank");
+    private static final ResourceLocation HAMMER = Feedback.id("hand_hammer");
+
     /** Seats one of {@code in}, taking it off the stack, and returns the head it replaces (empty if none). */
     public ItemStack swap(ItemStack in) {
-        ItemStack out = head;
-        head = in.split(1);
+        ItemStack out = part();
+        head = mounted(in.split(1));
         return out;
     }
 
     public ItemStack take() {
-        ItemStack out = head;
+        ItemStack out = part();
         head = ItemStack.EMPTY;
+        return out;
+    }
+
+    /** The seated head as the player holds it: a hammer head is the loose part again, a machine head the item it is. */
+    public ItemStack part() {
+        ModularDesign design = head.getItem() instanceof ModularHafted ? ModularStacks.design(head) : null;
+        ModularDesign.Part h = design == null || design.part("S") != null ? null : design.part("H");
+        if (h == null)
+            return head;
+        ItemStack out = new ItemStack(BuiltInRegistries.ITEM.get(HEAD_PART));
+        out.set(FDataComponents.MADE_OF.get(), new MadeOf(h.material(), h.form(), h.count(), h.variant(), h.flaw(), h.measures()));
+        copy(FDataComponents.TOOL_CONDITION.get(), head, out);
+        copy(FDataComponents.MAX_CONDITION.get(), head, out);
+        return out;
+    }
+
+    private static <T> void copy(net.minecraft.core.component.DataComponentType<T> type, ItemStack from, ItemStack to) {
+        T value = from.get(type);
+        if (value != null)
+            to.set(type, value);
+    }
+
+    /**
+     * A loose hammer head as the machine runs it: a hafted hammer plan holding only that head (the one tool that stands with no haft,
+     * {@code ModularBake#needsHaft}), so its blow, wear, attunements and welds are read the way any hammer's are. Anything else as it is.
+     */
+    private static ItemStack mounted(ItemStack in) {
+        if (!takes(in))
+            return in;
+        MadeOf made = in.get(FDataComponents.MADE_OF.get());
+        var types = ModularTypes.known();
+        var materials = io.github.soundgoodizerfan.feedback.process.MaterialIngredient.materialsNow();
+        var starter = ToolDesigns.starter(HAMMER, types, materials);
+        if (starter.isEmpty())
+            return in;
+        ModularDesign design = new ModularDesign(starter.get().type(), java.util.List.of(new ModularDesign.Part("H", made.material(), made.stock(),
+                made.cells(), HEAD_PART.getPath(), made.variant(), made.flaw(), made.measures())), starter.get().edge());
+        ItemStack out = ModularStacks.blank(design.type()).orElse(ItemStack.EMPTY);
+        if (out.isEmpty() || !ModularStacks.assemble(out, design, materials, types))
+            return in;
+        copy(FDataComponents.TOOL_CONDITION.get(), in, out);
+        copy(FDataComponents.MAX_CONDITION.get(), in, out);
         return out;
     }
 

@@ -51,7 +51,7 @@ public class MechanicalPressBlock extends Block implements EntityBlock, Rotatabl
         if (!(level.getBlockEntity(pos) instanceof MechanicalPressBlockEntity press))
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 
-        if (io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.has(stack, "head_blank")) {
+        if (io.github.soundgoodizerfan.feedback.machine.HeadSlot.takes(stack)) {
             if (!level.isClientSide)
                 give(player, press.seatHead(stack));
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
@@ -89,7 +89,7 @@ public class MechanicalPressBlock extends Block implements EntityBlock, Rotatabl
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
         if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof MechanicalPressBlockEntity press) {
             Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), press.getWorkpiece());
-            Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), press.getHead().get());
+            Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), press.getHead().part());
         }
         super.onRemove(state, level, pos, newState, moved);
     }

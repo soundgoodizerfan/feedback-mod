@@ -2731,6 +2731,7 @@
   "gui.feedback.tool_table.status.no_hammer": "Put a hand hammer in the hammer slot.",
   "gui.feedback.tool_table.status.cold": "The stock is too cold to work.",
   "gui.feedback.tool_table.status.hot": "The stock is too hot to work.",
+  "gui.feedback.tool_table.status.weak": "The hammer is too light to move this metal.",
   "gui.feedback.tool_table.status.short": "There is not enough stock for this shape.",
   "gui.feedback.tool_table.status.wrong_stock": "This shape does not take this stock.",
   "gui.feedback.tool_table.status.no_forge": "This station cannot forge.",

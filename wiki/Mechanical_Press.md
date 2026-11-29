@@ -18,11 +18,11 @@ It sits **directly on a shaft line**; connect it from any side. It presses once 
 
 - **Right-click with an item** to put a workpiece in (or swap it).
 - **Right-click with an empty hand** to take it out.
-- **Right-click with a [Hammer](Hammer.md)** to seat it as the head (the old one comes back); **sneak and right-click with an empty hand** to pull it. With no head the press does nothing and says so.
+- **Right-click with a loose [Hammer Head](Hammer.md#in-machines)** to seat it as the head (the old one comes back); **sneak and right-click with an empty hand** to pull it. With no head the press does nothing and says so.
 
 ## Things to know
 
-- Every stroke is the seated hammer's **full ceiling**, the St on its tooltip, with no throw to pick a share. That also means it **overshoots soft metals easily**: a heavy stroke on copper goes from ingot to foil in one.
+- Every stroke is the seated head's **full ceiling**, the St on its tooltip, with no throw to pick a share. That also means it **overshoots soft metals easily**: a heavy stroke on copper goes from ingot to foil in one.
 - It doesn't stop when the plate is done. Plates become foil, foil becomes scrap. See [Metalworking](Metalworking.md).
 - Steel still has to be hot.
 - A stroke that carries the piece past its mark leaves it overworked; see [Worked past its mark](Metalworking.md#worked-past-its-mark).
