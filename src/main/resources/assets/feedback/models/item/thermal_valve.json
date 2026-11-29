@@ -1,3 +1,1 @@
-{
-  "parent": "feedback:block/valve_open"
-}
+{ "parent": "feedback:block/thermal_valve_open" }

@@ -1,0 +1,995 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "feedback:block/cog_wood",
+    "teeth": "feedback:block/cog_grey",
+    "axle": "feedback:block/bronze_sheet",
+    "baked": "feedback:block/large_cog_t16_faces"
+  },
+  "elements": [
+    {
+      "name": "disc_0",
+      "from": [
+        1.2,
+        6.0,
+        1.2
+      ],
+      "to": [
+        14.8,
+        10.0,
+        14.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#teeth",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "name": "disc_1",
+      "from": [
+        1.2,
+        6.05,
+        1.2
+      ],
+      "to": [
+        14.8,
+        9.95,
+        14.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#teeth",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "name": "disc_2",
+      "from": [
+        1.2,
+        6.1,
+        1.2
+      ],
+      "to": [
+        14.8,
+        9.9,
+        14.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#teeth",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "name": "disc_3",
+      "from": [
+        1.2,
+        6.15,
+        1.2
+      ],
+      "to": [
+        14.8,
+        9.85,
+        14.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#teeth",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "angle": -22.5,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "name": "tooth_0",
+      "from": [
+        7.12,
+        6.02,
+        -1.9
+      ],
+      "to": [
+        8.88,
+        9.98,
+        1.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#teeth",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "name": "tooth_1",
+      "from": [
+        10.239,
+        6.02,
+        -1.28
+      ],
+      "to": [
+        11.999,
+        9.98,
+        2.22
+      ],
+      "faces": {
+        "north": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#teeth",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [
+          11.119,
+          8,
+          0.47
+        ]
+      }
+    },
+    {
+      "name": "tooth_2",
+      "from": [
+        12.883,
+        6.02,
+        0.487
+      ],
+      "to": [
+        14.643,
+        9.98,
+        3.987
+      ],
+      "faces": {
+        "north": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#teeth",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "angle": 45.0,
+        "axis": "y",
+        "origin": [
+          13.763,
+          8,
+          2.237
+        ]
+      }
+    },
+    {
+      "name": "tooth_3",
+      "from": [
+        13.78,
+        6.02,
+        4.001
+      ],
+      "to": [
+        17.28,
+        9.98,
+        5.761
+      ],
+      "faces": {
+        "north": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#teeth",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "angle": -22.5,
+        "axis": "y",
+        "origin": [
+          15.53,
+          8,
+          4.881
+        ]
+      }
+    },
+    {
+      "name": "tooth_4",
+      "from": [
+        14.4,
+        6.02,
+        7.12
+      ],
+      "to": [
+        17.9,
+        9.98,
+        8.88
+      ],
+      "faces": {
+        "north": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#teeth",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "name": "tooth_5",
+      "from": [
+        13.78,
+        6.02,
+        10.239
+      ],
+      "to": [
+        17.28,
+        9.98,
+        11.999
+      ],
+      "faces": {
+        "north": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#teeth",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [
+          15.53,
+          8,
+          11.119
+        ]
+      }
+    },
+    {
+      "name": "tooth_6",
+      "from": [
+        12.883,
+        6.02,
+        12.013
+      ],
+      "to": [
+        14.643,
+        9.98,
+        15.513
+      ],
+      "faces": {
+        "north": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#teeth",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "angle": -45.0,
+        "axis": "y",
+        "origin": [
+          13.763,
+          8,
+          13.763
+        ]
+      }
+    },
+    {
+      "name": "tooth_7",
+      "from": [
+        10.239,
+        6.02,
+        13.78
+      ],
+      "to": [
+        11.999,
+        9.98,
+        17.28
+      ],
+      "faces": {
+        "north": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#teeth",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "angle": -22.5,
+        "axis": "y",
+        "origin": [
+          11.119,
+          8,
+          15.53
+        ]
+      }
+    },
+    {
+      "name": "tooth_8",
+      "from": [
+        7.12,
+        6.02,
+        14.4
+      ],
+      "to": [
+        8.88,
+        9.98,
+        17.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#teeth",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "name": "tooth_9",
+      "from": [
+        4.001,
+        6.02,
+        13.78
+      ],
+      "to": [
+        5.761,
+        9.98,
+        17.28
+      ],
+      "faces": {
+        "north": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#teeth",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [
+          4.881,
+          8,
+          15.53
+        ]
+      }
+    },
+    {
+      "name": "tooth_10",
+      "from": [
+        1.357,
+        6.02,
+        12.013
+      ],
+      "to": [
+        3.117,
+        9.98,
+        15.513
+      ],
+      "faces": {
+        "north": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#teeth",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "angle": 45.0,
+        "axis": "y",
+        "origin": [
+          2.237,
+          8,
+          13.763
+        ]
+      }
+    },
+    {
+      "name": "tooth_11",
+      "from": [
+        -1.28,
+        6.02,
+        10.239
+      ],
+      "to": [
+        2.22,
+        9.98,
+        11.999
+      ],
+      "faces": {
+        "north": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#teeth",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "angle": -22.5,
+        "axis": "y",
+        "origin": [
+          0.47,
+          8,
+          11.119
+        ]
+      }
+    },
+    {
+      "name": "tooth_12",
+      "from": [
+        -1.9,
+        6.02,
+        7.12
+      ],
+      "to": [
+        1.6,
+        9.98,
+        8.88
+      ],
+      "faces": {
+        "north": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#teeth",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "name": "tooth_13",
+      "from": [
+        -1.28,
+        6.02,
+        4.001
+      ],
+      "to": [
+        2.22,
+        9.98,
+        5.761
+      ],
+      "faces": {
+        "north": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#teeth",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [
+          0.47,
+          8,
+          4.881
+        ]
+      }
+    },
+    {
+      "name": "tooth_14",
+      "from": [
+        1.357,
+        6.02,
+        0.487
+      ],
+      "to": [
+        3.117,
+        9.98,
+        3.987
+      ],
+      "faces": {
+        "north": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#teeth",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "angle": -45.0,
+        "axis": "y",
+        "origin": [
+          2.237,
+          8,
+          2.237
+        ]
+      }
+    },
+    {
+      "name": "tooth_15",
+      "from": [
+        4.001,
+        6.02,
+        -1.28
+      ],
+      "to": [
+        5.761,
+        9.98,
+        2.22
+      ],
+      "faces": {
+        "north": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#teeth",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#teeth",
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "angle": -22.5,
+        "axis": "y",
+        "origin": [
+          4.881,
+          8,
+          0.47
+        ]
+      }
+    },
+    {
+      "name": "axle",
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        16,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#baked",
+          "uv": [
+            0.0,
+            0.0,
+            0.5,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#baked",
+          "uv": [
+            0.625,
+            0.0,
+            1.125,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#baked",
+          "uv": [
+            1.25,
+            0.0,
+            1.75,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#baked",
+          "uv": [
+            1.875,
+            0.0,
+            2.375,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#baked",
+          "uv": [
+            2.5,
+            0.0,
+            3.0,
+            4.0
+          ]
+        },
+        "down": {
+          "texture": "#baked",
+          "uv": [
+            3.125,
+            0.0,
+            3.625,
+            4.0
+          ]
+        }
+      }
+    }
+  ]
+}

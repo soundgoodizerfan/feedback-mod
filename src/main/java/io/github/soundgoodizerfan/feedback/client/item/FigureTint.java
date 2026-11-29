@@ -51,18 +51,29 @@ public final class FigureTint {
                 Map.entry(FBlocks.PUMP.get(), new String[]{"S"}),              // 0 the impeller (the intake and outlet faces)
                 Map.entry(FBlocks.HEATING_COIL.get(), new String[]{"S"}),      // 0 the coil element's metal
                 Map.entry(FBlocks.TRAY.get(), new String[]{"S"}),              // 0 the tray deck
-                Map.entry(FBlocks.LINEAR_MOTOR.get(), new String[]{"S"}));     // 0 the motor winding's metal
+                Map.entry(FBlocks.LINEAR_MOTOR.get(), new String[]{"S"}),      // 0 the motor winding's metal
+                Map.entry(FBlocks.THERMOELECTRIC_GENERATOR.get(), THERMO_LEGS), // 0 the positive leg, 1 the negative leg
+                Map.entry(FBlocks.THERMOCOUPLE_PROBE.get(), THERMO_LEGS));     // 0 the positive wire, 1 the negative wire
     }
 
     /** The piston's tint roles: index 0 the cylinder's metal, index 1 the rod's (also the head plate and the rod blocks). */
     private static final String[] PISTON = {"S", "R"};
 
+    /** The thermoelectric pair's tint roles: the two slots of the one leg or wire part. */
+    private static final String[] THERMO_LEGS = {"S:positive", "S:negative"};
+
     private FigureTint() {
     }
 
     private static int colour(ModularDesign design, String[] roles, int tintIndex, boolean glows) {
-        ModularDesign.Part part = design == null || tintIndex < 0 || tintIndex >= roles.length ? null : design.part(roles[tintIndex]);
-        int rgb = MaterialColors.of(part == null ? FALLBACK : part.material());
+        String role = design == null || tintIndex < 0 || tintIndex >= roles.length ? null : roles[tintIndex];
+        int colon = role == null ? -1 : role.indexOf(':');
+        ModularDesign.Part part = role == null ? null : design.part(colon < 0 ? role : role.substring(0, colon));
+        // "S:positive" is one slot of the part: the slot's own material when the player picked one, else the part's
+        ResourceLocation material = part == null ? FALLBACK
+                : colon < 0 ? part.material()
+                : part.measures().slot(role.substring(colon + 1)).map(io.github.soundgoodizerfan.feedback.process.Measures.Slot::material).orElse(part.material());
+        int rgb = MaterialColors.of(material);
         if (glows) {
             // A light source is never dim: keep the hue, scale until the strongest channel is full (a tint only multiplies).
             int r = rgb >> 16 & 0xFF, g = rgb >> 8 & 0xFF, b = rgb & 0xFF, max = Math.max(1, Math.max(r, Math.max(g, b)));

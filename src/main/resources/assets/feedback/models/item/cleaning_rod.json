@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "feedback:item/part_metal_steel_rod"
+    "layer0": "feedback:item/cleaning_rod"
   }
 }

@@ -2,63 +2,339 @@
   "parent": "minecraft:block/block",
   "render_type": "cutout",
   "textures": {
-    "particle": "feedback:block/steel_sheet",
-    "iron": "feedback:block/steel_sheet",
-    "screw": "feedback:block/bronze_sheet"
+    "particle": "feedback:block/wrought_iron_sheet",
+    "iron": "feedback:block/wrought_iron_sheet",
+    "jaw": "feedback:block/vice_jaw",
+    "screw": "feedback:block/steel_sheet",
+    "baked": "feedback:block/vice_faces"
   },
   "elements": [
     {
-      "name": "base",
-      "from": [2, 0, 2],
-      "to": [14, 3, 14],
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        3,
+        14
+      ],
       "faces": {
-        "north": { "texture": "#iron" }, "south": { "texture": "#iron" }, "east": { "texture": "#iron" },
-        "west": { "texture": "#iron" }, "up": { "texture": "#iron" }, "down": { "texture": "#iron" }
-      }
+        "north": {
+          "texture": "#baked",
+          "uv": [
+            0.0,
+            0.0,
+            1.5,
+            2.526315789473684
+          ]
+        },
+        "south": {
+          "texture": "#baked",
+          "uv": [
+            1.625,
+            0.0,
+            3.125,
+            2.526315789473684
+          ]
+        },
+        "east": {
+          "texture": "#baked",
+          "uv": [
+            3.25,
+            0.0,
+            4.75,
+            2.526315789473684
+          ]
+        },
+        "west": {
+          "texture": "#baked",
+          "uv": [
+            4.875,
+            0.0,
+            6.375,
+            2.526315789473684
+          ]
+        },
+        "up": {
+          "texture": "#baked",
+          "uv": [
+            6.5,
+            0.0,
+            8.0,
+            10.105263157894736
+          ]
+        },
+        "down": {
+          "texture": "#baked",
+          "uv": [
+            8.125,
+            0.0,
+            9.625,
+            10.105263157894736
+          ]
+        }
+      },
+      "name": "base"
     },
     {
-      "name": "fixed_jaw",
-      "from": [4, 3, 3],
-      "to": [12, 9, 5],
+      "from": [
+        4,
+        3,
+        3
+      ],
+      "to": [
+        12,
+        9,
+        5
+      ],
       "faces": {
-        "north": { "texture": "#iron" }, "south": { "texture": "#iron" }, "east": { "texture": "#iron" },
-        "west": { "texture": "#iron" }, "up": { "texture": "#iron" }, "down": { "texture": "#iron" }
-      }
+        "north": {
+          "texture": "#baked",
+          "uv": [
+            9.75,
+            0.0,
+            10.75,
+            5.052631578947368
+          ]
+        },
+        "south": {
+          "texture": "#baked",
+          "uv": [
+            10.875,
+            0.0,
+            11.875,
+            5.052631578947368
+          ]
+        },
+        "east": {
+          "texture": "#baked",
+          "uv": [
+            12.0,
+            0.0,
+            12.25,
+            5.052631578947368
+          ]
+        },
+        "west": {
+          "texture": "#baked",
+          "uv": [
+            12.375,
+            0.0,
+            12.625,
+            5.052631578947368
+          ]
+        },
+        "up": {
+          "texture": "#baked",
+          "uv": [
+            12.75,
+            0.0,
+            13.75,
+            1.6842105263157894
+          ]
+        },
+        "down": {
+          "texture": "#baked",
+          "uv": [
+            13.875,
+            0.0,
+            14.875,
+            1.6842105263157894
+          ]
+        }
+      },
+      "name": "fixed_jaw"
     },
     {
-      "name": "moving_jaw",
-      "from": [4, 3, 8],
-      "to": [12, 9, 10],
+      "from": [
+        4,
+        3,
+        8
+      ],
+      "to": [
+        12,
+        9,
+        10
+      ],
       "faces": {
-        "north": { "texture": "#iron" }, "south": { "texture": "#iron" }, "east": { "texture": "#iron" },
-        "west": { "texture": "#iron" }, "up": { "texture": "#iron" }, "down": { "texture": "#iron" }
-      }
+        "north": {
+          "texture": "#baked",
+          "uv": [
+            15.0,
+            0.0,
+            16.0,
+            5.052631578947368
+          ]
+        },
+        "south": {
+          "texture": "#baked",
+          "uv": [
+            0.0,
+            10.947368421052632,
+            1.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#baked",
+          "uv": [
+            1.125,
+            10.947368421052632,
+            1.375,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#baked",
+          "uv": [
+            1.5,
+            10.947368421052632,
+            1.75,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#baked",
+          "uv": [
+            1.875,
+            10.947368421052632,
+            2.875,
+            12.631578947368421
+          ]
+        },
+        "down": {
+          "texture": "#baked",
+          "uv": [
+            3.0,
+            10.947368421052632,
+            4.0,
+            12.631578947368421
+          ]
+        }
+      },
+      "name": "moving_jaw"
     },
     {
-      "name": "guide_bar",
-      "from": [7, 3, 5],
-      "to": [9, 5, 8],
+      "from": [
+        7,
+        3,
+        5
+      ],
+      "to": [
+        9,
+        5,
+        8
+      ],
       "faces": {
-        "east": { "texture": "#iron" }, "west": { "texture": "#iron" }, "up": { "texture": "#iron" }
-      }
+        "east": {
+          "texture": "#baked",
+          "uv": [
+            4.125,
+            10.947368421052632,
+            4.5,
+            12.631578947368421
+          ]
+        },
+        "west": {
+          "texture": "#baked",
+          "uv": [
+            4.625,
+            10.947368421052632,
+            5.0,
+            12.631578947368421
+          ]
+        },
+        "up": {
+          "texture": "#baked",
+          "uv": [
+            5.125,
+            10.947368421052632,
+            5.375,
+            13.473684210526315
+          ]
+        }
+      },
+      "name": "guide_bar"
     },
     {
-      "name": "screw",
-      "from": [7, 5, 10],
-      "to": [9, 7, 13.5],
+      "from": [
+        7,
+        5,
+        10
+      ],
+      "to": [
+        9,
+        7,
+        13.5
+      ],
       "faces": {
-        "north": { "texture": "#screw" }, "south": { "texture": "#screw" }, "east": { "texture": "#screw" },
-        "west": { "texture": "#screw" }, "up": { "texture": "#screw" }, "down": { "texture": "#screw" }
-      }
+        "north": {
+          "texture": "#baked",
+          "uv": [
+            5.5,
+            10.947368421052632,
+            5.75,
+            12.631578947368421
+          ]
+        },
+        "south": {
+          "texture": "#baked",
+          "uv": [
+            5.875,
+            10.947368421052632,
+            6.125,
+            12.631578947368421
+          ]
+        },
+        "east": {
+          "texture": "#screw"
+        },
+        "west": {
+          "texture": "#screw"
+        },
+        "up": {
+          "texture": "#screw"
+        },
+        "down": {
+          "texture": "#screw"
+        }
+      },
+      "name": "screw"
     },
     {
-      "name": "handle",
-      "from": [4, 5.5, 13.5],
-      "to": [12, 6.5, 14.5],
+      "from": [
+        4,
+        5.5,
+        13.5
+      ],
+      "to": [
+        12,
+        6.5,
+        14.5
+      ],
       "faces": {
-        "north": { "texture": "#screw" }, "south": { "texture": "#screw" }, "east": { "texture": "#screw" },
-        "west": { "texture": "#screw" }, "up": { "texture": "#screw" }, "down": { "texture": "#screw" }
-      }
+        "north": {
+          "texture": "#screw"
+        },
+        "south": {
+          "texture": "#screw"
+        },
+        "east": {
+          "texture": "#screw"
+        },
+        "west": {
+          "texture": "#screw"
+        },
+        "up": {
+          "texture": "#screw"
+        },
+        "down": {
+          "texture": "#screw"
+        }
+      },
+      "name": "handle"
     }
   ]
 }

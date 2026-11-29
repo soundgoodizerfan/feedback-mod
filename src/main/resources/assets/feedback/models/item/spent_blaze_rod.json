@@ -1,1 +1,1 @@
-{ "parent": "item/generated", "textures": { "layer0": "minecraft:item/blaze_rod" } }
+{ "parent": "item/generated", "textures": { "layer0": "feedback:item/spent_blaze_rod" } }

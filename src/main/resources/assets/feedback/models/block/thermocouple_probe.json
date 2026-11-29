@@ -1,4 +1,300 @@
 {
-  "parent": "feedback:block/tint_cube_all",
-  "textures": { "all": "feedback:block/form/block" }
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "feedback:block/fuse_porcelain",
+    "base": "feedback:block/fuse_porcelain",
+    "steel": "feedback:block/steel_sheet",
+    "wire": "feedback:block/form/block",
+    "baked": "feedback:block/thermocouple_probe_faces"
+  },
+  "elements": [
+    {
+      "name": "base",
+      "from": [
+        4,
+        4,
+        8
+      ],
+      "to": [
+        12,
+        12,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#baked",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#baked",
+          "uv": [
+            1.125,
+            0.0,
+            2.125,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#baked",
+          "uv": [
+            2.25,
+            0.0,
+            3.25,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#baked",
+          "uv": [
+            3.375,
+            0.0,
+            4.375,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#baked",
+          "uv": [
+            4.5,
+            0.0,
+            5.5,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#baked",
+          "uv": [
+            5.625,
+            0.0,
+            6.625,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "wire_positive",
+      "from": [
+        6,
+        7,
+        2
+      ],
+      "to": [
+        8,
+        9,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wire",
+          "tintindex": 0,
+          "uv": [
+            4,
+            3,
+            8,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#wire",
+          "tintindex": 0,
+          "uv": [
+            4,
+            3,
+            8,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#wire",
+          "tintindex": 0,
+          "uv": [
+            4,
+            3,
+            8,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#wire",
+          "tintindex": 0,
+          "uv": [
+            4,
+            3,
+            8,
+            7
+          ]
+        },
+        "up": {
+          "texture": "#wire",
+          "tintindex": 0,
+          "uv": [
+            4,
+            3,
+            8,
+            7
+          ]
+        },
+        "down": {
+          "texture": "#wire",
+          "tintindex": 0,
+          "uv": [
+            4,
+            3,
+            8,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "name": "wire_negative",
+      "from": [
+        8,
+        7,
+        2
+      ],
+      "to": [
+        10,
+        9,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wire",
+          "tintindex": 1,
+          "uv": [
+            4,
+            3,
+            8,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#wire",
+          "tintindex": 1,
+          "uv": [
+            4,
+            3,
+            8,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#wire",
+          "tintindex": 1,
+          "uv": [
+            4,
+            3,
+            8,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#wire",
+          "tintindex": 1,
+          "uv": [
+            4,
+            3,
+            8,
+            7
+          ]
+        },
+        "up": {
+          "texture": "#wire",
+          "tintindex": 1,
+          "uv": [
+            4,
+            3,
+            8,
+            7
+          ]
+        },
+        "down": {
+          "texture": "#wire",
+          "tintindex": 1,
+          "uv": [
+            4,
+            3,
+            8,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "name": "bead",
+      "from": [
+        6,
+        7,
+        0
+      ],
+      "to": [
+        10,
+        9,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#baked",
+          "uv": [
+            6.75,
+            0.0,
+            7.25,
+            4.0
+          ]
+        },
+        "south": {
+          "texture": "#baked",
+          "uv": [
+            7.375,
+            0.0,
+            7.875,
+            4.0
+          ]
+        },
+        "east": {
+          "texture": "#baked",
+          "uv": [
+            8.0,
+            0.0,
+            8.25,
+            4.0
+          ]
+        },
+        "west": {
+          "texture": "#baked",
+          "uv": [
+            8.375,
+            0.0,
+            8.625,
+            4.0
+          ]
+        },
+        "up": {
+          "texture": "#baked",
+          "uv": [
+            8.75,
+            0.0,
+            9.25,
+            4.0
+          ]
+        },
+        "down": {
+          "texture": "#baked",
+          "uv": [
+            9.375,
+            0.0,
+            9.875,
+            4.0
+          ]
+        }
+      }
+    }
+  ]
 }

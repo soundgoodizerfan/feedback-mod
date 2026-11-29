@@ -26,8 +26,27 @@ public class TiltHammerBlock extends MechanicalHammerBlock {
     /** The metal the head is cast in: a bar of it, cast in the head mould, needs no forging. */
     private static final ResourceLocation HEAD_METAL = Feedback.id("cast_iron");
 
+    /** Mirrors models/block/tilt_hammer.json (and scripts/art_slice_thermo.py) plus the head at rest: slab, two posts, log beam, head, rod. */
+    private static final int[][] BOXES = {{0, 0, 0, 16, 3, 16}, {1, 3, 7, 3, 12, 9}, {13, 3, 7, 15, 12, 9}, {0, 12, 6, 16, 15, 10},
+            {3, 6, 4, 13, 12, 12}, {7, 12, 7, 9, 16, 9}};
+    private static final net.minecraft.world.phys.shapes.VoxelShape SHAPE = shape();
+
+    private static net.minecraft.world.phys.shapes.VoxelShape shape() {
+        net.minecraft.world.phys.shapes.VoxelShape s = net.minecraft.world.phys.shapes.Shapes.empty();
+        for (int[] b : BOXES)
+            s = net.minecraft.world.phys.shapes.Shapes.or(s, net.minecraft.world.level.block.Block.box(b[0], b[1], b[2], b[3], b[4], b[5]));
+        return s;
+    }
+
     public TiltHammerBlock(Properties properties) {
         super(properties);
+    }
+
+    @Override
+    protected net.minecraft.world.phys.shapes.VoxelShape getShape(net.minecraft.world.level.block.state.BlockState state,
+                                                                  net.minecraft.world.level.BlockGetter level, net.minecraft.core.BlockPos pos,
+                                                                  net.minecraft.world.phys.shapes.CollisionContext context) {
+        return SHAPE;
     }
 
     @Override

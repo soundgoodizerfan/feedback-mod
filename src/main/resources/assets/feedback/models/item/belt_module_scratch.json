@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "item/generated",
   "textures": {
-    "layer0": "feedback:item/belt_module_weigher"
+    "layer0": "feedback:item/belt_module_scratch"
   }
 }

@@ -39,10 +39,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class GearCutterBlock extends Block implements EntityBlock, Rotatable {
 
-    /** Mirrors models/block/gear_cutter.json: base, upright, arm, arbor, wheel, four shaft stubs. */
+    /** Mirrors models/block/gear_cutter.json: base, upright, arm, arbor, bearing collar, wheel, four shaft stubs. */
     private static final VoxelShape SHAPE = Shapes.or(
             Block.box(2, 0, 2, 14, 4, 14), Block.box(6, 4, 12, 10, 15, 14), Block.box(6, 10, 6, 10, 13, 12),
-            Block.box(7, 6, 7, 9, 10, 9), Block.box(4, 6, 4, 12, 7, 12),
+            Block.box(7, 6, 7, 9, 10, 9), Block.box(6, 7, 6, 10, 8, 10), Block.box(4, 6, 4, 12, 7, 12),
             Block.box(6, 1, 0, 10, 3, 2), Block.box(6, 1, 14, 10, 3, 16), Block.box(0, 1, 6, 2, 3, 10), Block.box(14, 1, 6, 16, 3, 10));
 
     public GearCutterBlock(Properties properties) {

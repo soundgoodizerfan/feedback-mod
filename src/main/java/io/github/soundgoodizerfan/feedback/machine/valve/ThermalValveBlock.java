@@ -28,8 +28,18 @@ import org.jetbrains.annotations.Nullable;
  */
 public class ThermalValveBlock extends ValveBlock {
 
+    /** Mirrors models/block/thermal_valve_open.json and _closed.json: the valve's pipe and body, a copper collar, then the spring (open: compressed, stem lifted). */
+    private static final net.minecraft.world.phys.shapes.VoxelShape[] SHAPES = shapes(
+            new int[][]{{6, 6, 0, 10, 10, 16}, {4, 4, 5, 12, 12, 11}, {5, 12, 5, 11, 14, 11}},
+            new int[][]{{6, 14, 6, 10, 15, 10}, {7, 15, 7, 9, 16, 9}}, new int[][]{{6, 14, 6, 10, 16, 10}});
+
     public ThermalValveBlock(Properties properties) {
         super(properties);
+    }
+
+    @Override
+    protected net.minecraft.world.phys.shapes.VoxelShape[] shapeTable() {
+        return SHAPES;
     }
 
     @Override

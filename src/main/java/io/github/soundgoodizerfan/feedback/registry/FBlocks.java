@@ -848,7 +848,8 @@ public class FBlocks {
                     () -> new io.github.soundgoodizerfan.feedback.machine.thermoelectric.ThermoelectricGeneratorBlock(BlockBehaviour.Properties.of()
                             .mapColor(MapColor.COLOR_ORANGE)
                             .strength(1.5f)
-                            .sound(SoundType.COPPER)));
+                            .sound(SoundType.COPPER)
+                            .noOcclusion()));
 
     /** The first electrical consumer. See {@code ElectromagnetBlockEntity}. */
     public static final DeferredBlock<ElectromagnetBlock> ELECTROMAGNET = BLOCKS.register("electromagnet",
@@ -993,7 +994,7 @@ public class FBlocks {
     /** The job board a fleet shares over radio; see {@code robot/RobotBoardBlockEntity}. */
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.robot.RobotBoardBlock> ROBOT_BOARD =
             BLOCKS.register("robot_board", () -> new io.github.soundgoodizerfan.feedback.robot.RobotBoardBlock(
-                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(1.5f).sound(SoundType.COPPER)));
+                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(1.5f).sound(SoundType.COPPER).noOcclusion()));
 
     /** A robot arm on a mount, run off a line; see {@code robot/RobotArmBlockEntity}. */
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.robot.RobotArmBlock> ROBOT_ARM =
@@ -1348,7 +1349,8 @@ public class FBlocks {
             () -> new io.github.soundgoodizerfan.feedback.machine.membrane.MembraneSensorBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_GRAY)
                     .strength(1.5f)
-                    .sound(SoundType.METAL)));
+                    .sound(SoundType.METAL)
+                    .noOcclusion()));
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.glow.RadiationSensorBlock> RADIATION_SENSOR = BLOCKS.register("radiation_sensor",
             () -> new io.github.soundgoodizerfan.feedback.machine.glow.RadiationSensorBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_LIGHT_GREEN)
@@ -1683,9 +1685,9 @@ public class FBlocks {
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.optical.OpticalTerminalBlock> OPTICAL_TERMINAL = BLOCKS.register("optical_terminal",
             () -> new io.github.soundgoodizerfan.feedback.machine.optical.OpticalTerminalBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(3.0f).sound(SoundType.METAL)));
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.laser.LaserBlock> LASER = BLOCKS.register("laser",
-            () -> new io.github.soundgoodizerfan.feedback.machine.laser.LaserBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(3.0f).sound(SoundType.METAL)));
+            () -> new io.github.soundgoodizerfan.feedback.machine.laser.LaserBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(3.0f).sound(SoundType.METAL).noOcclusion()));
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.rub.RubGeneratorBlock> RUB_GENERATOR = BLOCKS.register("rub_generator",
-            () -> new io.github.soundgoodizerfan.feedback.machine.rub.RubGeneratorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(2.5f).sound(SoundType.WOOD)));
+            () -> new io.github.soundgoodizerfan.feedback.machine.rub.RubGeneratorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(2.5f).sound(SoundType.WOOD).noOcclusion()));
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.scrubber.EssentiaVentBlock> ESSENTIA_VENT = BLOCKS.register("essentia_vent",
             () -> new io.github.soundgoodizerfan.feedback.machine.scrubber.EssentiaVentBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0f).sound(SoundType.METAL)));
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.scrubber.ScrubbingBedBlock> SCRUBBING_BED = BLOCKS.register("scrubbing_bed",

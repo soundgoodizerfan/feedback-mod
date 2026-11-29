@@ -30,7 +30,7 @@ import net.minecraft.world.level.block.state.BlockState;
  *
  * <p>Nothing here is stored but the figures: the reading is recomputed every {@link #REFRESH_TICKS} ticks, not every tick.
  */
-public class ThermoelectricGeneratorBlockEntity extends ElectricNode {
+public class ThermoelectricGeneratorBlockEntity extends ElectricNode implements io.github.soundgoodizerfan.feedback.modular.bake.FigureHolder {
 
     /** How often the temperatures are read again. A generator that sits and runs costs one read a second. */
     private static final int REFRESH_TICKS = 20;
@@ -94,6 +94,22 @@ public class ThermoelectricGeneratorBlockEntity extends ElectricNode {
                 cold = Math.min(cold, ICE_TU);
         }
         return cold;
+    }
+
+    @Override
+    public FigureStore figures() {
+        return figures;
+    }
+
+    /** The design rides to the client so the legs take their metals' colours. */
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
+    }
+
+    @Override
+    public net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
     }
 
     @Override
