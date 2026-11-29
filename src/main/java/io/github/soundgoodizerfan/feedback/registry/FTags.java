@@ -35,6 +35,8 @@ public final class FTags {
     public static final TagKey<Item> PORT_CARDS = TagKey.create(Registries.ITEM, Feedback.id("port_cards"));
     public static final TagKey<Item> PUNCH_CARDS =TagKey.create(Registries.ITEM, Feedback.id("punch_cards"));
     /** What an Engine Stand prints a design onto: blank paper, or a blueprint to edit. */
+    /** Lens parts: what lapping works. */
+    public static final TagKey<Item> LENSES = TagKey.create(Registries.ITEM, Feedback.id("lenses"));
     public static final TagKey<Item> BLUEPRINT_PAPER = TagKey.create(Registries.ITEM, Feedback.id("blueprint_paper"));
     /** Held containers a stockpot can ladle a serving into. */
     public static final TagKey<Item> LADLE_CONTAINERS = TagKey.create(Registries.ITEM, Feedback.id("ladle_containers"));
