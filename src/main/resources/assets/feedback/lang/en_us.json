@@ -2312,7 +2312,7 @@
   "modular.feedback.desc.variant.butcher": "Like a cleaver head, but trimmed. A little lighter; it is made for meat.",
   "modular.feedback.desc.variant.bardiche": "Like a cleaver head, but a long blade on a long edge. Reaches further and cuts through to the one behind.",
   "modular.feedback.desc.variant.mace": "Like a maul head, but a round block of stock. A fall onto a target lands a smash scaled by its mass.",
-  "modular.feedback.desc.variant.prospector": "Like a pickaxe head, but thin and long. Lighter and quicker, with a keen edge that chips more easily. Right click a block with it: if the block bears metal, glints in each metal's own color fly off the face, more where more is held; a block that bears nothing puffs gray dust. A finer point shows more and wears faster.",
+  "modular.feedback.desc.variant.prospector": "A geologist's pick: a square hammer face on one side and a long point on the other. Lighter and quicker than a pickaxe head, with a keen edge that chips more easily. Right click a block with it: if the block bears metal, glints in each metal's own color fly off the face, more where more is held; a block that bears nothing puffs gray dust. A finer point shows more and wears faster.",
   "modular.feedback.desc.variant.miner": "Like a pickaxe head, but thick. Slower, with an edge that resists chipping.",
   "modular.feedback.desc.variant.scoop": "Like a shovel head, but wide: one more ingot of cells. Swings slower.",
   "modular.feedback.desc.variant.trench": "Like a shovel head, but narrow and thick. Hits hard and the edge is tough.",
