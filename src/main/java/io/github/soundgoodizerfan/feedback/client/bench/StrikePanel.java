@@ -114,7 +114,7 @@ final class StrikePanel implements WorkPanel {
 
     private void begin() {
         startHeat = host.menu().heat(host.level());
-        PacketDistributor.sendToServer(new WorkBeginPayload(host.menu().containerId, stockForm, index, orient, clamp));
+        PacketDistributor.sendToServer(new WorkBeginPayload(host.menu().containerId, stockForm, index, orient, clamp, 0));
         ticks = 0;
         pullTick = -1;
         held = 0;
@@ -141,7 +141,7 @@ final class StrikePanel implements WorkPanel {
             if (ticks % 4 == 0)
                 GuiSkin.play(SoundEvents.ANVIL_LAND, 0.9f + (ticks % 8) * 0.02f);
             if (ticks >= WorkSession.autoTicks(items)) {
-                PacketDistributor.sendToServer(new WorkFinishPayload(host.menu().containerId, -1, List.of(), List.of(), items));
+                PacketDistributor.sendToServer(new WorkFinishPayload(host.menu().containerId, -1, List.of(), List.of(), List.of(), items));
                 say("work.feedback.auto_done");
                 phase = Phase.DONE;
             }
@@ -218,7 +218,7 @@ final class StrikePanel implements WorkPanel {
         if (blows.size() >= needed) {
             result = WorkSession.replay(setup, pullTick, blows);
             PacketDistributor.sendToServer(new WorkFinishPayload(host.menu().containerId, pullTick,
-                    blows.stream().map(WorkSession.Blow::tick).toList(), blows.stream().map(WorkSession.Blow::charge).toList(), 0));
+                    blows.stream().map(WorkSession.Blow::tick).toList(), blows.stream().map(WorkSession.Blow::charge).toList(), List.of(), 0));
             phase = Phase.DONE;
         }
         return true;

@@ -15,10 +15,10 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 /**
  * The player began a work session (pull, then charged blows) at the smithing table or anvil they have open: the menu, what is worked
  * ({@code stock} false is a shape on the menu's list, true is the centre stack turned through the deformation table), the shape's index, and the
- * set-up picks (orientation and clamp). The menu notes when and how hot the stock is, so it can judge the finish against the same heat clock and
+ * set-up picks (orientation and clamp) and a seed the cut games lay their lines from. The menu notes when and how hot the stock is, so it can judge the finish against the same heat clock and
  * refuse a result sent faster than it could be played ({@link PartBenchMenu#beginWork}).
  */
-public record WorkBeginPayload(int container, boolean stock, int option, int orient, int clamp) implements CustomPacketPayload {
+public record WorkBeginPayload(int container, boolean stock, int option, int orient, int clamp, int seed) implements CustomPacketPayload {
 
     public static final Type<WorkBeginPayload> TYPE = new Type<>(Feedback.id("work_begin"));
 
@@ -28,6 +28,7 @@ public record WorkBeginPayload(int container, boolean stock, int option, int ori
             ByteBufCodecs.VAR_INT, WorkBeginPayload::option,
             ByteBufCodecs.VAR_INT, WorkBeginPayload::orient,
             ByteBufCodecs.VAR_INT, WorkBeginPayload::clamp,
+            ByteBufCodecs.VAR_INT, WorkBeginPayload::seed,
             WorkBeginPayload::new);
 
     @Override
@@ -39,7 +40,7 @@ public record WorkBeginPayload(int container, boolean stock, int option, int ori
         context.enqueueWork(() -> {
             if (context.player() instanceof ServerPlayer player && player.containerMenu instanceof PartBenchMenu menu
                     && menu.containerId == payload.container())
-                menu.beginWork(player, payload.stock(), payload.option(), payload.orient(), payload.clamp());
+                menu.beginWork(player, payload.stock(), payload.option(), payload.orient(), payload.clamp(), payload.seed());
         });
     }
 }
