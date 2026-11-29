@@ -18,8 +18,9 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * The research key a built thing is scanned under. Thaumaturge records a scanned item by its id, but one modular id covers every
- * build, so the key also carries which material is in which role: each new combination is a new thing to scan. Counts, shapes,
- * forging and wear are left out. A replacement keeps the plain key, as it scans as the vanilla item it stands for.
+ * build, so the key also carries each role's material, part kind and variant: each new combination is a new thing to scan.
+ * Counts, stock forms, forging and wear are left out. A replacement keeps the plain key, as it scans as the vanilla item it
+ * stands for.
  */
 public final class ScanComposition {
 
@@ -46,18 +47,18 @@ public final class ScanComposition {
         return key;
     }
 
-    /** Adds {@code role=material} for each part, a held item's own parts under its role. */
+    /** Adds {@code role=material:kind:variant} for each part, a held item's own parts under its role. */
     private static void gather(ItemStack stack, String path, Set<String> out, int depth) {
         if (depth > 4)
             return;
         MadeOf own = stack.get(FDataComponents.MADE_OF.get());
         if (own != null)
-            out.add(path + "=" + own.material());
+            out.add(path + "=" + own.material() + "::" + own.variant());
         ModularDesign design = ModularStacks.design(stack);
         if (design == null)
             return;
         for (ModularDesign.Part part : design.parts()) {
-            out.add(path + part.role() + "=" + part.material());
+            out.add(path + part.role() + "=" + part.material() + ":" + part.kind() + ":" + part.variant());
             if (!part.sub().isEmpty())
                 gather(part.sub(), path + part.role() + "/", out, depth + 1);
         }
