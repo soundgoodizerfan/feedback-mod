@@ -35,7 +35,7 @@ import io.github.soundgoodizerfan.feedback.registry.FormItems;
  * @param part  whether the form is a shaped part ({@link io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem}):
  *              one shared item, the material on the stack ({@link MadeOf}), instead of an item per material.
  */
-public record FormType(List<Material.Kind> kinds, List<Material.Trait> traits, boolean block, boolean part, int mb, boolean bearing, boolean ored, boolean pressed, float grain, boolean roasted) {
+public record FormType(List<Material.Kind> kinds, List<Material.Trait> traits, boolean block, boolean part, int mb, boolean bearing, boolean ored, boolean pressed, float grain, boolean roasted, int durability, java.util.Optional<Operation> die) {
 
     /** Volume of an item whose form names none: one ingot of stock, a cell of a shaped part. */
     public static final int DEFAULT_MB = 144;
@@ -50,7 +50,9 @@ public record FormType(List<Material.Kind> kinds, List<Material.Trait> traits, b
             Codec.BOOL.optionalFieldOf("ored", false).forGetter(FormType::ored),
             Codec.BOOL.optionalFieldOf("pressed", false).forGetter(FormType::pressed),
             Codec.floatRange(0.001f, 100f).optionalFieldOf("grain", 1f).forGetter(FormType::grain),
-            Codec.BOOL.optionalFieldOf("roasted", false).forGetter(FormType::roasted)
+            Codec.BOOL.optionalFieldOf("roasted", false).forGetter(FormType::roasted),
+            Codec.INT.optionalFieldOf("durability", 0).forGetter(FormType::durability),
+            Operation.CODEC.optionalFieldOf("die").forGetter(FormType::die)
     ).apply(instance, FormType::new));
 
     /** Share of its authored hold a form-agnostic row asks of a form of this {@code grain}: {@code clamp(grain^k, floor, 1)}, never above 1. */

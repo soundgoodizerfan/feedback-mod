@@ -105,6 +105,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
     public static final int W = 360, H = 272, INV_X = 99, INV_Y = 180;
     /** The slot the work sits in, at the middle of the fan's canvas (item position). */
     public static final int CENTRE_X = 152, CENTRE_Y = 86;
+    public static final int DIE_X = 304, DIE_Y = 20;
     public static final int HAMMER_X = 326, HAMMER_Y = 20, STOCK_X = 326, STOCK_Y = 50, STOCK1_Y = 70, PLAN_X = 326, PLAN_Y = 96,
             OUT_X = 326, OUT_Y = 152, TRIM_X = 108, TRIM_GAP = 44;
     /** The Blueprint tab's paper slot and the height its board gets: the board fills the bench above the hotbar's row. */
@@ -217,6 +218,8 @@ public class PartBenchMenu extends AbstractContainerMenu {
             addSlot(new TableSlot(PartBenchBlockEntity.TOOL, TRIM_X, CENTRE_Y, () -> trim() || repairTab(), 64, s -> true));
             addSlot(new TableSlot(PartBenchBlockEntity.STOCK, TRIM_X + TRIM_GAP, CENTRE_Y, () -> trim() || repairTab(), 64, s -> true));
             addSlot(new TableSlot(PartBenchBlockEntity.STOCK + 1, TRIM_X + 2 * TRIM_GAP, CENTRE_Y, this::trim, 64, s -> true));
+            // The die beside the hammer: empty is the flat anvil face (a blow); a swage block swages.
+            addSlot(new TableSlot(PartBenchBlockEntity.DIE, DIE_X, DIE_Y, () -> !trim() && !repairTab() && !blueprintTab(), 1, this::isDie));
         }
         if (dish) {
             // The Blueprint tab's paper, kept in the menu (it goes back to the player when the bench closes), at the bench's lower right.
@@ -421,7 +424,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
 
     /** The menu slot index where the player's inventory begins. */
     public int inv() {
-        return EXTRA + (dish ? 2 : 0) + (station.smiths() ? 3 : 0);
+        return EXTRA + (dish ? 2 : 0) + (station.smiths() ? 4 : 0);
     }
 
     /** Which bench this is: {@link Station#TOOL} at the Prep Table (its menu carries the kind). */
@@ -1594,7 +1597,38 @@ public class PartBenchMenu extends AbstractContainerMenu {
     private static final java.util.Map<java.util.UUID, Work> WORKS = new java.util.concurrent.ConcurrentHashMap<>();
 
     /** What a session works, as the screen and the server both find it. */
-    private record Job(Material material, int blows, PartBenchShaping.Option option, PartBenchShaping.Stock stock, Deformation entry) { }
+    private record Job(Material material, int blows, PartBenchShaping.Option option, PartBenchShaping.Stock stock, Deformation entry, Operation operation) { }
+
+    /** The die in the die slot. */
+    public ItemStack dieStack() {
+        return station.smiths() ? table.getItem(PartBenchBlockEntity.DIE) : ItemStack.EMPTY;
+    }
+
+    /** What a die in the slot is the die of: its form's {@code die} operation, or none for an item that is no die. */
+    private static Optional<Operation> dieOf(ItemStack stack, Map<ResourceLocation, Material> materials) {
+        return Material.find(materials, stack.getItem()).flatMap(l -> io.github.soundgoodizerfan.feedback.registry.FormItems.dieOf(l.form()));
+    }
+
+    /** Whether {@code stack} may sit in the die slot. */
+    public boolean isDie(ItemStack stack) {
+        return dieOf(stack, ClientMaterials.on(player.level())).isPresent();
+    }
+
+    /** The operation a "hammer out" does here: the die's, or a blow on the bare anvil face. */
+    public Operation workOperation(Level level) {
+        ItemStack die = dieStack();
+        return die.isEmpty() ? Operation.BLOW : dieOf(die, ClientMaterials.on(level)).orElse(Operation.BLOW);
+    }
+
+    /** Whether the die can work {@code material}: it is not worn out and is at least as hard (the bare face works anything). */
+    private boolean dieHolds(Level level, Material material) {
+        ItemStack die = dieStack();
+        if (die.isEmpty())
+            return true;
+        if (ModularStacks.broken(die))
+            return false;
+        return Material.find(ClientMaterials.on(level), die.getItem()).map(l -> l.material().hardness().value() >= material.hardness().value()).orElse(false);
+    }
 
     /** Whether the shape is worked in a session here: a metal bench, a shape with axes to measure, a laid one. */
     public boolean worked(PartBenchShaping.Option option) {
@@ -1607,15 +1641,18 @@ public class PartBenchMenu extends AbstractContainerMenu {
             return Optional.empty();
         if (stockForm) {
             Optional<Material.Located> stuff = stuff(level);
-            Optional<Deformation> entry = DeformationTable.get().find(centreStack(), Operation.BLOW);
+            Operation op = workOperation(level);
+            Optional<Deformation> entry = DeformationTable.get().find(centreStack(), op);
             if (stuff.isEmpty() || entry.isEmpty() || !entry.get().byproduct().isEmpty())
                 return Optional.empty();
             Material material = stuff.get().material();
+            if (!dieHolds(level, material))
+                return Optional.empty();
             WorkSession.Setup setup = new WorkSession.Setup(material, strikes(), 0f, hold(), WorkSession.wobble(0), 1f);
             if (Deformation.landed(strikes().heavy(), material.hardness()) <= 0)
                 return Optional.empty();
             int blows = WorkSession.stockBlows(setup, entry.get());
-            return blows > WorkSession.MAX_BLOWS ? Optional.empty() : Optional.of(new Job(material, blows, null, null, entry.get()));
+            return blows > WorkSession.MAX_BLOWS ? Optional.empty() : Optional.of(new Job(material, blows, null, null, entry.get(), op));
         }
         List<PartBenchShaping.Option> options = PartBenchShaping.options(shapes(level));
         if (index < 0 || index >= options.size() || !worked(options.get(index))
@@ -1625,7 +1662,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
         return PartBenchShaping.check(station, o, stock(), index == picked() ? extras(level) : List.of(), ClientMaterials.on(level), level,
                         index == picked() ? aimScale(o) : 1f)
                 .filter(s -> PartBenchShaping.strongEnough(station, o, s, strikes()))
-                .map(s -> new Job(s.what().material(), WorkSession.partBlows(o.cells()), o, s, null));
+                .map(s -> new Job(s.what().material(), WorkSession.partBlows(o.cells()), o, s, null, Operation.BLOW));
     }
 
     /** The blows a session of shape {@code index} asks for, or 0 when none can start: the screen's count of how many to play. */
@@ -1707,6 +1744,8 @@ public class PartBenchMenu extends AbstractContainerMenu {
             return;
         }
         wearHammer(1 + wasted + made / 4);
+        if (begun.stock() && !dieStack().isEmpty())
+            io.github.soundgoodizerfan.feedback.modular.engineering.ToolAbilities.wear(dieStack(), 1);
         level.playSound(null, pos, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.5f, 1.2f);
         Component said = Component.translatable(autoPlay ? "work.feedback.auto" : "work.feedback.grade." + Math.min(3, (int) ((1f - grade) * 4f)), made);
         io.github.soundgoodizerfan.feedback.net.HudReadoutPayload.send(server, said, 80);
@@ -1743,13 +1782,13 @@ public class PartBenchMenu extends AbstractContainerMenu {
         ItemStack centre = centreStack();
         int made = 0;
         while (made < items && !centre.isEmpty()) {
-            Optional<Deformation> entry = DeformationTable.get().find(centre, Operation.BLOW);
+            Optional<Deformation> entry = DeformationTable.get().find(centre, job.operation());
             if (entry.isEmpty())
                 break;
             int put = autoPlay ? Math.round(entry.get().work() * (1f + ModularTuning.AUTO_OVERSHOOT)) : wu;
             ItemStack piece = centre.copyWithCount(1);
             io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat.set(piece, new io.github.soundgoodizerfan.feedback.core.unit.Tu(begun.temperature()), level);
-            Deforming.Blow blow = Deforming.apply(piece, new io.github.soundgoodizerfan.feedback.core.unit.St(put * setup.material().hardness().value()), level, Operation.BLOW);
+            Deforming.Blow blow = Deforming.apply(piece, new io.github.soundgoodizerfan.feedback.core.unit.St(put * setup.material().hardness().value()), level, job.operation());
             if (!blow.landed())
                 break;
             ItemStack out = blow.result();

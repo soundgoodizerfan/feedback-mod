@@ -462,6 +462,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, FModular.PREP_TABLE_ITEM.get(), "prep_table");
         info(registration, FModular.SMITHING_TABLE_ITEM.get(), "smithing_table");
         info(registration, FModular.ANVIL_ITEM.get(), "anvil");
+        info(registration, FItems.SWAGE_BLOCK_MOLD.get(), "swage_block_mold");
         info(registration, FModular.WOODWORKING_TABLE_ITEM.get(), "woodworking_table");
         info(registration, FModular.STONECUTTER_ITEM.get(), "stonecutter");
         info(registration, FModular.CREATIVE_TOOL_TABLE_ITEM.get(), "creative_tool_table");

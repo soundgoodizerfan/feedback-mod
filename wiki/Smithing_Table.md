@@ -43,7 +43,7 @@ Press **Start**. Metal with a hot-working window (iron, wrought iron, steel) fir
 
 Press **Auto** instead for a sloppy fixed grade: a few seconds of animation, scaled to the stack, working as many pieces of the stack as the heat window lasts.
 
-Play only changes quality. A better session leaves the part's as-built dimensions nearer what you aimed, from about 1% off at best to about 10% off at worst; Auto is about 7% off. On a stock form the work that lands goes through the usual steps, so too much runs into the next form (a plate thins to foil), and Auto overshoots by about a fifth. **Esc** hands the stock back as it is. The bare anvil face is the die.
+Play only changes quality. A better session leaves the part's as-built dimensions nearer what you aimed, from about 1% off at best to about 10% off at worst; Auto is about 7% off. On a stock form the work that lands goes through the usual steps, so too much runs into the next form (a plate thins to foil), and Auto overshoots by about a fifth. **Esc** hands the stock back as it is. With the **Die** slot empty (left of the hammer slot), the bare anvil face is the die; a [Swage Block](Swage_Block.md) in it turns **Hammer out** on an ingot into **Swage Rod**, an ingot-to-rod session.
 
 Parts with no measurable axes, and forged variants (played at the [Anvil](Anvil.md#forging)), have no session. A hammer in your hand works only metal that needs no heat ([Hammer](Hammer.md)); the first plate of bronze is still hammered by hand.
 

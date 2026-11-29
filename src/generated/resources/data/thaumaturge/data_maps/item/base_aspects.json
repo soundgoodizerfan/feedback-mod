@@ -540,6 +540,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:alnico_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:alnico_swarf": [
       {
         "amount": 1,
@@ -1137,6 +1151,12 @@
       }
     ],
     "feedback:aluminium_foam_screw": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:aluminium_foam_swage_block": [
       {
         "amount": 2,
         "aspect": "thaumaturge:metallum"
@@ -1848,6 +1868,24 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:aluminium_lead_swage_block": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:aluminium_lead_swarf": [
       {
         "amount": 1,
@@ -2089,6 +2127,20 @@
       }
     ],
     "feedback:aluminium_screw": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:lux"
+      }
+    ],
+    "feedback:aluminium_swage_block": [
       {
         "amount": 3,
         "aspect": "thaumaturge:metallum"
@@ -2868,6 +2920,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:amethyst_bronze_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:amethyst_bronze_swarf": [
       {
         "amount": 1,
@@ -3267,6 +3333,16 @@
       }
     ],
     "feedback:ancient_metal_screw": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:ancient_metal_swage_block": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -3683,6 +3759,16 @@
       }
     ],
     "feedback:antimony_screw": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:antimony_swage_block": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -4487,6 +4573,16 @@
       }
     ],
     "feedback:babbitt_screw": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:babbitt_swage_block": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -5437,6 +5533,16 @@
       }
     ],
     "feedback:bell_metal_screw": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:bell_metal_swage_block": [
       {
         "amount": 6,
         "aspect": "thaumaturge:metallum"
@@ -6428,6 +6534,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:beryllium_copper_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:beryllium_copper_swarf": [
       {
         "amount": 1,
@@ -6974,6 +7094,24 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:beryllium_swage_block": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:beryllium_swarf": [
       {
         "amount": 1,
@@ -7291,6 +7429,12 @@
       }
     ],
     "feedback:bismuth_screw": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:bismuth_swage_block": [
       {
         "amount": 6,
         "aspect": "thaumaturge:metallum"
@@ -7975,6 +8119,20 @@
       }
     ],
     "feedback:black_steel_screw": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:black_steel_swage_block": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -9104,6 +9262,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:brass_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:brass_swarf": [
       {
         "amount": 1,
@@ -9507,6 +9679,20 @@
       }
     ],
     "feedback:breeder_rod_screw": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 9,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:breeder_rod_swage_block": [
       {
         "amount": 6,
         "aspect": "thaumaturge:metallum"
@@ -10043,6 +10229,20 @@
       }
     ],
     "feedback:bronze_screw": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:bronze_swage_block": [
       {
         "amount": 6,
         "aspect": "thaumaturge:metallum"
@@ -10661,6 +10861,20 @@
       }
     ],
     "feedback:cadmium_screw": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:cadmium_swage_block": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -11302,6 +11516,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:cast_iron_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:cast_iron_swarf": [
       {
         "amount": 1,
@@ -11671,6 +11899,20 @@
       }
     ],
     "feedback:cast_netherite_screw": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cast_netherite_swage_block": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -12401,6 +12643,20 @@
       }
     ],
     "feedback:cermet_screw": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cermet_swage_block": [
       {
         "amount": 4,
         "aspect": "thaumaturge:metallum"
@@ -13220,6 +13476,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:chromium_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:chromium_swarf": [
       {
         "amount": 1,
@@ -13972,6 +14238,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:cobalt_swage_block": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:cobalt_swarf": [
       {
         "amount": 1,
@@ -14704,6 +14984,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:constantan_swage_block": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:constantan_swarf": [
       {
         "amount": 1,
@@ -15217,6 +15507,16 @@
       }
     ],
     "feedback:copper_screw": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:potentia"
+      }
+    ],
+    "feedback:copper_swage_block": [
       {
         "amount": 6,
         "aspect": "thaumaturge:metallum"
@@ -16194,6 +16494,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:cupronickel_swage_block": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:cupronickel_swarf": [
       {
         "amount": 1,
@@ -16549,6 +16859,16 @@
       }
     ],
     "feedback:cursium_screw": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:cursium_swage_block": [
       {
         "amount": 3,
         "aspect": "thaumaturge:metallum"
@@ -16941,6 +17261,16 @@
       }
     ],
     "feedback:dark_metal_screw": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:dark_metal_swage_block": [
       {
         "amount": 6,
         "aspect": "thaumaturge:metallum"
@@ -18182,6 +18512,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:duralumin_swage_block": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:duralumin_swarf": [
       {
         "amount": 1,
@@ -18890,6 +19234,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:electrum_swage_block": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:electrum_swarf": [
       {
         "amount": 2,
@@ -19519,6 +19877,20 @@
       }
     ],
     "feedback:enriched_fuel_rod_screw": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 9,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:enriched_fuel_rod_swage_block": [
       {
         "amount": 6,
         "aspect": "thaumaturge:metallum"
@@ -20824,6 +21196,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:fuel_rod_swage_block": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 9,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:fuel_rod_swarf": [
       {
         "amount": 2,
@@ -21536,6 +21922,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:galinstan_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:galinstan_swarf": [
       {
         "amount": 1,
@@ -21917,6 +22317,16 @@
       }
     ],
     "feedback:gallium_screw": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:lux"
+      }
+    ],
+    "feedback:gallium_swage_block": [
       {
         "amount": 4,
         "aspect": "thaumaturge:metallum"
@@ -22546,6 +22956,16 @@
         "aspect": "thaumaturge:mortuus"
       }
     ],
+    "feedback:gold_amalgam_swage_block": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
     "feedback:gold_birdshot": [
       {
         "amount": 10,
@@ -22885,6 +23305,16 @@
       }
     ],
     "feedback:gold_screw": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:potentia"
+      }
+    ],
+    "feedback:gold_swage_block": [
       {
         "amount": 10,
         "aspect": "thaumaturge:metallum"
@@ -23436,6 +23866,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:gravitite_swage_block": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:gravitite_swarf": [
       {
         "amount": 1,
@@ -23948,6 +24388,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:hardened_high_speed_steel_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:hardened_high_speed_steel_welding_rod": [
       {
         "amount": 5,
@@ -24289,6 +24743,20 @@
       }
     ],
     "feedback:hardened_steel_screw": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:hardened_steel_swage_block": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -25014,6 +25482,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:high_speed_steel_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:high_speed_steel_swarf": [
       {
         "amount": 1,
@@ -25628,6 +26110,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:ignitium_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:ignitium_swarf": [
       {
         "amount": 1,
@@ -26043,6 +26539,12 @@
       }
     ],
     "feedback:indium_screw": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:indium_swage_block": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -26776,6 +27278,24 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:invar_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:invar_swarf": [
       {
         "amount": 1,
@@ -27194,6 +27714,24 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:iridium_swage_block": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:iridium_welding_rod": [
       {
         "amount": 10,
@@ -27411,6 +27949,16 @@
       }
     ],
     "feedback:iron_bloom_screw": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:iron_bloom_swage_block": [
       {
         "amount": 4,
         "aspect": "thaumaturge:metallum"
@@ -27915,6 +28463,20 @@
       }
     ],
     "feedback:iron_screw": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:iron_swage_block": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -28930,6 +29492,16 @@
         "aspect": "thaumaturge:mortuus"
       }
     ],
+    "feedback:lead_swage_block": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
     "feedback:lead_swarf": [
       {
         "amount": 2,
@@ -29665,6 +30237,20 @@
       }
     ],
     "feedback:lithium_screw": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:lithium_swage_block": [
       {
         "amount": 2,
         "aspect": "thaumaturge:metallum"
@@ -30477,6 +31063,24 @@
       }
     ],
     "feedback:magnesium_screw": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ignis"
+      }
+    ],
+    "feedback:magnesium_swage_block": [
       {
         "amount": 3,
         "aspect": "thaumaturge:metallum"
@@ -31518,6 +32122,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:manganese_steel_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:manganese_steel_swarf": [
       {
         "amount": 1,
@@ -31555,6 +32169,16 @@
       },
       {
         "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:manganese_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -32215,6 +32839,20 @@
       }
     ],
     "feedback:mercury_screw": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:mercury_swage_block": [
       {
         "amount": 7,
         "aspect": "thaumaturge:metallum"
@@ -33227,6 +33865,24 @@
       }
     ],
     "feedback:molybdenum_screw": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:molybdenum_swage_block": [
       {
         "amount": 6,
         "aspect": "thaumaturge:metallum"
@@ -34392,6 +35048,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:netherite_blend_swage_block": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:netherite_blend_swarf": [
       {
         "amount": 1,
@@ -34876,6 +35546,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:netherite_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:netherite_swarf": [
       {
         "amount": 1,
@@ -35289,6 +35973,16 @@
       }
     ],
     "feedback:nichrome_screw": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:nichrome_swage_block": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -35919,6 +36613,24 @@
       }
     ],
     "feedback:nickel_screw": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:nickel_swage_block": [
       {
         "amount": 6,
         "aspect": "thaumaturge:metallum"
@@ -36680,6 +37392,20 @@
         "aspect": "thaumaturge:perditio"
       }
     ],
+    "feedback:osmium_swage_block": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:osmium_welding_rod": [
       {
         "amount": 10,
@@ -37161,6 +37887,20 @@
       }
     ],
     "feedback:palladium_screw": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:palladium_swage_block": [
       {
         "amount": 7,
         "aspect": "thaumaturge:metallum"
@@ -37800,6 +38540,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:pewter_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:pewter_swarf": [
       {
         "amount": 1,
@@ -38351,6 +39101,12 @@
       }
     ],
     "feedback:platinum_screw": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:platinum_swage_block": [
       {
         "amount": 10,
         "aspect": "thaumaturge:metallum"
@@ -38930,6 +39686,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:plutonium_fuel_rod_swage_block": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 9,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:plutonium_fuel_rod_swarf": [
       {
         "amount": 2,
@@ -39197,6 +39967,20 @@
       }
     ],
     "feedback:plutonium_screw": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 9,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:plutonium_swage_block": [
       {
         "amount": 10,
         "aspect": "thaumaturge:metallum"
@@ -41412,6 +42196,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:rare_earth_magnet_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:rare_earth_magnet_welding_rod": [
       {
         "amount": 5,
@@ -42204,6 +43002,24 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:redstone_chromium_swage_block": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 9,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:redstone_chromium_swarf": [
       {
         "amount": 1,
@@ -42489,6 +43305,24 @@
       }
     ],
     "feedback:redstone_filament_screw": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:redstone_filament_swage_block": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -42852,6 +43686,24 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:redstone_superconductor_fair_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:redstone_superconductor_fair_welding_rod": [
       {
         "amount": 5,
@@ -43086,6 +43938,24 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:redstone_superconductor_poor_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:redstone_superconductor_poor_welding_rod": [
       {
         "amount": 5,
@@ -43195,6 +44065,24 @@
       }
     ],
     "feedback:redstone_superconductor_screw": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:redstone_superconductor_swage_block": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -43783,6 +44671,16 @@
       },
       {
         "amount": 74,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:rhenium_swage_block": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -45178,6 +46076,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:shakudo_swage_block": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:shakudo_swarf": [
       {
         "amount": 1,
@@ -46196,6 +47108,20 @@
         "aspect": "thaumaturge:lux"
       }
     ],
+    "feedback:silver_swage_block": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:lux"
+      }
+    ],
     "feedback:silver_swarf": [
       {
         "amount": 2,
@@ -47058,6 +47984,24 @@
         "aspect": "thaumaturge:mortuus"
       }
     ],
+    "feedback:sodium_swage_block": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
     "feedback:sodium_swarf": [
       {
         "amount": 1,
@@ -47442,6 +48386,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:solder_free_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:solder_free_welding_rod": [
       {
         "amount": 5,
@@ -47755,6 +48713,20 @@
       }
     ],
     "feedback:solder_leaded_solder_wire": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:solder_leaded_swage_block": [
       {
         "amount": 6,
         "aspect": "thaumaturge:metallum"
@@ -48487,6 +49459,20 @@
       }
     ],
     "feedback:spent_fuel_rod_screw": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 9,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:spent_fuel_rod_swage_block": [
       {
         "amount": 6,
         "aspect": "thaumaturge:metallum"
@@ -49264,6 +50250,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:stainless_steel_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:stainless_steel_swarf": [
       {
         "amount": 1,
@@ -49900,6 +50896,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:steel_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:steel_swarf": [
       {
         "amount": 1,
@@ -50281,6 +51291,16 @@
       }
     ],
     "feedback:stellite_screw": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:stellite_swage_block": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -51382,6 +52402,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:tempered_steel_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:tempered_steel_turned_rod": [
       {
         "amount": 5,
@@ -51901,6 +52935,20 @@
       }
     ],
     "feedback:thauminite_screw": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thauminite_swage_block": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -52436,6 +53484,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_aer_swage_block": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_aer_swarf": [
       {
         "amount": 1,
@@ -52817,6 +53879,16 @@
       }
     ],
     "feedback:thaumium_alienis_screw": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:thaumium_alienis_swage_block": [
       {
         "amount": 4,
         "aspect": "thaumaturge:metallum"
@@ -53319,6 +54391,20 @@
       }
     ],
     "feedback:thaumium_alkimia_screw": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_alkimia_swage_block": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -53854,6 +54940,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_aqua_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_aqua_swarf": [
       {
         "amount": 1,
@@ -54363,6 +55463,20 @@
       }
     ],
     "feedback:thaumium_auram_screw": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_auram_swage_block": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -54898,6 +56012,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_aversio_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_aversio_swarf": [
       {
         "amount": 1,
@@ -55407,6 +56535,20 @@
       }
     ],
     "feedback:thaumium_bestia_screw": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_bestia_swage_block": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -55971,6 +57113,20 @@
       }
     ],
     "feedback:thaumium_cognitio_screw": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_cognitio_swage_block": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -56708,6 +57864,24 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_desiderium_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_desiderium_swarf": [
       {
         "amount": 1,
@@ -57410,6 +58584,24 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_exanimis_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_exanimis_swarf": [
       {
         "amount": 1,
@@ -57935,6 +59127,20 @@
       }
     ],
     "feedback:thaumium_fabrico_screw": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_fabrico_swage_block": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -58526,6 +59732,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_gelum_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_gelum_swarf": [
       {
         "amount": 1,
@@ -59076,6 +60296,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_herba_swage_block": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_herba_swarf": [
       {
         "amount": 1,
@@ -59612,6 +60846,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_humanus_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_humanus_swarf": [
       {
         "amount": 1,
@@ -60134,6 +61382,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_ignis_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_ignis_swarf": [
       {
         "amount": 1,
@@ -60643,6 +61905,20 @@
       }
     ],
     "feedback:thaumium_instrumentum_screw": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_instrumentum_swage_block": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -61324,6 +62600,24 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_lux_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_lux_swarf": [
       {
         "amount": 1,
@@ -61849,6 +63143,20 @@
       }
     ],
     "feedback:thaumium_machina_screw": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_machina_swage_block": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -62513,6 +63821,24 @@
       }
     ],
     "feedback:thaumium_metallum_screw": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_metallum_swage_block": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -63200,6 +64526,24 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_mortuus_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_mortuus_swarf": [
       {
         "amount": 1,
@@ -63738,6 +65082,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_motus_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_motus_swarf": [
       {
         "amount": 1,
@@ -64260,6 +65618,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_ordo_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_ordo_swarf": [
       {
         "amount": 1,
@@ -64650,6 +66022,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:thaumium_perditio_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:thaumium_perditio_swarf": [
       {
         "amount": 1,
@@ -65015,6 +66397,16 @@
       }
     ],
     "feedback:thaumium_permutatio_screw": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:thaumium_permutatio_swage_block": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -65690,6 +67082,24 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_potentia_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_potentia_swarf": [
       {
         "amount": 1,
@@ -66228,6 +67638,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_praecantatio_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_praecantatio_swarf": [
       {
         "amount": 1,
@@ -66750,6 +68174,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_praemunio_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_praemunio_swarf": [
       {
         "amount": 1,
@@ -67243,6 +68681,16 @@
       }
     ],
     "feedback:thaumium_sensus_screw": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:thaumium_sensus_swage_block": [
       {
         "amount": 4,
         "aspect": "thaumaturge:metallum"
@@ -67758,6 +69206,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_spiritus_swage_block": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_spiritus_swarf": [
       {
         "amount": 1,
@@ -67807,6 +69269,20 @@
       },
       {
         "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
         "aspect": "thaumaturge:ordo"
       },
       {
@@ -68281,6 +69757,20 @@
       }
     ],
     "feedback:thaumium_tenebrae_screw": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_tenebrae_swage_block": [
       {
         "amount": 4,
         "aspect": "thaumaturge:metallum"
@@ -68803,6 +70293,20 @@
       }
     ],
     "feedback:thaumium_terra_screw": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_terra_swage_block": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -69352,6 +70856,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_vacuos_swage_block": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_vacuos_swarf": [
       {
         "amount": 1,
@@ -69874,6 +71392,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_victus_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_victus_swarf": [
       {
         "amount": 1,
@@ -70383,6 +71915,20 @@
       }
     ],
     "feedback:thaumium_vinculum_screw": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_vinculum_swage_block": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -71033,6 +72579,24 @@
       }
     ],
     "feedback:thaumium_vitium_screw": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_vitium_swage_block": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -71720,6 +73284,24 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_vitreus_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_vitreus_swarf": [
       {
         "amount": 1,
@@ -72245,6 +73827,20 @@
       }
     ],
     "feedback:thaumium_volatus_screw": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_volatus_swage_block": [
       {
         "amount": 4,
         "aspect": "thaumaturge:metallum"
@@ -72988,6 +74584,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:thorium_fuel_rod_swage_block": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 9,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:thorium_fuel_rod_swarf": [
       {
         "amount": 2,
@@ -73187,6 +74797,16 @@
       }
     ],
     "feedback:thorium_screw": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:thorium_swage_block": [
       {
         "amount": 7,
         "aspect": "thaumaturge:metallum"
@@ -73531,6 +75151,16 @@
       }
     ],
     "feedback:thorium_tungsten_screw": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:thorium_tungsten_swage_block": [
       {
         "amount": 10,
         "aspect": "thaumaturge:metallum"
@@ -74062,6 +75692,16 @@
         "aspect": "thaumaturge:lux"
       }
     ],
+    "feedback:tin_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:lux"
+      }
+    ],
     "feedback:tin_swarf": [
       {
         "amount": 1,
@@ -74502,6 +76142,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:titanium_6al_4v_swage_block": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:titanium_6al_4v_swarf": [
       {
         "amount": 1,
@@ -74876,6 +76526,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:titanium_carbide_swage_block": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:titanium_carbide_swarf": [
       {
         "amount": 1,
@@ -75201,6 +76861,16 @@
       }
     ],
     "feedback:titanium_screw": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_swage_block": [
       {
         "amount": 4,
         "aspect": "thaumaturge:metallum"
@@ -76286,6 +77956,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:tungsten_carbide_swage_block": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:tungsten_carbide_swarf": [
       {
         "amount": 2,
@@ -76727,6 +78407,20 @@
       }
     ],
     "feedback:tungsten_screw": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_swage_block": [
       {
         "amount": 10,
         "aspect": "thaumaturge:metallum"
@@ -77728,6 +79422,24 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:uranium_depleted_swage_block": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:uranium_depleted_swarf": [
       {
         "amount": 2,
@@ -78438,6 +80150,24 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:uranium_enriched_swage_block": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:uranium_enriched_swarf": [
       {
         "amount": 2,
@@ -78923,6 +80653,24 @@
       }
     ],
     "feedback:uranium_screw": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:uranium_swage_block": [
       {
         "amount": 10,
         "aspect": "thaumaturge:metallum"
@@ -79582,6 +81330,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:vanadium_swage_block": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:vanadium_swarf": [
       {
         "amount": 1,
@@ -79967,6 +81725,20 @@
       }
     ],
     "feedback:void_metal_screw": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:void_metal_swage_block": [
       {
         "amount": 6,
         "aspect": "thaumaturge:metallum"
@@ -80750,6 +82522,24 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:witherite_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:witherite_swarf": [
       {
         "amount": 1,
@@ -81456,6 +83246,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:woods_metal_swage_block": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:woods_metal_swarf": [
       {
         "amount": 1,
@@ -82034,6 +83838,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:wrought_iron_swage_block": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:wrought_iron_swarf": [
       {
         "amount": 1,
@@ -82383,6 +84201,12 @@
       }
     ],
     "feedback:zinc_screw": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:zinc_swage_block": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
