@@ -286,9 +286,11 @@ public interface HeatSource {
             if (tu > best.tu())
                 best = new FireSpan(span.litTicks(), tu);
         }
-        if (onFloor(voxel) && level.getFluidState(pos.below()).is(FluidTags.LAVA) && ThermalTuning.FIRE_TU_LAVA.value() > best.tu()) {
-            io.github.soundgoodizerfan.feedback.core.Awards.near(level, pos, "progress/heat/lava_fire");
-            return new FireSpan(gap, ThermalTuning.FIRE_TU_LAVA.value());
+        HeatTier tier = onFloor(voxel) ? HeatTier.below(level, pos) : null;
+        if (tier != null && tier.tu().value() > best.tu()) {
+            if (tier == HeatTier.MOLTEN)
+                io.github.soundgoodizerfan.feedback.core.Awards.near(level, pos, "progress/heat/lava_fire");
+            return new FireSpan(gap, tier.tu().value());
         }
         return best;
     }
@@ -327,10 +329,10 @@ public interface HeatSource {
      * How hot the heat reaching {@code pos} is: the hottest of the sources round it, each at the
      * share its own facing gives this side.
      *
-     * <h3>Lava is handled here and nowhere else</h3>
-     * It is a plain vanilla block with no block entity, so it cannot push. The block under a
-     * position being lava is the one special case, as it always was, and by tag so any mod's lava
-     * counts.
+     * <h3>Plain hot blocks are handled here and nowhere else</h3>
+     * Lava, fire and magma have no block entity, so they cannot push. The block under a
+     * position being in a {@link HeatTier} is the one special case, by tag so any mod's lava
+     * or fire counts.
      */
     static Tu at(Level level, BlockPos pos) {
         return at(level, pos, -1);
@@ -364,8 +366,9 @@ public interface HeatSource {
                 continue;
             best = Math.max(best, ambient.value() + share * (fire - ambient.value()));
         }
-        if (onFloor(voxel) && level.getFluidState(pos.below()).is(FluidTags.LAVA))
-            best = Math.max(best, ThermalTuning.FIRE_TU_LAVA.value());
+        HeatTier tier = onFloor(voxel) ? HeatTier.below(level, pos) : null;
+        if (tier != null)
+            best = Math.max(best, tier.tu().value());
         return new Tu(best);
     }
 }
