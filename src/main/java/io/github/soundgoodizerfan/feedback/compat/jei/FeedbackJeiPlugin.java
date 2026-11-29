@@ -137,17 +137,8 @@ public class FeedbackJeiPlugin implements IModPlugin {
      * A cut, a board and a circuit are data components, so without this every cut of probe and
      * crystal plate, and every board, would collapse into one JEI entry.
      */
-    /** The Engineering Table's tools and fixings popout sits outside the panel; JEI's lists keep off it. */
     @Override
     public void registerGuiHandlers(mezz.jei.api.registration.IGuiHandlerRegistration registration) {
-        registration.addGuiContainerHandler(io.github.soundgoodizerfan.feedback.client.bench.EngineeringTableScreen.class,
-                new mezz.jei.api.gui.handlers.IGuiContainerHandler<io.github.soundgoodizerfan.feedback.client.bench.EngineeringTableScreen>() {
-                    @Override
-                    public java.util.List<net.minecraft.client.renderer.Rect2i> getGuiExtraAreas(io.github.soundgoodizerfan.feedback.client.bench.EngineeringTableScreen screen) {
-                        return java.util.List.of(new net.minecraft.client.renderer.Rect2i(screen.getGuiLeft() + io.github.soundgoodizerfan.feedback.modular.engineering.EngineeringTableMenu.W - 4,
-                                screen.getGuiTop() + 14, io.github.soundgoodizerfan.feedback.modular.engineering.EngineeringTableMenu.POP_W + 4, 170));
-                    }
-                });
         // a Computer window made game-fullscreen covers the whole game window: JEI's lists keep off all of it, which leaves them no room, so they hide
         registration.addGuiContainerHandler(io.github.soundgoodizerfan.feedback.client.desktop.ComputerScreen.class,
                 new mezz.jei.api.gui.handlers.IGuiContainerHandler<io.github.soundgoodizerfan.feedback.client.desktop.ComputerScreen>() {
@@ -495,6 +486,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.FIREBOX.get().asItem(), "firebox");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.STOCKPOT.get().asItem(), "stockpot");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.DRYING_RACK.get().asItem(), "drying_rack");
+        info(registration, io.github.soundgoodizerfan.feedback.registry.FItems.CHURN.get(), "churn");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.HEARTH.get().asItem(), "hearth");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.ICE_BOX.get().asItem(), "ice_box");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.CONTROLLER.get().asItem(), "controller");

@@ -108,6 +108,10 @@ A round the drawn gun cannot fire says why in red instead of the figures: a shot
 
 The **source slot** takes a blueprint. Put blank paper in the paper slot and press **Copy**: the paper becomes a copy of the source blueprint, drawing, figures and pinned drafts. The original stays in the source slot. Copying needs no treatise.
 
+### Blueprints on shelves
+
+Blueprints and Blueprint Books on a [Treatise Shelf](Treatise.md#treatise-shelf) touching the table are listed in a panel at the right of the screen. Click one to pick it; click the picked one again to let it go. With the source slot empty, the pick is the source for **Copy**. With the paper slot empty, the pick is opened on the board for drawing. The blueprint stays on the shelf.
+
 A [Computer](Electric_Controller.md#apps) can run the same board as the **Blueprint App Disk**, in the desktop's colors. It cannot print onto paper and has no sample slot.
 
 The [Prep Table](Prep_Table.md#recipe-tab) has a Recipe tab that reads a dish the same way; the Blueprint Table itself does not draw dishes.
@@ -182,7 +186,7 @@ Operators can make a blueprint of the item in their hand with `/feedback bluepri
 
 The table has a **title** field: what you type goes on the printed blueprint, with a credit, **Designed by** your name (the table writes it, you cannot sign someone else's). Both show on the blueprint's tooltip. A copy keeps them. A thing made to the drawing is named by the title, whoever makes it, and carries the credit in its tooltip; if it departs from the drawing, the credit goes. Keys typed in the field stay in the field: the inventory key does not close the table while you type.
 
-A blueprint is never required and gates nothing; it gives the credit and a **recipe card**. Right-click a blueprint to open the card (it grows with the window, lists the parts in columns and scrolls when there are many) listing its parts, materials, shapes and axis values. It lists a missing material and never refuses to work without it.
+A blueprint is never required and gates nothing; it gives the credit and a **recipe card**. Right-click a blueprint to open the card, a wide window that grows with your screen. It lists the steps in order, numbered 1., 2. and so on, with each part's materials, shapes and axis values. A step shows a green **[x]** when your inventory holds a matching part and **[ ]** when it does not. A row too long for the window scrolls across as a marquee; hover it for the full text and a line saying either "You carry a matching part." or "Make this part, then fit it to the tool." The footer reads "Steps in order. [x] = carried." The card never refuses to work for a missing material.
 
 A part with **axes** (a chestplate's width, a sword blade's length) shows steppers on the drawing for the target value of each. A part that is made of several materials (a blade with a harder edge, a scope's lens) also shows a **material stepper** for each slot you choose; the drawing pins those materials. See [Composed Parts](Composed_Parts.md).
 

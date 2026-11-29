@@ -17,10 +17,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** A shelf of treatises and binders beside a Blueprint Table: what it holds counts as held by whoever draws at the table ({@link Treatises}). */
+/** A shelf of treatises, binders and blueprints beside a Blueprint Table: what it holds counts as held by whoever draws at the table ({@link Treatises}). */
 public class TreatiseShelfBlockEntity extends BaseContainerBlockEntity {
 
-    public static final int SIZE = 9;
+    public static final int SIZE = 18;
     private NonNullList<ItemStack> items = NonNullList.withSize(SIZE, ItemStack.EMPTY);
 
     public TreatiseShelfBlockEntity(BlockPos pos, BlockState state) {
@@ -49,12 +49,13 @@ public class TreatiseShelfBlockEntity extends BaseContainerBlockEntity {
 
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
-        return stack.getItem() instanceof TreatiseItem || stack.getItem() instanceof TreatiseBinderItem;
+        return stack.getItem() instanceof TreatiseItem || stack.getItem() instanceof TreatiseBinderItem
+                || io.github.soundgoodizerfan.feedback.modular.blueprint.ShelfBlueprints.isBlueprint(stack);
     }
 
     @Override
     protected AbstractContainerMenu createMenu(int id, Inventory inventory) {
-        return new ChestMenu(net.minecraft.world.inventory.MenuType.GENERIC_9x1, id, inventory, this, 1) {
+        return new ChestMenu(net.minecraft.world.inventory.MenuType.GENERIC_9x2, id, inventory, this, 2) {
             @Override
             public ItemStack quickMoveStack(net.minecraft.world.entity.player.Player player, int index) {
                 ItemStack held = slots.get(index).getItem();

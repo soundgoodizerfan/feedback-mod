@@ -26,7 +26,8 @@ import net.minecraft.world.item.ItemStack;
  */
 public class BlueprintCardScreen extends Screen {
 
-    private static final int COL_W = 150, ROW_H = 11;
+    private static final int COL_W = 240, ROW_H = 12;
+    private static final int HELD = 0xFF2E7D32;
     private static final GuiSkin SKIN = GuiSkin.BLUEPRINT;
 
     private final Opening opening = new Opening(SKIN);
@@ -42,7 +43,13 @@ public class BlueprintCardScreen extends Screen {
         Component typeName = Component.translatable("item." + design.type().getNamespace() + "." + design.type().getPath());
         heading = c != null && c.titleLine() != null ? c.titleLine() : typeName;
         credit = c == null ? null : c.line();
-        rows = BlueprintChecklist.rows(design, List.of(), ClientMaterials.get(), ModularTypes.known());
+        rows = BlueprintChecklist.rows(design, held(), ClientMaterials.get(), ModularTypes.known());
+    }
+
+    /** What the player carries, ticked against the drawing. */
+    private static List<ItemStack> held() {
+        var p = Minecraft.getInstance().player;
+        return p == null ? List.of() : p.getInventory().items;
     }
 
     /** Opens the card of {@code sheet} if it holds a design. */
@@ -54,8 +61,8 @@ public class BlueprintCardScreen extends Screen {
 
     /** Sized to the window: wide enough for as many columns of entries as fit, up to the whole list, and as tall as the list needs. */
     private void size() {
-        int innerMax = Math.max(COL_W, Math.min(width - 40, 560)) - 16;
-        cols = Math.max(1, Math.min(innerMax / COL_W, Math.max(1, (rows.size() + 5) / 6)));
+        int innerMax = Math.max(COL_W, Math.min(width - 40, 740)) - 16;
+        cols = Math.max(1, Math.min(innerMax / COL_W, Math.max(1, (rows.size() + 7) / 8)));
         int needRows = (rows.size() + cols - 1) / cols;
         visibleRows = Math.max(3, Math.min(needRows, (height - 90) / ROW_H));
         w = cols * COL_W + 16 + 6;
@@ -76,7 +83,7 @@ public class BlueprintCardScreen extends Screen {
     protected void init() {
         size();
         opening.start();
-        addRenderableWidget(GuiStyle.button(SKIN, Component.translatable("gui.done"), b -> onClose(), left() + w / 2 - 30, top() + h - 22, 60, 14));
+        addRenderableWidget(GuiStyle.button(SKIN, Component.translatable("gui.done"), b -> onClose(), left() + w - 70, top() + h - 22, 60, 14));
     }
 
     @Override
@@ -92,6 +99,7 @@ public class BlueprintCardScreen extends Screen {
             if (credit != null)
                 g.drawString(font, credit, x + (w - font.width(credit)) / 2, y + 21, SKIN.dim(), false);
             SKIN.inset(g, x + 8, y + 34, w - 16, h - 60);
+            BlueprintChecklist.Row[] tipRow = {null};
             list.update(SKIN);
             list.begin(g, x + 9, y + 39, w - 18);
             for (int r = 0; r < list.drawn(); r++)
@@ -99,12 +107,21 @@ public class BlueprintCardScreen extends Screen {
                     int i = (list.first() + r) * cols + c;
                     if (i >= rows.size())
                         break;
-                    g.drawString(font, font.plainSubstrByWidth(Component.literal("- ").append(rows.get(i).text()).getString(), COL_W - 6),
-                            x + 13 + c * COL_W, y + 39 + r * ROW_H - list.offset(), SKIN.ink(), false);
+                    BlueprintChecklist.Row row = rows.get(i);
+                    int rx = x + 13 + c * COL_W, ry = y + 39 + r * ROW_H - list.offset();
+                    int color = row.held() ? HELD : SKIN.ink();
+                    g.drawString(font, (i + 1) + ". " + (row.held() ? "[x]" : "[ ]"), rx, ry, color, false);
+                    GuiStyle.marquee(g, font, row.text(), rx + 38, ry, COL_W - 44, color);
+                    if (mouseX >= rx && mouseX < rx + COL_W - 6 && mouseY >= ry && mouseY < ry + ROW_H && mouseY >= y + 36 && mouseY < y + 36 + visibleRows * ROW_H + 4)
+                        tipRow[0] = row;
                 }
             list.end(g);
             list.bar(g, SKIN, x + w - 12, y + 36, visibleRows * ROW_H + 4);
+            g.drawString(font, Component.translatable("gui.feedback.blueprint_card.hint"), x + 10, y + h - 19, SKIN.dim(), false);
             super.render(g, mouseX, mouseY, partialTick);
+            if (tipRow[0] != null)
+                g.renderTooltip(font, List.of(tipRow[0].text().getVisualOrderText(), Component.translatable(tipRow[0].held()
+                        ? "gui.feedback.blueprint_card.have" : "gui.feedback.blueprint_card.missing").getVisualOrderText()), mouseX, mouseY);
         });
     }
 

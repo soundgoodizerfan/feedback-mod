@@ -29,6 +29,8 @@ public class BlueprintTableScreen extends SkinnedScreen<BlueprintTableMenu> impl
     private net.minecraft.client.gui.components.EditBox titleBox;
     /** What the title field holds, kept across a resize. */
     private String title = "";
+    private static final int POP_W = 44;
+    private final ShelfStrip strip;
     private ItemStack titledPaper = ItemStack.EMPTY;
 
     @Override
@@ -43,6 +45,7 @@ public class BlueprintTableScreen extends SkinnedScreen<BlueprintTableMenu> impl
         inventoryLabelY = 10_000; // only the hotbar is shown
         titleLabelY = 10_000; // the type's name is drawn on the canvas
         board = new BlueprintBoard(this, skin);
+        strip = new ShelfStrip(menu.shelf(), 2);
     }
 
     @Override
@@ -97,7 +100,8 @@ public class BlueprintTableScreen extends SkinnedScreen<BlueprintTableMenu> impl
     protected void containerTick() {
         super.containerTick();
         board.applySample(menu.sample(0));
-        ItemStack paper = menu.getSlot(0).getItem();
+        // With the paper slot empty, a blueprint picked from a shelf beside the table is the one on the sheet.
+        ItemStack paper = menu.shelf().resolve(menu.getSlot(0).getItem());
         board.openPaper(paper);
         // a blueprint put in brings its title into the field to be edited
         if (!ItemStack.isSameItemSameComponents(paper, titledPaper)) {
@@ -110,7 +114,10 @@ public class BlueprintTableScreen extends SkinnedScreen<BlueprintTableMenu> impl
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
+        if (!menu.shelf().get(0).isEmpty())
+            skin.panel(g, leftPos + imageWidth - 4, topPos + 14, POP_W + 4, 9 * 18 + 12);
         skin.panel(g, leftPos, topPos, imageWidth, imageHeight);
+        strip.draw(g, skin, leftPos + imageWidth + 6, topPos + 20, mouseX, mouseY);
         skin.slot(g, leftPos + BlueprintTableMenu.PAPER_X, topPos + BlueprintTableMenu.PAPER_Y);
         skin.slot(g, leftPos + BlueprintTableMenu.SOURCE_X, topPos + BlueprintTableMenu.SOURCE_Y);
         skin.slot(g, leftPos + BlueprintTableMenu.ROUND_X, topPos + BlueprintTableMenu.ROUND_Y);
@@ -158,6 +165,11 @@ public class BlueprintTableScreen extends SkinnedScreen<BlueprintTableMenu> impl
     protected void renderTooltip(GuiGraphics g, int mouseX, int mouseY) {
         if (board.popupActive())
             return;
+        int shelved = strip.at(mouseX, mouseY);
+        if (shelved >= 0) {
+            g.renderTooltip(font, strip.stack(shelved), mouseX, mouseY);
+            return;
+        }
         super.renderTooltip(g, mouseX, mouseY);
         if (hoveredSlot != null && hoveredSlot.hasItem())
             return;
@@ -199,6 +211,11 @@ public class BlueprintTableScreen extends SkinnedScreen<BlueprintTableMenu> impl
     public boolean mouseClicked(double mx, double my, int button) {
         if (!settled())
             return true;
+        int shelved = button == 0 && !board.popupActive() ? strip.at(mx, my) : -1;
+        if (shelved >= 0) {
+            minecraft.gameMode.handleInventoryButtonClick(menu.containerId, io.github.soundgoodizerfan.feedback.modular.blueprint.ShelfBlueprints.BTN_PICK + shelved);
+            return true;
+        }
         return board.mouseClicked(mx, my, button) || super.mouseClicked(mx, my, button);
     }
 

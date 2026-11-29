@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.function.Predicate;
 
 import io.github.soundgoodizerfan.feedback.modular.blueprint.BlueprintBookItem;
+import io.github.soundgoodizerfan.feedback.modular.blueprint.ShelfBlueprints;
 import io.github.soundgoodizerfan.feedback.modular.bench.MenuTabs;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularRework;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
@@ -59,6 +60,8 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
     public static final int BTN_TAB = 0;
     /** Fit tab: fit every attachment. Repair tab: repair, swap a part, take apart. Treatise tab: take the specimen apart onto the blank. */
     public static final int BTN_FIT_APPLY = 100, BTN_REPAIR = 200, BTN_SWAP = 201, BTN_APART = 202, BTN_LEARN = 300;
+    /** Menu button: pull the tool drawer under the panel open or push it shut. */
+    public static final int BTN_DRAWER = 400;
 
     public static final int OUT = 0;
     /** The binder's second slot, shown on the Treatise tab (same container slot as the Crafting tab's). */
@@ -66,20 +69,25 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
     public static final int INV = BINDER_TREATISE + 1;
 
     /** The panel's size; slot positions are pixels in it, and the screen draws a socket at each live slot. */
-    public static final int W = 216, H = 210;
-    /** The width of the popout beside the panel that holds the hand tools and the fixings. */
-    public static final int POP_W = 62;
+    public static final int W = 216, H = 222;
+    /** The height of the drawer under the panel that holds the hand tools and the fixings; its top overlaps the panel's foot. */
+    public static final int DRAWER_H = 46;
     /**
-     * The layout. Crafting: grid top-left, arrow, output at the right; the blueprint bottom-left, the binder bottom-right. The four hand
-     * tools and three fasteners sit in a popout column beside the panel, on every tab ({@link #POP_W}). Fit: the item, then the 4x4 attachment grid. Repair: the item, then the part-stock grid.
-     * Treatise: binder, blank treatise, specimen in a row.
+     * The layout. Crafting: grid at the left, arrow, output, the binder at the right; under them a status strip, then the blueprint slot with the
+     * shelved blueprints beside it. The four hand tools and three fasteners sit in a drawer under the panel, on every tab while it is pulled open
+     * ({@link #BTN_DRAWER}). Fit: the item in a vice at the left, the 4x4 attachment grid at the right. Repair: the item, its three actions, the
+     * part-stock grid. Treatise: the specimen in a vice, an arrow to the blank, and the binder apart at the right.
      */
-    public static final int OUT_X = 146, OUT_Y = 37, GRID_X = 30, GRID_Y = 18, BLUEPRINT_X = 8, BLUEPRINT_Y = 92, TOOL_X = W + 12, TOOL_Y = 30,
-            FASTENER_X = W + 12, FASTENER_Y = 124, BINDER_X = 192, BINDER_Y = 92, FIT_ITEM_X = 30, FIT_ITEM_Y = 36, ATTACH_X = 90, ATTACH_Y = 18,
-            REPAIR_ITEM_X = 10, REPAIR_ITEM_Y = 36, STOCK_X = 98, STOCK_Y = 18, BINDER_TREATISE_X = 40, BLANK_X = 88, SPECIMEN_X = 136,
-            TREATISE_Y = 44, INV_X = 27, INV_Y = 126;
+    public static final int OUT_X = 120, OUT_Y = 35, GRID_X = 14, GRID_Y = 16, BLUEPRINT_X = 14, BLUEPRINT_Y = 90, TOOL_X = 30, TOOL_Y = H + 14,
+            FASTENER_X = 128, FASTENER_Y = H + 14, BINDER_X = 178, BINDER_Y = 35, FIT_ITEM_X = 42, FIT_ITEM_Y = 54, ATTACH_X = 118, ATTACH_Y = 26,
+            REPAIR_ITEM_X = 42, REPAIR_ITEM_Y = 54, STOCK_X = 142, STOCK_Y = 35, BINDER_TREATISE_X = 168, BLANK_X = 100, SPECIMEN_X = 32,
+            TREATISE_Y = 48, INV_X = 27, INV_Y = 138;
+    /** The shelved blueprints' top-left, beside the blueprint slot. */
+    public static final int SHELF_X = 36, SHELF_Y = 90;
 
     private final MenuTabs tabs = new MenuTabs(BTN_TAB, TABS);
+    /** Whether the tool drawer under the panel is pulled open, 1 or 0 (synced); its slots are inert while it is shut. */
+    private final DataSlot drawer = DataSlot.standalone();
     private final DataSlot status = DataSlot.standalone();
     /** The school volume the Crafting tab lacks: {@code (School ordinal + 1) * 8 + volume}, 0 for none (synced). */
     private final DataSlot school = DataSlot.standalone();
@@ -87,6 +95,8 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
     private final DataSlot note = DataSlot.standalone();
     /** The school volume a {@link EngineeringRework#SCHOOL} note names, as {@link #school} codes it (synced). */
     private final DataSlot noteVolume = DataSlot.standalone();
+    /** The blueprints on shelves touching the table; one picked is used while the blueprint slot is empty. */
+    private final ShelfBlueprints shelf = new ShelfBlueprints();
     private final Container table;
     private final Container output = new ResultContainer();
     private final Player player;
@@ -143,9 +153,9 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
                 add(c++, GRID_X + col * 18, GRID_Y + r * 18, 1 << TAB_CRAFT, 64, s -> true);
         add(EngineeringTableBlockEntity.BLUEPRINT, BLUEPRINT_X, BLUEPRINT_Y, 1 << TAB_CRAFT, 1, EngineeringTableMenu::isBlueprint);
         for (int i = 0; i < 4; i++)
-            add(EngineeringTableBlockEntity.TOOLS + i, TOOL_X, TOOL_Y + i * 18, ALL_TABS, 1, ToolAbilities::isTool);
+            addDrawer(EngineeringTableBlockEntity.TOOLS + i, TOOL_X + i * 18, TOOL_Y, 1, ToolAbilities::isTool);
         for (int i = 0; i < 3; i++)
-            add(EngineeringTableBlockEntity.FASTENERS + i, FASTENER_X, FASTENER_Y + i * 18, ALL_TABS, 64, Fasteners::is);
+            addDrawer(EngineeringTableBlockEntity.FASTENERS + i, FASTENER_X + i * 18, FASTENER_Y, 64, Fasteners::is);
         add(EngineeringTableBlockEntity.BINDER, BINDER_X, BINDER_Y, 1 << TAB_CRAFT, 1, EngineeringTableMenu::isBinder);
         add(EngineeringTableBlockEntity.FIT_ITEM, FIT_ITEM_X, FIT_ITEM_Y, 1 << TAB_FIT, 1, EngineeringTableMenu::isModular);
         for (int i = 0; i < 16; i++)
@@ -164,10 +174,12 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
         for (int column = 0; column < 9; column++)
             addSlot(new Slot(inventory, column, INV_X + column * 18, INV_Y + 58));
         addDataSlot(tabs.slot());
+        addDataSlot(drawer);
         addDataSlot(status);
         addDataSlot(school);
         addDataSlot(note);
         addDataSlot(noteVolume);
+        shelf.register(this::addSlot, this::addDataSlot);
         if (!player.level().isClientSide)
             refresh();
     }
@@ -178,24 +190,31 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
     }
 
     private void add(int index, int x, int y, int tabMask, int cap, Predicate<ItemStack> takes) {
-        addSlot(new TabSlot(index, x, y, tabMask, cap, takes));
+        addSlot(new TabSlot(index, x, y, tabMask, cap, takes, false));
+    }
+
+    /** A slot in the tool drawer: on every tab, live only while the drawer is open. */
+    private void addDrawer(int index, int x, int y, int cap, Predicate<ItemStack> takes) {
+        addSlot(new TabSlot(index, x, y, ALL_TABS, cap, takes, true));
     }
 
     /** A slot of the table's container, live only on the tabs in {@code tabMask}. */
     private class TabSlot extends Slot {
         private final int tabMask, cap;
         private final Predicate<ItemStack> takes;
+        private final boolean inDrawer;
 
-        TabSlot(int index, int x, int y, int tabMask, int cap, Predicate<ItemStack> takes) {
+        TabSlot(int index, int x, int y, int tabMask, int cap, Predicate<ItemStack> takes, boolean inDrawer) {
             super(table, index, x, y);
             this.tabMask = tabMask;
             this.cap = cap;
             this.takes = takes;
+            this.inDrawer = inDrawer;
         }
 
         @Override
         public boolean isActive() {
-            return (tabMask >> tabs.get() & 1) != 0;
+            return (tabMask >> tabs.get() & 1) != 0 && (!inDrawer || drawer.get() != 0 && drawerShown);
         }
 
         @Override
@@ -234,6 +253,18 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
         return stack.getItem() instanceof TreatiseBinderItem || stack.getItem() instanceof TreatiseItem;
     }
 
+    /** Client only: false while the drawer is still travelling, so its slots (and what they hold) are not drawn floating off it. Always true on the server. */
+    private boolean drawerShown = true;
+
+    public void drawerShown(boolean shown) {
+        drawerShown = shown;
+    }
+
+    /** Whether the tool drawer is pulled open. */
+    public boolean drawerOpen() {
+        return drawer.get() != 0;
+    }
+
     /** The open tab ({@link #TAB_CRAFT} and the rest). */
     public int tab() {
         return tabs.get();
@@ -264,6 +295,22 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
         return v < 8 || v / 8 > all.length ? "" : all[v / 8 - 1].itemKey(v % 8);
     }
 
+    /** The sheet the Crafting tab is judged against: the blueprint slot's, else the one picked from a shelf beside the table. */
+    public ItemStack blueprint() {
+        return shelf.resolve(table.getItem(EngineeringTableBlockEntity.BLUEPRINT));
+    }
+
+    public ShelfBlueprints shelf() {
+        return shelf;
+    }
+
+    @Override
+    public void broadcastChanges() {
+        if (!player.level().isClientSide)
+            shelf.refresh(ContainerLevelAccess.create(player.level(), pos));
+        super.broadcastChanges();
+    }
+
     private int missingSchool(Level level) {
         EngineeringInput in = input();
         String field = "";
@@ -276,7 +323,7 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
         }
         if (field.isEmpty()) {
             var types = EngineeringAssembly.types(level);
-            var found = ModularAssembly.infer(in.grid(), table.getItem(EngineeringTableBlockEntity.BLUEPRINT), ClientMaterials.on(level), types);
+            var found = ModularAssembly.infer(in.grid(), blueprint(), ClientMaterials.on(level), types);
             if (found.isPresent() && types.get(found.get().type()) != null) {
                 var t = types.get(found.get().type());
                 field = t.family() == io.github.soundgoodizerfan.feedback.modular.type.ModularType.Family.HAFTED
@@ -308,10 +355,11 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
     /** Recomputes the Crafting tab's output (server side). */
     private void refresh() {
         Level level = player.level();
+        shelf.refresh(ContainerLevelAccess.create(level, pos));
         if (tabs.get() != TAB_CRAFT) {
             plan = EngineeringAssembly.Plan.NONE;
         } else {
-            plan = EngineeringAssembly.plan(level, input(), table.getItem(EngineeringTableBlockEntity.BLUEPRINT));
+            plan = EngineeringAssembly.plan(level, input(), blueprint());
         }
         status.set(plan.status());
         school.set(plan.status() == EngineeringAssembly.SCHOOL ? missingSchool(level) : 0);
@@ -363,7 +411,7 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
             }
             return;
         }
-        EngineeringAssembly.Plan done = EngineeringAssembly.plan(server.level(), input(), table.getItem(EngineeringTableBlockEntity.BLUEPRINT), score);
+        EngineeringAssembly.Plan done = EngineeringAssembly.plan(server.level(), input(), blueprint(), score);
         if (tabs.get() != TAB_CRAFT || !done.playsGame() || !id.equals(done.minigame()) || done.rounds() != rounds) {
             refresh();
             return;
@@ -396,10 +444,19 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
     public boolean clickMenuButton(Player p, int id) {
         if (!(p instanceof ServerPlayer server))
             return false;
+        if (id == BTN_DRAWER) {
+            drawer.set(drawer.get() == 0 ? 1 : 0);
+            return true;
+        }
         if (tabs.click(id)) {
             gameId = "";
             note.set(0);
             noteVolume.set(0);
+            refresh();
+            return true;
+        }
+        if (id >= ShelfBlueprints.BTN_PICK && id < ShelfBlueprints.BTN_PICK + ShelfBlueprints.MAX) {
+            shelf.choose(id - ShelfBlueprints.BTN_PICK);
             refresh();
             return true;
         }
@@ -461,7 +518,7 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
                 ItemStack out = slot.getItem().copy();
                 if (!first.isEmpty() && !ItemStack.isSameItemSameComponents(first, out))
                     break;
-                if (!moveItemStackTo(out, INV, slots.size(), true))
+                if (!moveItemStackTo(out, INV, INV + 36, true))
                     break;
                 if (!out.isEmpty())
                     break;
@@ -472,8 +529,10 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
             }
             return first;
         }
+        if (index >= INV + 36)
+            return ItemStack.EMPTY; // a shelf mirror slot
         if (index < INV) {
-            if (!moveItemStackTo(held, INV, slots.size(), true))
+            if (!moveItemStackTo(held, INV, INV + 36, true))
                 return ItemStack.EMPTY;
         } else {
             // From the inventory: the first slot of the open tab that takes it; each slot's mayPlace says which tab and what.

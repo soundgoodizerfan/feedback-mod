@@ -32,13 +32,13 @@
     "cues": {
       "seat": "feedback:ui.detent",
       "reject": "minecraft:block.dispenser.fail",
-      "stage": "feedback:ui.toggle",
+      "stage": "feedback:ui.hatch_open",
       "start": "minecraft:block.lever.click",
       "finish": "minecraft:block.comparator.click",
       "abort": "feedback:ui.toggle"
     }
   },
-  "feel":    { "weight": 0, "slop": 0 },
+  "feel":    { "weight": 0.9, "slop": 0.1 },
   "reveal": "none",
   "glint": {
     "colour": "#9EE8E0",

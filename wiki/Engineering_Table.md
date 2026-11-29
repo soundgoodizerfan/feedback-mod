@@ -24,6 +24,10 @@ The Crafting tab holds:
 - a **blueprint** slot (a blueprint or a [Blueprint Book](Blueprint_Table.md#blueprint-book)),
 - a **binder** slot for a [Treatise Binder](Treatise.md#treatise-binder-and-shelf).
 
+A blueprint in the blueprint slot shows its parts as dimmed **ghost** items in the empty grid slots, one per part in the blueprint's order and only for the first nine parts. A ghost disappears once a matching part sits in the grid. Hover a ghost for the part's description (material, role, count and axis values); click it and a matching stack in your inventory moves into that slot.
+
+Blueprints on a [Treatise Shelf](Treatise.md#treatise-shelf) touching the table are listed in two rows beside the blueprint slot. Click one to pick it; click it again to let it go. While the blueprint slot is empty, the table crafts against the picked blueprint, with the same ghost parts and fit judging as a blueprint in the slot.
+
 A line under the grid says whether the craft is ready, or why not: a treatise is missing (it names the volume), no tool for it, a tool is broken, or no fasteners. Empty tool, fastener, blueprint and binder slots show a tooltip saying what goes in.
 
 ## What the Crafting tab makes
