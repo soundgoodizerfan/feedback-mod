@@ -24,18 +24,23 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 public final class Stamina {
 
     /** The untrained bar, and the largest it can be trained to. STAND-IN ceiling. */
-    public static final int BASE_MAX = 100, TRAINED_MAX = 150;
+    public static final int BASE_MAX = 100, TRAINED_MAX = 250;
     /**
      * STAND-IN: stamina that must be spent to grow the bar by its next point: {@code TRAIN_FIRST} for the first,
-     * {@code TRAIN_STEP} more for each after it, about 10,000 for the whole way.
+     * {@code TRAIN_STEP} more for each after it, about 76,000 for the whole way.
      */
     public static final float TRAIN_FIRST = 60f, TRAIN_STEP = 6f;
     /** Ticks after a spend before it refills, and points regained per tick after that. */
     public static final int DELAY_TICKS = 25;
     public static final float REGEN = 0.6f;
+    /**
+     * STAND-IN: regen grows with the bar's size to this power. Under 1, so a bigger bar still takes longer to fill,
+     * but only by the square root: 2.5 times the bar refills about 1.6 times as long.
+     */
+    public static final float REGEN_GROWTH = 0.5f;
     /** STAND-IN: below this the bar counts as low, and Adrenaline speeds its regen. */
     public static final float LOW = 30f;
-    /** Hunger paid per point regained, vanilla exhaustion (4 is one hunger point): a full bar refilled costs 3. */
+    /** Hunger paid per point regained, vanilla exhaustion (4 is one hunger point): 100 points refilled cost 3 exhaustion. */
     public static final float EXHAUSTION_PER_POINT = 0.03f;
 
     private record Level(float value, long lastSpent) {
@@ -116,8 +121,9 @@ public final class Stamina {
             return;
         }
         int max = max(p);
-        if (l.value() < max &&p.level().getGameTime() - l.lastSpent() > io.github.soundgoodizerfan.feedback.potion.SecondWind.delay(p, DELAY_TICKS)) {
-            float regen = (l.value() < LOW ? REGEN * Skills.lowStaminaRegen(p) : REGEN) * (1f + io.github.soundgoodizerfan.feedback.process.FoodPerk.trait(p, "stamina_regen"))
+        if (l.value() < max && p.level().getGameTime() - l.lastSpent() > io.github.soundgoodizerfan.feedback.potion.SecondWind.delay(p, DELAY_TICKS)) {
+            float base = REGEN * (float) Math.pow(max / (double) BASE_MAX, REGEN_GROWTH);
+            float regen = (l.value() < LOW ? base * Skills.lowStaminaRegen(p) : base) * (1f + io.github.soundgoodizerfan.feedback.process.FoodPerk.trait(p, "stamina_regen"))
                     * io.github.soundgoodizerfan.feedback.potion.SecondWind.regenFactor(p)
                     * io.github.soundgoodizerfan.feedback.potion.Ward.regenFactor(p) * BloodUp.warmFactor(p);
             float to = Math.min(max, l.value() + regen);
