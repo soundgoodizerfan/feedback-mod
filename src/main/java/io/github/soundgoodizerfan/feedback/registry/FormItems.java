@@ -83,6 +83,12 @@ public final class FormItems {
         return types;
     }
 
+    /** The operation a form is the die of at a bench (a swage block's: swaging), if it is one. */
+    public static java.util.Optional<io.github.soundgoodizerfan.feedback.process.Operation> dieOf(String form) {
+        FormType type = types.get(form);
+        return type == null ? java.util.Optional.empty() : type.die();
+    }
+
     /** Millibuckets in one item of {@code form}: its form type's, else one ingot's worth. */
     public static int volume(String form) {
         FormType type = types.get(form);
@@ -128,7 +134,7 @@ public final class FormItems {
                             () -> new FormBlock.FormBlockItem(block.get(), proof(edible(new Item.Properties(), material, form), material)));
                     ALL.add(new Generated(id, form, item, block));
                 } else {
-                    DeferredItem<Item> item = items.registerItem(path, props -> new FormItem(proof(edible(props, material, form), material), id, form));
+                    DeferredItem<Item> item = items.registerItem(path, props -> new FormItem(durable(proof(edible(props, material, form), material), form), id, form));
                     ALL.add(new Generated(id, form, item, null));
                 }
             }
@@ -141,6 +147,12 @@ public final class FormItems {
      * volume it holds (a block is nine). Anything else is returned unchanged.
      */
     /** An item made of stuff that survives lava (its failure temperature is over lava's fire) is fire resistant, by vanilla's own component. */
+    /** A form that wears out (a swage block: a tool of the bench) carries the durability its form type names. */
+    private static Item.Properties durable(Item.Properties props, String form) {
+        int points = types.get(form).durability();
+        return points > 0 ? props.durability(points) : props;
+    }
+
     private static Item.Properties proof(Item.Properties props, Material material) {
         return material.survivesLava() ? props.fireResistant() : props;
     }

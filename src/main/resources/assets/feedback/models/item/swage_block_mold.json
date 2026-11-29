@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "feedback:item/mold_swage_block_mold"
+  }
+}

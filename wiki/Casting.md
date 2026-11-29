@@ -32,6 +32,7 @@ A mold's shape names a form. Any metal or glass with a molten fluid freezes into
 - **Block Mold**: casts a glass block of the melt's glass (a [Block of Uranium Glass](Materials.md#uranium-glass-block), for one). It takes **1296 mB**, a block's worth, and a basin fills it across several pours. Four Wrought Iron Plates in a square.
 - **Glass Pane Mold**: casts **3 Glass Panes** from 144 mB of molten glass.
 - **Glass Bottle Mold**: casts a **Glass Bottle** from 144 mB of molten glass.
+- **Swage Block Mold**: casts a [Swage Block](Swage_Block.md) of the melt's metal. Eight Bricks around a Stick.
 - **Atomising Mold**: see [below](#atomising-mold).
 
 ```

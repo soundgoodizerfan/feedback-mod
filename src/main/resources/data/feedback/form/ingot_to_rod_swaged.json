@@ -1,0 +1,7 @@
+{
+  "from": "ingot",
+  "to": "rod",
+  "operation": "swage",
+  "base": 13.5,
+  "slope": 2.5
+}

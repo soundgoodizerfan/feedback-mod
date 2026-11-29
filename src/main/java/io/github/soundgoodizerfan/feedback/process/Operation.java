@@ -59,6 +59,13 @@ public enum Operation implements StringRepresentable {
      * cross-section a flat blow cannot; that is a real physical difference, not a rules technicality.
      */
     ROLL,
+    /**
+     * Compression between a flat face and a grooved block -- a hand swage: an ingot hammered into a swage block's round groove comes out a rod.
+     * <p>
+     * Not {@code BLOW}: a flat blow thins an ingot to a plate, and one entry per (input, operation) would let the plate shadow the rod the
+     * moment both existed for the same ingot. Not {@code ROLL} either: a roller pair is a machine; a swage is the same hammer, worked in a die.
+     */
+    SWAGE,
     /** Workpiece spun against a fixed cutting edge -- a lathe. */
     TURN,
     /** Cutting edge spun and fed axially into a stationary workpiece -- a drill press. */

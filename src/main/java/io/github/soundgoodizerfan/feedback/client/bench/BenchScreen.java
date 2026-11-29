@@ -431,9 +431,10 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
         }
         if (strike != null && !menu.cutTab() && menu.workBlows(level, true, 0) > 0) {
             ItemStack made = io.github.soundgoodizerfan.feedback.process.DeformationTable.get()
-                    .find(menu.centreStack(), io.github.soundgoodizerfan.feedback.process.Operation.BLOW).map(d -> d.result().copy()).orElse(ItemStack.EMPTY);
+                    .find(menu.centreStack(), menu.workOperation(level)).map(d -> d.result().copy()).orElse(ItemStack.EMPTY);
+            boolean swage = menu.workOperation(level) == io.github.soundgoodizerfan.feedback.process.Operation.SWAGE;
             if (!made.isEmpty())
-                out.add(new BenchFan.Node(BenchFan.Kind.WORK, made, Component.translatable("gui.feedback.bench.hammer_out", made.getHoverName()), "", 0, 1, 0));
+                out.add(new BenchFan.Node(BenchFan.Kind.WORK, made, Component.translatable(swage ? "gui.feedback.bench.swage_out" : "gui.feedback.bench.hammer_out", made.getHoverName()), "", 0, 1, 0));
         }
         List<ItemStack> cuts = menu.cuts(level);
         List<BenchFan.Node> cutNodes = new ArrayList<>();

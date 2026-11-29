@@ -806,6 +806,8 @@ public class FItems {
             ITEMS.register("sickle_head_mold", () -> new MoldItem(new Item.Properties().stacksTo(1), "sickle_head"));
     public static final DeferredItem<MoldItem> HAMMER_HEAD_MOLD =
             ITEMS.register("hammer_head_mold", () -> new MoldItem(new Item.Properties().stacksTo(1), "hammer_head"));
+    public static final DeferredItem<MoldItem> SWAGE_BLOCK_MOLD =
+            ITEMS.register("swage_block_mold", () -> new MoldItem(new Item.Properties().stacksTo(1), "swage_block"));
     public static final DeferredItem<MoldItem> SAW_BLADE_MOLD =
             ITEMS.register("saw_blade_mold", () -> new MoldItem(new Item.Properties().stacksTo(1), "saw_blade"));
 

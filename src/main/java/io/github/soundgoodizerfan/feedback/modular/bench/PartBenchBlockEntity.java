@@ -30,8 +30,8 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public abstract class PartBenchBlockEntity extends BlockEntity implements Container, MenuProvider {
 
-    public static final int HAMMER = 0, ASSEMBLY = 1, STOCK = 1 + ModularAssembly.DISH_SLOTS, TOOL = STOCK + 9, PLAN = TOOL + 1,
-            SIZE = PLAN + 1;
+    public static final int HAMMER = 0, ASSEMBLY = 1, STOCK = 1 + ModularAssembly.DISH_SLOTS, TOOL = STOCK + 9, PLAN = TOOL + 1, DIE = PLAN + 1,
+            SIZE = DIE + 1;
     /** Cells of stock the table holds: a chestplate's plate is the most any shape takes (eight). */
     public static final int STOCK_SLOTS = 9;
 
