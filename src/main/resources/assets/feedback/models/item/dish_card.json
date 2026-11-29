@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "feedback:item/paper_note_clean"
+    "layer0": "feedback:item/dish_card"
   }
 }

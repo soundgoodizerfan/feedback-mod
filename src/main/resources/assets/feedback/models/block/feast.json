@@ -1,19 +1,99 @@
 {
+  "parent": "minecraft:block/block",
   "textures": {
-    "all": "minecraft:block/white_terracotta",
-    "particle": "minecraft:block/white_terracotta"
+    "particle": "feedback:block/feast_plate",
+    "plate": "feedback:block/feast_plate",
+    "baked": "feedback:block/feast_faces"
   },
   "elements": [
     {
-      "from": [2, 0, 2],
-      "to": [14, 3, 14],
+      "name": "foot",
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        1,
+        12
+      ],
       "faces": {
-        "north": {"uv": [2, 13, 14, 16], "texture": "#all"},
-        "south": {"uv": [2, 13, 14, 16], "texture": "#all"},
-        "east": {"uv": [2, 13, 14, 16], "texture": "#all"},
-        "west": {"uv": [2, 13, 14, 16], "texture": "#all"},
-        "up": {"uv": [2, 2, 14, 14], "texture": "#all"},
-        "down": {"uv": [2, 2, 14, 14], "texture": "#all"}
+        "north": {
+          "texture": "#plate"
+        },
+        "south": {
+          "texture": "#plate"
+        },
+        "east": {
+          "texture": "#plate"
+        },
+        "west": {
+          "texture": "#plate"
+        },
+        "up": {
+          "texture": "#baked",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            10.666666666666666
+          ]
+        },
+        "down": {
+          "texture": "#baked",
+          "uv": [
+            1.125,
+            0.0,
+            2.125,
+            10.666666666666666
+          ]
+        }
+      }
+    },
+    {
+      "name": "lip",
+      "from": [
+        2,
+        1,
+        2
+      ],
+      "to": [
+        14,
+        2,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plate"
+        },
+        "south": {
+          "texture": "#plate"
+        },
+        "east": {
+          "texture": "#plate"
+        },
+        "west": {
+          "texture": "#plate"
+        },
+        "up": {
+          "texture": "#baked",
+          "uv": [
+            2.25,
+            0.0,
+            3.75,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#baked",
+          "uv": [
+            3.875,
+            0.0,
+            5.375,
+            16.0
+          ]
+        }
       }
     }
   ]

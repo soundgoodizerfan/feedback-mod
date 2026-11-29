@@ -1,20 +1,52 @@
 {
   "variants": {
-    "filled=false,strokes=0": { "model": "feedback:block/churn" },
-    "filled=false,strokes=1": { "model": "feedback:block/churn" },
-    "filled=false,strokes=2": { "model": "feedback:block/churn" },
-    "filled=false,strokes=3": { "model": "feedback:block/churn" },
-    "filled=false,strokes=4": { "model": "feedback:block/churn" },
-    "filled=false,strokes=5": { "model": "feedback:block/churn" },
-    "filled=false,strokes=6": { "model": "feedback:block/churn" },
-    "filled=false,strokes=7": { "model": "feedback:block/churn" },
-    "filled=true,strokes=0": { "model": "feedback:block/churn" },
-    "filled=true,strokes=1": { "model": "feedback:block/churn" },
-    "filled=true,strokes=2": { "model": "feedback:block/churn" },
-    "filled=true,strokes=3": { "model": "feedback:block/churn" },
-    "filled=true,strokes=4": { "model": "feedback:block/churn" },
-    "filled=true,strokes=5": { "model": "feedback:block/churn" },
-    "filled=true,strokes=6": { "model": "feedback:block/churn" },
-    "filled=true,strokes=7": { "model": "feedback:block/churn" }
+    "filled=false,strokes=0": {
+      "model": "feedback:block/churn_empty_up"
+    },
+    "filled=false,strokes=1": {
+      "model": "feedback:block/churn_empty_down"
+    },
+    "filled=false,strokes=2": {
+      "model": "feedback:block/churn_empty_up"
+    },
+    "filled=false,strokes=3": {
+      "model": "feedback:block/churn_empty_down"
+    },
+    "filled=false,strokes=4": {
+      "model": "feedback:block/churn_empty_up"
+    },
+    "filled=false,strokes=5": {
+      "model": "feedback:block/churn_empty_down"
+    },
+    "filled=false,strokes=6": {
+      "model": "feedback:block/churn_empty_up"
+    },
+    "filled=false,strokes=7": {
+      "model": "feedback:block/churn_empty_down"
+    },
+    "filled=true,strokes=0": {
+      "model": "feedback:block/churn_filled_up"
+    },
+    "filled=true,strokes=1": {
+      "model": "feedback:block/churn_filled_down"
+    },
+    "filled=true,strokes=2": {
+      "model": "feedback:block/churn_filled_up"
+    },
+    "filled=true,strokes=3": {
+      "model": "feedback:block/churn_filled_down"
+    },
+    "filled=true,strokes=4": {
+      "model": "feedback:block/churn_filled_up"
+    },
+    "filled=true,strokes=5": {
+      "model": "feedback:block/churn_filled_down"
+    },
+    "filled=true,strokes=6": {
+      "model": "feedback:block/churn_filled_up"
+    },
+    "filled=true,strokes=7": {
+      "model": "feedback:block/churn_filled_down"
+    }
   }
 }

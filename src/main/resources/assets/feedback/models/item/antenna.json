@@ -1,6 +1,14 @@
 {
   "parent": "item/handheld",
   "textures": {
-    "layer0": "feedback:item/modular/grey/part_metal_alloy_tube"
-  }
+    "layer0": "feedback:item/modular/antenna_0"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "feedback:fitted": 1
+      },
+      "model": "feedback:item/antenna_coiled"
+    }
+  ]
 }

@@ -1,6 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "feedback:item/modular/grey/part_pulse_capacitor"
+    "layer0": "feedback:item/modular/resonator_0",
+    "layer1": "feedback:item/modular/resonator_1"
   }
 }

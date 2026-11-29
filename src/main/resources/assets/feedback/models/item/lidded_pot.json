@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "minecraft:item/flower_pot"
+    "layer0": "feedback:item/lidded_pot"
   }
 }

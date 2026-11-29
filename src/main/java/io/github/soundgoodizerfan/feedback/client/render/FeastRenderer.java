@@ -23,7 +23,7 @@ public class FeastRenderer implements BlockEntityRenderer<FeastBlockEntity> {
             return;
         float share = Math.max(0.25f, feast.left() / (float) FeastBlockEntity.BITES);
         pose.pushPose();
-        pose.translate(0.5, 0.28, 0.5);
+        pose.translate(0.5, 0.15, 0.5);
         pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90));
         pose.scale(0.9f * share + 0.2f, 0.9f * share + 0.2f, 0.9f * share + 0.2f);
         Minecraft.getInstance().getItemRenderer().renderStatic(feast.dish(), ItemDisplayContext.FIXED, light, overlay, pose, buffer,

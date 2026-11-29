@@ -1459,6 +1459,17 @@ final class GunDraw {
                 scopeView(m, v, y, ze, lamp);
             else // the objective's glass, seen from outside
                 m.pane(-0.75f, y - 0.75f, zs - 1f, 0.75f, y + 0.75f, zs - 0.9375f, 0x4096C8FF, false);
+        } else if (v.variant("S").equals("rangefinder")) {
+            // A squat box on the rail with the paired windows of a rangefinder on its front face (low z) and a small eyepiece behind.
+            m.box(-0.75f, top, z0, 0.75f, top + 1.125f, z0 + 2f, Tile.METAL);
+            m.box(-0.25f, top + 0.375f, z0 + 2f, 0.25f, top + 0.875f, z0 + 2.25f, Tile.KNURL);
+            m.pane(-0.625f, top + 0.375f, z0 - 0.0625f, -0.125f, top + 0.875f, z0, 0x4096C8FF, false);
+            m.pane(0.125f, top + 0.375f, z0 - 0.0625f, 0.625f, top + 0.875f, z0, 0x4096C8FF, false);
+        } else if (v.variant("S").equals("laser")) {
+            // A small box hung under the barrel with one red window facing forward.
+            float zc = GunView.snap((breech(v) + front(v)) / 2, 0.25f), under = barrelsBottom(v);
+            m.box(-0.375f, under - 0.75f, zc - 0.75f, 0.375f, under, zc + 0.75f, Tile.METAL);
+            m.pane(-0.1875f, under - 0.5625f, zc - 0.8125f, 0.1875f, under - 0.1875f, zc - 0.75f, 0x80FF3030, true);
         } else {
             m.box(-0.5f, top, z0, 0.5f, top + 0.25f, z0 + 1.5f, Tile.METAL);
             m.box(-0.5f, top + 0.25f, z0, -0.375f, top + 1.25f, z0 + 0.5f, Tile.METAL);

@@ -66,6 +66,13 @@ public final class ModularClient {
         event.enqueueWork(() -> {
             FModular.items().forEach(item -> net.minecraft.client.renderer.item.ItemProperties.register(
                     item, Feedback.id("variant"), (stack, level, entity, seed) -> variant(stack)));
+            // 1 once the type's second role is fitted (the antenna's loading coil), so a model can draw that layer only then.
+            FModular.items().forEach(item -> net.minecraft.client.renderer.item.ItemProperties.register(
+                    item, Feedback.id("fitted"), (stack, level, entity, seed) -> {
+                        ModularDesign d = ModularStacks.design(stack);
+                        ModularType t = d == null ? null : ModularTypes.known(d.type());
+                        return t != null && t.order().size() > 1 && d.part(t.order().get(1)) != null ? 1f : 0f;
+                    }));
             // A shaped part's icon follows its variant too (the bedroll and the flat mattress, the bedstead and the cot).
             FModular.PARTS.forEach(part -> net.minecraft.client.renderer.item.ItemProperties.register(
                     part.get(), Feedback.id("variant"), (stack, level, entity, seed) -> partVariant(stack)));
