@@ -905,7 +905,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
 
     /** Recompute the mode and the output and tell the player's client, as a crafting grid does. */
     private void refresh(boolean send) {
-        seen = ItemStack.hashStackList(range(0, table.getContainerSize()));
+        seen = contentsHash(range(0, table.getContainerSize()));
         Level level = player.level();
         net.minecraft.world.item.Item now = centreStack().getItem();
         if (now != centreWas) {
@@ -1615,6 +1615,29 @@ public class PartBenchMenu extends AbstractContainerMenu {
     /** What a session works, as the screen and the server both find it. */
     private record Job(Material material, int blows, PartBenchShaping.Option option, PartBenchShaping.Stock stock, Deformation entry, Operation operation) { }
 
+    /**
+     * A hash of what the table holds that does not change when only an item's heat does: a Hearth beside the Anvil rewrites the heat stamp of
+     * the stock every tick, and the bench must not recompute its output, resend its slots and rebuild its fan each time. Order of components
+     * does not matter. Heat is read live wherever it counts, from the stamp.
+     */
+    public static int contentsHash(List<ItemStack> stacks) {
+        int hash = 1;
+        for (ItemStack s : stacks) {
+            int e = 0;
+            if (!s.isEmpty()) {
+                e = s.getItem().hashCode() * 31 + s.getCount();
+                for (var entry : s.getComponentsPatch().entrySet()) {
+                    var type = entry.getKey();
+                    if (type == FDataComponents.TEMPERATURE.get() || type == FDataComponents.HEATED_AT.get())
+                        continue;
+                    e += type.hashCode() * 31 + entry.getValue().hashCode();
+                }
+            }
+            hash = hash * 31 + e;
+        }
+        return hash;
+    }
+
     /** Set by the client screen while a work scene plays: the tool, die and stock slots are hidden then (nothing server side reads it). */
     private boolean scene;
 
@@ -1929,7 +1952,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
         }
         ItemStack bloom = centreStack();
         SHINGLES.put(server.getUUID(), new Shingle(level.getGameTime(), setup.get().temperature(), setup.get().seed(),
-                setup.get().slag(), ItemStack.hashItemAndComponents(bloom)));
+                setup.get().slag(), contentsHash(List.of(bloom))));
     }
 
     /**
@@ -1941,7 +1964,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
         Shingle begun = SHINGLES.remove(server.getUUID());
         Level level = server.level();
         Optional<Shingling.Setup> setup = shingleable(level);
-        if (begun == null || setup.isEmpty() || ItemStack.hashItemAndComponents(centreStack()) != begun.hash())
+        if (begun == null || setup.isEmpty() || contentsHash(List.of(centreStack())) != begun.hash())
             return;
         long elapsed = level.getGameTime() - begun.started();
         if (!events.isEmpty() && events.get(events.size() - 1).tick() > elapsed + 10)
@@ -2043,7 +2066,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
     public void broadcastChanges() {
         if (!player.level().isClientSide) {
             holdTu.set(station != Station.ANVIL ? 0 : Math.round(io.github.soundgoodizerfan.feedback.machine.hearth.HearthBlockEntity.holdBeside(player.level(), pos)));
-            int now = ItemStack.hashStackList(range(0, table.getContainerSize()));
+            int now = contentsHash(range(0, table.getContainerSize()));
             if (now != seen) {
                 seen = now;
                 refresh(true);
