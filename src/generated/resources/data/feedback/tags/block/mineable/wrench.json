@@ -159,6 +159,7 @@
       "required": false
     },
     "feedback:grinding_wheel",
+    "feedback:hand_bellows",
     "feedback:hand_crank",
     "feedback:hardened_high_speed_steel_pipe",
     "feedback:hardened_steel_pipe",
