@@ -357,7 +357,19 @@ public final class PartBenchShaping {
      * Why {@link #check} refuses {@code contents} for {@code option}, as a key under {@code gui.feedback.tool_table.status}: the
      * stock is too cold or too hot for its material, there is too little of it, or it is not the stock the shape takes.
      */
-    public static String refusal(Station station, Option option, List<ItemStack> contents, Map<ResourceLocation, Material> materials, Level level, float scale) {
+    /** Whether some blow of {@code strikes} lands on {@code material}: the hammer can move the metal, forged shape or not. */
+    public static boolean moves(ForgeRhythm.Strikes strikes, Material material) {
+        return io.github.soundgoodizerfan.feedback.process.Deformation.landed(strikes.tap(), material.hardness()) > 0
+                || io.github.soundgoodizerfan.feedback.process.Deformation.landed(strikes.heavy(), material.hardness()) > 0;
+    }
+
+    /** Whether the hammer at a metal bench can shape {@code stock}: a shape made without a rhythm still takes a blow that lands. */
+    public static boolean strongEnough(Station station, Option option, Stock stock, ForgeRhythm.Strikes strikes) {
+        return !station.smiths() || option.forged() || moves(strikes, stock.what().material());
+    }
+
+    public static String refusal(Station station, Option option, List<ItemStack> contents, Map<ResourceLocation, Material> materials, Level level, float scale,
+                                 ForgeRhythm.Strikes strikes) {
         if (option.forged() && !station.forges())
             return "no_forge";
         Material.Located what = null;
@@ -386,6 +398,8 @@ public final class PartBenchShaping {
             if (hottest > m.maxTemperature().value())
                 return "hot";
         }
+        if (station.smiths() && !moves(strikes, m))
+            return "weak";
         return "wrong_stock";
     }
 

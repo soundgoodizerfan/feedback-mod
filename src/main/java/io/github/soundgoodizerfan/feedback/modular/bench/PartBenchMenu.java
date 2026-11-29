@@ -878,7 +878,8 @@ public class PartBenchMenu extends AbstractContainerMenu {
         if (materials.isEmpty() || types.isEmpty())
             return ItemStack.EMPTY;
         return switch (c) {
-            case STOCK -> option(level).map(o -> remembered(PartBenchShaping.make(station, o, stock(), extras(level), materials, level, aimScale(o), built(level, o, 1f, 0)), o)).orElse(ItemStack.EMPTY);
+            case STOCK -> option(level).filter(o -> PartBenchShaping.check(station, o, stock(), extras(level), materials, level, aimScale(o))
+                    .map(s -> PartBenchShaping.strongEnough(station, o, s, strikes())).orElse(true)).map(o -> remembered(PartBenchShaping.make(station, o, stock(), extras(level), materials, level, aimScale(o), built(level, o, 1f, 0)), o)).orElse(ItemStack.EMPTY);
             default -> ItemStack.EMPTY;
         };
     }
@@ -1130,7 +1131,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
         if (o.forged() || !(BuiltInRegistries.ITEM.get(o.shaping().item()) instanceof ModularPartItem))
             return;
         Optional<PartBenchShaping.Stock> stock = PartBenchShaping.check(station, o, side(), materials, level, index == picked() ? aimScale(o) : 1f);
-        if (stock.isEmpty())
+        if (stock.isEmpty() || !PartBenchShaping.strongEnough(station, o, stock.get(), strikes()))
             return;
         Optional<ItemStack> part = PartBenchShaping.part(o, stock.get(), 0, 1f, index == picked() ? built(level, o, 1f, 0) : Map.of(), level)
                 .map(s -> index == picked() ? remembered(s, o) : s);

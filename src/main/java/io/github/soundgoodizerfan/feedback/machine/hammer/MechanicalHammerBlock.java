@@ -97,7 +97,7 @@ public class MechanicalHammerBlock extends Block implements EntityBlock {
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
 
-        if (!fixedHead() && io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.has(stack, "head_blank")) {
+        if (!fixedHead() && io.github.soundgoodizerfan.feedback.machine.HeadSlot.takes(stack)) {
             if (!level.isClientSide)
                 give(player, hammer.seatHead(stack));
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
@@ -139,7 +139,7 @@ public class MechanicalHammerBlock extends Block implements EntityBlock {
         if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof MechanicalHammerBlockEntity hammer) {
             Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), hammer.getWorkpiece());
             if (!fixedHead())
-                Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), hammer.getHead().get());
+                Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), hammer.getHead().part());
             Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), hammer.getCam());
         }
         super.onRemove(state, level, pos, newState, moved);

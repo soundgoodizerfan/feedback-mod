@@ -21,9 +21,9 @@ The linkage adds the hammer's **80 Su** load to your shaft network, so make sure
 
 ## The head
 
-The hammer does nothing without a **[Hammer](Hammer.md)** seated as its head. The hammer sets how hard a blow can land and is the part that wears.
+The hammer does nothing without a loose **[Hammer Head](Hammer.md#in-machines)** seated as its head. The head sets how hard a blow can land and is the part that wears.
 
-- **Right-click with a hammer** to seat it. A hammer already seated comes back to your hand.
+- **Right-click with a Hammer Head** to seat it. A head already seated comes back to your hand. A hammer on a handle does not seat.
 - **Sneak and right-click with an empty hand** to pull it.
 - With no head seated the hammer does not move and wears nothing; Jade says *No head seated*.
 
@@ -86,7 +86,7 @@ How hard the hammer hits depends on the seated head, the linkage's **throw** and
 | Short throw | 1/2 of the ceiling |
 | Ceiling (most it can land) | the head's St |
 
-The ceiling is the St on the seated hammer's tooltip. A heavier or harder head lifts all three; a light or soft one lowers them (see [Hammer](Hammer.md#in-machines)).
+The ceiling is the St on the seated head's tooltip. A heavier or harder head lifts all three; a light or soft one lowers them (see [Hammer](Hammer.md#in-machines)).
 
 - **Long throw**: gentle. Use it for soft metals like copper, where you want to stop at plate.
 - **Short throw**: four times harder. It overshoots soft metals, but you need it for harder ones: iron (8) and cast iron (20).

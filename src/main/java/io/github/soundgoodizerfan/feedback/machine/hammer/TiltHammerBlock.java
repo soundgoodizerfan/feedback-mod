@@ -2,17 +2,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.hammer;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns;
-import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.registry.FormItems;
 
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
@@ -54,18 +49,16 @@ public class TiltHammerBlock extends MechanicalHammerBlock {
         return true;
     }
 
-    /** The head this hammer comes with: a hand hammer of {@link #HEAD_METAL}, or empty while the tables are not loaded. */
+    /** The head this hammer comes with: a loose hammer head part of {@link #HEAD_METAL}, or empty while the tables are not loaded. */
     static ItemStack castHead() {
-        ResourceLocation type = Feedback.id("hand_hammer");
-        var materials = FormItems.materials();
-        var types = ModularTypes.known();
-        var starter = ToolDesigns.starter(type, types, materials);
-        if (starter.isEmpty() || !materials.containsKey(HEAD_METAL))
+        var starter = ToolDesigns.starter(Feedback.id("hand_hammer"), ModularTypes.known(), FormItems.materials());
+        var part = starter.map(d -> d.part("H"));
+        if (part.isEmpty() || part.get() == null || !FormItems.materials().containsKey(HEAD_METAL))
             return ItemStack.EMPTY;
-        List<ModularDesign.Part> parts = new ArrayList<>();
-        for (ModularDesign.Part p : starter.get().parts())
-            parts.add(p.role().equals("H") ? new ModularDesign.Part(p.role(), HEAD_METAL, p.form(), p.count(), p.kind(), p.variant(), p.flaw(), p.measures()) : p);
-        ItemStack head = new ItemStack(BuiltInRegistries.ITEM.get(type));
-        return ModularStacks.assemble(head, new ModularDesign(type, parts, starter.get().edge()), materials, types) ? head : ItemStack.EMPTY;
+        ModularDesign.Part p = part.get();
+        ItemStack head = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(Feedback.id("head_blank")));
+        head.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get(),
+                new io.github.soundgoodizerfan.feedback.process.MadeOf(HEAD_METAL, p.form(), p.count(), p.variant(), p.flaw(), p.measures()));
+        return head;
     }
 }

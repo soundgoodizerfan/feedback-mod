@@ -602,9 +602,9 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
         PartBenchShaping.Option o = options.get(n.index);
         var stock = PartBenchShaping.check(menu.station(), o, menu.stock(), ClientMaterials.on(level), level,
                 n.index == menu.picked() ? menu.aimScale(o) : 1f);
-        if (stock.isEmpty()) {
+        if (stock.isEmpty() || !PartBenchShaping.strongEnough(menu.station(), o, stock.get(), menu.strikes())) {
             reject(Component.translatable("gui.feedback.tool_table.status." + PartBenchShaping.refusal(menu.station(), o, menu.stock(),
-                    ClientMaterials.on(level), level, n.index == menu.picked() ? menu.aimScale(o) : 1f)));
+                    ClientMaterials.on(level), level, n.index == menu.picked() ? menu.aimScale(o) : 1f, menu.strikes())));
             return;
         }
         // A part with axes to aim is picked first, so the strip shows; a second click makes it.
@@ -615,7 +615,8 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
         }
         if (o.forged() && !st.instant()) {
             if (forge == null || !forge.start(o, n.index))
-                reject(Component.translatable("gui.feedback.tool_table.status.cold"));
+                reject(Component.translatable("gui.feedback.tool_table.status." + PartBenchShaping.refusal(menu.station(), o, menu.stock(),
+                        ClientMaterials.on(level), level, n.index == menu.picked() ? menu.aimScale(o) : 1f, menu.strikes())));
             else
                 skin.cue(GuiSkin.Cue.START, stockKind(), 1f);
             return;
