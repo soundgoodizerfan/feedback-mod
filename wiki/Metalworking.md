@@ -14,25 +14,17 @@ Getting the item out **at the right moment** is the game. Instruments, gearing, 
 
 Three things decide what a blow does:
 
-- **Strength (St)**: how hard one blow lands. It's printed on every machine and depends on how you've geared it. A [Hammer](Hammer.md) swings 4, 7 or 10 St (12 with Strength), as you choose; a [Mechanical Hammer](Mechanical_Hammer.md) lands an eighth of its head's ceiling on a long throw and half on a short one.
+- **Strength (St)**: how hard one blow lands. It's printed on every machine and depends on how you've geared it. A [Hammer](Hammer.md) swings 10 St (12 with Strength); a [Mechanical Hammer](Mechanical_Hammer.md) lands an eighth of its head's ceiling on a long throw and half on a short one.
 - **Hardness**: a property of the metal, counted in St (1 St per 0.1 GPa of Vickers hardness): copper is 4, iron 8, steel 15, netherite 130. JEI shows it on every metalworking page, and so does [Materials](Materials.md).
 - **Work (Wu)**: how much shaping the piece has taken so far. Each step (ingot → plate, plate → foil…) needs a set amount: a fixed figure plus a bit more per point of hardness. A copper plate is about 19 Wu, copper foil about 13 more; a steel plate is about 41.
 
 The rules:
 
 1. **A blow weaker than the metal's hardness does nothing at all.** It's not slow, it's impossible. A hammer swung by hand (12 St at the very most) will never shape steel (15) or cast iron (20), however long you swing, and iron and wrought iron need heat, so they are struck at a bench ([Smithing Table](Smithing_Table.md#work-sessions)); the same holds for a hammer at the Smithing Table and the Anvil.
-2. **Each blow does strength ÷ hardness in work**, rounded, never less than 1. A 7 St swing on copper (4) is 2 Wu; a 30 St blow on steel (15) is 2.
+2. **Each blow does strength ÷ hardness in work**, rounded, never less than 1. A 10 St swing on copper (4) is 3 Wu; a 30 St blow on steel (15) is 2.
 3. **Extra work carries over.** If a blow does more than the step needs, the leftover goes straight into the *next* step. A hard enough blow on a soft enough metal can skip past the thing you wanted entirely.
 
-That last rule is why strength is a choice and not just "more is better". Lead, with a 12 Wu plate and 8 Wu of foil after it:
-
-| Blow | Per blow | Plate after | Foil after |
-| --- | --- | --- | --- |
-| Tap, 4 St | 8 Wu | blow 2 | blow 3 |
-| Blow, 7 St | 14 Wu | blow 1 | blow 2 |
-| Heavy blow, 10 St | 20 Wu | blow 1 | blow 1: the same blow |
-
-On a **heavy blow** the blow that makes the plate carries 8 Wu over, and the foil is already done: you never see a plate. With a **tap** you get a plate on the second blow and a blow to grab it.
+That last rule is why strength is not just "more is better". Lead has a 12 Wu plate and 8 Wu of foil after it, and a 10 St swing on lead (0.5) is 20 Wu: the blow that makes the plate carries 8 Wu over, and the foil is already done, so you never see a plate. A weaker blow, such as a bench blow charged only a little, gives a plate and a moment to grab it.
 
 ## Watching progress
 

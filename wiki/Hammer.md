@@ -26,7 +26,7 @@ Hold the hammer in one hand and **one** workpiece in the other, then **hold righ
 
 The hammer keeps striking until you let go, swap to another item, or no blow can land (the metal is too hard for the swing, or has gone cold). **Letting go hands the piece back as it is**, with no cost. Only one piece is worked at a time. A metal that must be hot to move (iron, wrought iron, steel) is not worked this way; it is shaped at a bench ([Work sessions](Smithing_Table.md#work-sessions)).
 
-Watch the piece change. An ordinary swing lands **7 St**, which is 2 Wu on copper: a copper ingot becomes a **Copper Plate** on the tenth swing, **Copper Foil** on the sixteenth, then **Copper Scrap**.
+Watch the piece change. The swing lands **10 St**, which is 3 Wu on copper: a copper ingot becomes a **Copper Plate** in about seven swings, **Copper Foil** about four swings after, then **Copper Scrap**.
 
 ## At the benches
 
@@ -40,32 +40,23 @@ The [Engineering Table](Engineering_Table.md) takes a hammer in its tool row. It
 
 The head sets two things in the machine. Its **blow figure**, the St on its tooltip, is the **ceiling** of the machine's blow; a heavier or harder head lifts it, a light or soft one lowers it. And it is the part that wears: it takes the force the machine cannot put into the work (cold or too-hard metal, scrap, gearing past the ceiling), loses condition, and bottoms out at half. It never breaks in a machine and never stops. How fast it wears depends on its edge toughness, durability, mass and corrosion resistance, set against iron, as for any [machine head](Machine_Heads.md#wear); the [Blueprint Table](Blueprint_Table.md) shows it on the hammer face as **Wears X% per 1000 St of overload**. The condition stays on the head, so a worn one moved to another machine is still worn. [Calipers](Instruments.md#calipers) read a seated head's condition while the machine is stopped.
 
-## How hard you swing
+## The swing
 
-Hold the hammer, **sneak and scroll** to pick a swing. The hammer's tooltip says which one it's set to.
+A hammer has **one swing**, **10 St** with a head that carries all of it. The hammer's tooltip shows it as *Swing*: a light, soft or worn head shows less, and a better head never shows more. The **Strength** effect raises the swing to **12 St**.
 
-| Swing | Strength | Good for |
-| --- | --- | --- |
-| **Tap** | 4 St | Finishing, and very soft metals like lead and tin |
-| **Blow** | 7 St | Copper, zinc, silver, gold (the default) |
-| **Heavy blow** | 10 St | Brass and bronze |
-| **Mighty blow** | 12 St | The hardest metal a hand can move. Only while you have the **Strength** effect; it drops back to a heavy blow when that wears off |
+Every blow makes you a little hungrier.
 
-Harder isn't better. A heavy blow on lead is 20 Wu at a time, so it's easy to swing straight past the plate.
+A swing is strong on soft metal: on lead it is 20 Wu at a time, so it is easy to swing straight past the plate. The hammer goes on past a finished plate, so the risk is in not watching: let go in time, or the plate thins into foil. See [Metalworking](Metalworking.md).
 
-Every blow makes you a little hungrier, and harder swings more so.
-
-The hammer goes on past a finished plate, so the risk is in not watching: let go in time, or the plate thins into foil. See [Metalworking](Metalworking.md).
+At the [Smithing Table](Smithing_Table.md#work-sessions) a held click charges each blow from an ordinary blow (7 St) up to the swing.
 
 ## What it can work
 
-A swing only moves metal at least as soft as it is strong. A tap (4 St) shapes **tin (1), lead (0.5), zinc (3.5), silver and gold (2.5)**. An ordinary blow (7 St) adds **copper (4)**, and can hammer **nuggets into bullets** (see [Ammunition](Ammunition.md)). A heavy blow (10 St) adds **brass (8), nickel (9) and bronze (10)**; a mighty blow (12 St) adds nothing beyond them. Iron (8) and wrought iron (10) are within a heavy blow's strength but need heat, so they are worked at a bench, not in the hand.
+A swing only moves metal at least as soft as it is strong. The 10 St swing shapes **tin (1), lead (0.5), zinc (3.5), silver and gold (2.5), copper (4), brass (8), nickel (9) and bronze (10)**, and can hammer **nuggets into bullets** (see [Ammunition](Ammunition.md)). Iron (8) and wrought iron (10) are within its strength but need heat, so they are worked at a bench, not in the hand. A head that carries less than all of the swing (bone, copper) lands less, and the tooltip's St is the figure that counts.
 
 Steel (15), plain thaumium (14), cast iron (20) and anything harder are out of reach by hand; they need a [Mechanical Hammer](Mechanical_Hammer.md) with the right gearing, and steel only inside its working window of 900 to 1100 Tu ([Metalworking](Metalworking.md#hot-metal)).
 
-The same rule holds at the [Smithing Table](Smithing_Table.md) and the [Anvil](Anvil.md), forged shapes or not: a hammer in the slot (or a Mechanical Hammer beside the Anvil) must have a tap or heavy blow at least as strong as the metal's hardness, or the bench says *The hammer is too light to move this metal.* The head carries only a share of the swing, so the tooltip's St is the figure that counts.
-
-Very soft metals move a lot with each blow: 7 St on lead (0.5) is 14 Wu a swing. Tap lead: 8 Wu.
+The same rule holds at the [Smithing Table](Smithing_Table.md) and the [Anvil](Anvil.md), forged shapes or not: a hammer in the slot (or a Mechanical Hammer beside the Anvil) must land a swing at least as strong as the metal's hardness, or the bench says *The hammer is too light to move this metal.*
 
 ## Wear
 
