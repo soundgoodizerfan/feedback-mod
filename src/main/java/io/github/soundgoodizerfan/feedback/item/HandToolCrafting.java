@@ -81,24 +81,6 @@ public final class HandToolCrafting {
                 0.3f, 1.5f + level.random.nextFloat() * 0.2f);
     }
 
-    /**
-     * A tool in an open menu (a crafting grid) is not ticked, so a mighty swing would outlast the Strength
-     * effect there. Drop it to what the player can manage and re-run the grid, so the result is recomputed.
-     */
-    @SubscribeEvent
-    public static void onPlayerTick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 5 != 0)
-            return;
-        for (var slot : player.containerMenu.slots) {
-            ItemStack stack = slot.getItem();
-            HandSwing swing = stack.get(FDataComponents.HAND_SWING);
-            if (swing != null && swing.within(player) != swing) {
-                stack.set(FDataComponents.HAND_SWING, swing.within(player));
-                player.containerMenu.slotsChanged(slot.container);
-            }
-        }
-    }
-
     /** The one hand tool in the grid, or empty. A craft using two of them is not a thing. */
     private static ItemStack toolIn(net.minecraft.world.Container grid) {
         ItemStack found = ItemStack.EMPTY;

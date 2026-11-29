@@ -11,7 +11,7 @@ import org.jetbrains.annotations.Nullable;
 
 import io.github.soundgoodizerfan.feedback.core.unit.St;
 import io.github.soundgoodizerfan.feedback.core.unit.Units;
-import io.github.soundgoodizerfan.feedback.item.HandSwing;
+import io.github.soundgoodizerfan.feedback.item.ItemTuning;
 import io.github.soundgoodizerfan.feedback.item.HandToolItem;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.process.Operation;
@@ -111,24 +111,24 @@ public class ModularHandTool extends HandToolItem implements Modular {
         return stack.getItem() instanceof ModularHandTool || stack.getItem() instanceof ModularHafted && ModularFaces.hand(stack);
     }
 
-    /** The swing chosen by sneak-scroll ({@link HandSwing}); an ordinary blow if none was. */
-    public static HandSwing swing(ItemStack stack) {
-        return stack.getOrDefault(FDataComponents.HAND_SWING, HandSwing.BLOW);
-    }
-
-    /** What a swing of this stack lands: the head's blow, scaled by how hard it is swung against the ordinary one. */
+    /** What a swing of this stack lands: the one hand swing, as much of it as the head can carry. */
     @Override
     public St getStrength(ItemStack stack) {
-        return of(stack, swing(stack));
+        return of(stack, ItemTuning.HAND_SWING_ST);
+    }
+
+    /** The hardest swing a player can make with this stack: the hand swing, or the Strength effect's, as much of it as the head can carry (the top of a bench charge). */
+    public static St charged(ItemStack stack, Player player) {
+        return of(stack, player.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_BOOST) ? ItemTuning.HAND_SWING_STRENGTH_ST : ItemTuning.HAND_SWING_ST);
     }
 
     /**
-     * What {@code swing} lands with this stack's head. The arm sets the blow and the head only has to carry it, so the
-     * head's figure is a share of an ordinary blow, capped at all of it: a better head never beats the swing, a
-     * weaker or worn one lands less of it. (Else an iron hammer would hand-forge steel, which philosophy 8's gate forbids.)
+     * What a swing of {@code top} lands with this stack's head. The arm sets the blow and the head only has to carry it, so the
+     * head's figure is a share of an ordinary blow ({@link FTuning#HAND_SWING_BLOW_ST}), capped at all of it: a better head never beats
+     * the swing, a weaker or worn one lands less of it. (Else an iron hammer would hand-forge steel, which philosophy 8's gate forbids.)
      */
-    public static St of(ItemStack stack, HandSwing swing) {
-        return new St(Math.min(1f, blow(stack) / FTuning.HAND_SWING_BLOW_ST.value()) * swing.strength().value());
+    public static St of(ItemStack stack, St top) {
+        return new St(Math.min(1f, blow(stack) / FTuning.HAND_SWING_BLOW_ST.value()) * top.value());
     }
 
     @Override
@@ -154,23 +154,18 @@ public class ModularHandTool extends HandToolItem implements Modular {
         return ModularStacks.name(stack, super.getName(stack));
     }
 
-    /** A mighty swing outlasts nothing: when the Strength effect goes, so does it. */
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
         ModularStacks.tick(stack, level);
         io.github.soundgoodizerfan.feedback.item.HandWork.sweep(stack, entity);
-        if (!level.isClientSide && entity instanceof Player player && blow(stack) > 0 && swing(stack).within(player) != swing(stack))
-            stack.set(FDataComponents.HAND_SWING, swing(stack).within(player));
     }
 
-    /** How hard it is swung is the player's own choice, so it is printed, St and all (philosophy 10). */
+    /** What a swing lands is printed, St and all (philosophy 10). */
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         ModularTooltip.add(stack, tooltip);
         if (blow(stack) > 0)
-            tooltip.add(Component.translatable("tooltip.feedback.hand_swing",
-                    Component.translatable("tooltip.feedback.hand_swing." + swing(stack).name().toLowerCase(Locale.ROOT)),
-                    Units.figure(getStrength(stack))).withStyle(ChatFormatting.GRAY));
+            tooltip.add(Component.translatable("tooltip.feedback.hand_swing", Units.figure(getStrength(stack))).withStyle(ChatFormatting.GRAY));
     }
 
     /** The Engineering Table's tool abilities, by what the type is ({@link io.github.soundgoodizerfan.feedback.modular.engineering.ToolAbilities#of}). */

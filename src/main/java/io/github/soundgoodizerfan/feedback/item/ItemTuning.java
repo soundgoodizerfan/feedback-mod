@@ -18,17 +18,14 @@ public final class ItemTuning {
 
     private ItemTuning() {
     }
-    /** Invented. A tap: one Wu on copper, the finishing blow, and the only kind lead forgives. */
-    public static final St HAND_SWING_TAP_ST = new St(4f);
-
     /**
-     * Invented. A heavy swing: reaches brass (4) and bronze (5), and overshoots copper by a plate's
-     * third in one blow. The playtest asked for a harder swing (2026-10-15).
+     * Invented. The one swing of a hand with a tool: it reaches bronze (hardness 10, so the first bronze plate and the first bench can be made by
+     * hand) and the top of a bench charge. The playtest asked for a harder swing (2026-10-15); the swing choice itself is gone (2026-11-29).
      */
-    public static final St HAND_SWING_HEAVY_ST = new St(10f);
+    public static final St HAND_SWING_ST = new St(10f);
 
-    /** Invented. A swing with the Strength effect on: over wrought iron's hardness of 10, under steel's 15. */
-    public static final St HAND_SWING_MIGHTY_ST = new St(12f);
+    /** Invented. The same swing with the Strength effect on: over wrought iron's hardness of 10, under steel's 15. */
+    public static final St HAND_SWING_STRENGTH_ST = new St(12f);
 
     /**
      * Invented. Food exhaustion per St of a hand swing; vanilla takes 4 exhaustion per hunger point
