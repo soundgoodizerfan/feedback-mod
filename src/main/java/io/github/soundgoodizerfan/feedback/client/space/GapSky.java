@@ -34,7 +34,7 @@ import org.joml.Vector3f;
  */
 final class GapSky {
     /** The sphere the sky is painted on, blocks from the camera; depth test is off, so only the draw order matters. */
-    private static final float R = 100f;
+    static final float R = 100f;
     private static final int STARS = 2600, BAND_STARS = 3400;
     private static final long SEED = 0x6A9C0DEL;
 
@@ -221,6 +221,11 @@ final class GapSky {
      * A {@code gas} planet is see-through: all six faces are drawn, the far ones first, so its islands show through the gas.
      */
     private static void cube(Matrix4f m, ResourceLocation texture, Vector3f c, float half, boolean gas, float angle) {
+        cube(m, texture, c, half, gas, angle, SUN, 0.45f);
+    }
+
+    /** As above, lit from {@code sun}; {@code ambient} is the brightness of a face turned fully away from it. */
+    static void cube(Matrix4f m, ResourceLocation texture, Vector3f c, float half, boolean gas, float angle, Vector3f sun, float ambient) {
         org.joml.Quaternionf turn = new org.joml.Quaternionf().rotateAxis(angle, new Vector3f(0.3f, 1f, 0.2f).normalize());
         RenderSystem.setShaderTexture(0, texture);
         BufferBuilder b = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
@@ -231,7 +236,7 @@ final class GapSky {
                 if (near != (pass == 1))
                     continue;
                 Vector3f r = turn.transform(new Vector3f(face[1])), u = turn.transform(new Vector3f(face[2]));
-                float lit = 0.45f + 0.55f * Math.max(0f, n.dot(SUN));
+                float lit = ambient + (1f - ambient) * Math.max(0f, n.dot(sun));
                 for (int k = 0; k < 4; k++) {
                     float sx = k == 1 || k == 2 ? 1f : -1f, sy = k >= 2 ? 1f : -1f;
                     b.addVertex(m, c.x * R + (n.x + r.x * sx + u.x * sy) * half, c.y * R + (n.y + r.y * sx + u.y * sy) * half,
@@ -244,29 +249,29 @@ final class GapSky {
 
     // ---- geometry ----
 
-    private static void vert(BufferBuilder b, Matrix4f m, Vector3f d, int colour) {
+    static void vert(BufferBuilder b, Matrix4f m, Vector3f d, int colour) {
         b.addVertex(m, d.x * R, d.y * R, d.z * R).setColor(colour);
     }
 
     /** A unit vector: {@code yaw} turns about the vertical, {@code pitch} 0 is the horizon, 90 straight up. */
-    private static Vector3f dir(float yawDeg, float pitchDeg) {
+    static Vector3f dir(float yawDeg, float pitchDeg) {
         double y = Math.toRadians(yawDeg), p = Math.toRadians(pitchDeg);
         return new Vector3f((float) (Math.cos(p) * Math.sin(y)), (float) Math.sin(p), (float) (-Math.cos(p) * Math.cos(y)));
     }
 
     /** A unit vector at right angles to {@code d} and level (any vector when {@code d} is vertical). */
-    private static Vector3f side(Vector3f d) {
+    static Vector3f side(Vector3f d) {
         Vector3f r = new Vector3f(d).cross(0f, 1f, 0f);
         return r.lengthSquared() < 1e-6f ? new Vector3f(1f, 0f, 0f) : r.normalize();
     }
 
-    private static int argb(float a, float r, float g, float b) {
+    static int argb(float a, float r, float g, float b) {
         return (Math.round(Math.min(1f, a) * 255) << 24) | (Math.round(Math.min(1f, r) * 255) << 16)
                 | (Math.round(Math.min(1f, g) * 255) << 8) | Math.round(Math.min(1f, b) * 255);
     }
 
     /** {@code colour}'s rgb at {@code alpha}. */
-    private static int tint(float alpha, int colour) {
+    static int tint(float alpha, int colour) {
         return (Math.round(Math.max(0f, Math.min(1f, alpha)) * 255) << 24) | (colour & 0xFFFFFF);
     }
 
