@@ -1757,7 +1757,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
                 io.github.soundgoodizerfan.feedback.net.HudReadoutPayload.send(server, Component.translatable("work.feedback.refused"), 60);
                 return;
             }
-            grade = CutGames.drag(material, aims.subList(0, n), blows.subList(0, n).stream().map(WorkSession.Blow::charge).toList());
+            grade = CutGames.drag(material, begun.seed(), job.get().option() == null ? 1 : job.get().option().cells(), aims.subList(0, n), blows.subList(0, n).stream().map(WorkSession.Blow::charge).toList());
         } else {
             if (blows.size() < need) {
                 io.github.soundgoodizerfan.feedback.net.HudReadoutPayload.send(server, Component.translatable("work.feedback.refused"), 60);

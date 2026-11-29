@@ -30,11 +30,11 @@ public final class WorkSession {
     }
 
     /** Most blows one session asks for; beyond it the hammer is too weak for the metal. */
-    public static final int MAX_BLOWS = 8;
+    public static final int MAX_BLOWS = 20;
     /** The share of a blow's grade that is the blows and the share the pull adds on top (pull 0 still keeps the lower share). */
     public static final float PULL_LOW = 0.6f, PULL_SPAN = 0.4f;
-    /** A blow's St at its sweet spot, as a multiple of the metal's hardness. */
-    public static final float SWEET_RATIO = 1.6f;
+    /** The sweet spot is never under this charge, and sits this far over the charge that first lands on the metal. */
+    public static final float SWEET_FLOOR = 0.6f, SWEET_ABOVE_LANDING = 0.2f;
     /** Charge (0 to 1) either side of the sweet spot where a blow grades to zero. */
     public static final float SWEET_REACH = 0.45f;
     /** Longest a held charge counts, in ticks: a full charge takes this long. */
@@ -73,13 +73,13 @@ public final class WorkSession {
         return clamp == 1 ? ModularTuning.CLAMP_FIRM_COOLING : 1f;
     }
 
-    /** The charge (0 to 1) at which a blow suits {@code setup}'s metal. */
+    /** The charge (0 to 1) at which a blow suits {@code setup}'s metal: a firm swing, a little past the least that lands on it. */
     public static float sweet(Setup setup) {
         float tap = setup.strikes().tap().value(), heavy = setup.strikes().heavy().value();
-        float want = setup.material().hardness().value() * SWEET_RATIO;
         if (heavy <= tap)
             return 1f;
-        return Math.max(0.15f, Math.min(0.9f, (want - tap) / (heavy - tap)));
+        float lands = Math.max(0f, (setup.material().hardness().value() - tap) / (heavy - tap));
+        return Math.min(0.9f, Math.max(SWEET_FLOOR, lands + SWEET_ABOVE_LANDING));
     }
 
     /** The St of a blow charged to {@code charge} (0 to {@link #FULL}). */

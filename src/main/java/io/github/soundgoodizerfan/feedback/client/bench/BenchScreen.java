@@ -151,6 +151,23 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
         return partial;
     }
 
+    /** The work area on the screen (the canvas): a work scene fills it. */
+    int sceneX() {
+        return leftPos + VX;
+    }
+
+    int sceneY() {
+        return topPos + VY;
+    }
+
+    int sceneW() {
+        return VW;
+    }
+
+    int sceneH() {
+        return VH;
+    }
+
     /** The middle of the fan on the screen: where the stock lies. */
     int cx() {
         return leftPos + VX + VW / 2;
@@ -868,7 +885,11 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
         BenchFan.Node hover = fan.at(mouseX, mouseY, cx, cy);
         if (!busy()) // a minigame in play owns the viewport: the shape fan is not drawn behind it
             fan.draw(g, skin, font, x, y, VW, VH, cx, cy, sx, sy, axis.covers(mouseX, mouseY) ? -9999 : mouseX, mouseY, shake, 1f);
+        // The axis strip is a plate over the fan: its own layer, over the icons' item art.
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 300);
         axis.draw(g, font);
+        g.pose().popPose();
 
         if (menu.trim()) {
             // The three inputs share one plaque, joined by plus signs; the result stays on the right.
@@ -1103,7 +1124,7 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
         renderBench(g, mouseX, mouseY, partialTick);
         // The tool is the cursor over the work area (not over a slot or a control, where the plain pointer stays): drawn last, above all.
         boolean work = settled() && !closing() && !drafting() && inCanvas(mouseX, mouseY) && hoveredSlot == null && getChildAt(mouseX, mouseY).isEmpty()
-                && menu.station().usesTool();
+                && menu.station().usesTool() && !busy();
         if (work)
             io.github.soundgoodizerfan.feedback.client.gui.ToolCursor.hold(g, menu.hammer(), mouseX, mouseY);
         else
@@ -1129,7 +1150,11 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
             g.pose().popPose();
             return;
         }
+        // The axis strip sits over the fan's icons (a part's item art draws on a raised layer of its own).
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 300);
         axis.renderSteppers(g, mouseX, mouseY, partialTick);
+        g.pose().popPose();
         drawSearch(g);
         g.pose().pushPose();
         g.pose().translate(0, 0, 400);

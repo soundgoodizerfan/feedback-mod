@@ -28,9 +28,9 @@ public final class CutGames {
     /** The board is this many units across (a position is 0 to this). */
     public static final int BOARD = 1000;
     /** A swing this many units from its line grades zero. */
-    public static final int REACH = 140;
+    public static final int REACH = 110;
     /** The most a full charge wanders a landing, in units. */
-    public static final int WOBBLE_MAX = 150;
+    public static final int WOBBLE_MAX = 45;
     /** Full charge, as the metal bench's {@link WorkSession#FULL}. */
     public static final int FULL = WorkSession.FULL;
     /** Most swings one session asks for. */
@@ -39,8 +39,8 @@ public final class CutGames {
     public static final int DRAG_SAMPLE_TICKS = 2, DRAG_MAX_SAMPLES = 60;
     /** Drag: a guide line within this many pixels either side, at its widest and its narrowest (the hardest stone). */
     public static final int LATERAL_WIDE = 40, LATERAL_NARROW = 12;
-    /** Drag: the pace's spread (standard deviation over the mean) that grades zero. */
-    public static final float PACE_SPREAD = 0.9f;
+    /** Drag: how far off the ideal pace, as a share of it, grades zero. */
+    public static final float PACE_TOLERANCE = 0.8f;
     /** Drag: the progress, over {@link #BOARD}, a drag must reach to count as through. */
     public static final int THROUGH = 900;
 
@@ -93,32 +93,40 @@ public final class CutGames {
         return Math.max(LATERAL_NARROW, Math.min(LATERAL_WIDE, LATERAL_WIDE - h * 2f));
     }
 
+    /** The pace that cuts this stock cleanly: progress per sample (of {@link #BOARD}); harder stock is taken slower. */
+    public static float idealStep(Material material) {
+        float samples = Math.max(18f, Math.min(50f, 18f + material.hardness().value() * 3f));
+        return BOARD / samples;
+    }
+
+    /** The line the blade must follow through a drag, in pixels off the straight, at {@code progress} (0 to {@link #BOARD}): more waves and a deeper swing for a bigger part. */
+    public static float curve(long seed, int cells, int progress) {
+        RandomSource random = RandomSource.create(seed * 7L + 3);
+        float phase = random.nextFloat();
+        float amp = 8f + 3f * Math.min(cells, 8);
+        float waves = 1f + Math.min(cells, 8) / 3f;
+        float t = progress / (float) BOARD;
+        return amp * (float) (Math.sin(Math.PI * 2 * (waves * t + phase)) * 0.7 + Math.sin(Math.PI * 2 * (waves * 2.3f * t + phase * 3)) * 0.3);
+    }
+
     /**
-     * The grade of a drag: {@code lateral} is how far off the guide each sample was (pixels), {@code progress} how far through the blade
-     * the piece was (0 to {@link #BOARD}). Steady and straight grades 1; wobbling off the line, lurching in pace, or stopping short grades less.
+     * The grade of a drag (a band saw: the blade stands still and the piece is steered so its drawn line passes through it): {@code lateral} is
+     * how far the piece sat off the blade each sample (pixels), {@code progress} how far through it was (0 to {@link #BOARD}). Cutting along the
+     * line ({@link #curve}) at the stock's own pace ({@link #idealStep}) grades 1; wandering off the line, bogging or rushing the blade, or
+     * stopping short grades less.
      */
-    public static float drag(Material material, List<Integer> lateral, List<Integer> progress) {
+    public static float drag(Material material, long seed, int cells, List<Integer> lateral, List<Integer> progress) {
         int n = Math.min(lateral.size(), progress.size());
         if (n < 3)
             return 0f;
         float stray = 0;
         for (int i = 0; i < n; i++)
-            stray += Math.abs(lateral.get(i));
+            stray += Math.abs(lateral.get(i) + curve(seed, cells, progress.get(i)));
         float line = Math.max(0f, 1f - stray / n / lateralMax(material));
-        float[] step = new float[n - 1];
-        float mean = 0;
-        for (int i = 1; i < n; i++) {
-            step[i - 1] = progress.get(i) - progress.get(i - 1);
-            mean += step[i - 1];
-        }
-        mean /= n - 1;
-        if (mean <= 0)
-            return 0f;
-        float variance = 0;
-        for (float s : step)
-            variance += (s - mean) * (s - mean);
-        float spread = (float) Math.sqrt(variance / step.length) / mean;
-        float pace = Math.max(0f, 1f - spread / PACE_SPREAD);
+        float ideal = idealStep(material), off = 0;
+        for (int i = 1; i < n; i++)
+            off += Math.abs(progress.get(i) - progress.get(i - 1) - ideal) / ideal;
+        float pace = Math.max(0f, 1f - off / (n - 1) / PACE_TOLERANCE);
         float through = Math.min(1f, progress.get(n - 1) / (float) THROUGH);
         return line * pace * through;
     }
