@@ -63,8 +63,8 @@ A sealed [Lidded Pot](Lidded_Pot.md) holds one dish and stops its spoilage while
 ## Smoke and salt
 
 - **Smoke.** Food cooked in a [Smoker](Furnaces.md) picks up a smoke coat (the tooltip says *Smoked*). It slows spoilage, but it wears off over a few minutes of game time, so it buys time and does not replace drying. Other furnaces vent their smoke and leave none.
-- **Salt.** Boil a [Stockpot](Stockpot.md) of water dry on a fire hot enough to do it, standing in an ocean or beach biome, and it leaves salt: about two per bucket. Take it with an empty hand on the dry pot. Anywhere else a pot boiled dry leaves only a scorched bottom. Salt also comes from [Salt Deposits](Ore_Deposits.md#salt-deposits) on the ocean floor.
-- **Salting.** Put one food and one salt in the crafting grid, in any arrangement. The food comes back *Salted*: some of its water is drawn out, it spoils much more slowly, and it takes more of a bad thing to hurt you (live organisms and toxin both). Salt does not wear off. Salt is also a seasoning: poured on a finished dish at the Prep Table it makes the dish safer to eat. A salted food in a stockpot salts the whole pot.
+- **Salt.** Boil a [Stockpot](Stockpot.md) of water dry on a fire hot enough to do it, standing in an ocean or beach biome, and it leaves salt: about two per bucket. Take it with an empty hand on the dry pot. Anywhere else a pot boiled dry leaves only a scorched bottom. Salt also comes from [Salt Deposits](Ore_Deposits.md#salt-deposits) on the ocean floor and from salt flats in deserts and badlands.
+- **Salting.** Put one food and one salt in the crafting grid, in any arrangement. The food comes back *Salted*: some of its water is drawn out, it spoils much more slowly, and it takes more of a bad thing to hurt you (live organisms and toxin both). Salt does not wear off. Salt is also a seasoning: poured on a finished dish at the Prep Table it makes the dish safer to eat. A salted food in a stockpot salts the whole pot, and a salted dish soaked in a pot of water gives its salt up to it (see [Stockpot](Stockpot.md#using-it)).
 
 ## Food perks
 
@@ -110,8 +110,8 @@ Carry it in your inventory. Each named food or dish you eat is written into it o
 Bread is a dish: formed raw at the Prep Table from a dough, optional enrichments and a shape, then baked whole in a heated vessel like a pie. There is one Bread item; what it is called comes from what went in.
 
 - **Dough** (the container): [kneaded dough](Dough.md) is best, but any dough forms. How it was kneaded scales the baked bread's hunger and saturation, and a glossy, crumbly or tough dough names the bread so.
-- **Enrichment** (up to two, optional): an egg, sugar or honey worked in. A rich dough feeds more than a lean one.
-- **Shape**: lay one dough in the Prep Table's Parts tab as a **Loaf**, **Flat** or **Roll**. Unshaped dough forms a loaf.
+- **Enrichment** (up to two, optional): an egg, sugar, honey or [butter](Churn.md#butter) worked in. A rich dough feeds more than a lean one.
+- **Shape**: lay one dough in the Prep Table's Parts tab as a **Loaf**, **Flat**, **Roll** or **Laminated** (two dough folded over fat in layers, a loaf-sized open bread). Unshaped dough forms a loaf.
 
 | Name | What makes it |
 | :--- | :--- |
@@ -119,5 +119,6 @@ Bread is a dish: formed raw at the Prep Table from a dough, optional enrichments
 | **Enriched Bread** | a loaf with an egg, sugar or honey in it |
 | **Flatbread**, **Enriched Flatbread** | a flat shape, plain or enriched |
 | **Bread Roll**, **Enriched Roll** | a roll shape, plain or enriched |
+| **Laminated Bread** | the laminated shape with butter worked in |
 
 The raw bread feeds little and is called *Unbaked* until the heat has taken it; left on, it goes dry and then burnt like any food, and a loaf that sits goes stale and then spoils. A baked Flatbread food (dough laid flat and baked alone) is also a wrap's container. Dry grain (wheat, rice) keeps far longer than cooked food, but it does spoil.

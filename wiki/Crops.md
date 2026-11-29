@@ -28,4 +28,19 @@ Cabbage, onion, garlic, turnip, soybeans, tomato, corn, chile pepper, rice, ging
 - **Warm crops** (tomato, corn, chile pepper, ginger, black pepper) want warm weather and halt in anything near freezing.
 - **Rice** wants the same warmth and standing water within two blocks: without water it grows at its slowest rate.
 
+## Wild crops
+
+Each of Feedback's own crops also grows wild, as fully grown patches of a few plants on grass and dirt (any dirt-type block, including podzol, mud and rooted dirt). A wild plant roots in any of them; a plant you sow needs farmland. Break a patch for its food and seed, and replant the seed on farmland.
+
+| Crop | Biomes |
+| :--- | :--- |
+| Cabbage, onion | plains, meadow, forest |
+| Garlic | taiga, windswept hills |
+| Turnip | taiga, plains, meadow |
+| Soybeans | plains, meadow, savanna |
+| Tomato, corn | plains, meadow, savanna |
+| Chile pepper | desert, badlands, savanna |
+| Rice | swamp, mangrove swamp, river |
+| Ginger, black pepper | jungle |
+
 Click a plant with a [thermometer](Instruments.md#thermometer) to read the weather it stands in and how well it is growing there (halted, poorly, slowly, well).

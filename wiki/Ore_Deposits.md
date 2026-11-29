@@ -114,6 +114,8 @@ The [Gap](The_Gap.md#salvage) holds asteroids of iron, pentlandite, sperrylite, 
 
 **Salt Deposits** are blocks lying in disks 2 to 3 blocks in radius in the sand of shallow ocean floors, under water, in ocean biomes only. Dig one by hand or with a shovel for 4 Salt; Silk Touch gives the block itself. Salt is also left by boiling sea water dry in a [Stockpot](Stockpot.md).
 
+Salt also lies on the surface as **salt flats**: patches of Salt Deposit blocks 3 to 6 blocks in radius, set in the sand of deserts and badlands. They give the same 4 Salt.
+
 ## Mining them
 
 Same tools, same drops. Coal ore gives coal, iron ore raw iron, copper ore several raw copper, gold ore raw gold, lapis ore a handful of lapis, redstone ore a few redstone dust, diamond ore a diamond, emerald ore an emerald, nether gold ore a few gold nuggets and nether quartz ore a quartz. Fortune gives more, and Silk Touch gives the ore block itself. Coal, lapis, diamond, emerald and the Nether's two also drop a little experience, and redstone too. Redstone ore lights up and glows when you touch or mine it, as before.
