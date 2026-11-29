@@ -10,10 +10,14 @@
     "thaumaturge.BlueprintStateMixin",
     "thaumaturge.ItemMatchMixin",
     "thaumaturge.ResearchRequirementMixin",
+    "thaumaturge.ScanGenericMixin",
     "sorter.ItemStackComparatorMixin"
   ],
   "client": [
+    "thaumaturge.AspectOverlayMixin",
     "thaumaturge.EntryDetailIconMixin",
+    "thaumaturge.InventoryScanMixin",
+    "thaumaturge.LensReadoutMixin",
     "thaumaturge.RequirementIconMixin"
   ],
   "injectors": {

@@ -1461,6 +1461,8 @@ only, the strength dial, and every asset. Site: `vehicle/micro/TireHubBlock.java
 
 Aspect rules (2026-11-29, `compat/thaumaturge/api/ThaumaturgeAspectRules`, `ThaumaturgeModularAspects`, `mixin/thaumaturge/AspectResolveMixin`), read at commit `999486b`. Taken: the recipe derivation rule (share kept, rounding, recipe kind order), the equipment aspect rule, the public contributor event and index interface, and the index builder's resolve method as an injection point. Rejected: code, assets, text and aspect values.
 
+Scan keys by build (2026-11-29, `compat/thaumaturge/ScanComposition`, `mixin/thaumaturge/ScanGenericMixin`, `InventoryScanMixin`, `LensReadoutMixin`, `AspectOverlayMixin`), read at commit `999486b`. Taken, as injection points: the names of the generic scan subject, the three readout classes and methods, and the scan key call. Rejected: code, assets and text.
+
 Per-aspect essentia (2026-11-25, `scripts/gen_essentia_materials.py`, `process/ComponentItem`), read at commit `999486b`. Taken, as interop facts: the aspect ids and which two aspects make each compound, the essentia crystal item and its aspect component's id and field name, that thaumium is iron with praecantatio and terra, and the crucible recipe format and thaumium's research gate id (`data/feedback/recipe/crucible/`). Rejected: code, assets, text, aspect colours and recipe amounts.
 
 ## Sword Blocking Mechanics (blade-block pose, 2026-11-25)
