@@ -54,9 +54,9 @@ Put in the ingredients and hold the temperature inside the band. For example, an
 
 ### Melting
 
-Ores, raw metal and ingots melt into the crucible's **tank** once they're hot enough. Fill an [Ingot Mold or Bullet Mold](Casting.md) by right-clicking the crucible with it, or set the crucible above a [Casting Basin](Casting.md#casting-basin) to pour into molds there. Melt two metals in the right proportions and you get an alloy. See [Casting and Alloys](Casting.md).
+Ores, raw metal and every form a metal comes in (nugget, ingot, plate, rod, foil, wire, block and the rest) melt into the crucible's **tank** once they're hot enough. Fill an [Ingot Mold or Bullet Mold](Casting.md) by right-clicking the crucible with it, or set the crucible above a [Casting Basin](Casting.md#casting-basin) to pour into molds there. Melt two metals in the right proportions and you get an alloy. See [Casting and Alloys](Casting.md).
 
-Scrap, swarf and a whole made part melt back too. Swarf pours nine tenths of its volume (a part of metal filed down at a bench sheds it, and so do the [Lathe](Lathe.md) and other cutting machines); a whole made part pours nineteen twentieths of the metal it holds, a filed part less.
+Each form pours back the volume it holds: a nugget 16 mB, an ingot 144 mB, a block 1296 mB, and plates, rods and the like by their own size. A bigger piece takes longer to melt through. Scrap, swarf, dust and a whole made part melt back too. Swarf pours nine tenths of its volume (a part of metal filed down at a bench sheds it, and so do the [Lathe](Lathe.md) and other cutting machines); a whole made part pours nineteen twentieths of the metal it holds, a filed part less.
 
 Melting takes the metal's **melting heat** out of the crucible: the pot cools a little for every piece that melts, more for a metal with a high melting heat. The tank holds 648 mB for each charge slot, 1296 mB on the default build (144 mB an ingot). If it's full, extra metal that melts is lost. Molten metal held past its boiling point boils off with a poisonous fume ([Arc Furnace](Arc_Furnace.md#hazards)). A melt will not pour into a tank holding crude oil or a gas.
 

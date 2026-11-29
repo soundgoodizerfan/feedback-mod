@@ -151,6 +151,12 @@ public final class VesselTuning {
     /** Invented. The share of a boiling's latent work that lifting water one Tu toward its boiling point costs (about a sixth over a 100 Tu climb, as for real water). */
     public static final float FEED_SENSIBLE_PER_TU = 0.00185f;
 
+    /** Invented. How far above its melting point a vessel is held while a melt takes its latent heat (the plateau); under it the melt waits. */
+    public static final float MELT_PLATEAU_TU = 0.01f;
+
+    /** Invented. A melt with no hold owes its latent heat at once: it leaves the vessel a share of what is owed per tick (half gone in about 35 ticks), never less than the minimum per tick so the tail ends. */
+    public static final float MELT_DRAW_SHARE = 0.02f, MELT_DRAW_MIN_TU = 0.02f;
+
     public static final float STEAM_ENGINE_MIN_TU = 110f, STEAM_ENGINE_EXHAUST_DROP_TU = 40f;
 
     /**

@@ -81,6 +81,11 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
     protected float temperature = ThermalTuning.AMBIENT_TU.value();
     /** How fast it moved last tick. A process may care about that as well as how hot it got. */
     protected float lastDelta;
+    /**
+     * Heat (Tu) a melt still has to take out of the vessel: the latent heat is drawn a share a tick instead of in one step.
+     * shortcut: not saved, a reload forgets what was owed; save it if a melt's cooling ever has to survive an unload.
+     */
+    private float meltDebt;
     private float temperatureLastTick = Float.NaN;
     protected float currentTpu;
     /** Progress of each held stack's own one-input row (cooking, a single melt), alongside the whole contents' {@link #currentTpu}. */
@@ -291,6 +296,11 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
      * its own tick, and that cooling has to count toward the rate limit and toward a cooling-only process like any other.
      */
     protected void measureDelta() {
+        if (meltDebt > 0f) {
+            float step = Math.min(meltDebt, Math.max(VesselTuning.MELT_DRAW_MIN_TU, meltDebt * VesselTuning.MELT_DRAW_SHARE));
+            temperature = Math.max(ThermalTuning.AMBIENT_TU.value(), temperature - step);
+            meltDebt -= step;
+        }
         lastDelta = Float.isNaN(temperatureLastTick) ? 0f : temperature - temperatureLastTick;
         temperatureLastTick = temperature;
     }
@@ -528,14 +538,47 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
         // A charge that wants stirring crusts when the rabble stalls or races: nothing advances, and the hold decays.
         if (process.rabble().isPresent() && !process.rabble().get().holds(rabbleRpm()))
             suitability = 0f;
+        float required = process.requiredFor(contents);
+        // A melting piece takes its latent heat from the vessel as its hold climbs, and the vessel cannot go below the melting point to pay
+        // it: at that plateau the melt waits (no progress, no decay) until the fire lifts the vessel again.
+        if (suitability > 0f && required > 0f && process.hasFluidResult()) {
+            float wanted = meltCostTu(process, contents) * suitability / required;
+            float allowed = Math.min(wanted, Math.max(0f, temperature - process.minTemperature().value() - VesselTuning.MELT_PLATEAU_TU));
+            if (wanted > 0f && allowed <= 0f)
+                return;
+            temperature -= allowed;
+            if (wanted > 0f)
+                suitability *= allowed / wanted;
+        }
         setTpu(slot, ProcessRun.hold(tpuOf(slot), suitability));
         if (suitability <= 0f)
             return;
         // A form-agnostic row asks less of a finer form: the hold is read from what is actually held.
-        if (tpuOf(slot) < process.requiredFor(contents))
+        if (tpuOf(slot) < required)
             return;
 
         complete(process, contents, slot);
+    }
+
+    /** What a melt of {@code first} pours: the row's volume (a whole made part the volume it holds, less a remelt's loss), less what a dust burns off in air. */
+    private FluidStack meltPour(ThermalProcess process, ItemStack first) {
+        float burnt = io.github.soundgoodizerfan.feedback.process.DustHazard.burnOff(first, temperature, airlessRun());
+        int poured = process.resultFluid().getAmount();
+        if (first.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem
+                && first.has(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get()))
+            poured = Math.round(io.github.soundgoodizerfan.feedback.modular.bench.Filing.volumeMb(first, level == null
+                    ? java.util.Map.of() : io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.on(level))
+                    * (1f - io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.PART_REMELT_LOSS));
+        return process.resultFluid().copyWithAmount(Math.round(poured * (1f - burnt)));
+    }
+
+    /** The whole latent heat of the melt {@code process} is running on {@code contents}, in Tu of this vessel. */
+    private float meltCostTu(ThermalProcess process, List<ItemStack> contents) {
+        int[] used = ThermalProcessTable.match(process.inputs(), contents);
+        if (used == null || used.length == 0)
+            return 0f;
+        ItemStack first = contents.get(used[0]);
+        return fusionCost(first, meltPour(process, first).getAmount());
     }
 
     private void complete(ThermalProcess process, List<ItemStack> contents, int slot) {
@@ -585,20 +628,14 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
             // Whatever will not fit is lost: a full vessel melting more metal spills it. A full vessel stuck on a bad ratio
             // spills its own mix in proportion to make room, so the metal that corrects the ratio always gets in.
             // A metal dust melting in air above its oxidation point loses a share to oxide.
-            float burnt = io.github.soundgoodizerfan.feedback.process.DustHazard.burnOff(first, temperature, airlessRun());
-            int poured = process.resultFluid().getAmount();
-            // A whole made part pours the volume it holds (its cells of stock scaled by its axes), less what a remelt loses.
-            if (first.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem
-                    && first.has(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get()))
-                poured = Math.round(io.github.soundgoodizerfan.feedback.modular.bench.Filing.volumeMb(first, level == null
-                        ? java.util.Map.of() : io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.on(level))
-                        * (1f - io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.PART_REMELT_LOSS));
-            FluidStack result = process.resultFluid().copyWithAmount(Math.round(poured * (1f - burnt)));
+            FluidStack result = meltPour(process, first);
             int overflow = alloy.amount() + result.getAmount() - tank.getCapacity();
             if (overflow > 0 && alloy.resolve(freeFall()).isEmpty())
                 alloy.remove(Math.min(overflow, alloy.amount()));
             alloy.add(result.getFluid(), Math.min(result.getAmount(), tank.getCapacity() - alloy.amount()));
-            temperature = Math.max(ThermalTuning.AMBIENT_TU.value(), temperature - fusionCost(first, result.getAmount()));
+            // A melt with a hold has paid its latent heat tick by tick (advance); one with none owes it now, drawn over the next ticks.
+            if (process.requiredTpu() <= 0f)
+                meltDebt += fusionCost(first, result.getAmount());
             refreshTank();
             // A melt may also leave a solid behind (the slag of smelting an ore): its item result is that byproduct.
             placeHot(process.result().copy());
