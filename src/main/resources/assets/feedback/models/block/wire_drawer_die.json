@@ -1,0 +1,47 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "tint": "feedback:block/tint_metal",
+  "particle": "feedback:block/tint_metal"
+ },
+ "elements": [
+  {
+   "from": [
+    1.5,
+    5,
+    6
+   ],
+   "to": [
+    4.5,
+    9,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#tint",
+     "tintindex": 0
+    },
+    "south": {
+     "texture": "#tint",
+     "tintindex": 0
+    },
+    "west": {
+     "texture": "#tint",
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#tint",
+     "tintindex": 0
+    },
+    "up": {
+     "texture": "#tint",
+     "tintindex": 0
+    },
+    "down": {
+     "texture": "#tint",
+     "tintindex": 0
+    }
+   }
+  }
+ ]
+}

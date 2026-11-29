@@ -27,11 +27,16 @@ public class WorkpieceRenderer<T extends ShopMachineBlockEntity> implements Bloc
         this.itemRenderer = context.getItemRenderer();
     }
 
+    /** Whether a seated head is shown as its icon at the corner; a renderer that draws the head in place says no. */
+    protected boolean showsHead() {
+        return true;
+    }
+
     @Override
     public void render(T machine, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         // A seated roll, die, bit or wheel shows at the corner, so the machine reads as headed (the Hammer's and Press's heads stay inside).
-        if (machine instanceof io.github.soundgoodizerfan.feedback.machine.HeadedShopMachineBlockEntity headed
-                && headed.getHead().get().getItem() instanceof io.github.soundgoodizerfan.feedback.modular.item.ModularMachineHead) {
+        if (showsHead() && machine instanceof io.github.soundgoodizerfan.feedback.machine.HeadedShopMachineBlockEntity headed
+                &&headed.getHead().get().getItem() instanceof io.github.soundgoodizerfan.feedback.modular.item.ModularMachineHead) {
             pose.pushPose();
             pose.translate(0.2f, machine.workpieceSurface() + 0.05f, 0.2f);
             pose.mulPose(Axis.XP.rotationDegrees(90));
