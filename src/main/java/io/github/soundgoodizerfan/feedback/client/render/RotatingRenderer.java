@@ -7,6 +7,9 @@ import com.mojang.math.Axis;
 
 import io.github.soundgoodizerfan.feedback.core.rotation.Rotatable;
 import io.github.soundgoodizerfan.feedback.core.rotation.RotationNode;
+import io.github.soundgoodizerfan.feedback.client.item.FigureTint;
+import io.github.soundgoodizerfan.feedback.machine.shaft.FlywheelBlock;
+import io.github.soundgoodizerfan.feedback.modular.bake.FigureHolder;
 
 import dev.engine_room.flywheel.api.visualization.VisualizationManager;
 
@@ -67,15 +70,26 @@ public class RotatingRenderer<T extends RotationNode> implements BlockEntityRend
         pose.mulPose(positiveAxis(axis).rotationDegrees(node.getVisualAngle(partialTick)));
         pose.translate(-0.5f, -0.5f, -0.5f);
 
+        if (state.getBlock() instanceof FlywheelBlock && node instanceof FigureHolder holder) {
+            // A modular wheel: each tint index in its own material's colour, which one draw call cannot give.
+            for (int index = -1; index <= 1; index++)
+                draw(pose, buffers, state, new TintSlice(model, index),
+                        index < 0 ? 0xFFFFFF : FigureTint.colour(state.getBlock(), holder.figures().design(), index), light, overlay);
+        } else
+            draw(pose, buffers, state, model, 0xFFFFFF, light, overlay);
+
+        pose.popPose();
+    }
+
+    private void draw(PoseStack pose, MultiBufferSource buffers, BlockState state, BakedModel model, int rgb, int light, int overlay) {
         for (RenderType type : model.getRenderTypes(state, MODEL_RANDOM, ModelData.EMPTY)) {
             // The chunk render type says how to shade the quads; the buffer has to be its entity
             // equivalent, because we are drawing in the block entity pass and not into a chunk.
             blocks.getModelRenderer().renderModel(pose.last(),
                     buffers.getBuffer(RenderTypeHelper.getEntityRenderType(type, false)),
-                    state, model, 1f, 1f, 1f, light, overlay, ModelData.EMPTY, type);
+                    state, model, (rgb >> 16 & 255) / 255f, (rgb >> 8 & 255) / 255f, (rgb & 255) / 255f, light, overlay,
+                    ModelData.EMPTY, type);
         }
-
-        pose.popPose();
     }
 
     private static Axis positiveAxis(Direction.Axis axis) {

@@ -44,6 +44,7 @@ public final class FigureTint {
                 Map.entry(FBlocks.MODULAR_PISTON.get(), PISTON),               // 0 the cylinder, 1 the rod
                 Map.entry(FBlocks.GAS_TANK.get(), new String[]{"S"}),          // 0 the tank shell
                 Map.entry(FBlocks.BOILER.get(), new String[]{"S"}),            // 0 the boiler shell
+                Map.entry(FBlocks.FLYWHEEL.get(), new String[]{"S:core", "S:surface"}), // 0 the wheel, 1 its running edge
                 Map.entry(FBlocks.CRUCIBLE.get(), new String[]{"S"}),          // 0 the crucible shell (the item; placed, CrucibleRenderer draws it)
                 Map.entry(FBlocks.COMPRESSOR.get(), new String[]{"S"}),        // 0 the compressor casing, the rotor's metal
                 Map.entry(FBlocks.BURNER.get(), new String[]{"S"}),            // 0 the burner casing, the nozzle's metal
@@ -81,6 +82,11 @@ public final class FigureTint {
             rgb = (r * 255 / max) << 16 | (g * 255 / max) << 8 | b * 255 / max;
         }
         return 0xFF000000 | rgb;
+    }
+
+    /** The colour tint index {@code tintIndex} of {@code block} takes from {@code design}, for a renderer that colours its own parts. */
+    public static int colour(Block block, ModularDesign design, int tintIndex) {
+        return colour(design, roles().get(block), tintIndex, false);
     }
 
     @SubscribeEvent

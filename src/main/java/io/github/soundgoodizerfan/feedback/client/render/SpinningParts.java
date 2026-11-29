@@ -74,7 +74,7 @@ public final class SpinningParts {
             event.register(m);
     }
 
-    private static void draw(PoseStack pose, MultiBufferSource buffers, ModelResourceLocation id, int light, int overlay, int[] voxel) {
+    static void draw(PoseStack pose, MultiBufferSource buffers, ModelResourceLocation id, int light, int overlay, int[] voxel) {
         BakedModel model = Minecraft.getInstance().getModelManager().getModel(id);
         if (voxel != null) {
             // In a micro cell: the quads take their voxel's 4 by 4 texel patch, as every other voxel does.
