@@ -189,8 +189,8 @@ public class ThermalProcessTable extends SimpleJsonResourceReloadListener {
     }
 
     /**
-     * A metal with a {@code molten_<id>} fluid melts from its ingot, scrap and swarf at its own melting point into
-     * one ingot's worth, unless an authored process already takes that ingot. This is what lets a
+     * A metal with a {@code molten_<id>} fluid melts from every form it has (ingot, nugget, plate, block, scrap, swarf, dust...) at its
+     * own melting point into that form's volume, unless an authored process already takes that item. This is what lets a
      * metal be added without a melt file.
      */
     private static List<ThermalProcess> metalMelts(List<ThermalProcess> authored) {
@@ -203,7 +203,14 @@ public class ThermalProcessTable extends SimpleJsonResourceReloadListener {
                 return;
             // Scrap and swarf are the metal again, in the volume their form type names.
             // A crystal is only ever another mod's item (an essentia crystal), named under accepts.
-            for (String form : List.of("ingot", "scrap", "swarf", "dust", "crystal")) {
+            // Every form the material has melts back into its volume (a nugget 16 mB, a block 1296): the generated form types, scrap and
+            // swarf, and dust. Ore stages keep their own ladder rows (bearerMelts) and a made part its own row below.
+            var forms = new java.util.LinkedHashSet<>(List.of("ingot", "scrap", "swarf", "dust", "crystal"));
+            material.items(id).keySet().stream().filter(f -> {
+                var type = io.github.soundgoodizerfan.feedback.registry.FormItems.types().get(f);
+                return type != null && !type.part() && !type.bearing() && !type.roasted() && !f.startsWith("raw") && !f.endsWith("ore");
+            }).forEach(forms::add);
+            for (String form : forms) {
                 var item = material.items(id).get(form);
                 if (item == null && !(form.equals("crystal") && material.accepts().containsKey(form))
                         || item != null && authored.stream().anyMatch(p -> p.inputs().size() == 1 && p.inputs().get(0).test(new ItemStack(item))))
