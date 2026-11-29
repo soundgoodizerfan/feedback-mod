@@ -910,6 +910,14 @@ public final class ModularTuning {
     public static final float ENCHANT_BURN_FALLBACK_TU = 500f;
     /** Placeholder [OPEN]. The spread of an as-built axis around its aim, as a share of the axis's range: a clean forging, a hand-laid part, and a forging far off its work. */
     public static final float AXIS_ERROR_GOOD = 0.04f, AXIS_ERROR_LAID = 0.04f, AXIS_ERROR_POOR = 0.25f;
+    /** Placeholder [OPEN]. The spread of an as-built axis a bench work session earns: the best play (all three games well) and the sloppiest ({@code WorkSession#spread}). */
+    public static final float AXIS_ERROR_BEST = 0.01f, AXIS_ERROR_SLOPPY = 0.10f;
+    /** Placeholder [OPEN]. A piece laid along one axis at the bench: that axis's share of the spread, and every other axis's. */
+    public static final float ALONG_SPREAD = 0.5f, ACROSS_SPREAD = 1.25f;
+    /** Placeholder [OPEN]. The clamp at a bench work session: a loose hold shifts a share of each blow; a firm clamp holds it and wicks heat away, cooling the stock faster. */
+    public static final float CLAMP_LOOSE_WOBBLE = 0.12f, CLAMP_FIRM_WOBBLE = 0.02f, CLAMP_FIRM_COOLING = 1.6f;
+    /** Placeholder [OPEN]. An Auto bench session on stock overshoots the work by this share of what the form needs (the surplus runs into the next form). */
+    public static final float AUTO_OVERSHOOT = 0.2f;
     /** Placeholder [OPEN]. How far the work ratio may stray from 1 before the spread is the poor one, and the spread each flaw adds (share of range). */
     public static final float AXIS_ERROR_RATIO_SPAN = 0.5f, AXIS_ERROR_PER_FLAW = 0.02f;
     /** Placeholder [OPEN]. The most an armour piece's cover reaches: a tall, wide plate covers more than the canonical one, to this share. */

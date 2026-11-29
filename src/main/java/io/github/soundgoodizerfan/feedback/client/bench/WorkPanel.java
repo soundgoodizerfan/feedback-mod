@@ -19,6 +19,11 @@ interface WorkPanel {
         return false;
     }
 
+    /** A button let go; true if taken. */
+    default boolean release(double mouseX, double mouseY, int button) {
+        return false;
+    }
+
     /** A key; true if taken. */
     default boolean key(int key, int scan, int modifiers) {
         return false;

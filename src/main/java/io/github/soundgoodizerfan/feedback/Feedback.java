@@ -439,6 +439,12 @@ public class Feedback {
                 .playToServer(io.github.soundgoodizerfan.feedback.net.ForgeFinishPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.ForgeFinishPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.ForgeFinishPayload::handle)
+                .playToServer(io.github.soundgoodizerfan.feedback.net.WorkBeginPayload.TYPE,
+                        io.github.soundgoodizerfan.feedback.net.WorkBeginPayload.STREAM_CODEC,
+                        io.github.soundgoodizerfan.feedback.net.WorkBeginPayload::handle)
+                .playToServer(io.github.soundgoodizerfan.feedback.net.WorkFinishPayload.TYPE,
+                        io.github.soundgoodizerfan.feedback.net.WorkFinishPayload.STREAM_CODEC,
+                        io.github.soundgoodizerfan.feedback.net.WorkFinishPayload::handle)
                 .playToServer(io.github.soundgoodizerfan.feedback.net.ShingleBeginPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.ShingleBeginPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.ShingleBeginPayload::handle)

@@ -26,11 +26,26 @@ A part shaped by hand at a part bench remembers what its maker set each measurem
 
 ## What Feedback does
 
-The Smithing Table is where **metal parts** are shaped, with a [Hammer](Hammer.md) in the hammer slot. Stock must be metal: a material of kind metal, or any material with a hot-working window. Metal with a hot-working window (iron, wrought iron, steel) is shaped only while the stock is inside that window, so it has to arrive hot from a heater; the bench does not reheat it, and the stock cools while it sits. Metal with no window (copper, bronze) is shaped cold. The hammer in the slot must be able to move the metal: some tap or heavy blow of it has to be at least as strong as the stock's hardness ([Hammer](Hammer.md#what-it-can-work)). A [Mechanical Hammer](Mechanical_Hammer.md) beside an Anvil counts. Forged variants (the ones played as a rhythm) are made at the [Anvil](Anvil.md); a [Hearth](Hearth.md) beside the Anvil keeps the stock hot. The block breaks fastest with an axe.
+The Smithing Table is where **metal parts** are shaped, with a [Hammer](Hammer.md) in the hammer slot. Stock must be metal: a material of kind metal, or any material with a hot-working window. Metal with a hot-working window (iron, wrought iron, steel) is struck only while the stock is inside that window, so it has to arrive hot from a heater; the bench does not reheat it, and the stock cools while it sits. Metal with no window (copper, bronze) is shaped cold. The hammer in the slot must be able to move the metal: some tap or heavy blow of it has to be at least as strong as the stock's hardness ([Hammer](Hammer.md#what-it-can-work)). A [Mechanical Hammer](Mechanical_Hammer.md) beside an Anvil counts. Forged variants (the ones played as a rhythm) are made at the [Anvil](Anvil.md); a [Hearth](Hearth.md) beside the Anvil keeps the stock hot. The block breaks fastest with an axe.
 
 Every bench has the same screen: a bench top with a center slot and a column of slots on the right (the hand tool, a stock slot and the result). Put stock in the center and the bench answers with a **fan** of floating nodes around it; drag to pan, scroll to zoom. The client setting **reduceMotion** (in the mod's client config) stills the fan's drifting nodes, the shake and the idle animations; sounds stay.
 
 - **Stock** in the center: heated pieces of one item put into the stock slot, by click or shift-click, are blended to their count-weighted mean heat (heat is shared, not made), so ingots taken from a heater one at a time stack into one pile; outside the bench, [right-click](Heat.md#merging-heated-stacks) does the same. The pile is judged on its coldest piece. The fan shows every shape that stock can become and that your [treatises](Treatise.md#using-it) allow, as icons: a shape is listed when some type that uses it needs no treatise or its volume is held. Parts of a gun or other treatise-gated type stay out of the fan until you hold the volume, while shapes shared with ungated tools (plates, rods) remain. Shapes the pile is too small for are faint. Hover one for a ghost of the part by the result slot and a few bars (hardness, toughness, weight); click it to make it. A part takes only the stock it needs and the rest comes back as smaller items: a block that makes a one-ingot part gives the part and eight more ingots (ingots, for stone). **Break down** turns a big piece (a block) into ingot-sized pieces without making anything.
+
+## Work sessions
+
+A part with measurable axes, or a stock form with a blow deformation (an ingot to a plate, a nugget to a rivet; the fan's **Hammer out** node), is worked as a session rather than one click. Click the shape and a set-up row appears; both choices are optional and start preselected.
+
+- **Piece:** which axis is laid along the grain. The axis laid along it takes less of the noise.
+- **Clamp:** **loose** lets the piece shift, so blows land less true; **firm** holds it but cools the stock faster.
+
+Press **Start**. Metal with a hot-working window (iron, wrought iron, steel) first needs one click when the stock's glow is inside its working window; the hotter inside the window, the better the grade. Then **hold left click** to charge each blow and **let go** to strike. A tick on the charge gauge marks the metal's sweet spot. A blow outside the heat window lands nothing and wears the hammer. Copper and bronze have no window, so they skip the first click. The number of blows follows the part's size or the form's work, up to 8.
+
+Press **Auto** instead for a sloppy fixed grade: a few seconds of animation, scaled to the stack, working as many pieces of the stack as the heat window lasts.
+
+Play only changes quality. A better session leaves the part's as-built dimensions nearer what you aimed, from about 1% off at best to about 10% off at worst; Auto is about 7% off. On a stock form the work that lands goes through the usual steps, so too much runs into the next form (a plate thins to foil), and Auto overshoots by about a fifth. **Esc** hands the stock back as it is. The bare anvil face is the die.
+
+Parts with no measurable axes, and forged variants (played at the [Anvil](Anvil.md#forging)), have no session. A hammer in your hand works only metal that needs no heat ([Hammer](Hammer.md)); the first plate of bronze is still hammered by hand.
 
 A refused click says why in red: the stock is too cold or too hot to work, the hammer is too light to move this metal, there is not enough stock for the shape, the shape does not take this stock, or the station cannot forge.
 

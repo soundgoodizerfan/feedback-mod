@@ -75,6 +75,7 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
     private final Station st;
     private final ForgePanel forge;
     private final ShinglePanel shingle;
+    private final StrikePanel strike;
     /** The Prep Table's Blueprint tab (null at the other benches). */
     private final RecipePanel blueprint;
     private Button printButton;
@@ -118,6 +119,7 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
         inventoryLabelY = PartBenchMenu.INV_Y - 11;
         forge = st.has(Station.Panel.FORGE) ? new ForgePanel(this) : null;
         shingle = st.has(Station.Panel.FORGE) ? new ShinglePanel(this) : null;
+        strike = st.has(Station.Panel.FORGE) ? new StrikePanel(this) : null;
         blueprint = st.dishes() ? new RecipePanel(menu, skin) : null;
         axis = new AxisPanel(this, skin);
     }
@@ -192,7 +194,7 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
     }
 
     private boolean busy() {
-        return forge != null && forge.busy() || shingle != null && shingle.busy();
+        return forge != null && forge.busy() || shingle != null && shingle.busy() || strike != null && strike.busy();
     }
 
     private Material.Kind stockKind() {
@@ -304,6 +306,8 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
             forge.tick();
         if (shingle != null)
             shingle.tick();
+        if (strike != null)
+            strike.tick();
         seatInventory();
         if (nameBox != null) {
             boolean on = menu.repairTab();
@@ -424,6 +428,12 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
             }
             shapes.sort(java.util.Comparator.comparingInt(n -> wheelRank(options.get(n.index).type().getPath())));
             out.addAll(hubbed(shapes, 0));
+        }
+        if (strike != null && !menu.cutTab() && menu.workBlows(level, true, 0) > 0) {
+            ItemStack made = io.github.soundgoodizerfan.feedback.process.DeformationTable.get()
+                    .find(menu.centreStack(), io.github.soundgoodizerfan.feedback.process.Operation.BLOW).map(d -> d.result().copy()).orElse(ItemStack.EMPTY);
+            if (!made.isEmpty())
+                out.add(new BenchFan.Node(BenchFan.Kind.WORK, made, Component.translatable("gui.feedback.bench.hammer_out", made.getHoverName()), "", 0, 1, 0));
         }
         List<ItemStack> cuts = menu.cuts(level);
         List<BenchFan.Node> cutNodes = new ArrayList<>();
@@ -585,6 +595,12 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
                 press(n.action);
                 skin.cue(GuiSkin.Cue.FINISH, stockKind(), 0.9f);
             }
+            case WORK -> {
+                if (strike != null && strike.start(true, 0, null))
+                    skin.cue(GuiSkin.Cue.START, stockKind(), 1f);
+                else
+                    reject(Component.translatable("work.feedback.refused"));
+            }
             case FITTED -> {
                 press(n.action);
                 skin.cue(GuiSkin.Cue.ABORT, stockKind(), 1f);
@@ -621,6 +637,13 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
                 skin.cue(GuiSkin.Cue.START, stockKind(), 1f);
             return;
         }
+        if (strike != null && menu.worked(o)) {
+            if (strike.start(false, n.index, o))
+                skin.cue(GuiSkin.Cue.START, stockKind(), 1f);
+            else
+                reject(Component.translatable("work.feedback.refused"));
+            return;
+        }
         press(n.action);
         press(PartBenchMenu.BTN_MAKE);
         arc(n.icon);
@@ -655,7 +678,7 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
             return true;
         if (drafting())
             return blueprint.mouseClicked(mx, my, button) || super.mouseClicked(mx, my, button);
-        if (forge != null && forge.click(mx, my, button) || shingle != null && shingle.click(mx, my, button))
+        if (forge != null && forge.click(mx, my, button) || shingle != null && shingle.click(mx, my, button) || strike != null && strike.click(mx, my, button))
             return true;
         if (axis.click(mx, my, button))
             return true;
@@ -706,6 +729,8 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
     public boolean mouseReleased(double mx, double my, int button) {
         panning = false;
         axis.release();
+        if (strike != null && strike.release(mx, my, button))
+            return true;
         if (drafting())
             blueprint.mouseReleased(mx, my, button);
         return super.mouseReleased(mx, my, button);
@@ -726,7 +751,7 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
     public boolean keyPressed(int key, int scan, int modifiers) {
         if (drafting())
             return blueprint.keyPressed(key, scan, modifiers) || super.keyPressed(key, scan, modifiers);
-        if (settled() && (forge != null && forge.key(key, scan, modifiers) || shingle != null && shingle.key(key, scan, modifiers)))
+        if (settled() && (forge != null && forge.key(key, scan, modifiers) || shingle != null && shingle.key(key, scan, modifiers) || strike != null && strike.key(key, scan, modifiers)))
             return true;
         if (searchable()) {
             if (key == org.lwjgl.glfw.GLFW.GLFW_KEY_BACKSPACE && !search.isEmpty()) {
@@ -1098,6 +1123,8 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
         g.pose().translate(0, 0, 400);
         if (forge != null && forge.busy())
             forge.overlay(g);
+        if (strike != null && strike.busy())
+            strike.overlay(g);
         if (shingle != null && shingle.busy())
             shingle.overlay(g);
         // A made part crosses from the stock to its slot on a short arc.

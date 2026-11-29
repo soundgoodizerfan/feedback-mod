@@ -258,10 +258,21 @@ public final class PartBenchShaping {
      * {@code spread} of the range, never exactly zero, clamped to the axis. Axes the role does not declare are dropped.
      */
     public static Map<String, Float> asBuilt(Option option, Map<String, Float> aim, float spread, net.minecraft.util.RandomSource random) {
+        return asBuilt(option, aim, spread, -1, random);
+    }
+
+    /**
+     * As above, with the piece laid along axis {@code along} ({@link #aimable} order, or negative for none): that axis takes
+     * {@link ModularTuning#ALONG_SPREAD} of the spread, every other {@link ModularTuning#ACROSS_SPREAD} of it.
+     */
+    public static Map<String, Float> asBuilt(Option option, Map<String, Float> aim, float spread, int along, net.minecraft.util.RandomSource random) {
         Map<String, Float> out = new java.util.HashMap<>();
+        int i = 0;
         for (Map.Entry<String, ModularType.Axis> a : aimable(option)) {
             ModularType.Axis ax = a.getValue();
-            float noise = (random.nextFloat() * 2f - 1f) * spread * (ax.max() - ax.min());
+            float bias = along < 0 ? 1f : i == along ? ModularTuning.ALONG_SPREAD : ModularTuning.ACROSS_SPREAD;
+            i++;
+            float noise = (random.nextFloat() * 2f - 1f) * spread * bias * (ax.max() - ax.min());
             float floor = ax.grain() * 0.25f;
             if (Math.abs(noise) < floor)
                 noise = noise < 0f || (noise == 0f && random.nextBoolean()) ? -floor : floor;
