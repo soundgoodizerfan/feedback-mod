@@ -26,7 +26,16 @@ Hold right click to look through it. The view narrows by the **magnification** i
 
 - **Magnification** is the objective's focal length divided by the eyepiece's, up to 20x. A long objective with a short eyepiece magnifies most.
 - **Blur** has three causes. A tube whose length is not the sum of the two focal lengths puts the lenses out of focus; the further off, the more haze. A wide objective of glass that bends light weakly blurs too: the weakness is the lens width over its focal length, over the refractive index less one. A longer focal length, a narrower lens or a material with a higher index lowers it. The third is heat: focus is set at the Overworld's ambient temperature, and a tube warmer or colder is the wrong length for its lenses. The blur added grows with the tube material's **thermal expansion** ([Materials](Materials.md#heat-and-other-figures)) and with how far the tube's temperature is from the Overworld's. The tube takes the telescope's own heat, or the ambient temperature of the dimension: the Nether is 40 Tu and the Gap 0 Tu. A steel tube turns soft in the Nether and the Gap, an aluminum tube much worse, an invar tube hardly at all.
+- The fourth cause is the objective's **polish**. A lens ground to shape is half polished and scatters light; a lapped lens (see below) scatters less, a scratched one more. Polish of the objective lowers the blur; the eyepiece's does not.
 - The tube's metal sets the mass. The tooltip lists its **Tube expansion** with the other figures.
+
+## Lapping a lens
+
+Hold an objective or eyepiece lens in one hand and abrasive grit in the other (any material that abrades, such as Diamond Grit), and use it. A lapping screen opens: hold the button and sweep the tip round the lens in circles. The face is split into eight sectors that brighten as they are worked.
+
+An even sweep, every sector worked as much as the rest, brings the lens toward true. A lopsided sweep scratches it. A short sweep does little either way. Releasing the button ends the lapping, and a line tells you how it came out: still rough, smooth but hazy, nearly clear, or true and clear.
+
+Grit sets the pace. The harder the grit is against the lens, and the more abrasive it is, the less sweeping a lens needs; a hard lens or a soft grit takes longer. Each lapping uses up one grit. Without grit in the other hand the lens only shows "Lapping takes grit in the other hand."
 
 ## Sighting a planet
 
