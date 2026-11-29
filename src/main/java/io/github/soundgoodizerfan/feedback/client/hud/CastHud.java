@@ -41,9 +41,9 @@ public final class CastHud {
             return;
         CastState s = CastState.of(mc.player);
         boolean any = s.slots().stream().anyMatch(t -> !t.isEmpty());
-        if (!any && s.stamina() >= io.github.soundgoodizerfan.feedback.combat.cast.Stamina.MAX)
+        if (!any && s.stamina() >= s.max())
             return;
-        double target = s.stamina() / (double) io.github.soundgoodizerfan.feedback.combat.cast.Stamina.MAX;
+        double target = s.stamina() / (double) s.max();
         shown = shown < 0 ? target : shown + (target - shown) * 0.25; // the bar glides to its value
         int w = BAR_W + 12, h = CastState.SLOTS * (CHIP_H + 2) + BAR_H + 16;
         int x1 = g.guiWidth() - 6, x0 = x1 - w, y0 = 6, y1 = y0 + h;

@@ -9,6 +9,7 @@ import java.util.UUID;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -17,12 +18,18 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 /**
  * The stamina meter, the one meter in the combat kit (user ruling 2026-10-24): casts spend it, and it comes back
  * once the fighter has gone {@link #DELAY_TICKS} without spending, paid for in hunger as it refills. Exact value server-side; the attachment holds
- * whole points, written only when they change.
+ * whole points, written only when they change. Spending also trains the bar's size ({@link #TRAINED_MAX}).
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class Stamina {
 
-    public static final int MAX = 100;
+    /** The untrained bar, and the largest it can be trained to. STAND-IN ceiling. */
+    public static final int BASE_MAX = 100, TRAINED_MAX = 150;
+    /**
+     * STAND-IN: stamina that must be spent to grow the bar by its next point: {@code TRAIN_FIRST} for the first,
+     * {@code TRAIN_STEP} more for each after it, about 10,000 for the whole way.
+     */
+    public static final float TRAIN_FIRST = 60f, TRAIN_STEP = 6f;
     /** Ticks after a spend before it refills, and points regained per tick after that. */
     public static final int DELAY_TICKS = 25;
     public static final float REGEN = 0.6f;
@@ -51,18 +58,44 @@ public final class Stamina {
         if (have < cost)
             return false;
         put(p, have - cost, p.level().getGameTime());
+        train(p, cost);
         return true;
     }
 
-    /** Refills stamina to {@code to} (capped at {@link #MAX}), as a rest does: the regen pause starts again. */
-    public static void restore(ServerPlayer p, float to) {
-        put(p, Math.max(get(p), Math.min(MAX, to)), p.level().getGameTime());
+    /** The size of this fighter's bar. */
+    public static int max(ServerPlayer p) {
+        return CastState.of(p).max();
     }
 
-    /** Adds {@code amount} (capped at {@link #MAX}) without pausing regen: a gift, not a rest. */
+    /** Banks {@code spent} stamina as training: the bar grows a point each time enough is banked, for good. */
+    private static void train(ServerPlayer p, float spent) {
+        CastState s = CastState.of(p);
+        if (s.max() >= TRAINED_MAX || spent <= 0)
+            return;
+        int max = s.max();
+        float banked = s.trained() + spent;
+        while (max < TRAINED_MAX && banked >= pointCost(max)) {
+            banked -= pointCost(max);
+            max++;
+        }
+        CastState.set(p, s.withTraining(max, max < TRAINED_MAX ? banked : 0f));
+        if (max > s.max())
+            p.displayClientMessage(Component.translatable("message.feedback.stamina_trained", max), true);
+    }
+
+    private static float pointCost(int max) {
+        return TRAIN_FIRST + TRAIN_STEP * (max - BASE_MAX);
+    }
+
+    /** Refills stamina to {@code to} (capped at {@link #max}), as a rest does: the regen pause starts again. */
+    public static void restore(ServerPlayer p, float to) {
+        put(p, Math.max(get(p), Math.min(max(p), to)), p.level().getGameTime());
+    }
+
+    /** Adds {@code amount} (capped at {@link #max}) without pausing regen: a gift, not a rest. */
     public static void gain(ServerPlayer p, float amount) {
         Level l = LEVELS.get(p.getUUID());
-        put(p, Math.min(MAX, get(p) + amount), l == null ? 0 : l.lastSpent());
+        put(p, Math.min(max(p), get(p) + amount), l == null ? 0 : l.lastSpent());
     }
 
     private static void put(ServerPlayer p, float value, long lastSpent) {
@@ -82,11 +115,12 @@ public final class Stamina {
             LEVELS.put(p.getUUID(), new Level(CastState.of(p).stamina(), 0));
             return;
         }
-        if (l.value() < MAX && p.level().getGameTime() - l.lastSpent() > io.github.soundgoodizerfan.feedback.potion.SecondWind.delay(p, DELAY_TICKS)) {
+        int max = max(p);
+        if (l.value() < max &&p.level().getGameTime() - l.lastSpent() > io.github.soundgoodizerfan.feedback.potion.SecondWind.delay(p, DELAY_TICKS)) {
             float regen = (l.value() < LOW ? REGEN * Skills.lowStaminaRegen(p) : REGEN) * (1f + io.github.soundgoodizerfan.feedback.process.FoodPerk.trait(p, "stamina_regen"))
                     * io.github.soundgoodizerfan.feedback.potion.SecondWind.regenFactor(p)
                     * io.github.soundgoodizerfan.feedback.potion.Ward.regenFactor(p) * BloodUp.warmFactor(p);
-            float to = Math.min(MAX, l.value() + regen);
+            float to = Math.min(max, l.value() + regen);
             p.causeFoodExhaustion((to - l.value()) * EXHAUSTION_PER_POINT);
             put(p, to, l.lastSpent());
         }

@@ -18,25 +18,30 @@ import net.minecraft.world.entity.player.Player;
 
 /**
  * A fighter's cast loadout and stamina: the techniques slotted to the cast keys (empty string: a free slot) and the
- * stamina left, in whole points, and per slot what its technique waits on ({@link Rearms#wait}: 0 ready). The attachment {@link FCombat#CAST}: persisted, kept on death, synced to the owner.
+ * stamina left, in whole points, the bar's trained size ({@code max}) with the spending banked toward its next point ({@code trained}), and per slot what its technique waits on ({@link Rearms#wait}: 0 ready). The attachment {@link FCombat#CAST}: persisted, kept on death, synced to the owner.
  * Stamina is the one meter in the combat kit (user ruling 2026-10-24); the exact fraction lives server-side in
  * {@link Stamina}, this carries what the bar shows.
  */
-public record CastState(List<String> slots, int stamina, List<Integer> waits) {
+public record CastState(List<String> slots, int stamina, List<Integer> waits, int max, float trained) {
 
     public static final int SLOTS = 5;
 
-    public static final CastState EMPTY = new CastState(List.of("", "", "", "", ""), Stamina.MAX, List.of(0, 0, 0, 0, 0));
+    public static final CastState EMPTY = new CastState(List.of("", "", "", "", ""), Stamina.BASE_MAX, List.of(0, 0, 0, 0, 0),
+            Stamina.BASE_MAX, 0f);
 
     public static final Codec<CastState> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.STRING.listOf().fieldOf("slots").forGetter(CastState::slots),
             Codec.INT.fieldOf("stamina").forGetter(CastState::stamina),
-            Codec.INT.listOf().optionalFieldOf("waits", List.of(0, 0, 0, 0, 0)).forGetter(CastState::waits)).apply(i, CastState::new));
+            Codec.INT.listOf().optionalFieldOf("waits", List.of(0, 0, 0, 0, 0)).forGetter(CastState::waits),
+            Codec.INT.optionalFieldOf("max", Stamina.BASE_MAX).forGetter(CastState::max),
+            Codec.FLOAT.optionalFieldOf("trained", 0f).forGetter(CastState::trained)).apply(i, CastState::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, CastState> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()), CastState::slots,
             ByteBufCodecs.VAR_INT, CastState::stamina,
             ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list()), CastState::waits,
+            ByteBufCodecs.VAR_INT, CastState::max,
+            ByteBufCodecs.FLOAT, CastState::trained,
             CastState::new);
 
     public static CastState of(Player p) {
@@ -49,11 +54,15 @@ public record CastState(List<String> slots, int stamina, List<Integer> waits) {
     }
 
     public CastState withStamina(int points) {
-        return new CastState(slots, points, waits);
+        return new CastState(slots, points, waits, max, trained);
     }
 
     public CastState withWaits(List<Integer> next) {
-        return new CastState(slots, stamina, next);
+        return new CastState(slots, stamina, next, max, trained);
+    }
+
+    public CastState withTraining(int nextMax, float nextTrained) {
+        return new CastState(slots, stamina, waits, nextMax, nextTrained);
     }
 
     /** {@code tech} in slot {@code slot}; the tech leaves any other slot it held. An empty tech clears the slot. */
@@ -63,6 +72,6 @@ public record CastState(List<String> slots, int stamina, List<Integer> waits) {
             if (!tech.isEmpty() && next.get(i).equals(tech))
                 next.set(i, "");
         next.set(slot, tech);
-        return new CastState(next, stamina, waits);
+        return new CastState(next, stamina, waits, max, trained);
     }
 }
