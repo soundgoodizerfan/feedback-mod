@@ -70,9 +70,19 @@ Readouts follow the instrument rule: a requirement printed on a part shows exact
 
 **Optional.** With the **Thaumaturge** mod installed (a Thaumcraft port with aspects and a Thaumometer for scanning), nearly every Feedback item carries Thaumaturge aspects, so scanning them works as it does for any other item. Amounts differ from item to item. Without Thaumaturge, nothing changes.
 
+### Vanilla items and replacements
+
+Vanilla items carry the aspects Thaumaturge gives them. A vanilla item whose vanilla recipe Feedback removes scans with the aspects that recipe gives.
+
+These Feedback items scan exactly as the vanilla thing they replace, whatever they are built from: [Furnace, Smoker and Blast Furnace](Furnaces.md), [Enchanting Table](Enchanting_Table.md), [campfires](Campfire.md), [Smithing Table](Smithing_Table.md), [Stonecutter](Stonecutter.md), [Brewing Stand](Brewing_Stand.md), [Anvil](Anvil.md), [Lamp](Lamp.md), [Hopper](Hopper.md), [Dropper and Dispenser](Dropper_and_Dispenser.md), [Note Block](Note_Block.md), [Piston](Piston.md), Observer, Fill Gauge (as the comparator), [Bed](Bed.md), bow, crossbow, shield and shears.
+
+### Crafted items
+
+Other crafted Feedback items, [Engineering Table](Engineering_Table.md) ones included, add up the aspects of their ingredients, as Thaumaturge does for vanilla crafting. They also carry the aspects of their [function](#machines-and-hardware), even when no ingredient has them: a sensing tool has Sensus (senses).
+
 ### Materials
 
-Every form of a material (ingot, dust, block, plate, nugget and the rest) carries aspects worked out from what the material is and how it behaves:
+A Feedback form of a material (ingot, dust, block, plate, nugget and the rest) carries aspects worked out from what the material is and how it behaves:
 
 | Property of the material | Aspect |
 |---|---|
@@ -271,7 +281,7 @@ Each aspect alloy also gives a perk to parts made of it; see [Aspect alloy perks
 
 ### Foods
 
-Every [food](Food.md) carries Victus (life) and Herba (plant), plus an aspect for what it does to the eater:
+A Feedback [food](Food.md) carries Victus (life), with Herba (plant) for plant foods or Bestia (beast) for animal foods, plus an aspect for what it does to the eater:
 
 | Effect on the eater | Aspect |
 |---|---|
@@ -294,7 +304,7 @@ Machines, devices and carried hardware carry aspects that match their function:
 - [Armor](Armor.md) and [Combat Gear](Combat_Gear.md): Praemunio (ward).
 - Heat machines: Ignis. Cold machines: Gelum (ice). See [Heat](Heat.md).
 - Electrical parts: Potentia, and with electronics Cognitio (mind). See [Electricity](Electricity.md).
-- Flight hardware: Volatus (flight). This covers [thrusters](Thruster.md) with their nozzle and the suit thruster module of the [Exosuit](Exosuit.md), [jets](Jet.md) with their nozzle and compressor, [propellers](Propeller.md), the Levitation Plate and the Levitation Sleeve (see [Levitation](Levitation.md)). Light things that lift, such as feather down and the vanilla Phantom Membrane, carry it too. The gas cells of an [Airship](Airship.md) carry Aer (air) and Volatus.
+- Flight hardware: Volatus (flight). This covers [thrusters](Thruster.md) with their nozzle and the suit thruster module of the [Exosuit](Exosuit.md), [jets](Jet.md) with their nozzle and compressor, [propellers](Propeller.md), the Levitation Plate and the Levitation Sleeve (see [Levitation](Levitation.md)). Light things that lift, such as feather down, carry it too. The gas cells of an [Airship](Airship.md) carry Aer (air) and Volatus.
 - Sensors: Sensus (senses).
 - Controllers and computers: Cognitio (mind). See [Controller](Controller.md).
 - Treatises and other books: Cognitio.
@@ -302,11 +312,20 @@ Machines, devices and carried hardware carry aspects that match their function:
 - Reactor parts: their own aspects, set by what they do. See [Fission Reactor](Fission_Reactor.md).
 - [Robot](Robots.md) parts (chassis, drive, head, loader, radio, sensor, tether): Machina, Cognitio and Motus.
 
-Engineered items that have no aspects set by hand take them from their recipe ingredients. Creative and debug items have none.
-
 #### Modular items and parts
 
-A modular item (tool, weapon, armor, curio, battery, belt, pressure vessel and the rest) and every part item scan as the sum of the aspects of the materials they are built from, scaled by how much of each material went in, plus a little Fabrico for the assembly. An iron-headed pickaxe and a bronze-headed one scan differently. The aspects also show on the item's tooltip, and right-clicking a tube filter with one sets the filter to its first aspect. The item is not an essentia container: nothing can be drawn from it.
+A modular item (tool, weapon, armor, curio, battery, belt, pressure vessel and the rest) and every part item scan as the sum of the aspects of the materials they are built from, scaled by how much of each material went in, plus a little Fabrico for the assembly and the aspects of the item's function. An iron-headed pickaxe and a bronze-headed one scan differently. The [replacements](#vanilla-items-and-replacements), such as the bow and the bed, scan as their vanilla counterparts.
+
+What the item does adds aspects too:
+
+| Item | Aspect |
+|---|---|
+| Armor | Praemunio (ward), more with more armor points |
+| Digging tools and shears-like tools | Instrumentum (tool), more with higher durability |
+| Swords | Aversio (conflict), more with higher attack damage |
+| Launchers | Aversio and Volatus (flight) |
+
+The aspects also show on the item's tooltip, and right-clicking a tube filter with one sets the filter to its first aspect. The item is not an essentia container: nothing can be drawn from it.
 
 Scanning Feedback's entities with the Thaumometer also yields aspects: the robot, the steam cloud, the grenade, the thrown potion bottle, the grapple hook and the thrown weapon.
 

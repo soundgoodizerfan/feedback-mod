@@ -6,11 +6,13 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.concurrent.CompletableFuture;
 
@@ -18,6 +20,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import io.github.soundgoodizerfan.feedback.compat.thaumaturge.AspectReplacements;
 import io.github.soundgoodizerfan.feedback.process.FormType;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.registry.FormItems;
@@ -36,7 +39,9 @@ import org.slf4j.LoggerFactory;
  * id or {@code #tag}, one list of aspects per key that replaces any other for the same key. A pack cannot split it,
  * so this one provider writes the whole file: a baseline for every generated material-form item (and every item a
  * material lists under a form), worked out from the material's own figures, then the hand-written pins of
- * {@code data/feedback/aspect_pins.json} laid over it, a pin replacing the whole entry for its key.
+ * {@code data/feedback/aspect_pins.json} laid over it, a pin replacing the whole entry for its key. No vanilla item and no
+ * replacement of one is written; an item with a recipe goes to {@code data/feedback/aspect_floors.json} instead, which
+ * Thaumaturge's index is raised to after deriving it ({@code compat/thaumaturge/api/ThaumaturgeAspectRules}).
  *
  * <p>Taken from Thaumaturge (source-available, publishing barred, dormancy converts it to MIT): the data-map file format and the
  * aspect ids, as our own JSON it reads. Rejected: its code, assets and any of its values. Items with neither a
@@ -77,20 +82,27 @@ public final class AspectData implements DataProvider {
         Map<String, List<Aspect>> pins = new TreeMap<>(groups());
         pins.putAll(table("pins"));
         PINNED = pins.keySet();
-        // Engineered items with neither a baseline nor a pin: what their recipe is made of (Thaumaturge derives from
-        // vanilla recipe types only, and never reads feedback:engineering).
-        engineered(entries, pins.keySet());
         review(entries);
         // A pin naming an item that does not exist is a typo: it would ship as a silent no-op.
         pins.keySet().stream().filter(k -> !k.startsWith("#") && !BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(k)))
                 .forEach(k -> LOG.error("aspect pin names an unknown item: {}", k));
 
-        JsonObject values = new JsonObject();
         // Sorted, so the file is stable between runs; a pin replaces the baseline entry for its key.
         Map<String, List<Aspect>> merged = new TreeMap<>();
         entries.forEach((id, list) -> merged.put(id.toString(), list));
         merged.putAll(pins);
-        merged.forEach((key, list) -> values.add(key, toJson(list)));
+        // Vanilla's items are never ours to describe, and a replacement scans as what it replaces.
+        merged.keySet().removeIf(k -> k.startsWith("minecraft:") || k.startsWith("#minecraft:"));
+        AspectReplacements.map().keySet().forEach(item -> merged.remove(BuiltInRegistries.ITEM.getKey(item).toString()));
+        // A declared entry stops Thaumaturge deriving one, so an item with a recipe gets a floor instead: it has what its
+        // ingredients add up to, and never less than this.
+        Set<String> crafted = crafted();
+        JsonObject values = new JsonObject();
+        JsonObject floors = new JsonObject();
+        merged.forEach((key, list) -> (crafted.contains(key) ? floors : values).add(key, toJson(list)));
+        JsonObject floorRoot = new JsonObject();
+        floorRoot.add("values", floors);
+        Path floorPath = output.getOutputFolder(PackOutput.Target.DATA_PACK).resolve("feedback/aspect_floors.json");
 
         JsonObject root = new JsonObject();
         JsonArray conditions = new JsonArray();
@@ -115,7 +127,8 @@ public final class AspectData implements DataProvider {
         entityRoot.add("values", entityValues);
         Path entityPath = output.getOutputFolder(PackOutput.Target.DATA_PACK)
                 .resolve("thaumaturge/data_maps/entity_type/entity_aspects.json");
-        return CompletableFuture.allOf(DataProvider.saveStable(cache, root, path), DataProvider.saveStable(cache, entityRoot, entityPath));
+        return CompletableFuture.allOf(DataProvider.saveStable(cache, root, path), DataProvider.saveStable(cache, floorRoot, floorPath),
+                DataProvider.saveStable(cache, entityRoot, entityPath));
     }
 
     /** An aspect and how much of it a form carries. */
@@ -245,78 +258,32 @@ public final class AspectData implements DataProvider {
         return Math.max(1f, Math.min(10f, weight));
     }
 
-    // ------------------------------------------------------------------ engineered items
+    // ------------------------------------------------------------------ recipes
 
-    /** The craft an assembly adds to what it is made of. */
-    private static final int ASSEMBLY_FABRICO = 2;
-
-    /**
-     * Gives every {@code feedback:engineering} result that has no entry and no pin the sum of its item ingredients' aspects
-     * (the baseline and earlier results, counted by how many cells carry them), divided by the result count, plus a little
-     * {@code fabrico} for the assembly. Tag and form-matching ingredients, fasteners and tools carry no aspects of their own
-     * here, so a recipe made only of those gets no entry and is left to the pins. Recipes are read from the source tree
-     * beside the output folder, so a run needs no loaded recipe manager.
-     */
-    private void engineered(Map<ResourceLocation, List<Aspect>> entries, java.util.Set<String> pinned) {
-        Path recipes = output.getOutputFolder().getParent().getParent()
-                .resolve("main/resources/data/feedback/recipe");
-        if (!java.nio.file.Files.isDirectory(recipes))
-            return;
-        // Results of earlier recipes feed later ones (a housing inside a machine), so repeat until nothing new settles.
-        Map<ResourceLocation, JsonObject> pending = new TreeMap<>();
-        try (var files = java.nio.file.Files.list(recipes)) {
-            for (Path file : (Iterable<Path>) files.sorted()::iterator) {
-                if (!file.toString().endsWith(".json"))
-                    continue;
-                JsonObject recipe = JsonParser.parseString(java.nio.file.Files.readString(file)).getAsJsonObject();
-                if (!"feedback:engineering".equals(recipe.get("type").getAsString()))
-                    continue;
-                ResourceLocation result = ResourceLocation.parse(recipe.getAsJsonObject("result").get("id").getAsString());
-                if (entries.containsKey(result) || pinned.contains(result.toString()) || !BuiltInRegistries.ITEM.containsKey(result))
-                    continue;
-                pending.put(result, recipe);
-            }
-        } catch (IOException | RuntimeException ex) {
-            throw new IllegalStateException("engineering recipes are unreadable", ex);
-        }
-        boolean progress = true;
-        while (progress && !pending.isEmpty()) {
-            progress = false;
-            for (var it = pending.entrySet().iterator(); it.hasNext(); ) {
-                var e = it.next();
-                List<Aspect> derived = fromRecipe(e.getValue(), entries);
-                if (derived.isEmpty())
-                    continue;
-                entries.put(e.getKey(), derived);
-                it.remove();
-                progress = true;
+    /** Every item some recipe in the source tree or the generated data results in. */
+    private java.util.Set<String> crafted() {
+        Path generated = output.getOutputFolder().resolve("data");
+        Path source = output.getOutputFolder().getParent().getParent().resolve("main/resources/data");
+        java.util.Set<String> out = new java.util.HashSet<>();
+        for (Path data : List.of(source, generated)) {
+            if (!Files.isDirectory(data))
+                continue;
+            try (var files = Files.walk(data)) {
+                for (Path file : (Iterable<Path>) files::iterator) {
+                    String name = data.relativize(file).toString().replace('\\', '/');
+                    if (!name.matches("[^/]+/recipe/.+\\.json"))
+                        continue;
+                    JsonObject recipe = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
+                    if (!recipe.has("result") || !recipe.get("result").isJsonObject())
+                        continue;
+                    JsonObject result = recipe.getAsJsonObject("result");
+                    if (result.has("id"))
+                        out.add(result.get("id").getAsString());
+                }
+            } catch (IOException | RuntimeException ex) {
+                throw new IllegalStateException("recipes are unreadable", ex);
             }
         }
-    }
-
-    private static List<Aspect> fromRecipe(JsonObject recipe, Map<ResourceLocation, List<Aspect>> entries) {
-        JsonObject key = recipe.getAsJsonObject("key");
-        Map<String, Integer> cells = new TreeMap<>();
-        for (JsonElement row : recipe.getAsJsonArray("pattern"))
-            for (char c : row.getAsString().toCharArray())
-                if (c != ' ')
-                    cells.merge(String.valueOf(c), 1, Integer::sum);
-        Map<String, Integer> sum = new TreeMap<>();
-        cells.forEach((symbol, count) -> {
-            JsonObject ingredient = key.has(symbol) && key.get(symbol).isJsonObject() ? key.getAsJsonObject(symbol) : null;
-            if (ingredient == null || !ingredient.has("item"))
-                return;
-            List<Aspect> aspects = entries.get(ResourceLocation.parse(ingredient.get("item").getAsString()));
-            if (aspects != null)
-                aspects.forEach(a -> sum.merge(a.id(), a.amount() * count, Integer::sum));
-        });
-        if (sum.isEmpty())
-            return List.of();
-        int made = Math.max(1, recipe.getAsJsonObject("result").has("count")
-                ? recipe.getAsJsonObject("result").get("count").getAsInt() : 1);
-        sum.merge("thaumaturge:fabrico", ASSEMBLY_FABRICO * made, Integer::sum);
-        List<Aspect> out = new ArrayList<>();
-        sum.forEach((id, total) -> out.add(new Aspect(id, Math.max(1, Math.min(MAX_AMOUNT, Math.round((float) total / made))))));
         return out;
     }
 
