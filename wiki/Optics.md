@@ -18,6 +18,6 @@ A [Thermometer](Instruments.md#thermometer) with a lens in it. Right-click a ves
 
 ## Telescope
 
-Two lenses and a tube make a [Telescope](Telescope.md): hold right click to look through it, magnified by the ratio of the lenses' focal lengths. Held in the other hand beside a [Camera](Camera.md), it is the camera's lens.
+Two lenses and a tube make a [Telescope](Telescope.md): hold right click to look through it, magnified by the ratio of the lenses' focal lengths. Held in the other hand beside a [Camera](Camera.md), it is the camera's lens. A lens can be lapped by hand with grit to [polish](Telescope.md#lapping-a-lens) it.
 
 A pumped crystal makes a [Laser](Laser.md): a placed block that measures distance and cuts what its beam rests on. A split beam counts light fringes in the hand-held [Interferometer](Interferometer.md), which reads lengths to 0.001 mm.
