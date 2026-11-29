@@ -31,7 +31,8 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
- * A hole with a fire in it. Put fuel in, set a vessel on top.
+ * A fire between four brick posts. Put fuel in, set a vessel on top: the slatted top is flush with the block above, so it keeps the
+ * default full-cube shape (aiming through an open side still reaches the fire).
  * <p>
  * Right click with fuel to feed it, empty-handed to take the unburnt fuel back. A piece of material (a bar to reheat) lies in the flame
  * and warms toward it; empty-handed takes it out. Tongs lay a held piece in (sneak), take one out into the jaws, or reheat it in place (hold use).
@@ -110,7 +111,7 @@ public class FireboxBlock extends Block implements EntityBlock {
                 pos.getZ() + 0.5 + random.nextDouble() * 0.4 - 0.2, 0, 0.02, 0);
         if (random.nextInt(3) == 0)
             level.addParticle(ParticleTypes.FLAME,
-                    pos.getX() + 0.5 + random.nextDouble() * 0.3 - 0.15, pos.getY() + 0.9,
+                    pos.getX() + 0.5 + random.nextDouble() * 0.3 - 0.15, pos.getY() + 0.5,
                     pos.getZ() + 0.5 + random.nextDouble() * 0.3 - 0.15, 0, 0.01, 0);
     }
 

@@ -1,6 +1,6 @@
 {
   "textures": {
-    "particle": "feedback:block/terracotta_tile_large"
+    "particle": "feedback:block/crucible_wall"
   },
   "elements": []
 }
