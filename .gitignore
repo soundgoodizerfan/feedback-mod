@@ -46,7 +46,7 @@ build-and-deploy-offline.sh
 AGENTS.md
 
 # Pixel-art sources (not published)
-art/
+/art
 /scripts
 
 # Thaumaturge's API classes, built locally (scripts/build_thaumaturge_api.sh): source-available, publishing barred, never committed
