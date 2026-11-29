@@ -1,1 +1,3 @@
-{ "parent": "feedback:block/bellows" }
+{
+ "parent": "feedback:block/bellows_item"
+}

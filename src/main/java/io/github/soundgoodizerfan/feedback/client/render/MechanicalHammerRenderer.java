@@ -6,8 +6,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
-import io.github.soundgoodizerfan.feedback.core.rotation.RotationNode;
-import io.github.soundgoodizerfan.feedback.machine.MachineTuning;
 import io.github.soundgoodizerfan.feedback.machine.hammer.MechanicalHammerBlockEntity;
 import io.github.soundgoodizerfan.feedback.machine.linkage.CrankLinkageBlockEntity;
 import io.github.soundgoodizerfan.feedback.item.ArcWelderItem;
@@ -24,7 +22,6 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
@@ -44,14 +41,14 @@ import net.neoforged.neoforge.client.model.data.ModelData;
  * The moving part ({@code models/block/mechanical_hammer_head.json}: a hammer head block and striking face on a bronze guide rod) is a separate
  * standalone model over the block's static body, drawn only while a head is seated (with none the machine does nothing and wears nothing).
  * The head is modelled in grey and tinted by the seated head's wearing material ({@link MaterialColors}); the rod keeps its own colour. Its height is a pure function of the driving crank
- * linkage's angle, so it moves exactly as fast as the crank turns, slows with the shaft's inertia and stops when it stops, with no second
- * counter to drift from the one the linkage already owns. Each landed stroke sends a block event and the hammer marks the linkage angle at
- * impact, so the bottom of the drop lines up with the blow and its sound. A short throw drops less far than a long one.
+ * linkage's stroke phase, so it moves exactly as fast as the crank turns, slows with the shaft's inertia and stops when it stops, with no
+ * second counter to drift from the one the linkage already owns. The linkage realigns that phase on each landed stroke, so the bottom of
+ * the drop lines up with the blow and its sound. A short throw drops less far than a long one.
  * <p>
  * Design from Create (MIT, mc1.21.1/dev 4148fd8): MechanicalPressRenderer / PressVisual / PressingBehaviour.getRenderedHeadOffset. Taken: the
  * moving head is a separate registered partial model drawn over a static body, offset by a 0..1 value lerped with the partial tick, falling
  * on a cube law (slow then fast) and returning linearly. Rejected: its machine-owned running-tick counter (the phase here comes from the crank
- * linkage's network angle), Flywheel instancing for a single head, recipe-owned cycle timing, and every Create asset (all rights reserved; none used).
+ * linkage), Flywheel instancing for a single head, recipe-owned cycle timing, and every Create asset (all rights reserved; none used).
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class MechanicalHammerRenderer implements BlockEntityRenderer<MechanicalHammerBlockEntity> {
@@ -66,9 +63,6 @@ public class MechanicalHammerRenderer implements BlockEntityRenderer<MechanicalH
 
     /** Fraction of a stroke over which the head rises after impact, and where it starts falling again; the rest is rest at the top. */
     private static final float RISE_END = 0.30f, FALL_START = 0.65f;
-
-    /** Strokes per degree of linkage rotation: the server counts strokes per tick per rpm, the node turns degrees per tick per rpm. */
-    private static final float STROKES_PER_DEGREE = MachineTuning.STROKES_PER_RPM_PER_TICK / RotationNode.DEGREES_PER_TICK_PER_RPM;
 
     private final ItemRenderer itemRenderer;
 
@@ -105,10 +99,7 @@ public class MechanicalHammerRenderer implements BlockEntityRenderer<MechanicalH
         float drop = 0;
         CrankLinkageBlockEntity linkage = CrankLinkageBlockEntity.driving(hammer.getLevel(), hammer.getBlockPos());
         if (linkage != null) {
-            float travelled = linkage.getVisualAngle(partialTick) - hammer.getImpactAngle();
-            if (linkage.getRpm().value() < 0)
-                travelled = -travelled;
-            float phase = Mth.positiveModulo(travelled * STROKES_PER_DEGREE, 1f);
+            float phase = linkage.getStrokePhase(partialTick);
             float depth = linkage.getThrow() == Throw.SHORT ? DROP_SHORT : DROP_LONG;
             drop = depth * offset(phase);
         }
