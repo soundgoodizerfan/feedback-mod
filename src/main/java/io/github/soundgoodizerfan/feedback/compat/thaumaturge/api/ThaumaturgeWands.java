@@ -36,15 +36,15 @@ public final class ThaumaturgeWands {
     private static final String PACK = "feedback";
     private static final String CONDUCTOR_REFERENCE = "silver";
 
-    private record Part(String id, String standIn) {
+    private record Part(String id) {
     }
 
-    /** Cap metals and the Thaumaturge cap texture each borrows until it has its own. */
-    private static final List<Part> CAPS = List.of(new Part("steel", "iron"), new Part("bronze", "copper"), new Part("tin", "silver"),
-            new Part("aluminium", "silver"), new Part("titanium", "silver"), new Part("platinum", "gold"));
-    /** Rod materials and the rod texture each borrows. */
-    private static final List<Part> RODS = List.of(new Part("bone", "bone"), new Part("bamboo", "reed"), new Part("amber", "silverwood"),
-            new Part("quartz_glass", "quartz"));
+    /** Cap metals; each has its own model texture {@code textures/models/wand_cap_<id>.png}. */
+    private static final List<Part> CAPS = List.of(new Part("steel"), new Part("bronze"), new Part("tin"),
+            new Part("aluminium"), new Part("titanium"), new Part("platinum"));
+    /** Rod materials; each has its own model texture {@code textures/models/wand_rod_<id>.png}. */
+    private static final List<Part> RODS = List.of(new Part("bone"), new Part("bamboo"), new Part("amber"),
+            new Part("quartz_glass"));
 
     private ThaumaturgeWands() {
     }
@@ -72,7 +72,7 @@ public final class ThaumaturgeWands {
                 special.add(aspect("ignis"));
             float specialModifier = Math.max(0.5f, modifier - 0.15f);
             DeferredHolder<WandCap, WandCap> cap = caps.register(p.id(), () -> new WandCap(modifier, special, specialModifier, cost,
-                    ResourceLocation.fromNamespaceAndPath("thaumaturge", "textures/models/wand_cap_" + p.standIn() + ".png")));
+                    Feedback.id("textures/models/wand_cap_" + p.id() + ".png")));
             items.registerItem("wand_cap_" + p.id(), props -> new ItemWandCap(props.stacksTo(1), cap));
         }
         for (Part p : RODS) {
@@ -82,7 +82,7 @@ public final class ThaumaturgeWands {
             int capacity = Math.round(15f + 45f * insulation + 25f * density);
             int cost = Math.max(1, 1 + Math.round(number(m, null, "hardness") / 50f));
             DeferredHolder<WandRod, WandRod> rod = rods.register(p.id(), () -> new WandRod(capacity, cost,
-                    ResourceLocation.fromNamespaceAndPath("thaumaturge", "textures/models/wand_rod_" + p.standIn() + ".png"), null, false, false, false));
+                    Feedback.id("textures/models/wand_rod_" + p.id() + ".png"), null, false, false, false));
             items.registerItem("wand_rod_" + p.id(), props -> new ItemWandRod(props.stacksTo(1), rod));
         }
         caps.register(modBus);

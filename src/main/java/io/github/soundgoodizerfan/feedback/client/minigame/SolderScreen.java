@@ -46,6 +46,8 @@ public class SolderScreen extends Screen {
             Component.translatable("gui.feedback.solder.legend.bare"), Component.translatable("gui.feedback.solder.legend.cold"),
             Component.translatable("gui.feedback.solder.legend.wet"), Component.translatable("gui.feedback.solder.legend.scorched"),
             Component.translatable("gui.feedback.solder.legend.bridged")};
+    /** The board's substrate, a dark green. */
+    private static final int BOARD = 0xFF1C3F2C, WICK = 0xFFB8A27A;
     private static final int MARGIN = 12, MAX_W = 420, MIN_W = 220;
 
     private final Opening opening = new Opening(SKIN);
@@ -57,6 +59,8 @@ public class SolderScreen extends Screen {
     private final float ironStart;
     /** Reworking a finished circuit: the same drag, and a part comes free when both its pads go wet. */
     private final boolean lift;
+    /** The board's mounted parts, two pads each in order; drawn as body outlines over their pad pair when reworking. */
+    private final java.util.List<Board.Part> parts;
     private boolean down, sent;
     /** Crouched as the iron was lifted: opening a screen releases the key, so the stance is read here, as the server reads it. */
     private final boolean braced = Minecraft.getInstance().player != null && Minecraft.getInstance().player.isShiftKeyDown();
@@ -74,9 +78,10 @@ public class SolderScreen extends Screen {
     private final int[] legendX = new int[LEGEND.length], legendY = new int[LEGEND.length], legendW = new int[LEGEND.length];
     private int legendRows;
 
-    private SolderScreen(Soldering.Alloy alloy, Component alloyName, int pads, float limit, float ironTu, boolean lift) {
+    private SolderScreen(Soldering.Alloy alloy, Component alloyName, int pads, float limit, float ironTu, boolean lift, java.util.List<Board.Part> parts) {
         super(Component.translatable(lift ? "gui.feedback.solder.lift_title" : "gui.feedback.solder.title"));
         this.lift = lift;
+        this.parts = parts;
         this.alloy = alloy;
         this.alloyName = alloyName;
         this.pads = pads;
@@ -95,7 +100,7 @@ public class SolderScreen extends Screen {
         if (alloy.isPresent())
             Minecraft.getInstance().setScreen(new SolderScreen(alloy.get(),
                     Component.translatable("material." + id.getNamespace() + "." + id.getPath()),
-                    Soldering.pads(board), Soldering.limit(board, materials), ironTu, lift));
+                    Soldering.pads(board), Soldering.limit(board, materials), ironTu, lift, board.parts()));
     }
 
     @Override
@@ -293,10 +298,65 @@ public class SolderScreen extends Screen {
         int h = size / 2;
         g.fill(cx - h - 1, cy - h - 1, cx - h + size + 1, cy - h + size + 1, 0xFF0A0C0B);
         g.fill(cx - h, cy - h, cx - h + size, cy - h + size, LOOK[look]);
+        // Bare copper is a ring round a drilled hole; solder (cold, wet or scorched) fills it.
+        if (look == 0 && size >= 8)
+            g.fill(cx - h + size / 3, cy - h + size / 3, cx - h + size - size / 3, cy - h + size - size / 3, BOARD);
         if (look == 0 || look == 2)
             g.fill(cx - h + 1, cy - h + 1, cx - h + Math.max(2, size / 2), cy - h + 2, 0x90FFFFFF);
         else if (look == 3)
             g.fill(cx - h + 1, cy - h + size - 2, cx - h + size - 1, cy - h + size - 1, 0xFF140C08);
+    }
+
+    /** A strip of braided wick, the thing soaking the solder up. */
+    private static void wick(GuiGraphics g, int x, int y) {
+        g.fill(x, y - 1, x + 14, y + 4, 0xFF0A0C0B);
+        g.fill(x + 1, y, x + 13, y + 3, WICK);
+        for (int i = 2; i < 13; i += 3)
+            g.fill(x + i, y, x + i + 1, y + 3, 0xFF8A7650);
+        g.fill(x + 10, y, x + 13, y + 3, 0xFFB8BCC0);
+    }
+
+    /** A part's body over its two pads, in the shape of its kind: a crystal diamond, relay box, coherer capsule, tube bulb; darkened once cooked. */
+    private void partOutline(GuiGraphics g, int xa, int xb, Board.Part part) {
+        int top = rowY - pitch - 1, bot = rowY - padSize / 2 - 2, h = bot - top;
+        if (h < 4)
+            return;
+        int mid = (xa + xb) / 2, half = (xb - xa) / 2 - 2, cy = (top + bot) / 2;
+        int col = part.dead() ? 0xFF4A3A30 : part.stressed() ? 0xFFC8A060 : 0xFFD8E0DC;
+        g.fill(xa, bot, xa + 1, rowY - padSize / 2, col);
+        g.fill(xb, bot, xb + 1, rowY - padSize / 2, col);
+        switch (part.kind()) {
+            case SWITCH -> {
+                for (int dy = -h / 2; dy <= h / 2; dy++) {
+                    int w = Math.max(1, (int) (half * (1f - Math.abs(dy) / (h / 2f + 0.01f))));
+                    g.fill(mid - w, cy + dy, mid - w + 1, cy + dy + 1, col);
+                    g.fill(mid + w, cy + dy, mid + w + 1, cy + dy + 1, col);
+                }
+            }
+            case COHERER -> {
+                g.fill(mid - half, cy - h / 4, mid + half, cy - h / 4 + 1, col);
+                g.fill(mid - half, cy + h / 4, mid + half, cy + h / 4 + 1, col);
+                for (int i = -half + 2; i < half - 1; i += 3)
+                    g.fill(mid + i, cy, mid + i + 1, cy + 1, col);
+            }
+            case TUBE -> {
+                int r = Math.min(half, h / 2);
+                for (int dy = -r; dy <= r; dy++) {
+                    int w = (int) Math.round(Math.sqrt((double) r * r - dy * dy));
+                    g.fill(mid - w, cy + dy, mid - w + 1, cy + dy + 1, col);
+                    g.fill(mid + w, cy + dy, mid + w + 1, cy + dy + 1, col);
+                }
+                g.fill(mid - r / 2, cy, mid + r / 2 + 1, cy + 1, col);
+            }
+            default -> {
+                g.fill(mid - half, top, mid + half, top + 1, col);
+                g.fill(mid - half, bot - 1, mid + half, bot, col);
+                g.fill(mid - half, top, mid - half + 1, bot, col);
+                g.fill(mid + half - 1, top, mid + half, bot, col);
+                if (part.kind() == Board.Kind.RELAY)
+                    g.fill(mid - half / 2, cy, mid + half / 2, cy + 1, col);
+            }
+        }
     }
 
     private static void blob(GuiGraphics g, int x, int y, int w) {
@@ -319,6 +379,9 @@ public class SolderScreen extends Screen {
             g.drawString(font, title, px + MARGIN, py + 9, SKIN.ink(), false);
             g.drawString(font, alloyName, px + pw - MARGIN - font.width(alloyName), py + 9, SKIN.accent(), false);
             SKIN.inset(g, px + MARGIN - 2, boardY, pw - 2 * MARGIN + 4, boardH);
+            g.fill(px + MARGIN - 1, boardY + 1, px + pw - MARGIN + 1, boardY + boardH - 1, BOARD);
+            if (lift)
+                wick(g, px + MARGIN + font.width(title) + 6, py + 11);
             // Copper trace under the pads, shadowed.
             g.fill(x0 + pitch / 2, rowY - 1, x0 + pads * pitch - pitch / 2, rowY + 2, 0xFF0A0C0B);
             g.fill(x0 + pitch / 2, rowY, x0 + pads * pitch - pitch / 2, rowY + 1, SKIN.dim());
@@ -328,6 +391,9 @@ public class SolderScreen extends Screen {
                     blob(g, cx, rowY, pitch);
                 pad(g, cx, rowY, padSize, padLook(p));
             }
+            if (lift)
+                for (int i = 0; i < parts.size() && 2 * i + 1 < pads; i++)
+                    partOutline(g, x0 + 2 * i * pitch + pitch / 2, x0 + (2 * i + 1) * pitch + pitch / 2, parts.get(i));
             // Legend: the four pad looks, then a bridge; swatch, gap, label.
             int top = boardY + boardH + 8;
             for (int i = 0; i < LEGEND.length; i++) {
@@ -350,7 +416,7 @@ public class SolderScreen extends Screen {
                 hy += 9;
             }
         });
-        // The tip glows with the iron's heat (a picture, not a number).
+        // The tip glows with the iron's heat (a picture, not a number): a soft halo round a hot core.
         float heat = Mth.clamp(pass.ironTu() / Math.max(1f, ironStart), 0f, 1f);
         int r = 0xA0 + (int) (0x5F * heat), gr = (int) (0x70 * heat), b = (int) (0x30 * heat);
         int tip = 0xFF000000 | r << 16 | gr << 8 | b;
@@ -361,6 +427,11 @@ public class SolderScreen extends Screen {
         prevY = my;
         // Until the mouse moves the tip waits just left of the first pad, not at a corner.
         int tx = moved ? mx : x0 - 8, ty = moved ? my : rowY;
+        if (heat > 0.4f) {
+            int halo = (int) (0x50 * (heat - 0.4f) / 0.6f) << 24 | 0xFF7020;
+            g.fill(tx - 6, ty - 6, tx + 7, ty + 7, halo);
+            g.fill(tx - 4, ty - 4, tx + 5, ty + 5, halo);
+        }
         g.fill(tx - 3, ty - 3, tx + 4, ty + 4, tip);
         g.fill(tx - 1, ty - 1, tx + 2, ty + 2, down ? 0xFFFFFFFF : 0xFFC0C0C0);
     }

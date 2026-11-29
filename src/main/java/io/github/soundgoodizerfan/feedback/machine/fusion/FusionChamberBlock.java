@@ -25,6 +25,10 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
  */
 public class FusionChamberBlock extends Block implements EntityBlock {
 
+    /** Mirrors models/block/fusion_chamber.json: ring and coils, open end out of north: the cup or ring and its fittings filled in. */
+    private static final int[][] BOXES = {{0, 0, 0, 16, 16, 16}};
+    private static final net.minecraft.world.phys.shapes.VoxelShape[] SHAPES = io.github.soundgoodizerfan.feedback.core.FacingShapes.all(BOXES);
+
     public FusionChamberBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(BlockStateProperties.FACING, Direction.DOWN));
@@ -33,6 +37,12 @@ public class FusionChamberBlock extends Block implements EntityBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(BlockStateProperties.FACING);
+    }
+
+    @Override
+    protected net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
+                                                                  net.minecraft.world.phys.shapes.CollisionContext context) {
+        return SHAPES[state.getValue(BlockStateProperties.FACING).get3DDataValue()];
     }
 
     @Override

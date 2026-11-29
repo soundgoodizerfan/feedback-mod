@@ -1,30 +1,10 @@
 {
   "variants": {
-    "facing=up": {
-      "model": "feedback:block/star_burner"
-    },
-    "facing=down": {
-      "model": "feedback:block/star_burner",
-      "x": 180
-    },
-    "facing=north": {
-      "model": "feedback:block/star_burner",
-      "x": 270
-    },
-    "facing=east": {
-      "model": "feedback:block/star_burner",
-      "x": 270,
-      "y": 90
-    },
-    "facing=south": {
-      "model": "feedback:block/star_burner",
-      "x": 270,
-      "y": 180
-    },
-    "facing=west": {
-      "model": "feedback:block/star_burner",
-      "x": 270,
-      "y": 270
-    }
+    "facing=north": { "model": "feedback:block/star_burner" },
+    "facing=east": { "model": "feedback:block/star_burner", "y": 90 },
+    "facing=south": { "model": "feedback:block/star_burner", "y": 180 },
+    "facing=west": { "model": "feedback:block/star_burner", "y": 270 },
+    "facing=up": { "model": "feedback:block/star_burner", "x": 270 },
+    "facing=down": { "model": "feedback:block/star_burner", "x": 90 }
   }
 }

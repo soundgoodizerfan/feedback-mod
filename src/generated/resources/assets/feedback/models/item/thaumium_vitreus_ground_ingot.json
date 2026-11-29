@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "feedback:item/form/ground_ingot"
+    "layer0": "feedback:item/form/ground_ingot_thaumium_vitreus"
   }
 }

@@ -1,7 +1,7 @@
 {
   "textures": {
     "base": "minecraft:block/polished_deepslate",
-    "culture": "minecraft:block/sculk",
+    "culture": "feedback:block/culture_growing",
     "particle": "minecraft:block/polished_deepslate"
   },
   "elements": [
