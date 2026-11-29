@@ -31,8 +31,8 @@ public class FireboxRenderer implements BlockEntityRenderer<FireboxBlockEntity> 
         if (piece.isEmpty())
             return;
         pose.pushPose();
-        // Lying flat just under the lip of the opening.
-        pose.translate(0.5f, 0.8f, 0.5f);
+        // Lying flat on the fuel heap, whose top is at 6 sixteenths in the model.
+        pose.translate(0.5f, 6.6f / 16f, 0.5f);
         pose.mulPose(Axis.XP.rotationDegrees(90));
         pose.scale(0.5f, 0.5f, 0.5f);
         // A hot piece glows by its heat, the same ramp a held one uses.

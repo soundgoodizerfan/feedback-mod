@@ -1,10 +1,10 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "side": "feedback:block/terracotta_tile_large",
-    "top": "feedback:block/brick_refractory",
-    "inside": "feedback:block/brick_refractory",
-    "particle": "feedback:block/terracotta_tile_large"
+    "side": "feedback:block/crucible_wall",
+    "top": "feedback:block/crucible_rim",
+    "inside": "feedback:block/crucible_inside",
+    "particle": "feedback:block/crucible_wall"
   },
   "display": {
     "gui": {
@@ -59,19 +59,24 @@
       ],
       "faces": {
         "north": {
-          "texture": "#side"
+          "texture": "#side",
+          "tintindex": 0
         },
         "south": {
-          "texture": "#side"
+          "texture": "#side",
+          "tintindex": 0
         },
         "east": {
-          "texture": "#side"
+          "texture": "#side",
+          "tintindex": 0
         },
         "west": {
-          "texture": "#side"
+          "texture": "#side",
+          "tintindex": 0
         },
         "down": {
-          "texture": "#side"
+          "texture": "#side",
+          "tintindex": 0
         }
       }
     },
@@ -89,16 +94,24 @@
       ],
       "faces": {
         "north": {
-          "texture": "#side"
+          "texture": "#side",
+          "tintindex": 0
         },
         "south": {
-          "texture": "#side"
+          "texture": "#side",
+          "tintindex": 0
         },
         "east": {
-          "texture": "#side"
+          "texture": "#side",
+          "tintindex": 0
         },
         "west": {
-          "texture": "#side"
+          "texture": "#side",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#top",
+          "tintindex": 0
         }
       }
     },
@@ -116,16 +129,24 @@
       ],
       "faces": {
         "north": {
-          "texture": "#side"
+          "texture": "#side",
+          "tintindex": 0
         },
         "south": {
-          "texture": "#side"
+          "texture": "#side",
+          "tintindex": 0
         },
         "east": {
-          "texture": "#side"
+          "texture": "#side",
+          "tintindex": 0
         },
         "west": {
-          "texture": "#side"
+          "texture": "#side",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#top",
+          "tintindex": 0
         }
       }
     },
@@ -142,17 +163,17 @@
         12
       ],
       "faces": {
-        "north": {
-          "texture": "#side"
-        },
-        "south": {
-          "texture": "#side"
-        },
         "east": {
-          "texture": "#side"
+          "texture": "#side",
+          "tintindex": 0
         },
         "west": {
-          "texture": "#side"
+          "texture": "#side",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#top",
+          "tintindex": 0
         }
       }
     },
@@ -169,17 +190,17 @@
         12
       ],
       "faces": {
-        "north": {
-          "texture": "#side"
-        },
-        "south": {
-          "texture": "#side"
-        },
         "east": {
-          "texture": "#side"
+          "texture": "#side",
+          "tintindex": 0
         },
         "west": {
-          "texture": "#side"
+          "texture": "#side",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#top",
+          "tintindex": 0
         }
       }
     },
@@ -197,7 +218,8 @@
       ],
       "faces": {
         "up": {
-          "texture": "#inside"
+          "texture": "#inside",
+          "tintindex": 0
         }
       }
     }

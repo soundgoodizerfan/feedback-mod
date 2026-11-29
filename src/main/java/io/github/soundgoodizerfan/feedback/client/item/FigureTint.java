@@ -44,6 +44,7 @@ public final class FigureTint {
                 Map.entry(FBlocks.MODULAR_PISTON.get(), PISTON),               // 0 the cylinder, 1 the rod
                 Map.entry(FBlocks.GAS_TANK.get(), new String[]{"S"}),          // 0 the tank shell
                 Map.entry(FBlocks.BOILER.get(), new String[]{"S"}),            // 0 the boiler shell
+                Map.entry(FBlocks.CRUCIBLE.get(), new String[]{"S"}),          // 0 the crucible shell (the item; placed, CrucibleRenderer draws it)
                 Map.entry(FBlocks.COMPRESSOR.get(), new String[]{"S"}),        // 0 the compressor casing, the rotor's metal
                 Map.entry(FBlocks.BURNER.get(), new String[]{"S"}),            // 0 the burner casing, the nozzle's metal
                 Map.entry(FBlocks.GAS_CENTRIFUGE.get(), new String[]{"S"}),    // 0 the centrifuge casing, the rotor's metal
