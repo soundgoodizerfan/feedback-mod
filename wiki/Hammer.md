@@ -1,6 +1,6 @@
 # Hammer
 
-A hammer you work with by hand, held against a piece in your other hand. It is a modular tool: a **head** on a **handle**. The loose head, without a handle, is what machines take as their striking head. It's the first way to make plates, before you have any machines, and it teaches you the mod's main lesson the hard way.
+A hammer you work with by hand, held against a piece in your other hand. It is a modular tool: a **head** on a **handle**. The loose head, without a handle, is what machines take as their striking head. It's the first way to make plates, before you have any machines, and it teaches you the mod's main lesson the hard way. In the hand it works metal that needs no heat (copper, bronze, lead and the like); iron, wrought iron and steel are worked hot at the [Smithing Table](Smithing_Table.md#work-sessions) and the [Anvil](Anvil.md).
 
 ## Head shapes
 
@@ -24,13 +24,13 @@ Shape a **Hammer Head** (ingots, blocks, gems, planks or cobblestone) at a bench
 
 Hold the hammer in one hand and **one** workpiece in the other, then **hold right-click**. The piece shows in front of your view while you work ([Hand Tools](Hand_Tools.md#working-in-your-hands)). The hammer takes the piece and lands a blow about every third of a second (2.5 a second). Each blow does what a machine's blow does and wears the hammer a point. It plays the hammer's noise and sprays bits of the piece.
 
-The hammer keeps striking until you let go, swap to another item, or no blow can land (the metal is too hard for the swing, or has gone cold). **Letting go hands the piece back as it is**, with no cost. Only one piece is worked at a time.
+The hammer keeps striking until you let go, swap to another item, or no blow can land (the metal is too hard for the swing, or has gone cold). **Letting go hands the piece back as it is**, with no cost. Only one piece is worked at a time. A metal that must be hot to move (iron, wrought iron, steel) is not worked this way; it is shaped at a bench ([Work sessions](Smithing_Table.md#work-sessions)).
 
 Watch the piece change. An ordinary swing lands **7 St**, which is 2 Wu on copper: a copper ingot becomes a **Copper Plate** on the tenth swing, **Copper Foil** on the sixteenth, then **Copper Scrap**.
 
 ## At the benches
 
-The [Smithing Table](Smithing_Table.md) holds a hammer in a slot of its own and spends a point of it on every part you shape there. Every shape there needs a hammer whose blow can move the metal (see [What it can work](#what-it-can-work)); a [Mechanical Hammer](Mechanical_Hammer.md) beside the Anvil counts. The [Anvil](Anvil.md) takes a hammer the same way, and forging is played there. The [Woodworking Table](Woodworking_Table.md) takes an axe in the same slot, and the [Stonecutter](Stonecutter.md) takes a [Sawblade](Sawblade.md).
+The [Smithing Table](Smithing_Table.md) holds a hammer in a slot of its own and spends a point of it on every part you shape there. Every shape there needs a hammer whose blow can move the metal (see [What it can work](#what-it-can-work)), and hot metal is struck in a [work session](Smithing_Table.md#work-sessions); a [Mechanical Hammer](Mechanical_Hammer.md) beside the Anvil counts. The [Anvil](Anvil.md) takes a hammer the same way, and forging is played there. The [Woodworking Table](Woodworking_Table.md) takes an axe in the same slot, and the [Stonecutter](Stonecutter.md) takes a [Sawblade](Sawblade.md).
 
 The [Engineering Table](Engineering_Table.md) takes a hammer in its tool row. Its recipes for furnaces, presses and mills ask for one, and its Fit, Repair and Treatise tabs spend a point of it on every act.
 
@@ -48,7 +48,7 @@ Hold the hammer, **sneak and scroll** to pick a swing. The hammer's tooltip says
 | --- | --- | --- |
 | **Tap** | 4 St | Finishing, and very soft metals like lead and tin |
 | **Blow** | 7 St | Copper, zinc, silver, gold (the default) |
-| **Heavy blow** | 10 St | Brass, bronze and iron |
+| **Heavy blow** | 10 St | Brass and bronze |
 | **Mighty blow** | 12 St | The hardest metal a hand can move. Only while you have the **Strength** effect; it drops back to a heavy blow when that wears off |
 
 Harder isn't better. A heavy blow on lead is 20 Wu at a time, so it's easy to swing straight past the plate.
@@ -59,7 +59,7 @@ The hammer goes on past a finished plate, so the risk is in not watching: let go
 
 ## What it can work
 
-A swing only moves metal at least as soft as it is strong. A tap (4 St) shapes **tin (1), lead (0.5), zinc (3.5), silver and gold (2.5)**. An ordinary blow (7 St) adds **copper (4)**, and can hammer **nuggets into bullets** (see [Ammunition](Ammunition.md)). A heavy blow (10 St) adds **brass and iron (8), nickel (9), bronze and wrought iron (10)**; a mighty blow (12 St) adds nothing beyond them.
+A swing only moves metal at least as soft as it is strong. A tap (4 St) shapes **tin (1), lead (0.5), zinc (3.5), silver and gold (2.5)**. An ordinary blow (7 St) adds **copper (4)**, and can hammer **nuggets into bullets** (see [Ammunition](Ammunition.md)). A heavy blow (10 St) adds **brass (8), nickel (9) and bronze (10)**; a mighty blow (12 St) adds nothing beyond them. Iron (8) and wrought iron (10) are within a heavy blow's strength but need heat, so they are worked at a bench, not in the hand.
 
 Steel (15), plain thaumium (14), cast iron (20) and anything harder are out of reach by hand; they need a [Mechanical Hammer](Mechanical_Hammer.md) with the right gearing, and steel only inside its working window of 900 to 1100 Tu ([Metalworking](Metalworking.md#hot-metal)).
 

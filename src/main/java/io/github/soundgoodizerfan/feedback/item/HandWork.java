@@ -30,6 +30,8 @@ import net.minecraft.world.phys.HitResult;
 /**
  * Hand work by holding use: a hand tool (hammer, file, drill) in one hand and one workpiece in the other.
  *
+ * <p>Shaping by a blow is done in the hand only on a cold-workable metal; a hot-working one is the bench's work session.
+ *
  * <p>Holding right click takes the workpiece into the tool ({@code HAND_WORK}) and lands one stroke every
  * {@link ItemTuning#HAND_STROKE_TICKS} ticks, each the same blow a machine lands ({@link Deforming#apply} or
  * {@link Removing#apply}: work per stroke is St over the material's hardness). It runs on while strokes land, past
@@ -73,6 +75,10 @@ public final class HandWork {
         // Nowhere to put what the work drives out (a bloom's slag): that is the anvil's shingling, not a swing in the hand.
         var entry = DeformationTable.get().find(workpiece, handTool.getOperation(tool));
         if (entry.isPresent() && !entry.get().byproduct().isEmpty())
+            return null;
+        // A metal that must be hot to work (iron, steel) is the bench's: the smithing table and the anvil play it as a session (PartBenchMenu.beginWork).
+        // A cold-workable one (copper, bronze) is still hammered in the hand, which is how the first plate, and so the first bench, is made.
+        if (entry.isPresent() && entry.get().isHotWorking())
             return null;
         Deforming.Blow blow = Deforming.apply(workpiece, new io.github.soundgoodizerfan.feedback.core.unit.St(handTool.getStrength(tool).value() * held),
                 level, handTool.getOperation(tool));

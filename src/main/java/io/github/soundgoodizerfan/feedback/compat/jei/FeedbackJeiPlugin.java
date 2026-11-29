@@ -690,7 +690,8 @@ public class FeedbackJeiPlugin implements IModPlugin {
         registration.addRecipeCatalysts(ResearchCategory.TYPE, FModular.RESEARCH_TABLE_ITEM.get());
         registration.addRecipeCatalysts(DeformationCategory.TYPE,
                 FItems.TILT_HAMMER.get(), FItems.MECHANICAL_HAMMER.get(), FItems.WIRE_DRAWER.get(),
-                FItems.ROLLING_MILL.get(), FItems.MECHANICAL_PRESS.get(), FModular.HAFTED_TOOL.get());
+                FItems.ROLLING_MILL.get(), FItems.MECHANICAL_PRESS.get(), FModular.HAFTED_TOOL.get(),
+                FModular.SMITHING_TABLE_ITEM.get(), FModular.ANVIL_ITEM.get());
         registration.addRecipeCatalysts(RemovalCategory.TYPE,
                 FItems.DRILL_PRESS.get(), FItems.LATHE.get(), FItems.GRINDING_WHEEL.get());
         registration.addRecipeCatalysts(BrewingIngredientCategory.TYPE, FItems.BREWING_STAND.get());

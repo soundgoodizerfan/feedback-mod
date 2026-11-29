@@ -14,6 +14,10 @@ import io.github.soundgoodizerfan.feedback.machine.hammer.MechanicalHammerBlockE
 import io.github.soundgoodizerfan.feedback.machine.linkage.CrankLinkageBlockEntity;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.process.Cooking;
+import io.github.soundgoodizerfan.feedback.process.Deformation;
+import io.github.soundgoodizerfan.feedback.process.DeformationTable;
+import io.github.soundgoodizerfan.feedback.process.Deforming;
+import io.github.soundgoodizerfan.feedback.process.Operation;
 import io.github.soundgoodizerfan.feedback.process.FoodCut;
 import io.github.soundgoodizerfan.feedback.process.FoodKnead;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
@@ -878,7 +882,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
         if (materials.isEmpty() || types.isEmpty())
             return ItemStack.EMPTY;
         return switch (c) {
-            case STOCK -> option(level).filter(o -> PartBenchShaping.check(station, o, stock(), extras(level), materials, level, aimScale(o))
+            case STOCK -> option(level).filter(o -> !worked(o)).filter(o -> PartBenchShaping.check(station, o, stock(), extras(level), materials, level, aimScale(o))
                     .map(s -> PartBenchShaping.strongEnough(station, o, s, strikes())).orElse(true)).map(o -> remembered(PartBenchShaping.make(station, o, stock(), extras(level), materials, level, aimScale(o), built(level, o, 1f, 0)), o)).orElse(ItemStack.EMPTY);
             default -> ItemStack.EMPTY;
         };
@@ -1582,6 +1586,185 @@ public class PartBenchMenu extends AbstractContainerMenu {
         refresh(true);
     }
 
+    // --- work sessions, from the screen --------------------------------------------------------
+
+    /** A work session begun: what is worked, when, how hot the stock was, and the set-up picks. */
+    private record Work(boolean stock, int index, long started, float temperature, int orient, int clamp) { }
+
+    private static final java.util.Map<java.util.UUID, Work> WORKS = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** What a session works, as the screen and the server both find it. */
+    private record Job(Material material, int blows, PartBenchShaping.Option option, PartBenchShaping.Stock stock, Deformation entry) { }
+
+    /** Whether the shape is worked in a session here: a metal bench, a shape with axes to measure, a laid one. */
+    public boolean worked(PartBenchShaping.Option option) {
+        return station.smiths() && !option.forged() && !PartBenchShaping.aimable(option).isEmpty();
+    }
+
+    /** The work of shape {@code index} (or the centre stack turned by a blow, when {@code stockForm}), if the bench, hammer and stock are as it needs. */
+    private Optional<Job> job(Level level, boolean stockForm, int index) {
+        if (!station.smiths() || mode.get() != MODE_PART || !hasHammer())
+            return Optional.empty();
+        if (stockForm) {
+            Optional<Material.Located> stuff = stuff(level);
+            Optional<Deformation> entry = DeformationTable.get().find(centreStack(), Operation.BLOW);
+            if (stuff.isEmpty() || entry.isEmpty() || !entry.get().byproduct().isEmpty())
+                return Optional.empty();
+            Material material = stuff.get().material();
+            WorkSession.Setup setup = new WorkSession.Setup(material, strikes(), 0f, hold(), WorkSession.wobble(0), 1f);
+            if (Deformation.landed(strikes().heavy(), material.hardness()) <= 0)
+                return Optional.empty();
+            int blows = WorkSession.stockBlows(setup, entry.get());
+            return blows > WorkSession.MAX_BLOWS ? Optional.empty() : Optional.of(new Job(material, blows, null, null, entry.get()));
+        }
+        List<PartBenchShaping.Option> options = PartBenchShaping.options(shapes(level));
+        if (index < 0 || index >= options.size() || !worked(options.get(index))
+                || !(BuiltInRegistries.ITEM.get(options.get(index).shaping().item()) instanceof ModularPartItem))
+            return Optional.empty();
+        PartBenchShaping.Option o = options.get(index);
+        return PartBenchShaping.check(station, o, stock(), index == picked() ? extras(level) : List.of(), ClientMaterials.on(level), level,
+                        index == picked() ? aimScale(o) : 1f)
+                .filter(s -> PartBenchShaping.strongEnough(station, o, s, strikes()))
+                .map(s -> new Job(s.what().material(), WorkSession.partBlows(o.cells()), o, s, null));
+    }
+
+    /** The blows a session of shape {@code index} asks for, or 0 when none can start: the screen's count of how many to play. */
+    public int workBlows(Level level, boolean stockForm, int index) {
+        return job(level, stockForm, index).map(Job::blows).orElse(0);
+    }
+
+    /**
+     * The player began a session. The server notes when, how hot the stock is and the set-up, so the finish is replayed against the same heat
+     * clock and one sent faster than it could be played is refused.
+     */
+    public void beginWork(ServerPlayer server, boolean stockForm, int index, int orient, int clamp) {
+        Level level = server.level();
+        WORKS.remove(server.getUUID());
+        Optional<Job> job = job(level, stockForm, index);
+        if (job.isEmpty()) {
+            io.github.soundgoodizerfan.feedback.net.HudReadoutPayload.send(server, Component.translatable("work.feedback.refused"), 60);
+            return;
+        }
+        float temperature = stockForm ? io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat.get(centreStack(), level).value() : job.get().stock().coldest();
+        if (!ForgeRhythm.workable(job.get().material(), temperature, hold())) {
+            io.github.soundgoodizerfan.feedback.net.HudReadoutPayload.send(server, Component.translatable("forge.feedback.unworkable"), 60);
+            return;
+        }
+        WORKS.put(server.getUUID(), new Work(stockForm, index, level.getGameTime(), temperature, Math.max(0, orient), clamp == 1 ? 1 : 0));
+    }
+
+    /**
+     * What the player did, replayed. A session sent before its last blow could have been struck is refused; Auto ({@code auto} items asked, at
+     * least 1) grades {@link WorkSession#AUTO_GRADE} and takes as long as its animation, and works as many of the stack as the heat lasts.
+     */
+    public void finishWork(ServerPlayer server, int pull, List<WorkSession.Blow> blows, int auto) {
+        Work begun = WORKS.remove(server.getUUID());
+        Level level = server.level();
+        if (begun == null)
+            return;
+        Optional<Job> job = job(level, begun.stock(), begun.index());
+        if (job.isEmpty()) {
+            io.github.soundgoodizerfan.feedback.net.HudReadoutPayload.send(server, Component.translatable("work.feedback.refused"), 60);
+            return;
+        }
+        Material material = job.get().material();
+        float temperature = begun.stock() ? io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat.get(centreStack(), level).value() : job.get().stock().coldest();
+        long elapsed = level.getGameTime() - begun.started();
+        boolean autoPlay = auto > 0;
+        WorkSession.Setup setup = new WorkSession.Setup(material, strikes(), begun.temperature(), hold(), WorkSession.wobble(begun.clamp()), WorkSession.cooling(begun.clamp()));
+        int need = job.get().blows();
+        float grade;
+        int wu = 0, wasted = 0, items = 1;
+        if (autoPlay) {
+            items = Math.max(1, Math.min(64, auto));
+            if (elapsed < WorkSession.autoTicks(items) - 10) {
+                io.github.soundgoodizerfan.feedback.net.HudReadoutPayload.send(server, Component.translatable("work.feedback.refused"), 60);
+                return;
+            }
+            int[] live = ForgeRhythm.live(material, begun.temperature(), hold());
+            if (live[1] != Integer.MAX_VALUE)
+                items = Math.min(items, (int) (live[1] / WorkSession.cooling(begun.clamp())) / WorkSession.AUTO_TICKS_PER_ITEM + 1);
+            grade = WorkSession.AUTO_GRADE;
+        } else {
+            if (blows.size() < need) {
+                io.github.soundgoodizerfan.feedback.net.HudReadoutPayload.send(server, Component.translatable("work.feedback.refused"), 60);
+                return;
+            }
+            blows = blows.subList(0, need);
+            int last = blows.get(blows.size() - 1).tick() + Math.max(0, pull);
+            if (last > elapsed + 10) {
+                io.github.soundgoodizerfan.feedback.net.HudReadoutPayload.send(server, Component.translatable("work.feedback.refused"), 60);
+                return;
+            }
+            WorkSession.Result r = WorkSession.replay(setup, pull, blows);
+            grade = r.grade();
+            wu = r.wu();
+            wasted = r.wasted();
+        }
+        int made = begun.stock() ? finishStock(server, job.get(), setup, begun, autoPlay, items, wu, autoPlay ? items * WorkSession.AUTO_TICKS_PER_ITEM : (int) elapsed) : finishParts(server, job.get(), begun, grade, items);
+        if (made <= 0) {
+            io.github.soundgoodizerfan.feedback.net.HudReadoutPayload.send(server, Component.translatable("work.feedback.nothing"), 60);
+            return;
+        }
+        wearHammer(1 + wasted + made / 4);
+        level.playSound(null, pos, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.5f, 1.2f);
+        Component said = Component.translatable(autoPlay ? "work.feedback.auto" : "work.feedback.grade." + Math.min(3, (int) ((1f - grade) * 4f)), made);
+        io.github.soundgoodizerfan.feedback.net.HudReadoutPayload.send(server, said, 80);
+        refresh(true);
+    }
+
+    /** Make up to {@code items} parts of the session's shape from the stock; returns how many. */
+    private int finishParts(ServerPlayer server, Job job, Work begun, float grade, int items) {
+        Level level = server.level();
+        int made = 0;
+        PartBenchShaping.Option option = job.option();
+        Optional<Job> now = Optional.of(job);
+        while (made < items && now.isPresent()) {
+            PartBenchShaping.Stock stock = now.get().stock();
+            net.minecraft.util.RandomSource random = net.minecraft.util.RandomSource.create(level.getGameTime() * 31L + player.getUUID().hashCode() + made);
+            Map<String, Float> axes = PartBenchShaping.asBuilt(option, aimed(option), WorkSession.spread(grade), begun.orient() - 1, random);
+            Optional<ItemStack> part = PartBenchShaping.part(option, stock, 0, 1f, axes, level).map(s -> remembered(s, option));
+            if (part.isEmpty())
+                break;
+            spend(PartBenchBlockEntity.TOOL, stock, server);
+            server.getInventory().placeItemBackInInventory(PartBenchShaping.finished(option, stock, part.get(), ClientMaterials.on(level), level));
+            made++;
+            now = job(level, false, begun.index());
+        }
+        return made;
+    }
+
+    /**
+     * Turn up to {@code items} of the centre stack through the blow's deformation. A played session puts in the Wu that landed (surplus runs on
+     * into the next form, short leaves the piece part-worked); Auto overshoots by {@link ModularTuning#AUTO_OVERSHOOT} of the work, a sloppy job.
+     */
+    private int finishStock(ServerPlayer server, Job job, WorkSession.Setup setup, Work begun, boolean autoPlay, int items, int wu, int endTick) {
+        Level level = server.level();
+        ItemStack centre = centreStack();
+        int made = 0;
+        while (made < items && !centre.isEmpty()) {
+            Optional<Deformation> entry = DeformationTable.get().find(centre, Operation.BLOW);
+            if (entry.isEmpty())
+                break;
+            int put = autoPlay ? Math.round(entry.get().work() * (1f + ModularTuning.AUTO_OVERSHOOT)) : wu;
+            ItemStack piece = centre.copyWithCount(1);
+            io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat.set(piece, new io.github.soundgoodizerfan.feedback.core.unit.Tu(begun.temperature()), level);
+            Deforming.Blow blow = Deforming.apply(piece, new io.github.soundgoodizerfan.feedback.core.unit.St(put * setup.material().hardness().value()), level, Operation.BLOW);
+            if (!blow.landed())
+                break;
+            ItemStack out = blow.result();
+            io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat.set(out, new io.github.soundgoodizerfan.feedback.core.unit.Tu(
+                    WorkSession.temperatureAt(setup, endTick)), level);
+            centre.shrink(1);
+            server.getInventory().placeItemBackInInventory(out);
+            if (!blow.byproduct().isEmpty())
+                server.getInventory().placeItemBackInInventory(blow.byproduct().copy());
+            made++;
+        }
+        table.setChanged();
+        return made;
+    }
+
     // --- shingling, from the screen ------------------------------------------------------------
 
     /** A shingling in play: when it began, how hot the bloom was, and what it began as, so the finish names the same piece. */
@@ -1757,6 +1940,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
         if (dish)
             clearContainer(player, paper);
         SHINGLES.remove(player.getUUID());
+        WORKS.remove(player.getUUID());
         ForgeRhythm.end(player.getUUID());
     }
 
