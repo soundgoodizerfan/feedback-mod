@@ -35,7 +35,9 @@ final class CutPanel implements WorkPanel {
 
     private enum Phase { NONE, SETUP, PLAY, AUTO, DONE }
 
-    private static final int BTN_W = 80, BTN_H = 14, SLAM_TICKS = 4, RAISED = 38, REST = -32, PIECE_LEN = 200, BLADE_DX = 66;
+    private static final int BTN_W = 80, BTN_H = 14, SLAM_TICKS = 4, PIECE_LEN = 200, BLADE_DX = 66, COUNTDOWN = 30;
+    /** The axe's angle, clockwise degrees, resting on the board and lifted full; its head is this far from the hand that holds it, in pixels. */
+    private static final float REST = -82f, RAISED = 35f, TOOL_SCALE = 2.6f, REACH = 16.3f * TOOL_SCALE;
 
     private final BenchScreen host;
     private final SceneFx fx = new SceneFx();
@@ -58,8 +60,7 @@ final class CutPanel implements WorkPanel {
     private int slam, slamAim;
     private float slamFrom = REST;
     // The drag in flight.
-    private int pressX, pressY, progress;
-    private float feed;
+    private int progress;
     private final net.minecraft.util.RandomSource shake = net.minecraft.util.RandomSource.create();
 
     CutPanel(BenchScreen host) {
@@ -150,11 +151,6 @@ final class CutPanel implements WorkPanel {
         return Mth.clamp((int) ((mouseX() - boardX()) / boardW() * CutGames.BOARD), 0, CutGames.BOARD);
     }
 
-    /** How far the piece sits off the blade, pixels (what the server grades): the mouse's travel since it was pressed, starting level with the line. */
-    private int lateralNow() {
-        return Mth.clamp((int) (mouseY() - pressY - CutGames.curve(seed, cells, 0)), -60, 60);
-    }
-
     // --- play --------------------------------------------------------------------------------------
 
     @Override
@@ -174,7 +170,7 @@ final class CutPanel implements WorkPanel {
             if (ticks % 4 == 0)
                 GuiSkin.play(drag ? SoundEvents.GRINDSTONE_USE : SoundEvents.WOOD_HIT, 0.9f + (ticks % 8) * 0.02f);
             if (drag)
-                spray(shake.nextInt(9) - 4);
+                spray(shake.nextInt(9) - 4 + 2 * Mth.sin(ticks * 0.4f));
             else if (ticks % 6 == 0 && slam == 0) {
                 slamFrom = RAISED - 8;
                 slamAim = shake.nextInt(CutGames.BOARD);
@@ -192,30 +188,28 @@ final class CutPanel implements WorkPanel {
             if (held % 3 == 0)
                 GuiSkin.play(SoundEvents.NOTE_BLOCK_BASS.value(), 0.6f + 1.2f * charge() / CutGames.FULL);
         }
-        if (drag && holding)
+        if (drag)
             dragTick();
     }
 
+    /** The piece's lateral offset from the blade the player is holding it at, pixels: the mouse's height against the line the piece starts on. */
+    private int lateralNow() {
+        return Mth.clamp((int) (mouseY() - (sy() + 64) - CutGames.curve(seed, cells, 0)), -60, 60);
+    }
+
+    /** The saw feeds the piece by itself, one sample's step at a time after a short count in; the player only steers. */
     private void dragTick() {
-        int target = Mth.clamp((int) ((mouseX() - pressX) / PIECE_LEN * CutGames.BOARD), 0, CutGames.BOARD);
-        int before = progress;
-        progress = Math.max(progress, target);
+        if (ticks <= COUNTDOWN || ticks % CutGames.DRAG_SAMPLE_TICKS != 0)
+            return;
         int lateral = lateralNow();
+        aims.add(lateral);
+        progress = Math.min(CutGames.BOARD, Math.round(aims.size() * CutGames.idealStep(material)));
         float err = lateral + CutGames.curve(seed, cells, progress);
-        // 1 is the stock's own pace (its ideal progress per sample, over the ticks one takes); the gauge's middle band.
-        feed = Mth.lerp(0.3f, feed, (progress - before) / (CutGames.idealStep(material) / CutGames.DRAG_SAMPLE_TICKS));
-        if (progress > before)
-            spray(err);
-        if (ticks % CutGames.DRAG_SAMPLE_TICKS == 0) {
-            aims.add(lateral);
-            charges.add(progress);
-            tickList.add(ticks);
-            // The blade's note: low and labouring when pushed too hard, thin when barely feeding, even when it is right.
-            float pitch = feed > 1.5f ? 0.6f : feed < 0.5f ? 1.7f : 1.0f - Mth.clamp(Math.abs(err) / 60f, 0f, 0.3f);
-            GuiSkin.play(stone ? SoundEvents.GRINDSTONE_USE : SoundEvents.WOOD_HIT, pitch);
-            if (progress >= CutGames.BOARD || aims.size() >= CutGames.DRAG_MAX_SAMPLES)
-                finishDrag();
-        }
+        spray(err);
+        // The blade's note: even when on the line, labouring as it strays.
+        GuiSkin.play(stone ? SoundEvents.GRINDSTONE_USE : SoundEvents.WOOD_HIT, 1.0f - Mth.clamp(Math.abs(err) / 60f, 0f, 0.4f));
+        if (progress >= CutGames.BOARD || aims.size() >= CutGames.DRAG_MAX_SAMPLES)
+            finishDrag();
     }
 
     /** Dust (and, off the line, smoke; in stone, sparks) thrown from where the line meets the blade. */
@@ -274,11 +268,9 @@ final class CutPanel implements WorkPanel {
                 phase = Phase.NONE;
             return true;
         }
-        if (phase == Phase.PLAY && button == 0) {
+        if (phase == Phase.PLAY && button == 0 && !drag) {
             holding = true;
             held = 0;
-            pressX = (int) mx;
-            pressY = (int) my;
             return true;
         }
         if (phase == Phase.DONE) {
@@ -290,13 +282,9 @@ final class CutPanel implements WorkPanel {
 
     @Override
     public boolean release(double mx, double my, int button) {
-        if (phase != Phase.PLAY || !holding || button != 0)
+        if (phase != Phase.PLAY || !holding || button != 0 || drag)
             return false;
         holding = false;
-        if (drag) {
-            finishDrag();
-            return true;
-        }
         int c = charge();
         int aim = aimNow();
         aims.add(aim);
@@ -325,8 +313,8 @@ final class CutPanel implements WorkPanel {
 
     private void finishDrag() {
         holding = false;
-        grade = CutGames.drag(material, seed, cells, aims, charges);
-        PacketDistributor.sendToServer(new WorkFinishPayload(host.menu().containerId, -1, tickList, charges, aims, 0));
+        grade = CutGames.drag(material, seed, cells, aims);
+        PacketDistributor.sendToServer(new WorkFinishPayload(host.menu().containerId, -1, List.of(), List.of(), aims, 0));
         phase = Phase.DONE;
     }
 
@@ -431,11 +419,12 @@ final class CutPanel implements WorkPanel {
             g.fill(px(aim) + amp, by - 4, px(aim) + amp + 1, by + 2, host.skin.ink());
             g.fill(x, by - 8, x + 1, by + 4, host.skin.ink());
         }
-        // The axe: head over the aim, handle toward the bottom right; it lifts with the charge and falls on the line.
+        // The axe, in 3D, held by its handle above and to the right: the head comes down on the aim (or where the swing lands), lifting as it charges.
         ItemStack axe = host.menu().hammer();
-        float headX = aim >= 0 ? (slam > 0 ? Mth.lerp(Mth.clamp((SLAM_TICKS - slam + partial) / SLAM_TICKS, 0f, 1f), px(aimLast()), px(slamAim)) : px(aim)) : bx + bw / 2f;
-        float pivotX = headX + 79, pivotY = by - 4 + 21;
-        SceneFx.item(g, axe, pivotX - 40f, pivotY - 40f, 5f, angle(partial), pivotX, pivotY, true);
+        float hitX = aim >= 0 ? (slam > 0 ? Mth.lerp(Mth.clamp((SLAM_TICKS - slam + partial) / SLAM_TICKS, 0f, 1f), px(aimLast()), px(slamAim)) : px(aim)) : bx + bw / 2f;
+        float hitY = by - 2;
+        float handX = hitX - REACH * Mth.cos((float) Math.toRadians(132.5 - REST)), handY = hitY + REACH * Mth.sin((float) Math.toRadians(132.5 - REST));
+        SceneFx.item3d(g, axe, handX - 8f * TOOL_SCALE, handY - 8f * TOOL_SCALE, TOOL_SCALE, angle(partial), handX, handY, true, -18f, 0f);
         // The charge bar (right): the band starts at what this wood wants.
         int barY = sy + 14, barH = sh - 36, need = CutGames.need(material);
         SceneFx.vbar(g, host.skin, sx + sw - 28, barY, 14, barH, holding ? charge() / (float) CutGames.FULL : 0f, need / (float) CutGames.FULL,
@@ -464,10 +453,10 @@ final class CutPanel implements WorkPanel {
         g.fill(bladeX - 1, sy + 24, bladeX + 1, table + 14, 0xFFB8BCC4);
         for (int y = sy + 24; y < table + 14; y += 3)
             g.fill(bladeX + 1, y, bladeX + 2, y + 1, 0xFF8A8E96);
-        float spin = (ticks + partial) * (phase == Phase.PLAY && holding || phase == Phase.AUTO ? 40f : 8f);
-        SceneFx.item(g, host.menu().hammer(), bladeX, sy + 22, 3.6f, spin, bladeX, sy + 22);
+        float spin = (ticks + partial) * (phase == Phase.PLAY || phase == Phase.AUTO ? 40f : 8f);
+        SceneFx.item3d(g, host.menu().hammer(), bladeX, sy + 22, 3.0f, spin, bladeX, sy + 22, false, 0f, 0f);
         // The piece: its length slides through the blade as it is fed; its drawn line is what the blade must follow.
-        int lateral = phase == Phase.PLAY && holding ? lateralNow() : phase == Phase.AUTO ? Math.round(-CutGames.curve(seed, cells, progress)) : 0;
+        int lateral = phase == Phase.PLAY ? lateralNow() : phase == Phase.AUTO ? Math.round(-CutGames.curve(seed, cells, progress)) : 0;
         float pieceY = table + 2 + lateral + CutGames.curve(seed, cells, 0);
         float lead = bladeX + progress / (float) CutGames.BOARD * PIECE_LEN, trail = lead - PIECE_LEN;
         int top = Math.round(pieceY) - 11, bottom = Math.round(pieceY) + 11;
@@ -488,14 +477,11 @@ final class CutPanel implements WorkPanel {
         float err = lateral + CutGames.curve(seed, cells, progress);
         int ec = Math.abs(err) < CutGames.lateralMax(material) / 3f ? host.skin.accent() : host.skin.warn();
         g.fill(bladeX - 3, table - 1, bladeX + 4, table + 2, ec);
-        // The feed gauge: the stock's own pace is the middle band.
-        int gx = sx + sw / 2 - 70, gy = sy + sh - 38;
-        host.skin.inset(g, gx - 1, gy - 1, 142, 9);
-        g.fill(gx + 52, gy, gx + 88, gy + 7, 0x60000000 | host.skin.accent() & 0xFFFFFF);
-        int mk = gx + Mth.clamp(Math.round(feed * 70f), 2, 138);
-        g.fill(mk, gy - 2, mk + 2, gy + 9, host.skin.ink());
-        Component feedLabel = Component.translatable("work.feedback.bar.feed");
-        g.drawString(font, feedLabel, gx + 71 - font.width(feedLabel) / 2, gy - 11, host.skin.dim(), false);
+        // The count in, then the saw has it: the piece feeds itself.
+        if (phase == Phase.PLAY && ticks <= COUNTDOWN) {
+            Component count = Component.literal(String.valueOf(Math.max(1, 1 + (COUNTDOWN - ticks) / 10)));
+            g.drawString(font, count, sx + sw / 2 - font.width(count) / 2, sy + 40, host.skin.accent(), true);
+        }
     }
 
     private void button(GuiGraphics g, int x, int y, Component label, boolean active) {

@@ -82,6 +82,46 @@ final class SceneFx {
     }
 
     /**
+     * Draw {@code stack}'s real model, in 3D, {@code scale} times its size (1 is 16 pixels): turned {@code rotZ} degrees clockwise about (px, py)
+     * with its centre at (cx, cy), {@code flip}ped left to right, and tilted {@code tiltY} about its own upright axis and {@code tiltX} about
+     * its own horizontal one, so a flat tool shows its thickness and a block (an anvil) its sides.
+     */
+    static void item3d(GuiGraphics g, ItemStack stack, float cx, float cy, float scale, float rotZ, float px, float py, boolean flip, float tiltY, float tiltX) {
+        if (stack.isEmpty())
+            return;
+        var mc = net.minecraft.client.Minecraft.getInstance();
+        var model = mc.getItemRenderer().getModel(stack, mc.level, mc.player, 0);
+        var pose = g.pose();
+        pose.pushPose();
+        pose.translate(px, py, 150);
+        pose.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(rotZ));
+        pose.translate(cx - px, cy - py, 0);
+        if (flip)
+            pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180));
+        pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(tiltY));
+        pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(tiltX));
+        pose.scale(16f * scale, -16f * scale, 16f * scale);
+        boolean flat = !model.usesBlockLight();
+        if (flat)
+            com.mojang.blaze3d.platform.Lighting.setupForFlatItems();
+        mc.getItemRenderer().render(stack, net.minecraft.world.item.ItemDisplayContext.GUI, false, pose, g.bufferSource(), 15728880,
+                net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, model);
+        g.flush();
+        if (flat)
+            com.mojang.blaze3d.platform.Lighting.setupFor3DItems();
+        pose.popPose();
+    }
+
+    /** A ring squashed to an ellipse (the anvil face seen from above), drawn as dots; for shockwaves. */
+    static void ellipse(GuiGraphics g, float cx, float cy, float radius, float squash, int argb) {
+        for (int a = 0; a < 360; a += 6) {
+            float rad = (float) Math.toRadians(a);
+            int x = Math.round(cx + Mth.cos(rad) * radius), y = Math.round(cy + Mth.sin(rad) * radius * squash);
+            g.fill(x, y, x + 2, y + 1, argb);
+        }
+    }
+
+    /**
      * A tall bar: filled from the bottom to {@code fill}, with a bright band from {@code lo} to {@code hi} (0 to 1) and pointers at its edges; the
      * band glows when the fill is inside it. Ticks every tenth.
      */

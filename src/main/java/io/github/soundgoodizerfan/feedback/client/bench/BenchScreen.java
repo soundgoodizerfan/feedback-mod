@@ -325,6 +325,7 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
             forge.tick();
         if (shingle != null)
             shingle.tick();
+        menu.setScene(busy());
         if (strike != null)
             strike.tick();
         if (cut != null)

@@ -39,10 +39,6 @@ public final class CutGames {
     public static final int DRAG_SAMPLE_TICKS = 2, DRAG_MAX_SAMPLES = 60;
     /** Drag: a guide line within this many pixels either side, at its widest and its narrowest (the hardest stone). */
     public static final int LATERAL_WIDE = 40, LATERAL_NARROW = 12;
-    /** Drag: how far off the ideal pace, as a share of it, grades zero. */
-    public static final float PACE_TOLERANCE = 0.8f;
-    /** Drag: the progress, over {@link #BOARD}, a drag must reach to count as through. */
-    public static final int THROUGH = 900;
 
     /** How many swings a part of {@code cells} cells asks for. */
     public static int swings(int cells) {
@@ -109,25 +105,24 @@ public final class CutGames {
         return amp * (float) (Math.sin(Math.PI * 2 * (waves * t + phase)) * 0.7 + Math.sin(Math.PI * 2 * (waves * 2.3f * t + phase * 3)) * 0.3);
     }
 
+    /** How many samples a drag asks for: the piece is fed through at the stock's own pace, one {@link #idealStep} a sample. */
+    public static int dragSamples(Material material) {
+        return Math.min(DRAG_MAX_SAMPLES, (int) Math.ceil(BOARD / idealStep(material)));
+    }
+
     /**
-     * The grade of a drag (a band saw: the blade stands still and the piece is steered so its drawn line passes through it): {@code lateral} is
-     * how far the piece sat off the blade each sample (pixels), {@code progress} how far through it was (0 to {@link #BOARD}). Cutting along the
-     * line ({@link #curve}) at the stock's own pace ({@link #idealStep}) grades 1; wandering off the line, bogging or rushing the blade, or
-     * stopping short grades less.
+     * The grade of a drag (a band saw): the piece is fed through the blade by itself at the stock's own pace, so the sample {@code i} is at
+     * progress {@code (i + 1) * idealStep}; {@code lateral} is how far the piece sat off the blade at each (pixels), and the player's job is
+     * to steer so the drawn line ({@link #curve}) runs through it. Graded on the stray from the line and on how far through it got.
      */
-    public static float drag(Material material, long seed, int cells, List<Integer> lateral, List<Integer> progress) {
-        int n = Math.min(lateral.size(), progress.size());
+    public static float drag(Material material, long seed, int cells, List<Integer> lateral) {
+        int n = lateral.size();
         if (n < 3)
             return 0f;
-        float stray = 0;
+        float ideal = idealStep(material), stray = 0;
         for (int i = 0; i < n; i++)
-            stray += Math.abs(lateral.get(i) + curve(seed, cells, progress.get(i)));
+            stray += Math.abs(lateral.get(i) + curve(seed, cells, Math.round((i + 1) * ideal)));
         float line = Math.max(0f, 1f - stray / n / lateralMax(material));
-        float ideal = idealStep(material), off = 0;
-        for (int i = 1; i < n; i++)
-            off += Math.abs(progress.get(i) - progress.get(i - 1) - ideal) / ideal;
-        float pace = Math.max(0f, 1f - off / (n - 1) / PACE_TOLERANCE);
-        float through = Math.min(1f, progress.get(n - 1) / (float) THROUGH);
-        return line * pace * through;
+        return line * Math.min(1f, n / (float) dragSamples(material));
     }
 }
