@@ -1,8 +1,275 @@
 {
-  "parent": "block/cube_bottom_top",
-  "textures": {
-    "top": "feedback:block/housing_iron",
-    "bottom": "feedback:block/housing_iron",
-    "side": "feedback:block/copper_coil_side"
+ "parent": "block/block",
+ "textures": {
+  "tint": "feedback:block/tint_metal",
+  "particle": "feedback:block/tint_metal"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    3,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#tint",
+     "tintindex": 0
+    },
+    "south": {
+     "texture": "#tint",
+     "tintindex": 0
+    },
+    "west": {
+     "texture": "#tint",
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#tint",
+     "tintindex": 0
+    },
+    "up": {
+     "texture": "#tint",
+     "tintindex": 0
+    },
+    "down": {
+     "texture": "#tint",
+     "tintindex": 0
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    13,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#tint",
+     "tintindex": 0
+    },
+    "south": {
+     "texture": "#tint",
+     "tintindex": 0
+    },
+    "west": {
+     "texture": "#tint",
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#tint",
+     "tintindex": 0
+    },
+    "up": {
+     "texture": "#tint",
+     "tintindex": 0
+    },
+    "down": {
+     "texture": "#tint",
+     "tintindex": 0
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    13,
+    5
+   ],
+   "to": [
+    5,
+    16,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#tint",
+     "tintindex": 0
+    },
+    "south": {
+     "texture": "#tint",
+     "tintindex": 0
+    },
+    "west": {
+     "texture": "#tint",
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#tint",
+     "tintindex": 0
+    },
+    "up": {
+     "texture": "#tint",
+     "tintindex": 0
+    },
+    "down": {
+     "texture": "#tint",
+     "tintindex": 0
+    }
+   }
+  },
+  {
+   "from": [
+    11,
+    13,
+    5
+   ],
+   "to": [
+    16,
+    16,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#tint",
+     "tintindex": 0
+    },
+    "south": {
+     "texture": "#tint",
+     "tintindex": 0
+    },
+    "west": {
+     "texture": "#tint",
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#tint",
+     "tintindex": 0
+    },
+    "up": {
+     "texture": "#tint",
+     "tintindex": 0
+    },
+    "down": {
+     "texture": "#tint",
+     "tintindex": 0
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    3,
+    0
+   ],
+   "to": [
+    16,
+    13,
+    2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#tint",
+     "tintindex": 0
+    },
+    "south": {
+     "texture": "#tint",
+     "tintindex": 0
+    },
+    "west": {
+     "texture": "#tint",
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#tint",
+     "tintindex": 0
+    },
+    "up": {
+     "texture": "#tint",
+     "tintindex": 0
+    },
+    "down": {
+     "texture": "#tint",
+     "tintindex": 0
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    3,
+    2
+   ],
+   "to": [
+    2,
+    13,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#tint",
+     "tintindex": 1
+    },
+    "south": {
+     "texture": "#tint",
+     "tintindex": 1
+    },
+    "west": {
+     "texture": "#tint",
+     "tintindex": 1
+    },
+    "east": {
+     "texture": "#tint",
+     "tintindex": 1
+    },
+    "up": {
+     "texture": "#tint",
+     "tintindex": 1
+    },
+    "down": {
+     "texture": "#tint",
+     "tintindex": 1
+    }
+   }
+  },
+  {
+   "from": [
+    14,
+    3,
+    2
+   ],
+   "to": [
+    16,
+    13,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#tint",
+     "tintindex": 1
+    },
+    "south": {
+     "texture": "#tint",
+     "tintindex": 1
+    },
+    "west": {
+     "texture": "#tint",
+     "tintindex": 1
+    },
+    "east": {
+     "texture": "#tint",
+     "tintindex": 1
+    },
+    "up": {
+     "texture": "#tint",
+     "tintindex": 1
+    },
+    "down": {
+     "texture": "#tint",
+     "tintindex": 1
+    }
+   }
   }
+ ]
 }

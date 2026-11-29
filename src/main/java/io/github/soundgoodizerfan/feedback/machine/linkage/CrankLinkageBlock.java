@@ -97,6 +97,12 @@ public class CrankLinkageBlock extends Block implements EntityBlock, Rotatable {
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
+    @Override
+    protected boolean triggerEvent(BlockState state, Level level, BlockPos pos, int id, int param) {
+        BlockEntity be = level.getBlockEntity(pos);
+        return be != null && be.triggerEvent(id, param);
+    }
+
     /** The linkage's load is the machine in front of it, so placing or removing that machine
      * changes the network's ledger. */
     @Override

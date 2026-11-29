@@ -152,6 +152,9 @@ public class BreakerBlockEntity extends ElectricNode implements Switchable, Weld
             condition = Math.max(ElectricMachineTuning.BREAKER_CONDITION_FLOOR, condition - ElectricMachineTuning.BREAKER_ARC_WEAR_PER_AMP * getAmps());
         closed = engaged;
         setChanged();
+        // The knife switch on the front shows it. The flash above may have taken the block.
+        if (!isRemoved() && getBlockState().hasProperty(BreakerBlock.OPEN))
+            level.setBlock(worldPosition, getBlockState().setValue(BreakerBlock.OPEN, !closed), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
         ElectricPropagator.reconnect(level, worldPosition);
     }
 

@@ -38,7 +38,22 @@ import net.minecraft.world.level.block.state.BlockState;
  * voltage. An ingot of the anode metal used on the block restores part of it, so the running cost is
  * a real item. The remaining anode travels with the mined block.
  */
-public class GalvanicCellBlockEntity extends ElectricNode {
+public class GalvanicCellBlockEntity extends ElectricNode implements io.github.soundgoodizerfan.feedback.modular.bake.FigureHolder {
+
+    @Override
+    public FigureStore figures() {
+        return figures;
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
+    }
+
+    @Override
+    public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+    }
 
     private int figuresGeneration = -1;
     private boolean paired;

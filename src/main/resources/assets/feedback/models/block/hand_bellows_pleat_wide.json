@@ -1,0 +1,42 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "wood": "feedback:block/plank_plywood",
+  "leather": "feedback:block/bellows_leather",
+  "particle": "feedback:block/plank_plywood"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    2,
+    3
+   ],
+   "to": [
+    13,
+    3,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#leather"
+    },
+    "south": {
+     "texture": "#leather"
+    },
+    "west": {
+     "texture": "#leather"
+    },
+    "east": {
+     "texture": "#leather"
+    },
+    "up": {
+     "texture": "#leather"
+    },
+    "down": {
+     "texture": "#leather"
+    }
+   }
+  }
+ ]
+}

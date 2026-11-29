@@ -120,6 +120,8 @@ public class RollingMillBlock extends Block implements EntityBlock, Rotatable {
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide ? null : (l, p, s, be) -> ((RollingMillBlockEntity) be).tickServer();
+        return level.isClientSide
+                ? (l, p, s, be) -> ((RollingMillBlockEntity) be).tickClient()
+                : (l, p, s, be) -> ((RollingMillBlockEntity) be).tickServer();
     }
 }

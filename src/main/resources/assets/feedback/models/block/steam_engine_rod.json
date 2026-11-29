@@ -1,0 +1,41 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "bronze": "feedback:block/bronze_sheet",
+  "particle": "feedback:block/wrought_casing"
+ },
+ "elements": [
+  {
+   "from": [
+    6.5,
+    5.25,
+    7.25
+   ],
+   "to": [
+    13.25,
+    6.75,
+    8.75
+   ],
+   "faces": {
+    "north": {
+     "texture": "#bronze"
+    },
+    "south": {
+     "texture": "#bronze"
+    },
+    "west": {
+     "texture": "#bronze"
+    },
+    "east": {
+     "texture": "#bronze"
+    },
+    "up": {
+     "texture": "#bronze"
+    },
+    "down": {
+     "texture": "#bronze"
+    }
+   }
+  }
+ ]
+}

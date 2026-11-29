@@ -22,6 +22,8 @@ The bellows is driven by strokes from a [Crank Linkage](Crank_Linkage.md), the s
 
 It blows into everything it touches, sharing each stroke between them.
 
+The bellows has a **push board**, leather pleats and a back board with a nozzle. The push board turns to face a linkage pointing at the bellows, and the ram pushes it in time with each stroke. Which way the nozzle points makes no difference to where the air goes. A linkage pointing in from any side drives the bellows.
+
 A hand crank cannot drive it: the load below is more than a crank supplies. Without a shaft, the [Hand Bellows](Hand_Bellows.md) does the same job when you right-click it, at about half the air a full fire burns.
 
 ## Throw: long is better here

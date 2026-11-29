@@ -19,6 +19,10 @@
         10
       ],
       "faces": {
+        "up": {
+          "texture": "#steel",
+          "uv": [6, 6, 10, 10]
+        },
         "north": {
           "texture": "#baked",
           "uv": [

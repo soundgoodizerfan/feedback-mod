@@ -4,6 +4,10 @@ package io.github.soundgoodizerfan.feedback.client.render;
 
 import io.github.soundgoodizerfan.feedback.core.rotation.Rotatable;
 import io.github.soundgoodizerfan.feedback.core.rotation.RotationNode;
+import io.github.soundgoodizerfan.feedback.client.item.FigureTint;
+import io.github.soundgoodizerfan.feedback.machine.shaft.FlywheelBlock;
+import io.github.soundgoodizerfan.feedback.modular.bake.FigureHolder;
+import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 
 import java.util.function.Consumer;
 
@@ -45,8 +49,12 @@ import net.minecraft.core.Direction;
  */
 public class RotatingVisual extends AbstractBlockEntityVisual<RotationNode> implements SimpleDynamicVisual {
 
-    private final TransformedInstance instance;
+    /** One for the whole model; a modular wheel has one per tint index instead (-1 untinted, then 0 and 1). */
+    private final TransformedInstance[] instances;
     private final Direction.Axis axis;
+    /** The design the instances were last coloured from; it may arrive after the visual is made. */
+    private ModularDesign colouredFor;
+    private boolean coloured;
 
     public RotatingVisual(VisualizationContext context, RotationNode node, float partialTick) {
         super(context, node, partialTick);
@@ -62,11 +70,16 @@ public class RotatingVisual extends AbstractBlockEntityVisual<RotationNode> impl
         // getBlockModel(state) returns already has the blockstate's variant rotation baked into
         // it, so it points along its axis and only the spin is left to do.
         BakedModel baked = Minecraft.getInstance().getBlockRenderer().getBlockModel(blockState);
-        instance = instancerProvider()
-                .instancer(InstanceTypes.TRANSFORMED, new BakedModelBuilder(baked).build())
-                .createInstance();
-
-        instance.light(computePackedLight());
+        BakedModel[] models = blockState.getBlock() instanceof FlywheelBlock
+                ? new BakedModel[]{new TintSlice(baked, -1), new TintSlice(baked, 0), new TintSlice(baked, 1)}
+                : new BakedModel[]{baked};
+        instances = new TransformedInstance[models.length];
+        for (int i = 0; i < models.length; i++) {
+            instances[i] = instancerProvider()
+                    .instancer(InstanceTypes.TRANSFORMED, new BakedModelBuilder(models[i]).build())
+                    .createInstance();
+            instances[i].light(computePackedLight());
+        }
         applyTransform(partialTick);
     }
 
@@ -77,27 +90,45 @@ public class RotatingVisual extends AbstractBlockEntityVisual<RotationNode> impl
     }
 
     private void applyTransform(float partialTick) {
+        applyColours();
         BlockPos origin = getVisualPosition();
-        instance.setIdentityTransform()
-                .translate(origin.getX(), origin.getY(), origin.getZ())
-                .rotateCenteredDegrees(blockEntity.getVisualAngle(partialTick), axis)
-                .setChanged();
+        for (TransformedInstance instance : instances)
+            instance.setIdentityTransform()
+                    .translate(origin.getX(), origin.getY(), origin.getZ())
+                    .rotateCenteredDegrees(blockEntity.getVisualAngle(partialTick), axis)
+                    .setChanged();
+    }
+
+    private void applyColours() {
+        if (instances.length == 1 || !(blockEntity instanceof FigureHolder holder))
+            return;
+        ModularDesign design = holder.figures().design();
+        if (coloured && design == colouredFor)
+            return;
+        coloured = true;
+        colouredFor = design;
+        for (int i = 1; i < instances.length; i++) {
+            int rgb = FigureTint.colour(blockState.getBlock(), design, i - 1);
+            instances[i].color(rgb >> 16 & 255, rgb >> 8 & 255, rgb & 255);
+        }
     }
 
     @Override
     public void updateLight(float partialTick) {
-        relight(instance);
+        relight(instances);
     }
 
     /** Feeds the block-breaking crack overlay, which would otherwise draw on nothing. */
     @Override
     public void collectCrumblingInstances(Consumer<Instance> consumer) {
-        consumer.accept(instance);
+        for (TransformedInstance instance : instances)
+            consumer.accept(instance);
     }
 
     @Override
     protected void _delete() {
-        instance.delete();
+        for (TransformedInstance instance : instances)
+            instance.delete();
     }
 
     /**

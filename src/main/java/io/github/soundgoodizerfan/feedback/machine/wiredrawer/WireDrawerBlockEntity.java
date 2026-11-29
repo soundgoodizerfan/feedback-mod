@@ -32,6 +32,12 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class WireDrawerBlockEntity extends HeadedShopMachineBlockEntity {
 
+    /** The stock lies across the die stand and the drum, whose tops are 11 sixteenths up in the model. */
+    @Override
+    public float workpieceSurface() {
+        return 11.5f / 16f;
+    }
+
     private static final Operation OPERATION = Operation.DRAW;
 
     public WireDrawerBlockEntity(BlockPos pos, BlockState state) {

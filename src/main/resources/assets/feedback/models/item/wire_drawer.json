@@ -1,1 +1,3 @@
-{ "parent": "feedback:block/wire_drawer" }
+{
+ "parent": "feedback:block/wire_drawer_item"
+}

@@ -135,6 +135,8 @@ public class WireDrawerBlock extends Block implements EntityBlock, Rotatable {
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide ? null : (l, p, s, be) -> ((WireDrawerBlockEntity) be).tickServer();
+        return level.isClientSide
+                ? (l, p, s, be) -> ((WireDrawerBlockEntity) be).tickClient()
+                : (l, p, s, be) -> ((WireDrawerBlockEntity) be).tickServer();
     }
 }

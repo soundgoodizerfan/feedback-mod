@@ -6,6 +6,7 @@ import java.util.List;
 
 import com.mojang.serialization.MapCodec;
 import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.core.FacingShapes;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 
 import net.minecraft.core.BlockPos;
@@ -18,6 +19,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.RenderShape;
@@ -27,6 +29,9 @@ import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -40,6 +45,10 @@ import org.jetbrains.annotations.Nullable;
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public class ModularBedBlock extends BedBlock {
+
+    /** The headboard and footboard standing above the mattress, as {@code scripts/early_tlc_models.py} models them, facing north. */
+    private static final VoxelShape[] HEADBOARD = FacingShapes.horizontal(new int[][]{{0, 9, 0, 16, 15, 2}}),
+            FOOTBOARD = FacingShapes.horizontal(new int[][]{{0, 9, 14, 16, 11, 16}});
 
     public ModularBedBlock(Properties properties) {
         super(DyeColor.WHITE, properties);
@@ -59,6 +68,19 @@ public class ModularBedBlock extends BedBlock {
     @Override
     protected RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
+    }
+
+    /** The vanilla bed's outline plus the board at this end. */
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        VoxelShape[] board = state.getValue(PART) == BedPart.HEAD ? HEADBOARD : FOOTBOARD;
+        return Shapes.or(super.getShape(state, level, pos, context), board[state.getValue(FACING).get2DDataValue()]);
+    }
+
+    /** Collision stays the vanilla bed's, so climbing on and waking up beside it work as before. */
+    @Override
+    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return super.getShape(state, level, pos, context);
     }
 
     @Override

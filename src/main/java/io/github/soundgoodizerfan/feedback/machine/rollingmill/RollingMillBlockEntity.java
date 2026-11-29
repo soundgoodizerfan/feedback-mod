@@ -40,6 +40,12 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class RollingMillBlockEntity extends HeadedShopMachineBlockEntity {
 
+    /** The stock lies in the nip between the two rolls of the model. */
+    @Override
+    public float workpieceSurface() {
+        return 9.5f / 16f;
+    }
+
     private static final Operation OPERATION = Operation.ROLL;
 
     @Override
