@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": { "item": "minecraft:leather" },
+    "P": { "tag": "minecraft:planks" },
+    "S": { "item": "minecraft:stick" }
+  },
+  "pattern": [
+    "PSP",
+    "LLL"
+  ],
+  "result": { "count": 1, "id": "feedback:hand_bellows" }
+}

@@ -584,6 +584,20 @@ public final class VesselTuning {
      */
     public static final Mb BELLOWS_MAX_AIR = BELLOWS_AIR_LONG;
 
+    /**
+     * Air in one hand stroke: 20 mB, between the powered bellows' two throws. A stroke takes
+     * {@link #HAND_BELLOWS_RECOVER_TICKS} to refill, so a person who keeps pumping moves 2 mB a
+     * tick, half of the {@link #FIREBOX_AIR_PER_TICK} a full fire burns: hand work reaches a
+     * half-blown fire and only a shaft-driven bellows reaches a full one.
+     */
+    public static final Mb HAND_BELLOWS_AIR = new Mb(20f);
+
+    /** Ticks the hand bellows stays squeezed after a stroke, while its bag refills. */
+    public static final int HAND_BELLOWS_RECOVER_TICKS = 10;
+
+    /** Hunger exhaustion per hand stroke; pumping is work (vanilla sprinting is 0.1 per metre). */
+    public static final float HAND_BELLOWS_EXHAUSTION = 0.05f;
+
     /** Placeholder. Tu past a part's service temperature that costs one flaw when it is dipped (up to the flaw cap). */
     public static final float DIP_FLAW_TU = 300f;
 

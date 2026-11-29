@@ -18,7 +18,7 @@ Place it and give it a redstone signal. It goes off the moment it is powered. Br
 
 ## Where it is allowed
 
-A server switch, **nuclearArms** in the nuclear config file (`feedback-nuclear.toml`), allows it. The switch is off by default. Where it is off, the device sits inert: right-click it and it says **The device is inert here.**, and a redstone signal does nothing.
+A server switch, **nuclearArms** in the nuclear config file (`feedback-nuclear.toml`), allows it. The switch is on by default, and a server can turn it off. Where it is off, the device sits inert: right-click it and it says **The device is inert here.**, and a redstone signal does nothing.
 
 ## What it does
 

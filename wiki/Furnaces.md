@@ -22,7 +22,7 @@ The Kiln, Annealing Furnace and Improved Furnace screens each have their own loo
 
 Anything you take out (by hand or by hopper) comes out **at the temperature it has reached** and starts cooling.
 
-Fuel works like in a [Firebox](Firebox.md): each fuel has its own flame temperature. A [Powered Bellows](Powered_Bellows.md) touching a furnace blows straight into its fire.
+Fuel works like in a [Firebox](Firebox.md): each fuel has its own flame temperature. A [Powered Bellows](Powered_Bellows.md) or a [Hand Bellows](Hand_Bellows.md) touching a furnace blows straight into its fire.
 
 ## Vanilla recipes
 

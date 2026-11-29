@@ -182,7 +182,7 @@ public class FCreativeTabs {
     /** Fluids and gases: move, hold, control, treat, then the oil field. */
     private static final List<DeferredItem<?>> FLUIDS = of(FModular.PUMP, FModular.COMPRESSOR, FItems.VACUUM_PUMP,
             FModular.GAS_TANK, FModular.PRESSURE_VESSEL, FItems.VALVE, FItems.THERMAL_VALVE, FItems.RELIEF_VALVE, FItems.AIR_INTAKE, FItems.RADIATOR_PANEL, FItems.AIR_VALVE,
-            FItems.BELLOWS, FItems.DAMPER, FItems.FLARE, FItems.HYDRIDE_BED, FItems.SCRUBBING_BED, FItems.ESSENTIA_VENT, FItems.ESSENTIA_ADAPTER, FItems.CONDENSER, FItems.REBOILER,
+            FItems.BELLOWS, FItems.HAND_BELLOWS, FItems.DAMPER, FItems.FLARE, FItems.HYDRIDE_BED, FItems.SCRUBBING_BED, FItems.ESSENTIA_VENT, FItems.ESSENTIA_ADAPTER, FItems.CONDENSER, FItems.REBOILER,
             FModular.TRAY, FItems.REACTOR, FModular.GAS_CENTRIFUGE,
             FItems.SEEP, FItems.SOUL_SEEP, FItems.ECHO_SEEP, FItems.NITROGEN_SEEP, FItems.DERRICK_BASE, FItems.DERRICK_CASING, FItems.DERRICK_BIT,
             FItems.WELLHEAD);

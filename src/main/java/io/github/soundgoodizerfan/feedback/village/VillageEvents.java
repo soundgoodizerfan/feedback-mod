@@ -19,7 +19,7 @@ public final class VillageEvents {
 
     public static void onInteract(PlayerInteractEvent.EntityInteract event) {
         if (!(event.getTarget() instanceof AbstractVillager m) || event.getItemStack().getItem() instanceof SpawnEggItem
-                || !m.isAlive() || m.isSleeping() || event.getEntity().isSecondaryUseActive())
+                || !m.isAlive() || m.isSleeping())
             return;
         // A child, an unemployed villager and a nitwit have nothing to deal in; vanilla's own reaction stands.
         if (m instanceof Villager v && (v.isBaby() || v.getVillagerData().getProfession() == VillagerProfession.NONE
