@@ -19,6 +19,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -140,6 +141,11 @@ public final class GunOptionWheel extends Screen {
         return Component.translatable("gui.feedback.gun_option." + switches.get(sliceSwitch[slice]).id());
     }
 
+    private ResourceLocation icon(int slice) {
+        return Feedback.id("textures/gui/gun_option/" + switches.get(sliceSwitch[slice]).id() + "_"
+                + switches.get(sliceSwitch[slice]).states().get(sliceState[slice]) + ".png");
+    }
+
     private static int fade(int argb, float a) {
         return (int) ((argb >>> 24) * a) << 24 | argb & 0xFFFFFF;
     }
@@ -200,8 +206,14 @@ public final class GunOptionWheel extends Screen {
                 g.fill(runX0[r], runY[r], runX1[r], runY[r] + 1, fade((runCode[r] & 1) == 0 ? face : rim, t));
             int lx = (int) Math.round(Math.cos(angle(i)) * LABEL_R), ly = (int) Math.round(Math.sin(angle(i)) * LABEL_R);
             var lines = font.split(stateName(i), 52);
-            for (int l = 0; l < Math.min(2, lines.size()); l++)
-                g.drawCenteredString(font, lines.get(l), lx, ly - Math.min(2, lines.size()) * 5 + l * 10, fade(on ? accent : ink, t));
+            int shown = Math.min(2, lines.size());
+            // The state's glyph sits above its name, white art tinted to the label's colour.
+            int tint = on ? accent : ink;
+            g.setColor((tint >> 16 & 0xFF) / 255f, (tint >> 8 & 0xFF) / 255f, (tint & 0xFF) / 255f, t);
+            g.blit(icon(i), lx - 8, ly - shown * 5 - 14, 0, 0, 16, 16, 16, 16);
+            g.setColor(1f, 1f, 1f, 1f);
+            for (int l = 0; l < shown; l++)
+                g.drawCenteredString(font, lines.get(l), lx, ly - shown * 5 + 6 + l * 10, fade(on ? accent : ink, t));
             g.pose().popPose();
         }
         // The middle names the switch the pointer is over.

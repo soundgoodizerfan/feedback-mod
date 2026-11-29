@@ -20,8 +20,17 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class FissionDeviceBlock extends Block {
 
+    /** Mirrors models/block/fission_device.json: base, posts, lens ring and lid filled in. */
+    private static final net.minecraft.world.phys.shapes.VoxelShape SHAPE = Block.box(1, 0, 1, 15, 14, 15);
+
     public FissionDeviceBlock(Properties properties) {
         super(properties);
+    }
+
+    @Override
+    protected net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
+                                                                  net.minecraft.world.phys.shapes.CollisionContext context) {
+        return SHAPE;
     }
 
     @Override

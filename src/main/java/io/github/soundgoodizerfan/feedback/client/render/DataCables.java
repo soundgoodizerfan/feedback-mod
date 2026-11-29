@@ -17,10 +17,11 @@ import io.github.soundgoodizerfan.feedback.control.data.DataNodeRef;
 import io.github.soundgoodizerfan.feedback.fitting.Fittable;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.core.BlockPos;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.Direction;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
@@ -45,7 +46,8 @@ public final class DataCables {
 
     private static final double RANGE = 48;
     private static final int RESCAN_TICKS = 20, SEGMENTS = 12, COPPER = 0xFFB87333;
-    private static final float SAG_PER_BLOCK = 0.06f, SAG_MAX = 1.5f;
+    private static final float SAG_PER_BLOCK = 0.06f, SAG_MAX = 1.5f, HALF = 0.025f, FERRULE_HALF = 0.045f;
+    private static final int FERRULE = 0x2A2A2A;
 
     private record Cable(Vec3 from, Vec3 to, int colour) {
     }
@@ -75,7 +77,7 @@ public final class DataCables {
         Vec3 camera = event.getCamera().getPosition();
         PoseStack pose = event.getPoseStack();
         MultiBufferSource.BufferSource buffer = mc.renderBuffers().bufferSource();
-        VertexConsumer lines = buffer.getBuffer(RenderType.lineStrip());
+        VertexConsumer lines = buffer.getBuffer(RenderType.leash());
         for (Cable c : CABLES) {
             if (camera.distanceToSqr(c.from()) > RANGE * RANGE)
                 continue;
@@ -83,10 +85,18 @@ public final class DataCables {
             pose.translate(c.from().x - camera.x, c.from().y - camera.y, c.from().z - camera.z);
             Vec3 d = c.to().subtract(c.from());
             float sag = Math.min(SAG_MAX, (float) d.length() * SAG_PER_BLOCK);
-            strip(lines, pose.last(), (float) d.x, (float) d.y, (float) d.z, sag, c.colour());
+            Vec3 mid = c.from().add(d.scale(0.5));
+            int light = LevelRenderer.getLightColor(mc.level, BlockPos.containing(mid));
+            RopeTube.hanging(lines, pose.last(), (float) d.x, (float) d.y, (float) d.z, sag, SEGMENTS, HALF, c.colour(), light);
+            // A dark ferrule where the wire meets each socket.
+            float k = 0.06f / Math.max(1e-4f, (float) d.length());
+            float fx = (float) d.x * k, fy = (float) d.y * k, fz = (float) d.z * k;
+            RopeTube.hanging(lines, pose.last(), fx, fy, fz, 0f, 1, FERRULE_HALF, FERRULE, light);
+            pose.translate(d.x, d.y, d.z);
+            RopeTube.hanging(lines, pose.last(), -fx, -fy, -fz, 0f, 1, FERRULE_HALF, FERRULE, light);
             pose.popPose();
         }
-        buffer.endBatch(RenderType.lineStrip());
+        buffer.endBatch(RenderType.leash());
     }
 
     private static void scan(Minecraft mc) {
@@ -124,28 +134,8 @@ public final class DataCables {
                 Vec3 to = Vec3.atLowerCornerOf(other.pos()).add(DataNode.boxFor(other.side()).getCenter());
                 int otherTint = DataLinkStore.tintOf(other);
                 int dye = tint >= 0 ? tint : otherTint;
-                CABLES.add(new Cable(from, to, dye >= 0 ? 0xFF000000 | DyeColor.byId(dye).getTextureDiffuseColor() : COPPER));
+                CABLES.add(new Cable(from, to, dye >= 0 ? DyeColor.byId(dye).getTextureDiffuseColor() : COPPER));
             }
-        }
-    }
-
-    /** A line strip from the pose's origin to the offset, hanging {@code sag} blocks at its middle. */
-    private static void strip(VertexConsumer lines, PoseStack.Pose pose, float dx, float dy, float dz, float sag, int colour) {
-        for (int i = 0; i <= SEGMENTS; i++) {
-            float t = i / (float) SEGMENTS, next = (i + 1) / (float) SEGMENTS;
-            float x = dx * t, y = dy * t - sag * 4f * t * (1f - t), z = dz * t;
-            float nx = dx * next - x, ny = dy * next - sag * 4f * next * (1f - next) - y, nz = dz * next - z;
-            float len = Mth.sqrt(nx * nx + ny * ny + nz * nz);
-            if (len > 0f) {
-                nx /= len;
-                ny /= len;
-                nz /= len;
-            } else {
-                nx = 0f;
-                ny = 1f;
-                nz = 0f;
-            }
-            lines.addVertex(pose, x, y, z).setColor(colour).setNormal(pose, nx, ny, nz);
         }
     }
 }
