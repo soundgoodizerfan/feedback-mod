@@ -77,6 +77,8 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
     private final ShinglePanel shingle;
     private final StrikePanel strike;
     private final CutPanel cut;
+    /** Why the hammer-out node is faint (empty when it is not), for its click. */
+    private String workWhy = "";
     /** The Prep Table's Blueprint tab (null at the other benches). */
     private final RecipePanel blueprint;
     private Button printButton;
@@ -451,12 +453,20 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
             shapes.sort(java.util.Comparator.comparingInt(n -> wheelRank(options.get(n.index).type().getPath())));
             out.addAll(hubbed(shapes, 0));
         }
-        if (strike != null && !menu.cutTab() && menu.workBlows(level, true, 0) > 0) {
-            ItemStack made = io.github.soundgoodizerfan.feedback.process.DeformationTable.get()
-                    .find(menu.centreStack(), menu.workOperation(level)).map(d -> d.result().copy()).orElse(ItemStack.EMPTY);
-            boolean swage = menu.workOperation(level) == io.github.soundgoodizerfan.feedback.process.Operation.SWAGE;
-            if (!made.isEmpty())
-                out.add(new BenchFan.Node(BenchFan.Kind.WORK, made, Component.translatable(swage ? "gui.feedback.bench.swage_out" : "gui.feedback.bench.hammer_out", made.getHoverName()), "", 0, 1, 0));
+        if (strike != null && !menu.cutTab() && menu.stuff(level).isPresent()) {
+            // The hammer-out node shows whenever the stock has a form to be worked into; it is faint, and says why, when it cannot be worked now.
+            var entry = menu.workEntry(level);
+            io.github.soundgoodizerfan.feedback.Feedback.LOGGER.debug("bench hammer-out: centre={} entry={} why='{}' clientEntries={}", menu.centreStack().getItem(),
+                    entry.map(d -> d.result().getItem()).orElse(null), menu.workRefusal(level), io.github.soundgoodizerfan.feedback.process.ClientDeformations.get().size());
+            if (entry.isPresent() && !entry.get().result().isEmpty()) {
+                ItemStack made = entry.get().result().copy();
+                boolean swage = menu.workOperation(level) == io.github.soundgoodizerfan.feedback.process.Operation.SWAGE;
+                BenchFan.Node n = new BenchFan.Node(BenchFan.Kind.WORK, made, Component.translatable(swage ? "gui.feedback.bench.swage_out" : "gui.feedback.bench.hammer_out", made.getHoverName()), "", 0, 1, 0);
+                String why = menu.workRefusal(level);
+                n.faint = !why.isEmpty();
+                workWhy = why;
+                out.add(n);
+            }
         }
         List<ItemStack> cuts = menu.cuts(level);
         List<BenchFan.Node> cutNodes = new ArrayList<>();
@@ -599,6 +609,10 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
         if (!menu.hasHammer()) {
             reject(Component.translatable(st.saws() ? "gui.feedback.tool_table.status.no_axe" : st == Station.STONECUTTING ? "gui.feedback.tool_table.status.no_saw" : st.dishes() ? "gui.feedback.prep_table.status.no_hammer"
                     : "gui.feedback.tool_table.status.no_hammer"));
+            return;
+        }
+        if (n.faint && n.kind == BenchFan.Kind.WORK) {
+            reject(Component.translatable("work.feedback.refusal." + workWhy));
             return;
         }
         if (n.faint) {
