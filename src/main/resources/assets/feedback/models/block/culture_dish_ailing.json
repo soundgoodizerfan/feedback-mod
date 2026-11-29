@@ -1,7 +1,7 @@
 {
   "textures": {
     "base": "minecraft:block/polished_deepslate",
-    "culture": "minecraft:block/gray_concrete_powder",
+    "culture": "feedback:block/culture_ailing",
     "particle": "minecraft:block/polished_deepslate"
   },
   "elements": [

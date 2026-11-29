@@ -1,6 +1,592 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/block",
   "textures": {
-    "all": "minecraft:block/gray_concrete"
-  }
+    "band": "feedback:block/fission_casing",
+    "top": "feedback:block/fission_top",
+    "pu": "feedback:block/plutonium_core",
+    "lens": "minecraft:block/tnt_side",
+    "particle": "feedback:block/fission_casing",
+    "baked": "feedback:block/fission_device_faces"
+  },
+  "elements": [
+    {
+      "name": "base",
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        4,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#baked",
+          "uv": [
+            0.0,
+            0.0,
+            1.75,
+            2.0
+          ]
+        },
+        "south": {
+          "texture": "#baked",
+          "uv": [
+            1.875,
+            0.0,
+            3.625,
+            2.0
+          ]
+        },
+        "east": {
+          "texture": "#baked",
+          "uv": [
+            3.75,
+            0.0,
+            5.5,
+            2.0
+          ]
+        },
+        "west": {
+          "texture": "#baked",
+          "uv": [
+            5.625,
+            0.0,
+            7.375,
+            2.0
+          ]
+        },
+        "up": {
+          "texture": "#baked",
+          "uv": [
+            7.5,
+            0.0,
+            9.25,
+            7.0
+          ]
+        },
+        "down": {
+          "texture": "#baked",
+          "uv": [
+            9.375,
+            0.0,
+            11.125,
+            7.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "lid",
+      "from": [
+        1,
+        10,
+        1
+      ],
+      "to": [
+        15,
+        14,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#baked",
+          "uv": [
+            11.25,
+            0.0,
+            13.0,
+            2.0
+          ]
+        },
+        "south": {
+          "texture": "#baked",
+          "uv": [
+            13.125,
+            0.0,
+            14.875,
+            2.0
+          ]
+        },
+        "east": {
+          "texture": "#baked",
+          "uv": [
+            0.0,
+            7.5,
+            1.75,
+            9.5
+          ]
+        },
+        "west": {
+          "texture": "#baked",
+          "uv": [
+            1.875,
+            7.5,
+            3.625,
+            9.5
+          ]
+        },
+        "up": {
+          "texture": "#baked",
+          "uv": [
+            3.75,
+            7.5,
+            5.5,
+            14.5
+          ]
+        },
+        "down": {
+          "texture": "#baked",
+          "uv": [
+            5.625,
+            7.5,
+            7.375,
+            14.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "core",
+      "from": [
+        6,
+        4,
+        6
+      ],
+      "to": [
+        10,
+        10,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pu"
+        },
+        "south": {
+          "texture": "#pu"
+        },
+        "east": {
+          "texture": "#pu"
+        },
+        "west": {
+          "texture": "#pu"
+        },
+        "up": {
+          "texture": "#pu"
+        },
+        "down": {
+          "texture": "#pu"
+        }
+      }
+    },
+    {
+      "name": "lens_n",
+      "from": [
+        6,
+        4,
+        3
+      ],
+      "to": [
+        10,
+        8,
+        6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lens"
+        },
+        "south": {
+          "texture": "#lens"
+        },
+        "east": {
+          "texture": "#lens"
+        },
+        "west": {
+          "texture": "#lens"
+        },
+        "up": {
+          "texture": "#lens"
+        },
+        "down": {
+          "texture": "#lens"
+        }
+      }
+    },
+    {
+      "name": "lens_s",
+      "from": [
+        6,
+        4,
+        10
+      ],
+      "to": [
+        10,
+        8,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lens"
+        },
+        "south": {
+          "texture": "#lens"
+        },
+        "east": {
+          "texture": "#lens"
+        },
+        "west": {
+          "texture": "#lens"
+        },
+        "up": {
+          "texture": "#lens"
+        },
+        "down": {
+          "texture": "#lens"
+        }
+      }
+    },
+    {
+      "name": "lens_w",
+      "from": [
+        3,
+        4,
+        6
+      ],
+      "to": [
+        6,
+        8,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lens"
+        },
+        "south": {
+          "texture": "#lens"
+        },
+        "east": {
+          "texture": "#lens"
+        },
+        "west": {
+          "texture": "#lens"
+        },
+        "up": {
+          "texture": "#lens"
+        },
+        "down": {
+          "texture": "#lens"
+        }
+      }
+    },
+    {
+      "name": "lens_e",
+      "from": [
+        10,
+        4,
+        6
+      ],
+      "to": [
+        13,
+        8,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lens"
+        },
+        "south": {
+          "texture": "#lens"
+        },
+        "east": {
+          "texture": "#lens"
+        },
+        "west": {
+          "texture": "#lens"
+        },
+        "up": {
+          "texture": "#lens"
+        },
+        "down": {
+          "texture": "#lens"
+        }
+      }
+    },
+    {
+      "name": "post_nw",
+      "from": [
+        1,
+        4,
+        1
+      ],
+      "to": [
+        3,
+        10,
+        3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#baked",
+          "uv": [
+            7.5,
+            7.5,
+            7.75,
+            10.5
+          ]
+        },
+        "south": {
+          "texture": "#baked",
+          "uv": [
+            7.875,
+            7.5,
+            8.125,
+            10.5
+          ]
+        },
+        "east": {
+          "texture": "#baked",
+          "uv": [
+            8.25,
+            7.5,
+            8.5,
+            10.5
+          ]
+        },
+        "west": {
+          "texture": "#baked",
+          "uv": [
+            8.625,
+            7.5,
+            8.875,
+            10.5
+          ]
+        },
+        "up": {
+          "texture": "#baked",
+          "uv": [
+            9.0,
+            7.5,
+            9.25,
+            8.5
+          ]
+        },
+        "down": {
+          "texture": "#baked",
+          "uv": [
+            9.375,
+            7.5,
+            9.625,
+            8.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "post_ne",
+      "from": [
+        13,
+        4,
+        1
+      ],
+      "to": [
+        15,
+        10,
+        3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#baked",
+          "uv": [
+            9.75,
+            7.5,
+            10.0,
+            10.5
+          ]
+        },
+        "south": {
+          "texture": "#baked",
+          "uv": [
+            10.125,
+            7.5,
+            10.375,
+            10.5
+          ]
+        },
+        "east": {
+          "texture": "#baked",
+          "uv": [
+            10.5,
+            7.5,
+            10.75,
+            10.5
+          ]
+        },
+        "west": {
+          "texture": "#baked",
+          "uv": [
+            10.875,
+            7.5,
+            11.125,
+            10.5
+          ]
+        },
+        "up": {
+          "texture": "#baked",
+          "uv": [
+            11.25,
+            7.5,
+            11.5,
+            8.5
+          ]
+        },
+        "down": {
+          "texture": "#baked",
+          "uv": [
+            11.625,
+            7.5,
+            11.875,
+            8.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "post_sw",
+      "from": [
+        1,
+        4,
+        13
+      ],
+      "to": [
+        3,
+        10,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#baked",
+          "uv": [
+            12.0,
+            7.5,
+            12.25,
+            10.5
+          ]
+        },
+        "south": {
+          "texture": "#baked",
+          "uv": [
+            12.375,
+            7.5,
+            12.625,
+            10.5
+          ]
+        },
+        "east": {
+          "texture": "#baked",
+          "uv": [
+            12.75,
+            7.5,
+            13.0,
+            10.5
+          ]
+        },
+        "west": {
+          "texture": "#baked",
+          "uv": [
+            13.125,
+            7.5,
+            13.375,
+            10.5
+          ]
+        },
+        "up": {
+          "texture": "#baked",
+          "uv": [
+            13.5,
+            7.5,
+            13.75,
+            8.5
+          ]
+        },
+        "down": {
+          "texture": "#baked",
+          "uv": [
+            13.875,
+            7.5,
+            14.125,
+            8.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "post_se",
+      "from": [
+        13,
+        4,
+        13
+      ],
+      "to": [
+        15,
+        10,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#baked",
+          "uv": [
+            14.25,
+            7.5,
+            14.5,
+            10.5
+          ]
+        },
+        "south": {
+          "texture": "#baked",
+          "uv": [
+            14.625,
+            7.5,
+            14.875,
+            10.5
+          ]
+        },
+        "east": {
+          "texture": "#baked",
+          "uv": [
+            15.0,
+            7.5,
+            15.25,
+            10.5
+          ]
+        },
+        "west": {
+          "texture": "#baked",
+          "uv": [
+            15.375,
+            7.5,
+            15.625,
+            10.5
+          ]
+        },
+        "up": {
+          "texture": "#baked",
+          "uv": [
+            15.75,
+            7.5,
+            16.0,
+            8.5
+          ]
+        },
+        "down": {
+          "texture": "#baked",
+          "uv": [
+            0.0,
+            15.0,
+            0.25,
+            16.0
+          ]
+        }
+      }
+    }
+  ]
 }

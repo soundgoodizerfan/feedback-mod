@@ -80,9 +80,9 @@ public final class TelescopeView {
         ModularFigures f = ModularStacks.figures(stack);
         float blur = f == null ? 0f : io.github.soundgoodizerfan.feedback.modular.item.TelescopeFocus.blur(stack, mc.level);
         int alpha = Math.round(255f * HAZE_AT_FULL_BLUR * Math.max(0f, Math.min(1f, blur)));
+        planet(g, mc, x, y, size, f);
         if (alpha > 0)
             g.fill(x, y, x + size, y + size, alpha << 24 | 0xE6E6E6);
-        planet(g, mc, x, y, size, f);
     }
 
     /** A planet the scope resolves is drawn as a lit disc where it stands in the view, and reported to the server once. */
@@ -103,13 +103,7 @@ public final class TelescopeView {
         int cx = Math.round(x + size / 2f + Mth.wrapDegrees(yaw - Mth.lerp(partial, player.yRotO, player.getYRot())) * perDegree);
         int cy = Math.round(y + size / 2f + (pitch - Mth.lerp(partial, player.xRotO, player.getXRot())) * perDegree);
         int r = Math.max(3, size / 14);
-        for (int dy = -r; dy <= r; dy++) {
-            int half = (int) Math.round(Math.sqrt((double) r * r - (double) dy * dy));
-            // lit from the upper left: the disc darkens toward its lower right
-            float lit = 1f - 0.45f * Mth.clamp((dy + half * 0.6f) / (2f * r), 0f, 1f);
-            int rgb = body.tint() & 0xFFFFFF;
-            int col = 0xFF000000 | Math.round(((rgb >> 16) & 0xFF) * lit) << 16 | Math.round(((rgb >> 8) & 0xFF) * lit) << 8 | Math.round((rgb & 0xFF) * lit);
-            g.fill(cx - half, cy + dy, cx + half + 1, cy + dy + 1, col);
-        }
+        // The disc is a drawn sprite of the body, 30 of its 32 texels across, with its own lit side and shadow.
+        g.blit(Feedback.id("textures/gui/planet_" + body.id() + ".png"), cx - r - r / 15, cy - r - r / 15, 2 * r + 2 * (r / 15) + 1, 2 * r + 2 * (r / 15) + 1, 0f, 0f, 32, 32, 32, 32);
     }
 }

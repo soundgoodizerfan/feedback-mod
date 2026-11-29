@@ -6,9 +6,11 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.client.render.RopeTube;
 import io.github.soundgoodizerfan.feedback.weapon.SightCell;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -29,7 +31,8 @@ import org.joml.Vector3f;
 public final class LaserBeams {
 
     private static final double REACH = 96;
-    private static final int RED = 0xFFFF2020;
+    private static final int RED = 0xFF2020;
+    private static final float HALF = 0.004f;
     private static final DustParticleOptions MOTE = new DustParticleOptions(new Vector3f(1f, 0.1f, 0.1f), 0.5f);
 
     private LaserBeams() {
@@ -56,21 +59,18 @@ public final class LaserBeams {
             Vec3 from = player.getEyePosition(1f).add(look.scale(0.5)).add(0, -0.12, 0);
             Vec3 to = hit.at() == null ? player.getEyePosition(1f).add(look.scale(hit.distance())) : hit.at();
             if (lines == null)
-                lines = buffer.getBuffer(RenderType.lines());
+                lines = buffer.getBuffer(RenderType.leash());
             pose.pushPose();
             pose.translate(from.x - camera.x, from.y - camera.y, from.z - camera.z);
             Vec3 d = to.subtract(from);
             float len = (float) d.length();
-            if (len > 0f) {
-                float nx = (float) d.x / len, ny = (float) d.y / len, nz = (float) d.z / len;
-                lines.addVertex(pose.last(), 0f, 0f, 0f).setColor(RED).setNormal(pose.last(), nx, ny, nz);
-                lines.addVertex(pose.last(), (float) d.x, (float) d.y, (float) d.z).setColor(RED).setNormal(pose.last(), nx, ny, nz);
-            }
+            if (len > 0f)
+                RopeTube.hanging(lines, pose.last(), (float) d.x, (float) d.y, (float) d.z, 0f, 1, HALF, RED, LightTexture.FULL_BRIGHT);
             pose.popPose();
             if (hit.at() != null && mc.level.getGameTime() % 3 == 0)
                 mc.level.addParticle(MOTE, hit.at().x, hit.at().y, hit.at().z, 0, 0, 0);
         }
         if (lines != null)
-            buffer.endBatch(RenderType.lines());
+            buffer.endBatch(RenderType.leash());
     }
 }

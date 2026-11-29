@@ -29,12 +29,14 @@ public class FormItemModels extends ItemModelProvider {
                         .texture("layer0", Feedback.id("item/form/" + sprite(generated)));
     }
 
-    /** The form's sprite, or a per-kind one when the form has it: polymer string, meat rod (animal and seafood). */
+    /** The form's sprite, or a per-kind one when the form has it: polymer string and substrate (a laminate board), meat rod (animal and seafood). */
     private static String sprite(FormItems.Generated generated) {
         var material = FormItems.materials().get(generated.material());
         var kind = material == null ? null : material.kind().orElse(null);
         if (kind == Material.Kind.POLYMER && generated.form().equals("string"))
             return "string_polymer";
+        if (kind == Material.Kind.POLYMER && generated.form().equals("substrate"))
+            return "substrate_polymer";
         if ((kind == Material.Kind.ANIMAL || kind == Material.Kind.SEAFOOD) && generated.form().equals("rod"))
             return "rod_meat";
         return own(generated, "item/form/");

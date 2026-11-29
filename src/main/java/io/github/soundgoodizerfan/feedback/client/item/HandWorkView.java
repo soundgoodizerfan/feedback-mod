@@ -89,7 +89,7 @@ public final class HandWorkView {
     }
 
     /** {@code buffers} with every vertex colour multiplied by {@code rgb} (0xRRGGBB): the piece's own colours, lit by its heat. */
-    private static MultiBufferSource tinted(MultiBufferSource buffers, int rgb) {
+    public static MultiBufferSource tinted(MultiBufferSource buffers, int rgb) {
         return type -> new Tint(buffers.getBuffer(type), rgb >> 16 & 0xFF, rgb >> 8 & 0xFF, rgb & 0xFF);
     }
 
