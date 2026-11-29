@@ -1238,8 +1238,11 @@ public final class ModularBake {
                     // A lens that bends light weakly (low refractive index) has to be a thick, slow one for its aperture: more aberration.
                     float n = by.get(ModularTelescope.OBJECTIVE).refractiveIndex().orElse(1.5f);
                     float weakness = aperture / Math.max(1f, fo) / Math.max(0.05f, n - 1f);
+                    // An unpolished face scatters light: the lens's polish (lapped by hand, 0..1) takes this off.
+                    float polish = objective.measures().state().getOrDefault("polish", io.github.soundgoodizerfan.feedback.process.Lapping.RAW_POLISH);
                     f.put(Fig.TELESCOPE_BLUR, Math.min(ModularTuning.TELESCOPE_BLUR_MAX,
-                            mismatch * ModularTuning.TELESCOPE_MISMATCH_BLUR + weakness * ModularTuning.TELESCOPE_APERTURE_BLUR));
+                            mismatch * ModularTuning.TELESCOPE_MISMATCH_BLUR + weakness * ModularTuning.TELESCOPE_APERTURE_BLUR
+                                    + (1f - polish) * ModularTuning.TELESCOPE_FIGURE_BLUR));
                 }
             }
             case BACKPACK -> {

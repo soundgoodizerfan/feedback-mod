@@ -25,6 +25,16 @@ public class ModularPartItem extends Item {
         super(properties);
     }
 
+    /** A lens in one hand with grit in the other is lapped by hand ({@link LensLapping}). */
+    @Override
+    public net.minecraft.world.InteractionResultHolder<ItemStack> use(net.minecraft.world.level.Level level, net.minecraft.world.entity.player.Player player,
+                                                                       net.minecraft.world.InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (!stack.is(io.github.soundgoodizerfan.feedback.registry.FTags.LENSES))
+            return super.use(level, player, hand);
+        return LensLapping.use(level, player, hand, stack);
+    }
+
     @Override
     public Component getName(ItemStack stack) {
         MadeOf made = stack.get(FDataComponents.MADE_OF.get());
