@@ -58,7 +58,7 @@ Each planet you resolve for the first time is written into your notes with a chi
 
 | Planet | Tooltip |
 | --- | --- |
-| Acid cloud world | pale grey disc in thick cloud, rust showing through; dense acid air where hulls corrode, wings bite and thrusters struggle |
+| Acid cloud world | pale gray disc in thick cloud, rust showing through; dense acid air where hulls corrode, wings bite and thrusters struggle |
 | Frozen moon | small pale blue disc; seas of liquid gas, cryogenic coolant |
 | Crystal world | dark teal disc studded with mint and rose crystal; geodes holding stored experience |
 | The gas giant | broad banded amber disc, the slowest wanderer; the End hangs among its islands in a sea of light gas |
