@@ -282,7 +282,7 @@ public final class FormData {
                     .add(io.github.soundgoodizerfan.feedback.registry.FModular.SMITHING_TABLE.get());
             // Everything else Feedback registers (machines, stations, wires) gets a tool so it is not
             // hand-mined at bare-hand speed. Instant-break plants, fluids and shovel soils stay out.
-            java.util.Set<String> wooden = java.util.Set.of("drying_rack", "woodworking_table",
+            java.util.Set<String> wooden = java.util.Set.of("drying_rack", "churn", "woodworking_table",
                     "prep_table", "blueprint_table", "ice_box", "thresher", "tilt_hammer");
             net.minecraft.core.registries.BuiltInRegistries.BLOCK.entrySet().stream()
                     // Registry order varies per run; sort so the generated tags are byte-stable.

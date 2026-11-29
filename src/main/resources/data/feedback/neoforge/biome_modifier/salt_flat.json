@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#feedback:evaporite_basins",
+  "features": "feedback:salt_flat",
+  "step": "underground_ores"
+}

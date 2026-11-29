@@ -98,6 +98,9 @@ public class StockpotBlock extends BaseEntityBlock {
         } else if (water) {
             if (pot.addWater(1000f) && !player.getAbilities().instabuild)
                 player.setItemInHand(hand, new ItemStack(Items.BUCKET));
+        } else if (food.isPresent() && pot.soakable() && io.github.soundgoodizerfan.feedback.modular.prep.DishProfile.is(held)) {
+            if (!pot.soak(held, level))
+                player.displayClientMessage(Component.translatable("feedback.stockpot.soak_none"), true);
         } else if (food.isPresent() && Material.find(ClientMaterials.on(level), held).filter(l -> l.material().traits().contains(Material.Trait.SALINE)).isPresent()) {
             if (pot.addPinch(food.get()) && !player.getAbilities().instabuild)
                 held.shrink(1);

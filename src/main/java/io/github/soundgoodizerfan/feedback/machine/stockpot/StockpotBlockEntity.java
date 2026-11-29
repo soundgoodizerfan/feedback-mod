@@ -10,6 +10,7 @@ import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
 import io.github.soundgoodizerfan.feedback.core.thermal.HeatSource;
 import io.github.soundgoodizerfan.feedback.item.Meal;
 import io.github.soundgoodizerfan.feedback.process.Cooking;
+import io.github.soundgoodizerfan.feedback.process.FoodState;
 import io.github.soundgoodizerfan.feedback.registry.FBlockEntities;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.registry.FItems;
@@ -292,6 +293,33 @@ public class StockpotBlockEntity extends BlockEntity {
             empty();
         changed();
         return meal;
+    }
+
+    /** A pot of water and no food: a salted dish can be soaked in it. */
+    public boolean soakable() {
+        return water > 0f && solid <= 0f;
+    }
+
+    /**
+     * Soak a salted dish in the water: salt moves until dish and pot sit at the same strength, the dish's share of the pot's salt mass moving with it.
+     * A big pot of plain water leaches a dish nearly bare, a brine barely at all. The dish stays in the player's hand; nothing is consumed.
+     * Returns whether any salt moved.
+     */
+    public boolean soak(ItemStack dish, net.minecraft.world.level.Level level) {
+        var entry = Cooking.findPerishable(level, dish);
+        if (entry.isEmpty() || !soakable())
+            return false;
+        FoodState s = Cooking.current(dish, entry.get(), level, io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable.at(level).value());
+        float level2 = (saltMass + s.salt() * VesselTuning.POT_ITEM_MB) / (volume() + VesselTuning.POT_ITEM_MB);
+        float give = s.salt() - level2;
+        if (give <= 0.001f)
+            return false;
+        saltMass += give * VesselTuning.POT_ITEM_MB;
+        FoodState now = new FoodState(s.cook(), s.moisture(), s.pathogen(), s.toxin(), s.charred(), s.rot(), s.stamp(), s.envTu(), s.smoke(), level2);
+        dish.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.FOOD_STATE.get(), now);
+        Cooking.apply(dish, entry.get(), now);
+        changed();
+        return true;
     }
 
     /** The salt a sea-water boil-dry left, whole items only; none while there is water over it. */
