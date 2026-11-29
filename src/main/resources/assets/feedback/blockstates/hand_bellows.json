@@ -1,6 +1,19 @@
 {
-  "variants": {
-    "squeezed=false": { "model": "feedback:block/hand_bellows" },
-    "squeezed=true": { "model": "feedback:block/hand_bellows_squeezed" }
+ "variants": {
+  "facing=north": {
+   "model": "feedback:block/hand_bellows"
+  },
+  "facing=south": {
+   "model": "feedback:block/hand_bellows",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "feedback:block/hand_bellows",
+   "y": 270
+  },
+  "facing=east": {
+   "model": "feedback:block/hand_bellows",
+   "y": 90
   }
+ }
 }

@@ -13,7 +13,7 @@ P is any Planks, S is a Stick and L is Leather.
 
 ## Using it
 
-Set it touching a [Firebox](Firebox.md), a self-fired [furnace](Furnaces.md), a [Valve](Valve.md) or a [Pressure Vessel](Pressure_Vessel.md), then right-click. Each squeeze pushes **20 mB** of air, shared between everything it touches. The bag flattens and takes half a second to refill, and you can't squeeze it again until it has.
+It is placed with its handle toward you. Set it touching a [Firebox](Firebox.md), a self-fired [furnace](Furnaces.md), a [Valve](Valve.md) or a [Pressure Vessel](Pressure_Vessel.md), then right-click. Each squeeze pushes **20 mB** of air, shared between everything it touches. The hinged top board swings shut, then eases open as the bag refills. That takes half a second, and you can't squeeze it again until it is done.
 
 Pumping as fast as you can moves **2 mB a tick**. A fully blown fire burns 4 mB a tick, so by hand you keep a fire about **half blown**: hotter than the fuel alone, short of what a [Powered Bellows](Powered_Bellows.md) reaches. Each squeeze costs a little hunger.
 

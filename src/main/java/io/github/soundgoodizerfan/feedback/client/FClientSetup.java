@@ -102,6 +102,9 @@ public class FClientSetup {
         event.registerBlockEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FVehicles.ENGINE_ENTITY.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
         event.registerBlockEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FVehicles.TRANSMISSION_ENTITY.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.MECHANICAL_HAMMER.get(), MechanicalHammerRenderer::new);
+        event.registerBlockEntityRenderer(FBlockEntities.CRANK_LINKAGE.get(), io.github.soundgoodizerfan.feedback.client.render.CrankLinkageRenderer::new);
+        event.registerBlockEntityRenderer(FBlockEntities.BELLOWS.get(), io.github.soundgoodizerfan.feedback.client.render.BellowsRenderer::new);
+        event.registerBlockEntityRenderer(FBlockEntities.HAND_BELLOWS.get(), io.github.soundgoodizerfan.feedback.client.render.HandBellowsRenderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.PHOSPHOR_SCREEN.get(), io.github.soundgoodizerfan.feedback.client.render.PhosphorTraceRenderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.PITON.get(), io.github.soundgoodizerfan.feedback.client.combat.LineRenderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.FEAST.get(), io.github.soundgoodizerfan.feedback.client.render.FeastRenderer::new);

@@ -1,0 +1,44 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "body": "feedback:block/bronze_sheet",
+  "disc": "feedback:block/crank_disc",
+  "frame": "feedback:block/crank_frame",
+  "pin": "feedback:block/crank_pin",
+  "particle": "feedback:block/bronze_sheet"
+ },
+ "elements": [
+  {
+   "from": [
+    7,
+    14,
+    7
+   ],
+   "to": [
+    9,
+    15,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#body"
+    },
+    "south": {
+     "texture": "#body"
+    },
+    "west": {
+     "texture": "#body"
+    },
+    "east": {
+     "texture": "#body"
+    },
+    "up": {
+     "texture": "#body"
+    },
+    "down": {
+     "texture": "#body"
+    }
+   }
+  }
+ ]
+}

@@ -33,15 +33,45 @@ public class CrankLinkageBlockEntity extends RotationNode {
     /** Fractional strokes accumulated since the last one landed. */
     private float strokeProgress;
 
+    /** Block event id: strokes landed this tick; the parameter is the progress left toward the next, in thousandths. */
+    private static final int EVENT_STROKE = 1;
+
+    /** Client only: how far through a stroke the drawn crank is, 0 as one lands. Free-runs on the synced speed, realigned by each landing. */
+    private float drawnPhase;
+
     public CrankLinkageBlockEntity(BlockPos pos, BlockState state) {
         super(FBlockEntities.CRANK_LINKAGE.get(), pos, state);
+    }
+
+    @Override
+    public void tickClient() {
+        super.tickClient();
+        drawnPhase = (drawnPhase + strokesPerTick()) % 1f;
+    }
+
+    /** Client only: the stroke phase partway through the current tick. The ram, a driven bellows and a driven hammer head are all drawn from it. */
+    public float getStrokePhase(float partialTick) {
+        return (drawnPhase + strokesPerTick() * partialTick) % 1f;
+    }
+
+    private float strokesPerTick() {
+        return Math.abs(getRpm().value()) * MachineTuning.STROKES_PER_RPM_PER_TICK;
+    }
+
+    @Override
+    public boolean triggerEvent(int id, int param) {
+        if (id != EVENT_STROKE)
+            return super.triggerEvent(id, param);
+        if (level != null && level.isClientSide)
+            drawnPhase = param / 1000f;
+        return true;
     }
 
     public Throw getThrow() {
         return getBlockState().getValue(CrankLinkageBlock.THROW);
     }
 
-    private Direction getFacing() {
+    public Direction getFacing() {
         return getBlockState().getValue(CrankLinkageBlock.FACING);
     }
 
@@ -73,6 +103,8 @@ public class CrankLinkageBlockEntity extends RotationNode {
             if (driven != null)
                 driven.onStroke(getThrow(), getGearAdvantage());
         }
+        if (level != null)
+            level.blockEvent(worldPosition, getBlockState().getBlock(), EVENT_STROKE, (int) (strokeProgress * 1000));
     }
 
     /**
