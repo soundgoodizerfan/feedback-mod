@@ -5,20 +5,18 @@ package io.github.soundgoodizerfan.feedback.client.space;
 import java.util.Random;
 
 import com.mojang.blaze3d.platform.GlStateManager;
-import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.BufferUploader;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.MeshData;
 import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
@@ -26,18 +24,17 @@ import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 /**
- * The sky of the three destination worlds, drawn in place of vanilla's, from nothing but code: every figure here is a pure function of the
- * day time, the tick and a per-world seed, so two clients see the same sky and no art file is read (the two small textures are generated
- * once at start-up from seeded noise).
+ * The sky of the three destination worlds, drawn in place of vanilla's: geometry and colour from code, every figure a pure function of the
+ * day time, the tick and a per-world seed, so two clients see the same sky. The one art file is the Overworld's face on its cube.
  * <ul>
- * <li><b>Acid cloud world</b>: thick sulfur haze, no stars through it, a dim orange smudge for a sun, two scrolling cloud decks, and
- * lightning on a seeded timetable that lights the deck from inside and draws a forked bolt.</li>
+ * <li><b>Acid cloud world</b>: grey corrosive overcast, no stars, a pale smudge for a sun and lightning on a seeded timetable that lights
+ * the haze and draws a forked bolt. Its clouds are vanilla's and its thick fog is {@link PlanetEffects}'s.</li>
  * <li><b>Frozen moon</b>: airless, so the sky is black even at noon and the stars stay out in daylight, steady and sharp; a hard
  * sun with no atmosphere to scatter it; the Overworld hangs fixed in the sky (the moon keeps one face to it) as a turning cube whose
  * phase is whatever the sun does to it; a dusk dust glow and zodiacal cone.</li>
- * <li><b>Crystal world</b>: thin clear violet air full of ice-like crystal, so the sun carries a 22 degree halo, sundogs, a pillar and
- * prismatic rays; stars twinkle and glint; a meteor shower radiates from a fixed point; aurora curtains at night; high cirrus streaks; the
- * Overworld is an inner planet that swings out from the sun as an evening and morning star.</li>
+ * <li><b>Crystal world</b>: clear teal air full of ice-like crystal and no cloud, so the sun carries a 22 degree halo, sundogs, a pillar and
+ * prismatic rays; stars twinkle and glint; a meteor shower radiates from a fixed point; aurora curtains at night; the Overworld is an
+ * inner planet that swings out from the sun as an evening and morning star.</li>
  * </ul>
  * Directions are fixed in the world (the view matrix is only the camera's rotation) and the celestial group turns about the world Z axis as
  * vanilla's does, so the sun's path matches the day time everywhere. It reuses {@link GapSky}'s sphere helpers and its turning cube.
@@ -51,9 +48,9 @@ final class PlanetSky {
     /** One world's figures: colours are 0xRRGGBB. */
     enum Look {
         // seed, fogDay, fogNight, zenithDay, zenithNight, sunset, sunsetGlow, scatter (how much daylight washes the stars out), twinkle, starScale, stars, bandStars
-        ACID(0xAC1DL, 0xA4B045, 0x14170A, 0x7E8230, 0x0B0D05, 0xFF8A2A, 1.0f, 1.0f, 0.3f, 0.12f, 700, 0),
+        ACID(0xAC1DL, 0xA2A29C, 0x15161A, 0x6F7175, 0x08090C, 0xB8A590, 0.4f, 1.0f, 0f, 0f, 0, 0),
         MOON(0x300D5L, 0x161C28, 0x020306, 0x010204, 0x000000, 0x000000, 0.0f, 0.0f, 0.0f, 1.0f, 3600, 3800),
-        CRYSTAL(0xC4157A1L, 0xB8A3FF, 0x0E0A24, 0x6C5CDC, 0x05031A, 0xFF70B8, 1.0f, 0.85f, 0.55f, 1.0f, 3000, 2600);
+        CRYSTAL(0xC4157A1L, 0x6DB3A6, 0x071A20, 0x14444E, 0x02090D, 0xE08CAC, 1.0f, 0.85f, 0.55f, 1.0f, 3000, 2600);
 
         final long seed;
         final float[] fogDay, fogNight, zenithDay, zenithNight, sunset;
@@ -86,21 +83,15 @@ final class PlanetSky {
     private record Flash(float yaw, float power, int seed) {
     }
 
-    /** One cloud deck: texture scale along each axis, drift per tick, colours by day and night, opacity. */
-    private record Layer(float ku, float kv, float vu, float vv, int day, int night, float alpha) {
-    }
-
-    private static final Layer[] ACID_DECKS = { new Layer(1.3f, 1.3f, 0.0007f, 0.0003f, 0xD2B44A, 0x2A2410, 0.7f),
-            new Layer(2.6f, 2.6f, 0.0016f, -0.0006f, 0xA08A32, 0x14110A, 0.88f) };
-    private static final Layer[] CRYSTAL_DECKS = { new Layer(0.5f, 2.0f, 0.0004f, 0.0002f, 0xF0E6FF, 0x3C3070, 0.34f) };
-
     private static final Vector3f MOON_EARTH = GapSky.dir(60f, 30f);
     private static final Vector3f METEOR_RADIANT = GapSky.dir(200f, 38f);
     /** Days an inner planet takes to swing from one side of the sun to the other and back. */
     private static final float INNER_PERIOD_DAYS = 5f;
     private static final float INNER_MAX_ELONGATION_DEG = 38f;
 
-    private static ResourceLocation cloudTexture, earthTexture;
+    private static final ResourceLocation EARTH = Feedback.id("textures/environment/gap/overworld.png");
+    /** The brightness of the moon's Overworld turned fully from the sun: its night side still reads as a world. */
+    private static final float EARTHSHINE = 0.3f;
 
     private PlanetSky() {
     }
@@ -108,7 +99,6 @@ final class PlanetSky {
     // ---- frame ----
 
     static void render(Look look, ClientLevel level, Matrix4f view, float time, float partial) {
-        ensureTextures();
         if (look.stars == null)
             look.stars = buildStars(look);
         float angle = level.getTimeOfDay(partial) * Mth.TWO_PI;
@@ -139,9 +129,9 @@ final class PlanetSky {
         stars(b, celestial, look, time, starVis);
         switch (look) {
             case ACID -> {
-                glow(b, view, sun, 40f, 1f, 0.62f, 0.2f, 0.38f * sunVis);
+                glow(b, view, sun, 30f, 0.95f, 0.94f, 0.88f, 0.28f * sunVis);
                 if (flash != null) {
-                    glow(b, view, GapSky.dir(flash.yaw, 12f), 55f, 1f, 0.95f, 0.65f, 0.5f * flash.power);
+                    glow(b, view, GapSky.dir(flash.yaw, 12f), 55f, 0.85f, 0.9f, 1f, 0.5f * flash.power);
                     if (flash.power > 0.5f)
                         bolt(b, view, flash);
                 }
@@ -159,15 +149,18 @@ final class PlanetSky {
                 halo(b, view, sun, time, sunVis * Math.min(1f, day * 1.4f));
             }
         }
-        BufferUploader.drawWithShader(b.buildOrThrow());
+        // The acid night may have nothing to add.
+        MeshData light = b.build();
+        if (light != null)
+            BufferUploader.drawWithShader(light);
 
         // Sprites.
         RenderSystem.defaultBlendFunc();
         RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
         if (look == Look.MOON)
-            GapSky.cube(view, earthTexture, MOON_EARTH, 8f, false, time * 0.004f, sun, 0.1f);
+            GapSky.cube(view, EARTH, MOON_EARTH, 8f, false, time * 0.004f, sun, EARTHSHINE);
         else if (look == Look.CRYSTAL)
-            GapSky.cube(view, earthTexture, inner(level, sun), 1f, false, time * 0.01f, sun, 0.08f);
+            GapSky.cube(view, EARTH, inner(level, sun), 1f, false, time * 0.01f, sun, 0.08f);
         if (look != Look.ACID && sun.y > -0.2f) {
             RenderSystem.setShader(GameRenderer::getPositionColorShader);
             b = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
@@ -175,16 +168,6 @@ final class PlanetSky {
             square(b, view, sun, half, look == Look.MOON ? 0xFFFFE9B0 : 0xFFFFD6F0);
             square(b, view, sun, half * 0.7f, 0xFFFFFFF4);
             BufferUploader.drawWithShader(b.buildOrThrow());
-        }
-
-        // Cloud decks over it, lit from within by the day or the lightning.
-        Layer[] decks = look == Look.ACID ? ACID_DECKS : look == Look.CRYSTAL ? CRYSTAL_DECKS : null;
-        if (decks != null) {
-            RenderSystem.defaultBlendFunc();
-            RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
-            RenderSystem.setShaderTexture(0, cloudTexture);
-            for (Layer layer : decks)
-                deck(look, view, layer, time, day, flash, rain);
         }
 
         RenderSystem.enableCull();
@@ -239,7 +222,7 @@ final class PlanetSky {
         Vector3f n = look == Look.CRYSTAL ? new Vector3f(-0.5f, 0.6f, 0.62f).normalize() : new Vector3f(0.35f, 0.8f, 0.5f).normalize();
         Vector3f e1 = new Vector3f(n).cross(0f, 1f, 0f).normalize();
         Vector3f e2 = new Vector3f(n).cross(e1).normalize();
-        int[] tints = look == Look.CRYSTAL ? new int[] { 0xFFF0C8F0, 0xFFC8E8FF, 0xFFE0D0FF, 0xFFFFFFFF, 0xFFFFB8E0 }
+        int[] tints = look == Look.CRYSTAL ? new int[] { 0xFFC8F8E4, 0xFFC8F0FF, 0xFFE4FFF4, 0xFFFFFFFF, 0xFFFFC4DC }
                 : new int[] { 0xFFB4C8FF, 0xFFFFFFFF, 0xFFFFF0D2, 0xFFFFC8A0 };
         for (int i = 0; i < total; i++) {
             Vector3f d;
@@ -395,53 +378,15 @@ final class PlanetSky {
         for (int i = 0; i < 9; i++) {
             float ny = yaw + (r.nextFloat() - 0.5f) * 5f, np = pitch - 3.6f;
             float w = 0.45f * (1f - i / 14f);
-            int c0 = GapSky.argb(f.power, 1f, 0.97f, 0.8f), c1 = GapSky.argb(f.power * 0.9f, 1f, 0.95f, 0.7f);
+            int c0 = GapSky.argb(f.power, 0.92f, 0.95f, 1f), c1 = GapSky.argb(f.power * 0.9f, 0.85f, 0.9f, 1f);
             strip(b, m, GapSky.dir(yaw, pitch), GapSky.dir(ny, np), w, c0, c1);
             if (i == 3 || i == 5) {
                 float by = ny + (r.nextBoolean() ? 1 : -1) * (3f + r.nextFloat() * 3f), bp = np - 6f - r.nextFloat() * 4f;
-                strip(b, m, GapSky.dir(ny, np), GapSky.dir(by, bp), w * 0.55f, c1, GapSky.argb(0f, 1f, 0.95f, 0.7f));
+                strip(b, m, GapSky.dir(ny, np), GapSky.dir(by, bp), w * 0.55f, c1, GapSky.argb(0f, 0.85f, 0.9f, 1f));
             }
             yaw = ny;
             pitch = np;
         }
-    }
-
-    // ---- acid and crystal: decks ----
-
-    private static final float[] DECK_PITCH = { 1.5f, 3f, 5f, 8f, 12f, 17f, 24f, 33f, 45f, 60f, 75f, 90f };
-    private static final int DECK_SEGS = 56;
-
-    private static void deck(Look look, Matrix4f m, Layer l, float time, float day, Flash fl, float rain) {
-        BufferBuilder b = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
-        float du = (time * l.vu) % 1f, dv = (time * l.vv) % 1f;
-        for (int i = 0; i < DECK_PITCH.length - 1; i++)
-            for (int s = 0; s < DECK_SEGS; s++) {
-                float ya = s * 360f / DECK_SEGS, yb = (s + 1) * 360f / DECK_SEGS;
-                deckVertex(b, m, look, l, ya, DECK_PITCH[i], du, dv, day, fl, rain);
-                deckVertex(b, m, look, l, yb, DECK_PITCH[i], du, dv, day, fl, rain);
-                deckVertex(b, m, look, l, yb, DECK_PITCH[i + 1], du, dv, day, fl, rain);
-                deckVertex(b, m, look, l, ya, DECK_PITCH[i + 1], du, dv, day, fl, rain);
-            }
-        BufferUploader.drawWithShader(b.buildOrThrow());
-    }
-
-    private static void deckVertex(BufferBuilder b, Matrix4f m, Look look, Layer l, float yaw, float pitch, float du, float dv, float day, Flash fl,
-            float rain) {
-        Vector3f d = GapSky.dir(yaw, pitch);
-        float inv = 1f / Math.max(0.02f, d.y);
-        float u = d.x * inv * l.ku + du, v = d.z * inv * l.kv + dv;
-        float[] dayC = rgb(l.day), nightC = rgb(l.night);
-        float lit = 1f, add = 0f;
-        if (fl != null) {
-            float w = 0.3f + 0.7f * (float) Math.pow(Math.cos(Math.toRadians(yaw - fl.yaw) / 2.0), 2);
-            lit += fl.power * 2.4f * w;
-            add = 0.25f * fl.power * w;
-        }
-        float fade = Mth.clamp(pitch / 14f, 0f, 1f);
-        float alpha = l.alpha * fade * (look == Look.ACID ? 0.9f + 0.1f * rain : 1f);
-        b.addVertex(m, d.x * R, d.y * R, d.z * R).setUv(u, v).setColor(Math.min(1f, Mth.lerp(day, nightC[0], dayC[0]) * lit + add),
-                Math.min(1f, Mth.lerp(day, nightC[1], dayC[1]) * lit + add * 0.95f), Math.min(1f, Mth.lerp(day, nightC[2], dayC[2]) * lit + add * 0.7f),
-                alpha);
     }
 
     // ---- moon: dust ----
@@ -588,101 +533,7 @@ final class PlanetSky {
         return new Vector3f(sun).mul(Mth.cos(e)).add(east.mul(Mth.sin(e))).normalize();
     }
 
-    // ---- generated textures ----
-
-    private static void ensureTextures() {
-        if (cloudTexture != null)
-            return;
-        cloudTexture = register("sky/clouds", cloudImage(), true);
-        earthTexture = register("sky/earth", earthImage(), false);
-    }
-
-    private static ResourceLocation register(String name, NativeImage image, boolean smooth) {
-        ResourceLocation id = Feedback.id(name);
-        DynamicTexture texture = new DynamicTexture(image);
-        if (smooth)
-            texture.setFilter(true, false);
-        Minecraft.getInstance().getTextureManager().register(id, texture);
-        return id;
-    }
-
-    /** 128 square tiling cloud noise: white, lighter on top, opaque where the noise is high. Tinted per deck by vertex colour. */
-    private static NativeImage cloudImage() {
-        int size = 128;
-        NativeImage img = new NativeImage(size, size, false);
-        for (int y = 0; y < size; y++)
-            for (int x = 0; x < size; x++) {
-                float n = fbm(x / (float) size * 6f, y / (float) size * 6f, 6, 4, 11);
-                float shade = fbm(x / (float) size * 6f + 0.35f, y / (float) size * 6f + 0.35f, 6, 4, 11);
-                float alpha = smooth(0.4f, 0.75f, n);
-                float l = Mth.clamp(0.62f + (n - shade) * 2.2f, 0.35f, 1f);
-                int v = Math.round(l * 255f);
-                img.setPixelRGBA(x, y, (Math.round(alpha * 255f) << 24) | (v << 16) | (v << 8) | v);
-            }
-        return img;
-    }
-
-    /** 32 square map of the Overworld seen from space: ocean, two kinds of land, polar ice and dithered cloud. */
-    private static NativeImage earthImage() {
-        int size = 32;
-        NativeImage img = new NativeImage(size, size, false);
-        for (int y = 0; y < size; y++)
-            for (int x = 0; x < size; x++) {
-                float n = fbm(x / (float) size * 3f, y / (float) size * 3f, 1024, 4, 29);
-                int rgb;
-                if (n > 0.64f)
-                    rgb = 0x9A8452;
-                else if (n > 0.52f)
-                    rgb = 0x4F9440;
-                else
-                    rgb = n < 0.35f ? 0x1F4A9A : 0x2B5FB5;
-                if (y < 3 || y > size - 4)
-                    rgb = 0xEAF2FF;
-                float c = fbm(x / (float) size * 4f + 7f, y / (float) size * 4f + 3f, 1024, 3, 53);
-                if (c > 0.68f || (c > 0.6f && ((x + y) & 1) == 0))
-                    rgb = 0xFFFFFF;
-                int r = rgb >> 16 & 255, g = rgb >> 8 & 255, bl = rgb & 255;
-                img.setPixelRGBA(x, y, 0xFF000000 | (bl << 16) | (g << 8) | r);
-            }
-        return img;
-    }
-
-    /** Value noise that tiles every {@code period} lattice cells, summed over octaves, in 0..1. */
-    private static float fbm(float x, float y, int period, int octaves, int seed) {
-        float sum = 0f, amp = 0.5f, norm = 0f;
-        int p = period;
-        float fx = x, fy = y;
-        for (int o = 0; o < octaves; o++) {
-            sum += amp * vnoise(fx, fy, p, seed + o);
-            norm += amp;
-            amp *= 0.5f;
-            fx *= 2f;
-            fy *= 2f;
-            p *= 2;
-        }
-        return sum / norm;
-    }
-
-    private static float vnoise(float x, float y, int period, int seed) {
-        int x0 = (int) Math.floor(x), y0 = (int) Math.floor(y);
-        float tx = x - x0, ty = y - y0;
-        tx = tx * tx * (3f - 2f * tx);
-        ty = ty * ty * (3f - 2f * ty);
-        float a = lattice(x0, y0, period, seed), b = lattice(x0 + 1, y0, period, seed);
-        float c = lattice(x0, y0 + 1, period, seed), d = lattice(x0 + 1, y0 + 1, period, seed);
-        return Mth.lerp(ty, Mth.lerp(tx, a, b), Mth.lerp(tx, c, d));
-    }
-
-    private static float lattice(int x, int y, int period, int seed) {
-        return (hash(Math.floorMod(x, period), Math.floorMod(y, period) + seed * 7919) & 0xFFFF) / 65535f;
-    }
-
     // ---- small helpers ----
-
-    private static float smooth(float a, float b, float x) {
-        float t = Mth.clamp((x - a) / (b - a), 0f, 1f);
-        return t * t * (3f - 2f * t);
-    }
 
     private static float[] rgb(int c) {
         return new float[] { (c >> 16 & 255) / 255f, (c >> 8 & 255) / 255f, (c & 255) / 255f };

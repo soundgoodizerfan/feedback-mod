@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "feedback:block/mint_crystal_cluster"
+  }
+}

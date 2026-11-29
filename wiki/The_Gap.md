@@ -18,11 +18,11 @@ The End's air is very thin and holds no oxygen, and is gone above y 320. A [thru
 
 ## The acid-cloud world by rocket
 
-The acid-cloud world is a second point in the Gap along its own fixed bearing, the ochre planet in the sky, farther from the origin than the End. A craft that gets within its capture sphere while heading toward it arrives in the acid-cloud world at full size, high up, coming in fast and descending. A craft that misses drifts on toward the [rim](#the-rim). The planet grows in the sky as the craft closes on it.
+The acid-cloud world is a second point in the Gap along its own fixed bearing, the pale gray planet in the sky, farther from the origin than the End. A craft that gets within its capture sphere while heading toward it arrives in the acid-cloud world at full size, high up, coming in fast and descending. A craft that misses drifts on toward the [rim](#the-rim). The planet grows in the sky as the craft closes on it.
 
-The world has a yellow-green sky and fog, acid-green water and rain, and no mobs.
+The world has a gray overcast sky, thick gray fog that swallows the land well short of your view distance, gray-green water, rain and no mobs.
 
-The sky is a starless sulfur haze with a dim orange smudge for a sun and two cloud decks drifting at different heights. Lightning lights the clouds from within and forks bolts down. The air is thick: density 3.0 at the ground, thinning with height to zero near the top of the build height (y 316). It holds no oxygen, so a [jet](Jet.md) cannot burn it and a person needs a [Respirator](Respirator.md) or a sealed cabin (see [thin air](Hazards.md#thin-air)). The ambient temperature is 90 Tu. Terrain is shaped like the Overworld's, and its ground is **Sulfur Crust**, a yellow rock mined with a pickaxe. Flying up out of the thick air returns the craft to the Gap just short of the planet, shrunk again.
+The sky is starless, with clouds drifting across it and a pale smudge for a sun. Lightning lights the haze and forks bolts down. The air is thick: density 3.0 at the ground, thinning with height to zero near the top of the build height (y 316). It holds no oxygen, so a [jet](Jet.md) cannot burn it and a person needs a [Respirator](Respirator.md) or a sealed cabin (see [thin air](Hazards.md#thin-air)). The ambient temperature is 90 Tu. Terrain is shaped like the Overworld's, and its ground is **Bleached Rock** with patches of **Rust-Stained Rock**, both mined with a pickaxe. Eroded pinnacles of bleached rock with rust-stained caps stand 5 to 15 blocks tall. Flying up out of the thick air returns the craft to the Gap just short of the planet, shrunk again.
 
 Its crust is rich in osmiridium, from y 20 to 90 ([Ores](Ores.md)), the platinum-group ore.
 
@@ -36,7 +36,7 @@ The frozen moon is a point in the Gap along its own fixed bearing, the pale blue
 
 The world has no weather, and its water freezes. The air is very thin: density 0.15 at the ground, thinning with height to zero at y 220. It holds no oxygen, so a [jet](Jet.md) cannot burn it and a person needs a [Respirator](Respirator.md) or a sealed cabin (see [thin air](Hazards.md#thin-air)). The ambient temperature is -150 Tu. Flying up out of the air returns the craft to the Gap just short of the moon, shrunk again.
 
-The sky is black and its stars stay sharp and steady even at noon, since there is no air to wash them out. The sun is a hard point. The Overworld hangs fixed in the sky as a turning cube, lit in a phase that follows the sun. At dusk a dust glow and a faint cone of zodiacal light rise along the horizon.
+The sky is black and its stars stay sharp and steady even at noon, since there is no air to wash them out. The sun is a hard point. The Overworld hangs fixed in the sky as a turning cube, lit in a phase that follows the sun, with its night side faintly visible. At dusk a dust glow and a faint cone of zodiacal light rise along the horizon.
 
 The ground is **Regolith**, a pale dust dug with a shovel, with **Nitrogen Ice** on it, mined with a pickaxe. Melted in a vessel held cold, about -205 Tu, a block gives 1000 mB of [nitrogen](Chemicals.md#nitrogen). 
 
@@ -44,11 +44,13 @@ A **cryogenic sea** lies under the ground in places: a flat circle of liquid nit
 
 ## The crystal world by rocket
 
-The crystal world is a point in the Gap along its own fixed bearing, the violet disc in the sky. A craft that gets within its capture sphere while heading toward it arrives in the crystal world at full size, high up, coming in fast and descending. A craft that misses drifts on toward the [rim](#the-rim). The planet grows in the sky as the craft closes on it.
+The crystal world is a point in the Gap along its own fixed bearing, the teal disc in the sky. A craft that gets within its capture sphere while heading toward it arrives in the crystal world at full size, high up, coming in fast and descending. A craft that misses drifts on toward the [rim](#the-rim). The planet grows in the sky as the craft closes on it.
 
-The world lies under a violet haze, with frequent amethyst geodes in the ground. The ground is **Crystal Rock**, a violet rock mined with a pickaxe. Amethyst is the crystal of [experience](Experience.md). The air is thin: density 0.8 at the ground, thinning with height to zero at y 300. It holds some oxygen, a share of 0.4, but too little to breathe unaided, so a person needs a [Respirator](Respirator.md) or a sealed cabin (see [thin air](Hazards.md#thin-air)). The ambient temperature is 15 Tu. Flying up out of the air returns the craft to the Gap just short of the planet, shrunk again.
+The world lies under a teal haze, with frequent amethyst geodes in the ground. The ground is **Crystal Rock**, a dark teal rock mined with a pickaxe. Amethyst is the crystal of [experience](Experience.md). The air is thin: density 0.8 at the ground, thinning with height to zero at y 300. It holds some oxygen, a share of 0.4, but too little to breathe unaided, so a person needs a [Respirator](Respirator.md) or a sealed cabin (see [thin air](Hazards.md#thin-air)). The ambient temperature is 15 Tu. Flying up out of the air returns the craft to the Gap just short of the planet, shrunk again.
 
-The sky is violet. The sun wears a halo with sundogs, a pillar of light and prismatic rays. Stars twinkle and glint, and a meteor shower falls from one point in the sky. At night pink and cyan aurora curtains hang over the ground and thin cirrus rides high. The Overworld shows as a small morning or evening star that swings out from the sun.
+The sky is teal. The sun wears a halo with sundogs, a pillar of light and prismatic rays. Stars twinkle and glint, and a meteor shower falls from one point in the sky. At night pink and cyan aurora curtains hang over the ground. The Overworld shows as a small morning or evening star that swings out from the sun.
+
+Crystal spires stand on the ground: **Mint Crystal** spires 6 to 18 blocks tall and smaller **Rose Crystal** spires 3 to 9 blocks tall. **Mint Crystal Clusters** and **Rose Crystal Clusters** grow on their sides and on the ground around them. Spires and clusters glow faintly. All are mined with a pickaxe and drop themselves.
 
 The geodes ring. Every few seconds a craft standing in this world can lose a brittle block, one with a hardness of 0.6 or under (glass and glass panes), cracked with a chime. Tougher parts are untouched; the damage is a lost block you can see and patch.
 
@@ -83,9 +85,9 @@ The Gap has its own sky. A hard sun lights the scene, and the planets are lit fr
 
 Four planets hang at fixed bearings, so each one is a landmark to steer toward:
 
-- **Acid-cloud world.** Ochre and hazy.
+- **Acid-cloud world.** Pale gray with rust-brown patches.
 - **Frozen moon.** Pale blue-white.
-- **Crystal world.** Violet and teal.
+- **Crystal world.** Teal, with mint and rose crystals.
 - **The End's gas giant.** Banded, low on the horizon and small.
 
 Each planet grows as you close on it: the gas giant as you close on the End, the others as you close on their own worlds.

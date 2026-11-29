@@ -3,12 +3,12 @@
   "temperature": 0.6,
   "downfall": 0.0,
   "effects": {
-    "fog_color": 12100607,
-    "sky_color": 10852607,
-    "water_color": 10066431,
-    "water_fog_color": 8226991,
-    "grass_color": 11179775,
-    "foliage_color": 10526975
+    "fog_color": 7189414,
+    "sky_color": 1328206,
+    "water_color": 4171930,
+    "water_fog_color": 1858136,
+    "grass_color": 6076572,
+    "foliage_color": 4892302
   },
   "spawners": {
     "monster": [],
@@ -29,7 +29,10 @@
     [
       "feedback:crystal_geode"
     ],
-    [],
+    [
+      "feedback:mint_spire",
+      "feedback:rose_spire"
+    ],
     [],
     [],
     [

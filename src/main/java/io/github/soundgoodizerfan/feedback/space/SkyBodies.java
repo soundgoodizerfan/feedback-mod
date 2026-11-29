@@ -21,9 +21,9 @@ public final class SkyBodies {
     public record Body(String id, double ra0, double dec, double period, float minMagnification, int tint) {
     }
 
-    public static final Body ACID_CLOUD = new Body("acid_cloud", 40, -12, 23, 8f, 0xFFD6CC5C);
+    public static final Body ACID_CLOUD = new Body("acid_cloud", 40, -12, 23, 8f, 0xFFC4C2B8);
     public static final Body FROZEN_MOON = new Body("frozen_moon", 200, 17, 11, 16f, 0xFFB9D9F2);
-    public static final Body CRYSTAL = new Body("crystal", 315, 6, 37, 12f, 0xFFB584E6);
+    public static final Body CRYSTAL = new Body("crystal", 315, 6, 37, 12f, 0xFF8FDCC2);
 
     /** The End's gas giant, the biggest and slowest wanderer: it resolves at the lowest magnification. */
     public static final Body GAS_GIANT = new Body("gas_giant", 120, -4, 61, 6f, 0xFFE0B27A);

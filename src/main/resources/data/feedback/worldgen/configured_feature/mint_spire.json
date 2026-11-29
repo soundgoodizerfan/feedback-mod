@@ -1,0 +1,12 @@
+{
+  "type": "feedback:spire",
+  "config": {
+    "block": { "Name": "feedback:mint_crystal" },
+    "bud": { "Name": "feedback:mint_crystal_cluster", "Properties": { "facing": "up", "waterlogged": "false" } },
+    "min_height": 6,
+    "max_height": 18,
+    "radius": 2.4,
+    "shards": 5,
+    "pointed": true
+  }
+}

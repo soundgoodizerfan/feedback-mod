@@ -1,0 +1,12 @@
+{
+  "type": "feedback:spire",
+  "config": {
+    "block": { "Name": "feedback:rose_crystal" },
+    "bud": { "Name": "feedback:rose_crystal_cluster", "Properties": { "facing": "up", "waterlogged": "false" } },
+    "min_height": 3,
+    "max_height": 9,
+    "radius": 1.5,
+    "shards": 4,
+    "pointed": true
+  }
+}

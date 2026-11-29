@@ -336,7 +336,12 @@ public final class FormData {
                     .add(io.github.soundgoodizerfan.feedback.registry.FBlocks.ECHO_SEEP.get());
             tag(BlockTags.MINEABLE_WITH_PICKAXE)
                     .add(io.github.soundgoodizerfan.feedback.registry.FBlocks.NITROGEN_ICE.get())
-                    .add(io.github.soundgoodizerfan.feedback.registry.FBlocks.SULFUR_CRUST.get())
+                    .add(io.github.soundgoodizerfan.feedback.registry.FBlocks.BLEACHED_ROCK.get())
+                    .add(io.github.soundgoodizerfan.feedback.registry.FBlocks.RUST_STAINED_ROCK.get())
+                    .add(io.github.soundgoodizerfan.feedback.registry.FBlocks.MINT_CRYSTAL.get())
+                    .add(io.github.soundgoodizerfan.feedback.registry.FBlocks.ROSE_CRYSTAL.get())
+                    .add(io.github.soundgoodizerfan.feedback.registry.FBlocks.MINT_CRYSTAL_CLUSTER.get())
+                    .add(io.github.soundgoodizerfan.feedback.registry.FBlocks.ROSE_CRYSTAL_CLUSTER.get())
                     .add(io.github.soundgoodizerfan.feedback.registry.FBlocks.LOUDSPEAKER.get())
                     .add(io.github.soundgoodizerfan.feedback.registry.FBlocks.FEAST.get())
                     .add(io.github.soundgoodizerfan.feedback.registry.FBlocks.CRYSTAL_ROCK.get())

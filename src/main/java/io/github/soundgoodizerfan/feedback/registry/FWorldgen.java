@@ -32,6 +32,10 @@ public class FWorldgen {
     public static final DeferredHolder<Feature<?>, io.github.soundgoodizerfan.feedback.worldgen.BlockCameraFeature> BLOCK_CAMERA = FEATURES.register("block_camera",
             () -> new io.github.soundgoodizerfan.feedback.worldgen.BlockCameraFeature(NoneFeatureConfiguration.CODEC));
 
+    /** Standing rock and crystal on the planets: the acid-cloud world's eroded pinnacles and the crystal world's spires. */
+    public static final DeferredHolder<Feature<?>, io.github.soundgoodizerfan.feedback.worldgen.SpireFeature> SPIRE = FEATURES.register("spire",
+            () -> new io.github.soundgoodizerfan.feedback.worldgen.SpireFeature(io.github.soundgoodizerfan.feedback.worldgen.SpireFeature.Config.CODEC));
+
     public static void register(IEventBus modBus) {
         FEATURES.register(modBus);
     }

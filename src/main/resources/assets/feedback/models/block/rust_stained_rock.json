@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "feedback:block/sulfur_crust"
+    "all": "feedback:block/rust_stained_rock"
   }
 }
