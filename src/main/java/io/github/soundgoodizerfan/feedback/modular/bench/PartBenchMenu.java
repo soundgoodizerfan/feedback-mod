@@ -1592,7 +1592,21 @@ public class PartBenchMenu extends AbstractContainerMenu {
     // --- work sessions, from the screen --------------------------------------------------------
 
     /** A work session begun: what is worked, when, how hot the stock was, and the set-up picks. */
-    private record Work(boolean stock, int index, long started, float temperature, int orient, int clamp) { }
+    private record Work(boolean stock, int index, long started, float temperature, int orient, int clamp, int seed, WorkKind kind) { }
+
+    /** What a bench's session is: none, a hot piece pulled and struck (smithing table, anvil), a swung axe (woodworking), or a piece drawn through a saw (woodworking with a saw, the stonecutter). */
+    public enum WorkKind { NONE, HEAT, SWING, DRAG }
+
+    /** The kind of session this bench plays with the tool now in its slot. */
+    public WorkKind workKind() {
+        if (station.smiths())
+            return WorkKind.HEAT;
+        if (station == Station.STONECUTTING)
+            return PartBenchBlockEntity.isSaw(hammer()) ? WorkKind.DRAG : WorkKind.NONE;
+        if (station == Station.WOODWORKING)
+            return axe(hammer()) ? WorkKind.SWING : PartBenchBlockEntity.isSaw(hammer()) ? WorkKind.DRAG : WorkKind.NONE;
+        return WorkKind.NONE;
+    }
 
     private static final java.util.Map<java.util.UUID, Work> WORKS = new java.util.concurrent.ConcurrentHashMap<>();
 
@@ -1632,14 +1646,17 @@ public class PartBenchMenu extends AbstractContainerMenu {
 
     /** Whether the shape is worked in a session here: a metal bench, a shape with axes to measure, a laid one. */
     public boolean worked(PartBenchShaping.Option option) {
-        return station.smiths() && !option.forged() && !PartBenchShaping.aimable(option).isEmpty();
+        return workKind() != WorkKind.NONE && !option.forged() && !PartBenchShaping.aimable(option).isEmpty();
     }
 
     /** The work of shape {@code index} (or the centre stack turned by a blow, when {@code stockForm}), if the bench, hammer and stock are as it needs. */
     private Optional<Job> job(Level level, boolean stockForm, int index) {
-        if (!station.smiths() || mode.get() != MODE_PART || !hasHammer())
+        WorkKind kind = workKind();
+        if (kind == WorkKind.NONE || mode.get() != MODE_PART || !hasHammer())
             return Optional.empty();
         if (stockForm) {
+            if (kind != WorkKind.HEAT)
+                return Optional.empty();
             Optional<Material.Located> stuff = stuff(level);
             Operation op = workOperation(level);
             Optional<Deformation> entry = DeformationTable.get().find(centreStack(), op);
@@ -1661,8 +1678,9 @@ public class PartBenchMenu extends AbstractContainerMenu {
         PartBenchShaping.Option o = options.get(index);
         return PartBenchShaping.check(station, o, stock(), index == picked() ? extras(level) : List.of(), ClientMaterials.on(level), level,
                         index == picked() ? aimScale(o) : 1f)
-                .filter(s -> PartBenchShaping.strongEnough(station, o, s, strikes()))
-                .map(s -> new Job(s.what().material(), WorkSession.partBlows(o.cells()), o, s, null, Operation.BLOW));
+                .filter(s -> kind != WorkKind.HEAT || PartBenchShaping.strongEnough(station, o, s, strikes()))
+                .map(s -> new Job(s.what().material(), kind == WorkKind.HEAT ? WorkSession.partBlows(o.cells()) : kind == WorkKind.SWING ? CutGames.swings(o.cells()) : 1,
+                        o, s, null, Operation.BLOW));
     }
 
     /** The blows a session of shape {@code index} asks for, or 0 when none can start: the screen's count of how many to play. */
@@ -1674,7 +1692,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
      * The player began a session. The server notes when, how hot the stock is and the set-up, so the finish is replayed against the same heat
      * clock and one sent faster than it could be played is refused.
      */
-    public void beginWork(ServerPlayer server, boolean stockForm, int index, int orient, int clamp) {
+    public void beginWork(ServerPlayer server, boolean stockForm, int index, int orient, int clamp, int seed) {
         Level level = server.level();
         WORKS.remove(server.getUUID());
         Optional<Job> job = job(level, stockForm, index);
@@ -1682,33 +1700,38 @@ public class PartBenchMenu extends AbstractContainerMenu {
             io.github.soundgoodizerfan.feedback.net.HudReadoutPayload.send(server, Component.translatable("work.feedback.refused"), 60);
             return;
         }
-        float temperature = stockForm ? io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat.get(centreStack(), level).value() : job.get().stock().coldest();
-        if (!ForgeRhythm.workable(job.get().material(), temperature, hold())) {
+        WorkKind kind = workKind();
+        float temperature = kind != WorkKind.HEAT ? 0f
+                : stockForm ? io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat.get(centreStack(), level).value() : job.get().stock().coldest();
+        if (kind == WorkKind.HEAT && !ForgeRhythm.workable(job.get().material(), temperature, hold())) {
             io.github.soundgoodizerfan.feedback.net.HudReadoutPayload.send(server, Component.translatable("forge.feedback.unworkable"), 60);
             return;
         }
-        WORKS.put(server.getUUID(), new Work(stockForm, index, level.getGameTime(), temperature, Math.max(0, orient), clamp == 1 ? 1 : 0));
+        WORKS.put(server.getUUID(), new Work(stockForm, index, level.getGameTime(), temperature, Math.max(0, orient), clamp == 1 ? 1 : 0, seed, kind));
     }
 
     /**
      * What the player did, replayed. A session sent before its last blow could have been struck is refused; Auto ({@code auto} items asked, at
      * least 1) grades {@link WorkSession#AUTO_GRADE} and takes as long as its animation, and works as many of the stack as the heat lasts.
      */
-    public void finishWork(ServerPlayer server, int pull, List<WorkSession.Blow> blows, int auto) {
+    public void finishWork(ServerPlayer server, int pull, List<WorkSession.Blow> blows, List<Integer> aims, int auto) {
         Work begun = WORKS.remove(server.getUUID());
         Level level = server.level();
         if (begun == null)
             return;
         Optional<Job> job = job(level, begun.stock(), begun.index());
-        if (job.isEmpty()) {
+        if (job.isEmpty() || workKind() != begun.kind()) {
             io.github.soundgoodizerfan.feedback.net.HudReadoutPayload.send(server, Component.translatable("work.feedback.refused"), 60);
             return;
         }
+        // Only a drag's samples carry a progress over a hundred; every other charge is at most full.
+        if (begun.kind() != WorkKind.DRAG)
+            blows = blows.stream().map(b -> new WorkSession.Blow(b.tick(), Math.min(WorkSession.FULL, b.charge()))).toList();
         Material material = job.get().material();
-        float temperature = begun.stock() ? io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat.get(centreStack(), level).value() : job.get().stock().coldest();
         long elapsed = level.getGameTime() - begun.started();
         boolean autoPlay = auto > 0;
-        WorkSession.Setup setup = new WorkSession.Setup(material, strikes(), begun.temperature(), hold(), WorkSession.wobble(begun.clamp()), WorkSession.cooling(begun.clamp()));
+        boolean heat = begun.kind() == WorkKind.HEAT;
+        WorkSession.Setup setup = heat ? new WorkSession.Setup(material, strikes(), begun.temperature(), hold(), WorkSession.wobble(begun.clamp()), WorkSession.cooling(begun.clamp())) : null;
         int need = job.get().blows();
         float grade;
         int wu = 0, wasted = 0, items = 1;
@@ -1718,10 +1741,23 @@ public class PartBenchMenu extends AbstractContainerMenu {
                 io.github.soundgoodizerfan.feedback.net.HudReadoutPayload.send(server, Component.translatable("work.feedback.refused"), 60);
                 return;
             }
-            int[] live = ForgeRhythm.live(material, begun.temperature(), hold());
+            int[] live = heat ? ForgeRhythm.live(material, begun.temperature(), hold()) : new int[] {0, Integer.MAX_VALUE};
             if (live[1] != Integer.MAX_VALUE)
                 items = Math.min(items, (int) (live[1] / WorkSession.cooling(begun.clamp())) / WorkSession.AUTO_TICKS_PER_ITEM + 1);
             grade = WorkSession.AUTO_GRADE;
+        } else if (begun.kind() == WorkKind.SWING) {
+            if (blows.size() < need || aims.size() < need || blows.get(need - 1).tick() > elapsed + 10) {
+                io.github.soundgoodizerfan.feedback.net.HudReadoutPayload.send(server, Component.translatable("work.feedback.refused"), 60);
+                return;
+            }
+            grade = CutGames.swing(begun.seed(), material, need, aims.subList(0, need), blows.subList(0, need).stream().map(WorkSession.Blow::charge).toList());
+        } else if (begun.kind() == WorkKind.DRAG) {
+            int n = Math.min(blows.size(), aims.size());
+            if (n < 3 || n * CutGames.DRAG_SAMPLE_TICKS > elapsed + 10) {
+                io.github.soundgoodizerfan.feedback.net.HudReadoutPayload.send(server, Component.translatable("work.feedback.refused"), 60);
+                return;
+            }
+            grade = CutGames.drag(material, aims.subList(0, n), blows.subList(0, n).stream().map(WorkSession.Blow::charge).toList());
         } else {
             if (blows.size() < need) {
                 io.github.soundgoodizerfan.feedback.net.HudReadoutPayload.send(server, Component.translatable("work.feedback.refused"), 60);

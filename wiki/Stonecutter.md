@@ -25,6 +25,10 @@ The screen is the [Smithing Table](Smithing_Table.md)'s: a center slot, a **fan*
 
 The pointer over the work area is the sawblade's saw. A second folder tab, **Cut**, shows the cuts for what is in the center, one input consumed per result; the **Parts** tab shows the shapes. For a stone block the Cut tab lists the vanilla stonecutting results. Shapes are made from any cold stock (stone, ceramic, glass, crystal, and also wood, bone, leather, wool and fiber) and nothing here is forged. A stone block is nine ingots' worth of stock: **Break down** gives nine stone ingots, and a part made straight from a block hands the spare back as stone ingots.
 
+### Work sessions
+
+A stone part with measurable axes (a stone head) is made in a drag session with the saw: set-up row, **Start** and **Auto** as in the [Smithing Table's sessions](Smithing_Table.md#work-sessions). Hold on the piece and draw it along a rail through the blade as steadily as you can. The grade comes from staying near the line (harder stone forgives a narrower line), an even pace and getting all the way through. **Auto** gives a sloppy fixed grade after a few seconds of animation. A better session leaves the part's dimensions nearer what you aimed; nothing is ruined, and **Esc** hands the stock back. Cuts on the Cut tab and parts with no measurable axes stay one click.
+
 ### Wood
 
 Put a plank or a log in the center and the Cut tab lists the same wood cuts as the [Woodworking Table](Woodworking_Table.md#what-it-does)'s Saw tab: stairs, slabs, doors, trapdoors, fences, signs, boats, chests, bowls, sticks, a log sawn into planks, a log stripped. A log counts as four planks. The sawblade does the work and each cut wears it.
