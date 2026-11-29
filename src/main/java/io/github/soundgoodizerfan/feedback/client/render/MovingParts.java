@@ -25,10 +25,16 @@ final class MovingParts {
     }
 
     static void draw(PoseStack pose, MultiBufferSource buffers, ModelResourceLocation id, int light, int overlay) {
+        draw(pose, buffers, id, 0xFFFFFF, light, overlay);
+    }
+
+    /** As above, colouring the faces the model gives a tint index with {@code rgb}. */
+    static void draw(PoseStack pose, MultiBufferSource buffers, ModelResourceLocation id, int rgb, int light, int overlay) {
         BakedModel model = Minecraft.getInstance().getModelManager().getModel(id);
         Minecraft.getInstance().getBlockRenderer().getModelRenderer().renderModel(pose.last(),
                 buffers.getBuffer(RenderTypeHelper.getEntityRenderType(RenderType.solid(), false)),
-                null, model, 1f, 1f, 1f, light, overlay, ModelData.EMPTY, RenderType.solid());
+                null, model, (rgb >> 16 & 255) / 255f, (rgb >> 8 & 255) / 255f, (rgb & 255) / 255f, light, overlay,
+                ModelData.EMPTY, RenderType.solid());
     }
 
     /** Turns a model drawn facing north the way the blockstate turns it: {@code y} for the four sides, {@code x} 270 up and 90 down. */

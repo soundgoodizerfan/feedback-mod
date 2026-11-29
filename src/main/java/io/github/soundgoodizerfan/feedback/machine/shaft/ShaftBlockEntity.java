@@ -39,7 +39,12 @@ import net.minecraft.world.level.block.state.BlockState;
  * next time the run is rebuilt.
  */
 public class ShaftBlockEntity extends RotationNode implements Wearing, io.github.soundgoodizerfan.feedback.core.hazard.Corrodible, io.github.soundgoodizerfan.feedback.machine.Reachable,
-        io.github.soundgoodizerfan.feedback.fitting.StoredFittable {
+        io.github.soundgoodizerfan.feedback.fitting.StoredFittable, io.github.soundgoodizerfan.feedback.modular.bake.FigureHolder {
+
+    @Override
+    public FigureStore figures() {
+        return figures;
+    }
 
     private float condition = 1f;
     /** A flywheel built from a disc design carries its baked inertia, drag and rim speed; a plain shaft, bearing or creative copy has none and runs on the block's figures. */

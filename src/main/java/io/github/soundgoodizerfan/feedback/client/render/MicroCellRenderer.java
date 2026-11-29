@@ -176,6 +176,10 @@ public class MicroCellRenderer implements BlockEntityRenderer<MicroCellBlockEnti
                         poseStack.popPose();
                         continue;
                     }
+                    // A machine with moving parts: they are drawn here, and its still body with the other models below.
+                    if (MachinePartsRenderer.draws(state))
+                        MachinePartsRenderer.parts(poseStack, buffers, state,
+                                rotor == null ? 0f : rotor.angle(level.getGameTime(), partialTick), 0xFFFFFF, light, overlay, new int[]{x, y, z});
                     if (rotor != null && state.getRenderShape() == RenderShape.ENTITYBLOCK_ANIMATED
                             && state.getBlock() instanceof Rotatable rotatable) {
                         poseStack.translate(0.5f, 0.5f, 0.5f);

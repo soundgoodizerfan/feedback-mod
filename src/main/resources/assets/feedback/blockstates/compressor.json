@@ -1,7 +1,30 @@
 {
-  "variants": {
-    "": {
-      "model": "feedback:block/compressor"
-    }
+ "variants": {
+  "facing=up": {
+   "model": "feedback:block/compressor_vertical"
+  },
+  "facing=down": {
+   "model": "feedback:block/compressor_vertical",
+   "x": 180
+  },
+  "facing=north": {
+   "model": "feedback:block/compressor",
+   "x": 90
+  },
+  "facing=south": {
+   "model": "feedback:block/compressor",
+   "x": 90,
+   "y": 180
+  },
+  "facing=west": {
+   "model": "feedback:block/compressor",
+   "x": 90,
+   "y": 270
+  },
+  "facing=east": {
+   "model": "feedback:block/compressor",
+   "x": 90,
+   "y": 90
   }
+ }
 }
