@@ -1,0 +1,12 @@
+{
+  "type": "feedback:spire",
+  "config": {
+    "block": { "Name": "feedback:bleached_rock" },
+    "cap": { "Name": "feedback:rust_stained_rock" },
+    "min_height": 5,
+    "max_height": 15,
+    "radius": 2.4,
+    "shards": 2,
+    "pointed": false
+  }
+}

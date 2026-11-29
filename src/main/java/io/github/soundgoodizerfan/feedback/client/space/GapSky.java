@@ -232,7 +232,8 @@ final class GapSky {
         for (int pass = gas ? 0 : 1; pass < 2; pass++)
             for (Vector3f[] face : FACES) {
                 Vector3f n = turn.transform(new Vector3f(face[0]));
-                boolean near = n.dot(c) < 0; // the face looks back at the camera
+                // The face looks back at the camera, judged from the eye: by the bearing alone a face just past edge-on draws as a sliver.
+                boolean near = n.dot(c) < -half / R;
                 if (near != (pass == 1))
                     continue;
                 Vector3f r = turn.transform(new Vector3f(face[1])), u = turn.transform(new Vector3f(face[2]));

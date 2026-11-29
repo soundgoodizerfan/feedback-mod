@@ -58,9 +58,9 @@ Each planet you resolve for the first time is written into your notes with a chi
 
 | Planet | Tooltip |
 | --- | --- |
-| Acid cloud world | yellow-green disc in thick cloud; dense acid air where hulls corrode, wings bite and thrusters struggle |
+| Acid cloud world | pale grey disc in thick cloud, rust showing through; dense acid air where hulls corrode, wings bite and thrusters struggle |
 | Frozen moon | small pale blue disc; seas of liquid gas, cryogenic coolant |
-| Crystal world | violet disc with glints; geodes holding stored experience |
+| Crystal world | dark teal disc studded with mint and rose crystal; geodes holding stored experience |
 | The gas giant | broad banded amber disc, the slowest wanderer; the End hangs among its islands in a sea of light gas |
 
 Under each resolved planet a last line gives its transfer window, the time until the planet lines up with the stars: "Transfer window in N days" counts down in world days, and "Transfer window open" shows for a short stretch around the alignment. Planets with longer periods come around less often.

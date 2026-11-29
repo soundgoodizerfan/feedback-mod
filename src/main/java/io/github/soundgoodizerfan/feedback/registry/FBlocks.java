@@ -719,13 +719,34 @@ public class FBlocks {
                     .strength(1.0f)
                     .sound(SoundType.GRAVEL)));
 
-    /** The planets' ground: the frozen moon's dust, the acid-cloud world's sulfur crust and the crystal world's bare rock (their own noise settings put them on top). */
+    /** The planets' ground: the frozen moon's dust, the acid-cloud world's bleached and rust-stained rock and the crystal world's teal rock (their own noise settings put them on top). */
     public static final DeferredBlock<Block> REGOLITH = BLOCKS.register("regolith",
             () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).strength(0.6f).sound(SoundType.GRAVEL)));
-    public static final DeferredBlock<Block> SULFUR_CRUST = BLOCKS.register("sulfur_crust",
-            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(1.0f).sound(SoundType.STONE)));
+    public static final DeferredBlock<Block> BLEACHED_ROCK = BLOCKS.register("bleached_rock",
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(1.0f).sound(SoundType.CALCITE)));
+    public static final DeferredBlock<Block> RUST_STAINED_ROCK = BLOCKS.register("rust_stained_rock",
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).strength(1.0f).sound(SoundType.CALCITE)));
     public static final DeferredBlock<Block> CRYSTAL_ROCK = BLOCKS.register("crystal_rock",
-            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(1.5f).sound(SoundType.AMETHYST)));
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.WARPED_STEM).strength(1.5f).sound(SoundType.AMETHYST)));
+
+    /** The crystal world's spires and the clusters growing on them ({@code worldgen/SpireFeature}). */
+    public static final DeferredBlock<Block> MINT_CRYSTAL = BLOCKS.register("mint_crystal",
+            () -> new net.minecraft.world.level.block.AmethystBlock(crystal(MapColor.COLOR_LIGHT_GREEN, 3)));
+    public static final DeferredBlock<Block> ROSE_CRYSTAL = BLOCKS.register("rose_crystal",
+            () -> new net.minecraft.world.level.block.AmethystBlock(crystal(MapColor.COLOR_PINK, 3)));
+    public static final DeferredBlock<Block> MINT_CRYSTAL_CLUSTER = BLOCKS.register("mint_crystal_cluster",
+            () -> crystalCluster(MapColor.COLOR_LIGHT_GREEN));
+    public static final DeferredBlock<Block> ROSE_CRYSTAL_CLUSTER = BLOCKS.register("rose_crystal_cluster",
+            () -> crystalCluster(MapColor.COLOR_PINK));
+
+    private static BlockBehaviour.Properties crystal(MapColor colour, int light) {
+        return BlockBehaviour.Properties.of().mapColor(colour).strength(1.5f).sound(SoundType.AMETHYST).lightLevel(s -> light);
+    }
+
+    private static Block crystalCluster(MapColor colour) {
+        return new net.minecraft.world.level.block.AmethystClusterBlock(7.0f, 3.0f, crystal(colour, 6).noOcclusion().forceSolidOn()
+                .sound(SoundType.AMETHYST_CLUSTER).pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY));
+    }
 
     /** The frozen moon's surface: nitrogen ice (as on Triton and Pluto), mined whole and melted in a cold vessel into liquid nitrogen. */
     public static final DeferredBlock<Block> NITROGEN_ICE = BLOCKS.register("nitrogen_ice",

@@ -713,7 +713,12 @@ public class FItems {
     public static final DeferredItem<BlockItem> PYRITE_ORE = ITEMS.registerSimpleBlockItem(FBlocks.PYRITE_ORE);
     public static final DeferredItem<BlockItem> KAOLINITE_DEPOSIT = ITEMS.registerSimpleBlockItem(FBlocks.KAOLINITE_DEPOSIT);
     public static final DeferredItem<BlockItem> REGOLITH = ITEMS.registerSimpleBlockItem(FBlocks.REGOLITH);
-    public static final DeferredItem<BlockItem> SULFUR_CRUST = ITEMS.registerSimpleBlockItem(FBlocks.SULFUR_CRUST);
+    public static final DeferredItem<BlockItem> BLEACHED_ROCK = ITEMS.registerSimpleBlockItem(FBlocks.BLEACHED_ROCK);
+    public static final DeferredItem<BlockItem> RUST_STAINED_ROCK = ITEMS.registerSimpleBlockItem(FBlocks.RUST_STAINED_ROCK);
+    public static final DeferredItem<BlockItem> MINT_CRYSTAL = ITEMS.registerSimpleBlockItem(FBlocks.MINT_CRYSTAL);
+    public static final DeferredItem<BlockItem> ROSE_CRYSTAL = ITEMS.registerSimpleBlockItem(FBlocks.ROSE_CRYSTAL);
+    public static final DeferredItem<BlockItem> MINT_CRYSTAL_CLUSTER = ITEMS.registerSimpleBlockItem(FBlocks.MINT_CRYSTAL_CLUSTER);
+    public static final DeferredItem<BlockItem> ROSE_CRYSTAL_CLUSTER = ITEMS.registerSimpleBlockItem(FBlocks.ROSE_CRYSTAL_CLUSTER);
     public static final DeferredItem<BlockItem> CRYSTAL_ROCK = ITEMS.registerSimpleBlockItem(FBlocks.CRYSTAL_ROCK);
     public static final DeferredItem<BlockItem> NITROGEN_SEEP = ITEMS.registerSimpleBlockItem(FBlocks.NITROGEN_SEEP);
     public static final DeferredItem<BlockItem> NITROGEN_ICE = ITEMS.registerSimpleBlockItem(FBlocks.NITROGEN_ICE);
