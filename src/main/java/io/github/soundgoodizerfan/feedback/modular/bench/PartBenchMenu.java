@@ -199,16 +199,18 @@ public class PartBenchMenu extends AbstractContainerMenu {
                 taken();
             }
         });
-        addSlot(new TableSlot(PartBenchBlockEntity.HAMMER, HAMMER_X, HAMMER_Y, () -> station.usesTool() && !trim() && !blueprintTab(), 1, this::workTool));
+        addSlot(new TableSlot(PartBenchBlockEntity.HAMMER, HAMMER_X, HAMMER_Y, () -> station.usesTool() && !trim() && !blueprintTab() && !scene, 1, this::workTool));
         // The fitted foods of a dish: nodes on the fan, not slots on the screen.
         for (int i = 0; i < ModularAssembly.DISH_SLOTS; i++)
             addSlot(new TableSlot(PartBenchBlockEntity.ASSEMBLY + i, -1000, -1000, () -> false, 1, s -> true));
-        for (int i = 0; i < PartBenchBlockEntity.STOCK_SLOTS; i++)
+        for (int i = 0; i < PartBenchBlockEntity.STOCK_SLOTS; i++) {
+            final java.util.function.BooleanSupplier extra = i < MAX_EXTRA_SLOTS && !dish ? extraShown(i) : null;
             addSlot(new TableSlot(PartBenchBlockEntity.STOCK + i, i < MAX_EXTRA_SLOTS ? STOCK_X : -1000, STOCK_Y + i * (STOCK1_Y - STOCK_Y),
                     i == 0 && dish ? () -> !trim() && !cutTab() && !blueprintTab()
-                            : i < MAX_EXTRA_SLOTS && !dish ? extraShown(i) : () -> false, 64, s -> true));
+                            : extra != null ? () -> extra.getAsBoolean() && !scene : () -> false, 64, s -> true));
+        }
         // The centre: stock, a part, a tool, or at the Prep Table a food or a dish.
-        addSlot(new TableSlot(PartBenchBlockEntity.TOOL, CENTRE_X, CENTRE_Y, () -> !trim() && !repairTab() && !blueprintTab(), 64, s -> true));
+        addSlot(new TableSlot(PartBenchBlockEntity.TOOL, CENTRE_X, CENTRE_Y, () -> !trim() && !repairTab() && !blueprintTab() && !scene, 64, s -> true));
         // The seasoning slot, at the Prep Table only: what a finish pours onto the dish.
         addSlot(new TableSlot(PartBenchBlockEntity.PLAN, PLAN_X, PLAN_Y, () -> dish && !trim() && !blueprintTab(), 1,
                 s -> dish && isSeasoning(player.level(), s)));
@@ -219,7 +221,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
             addSlot(new TableSlot(PartBenchBlockEntity.STOCK, TRIM_X + TRIM_GAP, CENTRE_Y, () -> trim() || repairTab(), 64, s -> true));
             addSlot(new TableSlot(PartBenchBlockEntity.STOCK + 1, TRIM_X + 2 * TRIM_GAP, CENTRE_Y, this::trim, 64, s -> true));
             // The die beside the hammer: empty is the flat anvil face (a blow); a swage block swages.
-            addSlot(new TableSlot(PartBenchBlockEntity.DIE, DIE_X, DIE_Y, () -> !trim() && !repairTab() && !blueprintTab(), 1, this::isDie));
+            addSlot(new TableSlot(PartBenchBlockEntity.DIE, DIE_X, DIE_Y, () -> !trim() && !repairTab() && !blueprintTab() && !scene, 1, this::isDie));
         }
         if (dish) {
             // The Blueprint tab's paper, kept in the menu (it goes back to the player when the bench closes), at the bench's lower right.
@@ -1613,6 +1615,13 @@ public class PartBenchMenu extends AbstractContainerMenu {
     /** What a session works, as the screen and the server both find it. */
     private record Job(Material material, int blows, PartBenchShaping.Option option, PartBenchShaping.Stock stock, Deformation entry, Operation operation) { }
 
+    /** Set by the client screen while a work scene plays: the tool, die and stock slots are hidden then (nothing server side reads it). */
+    private boolean scene;
+
+    public void setScene(boolean on) {
+        scene = on;
+    }
+
     /** The die in the die slot. */
     public ItemStack dieStack() {
         return station.smiths() ? table.getItem(PartBenchBlockEntity.DIE) : ItemStack.EMPTY;
@@ -1752,12 +1761,12 @@ public class PartBenchMenu extends AbstractContainerMenu {
             }
             grade = CutGames.swing(begun.seed(), material, need, aims.subList(0, need), blows.subList(0, need).stream().map(WorkSession.Blow::charge).toList());
         } else if (begun.kind() == WorkKind.DRAG) {
-            int n = Math.min(blows.size(), aims.size());
+            int n = aims.size();
             if (n < 3 || n * CutGames.DRAG_SAMPLE_TICKS > elapsed + 10) {
                 io.github.soundgoodizerfan.feedback.net.HudReadoutPayload.send(server, Component.translatable("work.feedback.refused"), 60);
                 return;
             }
-            grade = CutGames.drag(material, begun.seed(), job.get().option() == null ? 1 : job.get().option().cells(), aims.subList(0, n), blows.subList(0, n).stream().map(WorkSession.Blow::charge).toList());
+            grade = CutGames.drag(material, begun.seed(), job.get().option() == null ? 1 : job.get().option().cells(), aims.subList(0, n));
         } else {
             if (blows.size() < need) {
                 io.github.soundgoodizerfan.feedback.net.HudReadoutPayload.send(server, Component.translatable("work.feedback.refused"), 60);
