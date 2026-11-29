@@ -372,8 +372,27 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
             case FILE -> fileNodes(list);
             default -> { }
         }
+        // Nodes are new objects each rebuild: carry the pinned hub over (by its part), and mark the picked shape and the hub holding it,
+        // else a pick closes the hub under the cursor and the shape never reads as chosen.
+        net.minecraft.world.item.Item pinned = null;
+        for (BenchFan.Node o : fan.nodes())
+            if (o.selected && !o.kids.isEmpty())
+                pinned = o.icon.getItem();
+        int picked = menu.picked();
+        for (BenchFan.Node n : list) {
+            if (n.kind == BenchFan.Kind.SHAPE && n.index == picked)
+                n.selected = true;
+            for (BenchFan.Node k : n.kids)
+                if (k.kind == BenchFan.Kind.SHAPE && k.index == picked) {
+                    k.selected = true;
+                    n.selected = true;
+                }
+            if (!n.kids.isEmpty() && n.icon.getItem() == pinned)
+                n.selected = true;
+        }
         fan.set(list, recentre, VW / 2, VH / 2);
         recentre = false;
+        io.github.soundgoodizerfan.feedback.Feedback.LOGGER.debug("bench rebuild picked={} pinnedHub={}", picked, pinned);
     }
 
     /** The shape's icon, drawn as the stock in the centre would make it: the part item carries what it is made of, so it is tinted. */

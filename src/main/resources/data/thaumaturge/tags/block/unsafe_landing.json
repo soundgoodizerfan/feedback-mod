@@ -1,6 +1,9 @@
 {
   "values": [
-    { "id": "#feedback:hot_surface", "required": false },
+    { "id": "#feedback:heat/glowing", "required": false },
+    { "id": "#feedback:heat/flame", "required": false },
+    { "id": "#feedback:heat/blue_flame", "required": false },
+    { "id": "#feedback:heat/molten", "required": false },
     { "id": "#feedback:hurts_on_contact", "required": false },
     { "id": "feedback:core_slag", "required": false },
     { "id": "feedback:crude_pool", "required": false },

@@ -22,7 +22,7 @@ Temperature is measured in **Tu**. Without an instrument you only get words, the
 
 The words crowd together where metalwork happens, but steel's 60 Tu window still sits across the yellow/pale yellow line, so by eye you can get close and never quite land it. Carry a [Thermometer](Instruments.md#thermometer) and those turn into figures.
 
-Some landmarks: water boils at 100 Tu, wood chars at 300, lava is 1200, steel is made at 1350–1410, and iron burns at 1470 in a steel batch.
+Some landmarks: water boils at 100 Tu, wood chars at 300, magma is 600, lava is 1200, steel is made at 1350–1410, and iron burns at 1470 in a steel batch.
 
 ## A fire is a temperature, not an amount
 
@@ -32,6 +32,7 @@ So:
 
 - A crucible over a charcoal fire (1220 Tu) settles just under 1220 Tu, however long you wait.
 - **Lava** is a fire fixed at **1200 Tu** that never changes. A crucible over lava sits just under 1200 Tu forever. That's very stable, but it's **too cool for steel**.
+- **Plain blocks can be fires too.** A vessel on a floor-standing block sits on whatever is directly under it: **magma block** is a fixed **600 Tu**; an open **fire** is as hot as a [Campfire](Campfire.md); **soul fire** is as hot as a soul campfire; **lava**, and a cauldron of lava, is the 1200 Tu fire above. All of them also burn whatever touches them and light a gas cell.
 - To get hotter, you need a hotter fire, and that means air from a [Powered Bellows](Powered_Bellows.md): full air makes a fire **1.5×** as hot.
 - [Insulation](Insulation.md) helps a vessel settle closer to its fire and hold its heat once the fire is cut. It can't take it past the fire.
 
@@ -39,7 +40,7 @@ So:
 
 Every heat source radiates toward one face. [Firebox](Firebox.md), [Fluid Burner](Fluid_Burner.md), [Campfire](Campfire.md) and [Hearth](Hearth.md) fires always radiate up. A [Heating Coil](Heating_Coil.md), an [Induction Coil](Induction.md#induction-coil), an [Arc Head](Arc_Furnace.md#the-arc-head), a [Star Burner](Star_Burner.md) and the creative heat source can be turned: a coil or creative source radiates away from the face you clicked when placing it, and an Arc Head or Star Burner radiates into that face.
 
-A heat-accepting block touching the facing face gets the source's full heat. A block touching one of the four sides next to it climbs only 40% of the way from room temperature to the source's temperature (an Arc Head heats all four sides fully). The block behind gets none. Lava heats the block above it.
+A heat-accepting block touching the facing face gets the source's full heat. A block touching one of the four sides next to it climbs only 40% of the way from room temperature to the source's temperature (an Arc Head heats all four sides fully). The block behind gets none. Lava, magma, fire and soul fire heat the block above them.
 
 ### Heat pushed into what it points at
 
