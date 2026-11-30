@@ -250,6 +250,10 @@ public final class ModularModifiers {
                 out.add(adjective("heavy", Fig.SWING, n(ModularTooltip.HEAVY_SWING)));
             else if (f.get(Fig.SWING) > ModularTooltip.LIGHT_SWING)
                 out.add(adjective("light", Fig.SWING, n(ModularTooltip.LIGHT_SWING)));
+            if (f.get(Fig.STAB_FIT) > f.get(Fig.SWING_FIT))
+                out.add(adjective("thrusting", Fig.STAB_FIT));
+            else if (f.get(Fig.STAB_FIT) > 0f)
+                out.add(adjective("slashing", Fig.SWING_FIT));
             if (design.edge() == Edge.KEEN)
                 out.add(adjective("keen", null, n(Edge.KEEN.bite()), n(Edge.KEEN.chip())));
             else if (design.edge() == Edge.BLUNT)

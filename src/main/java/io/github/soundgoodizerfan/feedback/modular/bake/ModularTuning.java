@@ -65,6 +65,16 @@ public final class ModularTuning {
      * materials with nothing set for them. It was 1.4, fitted to nothing: an iron sword was 4.3.
      */
     public static final float DAMAGE_K = 1.8f;
+    /*
+     * The fits of a pointed head (combat/hit/Strike), placeholders. Stab: the point (the section under which it is fully a
+     * point, width cm times thickness mm), times lightness (the head mass that halves it), times the haft behind it (the share
+     * with none, and the haft in metres that gives the rest), times shortness (the edge in cm that halves it). Swing: the share
+     * of edge (the cm that gives half) times mass out front (the share at no balance), scaled.
+     */
+    public static final float STAB_SECTION = 15f, STAB_HEAD_MU = 1.5f, STAB_HAFT_FLOOR = 0.35f, STAB_HAFT_FULL = 1.05f,
+            STAB_EDGE_CM = 60f, SWING_EDGE_CM = 30f, SWING_BALANCE_FLOOR = 0.5f, SWING_SCALE = 0.75f;
+    /** The share of damage a blow delivered the way the build cannot do at all keeps. */
+    public static final float STRIKE_FLOOR = 0.5f;
     /** Invented. What each test rig can distinguish: the Impact Pendulum's step in toughness, the Strike Post's in work and in damage. */
     public static final float PENDULUM_STEP = 5f, POST_JOULE_STEP = 0.5f, POST_DAMAGE_STEP = 0.5f;
 

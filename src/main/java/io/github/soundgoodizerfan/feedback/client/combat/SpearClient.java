@@ -163,7 +163,7 @@ public final class SpearClient {
         public HumanoidModel.ArmPose getArmPose(LivingEntity entity, InteractionHand hand, ItemStack stack) {
             if (entity.isUsingItem() && entity.getUsedItemHand() == hand && stack.getUseAnimation() == UseAnim.BLOCK)
                 return HumanoidModel.ArmPose.valueOf("FEEDBACK_BLADE_BLOCK");
-            if (io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.combat(stack) != io.github.soundgoodizerfan.feedback.modular.type.ModularType.Family.SPEAR)
+            if (!io.github.soundgoodizerfan.feedback.combat.hit.Strike.stabs(entity, stack))
                 return null;
             return hand == InteractionHand.MAIN_HAND && stage(entity) > 0 ? HumanoidModel.ArmPose.valueOf("FEEDBACK_SPEAR") : null;
         }
@@ -193,7 +193,7 @@ public final class SpearClient {
                 return true;
             }
             // Only a spear's face stabs and braces; the one hafted item is every other tool too.
-            if (io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.combat(stack) != io.github.soundgoodizerfan.feedback.modular.type.ModularType.Family.SPEAR)
+            if (!io.github.soundgoodizerfan.feedback.combat.hit.Strike.stabs(player, stack))
                 return false;
             int s = stage(player);
             int side = arm == HumanoidArm.RIGHT ? 1 : -1;

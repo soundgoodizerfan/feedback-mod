@@ -8,6 +8,7 @@ import java.util.List;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.hit.OffhandStrike;
+import io.github.soundgoodizerfan.feedback.combat.hit.Strike;
 import io.github.soundgoodizerfan.feedback.combat.hit.Wielding;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatPhase;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatState;
@@ -324,7 +325,10 @@ public final class UpswingSwing {
             hand = AnimatedHand.TWO_HANDED;
         String side = right ? "right" : "left";
         return switch (io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.shape(held)) {
-            case BLADE -> two
+            case BLADE, SPEAR -> Strike.stabs(player, held)
+                    ? new Swing(two ? "bettercombat:two_handed_stab_" + side : "bettercombat:one_handed_stab", hand, arm, delay,
+                            upswing(WINDUP_SPEAR, delay), "bettercombat:spear_stab")
+                    : two
                     ? new Swing("bettercombat:two_handed_slash_horizontal_" + side, hand, arm, delay,
                             windup, "bettercombat:claymore_swing")
                     : new Swing("bettercombat:one_handed_slash_horizontal_" + side, hand, arm, delay,
@@ -334,8 +338,6 @@ public final class UpswingSwing {
                     : two
                     ? new Swing("bettercombat:two_handed_slam", hand, arm, delay, windup, "bettercombat:hammer_slam")
                     : new Swing("bettercombat:one_handed_slam", hand, arm, delay, windup, "bettercombat:mace_slash");
-            case SPEAR -> new Swing(two ? "bettercombat:two_handed_stab_" + side : "bettercombat:one_handed_stab", hand, arm, delay,
-                    upswing(WINDUP_SPEAR, delay), "bettercombat:spear_stab");
             default -> null;
         };
     }

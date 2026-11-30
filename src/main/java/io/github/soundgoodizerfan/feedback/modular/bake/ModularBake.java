@@ -1670,6 +1670,42 @@ public final class ModularBake {
         f.put(Fig.ATTACK_SPEED, swing * worn);
         f.put(Fig.REACH, Math.max(0, reachLength - ModularTuning.REACH_REFERENCE) * ModularTuning.REACH_PER_METRE);
         f.put(Fig.JOINT, joint(design, type, by, struck, reachLength, rodLength, heads));
+        fits(design, type, headMass, rodLength, heads, f);
+    }
+
+    /** The front head's mass, and for a pointed one (a blade, spear or knife face) how well it stabs and how well it swings. */
+    private static void fits(ModularDesign design, ModularType type, Map<String, Float> headMass, float haft, List<String> heads,
+                             Map<Fig, Float> f) {
+        if (heads.isEmpty())
+            return;
+        String role = heads.get(0);
+        Part head = design.part(role);
+        if (head == null)
+            return;
+        ModularType.Role r = type.roles().get(role);
+        float mass = headMass.getOrDefault(role, 0f);
+        f.put(Fig.HEAD_MASS, mass);
+        ModularType.Family combat = type.strikers().isEmpty() ? type.family()
+                : ModularHeads.of(ModularHeads.kindOf(head, r)).map(ModularHeads::combat).orElse(type.family());
+        boolean knife = ModularHeads.kindOf(head, r).equals("knife_blade");
+        if (combat != ModularType.Family.BLADE && combat != ModularType.Family.SPEAR && !knife)
+            return;
+        Map<String, ModularType.Axis> axes = r.axesFor(head);
+        float edge = axes.containsKey("length") ? r.axis(head, "length") : axes.containsKey("edge_length") ? r.axis(head, "edge_length") : 20f;
+        float width = axes.containsKey("width") ? r.axis(head, "width")
+                : axes.containsKey("head_size") ? r.axis(head, "head_size") * 0.25f : 4f;
+        float thickness = axes.containsKey("thickness") ? r.axis(head, "thickness") : 5f;
+        float point = Math.min(1f, (float) Math.sqrt(ModularTuning.STAB_SECTION / Math.max(0.1f, width * thickness)))
+                * r.paramOf(head, "stab", 1f);
+        float behind = ModularTuning.STAB_HAFT_FLOOR
+                + (1f - ModularTuning.STAB_HAFT_FLOOR) * clamp(haft / ModularTuning.STAB_HAFT_FULL, 0f, 1f);
+        float stab = point * ModularTuning.STAB_HEAD_MU / (ModularTuning.STAB_HEAD_MU + mass) * behind
+                * ModularTuning.STAB_EDGE_CM / (ModularTuning.STAB_EDGE_CM + edge);
+        float balance = f.getOrDefault(Fig.BALANCE, 0f);
+        float swing = ModularTuning.SWING_SCALE * edge / (ModularTuning.SWING_EDGE_CM + edge)
+                * (ModularTuning.SWING_BALANCE_FLOOR + (1f - ModularTuning.SWING_BALANCE_FLOOR) * balance) * r.paramOf(head, "swing", 1f);
+        f.put(Fig.STAB_FIT, clamp(stab, 0.01f, 1f));
+        f.put(Fig.SWING_FIT, clamp(swing, 0.01f, 1f));
     }
 
     /** What a binding's wraps multiply its joint by: one wrap is 1, each more adds {@link ModularTuning#BINDING_JOINT_PER_WRAP}; an addon with no wraps axis states {@code joint_mult}. */

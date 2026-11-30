@@ -90,6 +90,8 @@ public final class ModularCause {
                         role.name().equals("upgrade") || role.name().startsWith("module_");
                 case SUIT_WIRING -> role.name().equals("wiring") || role.name().equals("upgrade");
                 case CLIP, CLIP_FINE -> p.role().equals("B");
+                // the head sets the point and the edge; the haft behind it sets how well it thrusts
+                case STAB_FIT, SWING_FIT, HEAD_MASS -> p.role().equals(type.wearRole()) || (fig == Fig.STAB_FIT && role.rod());
                 case COMFORT, WARMTH -> p.role().equals(ModularBed.MATTRESS) || p.role().equals(ModularBed.FRAME);
                 case FIST, SWING_DRAG -> p.role().equals(ModularGlove.PLATE);
                 case BREATH_FLOOR, FILTER_LIFE, BREATH_DRAG -> p.role().equals(ModularRespirator.FILTER);
