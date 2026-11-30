@@ -15,6 +15,8 @@ Shape the plate at the bench for its stock: the [Smithing Table](Smithing_Table.
 
 Stock is ingots, plates, leather, gems or chain, all the same material. A metal with a hot-working window (steel) has to be hot to shape, as under any hammer.
 
+Boots also [shape your kick](Combat.md#boots-and-your-foot) by their weight and hardness.
+
 ## Lining and studs
 
 Shape the parts at a part bench like a plate: an **Armor Lining** (stuffing stock: leather, wool; see [What a Part Slot Takes](What_a_Part_Slot_Takes.md#uses)) for a little extra protection, and a **Stud Plate** (gem, shard or nugget stock). Then put the piece in the item slot of the Engineering Table's [Fit tab](Engineering_Table.md#fit-tab), the lining and/or studs in the attachment slots, and press **Apply**:
