@@ -18,7 +18,7 @@ All of these can be rebound under the *Feedback* category in Controls.
 | **K** | [Skill tree](Skills.md) |
 | *(unbound)* | Off-hand attack |
 
-[Kick](#kick) and [grab](#grab) have no keys of their own: they are skills you slot into a cast slot like any other technique. A jump tap against a wall does the [wall kick](#wall-kick).
+[Kick](#kick), [charged kick](#charged-kick) and [grab](#grab) have no keys of their own: they are skills you slot into a cast slot like any other technique. A jump tap against a wall does the [wall kick](#wall-kick).
 
 ## Swung weapons hit what they sweep
 
@@ -92,13 +92,42 @@ A skill in the Veil tree. Sprint on the ground or roll, then jump; tap jump agai
 
 ## Kick
 
-A skill (Onslaught tree; gear can grant it) you slot into a cast slot. It kicks whatever is in front of you, low (about waist height, so under a raised shield's face), within 1.6 blocks. You can't kick while holding someone.
+A skill (Onslaught tree; gear can grant it) you slot into a cast slot. It kicks whatever is in front of you, low (about waist height, so under a raised shield's face), within 1.6 blocks. A block in front of a creature takes the kick. You can't kick while holding someone.
 
-- It does **2 damage**: the kick is for position, not killing.
-- It **shoves** by the kick's impact against the target's mass, and **staggers** a free target only if the stagger comes to at least half a second. An iron golem is only shoved. The kick carries 1 Work for every Mu of your own mass (armor counts, so a heavy fighter kicks harder), plus 20 for the foot.
+- A bare kick does **2 damage**: the kick is for position, not killing. A hard [boot](#boots-and-your-foot) adds more.
+- It **shoves** by the kick's impact against the target's mass, and **staggers** a free target only if the stagger comes to at least half a second. A very heavy target, such as an iron golem under a plain kick, is only shoved. The kick carries 1 Work for every Mu of your own mass (armor counts, so a heavy fighter kicks harder) and 6 for every Mu of your boots, plus 20 for the foot.
 - A target with a **raised shield loses its guard**: the shield goes on cooldown (1 to 5 seconds, longer the lighter the target) and the target staggers at least half a second.
 - A kick costs stamina and shares the 30 tick cooldown with the roll and the parry. The kick is a front push kick lasting about half a second: the leg snaps out level ahead, the torso leans back and the arms counterbalance, mirrored for a left-handed player. In first person your own leg swings up into view, with the leggings and boots you wear on it, and your held items stay on screen.
-- Skills build on it. **Wall smash**: a target kicked into a wall takes the weight of the armor it wears as extra stagger. **Breach kick**: a target already staggered is knocked down for 2.5 seconds; a steady one only shoves. **Dropkick** (which carries the first creature it strikes down to the landing) and **Axe kick** are casts of their own.
+- A ring of dust bursts from the point of contact, bigger and faster the harder the hit. A struck block throws chips of itself into it.
+- Skills build on it. **[Charged kick](#charged-kick)** winds it up. **Wall smash**: a kicked target that hits a wall takes the weight of the armor it wears as extra stagger. **Breach kick**: a target already staggered is knocked down for 2.5 seconds; a steady one only shoves. **Dropkick** (which carries the first creature it strikes down to the landing) and **Axe kick** are casts of their own.
+
+### Launched bodies
+
+A kicked creature takes further damage when it **hits a wall or another creature**, more the heavier it is and the faster it is going at that moment. A hit that is large for its mass also staggers it. A body that comes to rest without hitting either takes no impact damage, and landing is ordinary fall damage.
+
+Two creatures that collide share the blow, and the one struck is sent on, so it can strike another in turn. Its drops and experience count as yours.
+
+A launched body leaves a trail of dust, and kicks up the ground it skids over. One launched hard tumbles end over end in flight; the tumble is only its look.
+
+### Recoil
+
+Kicking a **block** within reach throws you back. So does kicking a creature at least **1.5 times your mass** (armor counts on both sides), harder the heavier it is. Recoil works in the air too, and it leaves fall damage as it is.
+
+### Boots and your foot
+
+- **Weight** adds to the kick's Work, so heavier boots hit harder.
+- **Hardness**, from the material of the boot's plate, adds damage. A heavier hard boot adds more.
+- **Hurting your foot:** striking something harder than your boot hurts you, more the harder it is and the bigger the kick. A bare foot counts as very soft. What you strike is the block, or the creature's raised shield or its chest and leg armor. Iron golems and shulkers are hard bodies. A creature with none of these is harmless to your foot.
+- **Soft blocks never hurt:** wool, carpet, leaves, beds, dirt, sand, snow, hay bales, slime blocks, honey blocks and sponges.
+- **Wear:** a kick against something at least half as hard as your boot wears it by 1 point, and against something harder than the boot by 2. A broken boot protects no better than a bare foot and keeps its weight.
+
+### Charged kick
+
+A [Brute skill](Skills.md#brute) of its own: you don't need the plain kick to learn or use it. Press its cast key on the ground to draw the leg back, and let go to kick. A **full draw takes 1.5 seconds**, doubles the kick's Work and damage, and adds half again to your [recoil](#recoil). A tap is a plain-strength kick. A harder kick throws the target farther and is harder on your foot.
+
+While winding you move **70% slower** and can't parry, roll or make another kick. A sound and a flash mark the full draw. Holding past it keeps draining stamina. The kick also fires if your stamina runs out or you open a screen. A stagger, mounting something or grabbing someone spoils it, and the stamina is spent.
+
+Boots, launched bodies, recoil, Wall smash and Breach kick all work on it.
 
 ## Grab
 

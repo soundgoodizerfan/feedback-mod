@@ -134,6 +134,7 @@ Brute: overpower. Weight: the bigger hit, the heavier body, the harder push. Pis
 | Breather | 45 | Mace quake | A kill with a modular weapon in your main hand gives back stamina by the weapon's mass: 10 a Mu, between 10 and 40. A heavy weapon earns a deep breath. |
 | Quake leap | 60 | Grab | Cast: vault forward and up, and land hard. The landing shoves everything within reach and staggers it by your mass (armor counts) and how far you fell, over each target's own mass. A heavy armored fighter shakes the ground. Costs 25 stamina. |
 | Vault | 60 | Quake leap | Cast: spring off the shoulders of the nearest thing in front and land behind it; it is staggered by your mass pushed off it. Costs 25 stamina. |
+| Charged kick | 60 | Quake leap | Cast, held, from the ground: draw the leg back and let go for a harder [kick](Combat.md#charged-kick). Works without the Kick skill. Costs 15 stamina, then 16 a second while held. |
 | Heavy butt | 25 | Pistol whip | A pistol-whip shoves the target half again as hard. |
 | Point-blank draw | 50 | Heavy butt | A bow or crossbow hit within four blocks staggers the target by the arrow's energy over the target's mass: a hard draw shoves a light body, a heavy one hardly moves. Price: you have to be on top of them. |
 | Pin by weight | 55 | Firm grip | Cast: kneel on a staggered or line-held body in front of you. It cannot move and takes more damage for about 2 seconds at equal weight, longer if it is lighter than you; a much heavier body throws you off. It ends when you move off, take a hard blow or cast it again. Costs 20 stamina. *(once used, rearms on a timer.)* |
@@ -166,7 +167,7 @@ Onslaught: relentless rhythm. Fist and kick chains, dual-wield tempo, running gu
 | Node | Cost | Needs | Does |
 | --- | --- | --- | --- |
 | Jab | 30 |  | Standing on the ground, an unarmed blow reaches a little further. Price: only standing; it is the start of the chain. A move landing soon after the one before it in the chain hits 30% harder. |
-| Kick | 20 | Jab | Drive a kick into whatever is in front: a stagger from your mass (armor counts) against the target's. Needs the skill; gear can grant it. Wall Smash and Breach Kick build on it. |
+| Kick | 20 | Jab | Cast: drive a [kick](Combat.md#kick) into whatever is in front: a stagger from your mass (armor counts) against the target's. What it launches is hurt by what it hits, and your boots shape the blow. Gear can grant it. Wall smash and Breach kick build on it. |
 | Lunge | 50 | Jab | A sprinting unarmed blow staggers half again as hard and guards you for a few ticks. Price: you have to be at a run, and it comes after Jab. A move landing soon after the one before it in the chain hits 30% harder. |
 | Rising tempo | 50 | Jab | Always on: with bare hands or a quick weapon (the tempo of a dagger or faster), each blow you land within a second and a half of the last is fifteen percent harder than the one before, to eight deep. A pause breaks the chain. |
 | Sweep | 50 | Jab | A standing unarmed blow also strikes everything across a wide arc in front of you at part damage. Price: standing still, and it comes after Jab. A move landing soon after the one before it in the chain hits 30% harder. |
@@ -182,8 +183,8 @@ Onslaught: relentless rhythm. Fist and kick chains, dual-wield tempo, running gu
 | Quick draw | 50 | Practised reload | Cast: the first gun in your hotbar comes up and fires on the same tick, and stays in your hand. If it cannot fire (empty, unchambered, cycling, no gun in the hotbar) nothing is spent. The snap shot spreads wider the heavier the gun is against your body mass. Costs 20 stamina. *(once used, rearms on a landed blow.)* |
 | Dodge charge | 40 | Practised reload | Rolling through an attack clears the gun's cycle wait, so the next shot is ready at once. Price: the roll has to cross a blow, and it rearms on the clock. *(once used, rearms on a timer.)* |
 | Spent-case draw | 40 | Dodge charge | Reloading during a roll takes only as long as the roll has left. Price: the reload still needs the roll to be long enough. |
-| Wall force | 70 | Kick | A kick that pins a foe to a wall staggers +100% more |
-| Wall smash | 60 | Wall force | A kick that sends a foe into a wall adds the weight of the armor they wear to the stagger. Price: it needs a wall at their back. *(excludes Wall rebound; respec to swap.)* |
+| Wall force | 70 | Kick | Wall smash's hit against a wall staggers +100% more. It works through Wall smash. |
+| Wall smash | 60 | Wall force | A foe your kick drives into a wall adds the weight of the armor they wear to the stagger as they hit it. Price: they have to reach a wall. |
 | Feint | 50 | Blade flourish | With a one-handed weapon in each hand, an off-hand strike pressed while your main hand is mid-swing cuts in at once at full strength and the target flinches. Price: spent until you land a blow. *(once used, rearms on a landed blow.)* |
 | Breach kick | 60 | Kick | A kick on a target already staggered knocks it down; on a steady one it only shoves. Kick what is already broken. |
 | Chop | 60 | Lunge | A falling unarmed blow drives the target down. Price: you have to be falling; it follows a Lunge. A move landing soon after the one before it in the chain hits 30% harder. |
