@@ -66,12 +66,12 @@ public final class OffhandStrike {
 
     /** A fist strikes: in barehanded mode either hand punches, whatever it holds. */
     public static boolean barehanded(Player player) {
-        return BareMode.on(player);
+        return Stances.bare(player);
     }
 
     /** Strikes with the off hand, or in barehanded mode with either fist (the mode ignores what the hands hold). */
     public static void strike(ServerPlayer player, boolean main) {
-        boolean bare = BareMode.on(player);
+        boolean bare = Stances.bare(player);
         if (main && !bare)
             return;
         InteractionHand hand = main ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;
@@ -93,6 +93,8 @@ public final class OffhandStrike {
         float charge = feint || last == null ? 1f : Mth.clamp((float) ((now - last) / cooldown), 0f, 1f);
         clock.put(player.getUUID(), now);
         player.swing(hand, true);
+        if (!bare)
+            GripStrain.pay(player, Wielding.strain(player, weapon));
 
         double reach = stat(weapon, Attributes.ENTITY_INTERACTION_RANGE, 3);
         Vec3 eye = player.getEyePosition();
@@ -132,7 +134,8 @@ public final class OffhandStrike {
 
     /** Ticks between this off-hand weapon's strikes: its own attack speed, quickened when both hands wield. */
     public static double cooldownTicks(Player player, ItemStack weapon) {
-        return 20 / Math.max(0.1, stat(weapon, Attributes.ATTACK_SPEED, 4)) / (Wielding.dualWielding(player) ? Wielding.DUAL_SPEED : 1.0);
+        return 20 / Math.max(0.1, stat(weapon, Attributes.ATTACK_SPEED, 4)) / (Wielding.dualWielding(player) ? Wielding.DUAL_SPEED : 1.0)
+                / Wielding.speedFactor(player, weapon);
     }
 
     /** {@code base} plus the added values of {@code attribute} in {@code stack}'s own modifiers (the player's attributes hold only the main hand's). */

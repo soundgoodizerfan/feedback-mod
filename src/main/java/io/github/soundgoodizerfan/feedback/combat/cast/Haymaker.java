@@ -5,7 +5,7 @@ package io.github.soundgoodizerfan.feedback.combat.cast;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
 import io.github.soundgoodizerfan.feedback.combat.gear.CombatGear;
-import io.github.soundgoodizerfan.feedback.combat.hit.BareMode;
+import io.github.soundgoodizerfan.feedback.combat.hit.Stances;
 import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatTicker;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
@@ -29,7 +29,7 @@ final class Haymaker {
 
     /** Haymaker: wind up for half a second, then throw one punch for nine damage (a worn plate adds its fist damage) that shoves a body back by your mass over its. A miss leaves you staggered. */
     static boolean act(ServerPlayer p) {
-        if (!BareMode.mainHand(p).isEmpty())
+        if (!Stances.mainHand(p).isEmpty())
             return false;
         Vec3 hand = p.getEyePosition().add(p.getLookAngle().scale(0.6)).add(0, -0.4, 0);
         CastFx.gather(p.serverLevel(), hand, CastFx.EMBER, 1.4f, 10);

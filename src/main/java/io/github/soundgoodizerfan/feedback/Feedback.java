@@ -355,9 +355,12 @@ public class Feedback {
                 .playToServer(io.github.soundgoodizerfan.feedback.net.GrappleReleasePayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.GrappleReleasePayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.GrappleReleasePayload::handle)
-                .playToServer(io.github.soundgoodizerfan.feedback.net.BareModePayload.TYPE,
-                        io.github.soundgoodizerfan.feedback.net.BareModePayload.STREAM_CODEC,
-                        io.github.soundgoodizerfan.feedback.net.BareModePayload::handle)
+                .playToServer(io.github.soundgoodizerfan.feedback.net.StancePayload.TYPE,
+                        io.github.soundgoodizerfan.feedback.net.StancePayload.STREAM_CODEC,
+                        io.github.soundgoodizerfan.feedback.net.StancePayload::handle)
+                .playToClient(io.github.soundgoodizerfan.feedback.net.StanceSyncPayload.TYPE,
+                        io.github.soundgoodizerfan.feedback.net.StanceSyncPayload.STREAM_CODEC,
+                        io.github.soundgoodizerfan.feedback.net.StanceSyncPayload::handle)
                 .playToServer(io.github.soundgoodizerfan.feedback.net.SpearChargePayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.SpearChargePayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.SpearChargePayload::handle)
