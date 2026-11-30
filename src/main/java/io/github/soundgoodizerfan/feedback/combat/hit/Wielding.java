@@ -42,7 +42,7 @@ public final class Wielding {
         ModularType type = ModularTypes.known(design.type());
         if (type == null)
             return false;
-        return switch (type.family()) {
+        return switch (io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.combat(design, type)) {
             case SPEAR -> true;
             case BLADE -> heaviness(stack) > TWO_HANDED_BLADE;
             case MACE -> heaviness(stack) > TWO_HANDED_MACE;

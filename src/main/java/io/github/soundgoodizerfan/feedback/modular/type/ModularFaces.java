@@ -198,6 +198,22 @@ public final class ModularFaces {
         return ModularType.Family.DIG;
     }
 
+    /**
+     * The family a build is handled as in a fight: {@link #combat}, except that a dig face that strips (an axe, the first
+     * weapon before any bench) swings and parries as a blade.
+     */
+    public static ModularType.Family shape(ModularDesign d, ModularType type) {
+        ModularType.Family family = combat(d, type);
+        return family == ModularType.Family.DIG && actions(d, type).contains("strip") ? ModularType.Family.BLADE : family;
+    }
+
+    /** As {@link #shape(ModularDesign, ModularType)} for a stack; null if it is not a modular item. */
+    public static ModularType.Family shape(ItemStack stack) {
+        ModularDesign d = ModularStacks.design(stack);
+        ModularType type = d == null ? null : ModularTypes.known(d.type());
+        return type == null ? null : shape(d, type);
+    }
+
     /** What the live faces of {@code stack} do to a block they are used on, merged: strip, scrape, till and the rest. */
     public static Set<String> actions(ItemStack stack) {
         ModularDesign d = ModularStacks.design(stack);

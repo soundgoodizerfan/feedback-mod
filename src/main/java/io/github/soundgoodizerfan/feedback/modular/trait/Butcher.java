@@ -45,7 +45,7 @@ public final class Butcher implements ModularTrait {
                     || !(event.getSource().getEntity() instanceof LivingEntity killer))
                 return;
             ItemStack weapon = io.github.soundgoodizerfan.feedback.modular.combat.StrikeSource.weapon(killer, event.getSource());
-            var active = ModularTraits.of(weapon).filter(a -> a.trait() instanceof Butcher);
+            var active = ModularTraits.find(weapon, Butcher.class);
             if (active.isEmpty())
                 return;
             float chance = active.get().params().get("extra_chance", 0.5f);
