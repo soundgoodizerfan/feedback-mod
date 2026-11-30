@@ -19,6 +19,15 @@ public final class KickTuning {
     /** Stamina one kick spends; hunger is paid when it refills ({@code Stamina.EXHAUSTION_PER_POINT}). */
     public static final float STAMINA = 15f;
 
+    /** Charged kick: ticks to a full draw, and the longest a winding can be held before the phase itself runs out. */
+    public static final int CHARGE_TICKS = 30, CHARGE_LIMIT = 600;
+    /** Charged kick: stamina a held tick drains, on top of {@link #STAMINA} taken as the winding starts. */
+    public static final float CHARGE_DRAIN = 0.8f;
+    /** Charged kick: share of walking speed lost while winding. */
+    public static final double CHARGE_SLOW = 0.7;
+    /** Charged kick: what a full draw adds to the work and damage (1 doubles them) and to the recoil, and its knockback ceiling. */
+    public static final float CHARGE_POWER = 1f, CHARGE_RECOIL = 0.5f, CHARGE_KNOCK_MAX = 2.4f;
+
     /** Damage of the foot itself. Low on purpose: the kick is for position, not killing. */
     public static final float DAMAGE = 2f;
     /** Work the kick carries per Mu of the kicker's own stand-in mass (gear included, so a heavier kicker kicks harder). */

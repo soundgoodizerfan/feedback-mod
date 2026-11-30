@@ -1480,3 +1480,5 @@ Recoil, in `combat/kick/Kicking.recoil`: taken, throwing the kicker back off wha
 Dust, in `combat/kick/KickFx`: taken, a ring of dust at contact and a trail behind a launched body. Rejected: its particle types and sprites (vanilla particles instead), the shock cone, the debris entities.
 
 Tumble, in `client/combat/KickTumble`: taken, a launched body spinning in flight. Rejected: spinning every kicked body, turning the entity itself.
+
+Charged kick, in `combat/kick/ChargedKick`: taken, holding to wind a kick up and releasing it. Rejected: charging on the plain kick's key, paying in food, a dash to a far target, power growing past a full draw; its charge pose and art.
