@@ -1,6 +1,6 @@
 # Composed Parts
 
-A part can be made of **several materials**. Each material sits in its own **slot** of the part: a sword blade has a body and an edge, a scope has a frame and a lens. The first slot is the part's main material; the others are extra.
+A part can be made of **several materials**. Each material sits in its own **slot** of the part: a blade has a body and an edge, a scope has a frame and a lens. The first slot is the part's main material; the others are extra.
 
 ## Slots you choose
 
@@ -8,7 +8,7 @@ When a part has a slot you choose, the part bench shows **one more stock slot** 
 
 | Slot | On | What it does |
 | --- | --- | --- |
-| **Edge** | sword, axe, hoe, maul, pickaxe, shovel, sickle, spear, cleaver, hand knife, hand hammer head, file head, saw blade, shears blade | A harder material inlaid along the cutting edge of a softer body: the katana trick. The edge sets how well it bites; the body behind it sets how well it holds. |
+| **Edge** | blade, axe, hoe, hammer head, pickaxe, shovel, sickle, file head, saw blade, shears blade | A harder material inlaid along the cutting edge of a softer body: the katana trick. The edge sets how well it bites; the body behind it sets how well it holds. |
 | **Lens** | gun sight, pulse gun sight, suit optic module | The glass of a scope. Its clarity decides how much light the scope loses at its zoom. |
 | **Media** | suit filter module | The porous packing of a cartridge, charcoal or brick. How open it is decides how strongly the filter works. |
 | **Jacket** | gun barrel | A second layer around the liner. A jacket of a damping material (sculk) steadies the spread, cold and hot. |
@@ -28,8 +28,8 @@ Most other parts carry a slot whose material is fixed: the lining of a boiler, v
 
 ## Axes in place of variants
 
-Counts and sizes are **axes**, set with a stepper on the Blueprint Table, rather than separate shapes: engine cylinders and compression, propeller blades and pitch, transmission gears, dynamotor size and turns, vial volume, backpack capacity, binding wraps, pommel weight, tip thickness, hand crank arm length, fuse delay, flywheel rim mass, shield rim width, beam lens count, battery cell size and cell count, knife length, width and thickness, the tines and barb of a spear head, and the one setting of each suit module attachment (see [Exosuit](Exosuit.md#upgrade-modules)). See [Armor](Armor.md#axes-aiming-and-names) for how aiming works. The [Telescope](Telescope.md) is three parts put together in a crafting grid, each with its own axes.
+Counts and sizes are **axes**, set with a stepper on the Blueprint Table, rather than separate shapes: engine cylinders and compression, propeller blades and pitch, transmission gears, dynamotor size and turns, vial volume, backpack capacity, binding wraps, pommel weight, tip thickness, hand crank arm length, fuse delay, flywheel rim mass, shield rim width, beam lens count, battery cell size and cell count, blade length, width, thickness, tines and barb, hammer head size and edge length, and the one setting of each suit module attachment (see [Exosuit](Exosuit.md#upgrade-modules)). See [Armor](Armor.md#axes-aiming-and-names) for how aiming works. The [Telescope](Telescope.md) is three parts put together in a crafting grid, each with its own axes.
 
 ## How a part looks
 
-A part's icon, and the part held or lying on the ground, shows the layer it is on a tool, drawn without a haft. Head parts (axe, pickaxe, shovel, hoe, maul, sickle, cleaver, sword blade, spear, hammer, knife, file, screwdriver bits) show their head shape at the length they were made to, so a long or short head shows its measurements before it is put on a tool. The sword guard and the binding show their layer in their variant (crossguard, knuckle, wrapped and so on). Every part is tinted by its material.
+A part's icon, and the part held or lying on the ground, shows the layer it is on a tool, drawn without a haft. Head parts (axe, pickaxe, shovel, hoe, hammer, sickle, blade, file, screwdriver bits) show their head shape at the length they were made to, so a long or short head shows its measurements before it is put on a tool. The sword guard and the binding show their layer in their variant (crossguard, knuckle, wrapped and so on). Every part is tinted by its material.

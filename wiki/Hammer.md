@@ -1,10 +1,18 @@
 # Hammer
 
-A hammer you work with by hand, held against a piece in your other hand. It is a modular tool: a **head** on a **handle**. The loose head, without a handle, is what machines take as their striking head. It's the first way to make plates, before you have any machines, and it teaches you the mod's main lesson the hard way. In the hand it works metal that needs no heat (copper, bronze, lead and the like); iron, wrought iron and steel are worked hot at the [Smithing Table](Smithing_Table.md#work-sessions) and the [Anvil](Anvil.md).
+A **hammer head** on a haft: the **hand hammer** you work metal with, the **maul**, the **sledgehammer** and the **mace** are all this one [hafted tool](Hafted_Tool.md), named by the head's size and shape and the haft. A small one works pieces in your hand and at the benches; a big one is a weapon. The loose head, without a haft, is what machines take as their striking head. The hand hammer is the first way to make plates, before you have any machines, and it teaches you the mod's main lesson the hard way. In the hand it works metal that needs no heat (copper, bronze, lead and the like); iron, wrought iron and steel are worked hot at the [Smithing Table](Smithing_Table.md#work-sessions) and the [Anvil](Anvil.md).
 
 ## Head shapes
 
-The head is a **hammer head**, shaped as a standard head (four cells of stock), a **Broad-Faced Head** (six cells, heavy, so a harder blow) or a **Narrow-Faced Head** (two cells, concentrates the blow). The head can only carry as much of a swing as its material allows, so a broad head lets a soft material carry more of a blow.
+The **Hammer Head** takes six cells of stock at its standard shape. Its **head size** (8 to 26 cm) and **edge length** (5 to 20 cm) are aimed at the bench, and the stock follows the size. A head up to 10.5 cm across on one stick is a hand hammer, a larger one on a long haft a maul, and a head over 17.5 cm a sledgehammer ([Designations](Designations.md#swords-axes-and-other-hafted-tools)).
+
+| Shape | How it is made | What it is |
+| --- | --- | --- |
+| Standard | six cells | the plain face |
+| **War hammer** | forged at the [Anvil](Anvil.md#forging) | light, with a small face that goes through armor; needs Weapons Treatise I |
+| **Mace** | nine cells | a round block; needs Weapons Treatise I |
+| **Broad face** | eight cells | heavy; lets a soft material carry more of a hand blow |
+| **Narrow face** | three cells | small; concentrates the blow |
 
 ## Crafting
 
@@ -14,11 +22,11 @@ S T S
   T
 ```
 
-S is Cobblestone and T is a Stick. This gives the first hammer: a stone head on a wooden handle.
+S is Cobblestone and T is a Stick. This gives the first hammer: a small stone head on a wooden handle.
 
 ## Making a better one
 
-Shape a **Hammer Head** (ingots, blocks, gems, planks or cobblestone) at a bench ([Smithing Table](Smithing_Table.md) for metal, [Stonecutter](Stonecutter.md) for stone, [Woodworking Table](Woodworking_Table.md) for wood), then put it with a handle (stick, rod or bone) in a crafting grid. The head's material sets two things. **How well it carries a swing:** a stone or iron head lands every swing in full, but a light or soft head (bone, copper) lands only a share of it, and the hammer's tooltip shows the St you actually get. **How long it lasts:** about 260 swings for stone and 330 for iron. An iron head is **not** a harder swing: your arm sets the blow, and steel is out of reach of any swing by hand.
+Shape a **Hammer Head** (ingots, blocks, gems or planks) at a bench ([Smithing Table](Smithing_Table.md) for metal, [Stonecutter](Stonecutter.md) for stone, [Woodworking Table](Woodworking_Table.md) for wood), aiming it small, then put it with a haft (stick, rod or bone) in a crafting grid. A head's material sets two things. **How well it carries a swing:** a light or soft head (bone, copper) lands only a share of it, and the hammer's tooltip shows the St you get. **How long it lasts:** an iron head lasts longer than a stone one. An iron head is **not** a harder swing: your arm sets the blow, and steel is out of reach of any swing by hand.
 
 ## Using it
 
@@ -27,6 +35,14 @@ Hold the hammer in one hand and **one** workpiece in the other, then **hold righ
 The hammer keeps striking until you let go, swap to another item, or no blow can land (the metal is too hard for the swing, or has gone cold). **Letting go hands the piece back as it is**, with no cost. Only one piece is worked at a time. A metal that must be hot to move (iron, wrought iron, steel) is not worked this way; it is shaped at a bench ([Work sessions](Smithing_Table.md#work-sessions)).
 
 Watch the piece change. The swing lands **10 St**, which is 3 Wu on copper: a copper ingot becomes a **Copper Plate** in about seven swings, **Copper Foil** about four swings after, then **Copper Scrap**.
+
+## Which hammers work by hand
+
+Only a hammer with a light head works pieces and fills a bench's hammer slot. A head of **3 Mu** or less carries the whole swing; a heavier one carries less of it, and at **12 Mu** or more it is no bench hammer at all. The [Blueprint Table](Blueprint_Table.md) shows the head mass.
+
+## Fighting with a hammer
+
+Every hammer staggers, smashes on a fall and slams the ground on a full swing, and a small face pierces armor: see [Hammers](Tools_and_Weapons.md#hammers). It also breaks wood, and stone at half speed.
 
 ## At the benches
 
@@ -60,4 +76,4 @@ The same rule holds at the [Smithing Table](Smithing_Table.md) and the [Anvil](A
 
 ## Wear
 
-In your hand the hammer wears out from **normal use**, one point per blow. A stone head is good for about **260 swings**, around twenty-five copper plates; an iron one lasts longer. A worn-out hammer is *broken*: it lands nothing, but you can mend it on the Repair tab of the [Engineering Table](Engineering_Table.md#repair-tab) instead of throwing it away. A worn head also carries a swing a little less well, near the end.
+In your hand the hammer wears out from **normal use**, one point per blow on a piece. A worn-out hammer is *broken*: it lands nothing, but you can mend it on the Repair tab of the [Engineering Table](Engineering_Table.md#repair-tab) instead of throwing it away. A worn head also carries a swing a little less well, near the end.

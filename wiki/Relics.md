@@ -1,10 +1,10 @@
 # Relics
 
-A relic is a part that is its own thing: it has no material to pick, and its properties are fixed. Four sword blades are relics, and they come with the Aether mod.
+A relic is a part that is its own thing: it has no material to pick, and its properties are fixed. Four blades are relics, and they come with the Aether mod.
 
 ## Obtaining
 
-A relic blade is a **Sword Blade** like any other, but it is made of one named thing instead of a metal. It needs no [blueprint](Blueprint_Table.md) and can always be crafted.
+A relic blade is a **Blade** like any other, but it is made of one named thing instead of a metal. It needs no [blueprint](Blueprint_Table.md).
 
 Engineering Table grids; S is a plate of hardness 14 or more.
 

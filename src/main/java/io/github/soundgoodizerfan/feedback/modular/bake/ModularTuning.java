@@ -106,7 +106,7 @@ public final class ModularTuning {
     /** A converted trident's blade (cm long, cm wide) and tines, its haft's sticks and its pommel's weight: slim, so it balances for the hand and throws. */
     public static final float TRIDENT_LENGTH = 16f, TRIDENT_WIDTH = 2.5f, TRIDENT_TINES = 3f, TRIDENT_WEIGHT = 3f;
     /** The bounds a face's own litres scale its wear by. */
-    public static final float WEAR_VOLUME_MIN = 0.4f, WEAR_VOLUME_MAX = 2f;
+    public static final float WEAR_VOLUME_MIN = 1f, WEAR_VOLUME_MAX = 2f;
     /** Blocks about a body the utility knife finds a hook's grip on it within. */
     public static final float CORD_REACH = 1.5f;
     /** The share of damage a blow delivered the way the build cannot do at all keeps. */

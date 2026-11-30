@@ -6,7 +6,7 @@ Advancements are in three tabs: **Technology**, **Combat** and **Survival**. Tec
 
 Side entries along the Technology branches mark things you find or survive on the way: tin, lead, brass, glass, quartz glass, firebrick and graphite in the heat branch; carrying hot things with tongs or gloves; a fuel-free fire such as lava; standing in boiler steam and backing a weeping boiler off before it lets go; carrying a dosimeter through radiation sickness; arriving in the Nether and the End; growing in a sealed dark void; recording what the Deep Dark's vibrations say; drying food on a rack and pulling a dish off at the right moment.
 
-The Combat tab covers sizing up a creature, exploiting a read, striking a soft spot, reading a draw, hitting armor with the wrong or the right tool, fighting with a hot edge, landing a spear hit while the use key is held, taking a blow in armor you built (and in a full set), and casting a technique from each skill tree. A gun entry covers building one at the Engineering Table.
+The Combat tab covers sizing up a creature, exploiting a read, striking a soft spot, reading a draw, hitting armor with the wrong or the right tool, fighting with a hot edge, landing a charge with a pointed weapon, taking a blow in armor you built (and in a full set), and casting a technique from each skill tree. A gun entry covers building one at the Engineering Table.
 
 The Survival tab has four branches, each ending in a capstone:
 

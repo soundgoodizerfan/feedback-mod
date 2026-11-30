@@ -60,12 +60,13 @@ Machine parts give more figures:
 - The figures follow the part: a sword lists no dig speed, and a file, drill, knife or screwdriver head lists no damage, impact or bite. Each hafted head lists its own.
 - **Part sizes** (length, width, head size, limb length, face size, bore and the like) show as plain lines. They are set by the steppers, not by the material, so they cannot be sorted by.
 - Further lines name what a type does with its numbers:
-  - A hand hammer shows the share of a hand-forging blow it carries.
+  - A hammer shows the share of a hand-forging blow it carries, its head mass and the size of its striking face.
+  - A blade shows how well it stabs and how well it swings.
   - A digging tool shows what it harvests: soft blocks only, or stone-, iron- or diamond-class blocks.
-  - A spear or throwing axe shows its thrown speed in blocks a tick.
+  - A blade or axe build shows its thrown speed in blocks a tick.
   - A gun shows the rounds it holds itself, the heat each shot adds to the barrel and the heat the barrel sheds a second (both in Tu), and how quickly its sight comes up (in ms).
   - A demolition charge shows its fragment damage and its fuse (or "on impact").
-  - A sword, spear, maul or axe build shows its **parry window**, **recovery**, **cone** and **rating** (see [Combat](Combat.md#parry)).
+  - A blade or hammer build shows its **parry window**, **recovery**, **cone** and **rating** (see [Combat](Combat.md#parry)).
   - A hafted head shows **Cuts clean to**: the hardest block its edge cuts without chipping. A brittle edge cuts clean only to softer blocks.
   - A hafted file, screwdriver bit or knife lists its bench job in words: a file cuts coarse, medium or fine and leaves marks or a polish; a bit's tip suits screws, bolts or rivets, and it ratchets or not; a knife's blade slides or grains.
   - A bow or crossbow shows its draw time, speed, damage, spread, pierce and the slow of drawing it, with the limb or prod length, a recurve, a rest, a stabilizer and a magazine already counted in.
@@ -140,7 +141,7 @@ Some **parts** and **shapes** belong to a school too (the servos of a powered su
 
 | Volume | Types |
 | --- | --- |
-| Weapons I | maul, spear, cleaver |
+| Weapons I | the mace, war hammer, butcher and bardiche head shapes |
 | Weapons II | gun, launcher, crossbow |
 | Weapons III | electric gun |
 | Mechanical I | engine, flywheel, dynamotor |
@@ -188,7 +189,7 @@ The table has a **title** field: what you type goes on the printed blueprint, wi
 
 A blueprint is never required and gates nothing; it gives the credit and a **recipe card**. Right-click a blueprint to open the card, a wide window that grows with your screen. It lists the steps in order, numbered 1., 2. and so on, with each part's materials, shapes and axis values. A step shows a green **[x]** when your inventory holds a matching part and **[ ]** when it does not. A row too long for the window scrolls across as a marquee; hover it for the full text and a line saying either "You carry a matching part." or "Make this part, then fit it to the tool." The footer reads "Steps in order. [x] = carried." The card never refuses to work for a missing material.
 
-A part with **axes** (a chestplate's width, a sword blade's length) shows steppers on the drawing for the target value of each. A part that is made of several materials (a blade with a harder edge, a scope's lens) also shows a **material stepper** for each slot you choose; the drawing pins those materials. See [Composed Parts](Composed_Parts.md).
+A part with **axes** (a chestplate's width, a blade's length) shows steppers on the drawing for the target value of each. A part that is made of several materials (a blade with a harder edge, a scope's lens) also shows a **material stepper** for each slot you choose; the drawing pins those materials. See [Composed Parts](Composed_Parts.md).
 
 An [electric gun](Electric_Gun.md) drawing also has a **beam color**: a swatch and a hex entry (`#RRGGBB`) at the top right of the canvas. The color is saved on the printed blueprint and carried onto a gun built to it. A drawing that cannot be built, such as a capacitor bank on a handgun frame, shows the reason beside the parts at fault.
 

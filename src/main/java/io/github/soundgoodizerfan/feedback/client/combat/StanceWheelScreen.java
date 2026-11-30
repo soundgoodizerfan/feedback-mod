@@ -4,6 +4,7 @@ package io.github.soundgoodizerfan.feedback.client.combat;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
+import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
 import io.github.soundgoodizerfan.feedback.client.gui.RingRuns;
 import io.github.soundgoodizerfan.feedback.combat.hit.Stance;
@@ -82,9 +83,12 @@ final class StanceWheelScreen extends Screen {
             ring.draw(g, i, face, rim);
             int r = (ring.in + ring.out) / 2;
             int x = (int) Math.round(Math.cos(ring.angle(i)) * r), y = (int) Math.round(Math.sin(ring.angle(i)) * r);
+            String prefix = choices[i] instanceof Stance.Grip ? "grip_" : "swing_";
+            g.blit(Feedback.id("textures/gui/stance/" + prefix + choices[i].name().toLowerCase(java.util.Locale.ROOT) + ".png"),
+                    x - 8, y - 14, 0, 0, 16, 16, 16, 16);
             var lines = font.split(Component.translatable(Stance.key(choices[i])), 44);
             for (int l = 0; l < Math.min(2, lines.size()); l++)
-                g.drawCenteredString(font, lines.get(l), x, y - Math.min(2, lines.size()) * 5 + l * 10, on ? accent : ink);
+                g.drawCenteredString(font, lines.get(l), x, y + 3 + l * 9, on ? accent : ink);
         }
     }
 

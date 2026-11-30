@@ -30,10 +30,10 @@ Every landed blow pays the pool of the weapon's strongest suit (the words on its
 
 Many nodes unlock a **cast**: a technique you slot into one of five **cast slots** (keys default to **Z**, **Y** and **G** for the first three; the radial on **C** also fires them) on the Equip tab of the skill screen, then fire with that key. Nodes that are not casts are **riders** (they change what a blow, parry or roll does) or plain **figures** (a number nudged). Nodes in the skill screen show their own icons.
 
-- **Gun casts kick.** Every cast that fires a gun (Walking fire, Snap volley, Suppressing fire, Quick draw, Called shot, Point blank, Muzzle flash, Disarm shot, and the free shot from Chamber) kicks your view like a pulled trigger, on top of spending the round and heating the barrel. Mark and fire turns your camera to each mark itself and gives no view kick.
+- **Gun casts kick.** Every cast that fires a gun (Fan, Walking fire, Snap volley, Suppressing fire, Quick draw, Called shot, Point blank, Muzzle flash, Disarm shot, and the free shot from Chamber) kicks your view like a pulled trigger, on top of spending the round and heating the barrel. Mark and fire turns your camera to each mark itself and gives no view kick.
 - **Stamina** is the one meter. Each cast spends some (its cost is in its description), and spending it [trains a bigger bar](Combat.md#training-stamina). After about a second without spending it refills, and refilling costs a little hunger.
 - **Rearm.** A cast that fires is *spent* until its rearm happens: a timer, a landed blow, a landed parry or staggering something. Each node lists its own; a node with none shares the clock of the node it requires.
-- Some nodes sit in an **exclusive group**: you can own only one of them at a time (respec to swap). Some need a **trait** on the weapon and do nothing without it.
+- Some nodes sit in an **exclusive group**: you can own only one of them at a time (respec to swap). Some need a physical feature on what you hold (a blade, a hooked edge, a shield, a revolver) and do nothing without it; the skill screen reads "Needs a weapon or armor with" and names it. A **hooked edge** is a bearded axe, a war pick or a barbed blade. A **revolver** is any gun with a cylinder.
 
 ## The trees
 
@@ -56,12 +56,13 @@ Anchor: hold ground. Parries, bracing, taking blows without moving, and what you
 | Brace | 60 | Quick recovery | Cast: plant yourself for four seconds. Knockback cannot move you and you can barely walk, and every blow taken is held by your mass (armor counts) against the attacker's: the held share is not taken, it goes into the attacker as stagger, and the held weapon wears for it. Costs 20 stamina. *(once used, rearms on a timer.)* |
 | Plate up | 40 | Brace | Brace holds with your worn armor's toughness as well as its mass: each point adds to what holds a blow. |
 | Grit teeth | 50 | Brace | Cast: set your body for four seconds. Every blow lands lighter by a share read off the armor you wear: 15% bare, up to 55% in full plate. You are rooted, three tenths slower, while it lasts. Rearms on the clock. *(once used, rearms on a timer.)* |
-| Return fire | 60 | Tight redirect | A weapon parry in its window turns an arrow or a thrown thing back along its way. A bullet is too fast to turn. Price: the parry timing, and the blow wears the weapon. |
+| Return fire | 60 | Tight redirect | A weapon or shield parry in its window turns an arrow or a thrown thing back along its way, and any [shield](Combat.md#shields) parries projectiles for you. A bullet is too fast to turn. Price: the parry timing, and the blow wears what turned it. |
 | Braced | 40 | Brace | Recoil is momentum. Opens the recoil techniques. |
 | Grab | 20 | Brace | Take hold of what is in front of you, bare-handed. The same skill as the Brute Grab node: owning either unlocks it, it is bought once with either tree's points, and the other node shows as owned. Human shield builds on it. |
 | Human shield | 60 | Grab | Cast: the body you hold takes every blow aimed at you for as long as you hold it. If it dies, so does the cover. Needs a hold (Grab). Costs 20 stamina. *(once used, rearms on a timer.)* |
 | Rebuke | 60 | Hard stagger | Counter-strike reflex. A melee blow that reaches you inside your parry window, one the parry did not catch, is answered at once with a short strike at the one who struck, using your swing. Costs 15 stamina. *(once used, rearms on a timer.)* |
 | Shield wall | 70 | Brace | Cast, with a shield or blocking item in hand: for three seconds anything that comes at you inside the cone in front is turned back and staggered once, by its mass and speed. Costs 25 stamina. *(once used, rearms on a timer.)* |
+| Bash | 50 | Shield wall | Cast, with a shield: drive it into everything just ahead. The heavier the shield, the harder the blow, the shove and the stagger. The shield pays a point of wear. Costs 20 stamina. |
 | Phalanx | 50 | Shield wall | Allies standing behind you within three blocks are covered by Shield wall too. |
 | Pavise | 60 | Shield wall | Cast, crouched behind a shield: for four seconds every arrow, bolt and bullet that comes at you from the front is stopped, not turned. The shield wears for the force it stops; you cannot leave the spot. Costs 25 stamina. *(once used, rearms on a timer.)* |
 | Riposte | 80 | Hard stagger, Tight redirect | After a successful parry, your next melee hit within 1.5 s (30 ticks) deals 1.5x damage. *(once used, rearms on a landed parry.)* |
@@ -86,9 +87,10 @@ Veil: act unseen. Rolls, shadow steps, smoke, wall kicks, weapon stealth (quiet 
 
 | Node | Cost | Needs | Does |
 | --- | --- | --- | --- |
-| Shadow step | 50 |  | Cast: a fast flanking sidestep of three or four blocks toward the blind side of the nearest thing in front of you, within nine blocks. A real dash on the ground: a wall stops it short, and a blow taken or a bump ends it. Costs 25 stamina. |
+| Backstab | 40 |  | A blow from a quiet weapon (stealth 50% or more) on a creature that has not noticed you, or has its back turned, lands twice as hard, 2.6 times from a crouch. A worn [collar](Armor.md#fittings) takes its share of the extra. |
+| Shadow step | 50 | Backstab | Cast: a fast flanking sidestep of three or four blocks toward the blind side of the nearest thing in front of you, within nine blocks. A real dash on the ground: a wall stops it short, and a blow taken or a bump ends it. Costs 25 stamina. |
 | Tumble | 25 | Shadow step | Roll goes 1 block further |
-| Ambush | 50 | Shadow step | The first blow within three seconds of a Shadow step staggers its target, by the blow over its mass, tripled, whatever it was facing. The step is the opening; a dagger's backstab is a different thing (the weapon's own). |
+| Ambush | 50 | Shadow step | The first blow within three seconds of a Shadow step staggers its target, by the blow over its mass, tripled, whatever it was facing. The step is the opening. |
 | Hush the kill | 50 | Ambush | A blow that kills an unaware creature, from a weapon with half its stealth or more, makes no vibration for sculk to hear. |
 | Dull edge | 30 | Hush the kill | A weapon with a soft, dull edge (hardness under 2.5) clanks less: its blows carry a fifth nearer to sculk sensors and wardens. |
 | Opening cut | 45 | Ambush | Claws on an unaware or back-turned creature open a bleed twice as deep. |
@@ -108,7 +110,7 @@ Veil: act unseen. Rolls, shadow steps, smoke, wall kicks, weapon stealth (quiet 
 | Far roll | 25 | Long roll | Roll goes 1 block further |
 | Long shadow | 40 | Vanish | Rider: Vanish also holds while you walk crouched. |
 | Light foot | 30 | Shadow step | Hands back a quarter of the movement-speed penalty your worn armor carries. Armor that slows you less gives less to return. |
-| Running start | 40 | Light foot | A straight sprint builds speed, up to a quarter faster after three seconds. A hard turn or a stop lets it go. |
+| Running start | 40 | Light foot | A straight sprint builds speed, up to a quarter faster after three seconds. A hard turn or a stop lets it go. In [rowelled spurs](Armor.md#fittings) the start of a sprint also gives a 3 second burst of speed, once every 10 seconds. |
 | Fleet | 60 | Running start | Cast: a burst of speed for two and a half seconds with a trail of dust. Sixty percent faster with no armor speed penalty; the more speed your worn armor costs, the less of the gain you keep, down to a fifth of it. Costs 20 stamina. *(once used, rearms on a landed blow.)* |
 | Wall kick | 70 | Long roll | Tap jump in the air, facing a wall, within 1.2 s of sprinting or rolling on the ground, to kick off it, up and back. Costs 10 stamina; resets fall distance. *(once used, rearms on a timer.)* |
 | Wall rebound | 60 | Wall kick | A wall kick keeps its momentum for one more kick off a second wall before you touch ground. Price: it needs a second wall. |
@@ -128,7 +130,7 @@ Brute: overpower. Weight: the bigger hit, the heavier body, the harder push. Pis
 | Roll with the kick | 60 | Momentum | Shooting with a loose, giving body: every shot kicks the view and shoves the hand less and spreads less. Reads the gun's own kick and spread. |
 | Heavy lift | 40 | Shove | You can carry a body up to 1.5 times your weight before it must be shoved. |
 | Deadlift | 70 | Heavy lift | You can carry a body up to 2 times your weight. |
-| Pistol whip | 15 | Grab | In barehanded mode, attacking with a held gun swings it as a bludgeon. Damage and recovery follow the gun's mass. *(once used, rearms on a landed blow.)* |
+| Pistol whip | 15 | Grab | With the [Bare hands](Combat.md#bare-hands) grip, attacking with a held gun swings it as a bludgeon. Damage and recovery follow the gun's mass. *(once used, rearms on a landed blow.)* |
 | Firm grip | 25 | Grab | [Grab](Combat.md#grab) holds 1 second longer |
 | Mace quake | 60 | Grab | A blow of 5+ damage, from any weapon or a plated fist, shakes the ground: bodies within 2.5 blocks of the target are knocked back and staggered. |
 | Breather | 45 | Mace quake | A kill with a modular weapon in your main hand gives back stamina by the weapon's mass: 10 a Mu, between 10 and 40. A heavy weapon earns a deep breath. |
@@ -155,7 +157,7 @@ Brute: overpower. Weight: the bigger hit, the heavier body, the harder push. Pis
 | Haymaker | 60 | Grab | Cast: wind up for half a second, then one punch for nine damage, plus the fist damage of a worn glove plate, that shoves a body back by your mass over its. A miss leaves you staggered. Costs 30 stamina. *(once used, rearms on a timer.)* |
 | Uppercut | 70 | Grab | Cast, empty-handed: a quick windup, then one punch for seven damage, plus the fist damage of a worn glove plate, that launches a body about seven blocks up. A miss leaves you staggered for a moment. Costs 25 stamina. *(once used, rearms on a timer.)* |
 | Rising Uppercut | 60 | Uppercut | Crouch while casting Uppercut and a landed punch drives you up with the body, the same height. Landing from that height is yours to take. A miss still staggers you. |
-| Spear vault | 60 | Whirl | A spear thrust landed while sprinting on the ground vaults you up and forward. 2 s cooldown. |
+| Spear vault | 60 | Whirl | A stab landed while sprinting on the ground vaults you up and forward. 2 s cooldown. |
 | Punish | 70 | Chamber | Cast: a heavy blow, over twice the weapon's damage, on the nearest thing in reach that is already staggered; nothing standing steady will take it. Rearms on a stagger. Costs 25 stamina. *(once used, rearms on staggering something.)* |
 | Spin | 90 | Chamber, Dual draw | Sneak while pistol-whipping to spin: hits every body within 2 blocks, but recovery is 1.5x longer. |
 | Hamstring | 60 | Spear vault | Cast: a low cut at what you face, for seven tenths of the weapon's damage, that cripples its legs: slowed hard for four seconds. A fighter that cannot close or flee is a fighter you choose the range against. Costs 25 stamina. |
@@ -169,11 +171,14 @@ Onslaught: relentless rhythm. Fist and kick chains, dual-wield tempo, running gu
 | Jab | 30 |  | Standing on the ground, an unarmed blow reaches a little further. Price: only standing; it is the start of the chain. A move landing soon after the one before it in the chain hits 30% harder. |
 | Kick | 20 | Jab | Cast: drive a [kick](Combat.md#kick) into whatever is in front: a stagger from your mass (armor counts) against the target's. What it launches is hurt by what it hits, and your boots shape the blow. Gear can grant it. Wall smash and Breach kick build on it. |
 | Lunge | 50 | Jab | A sprinting unarmed blow staggers half again as hard and guards you for a few ticks. Price: you have to be at a run, and it comes after Jab. A move landing soon after the one before it in the chain hits 30% harder. |
+| Passing cut | 60 | Lunge | Cast, with a blade: run through the line ahead and cut everything you pass, once each. The blade takes two points of wear. Costs 25 stamina. *(once used, rearms on a timer.)* |
 | Rising tempo | 50 | Jab | Always on: with bare hands or a quick weapon (the tempo of a dagger or faster), each blow you land within a second and a half of the last is fifteen percent harder than the one before, to eight deep. A pause breaks the chain. |
 | Sweep | 50 | Jab | A standing unarmed blow also strikes everything across a wide arc in front of you at part damage. Price: standing still, and it comes after Jab. A move landing soon after the one before it in the chain hits 30% harder. |
 | Walking fire | 50 | Jab | Cast: three rounds from the held gun, each laid on the next target in front of you, so one press sweeps a room. Every round heats the barrel and spends ammo as usual. Costs 30 stamina. |
+| Fan | 50 | Walking fire | Cast, with a revolver: slap the hammer and empty the cylinder where you look, faster than any trigger, with a wide spread, a hard kick and a hot barrel. Costs 20 stamina. |
 | Pinning Pummel | 50 | Pummel | Rider on Pummel: a target light enough for you to [grab](Combat.md#grab) is held still for all six blows, frozen in mid-air too. If it is still in the air at the last blow, that blow launches it hard the way you look, downward included; lighter bodies fly farther. Targets too heavy to grab are not pinned. |
 | Blade flourish | 60 | Jab | A landed blade hit takes 10 ticks off the roll cooldown (parry and kick wait on it too). |
+| Follow-through | 50 | Blade flourish | A kill by hand readies your next swing at once and quickens your feet for 2 seconds. |
 | Cadence | 40 | Rising tempo | At the Anvil, every three clean blows in a row raise your tempo one step (a pip lights under the beat), and each blow struck at a step lands eight percent more Work, filling what lighter blows left short. A miss drops the tempo to nothing. Clean streaks also earn Onslaught points, fewer for each repeat of the same shape. |
 | Deep cadence | 40 | Cadence | Your tempo climbs two steps higher. |
 | Steady cadence | 50 | Deep cadence | A loose blow holds your tempo instead of dropping it, once per run. |
@@ -217,10 +222,10 @@ Observation: read a creature, then turn its openings, worn armor, terrain and st
 | Patient hand | 30 | Dead eye | Every timer rearm takes 1 seconds less |
 | Second mark | 60 | Coin flip | The coin cast may be used twice: a second coin goes up while the first is still in the air, with no rearm of its own. A rebound goes into the other coin first, so you can shoot a coin into a coin and on to a target. Price: a second stamped coin and a second 15 stamina, and the shot has to be fast. *(excludes Round the corner; respec to swap.)* |
 | Round the corner | 70 | Coin flip | The rebound looks three times as far for a target. Price: it still needs a clear line from the coin, and it gives up the second press. *(excludes Second mark; respec to swap.)* |
-| Mark and fire | 90 | Dead eye | Held cast, with a hammer-and-cylinder gun (a revolver): hold the key and your sights on things, and each beat marks one more of the rounds chambered, a thing can take several. Let go, fill the cylinder or run dry of stamina, and the hammer lets go: you swing round to each mark in turn and put an exact shot in it, two ticks apart. You walk slowly while laying it and have six seconds. Every round still heats the barrel and spends ammo. Costs 10 stamina, then 4 a second while held. *(does nothing without a weapon with the `fan` trait.)* |
+| Mark and fire | 90 | Dead eye | Held cast, with a revolver: hold the key and your sights on things, and each beat marks one more of the rounds chambered, a thing can take several. Let go, fill the cylinder or run dry of stamina, and the hammer lets go: you swing round to each mark in turn and put an exact shot in it, two ticks apart. You walk slowly while laying it and have six seconds. Every round still heats the barrel and spends ammo. Costs 10 stamina, then 4 a second while held. |
 | Size up | 40 |  | Cast: read the creature under your crosshair (24 blocks, in sight) for 15 seconds. A bracket locks onto each read creature and follows it, with a timer line under it and a card beside it showing its name, live health, armor as small armor icons, toughness as small gold shields, and a chip for each opening it is giving away: facing away, unaware, burning, wet, staggered, just swung or nearly dead, plus a "Weak to" chip per class when you own Right tool. A bracket pulses once an Exploit is armed on it, and a band across it marks the worn piece a Soft spot will hit. Every exploiting skill here works only on a read creature, with any weapon, unless it says otherwise. Costs 15 stamina. *(once used, rearms on a timer.)* |
 | Hardness gap | 50 | Size up | Blows land 3% harder for every point your weapon's edge hardness exceeds the mean hardness of the armor the creature wears, up to 40%. No armor, no bonus. |
-| Right tool | 55 | Hardness gap | A blow on a read creature lands 30% harder when its class is one the creature is weak to, and the Size up card names the classes it is weak to. Bone (skeletons) is weak to blunt (mace, digging head, fist, blast); a bare thin hide (no armor worn, armor 2 or less) to pierce (spear, arrow, bullet); soft worn cloth or leather to slash (blade, claws); cold dry air (cold biome or frozen, not wet) to fire; wet skin to shock. |
+| Right tool | 55 | Hardness gap | A blow on a read creature lands 30% harder when its class is one the creature is weak to, and the Size up card names the classes it is weak to. Bone (skeletons) is weak to blunt (hammer, digging head, fist, blast); a bare thin hide (no armor worn, armor 2 or less) to pierce (a stab, arrow, bullet); soft worn cloth or leather to slash (a swung blade, claws); cold dry air (cold biome or frozen, not wet) to fire; wet skin to shock. |
 | Soft spot | 60 | Hardness gap | Cast: pick the worn piece under your crosshair (head, chest, legs or feet, by height). Your next blow within 3 seconds ignores 4% of it for every point of its armor and toughness, up to 50%. A bare slot costs nothing. Costs 25 stamina. *(once used, rearms on a strike.)* |
 | Thread the gap | 50 | Soft spot | A precise weapon's Soft spot blow also staggers the target, longer the more precise the weapon. |
 | Opening | 50 | Size up | A blow lands harder for each opening the creature shows: facing away 25%, unaware or asleep 25%, burning 20%, wet 10%, staggered 30%, up to 80%. |
@@ -285,6 +290,7 @@ Chaos: leave targets with what you did to them, and let it spread; deny ground b
 | Cascade | 60 | Crack vial | Cast: a potion thrown at the body you face breaks on it, and what runs off lands as a second dose on the nearest other body within a few blocks. Spends two doses of potion. |
 | Tainted wound | 45 | Crack vial | Rider: Rend also runs a dose of the pack's potion into the target it opens, so the grind carries a status. Without a potion, Rend is unchanged. |
 | Pry open | 60 | Rend | A blow landing on a target whose weapon was just beaten (staggered, or guard up) binds that hand; a raised shield is disabled instead. Softer, more worn steel binds longer. Price: only on an opening, and spent until you parry. The opened hand also takes a dose of the pack's potion, if you carry one. |
+| Yank guard | 50 | Pry open | Cast, with a hooked edge: catch the guard ahead, within 4 blocks, and drag it aside. A raised shield is knocked out of use; anyone else holding something is pulled off balance. The weapon takes two points of wear. Costs 20 stamina. |
 | Careful hands | 40 | Pry open | Taking a worn tool apart (or swapping or removing a part) returns its wearing part as if a quarter less worn, so more of it comes back. Dismantling a worn tool pays a small trickle of Chaos points, once per kind of tool. |
 | Clean strip | 50 | Careful hands | A further quarter off the wear a part holds when a tool is taken apart. |
 | Tamped charge | 45 | Careful hands | A demolition charge you light blasts at seven tenths of its power: a tighter radius, as the pack and casing allow. A charge going off pays a small trickle of Chaos points, once per place. |
@@ -317,7 +323,7 @@ A worn curio can **grant** a technique directly, as if you'd bought it. The [Fee
 
 ## Datapacks
 
-Trees are datapack files (`data/<namespace>/skill_tree/*.json`): a tree name and a list of nodes, each with an id, a cost, the nodes it requires and either a `figure` and `amount` or an `unlock` id; optional `rearm`, `exclusive`, `branch` and `needs_trait`. A pack can add a tree.
+Trees are datapack files (`data/<namespace>/skill_tree/*.json`): a tree name and a list of nodes, each with an id, a cost, the nodes it requires and either a `figure` and `amount` or an `unlock` id; optional `rearm`, `exclusive`, `branch` and `needs_feature`. A pack can add a tree.
 
 ## Commands
 
