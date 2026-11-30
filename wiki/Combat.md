@@ -13,7 +13,7 @@ All of these can be rebound under the *Feedback* category in Controls.
 | **Left Alt** | [Roll](#roll) |
 | **Z**, **Y**, **G** | [Cast slots](#casts-and-stamina) 1, 2 and 3. Slots 4 and 5 are unbound until you set them. |
 | **C** | Cast radial: tap to cast the selected technique, hold to choose another |
-| **B** | Toggle [barehanded mode](#barehanded-mode) |
+| **B**, hold | [Stance wheel](#stance-wheel) |
 | **.** (period) | Push to talk on a [Radio Set](Radio_Set.md), while one is held |
 | **K** | [Skill tree](Skills.md) |
 | *(unbound)* | Off-hand attack |
@@ -22,7 +22,7 @@ All of these can be rebound under the *Feedback* category in Controls.
 
 ## Swung weapons hit what they sweep
 
-A blade, mace or spear swing covers a volume in front of you, as long as the weapon's reach. Its half-width is **0.2 blocks plus 0.6 times the weapon's balance** (a spear is a thin deep box, a maul a wide one). **Everything in it is hit**, nearest first and up to **6 targets**, not only the thing under the crosshair, and a swing at empty air still hits something that was standing in the volume. A block between you and the target stops it.
+A blade or [hammer](Hammer.md) swing covers a volume in front of you, as long as the weapon's reach. Its half-width is **0.2 blocks plus 0.6 times the weapon's balance** (a spear is a thin deep box, a maul a wide one). **Everything in it is hit**, nearest first and up to **6 targets**, not only the thing under the crosshair, and a swing at empty air still hits something that was standing in the volume. A block between you and the target stops it.
 
 Each extra target takes the weapon's damage scaled by the swing's charge, as vanilla does, but never a critical hit. Traits and [material perks](Material_Perks.md) apply to each target hit, and every target knocks back a little. The weapon wears once per target landed.
 
@@ -30,7 +30,9 @@ Each extra target takes the weapon's damage scaled by the swing's charge, as van
 
 Press **G** to open a short window in which a blow aimed at you is turned aside.
 
-**What can parry:** a blade, mace or spear that isn't broken, in the main hand or else the off hand. A **buckler** parries too, and a **kite shield** turns projectiles back (see [Shields](#shields)). A bow, a tool, a gun or a plain shield does not. With a [Feedbacker](Special_Loot.md#feedbacker) worn you can parry bare-handed, and so can a bare hand in a [fighting glove](Combat_Gear.md#glove) (blows only, not projectiles). The Feedbacker's window is a fixed **5 ticks** with **20 ticks** of recovery and a 75° cone, and it punches any projectile back at 2.5× its speed.
+**What can parry:** a blade or hammer that isn't broken, in the main hand or else the off hand. A **buckler** parries too (see [Shields](#shields)). A bow, a digging tool, a gun or any other shield does not parry a blow; with the [Return fire](Skills.md#anchor) skill any shield parries projectiles. With a [Feedbacker](Special_Loot.md#feedbacker) worn you can parry bare-handed, and so can a bare hand in a [fighting glove](Combat_Gear.md#glove) (blows only, not projectiles). The Feedbacker's window is a fixed **5 ticks** with **20 ticks** of recovery and a 75° cone, and it punches any projectile back at 2.5× its speed.
+
+A [tapered blade](Tools_and_Weapons.md#blade-shapes) bends past a parry or a raised shield, and part of its blow lands.
 
 **Window and recovery come from the weapon's heft** (its mass, lengthened by its reach):
 
@@ -56,10 +58,11 @@ A bar under the crosshair shows the window and the recovery.
 ### Shields
 
 - **Buckler:** parries a melee blow whole on **G** (a 4-tick window), throws the attacker back and costs 1 wear. It guards a narrow arc.
-- **Kite shield:** on **G**, returns arrows and bolts the way you look. Melee still lands. Raising it alone returns nothing.
-- **Tower and plain shields:** block as before and don't parry.
+- **Kite shield:** arrows and thrown things that meet the raised face at a slant skid off it and fly on into whatever is that way.
+- **Tower shield:** guards every angle while raised. A rectangular face over 75 cm can also be [planted](Tools_and_Weapons.md#other-tools-other-shapes) as cover.
+- **Bash** (a [skill](Skills.md#anchor)) drives any shield into what is ahead.
 
-These are builds, not separate items: a shield face's size is an axis, and a small face is a buckler, a large rectangular one a tower shield, a kite-shaped one a kite shield (see [Names](Tools_and_Weapons.md#names)). A small face parries, a large one is a bulwark; the shape (round, kite, heater, rectangular) is the rest. A kite-shaped face turns projectiles back whatever its size.
+These are builds, not separate items: a shield face's size is an axis, and a small face is a buckler, a large rectangular one a tower shield, a kite-shaped one a kite shield (see [Names](Tools_and_Weapons.md#names)). A small face parries, a large one is a bulwark; the shape (round, kite, heater, rectangular) is the rest.
 
 ## Casts and stamina
 
@@ -94,7 +97,7 @@ A skill in the Veil tree. Sprint on the ground or roll, then jump; tap jump agai
 
 A skill (Onslaught tree; gear can grant it) you slot into a cast slot. It kicks whatever is in front of you, low (about waist height, so under a raised shield's face), within 1.6 blocks. A block in front of a creature takes the kick. You can't kick while holding someone.
 
-- A bare kick does **2 damage**: the kick is for position, not killing. A hard [boot](#boots-and-your-foot) adds more.
+- A bare kick does **2 damage**: the kick is for position, not killing. A hard [boot](#boots-and-your-foot) adds more, and [spurs](Armor.md#fittings) make a kick draw blood.
 - It **shoves** by the kick's impact against the target's mass, and **staggers** a free target only if the stagger comes to at least half a second. A very heavy target, such as an iron golem under a plain kick, is only shoved. The kick carries 1 Work for every Mu of your own mass (armor counts, so a heavy fighter kicks harder) and 6 for every Mu of your boots, plus 20 for the foot.
 - A target with a **raised shield loses its guard**: the shield goes on cooldown (1 to 5 seconds, longer the lighter the target) and the target staggers at least half a second.
 - A kick costs stamina and shares the 30 tick cooldown with the roll and the parry. The kick is a front push kick lasting about half a second: the leg snaps out level ahead, the torso leans back and the arms counterbalance, mirrored for a left-handed player. In first person your own leg swings up into view, with the leggings and boots you wear on it, and your held items stay on screen.
@@ -145,13 +148,29 @@ A grab is a **short rope** (1.5 blocks) with no reel. The held thing is pinned c
 
 **Throw** (a skill): let go of a hold while the held body is staggered and it is thrown past you along your look, farther the lighter it is against you; whatever stands there does the rest. It leaves you recovering for 14 ticks, and is spent until you stagger something. With *Bowling* the thrown body flies as a ball, and everything it strikes is staggered by its mass. *Human shield* is a cast that needs a hold.
 
+## Stance wheel
+
+Hold **B** to open the stance wheel. The inner ring picks your **grip**, the outer ring your **strike**. Click a choice to set it and keep the wheel open, or let go of **B** over a choice to set it and close. Both settings stay until you change them.
+
+| Ring | Choice | What it does |
+| --- | --- | --- |
+| Grip | Auto grip | the weapon's weight and length decide between one hand and two |
+| Grip | One hand | holds anything in one hand |
+| Grip | Two hands | holds anything in both |
+| Grip | [Bare hands](#bare-hands) | fight with your fists |
+| Strike | Auto strike | a blade strikes the way it is built to |
+| Strike | Swing | slash |
+| Strike | Stab | thrust |
+
+The strike ring matters for [blades](Tools_and_Weapons.md#swing-or-stab); everything else only swings.
+
 ## Off-hand weapons
 
-You can **dual wield**. Right-click with a weapon in the off hand and nothing else wants the click (a chest still opens, a shield still blocks) and the off hand swings, by its *own* damage, speed and reach, with its own cooldown, its own traits and perks, and its own wear. There is also an **Off-hand attack** key, unbound by default. The off-hand swing hits one target along your look rather than sweeping, and its blow wears the off-hand weapon. [Guns](Guns.md#swinging-a-gun) work the same way in barehanded mode.
+You can **dual wield**. Right-click with a blade or hammer in the off hand and nothing else wants the click (a chest still opens, a shield still blocks) and the off hand swings, by its *own* damage, speed and reach, with its own cooldown, its own traits and perks, and its own wear. There is also an **Off-hand attack** key, unbound by default. The off-hand swing hits one target along your look rather than sweeping, and its blow wears the off-hand weapon. [Guns](Guns.md#swinging-a-gun) swing the same way with the Bare hands grip.
 
-## Barehanded mode
+## Bare hands
 
-Press **B** to fight with your fists whatever you are holding: both hands count as empty, and **left click** punches with the main fist and **right click** with the off fist, each on its own recharge. Press **B** again to put the weapons back in play. A fighting glove adds damage to every punch, and the fist skills below scale with it.
+With the **Bare hands** grip you fight with your fists whatever you are holding: both hands count as empty, and **left click** punches with the main fist and **right click** with the off fist, each on its own recharge. Pick another grip to put the weapons back in play. A fighting glove adds damage to every punch, and the fist skills below scale with it.
 
 Your movement when a punch lands picks the move (each is a separate skill in the Onslaught tree):
 
@@ -170,12 +189,12 @@ Weapon skills that read how a blow landed, never what the weapon is called (see 
 
 - **Far End** / **Close Work** (choose one): a blow landing in the outer quarter of your reach hits up to 45% harder the more head-heavy the weapon is; a blow inside half your reach recharges the next swing 4 ticks sooner.
 - **Pry Open**: a blow on a target whose weapon was just beaten (staggered, or guard up) binds that hand for about 1.5 seconds, longer for softer or more worn steel. A raised shield is disabled instead. Spent until you complete a parry.
-- **Blade flourish** takes 10 ticks off the roll cooldown on a blade hit. **Mace quake**: a mace blow of 5+ damage shoves and staggers every body within 2.5 blocks of the target. **Spear vault**: a sprinting thrust that lands carries you up and over.
+- **Blade flourish** takes 10 ticks off the roll cooldown on a blade hit. **Mace quake**: a blow of 5+ damage shoves and staggers every body within 2.5 blocks of the target. **Spear vault**: a sprinting stab that lands carries you up and over.
 - **Draw switch**: swapping to a weapon of a different kind gives the swing back at once, once in a while.
 
 ## Tethers
 
-A **tether** is a line that holds a living thing. A [barbed](Tools_and_Weapons.md#how-each-one-fights) spear head, a [grapple](Grapple.md) hook and a grab are all tethers. A tethered creature takes extra damage while held, but the extra is the **largest** of its tethers, not the sum: two barbs in one mob wound it no more than one, and one letting go leaves the other's bonus standing.
+A **tether** is a line that holds a living thing. A [barbed](Tools_and_Weapons.md#tines-and-barb) blade, a [grapple](Grapple.md) hook and a grab are all tethers. A tethered creature takes extra damage while held, but the extra is the **largest** of its tethers, not the sum: two barbs in one mob wound it no more than one, and one letting go leaves the other's bonus standing.
 
 ## How a hit feels
 
@@ -209,14 +228,16 @@ Feedback needs [Better Combat](https://modrinth.com/mod/better-combat) and its C
 
 ## The upswing
 
-A blade, mace, spear or bare hand does not strike the instant you click. The swing winds up first, and the blow lands at the clip's strike, a fraction of the way through the swing: quick for a dagger, late for a maul. A new swing waits until the weapon is about half recharged, and a stagger or a parry, roll or kick during the windup cancels it.
+A blade, hammer or bare hand does not strike the instant you click. The swing winds up first, and the blow lands at the clip's strike, a fraction of the way through the swing: quick for a dagger, late for a maul. The next swing waits until the weapon is about half recharged, and a stagger or a parry, roll or kick during the windup cancels it.
 
 ## Slash trail
 
-A blade or spear swing leaves a trail in the air: an arc for a one-handed or two-handed horizontal slash, a thrust streak for a two-handed stab. It appears when the blow lands and takes the color of the weapon's main part material. Slams, punches and other swings leave no trail.
+A blade leaves a trail in the air: an arc for a slash, a thrust streak for a stab. It appears when the blow lands and takes the color of the weapon's main part material. Slams, punches and other swings leave no trail.
 
 ## Two hands, or one in each
 
-A spear, a heavy mace (a maul) and a heavy blade (a claymore) take both hands: while you hold one, your off hand is shut, so no off-hand strike and no dual wielding. A one-handed strike weapon in each hand lets you **dual wield**: left click always swings your main hand and right click your off hand, each with its own swing, and you attack about a fifth faster. The off hand's own attack speed sets its pace. Holding the click does not repeat a swing: let go and press again.
+On **Auto grip** a blade or hammer takes both hands when its weight and length ask for it; a head-heavy build counts as heavier. A two-handed grip shuts the off hand: no off-hand strike, no dual wielding. A one-handed blade or hammer in each hand lets you **dual wield**: left click always swings your main hand and right click your off hand, each with its own swing, and you attack about a fifth faster. The off hand's own attack speed sets its pace. Holding the click does not repeat a swing: let go and press again.
 
-A two-handed weapon is also held differently when you are not swinging: a claymore across the body, a spear at the ready, a bow or crossbow braced.
+You can force a grip on the [stance wheel](#stance-wheel). A weapon too heavy for the grip that holds it (a heavy weapon in one hand, or a huge one even in two) **strains** you, more the further over it is: it swings slower, parries with a narrower window and a longer recovery, and each blow costs stamina.
+
+A two-handed weapon is also held differently when you are not swinging: a swinging blade across the body, a stabbing one at the ready, a bow or crossbow braced.

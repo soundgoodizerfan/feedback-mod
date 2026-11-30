@@ -17,7 +17,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 /**
  * Bardiche (spec 5.4): the blow carries on through the target and hits the nearest other living
- * thing standing in line behind it, within {@code length} blocks, for {@code line_mult} of the
+ * thing standing in line behind it, within {@code line_length} blocks, for {@code line_mult} of the
  * blow. The cost is that the main blow itself is only {@code main_mult}, and {@code wear} points of
  * durability when the second target is struck.
  */
@@ -33,7 +33,7 @@ public final class LineCut implements ModularTrait {
         Vec3 look = attacker.getLookAngle();
         Vec3 eye = attacker.getEyePosition();
         double along = target.getBoundingBox().getCenter().subtract(eye).dot(look);
-        float length = params.get("length", 3f);
+        float length = params.get("line_length", 3f);
         List<LivingEntity> behind = attacker.level().getEntitiesOfClass(LivingEntity.class,
                 target.getBoundingBox().inflate(length),
                 e -> e != attacker && e != target && !(e instanceof ArmorStand) && !attacker.isAlliedTo(e) && inLine(e, eye, look, along, length));
@@ -51,7 +51,7 @@ public final class LineCut implements ModularTrait {
         weapon.hurtAndBreak(ModularStacks.cap(weapon, Math.round(params.get("wear", 1f))), attacker, io.github.soundgoodizerfan.feedback.modular.combat.StrikeSource.slot(attacker, weapon));
     }
 
-    /** True if {@code e} stands beyond the target along the look line, no more than {@code length} past it and about a block off the line. */
+    /** True if {@code e} stands beyond the target along the look line, no more than {@code line_length} past it and about a block off the line. */
     private static boolean inLine(LivingEntity e, Vec3 eye, Vec3 look, double targetAlong, float length) {
         Vec3 to = e.getBoundingBox().getCenter().subtract(eye);
         double along = to.dot(look);

@@ -60,8 +60,8 @@ Everything else is a **trait**, read from the parts, and a gun has as many as it
 
 | Trait | From | Does |
 | --- | --- | --- |
-| Hammer | lever, pump, break, flintlock | lets a cylinder be fitted and fanned |
-| Fan | a cylinder on a hammer action | crouched, hold attack to slap the hammer as fast as the hand can, with more spread, kick and heat |
+| Hammer | lever, pump, break, flintlock | lets a cylinder be fitted |
+| Open Gate | a cylinder | on a gun with nothing else on the option key, a tap of **V** turns the cylinder one round on, so you pick from a mixed load. Emptying it at a slap is the [Fan](Skills.md#onslaught) skill |
 | Double barrel | a second barrel | crouched, a pull fires both barrels at once for one recoil |
 | Select fire | a selector switch | semi, burst or full auto, switched in hand |
 | Manual cycle | bolt, lever, pump, break, flintlock | the shooter brings the next round up: the action's time between shots |
@@ -192,7 +192,7 @@ A gun light enough to carry at arm's length (**4 Mu or less**) and soft enough t
 
 ## Swinging a gun
 
-In barehanded mode (**B** toggles it), attacking with a gun swings it as a **bludgeon** instead of firing it. No gun has a row for this: everything comes from its baked mass. With anything else in hand, barehanded mode punches.
+With the [Bare hands](Combat.md#bare-hands) grip, attacking with a gun swings it as a **bludgeon** instead of firing it. No gun has a row for this: everything comes from its baked mass. With anything else in hand, that grip punches.
 
 | | |
 | --- | --- |

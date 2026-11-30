@@ -67,7 +67,7 @@ D is a Wrought Iron Drilled Plate and S is a Stick. Set it in a [Casting Basin](
 - **Hammer Head Mold**: casts a **Hammer Head**.
 - **Saw Blade Mold**: casts a **Saw Blade**, the blade a [Sawblade](Sawblade.md) is made from.
 
-Each takes one ingot's worth, **144 mB**, of copper, bronze, brass, iron, wrought iron, cast iron, tin, lead, zinc, gold or silver, and casts **one cell** of the part in that metal. A cast head is about a third of the weight and durability of a forged one. The part carries its metal: a Copper Pickaxe Head, a Silver Saw Blade. Assemble it at a bench as usual (see [Tools and Weapons](Tools_and_Weapons.md#putting-one-together)). Sword, spear and cleaver heads, and shears, are shaped at a bench instead.
+Each takes one ingot's worth, **144 mB**, of copper, bronze, brass, iron, wrought iron, cast iron, tin, lead, zinc, gold or silver, and casts **one cell** of the part in that metal. A cast head is about a third of the weight and durability of a forged one. The part carries its metal: a Copper Pickaxe Head, a Silver Saw Blade. Assemble it at a bench as usual (see [Tools and Weapons](Tools_and_Weapons.md#putting-one-together)). Blades, and shears, are shaped at a bench instead.
 
 ```
 P P P    P P    P

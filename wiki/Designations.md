@@ -1,6 +1,6 @@
 # Designations
 
-A **designation** is the name a finished thing earns from what it is made of and how it is built. A gun is a revolver, a long axe on a spear haft is a halberd, a bowl of broth and noodles is a ramen. Nothing is chosen from a menu: the name is read off the finished item by rule, the moment it exists, so a build that nobody planned can still turn out to be a known thing.
+A **designation** is the name a finished thing earns from what it is made of and how it is built. A gun is a revolver, an axe and a blade on one haft are a halberd, a bowl of broth and noodles is a ramen. Nothing is chosen from a menu: the name is read off the finished item by rule, the moment it exists, so a build that nobody planned can still turn out to be a known thing.
 
 A designation never changes what an item does. The perks come only from the parts, the bands and the shapes; a name is how you and the game call it. You can write your own name on a blueprint at the [Blueprint Table](Blueprint_Table.md).
 
@@ -22,17 +22,15 @@ A **band** is a range an axis sits in. Armor and weapon parts have axes you aim 
 |  | Sole | thin up to 7 mm, normal up to 16 mm, thick over 16 mm |
 | Shield | Face size | small up to 42 cm, normal up to 75 cm, large over 75 cm |
 | Bow | Limb length | short up to 85 cm, normal up to 135 cm, long over 135 cm |
-| Sword blade | Length | short up to 65 cm, normal up to 105 cm, long over 105 cm |
+| Blade | Length | tiny up to 35 cm, short up to 65 cm, normal up to 105 cm, long over 105 cm |
 |  | Thickness | thin up to 3.5 mm, normal up to 6.5 mm, thick over 6.5 mm |
 |  | Width | narrow up to 3 cm, normal up to 5.5 cm, wide over 5.5 cm |
-| Knife blade | Thickness | thin up to 2.5 mm, normal up to 4 mm, thick over 4 mm |
-| Axe head | Edge length | short up to 7.5 cm, normal up to 12.5 cm, long over 12.5 cm |
-|  | Head size | small up to 10.5 cm, normal up to 17.5 cm, large over 17.5 cm |
-| Spear head | Edge length | short up to 15 cm, normal up to 25 cm, long over 25 cm |
-|  | Head size | small up to 9 cm, normal up to 15 cm, large over 15 cm |
 |  | Tines | single up to 1, forked up to 2, trident up to 3, pitchfork over 3 |
 |  | Barb | unbarbed up to 0, barbed up to 2, hooked over 2 |
-| Maul head | Edge length | short up to 7.5 cm, normal up to 12.5 cm, long over 12.5 cm |
+| Haft | Sticks | short one, long two, pole three or more |
+| Axe head | Edge length | short up to 7.5 cm, normal up to 12.5 cm, long over 12.5 cm |
+|  | Head size | small up to 10.5 cm, normal up to 17.5 cm, large over 17.5 cm |
+| Hammer head | Edge length | short up to 7.5 cm, normal up to 12.5 cm, long over 12.5 cm |
 |  | Head size | small up to 10.5 cm, normal up to 17.5 cm, large over 17.5 cm |
 | Pick head | Edge length | short up to 10.5 cm, normal up to 17.5 cm, long over 17.5 cm |
 |  | Head size | small up to 10.5 cm, normal up to 17.5 cm, large over 17.5 cm |
@@ -133,37 +131,58 @@ A piece is named from its plate shape, the bands of its axes and the fittings on
 
 ## Swords, axes and other hafted tools
 
-The head or blade names the tool. Rows for a head are read top to bottom; a tool with two heads is named in the next section instead.
+The head or blade names the tool, together with its sizes and the haft it sits on. Rows for a head are read top to bottom; a tool with two heads is named in the next section instead.
 
 | Head | Name | What gives it |
 | --- | --- | --- |
-| Sword blade | **Main-Gauche** | the tapered shape, length short, a guard fitted |
+| Blade | **Spring Lance** | a spring fitted, haft long or pole |
+|  | **Switchblade** | a spring fitted, length tiny or short, haft short |
+|  | **Kunai** | the tapered shape, length tiny, a lanyard fitted |
+|  | **Trident** | tines trident, haft long or pole |
+|  | **Pitchfork** | tines pitchfork, haft long or pole |
+|  | **Harpoon** | barb hooked, haft long or pole |
+|  | **Pilum** | haft long or pole, length tiny, width narrow, a tip fitted |
+|  | **Boar Spear** | haft long or pole, length tiny or short, a guard fitted |
+|  | **Jousting Lance** | haft pole, length normal or long, a guard fitted |
+|  | **Javelin** | haft long or pole, length tiny, width narrow |
+|  | **Pike** | haft pole, length tiny or short |
+|  | **Spear** | haft long or pole, length tiny or short |
+|  | **Glaive** | haft long or pole, length normal or long |
+|  | **Main-Gauche** | the tapered shape, length short, a guard fitted |
 |  | **Foil** | the tapered shape, length long, thickness thin, width narrow |
 |  | **Scimitar** | the curved shape, length normal, width wide |
 |  | **Nodachi** | the curved shape, length long, width narrow |
 |  | **Wakizashi** | the curved shape, length short, width narrow |
-|  | **Tanto** | the tapered shape, length short, thickness thick |
-|  | **Bowie Knife** | length short, width wide |
-|  | **Kris** | the serrated shape, length short, width narrow |
-|  | **Executioner's Sword** | the fullered shape, length long, width wide, thickness thick |
 |  | **Flamberge** | the serrated shape, length long, width wide |
-|  | **Switchblade** | a spring fitted, length short |
-|  | **Kunai** | the tapered shape, length short, a lanyard fitted |
+|  | **Executioner's Sword** | the fullered shape, length long, width wide, thickness thick |
 |  | **Zweihander** | length long, width wide, thickness thick |
-|  | **Stiletto** | length short, thickness thin |
+|  | **Rapier** | the tapered shape, length long, thickness thin |
+|  | **Stiletto** | length tiny, thickness thin |
 |  | **Estoc** | the tapered shape, length long, thickness normal or thick |
-|  | **Rapier** | length long, thickness thin, the tapered shape |
 |  | **Katana** | the curved shape, length normal or long, width narrow |
 |  | **Cutlass** | the curved shape, length short or normal |
 |  | **Machete** | the serrated or leaf shape, width wide |
 |  | **Claymore** | length long, width wide |
 |  | **Gladius** | the leaf shape, length short or normal, width normal |
-|  | **Dagger** | length short |
 |  | **Falchion** | the curved shape, width wide |
 |  | **Sabre** | the curved shape, length normal or long, width normal or wide |
+|  | **Dagger** | length tiny, a guard fitted |
+|  | **Knife** | length tiny |
 |  | **Longsword** | length long, width normal |
 |  | **Arming Sword** | length normal, width normal, a guard fitted |
-| Axe head | **Battle Axe** | head size normal, a guard fitted |
+|  | **Sword** | length short, normal or long |
+| Hammer head | **Great Mace** | the mace shape, head size large |
+|  | **Holy Water Sprinkler** | the mace shape, a tip fitted, head size small |
+|  | **Morning Star** | the mace shape, a tip fitted |
+|  | **Piston Hammer** | a spring fitted |
+|  | **Mace** | the mace shape |
+|  | **Warhammer** | the war hammer shape |
+|  | **Sledgehammer** | head size large |
+|  | **Maul** | head size normal, haft long or pole |
+|  | **Hand Hammer** | head size small, haft short |
+| Axe head | **Cleaver** | the butcher shape |
+|  | **Bardiche** | the bardiche shape |
+|  | **Battle Axe** | head size normal, a guard fitted |
 |  | **Tomahawk** | head size small, edge length short, a binding fitted |
 |  | **Broadaxe** | head size large, edge length normal |
 |  | **Dane Axe** | head size large, edge length long |
@@ -172,22 +191,6 @@ The head or blade names the tool. Rows for a head are read top to bottom; a tool
 |  | **Bearded Axe** | the bearded axe shape |
 |  | **Hatchet** | head size small |
 |  | **Felling Axe** | head size large |
-| Maul head | **Great Mace** | the mace shape, head size large |
-|  | **Holy Water Sprinkler** | the mace shape, a tip fitted, head size small |
-|  | **Morning Star** | the mace shape, a tip fitted |
-|  | **Piston Hammer** | a spring fitted |
-|  | **Warhammer** | the war hammer shape |
-|  | **Mace** | the mace shape |
-|  | **Sledgehammer** | head size large |
-| Spear head | **Pilum** | head size small, edge length short, a tip fitted |
-|  | **Boar Spear** | head size normal, a guard fitted |
-|  | **Jousting Lance** | edge length long, a guard fitted |
-|  | **Spring Lance** | a spring fitted |
-|  | **Trident** | tines trident |
-|  | **Harpoon** | barb hooked |
-|  | **Pitchfork** | tines pitchfork |
-|  | **Pike** | head size large |
-|  | **Javelin** | head size small |
 | Pick head | **Dwarven Pick** | the miner's pick shape, head size large |
 |  | **War Pick** | the war pick shape |
 |  | **Prospector's Pick** | the prospector's pick shape |
@@ -212,21 +215,17 @@ A tool with two heads is named by the pair, in either order. A pair with no name
 | Axe and Hammer | **Hammer Axe** |
 | Axe and Axe | **Double-Bit Axe** |
 | Pick and Pick | **Double Pick** |
-| Axe and Maul | **Hammer Axe** |
-| Axe and Spear | **Halberd** |
-| Maul and Spear | **Lucerne Hammer** |
-| Pick and Spear | **Bec de Corbin** |
-| Maul and Pick | **Pick Hammer** |
+| Axe and Blade | **Halberd** |
+| Blade and Hammer | **Lucerne Hammer** |
+| Blade and Pick | **Bec de Corbin** |
+| Hammer and Pick | **Pick Hammer** |
 | Axe and Shovel | **Survival Tool** |
 | Pick and Shovel | **Pioneer Tool** |
 | Axe and Sickle | **Brush Axe** |
-| Spear and Sword | **Partisan** |
-| Sword and Sword | **Double-Bladed Sword** |
-| Spear and Spear | **Double-Ended Spear** |
-| Maul and Maul | **Double Maul** |
+| Blade and Blade | **Double-Bladed Sword** |
+| Hammer and Hammer | **Double Maul** |
 | Sickle and Sickle | **Double Sickle** |
-| Sickle and Spear | **War Scythe** |
-| Axe and Sword | **Sword Axe** |
+| Blade and Sickle | **War Scythe** |
 
 ## Guns
 
@@ -310,7 +309,7 @@ A gun is named by its frame. A bore of **14 mm or wider** is a *wide* gauge; nar
 
 ## Food
 
-A single food is named from its material, its cut, whether it is raw, cooked or dried, and how salted or smoked it is. A dish is named from its parts: its container, and what sits in each of its main, base and side parts. A dish's parts vote for a cuisine through their materials (tomato leans Italian and Mexican, soy and ginger East Asian, potato and cabbage Eastern European, noodles Italian and East Asian, rice East Asian and Mexican); a tie lets every leading cuisine try its names in order. A name in brackets is filled in with the name of that part ("Beef Kebab"). Bread is named under [Bread](Food.md#bread). Stale, spoiled, burnt and chunky foods get a word in front; see [Food](Food.md#names).
+A single food is named from its material, its cut, whether it is raw, cooked or dried, and how salted or smoked it is. A dish is named from its parts: its container, and what sits in each of its main, base and side parts. A dish's parts vote for a cuisine through their materials (tomato leans Italian and Mexican, soy and ginger East Asian, potato and cabbage Eastern European, noodles Italian and East Asian, rice East Asian and Mexican); a tie lets every leading cuisine try its names in order. A name in brackets is filled in with the name of that part ("Beef Kebab"). Bread is named under [Bread](Food.md#bread). Stale, spoiled, burnt and chunky foods get a word in front; see [Food](Food.md#naming).
 
 | Name | What gives it |
 | --- | --- |

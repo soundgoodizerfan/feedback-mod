@@ -21,11 +21,11 @@ Each day a villager holds **2 plus its trade level** commissions. The orders are
 | Profession | Orders |
 | --- | --- |
 | Toolsmith | pickaxe, shovel, axe |
-| Weaponsmith | sword, spear, cleaver, maul |
+| Weaponsmith | blade, axe, butcher axe, hammer |
 | Armorer | helmet, boots, leggings, chestplate, shield |
 | Fletcher | bow, crossbow |
 | Farmer | hoe, sickle; plate, soup, skewer, wrap, pie |
-| Butcher | cleaver; plate, soup, skewer, wrap |
+| Butcher | butcher axe; plate, soup, skewer, wrap, pie |
 | Fisherman | plate, soup, skewer, wrap |
 | Shepherd | plate, soup, skewer, wrap |
 | Mason | pickaxe, shovel |
@@ -66,7 +66,7 @@ Farmers, butchers, fishermen and shepherds also order dishes made at the [Prep T
 
 A dish order states terms on some of: heartiness, richness, chew, moisture, doneness, char, saltiness, smokiness, freshness, warmth, and the share of meat, fish, greens and grain. Put the dish in the delivery slot and press **Deliver**. The dish is judged as it arrives, so rot, cooling and drying count. It is graded **Rejected** to **Exceptional**, paid in emeralds, and the villager names the single worst quality in an adjective, such as "burnt".
 
-Each villager also has tastes of its own. The biome type it comes from (taiga, desert, plains, savanna, snow, swamp, jungle) leans it toward certain cuisines and foods. These tastes count for less than the stated terms and are never said; the complaint is how you find them out. The [Tasting Spoon](Hand_Tools.md#tasting-spoon) reads a dish before you deliver it.
+Each villager also has tastes of its own. The biome type it comes from (taiga, desert, plains, savanna, snow, swamp, jungle) leans it toward certain cuisines and foods. These tastes count for less than the stated terms and are never said; the complaint is how you find them out. The [Tasting Spoon](Hand_Tools.md#tasting) reads a dish before you deliver it.
 
 ## Standing
 
@@ -127,11 +127,11 @@ The toolsmith, weaponsmith and armorer sell finished tool parts in a set materia
 | Toolsmith | Binding | copper | 2 | 2 | 4 |
 | Toolsmith | Pickaxe Head | bronze | 6 | 3 | 2 |
 | Toolsmith | Pickaxe Head | steel | 9 | 4 | 1 |
-| Weaponsmith | Sword Blade | iron | 5 | 1 | 2 |
-| Weaponsmith | Spear Head | copper | 3 | 1 | 2 |
+| Weaponsmith | Blade | iron | 5 | 1 | 2 |
+| Weaponsmith | Blade | copper | 3 | 1 | 2 |
 | Weaponsmith | Sword Guard | iron | 3 | 2 | 3 |
-| Weaponsmith | Sword Blade | bronze | 7 | 3 | 2 |
-| Weaponsmith | Sword Blade | steel | 10 | 4 | 1 |
+| Weaponsmith | Blade | bronze | 7 | 3 | 2 |
+| Weaponsmith | Blade | steel | 10 | 4 | 1 |
 | Armorer | Helmet Shell | iron | 5 | 1 | 2 |
 | Armorer | Chestplate Shell | iron | 8 | 1 | 1 |
 | Armorer | Leggings Shell | iron | 7 | 2 | 1 |

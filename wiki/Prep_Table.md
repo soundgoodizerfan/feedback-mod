@@ -11,7 +11,7 @@ S S S
 W W W
 ```
 
-S is Smooth Stone Slab and W is any Planks. The **Hand Knife** is a modular tool: shape its blade hot at the [Smithing Table](Smithing_Table.md) or [Anvil](Anvil.md), then put it together with a handle at the [Crafting Table](Crafting_Table.md) or [Engineering Table](Engineering_Table.md), as described in [Tools and Weapons](Tools_and_Weapons.md#putting-one-together). The blade's material sets how long it lasts.
+S is Smooth Stone Slab and W is any Planks. The **Hand Knife** is a modular tool: shape a short **Blade** ([how short](Hand_Tools.md)) hot at the [Smithing Table](Smithing_Table.md) or [Anvil](Anvil.md), then put it together with a handle at the [Crafting Table](Crafting_Table.md) or [Engineering Table](Engineering_Table.md), as described in [Tools and Weapons](Tools_and_Weapons.md#putting-one-together). The blade's material sets how long it lasts.
 
 ## Making a dish
 

@@ -43,7 +43,7 @@
   "actions": [],
   "family": "hammer",
   "strike": 1.0,
-  "wear_litres": 0.375,
+  "wear_litres": 0.5,
   "wear_role": "H",
   "primary": "H",
   "mines": [

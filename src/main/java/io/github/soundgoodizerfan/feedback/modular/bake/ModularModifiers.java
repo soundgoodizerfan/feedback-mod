@@ -415,7 +415,7 @@ public final class ModularModifiers {
             case "ping" -> new Object[]{n(p(v, "range_per_stick", 4)), n(p(v, "seconds", 6)), n(p(v, "wear", 4)), n(p(v, "cooldown_ticks", 200) / 20f)};
             case "pierce" -> new Object[]{n(p(v, "share", 0.5f) * 100), n(p(v, "dent_seconds", 4))};
             case "butcher" -> new Object[]{n(p(v, "animal_mult", 1.5f)), n(p(v, "extra_chance", 0.5f) * 100), n(p(v, "monster_mult", 0.85f))};
-            case "line_cut" -> new Object[]{n(p(v, "length", 3)), n(p(v, "line_mult", 0.7f) * 100), n(p(v, "main_mult", 0.9f) * 100), n(p(v, "wear", 1))};
+            case "line_cut" -> new Object[]{n(p(v, "line_length", 3)), n(p(v, "line_mult", 0.7f) * 100), n(p(v, "main_mult", 0.9f) * 100), n(p(v, "wear", 1))};
             case "spring" -> new Object[]{n(p(v, "reset", 30f) / FTuning.TICKS_PER_SECOND), n(p(v, "rating", 12f)), n(p(v, "throw_rating", 6f))};
             case "limb_handling" -> new Object[]{n(p(v, "draw_mult", 1f) * 100), n(p(v, "velocity_mult", 1f) * 100), n(p(v, "damage_mult", 1f) * 100),
                     n(p(v, "pierce", 0)), n(p(v, "slow", 0f) * 100)};
