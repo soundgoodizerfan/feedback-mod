@@ -43,10 +43,17 @@ public final class CombatPoseTuning {
     /** Height of the pivot the body turns about, blocks above the feet (about the belly). */
     static final float PIVOT_Y = 0.9f;
 
-    // ---- kick ----
+    // ---- kick, first person leg ({@link FirstPersonKick}); the third-person pose is the clip {@code kick.json} ----
 
-    /** Leg pitch at the top of the kick, radians up from hanging (1.57 is level forward). */
-    public static final float KICK_LIFT_RAD= 1.5f;
+    /** The hip in view space, blocks right, up and ahead (negative): out of view at rest, and with the leg out. */
+    static final float KICK_HIP_X_REST= 0.2f, KICK_HIP_Y_REST = -1.1f, KICK_HIP_Z_REST = -0.4f;
+    static final float KICK_HIP_X_OUT= 0.14f, KICK_HIP_Y_OUT = -0.5f, KICK_HIP_Z_OUT = -0.62f;
+    /** The leg's elevation above level, radians, at rest and out. */
+    static final float KICK_ELEVATION_REST= -0.4f, KICK_ELEVATION_OUT = 0.35f;
+    /** The leg's size in view space. */
+    static final float KICK_LEG_SCALE= 0.9f;
+    /** Ticks at which the foot arrives, starts back, and is gone; they follow the clip's keyframes. */
+    static final float KICK_STRIKE_TICKS= 3f, KICK_HOLD_TICKS = 5f, KICK_END_TICKS = 9f;
 
     // ---- stagger ----
 
