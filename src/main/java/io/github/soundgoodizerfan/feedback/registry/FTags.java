@@ -80,6 +80,12 @@ public final class FTags {
     public static final TagKey<Block> COLUMN_TRAY = TagKey.create(Registries.BLOCK, Feedback.id("column/tray"));
     public static final TagKey<Block> COLUMN_CONDENSER = TagKey.create(Registries.BLOCK, Feedback.id("column/condenser"));
 
+    /** Blocks that give under a foot: a kick into one never hurts. */
+    public static final TagKey<Block> SOFT_TO_KICK = TagKey.create(Registries.BLOCK, Feedback.id("soft_to_kick"));
+    /** Creatures whose own body is hard to the foot (metal or stone), armor or none. */
+    public static final TagKey<net.minecraft.world.entity.EntityType<?>> HARD_BODIED =
+            TagKey.create(Registries.ENTITY_TYPE, Feedback.id("hard_bodied"));
+
     private FTags() {
     }
 }

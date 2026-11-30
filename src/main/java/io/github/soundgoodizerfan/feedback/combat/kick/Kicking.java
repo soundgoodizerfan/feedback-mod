@@ -5,6 +5,10 @@ package io.github.soundgoodizerfan.feedback.combat.kick;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.combat.gear.GearTuning;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -100,14 +104,23 @@ public final class Kicking {
         LivingEntity target = picked.get();
         Vec3 struck = target.getBoundingBox().getCenter();
         lv.playSound(null, struck.x, struck.y, struck.z, FSounds.CAST_PUNCH.get(), SoundSource.PLAYERS, 1f, 0.9f);
-        float impact = ParryTuning.standInMass(player) * KickTuning.WORK_PER_KICKER_MU + KickTuning.DAMAGE * ParryTuning.WORK_PER_DAMAGE;
+        Boot boot = Boot.of(player);
+        float impact = impact(player, boot);
+        // Read before the guard drops: the foot meets the shield it breaks.
+        float hardness = Boot.struck(target);
         float mass = ParryTuning.standInMass(target);
         boolean guard = target.isBlocking();
         // Read before the blow lands: a staggered target is already broken, a steady one is not.
         boolean broken = CombatState.of(target).phase() == CombatPhase.STAGGER;
         if (guard)
             breakGuard(target, Mth.clamp(Math.round(impact / mass * KickTuning.DISABLE_PER_SPECIFIC_IMPACT), KickTuning.DISABLE_MIN, KickTuning.DISABLE_MAX));
-        target.hurt(player.damageSources().playerAttack(player), KickTuning.DAMAGE);
+        // A hard, heavy boot cuts as well as shoves: its mass carries the work, its hardness lets it bite.
+        float damage = KickTuning.DAMAGE + boot.mass() * KickTuning.WORK_PER_BOOT_MU / ParryTuning.WORK_PER_DAMAGE
+                * GearTuning.saturate(boot.hardness(), KickTuning.BOOT_HARDNESS_HALF);
+        Feedback.LOGGER.info("[kick] hit target={} bootMass={} bootHardness={} struck={} impact={} damage={}",
+                target.getScoreboardName(), boot.mass(), boot.hardness(), hardness, impact, damage);
+        target.hurt(player.damageSources().playerAttack(player), damage);
+        meet(player, boot, hardness, impact);
         float knock = Mth.clamp(impact / mass * KickTuning.KNOCK_PER_SPECIFIC_IMPACT, KickTuning.KNOCK_MIN, KickTuning.KNOCK_MAX);
         target.knockback(knock, -dir.x, -dir.z);
         target.hurtMarked = true;
@@ -150,8 +163,41 @@ public final class Kicking {
     private static void kickWall(ServerPlayer player, Vec3 dir, BlockHitResult wall) {
         Vec3 at = wall.getLocation();
         player.serverLevel().playSound(null, at.x, at.y, at.z, FSounds.CAST_PUNCH.get(), SoundSource.PLAYERS, 1f, 0.7f);
+        Boot boot = Boot.of(player);
+        BlockPos pos = wall.getBlockPos();
+        float hardness = Boot.struck(player.level(), player.level().getBlockState(pos), pos);
+        Feedback.LOGGER.info("[kick] wall kick bootMass={} bootHardness={} struck={}", boot.mass(), boot.hardness(), hardness);
+        meet(player, boot, hardness, impact(player, boot));
         recoil(player, dir, 1f);
         FeelTuning.LIGHT.fire(player, at);
+    }
+
+    /** The work a kick carries: the kicker's mass, the boot's at the end of the leg, and the drive of the foot. */
+    private static float impact(ServerPlayer player, Boot boot) {
+        return ParryTuning.standInMass(player) * KickTuning.WORK_PER_KICKER_MU + boot.mass() * KickTuning.WORK_PER_BOOT_MU
+                + KickTuning.DAMAGE * ParryTuning.WORK_PER_DAMAGE;
+    }
+
+    /**
+     * The foot against something of {@code hardness}: what is harder than the boot hurts through it, the more the harder
+     * and the greater the blow, and anything near its hardness or over wears it.
+     */
+    private static void meet(ServerPlayer player, Boot boot, float hardness, float impact) {
+        if (hardness <= 0)
+            return;
+        if (hardness > boot.hardness()) {
+            float harm = (1 - boot.hardness() / hardness) * impact / ParryTuning.WORK_PER_DAMAGE * KickTuning.FOOT_DAMAGE_SHARE;
+            if (harm >= KickTuning.IMPACT_MIN_DAMAGE) {
+                // The hurt must not send the server's idea of the player's speed over their own, or the recoil is lost.
+                boolean marked = player.hurtMarked;
+                player.hurt(player.damageSources().generic(), harm);
+                player.hurtMarked = marked;
+            }
+        }
+        int wear = (hardness >= boot.hardness() * KickTuning.BOOT_WEAR_FROM ? 1 : 0) + (hardness > boot.hardness() ? 1 : 0);
+        ItemStack worn = player.getItemBySlot(EquipmentSlot.FEET);
+        if (wear > 0 && !worn.isEmpty())
+            worn.hurtAndBreak(wear, player, EquipmentSlot.FEET);
     }
 
     /**
