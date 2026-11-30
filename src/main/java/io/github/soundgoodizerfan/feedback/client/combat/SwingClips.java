@@ -11,6 +11,7 @@ import dev.kosmx.playerAnim.api.layered.IAnimation;
 import dev.kosmx.playerAnim.api.layered.ModifierLayer;
 import dev.kosmx.playerAnim.api.layered.modifier.AbstractFadeModifier;
 import dev.kosmx.playerAnim.api.layered.modifier.FirstPersonModifier;
+import dev.kosmx.playerAnim.api.layered.modifier.MirrorModifier;
 import dev.kosmx.playerAnim.api.layered.modifier.SpeedModifier;
 import dev.kosmx.playerAnim.core.util.Ease;
 import dev.kosmx.playerAnim.minecraftApi.PlayerAnimationAccess;
@@ -31,6 +32,7 @@ import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
@@ -46,6 +48,8 @@ import net.neoforged.neoforge.common.NeoForge;
  * Melee swings, with their upswing and their Better Combat clips and sounds, are {@link UpswingSwing}.
  *
  * <ul>
+ * <li>Kick: our own {@code kick}, a front push kick on its own layer, mirrored for a left-handed player; vanilla hands
+ * stay in first person, where {@link FirstPersonKick} draws the leg.</li>
  * <li>Roll: cleannrooster's {@code fist_tumble_right}, stretched over the whole roll; the roll's only pose.</li>
  * <li>Spear held in use: {@code spearthrow_charge}, released: {@code spearthrow_throw}.</li>
  * <li>Feedbacker parry (bare hand, gauntlet worn): Better Combat's punch, by {@link UpswingSwing#punchParry}.</li>
@@ -59,6 +63,9 @@ public final class SwingClips {
     private static final ResourceLocation LAYER = Feedback.id("swing");
     /** Above the library's own default layers, below Better Combat's attack layer (2000). */
     private static final int PRIORITY = 42;
+
+    private static final ResourceLocation KICK_LAYER = Feedback.id("kick");
+    private static final ResourceLocation KICK = Feedback.id("kick");
 
     /** A clip, by registry name, and how many ticks of it are the action (its last keyframe, not its stop tick). */
     private record Clip(String name, float ticks) {
@@ -85,6 +92,11 @@ public final class SwingClips {
         int clearIn;
     }
 
+    /** The kick's layer: no first-person model, so held items draw as ever. */
+    private static final class Kicker extends ModifierLayer<IAnimation> {
+        final MirrorModifier mirror = new MirrorModifier();
+    }
+
     private SwingClips() {
     }
 
@@ -97,6 +109,11 @@ public final class SwingClips {
             FirstPersonModifier firstPerson = new FirstPersonModifier();
             firstPerson.setCurrentFirstPersonMode(FirstPersonMode.THIRD_PERSON_MODEL);
             layer.addModifierLast(firstPerson);
+            return layer;
+        });
+        PlayerAnimationFactory.ANIMATION_DATA_FACTORY.registerFactory(KICK_LAYER, PRIORITY + 1, player -> {
+            Kicker layer = new Kicker();
+            layer.addModifierLast(layer.mirror);
             return layer;
         });
         NeoForge.EVENT_BUS.addListener(SwingClips::tick);
@@ -127,6 +144,8 @@ public final class SwingClips {
             Seen was = SEEN.getOrDefault(player.getUUID(), new Seen(CombatPhase.IDLE, false));
             boolean using = player.isUsingItem() && player.getUsedItemHand() == InteractionHand.MAIN_HAND && isSpear(player.getMainHandItem());
 
+            if (phase == CombatPhase.KICK && was.phase() != CombatPhase.KICK)
+                kick(player);
             if (phase == CombatPhase.ROLL && was.phase() != CombatPhase.ROLL) {
                 // The tumble is squeezed into the i-frames; recovery holds its end pose. Nothing else draws a roll.
                 play(player, TUMBLE, Math.max(1, CombatState.of(player).ticksLeft()), false);
@@ -146,6 +165,20 @@ public final class SwingClips {
             if (layer != null && layer.clearIn > 0 && --layer.clearIn == 0)
                 layer.replaceAnimationWithFade(AbstractFadeModifier.standardFadeIn(5, Ease.INOUTSINE), null);
             SEEN.put(player.getUUID(), new Seen(phase, using));
+        }
+    }
+
+    private static void kick(AbstractClientPlayer player) {
+        boolean left = player.getMainArm() == HumanoidArm.LEFT;
+        var anim = PlayerAnimationRegistry.getAnimationOptional(KICK);
+        boolean layered = PlayerAnimationAccess.getPlayerAssociatedData(player).get(KICK_LAYER) instanceof Kicker;
+        Feedback.LOGGER.info("[kick] anim player={} clip={} layer={} mirrored={}", player.getScoreboardName(),
+                anim.isPresent(), layered, left);
+        if (player == Minecraft.getInstance().player)
+            FirstPersonKick.start(player);
+        if (anim.isPresent() && PlayerAnimationAccess.getPlayerAssociatedData(player).get(KICK_LAYER) instanceof Kicker layer) {
+            layer.mirror.setEnabled(left);
+            layer.setAnimation(anim.get().playAnimation());
         }
     }
 
