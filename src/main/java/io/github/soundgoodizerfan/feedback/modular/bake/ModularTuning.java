@@ -107,6 +107,8 @@ public final class ModularTuning {
     public static final float TRIDENT_LENGTH = 16f, TRIDENT_WIDTH = 2.5f, TRIDENT_TINES = 3f, TRIDENT_WEIGHT = 3f;
     /** The bounds a face's own litres scale its wear by. */
     public static final float WEAR_VOLUME_MIN = 0.4f, WEAR_VOLUME_MAX = 2f;
+    /** Blocks about a body the utility knife finds a hook's grip on it within. */
+    public static final float CORD_REACH = 1.5f;
     /** The share of damage a blow delivered the way the build cannot do at all keeps. */
     public static final float STRIKE_FLOOR = 0.5f;
     /** Invented. What each test rig can distinguish: the Impact Pendulum's step in toughness, the Strike Post's in work and in damage. */

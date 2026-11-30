@@ -1488,6 +1488,9 @@ public class FBlocks {
     /** A spike driven into a block face; a grapple ties a fixed line between two ({@code combat/tether/FixedLines}). */
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.combat.tether.PitonBlock> PITON = BLOCKS.register("piton",
             () -> new io.github.soundgoodizerfan.feedback.combat.tether.PitonBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.0f, 4.0f).sound(SoundType.METAL).noOcclusion().noCollission()));
+    /** A war pick driven into a wall; see {@code combat/tether/PlantedPickBlock}. No item: it is the tool, planted. */
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.combat.tether.PlantedPickBlock> PLANTED_PICK = BLOCKS.register("planted_pick",
+            () -> new io.github.soundgoodizerfan.feedback.combat.tether.PlantedPickBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.0f, 4.0f).sound(SoundType.METAL).noOcclusion().noLootTable()));
     /** A drum on a shaft that draws in a fixed line tied to it; see {@code machine/winch/WinchBlockEntity}. */
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.winch.WinchBlock> WINCH = BLOCKS.register("winch",
             () -> new io.github.soundgoodizerfan.feedback.machine.winch.WinchBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0f, 6.0f).sound(SoundType.METAL).noOcclusion()));

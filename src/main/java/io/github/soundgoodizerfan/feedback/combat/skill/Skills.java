@@ -45,23 +45,22 @@ public final class Skills {
         return owned(who, move) && gearAllows(who, move);
     }
 
-    /** Whether the node that unlocks {@code move} asks for a trait ({@code needs_trait}) and {@code who} has it, held or worn. */
+    /** Whether the node that unlocks {@code move} asks for a feature ({@code needs_feature}) and what {@code who} holds has it. */
     public static boolean gearAllows(LivingEntity who, String move) {
-        var need = needsTrait(move);
-        return need.isEmpty() || io.github.soundgoodizerfan.feedback.modular.trait.ModularTraits.has(who.getMainHandItem(), need.get())
-                || io.github.soundgoodizerfan.feedback.modular.trait.ModularTraits.worn(who).stream().anyMatch(w -> w.id().equals(need.get()));
+        var need = needsFeature(move);
+        return need.isEmpty() || Features.has(who, need.get());
     }
 
-    /** The trait the node unlocking {@code move} needs, if any. */
-    public static java.util.Optional<String> needsTrait(String move) {
+    /** The feature the node unlocking {@code move} needs, if any. */
+    public static java.util.Optional<String> needsFeature(String move) {
         for (SkillTree t : SkillTrees.get().trees())
             for (SkillTree.Node n : t.nodes())
                 if (n.effect().unlock().filter(move::equals).isPresent())
-                    return n.needsTrait();
+                    return n.needsFeature();
         return java.util.Optional.empty();
     }
 
-    /** As {@link #unlocked} but ignoring {@code needs_trait}: the player has the skill (bought or granted), whatever is in their hand. */
+    /** As {@link #unlocked} but ignoring {@code needs_feature}: the player has the skill (bought or granted), whatever is in their hand. */
     public static boolean owned(LivingEntity who, String move) {
         if (!(who instanceof Player player))
             return false;

@@ -403,23 +403,16 @@ public final class ModularModifiers {
         if (id.isEmpty())
             return Optional.empty();
         Object[] args = derived != null ? derived : switch (id) {
-            case "flurry" -> new Object[]{n(p(v, "window", 25) / FTuning.TICKS_PER_SECOND), n(p(v, "bonus", 0.12f) * 100), n(p(v, "max_stacks", 5))};
-            case "dash" -> new Object[]{n(p(v, "distance", 6)), n(p(v, "dash_mult", 1.2f)), n(p(v, "width", 1)),
-                    n(p(v, "cooldown_ticks", 80) / FTuning.TICKS_PER_SECOND)};
             case "hack" -> new Object[]{n(p(v, "unarmoured_mult", 1.4f)), n(p(v, "armoured_mult", 0.8f)), n(p(v, "sweep", 2)),
                     n(p(v, "wear_per_block", 1f / 3f))};
             case "overhead" -> new Object[]{n(p(v, "radius", 2.5f)), n(p(v, "sweep_mult", 0.6f) * 100), n(p(v, "wear", 2)),
                     n(p(v, "weak_mult", 0.6f) * 100)};
-            case "backstab" -> new Object[]{n(p(v, "back_mult", 2)), n(p(v, "back_angle", 120)), n(p(v, "sneak_mult", 1.3f)),
-                    n(p(v, "face_mult", 0.9f))};
-            case "flourish" -> new Object[]{n(p(v, "boost_ticks", 40) / FTuning.TICKS_PER_SECOND), n(p(v, "crowd_mult", 1.2f)), n(p(v, "crowd", 2))};
             case "timber" -> new Object[]{n(p(v, "cap", 24)), n(p(v, "max_radius", 12)), n(p(v, "wear_per_log", 1))};
             case "throw" -> new Object[]{n(p(v, "min_charge_ticks", 10) / FTuning.TICKS_PER_SECOND), n(p(v, "damage_per_block", 0.35f) * 100),
                     n(p(v, "max_mult", 2.5f)), n(p(v, "wear", 2))};
-            case "hook" -> new Object[]{n(p(v, "disable_ticks", 160) / FTuning.TICKS_PER_SECOND), n(p(v, "pull", 0.4f)), n(p(v, "no_shield_mult", 0.9f))};
-            case "sounding" -> new Object[]{n(p(v, "range_per_stick", 4)), n(p(v, "seconds", 6)), n(p(v, "cooldown_ticks", 200) / FTuning.TICKS_PER_SECOND),
-                    n(p(v, "wear", 4)), n(p(v, "max_found", 64))};
             case "vein" -> new Object[]{n(p(v, "cap", 8)), n(p(v, "wear_per_block", 1))};
+            case "bulwark" -> new Object[]{n(p(v, "capacity_mult", 1.5f) * 100), n(p(v, "slow", 0.25f) * 100), n(p(v, "wear_mult", 1.5f))};
+            case "ping" -> new Object[]{n(p(v, "range_per_stick", 4)), n(p(v, "seconds", 6)), n(p(v, "wear", 4)), n(p(v, "cooldown_ticks", 200) / 20f)};
             case "pierce" -> new Object[]{n(p(v, "share", 0.5f) * 100), n(p(v, "dent_seconds", 4))};
             case "butcher" -> new Object[]{n(p(v, "animal_mult", 1.5f)), n(p(v, "extra_chance", 0.5f) * 100), n(p(v, "monster_mult", 0.85f))};
             case "line_cut" -> new Object[]{n(p(v, "length", 3)), n(p(v, "line_mult", 0.7f) * 100), n(p(v, "main_mult", 0.9f) * 100), n(p(v, "wear", 1))};
@@ -432,9 +425,6 @@ public final class ModularModifiers {
                     n(p(v, "spread_mult", 5))};
             case "blocking" -> new Object[]{n(p(v, "block_mult", 0.5f) * 100), n(p(v, "wear", 1))};
             case "parry" -> new Object[]{n(p(v, "parry_ticks", 6) / FTuning.TICKS_PER_SECOND), n(p(v, "cone", 110)), n(p(v, "capacity_mult", 0.65f) * 100)};
-            case "deflect" -> new Object[]{n(p(v, "return_speed", 0.8f) * 100), n(p(v, "melee_mult", 0.75f) * 100)};
-            case "bulwark" -> new Object[]{n(p(v, "capacity_mult", 1.5f) * 100), n(p(v, "slow", 0.25f) * 100), n(p(v, "wear_mult", 1.5f) * 100),
-                    n(p(v, "range", 2.5f)), n(p(v, "bash_damage", 2)), n(p(v, "bash_cooldown", 80) / FTuning.TICKS_PER_SECOND)};
             case "scoop" -> new Object[]{n(p(v, "side", 1) * 2 + 1), n(p(v, "wear_per_block", 1))};
             case "trench" -> new Object[]{n(p(v, "depth", 1)), n(p(v, "wear_per_block", 2))};
             case "quarry" -> new Object[]{n(p(v, "radius", 1) * 2 + 1), n(p(v, "wear_per_block", 1))};
@@ -470,7 +460,6 @@ public final class ModularModifiers {
             case "poleyn" -> new Object[]{n((1 - p(v, "fall_mult", 0.75f)) * 100), n((1 - p(v, "stagger_mult", 0.5f)) * 100)};
             case "vambrace" -> new Object[]{n(p(v, "light_damage", 4)), n((1 - p(v, "parry_mult", 0.6f)) * 100), n((1 - p(v, "stagger_mult", 0.5f)) * 100)};
             case "hobnails" -> new Object[]{n(p(v, "grip_mult", 0.3f) * 100), n((p(v, "visibility_mult", 1.15f) - 1) * 100)};
-            case "spurs" -> new Object[]{n(p(v, "boost_ticks", 60) / FTuning.TICKS_PER_SECOND), n(p(v, "level", 1)), n(p(v, "cooldown_ticks", 200) / FTuning.TICKS_PER_SECOND)};
             default -> new Object[0];
         };
         return Optional.of(new Modifier(Kind.TRAIT, id, name(Kind.TRAIT, id),

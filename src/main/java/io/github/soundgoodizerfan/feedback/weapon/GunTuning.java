@@ -112,6 +112,9 @@ public final class GunTuning {
     public static final int GUN_MAGAZINE_SMALL = 6, GUN_MAGAZINE_STANDARD = 10, GUN_MAGAZINE_EXTENDED = 20,
             GUN_MAGAZINE_DRUM = 50, GUN_MAGAZINE_BELT = 100;
 
+    /** [OPEN] stand-ins: what fanning multiplies a round's spread, kick and heat by. */
+    public static final float FAN_SPREAD = 2f, FAN_KICK = 1.3f, FAN_HEAT = 1.5f;
+
     /** Rounds a gun's own feed holds: a revolver's cylinder, and a tube by its barrel's length. */
     public static final int GUN_CYLINDER_ROUNDS = 6, GUN_TUBE_ROUNDS_SHORT = 4, GUN_TUBE_ROUNDS_MEDIUM = 6,
             GUN_TUBE_ROUNDS_LONG = 8;

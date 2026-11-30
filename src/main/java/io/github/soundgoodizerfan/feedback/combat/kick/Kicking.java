@@ -150,6 +150,10 @@ public final class Kicking {
             target.setDeltaMovement(target.getDeltaMovement().add(0, KickTuning.DOWN_POP, 0));
             target.hurtMarked = true;
         }
+        // Rowelled spurs cut what the heel meets.
+        io.github.soundgoodizerfan.feedback.modular.trait.ModularTraits.worn(player).stream().filter(w -> w.id().equals("rowel")).findFirst()
+                .ifPresent(w -> io.github.soundgoodizerfan.feedback.modular.trait.Billhook.open(target, player,
+                        w.params().get("bleed_seconds", 4f), w.params().get("bleed_damage", 1f)));
         // What the body hits on its way, it takes then.
         Launches.launch(player, target, Skills.unlocked(player, "wall_smash"));
         // A body much heavier than the kicker gives less than it takes: the rest goes back into the kicker.

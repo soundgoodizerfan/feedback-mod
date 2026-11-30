@@ -134,11 +134,11 @@ public record SkillTree(String tree, List<Node> nodes) {
      * {@code exclusive}: nodes of one tree sharing a tag cannot both be owned (stem variants); respec to swap.
      * {@code rearm}: the rule that rearms this technique; a node without one inherits its requirement's (the
      * stem's), so variants share the stem's clock unless they name their own.
-     * {@code needsTrait}: a modular trait id the held weapon (or worn armour) must have for this skill to work. The skill
+     * {@code needsFeature}: a physical feature ({@link Features}) the thing in hand must have for this skill to work. The skill
      * is still owned and slottable without it; it just does nothing in the wrong hands. Only a node may ask this, never a tree.
      */
     public record Node(String id, int cost, List<String> requires, Effect effect, Optional<String> branch,
-            Optional<String> exclusive, Optional<Rearm> rearm, Optional<String> needsTrait) {
+            Optional<String> exclusive, Optional<Rearm> rearm, Optional<String> needsFeature) {
         static final Codec<Node> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.fieldOf("id").forGetter(Node::id),
                 Codec.intRange(0, Integer.MAX_VALUE).fieldOf("cost").forGetter(Node::cost),
@@ -147,7 +147,7 @@ public record SkillTree(String tree, List<Node> nodes) {
                 Codec.STRING.optionalFieldOf("branch").forGetter(Node::branch),
                 Codec.STRING.optionalFieldOf("exclusive").forGetter(Node::exclusive),
                 Rearm.CODEC.optionalFieldOf("rearm").forGetter(Node::rearm),
-                Codec.STRING.optionalFieldOf("needs_trait").forGetter(Node::needsTrait)).apply(i, Node::new));
+                Codec.STRING.optionalFieldOf("needs_feature").forGetter(Node::needsFeature)).apply(i, Node::new));
         // Eight fields: past StreamCodec.composite's six, so written out.
         static final StreamCodec<ByteBuf, Node> STREAM = StreamCodec.of(Node::write, Node::read);
 
@@ -159,7 +159,7 @@ public record SkillTree(String tree, List<Node> nodes) {
             ByteBufCodecs.optional(ByteBufCodecs.STRING_UTF8).encode(buf, n.branch);
             ByteBufCodecs.optional(ByteBufCodecs.STRING_UTF8).encode(buf, n.exclusive);
             ByteBufCodecs.optional(Rearm.STREAM).encode(buf, n.rearm);
-            ByteBufCodecs.optional(ByteBufCodecs.STRING_UTF8).encode(buf, n.needsTrait);
+            ByteBufCodecs.optional(ByteBufCodecs.STRING_UTF8).encode(buf, n.needsFeature);
         }
 
         private static Node read(ByteBuf buf) {

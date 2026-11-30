@@ -21,6 +21,12 @@ public final class FEntities {
             () -> EntityType.Builder.<ThrownWeapon>of(ThrownWeapon::new, MobCategory.MISC).sized(0.5f, 0.5f)
                     .clientTrackingRange(8).updateInterval(1).build("thrown_weapon"));
 
+    /** A shield stood in the ground as cover; see {@code entity/PlantedShield}. */
+    public static final DeferredHolder<EntityType<?>, EntityType<io.github.soundgoodizerfan.feedback.entity.PlantedShield>> PLANTED_SHIELD =
+            ENTITIES.register("planted_shield", () -> EntityType.Builder
+                    .<io.github.soundgoodizerfan.feedback.entity.PlantedShield>of(io.github.soundgoodizerfan.feedback.entity.PlantedShield::new, MobCategory.MISC)
+                    .sized(0.9f, 1.4f).clientTrackingRange(8).build("planted_shield"));
+
     /** The grapple's hook; see {@code combat/tether/GrappleHook}. */
     public static final DeferredHolder<EntityType<?>, EntityType<io.github.soundgoodizerfan.feedback.combat.tether.GrappleHook>> GRAPPLE_HOOK =
             ENTITIES.register("grapple_hook", () -> EntityType.Builder.<io.github.soundgoodizerfan.feedback.combat.tether.GrappleHook>of(

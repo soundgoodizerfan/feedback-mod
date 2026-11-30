@@ -24,29 +24,34 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 
-/** Outlines the ore a sounding pulse found, through walls, until its time runs out. */
+/** Outlines what a ping found (ore, hidden water, lava and hollows), through walls, until its time runs out. */
 @EventBusSubscriber(modid = Feedback.MOD_ID, bus = EventBusSubscriber.Bus.GAME, value = Dist.CLIENT)
-public final class SoundingOverlay {
+public final class PingOverlay {
 
     private static List<BlockPos> found = List.of();
     private static long until;
 
-    private SoundingOverlay() {
+    private PingOverlay() {
     }
 
-    public static void show(List<BlockPos> positions, int ticks) {
+    public static void show(List<BlockPos> ores, List<io.github.soundgoodizerfan.feedback.net.PingPayload.Hidden> hidden, int ticks) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null)
             return;
+        List<BlockPos> positions = new java.util.ArrayList<>(ores);
+        hidden.forEach(h -> positions.add(h.pos()));
         found = positions;
         // Each ore is outlined in the colour of the material it is an ore of; an ore with no material of its own keeps the pulse's amber.
         colours = new int[positions.size()];
         for (int i = 0; i < colours.length; i++)
-            colours[i] = io.github.soundgoodizerfan.feedback.client.item.FormTint.oreColour(mc.level.getBlockState(positions.get(i))).orElse(AMBER);
+            colours[i] = i < ores.size() ? io.github.soundgoodizerfan.feedback.client.item.FormTint.oreColour(mc.level.getBlockState(positions.get(i))).orElse(AMBER)
+                    : HIDDEN[hidden.get(i - ores.size()).kind()];
         until = mc.level.getGameTime() + ticks;
     }
 
     private static final int AMBER = 0xFFD933;
+    /** Water, lava, hollow. */
+    private static final int[] HIDDEN = {0x3F76E4, 0xFF5A1F, 0xC8C8C8};
     private static int[] colours = new int[0];
 
     @SubscribeEvent

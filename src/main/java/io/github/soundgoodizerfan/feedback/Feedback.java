@@ -194,9 +194,9 @@ public class Feedback {
                 .playToClient(io.github.soundgoodizerfan.feedback.net.DataLinksPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.DataLinksPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.DataLinksPayload::handle)
-                .playToClient(io.github.soundgoodizerfan.feedback.net.SoundingPayload.TYPE,
-                        io.github.soundgoodizerfan.feedback.net.SoundingPayload.STREAM_CODEC,
-                        io.github.soundgoodizerfan.feedback.net.SoundingPayload::handle)
+                .playToClient(io.github.soundgoodizerfan.feedback.net.PingPayload.TYPE,
+                        io.github.soundgoodizerfan.feedback.net.PingPayload.STREAM_CODEC,
+                        io.github.soundgoodizerfan.feedback.net.PingPayload::handle)
                 .playToClient(io.github.soundgoodizerfan.feedback.net.SkillWispPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.SkillWispPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.SkillWispPayload::handle)

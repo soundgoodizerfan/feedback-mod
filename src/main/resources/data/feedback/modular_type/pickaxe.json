@@ -53,13 +53,14 @@
         "variants": [
           {
             "name": "prospector",
-            "trait": "sounding",
+            "trait": "ping",
             "params": {
               "range_per_stick": 4,
               "seconds": 6,
               "cooldown_ticks": 200,
               "wear": 4,
-              "max_found": 64
+              "max_found": 64,
+              "max_hidden": 48
             },
             "rhythm": "t.t.tt.t.t.t",
             "reach": 0.06,
@@ -90,7 +91,8 @@
             "mass": 0.85,
             "params": {
               "digs": 0
-            }
+            },
+            "trait": "piton"
           }
         ],
         "slots": [

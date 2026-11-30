@@ -1,371 +1,40 @@
 {
   "tree": "anchor",
   "nodes": [
-    {
-      "id": "wider_window",
-      "cost": 20,
-      "requires": [],
-      "effect": {
-        "figure": "parry_window",
-        "amount": 2
-      }
-    },
-    {
-      "id": "quick_recovery",
-      "cost": 30,
-      "requires": [
-        "wider_window"
-      ],
-      "effect": {
-        "figure": "parry_recovery",
-        "amount": -4
-      }
-    },
-    {
-      "id": "roll_with_it",
-      "cost": 50,
-      "requires": [
-        "quick_recovery"
-      ],
-      "effect": {
-        "unlock": "roll_with_it"
-      }
-    },
-    {
-      "id": "brace",
-      "cost": 60,
-      "requires": [
-        "quick_recovery"
-      ],
-      "effect": {
-        "unlock": "brace"
-      },
-      "rearm": "time"
-    },
-    {
-      "id": "shield_wall",
-      "cost": 70,
-      "requires": [
-        "brace"
-      ],
-      "effect": {
-        "unlock": "shield_wall"
-      },
-      "rearm": "time"
-    },
-    {
-      "id": "advance",
-      "cost": 70,
-      "requires": [
-        "shield_wall"
-      ],
-      "effect": {
-        "unlock": "advance"
-      }
-    },
-    {
-      "id": "settle",
-      "cost": 30,
-      "requires": [
-        "wider_window"
-      ],
-      "effect": {
-        "figure": "parry_recovery",
-        "amount": -2
-      }
-    },
-    {
-      "id": "challenge",
-      "cost": 40,
-      "requires": [
-        "quick_recovery"
-      ],
-      "effect": {
-        "unlock": "challenge"
-      }
-    },
-    {
-      "id": "riposte",
-      "cost": 80,
-      "requires": [
-        "hard_stagger",
-        "tight_redirect"
-      ],
-      "effect": {
-        "unlock": "riposte"
-      },
-      "rearm": "parry"
-    },
-    {
-      "id": "throwback",
-      "cost": 50,
-      "requires": [
-        "riposte"
-      ],
-      "effect": {
-        "unlock": "throwback"
-      },
-      "exclusive": "riposte_payoff"
-    },
-    {
-      "id": "answer",
-      "cost": 60,
-      "requires": [
-        "riposte"
-      ],
-      "effect": {
-        "unlock": "answer"
-      },
-      "exclusive": "riposte_payoff",
-      "rearm": "strike"
-    },
-    {
-      "id": "tight_redirect",
-      "cost": 30,
-      "requires": [
-        "wider_window"
-      ],
-      "effect": {
-        "figure": "redirect_inaccuracy",
-        "amount": -1.5
-      }
-    },
-    {
-      "id": "hard_stagger",
-      "cost": 40,
-      "requires": [
-        "tight_redirect"
-      ],
-      "effect": {
-        "figure": "stagger_power",
-        "amount": 0.25
-      }
-    },
-    {
-      "id": "reckoning",
-      "cost": 70,
-      "requires": [
-        "riposte"
-      ],
-      "effect": {
-        "unlock": "reckoning"
-      },
-      "rearm": "stagger"
-    },
-    {
-      "id": "reprisal",
-      "cost": 70,
-      "requires": [
-        "riposte"
-      ],
-      "effect": {
-        "unlock": "reprisal"
-      },
-      "rearm": "time"
-    },
-    {
-      "id": "rebuke",
-      "cost": 60,
-      "requires": [
-        "hard_stagger"
-      ],
-      "effect": {
-        "unlock": "rebuke"
-      },
-      "rearm": "time"
-    },
-    {
-      "id": "return_fire",
-      "cost": 60,
-      "requires": [
-        "tight_redirect"
-      ],
-      "effect": {
-        "unlock": "gun_fu_return_fire"
-      }
-    },
-    {
-      "id": "braced",
-      "cost": 40,
-      "requires": [
-        "brace"
-      ],
-      "effect": {
-        "unlock": "gun_fu_braced"
-      }
-    },
-    {
-      "id": "braced_fire",
-      "cost": 50,
-      "requires": [
-        "braced"
-      ],
-      "effect": {
-        "unlock": "gun_fu_braced_fire"
-      }
-    },
-    {
-      "id": "grab",
-      "cost": 20,
-      "requires": [
-        "brace"
-      ],
-      "effect": {
-        "unlock": "grab"
-      }
-    },
-    {
-      "id": "human_shield",
-      "cost": 60,
-      "requires": [
-        "grab"
-      ],
-      "effect": {
-        "unlock": "human_shield"
-      },
-      "rearm": "time"
-    },
-    {
-      "id": "slip",
-      "cost": 60,
-      "requires": [
-        "riposte"
-      ],
-      "effect": {
-        "unlock": "slip"
-      },
-      "exclusive": "riposte_payoff"
-    },
-    {
-      "id": "braced_draw",
-      "cost": 45,
-      "requires": [
-        "braced"
-      ],
-      "effect": {
-        "unlock": "braced_draw"
-      }
-    },
-    {
-      "id": "plant_feet",
-      "cost": 30,
-      "requires": [
-        "settle"
-      ],
-      "effect": {
-        "figure": "footing",
-        "amount": 0.3
-      },
-      "branch": "steady"
-    },
-    {
-      "id": "dig_in",
-      "cost": 40,
-      "requires": [
-        "plant_feet"
-      ],
-      "effect": {
-        "figure": "footing",
-        "amount": 0.2
-      },
-      "branch": "steady"
-    },
-    {
-      "id": "crank_beat",
-      "cost": 30,
-      "requires": [
-        "plant_feet"
-      ],
-      "effect": {
-        "figure": "crank_beat",
-        "amount": 8
-      },
-      "branch": "steady"
-    },
-    {
-      "id": "bench_stance",
-      "cost": 30,
-      "requires": [
-        "plant_feet"
-      ],
-      "effect": {
-        "figure": "solder_braced",
-        "amount": 0.2
-      },
-      "branch": "steady"
-    },
-    {
-      "id": "keen_eye",
-      "cost": 35,
-      "requires": [
-        "settle"
-      ],
-      "effect": {
-        "figure": "parry_window",
-        "amount": 1
-      }
-    },
-    {
-      "id": "grit_teeth",
-      "cost": 50,
-      "requires": [
-        "brace"
-      ],
-      "effect": {
-        "unlock": "grit_teeth"
-      },
-      "rearm": "time"
-    },
-    {
-      "id": "plate_up",
-      "cost": 40,
-      "requires": [
-        "brace"
-      ],
-      "effect": {
-        "unlock": "plate_up"
-      }
-    },
-    {
-      "id": "phalanx",
-      "cost": 50,
-      "requires": [
-        "shield_wall"
-      ],
-      "effect": {
-        "unlock": "phalanx"
-      }
-    },
-    {
-      "id": "pavise",
-      "cost": 60,
-      "requires": [
-        "shield_wall"
-      ],
-      "effect": {
-        "unlock": "pavise"
-      },
-      "rearm": "time"
-    },
-    {
-      "id": "lee_side",
-      "cost": 30,
-      "requires": [
-        "plant_feet"
-      ],
-      "effect": {
-        "unlock": "lee_side"
-      }
-    },
-    {
-      "id": "immovable",
-      "cost": 60,
-      "requires": [
-        "lee_side"
-      ],
-      "effect": {
-        "unlock": "immovable"
-      }
-    }
+    {"id": "wider_window", "cost": 20, "requires": [], "effect": {"figure": "parry_window", "amount": 2}},
+    {"id": "quick_recovery", "cost": 30, "requires": ["wider_window"], "effect": {"figure": "parry_recovery", "amount": -4}},
+    {"id": "roll_with_it", "cost": 50, "requires": ["quick_recovery"], "effect": {"unlock": "roll_with_it"}},
+    {"id": "brace", "cost": 60, "requires": ["quick_recovery"], "effect": {"unlock": "brace"}, "rearm": "time"},
+    {"id": "shield_wall", "cost": 70, "requires": ["brace"], "effect": {"unlock": "shield_wall"}, "rearm": "time"},
+    {"id": "bash", "cost": 50, "requires": ["shield_wall"], "effect": {"unlock": "shield_bash"}, "needs_feature": "shield"},
+    {"id": "advance", "cost": 70, "requires": ["shield_wall"], "effect": {"unlock": "advance"}},
+    {"id": "settle", "cost": 30, "requires": ["wider_window"], "effect": {"figure": "parry_recovery", "amount": -2}},
+    {"id": "challenge", "cost": 40, "requires": ["quick_recovery"], "effect": {"unlock": "challenge"}},
+    {"id": "riposte", "cost": 80, "requires": ["hard_stagger", "tight_redirect"], "effect": {"unlock": "riposte"}, "rearm": "parry"},
+    {"id": "throwback", "cost": 50, "requires": ["riposte"], "effect": {"unlock": "throwback"}, "exclusive": "riposte_payoff"},
+    {"id": "answer", "cost": 60, "requires": ["riposte"], "effect": {"unlock": "answer"}, "exclusive": "riposte_payoff", "rearm": "strike"},
+    {"id": "tight_redirect", "cost": 30, "requires": ["wider_window"], "effect": {"figure": "redirect_inaccuracy", "amount": -1.5}},
+    {"id": "hard_stagger", "cost": 40, "requires": ["tight_redirect"], "effect": {"figure": "stagger_power", "amount": 0.25}},
+    {"id": "reckoning", "cost": 70, "requires": ["riposte"], "effect": {"unlock": "reckoning"}, "rearm": "stagger"},
+    {"id": "reprisal", "cost": 70, "requires": ["riposte"], "effect": {"unlock": "reprisal"}, "rearm": "time"},
+    {"id": "rebuke", "cost": 60, "requires": ["hard_stagger"], "effect": {"unlock": "rebuke"}, "rearm": "time"},
+    {"id": "return_fire", "cost": 60, "requires": ["tight_redirect"], "effect": {"unlock": "gun_fu_return_fire"}},
+    {"id": "braced", "cost": 40, "requires": ["brace"], "effect": {"unlock": "gun_fu_braced"}},
+    {"id": "braced_fire", "cost": 50, "requires": ["braced"], "effect": {"unlock": "gun_fu_braced_fire"}},
+    {"id": "grab", "cost": 20, "requires": ["brace"], "effect": {"unlock": "grab"}},
+    {"id": "human_shield", "cost": 60, "requires": ["grab"], "effect": {"unlock": "human_shield"}, "rearm": "time"},
+    {"id": "slip", "cost": 60, "requires": ["riposte"], "effect": {"unlock": "slip"}, "exclusive": "riposte_payoff"},
+    {"id": "braced_draw", "cost": 45, "requires": ["braced"], "effect": {"unlock": "braced_draw"}},
+    {"id": "plant_feet", "cost": 30, "requires": ["settle"], "effect": {"figure": "footing", "amount": 0.3}, "branch": "steady"},
+    {"id": "dig_in", "cost": 40, "requires": ["plant_feet"], "effect": {"figure": "footing", "amount": 0.2}, "branch": "steady"},
+    {"id": "crank_beat", "cost": 30, "requires": ["plant_feet"], "effect": {"figure": "crank_beat", "amount": 8}, "branch": "steady"},
+    {"id": "bench_stance", "cost": 30, "requires": ["plant_feet"], "effect": {"figure": "solder_braced", "amount": 0.2}, "branch": "steady"},
+    {"id": "keen_eye", "cost": 35, "requires": ["settle"], "effect": {"figure": "parry_window", "amount": 1}},
+    {"id": "grit_teeth", "cost": 50, "requires": ["brace"], "effect": {"unlock": "grit_teeth"}, "rearm": "time"},
+    {"id": "plate_up", "cost": 40, "requires": ["brace"], "effect": {"unlock": "plate_up"}},
+    {"id": "phalanx", "cost": 50, "requires": ["shield_wall"], "effect": {"unlock": "phalanx"}},
+    {"id": "pavise", "cost": 60, "requires": ["shield_wall"], "effect": {"unlock": "pavise"}, "rearm": "time"},
+    {"id": "lee_side", "cost": 30, "requires": ["plant_feet"], "effect": {"unlock": "lee_side"}},
+    {"id": "immovable", "cost": 60, "requires": ["lee_side"], "effect": {"unlock": "immovable"}}
   ]
 }

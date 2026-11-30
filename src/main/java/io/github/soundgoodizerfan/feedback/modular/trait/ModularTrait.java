@@ -58,6 +58,26 @@ public interface ModularTrait {
     default void onBlockBreak(BlockEvent.BreakEvent event, ItemStack weapon, Params params) {
     }
 
+    /** The item used on a block, before the face's own work (strip, till). */
+    default net.minecraft.world.InteractionResult useOn(net.minecraft.world.item.context.UseOnContext context, Params params) {
+        return net.minecraft.world.InteractionResult.PASS;
+    }
+
+    /** Each tick a player holds the item in the main hand (server side). */
+    default void onHeldTick(Player player, ItemStack weapon, Params params) {
+    }
+
+    /** The wielder's blow was caught on the target's raised shield. */
+    default void onBlockedByTarget(net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent event, LivingEntity attacker,
+                                   ItemStack weapon, Params params) {
+    }
+
+    /** A projectile meets this raised shield; true if the trait dealt with it and the hit is called off. */
+    default boolean onProjectileOnShield(net.minecraft.world.entity.projectile.Projectile projectile, LivingEntity blocker,
+                                         ItemStack shield, Params params) {
+        return false;
+    }
+
     /** Use (right click). Pass to leave it to the item's normal behaviour. */
     default InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand, ItemStack weapon, Params params) {
         return InteractionResultHolder.pass(weapon);

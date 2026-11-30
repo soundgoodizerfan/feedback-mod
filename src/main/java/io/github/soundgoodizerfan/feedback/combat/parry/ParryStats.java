@@ -37,9 +37,22 @@ public record ParryStats(int window, int recovery, float coneHalfDeg, float mass
     public static Optional<ParryStats> of(LivingEntity who) {
         Optional<ParryStats> main = of(who.getMainHandItem(), InteractionHand.MAIN_HAND);
         Optional<ParryStats> held = main.isPresent() ? main : of(who.getOffhandItem(), InteractionHand.OFF_HAND);
+        if (held.isEmpty() && io.github.soundgoodizerfan.feedback.combat.skill.Skills.unlocked(who, "gun_fu_return_fire"))
+            held = returning(who.getMainHandItem(), InteractionHand.MAIN_HAND).or(() -> returning(who.getOffhandItem(), InteractionHand.OFF_HAND));
         return (held.isPresent() ? held : bare(who))
                 .map(s -> s.worn(who))
                 .map(st -> io.github.soundgoodizerfan.feedback.combat.skill.Skills.tune(who, st));
+    }
+
+    /** Any shield in the hands of one who has learnt Return fire: it turns projectiles on the parry key, and no blow. */
+    private static Optional<ParryStats> returning(ItemStack stack, InteractionHand hand) {
+        var figures = ModularStacks.figures(stack);
+        if (figures == null || !io.github.soundgoodizerfan.feedback.combat.skill.Features.shield(stack))
+            return Optional.empty();
+        float mass = figures.get(Fig.MASS);
+        ParryTuning.Profile profile = ParryTuning.profile(mass, figures.get(Fig.REACH), figures.get(Fig.BALANCE));
+        return Optional.of(new ParryStats(profile.window(), profile.recovery(), ParryTuning.CONE_SHIELD_DEG, mass, hand, stack, true,
+                ParryTuning.REDIRECT_SPEED, 0f));
     }
 
     /** Whether a build of {@code design} parries with a blow (a blade, mace or spear): the families that read {@link ParryTuning#profile}. */
@@ -84,11 +97,10 @@ public record ParryStats(int window, int recovery, float coneHalfDeg, float mass
     }
 
     /**
-     * A blade, mace or spear that is not broken parries; so does a shield whose trait says it does (data in
+     * A blade or hammer that is not broken parries; so does a shield whose trait says it does (data in
      * {@code modular_type/shield.json}): {@code parry} (the buckler: its {@code parry_ticks} replace the curve's
-     * window, its {@code cone} the shield default, its {@code knock} throws the attacker back) or {@code deflect}
-     * (the kite: projectiles only, turned back at {@code return_speed}). A bow, a tool, a gun and a shield with
-     * neither trait do not.
+     * window, its {@code cone} the shield default, its {@code knock} throws the attacker back). A bow, a tool, a gun
+     * and a shield without it do not, until Return fire teaches it projectiles.
      */
     public static Optional<ParryStats> of(ItemStack stack, InteractionHand hand) {
         var design = ModularStacks.design(stack);
@@ -102,10 +114,10 @@ public record ParryStats(int window, int recovery, float coneHalfDeg, float mass
         if (family != ModularType.Family.BLADE && family != ModularType.Family.HAMMER
                 && family != ModularType.Family.SHIELD)
             return Optional.empty();
-        java.util.List<ModularTraits.Active> shield = family == ModularType.Family.SHIELD ? ModularTraits.actives(stack) : java.util.List.of();
-        ModularTraits.Active trait = shield.stream().filter(a -> a.id().equals("parry") || a.id().equals("deflect")).findFirst().orElse(null);
-        boolean parries = trait != null && trait.id().equals("parry"), deflects = trait != null && trait.id().equals("deflect");
-        if (family == ModularType.Family.SHIELD && !parries && !deflects)
+        ModularTraits.Active trait = family == ModularType.Family.SHIELD
+                ? ModularTraits.actives(stack).stream().filter(a -> a.id().equals("parry")).findFirst().orElse(null) : null;
+        boolean parries = trait != null;
+        if (family == ModularType.Family.SHIELD && !parries)
             return Optional.empty();
         float mass = figures.get(Fig.MASS);
         ParryTuning.Profile profile = ParryTuning.profile(mass, figures.get(Fig.REACH), figures.get(Fig.BALANCE));
@@ -116,8 +128,7 @@ public record ParryStats(int window, int recovery, float coneHalfDeg, float mass
             window = Math.round(trait.params().get("parry_ticks", window));
             cone = trait.params().get("cone", cone * 2) / 2;
             knock = trait.params().get("knock", 0f);
-        } else if (deflects)
-            redirect = trait.params().get("return_speed", 0.8f);
-        return Optional.of(new ParryStats(window, profile.recovery(), cone, mass, hand, stack, deflects, redirect, knock));
+        }
+        return Optional.of(new ParryStats(window, profile.recovery(), cone, mass, hand, stack, false, redirect, knock));
     }
 }

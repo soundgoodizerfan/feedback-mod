@@ -1,334 +1,37 @@
 {
   "tree": "chaos",
   "nodes": [
-    {
-      "id": "rend",
-      "cost": 60,
-      "requires": [],
-      "effect": {
-        "unlock": "rend"
-      },
-      "rearm": "time"
-    },
-    {
-      "id": "rending_heel",
-      "cost": 45,
-      "requires": [
-        "axe_kick"
-      ],
-      "effect": {
-        "unlock": "rending_heel"
-      }
-    },
-    {
-      "id": "pry_open",
-      "cost": 60,
-      "requires": [
-        "rend"
-      ],
-      "effect": {
-        "unlock": "pry_open"
-      },
-      "rearm": "parry"
-    },
-    {
-      "id": "careful_hands",
-      "cost": 40,
-      "requires": [
-        "pry_open"
-      ],
-      "branch": "salvage",
-      "effect": {
-        "figure": "salvage_wear",
-        "amount": -0.25
-      }
-    },
-    {
-      "id": "clean_strip",
-      "cost": 50,
-      "requires": [
-        "careful_hands"
-      ],
-      "branch": "salvage",
-      "effect": {
-        "figure": "salvage_wear",
-        "amount": -0.25
-      }
-    },
-    {
-      "id": "shaped_charge",
-      "cost": 45,
-      "requires": [
-        "careful_hands"
-      ],
-      "branch": "salvage",
-      "effect": {
-        "figure": "charge_tamp",
-        "amount": -0.3
-      }
-    },
-    {
-      "id": "sunder",
-      "cost": 70,
-      "requires": [
-        "pry_open"
-      ],
-      "effect": {
-        "unlock": "sunder"
-      },
-      "rearm": "stagger"
-    },
-    {
-      "id": "searing_strike",
-      "cost": 60,
-      "requires": [
-        "rend"
-      ],
-      "effect": {
-        "unlock": "searing_strike"
-      }
-    },
-    {
-      "id": "forge_slam",
-      "cost": 60,
-      "requires": [
-        "searing_strike"
-      ],
-      "effect": {
-        "unlock": "forge_slam"
-      }
-    },
-    {
-      "id": "kindle",
-      "cost": 55,
-      "requires": [
-        "searing_strike"
-      ],
-      "effect": {
-        "unlock": "kindle"
-      },
-      "rearm": "strike"
-    },
-    {
-      "id": "scorch",
-      "cost": 45,
-      "requires": [
-        "kindle"
-      ],
-      "effect": {
-        "unlock": "scorch"
-      }
-    },
-    {
-      "id": "steady_barrage",
-      "cost": 30,
-      "requires": [
-        "scorch"
-      ],
-      "effect": {
-        "figure": "rearm_ticks",
-        "amount": -30
-      }
-    },
-    {
-      "id": "slide",
-      "cost": 50,
-      "requires": [
-        "rend"
-      ],
-      "effect": {
-        "unlock": "slide"
-      },
-      "rearm": "time"
-    },
-    {
-      "id": "barge",
-      "cost": 55,
-      "requires": [
-        "slide"
-      ],
-      "effect": {
-        "unlock": "barge"
-      },
-      "rearm": "time"
-    },
-    {
-      "id": "stampede",
-      "cost": 55,
-      "requires": [
-        "barge"
-      ],
-      "effect": {
-        "unlock": "stampede"
-      },
-      "rearm": "stagger"
-    },
-    {
-      "id": "muzzle_flash",
-      "cost": 60,
-      "requires": [
-        "barge"
-      ],
-      "effect": {
-        "unlock": "muzzle_flash"
-      },
-      "rearm": "time"
-    },
-    {
-      "id": "dazzle",
-      "cost": 40,
-      "requires": [
-        "muzzle_flash"
-      ],
-      "effect": {
-        "unlock": "dazzle"
-      }
-    },
-    {
-      "id": "concussive",
-      "cost": 50,
-      "requires": [
-        "muzzle_flash"
-      ],
-      "effect": {
-        "unlock": "concussive"
-      }
-    },
-    {
-      "id": "pin_down",
-      "cost": 60,
-      "requires": [
-        "muzzle_flash"
-      ],
-      "effect": {
-        "unlock": "pin_down"
-      }
-    },
-    {
-      "id": "powder_burn",
-      "cost": 50,
-      "requires": [
-        "muzzle_flash"
-      ],
-      "effect": {
-        "unlock": "gun_fu_powder_burn"
-      }
-    },
-    {
-      "id": "barbed_shaft",
-      "cost": 45,
-      "requires": [
-        "powder_burn"
-      ],
-      "effect": {
-        "unlock": "barbed_shaft"
-      }
-    },
-    {
-      "id": "axe_kick",
-      "cost": 60,
-      "requires": [
-        "rend"
-      ],
-      "effect": {
-        "unlock": "axe_kick"
-      },
-      "rearm": "time"
-    },
-    {
-      "id": "gouge",
-      "cost": 50,
-      "requires": [
-        "rend"
-      ],
-      "effect": {
-        "unlock": "gouge"
-      }
-    },
-    {
-      "id": "tear_straps",
-      "cost": 45,
-      "requires": [
-        "gouge"
-      ],
-      "effect": {
-        "unlock": "tear_straps"
-      }
-    },
-    {
-      "id": "burning_ground",
-      "cost": 50,
-      "requires": [
-        "kindle"
-      ],
-      "effect": {
-        "unlock": "burning_ground"
-      }
-    },
-    {
-      "id": "overwatch",
-      "cost": 60,
-      "requires": [
-        "pin_down"
-      ],
-      "effect": {
-        "unlock": "overwatch"
-      },
-      "rearm": "time"
-    },
-    {
-      "id": "suppressing_fire",
-      "cost": 65,
-      "requires": [
-        "overwatch"
-      ],
-      "effect": {
-        "unlock": "suppressing_fire"
-      },
-      "rearm": "time"
-    },
-    {
-      "id": "crack_vial",
-      "cost": 55,
-      "requires": [
-        "rend"
-      ],
-      "effect": {
-        "unlock": "crack_vial"
-      },
-      "rearm": "time"
-    },
-    {
-      "id": "fume",
-      "cost": 60,
-      "requires": [
-        "crack_vial"
-      ],
-      "effect": {
-        "unlock": "fume"
-      },
-      "rearm": "time"
-    },
-    {
-      "id": "cascade",
-      "cost": 60,
-      "requires": [
-        "crack_vial"
-      ],
-      "effect": {
-        "unlock": "cascade"
-      },
-      "rearm": "time"
-    },
-    {
-      "id": "tainted_wound",
-      "cost": 45,
-      "requires": [
-        "crack_vial"
-      ],
-      "effect": {
-        "unlock": "tainted_wound"
-      }
-    }
+    {"id": "rend", "cost": 60, "requires": [], "effect": {"unlock": "rend"}, "rearm": "time"},
+    {"id": "rending_heel", "cost": 45, "requires": ["axe_kick"], "effect": {"unlock": "rending_heel"}},
+    {"id": "pry_open", "cost": 60, "requires": ["rend"], "effect": {"unlock": "pry_open"}, "rearm": "parry"},
+    {"id": "yank_guard", "cost": 50, "requires": ["pry_open"], "effect": {"unlock": "yank_guard"}, "needs_feature": "hook"},
+    {"id": "careful_hands", "cost": 40, "requires": ["pry_open"], "branch": "salvage", "effect": {"figure": "salvage_wear", "amount": -0.25}},
+    {"id": "clean_strip", "cost": 50, "requires": ["careful_hands"], "branch": "salvage", "effect": {"figure": "salvage_wear", "amount": -0.25}},
+    {"id": "shaped_charge", "cost": 45, "requires": ["careful_hands"], "branch": "salvage", "effect": {"figure": "charge_tamp", "amount": -0.3}},
+    {"id": "sunder", "cost": 70, "requires": ["pry_open"], "effect": {"unlock": "sunder"}, "rearm": "stagger"},
+    {"id": "searing_strike", "cost": 60, "requires": ["rend"], "effect": {"unlock": "searing_strike"}},
+    {"id": "forge_slam", "cost": 60, "requires": ["searing_strike"], "effect": {"unlock": "forge_slam"}},
+    {"id": "kindle", "cost": 55, "requires": ["searing_strike"], "effect": {"unlock": "kindle"}, "rearm": "strike"},
+    {"id": "scorch", "cost": 45, "requires": ["kindle"], "effect": {"unlock": "scorch"}},
+    {"id": "steady_barrage", "cost": 30, "requires": ["scorch"], "effect": {"figure": "rearm_ticks", "amount": -30}},
+    {"id": "slide", "cost": 50, "requires": ["rend"], "effect": {"unlock": "slide"}, "rearm": "time"},
+    {"id": "barge", "cost": 55, "requires": ["slide"], "effect": {"unlock": "barge"}, "rearm": "time"},
+    {"id": "stampede", "cost": 55, "requires": ["barge"], "effect": {"unlock": "stampede"}, "rearm": "stagger"},
+    {"id": "muzzle_flash", "cost": 60, "requires": ["barge"], "effect": {"unlock": "muzzle_flash"}, "rearm": "time"},
+    {"id": "dazzle", "cost": 40, "requires": ["muzzle_flash"], "effect": {"unlock": "dazzle"}},
+    {"id": "concussive", "cost": 50, "requires": ["muzzle_flash"], "effect": {"unlock": "concussive"}},
+    {"id": "pin_down", "cost": 60, "requires": ["muzzle_flash"], "effect": {"unlock": "pin_down"}},
+    {"id": "powder_burn", "cost": 50, "requires": ["muzzle_flash"], "effect": {"unlock": "gun_fu_powder_burn"}},
+    {"id": "barbed_shaft", "cost": 45, "requires": ["powder_burn"], "effect": {"unlock": "barbed_shaft"}},
+    {"id": "axe_kick", "cost": 60, "requires": ["rend"], "effect": {"unlock": "axe_kick"}, "rearm": "time"},
+    {"id": "gouge", "cost": 50, "requires": ["rend"], "effect": {"unlock": "gouge"}},
+    {"id": "tear_straps", "cost": 45, "requires": ["gouge"], "effect": {"unlock": "tear_straps"}},
+    {"id": "burning_ground", "cost": 50, "requires": ["kindle"], "effect": {"unlock": "burning_ground"}},
+    {"id": "overwatch", "cost": 60, "requires": ["pin_down"], "effect": {"unlock": "overwatch"}, "rearm": "time"},
+    {"id": "suppressing_fire", "cost": 65, "requires": ["overwatch"], "effect": {"unlock": "suppressing_fire"}, "rearm": "time"},
+    {"id": "crack_vial", "cost": 55, "requires": ["rend"], "effect": {"unlock": "crack_vial"}, "rearm": "time"},
+    {"id": "fume", "cost": 60, "requires": ["crack_vial"], "effect": {"unlock": "fume"}, "rearm": "time"},
+    {"id": "cascade", "cost": 60, "requires": ["crack_vial"], "effect": {"unlock": "cascade"}, "rearm": "time"},
+    {"id": "tainted_wound", "cost": 45, "requires": ["crack_vial"], "effect": {"unlock": "tainted_wound"}}
   ]
 }

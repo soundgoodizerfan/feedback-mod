@@ -355,7 +355,8 @@ public final class GunClient {
             int count = g.mechanism().switches(target).size();
             // A launcher with a fuse control and no switch still answers a sneaking tap: the server cycles its fuse mode.
             if (count == 0) {
-                if (player.isShiftKeyDown() && io.github.soundgoodizerfan.feedback.weapon.SmartFuse.fitted(target, mc.level))
+                if (player.isShiftKeyDown() && io.github.soundgoodizerfan.feedback.weapon.SmartFuse.fitted(target, mc.level)
+                        || ModularTraits.has(target, "open_gate"))
                     optionStep(mc, player, keyOff);
             } else if (count == 1)
                 optionStep(mc, player, keyOff);
@@ -381,13 +382,10 @@ public final class GunClient {
                 PacketDistributor.sendToServer(new GunUnloadPayload(keyOff));
         }
 
-        // A revolver fanned (crouched, hammer and cylinder): the hand slaps the hammer for as long as the button is down.
-        boolean fanning = design != null && design.has("fan") && io.github.soundgoodizerfan.feedback.modular.trait.GunFan.fanning(player);
-        boolean offFanning = offDesign != null && offDesign.has("fan") && io.github.soundgoodizerfan.feedback.modular.trait.GunFan.fanning(player);
         // A hold charge is held on the reload key and fires when it is let go; every other gun fires on the attack button.
         boolean holdOnR = built && ((GunItem) held.getItem()).mechanism().fireOnRelease(held);
-        pull(mc, player, held, figures, MAIN, canAct, canAct && (holdOnR ? RELOAD.isDown() : mc.options.keyAttack.isDown()), fanning, false, now);
-        pull(mc, player, offItem, offFigures, OFF, offCanAct, offCanAct && mc.options.keyUse.isDown(), offFanning, true, now);
+        pull(mc, player, held, figures, MAIN, canAct, canAct && (holdOnR ? RELOAD.isDown() : mc.options.keyAttack.isDown()), false, now);
+        pull(mc, player, offItem, offFigures, OFF, offCanAct, offCanAct && mc.options.keyUse.isDown(), true, now);
         applyKicks(player, now);
     }
 
@@ -436,7 +434,7 @@ public final class GunClient {
 
     /** The fire loop of one gun: its button, its mode, its figures. */
     private static void pull(Minecraft mc, LocalPlayer player, net.minecraft.world.item.ItemStack gun, GunFigures figures,
-                             Trigger t, boolean active, boolean down, boolean fanning, boolean off, long now) {
+                             Trigger t, boolean active, boolean down, boolean off, long now) {
         // A cylinder cannot be fired while its loading stroke runs: the hand is at work in it.
         if (reloading() && GunSpec.of(gun).map(g -> g.layout().feed() == io.github.soundgoodizerfan.feedback.weapon.GunLayout.Feed.CYLINDER).orElse(false)) {
             active = false;
@@ -463,7 +461,7 @@ public final class GunClient {
         boolean waits = mech != null && mech.tracksTrigger(gun) && !onRelease;
         boolean wants = onRelease ? released : switch (mode) {
             case AUTO -> down;
-            case SEMI -> waits ? down && !t.spent : pressed || (fanning && down);
+            case SEMI -> waits ? down && !t.spent : pressed;
             case BURST -> t.burstLeft > 0;
         };
         if (!wants)
@@ -487,7 +485,6 @@ public final class GunClient {
         if (now - t.nextShotMs > figures.cycleMs())
             t.nextShotMs = now;
         if (now >= t.nextShotMs) {
-            io.github.soundgoodizerfan.feedback.client.gun.GunMotion.fanning(off, fanning);
             shoot(mc, player, gun, figures, off, now);
             t.spent = true;
             if (mode == FireMode.BURST)

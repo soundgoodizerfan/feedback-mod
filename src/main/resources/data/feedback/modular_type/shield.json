@@ -70,10 +70,10 @@
           {
             "name": "kite",
             "cells": 5,
-            "trait": "deflect",
+            "trait": "slope",
             "params": {
-              "melee_mult": 0.75,
-              "return_speed": 0.8
+              "glance": 25,
+              "keep": 0.7
             }
           },
           {
@@ -85,9 +85,11 @@
             "name": "rectangular",
             "cells": 8,
             "params": {
-              "capacity_mult": 1.2
+              "capacity_mult": 1.2,
+              "min_size": 75.001
             },
-            "adjective": true
+            "adjective": true,
+            "trait": "plant"
           }
         ],
         "slots": [
@@ -133,13 +135,7 @@
               "params": {
                 "capacity_mult": 1.5,
                 "wear_mult": 1.5,
-                "slow": 0.25,
-                "range": 2.5,
-                "bash_damage": 2,
-                "bash_knock": 1.4,
-                "bash_wear": 1,
-                "bash_exhaust": 1.5,
-                "bash_cooldown": 80
+                "slow": 0.25
               }
             }
           ]

@@ -176,6 +176,9 @@ public class ModularHafted extends MaceItem implements Modular, HandTool {
         InteractionResult work = io.github.soundgoodizerfan.feedback.modular.bench.FaceWork.use(context);
         if (work != InteractionResult.PASS)
             return work;
+        InteractionResult traited = ModularTraits.useOn(context);
+        if (traited != InteractionResult.PASS)
+            return traited;
         Set<String> acts = ModularFaces.actions(stack);
         if (acts.isEmpty())
             return InteractionResult.PASS;

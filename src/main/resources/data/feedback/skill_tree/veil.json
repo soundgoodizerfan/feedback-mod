@@ -1,301 +1,34 @@
 {
   "tree": "veil",
   "nodes": [
-    {
-      "id": "shadow_step",
-      "cost": 50,
-      "requires": [],
-      "effect": {
-        "unlock": "shadow_step"
-      }
-    },
-    {
-      "id": "ambush",
-      "cost": 50,
-      "requires": [
-        "shadow_step"
-      ],
-      "effect": {
-        "unlock": "ambush"
-      }
-    },
-    {
-      "id": "quiet_roll",
-      "cost": 25,
-      "requires": [
-        "shadow_step"
-      ],
-      "effect": {
-        "figure": "roll_distance",
-        "amount": 1
-      }
-    },
-    {
-      "id": "slip_past",
-      "cost": 35,
-      "requires": [
-        "quiet_roll"
-      ],
-      "effect": {
-        "figure": "i_frames",
-        "amount": 2
-      }
-    },
-    {
-      "id": "smoke_step",
-      "cost": 60,
-      "requires": [
-        "shadow_step"
-      ],
-      "effect": {
-        "unlock": "smoke_step"
-      }
-    },
-    {
-      "id": "thick_smoke",
-      "cost": 40,
-      "requires": [
-        "smoke_step"
-      ],
-      "effect": {
-        "unlock": "thick_smoke"
-      }
-    },
-    {
-      "id": "vanish",
-      "cost": 70,
-      "requires": [
-        "smoke_step"
-      ],
-      "effect": {
-        "unlock": "vanish"
-      }
-    },
-    {
-      "id": "long_shadow",
-      "cost": 40,
-      "requires": [
-        "vanish"
-      ],
-      "effect": {
-        "unlock": "long_shadow"
-      }
-    },
-    {
-      "id": "pocket_sand",
-      "cost": 50,
-      "requires": [
-        "shadow_step"
-      ],
-      "effect": {
-        "unlock": "pocket_sand"
-      }
-    },
-    {
-      "id": "grit",
-      "cost": 40,
-      "requires": [
-        "pocket_sand"
-      ],
-      "effect": {
-        "unlock": "grit"
-      }
-    },
-    {
-      "id": "long_roll",
-      "cost": 20,
-      "requires": [
-        "quiet_roll"
-      ],
-      "effect": {
-        "figure": "roll_distance",
-        "amount": 1.0
-      }
-    },
-    {
-      "id": "far_roll",
-      "cost": 25,
-      "requires": [
-        "long_roll"
-      ],
-      "effect": {
-        "figure": "roll_distance",
-        "amount": 1.0
-      }
-    },
-    {
-      "id": "wall_kick",
-      "cost": 70,
-      "requires": [
-        "long_roll"
-      ],
-      "effect": {
-        "unlock": "wall_kick"
-      },
-      "rearm": "time"
-    },
-    {
-      "id": "wall_run",
-      "cost": 70,
-      "requires": [
-        "wall_kick"
-      ],
-      "effect": {
-        "unlock": "wall_run"
-      }
-    },
-    {
-      "id": "wall_rebound",
-      "cost": 60,
-      "requires": [
-        "wall_kick"
-      ],
-      "effect": {
-        "unlock": "wall_rebound"
-      }
-    },
-    {
-      "id": "snap_shot",
-      "cost": 40,
-      "requires": [
-        "quiet_roll"
-      ],
-      "effect": {
-        "unlock": "snap_shot"
-      }
-    },
-    {
-      "id": "hushed_step",
-      "cost": 30,
-      "requires": [
-        "shadow_step"
-      ],
-      "effect": {
-        "figure": "step_hush",
-        "amount": 0.25
-      },
-      "branch": "quiet_hand"
-    },
-    {
-      "id": "muffled_boots",
-      "cost": 40,
-      "requires": [
-        "hushed_step"
-      ],
-      "effect": {
-        "figure": "step_hush",
-        "amount": 0.2
-      },
-      "branch": "quiet_hand"
-    },
-    {
-      "id": "soft_hands",
-      "cost": 30,
-      "requires": [
-        "hushed_step"
-      ],
-      "effect": {
-        "figure": "hand_hush",
-        "amount": 0.3
-      },
-      "branch": "quiet_hand"
-    },
-    {
-      "id": "quiet_drag",
-      "cost": 30,
-      "requires": [
-        "soft_hands"
-      ],
-      "effect": {
-        "figure": "solder_quiet",
-        "amount": 0.15
-      },
-      "branch": "quiet_hand"
-    },
-    {
-      "id": "light_foot",
-      "cost": 30,
-      "requires": [
-        "shadow_step"
-      ],
-      "effect": {
-        "figure": "light_foot",
-        "amount": 0.25
-      },
-      "branch": "pace"
-    },
-    {
-      "id": "running_start",
-      "cost": 40,
-      "requires": [
-        "light_foot"
-      ],
-      "effect": {
-        "unlock": "running_start"
-      },
-      "branch": "pace"
-    },
-    {
-      "id": "fleet",
-      "cost": 60,
-      "requires": [
-        "running_start"
-      ],
-      "effect": {
-        "unlock": "fleet"
-      },
-      "rearm": "strike",
-      "branch": "pace"
-    },
-    {
-      "id": "concealed_carry",
-      "cost": 40,
-      "requires": [
-        "hushed_step"
-      ],
-      "effect": {
-        "unlock": "concealed_carry"
-      }
-    },
-    {
-      "id": "hush_the_kill",
-      "cost": 50,
-      "requires": [
-        "ambush"
-      ],
-      "effect": {
-        "unlock": "hush_the_kill"
-      }
-    },
-    {
-      "id": "dull_edge",
-      "cost": 30,
-      "requires": [
-        "hush_the_kill"
-      ],
-      "effect": {
-        "unlock": "dull_edge"
-      }
-    },
-    {
-      "id": "clawhold",
-      "cost": 50,
-      "requires": [
-        "wall_run"
-      ],
-      "effect": {
-        "unlock": "clawhold"
-      }
-    },
-    {
-      "id": "opening_cut",
-      "cost": 45,
-      "requires": [
-        "ambush"
-      ],
-      "effect": {
-        "unlock": "opening_cut"
-      }
-    }
+    {"id": "backstab", "cost": 40, "requires": [], "effect": {"unlock": "backstab"}},
+    {"id": "shadow_step", "cost": 50, "requires": ["backstab"], "effect": {"unlock": "shadow_step"}},
+    {"id": "ambush", "cost": 50, "requires": ["shadow_step"], "effect": {"unlock": "ambush"}},
+    {"id": "quiet_roll", "cost": 25, "requires": ["shadow_step"], "effect": {"figure": "roll_distance", "amount": 1}},
+    {"id": "slip_past", "cost": 35, "requires": ["quiet_roll"], "effect": {"figure": "i_frames", "amount": 2}},
+    {"id": "smoke_step", "cost": 60, "requires": ["shadow_step"], "effect": {"unlock": "smoke_step"}},
+    {"id": "thick_smoke", "cost": 40, "requires": ["smoke_step"], "effect": {"unlock": "thick_smoke"}},
+    {"id": "vanish", "cost": 70, "requires": ["smoke_step"], "effect": {"unlock": "vanish"}},
+    {"id": "long_shadow", "cost": 40, "requires": ["vanish"], "effect": {"unlock": "long_shadow"}},
+    {"id": "pocket_sand", "cost": 50, "requires": ["shadow_step"], "effect": {"unlock": "pocket_sand"}},
+    {"id": "grit", "cost": 40, "requires": ["pocket_sand"], "effect": {"unlock": "grit"}},
+    {"id": "long_roll", "cost": 20, "requires": ["quiet_roll"], "effect": {"figure": "roll_distance", "amount": 1.0}},
+    {"id": "far_roll", "cost": 25, "requires": ["long_roll"], "effect": {"figure": "roll_distance", "amount": 1.0}},
+    {"id": "wall_kick", "cost": 70, "requires": ["long_roll"], "effect": {"unlock": "wall_kick"}, "rearm": "time"},
+    {"id": "wall_run", "cost": 70, "requires": ["wall_kick"], "effect": {"unlock": "wall_run"}},
+    {"id": "wall_rebound", "cost": 60, "requires": ["wall_kick"], "effect": {"unlock": "wall_rebound"}},
+    {"id": "snap_shot", "cost": 40, "requires": ["quiet_roll"], "effect": {"unlock": "snap_shot"}},
+    {"id": "hushed_step", "cost": 30, "requires": ["shadow_step"], "effect": {"figure": "step_hush", "amount": 0.25}, "branch": "quiet_hand"},
+    {"id": "muffled_boots", "cost": 40, "requires": ["hushed_step"], "effect": {"figure": "step_hush", "amount": 0.2}, "branch": "quiet_hand"},
+    {"id": "soft_hands", "cost": 30, "requires": ["hushed_step"], "effect": {"figure": "hand_hush", "amount": 0.3}, "branch": "quiet_hand"},
+    {"id": "quiet_drag", "cost": 30, "requires": ["soft_hands"], "effect": {"figure": "solder_quiet", "amount": 0.15}, "branch": "quiet_hand"},
+    {"id": "light_foot", "cost": 30, "requires": ["shadow_step"], "effect": {"figure": "light_foot", "amount": 0.25}, "branch": "pace"},
+    {"id": "running_start", "cost": 40, "requires": ["light_foot"], "effect": {"unlock": "running_start"}, "branch": "pace"},
+    {"id": "fleet", "cost": 60, "requires": ["running_start"], "effect": {"unlock": "fleet"}, "rearm": "strike", "branch": "pace"},
+    {"id": "concealed_carry", "cost": 40, "requires": ["hushed_step"], "effect": {"unlock": "concealed_carry"}},
+    {"id": "hush_the_kill", "cost": 50, "requires": ["ambush"], "effect": {"unlock": "hush_the_kill"}},
+    {"id": "dull_edge", "cost": 30, "requires": ["hush_the_kill"], "effect": {"unlock": "dull_edge"}},
+    {"id": "clawhold", "cost": 50, "requires": ["wall_run"], "effect": {"unlock": "clawhold"}},
+    {"id": "opening_cut", "cost": 45, "requires": ["ambush"], "effect": {"unlock": "opening_cut"}}
   ]
 }

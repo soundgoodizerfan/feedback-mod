@@ -62,11 +62,10 @@
         "variants": [
           {
             "name": "bearded",
-            "trait": "hook",
+            "trait": "ice_axe",
             "params": {
-              "disable_ticks": 160,
-              "pull": 0.4,
-              "no_shield_mult": 0.9
+              "slide": 0.08,
+              "wear_per_mu": 1
             },
             "cells": 4,
             "reach": 0.02,

@@ -81,15 +81,12 @@
             "section": 0.9,
             "strike": 1.1,
             "mass": 0.9,
-            "trait": "dash",
+            "trait": "draw_cut",
             "params": {
               "stab": 0.7,
               "swing": 1.2,
-              "distance": 6,
-              "dash_mult": 1.2,
-              "cooldown_ticks": 80,
-              "wear": 2,
-              "cut_width": 1
+              "per_speed": 0.1,
+              "max": 0.5
             },
             "adjective": true
           },
@@ -101,13 +98,13 @@
             "section": 0.7,
             "strike": 0.7,
             "mass": 0.65,
-            "trait": "flurry",
+            "trait": "flex",
             "params": {
               "stab": 1.8,
               "swing": 0.5,
-              "window": 25,
-              "bonus": 0.12,
-              "max_stacks": 5
+              "share": 0.5,
+              "square": 0.25,
+              "ref_yield": 20
             },
             "adjective": true
           },
@@ -154,13 +151,13 @@
             "section": 1.05,
             "strike": 1.15,
             "mass": 1.0,
-            "trait": "flourish",
+            "trait": "belly",
             "params": {
               "stab": 1.1,
               "swing": 1.1,
-              "crowd_mult": 1.2,
-              "crowd": 2,
-              "boost_ticks": 40
+              "at": 0.7,
+              "width": 0.35,
+              "mult": 1.35
             },
             "adjective": true
           },
@@ -188,11 +185,9 @@
           {
             "name": "utility",
             "rhythm": "t.t.t..t.t.t",
-            "trait": "flurry",
+            "trait": "cord_cutter",
             "params": {
-              "window": 25,
-              "bonus": 0.1,
-              "max_stacks": 4
+              "wear": 1
             },
             "reach": 0.04,
             "centre": -0.05,
@@ -666,21 +661,6 @@
         1,
         0
       ]
-    }
-  },
-  "presets": {
-    "trident": {
-      "sticks": 2,
-      "axes": {
-        "B": {
-          "length": 16,
-          "width": 2.5,
-          "tines": 3
-        },
-        "P": {
-          "weight": 3
-        }
-      }
     }
   }
 }

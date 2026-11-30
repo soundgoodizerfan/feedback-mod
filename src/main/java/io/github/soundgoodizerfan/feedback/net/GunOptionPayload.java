@@ -39,6 +39,12 @@ public record GunOptionPayload(boolean offHand, int index, int state) implements
                 return;
             }
             var options = gun.mechanism().switches(stack);
+            // A loading gate with nothing else on the key turns the cylinder.
+            if (payload.state() < 0 && options.isEmpty() && io.github.soundgoodizerfan.feedback.modular.trait.ModularTraits.has(stack, "open_gate")) {
+                io.github.soundgoodizerfan.feedback.weapon.GunAmmo.turn(stack);
+                player.displayClientMessage(Component.translatable("message.feedback.cylinder_turned"), true);
+                return;
+            }
             if (payload.index() < 0 || payload.index() >= options.size())
                 return;
             var option = options.get(payload.index());

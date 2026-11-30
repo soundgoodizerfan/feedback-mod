@@ -235,6 +235,7 @@
     "feedback:piston_joint",
     "feedback:piton",
     "feedback:pivot_mast",
+    "feedback:planted_pick",
     "feedback:platinum_pipe",
     "feedback:plutonium_fuel_rod_pipe",
     "feedback:plutonium_pipe",

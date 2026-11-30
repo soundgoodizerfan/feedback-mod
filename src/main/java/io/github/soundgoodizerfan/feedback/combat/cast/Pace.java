@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.modular.trait.ModularTraits;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillTree.Figure;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
@@ -46,13 +47,15 @@ final class Pace {
     /** A player's base walking speed: an additive speed modifier is read as this share of it. */
     private static final float BASE_SPEED = 0.1f;
     private static final int FLEET_TICKS = 50;
+    /** [OPEN] stand-ins: a spurred start's ticks of speed and the ticks before the next. */
+    private static final int SPUR_BOOST = 60, SPUR_COOLDOWN = 200;
 
     private static final class State {
         float yaw, light, applied, slow;
         boolean slowKnown;
         boolean runner;
         int run;
-        long fleetUntil;
+        long fleetUntil, spurAfter;
         float fleetGain;
     }
 
@@ -113,6 +116,12 @@ final class Pace {
             s.runner = Skills.unlocked(p, "running_start");
         }
         float lightGain = s.light > 0f ? s.light * slow(p, s) : 0f;
+        // Spurred heels give a practised runner a kick off the mark.
+        if (s.runner && p.isSprinting() && s.run == 0 && !p.isPassenger() && now >= s.spurAfter
+                && ModularTraits.worn(p).stream().anyMatch(w -> w.id().equals("rowel"))) {
+            p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, SPUR_BOOST));
+            s.spurAfter = now + SPUR_COOLDOWN;
+        }
         if (s.runner && p.isSprinting() && !p.isPassenger()) {
             s.run = Math.abs(Mth.wrapDegrees(p.getYRot() - s.yaw)) > TURN_DEG ? 0 : Math.min(RUN_RAMP, s.run + 1);
         } else
