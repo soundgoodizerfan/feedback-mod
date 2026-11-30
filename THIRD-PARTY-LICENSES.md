@@ -1474,3 +1474,5 @@ Per-aspect essentia (2026-11-25, `scripts/gen_essentia_materials.py`, `process/C
 `LostPatrol/OneKick` (`1.21.1`, `0edd38e`), MIT (Copyright (c) 2026 吹泡泡). No code or assets copied. Taken: drawing the player's own leg in first person from the hand render event, and a three-tick strike with a longer eased return, in `client/combat/FirstPersonKick` and `player_animations/kick.json`. Rejected: the leg-only third-person pose, the player model replacement, hiding the right hand, the enchantments and block destruction.
 
 Collisions, in `combat/kick/Launches`: taken, watching a kicked body each tick and hurting it where it really collides, creatures included. Rejected: taking over the body's movement and AI, flight without drag, breaking and passing through blocks, damage from speed without mass.
+
+Recoil, in `combat/kick/Kicking.recoil`: taken, throwing the kicker back off what they struck. Rejected: a reaction along the full look (kicking downward to fly), an impulse from the kick's speed without the masses.

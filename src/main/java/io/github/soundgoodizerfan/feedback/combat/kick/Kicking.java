@@ -4,6 +4,11 @@ package io.github.soundgoodizerfan.feedback.combat.kick;
 
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
+import io.github.soundgoodizerfan.feedback.Feedback;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.neoforged.neoforge.network.PacketDistributor;
 import io.github.soundgoodizerfan.feedback.combat.cast.Stamina;
 import io.github.soundgoodizerfan.feedback.combat.feel.CombatCues;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
@@ -83,6 +88,11 @@ public final class Kicking {
         net.minecraft.server.level.ServerLevel lv = player.serverLevel();
         Vec3 leg = player.position().add(dir.x * 0.6, KickTuning.WAIST, dir.z * 0.6);
         io.github.soundgoodizerfan.feedback.net.CastShowPayload.send(lv, (byte) 3, -1, leg, leg, dir, 0xB8C4D6, 1.1f, 5);
+        BlockHitResult wall = wall(player, dir);
+        if (wall != null && (picked.isEmpty() || nearer(player, wall, picked.get()))) {
+            kickWall(player, dir, wall);
+            return;
+        }
         if (picked.isEmpty()) {
             CombatCues.everyone(player, FSounds.ROLL_WHOOSH.get(), FeelTuning.ROLL_VOLUME, 1.4f);
             return;
@@ -114,7 +124,49 @@ public final class Kicking {
         }
         // What the body hits on its way, it takes then.
         Launches.launch(player, target, Skills.unlocked(player, "wall_smash"));
+        // A body much heavier than the kicker gives less than it takes: the rest goes back into the kicker.
+        float ratio = (BodyMass.of(target) + BodyMass.armour(target)) / (BodyMass.of(player) + BodyMass.armour(player));
+        if (ratio >= KickTuning.RECOIL_MASS_RATIO)
+            recoil(player, dir, ratio / (1 + ratio));
         (guard ? FeelTuning.HEAVY : FeelTuning.LIGHT).fire(player, target.getBoundingBox().getCenter());
+    }
+
+    /** The block the foot's line meets within reach, or null. */
+    private static BlockHitResult wall(ServerPlayer player, Vec3 dir) {
+        Vec3 from = player.position().add(0, KickTuning.WAIST, 0);
+        BlockHitResult hit = player.level().clip(new ClipContext(from, from.add(dir.scale(KickTuning.REACH)),
+                ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
+        return hit.getType() == HitResult.Type.BLOCK ? hit : null;
+    }
+
+    /** Whether the foot meets {@code wall} before it meets {@code target}: nothing is kicked through a block. */
+    private static boolean nearer(ServerPlayer player, BlockHitResult wall, LivingEntity target) {
+        Vec3 from = player.position().add(0, KickTuning.WAIST, 0);
+        AABB box = target.getBoundingBox().inflate(KickTuning.GRACE);
+        return !box.contains(from) && box.clip(from, wall.getLocation()).isEmpty();
+    }
+
+    /** A kick into a block: it does not move, so the whole of the kick comes back. */
+    private static void kickWall(ServerPlayer player, Vec3 dir, BlockHitResult wall) {
+        Vec3 at = wall.getLocation();
+        player.serverLevel().playSound(null, at.x, at.y, at.z, FSounds.CAST_PUNCH.get(), SoundSource.PLAYERS, 1f, 0.7f);
+        recoil(player, dir, 1f);
+        FeelTuning.LIGHT.fire(player, at);
+    }
+
+    /**
+     * Shoves the kicker back along the kick, on the ground or in the air, by {@code share} of the full recoil: the target's
+     * part of the two masses, 1 against a wall. Their own client moves them, so the speed is sent to it.
+     *
+     * <p>A kick that throws the kicker back off what they struck follows One Kick (LostPatrol, MIT,
+     * {@code KickManager.applyBlockReaction} and {@code applyEntityReaction}); no code is copied. Rejected: a reaction along
+     * the full look (kicking down to fly), an impulse from the kick's speed alone without the masses.
+     */
+    private static void recoil(ServerPlayer player, Vec3 dir, float share) {
+        double speed = KickTuning.RECOIL_SPEED * share;
+        Feedback.LOGGER.info("[kick] recoil player={} share={} speed={} airborne={}", player.getScoreboardName(), share, speed, !player.onGround());
+        PacketDistributor.sendToPlayer(player, new KickRecoilPayload((float) (-dir.x * speed), (float) (-dir.z * speed),
+                (float) (KickTuning.RECOIL_LIFT * share)));
     }
 
     /** Drops {@code target}'s guard and keeps it down for {@code ticks}: a player's shield goes on cooldown; a mob only lowers it. */
