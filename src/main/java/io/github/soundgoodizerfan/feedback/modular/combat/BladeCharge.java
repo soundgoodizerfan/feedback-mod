@@ -1,7 +1,11 @@
 // Copyright (C) 2026 soundgoodizerfan
 // SPDX-License-Identifier: GPL-3.0-or-later
-package io.github.soundgoodizerfan.feedback.modular.trait;
+package io.github.soundgoodizerfan.feedback.modular.combat;
 
+import io.github.soundgoodizerfan.feedback.combat.hit.Strike;
+import io.github.soundgoodizerfan.feedback.modular.bake.SpringPart;
+import io.github.soundgoodizerfan.feedback.modular.trait.ModularTrait.Params;
+import io.github.soundgoodizerfan.feedback.modular.trait.ModularTraits;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 
 import java.util.HashMap;
@@ -20,7 +24,7 @@ import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularFaces;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
-import io.github.soundgoodizerfan.feedback.net.SpearStagePayload;
+import io.github.soundgoodizerfan.feedback.net.ChargeStagePayload;
 
 import net.minecraft.util.Mth;
 import net.minecraft.server.level.ServerPlayer;
@@ -41,45 +45,37 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
- * Spec 5.4, the spear: the newest Minecraft spear. Design from the Backported Spears port (CC0),
- * written afresh; nothing is copied.
+ * The thrust every pointed build has (design from the Backported Spears port, CC0, written afresh; nothing is copied).
  *
- * <p><b>Jab</b>: the ordinary attack at the baked reach, which cannot land on anything within
- * {@code min_range} blocks of the wielder (a point-blank spear is a stick).
+ * <p><b>Jab</b>: an ordinary stab. A long weapon is clumsy point blank: inside {@code min_range} blocks the blow loses
+ * damage, the more the longer its reach ({@link ModularTuning#CLOSE_PENALTY}).
  *
- * <p><b>Charge</b>: hold the use key (not vanilla item use, which would slow the wielder and stop
- * the sprint a charge needs). The client sends {@code SpearChargePayload} on every change of the key
- * and a heartbeat every few ticks; the server ends a charge that misses its heartbeat, that is
- * broken, or whose wielder dies, logs out, spectates or changes item. Each server player tick, every living thing in the reach cone (between
- * {@code min_range} and {@code charge_reach}) that the spear has not already struck this charge is
- * hit if the wielder and it close along the look line at {@code min_speed} blocks a second or
- * more. Velocity is tracked from per-tick positions here (a player's server delta movement is
- * not the player's motion). Damage is {@code damage_mult x strike x sqrt(head mass / ref_mass) x
- * relative speed}: the type's strike and the baked head mass, so a heavy head hits harder at the
- * same speed. It reads no attribute, so Strength and Weakness do nothing, and it cannot crit.
- * From {@code knockback_speed} the target is knocked back; in the first stage a rider is dismounted.
+ * <p><b>Charge</b>: hold the use key (standing; sneak and hold throws a balanced build instead, and a guard or spring
+ * on the weapon takes the key) and run at things. While held, every living thing in the point's line between
+ * {@code min_range} and {@code charge_reach} that closes fast enough is struck once, its damage by the closing speed,
+ * the weapon's mass and its stab fit ({@link ModularTuning#CHARGE_REFERENCE_FIT}). From {@code knockback_speed} the
+ * target is knocked back; in the first stage a rider is dismounted. The client sends {@code ChargePayload} on every
+ * change of the key and as a heartbeat while it is held.
  *
- * <p><b>Stages</b> by ticks held: engaged ({@code engaged}: damage, knockback, dismount), tired
- * ({@code tired}: damage, knockback), disengaged ({@code disengaged}: damage only), then it ends.
- * Each length is scaled by {@code min(1, joint_ref / JOINT)}, floored at a quarter: a head heavier
- * than its binding tires sooner.
+ * <p><b>Stages</b> by ticks held: engaged (damage, knockback, dismount), tired (damage, knockback), disengaged (damage
+ * only), then it ends; each shortened by a loose joint, floored at a quarter.
  *
- * <p><b>Cost</b>: a spear held out hits only at speed, a hit costs {@code 1 + relative speed /
- * wear_speed} points of wear, and the charge ends by itself. The jab loses its close range.
+ * <p><b>Cost</b>: a point held out hits only at speed, a hit costs {@code 1 + relative speed / wear_speed} points of
+ * wear, and the charge ends by itself.
  *
- * <p><b>Tines and barb</b> (axes of the spear head): more tines spread the thrust, so every blow, jab or charge, is cut by
- * {@link #tineFactor} (a thinner section pierces armour less, and each tine past the first costs a share of the thrust) and
- * lands in a wider cone, on up to {@code tines} things at once. A barb tears the wound (a pulled target takes more), pulls the
- * target toward the wielder and holds the weapon up while it is worked free; a thrown barbed head on a lanyard wounds what it
- * reels ({@link ModularTuning#HELD_WOUND_MULT}), a line alone does not. A build balanced for the hand (baked {@code BALANCE}
- * below {@link ModularTuning#SPEAR_THROW_BALANCE}) is thrown on release and neither charges nor loses its jab's close range.
+ * <p><b>Tines and barb</b> (axes of the spear head): more tines spread the thrust, so every stab is cut by
+ * {@link #tineFactor} and lands in a wider cone, on up to {@code tines} things at once. A barb tears the wound, pulls the
+ * target toward the wielder and holds the weapon up while it is worked free.
  *
- * <p>Animation: client-only ({@code client/SpearClient}): the arm held out in front while charging,
- * lowered when disengaged; other players are told the stage by {@code SpearStagePayload}.
- * <b>[OPEN]</b>: hitbox inflation and attacking through non-solid blocks (both need client-side
- * picking).
+ * <p>Animation: client-only ({@code client/ChargeClient}).
+ * <b>[OPEN]</b>: hitbox inflation and attacking through non-solid blocks (both need client-side picking).
  */
-public final class SpearCharge implements ModularTrait {
+@EventBusSubscriber(modid = Feedback.MOD_ID)
+public final class BladeCharge {
+
+    /** The charge's numbers: placeholders. */
+    private static final Params PARAMS = new Params(Map.of("min_range", 2f, "charge_reach", 4.5f, "min_speed", 4.6f, "knockback_speed", 5.1f,
+            "damage_mult", 0.6f, "ref_mass", 2f, "engaged", 40f, "tired", 30f, "disengaged", 30f, "wear_speed", 6f));
 
     /** One wielder's charge: ticks held, who has been struck, and last tick's positions. */
     private static final class Charge {
@@ -102,17 +98,19 @@ public final class SpearCharge implements ModularTrait {
     /** True while the jab's other tines are hurting their targets, so they do not fork in turn. */
     private static boolean tining;
 
-    @Override
-    public void onAttack(LivingIncomingDamageEvent event, LivingEntity attacker, ItemStack weapon, Params params) {
+    /** The jab's rules, on every stab that lands. */
+    private static void jab(LivingIncomingDamageEvent event, LivingEntity attacker, ItemStack weapon) {
+        Params params = PARAMS;
         // A swung spear is a long blade: the close-range rule, the tines and the barb belong to the thrust.
-        if (charging || tining || !io.github.soundgoodizerfan.feedback.combat.hit.Strike.stabs(attacker, weapon))
+        if (charging || tining || !Strike.stabs(attacker, weapon))
             return;
         LivingEntity target = event.getEntity();
         Vec3 eye = attacker.getEyePosition();
-        if (!thrower(weapon) && closest(target.getBoundingBox(), eye).distanceTo(eye) < params.get("min_range", 2f)) {
-            event.setCanceled(true);
-            return;
-        }
+        float close = 1f - (float) closest(target.getBoundingBox(), eye).distanceTo(eye) / params.get("min_range", 2f);
+        ModularFigures figures = ModularStacks.figures(weapon);
+        if (close > 0f && figures != null)
+            event.setAmount(event.getAmount()
+                    * (1f - ModularTuning.CLOSE_PENALTY * close * Mth.clamp(figures.get(Fig.REACH) / ModularTuning.CLOSE_REFERENCE_REACH, 0f, 1f)));
         float tines = tines(weapon);
         float barb = barb(weapon);
         float blow = event.getAmount();
@@ -127,7 +125,7 @@ public final class SpearCharge implements ModularTrait {
                 e -> e != attacker && e != target && e.isAlive() && !(e instanceof net.minecraft.world.entity.decoration.ArmorStand)
                         && !attacker.isAlliedTo(e) && closest(e.getBoundingBox(), eye).distanceTo(eye) <= reach
                         && e.getBoundingBox().getCenter().subtract(eye).normalize().dot(look) > cone(tines));
-        var source = io.github.soundgoodizerfan.feedback.modular.combat.StrikeSource.of(
+        var source = StrikeSource.of(
                 attacker instanceof Player p ? attacker.damageSources().playerAttack(p) : attacker.damageSources().mobAttack(attacker), attacker, weapon);
         tining = true;
         try {
@@ -166,10 +164,10 @@ public final class SpearCharge implements ModularTrait {
 
     /** Whether the build is thrown on release rather than charged: a spring on it, or balanced toward the middle of the haft. */
     public static boolean thrower(ItemStack weapon) {
-        if (io.github.soundgoodizerfan.feedback.modular.bake.SpringPart.of(weapon).isPresent())
+        if (SpringPart.of(weapon).isPresent())
             return true;
         ModularFigures figures = ModularStacks.figures(weapon);
-        return figures != null && figures.get(Fig.BALANCE) < ModularTuning.SPEAR_THROW_BALANCE;
+        return figures != null && figures.get(Fig.BALANCE) < ModularTuning.THROW_BALANCE;
     }
 
     /**
@@ -215,9 +213,13 @@ public final class SpearCharge implements ModularTrait {
         return new int[] {engaged, tired, tired + Math.round(params.get("disengaged", 30f) * scale)};
     }
 
-    /** The spear trait's numbers if {@code stack} is a spear, for the client's key handling. */
+    /**
+     * The charge's numbers if holding use on {@code stack} charges: a point to charge with, and no guard or spring that
+     * takes the key instead.
+     */
     public static java.util.Optional<Params> of(ItemStack stack) {
-        return ModularTraits.find(stack, SpearCharge.class).filter(a -> !thrower(stack)).map(ModularTraits.Active::params);
+        return Strike.pointed(stack) && !ModularStacks.broken(stack) && ModularTraits.useDuration(stack) == 0
+                && SpringPart.of(stack).isEmpty() ? java.util.Optional.of(PARAMS) : java.util.Optional.empty();
     }
 
     /** The client holds (or lets go of) the use key. Starts, refreshes or ends the sender's charge. */
@@ -228,7 +230,7 @@ public final class SpearCharge implements ModularTrait {
             return;
         }
         ItemStack weapon = player.getMainHandItem();
-        if (!player.isAlive() || player.isSpectator() || ModularStacks.broken(weapon) || of(weapon).isEmpty()
+        if (!player.isAlive() || player.isSpectator() || player.isShiftKeyDown() || of(weapon).isEmpty()
                 || SPENT.contains(player.getUUID()))
             return;
         Charge charge = CHARGES.get(player.getUUID());
@@ -250,7 +252,7 @@ public final class SpearCharge implements ModularTrait {
     private static void tellStage(ServerPlayer player, Charge charge, int stage) {
         if (charge.stage != stage) {
             charge.stage = stage;
-            PacketDistributor.sendToPlayersTrackingEntity(player, new SpearStagePayload(player.getId(), stage));
+            PacketDistributor.sendToPlayersTrackingEntity(player, new ChargeStagePayload(player.getId(), stage));
         }
     }
 
@@ -311,7 +313,7 @@ public final class SpearCharge implements ModularTrait {
         var source = user instanceof Player p ? user.damageSources().playerAttack(p) : user.damageSources().mobAttack(user);
         charging = true;
         try {
-            io.github.soundgoodizerfan.feedback.combat.hit.Strike.thrust(() -> target.hurt(source, damage));
+            Strike.thrust(() -> target.hurt(source, damage));
         } finally {
             charging = false;
         }
@@ -331,7 +333,9 @@ public final class SpearCharge implements ModularTrait {
         ModularFigures figures = ModularStacks.figures(weapon);
         float strike = type == null ? 1f : ModularFaces.view(type, design).strike();
         float mass = figures == null ? params.get("ref_mass", 2f) : figures.get(Fig.MASS);
-        return params.get("damage_mult", 0.6f) * strike * (float) Math.sqrt(mass / params.get("ref_mass", 2f)) * speed;
+        float fit = figures == null ? 0f : Mth.clamp(figures.get(Fig.STAB_FIT) / ModularTuning.CHARGE_REFERENCE_FIT,
+                ModularTuning.CHARGE_FIT_MIN, ModularTuning.CHARGE_FIT_MAX);
+        return params.get("damage_mult", 0.6f) * strike * (float) Math.sqrt(mass / params.get("ref_mass", 2f)) * speed * fit;
     }
 
     private static Vec3 closest(AABB box, Vec3 p) {
@@ -367,8 +371,17 @@ public final class SpearCharge implements ModularTrait {
 
         @SubscribeEvent
         public static void onCrit(CriticalHitEvent event) {
-            if (ModularTraits.find(event.getEntity().getMainHandItem(), SpearCharge.class).isPresent())
+            if (Strike.stabs(event.getEntity(), event.getEntity().getMainHandItem()))
                 event.setCriticalHit(false);
+        }
+
+        @SubscribeEvent
+        public static void onStab(LivingIncomingDamageEvent event) {
+            if (!charging && !tining && event.getSource().getDirectEntity() instanceof LivingEntity attacker && !attacker.level().isClientSide) {
+                ItemStack weapon = StrikeSource.weapon(attacker, event.getSource());
+                if (Strike.stabs(attacker, weapon))
+                    jab(event, attacker, weapon);
+            }
         }
     }
 }

@@ -11,7 +11,7 @@ import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
-import io.github.soundgoodizerfan.feedback.client.combat.SpearClient;
+import io.github.soundgoodizerfan.feedback.client.combat.ChargeClient;
 
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
@@ -47,7 +47,7 @@ public final class ModularClient {
 
     @SubscribeEvent
     public static void registerExtensions(net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent event) {
-        event.registerItem(new SpearClient.Extension(), FModular.HAFTED_TOOL.get());
+        event.registerItem(new ChargeClient.Extension(), FModular.HAFTED_TOOL.get());
         event.registerItem(new ShieldRenderer.Extension(), FModular.SHIELD.get());
         event.registerItem(new MoteRenderer.Extension(), io.github.soundgoodizerfan.feedback.registry.FItems.MOTE.get());
         event.registerItem(new GearModels.Extension(), FModular.HELMET.get(), FModular.CHESTPLATE.get(), FModular.LEGGINGS.get(), FModular.BOOTS.get());

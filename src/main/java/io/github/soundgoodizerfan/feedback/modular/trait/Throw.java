@@ -3,16 +3,13 @@
 package io.github.soundgoodizerfan.feedback.modular.trait;
 
 import io.github.soundgoodizerfan.feedback.modular.combat.Throwing;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 
 /**
- * Throwing a held weapon (spec 5.4): hold use to wind up, release to throw. The flight is
+ * Throwing a held weapon (spec 5.4): a sneaking use winds up, release throws (the hafted tool holds it). The flight is
  * {@link Throwing}'s and {@link io.github.soundgoodizerfan.feedback.modular.combat.ThrownWeapon}'s; this
  * trait only says that the item is held out and thrown on release, and what that costs. Params:
  * {@code min_charge_ticks}, {@code full_charge_ticks}, {@code damage_per_block} and {@code max_mult}
@@ -22,22 +19,8 @@ import net.minecraft.world.level.Level;
  */
 public final class Throw implements ModularTrait {
 
-    private static final int WINDUP = 72000;
-
-    @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand, ItemStack weapon, Params params) {
-        return InteractionResultHolder.consume(weapon);
-    }
-
-    @Override
-    public int useDuration(ItemStack weapon, Params params) {
-        return WINDUP;
-    }
-
-    @Override
-    public UseAnim useAnimation(ItemStack weapon, Params params) {
-        return UseAnim.SPEAR;
-    }
+    /** Ticks a wind-up can be held. */
+    public static final int WINDUP = 72000;
 
     @Override
     public void releaseUsing(ItemStack weapon, Level level, LivingEntity user, int remaining, Params params) {

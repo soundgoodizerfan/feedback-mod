@@ -1687,7 +1687,12 @@ public final class ModularBake {
         f.put(Fig.HEAD_MASS, mass);
         ModularType.Family combat = type.strikers().isEmpty() ? type.family()
                 : ModularHeads.of(ModularHeads.kindOf(head, r)).map(ModularHeads::combat).orElse(type.family());
-        boolean knife = ModularHeads.kindOf(head, r).equals("knife_blade");
+        String kind = ModularHeads.kindOf(head, r);
+        if (combat == ModularType.Family.MACE) {
+            float across = r.axesFor(head).containsKey("head_size") ? r.axis(head, "head_size") : ModularTuning.FACE_DEFAULT_CM;
+            f.put(Fig.FACE_AREA, across * across * r.paramOf(head, "face", 1f));
+        }
+        boolean knife = kind.equals("knife_blade");
         if (combat != ModularType.Family.BLADE && combat != ModularType.Family.SPEAR && !knife)
             return;
         Map<String, ModularType.Axis> axes = r.axesFor(head);

@@ -14,8 +14,12 @@ import io.github.soundgoodizerfan.feedback.core.unit.Units;
 import io.github.soundgoodizerfan.feedback.item.HandTool;
 import io.github.soundgoodizerfan.feedback.item.HandWork;
 import io.github.soundgoodizerfan.feedback.modular.engineering.ToolAbilities;
-import io.github.soundgoodizerfan.feedback.modular.trait.SmashAttack;
-import io.github.soundgoodizerfan.feedback.modular.trait.SpearCharge;
+import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.combat.hit.Strike;
+import io.github.soundgoodizerfan.feedback.modular.combat.BladeCharge;
+import io.github.soundgoodizerfan.feedback.modular.combat.Hammer;
+import io.github.soundgoodizerfan.feedback.modular.trait.Throw;
+import io.github.soundgoodizerfan.feedback.modular.combat.BladeCharge;
 import io.github.soundgoodizerfan.feedback.process.Operation;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
@@ -67,15 +71,12 @@ import net.neoforged.neoforge.common.ItemAbility;
  *   <li><b>Digs</b> by the {@code TOOL} component the bake writes from every live face's mines.</li>
  *   <li><b>Strips, scrapes, tills, flattens</b> ({@link #useOn}) by what the faces' definitions list as actions, through vanilla's own
  *       axe, hoe and shovel code (the instances below are used only for that, never registered).</li>
- *   <li><b>Smashes</b> when its front trait is {@link SmashAttack}, <b>charges or is thrown</b> through the spear traits.</li>
+ *   <li>A hammer face <b>smashes</b> ({@link Hammer}); a point <b>charges</b> ({@link BladeCharge}) or, sneaking, is <b>thrown</b>.</li>
  *   <li><b>Is a hand tool</b> ({@link HandTool}) when a face is a hammer's: the grid's blow, its remainder one point worse.</li>
  *   <li><b>Wears face by face</b> ({@link #damageItem}).</li>
  * </ul>
  */
 public class ModularHafted extends MaceItem implements Modular, HandTool {
-
-    /** Ticks of slow per work of impact on a blow that does not smash (a maul head of another shape). */
-    private static final float STAGGER_TICKS_PER_WORK = 2f;
 
     /** Vanilla's own use code for what a face does to a block, in three registered but hidden items that nobody holds ({@code FModular.items} leaves them out). */
     public static Item axe() {
@@ -218,41 +219,36 @@ public class ModularHafted extends MaceItem implements Modular, HandTool {
 
     // --- what it does to creatures --------------------------------------------------------------
 
-    private static boolean smashes(ItemStack stack) {
-        return ModularTraits.find(stack, SmashAttack.class).isPresent();
+    /** Whether this blow of {@code attacker}'s is a hammer's fall smash, and they can pay for it. */
+    private static boolean smashes(ItemStack stack, LivingEntity attacker) {
+        return Hammer.is(stack) && canSmashAttack(attacker) && Hammer.affordsSmash(attacker, stack);
     }
 
     @Override
     public float getAttackDamageBonus(Entity target, float damage, DamageSource source) {
         ItemStack weapon = source.getWeaponItem() != null ? source.getWeaponItem() : ItemStack.EMPTY;
-        if (!smashes(weapon))
+        if (!(source.getDirectEntity() instanceof LivingEntity attacker) || !smashes(weapon, attacker))
             return 0f;
-        ModularFigures f = ModularStacks.figures(weapon);
-        float scale = f == null ? 1f : Math.min(1.5f, Math.max(0.15f, f.mass().value() / ModularTuning.MACE_REFERENCE_MASS));
-        return super.getAttackDamageBonus(target, damage, source) * scale;
+        return super.getAttackDamageBonus(target, damage, source) * Hammer.weight(weapon);
     }
 
     @Override
     public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
-        return !smashes(stack) || super.hurtEnemy(stack, target, attacker);
+        return !smashes(stack, attacker) || super.hurtEnemy(stack, target, attacker);
     }
 
     @Override
     public void postHurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         ModularFaces.use(stack, null);
         try {
-            if (smashes(stack)) {
+            if (smashes(stack, attacker)) {
+                Hammer.paySmash(attacker, stack);
                 super.postHurtEnemy(stack, target, attacker);
                 return;
             }
             ModularType.Family combat = ModularFaces.combat(stack);
-            if (combat == ModularType.Family.MACE) {
-                // A maul head of another shape than a mace's swings as a maul: no smash, and the stagger.
-                ModularFigures f = ModularStacks.figures(stack);
-                if (f != null && !ModularStacks.broken(stack))
-                    target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,
-                            Math.round(f.get(ModularFigures.Fig.IMPACT) * STAGGER_TICKS_PER_WORK), 1), attacker);
-            }
+            if (Hammer.is(stack))
+                Hammer.stagger(target, attacker, stack);
             stack.hurtAndBreak(combat == ModularType.Family.DIG || combat == ModularType.Family.MACE ? 2 : 1, attacker, EquipmentSlot.MAINHAND);
             ModularStacks.wetUse(stack, attacker);
         } finally {
@@ -262,29 +258,35 @@ public class ModularHafted extends MaceItem implements Modular, HandTool {
 
     // --- use: charge, throw, and the traits' own ------------------------------------------------
 
-    /** Whether the front face is a spear's and is thrown rather than charged: a spring on it, or a build balanced for the hand ({@link SpearCharge#thrower}). */
-    private static boolean thrown(ItemStack stack) {
-        return ModularFaces.combat(stack) == ModularType.Family.SPEAR
-                && (SpearCharge.thrower(stack) || ModularTraits.find(stack, SpearCharge.class).isEmpty());
+    /** Players winding up a throw: a sneaking use, which the weapon's other uses (a guard) do not take. */
+    private static final Set<java.util.UUID> THROWING = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    /** Whether a sneaking use of {@code stack} throws it: a face made to be thrown, or a point balanced for the hand or sprung. */
+    public static boolean canThrow(ItemStack stack) {
+        return !ModularStacks.broken(stack) && (ModularTraits.find(stack, Throw.class).isPresent()
+                || Strike.pointed(stack) && BladeCharge.thrower(stack));
     }
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
+        THROWING.remove(player.getUUID());
         if (ModularHandTool.isHand(stack) && !ModularStacks.broken(stack)) {
             InteractionResultHolder<ItemStack> work = HandWork.begin(level, player, hand);
             if (work.getResult() != InteractionResult.PASS)
                 return work;
+        }
+        if (player.isShiftKeyDown() && canThrow(stack)) {
+            THROWING.add(player.getUUID());
+            player.startUsingItem(hand);
+            Feedback.LOGGER.debug("[usekey] {} winds up a throw", player.getScoreboardName());
+            return InteractionResultHolder.consume(stack);
         }
         InteractionResultHolder<ItemStack> traited = ModularTraits.use(level, player, hand, stack);
         if (traited.getResult() != InteractionResult.PASS) {
             if (ModularTraits.useDuration(stack) > 0)
                 player.startUsingItem(hand);
             return traited;
-        }
-        if (thrown(stack) && !ModularStacks.broken(stack)) {
-            player.startUsingItem(hand);
-            return InteractionResultHolder.consume(stack);
         }
         return InteractionResultHolder.pass(stack);
     }
@@ -294,7 +296,7 @@ public class ModularHafted extends MaceItem implements Modular, HandTool {
         if (HandWork.working(stack))
             return HandWork.useDuration();
         int duration = ModularTraits.useDuration(stack);
-        return duration > 0 ? duration : thrown(stack) ? 72000 : 0;
+        return duration > 0 ? duration : canThrow(stack) ? Throw.WINDUP : 0;
     }
 
     @Override
@@ -302,7 +304,7 @@ public class ModularHafted extends MaceItem implements Modular, HandTool {
         if (HandWork.working(stack))
             return HandWork.animation();
         UseAnim anim = ModularTraits.useAnimation(stack);
-        return anim != UseAnim.NONE ? anim : thrown(stack) ? UseAnim.SPEAR : UseAnim.NONE;
+        return anim != UseAnim.NONE ? anim : canThrow(stack) ? UseAnim.SPEAR : UseAnim.NONE;
     }
 
     @Override
@@ -320,14 +322,17 @@ public class ModularHafted extends MaceItem implements Modular, HandTool {
             HandWork.release(stack, user);
             return;
         }
-        if (ModularTraits.useDuration(stack) > 0) {
-            ModularTraits.releaseUsing(stack, level, user, remaining);
+        if (user instanceof Player player && THROWING.remove(player.getUUID())) {
+            int held = getUseDuration(stack, user) - remaining;
+            var thrown = ModularTraits.find(stack, Throw.class);
+            if (thrown.isPresent())
+                thrown.get().trait().releaseUsing(stack, level, user, Throw.WINDUP - held, thrown.get().params());
+            else
+                Throwing.release(stack, level, player, held, new ModularTrait.Params(java.util.Map.of()), 0f, 1f, 1);
             return;
         }
-        if (!(user instanceof Player player) || !thrown(stack))
-            return;
-        Throwing.release(stack, level, player, getUseDuration(stack, user) - remaining,
-                ModularTraits.of(stack).map(ModularTraits.Active::params).orElse(new ModularTrait.Params(java.util.Map.of())), 0f, 1f, 1);
+        if (ModularTraits.useDuration(stack) > 0)
+            ModularTraits.releaseUsing(stack, level, user, remaining);
     }
 
     // --- abilities ------------------------------------------------------------------------------

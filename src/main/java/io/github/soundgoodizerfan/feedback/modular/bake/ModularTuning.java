@@ -73,6 +73,25 @@ public final class ModularTuning {
      */
     public static final float STAB_SECTION = 15f, STAB_HEAD_MU = 1.5f, STAB_HAFT_FLOOR = 0.35f, STAB_HAFT_FULL = 1.05f,
             STAB_EDGE_CM = 60f, SWING_EDGE_CM = 30f, SWING_BALANCE_FLOOR = 0.5f, SWING_SCALE = 0.75f;
+    /*
+     * Hammer heads (modular/combat/Hammer), placeholders. A smash and a slam are scaled by the head's mass over the
+     * reference, capped; each costs stamina by that scale. A slam's ring is the radius times the scale's root, nothing
+     * under the minimum; it stretches the next swing and wears the tool.
+     */
+    public static final float SMASH_REFERENCE_MU = 18f, SMASH_MAX = 1.5f, SMASH_STAMINA = 30f;
+    public static final float SLAM_RADIUS = 4f, SLAM_MIN_RADIUS = 1f, SLAM_STAMINA = 30f, SLAM_RECOVERY = 1f, SLAM_WEAR = 3f;
+    /** Ticks of slow per Work of a hammer blow's impact, and the most it holds. */
+    public static final float STAGGER_TICKS_PER_WORK = 2f;
+    public static final int STAGGER_CAP_TICKS = 60;
+    /** A face this small (cm2) pierces the full share, one this big none; the dent it leaves, seconds; a face with no size axis. */
+    public static final float PIERCE_SHARE = 0.5f, PIERCE_FACE_FULL = 50f, PIERCE_FACE_NONE = 150f, FACE_DEFAULT_CM = 10f;
+    public static final int PIERCE_DENT_SECONDS = 4;
+    /*
+     * The thrust (modular/combat/BladeCharge): a point-blank stab with a weapon of the reference reach or more loses this
+     * share; a charge's damage is its stab fit over the reference, bounded.
+     */
+    public static final float CLOSE_PENALTY = 0.8f, CLOSE_REFERENCE_REACH = 0.6f;
+    public static final float CHARGE_REFERENCE_FIT = 0.45f, CHARGE_FIT_MIN = 0.25f, CHARGE_FIT_MAX = 1.3f;
     /** The share of damage a blow delivered the way the build cannot do at all keeps. */
     public static final float STRIKE_FLOOR = 0.5f;
     /** Invented. What each test rig can distinguish: the Impact Pendulum's step in toughness, the Strike Post's in work and in damage. */
@@ -408,8 +427,6 @@ public final class ModularTuning {
 
     // --- mace and shield ----------------------------------------------------------------------
 
-    /** A mace's smash is scaled by its mass over this: a heavy core head on a full haft, in kg. */
-    public static final float MACE_REFERENCE_MASS = 24f;
     /** The most damage a shield stops outright is this plus its face's competence. */
     public static final float SHIELD_BASE_CAPACITY = 6f;
 
@@ -646,7 +663,7 @@ public final class ModularTuning {
     /** Placeholder. Ticks the weapon is held up working a barb out of the target, per point of barb. */
     public static final int BARB_WITHDRAW_TICKS = 8;
     /** Placeholder. A spear build whose baked {@code BALANCE} (share of swing moment in the head) is below this is balanced for the hand and thrown on release; at or above it is head-heavy and charges. */
-    public static final float SPEAR_THROW_BALANCE = 0.45f;
+    public static final float THROW_BALANCE = 0.45f;
     /** Placeholder. Blocks a spear's pick grows a target's hitbox by each way: a long thin weapon forgives a little aim. Vanilla's own reach check allows a block's margin, so the server takes the blow. */
     public static final double SPEAR_PICK_MARGIN = 0.15;
     /** Placeholder. Each tine past the first costs this share of the thrust: every target takes {@code 1 / (1 + drag x (tines - 1))} of the blow. */

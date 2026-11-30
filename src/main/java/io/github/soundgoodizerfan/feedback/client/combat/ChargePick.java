@@ -3,7 +3,7 @@
 package io.github.soundgoodizerfan.feedback.client.combat;
 
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
-import io.github.soundgoodizerfan.feedback.modular.trait.SpearCharge;
+import io.github.soundgoodizerfan.feedback.modular.combat.BladeCharge;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -22,15 +22,15 @@ import net.minecraft.world.entity.projectile.ProjectileUtil;
  * the shape, never the block) and grows each target's hitbox by {@link ModularTuning#SPEAR_PICK_MARGIN}. The client picks, as vanilla's
  * does, and the blow is vanilla's attack on the entity found; the server's own reach check, which allows a block of margin, decides it.
  */
-final class SpearPick {
+final class ChargePick {
 
-    private SpearPick() {
+    private ChargePick() {
     }
 
     /** The entity the held spear strikes now, or null for no spear or nothing there (the caller then takes vanilla's pick). */
     @Nullable
     static Entity pick(Minecraft mc, Player player) {
-        if (mc.level == null || SpearCharge.of(player.getMainHandItem()).isEmpty())
+        if (mc.level == null || !io.github.soundgoodizerfan.feedback.combat.hit.Strike.stabs(player, player.getMainHandItem()))
             return null;
         double reach = player.entityInteractionRange();
         Vec3 eye = player.getEyePosition(), look = player.getViewVector(1f), end = eye.add(look.scale(reach));

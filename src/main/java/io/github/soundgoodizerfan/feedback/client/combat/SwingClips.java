@@ -186,7 +186,7 @@ public final class SwingClips {
         var design = ModularStacks.design(stack);
         if (design == null || ModularStacks.broken(stack))
             return false;
-        return io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.combat(stack) == ModularType.Family.SPEAR;
+        return io.github.soundgoodizerfan.feedback.modular.item.ModularHafted.canThrow(stack);
     }
 
     private static Paced layer(AbstractClientPlayer player) {

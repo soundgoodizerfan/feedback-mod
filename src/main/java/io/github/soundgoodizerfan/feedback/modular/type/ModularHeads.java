@@ -23,7 +23,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * @param wearLitres litres of the face's own wearing stock, which sets how long it lasts.
  * @param actions  what it does to a block it is used on ({@link ModularType#actions()}).
  * @param school   the treatise a face of this kind needs to be assembled ({@code weapons:1}), or empty; any build holding one is complex.
- * @param trait    the signature behaviour a face of this kind gives when no part variant gives one ({@code spear_charge} for a spear's head), with its numbers.
+ * @param trait    the signature behaviour a face of this kind gives when no part variant gives one, with its numbers.
  * @param role     the face definition's own wearing role: the litres, place on the haft and layer a face of this kind has.
  */
 public record ModularHeads(List<ModularType.Mine> mines, float strike, int cells, ModularType.Shaping shaping,

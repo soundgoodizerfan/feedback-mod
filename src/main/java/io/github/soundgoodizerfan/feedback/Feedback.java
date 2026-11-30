@@ -361,12 +361,12 @@ public class Feedback {
                 .playToClient(io.github.soundgoodizerfan.feedback.net.StanceSyncPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.StanceSyncPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.StanceSyncPayload::handle)
-                .playToServer(io.github.soundgoodizerfan.feedback.net.SpearChargePayload.TYPE,
-                        io.github.soundgoodizerfan.feedback.net.SpearChargePayload.STREAM_CODEC,
-                        io.github.soundgoodizerfan.feedback.net.SpearChargePayload::handle)
-                .playToClient(io.github.soundgoodizerfan.feedback.net.SpearStagePayload.TYPE,
-                        io.github.soundgoodizerfan.feedback.net.SpearStagePayload.STREAM_CODEC,
-                        io.github.soundgoodizerfan.feedback.net.SpearStagePayload::handle)
+                .playToServer(io.github.soundgoodizerfan.feedback.net.ChargePayload.TYPE,
+                        io.github.soundgoodizerfan.feedback.net.ChargePayload.STREAM_CODEC,
+                        io.github.soundgoodizerfan.feedback.net.ChargePayload::handle)
+                .playToClient(io.github.soundgoodizerfan.feedback.net.ChargeStagePayload.TYPE,
+                        io.github.soundgoodizerfan.feedback.net.ChargeStagePayload.STREAM_CODEC,
+                        io.github.soundgoodizerfan.feedback.net.ChargeStagePayload::handle)
                 .playToServer(io.github.soundgoodizerfan.feedback.net.CreativeSourcePayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.CreativeSourcePayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.CreativeSourcePayload::handle)

@@ -65,7 +65,6 @@ public final class ModularTraits {
         register("hook", new io.github.soundgoodizerfan.feedback.modular.trait.Hook());
         register("sounding", new io.github.soundgoodizerfan.feedback.modular.trait.Sounding());
         register("vein", new io.github.soundgoodizerfan.feedback.modular.trait.Vein());
-        register("spear_charge", new io.github.soundgoodizerfan.feedback.modular.trait.SpearCharge());
         // armour (worn; one line each)
         register("open_face", new io.github.soundgoodizerfan.feedback.modular.trait.OpenFace());
         register("closed_visor", new io.github.soundgoodizerfan.feedback.modular.trait.ClosedVisor());
@@ -84,13 +83,11 @@ public final class ModularTraits {
         register("scythe", new io.github.soundgoodizerfan.feedback.modular.trait.Scythe());
         register("billhook", new io.github.soundgoodizerfan.feedback.modular.trait.Billhook());
         register("reaping", new io.github.soundgoodizerfan.feedback.modular.trait.Reaping());
-        register("slam", new io.github.soundgoodizerfan.feedback.modular.trait.Slam());
         register("pierce", new io.github.soundgoodizerfan.feedback.modular.trait.Pierce());
         register("butcher", new io.github.soundgoodizerfan.feedback.modular.trait.Butcher());
         register("gun_rangefinder", new io.github.soundgoodizerfan.feedback.modular.trait.GunRangefinder());
         register("gun_laser", new io.github.soundgoodizerfan.feedback.modular.trait.GunLaser());
         register("line_cut", new io.github.soundgoodizerfan.feedback.modular.trait.LineCut());
-        register("smash", new io.github.soundgoodizerfan.feedback.modular.trait.SmashAttack());
         register("spring", new io.github.soundgoodizerfan.feedback.modular.trait.Spring());
         register("limb_handling", new io.github.soundgoodizerfan.feedback.modular.trait.Handling());
         register("recurve", new io.github.soundgoodizerfan.feedback.modular.trait.Recurve());
