@@ -63,9 +63,8 @@ public final class DamageClass {
         ModularType type = design == null ? null : ModularTypes.known(design.type());
         if (type == null)
             return null;
-        return switch (io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.combat(design, type)) {
-            case BLADE -> Kind.SLASH;
-            case SPEAR -> Kind.PIERCE;
+        return switch (io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.shape(design, type)) {
+            case BLADE, SPEAR -> io.github.soundgoodizerfan.feedback.combat.hit.Strike.stabs(p, hand) ? Kind.PIERCE : Kind.SLASH;
             case MACE, DIG -> Kind.BLUNT;
             default -> null;
         };

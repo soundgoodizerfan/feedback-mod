@@ -11,6 +11,8 @@
       "chip.limit",
       "durability",
       "balance",
+      "stab_fit",
+      "swing_fit",
       "joint",
       "mass",
       "corrosion",

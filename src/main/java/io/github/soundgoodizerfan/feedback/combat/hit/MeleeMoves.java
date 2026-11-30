@@ -54,9 +54,9 @@ public final class MeleeMoves {
         if (!(source.getEntity() instanceof ServerPlayer player) || source.getDirectEntity() != player
                 || !source.is(DamageTypes.PLAYER_ATTACK) || event.getNewDamage() <= 0f)
             return;
-        ModularType.Family family = SkillEarning.family(player.getMainHandItem());
         LivingEntity target = event.getEntity();
-        if (family == ModularType.Family.BLADE && Skills.unlocked(player, "blade_flourish")) {
+        ModularType.Family shape = io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.shape(player.getMainHandItem());
+        if ((shape == ModularType.Family.BLADE || shape == ModularType.Family.SPEAR) && Skills.unlocked(player, "blade_flourish")) {
             CombatState s = CombatState.of(player);
             if (s.phase() == CombatPhase.IDLE && s.ticksLeft() > 0)
                 CombatState.set(player, new CombatState(CombatPhase.IDLE, Math.max(0, s.ticksLeft() - MeleeTuning.FLOURISH_SHAVE), 0, s.iFrames()));
@@ -72,7 +72,7 @@ public final class MeleeMoves {
                 io.github.soundgoodizerfan.feedback.combat.skill.Rearms.on(player, io.github.soundgoodizerfan.feedback.combat.skill.SkillTree.Rearm.STAGGER);
             }
         }
-        if (family == ModularType.Family.SPEAR && player.isSprinting() && player.onGround()
+        if (Strike.stabs(player, player.getMainHandItem()) && player.isSprinting() && player.onGround()
                 && player.level().getGameTime() >= NEXT_VAULT.getOrDefault(player.getUUID(), 0L)
                 && Skills.unlocked(player, "spear_vault")) {
             NEXT_VAULT.put(player.getUUID(), player.level().getGameTime() + MeleeTuning.VAULT_COOLDOWN);

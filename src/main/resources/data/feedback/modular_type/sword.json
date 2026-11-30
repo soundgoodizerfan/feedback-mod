@@ -11,6 +11,8 @@
       "chip.limit",
       "durability",
       "balance",
+      "stab_fit",
+      "swing_fit",
       "joint",
       "mass",
       "corrosion",
@@ -69,6 +71,8 @@
             "mass": 0.9,
             "trait": "dash",
             "params": {
+              "stab": 0.7,
+              "swing": 1.2,
               "distance": 6,
               "dash_mult": 1.2,
               "width": 1,
@@ -87,6 +91,8 @@
             "mass": 0.65,
             "trait": "flurry",
             "params": {
+              "stab": 1.8,
+              "swing": 0.5,
               "window": 25,
               "bonus": 0.12,
               "max_stacks": 5
@@ -103,6 +109,8 @@
             "mass": 0.95,
             "trait": "hack",
             "params": {
+              "stab": 0.8,
+              "swing": 1.0,
               "unarmoured_mult": 1.4,
               "armoured_mult": 0.8,
               "sweep": 2,
@@ -136,6 +144,8 @@
             "mass": 1.0,
             "trait": "flourish",
             "params": {
+              "stab": 1.1,
+              "swing": 1.1,
               "crowd_mult": 1.2,
               "crowd": 2,
               "boost_ticks": 40

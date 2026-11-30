@@ -28,12 +28,13 @@ public final class Mail implements ModularTrait {
         if (!(event.getSource().getDirectEntity() instanceof LivingEntity attacker))
             return;
         ItemStack weapon = io.github.soundgoodizerfan.feedback.modular.combat.StrikeSource.weapon(attacker, event.getSource());
-        ModularType.Family family = io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.combat(weapon);
-        if (family == ModularType.Family.SPEAR)
+        ModularType.Family family = io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.shape(weapon);
+        boolean edged = family == ModularType.Family.BLADE || family == ModularType.Family.SPEAR;
+        if (edged && io.github.soundgoodizerfan.feedback.combat.hit.Strike.stabs(attacker, weapon))
             Billhook.open(wearer, attacker, params.get("pierce_bleed_seconds", 4f), params.get("pierce_bleed_damage", 1f));
-        if (family == ModularType.Family.MACE || (family == null && weapon.is(ItemTags.MACE_ENCHANTABLE)))
+        else if (family == ModularType.Family.MACE || (family == null && weapon.is(ItemTags.MACE_ENCHANTABLE)))
             event.setAmount(event.getAmount() * bluntMult(params));
-        else if (family == ModularType.Family.BLADE || (family == null && (weapon.is(ItemTags.SWORDS) || weapon.is(ItemTags.AXES))))
+        else if (edged || (family == null && (weapon.is(ItemTags.SWORDS) || weapon.is(ItemTags.AXES))))
             event.setAmount(event.getAmount() * slashMult(params));
     }
 

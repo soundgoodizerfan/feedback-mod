@@ -5,6 +5,8 @@
       "hardness",
       "edge_toughness",
       "durability",
+      "stab_fit",
+      "swing_fit",
       "joint",
       "mass",
       "corrosion",
@@ -88,6 +90,8 @@
             "rhythm": "h..t.h..t.h.",
             "trait": "pierce",
             "params": {
+              "stab": 1.3,
+              "swing": 1.0,
               "share": 0.3,
               "dent_seconds": 3
             },
@@ -103,6 +107,8 @@
             "rhythm": "t.t.h..t.t.h",
             "trait": "line_cut",
             "params": {
+              "stab": 1.0,
+              "swing": 1.1,
               "length": 2,
               "line_mult": 0.6,
               "main_mult": 0.9,

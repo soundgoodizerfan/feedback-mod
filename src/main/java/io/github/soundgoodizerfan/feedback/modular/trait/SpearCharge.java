@@ -104,7 +104,8 @@ public final class SpearCharge implements ModularTrait {
 
     @Override
     public void onAttack(LivingIncomingDamageEvent event, LivingEntity attacker, ItemStack weapon, Params params) {
-        if (charging || tining)
+        // A swung spear is a long blade: the close-range rule, the tines and the barb belong to the thrust.
+        if (charging || tining || !io.github.soundgoodizerfan.feedback.combat.hit.Strike.stabs(attacker, weapon))
             return;
         LivingEntity target = event.getEntity();
         Vec3 eye = attacker.getEyePosition();
@@ -310,7 +311,7 @@ public final class SpearCharge implements ModularTrait {
         var source = user instanceof Player p ? user.damageSources().playerAttack(p) : user.damageSources().mobAttack(user);
         charging = true;
         try {
-            target.hurt(source, damage);
+            io.github.soundgoodizerfan.feedback.combat.hit.Strike.thrust(() -> target.hurt(source, damage));
         } finally {
             charging = false;
         }

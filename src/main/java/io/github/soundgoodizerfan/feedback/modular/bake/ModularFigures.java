@@ -259,7 +259,14 @@ public record ModularFigures(List<Float> values, int step) {
         CLIP_FINE,
         // --- a bed's (family BED) ---
         /** A bed's warmth: how well its padding keeps the sleeper's heat in, 0 to 1. */
-        WARMTH;
+        WARMTH,
+        // --- how a melee build is best used ---
+        /** How well the build stabs, 0 to 1: a narrow point, a light short head, a long haft. 0 for a head with no point. */
+        STAB_FIT,
+        /** How well the build swings, 0 to 1: a long edge with its mass out front. */
+        SWING_FIT,
+        /** {@code Mu} of the front head alone. */
+        HEAD_MASS;
 
         /** Most attachments one module carries. */
         public static final int ATTACHMENTS = 4;
