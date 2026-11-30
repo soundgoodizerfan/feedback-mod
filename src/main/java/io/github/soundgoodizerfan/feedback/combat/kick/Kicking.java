@@ -10,7 +10,6 @@ import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
 import io.github.soundgoodizerfan.feedback.combat.grab.Grabbing;
 import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
 import io.github.soundgoodizerfan.feedback.combat.skill.Rearms;
-import io.github.soundgoodizerfan.feedback.combat.skill.SkillTree.Figure;
 import io.github.soundgoodizerfan.feedback.combat.skill.SkillTree.Rearm;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
@@ -43,7 +42,7 @@ public final class Kicking {
     }
 
     /** Staggers {@code target}, for less time if it wears poleyns. */
-    private static void stagger(LivingEntity target, int ticks, double slow) {
+    static void stagger(LivingEntity target, int ticks, double slow) {
         CombatTicker.stagger(target, Math.round(ticks * io.github.soundgoodizerfan.feedback.modular.trait.Poleyn.staggerMult(target)), slow);
     }
 
@@ -107,30 +106,15 @@ public final class Kicking {
         else if (ParryTuning.rawStaggerTicks(impact, mass) >= KickTuning.STAGGER_MIN_RAW)
             stagger(target, ParryTuning.staggerTicks(new Work(impact), mass), ParryTuning.STAGGER_SLOW);
         Rearms.on(player, Rearm.STAGGER);
-        boolean smash = Skills.unlocked(player, "wall_smash") && intoWall(target, dir);
-        if (smash) {
-            // The wall is the second hit; the armour the target carries goes into it with the body.
-            float slam = impact + BodyMass.armour(target) * KickTuning.WALL_JOULES_PER_ARMOUR_MU;
-            float bonus = Math.max(0f, 1 + Skills.modifier(player, Figure.KICK_WALL_BONUS));
-            stagger(target, Math.round(ParryTuning.staggerTicks(new Work(slam), mass) * bonus), ParryTuning.STAGGER_SLOW);
-            CombatCues.everyone(player, FSounds.FEEL_HEAVY.get(), FeelTuning.HEAVY_VOLUME, 0.8f);
-        }
         // Breach Kick: kick what is already broken. A target mid-stagger is put down; a steady one only shoves.
         if (broken && Skills.unlocked(player, "breach_kick")) {
             stagger(target, KickTuning.DOWN_TICKS, KickTuning.DOWN_SLOW);
             target.setDeltaMovement(target.getDeltaMovement().add(0, KickTuning.DOWN_POP, 0));
             target.hurtMarked = true;
         }
-        (guard || smash ? FeelTuning.HEAVY : FeelTuning.LIGHT).fire(player, target.getBoundingBox().getCenter());
-    }
-
-    /** Whether a block stands just past {@code target} along {@code dir}: what a shove would end against. */
-    private static boolean intoWall(LivingEntity target, Vec3 dir) {
-        Vec3 from = target.position().add(0, target.getBbHeight() / 2, 0);
-        Vec3 to = from.add(dir.scale(target.getBbWidth() / 2 + KickTuning.WALL_REACH));
-        return target.level().clip(new net.minecraft.world.level.ClipContext(from, to,
-                net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, target))
-                .getType() == net.minecraft.world.phys.HitResult.Type.BLOCK;
+        // What the body hits on its way, it takes then.
+        Launches.launch(player, target, Skills.unlocked(player, "wall_smash"));
+        (guard ? FeelTuning.HEAVY : FeelTuning.LIGHT).fire(player, target.getBoundingBox().getCenter());
     }
 
     /** Drops {@code target}'s guard and keeps it down for {@code ticks}: a player's shield goes on cooldown; a mob only lowers it. */

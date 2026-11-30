@@ -1,0 +1,264 @@
+// Copyright (C) 2026 soundgoodizerfan
+// SPDX-License-Identifier: GPL-3.0-or-later
+package io.github.soundgoodizerfan.feedback.combat.kick;
+
+import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
+import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
+import io.github.soundgoodizerfan.feedback.combat.skill.Rearms;
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillTree.Figure;
+import io.github.soundgoodizerfan.feedback.combat.skill.SkillTree.Rearm;
+import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
+import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
+import io.github.soundgoodizerfan.feedback.core.unit.Work;
+import io.github.soundgoodizerfan.feedback.registry.FSounds;
+
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * Bodies a kick has launched, watched until they hit something. A launched body takes its impact when it
+ * really meets a block or another creature, by its speed and mass there; a second creature it strikes takes
+ * a share, is shoved on and is watched in turn. Wall Smash adds the struck body's armour to the stagger of a
+ * wall impact. The floor is left to fall damage. Server only.
+ *
+ * <p>A mob's velocity is the server's own, read after each tick for the next. A player moves on their own
+ * client, so their speed is what their position did, never more than it was the tick before.
+ *
+ * <p>Watching a kicked body each tick and hurting it where it truly collides, creatures included, follows
+ * One Kick (LostPatrol, MIT, {@code KickManager.tickLiving}); no code is copied. Rejected: taking over the
+ * body's movement and AI, flying without drag, breaking and passing through blocks, damage from speed alone
+ * without mass.
+ */
+@EventBusSubscriber(modid = Feedback.MOD_ID)
+public final class Launches {
+
+    private static final class Flight {
+        final LivingEntity body;
+        final ServerPlayer kicker;
+        final boolean smash;
+        /** Every body this kick has already struck or launched, so one pair never collides twice. */
+        final Set<UUID> struck;
+        /** Horizontal blocks per tick the body is moving on the tick being judged. */
+        Vec3 velocity;
+        Vec3 last;
+        int ticks;
+
+        Flight(ServerPlayer kicker, LivingEntity body, boolean smash, Set<UUID> struck) {
+            this.kicker = kicker;
+            this.body = body;
+            this.smash = smash;
+            this.struck = struck;
+            this.velocity = body.getDeltaMovement().multiply(1, 0, 1);
+            this.last = body.position();
+            struck.add(body.getUUID());
+        }
+    }
+
+    private static final Map<UUID, Flight> FLIGHTS = new LinkedHashMap<>();
+
+    private Launches() {
+    }
+
+    /** Watches {@code body}, which {@code kicker}'s kick has just given its velocity. */
+    static void launch(ServerPlayer kicker, LivingEntity body, boolean smash) {
+        start(new Flight(kicker, body, smash, new HashSet<>(List.of(kicker.getUUID()))));
+    }
+
+    private static void start(Flight f) {
+        if (!f.body.isAlive() || f.velocity.length() < KickTuning.IMPACT_MIN_SPEED)
+            return;
+        FLIGHTS.put(f.body.getUUID(), f);
+        Feedback.LOGGER.info("[kick] launch body={} speed={} mass={} smash={}", f.body.getScoreboardName(),
+                f.velocity.length(), ParryTuning.standInMass(f.body), f.smash);
+    }
+
+    @SubscribeEvent
+    public static void onTick(ServerTickEvent.Post event) {
+        if (FLIGHTS.isEmpty())
+            return;
+        // A copy: a body struck by a flying one starts a flight of its own mid-loop.
+        for (Flight f : new ArrayList<>(FLIGHTS.values()))
+            if (FLIGHTS.get(f.body.getUUID()) == f && !tick(f))
+                FLIGHTS.remove(f.body.getUUID(), f);
+    }
+
+    /** Judges one tick of a flight; false once it is over. */
+    private static boolean tick(Flight f) {
+        LivingEntity body = f.body;
+        if (!body.isAlive() || body.isRemoved() || body.isPassenger() || body.isInWater() || body.onClimbable()
+                || ++f.ticks > KickTuning.FLIGHT_MAX_TICKS || f.velocity.length() < KickTuning.IMPACT_MIN_SPEED)
+            return false;
+        Vec3 step = body.position().subtract(f.last).multiply(1, 0, 1);
+        f.last = body.position();
+        // A jump too long for one tick's flight is a teleport, not a collision course.
+        if (step.length() > KickTuning.FLIGHT_MAX_STEP)
+            return false;
+        LivingEntity other = met(f, step);
+        if (other != null && collide(f, other))
+            return f.velocity.length() >= KickTuning.IMPACT_MIN_SPEED;
+        Vec3 blocked = blocked(body, f.velocity);
+        if (blocked.length() >= KickTuning.IMPACT_MIN_SPEED) {
+            wall(f, blocked);
+            return false;
+        }
+        // A glance off a side wall: that part of the motion is gone.
+        Vec3 free = f.velocity.subtract(blocked);
+        Vec3 next;
+        if (body instanceof Player) {
+            if (step.length() < KickTuning.FLIGHT_STILL_STEP)
+                next = free.scale(KickTuning.FLIGHT_DRAG);
+            else if (step.dot(free) <= 0)
+                return false;
+            else
+                next = step.normalize().scale(Math.min(step.length(), free.length()));
+        } else {
+            next = body.getDeltaMovement().multiply(1, 0, 1);
+            if (next.dot(free) <= 0)
+                return false;
+        }
+        f.velocity = next;
+        return true;
+    }
+
+    /** The part of {@code velocity} that runs straight into a block {@code body} is against, low steps aside. */
+    private static Vec3 blocked(LivingEntity body, Vec3 velocity) {
+        AABB box = body.getBoundingBox();
+        double lift = Math.min(KickTuning.IMPACT_STEP_OVER, box.getYsize() * 0.5);
+        AABB probe = new AABB(box.minX, box.minY + lift, box.minZ, box.maxX, box.maxY, box.maxZ);
+        double x = Math.abs(velocity.x) > 1e-3 && touches(body, probe.move(Math.signum(velocity.x) * KickTuning.IMPACT_TOUCH, 0, 0))
+                ? velocity.x : 0;
+        double z = Math.abs(velocity.z) > 1e-3 && touches(body, probe.move(0, 0, Math.signum(velocity.z) * KickTuning.IMPACT_TOUCH))
+                ? velocity.z : 0;
+        return new Vec3(x, 0, z);
+    }
+
+    private static boolean touches(LivingEntity body, AABB box) {
+        return body.level().getBlockCollisions(body, box).iterator().hasNext();
+    }
+
+    /** The nearest creature ahead that the body's path over the last tick swept through, or null. */
+    private static LivingEntity met(Flight f, Vec3 step) {
+        LivingEntity body = f.body;
+        AABB swept = body.getBoundingBox().expandTowards(step.scale(-1)).inflate(KickTuning.BODY_GRACE);
+        Vec3 from = body.position().subtract(step);
+        LivingEntity best = null;
+        double bestDist = Double.MAX_VALUE;
+        for (LivingEntity e : body.level().getEntitiesOfClass(LivingEntity.class, swept, e -> e != body && e.isAlive() && !e.isSpectator()
+                && !(e instanceof ArmorStand stand && stand.isMarker()) && !f.struck.contains(e.getUUID()) && !e.isPassengerOfSameVehicle(body))) {
+            Vec3 to = e.position().subtract(from);
+            double dist = to.horizontalDistanceSqr();
+            if (to.multiply(1, 0, 1).dot(f.velocity) > 0 && dist < bestDist) {
+                bestDist = dist;
+                best = e;
+            }
+        }
+        return best;
+    }
+
+    /**
+     * The flying body meets {@code other}: the energy lost between the two is split over both, they go on together at
+     * their shared momentum, and the one struck is watched in turn. False if they were not closing fast enough to matter.
+     */
+    private static boolean collide(Flight f, LivingEntity other) {
+        LivingEntity body = f.body;
+        double speed = f.velocity.length();
+        Vec3 dir = f.velocity.scale(1 / speed);
+        // The server holds no real velocity for a player: a player struck is taken as standing.
+        double theirs = other instanceof Player ? 0 : other.getDeltaMovement().multiply(1, 0, 1).dot(dir);
+        double closing = speed - theirs;
+        if (closing < KickTuning.IMPACT_MIN_SPEED)
+            return false;
+        float mine = ParryTuning.standInMass(body), their = ParryTuning.standInMass(other);
+        float work = work(mine * their / (mine + their), closing);
+        double together = Math.max(0, (mine * speed + their * theirs) / (mine + their));
+        f.struck.add(other.getUUID());
+        Vec3 on = dir.scale(together);
+        Feedback.LOGGER.info("[kick] body hit body={} other={} closing={} work={} together={}", body.getScoreboardName(),
+                other.getScoreboardName(), closing, work, together);
+        body.setDeltaMovement(on.x, body.getDeltaMovement().y, on.z);
+        body.hurtMarked = true;
+        other.setDeltaMovement(on.x, Math.max(other.getDeltaMovement().y, KickTuning.BODY_POP), on.z);
+        other.hurtMarked = true;
+        strike(f.kicker, body, work / 2, 0);
+        // The bystander's loot and experience are the kicker's, as the kicked body's already are.
+        other.setLastHurtByPlayer(f.kicker);
+        strike(f.kicker, other, work / 2, 0);
+        cue(other, FSounds.FEEL_HEAVY.get(), 1f);
+        f.velocity = on;
+        start(new Flight(f.kicker, other, f.smash, f.struck));
+        return true;
+    }
+
+    /** The flying body meets a block with {@code blocked} of its velocity: all of that energy goes into the body. */
+    private static void wall(Flight f, Vec3 blocked) {
+        LivingEntity body = f.body;
+        float mass = ParryTuning.standInMass(body);
+        float work = work(mass, blocked.length());
+        float armour = f.smash ? BodyMass.armour(body) * KickTuning.WALL_JOULES_PER_ARMOUR_MU : 0f;
+        Feedback.LOGGER.info("[kick] wall hit body={} speed={} work={} smash={}", body.getScoreboardName(), blocked.length(), work, f.smash);
+        Vec3 delta = body.getDeltaMovement();
+        body.setDeltaMovement(blocked.x != 0 ? 0 : delta.x, delta.y, blocked.z != 0 ? 0 : delta.z);
+        if (f.smash) {
+            // The wall is the second hit; the armour the target carries goes into it with the body.
+            strike(f.kicker, body, work, -1);
+            float bonus = Math.max(0f, 1 + Skills.modifier(f.kicker, Figure.KICK_WALL_BONUS));
+            Kicking.stagger(body, Math.round(ParryTuning.staggerTicks(new Work(work + armour), mass) * bonus), ParryTuning.STAGGER_SLOW);
+            Rearms.on(f.kicker, Rearm.STAGGER);
+            FeelTuning.HEAVY.fire(f.kicker, body.getBoundingBox().getCenter());
+        } else
+            strike(f.kicker, body, work, 0);
+        cue(body, FSounds.CAST_SLAM.get(), f.smash ? 0.8f : 1.1f);
+    }
+
+    /** Work of a collision of {@code mass} Mu closing at {@code speed} blocks per tick. */
+    private static float work(float mass, double speed) {
+        return (float) (KickTuning.IMPACT_WORK_PER_MU_SPEED2 * mass * speed * speed);
+    }
+
+    /**
+     * {@code work} of a collision put into {@code victim}: damage at the one Work-to-damage rate, and a stagger if it is
+     * large against the body's mass ({@code staggerBelow} 0), or no stagger from here ({@code -1}).
+     */
+    private static void strike(ServerPlayer kicker, LivingEntity victim, float work, int stagger) {
+        float damage = work * KickTuning.IMPACT_DAMAGE_EFFICIENCY / ParryTuning.WORK_PER_DAMAGE;
+        float mass = ParryTuning.standInMass(victim);
+        if (damage >= KickTuning.IMPACT_MIN_DAMAGE) {
+            Vec3 keep = victim.getDeltaMovement();
+            victim.invulnerableTime = 0;
+            victim.hurt(victim.damageSources().flyIntoWall(), damage);
+            victim.setDeltaMovement(keep);
+        }
+        if (stagger >= 0 && victim.isAlive() && ParryTuning.rawStaggerTicks(work, mass) >= KickTuning.STAGGER_MIN_RAW) {
+            Kicking.stagger(victim, ParryTuning.staggerTicks(new Work(work), mass), ParryTuning.STAGGER_SLOW);
+            Rearms.on(kicker, Rearm.STAGGER);
+        }
+    }
+
+    private static void cue(LivingEntity at, SoundEvent sound, float pitch) {
+        at.level().playSound(null, at.getX(), at.getY(), at.getZ(), sound, SoundSource.PLAYERS, 1f, pitch);
+    }
+
+    @SubscribeEvent
+    public static void onStopped(ServerStoppedEvent event) {
+        FLIGHTS.clear();
+    }
+}
