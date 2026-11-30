@@ -78,6 +78,10 @@ public final class KickTuning {
     /** Dust trail: work left in a flying body per particle a tick (under one, none), and the most a tick. */
     public static final float TRAIL_WORK_PER_PARTICLE = 12f;
     public static final int TRAIL_MAX = 8;
+    /** Tumble: blocks per tick at launch from which a body is drawn spinning. */
+    public static final double TUMBLE_MIN_SPEED = 1.0;
+    /** Tumble: degrees a tick per block per tick of launch speed, and the slowest and fastest spin. */
+    public static final float TUMBLE_DEG_PER_SPEED = 22f, TUMBLE_MIN_DEG = 18f, TUMBLE_MAX_DEG = 36f;
     /** Wall Smash: work each Mu of the target's worn armour adds to the stagger when it meets the wall (the armour is carried into it). */
     public static final float WALL_JOULES_PER_ARMOUR_MU = 3f;
     /** Breach Kick: ticks a knocked-down target stays down, the upward pop it takes, and its speed lost while down (all of it). */

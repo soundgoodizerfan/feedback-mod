@@ -55,6 +55,13 @@ public final class CombatPoseTuning {
     /** Ticks at which the foot arrives, starts back, and is gone; they follow the clip's keyframes. */
     static final float KICK_STRIKE_TICKS= 3f, KICK_HOLD_TICKS = 5f, KICK_END_TICKS = 9f;
 
+    // ---- a launched body's tumble ({@link KickTumble}) ----
+
+    /** Ticks before the ground can end a tumble, and the longest one. */
+    static final int TUMBLE_GRACE_TICKS = 4, TUMBLE_MAX_TICKS = 30;
+    /** Least degrees a tick at which a landing body finishes its turn upright. */
+    static final float TUMBLE_SETTLE_DEG = 45f;
+
     // ---- stagger ----
 
     /** Backward pitch of the body at the start of a stagger, degrees. */

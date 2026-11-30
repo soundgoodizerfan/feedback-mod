@@ -18,6 +18,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.player.Player;
@@ -91,6 +93,16 @@ public final class Launches {
         FLIGHTS.put(f.body.getUUID(), f);
         Feedback.LOGGER.info("[kick] launch body={} speed={} mass={} smash={}", f.body.getScoreboardName(),
                 f.velocity.length(), ParryTuning.standInMass(f.body), f.smash);
+        double speed = f.velocity.length();
+        if (speed >= KickTuning.TUMBLE_MIN_SPEED)
+            tumble(f.body, f.velocity.scale(1 / speed), (float) Mth.clamp(speed * KickTuning.TUMBLE_DEG_PER_SPEED,
+                    KickTuning.TUMBLE_MIN_DEG, KickTuning.TUMBLE_MAX_DEG));
+    }
+
+    /** Tells everyone who sees {@code body} to draw it spinning as it flies along {@code dir}, or upright again at a {@code rate} of 0. */
+    private static void tumble(LivingEntity body, Vec3 dir, float rate) {
+        PacketDistributor.sendToPlayersTrackingEntityAndSelf(body,
+                new KickTumblePayload(body.getId(), (float) dir.x, (float) dir.z, rate));
     }
 
     @SubscribeEvent
@@ -235,6 +247,8 @@ public final class Launches {
         Vec3 at = body.getBoundingBox().getCenter().add(into.scale(body.getBbWidth() / 2));
         KickFx.ring((ServerLevel) body.level(), at, into, work + armour, body.level().getBlockState(BlockPos.containing(at.add(into.scale(0.15)))));
         cue(body, FSounds.CAST_SLAM.get(), f.smash ? 0.8f : 1.1f);
+        // Whatever stops the flight stops the spin.
+        tumble(body, into, 0f);
     }
 
     /** Work of a collision of {@code mass} Mu closing at {@code speed} blocks per tick. */
