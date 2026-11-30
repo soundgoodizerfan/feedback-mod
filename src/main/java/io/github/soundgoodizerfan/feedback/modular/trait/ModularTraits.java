@@ -216,10 +216,7 @@ public final class ModularTraits {
      * first other part's in role order (a sword's guard can be a blocking one).
      */
     public static Optional<ModularType.Variant> traitVariant(ModularDesign design, ModularType type) {
-        List<String> order = new java.util.ArrayList<>(type.order());
-        order.remove(type.primary());
-        order.add(0, type.primary());
-        for (String key : order) {
+        for (String key : primaryFirst(type)) {
             ModularDesign.Part part = design.part(key);
             ModularType.Role role = type.roles().get(key);
             if (part == null || role == null)
@@ -292,13 +289,42 @@ public final class ModularTraits {
     public static List<Active> actives(ModularDesign design, ModularType type) {
         List<Active> out = new ArrayList<>(2);
         of(design, type).ifPresent(out::add);
-        List<Active> more = new ArrayList<>(addons(design, type));
+        List<Active> more = new ArrayList<>(variants(design, type));
+        more.addAll(addons(design, type));
         more.addAll(bands(design, type));
         for (Active a : more)
             if (out.stream().noneMatch(o -> o.id().equals(a.id())))
                 out.add(a);
         perks(design, out);
         return out;
+    }
+
+    /**
+     * Every trait any part's variant names, each id of a comma-separated list, the primary part's first: a blade's shape and its
+     * guard both act.
+     */
+    private static List<Active> variants(ModularDesign design, ModularType type) {
+        ModularType view = ModularFaces.view(type, design);
+        Map<String, Active> out = new java.util.LinkedHashMap<>();
+        for (String key : primaryFirst(view)) {
+            ModularDesign.Part part = design.part(key);
+            ModularType.Role role = view.roles().get(key);
+            if (part != null && role != null)
+                role.variant(part).ifPresent(v -> add(out, v.trait(), v.params()));
+        }
+        return List.copyOf(out.values());
+    }
+
+    private static List<String> primaryFirst(ModularType type) {
+        List<String> order = new ArrayList<>(type.order());
+        order.remove(type.primary());
+        order.add(0, type.primary());
+        return order;
+    }
+
+    /** The first of {@code stack}'s active traits that is a {@code kind}: ask this, never whether the primary trait is one. */
+    public static Optional<Active> find(ItemStack stack, Class<? extends ModularTrait> kind) {
+        return actives(stack).stream().filter(a -> kind.isInstance(a.trait())).findFirst();
     }
 
     /** The litres of the filled roles of {@code stack} that name the trait {@code id}: how much of an addon is fitted. */
@@ -357,10 +383,7 @@ public final class ModularTraits {
     /** As {@link #allOf(ItemStack)} for a design and its type: what the bake of a gun applies. */
     public static List<Active> allOf(ModularDesign design, ModularType type) {
         Map<String, Active> out = new java.util.LinkedHashMap<>();
-        List<String> order = new ArrayList<>(type.order());
-        order.remove(type.primary());
-        order.add(0, type.primary());
-        for (String key : order) {
+        for (String key : primaryFirst(type)) {
             ModularDesign.Part part = design.part(key);
             ModularType.Role role = type.roles().get(key);
             if (part == null || role == null)
@@ -470,20 +493,27 @@ public final class ModularTraits {
         return InteractionResultHolder.pass(stack);
     }
 
+    /** The trait that holds the use: the first active one with a use duration, else the primary. */
+    private static Optional<Active> using(ItemStack stack) {
+        return actives(stack).stream().filter(a -> a.trait().useDuration(stack, a.params()) > 0).findFirst().or(() -> of(stack));
+    }
+
     public static int useDuration(ItemStack stack) {
-        return of(stack).map(a -> a.trait().useDuration(stack, a.params())).orElse(0);
+        return using(stack).map(a -> a.trait().useDuration(stack, a.params())).orElse(0);
     }
 
     public static UseAnim useAnimation(ItemStack stack) {
-        return of(stack).map(a -> a.trait().useAnimation(stack, a.params())).orElse(UseAnim.NONE);
+        return using(stack).map(a -> a.trait().useAnimation(stack, a.params())).orElse(UseAnim.NONE);
     }
 
+    /** Every active trait ticks while the item is held in use, whichever of them started it. */
     public static void onUseTick(Level level, LivingEntity user, ItemStack stack, int remaining) {
-        of(stack).ifPresent(a -> a.trait().onUseTick(level, user, stack, remaining, a.params()));
+        for (Active a : actives(stack))
+            a.trait().onUseTick(level, user, stack, remaining, a.params());
     }
 
     public static void releaseUsing(ItemStack stack, Level level, LivingEntity user, int remaining) {
-        of(stack).ifPresent(a -> a.trait().releaseUsing(stack, level, user, remaining, a.params()));
+        using(stack).ifPresent(a -> a.trait().releaseUsing(stack, level, user, remaining, a.params()));
     }
 
     // --- worn traits ----------------------------------------------------------------------------

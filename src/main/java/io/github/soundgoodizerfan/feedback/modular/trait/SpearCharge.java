@@ -17,6 +17,7 @@ import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
+import io.github.soundgoodizerfan.feedback.modular.type.ModularFaces;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.net.SpearStagePayload;
@@ -215,7 +216,7 @@ public final class SpearCharge implements ModularTrait {
 
     /** The spear trait's numbers if {@code stack} is a spear, for the client's key handling. */
     public static java.util.Optional<Params> of(ItemStack stack) {
-        return ModularTraits.of(stack).filter(a -> a.trait() instanceof SpearCharge && !thrower(stack)).map(ModularTraits.Active::params);
+        return ModularTraits.find(stack, SpearCharge.class).filter(a -> !thrower(stack)).map(ModularTraits.Active::params);
     }
 
     /** The client holds (or lets go of) the use key. Starts, refreshes or ends the sender's charge. */
@@ -327,7 +328,7 @@ public final class SpearCharge implements ModularTrait {
         ModularDesign design = ModularStacks.design(weapon);
         ModularType type = design == null ? null : ModularTypes.known(design.type());
         ModularFigures figures = ModularStacks.figures(weapon);
-        float strike = type == null ? 1f : type.strike();
+        float strike = type == null ? 1f : ModularFaces.view(type, design).strike();
         float mass = figures == null ? params.get("ref_mass", 2f) : figures.get(Fig.MASS);
         return params.get("damage_mult", 0.6f) * strike * (float) Math.sqrt(mass / params.get("ref_mass", 2f)) * speed;
     }
@@ -365,7 +366,7 @@ public final class SpearCharge implements ModularTrait {
 
         @SubscribeEvent
         public static void onCrit(CriticalHitEvent event) {
-            if (ModularTraits.of(event.getEntity().getMainHandItem()).filter(a -> a.trait() instanceof SpearCharge).isPresent())
+            if (ModularTraits.find(event.getEntity().getMainHandItem(), SpearCharge.class).isPresent())
                 event.setCriticalHit(false);
         }
     }

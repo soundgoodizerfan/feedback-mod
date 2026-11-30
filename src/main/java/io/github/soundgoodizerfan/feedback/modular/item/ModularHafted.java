@@ -204,7 +204,7 @@ public class ModularHafted extends MaceItem implements Modular, HandTool {
         ItemStack stack = context.getItemInHand();
         if (!result.consumesAction() || context.getLevel().isClientSide || player == null || player.isShiftKeyDown())
             return;
-        ModularTraits.of(stack).filter(a -> a.trait() instanceof io.github.soundgoodizerfan.feedback.modular.trait.Kama).ifPresent(a -> {
+        ModularTraits.find(stack, io.github.soundgoodizerfan.feedback.modular.trait.Kama.class).ifPresent(a -> {
             for (BlockPos spot : io.github.soundgoodizerfan.feedback.modular.trait.Kama.extra(context, a.params())) {
                 if (ModularStacks.broken(stack))
                     break;
@@ -219,7 +219,7 @@ public class ModularHafted extends MaceItem implements Modular, HandTool {
     // --- what it does to creatures --------------------------------------------------------------
 
     private static boolean smashes(ItemStack stack) {
-        return ModularTraits.of(stack).filter(a -> a.trait() instanceof SmashAttack).isPresent();
+        return ModularTraits.find(stack, SmashAttack.class).isPresent();
     }
 
     @Override
@@ -265,7 +265,7 @@ public class ModularHafted extends MaceItem implements Modular, HandTool {
     /** Whether the front face is a spear's and is thrown rather than charged: a spring on it, or a build balanced for the hand ({@link SpearCharge#thrower}). */
     private static boolean thrown(ItemStack stack) {
         return ModularFaces.combat(stack) == ModularType.Family.SPEAR
-                && (SpearCharge.thrower(stack) || ModularTraits.of(stack).map(a -> !(a.trait() instanceof SpearCharge)).orElse(true));
+                && (SpearCharge.thrower(stack) || ModularTraits.find(stack, SpearCharge.class).isEmpty());
     }
 
     @Override
@@ -338,7 +338,7 @@ public class ModularHafted extends MaceItem implements Modular, HandTool {
         if (ModularStacks.broken(stack))
             return false;
         if (ability == ItemAbilities.SHIELD_BLOCK)
-            return ModularTraits.of(stack).filter(a -> a.trait() instanceof io.github.soundgoodizerfan.feedback.modular.trait.Blocking).isPresent();
+            return ModularTraits.find(stack, io.github.soundgoodizerfan.feedback.modular.trait.Blocking.class).isPresent();
         Set<String> acts = ModularFaces.actions(stack);
         if (ability == ItemAbilities.AXE_STRIP)
             return acts.contains("strip");

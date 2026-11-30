@@ -323,12 +323,7 @@ public final class UpswingSwing {
         if (two)
             hand = AnimatedHand.TWO_HANDED;
         String side = right ? "right" : "left";
-        // An axe is a dig-family tool but swings as a blade (it is the first weapon, before any Tool Table).
-        // An axe face is a dig-family face that swings as a blade (it is the first weapon, before any bench).
-        var family = io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.combat(held);
-        if (family == ModularType.Family.DIG && io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.actions(held).contains("strip"))
-            family = ModularType.Family.BLADE;
-        return switch (family) {
+        return switch (io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.shape(held)) {
             case BLADE -> two
                     ? new Swing("bettercombat:two_handed_slash_horizontal_" + side, hand, arm, delay,
                             windup, "bettercombat:claymore_swing")

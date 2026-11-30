@@ -44,7 +44,7 @@ public record WeaponProfile(float burst, float tempo, float precision, float ste
             return NONE;
         var design = ModularStacks.design(hand);
         ModularType type = design == null ? null : ModularTypes.known(design.type());
-        boolean strikes = type != null && switch (type.family()) {
+        boolean strikes = type != null && switch (io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.combat(design, type)) {
             case BLADE, MACE, SPEAR, DIG -> true;
             default -> false;
         };

@@ -143,7 +143,7 @@ public final class WeaponPose {
         ModularType type = ModularTypes.known(design.type());
         if (type == null)
             return null;
-        String pose = switch (type.family()) {
+        String pose = switch (io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.combat(design, type)) {
             case BLADE -> Wielding.isTwoHanded(held) ? "pose_two_handed_sword" : null;
             case MACE -> Wielding.isTwoHanded(held) ? "pose_two_handed_heavy" : null;
             case SPEAR -> "pose_two_handed_polearm";

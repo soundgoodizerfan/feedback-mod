@@ -42,18 +42,9 @@ public record ParryStats(int window, int recovery, float coneHalfDeg, float mass
                 .map(st -> io.github.soundgoodizerfan.feedback.combat.skill.Skills.tune(who, st));
     }
 
-    /** The family a weapon of {@code design} parries as: a hafted build's front face's, and an axe face (dig-family) parries as a blade. */
-    public static ModularType.Family family(io.github.soundgoodizerfan.feedback.modular.type.ModularDesign design, ModularType type) {
-        ModularType.Family family = type.family() == ModularType.Family.HAFTED
-                ? io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.combat(design, type) : type.family();
-        if (family == ModularType.Family.DIG && io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.actions(design, type).contains("strip"))
-            family = ModularType.Family.BLADE;
-        return family;
-    }
-
     /** Whether a build of {@code design} parries with a blow (a blade, mace or spear): the families that read {@link ParryTuning#profile}. */
     public static boolean melee(io.github.soundgoodizerfan.feedback.modular.type.ModularDesign design, ModularType type) {
-        ModularType.Family family = family(design, type);
+        ModularType.Family family = io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.shape(design, type);
         return family == ModularType.Family.BLADE || family == ModularType.Family.MACE || family == ModularType.Family.SPEAR;
     }
 
@@ -103,11 +94,12 @@ public record ParryStats(int window, int recovery, float coneHalfDeg, float mass
         ModularType type = ModularTypes.known(design.type());
         if (type == null)
             return Optional.empty();
-        ModularType.Family family = family(design, type);
+        ModularType.Family family = io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.shape(design, type);
         if (family != ModularType.Family.BLADE && family != ModularType.Family.MACE
                 && family != ModularType.Family.SPEAR && family != ModularType.Family.SHIELD)
             return Optional.empty();
-        ModularTraits.Active trait = family == ModularType.Family.SHIELD ? ModularTraits.of(stack).orElse(null) : null;
+        java.util.List<ModularTraits.Active> shield = family == ModularType.Family.SHIELD ? ModularTraits.actives(stack) : java.util.List.of();
+        ModularTraits.Active trait = shield.stream().filter(a -> a.id().equals("parry") || a.id().equals("deflect")).findFirst().orElse(null);
         boolean parries = trait != null && trait.id().equals("parry"), deflects = trait != null && trait.id().equals("deflect");
         if (family == ModularType.Family.SHIELD && !parries && !deflects)
             return Optional.empty();
