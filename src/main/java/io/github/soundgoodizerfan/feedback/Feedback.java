@@ -415,6 +415,9 @@ public class Feedback {
                 .playToClient(io.github.soundgoodizerfan.feedback.combat.kick.KickRecoilPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.combat.kick.KickRecoilPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.combat.kick.KickRecoilPayload::handle)
+                .playToClient(io.github.soundgoodizerfan.feedback.combat.kick.KickTumblePayload.TYPE,
+                        io.github.soundgoodizerfan.feedback.combat.kick.KickTumblePayload.STREAM_CODEC,
+                        io.github.soundgoodizerfan.feedback.combat.kick.KickTumblePayload::handle)
                 .playToClient(io.github.soundgoodizerfan.feedback.net.GunTracerPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.GunTracerPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.GunTracerPayload::handle)
