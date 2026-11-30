@@ -70,6 +70,14 @@ public final class KickTuning {
     public static final double RECOIL_SPEED = 0.6, RECOIL_LIFT = 0.25;
     /** Recoil: how many times the kicker's own mass (armour counted) a creature must be before it throws the kicker back. */
     public static final float RECOIL_MASS_RATIO = 1.5f;
+    /** Dust ring: work per particle, and the fewest and most particles in a ring. */
+    public static final float RING_WORK_PER_PARTICLE = 5f;
+    public static final int RING_MIN = 8, RING_MAX = 48;
+    /** Dust ring: speed its dust flies out, blocks per tick, at no work, per point of work, and at most. */
+    public static final double RING_SPEED = 0.06, RING_SPEED_PER_WORK = 0.0015, RING_SPEED_MAX = 0.5;
+    /** Dust trail: work left in a flying body per particle a tick (under one, none), and the most a tick. */
+    public static final float TRAIL_WORK_PER_PARTICLE = 12f;
+    public static final int TRAIL_MAX = 8;
     /** Wall Smash: work each Mu of the target's worn armour adds to the stagger when it meets the wall (the armour is carried into it). */
     public static final float WALL_JOULES_PER_ARMOUR_MU = 3f;
     /** Breach Kick: ticks a knocked-down target stays down, the upward pop it takes, and its speed lost while down (all of it). */

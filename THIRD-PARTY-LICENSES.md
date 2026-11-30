@@ -1476,3 +1476,5 @@ Per-aspect essentia (2026-11-25, `scripts/gen_essentia_materials.py`, `process/C
 Collisions, in `combat/kick/Launches`: taken, watching a kicked body each tick and hurting it where it really collides, creatures included. Rejected: taking over the body's movement and AI, flight without drag, breaking and passing through blocks, damage from speed without mass.
 
 Recoil, in `combat/kick/Kicking.recoil`: taken, throwing the kicker back off what they struck. Rejected: a reaction along the full look (kicking downward to fly), an impulse from the kick's speed without the masses.
+
+Dust, in `combat/kick/KickFx`: taken, a ring of dust at contact and a trail behind a launched body. Rejected: its particle types and sprites (vanilla particles instead), the shock cone, the debris entities.
