@@ -45,7 +45,7 @@ public record WeaponProfile(float burst, float tempo, float precision, float ste
         var design = ModularStacks.design(hand);
         ModularType type = design == null ? null : ModularTypes.known(design.type());
         boolean strikes = type != null && switch (io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.combat(design, type)) {
-            case BLADE, MACE, SPEAR, DIG -> true;
+            case BLADE, HAMMER, DIG -> true;
             default -> false;
         };
         return strikes ? of(hand) : NONE;
@@ -78,7 +78,7 @@ public record WeaponProfile(float burst, float tempo, float precision, float ste
         type = ModularFaces.view(type, design); // a hafted plan fights as its front face
         return switch (type.family()) {
             case BOW, CROSSBOW -> bow(f);
-            case BLADE, MACE, SPEAR, DIG -> melee(f);
+            case BLADE, HAMMER, DIG -> melee(f);
             default -> NONE;
         };
     }

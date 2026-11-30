@@ -39,7 +39,7 @@ public record VillagerView(boolean wanderer, int level, int xp, int xpMax, int s
     }
 
     /** @param pay emeralds a Good delivery pays before saturation, which depends on the material it is made of; @param asks the parts a tool order names */
-    public record OrderView(ResourceLocation type, int pay, List<TermView> terms, List<Order.Ask> asks) {
+    public record OrderView(ResourceLocation type, int pay, List<TermView> terms, List<Order.Ask> asks, String variant) {
     }
 
     /** @param id index in the goods table, which the server checks a purchase against; @param locked the villager wants more standing before selling it; @param left how many are still for sale today */
@@ -69,6 +69,7 @@ public record VillagerView(boolean wanderer, int level, int xp, int xpMax, int s
         b.writeVarInt(v.orders.size());
         for (OrderView o : v.orders) {
             b.writeResourceLocation(o.type());
+            b.writeUtf(o.variant());
             b.writeVarInt(o.pay());
             b.writeVarInt(o.terms().size());
             for (TermView t : o.terms()) {
@@ -120,6 +121,7 @@ public record VillagerView(boolean wanderer, int level, int xp, int xpMax, int s
         List<OrderView> orders = new ArrayList<>();
         for (int i = 0; i < n; i++) {
             ResourceLocation type = b.readResourceLocation();
+            String variant = b.readUtf();
             int pay = b.readVarInt();
             int k = b.readVarInt();
             List<TermView> terms = new ArrayList<>();
@@ -132,7 +134,7 @@ public record VillagerView(boolean wanderer, int level, int xp, int xpMax, int s
                 asks.add(b.readBoolean() ? new Order.Ask(role, b.readResourceLocation(), null)
                         : new Order.Ask(role, null, io.github.soundgoodizerfan.feedback.process.Material.Kind.values()[b.readVarInt()]));
             }
-            orders.add(new OrderView(type, pay, List.copyOf(terms), List.copyOf(asks)));
+            orders.add(new OrderView(type, pay, List.copyOf(terms), List.copyOf(asks), variant));
         }
         int done = b.readVarInt();
         int m = b.readVarInt();

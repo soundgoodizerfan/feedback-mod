@@ -87,13 +87,14 @@ public final class MeleeStances {
         }
     }
 
-    private record Held(ItemStack stack, ModularType.Family family) {
+    /** What was held, and what kind of weapon it reads as: its family and the way it would rather strike. */
+    private record Held(ItemStack stack, String family) {
     }
 
     private static final java.util.Map<java.util.UUID, Held> HELD = new java.util.HashMap<>();
 
     /**
-     * Draw Switch: swapping to a weapon of a different baked family gives the swing back at once, where vanilla
+     * Draw Switch: swapping to a weapon of a different baked family or way of striking gives the swing back at once, where vanilla
      * would restart the recharge. Spent on the clock, so it is once in a while, not a way to double the swing rate.
      */
     @SubscribeEvent
@@ -103,15 +104,20 @@ public final class MeleeStances {
         ItemStack now = p.getMainHandItem();
         Held prev = HELD.get(p.getUUID());
         if (prev != null && !ItemStack.matches(prev.stack(), now)) {
-            var fam = io.github.soundgoodizerfan.feedback.combat.skill.SkillEarning.family(now);
-            if (fam != null && prev.family() != null && fam != prev.family() && Skills.unlocked(p, "draw_switch")
+            String fam = kind(now);
+            if (fam != null && prev.family() != null && !fam.equals(prev.family()) && Skills.unlocked(p, "draw_switch")
                     && Rearms.ready(p, "draw_switch")) {
                 p.attackStrengthTicker = (int) Math.ceil(p.getCurrentItemAttackStrengthDelay());
                 Rearms.spend(p, "draw_switch");
             }
         }
         if (prev == null || !ItemStack.matches(prev.stack(), now))
-            HELD.put(p.getUUID(), new Held(now.copy(), io.github.soundgoodizerfan.feedback.combat.skill.SkillEarning.family(now)));
+            HELD.put(p.getUUID(), new Held(now.copy(), kind(now)));
+    }
+
+    private static String kind(ItemStack stack) {
+        var family = io.github.soundgoodizerfan.feedback.combat.skill.SkillEarning.family(stack);
+        return family == null ? null : family.name() + Strike.preferred(stack).name();
     }
 
     private static io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures figures(LivingEntity who) {

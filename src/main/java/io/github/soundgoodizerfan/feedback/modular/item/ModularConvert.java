@@ -152,7 +152,16 @@ public final class ModularConvert {
             if (k.startsWith(located.form() + ":"))
                 extras.add(k.substring(k.indexOf(':') + 1));
         });
-        Map<String, Integer> counts = new java.util.LinkedHashMap<>(ToolDesigns.counts(type, 0, extras));
+        // A trident is the type's long-hafted pattern (the one with two sticks) with a pommel.
+        boolean trident = located.form().equals("trident");
+        int pattern = 0;
+        if (trident)
+            for (int i = type.patterns().size() - 1; i >= 0; i--)
+                if (String.join("", type.patterns().get(i)).chars().filter(ch -> ch == 'S').count() == 2)
+                    pattern = i;
+        if (trident)
+            extras.add("P");
+        Map<String, Integer> counts = new java.util.LinkedHashMap<>(ToolDesigns.counts(type, pattern, extras));
         if (set && type.family() == ModularType.Family.ARMOUR)
             type.order().stream().filter(k -> type.roles().get(k).set()).forEach(k -> counts.put(k, ModularTuning.CONVERT_STUDS));
         for (Map.Entry<String, Integer> c : counts.entrySet()) {
@@ -190,13 +199,14 @@ public final class ModularConvert {
             if (l.isEmpty())
                 return vanilla;
             Part made = ToolDesigns.part(role, l.get(), shape, c.getValue());
-            // A trident is three-tined and a thrown weapon: its head carries three tines and is slim (a head as heavy as a spear's leaves it head-heavy, and it charges), and its pommel is a counterweight, so it balances for the hand.
-            if (located.form().equals("trident") && role.equals(type.primary()))
+            // A trident is three-tined and a thrown weapon: a short slim blade with three tines and a counterweight, so it balances for the hand.
+            if (trident && role.equals(type.primary()))
                 made = new Part(made.role(), made.material(), made.form(), made.count(), made.kind(), made.variant(), made.flaw(),
-                        made.measures().withAxis("tines", 3f).withAxis("head_size", 10f).withAxis("edge_length", 16f));
-            else if (located.form().equals("trident") && role.equals("P"))
+                        made.measures().withAxis("tines", ModularTuning.TRIDENT_TINES).withAxis("length", ModularTuning.TRIDENT_LENGTH)
+                                .withAxis("width", ModularTuning.TRIDENT_WIDTH));
+            else if (trident && role.equals("P"))
                 made = new Part(made.role(), made.material(), made.form(), made.count(), made.kind(), made.variant(), made.flaw(),
-                        made.measures().withAxis("weight", 3f));
+                        made.measures().withAxis("weight", ModularTuning.TRIDENT_WEIGHT));
             parts.add(made);
         }
         ResourceLocation target = hit.getKey();

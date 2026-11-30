@@ -97,7 +97,7 @@
   "answer": 1,
   "eureka": {
     "kind": "used",
-    "item": "feedback:hand_hammer",
+    "item": "feedback:hafted_tool",
     "threshold": 20,
     "ink": 2
   }

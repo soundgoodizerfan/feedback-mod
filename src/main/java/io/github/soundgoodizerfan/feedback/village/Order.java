@@ -18,7 +18,7 @@ import net.minecraft.resources.ResourceLocation;
  * @param leans  what the villager's home biome leans toward: knowable from where they live, never printed
  * @param asks   a tool order's stated parts, each a material or a class of material; empty for a dish, which is stated on figures
  */
-public record Order(ResourceLocation type, int pay, List<Term> terms, List<Term> quirks, List<Term> leans, List<Ask> asks) {
+public record Order(ResourceLocation type, int pay, List<Term> terms, List<Term> quirks, List<Term> leans, List<Ask> asks, String variant) {
 
     /**
      * A tool order's request for one part: a material, or a class of material (its kind).

@@ -42,8 +42,8 @@ public final class ModularFaces {
     /** The one hafted item and type. */
     public static final ResourceLocation PLAN = Feedback.id("hafted_tool");
     /** The head kinds in the order the item model's {@code feedback:face} overrides list them: the property is 1 plus a kind's place here. */
-    public static final List<String> KINDS = List.of("pickaxe_head", "axe_head", "shovel_head", "hoe_head", "maul_head", "sickle_head",
-            "cleaver_head", "sword_blade", "spear_head", "head_blank", "knife_blade", "file_head", "driver_bit", "drill_tip", "pry_head");
+    public static final List<String> KINDS = List.of("pickaxe_head", "axe_head", "shovel_head", "hoe_head", "hammer_head", "sickle_head",
+            "blade", "file_head", "driver_bit", "drill_tip", "pry_head");
     /** The face letters, front first: the grid's reading order seats the first face here. */
     public static final List<String> LETTERS = List.of("H", "J", "K");
     /** State key on a face's part: the share of its life spent, 0 new to 1 spent. */
@@ -239,7 +239,10 @@ public final class ModularFaces {
     /** The treatise a build of {@code design} needs: the first gated face's school, or empty. A build holding a gated face is complex. */
     public static String school(ModularDesign design, ModularType type) {
         for (Part p : faces(design)) {
-            String school = kind(p, type).map(ModularHeads::school).orElse("");
+            ModularType.Role role = type.roles().get(p.role());
+            // A shape may be gated where its kind is not (a mace among hammer heads).
+            String school = java.util.Optional.ofNullable(role).flatMap(r -> r.variant(p)).map(ModularType.Variant::school).filter(s -> !s.isEmpty())
+                    .orElseGet(() -> kind(p, type).map(ModularHeads::school).orElse(""));
             if (!school.isEmpty())
                 return school;
         }
@@ -280,20 +283,27 @@ public final class ModularFaces {
         return false;
     }
 
-    /** Whether a live face is a bench tool's (hammer, knife, file, driver bit): the item is also a hand tool. */
+    /**
+     * Whether a live face is a bench tool's: a file or driver bit, or a hammer or blade small enough to work with (the
+     * baked bench fits): the item is also a hand tool.
+     */
     public static boolean hand(ItemStack stack) {
         for (ModularHeads h : liveKinds(stack))
             if (h.combat() == ModularType.Family.HAND)
                 return true;
-        return false;
+        return handStrikes(stack) || benchKnife(stack);
     }
 
-    /** Whether a live face is a bench tool's that lands a blow (the hammer's). */
+    /** Whether the build is a hammer that can be worked with at a bench. */
     public static boolean handStrikes(ItemStack stack) {
-        for (ModularHeads h : liveKinds(stack))
-            if (h.combat() == ModularType.Family.HAND && h.strike() > 0f)
-                return true;
-        return false;
+        ModularFigures f = ModularStacks.figures(stack);
+        return f != null && f.get(Fig.BENCH_HAMMER) > 0f && has(stack, "hammer_head");
+    }
+
+    /** Whether the build is a blade that can be worked with as a knife. */
+    public static boolean benchKnife(ItemStack stack) {
+        ModularFigures f = ModularStacks.figures(stack);
+        return f != null && f.get(Fig.BENCH_KNIFE) > 0f && has(stack, "blade");
     }
 
     /** The Engineering Table's tool abilities a live face gives: a hammer face is the hammer, a file head the file, a driver bit the driver. */
@@ -340,9 +350,9 @@ public final class ModularFaces {
 
     /**
      * {@code design} as an order for the face-definition type {@code orderType} sees it (a commission for a sword, a pickaxe, a cleaver): the
-     * same parts in that type's letters, if the front face is that type's head kind; else the design itself when it is of that type, else null.
+     * same parts in that type's letters, if the front face is that type's head kind (and of {@code variant}, when the order names a shape); else the design itself when it is of that type, else null.
      */
-    public static ModularDesign forOrder(ModularDesign design, ResourceLocation orderType) {
+    public static ModularDesign forOrder(ModularDesign design, ResourceLocation orderType, String variant) {
         if (design == null)
             return null;
         if (!hafted(design))
@@ -357,7 +367,8 @@ public final class ModularFaces {
         for (Part p : faces(design)) {
             if (spent(p))
                 continue;
-            if (!ModularHeads.kindOf(p, plan.roles().get(p.role())).equals(wear.part().get().item().getPath()))
+            if (!ModularHeads.kindOf(p, plan.roles().get(p.role())).equals(wear.part().get().item().getPath())
+                    || !variant.isEmpty() && !p.variant().equals(variant))
                 return null;
             List<Part> mapped = new ArrayList<>();
             for (Part q : design.parts()) {

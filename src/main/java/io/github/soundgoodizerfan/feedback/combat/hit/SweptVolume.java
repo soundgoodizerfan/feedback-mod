@@ -48,7 +48,7 @@ public final class SweptVolume {
         if (design == null || figures == null || ModularStacks.broken(weapon))
             return Optional.empty();
         ModularType.Family family = io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.combat(weapon);
-        if (family != ModularType.Family.BLADE && family != ModularType.Family.MACE && family != ModularType.Family.SPEAR)
+        if (family != ModularType.Family.BLADE && family != ModularType.Family.HAMMER)
             return Optional.empty();
         return Optional.of(ModularTuning.SWEEP_HALF_WIDTH_MIN
                 + ModularTuning.SWEEP_HALF_WIDTH_BALANCE * Math.max(0f, Math.min(1f, figures.get(Fig.BALANCE))));

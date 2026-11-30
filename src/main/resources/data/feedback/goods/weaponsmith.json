@@ -15,14 +15,14 @@
     },
     {
       "level": 1,
-      "item": "feedback:sword_blade",
+      "item": "feedback:blade",
       "material": "feedback:wrought_iron",
       "price": 5,
       "stock": 2
     },
     {
       "level": 1,
-      "item": "feedback:spear_head",
+      "item": "feedback:blade",
       "material": "feedback:copper",
       "price": 3,
       "stock": 2
@@ -36,14 +36,14 @@
     },
     {
       "level": 3,
-      "item": "feedback:sword_blade",
+      "item": "feedback:blade",
       "material": "feedback:bronze",
       "price": 7,
       "stock": 2
     },
     {
       "level": 4,
-      "item": "feedback:sword_blade",
+      "item": "feedback:blade",
       "material": "feedback:steel",
       "price": 10,
       "stock": 1,

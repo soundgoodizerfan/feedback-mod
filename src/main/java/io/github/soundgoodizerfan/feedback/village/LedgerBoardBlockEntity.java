@@ -101,7 +101,7 @@ public class LedgerBoardBlockEntity extends BlockEntity {
         int worst = -1;
         for (Contract c : Contracts.open(worldPosition, today, tier)) {
             int[] st = state(c.id());
-            ModularDesign ordered = io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.forOrder(design, c.order().type());
+            ModularDesign ordered = io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.forOrder(design, c.order().type(), c.order().variant());
             if (st[0] >= c.count() || ordered == null)
                 continue;
             asked = true;

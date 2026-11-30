@@ -29,10 +29,10 @@ public final class Mail implements ModularTrait {
             return;
         ItemStack weapon = io.github.soundgoodizerfan.feedback.modular.combat.StrikeSource.weapon(attacker, event.getSource());
         ModularType.Family family = io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.shape(weapon);
-        boolean edged = family == ModularType.Family.BLADE || family == ModularType.Family.SPEAR;
+        boolean edged = family == ModularType.Family.BLADE;
         if (edged && io.github.soundgoodizerfan.feedback.combat.hit.Strike.stabs(attacker, weapon))
             Billhook.open(wearer, attacker, params.get("pierce_bleed_seconds", 4f), params.get("pierce_bleed_damage", 1f));
-        else if (family == ModularType.Family.MACE || (family == null && weapon.is(ItemTags.MACE_ENCHANTABLE)))
+        else if (family == ModularType.Family.HAMMER || (family == null && weapon.is(ItemTags.MACE_ENCHANTABLE)))
             event.setAmount(event.getAmount() * bluntMult(params));
         else if (edged || (family == null && (weapon.is(ItemTags.SWORDS) || weapon.is(ItemTags.AXES))))
             event.setAmount(event.getAmount() * slashMult(params));

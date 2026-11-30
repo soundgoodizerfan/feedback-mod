@@ -27,6 +27,12 @@ public final class OrderWords {
         return Component.translatable("item." + type.getNamespace() + "." + type.getPath());
     }
 
+    /** The name of what an order wants: its type, behind the head shape when it asks for one. */
+    public static Component typeName(ResourceLocation type, String variant) {
+        return variant.isEmpty() ? typeName(type)
+                : Component.translatable("modular.feedback.archetype." + variant).append(" ").append(typeName(type));
+    }
+
     /** The type's icon: its own item, or the haft for a hafted face. */
     public static ItemStack icon(ResourceLocation type) {
         var item = BuiltInRegistries.ITEM.get(type);

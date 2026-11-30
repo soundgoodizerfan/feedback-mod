@@ -61,7 +61,7 @@ public final class OffhandStrike {
         if (design == null || ModularStacks.broken(stack))
             return false;
         ModularType.Family family = io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.combat(stack);
-        return family == ModularType.Family.BLADE || family == ModularType.Family.MACE || family == ModularType.Family.SPEAR;
+        return family == ModularType.Family.BLADE || family == ModularType.Family.HAMMER;
     }
 
     /** A fist strikes: in barehanded mode either hand punches, whatever it holds. */

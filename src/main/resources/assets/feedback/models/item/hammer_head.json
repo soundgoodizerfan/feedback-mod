@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "feedback:item/part/spear_head"
+    "layer0": "feedback:item/part/hammer_head"
   }
 }

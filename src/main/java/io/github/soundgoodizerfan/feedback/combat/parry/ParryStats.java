@@ -45,7 +45,7 @@ public record ParryStats(int window, int recovery, float coneHalfDeg, float mass
     /** Whether a build of {@code design} parries with a blow (a blade, mace or spear): the families that read {@link ParryTuning#profile}. */
     public static boolean melee(io.github.soundgoodizerfan.feedback.modular.type.ModularDesign design, ModularType type) {
         ModularType.Family family = io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.shape(design, type);
-        return family == ModularType.Family.BLADE || family == ModularType.Family.MACE || family == ModularType.Family.SPEAR;
+        return family == ModularType.Family.BLADE || family == ModularType.Family.HAMMER;
     }
 
     /** A bare hand in a plated glove turns a melee blow aside and nothing else: no projectile, no bullet. */
@@ -99,8 +99,8 @@ public record ParryStats(int window, int recovery, float coneHalfDeg, float mass
         if (type == null)
             return Optional.empty();
         ModularType.Family family = io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.shape(design, type);
-        if (family != ModularType.Family.BLADE && family != ModularType.Family.MACE
-                && family != ModularType.Family.SPEAR && family != ModularType.Family.SHIELD)
+        if (family != ModularType.Family.BLADE && family != ModularType.Family.HAMMER
+                && family != ModularType.Family.SHIELD)
             return Optional.empty();
         java.util.List<ModularTraits.Active> shield = family == ModularType.Family.SHIELD ? ModularTraits.actives(stack) : java.util.List.of();
         ModularTraits.Active trait = shield.stream().filter(a -> a.id().equals("parry") || a.id().equals("deflect")).findFirst().orElse(null);

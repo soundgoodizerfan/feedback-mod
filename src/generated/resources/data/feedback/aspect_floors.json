@@ -968,6 +968,20 @@
         "aspect": "thaumaturge:praemunio"
       }
     ],
+    "feedback:blade": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
     "feedback:blank_rite": [
       {
         "amount": 8,
@@ -6198,20 +6212,6 @@
       {
         "amount": 4,
         "aspect": "thaumaturge:instrumentum"
-      }
-    ],
-    "feedback:sword_blade": [
-      {
-        "amount": 4,
-        "aspect": "thaumaturge:instrumentum"
-      },
-      {
-        "amount": 1,
-        "aspect": "thaumaturge:fabrico"
-      },
-      {
-        "amount": 1,
-        "aspect": "thaumaturge:metallum"
       }
     ],
     "feedback:synthetic_rubber_block": [

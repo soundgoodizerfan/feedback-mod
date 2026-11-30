@@ -77,7 +77,7 @@ public final class Guilds {
         RandomSource rnd = RandomSource.create(g.centre().asLong() * 31L + day * 0x9E3779B97F4A7C15L);
         Order o = orders.get(rnd.nextInt(orders.size()));
         float mult = VillageTuning.GUILD_PAY_MULT + VillageTuning.GUILD_TIER_PAY * (g.tier() - 1);
-        return new Order(o.type(), Math.round(o.pay() * mult), o.terms(), o.quirks(), o.leans(), o.asks());
+        return new Order(o.type(), Math.round(o.pay() * mult), o.terms(), o.quirks(), o.leans(), o.asks(), o.variant());
     }
 
     /** A villager's orders for the day: its own, then its guild's bigger one if it belongs to a guild. */

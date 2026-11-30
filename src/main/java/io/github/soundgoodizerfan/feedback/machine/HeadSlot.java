@@ -52,8 +52,8 @@ public final class HeadSlot {
                 && BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(HEAD_PART);
     }
 
-    private static final ResourceLocation HEAD_PART = Feedback.id("head_blank");
-    private static final ResourceLocation HAMMER = Feedback.id("hand_hammer");
+    private static final ResourceLocation HEAD_PART = Feedback.id("hammer_head");
+    private static final ResourceLocation HAMMER = Feedback.id("hammer");
 
     /** Seats one of {@code in}, taking it off the stack, and returns the head it replaces (empty if none). */
     public ItemStack swap(ItemStack in) {

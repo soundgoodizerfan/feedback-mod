@@ -144,9 +144,9 @@ public final class WeaponPose {
         if (type == null)
             return null;
         String pose = switch (io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.combat(design, type)) {
-            case BLADE, SPEAR -> !Wielding.isTwoHanded(player, held) ? null
+            case BLADE -> !Wielding.isTwoHanded(player, held) ? null
                     : io.github.soundgoodizerfan.feedback.combat.hit.Strike.stabs(player, held) ? "pose_two_handed_polearm" : "pose_two_handed_sword";
-            case MACE -> Wielding.isTwoHanded(player, held) ? "pose_two_handed_heavy" : null;
+            case HAMMER -> Wielding.isTwoHanded(player, held) ? "pose_two_handed_heavy" : null;
             case BOW -> "pose_two_handed_bow";
             case CROSSBOW -> "pose_two_handed_crossbow";
             default -> null;

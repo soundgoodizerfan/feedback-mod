@@ -325,7 +325,7 @@ public final class UpswingSwing {
             hand = AnimatedHand.TWO_HANDED;
         String side = right ? "right" : "left";
         return switch (io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.shape(held)) {
-            case BLADE, SPEAR -> Strike.stabs(player, held)
+            case BLADE -> Strike.stabs(player, held)
                     ? new Swing(two ? "bettercombat:two_handed_stab_" + side : "bettercombat:one_handed_stab", hand, arm, delay,
                             upswing(WINDUP_SPEAR, delay), "bettercombat:spear_stab")
                     : two
@@ -333,7 +333,7 @@ public final class UpswingSwing {
                             windup, "bettercombat:claymore_swing")
                     : new Swing("bettercombat:one_handed_slash_horizontal_" + side, hand, arm, delay,
                             windup, h < 0.25f ? "bettercombat:dagger_slash" : "bettercombat:sword_slash");
-            case MACE -> !off && !player.onGround() && player.fallDistance > 1.5f
+            case HAMMER -> !off && !player.onGround() && player.fallDistance > 1.5f
                     ? new Swing("bettercombat:two_handed_slam_heavy", AnimatedHand.TWO_HANDED, arm, delay, upswing(WINDUP_SLAM, delay), "bettercombat:hammer_slam")
                     : two
                     ? new Swing("bettercombat:two_handed_slam", hand, arm, delay, windup, "bettercombat:hammer_slam")

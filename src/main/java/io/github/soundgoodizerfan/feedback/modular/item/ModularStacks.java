@@ -382,7 +382,7 @@ public final class ModularStacks {
         EquipmentSlotGroup group = EquipmentSlotGroup.bySlot(type.slot().equipment());
         // A hafted tool whose front face is a bench tool still swings and hits as a tool does.
         switch (type.family() == ModularType.Family.HAND && !type.strikers().isEmpty() ? ModularType.Family.DIG : type.family()) {
-            case DIG, BLADE, MACE, SPEAR -> {
+            case DIG, BLADE, HAMMER -> {
                 float damage = broken ? 1f : f.get(Fig.DAMAGE);
                 float speed = broken ? 4f : f.get(Fig.ATTACK_SPEED);
                 attrs.add(Attributes.ATTACK_DAMAGE, new AttributeModifier(DAMAGE_ID, damage - 1, AttributeModifier.Operation.ADD_VALUE), group);

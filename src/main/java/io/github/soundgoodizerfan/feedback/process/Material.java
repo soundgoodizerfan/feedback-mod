@@ -923,7 +923,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
      *                {@code #tag}, or an item told apart by a component, {@code item[component={"field":"id"}]} ({@link ComponentItem}), for another
      *                mod's one item that holds many stuffs (an essentia crystal of each aspect). Only {@link #find}, a derived crystal melt and the recipe browser read it; nothing is generated from it and no step outputs
      *                it, so it is the compat key for another mod's mercury, cluster or finished gear. An id or tag nothing registers is ignored.
-     * @param relic the form of the shaped part this is (for example {@code sword_blade}) when the file is a relic, loaded from a {@code relic} folder
+     * @param relic the form of the shaped part this is (for example {@code blade}) when the file is a relic, loaded from a {@code relic} folder
      *             instead of {@code material/}: a modular part that is its own thing, not a shape cut from a stock material. It carries the full figure
      *             set like any material, but has no stock forms, so no picker lists it and no item is generated; the part is found through its {@code MadeOf}.
      *             Absent for every ordinary material. See {@code docs/specs/relic_parts_spec.md}.

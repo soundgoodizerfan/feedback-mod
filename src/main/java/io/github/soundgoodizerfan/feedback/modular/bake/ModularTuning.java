@@ -92,6 +92,21 @@ public final class ModularTuning {
      */
     public static final float CLOSE_PENALTY = 0.8f, CLOSE_REFERENCE_REACH = 0.6f;
     public static final float CHARGE_REFERENCE_FIT = 0.45f, CHARGE_FIT_MIN = 0.25f, CHARGE_FIT_MAX = 1.3f;
+    /*
+     * Bench work (placeholders): a blade is a knife in full to the first length (cm) and not at all past the second, a
+     * long haft taking up to this share of it from the haft length (m) where it starts to the one where it stops; a hammer
+     * works in full to the first head mass (Mu) and not at all past the second.
+     */
+    public static final float KNIFE_FULL_CM = 25f, KNIFE_NONE_CM = 60f, KNIFE_HAFT_FROM = 0.35f, KNIFE_HAFT_TO = 1.05f, KNIFE_HAFT_LOSS = 0.5f;
+    public static final float BENCH_HAMMER_FULL_MU = 3f, BENCH_HAMMER_NONE_MU = 12f;
+    /** The hand a head's art reads as: a plain blade this short is a socketed point, a plain hammer head this small draws small (cm; with the axes' defaults). */
+    public static final float BLADE_ART_POINT = 35f, BLADE_ART_LENGTH = 90f, HAMMER_ART_SMALL = 10.5f, HAMMER_ART_SIZE = 14f;
+    /** The hand hammer's head: its size and edge length, cm. */
+    public static final float HAND_HEAD_SIZE = 8f, HAND_HEAD_LENGTH = 5f;
+    /** A converted trident's blade (cm long, cm wide) and tines, its haft's sticks and its pommel's weight: slim, so it balances for the hand and throws. */
+    public static final float TRIDENT_LENGTH = 16f, TRIDENT_WIDTH = 2.5f, TRIDENT_TINES = 3f, TRIDENT_WEIGHT = 3f;
+    /** The bounds a face's own litres scale its wear by. */
+    public static final float WEAR_VOLUME_MIN = 0.4f, WEAR_VOLUME_MAX = 2f;
     /** The share of damage a blow delivered the way the build cannot do at all keeps. */
     public static final float STRIKE_FLOOR = 0.5f;
     /** Invented. What each test rig can distinguish: the Impact Pendulum's step in toughness, the Strike Post's in work and in damage. */

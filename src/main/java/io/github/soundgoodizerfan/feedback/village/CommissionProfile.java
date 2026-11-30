@@ -47,8 +47,9 @@ public record CommissionProfile(ResourceLocation profession, List<Entry> orders)
      * @param type  a modular type id
      * @param level the villager trade level from which the type is ordered
      * @param pay   emeralds for a Good delivery
+     * @param variant the head shape a hafted order wants ({@code butcher}), or empty for any
      */
-    public record Entry(ResourceLocation type, int level, int pay, List<Axis> axes, java.util.Map<String, List<Axis>> leans) {
+    public record Entry(ResourceLocation type, int level, int pay, List<Axis> axes, java.util.Map<String, List<Axis>> leans, String variant) {
 
         /** What a villager of this type (a biome's villagers: {@code taiga}, {@code desert}) leans toward on a dish: each axis' span is how far it is flexible, its middle what it likes. */
         public List<Axis> leanFor(String villagerType) {
@@ -60,7 +61,8 @@ public record CommissionProfile(ResourceLocation profession, List<Entry> orders)
                 Codec.INT.optionalFieldOf("level", 1).forGetter(Entry::level),
                 Codec.INT.fieldOf("pay").forGetter(Entry::pay),
                 Axis.CODEC.listOf().optionalFieldOf("axes", List.of()).forGetter(Entry::axes),
-                Codec.unboundedMap(Codec.STRING, Axis.CODEC.listOf()).optionalFieldOf("leans", java.util.Map.of()).forGetter(Entry::leans)).apply(i, Entry::new));
+                Codec.unboundedMap(Codec.STRING, Axis.CODEC.listOf()).optionalFieldOf("leans", java.util.Map.of()).forGetter(Entry::leans),
+                Codec.STRING.optionalFieldOf("variant", "").forGetter(Entry::variant)).apply(i, Entry::new));
     }
 
     public static final Codec<CommissionProfile> CODEC = RecordCodecBuilder.create(i -> i.group(

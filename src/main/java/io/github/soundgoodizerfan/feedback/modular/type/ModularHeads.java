@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * What a kind of head (a face of the hafted plan) is, read off the face definitions: the types with no patterns whose wearing part is the
- * head's own shaped part ({@code pickaxe_head}, {@code sword_blade}, {@code hammer} head...). A hafted tool carries one to three such
+ * head's own shaped part ({@code pickaxe_head}, {@code blade}, {@code hammer_head}...). A hafted tool carries one to three such
  * parts and has no dig table, strike figure or combat class of its own: each comes from the faces it has ({@link ModularFaces}), and
  * nothing is authored per combination (spec 2).
  *
