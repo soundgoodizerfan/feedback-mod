@@ -74,7 +74,8 @@ public final class MaterialDescription {
         m.molten().shearThickening().filter(v -> v > 0f).ifPresent(v -> row(out, 3, "shear_thickening", "x" + num(1f + v) + " at full flow"));
 
         Material.Separation s = m.separation();
-        row(out, 4, "magnet", Component.translatable(s.magnetic() ? "screen.feedback.probe.pulled" : "screen.feedback.probe.ignored").getString());
+        row(out, 4, "magnet", s.magnetic() ? Component.translatable("screen.feedback.probe.pulled").getString() + ", " + percent(s.magnetism()) + " of iron"
+                : Component.translatable("screen.feedback.probe.ignored").getString());
         s.curieTemperature().filter(v -> s.magnetic()).ifPresent(v -> row(out, 4, "curie", num(v.value()) + " Tu"));
         if (s.diamagnetism() > 0f)
             row(out, 4, "diamagnetism", percent(s.diamagnetism()) + " of bismuth");

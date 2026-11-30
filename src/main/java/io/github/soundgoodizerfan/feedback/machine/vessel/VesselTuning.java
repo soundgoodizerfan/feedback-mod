@@ -546,6 +546,9 @@ public final class VesselTuning {
 
     public static final Mb FIREBOX_AIR_PER_TICK = new Mb(4f);
 
+    /** Invented. Fireboxes one merged hearth may hold, and the most fires' worth of heat it puts into one thing standing on it. */
+    public static final int FIREBOX_MAX_HEARTH = 16, FIREBOX_MAX_POWER = 4;
+
 
     // --- the bellows ------------------------------------------------------------------------
 

@@ -17,6 +17,9 @@ public interface ChargeVessel extends MoltenVessel {
 
     List<ItemStack> getContents();
 
+    /** What the piece in a slot is doing, for the readouts. */
+    io.github.soundgoodizerfan.feedback.machine.vessel.ProcessState slotState(int slot);
+
     ItemStack getItem(int slot);
 
     /** Takes up to {@code count} from a slot, at the vessel's heat. */

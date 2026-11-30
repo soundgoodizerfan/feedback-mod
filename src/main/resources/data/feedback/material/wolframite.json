@@ -27,7 +27,7 @@
   },
   "separation": {
     "reflectivity": 0.2,
-    "magnetic": true,
+    "magnetism": 0.1,
     "gangue": "feedback:quartz"
   },
   "bears": {

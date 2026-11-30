@@ -27,7 +27,7 @@
   },
   "separation": {
     "reflectivity": 0.5,
-    "magnetic": true,
+    "magnetism": 0.2,
     "gangue": "feedback:basalt"
   },
   "bears": {

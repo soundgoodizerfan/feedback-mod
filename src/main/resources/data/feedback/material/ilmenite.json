@@ -30,7 +30,7 @@
   },
   "separation": {
     "reflectivity": 0.25,
-    "magnetic": true,
+    "magnetism": 0.15,
     "gangue": "feedback:netherrack"
   },
   "bears": {

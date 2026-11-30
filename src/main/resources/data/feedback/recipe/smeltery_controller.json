@@ -5,10 +5,10 @@
       "item": "feedback:smeltery_bricks"
     },
     "R": {
-      "item": "feedback:wrought_iron_rod"
+      "item": "feedback:bronze_rod"
     },
     "P": {
-      "item": "feedback:wrought_iron_plate"
+      "item": "feedback:bronze_plate"
     }
   },
   "pattern": [
@@ -32,6 +32,5 @@
     "forms": [
       "rivet"
     ]
-  },
-  "school": "materials:2"
+  }
 }

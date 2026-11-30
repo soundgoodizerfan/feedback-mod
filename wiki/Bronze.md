@@ -33,6 +33,7 @@ Bronze is more than twice as hard as copper, with nearly three times its yield s
 
 - **Shafts.** Three Bronze Ingots in a line make four [Shafts](Shaft.md).
 - **Machine plates.** Bronze Plates go into the [Mechanical Hammer](Mechanical_Hammer.md), the [Clutch](Clutch.md), the [Damper](Damper.md), the [Crank Linkage](Crank_Linkage.md), the [Rotary Bearing](Rotary_Bearing.md), the [Timer](Timer.md) and the [Smithing Table](Smithing_Table.md).
+- **Smeltery fittings.** Bronze rods and a Bronze Plate go into the [Smeltery](Smeltery.md#crafting) Controller, and a rod into its Faucet.
 - **Cartridge cases.** A bronze case holds 7.5 Pu ([Ammunition](Ammunition.md#cases)); a bronze barrel chamber rates like wrought iron ([Gun Parts](Gun_Parts.md#the-chamber)). A bronze grip is slippery, so a gun kicks harder in the hand ([Gun Parts](Gun_Parts.md#grip-friction)).
 - **Fasteners.** Quality 2 ([Fasteners](Fasteners.md)).
 - **Amethyst bronze.** Bronze with a little amethyst, the best conductor of experience ([Experience](Experience.md)).

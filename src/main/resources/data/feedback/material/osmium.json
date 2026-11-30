@@ -29,7 +29,7 @@
     "work_hardening": 4
   },
   "separation": {
-    "magnetic": false,
+    "magnetism": 0,
     "reflectivity": 0.7
   },
   "corrosion_resistance": 1.0,

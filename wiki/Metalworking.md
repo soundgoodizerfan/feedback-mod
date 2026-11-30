@@ -15,7 +15,7 @@ Getting the item out **at the right moment** is the game. Instruments, gearing, 
 Three things decide what a blow does:
 
 - **Strength (St)**: how hard one blow lands. It's printed on every machine and depends on how you've geared it. A [Hammer](Hammer.md) swings 10 St (12 with Strength); a [Mechanical Hammer](Mechanical_Hammer.md) lands an eighth of its head's ceiling on a long throw and half on a short one.
-- **Hardness**: a property of the metal, counted in St (1 St per 0.1 GPa of Vickers hardness): copper is 4, iron 8, steel 15, netherite 130. JEI shows it on every metalworking page, and so does [Materials](Materials.md).
+- **Hardness**: a property of the metal, counted in St: copper is 4, iron 8, steel 15, netherite 130. JEI shows it on every metalworking page, and so does [Materials](Materials.md).
 - **Work (Wu)**: how much shaping the piece has taken so far. Each step (ingot → plate, plate → foil…) needs a set amount: a fixed figure plus a bit more per point of hardness. A copper plate is about 19 Wu, copper foil about 13 more; a steel plate is about 41.
 
 The rules:
@@ -72,6 +72,7 @@ The hammer is one of several. Each does a different action, and each makes a dif
 | [Wire Drawer](Wire_Drawer.md) | drawing | rod → wire → fine wire; plate → case |
 | [Rolling Mill](Rolling_Mill.md) | rolling | ingot → rod; plate → pipe |
 | [Swage Block](Swage_Block.md) in a Smithing Table or Anvil | swaging | ingot → rod, by hand |
+| [Rod Mold](Casting.md#molds) | casting | melt → rod |
 | [Drill Press](Drill_Press.md) | drilling | plate → drilled plate → swarf; gun parts |
 | [Lathe](Lathe.md) | turning | rod → turned rod → swarf; thread rod → screw or machine bolt; plate → coin; grips; gun parts |
 | [Gear Cutter](Gear_Cutter.md) | cutting teeth | plate → cog; swarf |

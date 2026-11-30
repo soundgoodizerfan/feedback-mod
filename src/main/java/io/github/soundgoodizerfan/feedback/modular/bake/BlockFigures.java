@@ -403,8 +403,8 @@ float leak = ModularBake.param(type, part, "leak", 1f) * ModularTuning.JAR_LEAK 
                 out.putFloat("Amps", drawn);
                 // the core is what is magnetised: a core that is not magnetic pulls only NONMAGNETIC_CORE of what iron does, and one that loses
                 // much to eddies and hysteresis keeps less of it
-                float core = m.separation().magnetic() ? 1f - 0.5f * share(m.electrical().coreLoss().orElse(ModularTuning.YOKE_REF_CORE_LOSS / 2f), ModularTuning.YOKE_REF_CORE_LOSS)
-                        : ModularTuning.NONMAGNETIC_CORE;
+                float ferro = 1f - 0.5f * share(m.electrical().coreLoss().orElse(ModularTuning.YOKE_REF_CORE_LOSS / 2f), ModularTuning.YOKE_REF_CORE_LOSS);
+                float core = net.minecraft.util.Mth.lerp(m.separation().magnetism(), ModularTuning.NONMAGNETIC_CORE, ferro);
                 out.putFloat("Pull", 0.08f * drawn * ModularBake.param(type, part, "pull", 1f) * yoke(design, materials) * core / 0.85f);
                 out.putFloat("Range", 4f * ModularBake.param(type, part, "range", 1f));
             }
@@ -531,9 +531,7 @@ float leak = ModularBake.param(type, part, "leak", 1f) * ModularTuning.JAR_LEAK 
         Material y = addon(design, materials, "Y");
         if (y == null)
             return 1f;
-        if (!y.separation().magnetic())
-            return 1f;
-        return 1f + ModularTuning.YOKE_GAIN * (1f - share(y.electrical().coreLoss().orElse(ModularTuning.YOKE_REF_CORE_LOSS / 2f), ModularTuning.YOKE_REF_CORE_LOSS));
+        return 1f + ModularTuning.YOKE_GAIN * y.separation().magnetism() * (1f - share(y.electrical().coreLoss().orElse(ModularTuning.YOKE_REF_CORE_LOSS / 2f), ModularTuning.YOKE_REF_CORE_LOSS));
     }
 
     /** A cell's voltage is the gap between its electrodes' potentials: a cathode further above the anode draws more current. */

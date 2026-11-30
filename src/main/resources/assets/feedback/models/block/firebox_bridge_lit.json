@@ -1,0 +1,44 @@
+{
+ "parent": "block/block",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "brick": "minecraft:block/bricks",
+  "particle": "minecraft:block/bricks",
+  "fuel": "minecraft:block/magma",
+  "fire": "minecraft:block/campfire_fire"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    4,
+    0
+   ],
+   "to": [
+    14,
+    5,
+    2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#fuel"
+    },
+    "south": {
+     "texture": "#fuel"
+    },
+    "west": {
+     "texture": "#fuel"
+    },
+    "east": {
+     "texture": "#fuel"
+    },
+    "up": {
+     "texture": "#fuel"
+    },
+    "down": {
+     "texture": "#fuel"
+    }
+   }
+  }
+ ]
+}

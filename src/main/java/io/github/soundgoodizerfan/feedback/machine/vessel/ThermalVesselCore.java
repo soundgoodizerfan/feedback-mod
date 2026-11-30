@@ -219,6 +219,34 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
         return 0f;
     }
 
+    /** What each held piece did on the last run, for the readouts. */
+    private ProcessState[] states = new ProcessState[0];
+
+    /** A melting hold that wants latent heat this tick: settled together once every slot has asked, so the fire's heat is shared. */
+    private record Claim(ThermalProcess process, List<ItemStack> contents, int slot, float suitability, float wanted) {
+    }
+
+    private final List<Claim> claims = new ArrayList<>();
+
+    /** What the piece in {@code slot} is doing. */
+    public ProcessState slotState(int slot) {
+        return slot < 0 || slot >= states.length || states[slot] == null ? ProcessState.IDLE : states[slot];
+    }
+
+    /** Marks a slot, or every slot a whole-contents row uses (slot -1). */
+    private void mark(ThermalProcess process, int slot, ProcessState state) {
+        if (slot >= 0) {
+            if (slot < states.length)
+                states[slot] = state;
+            return;
+        }
+        int[] used = ThermalProcessTable.match(process.inputs(), processSlots());
+        if (used != null)
+            for (int u : used)
+                if (u < states.length)
+                    states[u] = state;
+    }
+
     private float[] soakFrom = new float[0];
     private long[] soakAt = new long[0];
 
@@ -248,13 +276,16 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
         return new Tu(temperature + (soakFrom[slot] - temperature) * (float) Math.exp(-VesselTuning.CRUCIBLE_SOAK_PER_TICK * dt));
     }
 
-    /** Each held stack's name and what it is at now, for a readout. */
-    public List<java.util.Map.Entry<net.minecraft.network.chat.Component, Tu>> heldReadings() {
-        List<java.util.Map.Entry<net.minecraft.network.chat.Component, Tu>> out = new java.util.ArrayList<>();
+    /** One held stack for a readout: its name, what it is at, and what it is doing. */
+    public record Held(net.minecraft.network.chat.Component name, Tu temperature, ProcessState state) {
+    }
+
+    public List<Held> heldReadings() {
+        List<Held> out = new java.util.ArrayList<>();
         List<ItemStack> held = processSlots();
         for (int i = 0; i < held.size(); i++)
             if (!held.get(i).isEmpty())
-                out.add(java.util.Map.entry(held.get(i).getHoverName(), slotTemperature(i)));
+                out.add(new Held(held.get(i).getHoverName(), slotTemperature(i), slotState(i)));
         return out;
     }
 
@@ -400,6 +431,8 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
         List<ItemStack> contents = processSlots();
         if (slotTpu.length != contents.size())
             slotTpu = new float[contents.size()];
+        states = new ProcessState[contents.size()];
+        claims.clear();
         // An empty vessel has nothing to match and nothing to run; most vessels in the world sit empty, and each would otherwise search every row every tick.
         if (contents.stream().allMatch(ItemStack::isEmpty)) {
             currentTpu = 0f;
@@ -428,7 +461,32 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
             if (!taken)
                 runSlot(contents, slot);
         }
+        settleClaims();
         return maybe;
+    }
+
+    /**
+     * Shares the heat above each melt's melting point among every melting hold, in proportion to what each asks. The highest-melting
+     * hold is served first, since it has the least heat to draw on; holds of one melting point get the same fraction of their ask.
+     */
+    private void settleClaims() {
+        claims.sort(java.util.Comparator.comparingDouble((Claim c) -> c.process().minTemperature().value()).reversed());
+        float asked = 0f;
+        for (Claim c : claims)
+            asked += c.wanted();
+        for (Claim c : claims) {
+            float headroom = Math.max(0f, temperature - c.process().minTemperature().value() - VesselTuning.MELT_PLATEAU_TU);
+            float share = asked > 0f ? Math.min(1f, headroom / asked) : 0f;
+            asked -= c.wanted();
+            // At the plateau the melt waits (no progress, no decay) until the fire lifts the vessel again.
+            if (share <= 0f) {
+                mark(c.process(), c.slot(), ProcessState.NEEDS_HEAT);
+                continue;
+            }
+            temperature -= c.wanted() * share;
+            hold(c.process(), c.contents(), c.slot(), c.suitability() * share);
+        }
+        claims.clear();
     }
 
     private void runSlot(List<ItemStack> contents, int slot) {
@@ -482,6 +540,12 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
             ItemStack cooked = io.github.soundgoodizerfan.feedback.process.Cooking.tick(input, food.get(), new Tu(temperature), smoke(), level, "boiled");
             contents.set(slot, cooked);
             slotTpu[slot] = 0f;
+            if (temperature > food.get().charTemperature().value())
+                states[slot] = ProcessState.CHARRING;
+            else if (io.github.soundgoodizerfan.feedback.process.Cooking.current(cooked, food.get(), level,
+                    io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable.at(level).value()).cook() < 1f)
+                states[slot] = temperature > io.github.soundgoodizerfan.feedback.core.FTuning.FOOD_COOK_TU.value()
+                        ? ProcessState.COOKING : ProcessState.NEEDS_HEAT;
             // The food finished into another item (dough to bread): it stacks with a batch of that already held, if a little apart.
             if (cooked.getItem() != input.getItem()) {
                 float env = io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable.at(level).value();
@@ -523,38 +587,55 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
         }
 
         // Tempering's shape: in-band is not enough, the body has to be cooling to count. A flat or rising tick pauses the hold.
-        if (process.requireCooling() && lastDelta >= 0)
+        if (process.requireCooling() && lastDelta >= 0) {
+            mark(process, slot, ProcessState.NEEDS_COOLING);
             return;
+        }
 
+        ProcessState working = process.hasFluidResult() ? ProcessState.MELTING : ProcessState.HEATING;
         if (process.requiredTpu() <= 0f) {
             // A melt: min_temperature is the whole requirement, in band completes it outright.
-            if (process.inBand(tu))
+            if (process.inBand(tu)) {
+                mark(process, slot, working);
                 complete(process, contents, slot);
+            } else
+                mark(process, slot, outOfBand(process, tu));
             return;
         }
 
         // Outside the band, or changing too fast to trust in either direction, TPu decays rather than resetting outright.
-        float suitability = ProcessRun.limited(process, process.suitability(tu), lastDelta);
+        float inBand = process.suitability(tu);
+        float suitability = ProcessRun.limited(process, inBand, lastDelta);
+        ProcessState state = inBand <= 0f ? outOfBand(process, tu) : suitability <= 0f ? ProcessState.TOO_FAST : working;
         // A charge that wants stirring crusts when the rabble stalls or races: nothing advances, and the hold decays.
-        if (process.rabble().isPresent() && !process.rabble().get().holds(rabbleRpm()))
+        if (process.rabble().isPresent() && !process.rabble().get().holds(rabbleRpm())) {
+            if (suitability > 0f)
+                state = ProcessState.NEEDS_STIRRING;
             suitability = 0f;
+        }
+        mark(process, slot, state);
         float required = process.requiredFor(contents);
-        // A melting piece takes its latent heat from the vessel as its hold climbs, and the vessel cannot go below the melting point to pay
-        // it: at that plateau the melt waits (no progress, no decay) until the fire lifts the vessel again.
+        // A melting piece takes its latent heat from the vessel as its hold climbs: it asks here and is paid in settleClaims.
         if (suitability > 0f && required > 0f && process.hasFluidResult()) {
             float wanted = meltCostTu(process, contents) * suitability / required;
-            float allowed = Math.min(wanted, Math.max(0f, temperature - process.minTemperature().value() - VesselTuning.MELT_PLATEAU_TU));
-            if (wanted > 0f && allowed <= 0f)
+            if (wanted > 0f) {
+                claims.add(new Claim(process, contents, slot, suitability, wanted));
                 return;
-            temperature -= allowed;
-            if (wanted > 0f)
-                suitability *= allowed / wanted;
+            }
         }
+        hold(process, contents, slot, suitability);
+    }
+
+    private static ProcessState outOfBand(ThermalProcess process, Tu tu) {
+        return tu.value() >= process.maxTemperature().value() ? ProcessState.TOO_HOT : ProcessState.NEEDS_HEAT;
+    }
+
+    private void hold(ThermalProcess process, List<ItemStack> contents, int slot, float suitability) {
         setTpu(slot, ProcessRun.hold(tpuOf(slot), suitability));
         if (suitability <= 0f)
             return;
         // A form-agnostic row asks less of a finer form: the hold is read from what is actually held.
-        if (tpuOf(slot) < required)
+        if (tpuOf(slot) < process.requiredFor(contents))
             return;
 
         complete(process, contents, slot);

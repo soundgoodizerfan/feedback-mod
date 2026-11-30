@@ -21,6 +21,15 @@ B is any brick.
 
 A lit firebox smokes and flickers. Whatever sits on top (the fire always radiates up) climbs toward the fire's temperature. Items in a chest or other inventory above it, and dropped items there, warm too, and anything alive standing in the heat burns. See [Heat](Heat.md#heat-pushed-into-what-it-points-at).
 
+## Merged hearths
+
+Fireboxes touching side by side join into one **hearth** of up to **16** boxes, and their models join up.
+
+- **Fuel** goes in or comes out through any box. A box that runs out draws a piece from the best stocked box.
+- **Air** from a bellows touching any box is shared across the whole hearth, so a bigger hearth wants more bellows.
+- **Heat** is one flame temperature, the average of the burning boxes. Each burning box burns its own fuel.
+- **A [Crucible](Crucible.md)** over the hearth heats faster, up to **4 times** by the number of burning boxes. The flame is no hotter for it.
+
 ## Fuels
 
 Only real fuels burn here, and an item burns because of what it's *made of*: logs, stripped logs, wood blocks and planks are all wood, and a plank is a quarter of a log. Each tree species burns for its own time ([Woods](Materials.md#woods)); the table gives the range. Nether stems and other mods' planks don't burn. Each one has its own **flame temperature** and burn time:
@@ -52,7 +61,7 @@ A [Powered Bellows](Powered_Bellows.md) touching the firebox makes the fire up t
 
 A fuel that **brings its own oxygen** (one whose material carries more oxidizer than it needs) burns as if it were being blown on, even with no bellows: the firebox reads the fuel's oxygen balance as well as the air. Ordinary fuels carry none.
 
-The firebox holds a little air: about **half a second** of full burn. A full fire uses 4 mB of air a tick.
+The firebox holds a little air: about **half a second** of full burn. A full fire uses 4 mB of air a tick in each box.
 
 ## Lava instead
 

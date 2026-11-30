@@ -20,7 +20,7 @@ The bellows is driven by strokes from a [Crank Linkage](Crank_Linkage.md), the s
 - a [Valve](Valve.md), to cut the air on and off,
 - a [Pressure Vessel](Pressure_Vessel.md).
 
-It blows into everything it touches, sharing each stroke between them.
+It blows into everything it touches, sharing each stroke between them. Air into a [merged hearth](Firebox.md#merged-hearths) spreads over all its boxes.
 
 The bellows has a **push board**, leather pleats and a back board with a nozzle. The push board turns to face a linkage pointing at the bellows, and the ram pushes it in time with each stroke. Which way the nozzle points makes no difference to where the air goes. A linkage pointing in from any side drives the bellows.
 

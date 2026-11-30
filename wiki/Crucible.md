@@ -42,7 +42,7 @@ A built crucible is drawn as a plain square box with straight vertical walls, a 
 - **Right-click with an item** to drop one in. Shift shows the same. A bucket or other fluid container is poured into the crucible's tank as far as it has room, and the empty bucket comes back (water here is what a dirt dip turns into clay, and what sets concrete powder into concrete). It holds as many items as it has charge slots.
 - **Right-click with an empty hand** to open its screen. Its item slots are in rows of three, beside a heat gauge and a tank gauge. Inputs and finished products share the slots: a product lands in a free slot.
 - The **heat gauge** is banded in the same ten bands as the glow of a Thermal Vessel; hover it to read the temperature in Tu.
-- Each charge has [its own temperature](Heat.md#warming-in-a-vessel), shown on its tooltip. Slots holding glowing stock shine with a faint bloom in the glow color of that item's heat, and sparks lift off them, more of them the hotter the item. The chamber gives off a soft, flickering halo as it heats. Once the crucible is above 480 Tu, bubbles rise in the melt in the tank. With reduce motion on, the sparks and bubbles do not appear.
+- Each charge has [its own temperature](Heat.md#warming-in-a-vessel). Its tooltip also says [what it is doing](Heat.md#what-each-piece-is-doing). Slots holding glowing stock shine with a faint bloom in the glow color of that item's heat, and sparks lift off them, more of them the hotter the item. The chamber gives off a soft, flickering halo as it heats. Once the crucible is above 480 Tu, bubbles rise in the melt in the tank. With reduce motion on, the sparks and bubbles do not appear.
 - The **tank gauge** is filled in the melt's color, which shines toward the glow color as the crucible heats; hover it to see the fluid and its amount in ingots. Molds fill from the tank, not from the screen.
 - Items taken out of a slot come out **at the temperature they have reached** and start cooling at once. Ingots taken a click apart differ by a few Tu and do not stack on their own. **Right-click** one held on the cursor onto the other in any inventory or container to merge them at their [average heat](Heat.md#merging-heated-stacks).
 
@@ -58,6 +58,8 @@ Ores, raw metal and every form a metal comes in (nugget, ingot, plate, rod, foil
 
 Each form pours back the volume it holds: a nugget 16 mB, an ingot 144 mB, a block 1296 mB, and plates, rods and the like by their own size. A bigger piece takes longer to melt through. Scrap, swarf, dust and a whole made part melt back too. Swarf pours nine tenths of its volume (a part of metal filed down at a bench sheds it, and so do the [Lathe](Lathe.md) and other cutting machines); a whole made part pours nineteen twentieths of the metal it holds, a filed part less.
 
+Every slot holding metal melts at once. When the fire has less heat to spare than the slots want, they share it in proportion to what each needs, so a load of one metal advances together; with mixed metals, the one with the highest melting point is served first. A [Smeltery](Smeltery.md) and an [Arc Hearth](Arc_Furnace.md#the-arc-hearth) share heat the same way.
+
 Melting takes the metal's **melting heat** out of the crucible: the pot cools a little for every piece that melts, more for a metal with a high melting heat. The tank holds 648 mB for each charge slot, 1296 mB on the default build (144 mB an ingot). If it's full, extra metal that melts is lost. Molten metal held past its boiling point boils off with a poisonous fume ([Arc Furnace](Arc_Furnace.md#hazards)). A melt will not pour into a tank holding crude oil or a gas.
 
 ## Building around it
@@ -70,10 +72,11 @@ The crucible notices what's built against it:
 - A **[Bimetallic Strip](Bimetallic_Strip.md)** against it makes a simple thermostat.
 - A **[Temperature Sensor](Instruments.md#temperature-sensor)** on any face lets a [Controller](Controller.md) read it.
 - A **[Powered Bellows](Powered_Bellows.md)** goes against the **firebox**, not the crucible.
+- Fireboxes joined into a [merged hearth](Firebox.md#merged-hearths) heat it faster.
 
 ## Reading it
 
-Jade shows how hot it is in words, or as a figure with a [Thermometer](Instruments.md#thermometer) in your inventory. It also shows how many sides are insulated and what's inside.
+Jade shows how hot it is in words, or as a figure with a [Thermometer](Instruments.md#thermometer) in your inventory. It also shows how many sides are insulated, what's inside and [what each piece is doing](Heat.md#what-each-piece-is-doing).
 
 For melting by the block, build a [Smeltery](Smeltery.md): a crucible made of a room.
 

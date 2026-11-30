@@ -3,7 +3,15 @@
   "pools": [
     {
       "rolls": 1,
-      "entries": [ { "type": "minecraft:item", "name": "feedback:bimetallic_strip" } ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "feedback:bimetallic_strip",
+          "functions": [
+            { "function": "minecraft:copy_components", "source": "block_entity", "include": [ "feedback:bimetal" ] }
+          ]
+        }
+      ],
       "conditions": [ { "condition": "minecraft:survives_explosion" } ]
     }
   ]

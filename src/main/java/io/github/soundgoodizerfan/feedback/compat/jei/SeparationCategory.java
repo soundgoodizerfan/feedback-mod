@@ -107,8 +107,9 @@ public class SeparationCategory implements IRecipeCategory<SeparationCategory.Ca
         graphics.fill(1, 22, WIDTH - 1, 23, 0x40000000);
         Material m = card.material();
         int y = 28;
-        row(graphics, font, y, "feedback.jei.separation.magnet", Component.translatable(m.separation().magnetic()
-                ? "feedback.jei.separation.pulled" : "feedback.jei.separation.ignored").getString());
+        row(graphics, font, y, "feedback.jei.separation.magnet", m.separation().magnetic()
+                ? Component.translatable("feedback.jei.separation.pulled").getString() + ", " + Readout.number(m.separation().magnetism() * 100f) + " % of iron"
+                : Component.translatable("feedback.jei.separation.ignored").getString());
         y += ROW * lastLines;
         if (m.separation().magnetic() && m.separation().curieTemperature().isPresent()) {
             row(graphics, font, y, "feedback.jei.separation.curie", Readout.number(m.separation().curieTemperature().get().value()) + " Tu");

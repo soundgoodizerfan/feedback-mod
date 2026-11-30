@@ -181,7 +181,7 @@ public class SmelteryControllerBlockEntity extends ThermalVesselCore implements 
                 wall = 1f;
             }
             breach = null;
-            size(Math.min(SmelteryTuning.MAX_SLOTS, box.width() * box.depth()), box.volume() * SmelteryTuning.TANK_MB_PER_CELL);
+            size(box.width() * box.depth(), box.volume() * SmelteryTuning.TANK_MB_PER_CELL);
         } else {
             limitTu = Float.MAX_VALUE;
             limitPos = null;

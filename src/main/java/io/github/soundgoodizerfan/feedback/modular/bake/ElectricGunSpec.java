@@ -293,7 +293,7 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
                     Material w = ModularBake.slotMaterial(role, p, "winding", materials);
                     float amp = w == null ? 0f : w.ampacity().orElse(0f);
                     Material zc = ModularBake.slotMaterial(role, p, "core", materials);
-                    float coreGain = zc != null && zc.separation().magnetic() ? 1f : ModularTuning.EGUN_ZOOM_NONMAGNETIC_CORE;
+                    float coreGain = Mth.lerp(zc == null ? 0f : zc.separation().magnetism(), ModularTuning.EGUN_ZOOM_NONMAGNETIC_CORE, 1f);
                     zoomGain = coreGain * Mth.clamp(GearTuning.saturate(amp, ModularTuning.EGUN_ZOOM_AMP_HALF) / GearTuning.saturate(1f, ModularTuning.EGUN_ZOOM_AMP_HALF),
                             ModularTuning.EGUN_ZOOM_GAIN_MIN, ModularTuning.EGUN_ZOOM_GAIN_MAX);
                 }

@@ -687,7 +687,7 @@ public final class ModularBake {
                 power = m.ampacity().orElse(0f) / k.get("electric");
             else if (k.containsKey("magnetic"))
                 // an electromagnet's core: a ferromagnetic one carries the field, any other is a weak air-like core
-                power = m.separation().magnetic() ? 1f : ModularTuning.NONMAGNETIC_CORE;
+                power = net.minecraft.util.Mth.lerp(m.separation().magnetism(), ModularTuning.NONMAGNETIC_CORE, 1f);
             else if (k.containsKey("inert"))
                 // a dispenser holds medicine against the metal: the better it resists corrosion, the cleaner the dose
                 power = m.corrosionResistance().orElse(0.2f) / k.get("inert");

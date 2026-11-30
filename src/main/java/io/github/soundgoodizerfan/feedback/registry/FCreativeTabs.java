@@ -161,7 +161,7 @@ public class FCreativeTabs {
             FItems.KILN, FItems.ANNEALING_FURNACE, FItems.PUDDLING_FURNACE, FItems.ARC_HEARTH, FItems.ARC_HEAD, FItems.SMELTERY_BRICK, FItems.SMELTERY_BRICKS, FItems.SMELTERY_CONTROLLER, FItems.SMELTERY_FAUCET, FItems.SLAG, FItems.STAR_BURNER, FItems.FUSION_CHAMBER, FItems.FISSION_DEVICE,
             FItems.INDUCTION_STOVE, FItems.REFLOW_OVEN, FModular.BURNER, FModular.BOILER, FModular.HEAT_EXCHANGER,
             FModular.THERMAL_STORE, FModular.CRUCIBLE, FItems.CASTING_BASIN,
-            FItems.INGOT_MOLD, FItems.TUBE_MOLD, FItems.GLASS_BLOCK_MOLD, FItems.GLASS_PANE_MOLD,
+            FItems.INGOT_MOLD, FItems.ROD_MOLD, FItems.TUBE_MOLD,FItems.GLASS_BLOCK_MOLD, FItems.GLASS_PANE_MOLD,
             FItems.GLASS_BOTTLE_MOLD, FItems.PICKAXE_HEAD_MOLD, FItems.AXE_HEAD_MOLD, FItems.SHOVEL_HEAD_MOLD,
             FItems.HOE_HEAD_MOLD, FItems.SICKLE_HEAD_MOLD, FItems.HAMMER_HEAD_MOLD, FItems.SWAGE_BLOCK_MOLD, FItems.SAW_BLADE_MOLD, FItems.ATOMISING_MOLD,
             FItems.ICE_BOX, FItems.REFRIGERATION_UNIT, FItems.CRYOCOOLER, FItems.VACUUM_DRYER, FItems.THRESHER,
@@ -483,6 +483,13 @@ public class FCreativeTabs {
         forMaterials((id, m) -> {
             if (m.separation().diamagnetism() > 0f)
                 out.accept(io.github.soundgoodizerfan.feedback.machine.levitation.LevitationPlateItem.of(id));
+        });
+        // A strip for each metal bonded to copper (the plain item in the list above is the default pair).
+        forMaterials((id, m) -> {
+            var pair = new io.github.soundgoodizerfan.feedback.control.bimetallic.Bimetal(io.github.soundgoodizerfan.feedback.Feedback.id("copper"), id);
+            if (m.stack(id, "foil").isPresent()
+                    && pair.tripTu(io.github.soundgoodizerfan.feedback.process.MaterialIngredient.materialsNow()).isPresent())
+                out.accept(pair.stack());
         });
         forMaterials((id, m) -> {
             if (m.separation().diamagnetism() > 0f)

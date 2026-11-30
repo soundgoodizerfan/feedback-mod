@@ -26,7 +26,7 @@
     "yield_strength": 5
   },
   "separation": {
-    "magnetic": true,
+    "magnetism": 0.45,
     "curie_temperature": 580,
     "reflectivity": 0.2,
     "gangue": "feedback:granite"

@@ -359,8 +359,8 @@ public final class ModularModifiers {
             }
             case "gun_sear" -> {
                 Material m = slot.apply("magnetic_sear", "main");
-                boolean pull = m != null && m.separation().magnetic();
-                return new Object[]{n(pull ? p(v, "spread_cut", 0.15f) * 100 : 0), n(pull ? p(v, "cycle_cut", 0.1f) * 100 : 0)};
+                float pull = m == null ? 0f : m.separation().magnetism();
+                return new Object[]{n(pull * p(v, "spread_cut", 0.15f) * 100), n(pull * p(v, "cycle_cut", 0.1f) * 100)};
             }
             case "gun_reticle" -> {
                 Material m = slot.apply("lit_reticle", "main");

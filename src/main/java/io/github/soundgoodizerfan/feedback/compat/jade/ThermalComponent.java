@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.compat.jade;
 
-import io.github.soundgoodizerfan.feedback.control.ControlTuning;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.client.tooltip.Readout;
 import io.github.soundgoodizerfan.feedback.control.bimetallic.BimetallicStripBlockEntity;
@@ -104,15 +103,25 @@ public class ThermalComponent implements IBlockComponentProvider {
         // What each held piece is at: a cold piece laid in a hot vessel is seen warming.
         for (net.minecraft.nbt.Tag t : data.getList(ThermalServerData.HELD, net.minecraft.nbt.Tag.TAG_COMPOUND)) {
             CompoundTag entry = (CompoundTag) t;
-            tooltip.add(Component.literal(entry.getString("Name")).append(": ")
-                    .append(Readout.temperatureReading(new Tu(entry.getFloat("Tu")))));
+            var line = Component.literal(entry.getString("Name"));
+            var state = io.github.soundgoodizerfan.feedback.machine.vessel.ProcessState.of(entry.getInt("State"));
+            boolean read = entry.contains("Tu"), busy = state != io.github.soundgoodizerfan.feedback.machine.vessel.ProcessState.IDLE;
+            if (!read && !busy)
+                continue;
+            line.append(": ");
+            if (read)
+                line.append(Readout.temperatureReading(new Tu(entry.getFloat("Tu"))));
+            if (busy)
+                line.append(read ? ", " : "").append(state.label().copy().withStyle(ChatFormatting.GOLD));
+            tooltip.add(line);
         }
 
         if (accessor.getBlockEntity() instanceof BimetallicStripBlockEntity strip) {
             // The trip point is stamped on the strip. It is the reason this strip and not another
             // one was crafted, so hiding it would hide the only thing that distinguishes them.
-            tooltip.add(Component.translatable("feedback.spec.trip",
-                    Readout.number(ControlTuning.BIMETALLIC_TRIP_TU.value())).withStyle(ChatFormatting.DARK_GRAY));
+            if (strip.getTripPoint().value() < Float.MAX_VALUE)
+                tooltip.add(Component.translatable("feedback.spec.trip",
+                        Readout.number(strip.getTripPoint().value())).withStyle(ChatFormatting.DARK_GRAY));
             tooltip.add(Component.translatable(strip.isTripped()
                             ? "feedback.readout.strip_open"
                             : "feedback.readout.strip_closed")

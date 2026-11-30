@@ -38,7 +38,7 @@ Bands don't lock anything. A machine is *rated* for a band; feed it a higher ban
 | [Relay](Relay.md) | A small current in an electromagnet switches another line. |
 | [Oscilloscope](Instruments.md#oscilloscope) | Shows a cable's current on a [Phosphor Screen](Phosphor_Screen.md). |
 | **Machines** | |
-| [Electromagnet](Electromagnet.md) | Pulls dropped iron and steel items toward itself. |
+| [Electromagnet](Electromagnet.md) | Pulls dropped items of a magnetic metal toward itself. |
 | [Dynamotor](Dynamotor.md) | Electricity in, shaft out, as a motor. |
 | [Heating Coil](Heating_Coil.md) | Electricity in, heat out, under a vessel. |
 | [Electrolytic Cell](Electrolytic_Cell.md) | Refines and plates metal. |

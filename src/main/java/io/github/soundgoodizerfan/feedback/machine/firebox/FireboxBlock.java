@@ -9,7 +9,10 @@ import io.github.soundgoodizerfan.feedback.item.TongsItem;
 import io.github.soundgoodizerfan.feedback.process.MaterialIngredient;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
@@ -41,14 +44,42 @@ public class FireboxBlock extends Block implements EntityBlock {
 
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
+    /** Joined to the firebox on that side: the walls between them are open and the fuel bed runs through. */
+    public static final BooleanProperty NORTH = BlockStateProperties.NORTH, EAST = BlockStateProperties.EAST,
+            SOUTH = BlockStateProperties.SOUTH, WEST = BlockStateProperties.WEST;
+
     public FireboxBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(LIT, false));
+        registerDefaultState(stateDefinition.any().setValue(LIT, false).setValue(NORTH, false).setValue(EAST, false)
+                .setValue(SOUTH, false).setValue(WEST, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(LIT);
+        builder.add(LIT, NORTH, EAST, SOUTH, WEST);
+    }
+
+    private static BooleanProperty side(Direction direction) {
+        return switch (direction) {
+            case NORTH -> NORTH;
+            case EAST -> EAST;
+            case SOUTH -> SOUTH;
+            default -> WEST;
+        };
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        BlockState state = defaultBlockState();
+        for (Direction d : Direction.Plane.HORIZONTAL)
+            state = state.setValue(side(d), context.getLevel().getBlockState(context.getClickedPos().relative(d)).is(this));
+        return state;
+    }
+
+    @Override
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, LevelAccessor level, BlockPos pos,
+                                     BlockPos neighbourPos) {
+        return direction.getAxis().isHorizontal() ? state.setValue(side(direction), neighbour.is(this)) : state;
     }
 
     @Override

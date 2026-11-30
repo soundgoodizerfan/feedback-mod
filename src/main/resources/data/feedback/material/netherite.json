@@ -35,7 +35,7 @@
     "shear_thickening": 0
   },
   "separation": {
-    "magnetic": true,
+    "magnetism": 0.45,
     "curie_temperature": 1500,
     "reflectivity": 0.5
   },
