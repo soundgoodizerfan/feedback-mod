@@ -3,7 +3,7 @@
 package io.github.soundgoodizerfan.feedback.combat.skill;
 
 import io.github.soundgoodizerfan.feedback.combat.gear.CombatGear;
-import io.github.soundgoodizerfan.feedback.combat.hit.BareMode;
+import io.github.soundgoodizerfan.feedback.combat.hit.Stances;
 import io.github.soundgoodizerfan.feedback.core.hazard.Hazards;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularGlove;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
@@ -54,7 +54,7 @@ public final class DamageClass {
             return Kind.PIERCE;
         if (source.getDirectEntity() != p)
             return null;
-        ItemStack hand = BareMode.mainHand(p);
+        ItemStack hand = Stances.mainHand(p);
         if (hand.isEmpty())
             return ModularGlove.claws(CombatGear.platedGlove(p)) ? Kind.SLASH : Kind.BLUNT;
         if (hand.getItem() instanceof GunItem)

@@ -5,7 +5,7 @@ package io.github.soundgoodizerfan.feedback.combat.cast;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
 import io.github.soundgoodizerfan.feedback.combat.gear.CombatGear;
-import io.github.soundgoodizerfan.feedback.combat.hit.BareMode;
+import io.github.soundgoodizerfan.feedback.combat.hit.Stances;
 import io.github.soundgoodizerfan.feedback.combat.hit.FistTuning;
 import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatTicker;
@@ -31,7 +31,7 @@ final class Uppercut {
 
     /** Uppercut: after a quick windup, one punch for seven damage that launches a body about seven blocks up. A miss leaves you staggered for a moment. */
     static boolean act(ServerPlayer p) {
-        if (!BareMode.mainHand(p).isEmpty())
+        if (!Stances.mainHand(p).isEmpty())
             return false;
         CastFx.clip(p, "one_handed_uppercut_right", CastFx.OFF, CLIP, WINDUP);
         boolean crouched = p.isShiftKeyDown();

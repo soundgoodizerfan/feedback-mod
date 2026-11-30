@@ -5,7 +5,7 @@ package io.github.soundgoodizerfan.feedback.combat.cast;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 
 import io.github.soundgoodizerfan.feedback.combat.grab.Grabbing;
-import io.github.soundgoodizerfan.feedback.combat.hit.BareMode;
+import io.github.soundgoodizerfan.feedback.combat.hit.Stances;
 import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatTicker;
 import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
@@ -31,7 +31,7 @@ final class Flurry {
 
     /** Six fast blows with empty hands on whoever is in front, the last one a stagger. */
     static boolean act(ServerPlayer p) {
-        if (!BareMode.mainHand(p).isEmpty())
+        if (!Stances.mainHand(p).isEmpty())
             return false;
         LivingEntity ahead = !Skills.unlocked(p, "pummel_pin") ? null : Casts.ahead(p, 3.5, 0.6);
         LivingEntity pinned = ahead != null && Grabbing.canLift(p, ahead) ? ahead : null;
@@ -42,7 +42,7 @@ final class Flurry {
             boolean last = i == 5;
             int n = i;
             later(p, i * 2, () -> {
-                if (!p.isAlive() || !BareMode.mainHand(p).isEmpty())
+                if (!p.isAlive() || !Stances.mainHand(p).isEmpty())
                     return;
                 Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
                 LivingEntity best = null;

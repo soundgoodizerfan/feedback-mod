@@ -3,7 +3,7 @@
 package io.github.soundgoodizerfan.feedback.client.combat;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
-import io.github.soundgoodizerfan.feedback.combat.hit.BareMode;
+import io.github.soundgoodizerfan.feedback.combat.hit.Stances;
 import io.github.soundgoodizerfan.feedback.combat.hit.OffhandStrike;
 import io.github.soundgoodizerfan.feedback.combat.hit.Wielding;
 
@@ -32,18 +32,20 @@ public final class OffhandStrikeClient {
     public static final KeyMapping KEY = new KeyMapping("key.feedback.offhand_strike", InputConstants.UNKNOWN.getValue(),
             "key.categories.feedback");
 
-    public static final KeyMapping BARE_TOGGLE = new KeyMapping("key.feedback.barehanded", InputConstants.KEY_B,
+    /** Held: the stance wheel ({@code StanceWheelScreen}). */
+    public static final KeyMapping STANCE = new KeyMapping("key.feedback.stance_wheel", InputConstants.KEY_B,
             "key.categories.feedback");
 
-    /** Barehanded combat mode: held items are ignored; left click punches with the main fist and right click with the off fist. */
+    /** Barehanded stance: held items are ignored; left click punches with the main fist and right click with the off fist. */
     public static boolean barehanded() {
-        return BareMode.clientOn;
+        var player = Minecraft.getInstance().player;
+        return player != null && Stances.bare(player);
     }
 
-    /** Leaving a world drops the mode: the next server starts with it off. */
+    /** Leaving a world drops the stances: the next server starts everyone on the default. */
     @SubscribeEvent
     public static void onLogout(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut event) {
-        BareMode.clientOn = false;
+        Stances.forgetClient();
     }
 
     /** Whether the use key was already down last tick: a held key repeats, and a swing needs a fresh press (no hold-to-attack). */
@@ -56,13 +58,9 @@ public final class OffhandStrikeClient {
     public static void onClientTick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
         useHeld = mc.options.keyUse.isDown();
-        while (BARE_TOGGLE.consumeClick())
-            if (mc.player != null && mc.screen == null) {
-                BareMode.clientOn = !BareMode.clientOn;
-                net.neoforged.neoforge.network.PacketDistributor.sendToServer(new io.github.soundgoodizerfan.feedback.net.BareModePayload(BareMode.clientOn));
-                mc.player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
-                        BareMode.clientOn ? "feedback.barehanded.on" : "feedback.barehanded.off"), true);
-            }
+        while (STANCE.consumeClick())
+            if (mc.player != null && mc.screen == null)
+                mc.setScreen(new StanceWheelScreen());
         while (KEY.consumeClick())
             if (mc.player != null && mc.screen == null && !mc.player.getOffhandItem().isEmpty())
                 UpswingSwing.requestOffhand();
@@ -91,7 +89,7 @@ public final class OffhandStrikeClient {
         var player = mc.player;
         if (player == null || mc.screen != null || player.isUsingItem() || Wielding.offHandBlocked(player))
             return false;
-        boolean fists = BareMode.clientOn;
+        boolean fists = Stances.bare(player);
         if (!fists && !OffhandStrike.strikes(player.getOffhandItem()))
             return false;
         ItemStack main = player.getMainHandItem();

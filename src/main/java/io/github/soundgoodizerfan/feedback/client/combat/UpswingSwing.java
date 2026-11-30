@@ -317,7 +317,7 @@ public final class UpswingSwing {
             return null;
         float h = Wielding.heaviness(held);
         float windup = upswing(Mth.lerp(h, WINDUP_LIGHT, WINDUP_HEAVY), delay);
-        boolean two = Wielding.isTwoHanded(held);
+        boolean two = Wielding.isTwoHanded(player, held);
         if (two && off)
             return null;
         if (two)
@@ -334,8 +334,8 @@ public final class UpswingSwing {
                     : two
                     ? new Swing("bettercombat:two_handed_slam", hand, arm, delay, windup, "bettercombat:hammer_slam")
                     : new Swing("bettercombat:one_handed_slam", hand, arm, delay, windup, "bettercombat:mace_slash");
-            case SPEAR -> off ? null : new Swing("bettercombat:two_handed_stab_" + side, AnimatedHand.TWO_HANDED, arm, delay, upswing(WINDUP_SPEAR, delay),
-                    "bettercombat:spear_stab");
+            case SPEAR -> new Swing(two ? "bettercombat:two_handed_stab_" + side : "bettercombat:one_handed_stab", hand, arm, delay,
+                    upswing(WINDUP_SPEAR, delay), "bettercombat:spear_stab");
             default -> null;
         };
     }
@@ -372,7 +372,7 @@ public final class UpswingSwing {
             placement = new ParticlePlacement("slash90", 0f, -0.1f, 0f, 0f, 0f, roll);
         else if (clip.startsWith("bettercombat:two_handed_slash_horizontal"))
             placement = new ParticlePlacement("slash180", 0f, -0.1f, 0f, 0f, 0f, roll - 5f);
-        else if (clip.startsWith("bettercombat:two_handed_stab"))
+        else if (clip.contains("handed_stab"))
             placement = new ParticlePlacement("stab", 0f, -0.15f, 0f, 0f, 0f, 0f);
         else
             return;

@@ -3,7 +3,7 @@
 package io.github.soundgoodizerfan.feedback.combat.skill;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
-import io.github.soundgoodizerfan.feedback.combat.hit.BareMode;
+import io.github.soundgoodizerfan.feedback.combat.hit.Stances;
 import io.github.soundgoodizerfan.feedback.combat.hit.WeaponProfile;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
@@ -75,7 +75,7 @@ public final class SkillEarning {
         Rearms.on(player, SkillTree.Rearm.STRIKE);
         String target = event.getEntity().getStringUUID();
         // The weapon of the hand that struck; in barehanded mode either hand is a fist whatever it holds.
-        ItemStack weapon = BareMode.on(player) ? ItemStack.EMPTY : StrikeSource.weapon(player, source);
+        ItemStack weapon = Stances.bare(player) ? ItemStack.EMPTY : StrikeSource.weapon(player, source);
         SkillPools before = SkillPools.of(player);
         hit(player, event.getEntity(), weapon, event.getNewDamage());
         if (event.getEntity().isDeadOrDying())

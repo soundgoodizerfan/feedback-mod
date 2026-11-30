@@ -37,7 +37,7 @@ public record WeaponProfile(float burst, float tempo, float precision, float ste
 
     /** As {@link #of(LivingEntity)} for a blow struck by hand or weapon: a gun or bow in the hand reads as {@link #NONE}. */
     public static WeaponProfile meleeOf(LivingEntity who) {
-        ItemStack hand = who instanceof Player p ? BareMode.mainHand(p) : who.getMainHandItem();
+        ItemStack hand = who instanceof Player p ? Stances.mainHand(p) : who.getMainHandItem();
         if (hand.isEmpty())
             return bare(CombatGear.platedGlove(who));
         if (hand.getItem() instanceof GunItem)
@@ -53,7 +53,7 @@ public record WeaponProfile(float burst, float tempo, float precision, float ste
 
     /** The profile of what {@code who} strikes or shoots with: the main hand, or the bare hand and its worn plated glove. */
     public static WeaponProfile of(LivingEntity who) {
-        ItemStack hand = who instanceof Player p ? BareMode.mainHand(p) : who.getMainHandItem();
+        ItemStack hand = who instanceof Player p ? Stances.mainHand(p) : who.getMainHandItem();
         if (hand.isEmpty())
             return bare(CombatGear.platedGlove(who));
         return of(hand);

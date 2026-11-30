@@ -9,7 +9,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.net.GunFirePayload;
 import io.github.soundgoodizerfan.feedback.net.GunReloadPayload;
-import io.github.soundgoodizerfan.feedback.combat.hit.BareMode;
+import io.github.soundgoodizerfan.feedback.combat.hit.Stances;
 import io.github.soundgoodizerfan.feedback.net.GunSwingPayload;
 import io.github.soundgoodizerfan.feedback.weapon.GunBludgeon;
 import net.minecraft.world.InteractionHand;
@@ -269,7 +269,7 @@ public final class GunClient {
         boolean offFires = GunItem.offHandFires(player) && offBuilt;
         boolean ready = mc.screen == null && mc.mouseHandler.isMouseGrabbed() && !player.isSpectator();
         // Barehanded mode: the fire buttons swing the guns and nothing fires; leaving it makes them guns again.
-        boolean stance = ready && BareMode.clientOn;
+        boolean stance = ready && Stances.bare(player);
         boolean canAct = built && ready && !stance;
         boolean offCanAct = offFires && ready && !stance;
         // A nose-heavy gun sinks the view while it is held: a recoil the hand fights without a shot being fired.

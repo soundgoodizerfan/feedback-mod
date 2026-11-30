@@ -55,7 +55,7 @@ public record ParryStats(int window, int recovery, float coneHalfDeg, float mass
 
     private static Optional<ParryStats> bare(LivingEntity who) {
         ItemStack main = who instanceof net.minecraft.world.entity.player.Player p
-                ? io.github.soundgoodizerfan.feedback.combat.hit.BareMode.mainHand(p) : who.getMainHandItem();
+                ? io.github.soundgoodizerfan.feedback.combat.hit.Stances.mainHand(p) : who.getMainHandItem();
         if (!main.isEmpty())
             return Optional.empty();
         ItemStack glove = CombatGear.platedGlove(who);
@@ -75,7 +75,11 @@ public record ParryStats(int window, int recovery, float coneHalfDeg, float mass
      */
     private ParryStats worn(LivingEntity who) {
         CombatGear.Figures gear = CombatGear.of(who);
-        return new ParryStats(window + gear.windowTicks(), recovery, coneHalfDeg, mass * (1f + gear.joint()), hand, stack,
+        float strain = who instanceof net.minecraft.world.entity.player.Player p
+                ? io.github.soundgoodizerfan.feedback.combat.hit.Wielding.strain(p, stack) : 0f;
+        return new ParryStats(Math.max(1, Math.round(window / (1f + io.github.soundgoodizerfan.feedback.combat.hit.Wielding.STRAIN_WINDOW * strain))) + gear.windowTicks(),
+                Math.round(recovery * (1f + io.github.soundgoodizerfan.feedback.combat.hit.Wielding.STRAIN_RECOVERY * strain)),
+                coneHalfDeg, mass * (1f + gear.joint()), hand, stack,
                 projectilesOnly, redirect, knock);
     }
 

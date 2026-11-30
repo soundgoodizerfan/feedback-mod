@@ -211,7 +211,7 @@ public class FClientSetup {
         event.register(io.github.soundgoodizerfan.feedback.client.radio.RadioKeys.TALK);
         event.register(GunClient.OPTION);
         event.register(OffhandStrikeClient.KEY);
-        event.register(OffhandStrikeClient.BARE_TOGGLE);
+        event.register(OffhandStrikeClient.STANCE);
         event.register(PackKey.KEY);
         event.register(SuitKeys.WHEEL);
         event.register(SuitKeys.DASH);

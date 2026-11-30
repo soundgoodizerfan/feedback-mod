@@ -120,7 +120,7 @@ public final class CastRadialScreen extends Screen {
         @SubscribeEvent
         static void onInput(net.neoforged.neoforge.client.event.MovementInputUpdateEvent event) {
             var mc = net.minecraft.client.Minecraft.getInstance();
-            if (!(mc.screen instanceof CastRadialScreen))
+            if (!(mc.screen instanceof CastRadialScreen || mc.screen instanceof StanceWheelScreen))
                 return;
             var in = event.getInput();
             var o = mc.options;
@@ -150,7 +150,8 @@ public final class CastRadialScreen extends Screen {
     static final class HideCrosshair {
         @SubscribeEvent
         static void onLayer(RenderGuiLayerEvent.Pre event) {
-            if (event.getName().equals(VanillaGuiLayers.CROSSHAIR) && net.minecraft.client.Minecraft.getInstance().screen instanceof CastRadialScreen)
+            var screen = net.minecraft.client.Minecraft.getInstance().screen;
+            if (event.getName().equals(VanillaGuiLayers.CROSSHAIR) && (screen instanceof CastRadialScreen || screen instanceof StanceWheelScreen))
                 event.setCanceled(true);
         }
     }
