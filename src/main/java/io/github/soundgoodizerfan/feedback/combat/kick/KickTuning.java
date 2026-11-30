@@ -36,9 +36,22 @@ public final class KickTuning {
     /** A broken guard always staggers for at least this long. */
     public static final int GUARD_STAGGER_MIN = 10;
 
-    /** Wall Smash: blocks past the target's own width the wall may stand and still count as hit. */
-    public static final double WALL_REACH = 1.2;
-    /** Wall Smash: work each Mu of the target's worn armour adds when it meets the wall (the armour is carried into it). */
+    /** Impact: work per Mu of a launched body per (block per tick) squared it carries into what it meets. */
+    public static final float IMPACT_WORK_PER_MU_SPEED2 = 2f;
+    /** Impact: blocks per tick under which a launched body only bumps; also the speed under which it stops being watched. */
+    public static final double IMPACT_MIN_SPEED = 0.25;
+    /** Impact: share of a collision's work that becomes damage, and the least damage (hp) that is dealt at all. */
+    public static final float IMPACT_DAMAGE_EFFICIENCY = 0.4f, IMPACT_MIN_DAMAGE = 0.5f;
+    /** Impact: blocks ahead of its box a block counts as met, and the height of step a body passes over. */
+    public static final double IMPACT_TOUCH = 0.08, IMPACT_STEP_OVER = 0.6;
+    /** Impact: blocks added round a flying body's path when looking for creatures in it, and the pop the one struck takes. */
+    public static final double BODY_GRACE = 0.15, BODY_POP = 0.15;
+    /** Flight: longest a launched body is watched, ticks; a step longer than this in one tick is a teleport. */
+    public static final int FLIGHT_MAX_TICKS = 40;
+    public static final double FLIGHT_MAX_STEP = 6.0;
+    /** Flight, a player's body: blocks in a tick under which no movement has arrived, and the speed it is then taken to keep. */
+    public static final double FLIGHT_STILL_STEP = 0.02, FLIGHT_DRAG = 0.91;
+    /** Wall Smash: work each Mu of the target's worn armour adds to the stagger when it meets the wall (the armour is carried into it). */
     public static final float WALL_JOULES_PER_ARMOUR_MU = 3f;
     /** Breach Kick: ticks a knocked-down target stays down, the upward pop it takes, and its speed lost while down (all of it). */
     public static final int DOWN_TICKS = 50;
