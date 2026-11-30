@@ -50,6 +50,7 @@ import net.neoforged.neoforge.common.NeoForge;
  * <ul>
  * <li>Kick: our own {@code kick}, a front push kick on its own layer, mirrored for a left-handed player; vanilla hands
  * stay in first person, where {@link FirstPersonKick} draws the leg.</li>
+ * <li>Charged kick: our own {@code kick_charge} on the same layer, held at full draw while the phase lasts.</li>
  * <li>Roll: cleannrooster's {@code fist_tumble_right}, stretched over the whole roll; the roll's only pose.</li>
  * <li>Spear held in use: {@code spearthrow_charge}, released: {@code spearthrow_throw}.</li>
  * <li>Feedbacker parry (bare hand, gauntlet worn): Better Combat's punch, by {@link UpswingSwing#punchParry}.</li>
@@ -66,6 +67,7 @@ public final class SwingClips {
 
     private static final ResourceLocation KICK_LAYER = Feedback.id("kick");
     private static final ResourceLocation KICK = Feedback.id("kick");
+    private static final ResourceLocation KICK_CHARGE = Feedback.id("kick_charge");
 
     /** A clip, by registry name, and how many ticks of it are the action (its last keyframe, not its stop tick). */
     private record Clip(String name, float ticks) {
@@ -146,6 +148,10 @@ public final class SwingClips {
 
             if (phase == CombatPhase.KICK && was.phase() != CombatPhase.KICK)
                 kick(player);
+            else if (phase == CombatPhase.KICK_CHARGE && was.phase() != CombatPhase.KICK_CHARGE)
+                windUp(player);
+            else if (phase != CombatPhase.KICK && phase != CombatPhase.KICK_CHARGE && was.phase() == CombatPhase.KICK_CHARGE)
+                windDown(player);
             if (phase == CombatPhase.ROLL && was.phase() != CombatPhase.ROLL) {
                 // The tumble is squeezed into the i-frames; recovery holds its end pose. Nothing else draws a roll.
                 play(player, TUMBLE, Math.max(1, CombatState.of(player).ticksLeft()), false);
@@ -180,6 +186,26 @@ public final class SwingClips {
             layer.mirror.setEnabled(left);
             layer.setAnimation(anim.get().playAnimation());
         }
+    }
+
+    /** A charged kick's winding, on the kick's own layer: the leg draws back and stays there until the kick or a spoil. */
+    private static void windUp(AbstractClientPlayer player) {
+        var anim = PlayerAnimationRegistry.getAnimationOptional(KICK_CHARGE);
+        Feedback.LOGGER.info("[kick] windup anim player={} clip={}", player.getScoreboardName(), anim.isPresent());
+        if (player == Minecraft.getInstance().player)
+            FirstPersonKick.windUp(player);
+        if (anim.isPresent() && PlayerAnimationAccess.getPlayerAssociatedData(player).get(KICK_LAYER) instanceof Kicker layer) {
+            layer.mirror.setEnabled(player.getMainArm() == HumanoidArm.LEFT);
+            layer.setAnimation(anim.get().playAnimation());
+        }
+    }
+
+    /** The winding ended with no kick: the leg comes back down. */
+    private static void windDown(AbstractClientPlayer player) {
+        if (player == Minecraft.getInstance().player)
+            FirstPersonKick.stop();
+        if (PlayerAnimationAccess.getPlayerAssociatedData(player).get(KICK_LAYER) instanceof Kicker layer)
+            layer.replaceAnimationWithFade(AbstractFadeModifier.standardFadeIn(5, Ease.INOUTSINE), null);
     }
 
     private static boolean isSpear(ItemStack stack) {

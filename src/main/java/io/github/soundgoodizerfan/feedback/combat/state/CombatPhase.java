@@ -12,6 +12,8 @@ public enum CombatPhase {
     /** Dodging: i-frames come from a window inside this phase, see {@link CombatState#iFrames()}. */
     ROLL,
     ROLL_RECOVERY,
+    /** A charged kick being wound up: held until the key lets it go, its clock counting how long it has been drawn. */
+    KICK_CHARGE,
     /** The foot is out: a kick's short swing, then the cooldown ({@code then}). Shown as the leg pose. */
     KICK,
     /** Knocked off a swing by an impact against the fighter's mass. */

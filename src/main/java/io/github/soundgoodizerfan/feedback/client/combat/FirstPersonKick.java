@@ -5,6 +5,7 @@ package io.github.soundgoodizerfan.feedback.client.combat;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.combat.kick.KickTuning;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
@@ -40,7 +41,7 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
  *
  * <p>Drawing a leg of one's own from {@link RenderHandEvent}, and the three-tick strike with a longer return, follow
  * One Kick (LostPatrol, MIT, {@code FirstPersonKickRenderer} and {@code KickAnimation}); no code is copied. Rejected:
- * hiding the right hand, replacing the player model, the charge pose.
+ * hiding the right hand, replacing the player model.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID, value = Dist.CLIENT)
 public final class FirstPersonKick {
@@ -48,6 +49,7 @@ public final class FirstPersonKick {
     /** The kicker's {@code tickCount} when the kick began; the player is compared so a respawn starts clean. */
     private static AbstractClientPlayer kicker;
     private static int startTick;
+    private static boolean winding;
     private static HumanoidModel<AbstractClientPlayer> outer, inner;
 
     private FirstPersonKick() {
@@ -56,6 +58,18 @@ public final class FirstPersonKick {
     static void start(AbstractClientPlayer player) {
         kicker = player;
         startTick = player.tickCount;
+        winding = false;
+    }
+
+    /** A charged kick's winding: the leg is drawn back low at the edge of the view until the kick, or {@link #stop}. */
+    static void windUp(AbstractClientPlayer player) {
+        start(player);
+        winding = true;
+    }
+
+    static void stop() {
+        kicker = null;
+        winding = false;
     }
 
     /** 0..1 how far out the leg is, {@code age} ticks into the kick. */
@@ -78,20 +92,25 @@ public final class FirstPersonKick {
         if (player == null || player != kicker || event.getHand() != InteractionHand.MAIN_HAND || player.isInvisible())
             return;
         float age = player.tickCount - startTick + event.getPartialTick();
-        if (age < 0f || age >= CombatPoseTuning.KICK_END_TICKS)
+        if (age < 0f || !winding && age >= CombatPoseTuning.KICK_END_TICKS)
             return;
         if (!(mc.getEntityRenderDispatcher().getRenderer(player) instanceof PlayerRenderer renderer))
             return;
-        float k = reach(age);
         boolean right = player.getMainArm() == HumanoidArm.RIGHT;
         float side = right ? 1f : -1f;
-        float elevation = Mth.lerp(k, CombatPoseTuning.KICK_ELEVATION_REST, CombatPoseTuning.KICK_ELEVATION_OUT);
+        // Where the leg goes from rest: out in a kick, or back and low while one is wound up.
+        float k = winding ? Mth.clamp(age / KickTuning.CHARGE_TICKS, 0f, 1f) : reach(age);
+        float x = winding ? CombatPoseTuning.KICK_HIP_X_DRAWN : CombatPoseTuning.KICK_HIP_X_OUT;
+        float y = winding ? CombatPoseTuning.KICK_HIP_Y_DRAWN : CombatPoseTuning.KICK_HIP_Y_OUT;
+        float z = winding ? CombatPoseTuning.KICK_HIP_Z_DRAWN : CombatPoseTuning.KICK_HIP_Z_OUT;
+        float elevation = Mth.lerp(k, CombatPoseTuning.KICK_ELEVATION_REST,
+                winding ? CombatPoseTuning.KICK_ELEVATION_DRAWN : CombatPoseTuning.KICK_ELEVATION_OUT);
 
         PoseStack pose = event.getPoseStack();
         pose.pushPose();
-        pose.translate(side * Mth.lerp(k, CombatPoseTuning.KICK_HIP_X_REST, CombatPoseTuning.KICK_HIP_X_OUT),
-                Mth.lerp(k, CombatPoseTuning.KICK_HIP_Y_REST, CombatPoseTuning.KICK_HIP_Y_OUT),
-                Mth.lerp(k, CombatPoseTuning.KICK_HIP_Z_REST, CombatPoseTuning.KICK_HIP_Z_OUT));
+        pose.translate(side * Mth.lerp(k, CombatPoseTuning.KICK_HIP_X_REST, x),
+                Mth.lerp(k, CombatPoseTuning.KICK_HIP_Y_REST, y),
+                Mth.lerp(k, CombatPoseTuning.KICK_HIP_Z_REST, z));
         // Model space is upside down from view space.
         float scale = CombatPoseTuning.KICK_LEG_SCALE;
         pose.scale(-scale, -scale, scale);

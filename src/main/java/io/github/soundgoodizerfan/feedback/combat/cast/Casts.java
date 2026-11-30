@@ -79,6 +79,8 @@ public final class Casts {
 
     public static final List<Cast> ALL = List.of(
             new Cast("kick", 10, false, Casts::kick),
+            new Cast("charged_kick", io.github.soundgoodizerfan.feedback.combat.kick.KickTuning.STAMINA, false,
+                    io.github.soundgoodizerfan.feedback.combat.kick.ChargedKick::start, io.github.soundgoodizerfan.feedback.combat.kick.ChargedKick.HOLD),
             new Cast("field_dressing", 0, FieldDressing::act, FieldDressing.HOLD),
             new Cast("second_breath", 0, SecondBreath::act),
             new Cast("cauterize", 15, Cauterize::act),

@@ -50,6 +50,9 @@ public final class CombatPoseTuning {
     static final float KICK_HIP_X_OUT= 0.14f, KICK_HIP_Y_OUT = -0.5f, KICK_HIP_Z_OUT = -0.62f;
     /** The leg's elevation above level, radians, at rest and out. */
     static final float KICK_ELEVATION_REST= -0.4f, KICK_ELEVATION_OUT = 0.35f;
+    /** The hip and the leg's elevation with a charged kick fully drawn back: low at the side, knee down. */
+    static final float KICK_HIP_X_DRAWN = 0.42f, KICK_HIP_Y_DRAWN = -0.78f, KICK_HIP_Z_DRAWN = -0.5f;
+    static final float KICK_ELEVATION_DRAWN = -0.75f;
     /** The leg's size in view space. */
     static final float KICK_LEG_SCALE= 0.9f;
     /** Ticks at which the foot arrives, starts back, and is gone; they follow the clip's keyframes. */
