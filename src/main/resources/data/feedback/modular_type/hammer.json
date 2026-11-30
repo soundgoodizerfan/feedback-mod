@@ -374,15 +374,5 @@
   },
   "vanilla": {
     "mace": "heavy_core"
-  },
-  "presets": {
-    "starter": {
-      "axes": {
-        "H": {
-          "head_size": 8,
-          "edge_length": 5
-        }
-      }
-    }
   }
 }

@@ -34,7 +34,7 @@ import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.ahead;
 import static io.github.soundgoodizerfan.feedback.combat.cast.Casts.later;
 
 /**
- * Mark and Fire (node {@code needs_trait: fan}, so a hammer-and-cylinder gun): a held cast. Holding the key lays a volley:
+ * Mark and Fire (node {@code needs_feature: revolver}, a hammer-and-cylinder gun): a held cast. Holding the key lays a volley:
  * hold the sights on things and each beat marks one more of the rounds chambered (six in a revolver); a thing can take
  * several. Letting go, filling the cylinder, or running out of stamina lets the hammer go: one exact shot at every mark,
  * two ticks apart. The player walks slowly while laying it, pays stamina each tick, and has six seconds. Each round is a

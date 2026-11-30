@@ -54,16 +54,10 @@ public final class ModularTraits {
 
     static {
         // One line per trait, the id its data names. A trait is built by replacing its stub.
-        register("flurry", new io.github.soundgoodizerfan.feedback.modular.trait.Flurry());
-        register("dash", new io.github.soundgoodizerfan.feedback.modular.trait.Dash());
         register("hack", new io.github.soundgoodizerfan.feedback.modular.trait.Hack());
         register("overhead", new io.github.soundgoodizerfan.feedback.modular.trait.Overhead());
-        register("backstab", new io.github.soundgoodizerfan.feedback.modular.trait.Backstab());
-        register("flourish", new io.github.soundgoodizerfan.feedback.modular.trait.Flourish());
         register("timber", new io.github.soundgoodizerfan.feedback.modular.trait.Timber());
         register("throw", new io.github.soundgoodizerfan.feedback.modular.trait.Throw());
-        register("hook", new io.github.soundgoodizerfan.feedback.modular.trait.Hook());
-        register("sounding", new io.github.soundgoodizerfan.feedback.modular.trait.Sounding());
         register("vein", new io.github.soundgoodizerfan.feedback.modular.trait.Vein());
         // armour (worn; one line each)
         register("open_face", new io.github.soundgoodizerfan.feedback.modular.trait.OpenFace());
@@ -74,7 +68,6 @@ public final class ModularTraits {
         register("push_through", new io.github.soundgoodizerfan.feedback.modular.trait.PushThrough());
         register("braced", new io.github.soundgoodizerfan.feedback.modular.trait.Braced());
         register("trample", new io.github.soundgoodizerfan.feedback.modular.trait.Trample());
-        register("spurs", new io.github.soundgoodizerfan.feedback.modular.trait.Spurs());
         register("scoop", new io.github.soundgoodizerfan.feedback.modular.trait.Scoop());
         register("trench", new io.github.soundgoodizerfan.feedback.modular.trait.Trench());
         register("quarry", new io.github.soundgoodizerfan.feedback.modular.trait.Quarry());
@@ -94,8 +87,18 @@ public final class ModularTraits {
         register("stalker", new io.github.soundgoodizerfan.feedback.modular.trait.Stalker());
         register("repeater", new io.github.soundgoodizerfan.feedback.modular.trait.Repeater());
         register("parry", new io.github.soundgoodizerfan.feedback.modular.trait.Parry());
-        register("deflect", new io.github.soundgoodizerfan.feedback.modular.trait.Deflect());
         register("blocking", new io.github.soundgoodizerfan.feedback.modular.trait.Blocking());
+        register("ping", new io.github.soundgoodizerfan.feedback.modular.trait.Ping());
+        register("flex", new io.github.soundgoodizerfan.feedback.modular.trait.Flex());
+        register("draw_cut", new io.github.soundgoodizerfan.feedback.modular.trait.DrawCut());
+        register("belly", new io.github.soundgoodizerfan.feedback.modular.trait.Belly());
+        register("cord_cutter", new io.github.soundgoodizerfan.feedback.modular.trait.CordCutter());
+        register("ice_axe", new io.github.soundgoodizerfan.feedback.modular.trait.IceAxe());
+        register("piton", new io.github.soundgoodizerfan.feedback.modular.trait.PlantedPickTrait());
+        register("slope", new io.github.soundgoodizerfan.feedback.modular.trait.Slope());
+        register("plant", new io.github.soundgoodizerfan.feedback.modular.trait.Plant());
+        register("open_gate", new io.github.soundgoodizerfan.feedback.modular.trait.OpenGate());
+        register("rowel", new io.github.soundgoodizerfan.feedback.modular.trait.Rowel());
         register("bulwark", new io.github.soundgoodizerfan.feedback.modular.trait.Bulwark());
         // a gun's mechanisms (spec 8.4): read off its parts, any number to a gun
         for (String id : new String[]{"hammer", "manual_cycle", "select_fire", "double_barrel", "closed_bolt", "off_hand", "bayonet"})
@@ -117,7 +120,6 @@ public final class ModularTraits {
         register("gun_braced", new io.github.soundgoodizerfan.feedback.modular.trait.GunBraced());
         register("gun_foregrip", new io.github.soundgoodizerfan.feedback.modular.trait.GunForegrip());
         register("open_bolt", new io.github.soundgoodizerfan.feedback.modular.trait.GunOpenBolt());
-        register("fan", new io.github.soundgoodizerfan.feedback.modular.trait.GunFan());
         register("belt_fed", new io.github.soundgoodizerfan.feedback.modular.trait.GunBeltFed());
         register("cramped", new io.github.soundgoodizerfan.feedback.modular.trait.Cramped());
         register("crown_lever", new io.github.soundgoodizerfan.feedback.modular.trait.CrownLever());
@@ -655,6 +657,47 @@ public final class ModularTraits {
             WORN_LAST.remove(player.getUUID());
         else
             WORN_LAST.put(player.getUUID(), now);
+    }
+
+    /** The item's own use on a block, by the first active trait that wants it. */
+    public static net.minecraft.world.InteractionResult useOn(net.minecraft.world.item.context.UseOnContext context) {
+        for (Active a : actives(context.getItemInHand())) {
+            var result = a.trait().useOn(context, a.params());
+            if (result != net.minecraft.world.InteractionResult.PASS)
+                return result;
+        }
+        return net.minecraft.world.InteractionResult.PASS;
+    }
+
+    @SubscribeEvent
+    public static void onHeld(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
+        Player player = event.getEntity();
+        if (player.level().isClientSide)
+            return;
+        ItemStack weapon = player.getMainHandItem();
+        if (ModularStacks.design(weapon) != null)
+            actives(weapon).forEach(a -> a.trait().onHeldTick(player, weapon, a.params()));
+    }
+
+    @SubscribeEvent
+    public static void onBlocked(net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent event) {
+        if (event.getBlocked() && event.getDamageSource().getDirectEntity() instanceof LivingEntity attacker && !attacker.level().isClientSide) {
+            ItemStack weapon = StrikeSource.weapon(attacker, event.getDamageSource());
+            actives(weapon).forEach(a -> a.trait().onBlockedByTarget(event, attacker, weapon, a.params()));
+        }
+    }
+
+    @SubscribeEvent
+    public static void onProjectile(net.neoforged.neoforge.event.entity.ProjectileImpactEvent event) {
+        if (!(event.getRayTraceResult() instanceof net.minecraft.world.phys.EntityHitResult hit)
+                || !(hit.getEntity() instanceof LivingEntity blocker) || blocker.level().isClientSide || !blocker.isBlocking())
+            return;
+        ItemStack shield = blocker.getUseItem();
+        for (Active a : actives(shield))
+            if (a.trait().onProjectileOnShield(event.getProjectile(), blocker, shield, a.params())) {
+                event.setCanceled(true);
+                return;
+            }
     }
 
     @SubscribeEvent

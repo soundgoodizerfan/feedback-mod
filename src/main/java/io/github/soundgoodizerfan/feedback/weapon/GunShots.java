@@ -299,6 +299,23 @@ public final class GunShots {
         }
     }
 
+    /**
+     * A fanned round (the Fan cast): a server-made shot with no cycle wait, wider, harder-kicking and hotter
+     * ({@code GunTuning.FAN_*}).
+     */
+    public static boolean fan(ServerLevel level, Player shooter, net.minecraft.world.item.ItemStack gun, float yaw, float pitch,
+                              long nowMs, InteractionHand hand) {
+        fanned = true;
+        try {
+            return triggerHeard(level, shooter, gun, yaw, pitch, nowMs, false, hand);
+        } finally {
+            fanned = false;
+        }
+    }
+
+    /** Set only inside {@link #fan}. */
+    private static boolean fanned;
+
     public static boolean trigger(ServerLevel level, Player shooter, net.minecraft.world.item.ItemStack gun,
                                   float yaw, float pitch, long nowMs) {
         return trigger(level, shooter, gun, yaw, pitch, nowMs, false);
@@ -321,7 +338,7 @@ public final class GunShots {
         GunSpec design = GunSpec.of(gun).orElse(null);
         if (design == null || GunHazard.isSpent(gun))
             return false;
-        if (inStroke(shooter, gun, nowMs))
+        if (!fanned && inStroke(shooter, gun, nowMs))
             return false;
         reloadStop(shooter); // a pull ends a reload where it is
         var next = GunAmmo.next(gun);
@@ -385,8 +402,10 @@ public final class GunShots {
             figures = GunFu.rolled(player, ModularTraits.gunAimed(player, gun, figures));
             if (GunItem.dualWielding(player))
                 figures = figures.oneHanded();
+            if (fanned)
+                figures = figures.withSpread(GunTuning.FAN_SPREAD).withKick(GunTuning.FAN_KICK).withHeat(GunTuning.FAN_HEAT);
         }
-        if (!together && !accept(shooter, figures, nowMs, hand))
+        if (!together && !fanned && !accept(shooter, figures, nowMs, hand))
             return false;
         // A box or belt feed whose lip is bent by the recoil jams: the pull is spent and nothing fires.
         if (!cookOff && (design.layout().feed() == GunLayout.Feed.BOX || design.layout().feed() == GunLayout.Feed.BELT)

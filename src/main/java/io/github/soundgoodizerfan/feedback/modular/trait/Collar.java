@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.trait;
 
+import io.github.soundgoodizerfan.feedback.combat.skill.Backstabs;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.process.Material;
@@ -36,10 +37,9 @@ public final class Collar implements ModularTrait {
 
     @Override
     public void onWornHurt(LivingIncomingDamageEvent event, LivingEntity wearer, ItemStack piece, Params params) {
-        if (Backstab.lastTarget != wearer || Backstab.lastMult <= 1f)
+        float mult = Backstabs.take(wearer);
+        if (mult <= 1f)
             return;
-        float mult = Backstab.lastMult;
-        Backstab.lastTarget = null;
         float base = event.getAmount() / mult;
         event.setAmount(base + (event.getAmount() - base) * (1f - share(piece, params)));
     }

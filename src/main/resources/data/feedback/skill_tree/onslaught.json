@@ -1,315 +1,37 @@
 {
   "tree": "onslaught",
   "nodes": [
-    {
-      "id": "jab",
-      "cost": 30,
-      "requires": [],
-      "effect": {
-        "unlock": "fist_jab"
-      }
-    },
-    {
-      "id": "lunge",
-      "cost": 50,
-      "requires": [
-        "jab"
-      ],
-      "effect": {
-        "unlock": "fist_lunge"
-      }
-    },
-    {
-      "id": "sweep",
-      "cost": 50,
-      "requires": [
-        "jab"
-      ],
-      "effect": {
-        "unlock": "fist_sweep"
-      }
-    },
-    {
-      "id": "chop",
-      "cost": 60,
-      "requires": [
-        "lunge"
-      ],
-      "effect": {
-        "unlock": "fist_chop"
-      }
-    },
-    {
-      "id": "flurry",
-      "cost": 60,
-      "requires": [
-        "lunge"
-      ],
-      "effect": {
-        "unlock": "flurry"
-      }
-    },
-    {
-      "id": "pummel_pin",
-      "cost": 50,
-      "requires": [
-        "flurry"
-      ],
-      "effect": {
-        "unlock": "pummel_pin"
-      }
-    },
-    {
-      "id": "rising_tempo",
-      "cost": 50,
-      "requires": [
-        "jab"
-      ],
-      "effect": {
-        "unlock": "rising_tempo"
-      },
-      "rearm": "strike"
-    },
-    {
-      "id": "frenzy",
-      "cost": 70,
-      "requires": [
-        "rising_tempo"
-      ],
-      "effect": {
-        "unlock": "frenzy"
-      },
-      "rearm": "time"
-    },
-    {
-      "id": "catch_breath",
-      "cost": 30,
-      "requires": [
-        "flurry"
-      ],
-      "effect": {
-        "figure": "rearm_ticks",
-        "amount": -20
-      }
-    },
-    {
-      "id": "spring_heel",
-      "cost": 30,
-      "requires": [
-        "dropkick"
-      ],
-      "effect": {
-        "figure": "rearm_ticks",
-        "amount": -10
-      }
-    },
-    {
-      "id": "kick",
-      "cost": 20,
-      "requires": [
-        "jab"
-      ],
-      "effect": {
-        "unlock": "kick"
-      }
-    },
-    {
-      "id": "breach_kick",
-      "cost": 60,
-      "requires": [
-        "kick"
-      ],
-      "effect": {
-        "unlock": "breach_kick"
-      }
-    },
-    {
-      "id": "dropkick",
-      "cost": 60,
-      "requires": [
-        "kick"
-      ],
-      "effect": {
-        "unlock": "dropkick"
-      }
-    },
-    {
-      "id": "wall_force",
-      "cost": 70,
-      "requires": [
-        "kick"
-      ],
-      "effect": {
-        "figure": "kick_wall_bonus",
-        "amount": 1.0
-      }
-    },
-    {
-      "id": "blade_flourish",
-      "cost": 60,
-      "requires": [
-        "jab"
-      ],
-      "effect": {
-        "unlock": "blade_flourish"
-      },
-      "branch": "blade"
-    },
-    {
-      "id": "feint",
-      "cost": 50,
-      "requires": [
-        "blade_flourish"
-      ],
-      "effect": {
-        "unlock": "feint"
-      },
-      "rearm": "strike",
-      "branch": "dual"
-    },
-    {
-      "id": "draw_switch",
-      "cost": 40,
-      "requires": [
-        "feint"
-      ],
-      "effect": {
-        "unlock": "draw_switch"
-      },
-      "rearm": "time",
-      "branch": "dual"
-    },
-    {
-      "id": "snap_volley",
-      "cost": 60,
-      "requires": [
-        "walking_fire"
-      ],
-      "effect": {
-        "unlock": "snap_volley"
-      },
-      "rearm": "time"
-    },
-    {
-      "id": "walking_fire",
-      "cost": 50,
-      "requires": [
-        "jab"
-      ],
-      "effect": {
-        "unlock": "walking_fire"
-      }
-    },
-    {
-      "id": "twin_reload",
-      "cost": 30,
-      "requires": [
-        "walking_fire"
-      ],
-      "effect": {
-        "figure": "dual_reload",
-        "amount": 0.5
-      }
-    },
-    {
-      "id": "running_bolt",
-      "cost": 30,
-      "requires": [
-        "walking_fire"
-      ],
-      "effect": {
-        "figure": "running_bolt",
-        "amount": 0.2
-      }
-    },
-    {
-      "id": "cadence",
-      "cost": 40,
-      "requires": [
-        "rising_tempo"
-      ],
-      "effect": {
-        "unlock": "forge_cadence"
-      },
-      "branch": "cadence"
-    },
-    {
-      "id": "cadence_deep",
-      "cost": 40,
-      "requires": [
-        "cadence"
-      ],
-      "effect": {
-        "figure": "forge_tempo",
-        "amount": 2
-      },
-      "branch": "cadence"
-    },
-    {
-      "id": "cadence_steady",
-      "cost": 50,
-      "requires": [
-        "cadence_deep"
-      ],
-      "effect": {
-        "unlock": "forge_steady"
-      },
-      "branch": "cadence"
-    },
-    {
-      "id": "practised_reload",
-      "cost": 30,
-      "requires": [
-        "twin_reload"
-      ],
-      "effect": {
-        "figure": "practised_reload",
-        "amount": 0.2
-      },
-      "branch": "pace"
-    },
-    {
-      "id": "quick_draw",
-      "cost": 50,
-      "requires": [
-        "practised_reload"
-      ],
-      "effect": {
-        "unlock": "quick_draw"
-      },
-      "rearm": "strike",
-      "branch": "pace"
-    },
-    {
-      "id": "dodge_charge",
-      "cost": 40,
-      "requires": [
-        "practised_reload"
-      ],
-      "effect": {
-        "unlock": "gun_fu_dodge_charge"
-      },
-      "rearm": "time"
-    },
-    {
-      "id": "spent_case_draw",
-      "cost": 40,
-      "requires": [
-        "dodge_charge"
-      ],
-      "effect": {
-        "unlock": "gun_fu_spent_case_draw"
-      }
-    },
-    {
-      "id": "wall_smash",
-      "cost": 60,
-      "requires": [
-        "wall_force"
-      ],
-      "effect": {
-        "unlock": "wall_smash"
-      }
-    }
+    {"id": "jab", "cost": 30, "requires": [], "effect": {"unlock": "fist_jab"}},
+    {"id": "lunge", "cost": 50, "requires": ["jab"], "effect": {"unlock": "fist_lunge"}},
+    {"id": "passing_cut", "cost": 60, "requires": ["lunge"], "effect": {"unlock": "passing_cut"}, "rearm": "time", "needs_feature": "blade"},
+    {"id": "sweep", "cost": 50, "requires": ["jab"], "effect": {"unlock": "fist_sweep"}},
+    {"id": "chop", "cost": 60, "requires": ["lunge"], "effect": {"unlock": "fist_chop"}},
+    {"id": "flurry", "cost": 60, "requires": ["lunge"], "effect": {"unlock": "flurry"}},
+    {"id": "pummel_pin", "cost": 50, "requires": ["flurry"], "effect": {"unlock": "pummel_pin"}},
+    {"id": "rising_tempo", "cost": 50, "requires": ["jab"], "effect": {"unlock": "rising_tempo"}, "rearm": "strike"},
+    {"id": "frenzy", "cost": 70, "requires": ["rising_tempo"], "effect": {"unlock": "frenzy"}, "rearm": "time"},
+    {"id": "catch_breath", "cost": 30, "requires": ["flurry"], "effect": {"figure": "rearm_ticks", "amount": -20}},
+    {"id": "spring_heel", "cost": 30, "requires": ["dropkick"], "effect": {"figure": "rearm_ticks", "amount": -10}},
+    {"id": "kick", "cost": 20, "requires": ["jab"], "effect": {"unlock": "kick"}},
+    {"id": "breach_kick", "cost": 60, "requires": ["kick"], "effect": {"unlock": "breach_kick"}},
+    {"id": "dropkick", "cost": 60, "requires": ["kick"], "effect": {"unlock": "dropkick"}},
+    {"id": "wall_force", "cost": 70, "requires": ["kick"], "effect": {"figure": "kick_wall_bonus", "amount": 1.0}},
+    {"id": "blade_flourish", "cost": 60, "requires": ["jab"], "effect": {"unlock": "blade_flourish"}, "branch": "blade"},
+    {"id": "follow_through", "cost": 50, "requires": ["blade_flourish"], "effect": {"unlock": "follow_through"}, "branch": "blade"},
+    {"id": "feint", "cost": 50, "requires": ["blade_flourish"], "effect": {"unlock": "feint"}, "rearm": "strike", "branch": "dual"},
+    {"id": "draw_switch", "cost": 40, "requires": ["feint"], "effect": {"unlock": "draw_switch"}, "rearm": "time", "branch": "dual"},
+    {"id": "snap_volley", "cost": 60, "requires": ["walking_fire"], "effect": {"unlock": "snap_volley"}, "rearm": "time"},
+    {"id": "walking_fire", "cost": 50, "requires": ["jab"], "effect": {"unlock": "walking_fire"}},
+    {"id": "fan", "cost": 50, "requires": ["walking_fire"], "effect": {"unlock": "fan_hammer"}, "needs_feature": "revolver"},
+    {"id": "twin_reload", "cost": 30, "requires": ["walking_fire"], "effect": {"figure": "dual_reload", "amount": 0.5}},
+    {"id": "running_bolt", "cost": 30, "requires": ["walking_fire"], "effect": {"figure": "running_bolt", "amount": 0.2}},
+    {"id": "cadence", "cost": 40, "requires": ["rising_tempo"], "effect": {"unlock": "forge_cadence"}, "branch": "cadence"},
+    {"id": "cadence_deep", "cost": 40, "requires": ["cadence"], "effect": {"figure": "forge_tempo", "amount": 2}, "branch": "cadence"},
+    {"id": "cadence_steady", "cost": 50, "requires": ["cadence_deep"], "effect": {"unlock": "forge_steady"}, "branch": "cadence"},
+    {"id": "practised_reload", "cost": 30, "requires": ["twin_reload"], "effect": {"figure": "practised_reload", "amount": 0.2}, "branch": "pace"},
+    {"id": "quick_draw", "cost": 50, "requires": ["practised_reload"], "effect": {"unlock": "quick_draw"}, "rearm": "strike", "branch": "pace"},
+    {"id": "dodge_charge", "cost": 40, "requires": ["practised_reload"], "effect": {"unlock": "gun_fu_dodge_charge"}, "rearm": "time"},
+    {"id": "spent_case_draw", "cost": 40, "requires": ["dodge_charge"], "effect": {"unlock": "gun_fu_spent_case_draw"}},
+    {"id": "wall_smash", "cost": 60, "requires": ["wall_force"], "effect": {"unlock": "wall_smash"}}
   ]
 }

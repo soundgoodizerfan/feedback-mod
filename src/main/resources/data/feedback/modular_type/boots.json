@@ -291,11 +291,10 @@
       ],
       "litres": 0.01,
       "bulk": 2,
-      "trait": "spurs",
+      "trait": "rowel",
       "params": {
-        "boost_ticks": 60,
-        "level": 1,
-        "cooldown_ticks": 200
+        "urge": 0.3,
+        "visibility_mult": 1.15
       },
       "mount": "foot",
       "traits": []

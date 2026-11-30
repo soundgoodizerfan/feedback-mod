@@ -21,7 +21,11 @@ public class PitonBlockEntity extends BlockEntity implements LineHost {
     private final LineEnd end = new LineEnd();
 
     public PitonBlockEntity(BlockPos pos, BlockState state) {
-        super(FBlockEntities.PITON.get(), pos, state);
+        this(FBlockEntities.PITON.get(), pos, state);
+    }
+
+    protected PitonBlockEntity(net.minecraft.world.level.block.entity.BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
     }
 
     @Override

@@ -57,6 +57,18 @@ public final class GunAmmo {
         feed(gun);
     }
 
+    /** Turns a cylinder one round on: the next to fire goes to the back and the one behind it comes up. */
+    public static void turn(ItemStack gun) {
+        java.util.List<Cartridge> rounds = new java.util.ArrayList<>(magazine(gun).rounds());
+        Cartridge chambered = gun.remove(FWeapons.CHAMBER.get());
+        if (chambered != null)
+            rounds.add(chambered);
+        if (!rounds.isEmpty())
+            rounds.add(0, rounds.remove(rounds.size() - 1));
+        gun.set(FWeapons.MAGAZINE.get(), new Magazine(rounds));
+        feed(gun);
+    }
+
     /** An empty chamber takes the magazine's top round. */
     public static void feed(ItemStack gun) {
         Magazine m = magazine(gun);

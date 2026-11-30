@@ -140,7 +140,11 @@ public final class Casts {
             new Cast("quick_draw", 20, QuickDraw::act),
             new Cast("human_shield", 20, HumanShield::act),
             new Cast("disarm_shot", 25, DisarmShot::act),
-            new Cast("shove", 0, false, Shove::act, Shove.HOLD));
+            new Cast("shove", 0, false, Shove::act, Shove.HOLD),
+            new Cast("passing_cut", 25, PassingCut::act),
+            new Cast("fan_hammer", 20, Fan::act),
+            new Cast("yank_guard", 20, YankGuard::act),
+            new Cast("shield_bash", 20, Bash::act));
 
     private Casts() {
     }

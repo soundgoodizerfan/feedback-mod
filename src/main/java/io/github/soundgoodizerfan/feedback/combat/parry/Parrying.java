@@ -209,6 +209,14 @@ public final class Parrying {
         // A parry that lands is spent, not held: the fighter is free at once (the reward for the timing).
         CombatState.set(defender, new CombatState(CombatPhase.IDLE, 0, 0, CombatState.of(defender).iFrames()));
         result(defender, source, direct, event.getAmount(), stats.get(), late);
+        // A springy blade bends round the guard: the window is spent by now, so what gets through lands as a plain hurt.
+        if (direct instanceof LivingEntity attacker) {
+            var weapon = io.github.soundgoodizerfan.feedback.modular.combat.StrikeSource.weapon(attacker, source);
+            float blow = event.getAmount();
+            io.github.soundgoodizerfan.feedback.modular.trait.ModularTraits.find(weapon, io.github.soundgoodizerfan.feedback.modular.trait.Flex.class)
+                    .ifPresent(a -> defender.hurt(defender.damageSources().generic(),
+                            blow * io.github.soundgoodizerfan.feedback.modular.trait.Flex.through(defender, attacker, weapon, a.params())));
+        }
     }
 
     /** Game tick each fighter's Answer guard drops. Server only, same staleness rule as {@link #RIPOSTE_UNTIL}. */

@@ -563,13 +563,8 @@
         "variants": [
           {
             "name": "revolver",
-            "trait": "fan",
-            "params": {
-              "fan_ms": 140,
-              "spread_mult": 2.0,
-              "kick_mult": 1.3,
-              "heat_mult": 1.5
-            }
+            "trait": "open_gate",
+            "params": {}
           }
         ]
       }

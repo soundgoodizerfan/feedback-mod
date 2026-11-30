@@ -1095,6 +1095,7 @@
     "feedback:piston_joint",
     "feedback:piton",
     "feedback:pivot_mast",
+    "feedback:planted_pick",
     "feedback:platinum_block",
     "feedback:platinum_pipe",
     "feedback:plutonium_block",

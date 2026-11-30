@@ -992,8 +992,8 @@ public class SkillTreeScreen extends Screen {
         g.drawString(font, font.plainSubstrByWidth(effectText(n.effect()).getString(), cw), x, y + 10, SKIN.ink(), false);
         g.drawString(font, Component.translatable("screen.feedback.skills.cost", n.cost()), x, y + 20, SKIN.dim(), false);
         g.drawString(font, statusText(t, n), x, y + 30, SKIN.warn(), false);
-        n.needsTrait().ifPresent(tr -> g.drawString(font, font.plainSubstrByWidth(Component.translatable("screen.feedback.skills.needs_trait",
-                Component.translatableWithFallback("trait.feedback." + tr, tr)).getString(), cw), x, y + 40, SKIN.dim(), false));
+        n.needsFeature().ifPresent(tr -> g.drawString(font, font.plainSubstrByWidth(Component.translatable("screen.feedback.skills.needs_feature",
+                Component.translatableWithFallback("feature.feedback." + tr, tr)).getString(), cw), x, y + 40, SKIN.dim(), false));
     }
 
     /** The plate's right side: the whole description, no box, no scroll; the hover tip repeats it where the plate is too short. */
