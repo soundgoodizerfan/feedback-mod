@@ -116,7 +116,61 @@ public class FireboxBlockEntity extends BlockEntity implements HeatSource, Blown
                 .flatMap(l -> l.material().combustion()).map(c -> c.oxygenBalance() > 0f).orElse(false);
     }
 
+    // --- the merged hearth ------------------------------------------------------------------
+
+    private java.util.List<FireboxBlockEntity> hearth = java.util.List.of();
+    private long hearthAt = Long.MIN_VALUE;
+
+    /**
+     * The fireboxes joined to this one side by side (this one first), at most {@link VesselTuning#FIREBOX_MAX_HEARTH}: one fire, which
+     * shares its fuel and its air and burns at one temperature. Read once a tick.
+     */
+    private java.util.List<FireboxBlockEntity> hearth() {
+        if (level == null)
+            return java.util.List.of(this);
+        if (hearth.isEmpty() || level.getGameTime() != hearthAt) {
+            var found = new java.util.ArrayList<FireboxBlockEntity>();
+            found.add(this);
+            for (int i = 0; i < found.size(); i++)
+                for (var side : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                    var at = found.get(i).worldPosition.relative(side);
+                    if (found.size() < VesselTuning.FIREBOX_MAX_HEARTH && level.isLoaded(at)
+                            && level.getBlockEntity(at) instanceof FireboxBlockEntity other && !found.contains(other))
+                        found.add(other);
+                }
+            hearth = found;
+            hearthAt = level.getGameTime();
+        }
+        return hearth;
+    }
+
+    @Override
+    public float power() {
+        long burning = hearth().stream().filter(f -> !f.isRemoved() && f.isLit()).count();
+        return Mth.clamp(burning, 1, VesselTuning.FIREBOX_MAX_POWER);
+    }
+
+    /** Fuel or oxidiser into this box, or else any box of its hearth with room. */
     public boolean insertFuel(ItemStack stack) {
+        for (FireboxBlockEntity box : hearth())
+            if (!box.isRemoved() && box.insertOwn(stack))
+                return true;
+        return false;
+    }
+
+    /** Draws one piece from the best stocked box of the hearth into this one's empty fuel slot. */
+    private void borrowFuel() {
+        FireboxBlockEntity donor = null;
+        for (FireboxBlockEntity box : hearth())
+            if (box != this && !box.isRemoved() && (donor == null ? !box.fuel.isEmpty() : box.fuel.getCount() > donor.fuel.getCount()))
+                donor = box;
+        if (donor != null) {
+            fuel = donor.fuel.split(1);
+            donor.setChanged();
+        }
+    }
+
+    private boolean insertOwn(ItemStack stack) {
         if (oxidising(stack) && Fuel.find(stack).isEmpty()) {
             if (!oxidiser.isEmpty() && !ItemStack.isSameItemSameComponents(oxidiser, stack))
                 return false;
@@ -184,7 +238,17 @@ public class FireboxBlockEntity extends BlockEntity implements HeatSource, Blown
             ItemHeat.set(piece, new Tu(SkilletBlock.warm(now.value(), target, 1f)), level);
     }
 
+    /** This box's fuel or oxidiser, or else the first any box of its hearth holds. */
     public ItemStack removeFuel() {
+        for (FireboxBlockEntity box : hearth()) {
+            ItemStack taken = box.isRemoved() ? ItemStack.EMPTY : box.removeOwn();
+            if (!taken.isEmpty())
+                return taken;
+        }
+        return ItemStack.EMPTY;
+    }
+
+    private ItemStack removeOwn() {
         if (fuel.isEmpty() && !oxidiser.isEmpty()) {
             ItemStack taken = oxidiser;
             oxidiser = ItemStack.EMPTY;
@@ -199,7 +263,10 @@ public class FireboxBlockEntity extends BlockEntity implements HeatSource, Blown
 
     @Override
     public void addAir(Mb amount) {
-        air = Math.min(VesselTuning.FIREBOX_MAX_AIR.value(), air + amount.value());
+        // Air blown into one box spreads across the hearth: a bigger fire wants more bellows.
+        var boxes = hearth();
+        for (FireboxBlockEntity box : boxes)
+            box.air = Math.min(VesselTuning.FIREBOX_MAX_AIR.value(), box.air + amount.value() / boxes.size());
     }
 
     /** How much air is banked, for the debug helmet. Never shown to an uninstrumented player. */
@@ -211,12 +278,24 @@ public class FireboxBlockEntity extends BlockEntity implements HeatSource, Blown
     public Tu getFireTu() {
         if (!isLit())
             return AmbientTable.at(level);
+        // One hearth, one heat: every burning box reads the mean of the burning boxes.
+        float sum = 0f;
+        int burning = 0;
+        for (FireboxBlockEntity box : hearth())
+            if (!box.isRemoved() && box.isLit()) {
+                sum += box.ownFireTu();
+                burning++;
+            }
+        return new Tu(burning == 0 ? ownFireTu() : sum / burning);
+    }
+
+    private float ownFireTu() {
         float blown = Mth.clamp(Math.max(draught / VesselTuning.FIREBOX_AIR_PER_TICK.value(),
                 burnOxygen * VesselTuning.FIREBOX_OXIDISER_DRAUGHT), 0f, 1f);
         // Air multiplies a fuel's own flame temperature rather than replacing it, so a cool fuel
         // blown hard is still a cool fire. Otherwise the bellows would silently make every fuel
         // equivalent and the fuel table would stop meaning anything.
-        return new Tu(burnTu * Mth.lerp(blown, 1f, VesselTuning.FULL_AIR_TEMPERATURE_FACTOR));
+        return burnTu * Mth.lerp(blown, 1f, VesselTuning.FULL_AIR_TEMPERATURE_FACTOR);
     }
 
     @Override
@@ -305,6 +384,8 @@ public class FireboxBlockEntity extends BlockEntity implements HeatSource, Blown
 
         // Relight in the same tick the last piece runs out, so there is no one-tick gap at
         // ambient between pieces -- that gap read as a cooling tick to anything rate-limited.
+        if (fuel.isEmpty())
+            borrowFuel();
         if (fuel.isEmpty()) {
             setLit(false);
             return;

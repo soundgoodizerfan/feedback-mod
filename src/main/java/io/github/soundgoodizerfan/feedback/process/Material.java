@@ -616,7 +616,8 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
     /**
      * What §11's separators can tell apart. Density is the material's own top-level figure.
      *
-     * @param magnetic         an electromagnetic drum pulls it.
+     * @param magnetism        0 to 1, how strongly a magnet takes it, iron as 1; 0 is not pulled. Scales the electromagnet's pull,
+     *                         magnet cores and yokes, and an induction stove's coupling.
      * @param curieTemperature above this it stops being magnetic -- hot iron passes the drum.
      * @param reflectivity     0 to 1, what an optical sorter sees. Two materials that look alike
      *                         should read alike, so the sorter is genuinely fooled.
@@ -627,12 +628,17 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
      *                         strongest of the metals), so graphite is 0.9, gold 0.2, copper 0.06. Every material is repelled a little in real life; 0 is
      *                         a material left unmeasured here. Read by the electromagnet, the levitation plate and the levitation sleeve.
      */
-    public record Separation(boolean magnetic, Optional<Tu> curieTemperature, Optional<Float> reflectivity,
+    public record Separation(float magnetism, Optional<Tu> curieTemperature, Optional<Float> reflectivity,
                              Optional<ResourceLocation> gangue, float diamagnetism) {
-        static final Separation NONE = new Separation(false, Optional.empty(), Optional.empty(), Optional.empty(), 0f);
+        static final Separation NONE = new Separation(0f, Optional.empty(), Optional.empty(), Optional.empty(), 0f);
+
+        /** Whether a magnet takes it at all. */
+        public boolean magnetic() {
+            return magnetism > 0f;
+        }
 
         static final Codec<Separation> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                Codec.BOOL.optionalFieldOf("magnetic", false).forGetter(Separation::magnetic),
+                Codec.floatRange(0f, 1f).optionalFieldOf("magnetism", 0f).forGetter(Separation::magnetism),
                 Units.codec(Tu::new).optionalFieldOf("curie_temperature").forGetter(Separation::curieTemperature),
                 Codec.FLOAT.optionalFieldOf("reflectivity").forGetter(Separation::reflectivity),
                 ResourceLocation.CODEC.optionalFieldOf("gangue").forGetter(Separation::gangue),

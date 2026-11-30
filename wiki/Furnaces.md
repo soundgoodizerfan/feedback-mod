@@ -71,7 +71,7 @@ The three Engineering Table furnaces are built with a [hammer](Hammer.md) in the
 
 ## Sealed vs. open
 
-All of them except the Improved Furnace are **sealed**. Jade can't tell you how hot they are (*"Sealed - cannot be measured"*), sensors won't fit, and a [Bimetallic Strip](Bimetallic_Strip.md) can't feel them. You can still right-click one with a [Thermometer](Instruments.md#thermometer) for a one-off reading.
+All of them except the Improved Furnace are **sealed**. Jade can't tell you how hot they are (*"Sealed - cannot be measured"*), though it says [what each piece is doing](Heat.md#what-each-piece-is-doing), sensors won't fit, and a [Bimetallic Strip](Bimetallic_Strip.md) can't feel them. You can still right-click one with a [Thermometer](Instruments.md#thermometer) for a one-off reading.
 
 Sealed furnaces are excellent vessels, but you can't automate them against temperature. For that you need a [Crucible](Crucible.md) or the Improved Furnace.
 

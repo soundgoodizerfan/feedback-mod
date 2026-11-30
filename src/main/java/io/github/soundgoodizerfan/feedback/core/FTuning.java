@@ -155,7 +155,7 @@ public final class FTuning {
      * Crank's {@link MachineTuning#HAND_CRANK_RPM} and the engine's {@link VesselTuning#STEAM_ENGINE_RPM}, so a run turning
      * at its source's own speed never trips it and only a run geared up past that does.
      * <p>
-     * One fixed figure and no setting, the bimetallic strip's rule ({@link ControlTuning#BIMETALLIC_TRIP_TU}):
+     * One fixed figure and no setting, the bimetallic strip's rule ({@link ControlTuning#BIMETALLIC_BEND}):
      * flyweights and a spring are cut for one speed, and wanting a different one means a
      * different part, not a dial (philosophy 3).
      */

@@ -15,23 +15,13 @@ public final class ControlTuning {
     private ControlTuning() {
     }
     /**
-     * Invented. The temperature at which the slice's bimetallic strip snaps over, in Tu.
-     *
-     * <h3>One figure, on the part, not on a dial</h3>
-     * Philosophy 3 and 13: a strip is a piece of bent metal that trips where its two metals say
-     * it trips. It has no setting, and wanting a different trip point means crafting a different
-     * strip -- which is how this family grows and why the controller in slice 2 is a genuine
-     * upgrade rather than a convenience.
-     * <p>
-     * Sat a third of the way up steel's 1420-1480 window rather than at either end, and the
-     * figure was arrived at by simulating the loop rather than by taste. A large crucible under
-     * full air climbs at 0.79 Tu/t and the strip reads every 20 ticks, so the loop oscillates
-     * about 16 Tu either side of its trip point: 1440 gives 1424 to 1456, which fits. At 1425 the
-     * bottom of the swing falls out of the window and the hold stalls for half of every cycle; at
-     * 1470 the top of it does, and on a small crucible the top of the swing is 1599 and burns the
-     * batch outright.
+     * Invented. How far a bimetallic strip must bend to snap over, as a difference of expansion times the Tu it has warmed past
+     * ambient: the strip trips at ambient plus this over the pair's difference. Set so copper on wrought iron trips at about 1440 Tu.
      */
-    public static final Tu BIMETALLIC_TRIP_TU = new Tu(1440f);
+    public static final float BIMETALLIC_BEND = 0.006674f;
+
+    /** Invented. The least difference in expansion, per Tu, that bends a strip over at any temperature. */
+    public static final float BIMETALLIC_MIN_DIFFERENCE = 0.000001f;
 
 
     // --- control --------------------------------------------------------------------------

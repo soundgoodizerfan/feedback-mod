@@ -73,7 +73,9 @@ public class InductionStoveBlockEntity extends ElectricNode implements HeatSourc
             return;
         loaded = Induction.isMagnetic(cookware(level, worldPosition.above()));
         float ambient = AmbientTable.at(level).value();
-        float target = loaded ? ambient + (ElectricMachineTuning.INDUCTION_STOVE_CEILING_TU.value() - ambient) * power : ambient;
+        // A weakly magnetic pan couples weakly: the stove climbs less far into it.
+        float target = loaded ? ambient + (ElectricMachineTuning.INDUCTION_STOVE_CEILING_TU.value() - ambient) * power
+                * Induction.magnetism(cookware(level, worldPosition.above())) : ambient;
         fieldTu = Math.max(ambient, fieldTu + (target - fieldTu) / ElectricMachineTuning.INDUCTION_STOVE_MASS.workPerTu());
     }
 

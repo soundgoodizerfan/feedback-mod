@@ -85,6 +85,22 @@ With the vessel's screen open, each item in a working slot shows its own tempera
 
 What a batch does, whether it cooks, melts, reacts or spoils, goes by the vessel's temperature.
 
+### What each piece is doing
+
+Hover over a charge in the screen of a [Crucible](Crucible.md), [Smeltery](Smeltery.md), [Arc Hearth](Arc_Furnace.md#the-arc-hearth) or [furnace](Furnaces.md) and its tooltip says what it is doing. Jade lists the same for each piece, on a sealed vessel too; the piece's temperature appears beside it only on a vessel Jade can measure. A piece with nothing to do shows no word.
+
+| Words | Meaning |
+| --- | --- |
+| **Melting** | It is melting. |
+| **Cooking** | Food is cooking. |
+| **Charring** | The vessel is hot enough to char this food. |
+| **Heating through** | Its [process](#processes) is advancing. |
+| **Waiting for heat** | The vessel is too cool for it, or other melting pieces are taking the spare heat. |
+| **Too hot** | The vessel is above its band. |
+| **Heat changing too fast** | The temperature moves faster than the process allows. |
+| **Waiting to cool** | The process advances only while the vessel cools. |
+| **Needs the right stirring** | The stirring is too slow or too fast for the charge. |
+
 ### Merging heated stacks
 
 Heat is part of what a stack is, so two ingots taken from a crucible a moment apart differ by a few Tu and do not stack. **Right-click** a held stack onto a stack of the same item in any inventory, chest or machine slot, and the two take the **average heat of both** (weighted by count; heat is shared, not made) and merge, as many as the slot holds. It works on any item that differs only in heat. A left-click never does this: the stacks just do not combine.
@@ -129,7 +145,7 @@ Open a vessel's screen and look the recipe up in JEI within about a minute, and 
 
 A reaction that takes more than one form of a material (steel from cast iron, roasting pyrite) shows its hold for the form on display: finer forms hold for less ([Dust](Materials.md#dust)). All thermal process cards share this layout. JEI shows no Work figures (Wu or *Needs*) and hides vanilla ores; each material's items list the mixing recipes they take part in.
 
-JEI's **Separation** tab lists per material what a magnet does to it, its reflectivity and its density; the **Fuel** tab lists every fuel, solid or liquid, with its flame temperature, burn time and spread.
+JEI's **Separation** tab lists per material what a magnet does to it (with its [magnetism](Materials.md#magnetism)), its reflectivity and its density; the **Fuel** tab lists every fuel, solid or liquid, with its flame temperature, burn time and spread.
 
 If you drift out of the band, progress **slips back** as fast as it would have gained; it doesn't reset. Drift too hot and you risk the spoil line. The vessel doesn't know any of this. It keeps heating whether your batch is ready or not.
 

@@ -2,8 +2,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.control.bimetallic;
 
-import io.github.soundgoodizerfan.feedback.control.ControlTuning;
 import io.github.soundgoodizerfan.feedback.control.Switchable;
+import io.github.soundgoodizerfan.feedback.process.MaterialIngredient;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalBody;
 import io.github.soundgoodizerfan.feedback.core.unit.Tu;
 import io.github.soundgoodizerfan.feedback.registry.FBlockEntities;
@@ -71,8 +79,52 @@ public class BimetallicStripBlockEntity extends BlockEntity {
         return getBlockState().getValue(BimetallicStripBlock.TRIPPED);
     }
 
+    private Bimetal metals = Bimetal.DEFAULT;
+
+    /** Where this strip's two metals say it trips; huge for a pair that never bends over. */
     public Tu getTripPoint() {
-        return ControlTuning.BIMETALLIC_TRIP_TU;
+        return new Tu((float) metals.tripTu(MaterialIngredient.materialsNow()).orElse(Float.MAX_VALUE));
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
+    }
+
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    public Bimetal getMetals() {
+        return metals;
+    }
+
+    @Override
+    protected void applyImplicitComponents(DataComponentInput input) {
+        super.applyImplicitComponents(input);
+        metals = input.getOrDefault(FDataComponents.BIMETAL.get(), Bimetal.DEFAULT);
+    }
+
+    @Override
+    protected void collectImplicitComponents(DataComponentMap.Builder components) {
+        super.collectImplicitComponents(components);
+        components.set(FDataComponents.BIMETAL.get(), metals);
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.putString("First", metals.first().toString());
+        tag.putString("Second", metals.second().toString());
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        metals = tag.contains("First")
+                ? new Bimetal(ResourceLocation.parse(tag.getString("First")), ResourceLocation.parse(tag.getString("Second")))
+                : Bimetal.DEFAULT;
     }
 
     /** The vessel it is clipped to, if any. */
@@ -99,7 +151,7 @@ public class BimetallicStripBlockEntity extends BlockEntity {
             return;
 
         boolean nowTripped =
-                watched.getTemperature().value() >= ControlTuning.BIMETALLIC_TRIP_TU.value();
+                watched.getTemperature().value() >= getTripPoint().value();
         if (nowTripped == isTripped())
             return;
 

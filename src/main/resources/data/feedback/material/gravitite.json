@@ -38,7 +38,7 @@
     "shear_thickening": 0
   },
   "separation": {
-    "magnetic": false,
+    "magnetism": 0,
     "reflectivity": 0.7,
     "diamagnetism": 1.0
   },

@@ -455,6 +455,13 @@ public class FDataComponents {
                     .networkSynchronized(io.github.soundgoodizerfan.feedback.process.MadeOf.STREAM_CODEC)
                     .build());
 
+    /** The two metals a bimetallic strip is bonded from. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.control.bimetallic.Bimetal>> BIMETAL =
+            COMPONENTS.register("bimetal", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.control.bimetallic.Bimetal>builder()
+                    .persistent(io.github.soundgoodizerfan.feedback.control.bimetallic.Bimetal.CODEC)
+                    .networkSynchronized(io.github.soundgoodizerfan.feedback.control.bimetallic.Bimetal.STREAM_CODEC)
+                    .build());
+
     /** A recipe card's layout, target and cuisine -- see {@code modular/prep/DishCard}. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.modular.prep.DishCard>> DISH_CARD =
             COMPONENTS.register("dish_card", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.modular.prep.DishCard>builder()

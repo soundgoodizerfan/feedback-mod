@@ -1,16 +1,4 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "redstone",
-  "key": {
-    "F": { "item": "feedback:copper_foil" },
-    "I": { "item": "feedback:wrought_iron_foil" }
-  },
-  "pattern": [
-    "FF",
-    "II"
-  ],
-  "result": {
-    "count": 1,
-    "id": "feedback:bimetallic_strip"
-  }
+  "type": "feedback:bimetallic_strip",
+  "category": "redstone"
 }

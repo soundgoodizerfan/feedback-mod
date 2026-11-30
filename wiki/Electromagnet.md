@@ -6,7 +6,7 @@ The first machine that runs on [electricity](Electricity.md). While it's powered
 
 Draw it at the [Blueprint Table](Blueprint_Table.md) (pick *Electromagnet* in the type row); the turns are set there, along with the core shape and addon. It needs Electrical Treatise II: Coils and Magnets ([Treatise](Treatise.md)). Shape a **Magnet Core** from a metal ingot at the [Smithing Table](Smithing_Table.md), then assemble it at the [Engineering Table](Engineering_Table.md) with two [fasteners](Fasteners.md); the Electromagnet Blueprint in the blueprint slot judges the fit against your drawing. The magnet comes out with the design of the core, and the blueprint is kept.
 
-The core has one measure, the **turns**, from 50 to 150 percent (100 by default). More turns pull harder and draw more current, up to what the core's metal carries (the **Carries** bar on the Blueprint Table); a magnet that would draw more is held to that. The core's metal sets the pull too: a core of a magnetic metal pulls much harder than a non-magnetic one. Its **shape** trades pull against reach:
+The core has one measure, the **turns**, from 50 to 150 percent (100 by default). More turns pull harder and draw more current, up to what the core's metal carries (the **Carries** bar on the Blueprint Table); a magnet that would draw more is held to that. The core's metal sets the pull too: the higher the metal's [magnetism](Materials.md#magnetism), the harder it pulls, and a non-magnetic core pulls weakly. Its **shape** trades pull against reach:
 
 | Core | Pull | Reach |
 | --- | --- | --- |
@@ -14,11 +14,11 @@ The core has one measure, the **turns**, from 50 to 150 percent (100 by default)
 | Horseshoe | 1.4 times | 0.7 times |
 | Pot | 1.8 times | 0.5 times |
 
-**Addon.** A **yoke** (plate) is an optional piece that closes the magnetic path and adds to the pull. It must be a magnetic metal, and the lower its core loss, the more it adds.
+**Addon.** A **yoke** (plate) is an optional piece that closes the magnetic path and adds to the pull. It must be a magnetic metal. The higher its magnetism and the lower its core loss, the more it adds.
 
 ## What it pulls
 
-Anything on the ground made of **iron, steel, cast iron, hardened steel or netherite**, in any form. That means ingots, nuggets, plates, rods, scrap, swarf, dust, raw iron. (Assembled [tools and armor](Tools_and_Weapons.md) are not pulled.)
+Anything on the ground made of a **magnetic** material, such as iron, steel, cast iron, nickel, cobalt or netherite, in any form. That means ingots, nuggets, plates, rods, scrap, swarf, dust, raw iron. Each is pulled in proportion to its [magnetism](Materials.md#magnetism): iron hardest, nickel at under a third of that. (Assembled [tools and armor](Tools_and_Weapons.md) are not pulled.)
 
 It ignores everything else: copper, gold, zinc, tin, brass, bronze, lead, stone, wood and so on. A magnet over a mixed pile will drag the iron and steel out and leave the rest behind. That's what it's for: **sorting by what something is made of**, not by which item it is.
 

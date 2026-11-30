@@ -200,7 +200,7 @@ Molten essentia mixed into molten iron in a Crucible makes an iron alloy. The mi
 | **Thaumium** | 90 to 95% | Praecantatio and Terra, 2.5 to 5% each |
 | Each [aspect alloy](#aspect-alloy-names) | 90 to 95% | its aspect, 5 to 10% |
 
-Each alloy has its own figures. Thaumium uses Thaumaturge's own items; the aspect alloys make the usual tinted form items. All are magnetic except Xenium, Lysium, Allagium and Aesthium.
+Each alloy has its own figures. Thaumium uses Thaumaturge's own items; the aspect alloys make the usual tinted form items. All are magnetic, at 80% of iron's magnetism, except Xenium, Lysium, Allagium and Aesthium.
 
 #### Thaumaturge's crucible
 
@@ -506,7 +506,7 @@ Night Vision Goggles, the Universal Attractor, the Helium Flamingo and the Warp 
 | **Witherite** | 90 | 40 | 40 | 8.0 | 2400 | 12 | 4 | Radiant |
 | **Ignitium** | 110 | 35 | 60 | 6.5 | 3000 | 15 | 5 | Fire aspect |
 
-- Black Steel is **magnetic**.
+- Black Steel is **magnetic**, at 90% of iron's magnetism.
 - Ancient Metal, Cursium and Ignitium resist corrosion completely.
 - Witherite is the best electrical conductor of the five. Its Radiant perk comes without [radioactivity](Radiation.md).
 - Ignitium's Fire aspect burns a bare hand holding an Ignitium part, with a flame of **1400 Tu** ([why](Material_Perks.md#why-fire-aspect-burns-you)).
@@ -531,7 +531,7 @@ The Dark Metal armor and the Sharpened Dark Metal Sword stay Born in Chaos's own
 |---|---|---|---|---|---|---|---|---|
 | **Thauminite** | 20 | 55 | 13 | 6.8 | 1550 | 26 | 3 | none |
 
-Thauminite is **magnetic**. It is [thaumium](#thaumium-and-aspect-alloys) with a little Praecantatio and Terra essentia. Its tools and armor convert to modular items; its shears count as Thauminite and stay shears.
+Thauminite is **magnetic**, at 60% of iron's magnetism. It is [thaumium](#thaumium-and-aspect-alloys) with a little Praecantatio and Terra essentia. Its tools and armor convert to modular items; its shears count as Thauminite and stay shears.
 
 ## Deeper and Darker
 

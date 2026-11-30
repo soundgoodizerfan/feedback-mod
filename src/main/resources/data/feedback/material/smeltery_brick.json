@@ -10,7 +10,7 @@
     "melting_point": 1600,
     "cooling_rate": 2.46,
     "conductivity": 8.75e-05,
-    "service_temperature": 1000,
+    "service_temperature": 1300,
     "specific_heat": 0.84,
     "latent_heat_fusion": 400,
     "boiling_point": 2800,

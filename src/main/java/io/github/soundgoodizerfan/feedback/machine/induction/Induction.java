@@ -21,7 +21,12 @@ final class Induction {
 
     /** Whether the material filed under {@code id} is magnetic (the figure the Electromagnet reads). */
     static boolean isMagnetic(net.minecraft.resources.ResourceLocation id) {
+        return magnetism(id) > 0f;
+    }
+
+    /** 0 to 1: how strongly the material filed under {@code id} couples to a field. */
+    static float magnetism(net.minecraft.resources.ResourceLocation id) {
         Material material = id == null ? null : MaterialTable.get().materials().get(id);
-        return material != null && material.separation().magnetic();
+        return material == null ? 0f : material.separation().magnetism();
     }
 }

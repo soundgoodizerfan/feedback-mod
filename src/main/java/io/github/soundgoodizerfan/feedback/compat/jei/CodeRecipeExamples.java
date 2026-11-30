@@ -46,6 +46,7 @@ final class CodeRecipeExamples {
         crafting.addExtension(io.github.soundgoodizerfan.feedback.machine.cable.FenceRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
         crafting.addExtension(io.github.soundgoodizerfan.feedback.machine.breaker.BreakerRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
         crafting.addExtension(io.github.soundgoodizerfan.feedback.machine.xp.XpWireRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
+        crafting.addExtension(io.github.soundgoodizerfan.feedback.control.bimetallic.BimetallicStripRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
         crafting.addExtension(io.github.soundgoodizerfan.feedback.machine.levitation.LevitationPlateRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
         crafting.addExtension(io.github.soundgoodizerfan.feedback.machine.pyro.PyroPlateRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
         crafting.addExtension(io.github.soundgoodizerfan.feedback.machine.levitation.LevitationSleeveRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
@@ -201,6 +202,21 @@ final class CodeRecipeExamples {
         });
         if (!diaPlates.isEmpty())
             out.add(holder("levitation_plate", List.of(diaPlates, diaPlates), 2, 1, levitators));
+
+        // Bimetallic strip: two foils over two foils. One example per metal over copper, the lists cycling together.
+        var foils = stocks(materials, "foil");
+        List<ItemStack> coppers = new ArrayList<>(), others = new ArrayList<>(), strips = new ArrayList<>();
+        for (var e : foils) {
+            var pair = new io.github.soundgoodizerfan.feedback.control.bimetallic.Bimetal(copperId, e.getKey());
+            var base = materials.containsKey(copperId) ? materials.get(copperId).stack(copperId, "foil") : java.util.Optional.<ItemStack>empty();
+            if (base.isPresent() && pair.tripTu(materials).isPresent()) {
+                coppers.add(base.get());
+                others.add(e.getValue());
+                strips.add(pair.stack());
+            }
+        }
+        if (!strips.isEmpty())
+            out.add(holder("bimetallic_strip", List.of(coppers, coppers, others, others), 2, 2, strips));
 
         // Levitation sleeve: a plate and a rod of one diamagnetic material.
         List<ItemStack> sleevePlates = new ArrayList<>(), sleeveRods = new ArrayList<>(), sleeves = new ArrayList<>();

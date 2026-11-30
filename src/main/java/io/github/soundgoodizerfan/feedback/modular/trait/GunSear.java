@@ -24,7 +24,8 @@ public class GunSear implements ModularTrait {
             return f;
         float ambient = AmbientTable.at(shooter.level()).value();
         float curie = m.separation().curieTemperature().map(t -> t.value()).orElse(Float.MAX_VALUE);
-        float hold = Math.max(0f, 1f - (GunCondition.temperature(gun, shooter.level()).value() - ambient) / Math.max(1f, curie - ambient));
+        float hold = m.separation().magnetism()
+                * Math.max(0f, 1f - (GunCondition.temperature(gun, shooter.level()).value() - ambient) / Math.max(1f, curie - ambient));
         return f.withSpread(1f - p.get("spread_cut", 0.15f) * hold).withCycle(1f - p.get("cycle_cut", 0.1f) * hold);
     }
 }

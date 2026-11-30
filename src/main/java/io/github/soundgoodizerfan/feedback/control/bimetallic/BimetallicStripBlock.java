@@ -2,8 +2,19 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.control.bimetallic;
 
+import java.util.List;
+
 import org.jetbrains.annotations.Nullable;
 
+import io.github.soundgoodizerfan.feedback.process.MaterialIngredient;
+import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -53,6 +64,20 @@ public class BimetallicStripBlock extends Block implements EntityBlock {
     @Override
     protected BlockState mirror(BlockState state, Mirror mirror) {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
+    }
+
+    /** The metals and the trip point are the strip's spec, printed on the part. */
+    @Override
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        Bimetal metals = stack.getOrDefault(FDataComponents.BIMETAL.get(), Bimetal.DEFAULT);
+        tooltip.add(Component.translatable("tooltip.feedback.bimetal", name(metals.first()), name(metals.second()))
+                .withStyle(ChatFormatting.GRAY));
+        metals.tripTu(MaterialIngredient.materialsNow()).ifPresent(tu -> tooltip.add(Component.translatable("feedback.spec.trip",
+                String.valueOf(Math.round(tu))).withStyle(ChatFormatting.DARK_GRAY)));
+    }
+
+    private static Component name(ResourceLocation material) {
+        return Component.translatable("material." + material.getNamespace() + "." + material.getPath());
     }
 
     @Nullable

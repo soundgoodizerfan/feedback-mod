@@ -215,8 +215,10 @@ public class ElectromagnetBlockEntity extends ElectricNode implements ThermalBod
             if (toward.lengthSqr() < 0.25 || toward.length() > range)
                 continue;
             // A core attuned to fling is the same coupling reversed: it throws what it would draw.
+            // A blank is soft iron stock waiting to be magnetised: it is drawn as iron is.
+            float grip = blank ? 1f : magnetismOf(item.getItem());
             item.setDeltaMovement(item.getDeltaMovement()
-                    .add(toward.normalize().scale((flings ? -1 : 1) * figures.get("Pull", ElectricMachineTuning.ELECTROMAGNET_PULL) * field)));
+                    .add(toward.normalize().scale((flings ? -1 : 1) * figures.get("Pull", ElectricMachineTuning.ELECTROMAGNET_PULL) * field * grip)));
             item.hasImpulse = true;
         }
         // A levitation plate riding on the field (within the reach a plate feels it) is held off too, whatever it is made of.
@@ -294,6 +296,14 @@ public class ElectromagnetBlockEntity extends ElectricNode implements ThermalBod
             return isMagnetic(stack.getItem());
         Material m = MaterialTable.get().materials().get(made.material());
         return m != null && m.separation().magnetic();
+    }
+
+    /** 0 to 1: how strongly a magnet takes this stack, its material's {@code separation.magnetism}. */
+    public static float magnetismOf(net.minecraft.world.item.ItemStack stack) {
+        io.github.soundgoodizerfan.feedback.process.MadeOf made = stack.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get());
+        Material m = made != null ? MaterialTable.get().materials().get(made.material())
+                : Material.find(MaterialTable.get().materials(), stack).map(Material.Located::material).orElse(null);
+        return m == null ? 0f : m.separation().magnetism();
     }
 
     /** Whether a magnet pulls this item: its material says it is magnetic. */

@@ -19,10 +19,17 @@ import io.github.soundgoodizerfan.feedback.client.tooltip.Readout;
 
 import io.github.soundgoodizerfan.feedback.client.gui.Specks;
 
+import io.github.soundgoodizerfan.feedback.machine.vessel.ProcessState;
+
+import java.util.ArrayList;
+
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.fluids.FluidStack;
 
@@ -66,6 +73,29 @@ public class CrucibleScreen extends SkinnedScreen<CrucibleMenu> {
         specks.draw(graphics, Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false));
     }
 
+    @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+        int top = topPos + CrucibleMenu.GAUGE_Y;
+        if (settled() && menu.scrolls() && mouseX >= leftPos && mouseX < leftPos + imageWidth && mouseY >= top
+                && mouseY < top + CrucibleMenu.VISIBLE_ROWS * CrucibleMenu.SLOT_PX) {
+            int row = Mth.clamp(menu.row() - (int) Math.signum(scrollY), 0, menu.rows() - CrucibleMenu.VISIBLE_ROWS);
+            if (row != menu.row())
+                minecraft.gameMode.handleInventoryButtonClick(menu.containerId, row);
+            return true;
+        }
+        return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
+    }
+
+    @Override
+    protected List<Component> getTooltipFromContainerItem(ItemStack stack) {
+        List<Component> lines = super.getTooltipFromContainerItem(stack);
+        if (hoveredSlot != null && hoveredSlot.index < menu.size() && menu.slotState(hoveredSlot.index) != ProcessState.IDLE) {
+            lines = new ArrayList<>(lines);
+            lines.add(1, menu.slotState(hoveredSlot.index).label().copy().withStyle(ChatFormatting.GOLD));
+        }
+        return lines;
+    }
+
     private int band() {
         int tu = menu.temperatureTu();
         return tu >= (int) ThermalTuning.MAX_VISIBLE_TU.value() ? ThermalVesselScreen.BAND_COLORS.length - 1 : ThermalVesselScreen.firstBandAbove(tu);
@@ -79,7 +109,12 @@ public class CrucibleScreen extends SkinnedScreen<CrucibleMenu> {
         // The chamber's own light, drawn first so it bleeds past the gauges' edge.
         BenchFire.halo(graphics, leftPos + CrucibleMenu.HEAT_X - 2, topPos + CrucibleMenu.gaugeY(menu.size()) - 2,
                 CrucibleMenu.TANK_X + CrucibleMenu.TANK_W - CrucibleMenu.HEAT_X + 4, CrucibleMenu.GAUGE_H + 4, tu * HeatGlow.pulse());
+        if (menu.scrolls())
+            scrollbar(graphics, leftPos + 171, topPos + CrucibleMenu.GAUGE_Y, CrucibleMenu.VISIBLE_ROWS * CrucibleMenu.SLOT_PX - 2,
+                    menu.rows(), CrucibleMenu.VISIBLE_ROWS, menu.row());
         for (int slot = 0; slot < menu.size(); slot++) {
+            if (!menu.exists(slot))
+                continue;
             int sx = leftPos + CrucibleMenu.slotX(slot, menu.size()), sy = topPos + CrucibleMenu.slotY(slot, menu.size());
             skin.slot(graphics, sx, sy);
             if (FormTint.glowing(menu.getSlot(slot).getItem()))

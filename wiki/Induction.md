@@ -23,6 +23,7 @@ W is Copper Fine Wire, S is a Steel Plate and C is Ceramic. Craft it at the [Eng
 ## Induction Stove
 
 A hob for cookware. A [Skillet](Skillet.md) or [Stockpot](Stockpot.md) set on top heats when its material is magnetic: iron, cast iron and steel yes; copper and aluminum pans get nothing.
+
 ```
 C W C
 S S S
@@ -30,7 +31,7 @@ S S S
 
 C is Ceramic, W is Copper Fine Wire and S is a Steel Plate. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row, 2 screws ([Fasteners](Fasteners.md)) and Electrical Treatise III: Circuits ([Treatise](Treatise.md)).
 
-- It heats only the block above it, up to **600 Tu**.
+- It heats only the block above it, up to **600 Tu** with a pure iron pan. A pan of lower [magnetism](Materials.md#magnetism) reaches proportionally less of the way there from room temperature.
 - It draws **4 A** in the MV band, and only while magnetic cookware sits on it.
 
 ## Forging Preheat Coil

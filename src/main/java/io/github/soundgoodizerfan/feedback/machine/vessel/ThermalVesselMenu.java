@@ -52,22 +52,48 @@ public class ThermalVesselMenu extends AbstractContainerMenu {
     private final ContainerData data;
     /** Each workpiece slot's temperature (see {@link LiveHeat}). */
     private final ContainerData slotHeat;
+    /** Each workpiece slot's {@link ProcessState}. */
+    private final ContainerData slotStates;
 
     private final VesselKind kind;
 
     /** Client side: the open packet carries the kind's ordinal. */
     public ThermalVesselMenu(int id, Inventory playerInventory, int kindOrdinal) {
         this(id, playerInventory, new SimpleContainer(ThermalVesselBlockEntity.SLOTS + 1), new SimpleContainerData(6),
-                new SimpleContainerData(ThermalVesselBlockEntity.SLOTS), VesselKind.values()[kindOrdinal]);
+                new SimpleContainerData(ThermalVesselBlockEntity.SLOTS), new SimpleContainerData(ThermalVesselBlockEntity.SLOTS),
+                VesselKind.values()[kindOrdinal]);
     }
 
     public ThermalVesselMenu(int id, Inventory playerInventory, ThermalVesselBlockEntity vessel) {
         this(id, playerInventory, vessel, vessel.getContainerData(), LiveHeat.readings(vessel, ThermalVesselBlockEntity.SLOTS),
-                vessel.getKind());
+                states(vessel), vessel.getKind());
+    }
+
+    private static ContainerData states(ThermalVesselCore vessel) {
+        return new ContainerData() {
+            @Override
+            public int get(int index) {
+                return vessel.slotState(index).ordinal();
+            }
+
+            @Override
+            public void set(int index, int value) {
+            }
+
+            @Override
+            public int getCount() {
+                return ThermalVesselBlockEntity.SLOTS;
+            }
+        };
+    }
+
+    /** What the piece in a workpiece slot is doing. */
+    public ProcessState slotState(int index) {
+        return ProcessState.of(slotStates.get(index));
     }
 
     private ThermalVesselMenu(int id, Inventory playerInventory, Container container, ContainerData data, ContainerData slotHeat,
-            VesselKind kind) {
+            ContainerData slotStates, VesselKind kind) {
         super(FMenus.THERMAL_VESSEL.get(), id);
         this.kind = kind;
         checkContainerSize(container, ThermalVesselBlockEntity.SLOTS + 1);
@@ -92,6 +118,8 @@ public class ThermalVesselMenu extends AbstractContainerMenu {
         this.slotHeat = slotHeat;
         addDataSlots(data);
         addDataSlots(slotHeat);
+        this.slotStates = slotStates;
+        addDataSlots(slotStates);
     }
 
     /** Client: note what each workpiece is at against the stacks about to be drawn. */

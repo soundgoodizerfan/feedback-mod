@@ -90,6 +90,17 @@ public class ThermalVesselScreen extends SkinnedScreen<ThermalVesselMenu> {
     private static final int ROD_X = ThermalVesselMenu.GAUGE_X + 18, ROD_Y = ThermalVesselMenu.GAUGE_Y, ROD_W = 28;
 
     @Override
+    protected java.util.List<Component> getTooltipFromContainerItem(ItemStack stack) {
+        java.util.List<Component> lines = super.getTooltipFromContainerItem(stack);
+        if (hoveredSlot != null && hoveredSlot.index < ThermalVesselBlockEntity.SLOTS
+                && menu.slotState(hoveredSlot.index) != io.github.soundgoodizerfan.feedback.machine.vessel.ProcessState.IDLE) {
+            lines = new java.util.ArrayList<>(lines);
+            lines.add(1, menu.slotState(hoveredSlot.index).label().copy().withStyle(net.minecraft.ChatFormatting.GOLD));
+        }
+        return lines;
+    }
+
+    @Override
     protected void containerTick() {
         super.containerTick();
         specks.tick(0f);

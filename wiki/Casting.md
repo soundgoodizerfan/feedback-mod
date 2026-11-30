@@ -20,13 +20,14 @@ Put meltable things in a hot crucible and they melt into its tank once they reac
 
 JEI lists each melting point: tin 232 Tu, lead 327, zinc 420, gold 1064, copper 1085, cast iron 1200, glass 1400, wrought iron 1500, iron 1538, quartz glass 1710. An ingot makes one ingot's worth, **144 mB**. An ore makes only part of its metal, and more of it the finer the stage it is melted at ([Ore Processing](Ore_Processing.md#how-much-metal-each-stage-gives)).
 
-Melting takes time. A vessel melts one piece at a time: about half a second for an ingot, nine times that for a block, a fraction of it for dust, and the finer the form the sooner it is done. A crucible's tank holds 1296 mB, nine ingots. If the tank is full, anything else that melts is lost.
+Melting takes time. Each slot melts one piece at a time, and the slots [share the heat](Crucible.md#melting). With heat to spare a piece takes about half a second for an ingot, nine times that for a block, a fraction of it for dust, and the finer the form the sooner it is done. A crucible's tank holds 1296 mB, nine ingots. If the tank is full, anything else that melts is lost.
 
 ## Molds
 
 A mold's shape names a form. Any metal or glass with a molten fluid freezes into that form of itself at its own melting point. Each mold takes its full amount, **144 mB** unless its entry says otherwise.
 
 - **Ingot Mold**: casts one ingot. Craft it from three Bricks in a row, a flat tray. Fired clay, so no metal needed to make your first one.
+- **Rod Mold**: casts a melt straight into a rod, for any metal or glass that has a rod form (cast iron has none). Craft it from a Brick, a Stick and a Brick in a row.
 - **Ball Mold**: casts **eight round balls** from one ingot's worth (see [Bullet shapes](Ammunition.md#bullet-shapes)).
 - **Bullet Mold**: casts **eight bullets** from one ingot's worth. Crafted from two Wrought Iron Drilled Plates and two Sticks (see [Ammunition](Ammunition.md#bullets)).
 - **Block Mold**: casts a glass block of the melt's glass (a [Block of Uranium Glass](Materials.md#uranium-glass-block), for one). It takes **1296 mB**, a block's worth, and a basin fills it across several pours. Four Wrought Iron Plates in a square.

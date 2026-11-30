@@ -349,7 +349,7 @@ public class CrucibleBlockEntity extends io.github.soundgoodizerfan.feedback.mac
         long away = offline.take(level);
         if (away > 0L)
             Catchup.settle(this, HeatSource.spanAt(level, this, away), ambient, away);
-        Heat.tick(this, fireTu, ambient, fireTu.value() > ambient.value());
+        Heat.tick(this, fireTu, ambient, fireTu.value() > ambient.value(), HeatSource.powerAt(level, this));
         measureDelta();
         float wallTu = figures.get("ServiceTu", 0f);
         if (!isArcHearth() && wallTu > 0f) {

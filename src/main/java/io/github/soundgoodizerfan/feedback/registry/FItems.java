@@ -790,6 +790,10 @@ public class FItems {
     public static final DeferredItem<MoldItem> TUBE_MOLD =
             ITEMS.register("tube_mold", () -> new MoldItem(new Item.Properties().stacksTo(1), "tube"));
 
+    /** A melt cast straight into a rod ({@code mold/rod.json}). */
+    public static final DeferredItem<MoldItem> ROD_MOLD =
+            ITEMS.register("rod_mold", () -> new MoldItem(new Item.Properties().stacksTo(1), "rod"));
+
     /** Molten glass cast as a block, a pane and a bottle: one mold each (the vanilla glass items, see {@code casting/glass_*.json}). */
     public static final DeferredItem<MoldItem> GLASS_BLOCK_MOLD =
             ITEMS.register("glass_block_mold", () -> new MoldItem(new Item.Properties().stacksTo(1), "glass_block"));

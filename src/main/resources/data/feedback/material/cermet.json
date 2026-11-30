@@ -34,7 +34,7 @@
   },
   "separation": {
     "reflectivity": 0.5,
-    "magnetic": true,
+    "magnetism": 0.35,
     "curie_temperature": 900
   },
   "electrical": {

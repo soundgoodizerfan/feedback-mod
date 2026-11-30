@@ -1,0 +1,277 @@
+{
+ "parent": "block/block",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "brick": "minecraft:block/bricks",
+  "particle": "minecraft:block/bricks",
+  "fuel": "minecraft:block/magma",
+  "fire": "minecraft:block/campfire_fire"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    4,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#brick",
+     "cullface": "north"
+    },
+    "south": {
+     "texture": "#brick",
+     "cullface": "south"
+    },
+    "west": {
+     "texture": "#brick",
+     "cullface": "west"
+    },
+    "east": {
+     "texture": "#brick",
+     "cullface": "east"
+    },
+    "up": {
+     "texture": "#brick"
+    },
+    "down": {
+     "texture": "#brick",
+     "cullface": "down"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    14,
+    3
+   ],
+   "to": [
+    7,
+    16,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#brick"
+    },
+    "south": {
+     "texture": "#brick"
+    },
+    "west": {
+     "texture": "#brick"
+    },
+    "east": {
+     "texture": "#brick"
+    },
+    "up": {
+     "texture": "#brick"
+    },
+    "down": {
+     "texture": "#brick"
+    }
+   }
+  },
+  {
+   "from": [
+    9,
+    14,
+    3
+   ],
+   "to": [
+    11,
+    16,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#brick"
+    },
+    "south": {
+     "texture": "#brick"
+    },
+    "west": {
+     "texture": "#brick"
+    },
+    "east": {
+     "texture": "#brick"
+    },
+    "up": {
+     "texture": "#brick"
+    },
+    "down": {
+     "texture": "#brick"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    4,
+    2
+   ],
+   "to": [
+    14,
+    5,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#fuel"
+    },
+    "south": {
+     "texture": "#fuel"
+    },
+    "west": {
+     "texture": "#fuel"
+    },
+    "east": {
+     "texture": "#fuel"
+    },
+    "up": {
+     "texture": "#fuel"
+    },
+    "down": {
+     "texture": "#fuel"
+    }
+   },
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15
+   }
+  },
+  {
+   "from": [
+    4,
+    5,
+    4
+   ],
+   "to": [
+    12,
+    6,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#fuel"
+    },
+    "south": {
+     "texture": "#fuel"
+    },
+    "west": {
+     "texture": "#fuel"
+    },
+    "east": {
+     "texture": "#fuel"
+    },
+    "up": {
+     "texture": "#fuel"
+    },
+    "down": {
+     "texture": "#fuel"
+    }
+   },
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15
+   }
+  },
+  {
+   "from": [
+    2,
+    5,
+    8
+   ],
+   "to": [
+    14,
+    13,
+    8
+   ],
+   "shade": false,
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15
+   },
+   "rotation": {
+    "axis": "y",
+    "angle": 45,
+    "origin": [
+     8,
+     8,
+     8
+    ]
+   },
+   "faces": {
+    "north": {
+     "texture": "#fire",
+     "uv": [
+      2,
+      8,
+      14,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#fire",
+     "uv": [
+      2,
+      8,
+      14,
+      16
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    8,
+    5,
+    2
+   ],
+   "to": [
+    8,
+    13,
+    14
+   ],
+   "shade": false,
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15
+   },
+   "rotation": {
+    "axis": "y",
+    "angle": 45,
+    "origin": [
+     8,
+     8,
+     8
+    ]
+   },
+   "faces": {
+    "west": {
+     "texture": "#fire",
+     "uv": [
+      2,
+      8,
+      14,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#fire",
+     "uv": [
+      2,
+      8,
+      14,
+      16
+     ]
+    }
+   }
+  }
+ ]
+}

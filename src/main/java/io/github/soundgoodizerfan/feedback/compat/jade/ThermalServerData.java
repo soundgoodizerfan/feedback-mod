@@ -56,12 +56,15 @@ public class ThermalServerData implements IServerDataProvider<BlockAccessor> {
                 && lined.getUpgrades().stream().anyMatch(io.github.soundgoodizerfan.feedback.fitting.upgrade.RefractoryLiningFitting.class::isInstance))
             data.putBoolean(LINED, true);
 
-        if (be instanceof io.github.soundgoodizerfan.feedback.machine.vessel.ThermalVesselCore vessel && vessel.hasThermowell()) {
+        if (be instanceof io.github.soundgoodizerfan.feedback.machine.vessel.ThermalVesselCore vessel) {
             var list = new net.minecraft.nbt.ListTag();
             for (var held : vessel.heldReadings()) {
                 CompoundTag entry = new CompoundTag();
-                entry.putString("Name", held.getKey().getString());
-                entry.putFloat("Tu", held.getValue().value());
+                entry.putString("Name", held.name().getString());
+                // What a piece is doing is a free word; its heat needs a thermowell.
+                if (vessel.hasThermowell())
+                    entry.putFloat("Tu", held.temperature().value());
+                entry.putInt("State", held.state().ordinal());
                 list.add(entry);
             }
             data.put(HELD, list);

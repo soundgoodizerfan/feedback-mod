@@ -56,8 +56,8 @@ Fifteen of these metals have their own page: see [Metals](Metals.md).
 | Cermet | 177 | 6 | 100 | 1380 Tu | **Magnetic.** Titanium carbide grains in an iron, nickel and cobalt binder, sintered from powder ([Furnaces](Furnaces.md#sintering)). |
 | Constantan | 12 | 8.9 | 12 | 1270 Tu | Copper and nickel. Stands 500 Tu. |
 | Cupronickel | 12 | 8.94 | 7 | 1240 Tu | Copper with less nickel than constantan. Stands 500 Tu. |
-| High-Speed Steel | 25 | 8.16 | 25 | 1430 Tu | Steel with tungsten, molybdenum, chromium and vanadium. Stands 600 Tu. Hardens in a quench: see [High-speed steel](#high-speed-steel). |
-| Hardened High-Speed Steel | 75 | 8.16 | 90 | 1430 Tu | No blow moves it; only a drill bit, a lathe bit or the [Grinding Wheel](Grinding_Wheel.md) cuts it. Stands 600 Tu, where hardened steel stands 250. |
+| High-Speed Steel | 25 | 8.16 | 25 | 1430 Tu | **Magnetic** below **760 Tu**. Steel with tungsten, molybdenum, chromium and vanadium. Stands 600 Tu. Hardens in a quench: see [High-speed steel](#high-speed-steel). |
+| Hardened High-Speed Steel | 75 | 8.16 | 90 | 1430 Tu | **Magnetic.** No blow moves it; only a drill bit, a lathe bit or the [Grinding Wheel](Grinding_Wheel.md) cuts it. Stands 600 Tu, where hardened steel stands 250. |
 | Titanium 6Al-4V | 34 | 4.43 | 44 | 1650 Tu | Titanium with aluminum and vanadium. Light and strong; soaks up hydrogen like titanium. |
 | Stellite | 39 | 8.4 | 30 | 1285 Tu | Cobalt, chromium and tungsten. Hard, and stands 800 Tu. |
 | Pewter | 1.5 | 7.28 | 1.5 | 235 Tu | Tin with antimony and a little copper. Soft. |
@@ -86,11 +86,11 @@ Fifteen of these metals have their own page: see [Metals](Metals.md).
 
 What the columns mean in play:
 
-- **Hardness** (real Vickers hardness, 1 St per 0.1 GPa: copper 4, iron 8, steel 15, netherite 130) decides what can shape a metal. A blow weaker than the hardness, or a cutting tool not harder than the metal, does nothing at all. Above that, each blow does **strength of the blow ÷ hardness** in work. See [Metalworking](Metalworking.md). It also decides what a bullet goes through: see [Guns](Guns.md#hardness-glass-glancing-armor).
+- **Hardness** (in St: copper 4, iron 8, steel 15, netherite 130) decides what can shape a metal. A blow weaker than the hardness, or a cutting tool not harder than the metal, does nothing at all. Above that, each blow does **strength of the blow ÷ hardness** in work. See [Metalworking](Metalworking.md). It also decides what a bullet goes through: see [Guns](Guns.md#hardness-glass-glancing-armor).
 - **Density** (Mu per mB, water is 1) decides how heavy things are: bullets, guns, engines and vehicle plates. Dense bullets keep their energy.
 - **Yield strength** (in St: steel is 12) decides how much pressure a gun chamber or a cartridge case holds, and how fast an engine can rev. A 9 mm chamber with a 3 mm wall holds 0.67 × yield strength in Pu. See [Gun Parts](Gun_Parts.md#the-chamber).
 - **Melting point** is where a crucible melts it, and where a [Fuse](Fuse.md) wire or a pair of [tongs](Hazards.md#tongs) gives out. Stuff that melts above lava's 1200 Tu is fire resistant ([Lava](Lava.md)).
-- **Magnetic** metals are pulled by the [Electromagnet](Electromagnet.md).
+- **Magnetic** materials are pulled by the [Electromagnet](Electromagnet.md). How strongly is their [magnetism](#magnetism).
 - **Diamagnetism** (0 to 1) is how strongly a material is pushed away by a magnet's field. It sets how hard an Electromagnet shoves a dropped item away, and how well a [Levitation Plate](Levitation.md#levitation-plate) or [Levitation Sleeve](Levitation.md#levitation-sleeve) made of it works.
 
 | Material | Diamagnetism |
@@ -105,6 +105,28 @@ What the columns mean in play:
 | Copper | 0.06 |
 
 Electrical behavior is on the pages that use it: how much current a wire of each metal carries and how much each packet loses along it ([Copper Cable](Copper_Cable.md#how-much-it-carries), [Fuse](Fuse.md)), and how noble a metal is as an electrode ([Electrolytic Cell](Electrolytic_Cell.md#the-liquid-picks-the-metal)).
+
+### Magnetism
+
+Magnetism is how strongly a magnet takes a material, as a share of iron's. A weakly magnetic item drifts to an [Electromagnet](Electromagnet.md) more slowly. A weaker material also does less as the core or yoke of a magnet, as a [Magnetic Sear](Gun_Parts.md#fittings) or [Zoom Charge](Electric_Gun.md#fittings) core, and as cookware on an [Induction Stove](Induction.md#induction-stove). JEI's *Separation* card shows the figure. The rest of the materials on this page are not magnetic.
+
+| Material | Magnetism |
+| --- | --- |
+| Pure Iron, Rare-Earth Magnet | 100% |
+| Wrought Iron | 97% |
+| Steel, Hardened Steel, Tempered Steel | 90% |
+| Cobalt | 82% |
+| Iron Bloom | 80% |
+| Cast Iron | 75% |
+| High-Speed Steel, Hardened High-Speed Steel | 70% |
+| Alnico, Invar | 60% |
+| Netherite, Cast Netherite, Magnetite | 45% |
+| Netherite Blend, Black Sand | 40% |
+| Cermet | 35% |
+| Nickel | 30% |
+| Pentlandite, Bloomery Slag | 20% |
+| Ilmenite | 15% |
+| Monazite, Wolframite | 10% |
 
 ## Items from other mods
 

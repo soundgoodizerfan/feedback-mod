@@ -15,13 +15,10 @@ public final class SmelteryTuning {
     }
 
     /** Interior size limits: width and depth, and height. */
-    public static final int MIN_SIDE = 3, MAX_SIDE = 9, MIN_HEIGHT = 3, MAX_HEIGHT = 9;
+    public static final int MIN_SIDE = 3, MAX_SIDE = 9, MIN_HEIGHT = 2, MAX_HEIGHT = 9;
 
     /** Melt one interior cell holds: one block of metal (9 ingots of 144 mB). */
     public static final int TANK_MB_PER_CELL = 1296;
-
-    /** Charge slots: one per floor cell, at most this many. */
-    public static final int MAX_SLOTS = 27;
 
     /** Ticks between rescans of the box and of the fire round its walls. */
     public static final int RECHECK_TICKS = 20;

@@ -118,6 +118,11 @@ public class FRecipes {
             LEVITATION_PLATE = SERIALIZERS.register("levitation_plate",
                     () -> new SimpleCraftingRecipeSerializer<>(io.github.soundgoodizerfan.feedback.machine.levitation.LevitationPlateRecipe::new));
 
+    /** Two foils of one metal over two of another -> a bimetallic strip of that pair. */
+    public static final DeferredHolder<RecipeSerializer<?>, SimpleCraftingRecipeSerializer<io.github.soundgoodizerfan.feedback.control.bimetallic.BimetallicStripRecipe>>
+            BIMETALLIC_STRIP = SERIALIZERS.register("bimetallic_strip",
+                    () -> new SimpleCraftingRecipeSerializer<>(io.github.soundgoodizerfan.feedback.control.bimetallic.BimetallicStripRecipe::new));
+
     /** Three items of one XP-conducting material in a row -> XP wire in that material. */
     public static final DeferredHolder<RecipeSerializer<?>, SimpleCraftingRecipeSerializer<io.github.soundgoodizerfan.feedback.machine.xp.XpWireRecipe>>
             XP_WIRE = SERIALIZERS.register("xp_wire",

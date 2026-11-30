@@ -60,6 +60,33 @@ public interface HeatSource {
         return Direction.UP;
     }
 
+    /**
+     * How many fires' worth of heat this delivers to one thing standing on it: how fast it closes on {@link #getFireTu}, never how hot.
+     * One for a lone source; a merged hearth gives more.
+     */
+    default float power() {
+        return 1f;
+    }
+
+    /** The {@link #power} of the strongest source heating the block of {@code receiver}; 1 when none does. */
+    static float powerAt(Level level, BlockEntity receiver) {
+        BlockPos pos = receiver.getBlockPos();
+        int voxel = voxelOf(level, receiver);
+        float ambient = AmbientTable.at(level).value();
+        float best = 0f, power = 1f;
+        for (int i = 0; i < REACH; i++) {
+            HeatSource source = reaching(level, pos, voxel, i);
+            if (source == null || !source.heats(level, pos))
+                continue;
+            float reached = shareAt(source, i) * (source.getFireTu().value() - ambient);
+            if (reached > best) {
+                best = reached;
+                power = source.power();
+            }
+        }
+        return power;
+    }
+
     /** Reach on the four sides next to the facing. A concentrated source (arc, plasma) returns 1. */
     default float sideShare() {
         return ThermalTuning.HEAT_SIDE_SHARE;
