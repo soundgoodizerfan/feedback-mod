@@ -121,6 +121,9 @@ public final class Kicking {
                 target.getScoreboardName(), boot.mass(), boot.hardness(), hardness, impact, damage);
         target.hurt(player.damageSources().playerAttack(player), damage);
         meet(player, boot, hardness, impact);
+        AABB box = target.getBoundingBox();
+        KickFx.ring(lv, new Vec3(struck.x - dir.x * target.getBbWidth() / 2, Mth.clamp(player.getY() + KickTuning.WAIST, box.minY, box.maxY),
+                struck.z - dir.z * target.getBbWidth() / 2), dir, impact, null);
         float knock = Mth.clamp(impact / mass * KickTuning.KNOCK_PER_SPECIFIC_IMPACT, KickTuning.KNOCK_MIN, KickTuning.KNOCK_MAX);
         target.knockback(knock, -dir.x, -dir.z);
         target.hurtMarked = true;
@@ -167,7 +170,9 @@ public final class Kicking {
         BlockPos pos = wall.getBlockPos();
         float hardness = Boot.struck(player.level(), player.level().getBlockState(pos), pos);
         Feedback.LOGGER.info("[kick] wall kick bootMass={} bootHardness={} struck={}", boot.mass(), boot.hardness(), hardness);
-        meet(player, boot, hardness, impact(player, boot));
+        float impact = impact(player, boot);
+        meet(player, boot, hardness, impact);
+        KickFx.ring(player.serverLevel(), at, dir, impact, player.level().getBlockState(pos));
         recoil(player, dir, 1f);
         FeelTuning.LIGHT.fire(player, at);
     }

@@ -13,6 +13,8 @@ import io.github.soundgoodizerfan.feedback.combat.tether.BodyMass;
 import io.github.soundgoodizerfan.feedback.core.unit.Work;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
@@ -112,6 +114,7 @@ public final class Launches {
         // A jump too long for one tick's flight is a teleport, not a collision course.
         if (step.length() > KickTuning.FLIGHT_MAX_STEP)
             return false;
+        KickFx.trail((ServerLevel) body.level(), body, work(ParryTuning.standInMass(body), f.velocity.length()));
         LivingEntity other = met(f, step);
         if (other != null && collide(f, other))
             return f.velocity.length() >= KickTuning.IMPACT_MIN_SPEED;
@@ -202,6 +205,8 @@ public final class Launches {
         // The bystander's loot and experience are the kicker's, as the kicked body's already are.
         other.setLastHurtByPlayer(f.kicker);
         strike(f.kicker, other, work / 2, 0);
+        KickFx.ring((ServerLevel) body.level(), body.getBoundingBox().getCenter().lerp(other.getBoundingBox().getCenter(), 0.5),
+                dir, work, null);
         cue(other, FSounds.FEEL_HEAVY.get(), 1f);
         f.velocity = on;
         start(new Flight(f.kicker, other, f.smash, f.struck));
@@ -226,6 +231,9 @@ public final class Launches {
             FeelTuning.HEAVY.fire(f.kicker, body.getBoundingBox().getCenter());
         } else
             strike(f.kicker, body, work, 0);
+        Vec3 into = blocked.normalize();
+        Vec3 at = body.getBoundingBox().getCenter().add(into.scale(body.getBbWidth() / 2));
+        KickFx.ring((ServerLevel) body.level(), at, into, work + armour, body.level().getBlockState(BlockPos.containing(at.add(into.scale(0.15)))));
         cue(body, FSounds.CAST_SLAM.get(), f.smash ? 0.8f : 1.1f);
     }
 
@@ -236,7 +244,7 @@ public final class Launches {
 
     /**
      * {@code work} of a collision put into {@code victim}: damage at the one Work-to-damage rate, and a stagger if it is
-     * large against the body's mass ({@code staggerBelow} 0), or no stagger from here ({@code -1}).
+     * large against the body's mass ({@code stagger} 0), or no stagger from here ({@code -1}).
      */
     private static void strike(ServerPlayer kicker, LivingEntity victim, float work, int stagger) {
         float damage = work * KickTuning.IMPACT_DAMAGE_EFFICIENCY / ParryTuning.WORK_PER_DAMAGE;
