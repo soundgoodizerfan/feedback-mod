@@ -51,12 +51,12 @@ public class TiltHammerBlock extends MechanicalHammerBlock {
 
     /** The head this hammer comes with: a loose hammer head part of {@link #HEAD_METAL}, or empty while the tables are not loaded. */
     static ItemStack castHead() {
-        var starter = ToolDesigns.starter(Feedback.id("hand_hammer"), ModularTypes.known(), FormItems.materials());
+        var starter = ToolDesigns.starter(Feedback.id("hammer"), ModularTypes.known(), FormItems.materials());
         var part = starter.map(d -> d.part("H"));
         if (part.isEmpty() || part.get() == null || !FormItems.materials().containsKey(HEAD_METAL))
             return ItemStack.EMPTY;
         ModularDesign.Part p = part.get();
-        ItemStack head = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(Feedback.id("head_blank")));
+        ItemStack head = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(Feedback.id("hammer_head")));
         head.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get(),
                 new io.github.soundgoodizerfan.feedback.process.MadeOf(HEAD_METAL, p.form(), p.count(), p.variant(), p.flaw(), p.measures()));
         return head;

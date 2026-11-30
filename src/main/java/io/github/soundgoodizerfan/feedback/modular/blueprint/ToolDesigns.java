@@ -284,6 +284,12 @@ public final class ToolDesigns {
         if (type == null || type.patterns().isEmpty())
             return Optional.empty();
         Optional<ModularDesign> built = plain(id, types, counts(type, 0, Set.of()), true, materials);
+        // The plain hammer is the hand's: a small head, which is what the bench and a machine head take.
+        if (id.equals(io.github.soundgoodizerfan.feedback.Feedback.id("hammer")))
+            built = built.map(d -> new ModularDesign(d.type(), d.parts().stream().map(p -> p.role().equals("H")
+                    ? new Part(p.role(), p.material(), p.form(), p.count(), p.kind(), p.variant(), p.flaw(),
+                            p.measures().withAxis("head_size", ModularTuning.HAND_HEAD_SIZE).withAxis("edge_length", ModularTuning.HAND_HEAD_LENGTH))
+                    : p).toList(), d.edge()));
         // A face definition's starter is a haft with that face on it.
         return type.face() ? built.map(d -> ModularFaces.toPlan(d, type)) : built;
     }
@@ -531,8 +537,8 @@ public final class ToolDesigns {
     private static final Set<String> AUDIT_WEAK = Set.of("CORROSION", "ENCHANTABILITY");
     /** The edge's figures: read only by a type that cuts, digs or strikes, so on any other type they count as weak too. */
     private static final Set<String> AUDIT_EDGE = Set.of("HARDNESS", "EDGE_TOUGHNESS", "BITE", "HARDNESS_OFF", "EDGE_TOUGHNESS_OFF", "HARDNESS_THIRD", "EDGE_TOUGHNESS_THIRD");
-    private static final Set<ModularType.Family> AUDIT_EDGED = Set.of(ModularType.Family.DIG, ModularType.Family.BLADE, ModularType.Family.MACE,
-            ModularType.Family.SPEAR, ModularType.Family.HAFTED, ModularType.Family.SHEARS, ModularType.Family.HAND);
+    private static final Set<ModularType.Family> AUDIT_EDGED = Set.of(ModularType.Family.DIG, ModularType.Family.BLADE, ModularType.Family.HAMMER,
+            ModularType.Family.HAFTED, ModularType.Family.SHEARS, ModularType.Family.HAND);
 
     /** Figures a part's mass moves on its own: a place that moves only these is a lump of metal, its material read for density and nothing else. */
     private static final Set<String> AUDIT_WEIGHT = Set.of("MASS", "KICK", "BALANCE", "SLOW", "SWING", "ATTACK_SPEED");

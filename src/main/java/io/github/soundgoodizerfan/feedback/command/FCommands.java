@@ -197,7 +197,7 @@ public final class FCommands {
         return 1;
     }
 
-    /** Standard-shape part names: the part item's path (spear_head), and its short form (spear) where it ends in _head. */
+    /** Standard-shape part names: the part item's path (hammer_head), and its short form (hammer) where it ends in _head. */
     private static List<String> partNames() {
         List<String> out = new ArrayList<>();
         for (var o : PartBenchShaping.options(ModularTypes.known())) {

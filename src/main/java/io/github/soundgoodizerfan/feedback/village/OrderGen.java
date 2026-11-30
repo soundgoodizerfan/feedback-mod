@@ -74,7 +74,7 @@ public final class OrderGen {
             boolean asClass = rnd.nextFloat() < VillageTuning.CLASS_ASK_SHARE && pick.material().kind().isPresent();
             asks.add(new Order.Ask(role, asClass ? null : pick.id(), asClass ? pick.material().kind().get() : null));
         }
-        return new Order(e.type(), e.pay(), List.of(), List.of(), List.of(), List.copyOf(asks));
+        return new Order(e.type(), e.pay(), List.of(), List.of(), List.of(), List.copyOf(asks), e.variant());
     }
 
     /** What a villager of this level may ask of a part: the materials it can be made of, no harder than the level's cap, in id order. */
@@ -123,7 +123,7 @@ public final class OrderGen {
         for (Axis a : e.leanFor(villagerType))
             if (terms.stream().noneMatch(t -> t.fig() == a.fig()))
                 leans.add(new Order.Term(a.fig(), a.lo(), a.hi(), (a.lo() + a.hi()) * 0.5f, tol, false, false));
-        return new Order(e.type(), e.pay(), List.copyOf(terms), List.copyOf(quirks), List.copyOf(leans), List.of());
+        return new Order(e.type(), e.pay(), List.copyOf(terms), List.copyOf(quirks), List.copyOf(leans), List.of(), e.variant());
     }
 
     private static long mix(long... parts) {

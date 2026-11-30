@@ -212,7 +212,7 @@ public record ModularType(Family family, Slot slot, List<Mine> mines, float stri
 
     /** Which physics bakes it. */
     public enum Family implements StringRepresentable {
-        DIG, BLADE, MACE, SPEAR, BOW, CROSSBOW, SHIELD, ARMOUR, SHEARS,
+        DIG, BLADE, HAMMER, BOW, CROSSBOW, SHIELD, ARMOUR, SHEARS,
         /** The hafted plan: a haft with one to three faces (heads, blades, points). Its bake and combat class are those of its front face ({@link ModularFaces#view}); it is never a family a bake or a combat check sees. */
         HAFTED,
         /** A gun: its roles and blueprint gate are the core's, its bake is {@code GunDesign.bake} (spec 8). It has no patterns. */
@@ -419,8 +419,13 @@ public record ModularType(Family family, Slot slot, List<Mine> mines, float stri
             Axis d = axesFor(made).get(name);
             if (d == null)
                 return made.axis(name, 0f);
-            float nominal = variant(made).map(v -> v.params().get(name)).orElse(d.def());
+            float nominal = variant(made).map(v -> v.nominal().containsKey(name) ? v.nominal().get(name) : v.params().get(name)).orElse(d.def());
             return d.snap(made.axis(name, nominal));
+        }
+
+        /** What an axis of {@code made} reads when the part sets none: its shape's own size, else the axis default. */
+        private float unset(ModularDesign.Part made, String name, Axis a) {
+            return variantOf(made).map(v -> v.nominal().get(name)).orElse(a.def());
         }
 
         public boolean accepts(Material.Located l) {
@@ -503,13 +508,20 @@ public record ModularType(Family family, Slot slot, List<Mine> mines, float stri
         /** {@code value / default} of the axis called {@code name} on {@code made}, clamped to the axis; 1 when the role declares no such axis. */
         private float ratio(ModularDesign.Part made, String name) {
             Axis a = axesFor(made).get(name);
-            return a == null || a.def() <= 0f ? 1f : a.clamp(made.axis(name, a.def())) / a.def();
+            return a == null || a.def() <= 0f ? 1f : a.clamp(made.axis(name, unset(made, name, a))) / a.def();
         }
 
-        /** Metres of {@code made}'s {@code length} axis beyond its default (0 when the role declares none). */
+        /** Metres of {@code made}'s {@code length} axis beyond its default (0 when the role declares none, or it places the part by its whole length). */
         private float lengthOver(ModularDesign.Part made) {
             Axis a = axesFor(made).get("length");
-            return a == null ? 0f : (a.clamp(made.axis("length", a.def())) - a.def()) * ModularTuning.AXIS_LENGTH_M_PER_UNIT;
+            return a == null || a.reach() > 0f ? 0f
+                    : (a.clamp(made.axis("length", unset(made, "length", a))) - a.def()) * ModularTuning.AXIS_LENGTH_M_PER_UNIT;
+        }
+
+        /** Metres a {@code length} axis that states {@code per} metres a unit puts a point of {@code made} up from the part's place (a blade's tip, its centre). */
+        private float lengthAlong(ModularDesign.Part made, java.util.function.Function<Axis, Float> per) {
+            Axis a = axesFor(made).get("length");
+            return a == null ? 0f : a.clamp(made.axis("length", unset(made, "length", a))) * per.apply(a);
         }
 
         /**
@@ -534,7 +546,7 @@ public record ModularType(Family family, Slot slot, List<Mine> mines, float stri
         public float centre(ModularDesign.Part made) {
             Axis weight = axesFor(made).get("weight");
             float heavier = weight == null ? 0f : weight.clamp(made.axis("weight", weight.def())) - weight.def();
-            return variantOf(made).map(Variant::centre).orElse(0f) + lengthOver(made) * ModularTuning.AXIS_LENGTH_CENTRE_SHARE
+            return variantOf(made).map(Variant::centre).orElse(0f) + lengthOver(made) * ModularTuning.AXIS_LENGTH_CENTRE_SHARE + lengthAlong(made, Axis::centre)
                     + heavier * ModularTuning.AXIS_WEIGHT_CENTRE_PER_UNIT;
         }
 
@@ -582,7 +594,7 @@ public record ModularType(Family family, Slot slot, List<Mine> mines, float stri
             float scale = 1f;
             for (Map.Entry<String, Axis> a : axesFor(made).entrySet())
                 if (a.getValue().scales() && a.getValue().def() > 0f)
-                    scale *= a.getValue().scaleAt(made.axis(a.getKey(), a.getValue().def()));
+                    scale *= a.getValue().scaleAt(made.axis(a.getKey(), unset(made, a.getKey(), a.getValue())));
             return scale;
         }
 
@@ -596,7 +608,8 @@ public record ModularType(Family family, Slot slot, List<Mine> mines, float stri
             float scale = 1f;
             for (Map.Entry<String, Axis> a : axesFor(variant).entrySet())
                 if (a.getValue().scales() && a.getValue().def() > 0f)
-                    scale *= a.getValue().scaleAt(values.getOrDefault(a.getKey(), a.getValue().def()));
+                    scale *= a.getValue().scaleAt(values.getOrDefault(a.getKey(), part.flatMap(s -> s.variants().stream().filter(v -> v.name().equals(variant)).findFirst())
+                            .map(v -> v.nominal().get(a.getKey())).orElse(a.getValue().def())));
             return scale;
         }
 
@@ -607,7 +620,7 @@ public record ModularType(Family family, Slot slot, List<Mine> mines, float stri
 
         /** Metres the shape of {@code made} moves it from the hand; an axis named {@code length} adds its excess over the default, centimetres to metres. */
         public float reach(ModularDesign.Part made) {
-            return variantOf(made).map(Variant::reach).orElse(0f) + lengthOver(made);
+            return variantOf(made).map(Variant::reach).orElse(0f) + lengthOver(made) + lengthAlong(made, Axis::reach);
         }
     }
 
@@ -718,13 +731,15 @@ public record ModularType(Family family, Slot slot, List<Mine> mines, float stri
      * @param when for a figure that exists only on some shapes: the shape param ({@code gears}) that must reach {@code atLeast}.
      * @param scales whether the part's volume (and so its stock, mass and cost) follows this axis in proportion to {@code value / default}.
      * @param variants the shapes of the part this axis belongs to (empty: every shape); one resolver, {@link Role#axesFor}, feeds the board, the bench and the bake.
+     * @param reach   for a {@code length} that places the part by its whole length (a blade): metres a unit its tip sits up from the part's place.
+     * @param centre  as {@code reach}, for its centre of mass.
      * @param inverse for a measure of spacing: the part's volume follows {@code default / value} instead, so closer is more (a stud plate's studs).
      * @param bands  named ranges of the value, ascending by {@code max} (the last may leave it out to run to the axis's end). A band is a label
      *               for a range, never a switch the player picks: it feeds names and tooltips, and may carry a trait and params where physics
      *               has no model ({@link Band}).
      */
     public record Axis(float min, float max, String unit, float def, float step, String when, float atLeast, boolean scales, List<Band> bands,
-                       List<String> variants, boolean inverse) {
+                       List<String> variants, boolean inverse, float reach, float centre) {
         static final Codec<Axis> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 Codec.FLOAT.fieldOf("min").forGetter(Axis::min),
                 Codec.FLOAT.fieldOf("max").forGetter(Axis::max),
@@ -736,7 +751,9 @@ public record ModularType(Family family, Slot slot, List<Mine> mines, float stri
                 Codec.BOOL.optionalFieldOf("scales", false).forGetter(Axis::scales),
                 Band.CODEC.listOf().optionalFieldOf("bands", List.of()).forGetter(Axis::bands),
                 Codec.STRING.listOf().optionalFieldOf("variants", List.of()).forGetter(Axis::variants),
-                Codec.BOOL.optionalFieldOf("inverse", false).forGetter(Axis::inverse)
+                Codec.BOOL.optionalFieldOf("inverse", false).forGetter(Axis::inverse),
+                Codec.FLOAT.optionalFieldOf("reach", 0f).forGetter(Axis::reach),
+                Codec.FLOAT.optionalFieldOf("centre", 0f).forGetter(Axis::centre)
         ).apply(instance, Axis::new));
 
         /** What a part's volume is multiplied by at {@code value}: {@code value / default}, or {@code default / value} for an inverse axis. */
@@ -868,7 +885,7 @@ public record ModularType(Family family, Slot slot, List<Mine> mines, float stri
             List<Variant> out = new ArrayList<>();
             // The base variant is the standard shape: it sets the standard's size, and is not listed again.
             float standard = variant(base).filter(v -> v.cells() > 0f).map(Variant::cells).orElse(cells);
-            out.add(new Variant("", standard, 0f, 1f, "", 1f, 0f, 1f, "", Map.of(), false, "", List.of(), List.of()));
+            out.add(new Variant("", standard, 0f, 1f, "", 1f, 0f, 1f, "", Map.of(), false, "", List.of(), List.of(), Map.of()));
             variants.stream().filter(v -> v.cells() > 0f && !v.name().equals(base)).forEach(out::add);
             return out;
         }
@@ -952,7 +969,7 @@ public record ModularType(Family family, Slot slot, List<Mine> mines, float stri
      */
     public record Variant(String name, float cells, float reach, float section, String rhythm, float strike,
                           float centre, float mass, String trait, Map<String, Float> params, boolean adjective, String school,
-                          List<String> actions, List<Mine> mines) {
+                          List<String> actions, List<Mine> mines, Map<String, Float> nominal) {
         static final Codec<Variant> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 Codec.STRING.fieldOf("name").forGetter(Variant::name),
                 Codec.FLOAT.optionalFieldOf("cells", 0f).forGetter(Variant::cells),
@@ -967,7 +984,8 @@ public record ModularType(Family family, Slot slot, List<Mine> mines, float stri
                 Codec.BOOL.optionalFieldOf("adjective", false).forGetter(Variant::adjective),
                 Codec.STRING.optionalFieldOf("school", "").forGetter(Variant::school),
                 Codec.STRING.listOf().optionalFieldOf("actions", List.of()).forGetter(Variant::actions),
-                Mine.CODEC.listOf().optionalFieldOf("mines", List.of()).forGetter(Variant::mines)
+                Mine.CODEC.listOf().optionalFieldOf("mines", List.of()).forGetter(Variant::mines),
+                Codec.unboundedMap(Codec.STRING, Codec.FLOAT).optionalFieldOf("nominal", Map.of()).forGetter(Variant::nominal)
         ).apply(instance, Variant::new));
 
     }
@@ -988,7 +1006,7 @@ public record ModularType(Family family, Slot slot, List<Mine> mines, float stri
     /** Whether it has an edge to grind: a melee head or a blade, as opposed to a bow, a shield or armour. */
     public boolean edged() {
         return switch (family) {
-            case DIG, BLADE, MACE, SPEAR, SHEARS, HAFTED -> true;
+            case DIG, BLADE, HAMMER, SHEARS, HAFTED -> true;
             default -> false;
         };
     }

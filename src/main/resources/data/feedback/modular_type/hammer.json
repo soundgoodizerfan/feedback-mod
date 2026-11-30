@@ -23,12 +23,25 @@
       "parry.rating",
       "dig.class",
       "axis.head_size",
-      "axis.edge_length"
-    ]
+      "axis.edge_length",
+      "edge_toughness",
+      "hammer.blow",
+      "head.wear"
+    ],
+    "roles": {
+      "H": [
+        "damage",
+        "impact",
+        "bite",
+        "hardness",
+        "edge_toughness",
+        "durability",
+        "corrosion"
+      ]
+    }
   },
   "actions": [],
-  "school": "weapons:1",
-  "family": "mace",
+  "family": "hammer",
   "strike": 1.0,
   "wear_litres": 0.375,
   "wear_role": "H",
@@ -48,14 +61,14 @@
       "name": "head",
       "class": "working_face",
       "forms": [
-        "maul_head"
+        "hammer_head"
       ],
       "litres": 0.125,
       "at": 0.08,
       "rides": true,
       "layer": 0,
       "part": {
-        "item": "feedback:maul_head",
+        "item": "feedback:hammer_head",
         "cells": 6,
         "stock": [
           "@lump",
@@ -73,7 +86,8 @@
             "centre": -0.03,
             "section": 0.7,
             "strike": 0.9,
-            "mass": 0.7
+            "mass": 0.7,
+            "school": "weapons:1"
           },
           {
             "name": "mace",
@@ -85,7 +99,23 @@
             "centre": 0.04,
             "section": 1.3,
             "strike": 0.5,
-            "mass": 0.89
+            "mass": 0.89,
+            "school": "weapons:1"
+          },
+          {
+            "name": "broad_face",
+            "cells": 8,
+            "params": {
+              "face": 1.5
+            }
+          },
+          {
+            "name": "narrow_face",
+            "cells": 3,
+            "strike": 1.2,
+            "params": {
+              "face": 0.3
+            }
           }
         ],
         "slots": [
@@ -327,6 +357,10 @@
       "H",
       "SS",
       "SB"
+    ],
+    [
+      "H",
+      "SB"
     ]
   ],
   "defaults": {
@@ -341,14 +375,14 @@
   "vanilla": {
     "mace": "heavy_core"
   },
-  "names": {
-    "designations": [
-      {
-        "name": "sledgehammer",
-        "is": {
-          "head_size": "large"
+  "presets": {
+    "starter": {
+      "axes": {
+        "H": {
+          "head_size": 8,
+          "edge_length": 5
         }
       }
-    ]
+    }
   }
 }

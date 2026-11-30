@@ -2,12 +2,14 @@
   "profession": "minecraft:butcher",
   "orders": [
     {
-      "type": "feedback:cleaver",
+      "type": "feedback:axe",
+      "variant": "butcher",
       "level": 1,
       "pay": 2
     },
     {
-      "type": "feedback:cleaver",
+      "type": "feedback:axe",
+      "variant": "butcher",
       "level": 4,
       "pay": 9
     },

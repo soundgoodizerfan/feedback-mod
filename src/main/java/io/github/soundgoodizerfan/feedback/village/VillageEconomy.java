@@ -108,7 +108,7 @@ public final class VillageEconomy {
                 List<TermView> terms = new ArrayList<>();
                 for (Order.Term t : o.terms())
                     terms.add(new TermView(t.fig(), t.band(), t.must(), t.above()));
-                orders.add(new OrderView(o.type(), o.pay(), List.copyOf(terms), o.asks()));
+                orders.add(new OrderView(o.type(), o.pay(), List.copyOf(terms), o.asks(), o.variant()));
             }
         }
         List<GoodView> goods = new ArrayList<>();
@@ -276,7 +276,7 @@ public final class VillageEconomy {
         ItemStack item = menu.delivered();
         ModularDesign design = ModularStacks.design(item);
         ModularFigures figures = DishProfile.read(item, v.level());
-        design = io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.forOrder(design, order.type());
+        design = io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.forOrder(design, order.type(), order.variant());
         if (design == null || figures == null) {
             send(p, menu, view(p, v).withResult(VillagerView.WRONG, -1, false, 0));
             return;
@@ -386,7 +386,7 @@ public final class VillageEconomy {
             boolean asked = false;
             for (int i = 0; i < orders.size(); i++) {
                 Order order = orders.get(i);
-                ModularDesign ordered = io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.forOrder(design, order.type());
+                ModularDesign ordered = io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.forOrder(design, order.type(), order.variant());
                 if (ledger.done(i) || ordered == null)
                     continue;
                 asked = true;

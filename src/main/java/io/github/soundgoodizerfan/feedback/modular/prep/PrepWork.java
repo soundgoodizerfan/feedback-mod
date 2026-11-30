@@ -85,10 +85,12 @@ public final class PrepWork {
             float length = role.axis(blade, "length");
             Material metal = io.github.soundgoodizerfan.feedback.process.ClientMaterials.known().get(blade.material());
             float hardness = metal == null ? ModularTuning.KNIFE_HARDNESS[1] : metal.hardness().value();
+            // Past a knife's length the blade is clumsy at the board: the cut pulls and skids the more.
+            float clumsy = 1f + Mth.clamp((length - ModularTuning.KNIFE_FULL_CM) / (ModularTuning.KNIFE_NONE_CM - ModularTuning.KNIFE_FULL_CM), 0f, 1f);
             return new Edge(ModularBake.interp(length, ModularTuning.KNIFE_LENGTH_CM, ModularTuning.KNIFE_GRAIN)
-                    * ModularBake.interp(hardness, ModularTuning.KNIFE_HARDNESS, ModularTuning.KNIFE_HARDNESS_GRAIN),
+                    * ModularBake.interp(hardness, ModularTuning.KNIFE_HARDNESS, ModularTuning.KNIFE_HARDNESS_GRAIN) * clumsy,
                     ModularBake.interp(length, ModularTuning.KNIFE_LENGTH_CM, ModularTuning.KNIFE_SLIDE)
-                            * ModularBake.interp(hardness, ModularTuning.KNIFE_HARDNESS, ModularTuning.KNIFE_HARDNESS_SLIDE));
+                            * ModularBake.interp(hardness, ModularTuning.KNIFE_HARDNESS, ModularTuning.KNIFE_HARDNESS_SLIDE) * clumsy);
         }
     }
 

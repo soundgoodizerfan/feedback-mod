@@ -43,7 +43,7 @@ public final class Hammer {
 
     /** Whether {@code stack}'s front live face is a hammer. */
     public static boolean is(ItemStack stack) {
-        return !ModularStacks.broken(stack) && ModularFaces.combat(stack) == ModularType.Family.MACE;
+        return !ModularStacks.broken(stack) && ModularFaces.combat(stack) == ModularType.Family.HAMMER;
     }
 
     /** The head's mass against the reference heavy head: what a smash and a slam are scaled by. */

@@ -26,7 +26,7 @@
   ],
   "result": {
     "count": 1,
-    "id": "feedback:sword_blade",
+    "id": "feedback:blade",
     "components": {
       "feedback:made_of": {
         "material": "feedback:flaming_sword",

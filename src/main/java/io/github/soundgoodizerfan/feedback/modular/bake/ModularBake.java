@@ -870,7 +870,7 @@ public final class ModularBake {
     public static boolean needsHaft(ModularDesign design, ModularType planned) {
         return planned.family() == ModularType.Family.HAFTED && design.part("S") == null
                 && design.parts().stream().anyMatch(p -> (p.role().equals("H") || p.role().equals("J") || p.role().equals("K"))
-                        && !p.kind().equals("head_blank"));
+                        && !p.kind().equals("hammer_head"));
     }
 
     /** As {@link #bake(ModularDesign, ModularType, Map, int)}, for an item carrying {@code coat} (or none). */
@@ -940,7 +940,7 @@ public final class ModularBake {
         f.put(Fig.HARDNESS, zone.hardness());
         f.put(Fig.EDGE_TOUGHNESS, zone.toughness());
         switch (type.family()) {
-            case DIG, BLADE, MACE, SPEAR -> melee(design, type, by, materials, zone, f, worn);
+            case DIG, BLADE, HAMMER -> melee(design, type, by, materials, zone, f, worn);
             case SHEARS -> {
                 melee(design, type, by, materials, zone, f, worn);
                 shears(design, type, by, f, worn);
@@ -1647,11 +1647,13 @@ public final class ModularBake {
             }
             if (faced) {
                 // Each face lasts as long as its own edge and stock do; the bar follows the most worn one (ModularFaces#wear).
-                float litres = i == 0 ? type.wearLitres() : kind.map(ModularHeads::wearLitres).orElse(type.wearLitres());
+                float litres = (i == 0 ? type.wearLitres() : kind.map(ModularHeads::wearLitres).orElse(type.wearLitres()))
+                        * clamp(type.roles().get(role).volumeScale(head), ModularTuning.WEAR_VOLUME_MIN, ModularTuning.WEAR_VOLUME_MAX);
                 f.put(i == 0 ? Fig.DURABILITY : i == 1 ? Fig.DURABILITY_B : Fig.DURABILITY_C,
                         (float) Math.max(1, Math.round(ModularTuning.DURABILITY_K * z.wear() * litres)));
-                // A hammer face lands the hand's blow (what a hand-forging recipe and a machine head ask of the tool).
-                if (kind.map(h -> h.combat() == ModularType.Family.HAND && h.strike() > 0f).orElse(false) && !spent)
+                // A hammer face lands the hand's blow (what a hand-forging recipe and a machine head ask of the tool);
+                // how much of it the head's size allows is the bench fit, applied once the fits are baked.
+                if (kind.map(h -> h.combat() == ModularType.Family.HAMMER && h.strike() > 0f).orElse(false) && !spent)
                     f.put(Fig.STRIKE_ST, Math.max(f.getOrDefault(Fig.STRIKE_ST, 0f), ModularTuning.HAND_ST_PER_MU_COMPETENCE * total * z.wear() * worn * strike));
             }
             if (!spent && damage > bestDamage) {
@@ -1688,17 +1690,19 @@ public final class ModularBake {
         ModularType.Family combat = type.strikers().isEmpty() ? type.family()
                 : ModularHeads.of(ModularHeads.kindOf(head, r)).map(ModularHeads::combat).orElse(type.family());
         String kind = ModularHeads.kindOf(head, r);
-        if (combat == ModularType.Family.MACE) {
+        if (combat == ModularType.Family.HAMMER) {
+            float bench = fade(mass, ModularTuning.BENCH_HAMMER_FULL_MU, ModularTuning.BENCH_HAMMER_NONE_MU);
+            f.put(Fig.BENCH_HAMMER, bench);
+            if (f.containsKey(Fig.STRIKE_ST))
+                f.put(Fig.STRIKE_ST, f.get(Fig.STRIKE_ST) * bench);
             float across = r.axesFor(head).containsKey("head_size") ? r.axis(head, "head_size") : ModularTuning.FACE_DEFAULT_CM;
             f.put(Fig.FACE_AREA, across * across * r.paramOf(head, "face", 1f));
         }
-        boolean knife = kind.equals("knife_blade");
-        if (combat != ModularType.Family.BLADE && combat != ModularType.Family.SPEAR && !knife)
+        if (combat != ModularType.Family.BLADE)
             return;
         Map<String, ModularType.Axis> axes = r.axesFor(head);
-        float edge = axes.containsKey("length") ? r.axis(head, "length") : axes.containsKey("edge_length") ? r.axis(head, "edge_length") : 20f;
-        float width = axes.containsKey("width") ? r.axis(head, "width")
-                : axes.containsKey("head_size") ? r.axis(head, "head_size") * 0.25f : 4f;
+        float edge = axes.containsKey("length") ? r.axis(head, "length") : 20f;
+        float width = axes.containsKey("width") ? r.axis(head, "width") : 4f;
         float thickness = axes.containsKey("thickness") ? r.axis(head, "thickness") : 5f;
         float point = Math.min(1f, (float) Math.sqrt(ModularTuning.STAB_SECTION / Math.max(0.1f, width * thickness)))
                 * r.paramOf(head, "stab", 1f);
@@ -1709,8 +1713,15 @@ public final class ModularBake {
         float balance = f.getOrDefault(Fig.BALANCE, 0f);
         float swing = ModularTuning.SWING_SCALE * edge / (ModularTuning.SWING_EDGE_CM + edge)
                 * (ModularTuning.SWING_BALANCE_FLOOR + (1f - ModularTuning.SWING_BALANCE_FLOOR) * balance) * r.paramOf(head, "swing", 1f);
+        float long_ = clamp((haft - ModularTuning.KNIFE_HAFT_FROM) / (ModularTuning.KNIFE_HAFT_TO - ModularTuning.KNIFE_HAFT_FROM), 0f, 1f);
+        f.put(Fig.BENCH_KNIFE, fade(edge, ModularTuning.KNIFE_FULL_CM, ModularTuning.KNIFE_NONE_CM) * (1f - ModularTuning.KNIFE_HAFT_LOSS * long_));
         f.put(Fig.STAB_FIT, clamp(stab, 0.01f, 1f));
         f.put(Fig.SWING_FIT, clamp(swing, 0.01f, 1f));
+    }
+
+    /** 1 up to {@code full}, falling to 0 at {@code none}. */
+    private static float fade(float value, float full, float none) {
+        return clamp((none - value) / (none - full), 0f, 1f);
     }
 
     /** What a binding's wraps multiply its joint by: one wrap is 1, each more adds {@link ModularTuning#BINDING_JOINT_PER_WRAP}; an addon with no wraps axis states {@code joint_mult}. */

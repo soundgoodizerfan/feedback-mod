@@ -293,7 +293,7 @@ public final class ModularModifiers {
 
     private static boolean isMelee(ModularType type) {
         return switch (type.family()) {
-            case DIG, BLADE, MACE, SPEAR, HAFTED -> true;
+            case DIG, BLADE, HAMMER, HAFTED -> true;
             default -> false;
         };
     }

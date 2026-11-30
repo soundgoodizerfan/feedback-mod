@@ -76,18 +76,25 @@ public final class HaftedLayers {
     }
 
     /**
-     * The sprite variant of a head: its own variant, else for a spear head the one its tines and barb read as (three tines a trident, four or
-     * more a pitchfork, two a trident too for want of a forked sprite, a single hooked one a harpoon), so the axes draw.
+     * The sprite variant of a head. A plain blade draws what its axes make of it: three tines a trident, four or more a
+     * pitchfork (two a trident too, for want of a forked sprite), a single hooked one a harpoon, a short one a socketed
+     * point. A plain hammer with a small head draws small. Else the head's own variant.
      */
     public static String faceVariant(String kind, String variant, io.github.soundgoodizerfan.feedback.process.Measures m) {
-        if (!variant.isEmpty() || !kind.equals("spear"))
+        if (!variant.isEmpty())
+            return variant;
+        if (kind.equals("hammer"))
+            return m.axis("head_size", ModularTuning.HAMMER_ART_SIZE) <= ModularTuning.HAMMER_ART_SMALL ? "small" : "";
+        if (!kind.equals("blade"))
             return variant;
         int tines = Math.round(m.axis("tines", 1f));
         if (tines >= 4)
             return "pitchfork";
         if (tines >= 2)
             return "trident";
-        return Math.round(m.axis("barb", 0f)) >= 3 ? "harpoon" : "";
+        if (Math.round(m.axis("barb", 0f)) >= 3)
+            return "harpoon";
+        return m.axis("length", ModularTuning.BLADE_ART_LENGTH) <= ModularTuning.BLADE_ART_POINT ? "point" : "";
     }
 
     /** The art variant of an addon part: its own variant, else the one its measures read as (wraps, weight, thickness). */
@@ -122,13 +129,12 @@ public final class HaftedLayers {
     /** The head kinds' file names, by the form a head part records. */
     private static final Map<String, String> KIND_FILE = Map.ofEntries(
             Map.entry("pickaxe_head", "pickaxe"), Map.entry("axe_head", "axe"), Map.entry("shovel_head", "shovel"),
-            Map.entry("hoe_head", "hoe"), Map.entry("maul_head", "maul"), Map.entry("sickle_head", "sickle"),
-            Map.entry("cleaver_head", "cleaver"), Map.entry("sword_blade", "sword"), Map.entry("spear_head", "spear"),
-            Map.entry("head_blank", "hand_hammer"), Map.entry("knife_blade", "knife"), Map.entry("file_head", "file"),
+            Map.entry("hoe_head", "hoe"), Map.entry("hammer_head", "hammer"), Map.entry("sickle_head", "sickle"),
+            Map.entry("blade", "blade"), Map.entry("file_head", "file"),
             Map.entry("driver_bit", "screwdriver"), Map.entry("drill_tip", "hand_drill"),
             Map.entry("pry_head", "pry_bar"));
     /** The kinds whose edge runs with the haft rather than across it. */
-    private static final Set<String> ALONG = Set.of("sword", "knife", "spear", "hand_drill");
+    private static final Set<String> ALONG = Set.of("blade", "hand_drill");
 
     /** The file name of a head kind (a form such as {@code pickaxe_head}), or empty. */
     public static Optional<String> kindFile(String form) {
@@ -141,12 +147,24 @@ public final class HaftedLayers {
     /**
      * How far off the haft's line a head's body sits, in texels, by head kind: vanilla seats its axe, pick and hoe heads with the body on the
      * upper-left side of the haft and the haft entering at the head's lower right. Applied to the front head (negated for a mirrored second
-     * head); the same for every variant of the kind.
+     * head); {@link #seat} gives a shape its own.
      */
     private static final Map<String, int[]> SEAT = Map.of("axe", new int[] {-1, -1}, "pickaxe", new int[] {-1, -1}, "hoe", new int[] {-1, -1},
-            "cleaver", new int[] {-1, 0}, "screwdriver", new int[] {1, 1},
-            // A sword's blade is seated one step down its own haft (along (-1,+1)), so its base meets the guard and binding and no bare haft shows between them.
-            "sword", new int[] {-1, 1});
+            "screwdriver", new int[] {1, 1},
+            // A long blade is seated one step down its own haft (along (-1,+1)), so its base meets the guard and binding and no bare haft shows between them.
+            "blade", new int[] {-1, 1});
+
+    /** The seat of a head of file kind {@code kind} shaped {@code variant}, or null for none: a cleaver's body and a socketed point sit their own way. */
+    private static int[] seat(String kind, String variant) {
+        if (kind.equals("axe") && (variant.equals("butcher") || variant.equals("bardiche")))
+            return new int[] {-1, 0};
+        if (kind.equals("blade") && SOCKETED.contains(variant))
+            return null;
+        return SEAT.get(kind);
+    }
+
+    /** The blade art that sockets onto the haft's end as a spear head does. */
+    private static final Set<String> SOCKETED = Set.of("point", "trident", "pitchfork", "harpoon");
 
     /** One head on the plan: its file kind ({@code pickaxe}), variant, extra edge slices, and the letter of the mount it sits on ({@code H}, {@code J}, {@code K}). */
     public record Face(String letter, String kind, String variant, int edge, String material) {
@@ -281,7 +299,7 @@ public final class HaftedLayers {
         // Handle, then head, then binding, then guard: the binding sits between the head and the guard, and the guard is above the head.
         out.addAll(heads);
         // A mace's head spreads over the socket, so its binding sits two steps down the haft, clear of it.
-        boolean mace = !plan.faces().isEmpty() && plan.faces().get(0).kind().equals("maul") && plan.faces().get(0).variant().equals("mace");
+        boolean mace = !plan.faces().isEmpty() && plan.faces().get(0).kind().equals("hammer") && plan.faces().get(0).variant().equals("mace");
         part(out, sprites, plan, "B", "binding", mace ? steps - 2 : steps);
         part(out, sprites, plan, "G", "guard", steps);
         if (!any)
@@ -338,7 +356,7 @@ public final class HaftedLayers {
             return -1;
         String r = mirrored ? "_r" : "";
         int dirX = 1, dirY = ALONG.contains(kind) ? -1 : 1;
-        int[] seat = SEAT.getOrDefault(kind, new int[] {0, 0});
+        int[] seat = Optional.ofNullable(seat(kind, face.variant())).orElse(new int[] {0, 0});
         int sx = mirrored ? -seat[0] : seat[0], sy = mirrored ? -seat[1] : seat[1];
         boolean oddToBack = dirY == -1 || oddSliceToBack(sprites, use, r, steps, sx, sy, side);
         for (int k = face.edge(); k >= 0; k--) {

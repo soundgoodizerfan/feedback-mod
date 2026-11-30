@@ -56,7 +56,7 @@ public final class MeleeMoves {
             return;
         LivingEntity target = event.getEntity();
         ModularType.Family shape = io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.shape(player.getMainHandItem());
-        if ((shape == ModularType.Family.BLADE || shape == ModularType.Family.SPEAR) && Skills.unlocked(player, "blade_flourish")) {
+        if (shape == ModularType.Family.BLADE && Skills.unlocked(player, "blade_flourish")) {
             CombatState s = CombatState.of(player);
             if (s.phase() == CombatPhase.IDLE && s.ticksLeft() > 0)
                 CombatState.set(player, new CombatState(CombatPhase.IDLE, Math.max(0, s.ticksLeft() - MeleeTuning.FLOURISH_SHAVE), 0, s.iFrames()));

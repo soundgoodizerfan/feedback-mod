@@ -37,7 +37,7 @@ public final class ToolAbilities {
     @Nullable
     public static ItemAbility forFace(String kind) {
         return switch (kind) {
-            case "head_blank" -> HAMMER;
+            case "hammer_head" -> HAMMER;
             case "file_head" -> FILE;
             case "driver_bit" -> DRIVER;
             default -> null;

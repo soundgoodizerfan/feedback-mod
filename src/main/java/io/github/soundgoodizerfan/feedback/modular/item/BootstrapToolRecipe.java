@@ -61,7 +61,7 @@ public class BootstrapToolRecipe extends CustomRecipe {
     private static ItemStack hammer() {
         Map<ResourceLocation, ModularType> types = ModularTypes.known();
         Map<ResourceLocation, Material> materials = io.github.soundgoodizerfan.feedback.process.MaterialIngredient.materialsNow();
-        return ToolDesigns.starter(io.github.soundgoodizerfan.feedback.Feedback.id("hand_hammer"), types, materials)
+        return ToolDesigns.starter(io.github.soundgoodizerfan.feedback.Feedback.id("hammer"), types, materials)
                 .flatMap(d -> ModularStacks.blank(d.type()).filter(s -> ModularStacks.assemble(s, d, materials, types)))
                 .orElse(ItemStack.EMPTY);
     }

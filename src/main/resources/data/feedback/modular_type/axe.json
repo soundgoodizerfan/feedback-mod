@@ -72,6 +72,38 @@
             "reach": 0.02,
             "centre": 0.02,
             "strike": 1.1
+          },
+          {
+            "name": "butcher",
+            "trait": "butcher",
+            "params": {
+              "animal_mult": 1.5,
+              "extra_chance": 0.5,
+              "monster_mult": 0.85
+            },
+            "rhythm": "t.t.h.t.t.h.",
+            "reach": -0.02,
+            "centre": -0.02,
+            "section": 0.9,
+            "strike": 1.25,
+            "mass": 0.9,
+            "school": "weapons:1"
+          },
+          {
+            "name": "bardiche",
+            "trait": "line_cut",
+            "params": {
+              "line_mult": 0.7,
+              "main_mult": 0.9,
+              "wear": 1,
+              "line_length": 3
+            },
+            "cells": 5,
+            "reach": 0.2,
+            "centre": 0.1,
+            "section": 0.95,
+            "strike": 1.25,
+            "school": "weapons:1"
           }
         ],
         "slots": [
@@ -94,7 +126,7 @@
       "axes": {
         "edge_length": {
           "min": 5,
-          "max": 20,
+          "max": 28,
           "unit": "cm",
           "default": 10,
           "step": 1,
@@ -115,7 +147,7 @@
         },
         "head_size": {
           "min": 8,
-          "max": 24,
+          "max": 28,
           "unit": "cm",
           "default": 14,
           "step": 1,

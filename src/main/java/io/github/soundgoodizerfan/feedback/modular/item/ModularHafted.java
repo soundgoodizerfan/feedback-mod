@@ -249,7 +249,7 @@ public class ModularHafted extends MaceItem implements Modular, HandTool {
             ModularType.Family combat = ModularFaces.combat(stack);
             if (Hammer.is(stack))
                 Hammer.stagger(target, attacker, stack);
-            stack.hurtAndBreak(combat == ModularType.Family.DIG || combat == ModularType.Family.MACE ? 2 : 1, attacker, EquipmentSlot.MAINHAND);
+            stack.hurtAndBreak(combat == ModularType.Family.DIG || combat == ModularType.Family.HAMMER ? 2 : 1, attacker, EquipmentSlot.MAINHAND);
             ModularStacks.wetUse(stack, attacker);
         } finally {
             ModularFaces.done();

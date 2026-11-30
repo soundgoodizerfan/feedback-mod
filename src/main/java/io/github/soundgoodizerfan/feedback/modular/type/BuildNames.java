@@ -41,6 +41,9 @@ public final class BuildNames {
         return !type.names().designations().isEmpty() || wear != null && wear.axes().values().stream().anyMatch(a -> !a.bands().isEmpty());
     }
 
+    /** The hafted plan's haft role. */
+    private static final String HAFT = "S";
+
     /** The facts a designation rule reads: the plate's axis bands, its variant, the frame it is built into, and the roles filled. */
     public static Map<String, String> facts(ModularDesign design, ModularType type) {
         Map<String, String> facts = new LinkedHashMap<>();
@@ -58,6 +61,10 @@ public final class BuildNames {
             if (role.striker())
                 facts.put("face", ModularHeads.kindOf(plate, role));
         }
+        // How long a haft carries it: a blade on one stick is a sword or knife, on two a spear, on more a pole arm.
+        ModularDesign.Part haft = design.part(HAFT);
+        if (haft != null && ModularFaces.hafted(design))
+            facts.put("haft", haft.count() >= 3 ? "pole" : haft.count() == 2 ? "long" : "short");
         // The body the wearing part is built into (an electric gun's receiver) gives the build's frame.
         ModularDesign.Part body = design.part(type.primary());
         if (body != null && !type.primary().equals(type.wearRole()) && !body.variant().isEmpty())

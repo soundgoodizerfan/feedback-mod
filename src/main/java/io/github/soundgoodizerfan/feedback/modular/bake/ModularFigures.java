@@ -268,7 +268,11 @@ public record ModularFigures(List<Float> values, int step) {
         /** {@code Mu} of the front head alone. */
         HEAD_MASS,
         /** A hammer head's striking face, square centimetres: small pierces. 0 for anything else. */
-        FACE_AREA;
+        FACE_AREA,
+        /** How well a blade works as a knife at a bench, 0 to 1. */
+        BENCH_KNIFE,
+        /** How well a hammer works at a bench, 0 to 1. */
+        BENCH_HAMMER;
 
         /** Most attachments one module carries. */
         public static final int ATTACHMENTS = 4;

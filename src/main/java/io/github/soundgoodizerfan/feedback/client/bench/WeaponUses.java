@@ -119,12 +119,12 @@ final class WeaponUses {
             out.add(num("parry.cone", parry.coneHalfDeg(), Integer.toString(Math.round(parry.coneHalfDeg()))));
             out.add(num("parry.rating", parry.rating(), Integer.toString(Math.round(parry.rating()))));
         }
-        out.addAll(handWork(d, plan, mats));
+        out.addAll(handWork(d, plan, mats, f));
         return out;
     }
 
     /** What a hafted build's file, bit or knife does at the bench, in words (a grain, a tip, a slide has no number worth a bar). */
-    private static List<Use> handWork(ModularDesign d, ModularType plan, Map<ResourceLocation, Material> mats) {
+    private static List<Use> handWork(ModularDesign d, ModularType plan, Map<ResourceLocation, Material> mats, ModularFigures f) {
         List<Use> out = new ArrayList<>();
         ToolAbilities.Face file = ToolAbilities.face(d, plan, "file_head");
         if (file != null) {
@@ -148,7 +148,7 @@ final class WeaponUses {
         }
         for (ModularDesign.Part p : ModularFaces.faces(d)) {
             ModularType.Role role = plan.roles().get(p.role());
-            if (role == null || ModularFaces.spent(p) || !ModularHeads.kindOf(p, role).equals("knife_blade"))
+            if (role == null || ModularFaces.spent(p) || !ModularHeads.kindOf(p, role).equals("blade") || f.get(Fig.BENCH_KNIFE) <= 0f)
                 continue;
             PrepWork.Edge edge = PrepWork.Edge.of(d, plan);
             String cut = edge.slide() >= 1.3f ? "slicing" : edge.grain() >= 1.1f ? "boning" : "plain";

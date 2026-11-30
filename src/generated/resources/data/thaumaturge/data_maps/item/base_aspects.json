@@ -12022,20 +12022,6 @@
         "aspect": "thaumaturge:perditio"
       }
     ],
-    "feedback:cleaver_head": [
-      {
-        "amount": 6,
-        "aspect": "thaumaturge:instrumentum"
-      },
-      {
-        "amount": 2,
-        "aspect": "thaumaturge:fabrico"
-      },
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:metallum"
-      }
-    ],
     "feedback:coal_dust": [
       {
         "amount": 3,
@@ -20762,6 +20748,20 @@
         "aspect": "thaumaturge:metallum"
       }
     ],
+    "feedback:hammer_head": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
     "feedback:hand_crank": [
       {
         "amount": 2,
@@ -21496,20 +21496,6 @@
       {
         "amount": 4,
         "aspect": "thaumaturge:motus"
-      }
-    ],
-    "feedback:head_blank": [
-      {
-        "amount": 5,
-        "aspect": "thaumaturge:instrumentum"
-      },
-      {
-        "amount": 4,
-        "aspect": "thaumaturge:fabrico"
-      },
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:metallum"
       }
     ],
     "feedback:heat_exchanger": [
@@ -25132,20 +25118,6 @@
         "aspect": "thaumaturge:perditio"
       }
     ],
-    "feedback:knife_blade": [
-      {
-        "amount": 4,
-        "aspect": "thaumaturge:instrumentum"
-      },
-      {
-        "amount": 4,
-        "aspect": "thaumaturge:fabrico"
-      },
-      {
-        "amount": 2,
-        "aspect": "thaumaturge:metallum"
-      }
-    ],
     "feedback:lamp_filament": [
       {
         "amount": 3,
@@ -28124,20 +28096,6 @@
       {
         "amount": 5,
         "aspect": "thaumaturge:instrumentum"
-      }
-    ],
-    "feedback:maul_head": [
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:instrumentum"
-      },
-      {
-        "amount": 2,
-        "aspect": "thaumaturge:fabrico"
-      },
-      {
-        "amount": 1,
-        "aspect": "thaumaturge:metallum"
       }
     ],
     "feedback:meal": [
@@ -42429,20 +42387,6 @@
       },
       {
         "amount": 2,
-        "aspect": "thaumaturge:fabrico"
-      },
-      {
-        "amount": 1,
-        "aspect": "thaumaturge:metallum"
-      }
-    ],
-    "feedback:spear_head": [
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:instrumentum"
-      },
-      {
-        "amount": 1,
         "aspect": "thaumaturge:fabrico"
       },
       {

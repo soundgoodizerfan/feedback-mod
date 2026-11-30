@@ -2,27 +2,28 @@
   "profession": "minecraft:weaponsmith",
   "orders": [
     {
-      "type": "feedback:sword",
+      "type": "feedback:blade",
       "level": 1,
       "pay": 2
     },
     {
-      "type": "feedback:spear",
+      "type": "feedback:axe",
       "level": 1,
       "pay": 2
     },
     {
-      "type": "feedback:cleaver",
+      "type": "feedback:axe",
+      "variant": "butcher",
       "level": 2,
       "pay": 4
     },
     {
-      "type": "feedback:maul",
+      "type": "feedback:hammer",
       "level": 3,
       "pay": 7
     },
     {
-      "type": "feedback:sword",
+      "type": "feedback:blade",
       "level": 5,
       "pay": 14
     }

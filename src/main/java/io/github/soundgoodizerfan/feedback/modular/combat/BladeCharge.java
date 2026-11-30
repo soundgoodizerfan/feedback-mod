@@ -70,7 +70,6 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * <p>Animation: client-only ({@code client/ChargeClient}).
  * <b>[OPEN]</b>: hitbox inflation and attacking through non-solid blocks (both need client-side picking).
  */
-@EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class BladeCharge {
 
     /** The charge's numbers: placeholders. */
@@ -145,7 +144,7 @@ public final class BladeCharge {
         if (design == null)
             return null;
         for (ModularDesign.Part face : io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.faces(design))
-            if (face.kind().equals("spear_head"))
+            if (face.kind().equals("blade"))
                 return face;
         return null;
     }
