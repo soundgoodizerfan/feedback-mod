@@ -51,6 +51,10 @@ public final class KickTuning {
     public static final double FLIGHT_MAX_STEP = 6.0;
     /** Flight, a player's body: blocks in a tick under which no movement has arrived, and the speed it is then taken to keep. */
     public static final double FLIGHT_STILL_STEP = 0.02, FLIGHT_DRAG = 0.91;
+    /** Recoil: blocks per tick a kick into a wall throws the kicker back, and the lift it gives. A creature takes its share. */
+    public static final double RECOIL_SPEED = 0.6, RECOIL_LIFT = 0.25;
+    /** Recoil: how many times the kicker's own mass (armour counted) a creature must be before it throws the kicker back. */
+    public static final float RECOIL_MASS_RATIO = 1.5f;
     /** Wall Smash: work each Mu of the target's worn armour adds to the stagger when it meets the wall (the armour is carried into it). */
     public static final float WALL_JOULES_PER_ARMOUR_MU = 3f;
     /** Breach Kick: ticks a knocked-down target stays down, the upward pop it takes, and its speed lost while down (all of it). */
