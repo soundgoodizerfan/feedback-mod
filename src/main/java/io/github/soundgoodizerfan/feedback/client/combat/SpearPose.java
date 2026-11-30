@@ -21,7 +21,7 @@ public final class SpearPose {
     public static final EnumProxy<HumanoidModel.ArmPose> PROXY = new EnumProxy<>(HumanoidModel.ArmPose.class, false,
             (IArmPoseTransformer) (model, entity, arm) -> {
                 var part = arm == HumanoidArm.RIGHT ? model.rightArm : model.leftArm;
-                float[] ph = SpearClient.phase(entity, 0f);
+                float[] ph = ChargeClient.phase(entity, 0f);
                 float raise = ph[0] * ph[0] * (3 - 2 * ph[0]), tired = ph[1], fade = ph[2];
                 float t = entity.tickCount;
                 // Level and braced while engaged; the arm sags and wobbles as it tires, then falls and shakes as it gives out.

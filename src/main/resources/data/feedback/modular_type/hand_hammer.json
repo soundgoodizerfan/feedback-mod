@@ -10,6 +10,8 @@
       "edge_toughness",
       "durability",
       "balance",
+      "head_mass",
+      "face_area",
       "joint",
       "mass",
       "corrosion",
@@ -56,12 +58,18 @@
         "variants": [
           {
             "name": "broad_face",
-            "cells": 6
+            "cells": 6,
+            "params": {
+              "face": 1.5
+            }
           },
           {
             "name": "narrow_face",
             "cells": 2,
-            "strike": 1.5
+            "strike": 1.5,
+            "params": {
+              "face": 0.3
+            }
           }
         ],
         "slots": [

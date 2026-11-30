@@ -146,7 +146,7 @@ public final class UpswingSwing {
         // shortcut: its item white/blacklists and attack-when-enemies-close option are not read, add if asked.
         // A spear with something behind the block it points at (grass, a flower) still swings.
         if (BetterCombatClientMod.config.isMiningWithWeaponsEnabled && mc.hitResult != null && mc.hitResult.getType() == HitResult.Type.BLOCK
-                && SpearPick.pick(mc, player) == null)
+                && ChargePick.pick(mc, player) == null)
             return;
         if (player.hasData(FCombat.STATE) && CombatState.of(player).phase() != CombatPhase.IDLE)
             return;
@@ -277,7 +277,7 @@ public final class UpswingSwing {
             player.swing(InteractionHand.OFF_HAND);
         } else {
             // A spear picks for itself (through blocks with no collision, hitboxes grown a little); anything else takes vanilla's pick.
-            net.minecraft.world.entity.Entity spearTarget = SpearPick.pick(mc, player);
+            net.minecraft.world.entity.Entity spearTarget = ChargePick.pick(mc, player);
             if (spearTarget != null)
                 mc.gameMode.attack(player, spearTarget);
             else if (mc.hitResult instanceof EntityHitResult hit && hit.getEntity().isAlive())

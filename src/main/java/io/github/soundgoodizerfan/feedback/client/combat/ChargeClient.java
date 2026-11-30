@@ -10,8 +10,8 @@ import com.mojang.math.Axis;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.trait.SpearCharge;
-import io.github.soundgoodizerfan.feedback.net.SpearChargePayload;
+import io.github.soundgoodizerfan.feedback.modular.combat.BladeCharge;
+import io.github.soundgoodizerfan.feedback.net.ChargePayload;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
@@ -32,13 +32,13 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
- * The client half of the spear's charge ({@link SpearCharge}): reads the use key, tells the server on
+ * The client half of the spear's charge ({@link BladeCharge}): reads the use key, tells the server on
  * each change and every {@link #BEAT} ticks while held, and keeps the stage the pose draws from.
  * The local wielder's stage is counted here from the same stage lengths the server uses; other
- * players' arrive in {@code SpearStagePayload}. Stages: 0 none, 1 engaged, 2 tired, 3 disengaged.
+ * players' arrive in {@code ChargeStagePayload}. Stages: 0 none, 1 engaged, 2 tired, 3 disengaged.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID, value = Dist.CLIENT)
-public final class SpearClient {
+public final class ChargeClient {
 
     private static final int BEAT = 10;
     /** Longest a remote stage is believed without news, so a wielder who left tracking mid-charge does not stay posed. */
@@ -59,7 +59,7 @@ public final class SpearClient {
     /** Entity id to {stage, game time it was told}. */
     private static final Map<Integer, long[]> REMOTE = new HashMap<>();
 
-    private SpearClient() {
+    private ChargeClient() {
     }
 
     public static void setStage(int entity, int stage) {
@@ -116,13 +116,14 @@ public final class SpearClient {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
         ItemStack weapon = player == null ? ItemStack.EMPTY : player.getMainHandItem();
-        var params = SpearCharge.of(weapon);
+        var params = BladeCharge.of(weapon);
         boolean want = params.isPresent() && mc.screen == null && mc.mouseHandler.isMouseGrabbed()
                 && mc.options.keyUse.isDown() && player.isAlive() && !player.isSpectator() && !player.isUsingItem()
+                && !player.isShiftKeyDown() && !OffhandStrikeClient.takesUseClick(mc)
                 && !ModularStacks.broken(weapon);
         if (!want) {
             if (sent)
-                PacketDistributor.sendToServer(new SpearChargePayload(false));
+                PacketDistributor.sendToServer(new ChargePayload(false));
             sent = false;
             spent = false;
             ticks = -1;
@@ -132,12 +133,12 @@ public final class SpearClient {
         if (spent)
             return;
         if (!sent || ++beat >= BEAT) {
-            PacketDistributor.sendToServer(new SpearChargePayload(true));
+            PacketDistributor.sendToServer(new ChargePayload(true));
             sent = true;
             beat = 0;
         }
         ticks++;
-        int[] stages = SpearCharge.stages(weapon, params.get());
+        int[] stages = BladeCharge.stages(weapon, params.get());
         stageEnds = stages;
         if (ticks >= stages[2]) {
             spent = true;
@@ -163,7 +164,7 @@ public final class SpearClient {
         public HumanoidModel.ArmPose getArmPose(LivingEntity entity, InteractionHand hand, ItemStack stack) {
             if (entity.isUsingItem() && entity.getUsedItemHand() == hand && stack.getUseAnimation() == UseAnim.BLOCK)
                 return HumanoidModel.ArmPose.valueOf("FEEDBACK_BLADE_BLOCK");
-            if (!io.github.soundgoodizerfan.feedback.combat.hit.Strike.stabs(entity, stack))
+            if (!io.github.soundgoodizerfan.feedback.combat.hit.Strike.stabs(entity, stack) && stage(entity) == 0)
                 return null;
             return hand == InteractionHand.MAIN_HAND && stage(entity) > 0 ? HumanoidModel.ArmPose.valueOf("FEEDBACK_SPEAR") : null;
         }
@@ -193,7 +194,7 @@ public final class SpearClient {
                 return true;
             }
             // Only a spear's face stabs and braces; the one hafted item is every other tool too.
-            if (!io.github.soundgoodizerfan.feedback.combat.hit.Strike.stabs(player, stack))
+            if (!io.github.soundgoodizerfan.feedback.combat.hit.Strike.stabs(player, stack) && stage(player) == 0)
                 return false;
             int s = stage(player);
             int side = arm == HumanoidArm.RIGHT ? 1 : -1;

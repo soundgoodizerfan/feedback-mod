@@ -420,10 +420,6 @@ public final class ModularModifiers {
             case "sounding" -> new Object[]{n(p(v, "range_per_stick", 4)), n(p(v, "seconds", 6)), n(p(v, "cooldown_ticks", 200) / FTuning.TICKS_PER_SECOND),
                     n(p(v, "wear", 4)), n(p(v, "max_found", 64))};
             case "vein" -> new Object[]{n(p(v, "cap", 8)), n(p(v, "wear_per_block", 1))};
-            case "spear_charge" -> new Object[]{n(p(v, "min_range", 2)), n(p(v, "charge_reach", 4.5f)), n(p(v, "min_speed", 4.6f)),
-                    n(p(v, "knockback_speed", 5.1f)),
-                    n((p(v, "engaged", 40) + p(v, "tired", 30) + p(v, "disengaged", 30)) / FTuning.TICKS_PER_SECOND), n(p(v, "wear_speed", 6))};
-            case "slam" -> new Object[]{n(p(v, "radius", 3.5f)), n(p(v, "shove", 1f) * 100), n(p(v, "wear", 3))};
             case "pierce" -> new Object[]{n(p(v, "share", 0.5f) * 100), n(p(v, "dent_seconds", 4))};
             case "butcher" -> new Object[]{n(p(v, "animal_mult", 1.5f)), n(p(v, "extra_chance", 0.5f) * 100), n(p(v, "monster_mult", 0.85f))};
             case "line_cut" -> new Object[]{n(p(v, "length", 3)), n(p(v, "line_mult", 0.7f) * 100), n(p(v, "main_mult", 0.9f) * 100), n(p(v, "wear", 1))};

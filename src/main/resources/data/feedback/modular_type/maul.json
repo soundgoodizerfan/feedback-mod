@@ -12,6 +12,8 @@
       "chip.limit",
       "durability",
       "balance",
+      "head_mass",
+      "face_area",
       "joint",
       "mass",
       "corrosion",
@@ -63,10 +65,8 @@
         "variants": [
           {
             "name": "war_hammer",
-            "trait": "pierce",
             "params": {
-              "share": 0.5,
-              "dent_seconds": 4
+              "face": 0.25
             },
             "rhythm": "t.t.h.t.h.tt",
             "reach": -0.03,
@@ -78,8 +78,9 @@
           {
             "name": "mace",
             "cells": 9,
-            "trait": "smash",
-            "params": {},
+            "params": {
+              "face": 1.3
+            },
             "reach": 0.02,
             "centre": 0.04,
             "section": 1.3,
@@ -143,13 +144,7 @@
               "max": 17.5
             },
             {
-              "name": "large",
-              "trait": "slam",
-              "params": {
-                "radius": 3.5,
-                "shove": 1,
-                "wear": 3
-              }
+              "name": "large"
             }
           ]
         }

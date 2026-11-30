@@ -266,7 +266,9 @@ public record ModularFigures(List<Float> values, int step) {
         /** How well the build swings, 0 to 1: a long edge with its mass out front. */
         SWING_FIT,
         /** {@code Mu} of the front head alone. */
-        HEAD_MASS;
+        HEAD_MASS,
+        /** A hammer head's striking face, square centimetres: small pierces. 0 for anything else. */
+        FACE_AREA;
 
         /** Most attachments one module carries. */
         public static final int ATTACHMENTS = 4;

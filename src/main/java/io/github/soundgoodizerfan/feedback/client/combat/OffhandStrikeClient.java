@@ -15,7 +15,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
@@ -85,7 +84,7 @@ public final class OffhandStrikeClient {
      * and the block aimed at has no use of its own (a class overriding {@code useWithoutItem}: chest, door,
      * lever, button...). A held key does not repeat the strike: each swing is a fresh press.
      */
-    private static boolean takesUseClick(Minecraft mc) {
+    static boolean takesUseClick(Minecraft mc) {
         var player = mc.player;
         if (player == null || mc.screen != null || player.isUsingItem() || Wielding.offHandBlocked(player))
             return false;
@@ -93,7 +92,9 @@ public final class OffhandStrikeClient {
         if (!fists && !OffhandStrike.strikes(player.getOffhandItem()))
             return false;
         ItemStack main = player.getMainHandItem();
-        if (!fists && !main.isEmpty() && !(OffhandStrike.strikes(main) && main.getUseAnimation() == UseAnim.NONE))
+        // A strike weapon in the main hand yields the click, unless a sneak asks it to be thrown.
+        if (!fists && !main.isEmpty() && !(OffhandStrike.strikes(main) && !(player.isShiftKeyDown()
+                && io.github.soundgoodizerfan.feedback.modular.item.ModularHafted.canThrow(main))))
             return false;
         return !(mc.hitResult instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK
                 && hasUse(mc.level.getBlockState(hit.getBlockPos()).getBlock().getClass()));

@@ -29,7 +29,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * after a straight sprint hits harder and knocks further. {@code brace}: the mirror, a blow after standing still.
  *
  * <p>The run is tracked here from per-tick positions, not read from the spear: a spear jab after a sprint counts, and
- * so does {@code SpearCharge}'s charge, because both arrive as an ordinary blow while the wielder is still running.
+ * so does {@code BladeCharge}'s charge, because both arrive as an ordinary blow while the wielder is still running.
  * Cost is one map lookup and a few floats per player per tick; nothing is allocated.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
