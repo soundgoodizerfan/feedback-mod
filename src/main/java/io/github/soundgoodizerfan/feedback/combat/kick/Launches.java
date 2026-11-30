@@ -243,9 +243,13 @@ public final class Launches {
         float mass = ParryTuning.standInMass(victim);
         if (damage >= KickTuning.IMPACT_MIN_DAMAGE) {
             Vec3 keep = victim.getDeltaMovement();
+            boolean marked = victim.hurtMarked;
             victim.invulnerableTime = 0;
             victim.hurt(victim.damageSources().flyIntoWall(), damage);
             victim.setDeltaMovement(keep);
+            // A player moves on their own client: the hurt must not send them the server's stale speed.
+            if (victim instanceof Player)
+                victim.hurtMarked = marked;
         }
         if (stagger >= 0 && victim.isAlive() && ParryTuning.rawStaggerTicks(work, mass) >= KickTuning.STAGGER_MIN_RAW) {
             Kicking.stagger(victim, ParryTuning.staggerTicks(new Work(work), mass), ParryTuning.STAGGER_SLOW);

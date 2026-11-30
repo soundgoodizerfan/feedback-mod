@@ -24,6 +24,21 @@ public final class KickTuning {
     /** Work the kick carries per Mu of the kicker's own stand-in mass (gear included, so a heavier kicker kicks harder). */
     public static final float WORK_PER_KICKER_MU = 1f;
 
+    /** Boot: work the kick carries per Mu of the boot, far more than a Mu of body, since the foot is what moves. */
+    public static final float WORK_PER_BOOT_MU = 6f;
+    /** Boot: the hardness (St) at which a boot turns half of its added work into damage. */
+    public static final float BOOT_HARDNESS_HALF = 8f;
+    /** Foot: hardness (St) of a bare or spent-booted foot. */
+    public static final float FOOT_HARDNESS = 0.5f;
+    /** Foot: share of the kick's damage-equivalent work that hurts the kicker against something endlessly harder than the boot. */
+    public static final float FOOT_DAMAGE_SHARE = 0.2f;
+    /** Boot wear: a point once what is struck reaches this share of the boot's hardness, and another past all of it. */
+    public static final float BOOT_WEAR_FROM = 0.5f;
+    /** What is struck: St per point of a block's breaking hardness, and the most a block counts for. */
+    public static final float ST_PER_BLOCK_HARDNESS = 4f, BLOCK_HARDNESS_MAX = 100f;
+    /** What is struck: hardness (St) of a hard-bodied creature, and per armor point of a piece whose material is unknown. */
+    public static final float HARD_BODY_HARDNESS = 10f, UNKNOWN_HARDNESS_PER_ARMOUR = 1.5f;
+
     /** Knockback strength per J/Mu of impact over the target's mass, within the bounds below. A 100 J kick on an 84 Mu zombie is about 0.6. */
     public static final float KNOCK_PER_SPECIFIC_IMPACT = 0.5f;
     public static final float KNOCK_MIN = 0.15f, KNOCK_MAX = 1.6f;

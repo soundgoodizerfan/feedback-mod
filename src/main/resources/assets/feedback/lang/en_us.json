@@ -3540,7 +3540,7 @@
   "skill.feedback.move.last_stand.desc": "A hit leaving you at 3 hearts or less makes the next roll that swallows a blow a free parry: the attacker is staggered and your riposte opens. It takes a hit to arm and rearms on the clock.",
   "skill.feedback.node.onslaught.kick": "Kick",
   "skill.feedback.move.kick": "Kick",
-  "skill.feedback.move.kick.desc": "Cast: drive a kick into what is in front: a stagger from your mass (armor counts) against the target's. A body it launches takes damage from what it hits, by its speed and mass, a second creature included. Kick a wall, or something much heavier than you, and it shoves you back. Gear can grant it. Wall Smash and Breach Kick build on it.",
+  "skill.feedback.move.kick.desc": "Cast: drive a kick into what is in front: a stagger from your mass (armor counts) against the target's. A body it launches takes damage from what it hits, by its speed and mass, a second creature included. Kick a wall, or something much heavier than you, and it shoves you back. Your boots shape the blow: a heavy one hits harder, a hard one bites, and anything harder than your boot hurts your foot and wears the boot. Gear can grant it. Wall Smash and Breach Kick build on it.",
   "skill.feedback.node.brute.grab": "Grab",
   "skill.feedback.node.anchor.grab": "Grab",
   "skill.feedback.move.grab": "Grab",
