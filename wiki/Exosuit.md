@@ -10,7 +10,7 @@ Make the pieces as described on [Armor](Armor.md), then add parts on the [Fit ta
 | --- | --- | --- | --- |
 | **Servo** | a finished motor ([Dynamotor](Dynamotor.md)) held whole | any piece | Drives the abilities. |
 | **Gauge** | a lens | any piece | Without any gauge the suit reports in words; with one it reports in figures, finer with clearer glass. The full step needs hard clear glass; a soft glass scratches and loses some of it. It takes lens or gem stock. |
-| **Sensor head** | fibre, 2 cells | helmet | Night sight and thermal view. Its reach follows the lead's electrical conductivity: a better conductor reaches further per cell. It takes fibre, wire or fine wire. |
+| **Sensor head** | fiber, 2 cells | helmet | Night sight and thermal view. Its reach follows the lead's electrical conductivity: a better conductor reaches further per cell. It takes fiber, wire or fine wire. |
 | **Battery bay** | plates, 2 cells | chestplate | Holds the battery the whole suit runs on, and its plate adds a little armor. |
 | **Suit Module** | a finished module built from casing, wiring and attachments | any piece | One upgrade for that piece; see [Upgrade modules](#upgrade-modules). |
 
@@ -56,7 +56,7 @@ A segment whose fitting is missing shows hatched and does nothing. A pulse fires
 
 ### Thermal view
 
-Floor items, hot blocks and machines show at their real [Tu](Units.md), mobs by a body-heat class (warm-blooded, cold-blooded and so on), and lava. Walls block it. The reticle names the temperature of what is nearest the crosshair: a word, or a figure if the suit has a gauge. More fibre in the sensor head reaches farther.
+Floor items, hot blocks and machines show at their real [Tu](Units.md), mobs by a body-heat class (warm-blooded, cold-blooded and so on), and lava. Walls block it. The reticle names the temperature of what is nearest the crosshair: a word, or a figure if the suit has a gauge. More fiber in the sensor head reaches farther.
 
 ## Upgrade modules
 
@@ -88,7 +88,14 @@ Upgrades work whenever the suit is powered. Some upgrades draw charge as they ac
 
 ### Reading a drawing
 
-The [Blueprint Table](Blueprint_Table.md#suit-modules) shows what a module drawing gives before you make it.
+A module drawing on the [Blueprint Table](Blueprint_Table.md) lists:
+
+- **Wiring feeds N of 4**: how many attachments the wiring can carry current to. Heavier wiring (more turns, a better conductor) feeds more.
+- **One line per attachment**, with its strength in percent and its headline: lens reach (blocks), spring fall cut, actuator speed, tread ground grip, filter breath, heat plate fire cut, thruster push, plate blast cut, magnet pull radius or dispenser dose (mB). Hover it for the attachment's trade-off (a short lens against sight with a long one, a stiff spring's jump, a wide tread's water speed, the plate's shot cut and knockback resistance) and, where it draws charge, its cost in Eu.
+- **Draws up to N Eu/t, N Mu**: the charge the working attachments draw, added up, and the module's whole mass.
+- **Wheel**: the [abilities](#abilities) the held circuit, motor and cell add to the suit's wheel.
+
+A drawing with a motor, controller or cell predicts power as if a middling one were fitted.
 
 ### Learning a module
 

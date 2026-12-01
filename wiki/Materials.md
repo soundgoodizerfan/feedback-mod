@@ -307,7 +307,7 @@ A seed then grows in a [Reactor](Reactor.md#the-reactions), two ways:
 
 Held too hot, either one gives Graphite. The windows and the pressure to hold are in the Reactor's table.
 
-## Saltpetre
+## Saltpeter
 
 A pale mineral mined from cave deposits (Y -16 to 64; [Ore Deposits](Ore_Deposits.md)). It supplies oxygen to a burn: a creeper in a [Creeper Pen](Creeper_Pen.md) eats it as oxidizer. It goes into gunpowder.
 
@@ -317,7 +317,7 @@ minecraft:gunpowder
 
 ## Sulfur
 
-A yellow, flammable mineral from Nether deposits. It melts at 115 Tu and burns as fuel: a creeper in a [Creeper Pen](Creeper_Pen.md) eats it as fuel, and it goes into gunpowder with [saltpetre](#saltpetre).
+A yellow, flammable mineral from Nether deposits. It melts at 115 Tu and burns as fuel: a creeper in a [Creeper Pen](Creeper_Pen.md) eats it as fuel, and it goes into gunpowder with [saltpeter](#saltpeter).
 
 ## Uranium
 
@@ -623,7 +623,7 @@ Every metal comes in a family of **forms**, each made by a particular machine:
 | Rod | [Rolling Mill](Rolling_Mill.md) |
 | Pipe | [Drill Press](Drill_Press.md) (an ingot) or [Rolling Mill](Rolling_Mill.md) (a plate) |
 | Wire, Fine Wire | [Wire Drawer](Wire_Drawer.md) |
-| Welding Rod | [Wire Drawer](Wire_Drawer.md) (a rod) |
+| Welding Rod | [Wire Drawer](Wire_Drawer.md) (a rod, through a Welding Die) |
 | Solder Wire | [Wire Drawer](Wire_Drawer.md) (a solder ingot) |
 | Glue | adhesives only: see [Collagen](#collagen) |
 | Case | drawing a plate |
@@ -635,7 +635,7 @@ Every metal comes in a family of **forms**, each made by a particular machine:
 | Rolled Screw, Rolled Machine Bolt, Cut Screw, Cut Machine Bolt | [Lathe](Lathe.md) (a thread rod); see [Fasteners](Fasteners.md#thread-forms) |
 | Ground Ingot | [Grinding Wheel](Grinding_Wheel.md) |
 | Swarf | the leftovers of drilling, turning and grinding |
-| Dust | grinding a brittle ingot or gem in the [Rolling Mill](Rolling_Mill.md#grinding-to-dust), or shattering a melt in an [Atomising Mold](Casting.md#atomising-mold) |
+| Dust | grinding a brittle ingot or gem in the [Rolling Mill](Rolling_Mill.md#grinding-to-dust), or shattering a melt in an [Atomizing Mold](Casting.md#atomizing-mold) |
 | Crushed, Concentrate, Tailings, Roasted | ore stages: see [Ore Processing](Ore_Processing.md) |
 | Gun Barrel, Receiver, Slide, Bolt, Trigger Group, Grip, Cylinder, Magazine Tube, Suppressor, Muzzle Brake, Relief Vent, Barrel Shroud | machined: see [Gun Parts](Gun_Parts.md) |
 
@@ -645,7 +645,7 @@ How much work each step takes depends on the metal: **a fixed amount plus a litt
 
 ## Dust
 
-Dust is the finest form: a material ground or shattered to grains. Nearly every material has one (not blaze rod, breeze rod, ice, blue ice, ancient debris, ghast tear, ender pearl, echo shard, sugar, pepper, fuel rods or purpur). Brittle stock (a mineral, crystal, ceramic, glass or gem) grinds to dust in the [Rolling Mill](Rolling_Mill.md#grinding-to-dust); a ductile metal's dust comes from an [Atomising Mold](Casting.md#atomising-mold).
+Dust is the finest form: a material ground or shattered to grains. Nearly every material has one (not blaze rod, breeze rod, ice, blue ice, ancient debris, ghast tear, ender pearl, echo shard, sugar, pepper, fuel rods or purpur). Brittle stock (a mineral, crystal, ceramic, glass or gem) grinds to dust in the [Rolling Mill](Rolling_Mill.md#grinding-to-dust); a ductile metal's dust comes from an [Atomizing Mold](Casting.md#atomizing-mold).
 
 Dust reacts and melts faster than a lump or ingot of the same material. A finer form shortens the hold of any reaction that takes more than one form (roasting pyrite, carburizing cast iron to steel), and JEI's thermal card shows the hold for the form on display. It also has costs:
 

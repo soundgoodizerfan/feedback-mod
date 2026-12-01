@@ -8,7 +8,7 @@ Each form exists in every metal, named for it ("Steel Screw", "Iron Rivet"). Onl
 
 - **Rivet**: hammered from a **nugget** of the metal, by hand: hold a [Hammer](Hammer.md) in one hand and the nugget in the other, as for any hand-hammered piece. A metal the hammer cannot move cannot be hammered into a rivet by hand.
 - **Screw** and **Machine Bolt**: turned from a **rod** of the metal on a [Lathe](Lathe.md), or cut from it by hand with a [File](Hand_Tools.md#filing-a-rod). Hand filing takes about twice the work of the Lathe.
-- **Welding Rod**: a **rod** of any metal drawn thinner in the [Wire Drawer](Wire_Drawer.md#what-it-makes).
+- **Welding Rod**: a **rod** of any metal drawn thinner in a [Wire Drawer](Wire_Drawer.md#what-it-makes) fitted with a Welding Die.
 - **Solder Wire**: an **ingot** of any [solder](Materials.md#solders) drawn in the [Wire Drawer](Wire_Drawer.md#what-it-makes).
 - **Glue**: a form of an **adhesive**, a material that holds two others together by sticking to both. **Collagen Glue** is boiled from leather and bone with 250 mB of water at about 100 Tu in a vessel over heat; the batch gives 4 glue ([Materials](Materials.md#collagen)). Anything sticky that has a quality, such as a slime ball, counts as glue without being made into one.
 

@@ -109,7 +109,7 @@ Veil covers staying unseen: rolls, shadow steps, smoke, wall kicks, weapon steal
 | Far roll | 25 | Long roll | Roll goes 1 block further |
 | Long shadow | 40 | Vanish | Rider: Vanish also holds while you walk crouched. |
 | Light foot | 30 | Shadow step | Hands back a quarter of the movement-speed penalty your worn armor carries. Armor that slows you less gives less to return. |
-| Running start | 40 | Light foot | A straight sprint builds speed, up to a quarter faster after three seconds. A hard turn or a stop lets it go. In [rowelled spurs](Armor.md#fittings) the start of a sprint also gives a 3 second burst of speed, once every 10 seconds. |
+| Running start | 40 | Light foot | A straight sprint builds speed, up to a quarter faster after three seconds. A hard turn or a stop lets it go. In [roweled spurs](Armor.md#fittings) the start of a sprint also gives a 3 second burst of speed, once every 10 seconds. |
 | Fleet | 60 | Running start | Cast: a burst of speed for two and a half seconds with a trail of dust. Sixty percent faster with no armor speed penalty; the more speed your worn armor costs, the less of the gain you keep, down to a fifth of it. Costs 20 stamina. *(once used, rearms on a landed blow.)* |
 | Wall kick | 70 | Long roll | Tap jump in the air, facing a wall, within 1.2 s of sprinting or rolling on the ground, to kick off it, up and back. Costs 10 stamina; resets fall distance. *(once used, rearms on a timer.)* |
 | Wall rebound | 60 | Wall kick | A wall kick keeps its momentum for one more kick off a second wall before you touch ground. |
@@ -183,9 +183,9 @@ Onslaught covers fist and kick chains, dual-wield tempo and running gunfire.
 | Steady cadence | 50 | Deep cadence | A loose blow keeps your tempo, once per run. |
 | Running bolt | 30 | Walking fire | An open-bolt gun kept firing has 20% less spread and kick |
 | Twin reload | 30 | Walking fire | The extra reload time of a gun in each hand is 50% shorter |
-| Practised reload | 30 | Twin reload | Every reload beat takes a fifth less time. |
-| Quick draw | 50 | Practised reload | Cast: the first gun in your hotbar comes up and fires on the same tick, and stays in your hand. If it cannot fire (empty, unchambered, cycling, no gun in the hotbar) nothing is spent. The snap shot spreads wider the heavier the gun is against your body mass. Costs 20 stamina. *(once used, rearms on a landed blow.)* |
-| Dodge charge | 40 | Practised reload | Rolling through an attack clears the gun's cycle wait, so the next shot is ready at once. *(once used, rearms on a timer.)* |
+| Practiced reload | 30 | Twin reload | Every reload beat takes a fifth less time. |
+| Quick draw | 50 | Practiced reload | Cast: the first gun in your hotbar comes up and fires on the same tick, and stays in your hand. If it cannot fire (empty, unchambered, cycling, no gun in the hotbar) nothing is spent. The snap shot spreads wider the heavier the gun is against your body mass. Costs 20 stamina. *(once used, rearms on a landed blow.)* |
+| Dodge charge | 40 | Practiced reload | Rolling through an attack clears the gun's cycle wait, so the next shot is ready at once. *(once used, rearms on a timer.)* |
 | Spent-case draw | 40 | Dodge charge | Reloading during a roll takes only as long as the roll has left. The roll must be long enough for the reload. |
 | Wall force | 70 | Kick | Wall smash's hit against a wall staggers +100% more. It works through Wall smash. |
 | Wall smash | 60 | Wall force | A foe your kick drives into a wall adds the weight of the armor they wear to the stagger as they hit it. |

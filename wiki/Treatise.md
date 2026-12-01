@@ -29,7 +29,7 @@ Each school has one item per volume. Every volume is separate and opens only its
 | Experience Treatise I: Orbs and Vessels | | [Orb Absorber](Experience.md#taps), [XP Meter](Instruments.md#xp-meter), [Crystal Holder](Experience.md#crystal-holder) |
 | Experience Treatise II: Taps | | [Ore Tap, Trade Tap and Smelter Tap](Experience.md#taps) with their [parts](Experience.md#tap-parts), [Catalyst Tap](Sculk.md#catalyst-tap), [Sculk Relay](Sculk.md#sculk-relay), [Crystal Bank](Experience.md#crystal-bank), [Sculk Grower](Sculk.md#sculk-grower) |
 | Experience Treatise III: Spending It | | [Disenchanting Stone](Experience.md#disenchanting-stone), [Converter Tap](Converter.md) |
-| Materials Treatise I: Machine-Shop Consumables | roll, wire die, lathe bit, drill bit, abrasive wheel ([Machine Heads](Machine_Heads.md)) | [Saw Head and Plasma Head](Power_Cutter.md), [Calipers](Instruments.md#calipers), [Scratch File Set](Instruments.md#scratch-file-set) |
+| Materials Treatise I: Machine-Shop Consumables | roll, wire die, welding die, lathe bit, drill bit, abrasive wheel ([Machine Heads](Machine_Heads.md)) | [Saw Head and Plasma Head](Power_Cutter.md), [Calipers](Instruments.md#calipers), [Scratch File Set](Instruments.md#scratch-file-set) |
 | Materials Treatise II: Metallurgy and Heat Treatment | | [Improved Blast Furnace, Improved Furnace, Annealing Furnace](Furnaces.md#the-eight-furnaces), [Puddling Furnace](Puddling_Furnace.md) |
 | Nuclear Treatise I: Reactors and Fuel | [gas centrifuge](Gas_Centrifuge.md) | [Reactor](Reactor.md), [Reactor Core](Fission_Reactor.md), [fuel rods and Breeder Rod](Nuclear_Fuel.md), [Radiation Source](Dark_Cell.md), [Flux Meter](Instruments.md#flux-meter), Coolant Port ([Reactor Core](Fission_Reactor.md)) |
 

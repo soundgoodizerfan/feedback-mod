@@ -253,13 +253,15 @@ A gun cools down wherever it is: in your hand, in your hotbar, in a chest. A [Ba
 
 ## Wear
 
-The bore wears a little with every shot, faster when the barrel is hot and slower the harder the barrel's metal is. The tooltip shows it as **Bore wear**. A worn gun hits less hard and spreads wider, down to a floor: at its worst it delivers **30% less** energy, and wear alone does not stop it working. Fittings wear the gun too: a muzzle brake's ports are cut by the gas, and a relief vent's seat wears each time it opens, more in a soft metal. A **box feed** or **belt feed** can **jam** by chance (*"The feed jams."*): tough feed lips jam less, and a harder-kicking gun jams more. An [Arc Welder](Arc_Welder.md) repairs a worn gun, at the cost of a lower best condition each time. At the [Engineering Table](Engineering_Table.md#repair-tab), **Repair** with a hammer and stock of the barrel's own material takes bore wear off, by the stock's cells over the barrel's cells. Stock repair and part swaps leave overpressure damage in place. Taking the gun apart on the Repair tab and assembling the parts again gives an undamaged gun, including from a Spent one. To change a fitting, **Take apart** the gun there (the fitting comes back whole) and fit another.
+The bore wears a little with every shot, faster when the barrel is hot and slower the harder the barrel's metal is. The tooltip shows it as **Bore wear**. A worn gun hits less hard and spreads wider, down to a floor: at its worst it delivers **30% less** energy, and wear alone does not stop it working. Fittings wear the gun too: a muzzle brake's ports are cut by the gas, and a relief vent's seat wears each time it opens, more in a soft metal. A **box feed** or **belt feed** can **jam** by chance (*"The feed jams."*): tough feed lips jam less, and a harder-kicking gun jams more. An [Arc Welder](Arc_Welder.md) repairs a worn gun, at the cost of a lower best condition each time. At the [Engineering Table](Engineering_Table.md#repair-tab), **Repair** with a hammer and stock of the barrel's own material takes bore wear off, by the stock's cells over the barrel's cells. Stock repair does not mend [overpressure](#overpressure) damage. To change a fitting, **Take apart** the gun there (the fitting comes back whole) and fit another.
 
 ## Overpressure
 
 Every gun's chamber has a **rating**: the pressure it holds. It's the barrel metal's strength times the wall, divided by half the bore (see [Gun Parts](Gun_Parts.md#the-chamber)). A steel 9 mm with a 3 mm wall holds **8 Pu**; a standard gunpowder round makes **3 Pu**.
 
 Load a round that makes more pressure than the rating, and every shot **damages the gun**: **15% for each whole rating over** (a round at 1.5× the rating costs 7.5% a shot). The tooltip shows *Damaged by overpressure* as a percentage. At 100% the gun is **Spent**: *"the chamber has let go."* It stays in your inventory and cannot fire.
+
+The damage stays on the **barrel**. A barrel taken off the gun keeps it and brings it back when fitted again. Fitting an undamaged barrel clears it ([Swap part](Engineering_Table.md#repair-tab)).
 
 Go **more than 1.5×** over the limit, the chamber's or the cartridge case's, and the blast **hurts you** too: about 3 hearts for every rating past 1.5×, up to 8 hearts.
 

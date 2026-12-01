@@ -18,7 +18,7 @@ There are three bands:
 
 You'll see *"Too hot to hold."*
 
-A [Smelter's blood](Brewing_Stand.md) draught raises what a bare hand holds by 150 Tu for a while. It raises the bands for bare skin only; a piece hotter than the raised ceiling burns as usual.
+A [Smelter's blood](Brewing_Stand.md) draft raises what a bare hand holds by 150 Tu for a while. It raises the bands for bare skin only; a piece hotter than the raised ceiling burns as usual.
 
 ### Touching a hot block
 

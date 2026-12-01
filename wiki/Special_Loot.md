@@ -4,7 +4,7 @@ Three bracer-slot [combat gear](Combat_Gear.md) pieces, crafted at the [Engineer
 
 ## Feedbacker
 
-A gauntlet that **punches any projectile back** at whoever sent it, faster than it came.
+A gauntlet that **punches any projectile back** at whoever sent it, faster than it came. The name comes from the [Feedbacker](https://ultrakill.fandom.com/wiki/Feedbacker) arm in ULTRAKILL.
 
 It is a bracer-slot [combat gear](Combat_Gear.md) piece, so it shares its slot with the [Knuckleblaster](#knuckleblaster) and the [Whiplash](#whiplash). It grants the technique without any skill.
 

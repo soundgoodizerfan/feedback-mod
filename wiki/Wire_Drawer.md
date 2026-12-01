@@ -1,6 +1,6 @@
 # Wire Drawer
 
-Pulls metal through a [Wire Die](Machine_Heads.md), again and again for as long as it's turning. Rods become wire, wire becomes fine wire, and plates become cartridge cases.
+Pulls metal through a die, again and again for as long as it's turning. A [Wire Die](Machine_Heads.md) draws rods into wire, wire into fine wire and plates into cartridge cases. A [Welding Die](Machine_Heads.md) draws rods into welding rod.
 
 ## Crafting
 
@@ -8,26 +8,30 @@ Pulls metal through a [Wire Die](Machine_Heads.md), again and again for as long 
 feedback:wire_drawer
 ```
 
-The die is a [machine head](Machine_Heads.md): draw it at the Blueprint Table and put it together in a crafting grid.
+Both dies are [machine heads](Machine_Heads.md): draw one at the Blueprint Table and put it together in a crafting grid. The Welding Die is made from a **Welding Die Blank**.
+
+```recipe
+feedback:welding_die
+```
 
 ## Setting it up
 
 The drawer sits **directly on a shaft line**. Connect it from any side; no [Crank Linkage](Crank_Linkage.md) is needed. The faster the shaft turns, the faster it draws.
 
-- **Right-click with a Wire Die** to seat it; the die it replaces comes back.
+- **Right-click with a Wire Die or a Welding Die** to seat it; the die it replaces comes back.
 - **Right-click with an item** to put a workpiece in (or swap it for what's there).
 - **Right-click with an empty hand** to take the workpiece out, then the die.
 - **Sneak-right-click with an empty hand** to switch between **slow** and **fast** draw.
 
 ## What it makes
 
-| From | Becomes | Then |
-| --- | --- | --- |
-| Plate | Case | |
-| Metal rod | Welding Rod | |
-| Wire | Fine Wire | |
-| Solder ingot | Solder Wire | |
-| Glass Rod | Fiber | |
+| Die | From | Becomes | Then |
+| --- | --- | --- | --- |
+| Wire Die | Rod | Wire | Fine Wire |
+| Wire Die | Plate | Case | |
+| Wire Die | Solder ingot | Solder Wire | |
+| Wire Die | Glass Rod | Fiber | |
+| Welding Die | Metal rod | Welding Rod | |
 
 The drawer needs a die to work. Copper wire drawn here becomes **fine wire**. See [Metalworking](Metalworking.md).
 

@@ -2,7 +2,7 @@
 
 ## Throwing
 
-Sneak and use a bottle of potion to throw it. Every potion can also be drunk, and the fire and explosion potions then act on the drinker (see [Brewing Stand](Brewing_Stand.md)). The thrown bottle breaks on the first thing it hits and splashes its potion on every living body within about two and a half blocks, you and mobs included. Bodies at the center get the full length, and it falls off to nothing at the edge; the level is the bottle's own after its potency has faded. A dud draught cannot be thrown.
+Sneak and use a bottle of potion to throw it. Every potion can also be drunk, and the fire and explosion potions then act on the drinker (see [Brewing Stand](Brewing_Stand.md)). The thrown bottle breaks on the first thing it hits and splashes its potion on every living body within about two and a half blocks, you and mobs included. Bodies at the center get the full length, and it falls off to nothing at the edge; the level is the bottle's own after its potency has faded. A Dud Draft cannot be thrown.
 
 The **fire** potion is a quick heat release: creatures in reach are scalded by heat (worse per level, softer with distance, reduced by fire resistance) and set alight, and flammable blocks next to the burst catch fire. The **explosion** potion detonates where the bottle lands, like TNT, breaking blocks and hurting bodies; the higher the level, the bigger the blast.
 
@@ -37,7 +37,7 @@ Sprayed, each body in the stream gets the potion's effect for the share of the b
 - Green thumb, quench, static ground and the laced-food reveal act where the stream lands, as thrown.
 - Second wind, springheel, slipstream and quench fire about once per 50 mB sprayed.
 - A potion carried in water wets what it hits: it puts out fire and hurts creatures that hate water, but does not fill cauldrons or water farmland.
-- An **atomiser** nozzle leaves a potion mist where the stream lands. It hangs for about 5 seconds and doses whatever stands in it.
+- An **atomizer** nozzle leaves a potion mist where the stream lands. It hangs for about 5 seconds and doses whatever stands in it.
 
 ## Imbuing
 

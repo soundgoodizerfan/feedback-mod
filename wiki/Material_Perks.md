@@ -62,7 +62,7 @@ A worn plate also hits back at whoever strikes the wearer with Fire aspect, Chil
 | Aesthium | **Echo** | outlines the target; sculk hears |
 | Eidolon | **Phase** | the blow ignores a raised shield |
 | Skotium | **Shroud** | worn: mobs see you at 40% range in light level 7 or below |
-| Kenium | **Stifle** | the target cannot shoot or cast and its projectiles are cancelled, for 5 seconds |
+| Kenium | **Stifle** | the target cannot shoot or cast and its projectiles are canceled, for 5 seconds |
 | Quickblood | **Leech** | heals you for 25% of the blow; 2 second cooldown |
 | Desmos | **Cling** | slows the target |
 | Miasma | **Contagion** | a struck target's harmful effects spread to creatures within 3 blocks |

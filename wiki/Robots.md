@@ -20,7 +20,7 @@ There are three optional parts: a **Robot Sensor**, a **Robot Chunk Loader** and
 
 A robot may also carry an electronic circuit as its **brain** (see [The brain](#the-brain)).
 
-The [Blueprint Table](Blueprint_Table.md#robots-respirators-backpacks-and-beds) shows a robot drawing's speed, the hardest block its tool head breaks, and, for a wheeled or legged robot, how high a ledge it steps over, or for a rotor robot, how much mass the rotor can still lift.
+The [Blueprint Table](Blueprint_Table.md) shows a robot drawing's speed, the hardest block its tool head breaks, and, for a wheeled or legged robot, how high a ledge it steps over, or for a rotor robot, how much mass the rotor can still lift. With an inertial sensor it also shows the share of position drift the robot keeps.
 
 ## Using it
 

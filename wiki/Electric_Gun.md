@@ -53,8 +53,6 @@ The governor's **element** is how fast it follows the barrel: a housing that con
 
 Some of a gun's fittings go on a pulse gun, made of metal and behaving as described under [Gun Parts](Gun_Parts.md#fittings): a **suppressor** (a quieter report, more heat), a **muzzle brake** (louder), a **bayonet**, a **bipod** (steadier), a **counterweight**, a **shroud** and a **thermal sleeve** (the gun sheds heat faster, so it recovers faster) and a **resonance weight**; the sleeve's and the weight's metals matter as described under [Gun Parts](Gun_Parts.md#fittings).
 
-The [Blueprint Table](Blueprint_Table.md) also lists a pulse gun's charge time, shots from a full battery and, with a coherence lens, its bounces off stone. It lists, for a pulse gun, up to six of the numbers its fittings read off their metals: spring hold, pump winding, zoom field, gauge resolution, governor heat sense, lens lining, heat sink capacity, shock lead and barrel loss.
-
 The **reload key works exactly one fitting** per gun: a pump charge, a hold-charge trigger, a surge shunt or a shock lead. The [Blueprint Table](Blueprint_Table.md) refuses two. The pulse gun's own fittings:
 
 - **Hold-Charge Trigger** (a long-travel lever on a leaf spring; seats that fire one shot a pull: cylinder, capacitor bank, burst bank, core breech): hold the reload key to build a stronger shot that goes through more bodies, and release to fire; releasing early gives an ordinary shot. The spring is a material choice: its yield strength sets the power a hold builds, and a flexing lever widens the release.
@@ -72,6 +70,19 @@ The gun is drawn from its parts like a powder gun: the frame by receiver type, a
 ### Naming
 
 A built gun is named after its seat and frame. A seat word replaces the class on any frame: a cylinder is a **Rotary Slinger**, a capacitor bank a **Railcannon**, a burst bank a **Triplet**, a core breech a **Core Breech**, a flywheel a **Spinner**, a thermopile a **Hotshot**, a flux cycler a **Flux Cycler**. A recoil dynamo gun is a **Pulse** plus its class by frame and size: Pulse Pistol, Pulse Hand Cannon, Pulse Carbine, Pulse Rifle, Pulse Marksman Rifle, Pulse Sniper Rifle, Pulse Cannon, Pulse Machine Gun. A **Light** or **Heavy** tier adds that word before the name; Standard adds none. What gives each is under [Electric guns](Designations.md#electric-guns).
+
+## Reading a drawing
+
+Besides its bars, a pulse gun's drawing on the [Blueprint Table](Blueprint_Table.md) shows these rows (hover a row for the full line):
+
+- **Charges a shot in N t (S s):** the wait for a shot. For a cylinder it is the time one chamber takes to refill from the receiver's largest battery, for a bank the time to recharge, and for other seats their own cycle.
+- **N shots from a full battery:** pulses from a full stock battery of the most cells the receiver takes, counting the line loss of a tether lead.
+- **Bounces off stone: N:** with a coherence lens. Stone reflects little, so a pulse survives at most one stone bounce.
+- The voltage band the receiver insulates to.
+
+The fittings add percentage bars for what they take from their metals, up to six of: spring hold, pump winding, zoom field, gauge resolution, governor heat sense, lens lining, heat sink capacity against copper, shock lead carry against copper, and barrel loss a shot.
+
+Red chips list the ways the build hurts its wielder: **Burns the hand** (no heat governor), **Shocks the wielder** (a cell above the receiver's band), **Arcs when wet** and **Locks hot** (a core breech). A part that cannot be built, such as a capacitor bank on a handgun frame, shows the reason beside it.
 
 ## Beam color
 
