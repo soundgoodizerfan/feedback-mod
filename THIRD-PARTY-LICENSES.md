@@ -887,7 +887,7 @@ Not from any source above. Rights: the project's, released under CC0 1.0.
 
 ## Wiki backdrop
 
-`wiki-site/backgrounds/dirt.png` is Minecraft's own dirt block texture (Mojang), unmodified, darkened by the page's style.
+`wiki-site/backgrounds/workshop.jpg` is the author's own in-game screenshot (2026-12-01), scaled up and blurred; what it pictures is Minecraft's (Mojang).
 
 ## Wiki fonts
 
