@@ -46,7 +46,7 @@ public class ResearchCategory implements IRecipeCategory<ResearchCategory.Card> 
 
     static final RecipeType<Card> TYPE = RecipeType.create("feedback", "research", Card.class);
 
-    private static final int WIDTH = 168, HEIGHT = 72;
+    private static final int WIDTH = 168, HEIGHT = 96;
     private static final int TITLE_COLOUR = 0xFF3F3F3F, LABEL_COLOUR = 0xFF7A7A7A, VALUE_COLOUR = 0xFF262626;
 
     private final IDrawable icon;
@@ -136,27 +136,28 @@ public class ResearchCategory implements IRecipeCategory<ResearchCategory.Card> 
     @Override
     public void draw(Card card, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX, double mouseY) {
         Font font = Minecraft.getInstance().font;
+        String title = card.app() != null ? Component.translatable("item.feedback.app." + card.app()).getString()
+                : card.school() == null ? Component.translatable("attunement.feedback." + card.effect().getPath()).getString()
+                : Component.translatable(card.school().itemKey(card.volume())).getString();
+        CardText.title(graphics, font, title, 1, 1, WIDTH - 2, TITLE_COLOUR);
+        int y = 40;
         if (card.app() != null) {
-            graphics.drawString(font, Component.translatable("item.feedback.app." + card.app()), 1, 1, TITLE_COLOUR, false);
-            graphics.drawString(font, Component.translatable("feedback.jei.research.disk"), 1, 40, LABEL_COLOUR, false);
-            graphics.drawString(font, Component.translatable("feedback.jei.research.subject"), 51, 40, LABEL_COLOUR, false);
-            graphics.drawString(font, Component.translatable("feedback.jei.research.cost"), 1, 61, LABEL_COLOUR, false);
-            return;
-        }
-        if (card.school() == null) {
-            graphics.drawString(font, Component.translatable("attunement.feedback." + card.effect().getPath()), 1, 1, TITLE_COLOUR, false);
-            graphics.drawString(font, Component.translatable("feedback.jei.research.offering",
+            graphics.drawString(font, Component.translatable("feedback.jei.research.disk"), 1, y, LABEL_COLOUR, false);
+            graphics.drawString(font, Component.translatable("feedback.jei.research.subject"), 51, y, LABEL_COLOUR, false);
+            y += CardText.LINE;
+        } else if (card.school() == null) {
+            y = CardText.wrap(graphics, font, Component.translatable("feedback.jei.research.offering",
                     Component.translatable("gui.feedback.research_table.grade." + card.grade()),
-                    Component.translatable("gui.feedback.research_table.property." + card.property())), 1, 40, VALUE_COLOUR, false);
+                    Component.translatable("gui.feedback.research_table.property." + card.property())), 1, y, WIDTH - 2, VALUE_COLOUR);
             if (card.reagent())
-                graphics.drawString(font, Component.translatable("feedback.jei.research.reagent"), 1, 50, VALUE_COLOUR, false);
-            graphics.drawString(font, Component.translatable("feedback.jei.research.cost"), 1, 61, LABEL_COLOUR, false);
-            return;
+                y = CardText.wrap(graphics, font, Component.translatable("feedback.jei.research.reagent"), 1, y, WIDTH - 2, VALUE_COLOUR);
+        } else {
+            graphics.drawString(font, Component.translatable("feedback.jei.research.blank"), 1, y, LABEL_COLOUR, false);
+            if (card.volume() > 1)
+                // Under the earlier volume's slot, a line down so it never runs into "blank".
+                graphics.drawString(font, Component.translatable("feedback.jei.research.held"), 21, y += CardText.LINE, LABEL_COLOUR, false);
+            y += CardText.LINE;
         }
-        graphics.drawString(font, Component.translatable(card.school().itemKey(card.volume())), 1, 1, TITLE_COLOUR, false);
-        graphics.drawString(font, Component.translatable("feedback.jei.research.blank"), 1, 40, LABEL_COLOUR, false);
-        if (card.volume() > 1)
-            graphics.drawString(font, Component.translatable("feedback.jei.research.held"), 21, 40, LABEL_COLOUR, false);
-        graphics.drawString(font, Component.translatable("feedback.jei.research.cost"), 1, 61, LABEL_COLOUR, false);
+        CardText.wrap(graphics, font, Component.translatable("feedback.jei.research.cost"), 1, y + 3, WIDTH - 2, LABEL_COLOUR);
     }
 }

@@ -26,7 +26,7 @@ public class BuysCategory implements IRecipeCategory<Want> {
 
     static final RecipeType<Want> TYPE = RecipeType.create("feedback", "buys", Want.class);
 
-    private static final int WIDTH = 168, HEIGHT = 40;
+    private static final int WIDTH = 168, HEIGHT = 60;
     private static final int TITLE_COLOUR = 0xFF3F3F3F, LABEL_COLOUR = 0xFF7A7A7A, VALUE_COLOUR = 0xFF262626;
 
     private final IDrawable icon;
@@ -69,10 +69,12 @@ public class BuysCategory implements IRecipeCategory<Want> {
     @Override
     public void draw(Want want, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX, double mouseY) {
         Font font = Minecraft.getInstance().font;
-        graphics.drawString(font, buyer(want).getString().toUpperCase(Locale.ROOT), 1, 1, TITLE_COLOUR, false);
-        graphics.drawString(font, want.food() ? Component.translatable("feedback.jei.buys.food") : want.icon().getHoverName(), 24, 14, VALUE_COLOUR, false);
-        graphics.drawString(font, Component.translatable("feedback.jei.buys.each", want.price()), 24, 25, LABEL_COLOUR, false);
-        graphics.drawString(font, Component.translatable("feedback.jei.buys.max", want.max()), 100, 25, LABEL_COLOUR, false);
+        CardText.title(graphics, font, buyer(want).getString().toUpperCase(Locale.ROOT), 1, 1, WIDTH - 2, TITLE_COLOUR);
+        // Between the two slots.
+        int room = 115;
+        int y = CardText.wrap(graphics, font, want.food() ? Component.translatable("feedback.jei.buys.food") : want.icon().getHoverName(), 24, 14, room, VALUE_COLOUR);
+        y = CardText.wrap(graphics, font, Component.translatable("feedback.jei.buys.each", want.price()), 24, y, room, LABEL_COLOUR);
+        CardText.wrap(graphics, font, Component.translatable("feedback.jei.buys.max", want.max()), 24, y, room, LABEL_COLOUR);
     }
 
     private static Component buyer(Want want) {

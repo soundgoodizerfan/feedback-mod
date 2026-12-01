@@ -26,7 +26,7 @@ public class MixtureCategory implements IRecipeCategory<Mixture> {
 
     static final RecipeType<Mixture> TYPE = RecipeType.create("feedback", "mixture", Mixture.class);
 
-    private static final int WIDTH = 168, HEIGHT = 102 + ReachCard.HEIGHT;
+    private static final int WIDTH = 168, HEIGHT = 136 + ReachCard.HEIGHT;
     private static final int TITLE_COLOUR = 0xFF3F3F3F, LABEL_COLOUR = 0xFF7A7A7A, VALUE_COLOUR = 0xFF262626;
 
     private final IDrawable icon;
@@ -94,7 +94,7 @@ public class MixtureCategory implements IRecipeCategory<Mixture> {
     @Override
     public void draw(Mixture recipe, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX, double mouseY) {
         Font font = Minecraft.getInstance().font;
-        graphics.drawString(font, (recipe.hasFluidResult() ? recipe.resultFluid().getHoverName() : recipe.result().getHoverName()).getString().toUpperCase(Locale.ROOT), 1, 1, TITLE_COLOUR, false);
+        CardText.title(graphics, font, (recipe.hasFluidResult() ? recipe.resultFluid().getHoverName() : recipe.result().getHoverName()).getString().toUpperCase(Locale.ROOT), 1, 1, WIDTH - 2, TITLE_COLOUR);
         int y = 13;
         for (var part : recipe.parts().entrySet()) {
             graphics.drawString(font, Math.round(part.getValue().min() * 100) + "-" + Math.round(part.getValue().max() * 100) + "%" + (part.getValue().dispersed() ? " " + Component.translatable("feedback.jei.mixture.dispersed").getString() : ""), 1, y, VALUE_COLOUR, false);
@@ -107,8 +107,9 @@ public class MixtureCategory implements IRecipeCategory<Mixture> {
         graphics.drawString(font, recipe.stray() > 0 ? Component.translatable("feedback.jei.mixture.stray", Math.round(recipe.stray() * 100)) : Component.translatable("feedback.jei.mixture.pure"), 1, y + 2, LABEL_COLOUR, false);
         graphics.drawString(font, band(recipe), 1, y + 13, LABEL_COLOUR, false);
         if (recipe.freeFall())
-            graphics.drawString(font, Component.translatable("feedback.jei.mixture.free_fall"), 1, y + 22, LABEL_COLOUR, false);
-        ReachCard.draw(graphics, WIDTH, 102, io.github.soundgoodizerfan.feedback.instrument.Quantity.TEMPERATURE, LABEL_COLOUR, VALUE_COLOUR);
+            // Under the part slots: it runs to several lines.
+            CardText.wrap(graphics, font, Component.translatable("feedback.jei.mixture.free_fall"), 1, 104, WIDTH - 2, LABEL_COLOUR);
+        ReachCard.draw(graphics, WIDTH, 136, io.github.soundgoodizerfan.feedback.instrument.Quantity.TEMPERATURE, LABEL_COLOUR, VALUE_COLOUR);
     }
 
     private static String band(Mixture recipe) {

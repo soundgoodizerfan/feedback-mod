@@ -108,6 +108,6 @@ public class BasinCategory implements IRecipeCategory<Basin> {
 
     private static void row(GuiGraphics graphics, Font font, int y, String labelKey, String value) {
         graphics.drawString(font, Component.translatable(labelKey), 1, y, LABEL_COLOUR, false);
-        graphics.drawString(font, value, 60, y, VALUE_COLOUR, false);
+        graphics.drawString(font, value, 84, y, VALUE_COLOUR, false);
     }
 }

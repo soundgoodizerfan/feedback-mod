@@ -14,6 +14,28 @@ final class CardText {
     private CardText() {
     }
 
+    /** The height of one wrapped line. */
+    static final int LINE = 10;
+
+    /** A card's heading on one line, drawn smaller when its words are wider than {@code width}. */
+    static void title(GuiGraphics graphics, Font font, String text, int x, int y, int width, int colour) {
+        float scale = Math.min(1f, width / (float) Math.max(1, font.width(text)));
+        graphics.pose().pushPose();
+        graphics.pose().translate(x, y + (1f - scale) * 4f, 0f);
+        graphics.pose().scale(scale, scale, 1f);
+        graphics.drawString(font, text, 0, 0, colour, false);
+        graphics.pose().popPose();
+    }
+
+    /** Words wrapped to {@code width} from {@code y} down; the y the next line goes at. */
+    static int wrap(GuiGraphics graphics, Font font, Component text, int x, int y, int width, int colour) {
+        for (var line : font.split(text, width)) {
+            graphics.drawString(font, line, x, y, colour, false);
+            y += LINE;
+        }
+        return y;
+    }
+
     /**
      * A label at {@code labelX} and its value right-aligned to the card's edge ({@code width}), so neither runs into the other however long the
      * label is. If both cannot fit side by side the value goes on a second line under the label. Returns the lines used (1 or 2); a card whose

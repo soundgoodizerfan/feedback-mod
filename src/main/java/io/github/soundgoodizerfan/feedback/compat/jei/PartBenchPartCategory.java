@@ -43,7 +43,7 @@ public class PartBenchPartCategory implements IRecipeCategory<PartBenchShaping.O
 
     static final RecipeType<PartBenchShaping.Option> TYPE = RecipeType.create("feedback", "tool_table_part", PartBenchShaping.Option.class);
 
-    private static final int WIDTH = 168, HEIGHT = 84;
+    private static final int WIDTH = 168, HEIGHT = 150;
     private static final int TITLE_COLOUR = 0xFF3F3F3F, LABEL_COLOUR = 0xFF7A7A7A, VALUE_COLOUR = 0xFF262626;
     private static final int CELL = 10;
 
@@ -96,32 +96,36 @@ public class PartBenchPartCategory implements IRecipeCategory<PartBenchShaping.O
         });
         builder.addInputSlot(1, 14).setStandardSlotBackground().addItemStacks(stock);
         builder.addInputSlot(1, 34).setStandardSlotBackground().addItemStack(new ItemStack(FModular.HAFTED_TOOL.get()));
-        builder.addOutputSlot(143, 62).setOutputSlotBackground().addItemStacks(parts);
+        builder.addOutputSlot(143, 34).setOutputSlotBackground().addItemStacks(parts);
     }
 
     @Override
     public void draw(PartBenchShaping.Option option, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX, double mouseY) {
         Font font = Minecraft.getInstance().font;
-        graphics.drawString(font, option.label().getString().toUpperCase(Locale.ROOT), 1, 1, TITLE_COLOUR, false);
+        CardText.title(graphics, font, option.label().getString().toUpperCase(Locale.ROOT), 1, 1, WIDTH - 2, TITLE_COLOUR);
         graphics.fill(1, 11, WIDTH - 1, 12, 0x40000000);
         graphics.drawString(font, Component.translatable("feedback.jei.tool_table_part.stock", option.cells()), 24, 19, VALUE_COLOUR, false);
-        graphics.drawString(font, Component.translatable("feedback.jei.tool_table_part.hammer"), 24, 39, VALUE_COLOUR, false);
+        // Two lines when long, short of the output slot.
+        var hammer = font.split(Component.translatable("feedback.jei.tool_table_part.hammer"), 115);
+        for (int i = 0; i < hammer.size() && i < 2; i++)
+            graphics.drawString(font, hammer.get(i), 24, 35 + (hammer.size() > 1 ? i * 9 : 4), VALUE_COLOUR, false);
+        int y = 56;
         if (!option.shaping().choices().isEmpty())
-            graphics.drawString(font, Component.translatable("feedback.jei.tool_table_part.slots", java.util.stream.Stream.concat(java.util.stream.Stream.of(option.shaping().slots().get(0)), option.shaping().choices().stream())
+            y = CardText.wrap(graphics, font, Component.translatable("feedback.jei.tool_table_part.slots", java.util.stream.Stream.concat(java.util.stream.Stream.of(option.shaping().slots().get(0)), option.shaping().choices().stream())
                     .map(sl -> Component.translatable("modular.feedback.slot." + sl.name()).getString()).collect(java.util.stream.Collectors.joining(", "))),
-                    1, 48, LABEL_COLOUR, false);
+                    1, y, WIDTH - 2, LABEL_COLOUR) + 2;
         if (option.forged()) {
-            graphics.drawWordWrap(font, Component.translatable("feedback.jei.tool_table_part.forged"), 1, 56, WIDTH - 50, LABEL_COLOUR);
+            CardText.wrap(graphics, font, Component.translatable("feedback.jei.tool_table_part.forged"), 1, y, WIDTH - 2, LABEL_COLOUR);
             return;
         }
         // The part's size: one square a cell of stock, rows as even as they go.
         int n = Math.max(1, option.cells());
         int perRow = n <= 3 ? n : (int) Math.ceil(Math.sqrt(n));
         for (int i = 0; i < n; i++) {
-            int px = 112 + i % perRow * CELL;
-            int py = 16 + i / perRow * CELL;
+            int px = 122 + i % perRow * CELL;
+            int py = 14 + i / perRow * CELL;
             graphics.fill(px, py, px + CELL - 1, py + CELL - 1, 0x30000000);
         }
-        graphics.drawWordWrap(font, Component.translatable("feedback.jei.tool_table_part.note"), 1, 56, WIDTH - 50, LABEL_COLOUR);
+        CardText.wrap(graphics, font, Component.translatable("feedback.jei.tool_table_part.note"), 1, y, WIDTH - 2, LABEL_COLOUR);
     }
 }

@@ -32,7 +32,7 @@ public class SeparationCategory implements IRecipeCategory<SeparationCategory.Ca
 
     static final RecipeType<Card> TYPE = RecipeType.create("feedback", "separation", Card.class);
 
-    private static final int WIDTH = 168, HEIGHT = 160, ROW = 11;
+    private static final int WIDTH = 168, HEIGHT = 196, ROW = 11;
 
     private final IDrawable icon;
 
@@ -89,8 +89,8 @@ public class SeparationCategory implements IRecipeCategory<SeparationCategory.Ca
     @Override
     public void draw(Card card, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX, double mouseY) {
         Font font = Minecraft.getInstance().font;
-        graphics.drawString(font, Component.translatable("material." + card.id().getNamespace() + "." + card.id().getPath())
-                .getString().toUpperCase(Locale.ROOT), 1, 1, 0xFF3F3F3F, false);
+        CardText.title(graphics, font, Component.translatable("material." + card.id().getNamespace() + "." + card.id().getPath())
+                .getString().toUpperCase(Locale.ROOT), 1, 1, WIDTH - 22, 0xFF3F3F3F);
         graphics.fill(1, 22, WIDTH - 1, 23, 0x40000000);
         Material m = card.material();
         int y = 28;

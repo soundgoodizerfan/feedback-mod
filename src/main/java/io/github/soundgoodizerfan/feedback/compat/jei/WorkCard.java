@@ -60,7 +60,7 @@ final class WorkCard {
     static void draw(GuiGraphics graphics, Operation operation, Ingredient input, int work,
                      String hardnessKey, St hardness, ItemStack result, String lastKey, String lastValue) {
         Font font = Minecraft.getInstance().font;
-        graphics.drawString(font, result.getHoverName().getString().toUpperCase(Locale.ROOT), 1, 1, TITLE_COLOUR, false);
+        CardText.title(graphics, font, result.getHoverName().getString().toUpperCase(Locale.ROOT), 1, 1, WIDTH - 2, TITLE_COLOUR);
         // A hairline under the title so the card reads as a headed entry rather than loose lines.
         graphics.fill(1, 11, WIDTH - 1, 12, RULE_COLOUR);
 

@@ -42,7 +42,9 @@ public class PressCategory implements IRecipeCategory<PressCategory.Card> {
                        float peakPressure, float burnRate) {
     }
 
-    private static final int WIDTH = 168, HEIGHT = 78 + ReachCard.HEIGHT;
+    private static final int WIDTH = 192, HEIGHT = 100 + ReachCard.HEIGHT;
+    /** Where the figures end, short of the output slot's column. */
+    private static final int TEXT_END = 170;
     private static final int TITLE_COLOUR = 0xFF3F3F3F, LABEL_COLOUR = 0xFF7A7A7A, VALUE_COLOUR = 0xFF262626;
 
     private final IDrawable icon;
@@ -86,24 +88,25 @@ public class PressCategory implements IRecipeCategory<PressCategory.Card> {
         Cartridge reference = Cartridge.reference(9);
         round.set(FWeapons.CARTRIDGE.get(), new Cartridge(9, reference.caseMaterial(), card.propellant(),
                 GunTuning.GUN_CHARGE_NOMINAL, reference.projectile()));
-        builder.addOutputSlot(143, 31).setOutputSlotBackground().addItemStack(round);
+        builder.addOutputSlot(175, 31).setOutputSlotBackground().addItemStack(round);
     }
 
     @Override
     public void draw(Card card, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX, double mouseY) {
         Font font = Minecraft.getInstance().font;
-        graphics.drawString(font, Component.translatable("material." + card.propellant().getNamespace() + "."
-                + card.propellant().getPath()).getString().toUpperCase(java.util.Locale.ROOT), 1, 1, TITLE_COLOUR, false);
+        CardText.title(graphics, font, Component.translatable("material." + card.propellant().getNamespace() + "."
+                + card.propellant().getPath()).getString().toUpperCase(java.util.Locale.ROOT), 1, 1, WIDTH - 2, TITLE_COLOUR);
         graphics.fill(1, 11, WIDTH - 1, 12, 0x40000000);
         row(graphics, font, 18, "feedback.jei.press.peak", Readout.number(card.peakPressure()) + " Pu");
         row(graphics, font, 30, "feedback.jei.press.burn", Readout.number(card.burnRate()) + " per m");
         row(graphics, font, 42, "feedback.jei.press.charge", GunTuning.GUN_CHARGE_NOMINAL + " nominal, " + GunTuning.GUN_CHARGE_MAX + " most");
-        graphics.drawString(font, "at " + Math.round(GunTuning.GUN_CHARGE_REF_BORE_MM) + " mm (more in a wider case)", 24, 51, LABEL_COLOUR, false);
-        graphics.drawString(font, Component.translatable("feedback.jei.press.note"), 24, 62, LABEL_COLOUR, false);
-        ReachCard.draw(graphics, WIDTH, 78, io.github.soundgoodizerfan.feedback.instrument.Quantity.PRESSURE, LABEL_COLOUR, VALUE_COLOUR);
+        int y = CardText.wrap(graphics, font, Component.literal("at " + Math.round(GunTuning.GUN_CHARGE_REF_BORE_MM) + " mm (more in a wider case)"),
+                24, 54, WIDTH - 24, LABEL_COLOUR);
+        CardText.wrap(graphics, font, Component.translatable("feedback.jei.press.note"), 24, y + 1, WIDTH - 24, LABEL_COLOUR);
+        ReachCard.draw(graphics, WIDTH, 100, io.github.soundgoodizerfan.feedback.instrument.Quantity.PRESSURE, LABEL_COLOUR, VALUE_COLOUR);
     }
 
     private static void row(GuiGraphics graphics, Font font, int y, String key, String value) {
-        CardText.row(graphics, font, WIDTH, 24, y, Component.translatable(key), value, LABEL_COLOUR, VALUE_COLOUR);
+        CardText.row(graphics, font, TEXT_END, 24, y, Component.translatable(key), value, LABEL_COLOUR, VALUE_COLOUR);
     }
 }

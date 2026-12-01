@@ -9,7 +9,7 @@ import mezz.jei.api.runtime.IJeiRuntime;
 
 import net.minecraft.resources.ResourceLocation;
 
-/** What the GUI shot tool ({@code client/GuiShot}) asks of JEI: the recipe categories there are, and a category's screen opened. Client only. */
+/** What the dev tool ({@code client/devtool}) asks of JEI: the recipe categories there are, and a category's screen opened. Client only. */
 public final class JeiShots {
 
     private JeiShots() {

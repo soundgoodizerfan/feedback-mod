@@ -34,7 +34,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
  */
 final class ThermalCard {
 
-    static final int HEIGHT = 190;
+    static final int HEIGHT = 220;
     private static final int WIDTH = 168, MAX_ROWS = 3, TOP = 14, VALUE_X = 72, CONTAINERS_PER_LINE = WIDTH / 18;
     private static final int TITLE_COLOUR = 0xFF3F3F3F, LABEL_COLOUR = 0xFF7A7A7A, VALUE_COLOUR = 0xFF262626, SPOIL_COLOUR = 0xFF8A2B12;
 
@@ -200,7 +200,7 @@ final class ThermalCard {
 
     static void draw(ThermalProcess p, IRecipeSlotsView slots, GuiGraphics graphics) {
         Font font = Minecraft.getInstance().font;
-        graphics.drawString(font, title(p).toUpperCase(Locale.ROOT), 1, 1, TITLE_COLOUR, false);
+        CardText.title(graphics, font, title(p).toUpperCase(Locale.ROOT), 1, 1, WIDTH - 2, TITLE_COLOUR);
         int containers = ThermalContainers.of(p).size();
         if (containers > 0)
             graphics.drawString(font, t("feedback.jei.containers"), 1, containersY(containers) - 10, LABEL_COLOUR, false);
@@ -209,10 +209,15 @@ final class ThermalCard {
                 slots.getSlotViews(RecipeIngredientRole.OUTPUT).size()));
         int y = TOP + 18 * Math.max(1, slotRows) + 4;
         for (Row r : rows(p, shownForm(p, slots))) {
+            if (r.value.isEmpty()) {
+                y = CardText.wrap(graphics, font, Component.literal(r.label), 1, y, WIDTH - 2, LABEL_COLOUR);
+                continue;
+            }
             graphics.drawString(font, r.label, 1, y, LABEL_COLOUR, false);
-            if (!r.value.isEmpty())
-                graphics.drawString(font, r.value, VALUE_X, y, r.colour, false);
-            y += 10;
+            // A label wider than its column pushes the value to the next line.
+            if (font.width(r.label) >= VALUE_X - 1)
+                y += CardText.LINE;
+            y = CardText.wrap(graphics, font, Component.literal(r.value), VALUE_X, y, WIDTH - VALUE_X - 1, r.colour);
         }
     }
 
