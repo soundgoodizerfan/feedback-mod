@@ -42,16 +42,17 @@ body { -webkit-font-smoothing: none; font-smooth: never; }
   .md-sidebar--primary .md-nav__link--active, .md-sidebar--primary .md-nav__item .md-nav__link--active { color: #ffff55; }
 }
 
-/* Sizes. The root is nine tenths of the theme's own at each width, which scales header, columns and spacing together. */
-html { font-size: 112.5%; }
-@media screen and (min-width: 100em) { html { font-size: 123.75%; } }
-@media screen and (min-width: 125em) { html { font-size: 135%; } }
-.md-typeset { font-size: 18px; line-height: 1.6; }
-.md-typeset h1 { font-size: 36px; }
-.md-typeset h2 { font-size: 27px; }
-.md-typeset h3 { font-size: 18px; }
+/* Sizes. The page window takes most of the screen; text is small so more fits at once. */
+html { font-size: 106.25%; }
+@media screen and (min-width: 125em) { html { font-size: 118.75%; } }
+.md-grid { max-width: min(96vw, 96rem); }
+@media screen and (min-width: 60em) { .md-sidebar { width: 11rem; } }
+.md-typeset { font-size: 15px; line-height: 1.5; }
+.md-typeset h1 { font-size: 30px; }
+.md-typeset h2 { font-size: 22.5px; }
+.md-typeset h3 { font-size: 15px; }
 .md-typeset table:not([class]), .md-typeset pre, .md-typeset code { font-size: 1em; }
-.mcr-box { font-size: 14.4px; width: 14rem; }
-.mcr-box strong { font-size: 18px; }
-.md-typeset .mcr figcaption, .md-typeset figure.mcr-screen figcaption { font-size: 14.4px; }
-.md-sidebar .md-nav { font-size: 14.4px; }
+.mcr-box { font-size: 13.5px; width: 13rem; }
+.mcr-box strong { font-size: 15px; }
+.md-typeset .mcr figcaption, .md-typeset figure.mcr-screen figcaption { font-size: 13.5px; }
+.md-sidebar .md-nav { font-size: 13.5px; }
