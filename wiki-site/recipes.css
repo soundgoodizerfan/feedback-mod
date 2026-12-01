@@ -1,0 +1,26 @@
+/* Recipe panels, pictures and sortable tables. Panel pictures are drawn by the game; slots are laid over them. */
+.mcr-list { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1rem; margin: 1em 0; }
+.md-typeset .mcr { margin: 0; max-width: 100%; text-align: left; display: block; width: auto; }
+.md-typeset .mcr figcaption { margin: 0 0 .2rem; max-width: none; font-style: normal; font-size: .65rem; opacity: .75; }
+.mcr-scroll { overflow-x: auto; }
+.mcr-panel { position: relative; }
+.md-typeset .mcr-panel img { image-rendering: pixelated; max-width: none; cursor: default; }
+.md-typeset .mcr-back { position: absolute; inset: 0; width: 100%; height: 100%; }
+.md-typeset .mcr-slot { position: absolute; display: block; }
+.md-typeset .mcr-slot img { width: 100%; height: 100%; }
+.md-typeset a.mcr-slot[href] img { cursor: pointer; }
+.mcr-slot:hover::after { content: ""; position: absolute; inset: 0; background: rgba(255, 255, 255, .45); }
+.mcr-slot span { position: absolute; right: -1px; bottom: -3px; z-index: 1; color: #fff; font: bold 15px/1 monospace; text-shadow: 2px 2px 0 #3f3f3f; pointer-events: none; }
+.md-typeset .mcr-more { flex-basis: 100%; }
+
+#mcr-tip { position: fixed; z-index: 100; display: none; pointer-events: none; max-width: 22rem; padding: 5px 8px; background: rgba(16, 0, 16, .94); color: #fff; border: 2px solid #2a0a60; outline: 2px solid #100010; font: 15px/1.35 monospace; }
+
+/* A picture floated beside the text: ![Anvil](img/anvil.png){ .right } */
+.md-typeset img.right { float: right; margin: 0 0 1em 1em; max-width: min(40%, 20rem); }
+.md-typeset figure img { cursor: zoom-in; }
+#mcr-zoom { position: fixed; inset: 0; z-index: 99; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, .85); cursor: zoom-out; }
+#mcr-zoom img { max-width: 95vw; max-height: 95vh; }
+
+.md-typeset table:not([class]) th { cursor: pointer; }
+.md-typeset th[aria-sort="ascending"]::after { content: " \25B2"; }
+.md-typeset th[aria-sort="descending"]::after { content: " \25BC"; }

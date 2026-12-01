@@ -2,7 +2,14 @@ name: wiki
 on:
   push:
     branches: [main]
-    paths: ['wiki/**', 'mkdocs.yml', '.github/workflows/wiki.yml']
+    # Material files and form sprites colour pictures at build.
+    paths:
+      - 'wiki/**'
+      - 'wiki-site/**'
+      - 'src/main/resources/data/feedback/material/**'
+      - 'src/main/resources/assets/feedback/textures/item/form/**'
+      - 'mkdocs.yml'
+      - '.github/workflows/wiki.yml'
   workflow_dispatch:
 
 permissions:
@@ -25,7 +32,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install mkdocs-material==9.5.50
+      - run: pip install mkdocs-material==9.5.50 pillow==11.3.0
+      # The recipe export (scripts/wiki_export.sh) is a release asset; without it the wiki builds with no recipe panels.
+      - run: gh release download wiki-data --pattern wiki-data.tar.gz && tar -xzf wiki-data.tar.gz || echo "::warning::no recipe data"
+        env:
+          GH_TOKEN: ${{ github.token }}
       # MkDocs serves the site root from index.md; the wiki's front page is Home.md.
       - run: cp wiki/Home.md wiki/index.md
       - run: mkdocs build
