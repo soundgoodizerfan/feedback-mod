@@ -1,0 +1,53 @@
+{
+  "category": "thaumaturge:alchemy",
+  "name": "research.feedback.essentia_vent.title",
+  "parents": [
+    "thaumaturge:tubes"
+  ],
+  "column": 6,
+  "row": 0,
+  "icons": [
+    "feedback:essentia_vent"
+  ],
+  "stages": [
+    {
+      "text": "research.feedback.essentia_vent.stage_0",
+      "obtain": [
+        {
+          "items": [
+            "feedback:pressure_gauge"
+          ],
+          "amount": 1
+        }
+      ],
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:alchemy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.feedback.essentia_vent.stage_1",
+      "recipes": [
+        "feedback:essentia_vent"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:vinculum",
+      "amount": 3
+    }
+  ],
+  "complexity": 1
+}

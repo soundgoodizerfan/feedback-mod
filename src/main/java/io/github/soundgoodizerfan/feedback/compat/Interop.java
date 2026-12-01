@@ -1,0 +1,61 @@
+// Copyright (C) 2026 soundgoodizerfan
+// SPDX-License-Identifier: GPL-3.0-or-later
+package io.github.soundgoodizerfan.feedback.compat;
+
+import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.registry.FItems;
+
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.capabilities.Capabilities;
+
+/**
+ * Which of the mod's own items do nothing without another mod. Such an item is left out of the creative tabs (and so out of JEI) while
+ * that mod is absent, and its recipes carry the matching load condition. A new interop item is added here in the same change as its recipe.
+ * Items generated from another mod's material need no entry: they are not registered at all without it.
+ */
+public final class Interop {
+
+    public static final String THAUMATURGE = "thaumaturge";
+
+    private static Boolean energyMod;
+
+    private Interop() {
+    }
+
+    /** Whether {@code item} has nothing to work with in this pack. */
+    public static boolean hidden(Item item) {
+        if (item == FItems.ENERGY_FITTING.get())
+            return !energyModPresent();
+        return thaumaturge(item) && !ModList.get().isLoaded(THAUMATURGE);
+    }
+
+    private static boolean thaumaturge(Item item) {
+        return item == FItems.VIS_COIL.get() || item == FItems.VIS_TAP.get() || item == FItems.ESSENTIA_ADAPTER.get()
+                || item == FItems.ESSENTIA_VENT.get() || item == FItems.AURA_SENSOR.get() || item == FItems.TAINT_GLAZE.get();
+    }
+
+    /**
+     * Whether any other mod brings Forge Energy, which is what the Energy Fitting feeds. There is no one mod to ask for, so this looks for
+     * another mod's item that stores it. Asked once, after registration: during the first datapack load or later.
+     */
+    public static synchronized boolean energyModPresent() {
+        if (energyMod == null)
+            energyMod = BuiltInRegistries.ITEM.entrySet().stream().anyMatch(e -> {
+                ResourceLocation id = e.getKey().location();
+                if (id.getNamespace().equals(Feedback.MOD_ID) || id.getNamespace().equals(ResourceLocation.DEFAULT_NAMESPACE))
+                    return false;
+                try {
+                    return new ItemStack(e.getValue()).getCapability(Capabilities.EnergyStorage.ITEM) != null;
+                } catch (RuntimeException broken) {
+                    // Another mod's capability provider that cannot answer for a bare stack says nothing either way.
+                    Feedback.LOGGER.debug("interop: {} could not be asked for energy storage", id, broken);
+                    return false;
+                }
+            });
+        return energyMod;
+    }
+}

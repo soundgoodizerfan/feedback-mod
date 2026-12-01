@@ -675,7 +675,8 @@ public class FeedbackJeiPlugin implements IModPlugin {
     }
 
     private static void info(IRecipeRegistration registration, Item item, String key) {
-        registration.addIngredientInfo(item, Component.translatable("feedback.jei.info." + key));
+        if (!io.github.soundgoodizerfan.feedback.compat.Interop.hidden(item))
+            registration.addIngredientInfo(item, Component.translatable("feedback.jei.info." + key));
     }
 
     /**

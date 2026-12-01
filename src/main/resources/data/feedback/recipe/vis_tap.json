@@ -1,27 +1,49 @@
 {
-  "type": "feedback:engineering",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "vis": 50,
+  "research": {
+    "entry": "feedback:vis_tap"
+  },
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 2
+    }
+  ],
   "key": {
-    "P": { "item": "feedback:brass_plate" },
-    "T": { "item": "feedback:glass_tubing" },
-    "W": { "item": "feedback:copper_fine_wire" },
-    "L": { "item": "feedback:copper_wire" }
+    "V": {
+      "item": "thaumaturge:vis_resonator"
+    },
+    "W": {
+      "item": "feedback:copper_fine_wire"
+    },
+    "M": {
+      "item": "thaumaturge:mechanism_simple"
+    },
+    "P": {
+      "item": "feedback:brass_plate"
+    },
+    "L": {
+      "item": "feedback:copper_wire"
+    }
   },
   "pattern": [
-    " T ",
-    "WWW",
+    " V ",
+    "WMW",
     "PLP"
   ],
   "result": {
-    "count": 1,
-    "id": "feedback:vis_tap"
-  },
-  "tool": [
-    { "ability": "feedback:driver", "wear": 1 }
-  ],
-  "fasteners": {
-    "count": 2,
-    "floor": 1,
-    "forms": ["screw"]
-  },
-  "school": "electrical:2"
+    "id": "feedback:vis_tap",
+    "count": 1
+  }
 }

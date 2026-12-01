@@ -1,0 +1,53 @@
+{
+  "category": "thaumaturge:basics",
+  "name": "research.feedback.taint_glaze.title",
+  "parents": [
+    "thaumaturge:flux"
+  ],
+  "column": -3,
+  "row": -3,
+  "icons": [
+    "feedback:taint_glaze"
+  ],
+  "stages": [
+    {
+      "text": "research.feedback.taint_glaze.stage_0",
+      "obtain": [
+        {
+          "items": [
+            "feedback:glazed_ceramic"
+          ],
+          "amount": 1
+        }
+      ],
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:alchemy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.feedback.taint_glaze.stage_1",
+      "recipes": [
+        "feedback:taint_glaze"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 5
+    }
+  ],
+  "complexity": 1
+}
