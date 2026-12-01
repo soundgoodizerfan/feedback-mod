@@ -33,7 +33,7 @@ public class OreVeinCategory implements IRecipeCategory<OreVein> {
 
     static final RecipeType<OreVein> TYPE = RecipeType.create("feedback", "ore_vein", OreVein.class);
 
-    private static final int WIDTH = 168, HEIGHT = 126;
+    private static final int WIDTH = 168, HEIGHT = 200;
     private static final int TITLE_COLOUR = 0xFF3F3F3F, LABEL_COLOUR = 0xFF7A7A7A, VALUE_COLOUR = 0xFF262626;
 
     private final IDrawable icon;
@@ -94,28 +94,22 @@ public class OreVeinCategory implements IRecipeCategory<OreVein> {
     @Override
     public void draw(OreVein vein, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX, double mouseY) {
         Font font = Minecraft.getInstance().font;
-        graphics.drawString(font, stack(vein.ore()).getHoverName().getString().toUpperCase(Locale.ROOT), 1, 1, TITLE_COLOUR, false);
+        CardText.title(graphics, font, stack(vein.ore()).getHoverName().getString().toUpperCase(Locale.ROOT), 1, 1, WIDTH - 2, TITLE_COLOUR);
         List<String> layers = new ArrayList<>();
         layers.add(Component.translatable("feedback.jei.ore_vein.core").getString());
         vein.layers().cap().ifPresent(z -> layers.add(Component.translatable("feedback.jei.ore_vein.cap").getString()));
         vein.layers().rim().ifPresent(z -> layers.add(Component.translatable("feedback.jei.ore_vein.rim").getString()));
         vein.layers().scatter().forEach(z -> layers.add(Component.translatable("feedback.jei.ore_vein.scatter").getString()));
         int y = 36;
-        row(graphics, font, y, "feedback.jei.ore_vein.layers", String.join(", ", layers));
-        y += 10;
-        row(graphics, font, y, "feedback.jei.ore_vein.depth", "Y " + vein.minY() + " .. " + vein.maxY()
+        y = row(graphics, font, y, "feedback.jei.ore_vein.layers", String.join(", ", layers));
+        y = row(graphics, font, y, "feedback.jei.ore_vein.depth", "Y " + vein.minY() + " .. " + vein.maxY()
                 + (vein.triangle() ? " (mid)" : ""));
-        y += 10;
-        row(graphics, font, y, "feedback.jei.ore_vein.size", vein.radius() + " x " + vein.thickness() + " blocks");
-        y += 10;
-        row(graphics, font, y, "feedback.jei.ore_vein.density", Readout.number(vein.density() * 100f) + "%");
-        y += 10;
-        row(graphics, font, y, "feedback.jei.ore_vein.rarity", rarity(vein));
-        y += 10;
+        y = row(graphics, font, y, "feedback.jei.ore_vein.size", vein.radius() + " x " + vein.thickness() + " blocks");
+        y = row(graphics, font, y, "feedback.jei.ore_vein.density", Readout.number(vein.density() * 100f) + "%");
+        y = row(graphics, font, y, "feedback.jei.ore_vein.rarity", rarity(vein));
         if (vein.province().isPresent()) {
-            row(graphics, font, y, "feedback.jei.ore_vein.province", Component.translatable(
+            y = row(graphics, font, y, "feedback.jei.ore_vein.province", Component.translatable(
                     "feedback.ore_province." + vein.province().get()).getString());
-            y += 10;
         }
         if (!vein.biomeWeights().isEmpty()) {
             List<String> biomes = new ArrayList<>();
@@ -123,16 +117,14 @@ public class OreVeinCategory implements IRecipeCategory<OreVein> {
                 biomes.add(bw.biome().location().getPath() + " x" + Readout.number(bw.factor()));
             if (vein.biomeDefault() != 1f)
                 biomes.add("else x" + Readout.number(vein.biomeDefault()));
-            row(graphics, font, y, "feedback.jei.ore_vein.biomes", String.join(", ", biomes));
-            y += 10;
+            y = row(graphics, font, y, "feedback.jei.ore_vein.biomes", String.join(", ", biomes));
         }
         if (!vein.companions().isEmpty()) {
             List<String> names = new ArrayList<>();
             for (OreVein.Companion companion : vein.companions())
                 ClientTable.ORE_VEINS.get().stream().filter(v -> v.id().filter(companion.vein()::equals).isPresent()).findFirst()
                         .ifPresent(v -> names.add(stack(v.ore()).getHoverName().getString()));
-            row(graphics, font, y, "feedback.jei.ore_vein.companions", String.join(", ", names));
-            y += 10;
+            y = row(graphics, font, y, "feedback.jei.ore_vein.companions", String.join(", ", names));
         }
         row(graphics, font, y, "feedback.jei.ore_vein.dimension", String.join(", ",
                 vein.dimensions().stream().map(ResourceLocation::getPath).toList()));
@@ -153,8 +145,9 @@ public class OreVeinCategory implements IRecipeCategory<OreVein> {
         return Component.translatable("feedback.jei.ore_vein.rarity." + word).getString() + " (" + Readout.number((float) share) + "%)";
     }
 
-    private static void row(GuiGraphics graphics, Font font, int y, String labelKey, String value) {
+    /** A label and its value wrapped in the column beside it; the y the next row goes at. */
+    private static int row(GuiGraphics graphics, Font font, int y, String labelKey, String value) {
         graphics.drawString(font, Component.translatable(labelKey), 1, y, LABEL_COLOUR, false);
-        graphics.drawString(font, value, 60, y, VALUE_COLOUR, false);
+        return CardText.wrap(graphics, font, Component.literal(value), 60, y, WIDTH - 61, VALUE_COLOUR);
     }
 }

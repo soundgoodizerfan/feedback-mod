@@ -86,7 +86,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
     @Nullable
     private static IJeiRuntime runtime;
 
-    /** The live JEI runtime, or null before JEI has started (for the GUI shot tool, {@code client/GuiShot}). */
+    /** The live JEI runtime, or null before JEI has started (for the dev tool, {@code client/devtool}). */
     @Nullable
     static IJeiRuntime runtime() {
         return runtime;

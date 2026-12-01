@@ -26,7 +26,7 @@ public class GunOptionCategory implements IRecipeCategory<GunOption> {
 
     static final RecipeType<GunOption> TYPE = RecipeType.create("feedback", "gun_option", GunOption.class);
 
-    private static final int WIDTH = 168, HEIGHT = 80;
+    private static final int WIDTH = 168, HEIGHT = 110;
     private static final int TITLE_COLOUR = 0xFF3F3F3F, VALUE_COLOUR = 0xFF262626;
 
     private final IDrawable icon;
@@ -68,15 +68,16 @@ public class GunOptionCategory implements IRecipeCategory<GunOption> {
     @Override
     public void draw(GunOption o, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX, double mouseY) {
         Font font = Minecraft.getInstance().font;
-        graphics.drawString(font, Component.translatable(o.langKey()).getString().toUpperCase(Locale.ROOT), 1, 1, TITLE_COLOUR, false);
+        CardText.title(graphics, font, Component.translatable(o.langKey()).getString().toUpperCase(Locale.ROOT), 1, 1, WIDTH - 2, TITLE_COLOUR);
         List<Component> lines = new ArrayList<>();
         lines.add(Component.translatable("feedback.jei.gun_option.slot", o.slot()));
         lines.add(Component.translatable("feedback.jei.gun_option.part", o.part()));
         lines.add(Component.translatable("feedback.jei.gun_option.metal", fmt(o.metalMb())));
         lines.add(Component.translatable("feedback.jei.gun_option.reads." + o.form()));
         if (!o.trait().isEmpty()) lines.add(Component.translatable("feedback.jei.gun_option.trait", o.trait().replace('_', ' ')));
-        for (int i = 0; i < lines.size(); i++)
-            graphics.drawString(font, lines.get(i), 1 + (i / 6) * 84, 14 + (i % 6) * 11, VALUE_COLOUR, false);
+        int y = 14;
+        for (Component line : lines)
+            y = CardText.wrap(graphics, font, line, 1, y, WIDTH - 2, VALUE_COLOUR) + 1;
     }
 
     private static String pct(float f) {

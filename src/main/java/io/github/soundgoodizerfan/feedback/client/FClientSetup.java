@@ -335,6 +335,15 @@ public class FClientSetup {
         event.registerFluidType(moltenFluid(0xFFFFD8A0), FFluidTypes.CRYOLITE_BATH.get());
         event.registerFluidType(waterTinted(0xFFB070E8), FFluidTypes.TELEPORTANT.get());
         event.registerFluidType(waterTinted(0x88C9A0F0), FFluidTypes.UNSTABLE_SOLVENT_VAPOUR.get());
+        event.registerFluidType(waterTinted(0x99DFE9EE), FFluidTypes.ETHANOL.get());
+        event.registerFluidType(waterTinted(0x88E6EEF2), FFluidTypes.ACETONE.get());
+        event.registerFluidType(waterTinted(0xCCE8E4D0), FFluidTypes.GLYCEROL.get());
+        event.registerFluidType(waterTinted(0xDDEFE9C8), FFluidTypes.NITROGLYCERIN.get());
+        event.registerFluidType(waterTinted(0xFFE8E0A0), FFluidTypes.OSMIUM_TETROXIDE.get());
+        event.registerFluidType(waterTinted(0x33F0E8FF), FFluidTypes.HELIUM.get());
+        event.registerFluidType(waterTinted(0xCC69E0E0), FFluidTypes.LIQUID_WISP_GAS.get());
+        event.registerFluidType(moltenFluid(0xFFD9541E), FFluidTypes.MAGMA_MELT.get());
+        event.registerFluidType(moltenFluid(0xFFF2902C), FFluidTypes.MAGMA_MELT_RICH.get());
         io.github.soundgoodizerfan.feedback.registry.Liquors.types().forEach((id, type) ->
                 event.registerFluidType(liquorFluid(io.github.soundgoodizerfan.feedback.registry.Liquors.tint(id)), type.get()));
         io.github.soundgoodizerfan.feedback.registry.DyeFluids.types().forEach((color, type) ->

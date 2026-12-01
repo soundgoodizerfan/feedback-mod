@@ -47,15 +47,17 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.ClientHooks;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
 
 import org.joml.Matrix4f;
 import org.joml.Matrix4fStack;
@@ -71,6 +73,8 @@ public final class WikiExport {
     /** Pixels per GUI pixel; the page scales pictures up unsmoothed. A panel is flat GUI art and loses nothing at one; a block's render wants two. */
     private static final int PANEL_SCALE = 1, ICON_SCALE = 2;
     private static final int PROGRESS_EVERY = 500;
+    /** GUI pixels watched past a panel's right and bottom edges for a card drawing outside itself. */
+    private static final int SPILL = 96;
     private static final int MAX_ALTERNATIVES = 64;
     private static final long TICK_BUDGET_NANOS = 40_000_000L;
     private static final Set<String> NAMESPACES = Set.of(Feedback.MOD_ID, "minecraft");
@@ -85,7 +89,12 @@ public final class WikiExport {
     private final Map<String, Map<String, Object>> recipes = new TreeMap<>();
     private final Map<ResourceLocation, ResourceLocation> materialOf = new HashMap<>();
     private final List<String> problems = new ArrayList<>();
+    private final Map<String, Spill> spills = new TreeMap<>();
     private int next, skipped;
+
+    /** A category's cards that draw past their own edge: how many, the furthest (GUI pixels) and one of them. */
+    private record Spill(int cards, int right, int bottom, String example) {
+    }
 
     private static WikiExport running;
 
@@ -217,7 +226,8 @@ public final class WikiExport {
         }
         // An empty override draws the slot's frame and nothing in it.
         drawn.forEach(IRecipeSlotDrawable::createDisplayOverrides);
-        String panel = picture("panels", border.getWidth(), border.getHeight(), PANEL_SCALE, graphics -> {
+        int[] spill = new int[2];
+        String panel = picture("panels", border.getWidth(), border.getHeight(), PANEL_SCALE, spill, graphics -> {
             layout.setPosition(left, top);
             layout.drawRecipe(graphics, -10000, -10000);
         });
@@ -232,6 +242,11 @@ public final class WikiExport {
         entry.put("panel", panel);
         entry.put("slots", slots);
         recipes.put(id, entry);
+        if (spill[0] > 0 || spill[1] > 0) {
+            String example = id;
+            spills.merge(uid, new Spill(1, spill[0], spill[1], example), (a, b) -> new Spill(a.cards() + 1,
+                    Math.max(a.right(), b.right()), Math.max(a.bottom(), b.bottom()), b.bottom() > a.bottom() ? b.example() : a.example()));
+        }
     }
 
     /** {@code [icon, amount]} for an ingredient, or null for another mod's. */
@@ -253,16 +268,29 @@ public final class WikiExport {
             if (!(value instanceof ItemStack stack) || !flat(stack.copyWithCount(1), out)) {
                 IIngredientRenderer<V> renderer = runtime.getIngredientManager().getIngredientRenderer(typed.getType());
                 @SuppressWarnings("unchecked")
-                V one = value instanceof ItemStack stack ? (V) stack.copyWithCount(1)
-                        // The renderer fills a tank by the amount: a full one shows the fluid, whatever this recipe takes.
-                        : value instanceof FluidStack fluid ? (V) fluid.copyWithAmount(FluidType.BUCKET_VOLUME) : value;
-                out.put("icon", picture("icons", renderer.getWidth(), renderer.getHeight(), ICON_SCALE, graphics -> renderer.render(graphics, one)));
+                V one = value instanceof ItemStack stack ? (V) stack.copyWithCount(1) : value;
+                Consumer<GuiGraphics> draw = value instanceof FluidStack fluid ? graphics -> fluid(graphics, fluid)
+                        : graphics -> renderer.render(graphics, one);
+                out.put("icon", picture("icons", renderer.getWidth(), renderer.getHeight(), ICON_SCALE, null, draw));
             }
             known = icons.size();
             icons.add(out);
             iconIndex.put(key, known);
         }
         return new int[] { known, (int) Math.min(amount, Integer.MAX_VALUE) };
+    }
+
+    /** A fluid as a full square of its still sprite in its tint; JEI's own renderer leaves nothing in an off-screen picture. */
+    private void fluid(GuiGraphics graphics, FluidStack stack) {
+        IClientFluidTypeExtensions look = IClientFluidTypeExtensions.of(stack.getFluid());
+        ResourceLocation still = look.getStillTexture(stack);
+        if (still == null) {
+            problems.add("fluid with no still texture: " + BuiltInRegistries.FLUID.getKey(stack.getFluid()));
+            return;
+        }
+        TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(still);
+        int tint = look.getTintColor(stack);
+        graphics.blit(0, 0, 0, 16, 16, sprite, (tint >> 16 & 255) / 255f, (tint >> 8 & 255) / 255f, (tint & 255) / 255f, (tint >>> 24) / 255f);
     }
 
     /** Whether {@code stack} draws as one form sprite in one colour; if so says which, for the site to tint. */
@@ -294,18 +322,23 @@ public final class WikiExport {
         return true;
     }
 
-    /** Draws into an off-screen target of {@code width} by {@code height} GUI pixels and saves it, named by its content; the file name. */
-    private String picture(String folder, int width, int height, int scale, Consumer<GuiGraphics> draw) {
+    /**
+     * Draws into an off-screen target of {@code width} by {@code height} GUI pixels and saves it, named by its content; the file name. With
+     * {@code spill}, also draws a margin past the right and bottom edges, left out of the picture, and writes there how far anything reached.
+     */
+    private String picture(String folder, int width, int height, int scale, int[] spill, Consumer<GuiGraphics> draw) {
         Minecraft mc = Minecraft.getInstance();
-        TextureTarget target = new TextureTarget(width * scale, height * scale, true, Minecraft.ON_OSX);
+        int canvasWidth = width + (spill == null ? 0 : SPILL), canvasHeight = height + (spill == null ? 0 : SPILL);
+        TextureTarget target = new TextureTarget(canvasWidth * scale, canvasHeight * scale, true, Minecraft.ON_OSX);
         Matrix4fStack view = RenderSystem.getModelViewStack();
         RenderSystem.backupProjectionMatrix();
         view.pushMatrix();
-        try (NativeImage image = new NativeImage(width * scale, height * scale, false)) {
+        try (NativeImage canvas = new NativeImage(canvasWidth * scale, canvasHeight * scale, false);
+                NativeImage image = new NativeImage(width * scale, height * scale, false)) {
             target.setClearColor(0, 0, 0, 0);
             target.clear(Minecraft.ON_OSX);
             target.bindWrite(true);
-            RenderSystem.setProjectionMatrix(new Matrix4f().setOrtho(0, width, height, 0, 1000, ClientHooks.getGuiFarPlane()),
+            RenderSystem.setProjectionMatrix(new Matrix4f().setOrtho(0, canvasWidth, canvasHeight, 0, 1000, ClientHooks.getGuiFarPlane()),
                     VertexSorting.ORTHOGRAPHIC_Z);
             view.translation(0, 0, 10000 - ClientHooks.getGuiFarPlane());
             RenderSystem.applyModelViewMatrix();
@@ -314,8 +347,16 @@ public final class WikiExport {
             draw.accept(graphics);
             graphics.flush();
             RenderSystem.bindTexture(target.getColorTextureId());
-            image.downloadTexture(0, false);
-            image.flipY();
+            canvas.downloadTexture(0, false);
+            canvas.flipY();
+            canvas.copyRect(image, 0, 0, 0, 0, image.getWidth(), image.getHeight(), false, false);
+            if (spill != null)
+                for (int y = 0; y < canvas.getHeight(); y++)
+                    for (int x = 0; x < canvas.getWidth(); x++)
+                        if ((x >= image.getWidth() || y >= image.getHeight()) && (canvas.getPixelRGBA(x, y) >>> 24) != 0) {
+                            spill[0] = Math.max(spill[0], x / scale - width + 1);
+                            spill[1] = Math.max(spill[1], y / scale - height + 1);
+                        }
             byte[] png = image.asByteArray();
             String file = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-1").digest(png), 0, 8) + ".png";
             Files.write(out.resolve(folder).resolve(file), png);
@@ -344,6 +385,8 @@ public final class WikiExport {
         report.add("wiki export: " + recipes.size() + " recipes in " + categories.size() + " categories, " + icons.size() + " ingredients, "
                 + icons.stream().filter(i -> i.containsKey("form")).count() + " tinted at build, " + skipped + " skipped, " + problems.size() + " failed");
         report.addAll(problems.stream().limit(40).toList());
+        spills.forEach((uid, s) -> report.add("spill: " + uid + " " + s.cards() + " cards draw past the edge, up to " + s.right() + " right and "
+                + s.bottom() + " down, such as " + s.example()));
         return report;
     }
 }

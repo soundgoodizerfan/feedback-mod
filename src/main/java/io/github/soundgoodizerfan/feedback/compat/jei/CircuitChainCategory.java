@@ -46,7 +46,7 @@ public class CircuitChainCategory implements IRecipeCategory<CircuitChainCategor
     public record Card(ItemStack brick, ItemStack substrate, ItemStack dust, ItemStack board, ItemStack coherer,
                        List<ItemStack> solders, ItemStack pasted, ItemStack circuit) {}
 
-    private static final int WIDTH = 168, HEIGHT = 112;
+    private static final int WIDTH = 168, HEIGHT = 150;
     private static final int LABEL_COLOUR = 0xFF3F3F3F, NOTE_COLOUR = 0xFF7A7A7A;
     private static final int[] ROWS = {2, 26, 50, 74};
 
@@ -146,10 +146,13 @@ public class CircuitChainCategory implements IRecipeCategory<CircuitChainCategor
     public void draw(Card card, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX, double mouseY) {
         Font font = Minecraft.getInstance().font;
         for (int i = 0; i < ROWS.length; i++) {
-            graphics.drawString(font, Component.translatable("feedback.jei.circuit_chain.step" + (i + 1)), 1, ROWS[i] + 5, LABEL_COLOUR, false);
+            // The step's words keep left of the first slot, on two lines when long.
+            var words = font.split(Component.translatable("feedback.jei.circuit_chain.step" + (i + 1)), 61);
+            for (int line = 0; line < words.size() && line < 2; line++)
+                graphics.drawString(font, words.get(line), 1, ROWS[i] + (words.size() > 1 ? line * 9 : 5), LABEL_COLOUR, false);
             graphics.drawString(font, "->", 126, ROWS[i] + 5, NOTE_COLOUR, false);
         }
-        graphics.drawString(font, Component.translatable("feedback.jei.circuit_chain.note1"), 1, 98, NOTE_COLOUR, false);
-        graphics.drawString(font, Component.translatable("feedback.jei.circuit_chain.note2"), 1, 106, NOTE_COLOUR, false);
+        int y = CardText.wrap(graphics, font, Component.translatable("feedback.jei.circuit_chain.note1"), 1, 98, WIDTH - 2, NOTE_COLOUR);
+        CardText.wrap(graphics, font, Component.translatable("feedback.jei.circuit_chain.note2"), 1, y, WIDTH - 2, NOTE_COLOUR);
     }
 }

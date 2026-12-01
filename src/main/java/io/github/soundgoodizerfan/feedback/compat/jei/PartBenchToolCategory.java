@@ -51,7 +51,7 @@ public class PartBenchToolCategory implements IRecipeCategory<PartBenchToolCateg
     public record Card(ResourceLocation type, int form) {
     }
 
-    private static final int WIDTH = 168, HEIGHT = 184;
+    private static final int WIDTH = 232, HEIGHT = 302;
     /** Rows of slots in a column; a type with more roles than this (a gun) takes a second column. */
     private static final int ROWS = 8;
 
@@ -140,8 +140,8 @@ public class PartBenchToolCategory implements IRecipeCategory<PartBenchToolCateg
         if (type == null)
             return;
         Font font = Minecraft.getInstance().font;
-        graphics.drawString(font, BuiltInRegistries.ITEM.get(card.type()).getDescription().getString().toUpperCase(Locale.ROOT),
-                1, 1, TITLE_COLOUR, false);
+        CardText.title(graphics, font, BuiltInRegistries.ITEM.get(card.type()).getDescription().getString().toUpperCase(Locale.ROOT),
+                1, 1, WIDTH - 2, TITLE_COLOUR);
         graphics.fill(1, 11, WIDTH - 1, 12, 0x40000000);
         Map<String, Integer> roles = roles(type, card.form());
         int i = 0;

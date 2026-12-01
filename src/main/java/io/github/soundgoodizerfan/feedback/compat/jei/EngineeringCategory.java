@@ -73,7 +73,7 @@ public class EngineeringCategory implements IRecipeCategory<EngineeringCategory.
         }
     }
 
-    private static final int WIDTH = 168, HEIGHT = 196;
+    private static final int WIDTH = 168, HEIGHT = 250;
     private static final int TOOLS_Y = 76, ROW = 18, MAX_TOOLS = 4;
     private static final int TITLE_COLOUR = 0xFF3F3F3F, LABEL_COLOUR = 0xFF7A7A7A, VALUE_COLOUR = 0xFF262626;
 
@@ -202,7 +202,6 @@ public class EngineeringCategory implements IRecipeCategory<EngineeringCategory.
             List<ItemStack> stacks = ability == null ? List.of() : toolStacks(ability);
             builder.addSlot(RecipeIngredientRole.CATALYST, 1, y).setStandardSlotBackground().addItemStacks(stacks);
         }
-        y = TOOLS_Y + ROW * MAX_TOOLS;
         if (card.need().count() > 0) {
             List<ItemStack> fasteners = fastenerStacks(card.need().floor(), card.need().forms());
             builder.addSlot(RecipeIngredientRole.INPUT, 1, y).setStandardSlotBackground().addItemStacks(fasteners)
@@ -267,14 +266,13 @@ public class EngineeringCategory implements IRecipeCategory<EngineeringCategory.
             Component line = tool.hammerStrength() > 0f
                     ? Component.translatable("feedback.jei.engineering.tool_strength", name, tool.wear(), String.format(Locale.ROOT, "%.1f", tool.hammerStrength()))
                     : Component.translatable("feedback.jei.engineering.tool", name, tool.wear());
-            graphics.drawString(font, font.plainSubstrByWidth(line.getString(), WIDTH - 24), 22, y + 5, VALUE_COLOUR, false);
+            besideSlot(graphics, font, line, y);
         }
-        y = TOOLS_Y + ROW * MAX_TOOLS;
-        if (card.need().count() > 0)
-            graphics.drawString(font, font.plainSubstrByWidth(Component.translatable("feedback.jei.engineering.fasteners",
-                    Component.translatable("gui.feedback.engineering.label.fasteners"), card.need().count(), card.need().floor()).getString(), WIDTH - 24),
-                    22, y + 5, VALUE_COLOUR, false);
-        y += ROW + 2;
+        if (card.need().count() > 0) {
+            besideSlot(graphics, font, Component.translatable("feedback.jei.engineering.fasteners",
+                    Component.translatable("gui.feedback.engineering.label.fasteners"), card.need().count(), card.need().floor()), y);
+            y += ROW + 2;
+        }
         y = note(graphics, font, y, Component.translatable("feedback.jei.engineering.school", schoolName(card.school())), VALUE_COLOUR);
         if (card.carriesCircuit())
             y = note(graphics, font, y, Component.translatable("feedback.jei.engineering.circuit"), VALUE_COLOUR);
@@ -283,6 +281,13 @@ public class EngineeringCategory implements IRecipeCategory<EngineeringCategory.
             y = note(graphics, font, y, Component.translatable("feedback.jei.engineering.blueprint"), LABEL_COLOUR);
         if (card.generated())
             note(graphics, font, y, Component.translatable("feedback.jei.engineering.default_build"), LABEL_COLOUR);
+    }
+
+    /** The words beside a tool or fixings slot whose top is at {@code y}: one line centred on it, or two that fill its height. */
+    private static void besideSlot(GuiGraphics graphics, Font font, Component text, int y) {
+        var lines = font.split(text, WIDTH - 23);
+        for (int i = 0; i < lines.size() && i < 2; i++)
+            graphics.drawString(font, lines.get(i), 22, y + (lines.size() > 1 ? i * 9 : 5), VALUE_COLOUR, false);
     }
 
     private static int note(GuiGraphics graphics, Font font, int y, Component text, int colour) {

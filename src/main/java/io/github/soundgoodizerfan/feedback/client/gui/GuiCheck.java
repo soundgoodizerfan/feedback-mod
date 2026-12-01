@@ -12,7 +12,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.util.FormattedCharSequence;
 
 /**
- * A screen check for {@link GuiShot}: re-renders the screen that is open through a graphics object that
+ * A screen check for the dev tool's screen task ({@code client/devtool/ScreenTask}): re-renders the screen that is open through a graphics object that
  * records every string drawn (its box, after the pose's translate and scale), reports each pair of strings whose boxes overlap, and
  * lists each string with where it sits relative to the screen's top-left. It needs the game running with the screen open; it is not headless.
  */
@@ -77,7 +77,7 @@ public final class GuiCheck {
     }
 
     /** Re-renders {@code screen} once through a recording graphics and returns the report lines: a summary, then one line per overlap and per string. */
-    static List<String> report(Minecraft mc, Screen screen, int mx, int my) {
+    public static List<String> report(Minecraft mc, Screen screen, int mx, int my) {
         Recording g = new Recording(mc);
         screen.render(g, mx, my, 0f);
         // A string parked off the window (a screen hides a label that way) is not on screen, so it overlaps nothing.
