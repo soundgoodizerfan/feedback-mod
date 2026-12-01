@@ -3,7 +3,13 @@
 @font-face { font-family: "Minecraft"; src: url("fonts/minecraft-bold.otf") format("opentype"); font-weight: 700; font-display: swap; }
 [data-md-color-scheme="slate"] { --md-default-bg-color: #1d1d1d; --md-default-fg-color: #e8e8e8; --md-typeset-color: #e0e0e0; --md-primary-fg-color: #3b3b3b; --md-accent-fg-color: #ffff55; --md-typeset-a-color: #7fd4ff; --md-code-bg-color: #2b2b2b; }
 [data-md-color-scheme="default"] { --md-default-bg-color: #d8d8d8; --md-primary-fg-color: #5a5a5a; --md-typeset-a-color: #14507a; --md-code-bg-color: #c6c6c6; }
-.md-typeset h1, .md-typeset h2, .md-typeset h3, .md-header__title, .md-tabs__link, .md-typeset table:not([class]), .mcr-box strong, .md-typeset .mcr figcaption, #mcr-tip { font-family: "Minecraft", monospace; letter-spacing: .02em; }
+@font-face { font-family: "Minecraft Extra"; src: url("fonts/minecraft-extra.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Minecraft Mono"; src: url("fonts/minecraft-mono.ttf") format("truetype"); font-display: swap; }
+/* Every word on the page. Code keeps one width a character, so typed grids line up. */
+:root { --md-text-font-family: "Minecraft", "Minecraft Extra"; --md-code-font-family: "Minecraft Mono"; }
+body, button, input, select, textarea, .md-typeset, .md-typeset table:not([class]), #mcr-tip, .mcr-slot span { font-family: "Minecraft", "Minecraft Extra", monospace; }
+.md-typeset code, .md-typeset pre, .md-typeset kbd { font-family: "Minecraft Mono", monospace; }
+body { -webkit-font-smoothing: none; font-smooth: never; }
 .md-typeset h1, .md-typeset h2, .md-typeset h3 { color: var(--md-default-fg-color); text-shadow: 2px 2px 0 rgba(0, 0, 0, .45); font-weight: 700; }
 [data-md-color-scheme="default"] .md-typeset :is(h1, h2, h3) { text-shadow: 2px 2px 0 #fff; }
 .md-typeset h2 { border-bottom: 3px solid var(--md-default-fg-color--lightest); padding-bottom: .15em; }
