@@ -23,7 +23,6 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.util.FormattedCharSequence;
 
@@ -49,7 +48,7 @@ public class BrewingIngredientCategory implements IRecipeCategory<BrewingIngredi
     public static List<Card> cards(Map<ResourceLocation, Material> materials) {
         List<Card> out = new ArrayList<>();
         materials.forEach((id, m) -> {
-            if (m.potion().isPresent() && !m.items(id).isEmpty())
+            if (m.potion().isPresent() && !m.shownStacks(id).isEmpty())
                 out.add(new Card(id, m));
         });
         return out;
@@ -89,8 +88,7 @@ public class BrewingIngredientCategory implements IRecipeCategory<BrewingIngredi
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, Card card, IFocusGroup focuses) {
-        List<Item> items = new ArrayList<>(card.material().items(card.id()).values());
-        builder.addInputSlot(WIDTH - 19, 1).setStandardSlotBackground().addItemStacks(items.stream().map(ItemStack::new).toList());
+        builder.addInputSlot(WIDTH - 19, 1).setStandardSlotBackground().addItemStacks(card.material().shownStacks(card.id()));
     }
 
     @Override

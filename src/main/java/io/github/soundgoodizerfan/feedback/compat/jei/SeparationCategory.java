@@ -22,21 +22,9 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-/**
- * str(object='') -> str
-str(bytes_or_buffer[, encoding[, errors]]) -> str
-
-Create a new string object from the given object. If encoding or
-errors is specified, then the object must expose a data buffer
-that will be decoded using the given encoding and error handler.
-Otherwise, returns the result of object.__str__() (if defined)
-or repr(object).
-encoding defaults to 'utf-8'.
-errors defaults to 'strict'.
- */
+/** What each separator reads of a material, and for an ore what a pass reports to the concentrate. One card per material that any separator can tell apart; the slot is every item that is it. */
 public class SeparationCategory implements IRecipeCategory<SeparationCategory.Card> {
 
     public record Card(ResourceLocation id, Material material) {
@@ -55,7 +43,7 @@ public class SeparationCategory implements IRecipeCategory<SeparationCategory.Ca
     public static List<Card> cards(Map<ResourceLocation, Material> materials) {
         List<Card> out = new ArrayList<>();
         materials.forEach((id, m) -> {
-            if (m.separation().magnetic() || m.separation().diamagnetism() > 0f || m.separation().reflectivity().isPresent() && !m.items(id).isEmpty())
+            if (m.separation().magnetic() || m.separation().diamagnetism() > 0f || m.separation().reflectivity().isPresent() && !m.shownStacks(id).isEmpty())
                 out.add(new Card(id, m));
         });
         return out;
@@ -88,8 +76,7 @@ public class SeparationCategory implements IRecipeCategory<SeparationCategory.Ca
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, Card card, IFocusGroup focuses) {
-        List<Item> items = new ArrayList<>(card.material().items(card.id()).values());
-        builder.addInputSlot(WIDTH - 19, 1).setStandardSlotBackground().addItemStacks(items.stream().map(ItemStack::new).toList());
+        builder.addInputSlot(WIDTH - 19, 1).setStandardSlotBackground().addItemStacks(card.material().shownStacks(card.id()));
     }
 
     /** Lines the last row used: a row whose value will not sit beside its label puts it on a second line. */
