@@ -24,3 +24,17 @@
 .md-typeset table:not([class]) th { cursor: pointer; }
 .md-typeset th[aria-sort="ascending"]::after { content: " \25B2"; }
 .md-typeset th[aria-sort="descending"]::after { content: " \25BC"; }
+
+/* An item's icon before a link to its page. */
+.md-typeset img.mcr-ico { width: 1.25em; height: 1.25em; margin: -.2em .2em 0 0; vertical-align: middle; image-rendering: pixelated; }
+
+/* The side box of an item's page. */
+.mcr-box { float: right; clear: right; width: 11rem; margin: 0 0 1rem 1.2rem; padding: .6rem; text-align: center; font-size: .65rem; background: var(--md-code-bg-color); border: 1px solid var(--md-default-fg-color--lightest); border-radius: .2rem; }
+.mcr-box strong { display: block; font-size: .8rem; }
+.md-typeset .mcr-box img.mcr-big { width: 96px; height: 96px; margin: .6rem auto; display: block; image-rendering: pixelated; }
+.md-typeset .mcr-box dl { display: grid; grid-template-columns: auto 1fr; gap: .15rem .5rem; margin: 0; text-align: left; }
+.md-typeset .mcr-box dt { opacity: .7; margin: 0; }
+.md-typeset .mcr-box dd { margin: 0; }
+.mcr-box nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: .5rem; }
+@media screen and (max-width: 44.9em) { .mcr-box { float: none; width: auto; margin-left: 0; } }
+.md-typeset figure.mcr-screen img { image-rendering: pixelated; max-height: 26rem; width: auto; }

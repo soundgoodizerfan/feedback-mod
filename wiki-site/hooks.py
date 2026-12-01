@@ -1,6 +1,7 @@
 # Copyright (C) 2026 soundgoodizerfan
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""MkDocs hook: draws the mod's recipes on wiki pages from wiki-data/ (written by the game's recipe export).
+"""MkDocs hook: the wiki's sidebar from Home.md's groups, and from wiki-data/ (written by the game's export) recipe
+panels, item icons beside links, an item's side box and its block's screen picture.
 
 A fenced block places panels; each line is a recipe id, or an item id for every recipe that makes it:
 
@@ -15,6 +16,8 @@ a page uses are put in the site.
 import html
 import json
 import logging
+import os
+import posixpath
 import re
 import shutil
 from pathlib import Path
@@ -57,20 +60,146 @@ def on_config(config):
         ids_by_name.setdefault(icon["name"].lower(), set()).add(icon["id"])
     state.clear()
     state.update(data=data, by_output=by_output, ids_by_name=ids_by_name, colours={}, used={}, pages={}, trims={})
+    state.update(groups={}, titles={})
+    config["nav"] = navigation(Path(config["docs_dir"]))
+    logo = icon_named("engineering table")
+    if logo is not None:
+        config["theme"]["logo"] = config["theme"]["favicon"] = f"{PREFIX}/logo.png"
+        state["used"][f"{PREFIX}/logo.png"] = ("copy", DATA / "icons" / data["icons"][logo]["icon"])
     config["extra_css"].append(f"{PREFIX}/recipes.css")
+    theme = os.environ.get("WIKI_THEME")
+    if theme:
+        config["extra_css"].append(f"{PREFIX}/theme.css")
     config["extra_javascript"].append(f"{PREFIX}/recipes.js")
     return config
+
+
+# Home.md's sections that make the sidebar, in its order; the last is split by its bold group names.
+SECTIONS = ["Guides", "Systems", "Life, food and magic", "Blocks and items"]
+LINK = re.compile(r"\]\(([A-Za-z0-9_()%'-]+\.md)\)")
+
+
+def navigation(docs):
+    """The sidebar: each page once, under the narrowest Home group that links it."""
+    home = (docs / "Home.md").read_text()
+    parts = re.split(r"^## (.+?)\s*$", home, flags=re.M)
+    sections = dict(zip(parts[1::2], parts[2::2]))
+    taken = {"Home.md", "index.md"}
+
+    def pages(text, group):
+        found = []
+        for name in LINK.findall(text):
+            if name not in taken and (docs / name).exists():
+                taken.add(name)
+                found.append(name)
+                state["groups"][name] = group
+        return sorted(found)
+
+    groups = {}
+    # Guides, living things and the item groups claim their pages first; "Systems" takes what is left.
+    groups["Guides"] = pages(sections.get("Guides", ""), "Guides")
+    groups["Life, food and magic"] = pages(sections.get("Life, food and magic", ""), "Life, food and magic")
+    blocks = []
+    for line in sections.get("Blocks and items", "").splitlines():
+        named = re.match(r"\*\*(.+?):?\*\*", line)
+        if named:
+            label = named.group(1).rstrip(":")
+            found = pages(line, label)
+            if found:
+                blocks.append({label: found})
+    groups["Blocks and items"] = blocks
+    groups["Systems"] = pages(sections.get("Systems", ""), "Systems")
+    nav = [{"Home": "index.md" if (docs / "index.md").exists() else "Home.md"}]
+    nav += [{name: groups[name]} for name in SECTIONS if groups.get(name)]
+    other = sorted(f.name for f in docs.glob("*.md") if f.name not in taken)
+    if other:
+        nav.append({"Other": other})
+    return nav
 
 
 def on_files(files, config):
     for name in ("recipes.css", "recipes.js"):
         files.append(File.generated(config, f"{PREFIX}/{name}", abs_src_path=str(SITE / name)))
-    # Item name to the page titled after it, for slot links.
+    theme = os.environ.get("WIKI_THEME")
+    if theme:
+        files.append(File.generated(config, f"{PREFIX}/theme.css", abs_src_path=str(SITE / "themes" / f"{theme}.css")))
+    # Item name to the page titled after it, for slot and text links.
     for file in files.documentation_pages():
         title = heading(Path(file.abs_src_path).read_text()) if file.abs_src_path else None
         if title:
             state["pages"].setdefault(title.lower(), file.url)
+            state["titles"][file.url] = title
     return files
+
+
+def icon_named(name):
+    """The icon index of the item called name, the mod's own before vanilla's, or None."""
+    if "named" not in state:
+        icons, named = state["data"]["icons"], {}
+        for index, icon in enumerate(icons):
+            held = named.get(icon["name"].lower())
+            if held is None or icon["id"].startswith("feedback:") and not icons[held]["id"].startswith("feedback:"):
+                named[icon["name"].lower()] = index
+        state["named"] = named
+    return state["named"].get(name.lower())
+
+
+def image(index, page, kind, alt=""):
+    source = html.escape(get_relative_url(picture(index), page.url))
+    return f'<img class="{kind}" src="{source}" alt="{html.escape(alt)}" loading="lazy">'
+
+
+def on_page_content(content, page, config, files):
+    if not state["data"]["recipes"]:
+        return content
+
+    def decorate(match):
+        href, text = match.group(1), match.group(2)
+        if "<img" in text or "://" in href:
+            return match.group(0)
+        target = posixpath.normpath(posixpath.join("/", page.url, html.unescape(href))).strip("/")
+        title = state["titles"].get(target + "/") if target else None
+        index = icon_named(title) if title else None
+        if index is None:
+            return match.group(0)
+        return f'<a href="{href}">{image(index, page, "mcr-ico")}{text}</a>'
+
+    # Links to a whole page only; a link to a section keeps its plain words.
+    content = re.sub(r'<a href="([^"#]+)">(.*?)</a>', decorate, content, flags=re.S)
+    title = state["titles"].get(page.url)
+    index = icon_named(title) if title else None
+    if index is None:
+        return content
+    item = state["data"]["icons"][index]["id"]
+    rows = []
+    group = state["groups"].get(page.file.src_uri)
+    if group:
+        rows.append(f"<dt>Group</dt><dd>{html.escape(group)}</dd>")
+    rows.append(f"<dt>From</dt><dd>{'Feedback' if item.startswith('feedback:') else 'Minecraft'}</dd>")
+    jumps = [f'<a href="#{anchor}">{label}</a>' for anchor, label in
+             (("crafting", "Crafting"), ("obtaining", "Obtaining"), ("recipes", "Recipes"), ("using-it", "Using it"))
+             if f'id="{anchor}"' in content]
+    box = (f'<aside class="mcr-box"><strong>{html.escape(title)}</strong>{image(index, page, "mcr-big", title)}'
+           f'<dl>{"".join(rows)}</dl><nav>{"".join(jumps)}</nav></aside>')
+    content = re.sub(r"(</h1>)", lambda m: m.group(1) + box, content, count=1)
+    return screen(content, page, item, title)
+
+
+def screen(content, page, item, title):
+    """The block's screen, under "Using it" or else before the first section."""
+    name = item.partition(":")[2]
+    source = DATA / "screens" / f"{name}_s2.png"
+    if not item.startswith("feedback:") or not source.exists():
+        return content
+    target = f"{PREFIX}/screens/{name}.png"
+    state["used"][target] = ("copy", source)
+    figure = (f'<figure class="mcr-screen"><img src="{html.escape(get_relative_url(target, page.url))}" alt="{html.escape(title)} screen" '
+              f'loading="lazy"><figcaption>The {html.escape(title)} screen</figcaption></figure>')
+    placed, count = re.subn(r'(<h2 id="using-it">.*?</h2>)', lambda m: m.group(1) + figure, content, count=1, flags=re.S)
+    if count:
+        return placed
+    placed, count = re.subn(r"(<h2 )", lambda m: figure + m.group(1), content, count=1)
+    return placed if count else content + figure
 
 
 def heading(markdown):

@@ -19,7 +19,11 @@ import io.github.soundgoodizerfan.feedback.compat.jei.JeiShots;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
@@ -216,6 +220,8 @@ public final class DevTool {
         line = QUEUE.poll();
         if (line != null && line.getOrDefault("jei", "").endsWith("*"))
             expand();
+        if (line != null && line.get("task").equals("screens"))
+            expandScreens();
         if (line == null) {
             if (request != null) {
                 write(new File(request.getPath().replaceAll("\\.req$", ".done")), answer);
@@ -243,6 +249,30 @@ public final class DevTool {
         }
         if (expanded.isEmpty())
             answer.add("FAILED " + line.get("jei") + ": JEI has no such categories (is it up?)");
+        for (int i = expanded.size() - 1; i >= 0; i--)
+            QUEUE.addFirst(expanded.get(i));
+        line = QUEUE.poll();
+    }
+
+    /**
+     * {@code screens out=<folder>}: one cropped picture of the screen of every block of this mod that has one, named by the
+     * block, for the web wiki. A block that opens nothing when used by an empty hand is reported and skipped.
+     */
+    private static void expandScreens() {
+        List<Map<String, String>> expanded = new ArrayList<>();
+        BuiltInRegistries.BLOCK.entrySet().stream().sorted(java.util.Comparator.comparing(e -> e.getKey().location().toString())).forEach(e -> {
+            var id = e.getKey().location();
+            if (!id.getNamespace().equals(Feedback.MOD_ID) || !(e.getValue() instanceof EntityBlock holder))
+                return;
+            // A block gives its menu either from its block entity or as it is used; the second kind's menu is named after the block.
+            if (!(holder.newBlockEntity(BlockPos.ZERO, e.getValue().defaultBlockState()) instanceof MenuProvider) && !BuiltInRegistries.MENU.containsKey(id))
+                return;
+            Map<String, String> one = new LinkedHashMap<>();
+            one.put("task", id.toString());
+            one.put("out", line.get("out") + "/" + id.getPath());
+            one.put("crop", "1");
+            expanded.add(one);
+        });
         for (int i = expanded.size() - 1; i >= 0; i--)
             QUEUE.addFirst(expanded.get(i));
         line = QUEUE.poll();
