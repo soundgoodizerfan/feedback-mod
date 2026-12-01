@@ -916,20 +916,6 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
-    "feedback:bimetallic_strip": [
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:sensus"
-      },
-      {
-        "amount": 4,
-        "aspect": "thaumaturge:metallum"
-      },
-      {
-        "amount": 2,
-        "aspect": "thaumaturge:permutatio"
-      }
-    ],
     "feedback:bismuth_block": [
       {
         "amount": 53,
@@ -5434,6 +5420,20 @@
       {
         "amount": 3,
         "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:rod_mold": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:terra"
       }
     ],
     "feedback:rolling_mill": [

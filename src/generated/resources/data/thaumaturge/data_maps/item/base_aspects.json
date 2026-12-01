@@ -6206,6 +6206,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:bimetallic_strip": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:permutatio"
+      }
+    ],
     "feedback:bipod": [
       {
         "amount": 2,
