@@ -54,3 +54,4 @@ libs/
 
 # Recipe export for the web wiki (scripts/wiki_export.sh): tens of thousands of pictures
 /wiki-data/
+__pycache__/
