@@ -137,7 +137,7 @@ Which icons a card shows follows from what it asks for:
 | Water quench | Water Bucket |
 | Oil quench | Crucibles and furnaces |
 | Dip | Crucibles and furnaces able to reach its temperature; a potion soak shows none |
-| Freezing in a mold | The matching mold and the [Casting Basin](Casting.md#casting-basin) |
+| Freezing in a mold | A mold, the [Casting Basin](Casting.md#casting-basin) and the [Casting Table](Casting_Table.md) |
 
 A card with a single input and no puddling can also show the [Kiln Zone](Furnaces.md#kiln-zone), for open-air work that makes an item and asks for no particular fire or atmosphere, or a [buried campfire](Campfire.md#making-charcoal), for a cool airless card that makes an item and asks for no particular atmosphere. **Max rate** leaves every icon in place: a gently fired small vessel can hold a slow rate.
 

@@ -61,7 +61,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  * its own, and the pool cools by a fixed share of the gap per tick; give the pool a
  * {@code ThermalBody} mass when a heap's size should matter.
  */
-public class CastingBasinBlockEntity extends BaseContainerBlockEntity {
+public class CastingBasinBlockEntity extends BaseContainerBlockEntity implements io.github.soundgoodizerfan.feedback.process.MeltReceiver {
 
     public static final int SLOTS = 4;
 
@@ -124,6 +124,7 @@ public class CastingBasinBlockEntity extends BaseContainerBlockEntity {
     }
 
     /** Pours a held melt (a copper bucket) in as a vessel above would; returns the mB taken. */
+    @Override
     public int pourIn(FluidStack offered, Tu pourTu) {
         int took = hasMolds() ? fillMolds(offered, pourTu) : fillPool(offered, pourTu);
         if (took > 0)
@@ -138,23 +139,20 @@ public class CastingBasinBlockEntity extends BaseContainerBlockEntity {
         return false;
     }
 
-    /** Fills the first mold, top to bottom, that is empty or part-full of the same melt. */
+    /** Fills the first mold, top to bottom, that is empty or part-full of the same melt. A metal mold the melt melts is lost with the pour. */
     private int fillMolds(FluidStack offered, Tu pourTu) {
-        for (ItemStack mold : items) {
+        for (int i = 0; i < items.size(); i++) {
+            ItemStack mold = items.get(i);
             if (!(mold.getItem() instanceof MoldItem))
                 continue;
-            FluidStack held = MoldItem.contentOf(mold).copy();
-            if (!held.isEmpty() && !FluidStack.isSameFluidSameComponents(held, offered))
+            MoldItem.Fill fill = MoldItem.fill(mold, offered, pourTu, level);
+            if (fill.added() <= 0)
                 continue;
-            int room = CastingTable.get().capacity(((MoldItem) mold.getItem()).shape()) - held.getAmount();
-            int added = Math.min(room, offered.getAmount());
-            if (added <= 0)
-                continue;
-            float before = held.isEmpty() ? pourTu.value() : ItemHeat.get(mold, level).value();
-            int total = held.getAmount() + added;
-            mold.set(FDataComponents.MOLTEN_CONTENT.get(), SimpleFluidContent.copyOf(offered.copyWithAmount(total)));
-            ItemHeat.set(mold, new Tu((before * held.getAmount() + pourTu.value() * added) / total), level);
-            return added;
+            if (fill.fused()) {
+                items.set(i, ItemStack.EMPTY);
+                level.playSound(null, worldPosition, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.7f, 0.8f);
+            }
+            return fill.added();
         }
         return 0;
     }
@@ -172,26 +170,24 @@ public class CastingBasinBlockEntity extends BaseContainerBlockEntity {
     /** Hands the player whatever has gone solid. Returns how many things came out. */
     public int knockOut(Player player) {
         int out = 0;
-        for (ItemStack mold : items) {
-            if (!(mold.getItem() instanceof MoldItem moldItem))
+        for (int i = 0; i < items.size(); i++) {
+            ItemStack mold = items.get(i);
+            if (!(mold.getItem() instanceof MoldItem) || !MoldItem.isSet(mold, level))
                 continue;
-            FluidStack held = MoldItem.contentOf(mold).copy();
-            if (held.getAmount() < CastingTable.get().capacity(moldItem.shape()))
-                continue;
-            Optional<Casting> casting = CastingTable.get().find(held, moldItem.shape());
-            if (casting.isEmpty() || !casting.get().isSolidAt(ItemHeat.get(mold, level)))
-                continue;
-            mold.remove(FDataComponents.MOLTEN_CONTENT.get());
-            ItemHeat.clear(mold);
-            give(player, casting.get().result().copy());
+            give(player, MoldItem.turnOut(mold));
+            if (mold.isEmpty())
+                items.set(i, ItemStack.EMPTY);
             out++;
         }
         if (!hasMolds() && pool.getFluidAmount() >= MachineTuning.BASIN_POOL_MB) {
-            Optional<Casting> casting = CastingTable.get().find(pool.getFluid(), Casting.INGOT_MOLD);
-            if (casting.isPresent() && casting.get().isSolidAt(new Tu(poolTu))) {
-                give(player, blockOf(casting.get().result()));
-                pool.setFluid(FluidStack.EMPTY);
-                out++;
+            var melt = CastingTable.get().melt(pool.getFluid());
+            if (melt.isPresent() && poolTu <= melt.get().freezing().value()) {
+                ItemStack block = blockOf(melt.get());
+                if (!block.isEmpty()) {
+                    give(player, block);
+                    pool.setFluid(FluidStack.EMPTY);
+                    out++;
+                }
             }
         }
         if (out > 0)
@@ -199,16 +195,12 @@ public class CastingBasinBlockEntity extends BaseContainerBlockEntity {
         return out;
     }
 
-    /** The block form of the metal an ingot casting makes; nine of the ingot where it has none. */
-    private static ItemStack blockOf(ItemStack ingot) {
-        var materials = MaterialTable.get().materials();
-        Optional<Material.Located> located = Material.find(materials, ingot.getItem());
-        if (located.isPresent()) {
-            Item block = located.get().material().items(located.get().id()).get("block");
-            if (block != null)
-                return new ItemStack(block);
-        }
-        return ingot.copyWithCount(ingot.getCount() * 9);
+    /** The block form of a melt's metal; nine of its ingot where it has none. */
+    private static ItemStack blockOf(CastingTable.Melt melt) {
+        var items = melt.material().items(melt.id());
+        if (items.get("block") != null)
+            return new ItemStack(items.get("block"));
+        return items.get("ingot") == null ? ItemStack.EMPTY : new ItemStack(items.get("ingot"), 9);
     }
 
     private static void give(Player player, ItemStack stack) {

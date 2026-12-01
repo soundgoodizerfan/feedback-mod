@@ -21,8 +21,8 @@ import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
  * @param fluid               what the mold must be holding, and how much.
  * @param solidifyTemperature at or below this the mold's contents are solid and may be extracted.
  * @param result              what comes out.
- * @param mold                the shape of mold it is cast in: the same melt makes an ingot in an
- *                            ingot mold and bullets in a bullet mold.
+ * @param mold                the form it is cast as (the pressed pattern's form: the same melt makes an ingot from an ingot
+ *                            impression and bullets from a bullet one).
  */
 public record Casting(SizedFluidIngredient fluid, Tu solidifyTemperature, ItemStack result, String mold) {
 

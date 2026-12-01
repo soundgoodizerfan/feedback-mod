@@ -2,127 +2,96 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.process;
 
-import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import com.google.gson.GsonBuilder;
-import com.google.gson.JsonElement;
-import com.mojang.serialization.JsonOps;
+import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
+import io.github.soundgoodizerfan.feedback.core.unit.Tu;
 
-import io.github.soundgoodizerfan.feedback.Feedback;
-
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
-import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.crafting.FluidIngredient;
+import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
 /**
- * What a mold makes of a cooling melt: no casting is authored. A mold item names a shape ({@code data/<namespace>/mold/<shape>.json}:
- * the form it makes and how many a fill gives), and every metal or glass with a molten fluid freezes into that form of itself
- * ({@link Material#items}, or the shared part item carrying the material for a tool head), at the material's own melting point.
- * {@link io.github.soundgoodizerfan.feedback.item.MoldItem} and the basin read {@link #find}; the client's copy
- * ({@code net/CastingSyncPayload}) is only for the recipe browser.
+ * What a mold makes of a cooling melt: no casting is authored and no mold shape is registered. A mold carries its
+ * {@link Impression}, and every metal or glass with a molten fluid freezes into the impression's form of itself ({@link Impression#resultIn}) at the
+ * material's own melting point, taking the impression's own volume of melt.
+ * {@link io.github.soundgoodizerfan.feedback.item.MoldItem}, the basin and the casting table read {@link #find}; the client's copy
+ * ({@code net/CastingSyncPayload}) is only for the recipe browser, where {@link #entries} lists each melt freezing into an ingot as the example.
  */
-public class CastingTable extends SimpleJsonResourceReloadListener {
+public final class CastingTable {
 
-    public static final String DIRECTORY = "mold";
-
-    /**
-     * @param quenched the pour sets only once it is cold ({@link io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning#WARM_TU}), never at the
-     *                 melt's own freezing point: a spray shattered by water, which is how a melt becomes dust (atomising). Left to cool slowly
-     *                 it is simply a long wait; douse it in the basin and it is dust at once.
-     */
-    private record Shape(String form, int count, boolean quenched, int mb) {
-        static final com.mojang.serialization.Codec<Shape> CODEC = com.mojang.serialization.codecs.RecordCodecBuilder.create(i -> i.group(
-                com.mojang.serialization.Codec.STRING.fieldOf("form").forGetter(Shape::form),
-                com.mojang.serialization.Codec.intRange(1, 64).optionalFieldOf("count", 1).forGetter(Shape::count),
-                com.mojang.serialization.Codec.BOOL.optionalFieldOf("quenched", false).forGetter(Shape::quenched),
-                com.mojang.serialization.Codec.intRange(1, 1296 * 4).optionalFieldOf("mb", FormType.DEFAULT_MB).forGetter(Shape::mb)
-        ).apply(i, Shape::new));
+    /** A fluid that is a material's melt: which material, and where it sets. */
+    public record Melt(ResourceLocation id, Material material, Tu freezing) {
     }
 
     private static final CastingTable INSTANCE = new CastingTable();
 
-    private Map<String, Shape> shapes = Map.of();
-    private List<Casting> entries = List.of();
-    private boolean dirty = true;
+    private volatile Map<Fluid, Melt> melts = Map.of();
+    private volatile List<Casting> entries = List.of();
+    private volatile boolean dirty = true;
 
     private CastingTable() {
-        super(new GsonBuilder().create(), DIRECTORY);
     }
 
     public static CastingTable get() {
         return INSTANCE;
     }
 
-    @Override
-    protected void apply(Map<ResourceLocation, JsonElement> json, ResourceManager resources, ProfilerFiller profiler) {
-        Map<String, Shape> loaded = new java.util.TreeMap<>();
-        json.forEach((id, element) -> Shape.CODEC.parse(JsonOps.INSTANCE, element)
-                .resultOrPartial(error -> Feedback.LOGGER.error("Bad mold shape {}: {}", id, error))
-                .ifPresent(shape -> loaded.put(id.getPath(), shape)));
-        shapes = Map.copyOf(loaded);
-        dirty = true;
-        Feedback.LOGGER.info("Loaded {} mold shapes", shapes.size());
-    }
-
     void invalidate() {
         dirty = true;
     }
 
-    /** Every melt freezing in every shape it has a form for: the recipe browser's list, and what {@link #find} searches. */
+    private synchronized void rebuild() {
+        if (!dirty)
+            return;
+        Map<Fluid, Melt> found = new HashMap<>();
+        MaterialTable.get().materials().forEach((id, material) -> {
+            var melt = material.thermal().meltingPoint();
+            var fluid = BuiltInRegistries.FLUID.getOptional(id.withPath("molten_" + id.getPath()))
+                    // polymers: soul_resin -> soul_resin_melt
+                    .or(() -> BuiltInRegistries.FLUID.getOptional(id.withPath(id.getPath() + "_melt")));
+            if (melt.isPresent() && fluid.isPresent())
+                found.put(fluid.get(), new Melt(id, material, melt.get()));
+        });
+        Map<Fluid, Melt> built = Map.copyOf(found);
+        List<Casting> all = new ArrayList<>();
+        built.forEach((fluid, melt) -> {
+            var ingot = melt.material().items(melt.id()).get("ingot");
+            if (ingot != null)
+                all.add(new Casting(new SizedFluidIngredient(FluidIngredient.of(fluid), FormType.DEFAULT_MB), melt.freezing(), new ItemStack(ingot), "ingot"));
+        });
+        melts = built;
+        entries = List.copyOf(all);
+        dirty = false;
+    }
+
+    /** The melt a fluid is, if it is any material's. */
+    public Optional<Melt> melt(FluidStack fluid) {
+        rebuild();
+        return fluid.isEmpty() ? Optional.empty() : Optional.ofNullable(melts.get(fluid.getFluid()));
+    }
+
+    /** Each melt freezing into an ingot: the recipe browser's list (any mold shape freezes the same way, into its own form). */
     public List<Casting> entries() {
-        if (dirty) {
-            dirty = false;
-            List<Casting> all = new ArrayList<>();
-            MaterialTable.get().materials().forEach((id, material) -> {
-                var melt = material.thermal().meltingPoint();
-                var fluid = net.minecraft.core.registries.BuiltInRegistries.FLUID
-                        .getOptional(id.withPath("molten_" + id.getPath()))
-                        // polymers: soul_resin -> soul_resin_melt
-                        .or(() -> net.minecraft.core.registries.BuiltInRegistries.FLUID
-                                .getOptional(id.withPath(id.getPath() + "_melt")));
-                if (melt.isEmpty() || fluid.isEmpty())
-                    return;
-                var items = material.items(id);
-                shapes.forEach((mold, shape) -> {
-                    net.minecraft.world.item.ItemStack result = null;
-                    net.minecraft.world.item.Item form = items.get(shape.form());
-                    if (form != null)
-                        result = new net.minecraft.world.item.ItemStack(form, shape.count());
-                    else if (items.containsKey("ingot") && material.kind().filter(k -> k == Material.Kind.METAL).isPresent())
-                        result = net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(Feedback.id(shape.form()))
-                                .filter(i -> i instanceof io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem)
-                                .map(part -> {
-                                    var stack = new net.minecraft.world.item.ItemStack(part, shape.count());
-                                    stack.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get(), new MadeOf(id, "ingot", 1));
-                                    return stack;
-                                }).orElse(null);
-                    if (result != null)
-                        all.add(new Casting(new net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient(
-                                net.neoforged.neoforge.fluids.crafting.FluidIngredient.of(fluid.get()), shape.mb()),
-                                shape.quenched() ? io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning.WARM_TU : melt.get(), result, mold));
-                });
-            });
-            entries = List.copyOf(all);
-        }
+        rebuild();
         return entries;
     }
 
-    /** How much melt a mold of this shape holds and casts from: the volume of what it makes (a block mold takes a block's 1296 mB, an ingot mold 144). */
-    public int capacity(String mold) {
-        Shape shape = shapes.get(mold);
-        return shape == null ? FormType.DEFAULT_MB : shape.mb();
-    }
-
-    /** The casting entry a mold's current contents satisfy, if any. */
-    public Optional<Casting> find(FluidStack contents, String mold) {
-        if (contents.isEmpty())
+    /** The casting a mold's impression makes of the melt it now holds, if that melt has such a thing. */
+    public Optional<Casting> find(FluidStack contents, Impression impression) {
+        Optional<Melt> melt = melt(contents);
+        if (melt.isEmpty())
             return Optional.empty();
-        return entries().stream().filter(entry -> entry.mold().equals(mold) && entry.matches(contents)).findFirst();
+        return impression.resultIn(melt.get().id(), melt.get().material()).map(result -> new Casting(
+                new SizedFluidIngredient(FluidIngredient.of(contents.getFluid()), impression.volume()),
+                impression.quenched() ? ThermalTuning.WARM_TU : melt.get().freezing(), result, impression.form()));
     }
 }

@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * What a block is as a smeltery wall: its material's service temperature and conductivity, never its id. A block counts when it is a
- * full cube made of a material whose file gives a service temperature; the smeltery's own faucet and controller count and never limit.
+ * full cube made of a material whose file gives a service temperature; the smeltery's own drain and controller count and never limit.
  * A block's material is the one whose {@code forms} (or generated forms) name its item, cached per block until the material tables reload.
  */
 public final class SmelteryWalls {
@@ -38,7 +38,7 @@ public final class SmelteryWalls {
 
     @Nullable
     public static Wall of(Level level, BlockPos pos, BlockState state) {
-        if (state.getBlock() instanceof SmelteryControllerBlock || state.getBlock() instanceof SmelteryFaucetBlock)
+        if (state.getBlock() instanceof SmelteryControllerBlock || state.getBlock() instanceof SmelteryDrainBlock)
             return OWN;
         if (state.isAir() || !state.isCollisionShapeFullBlock(level, pos))
             return null;

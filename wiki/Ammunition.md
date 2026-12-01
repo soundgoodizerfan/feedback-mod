@@ -28,14 +28,8 @@ A case weaker than the pressure inside it can hurt you even if the gun is fine. 
 
 Two ways to make them:
 
-- **Cast them.** Pour molten metal into a **Bullet Mold** from a crucible. One ingot's worth makes eight bullets. Copper, gold, wrought iron, lead, bronze and brass can all be cast this way.
+- **Cast them.** Press a bullet into a Clay Blank at a [Casting Table](Casting_Table.md) and pour molten metal into the mold from a crucible. One ingot's worth makes nine bullets. Any metal with a molten form can be cast this way.
 - **Hammer them.** Hammer a **nugget** into a bullet, by hand with a [Hammer](Hammer.md) or with a [Mechanical Hammer](Mechanical_Hammer.md).
-
-**Bullet Mold**:
-
-```recipe
-feedback:bullet_mold
-```
 
 **Lead** is the usual bullet metal because it's dense (11.3, against iron's 7.9): heavy bullets keep their energy. But lead is soft. A **harder** bullet goes through armor and breaks less on hard faces; a brittle one shatters on a face harder than itself: see [What bullets do](Guns.md#hardness-glass-glancing-armor).
 
@@ -57,14 +51,8 @@ A pointed bullet in a lever's tube chain-fires the round ahead of it ([Guns](Gun
 
 The shape is the bullet you seat: each shape is its own item, a Round Ball, a Flat-Nose Bullet, a Pointed Bullet or a Hollow-Point Bullet of some metal, and the press reads it off the bullet slot. Two ways to get one:
 
-- **Cast it.** The **Ball Mold** casts **round balls** the way the Bullet Mold casts round-nose bullets, eight to an ingot's worth. Any metal that melts in a crucible can be cast.
+- **Cast it.** A mold pressed from a round ball casts **round balls** the way a bullet mold casts round-nose bullets, several to an ingot's worth. Any metal that melts in a crucible can be cast.
 - **Forge it.** Hammer a nugget into any shape, by hand or with a [Mechanical Hammer](Mechanical_Hammer.md). Pointed and hollow-point bullets take more work than round balls and flat noses, and a harder metal takes more again.
-
-**Ball Mold**:
-
-```recipe
-feedback:ball_mold
-```
 
 ### Jacket and core
 

@@ -170,8 +170,8 @@ public class SmelteryControllerBlockEntity extends ThermalVesselCore implements 
                     limit = cell.wall().serviceTu();
                     weakest = cell.pos();
                 }
-                if (level.getBlockEntity(cell.pos()) instanceof SmelteryFaucetBlockEntity faucet)
-                    faucet.link(worldPosition);
+                if (level.getBlockEntity(cell.pos()) instanceof SmelteryDrainBlockEntity drain)
+                    drain.link(worldPosition);
             }
             meanConductivity = sum / Math.max(1, wallCells);
             limitTu = limit;

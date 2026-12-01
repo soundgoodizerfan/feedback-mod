@@ -28626,6 +28626,20 @@
         "aspect": "thaumaturge:metallum"
       }
     ],
+    "feedback:metal_mold": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:terra"
+      }
+    ],
     "feedback:micarta_plate": [
       {
         "amount": 4,
@@ -35614,6 +35628,20 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:fabrico"
+      }
+    ],
+    "feedback:pressed_mold": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:terra"
       }
     ],
     "feedback:pressure_vessel": [

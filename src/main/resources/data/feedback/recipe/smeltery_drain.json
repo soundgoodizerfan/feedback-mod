@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "feedback:smeltery_brick"
+    },
+    "P": {
+      "item": "feedback:bronze_plate"
+    }
+  },
+  "pattern": [
+    "BB",
+    "BP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:smeltery_drain"
+  }
+}

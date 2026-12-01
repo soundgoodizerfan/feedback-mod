@@ -72,7 +72,7 @@ The hammer is one of several. Each does a different action, and each makes a dif
 | [Wire Drawer](Wire_Drawer.md) | drawing | rod → wire → fine wire; plate → case; with a Welding Die, metal rod → welding rod |
 | [Rolling Mill](Rolling_Mill.md) | rolling | ingot → rod; plate → pipe |
 | [Swage Block](Swage_Block.md) in a Smithing Table or Anvil | swaging | ingot → rod, by hand |
-| [Rod Mold](Casting.md#molds) | casting | melt → rod |
+| [Mold](Casting.md#molds) | casting | melt → rod, or any pressed form |
 | [Drill Press](Drill_Press.md) | drilling | plate → drilled plate → swarf; gun parts |
 | [Lathe](Lathe.md) | turning | rod → turned rod → swarf; thread rod → screw or machine bolt; plate → coin; grips; gun parts |
 | [Gear Cutter](Gear_Cutter.md) | cutting teeth | plate → cog; swarf |

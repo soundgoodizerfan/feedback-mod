@@ -24,80 +24,53 @@ Melting takes time. Each slot melts one piece at a time, and the slots [share th
 
 ## Molds
 
-A mold's shape sets the form. Any metal or glass with a molten fluid freezes into that form of itself at its own melting point. Each mold takes its full amount, **144 mB** unless its entry says otherwise.
+A mold holds the shape of whatever was pressed into it. Any metal or glass with a molten fluid freezes into that shape in its own material at its own melting point. A [Clay Blank](#clay-blank) pressed with a pattern becomes a **Pressed Mold**, and a pattern with metal poured over it becomes a **Metal Mold**. Both are made at a [Casting Table](Casting_Table.md).
 
-- **Ingot Mold**: casts one ingot. Made of fired clay.
-- **Rod Mold**: casts a melt straight into a rod, for any metal or glass that has a rod form (cast iron has none).
-- **Ball Mold**: casts **eight round balls** from one ingot's worth (see [Bullet shapes](Ammunition.md#bullet-shapes)).
-- **Bullet Mold**: casts **eight bullets** from one ingot's worth. See [Ammunition](Ammunition.md#bullets).
-- **Block Mold**: casts a glass block of the melt's glass (a [Block of Uranium Glass](Materials.md#uranium-glass-block), for one). It takes **1296 mB**, a block's worth, and a basin fills it across several pours.
-- **Glass Pane Mold**: casts **3 Glass Panes** from 144 mB of molten glass.
-- **Glass Bottle Mold**: casts a **Glass Bottle** from 144 mB of molten glass.
-- **Swage Block Mold**: casts a [Swage Block](Swage_Block.md) of the melt's metal.
-- **Atomizing Mold**: see [below](#atomizing-mold).
+The shape is the pattern's. A pattern that is a part (a pickaxe head, a saw blade, a tube, any modular part) gives a mold for that part, with the pattern's measurements, variant and cells; the cast is the same part in the melt's metal. A pattern that is a plain form of a material (ingot, rod, ball, bullet, glass pane, block, dust) gives a mold for that form of the melt's material. A wooden part gives a mold that casts the part in any metal.
 
-```recipe
-feedback:ingot_mold
-feedback:rod_mold
-feedback:ball_mold
-feedback:bullet_mold
-feedback:glass_block_mold
-feedback:glass_pane_mold
-feedback:glass_bottle_mold
-feedback:swage_block_mold
-```
+The melt a mold takes is the part's cells times its stock's volume (an ingot's stock is **144 mB**), or the plain form's own volume. A form smaller than an ingot comes several to a pour: 144 mB makes nine bullets, and a block takes **1296 mB**. A pattern of dust makes an [Atomizing Mold](#atomizing-mold).
 
 A mold's tooltip shows what it holds: *Empty*, or the melt and its amount, what it makes, and whether it is *Still molten* or *Set: use it to turn it out*. A melt the mold cannot shape reads *This mold can make nothing of it*.
 
+### Clay Blank
+
+```recipe
+feedback:clay_blank
+```
+
+### Pressed Mold
+
+A Clay Blank set on a Casting Table and pressed with a pattern becomes a Pressed Mold of that shape. The pattern stays with you. A clay mold breaks on every pour: it turns out one cast and is gone.
+
+### Metal Mold
+
+Pour a metal over a pattern on a Casting Table and the pattern is spent and the metal sets round it as a Metal Mold of the same shape. It costs the pattern's volume of metal, and any metal with an ingot form works. The mold carries its metal in its name. A metal mold stays after a cast.
+
+A metal mold lasts while its own melting point is above the melt's. Poured with a melt as hot or hotter, it melts into the pour: the cast is spoiled and the mold is lost.
+
 ### Atomizing Mold
 
-```recipe
-feedback:atomising_mold
-```
-
-Set it in a [Casting Basin](Casting.md#casting-basin), pour a melt into it and right-click the basin with a Water Bucket: the melt shatters at once into **Dust** of that metal. This makes dust of a ductile metal; the [Rolling Mill](Rolling_Mill.md#grinding-to-dust) grinds brittle stock only. Dust melts faster than an ingot, but burns off in an open vessel; see [Materials](Materials.md#dust).
-
-### Tool part molds
-
-- **Pickaxe Head Mold**: casts a **Pickaxe Head**.
-- **Axe Head Mold**: casts an **Axe Head**.
-- **Shovel Head Mold**: casts a **Shovel Head**.
-- **Hoe Head Mold**: casts a **Hoe Head**.
-- **Sickle Head Mold**: casts a **Sickle Head**.
-- **Hammer Head Mold**: casts a **Hammer Head**.
-- **Saw Blade Mold**: casts a **Saw Blade**, the blade a [Sawblade](Sawblade.md) is made from.
-
-Each takes one ingot's worth, **144 mB**, of copper, bronze, brass, iron, wrought iron, cast iron, tin, lead, zinc, gold or silver, and casts **one cell** of the part in that metal. A cast head is about a third of the weight and durability of a forged one. The part carries its metal: a Copper Pickaxe Head, a Silver Saw Blade. Assemble it at a bench as usual (see [Tools and Weapons](Tools_and_Weapons.md#putting-one-together)). Blades, and shears, are shaped at a bench instead.
-
-```recipe
-feedback:pickaxe_head_mold
-feedback:axe_head_mold
-feedback:shovel_head_mold
-feedback:hoe_head_mold
-feedback:sickle_head_mold
-feedback:hammer_head_mold
-feedback:saw_blade_mold
-```
+A mold pressed from a dust pattern sets only when cold. Pour a melt into it in a [Casting Basin](Casting.md#casting-basin) or on a Casting Table and quench it with a Water Bucket: the melt shatters at once into **Dust** of that metal. This makes dust of a ductile metal; the [Rolling Mill](Rolling_Mill.md#grinding-to-dust) grinds brittle stock only. Dust melts faster than an ingot, but burns off in an open vessel; see [Materials](Materials.md#dust).
 
 ### Pouring
 
 1. **Right-click the crucible** with an empty mold. It takes a full mold's worth, or nothing.
-2. The filled mold is **as hot as the melt**. It's a hot item and cools like one.
-3. Once it's cooled enough to set (glass sets below 1400 Tu), **right-click in the air** to knock out the casting.
+2. The filled mold is **as hot as the melt**. It is a hot item and cools like one ([Heat](Heat.md)).
+3. Once it has cooled enough to set (glass sets below 1400 Tu), **right-click in the air** to knock out the casting. A clay mold breaks as it does.
 
-A [Casting Basin](Casting.md#casting-basin) under the crucible pours into up to four molds, or into an open pool, without the hand work.
+A mold set on a [Casting Table](Casting_Table.md) or in a [Casting Basin](Casting.md#casting-basin) takes the pour without the hand work.
 
-You can pour copper, gold, iron, wrought iron, cast iron, tin, zinc, lead, silver, antimony, vanadium, indium, mercury, ruby, jade, garnet, tourmaline, bronze, brass, the other alloys above, glass, borosilicate glass, uranium glass and quartz glass. Plastic melts ([Polyethylene Melt, Soul Resin Melt, Polyester Melt](Materials.md#making-polymers)) pour into an Ingot Mold the same way and set at 100, 150 and 255 Tu.
+You can pour copper, gold, iron, wrought iron, cast iron, tin, zinc, lead, silver, antimony, vanadium, indium, mercury, ruby, jade, garnet, tourmaline, bronze, brass, the other alloys below, glass, borosilicate glass, uranium glass and quartz glass. Plastic melts ([Polyethylene Melt, Soul Resin Melt, Polyester Melt](Materials.md#making-polymers)) pour the same way and set at 100, 150 and 255 Tu.
 
 ## Casting Basin
 
-A trough that takes the pour from a [Crucible](Crucible.md) or vessel set above it and holds the melt while it sets. It holds up to four molds, or serves as an open pool when it holds none.
+A trough that takes the pour from a [Crucible](Crucible.md) or vessel set above it and holds the melt while it sets. It is a full block tall. It holds up to four molds, or serves as an open pool when it holds none.
 
 ```recipe
 feedback:casting_basin
 ```
 
-- **Place a crucible or vessel directly above it.** Its melt runs down into the basin. A [Smeltery Faucet](Smeltery.md#faucet) pours into it from the side.
+- **Place a crucible or vessel directly above it.** Its melt runs down into the basin. A [Smeltery Faucet](Smeltery.md#faucet) pours into it from above.
 - **Right-click** the basin to open its four mold slots. Only molds fit.
 - **Sneak and right-click with an empty hand** to knock out whatever has set. Anything still molten stays.
 - **Right-click with a Water Bucket** to quench: everything in the basin drops to room temperature at once. A pour in an [Atomizing Mold](#atomizing-mold) shatters into dust.

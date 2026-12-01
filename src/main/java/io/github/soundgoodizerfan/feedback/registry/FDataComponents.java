@@ -324,6 +324,13 @@ public class FDataComponents {
                     .networkSynchronized(SimpleFluidContent.STREAM_CODEC)
                     .build());
 
+    /** The cavity a pressed or metal mold carries ({@link io.github.soundgoodizerfan.feedback.process.Impression}): the shape it casts. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.process.Impression>> MOLD_IMPRESSION =
+            COMPONENTS.register("mold_impression", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.process.Impression>builder()
+                    .persistent(io.github.soundgoodizerfan.feedback.process.Impression.CODEC)
+                    .networkSynchronized(io.github.soundgoodizerfan.feedback.process.Impression.STREAM_CODEC)
+                    .build());
+
     /** The air a respirator's cylinder holds: a fluid content like the bucket's, its capacity the cylinder's baked {@code AIR_CAPACITY}. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<SimpleFluidContent>> RESPIRATOR_AIR =
             COMPONENTS.register("respirator_air", () -> DataComponentType.<SimpleFluidContent>builder()

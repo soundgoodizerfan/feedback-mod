@@ -538,6 +538,8 @@ public class FItems {
     public static final DeferredItem<BlockItem> SOUL_SEEP = ITEMS.registerSimpleBlockItem(FBlocks.SOUL_SEEP);
     public static final DeferredItem<BlockItem> ECHO_SEEP = ITEMS.registerSimpleBlockItem(FBlocks.ECHO_SEEP);
     public static final DeferredItem<BlockItem> CASTING_BASIN = ITEMS.registerSimpleBlockItem(FBlocks.CASTING_BASIN);
+    public static final DeferredItem<BlockItem> CASTING_TABLE = ITEMS.registerSimpleBlockItem(FBlocks.CASTING_TABLE);
+    public static final DeferredItem<BlockItem> SMELTERY_DRAIN = ITEMS.registerSimpleBlockItem(FBlocks.SMELTERY_DRAIN);
     /** Its material (and so its hardness) is stamped on it, as on any tool head. */
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.machine.derrick.DerrickBitItem> DERRICK_BIT = ITEMS.register("derrick_bit",
             () -> new io.github.soundgoodizerfan.feedback.machine.derrick.DerrickBitItem(new net.minecraft.world.item.Item.Properties().stacksTo(1)));
@@ -775,55 +777,17 @@ public class FItems {
     public static final DeferredItem<BlockItem> ANNEALING_FURNACE = ITEMS.registerSimpleBlockItem(FBlocks.ANNEALING_FURNACE);
     public static final DeferredItem<BlockItem> PUDDLING_FURNACE = ITEMS.registerSimpleBlockItem(FBlocks.PUDDLING_FURNACE);
 
-    /** One shape, an ingot -- see {@link MoldItem}'s own doc for why a second shape waits. */
-    public static final DeferredItem<MoldItem> INGOT_MOLD =
-            ITEMS.register("ingot_mold", () -> new MoldItem(new Item.Properties().stacksTo(1)));
+    /** Clay worked flat, ready to be pressed with a pattern at a casting table: it becomes a {@link MoldItem} holding that shape. */
+    public static final DeferredItem<Item> CLAY_BLANK =
+            ITEMS.register("clay_blank", () -> new Item(new Item.Properties()));
 
-    /** The second mold shape: the same melt, cast as bullets ({@code docs/specs/feedback_guns_spec.md} section 5). */
-    public static final DeferredItem<MoldItem> BULLET_MOLD =
-            ITEMS.register("bullet_mold", () -> new MoldItem(new Item.Properties().stacksTo(1), "bullet"));
+    /** A blank pressed with a pattern: it carries the pattern's shape ({@code MOLD_IMPRESSION}) and breaks on every pour. */
+    public static final DeferredItem<MoldItem> PRESSED_MOLD =
+            ITEMS.register("pressed_mold", () -> new MoldItem(new Item.Properties().stacksTo(1), false));
 
-    /** A bullet mold for round ball: the same melt cast as spheres ({@code mold/round_ball.json}). */
-    public static final DeferredItem<MoldItem> BALL_MOLD =
-            ITEMS.register("ball_mold", () -> new MoldItem(new Item.Properties().stacksTo(1), "round_ball"));
-
-    /** The third mold shape: molten glass cast as a tube (a glass tube is drawn or cast in practice; no blowing minigame). */
-    public static final DeferredItem<MoldItem> TUBE_MOLD =
-            ITEMS.register("tube_mold", () -> new MoldItem(new Item.Properties().stacksTo(1), "tube"));
-
-    /** A melt cast straight into a rod ({@code mold/rod.json}). */
-    public static final DeferredItem<MoldItem> ROD_MOLD =
-            ITEMS.register("rod_mold", () -> new MoldItem(new Item.Properties().stacksTo(1), "rod"));
-
-    /** Molten glass cast as a block, a pane and a bottle: one mold each (the vanilla glass items, see {@code casting/glass_*.json}). */
-    public static final DeferredItem<MoldItem> GLASS_BLOCK_MOLD =
-            ITEMS.register("glass_block_mold", () -> new MoldItem(new Item.Properties().stacksTo(1), "glass_block"));
-    public static final DeferredItem<MoldItem> GLASS_PANE_MOLD =
-            ITEMS.register("glass_pane_mold", () -> new MoldItem(new Item.Properties().stacksTo(1), "glass_pane"));
-    public static final DeferredItem<MoldItem> GLASS_BOTTLE_MOLD =
-            ITEMS.register("glass_bottle_mold", () -> new MoldItem(new Item.Properties().stacksTo(1), "glass_bottle"));
-
-    /** Cast tool parts: one mold per part kind, one cell (an ingot's melt) of the part in the melt's material; see {@code casting/<metal>_<part>.json}. */
-    public static final DeferredItem<MoldItem> PICKAXE_HEAD_MOLD =
-            ITEMS.register("pickaxe_head_mold", () -> new MoldItem(new Item.Properties().stacksTo(1), "pickaxe_head"));
-    public static final DeferredItem<MoldItem> AXE_HEAD_MOLD =
-            ITEMS.register("axe_head_mold", () -> new MoldItem(new Item.Properties().stacksTo(1), "axe_head"));
-    public static final DeferredItem<MoldItem> SHOVEL_HEAD_MOLD =
-            ITEMS.register("shovel_head_mold", () -> new MoldItem(new Item.Properties().stacksTo(1), "shovel_head"));
-    public static final DeferredItem<MoldItem> HOE_HEAD_MOLD =
-            ITEMS.register("hoe_head_mold", () -> new MoldItem(new Item.Properties().stacksTo(1), "hoe_head"));
-    public static final DeferredItem<MoldItem> SICKLE_HEAD_MOLD =
-            ITEMS.register("sickle_head_mold", () -> new MoldItem(new Item.Properties().stacksTo(1), "sickle_head"));
-    public static final DeferredItem<MoldItem> HAMMER_HEAD_MOLD =
-            ITEMS.register("hammer_head_mold", () -> new MoldItem(new Item.Properties().stacksTo(1), "hammer_head"));
-    public static final DeferredItem<MoldItem> SWAGE_BLOCK_MOLD =
-            ITEMS.register("swage_block_mold", () -> new MoldItem(new Item.Properties().stacksTo(1), "swage_block"));
-    public static final DeferredItem<MoldItem> SAW_BLADE_MOLD =
-            ITEMS.register("saw_blade_mold", () -> new MoldItem(new Item.Properties().stacksTo(1), "saw_blade"));
-
-    /** A spray plate: the melt poured through it and doused in the basin shatters into dust (atomising, {@code mold/atomise.json}). */
-    public static final DeferredItem<MoldItem> ATOMISING_MOLD =
-            ITEMS.register("atomising_mold", () -> new MoldItem(new Item.Properties().stacksTo(1), "atomise"));
+    /** Metal set round a pattern at a casting table: the same impression, in a mold that lasts while its metal outlasts the melt. */
+    public static final DeferredItem<MoldItem> METAL_MOLD =
+            ITEMS.register("metal_mold", () -> new MoldItem(new Item.Properties().stacksTo(1), true));
 
     // --- fitting / data link tech demo --------------------------------------------------------
 

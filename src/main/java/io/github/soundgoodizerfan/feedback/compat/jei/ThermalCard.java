@@ -288,7 +288,7 @@ final class ThermalCard {
         }
         if (p.freeze().isPresent()) {
             var c = p.freeze().get();
-            rows.add(new Row(t("feedback.jei.mold"), t("feedback.jei.mold." + c.mold()), VALUE_COLOUR));
+            rows.add(new Row(t("feedback.jei.mold"), c.result().getHoverName().getString(), VALUE_COLOUR));
             rows.add(new Row(t("feedback.jei.solid_at"), "<= " + Readout.number(c.solidifyTemperature().value()) + " Tu", VALUE_COLOUR));
             rows.add(new Row(t("feedback.jei.amount"), c.fluid().amount() + " mB", VALUE_COLOUR));
             return rows;

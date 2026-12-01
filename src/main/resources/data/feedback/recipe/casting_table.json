@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:bricks/normal"
+    },
+    "C": {
+      "tag": "c:cobblestones"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "C C"
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:casting_table"
+  }
+}
