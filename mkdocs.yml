@@ -12,6 +12,7 @@ markdown_extensions:
       permalink: false
 theme:
   name: material
+  custom_dir: wiki-site/overrides
   features:
     - navigation.instant
     - navigation.tabs

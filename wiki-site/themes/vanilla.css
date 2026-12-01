@@ -21,7 +21,7 @@ body { -webkit-font-smoothing: none; font-smooth: never; }
 .md-typeset pre > code, .md-search__form, .md-typeset .admonition { border-radius: 0; }
 
 /* The page is a window standing out from a blurred, darkened screenshot that stays put as it scrolls. */
-.md-container { background: linear-gradient(rgba(0, 0, 0, .4), rgba(0, 0, 0, .55)), url("backgrounds/workshop.jpg") center / cover fixed #17110c; }
+.md-container { background: linear-gradient(rgba(0, 0, 0, .12), rgba(0, 0, 0, .32)), url("backgrounds/workshop.jpg") center / cover fixed #17110c; }
 @media screen and (min-width: 60em) {
   .md-main__inner { margin-top: 0; }
   .md-content { background: var(--md-default-bg-color); border: 4px solid; border-color: #6f6f6f #000 #000 #6f6f6f; box-shadow: 0 0 0 2px #000, 0 0 2.2rem 4px rgba(0, 0, 0, .75); margin: 0 .4rem 1.2rem; }
@@ -41,3 +41,14 @@ body { -webkit-font-smoothing: none; font-smooth: never; }
   .md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__link { background: transparent; box-shadow: none; position: static; }
   .md-sidebar--primary .md-nav__link--active, .md-sidebar--primary .md-nav__item .md-nav__link--active { color: #ffff55; }
 }
+
+/* The font is drawn on a ten-unit pixel grid, so sizes in whole tens of pixels keep its strokes even. */
+.md-typeset { font-size: 20px; line-height: 1.6; }
+.md-typeset h1 { font-size: 40px; }
+.md-typeset h2 { font-size: 30px; }
+.md-typeset h3 { font-size: 20px; }
+.md-typeset table:not([class]), .md-typeset pre, .md-typeset code { font-size: 1em; }
+.mcr-box { font-size: 16px; width: 14rem; }
+.mcr-box strong { font-size: 20px; }
+.md-typeset .mcr figcaption, .md-typeset figure.mcr-screen figcaption { font-size: 16px; }
+.md-sidebar .md-nav { font-size: 16px; }
