@@ -4,9 +4,9 @@ A block that turns power from a Feedback [electrical](Electricity.md) line into 
 
 ## Crafting
 
-```recipe
-feedback:energy_fitting
-```
+It is available when another installed mod has items that store FE ([Mod Compats](Mod_Compats.md#energy-fitting)).
+
+It is an [Engineering Table](Engineering_Table.md) recipe in Electrical Treatise I: Cells and Static Charge ([Treatise](Treatise.md)), worked with a screwdriver and 2 screws. The grid takes 2 Copper Wire, 1 [Rectifier](Rectifier.md) and 3 Copper Plates.
 
 ## Using it
 

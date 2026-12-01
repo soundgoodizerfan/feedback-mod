@@ -176,6 +176,7 @@
       "id": "feedback:ignitium_pipe",
       "required": false
     },
+    "feedback:improved_blast_furnace",
     "feedback:improved_furnace",
     "feedback:indium_pipe",
     "feedback:induction_coil",

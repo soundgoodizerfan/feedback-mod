@@ -65,6 +65,8 @@ It asks for current in proportion to how far below its no-load speed it is runni
 
 A motor turning a generator wound differently is a **motor-generator set**, one way to change band. A motor on a higher-band winding driving a generator on a lower-band winding steps the band down with more amps; the other way round steps it up. The only losses are the shaft's friction and the machines' own heat. See [Electricity](Electricity.md#changing-band).
 
+A built Dynamotor can be made into a [Motor Fitting](Motor_Fitting.md), which mounts on a machine's shaft face and turns it.
+
 ## Heat and wear
 
 The winding (amps squared times the wire's resistance) and the core (a share of the power through it) both give off heat. The housing sheds it to the air, better the more heat-conducting its metal, over the frame's wall area.

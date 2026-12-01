@@ -14,6 +14,7 @@
     "sorter.ItemStackComparatorMixin"
   ],
   "client": [
+    "AdapterRenderMixin",
     "thaumaturge.AspectOverlayMixin",
     "thaumaturge.EntryDetailIconMixin",
     "thaumaturge.InventoryScanMixin",

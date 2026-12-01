@@ -544,6 +544,12 @@ public final class FModular {
             () -> new io.github.soundgoodizerfan.feedback.modular.part.PressureVesselItem(FBlocks.PRESSURE_VESSEL.get(), new Item.Properties().stacksTo(1)));
 
     /** The motor and dynamo (roadmap E5): a Tool Table build that places as the {@code dynamotor} block. */
+    /** A built Heating Coil or motor made up to mount on a machine's face (fitting/adapter); it carries the part's design and figures. */
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.fitting.adapter.CoilFittingItem> COIL_FITTING = ITEMS.register("coil_fitting",
+            () -> new io.github.soundgoodizerfan.feedback.fitting.adapter.CoilFittingItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.fitting.adapter.MotorFittingItem> MOTOR_FITTING = ITEMS.register("motor_fitting",
+            () -> new io.github.soundgoodizerfan.feedback.fitting.adapter.MotorFittingItem(new Item.Properties().stacksTo(1)));
+
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.part.DynamotorItem> DYNAMOTOR = ITEMS.register("dynamotor",
             () -> new io.github.soundgoodizerfan.feedback.modular.part.DynamotorItem(FBlocks.DYNAMOTOR.get(), new Item.Properties().stacksTo(1)));
 

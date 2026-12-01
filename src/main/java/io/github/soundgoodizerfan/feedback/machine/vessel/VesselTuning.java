@@ -410,6 +410,11 @@ public final class VesselTuning {
 
     public static final Conductance BLAST_FURNACE_LEAK = new Conductance(0.01f);
 
+    /** Invented. The Improved Blast Furnace: half as much wall again as the crude one and three fifths of its loss. */
+    public static final ThermalMass IMPROVED_BLAST_FURNACE_MASS = new ThermalMass(450f);
+
+    public static final Conductance IMPROVED_BLAST_FURNACE_LEAK = new Conductance(0.006f);
+
     /**
      * Invented. Improved Furnace thermal mass and leak -- three times the plain Furnace's mass,
      * half its leak: steadier to hold, slower to lose what it has, per the user's own framing

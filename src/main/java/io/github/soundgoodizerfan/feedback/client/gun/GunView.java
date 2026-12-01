@@ -241,7 +241,7 @@ record GunView(GunLayout.Type type, String action, boolean slide, float len, flo
         if (stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.item.ModularCaster) {
             bare(colours, "S", "T", "N", "V");
             variants.put("S", "squirt_frame");
-            return new GunView(GunLayout.Type.LONG_GUN, "caster", false, 8f, 0.5f, 0.25f, 10f, 1.5f, colours, variants,
+            return new GunView(GunLayout.Type.LONG_GUN, "caster", false, 6f, 0.5f, 0.25f, 8f, 0.75f, colours, variants,
                     Map.of(), Map.of(), 0, mag, 0, false, null, -1f);
         }
         bare(colours, "R", "B", "A", "T", "G");

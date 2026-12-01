@@ -1,12 +1,12 @@
 # Essentia Vent
 
-A relief valve with a built-in gauge for Thaumaturge's essentia stores. Set against a reservoir or other essentia store, it opens when the store is nearly full and lets essentia out. It needs [Thaumaturge](Mod_Compats.md#flux-scrubbing-and-rust); without that mod it does nothing.
+A relief valve with a built-in gauge for Thaumaturge's essentia stores. Set against a reservoir or other essentia store, it opens when the store is nearly full and lets essentia out. It needs [Thaumaturge](Mod_Compats.md#flux-scrubbing-and-rust); without that mod it cannot be made.
 
 ## Crafting
 
-```recipe
-feedback:essentia_vent
-```
+Complete the **Essentia Vent** research in the Thaumonomicon (Alchemy category). It follows Essentia Tubes and asks you to hand in 1 [Pressure Gauge](Instruments.md#pressure-gauge). Then make it at Thaumaturge's **Arcane Workbench**, for **20 vis** and 1 Aqua and 1 Perditio crystal.
+
+The shaped recipe takes a Pressure Gauge, 4 Wrought Iron Plates, a coil spring of any material and an Essentia Valve.
 
 ## Using it
 

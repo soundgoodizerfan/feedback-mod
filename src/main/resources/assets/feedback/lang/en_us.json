@@ -1042,6 +1042,7 @@
   "block.feedback.furnace": "Furnace",
   "block.feedback.smoker": "Smoker",
   "block.feedback.blast_furnace": "Crude Blast Furnace",
+  "block.feedback.improved_blast_furnace": "Improved Blast Furnace",
   "block.feedback.improved_furnace": "Improved Furnace",
   "block.feedback.kiln": "Kiln",
   "block.feedback.annealing_furnace": "Annealing Furnace",
@@ -11613,5 +11614,9 @@
   "research.feedback.essentia_vent.stage_1": "A gauge to watch, a spring to hold and an essentia valve to open. It is almost embarrassing how well it works.<BR>Placed against a jar or reservoir, the Essentia Vent opens once the store holds 180 points and bleeds off eight a second. It stays open until fewer than 120 remain, then shuts again.<BR>What it lets out goes into the aura as Flux. The vent saves the store; the aura pays for it. A Flux scrubber nearby would be a kindness.",
   "research.feedback.taint_glaze.title": "Taint Glaze",
   "research.feedback.taint_glaze.stage_0": "Flux has begun eating the metal of my machines. It is slow about it, which somehow makes it worse.<BR>Fired glaze gives nothing for the corruption to bite on. If I could work something purifying into one, I might be able to paint the problem away.",
-  "research.feedback.taint_glaze.stage_1": "Bath salts, of all things. Ground into a ceramic slip they make a glaze that Flux and taint cannot get a grip on.<BR>Brushing the glaze onto a block protects that block alone and uses up one pot. If the block is replaced the coat is lost with it. It does nothing to lower the Flux itself, so I should treat it as a raincoat and still do something about the weather."
+  "research.feedback.taint_glaze.stage_1": "Bath salts, of all things. Ground into a ceramic slip they make a glaze that Flux and taint cannot get a grip on.<BR>Brushing the glaze onto a block protects that block alone and uses up one pot. If the block is replaced the coat is lost with it. It does nothing to lower the Flux itself, so I should treat it as a raincoat and still do something about the weather.",
+  "item.feedback.coil_fitting": "Coil Fitting",
+  "item.feedback.motor_fitting": "Motor Fitting",
+  "feedback.jei.info.coil_fitting": "A Heating Coil made up to clamp onto a vessel. Use it on a face of a furnace, crucible or boiler, then run a line to that face: the element heats that vessel alone. It keeps the figures of the coil it was made from. Pry it off with a pry bar.",
+  "feedback.jei.info.motor_fitting": "A motor made up to flange onto a machine. Use it on a face that takes a shaft, with no shaft already there, then run a line to that face: the motor turns the machine. It keeps the figures of the motor it was made from. Pry it off with a pry bar."
 }

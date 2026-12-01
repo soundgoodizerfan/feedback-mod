@@ -64,7 +64,7 @@ public class ThermalVesselScreen extends SkinnedScreen<ThermalVesselMenu> {
     private static GuiSkin skinOf(ThermalVesselMenu menu) {
         return switch (menu.getKind()) {
             case SMOKER -> GuiSkin.SMOKE;
-            case BLAST_FURNACE, PUDDLING_FURNACE -> GuiSkin.SLAG;
+            case BLAST_FURNACE, IMPROVED_BLAST_FURNACE, PUDDLING_FURNACE -> GuiSkin.SLAG;
             case KILN -> GuiSkin.KILN;
             case ANNEALING_FURNACE -> GuiSkin.ANNEALING_FURNACE;
             case IMPROVED_FURNACE -> GuiSkin.IMPROVED_FURNACE;

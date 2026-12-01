@@ -3134,6 +3134,24 @@
         "aspect": "thaumaturge:instrumentum"
       }
     ],
+    "feedback:improved_blast_furnace": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:aer"
+      }
+    ],
     "feedback:improved_furnace": [
       {
         "amount": 6,

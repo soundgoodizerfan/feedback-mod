@@ -4,9 +4,9 @@ A coil that turns vis from a Thaumaturge vis relay network into current on an [e
 
 ## Crafting
 
-```recipe
-feedback:vis_tap
-```
+Complete the **Vis Tap** research in the Thaumonomicon (Auromancy category). It follows Vis Relays and [Vis Coil](Mod_Compats.md#vis-coil) and asks you to hand in 2 Brass Plates and 4 Copper Wire. Then make it at Thaumaturge's **Arcane Workbench**, for **50 vis** and 2 Aer and 2 Ordo crystals.
+
+The shaped recipe takes a Vis Resonator, a Simple Arcane Mechanism, 2 Fine Copper Wire, 2 Brass Plates and 1 Copper Wire.
 
 ## Using it
 

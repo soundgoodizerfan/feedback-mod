@@ -121,10 +121,12 @@ public class EngineeringRecipe implements Recipe<EngineeringInput> {
     private final boolean carriesCircuit;
     private final boolean madeOf;
     private final boolean cutsMotes;
+    private final boolean carriesPart;
 
     public EngineeringRecipe(Either<ShapedRecipePattern, List<Ingredient>> grid, ItemStack result, List<Tool> tools, Fasteners.Need need,
                              String school, Optional<String> minigame, List<String> fitOrder, boolean carriesCircuit, boolean madeOf,
-                             boolean cutsMotes) {
+                             boolean cutsMotes, boolean carriesPart) {
+        this.carriesPart = carriesPart;
         this.carriesCircuit = carriesCircuit;
         this.madeOf = madeOf;
         this.cutsMotes = cutsMotes;
@@ -312,6 +314,12 @@ public class EngineeringRecipe implements Recipe<EngineeringInput> {
                     new io.github.soundgoodizerfan.feedback.process.MadeOf(stock, "rod", 1));
         if (!circuit.isEmpty())
             made.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.CIRCUIT_STACK.get(), circuit.copyWithCount(1));
+        if (carriesPart)
+            for (ItemStack part : input.gridStacks())
+                if (part.has(io.github.soundgoodizerfan.feedback.registry.FModular.DESIGN.get())) {
+                    made.applyComponents(part.getComponentsPatch());
+                    break;
+                }
         return new Attempt(null, made, new ModularFit.Start(supply.levels() - lost, -1f), slot, wear, supply, shortfall);
     }
 
@@ -373,7 +381,9 @@ public class EngineeringRecipe implements Recipe<EngineeringInput> {
                 Codec.STRING.listOf().optionalFieldOf("fit_order", List.of()).forGetter(r -> r.fitOrder),
                 Codec.BOOL.optionalFieldOf("carries_circuit", false).forGetter(r -> r.carriesCircuit),
                 Codec.BOOL.optionalFieldOf("made_of", false).forGetter(r -> r.madeOf),
-                Codec.BOOL.optionalFieldOf("cuts_motes", false).forGetter(r -> r.cutsMotes)).apply(i, EngineeringRecipe::new))
+                Codec.BOOL.optionalFieldOf("cuts_motes", false).forGetter(r -> r.cutsMotes),
+                // The result keeps the design and figures of the built part laid in the grid (a fitting made from a coil or motor).
+                Codec.BOOL.optionalFieldOf("carries_part", false).forGetter(r -> r.carriesPart)).apply(i, EngineeringRecipe::new))
                 .flatXmap(Serializer::checked, com.mojang.serialization.DataResult::success);
 
         /** A minigame's score sets the start condition, which only a modular result has: a plain item with a minigame is a data error, not a score that does nothing. */
@@ -407,7 +417,7 @@ public class EngineeringRecipe implements Recipe<EngineeringInput> {
             String school = buf.readUtf();
             Optional<String> minigame = buf.readBoolean() ? Optional.of(buf.readUtf()) : Optional.empty();
             List<String> fitOrder = ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()).decode(buf);
-            return new EngineeringRecipe(grid, result, new ArrayList<>(tools), need, school, minigame, fitOrder, buf.readBoolean(), buf.readBoolean(), buf.readBoolean());
+            return new EngineeringRecipe(grid, result, new ArrayList<>(tools), need, school, minigame, fitOrder, buf.readBoolean(), buf.readBoolean(), buf.readBoolean(), buf.readBoolean());
         }
 
         private static void write(RegistryFriendlyByteBuf buf, EngineeringRecipe r) {
@@ -424,6 +434,7 @@ public class EngineeringRecipe implements Recipe<EngineeringInput> {
             buf.writeBoolean(r.carriesCircuit);
             buf.writeBoolean(r.madeOf);
             buf.writeBoolean(r.cutsMotes);
+            buf.writeBoolean(r.carriesPart);
         }
     }
 }

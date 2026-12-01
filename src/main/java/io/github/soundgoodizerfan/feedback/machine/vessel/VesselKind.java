@@ -27,7 +27,9 @@ public enum VesselKind {
     ANNEALING_FURNACE(VesselTuning.ANNEALING_FURNACE_MASS, VesselTuning.ANNEALING_FURNACE_LEAK,
             VesselTuning.ANNEALING_FURNACE_CEILING_TU.value(), false, 0f, true),
     /** A reverberatory hearth with a rabble turned by a shaft: a row that names a rabble band runs here and nowhere else. */
-    PUDDLING_FURNACE(VesselTuning.PUDDLING_FURNACE_MASS, VesselTuning.PUDDLING_FURNACE_LEAK, Float.MAX_VALUE, false, 0f, false, true);
+    PUDDLING_FURNACE(VesselTuning.PUDDLING_FURNACE_MASS, VesselTuning.PUDDLING_FURNACE_LEAK, Float.MAX_VALUE, false, 0f, false, true),
+    /** The Crude Blast Furnace built in steel: more wall, less loss, still open to air, and it takes sensors. Last, so saved menu ordinals hold. */
+    IMPROVED_BLAST_FURNACE(VesselTuning.IMPROVED_BLAST_FURNACE_MASS, VesselTuning.IMPROVED_BLAST_FURNACE_LEAK, Float.MAX_VALUE, true, 0f);
 
     private final ThermalMass mass;
     private final Conductance leak;
@@ -68,7 +70,7 @@ public enum VesselKind {
     private static final java.util.Map<VesselKind, Wall> WALLS = java.util.Map.of(
             FURNACE, new Wall("stone", 24f), SMOKER, new Wall("stone", 18f), BLAST_FURNACE, new Wall("brick", 360f),
             IMPROVED_FURNACE, new Wall("brick", 72f), KILN, new Wall("brick", 36f), ANNEALING_FURNACE, new Wall("brick", 180f),
-            PUDDLING_FURNACE, new Wall("brick", 140f));
+            PUDDLING_FURNACE, new Wall("brick", 140f), IMPROVED_BLAST_FURNACE, new Wall("brick", 540f));
 
     public ThermalMass mass() {
         Wall wall = WALLS.get(this);

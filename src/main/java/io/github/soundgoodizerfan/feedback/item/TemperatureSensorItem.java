@@ -38,7 +38,8 @@ public class TemperatureSensorItem extends Item {
             return InteractionResult.PASS;
 
         Direction side = context.getClickedFace();
-        if (fittable.hasSidedFitting(side))
+        if (fittable.hasSidedFitting(side)
+                || be instanceof io.github.soundgoodizerfan.feedback.core.rotation.RotationNode node && !node.adapters().at(side).isEmpty())
             return InteractionResult.PASS;
 
         TemperatureSensorFitting fitting = new TemperatureSensorFitting(be, thermal, side);

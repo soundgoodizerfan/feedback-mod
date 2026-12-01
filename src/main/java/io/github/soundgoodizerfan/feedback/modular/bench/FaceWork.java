@@ -105,9 +105,18 @@ public final class FaceWork {
      */
     private static InteractionResult prise(UseOnContext context, ItemStack stack) {
         var level = context.getLevel();
+        Direction side = context.getClickedFace();
+        if (level.getBlockEntity(context.getClickedPos()) instanceof io.github.soundgoodizerfan.feedback.core.rotation.RotationNode host
+                && !host.adapters().at(side).isEmpty()) {
+            if (!level.isClientSide) {
+                Block.popResource(level, context.getClickedPos().relative(side), host.adapters().remove(side));
+                level.playSound(null, context.getClickedPos(), SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 0.6f, 0.7f);
+                hurt(stack, context.getPlayer(), context, 1);
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (!(level.getBlockEntity(context.getClickedPos()) instanceof Fittable fittable))
             return InteractionResult.PASS;
-        Direction side = context.getClickedFace();
         SidedFitting sided = fittable.getSidedFitting(side);
         List<UpgradeFitting> upgrades = fittable.getUpgrades();
         if (sided == null && upgrades.isEmpty())

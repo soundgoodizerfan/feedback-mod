@@ -1,0 +1,40 @@
+{
+  "type": "feedback:engineering",
+  "key": {
+    "P": {
+      "item": "feedback:steel_plate"
+    },
+    "F": {
+      "item": "feedback:furnace"
+    },
+    "T": {
+      "item": "feedback:copper_tubing"
+    },
+    "B": {
+      "tag": "c:bricks/normal"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "TFP",
+    "BBB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:improved_blast_furnace"
+  },
+  "tool": [
+    {
+      "ability": "feedback:hammer",
+      "wear": 1
+    }
+  ],
+  "fasteners": {
+    "count": 3,
+    "floor": 1,
+    "forms": [
+      "rivet"
+    ]
+  },
+  "school": "materials:2"
+}

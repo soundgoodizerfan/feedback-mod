@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.client.render;
 
+import io.github.soundgoodizerfan.feedback.core.rotation.RotationNode;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.List;
@@ -100,7 +101,8 @@ public class FittingRenderer implements BlockEntityRenderer<BlockEntity> {
      */
     @Override
     public net.minecraft.world.phys.AABB getRenderBoundingBox(BlockEntity holder) {
-        if (!(holder instanceof Fittable fittable) || !fittable.hasFittings())
+        boolean adapted = holder instanceof RotationNode host && !host.adapters().isEmpty();
+        if (!adapted && (!(holder instanceof Fittable fittable) || !fittable.hasFittings()))
             return NO_BOX;
         if (holder != boxHolder || !holder.getBlockPos().equals(boxPos)) {
             boxHolder = holder;
@@ -148,6 +150,23 @@ public class FittingRenderer implements BlockEntityRenderer<BlockEntity> {
         List<UpgradeFitting> upgrades = fittable.getUpgrades();
         for (int i = 0; i < upgrades.size(); i++)
             drawUpgrade(holder, upgrades, i, anchors, pose, buffers, light, overlay);
+    }
+
+    private static final ResourceLocation COIL_MODEL = Feedback.id("fitting/coil"), MOTOR_MODEL = Feedback.id("fitting/motor");
+
+    /**
+     * A machine's adapter fittings, each standing out of its face. They need no anchors row: any machine can carry one, so they take the
+     * face's own placement.
+     */
+    public static void drawAdapters(RotationNode host, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        for (Direction side : host.adapters().sides()) {
+            pose.pushPose();
+            turnOntoFace(pose, side);
+            pose.translate(0f, 1f, 0f);
+            boolean motor = host.adapters().at(side).getItem() instanceof io.github.soundgoodizerfan.feedback.fitting.adapter.MotorFittingItem;
+            drawModel(motor ? MOTOR_MODEL : COIL_MODEL, pose, buffers, 1f, 1f, 1f, light, overlay);
+            pose.popPose();
+        }
     }
 
     private static void drawSided(BlockEntity holder, SidedFitting fitting, Direction side, FittingLooks.HolderAnchors anchors,

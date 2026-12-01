@@ -13,8 +13,8 @@
               "source": "block_entity",
               "include": [
                 "feedback:block_figures",
-                "feedback:design",
-                "feedback:figures"
+                "feedback:modular_design",
+                "feedback:modular_figures"
               ]
             }
           ]
