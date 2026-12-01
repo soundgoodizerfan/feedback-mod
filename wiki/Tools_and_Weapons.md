@@ -32,7 +32,7 @@ Every piece must be the same stock. **Stock** is ingots, gems, planks, cobblesto
 
 ## Putting one together
 
-Lay the parts in the 3 by 3 grid of the [Crafting Table](Crafting_Table.md) or the Crafting tab of the [Engineering Table](Engineering_Table.md), in any positions, one item to a slot. The result appears when the parts make a tool. Each shaped part is **one item**; **handles** are sticks, rods or bone, one to a slot, as many as the handle is long; all of one part must be the same material. The grid works out what you are making from the parts.
+Lay the parts in the 3 by 3 grid of the [Crafting Table](Crafting_Table.md) or the Crafting tab of the [Engineering Table](Engineering_Table.md), in any positions, one item to a slot. The result appears when the parts make a tool. Each shaped part is **one item**; **handles** are sticks, rods or bone, one to a slot, as many as the handle is long; all of one part must be the same material. The grid works out what you are making from the parts. The Engineering Table also takes a [stack of shaped parts](Engineering_Table.md#what-the-crafting-tab-makes) in one slot.
 
 The Crafting Table assembles the tools below except the crossbow. The Engineering Table assembles all of them: it plays a hand-work game only for work the Crafting Table cannot do (a gated head, or a build that spends fasteners), and it judges how well the joints fit. See [Fit and head start](Engineering_Table.md#fit-and-head-start).
 

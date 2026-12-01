@@ -4,6 +4,7 @@ package io.github.soundgoodizerfan.feedback.modular.treatise;
 
 import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
+import io.github.soundgoodizerfan.feedback.registry.FEngineering;
 
 import java.util.List;
 
@@ -49,27 +50,55 @@ public class TreatiseItem extends Item {
         if (notes != null)
             tooltip.add(Component.translatable("tooltip.feedback.treatise_notes." + (notes < 0.3f ? 0 : notes < 0.55f ? 1 : notes < 0.78f ? 2 : notes < 0.92f ? 3 : 4))
                     .withStyle(ChatFormatting.DARK_GREEN));
-        // What it lets you draw, read from the loaded type data: every type of its volume (a hafted head kind is a type too), and each
-        // addon role that names the volume (a servo on armour), never a list kept here.
+        listing(context).forEach(line -> tooltip.add(Component.literal(line).withStyle(ChatFormatting.DARK_AQUA)));
+    }
+
+    /** Characters a tooltip line of the listing runs to before it wraps. */
+    private static final int LINE = 64;
+
+    /**
+     * What the volume lets you draw or build, as wrapped lines of names, read from the loaded data and never from a list kept here: every
+     * type of its volume (a hafted head kind is a type too), each variant and addon role that names the volume (a servo on armour), and the
+     * result of every Engineering Table recipe that names it.
+     */
+    private List<String> listing(TooltipContext context) {
+        java.util.Set<String> names = new java.util.TreeSet<>();
         for (var e : ModularTypes.known().entrySet()) {
             ModularType type = e.getValue();
             String path = e.getKey().getPath();
+            String typeName = Component.translatableWithFallback("item." + e.getKey().getNamespace() + "." + path, path.replace('_', ' ')).getString();
             if (names(type.school()))
-                tooltip.add(Component.literal("- ").append(Component.translatableWithFallback("item." + e.getKey().getNamespace() + "." + path, path.replace('_', ' ')))
-                        .withStyle(ChatFormatting.DARK_AQUA));
+                names.add(typeName);
             for (ModularType.Role role : type.roles().values()) {
                 if (role.part().isPresent())
                     for (ModularType.Variant v : role.part().get().variants())
                         if (names(v.school()))
-                            tooltip.add(Component.literal("- ").append(Component.translatableWithFallback("modular.feedback.archetype." + v.name(), v.name().replace('_', ' ')))
-                                    .append(Component.literal(" (")).append(Component.translatableWithFallback("item." + e.getKey().getNamespace() + "." + path, path.replace('_', ' ')))
-                                    .append(Component.literal(")")).withStyle(ChatFormatting.DARK_AQUA));
+                            names.add(Component.translatableWithFallback("modular.feedback.archetype." + v.name(), v.name().replace('_', ' ')).getString()
+                                    + " (" + typeName + ")");
                 if (names(role.school()))
-                    tooltip.add(Component.literal("- ").append(Component.translatableWithFallback("modular.feedback.role." + role.name(), role.name()))
-                            .append(Component.literal(" (")).append(Component.translatableWithFallback("item." + e.getKey().getNamespace() + "." + path, path.replace('_', ' ')))
-                            .append(Component.literal(")")).withStyle(ChatFormatting.DARK_AQUA));
+                    names.add(Component.translatableWithFallback("modular.feedback.role." + role.name(), role.name()).getString() + " (" + typeName + ")");
             }
         }
+        if (context.level() != null)
+            for (var holder : context.level().getRecipeManager().getAllRecipesFor(FEngineering.TYPE.get())) {
+                if (!names(holder.value().school()))
+                    continue;
+                ItemStack result = holder.value().getResultItem(context.registries());
+                if (!result.isEmpty())
+                    names.add(result.getHoverName().getString());
+            }
+        List<String> lines = new java.util.ArrayList<>();
+        StringBuilder line = new StringBuilder();
+        for (String name : names) {
+            if (!line.isEmpty() && line.length() + name.length() + 2 > LINE) {
+                lines.add(line + ",");
+                line.setLength(0);
+            }
+            line.append(line.isEmpty() ? "" : ", ").append(name);
+        }
+        if (!line.isEmpty())
+            lines.add(line.toString());
+        return lines;
     }
 
     /** Whether a school field names this volume, alone or among several. */
