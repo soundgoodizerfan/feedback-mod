@@ -4,12 +4,9 @@ A hand-held radio. Hold the talk key and the sounds around you, and your voice w
 
 ## Crafting
 
+```recipe
+feedback:radio_set
 ```
-W C
-P P
-```
-
-W is [Copper Wire](Wire_Drawer.md), C is a [circuit](Basic_Electronic_Circuit.md) and P is a Wrought Iron Plate. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and one screw as its [fastener](Fasteners.md). It needs Electrical Treatise III: Circuits ([Treatise](Treatise.md)).
 
 ## Using it
 
@@ -63,13 +60,9 @@ A block that plays aloud the room sound a keyed set relays on its band. It is a 
 
 ### Crafting
 
+```recipe
+feedback:loudspeaker
 ```
-P C P
-W E W
-P P P
-```
-
-P is a Steel Plate, C is paper, W is [Copper Wire](Wire_Drawer.md) and E is an [Electromagnet](Electromagnet.md). Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row, 2 screws ([Fasteners](Fasteners.md)) and Electrical Treatise II: Coils and Magnets ([Treatise](Treatise.md)).
 
 ### Using it
 

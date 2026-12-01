@@ -14,25 +14,19 @@ Hold a container and its tooltip says how high its level stands (low, moderate, 
 
 ## Crystal Holder
 
-A block with one slot. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) and 3 screws, holding Experience Treatise I: Orbs and Vessels ([Treatise](Treatise.md)). Use a container on it to seat it, an empty hand to take it out. The holder puts the seated container's XP on the network; the XP stays in the container, so taking it out takes the XP with it.
+A block with one slot. Use a container on it to seat it, an empty hand to take it out. The holder puts the seated container's XP on the network; the XP stays in the container, so taking it out takes the XP with it.
 
+```recipe
+feedback:crystal_holder
 ```
-P   P
-P A P
-P P P
-```
-P is a wrought iron plate, A is an amethyst shard.
 
 ## Crystal Bank
 
-A block that seats up to four XP containers as one node on the run. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) and 4 screws, holding Experience Treatise II: Taps ([Treatise](Treatise.md)). Use a container on it to seat it in the next free slot, an empty hand to take the last one out. The XP stays in the containers.
+A block that seats up to four XP containers as one node on the run. Use a container on it to seat it in the next free slot, an empty hand to take the last one out. The XP stays in the containers.
 
+```recipe
+feedback:crystal_bank
 ```
-H X H
-H X H
-P P P
-```
-H is a Crystal Holder, X is XP wire, P is a wrought iron plate.
 
 The run sees the bank as one node: the points of its containers add, and so do their capacities. It stands at the containers' common level, because the containers seated in it settle to one level; a fuller vial gives to an emptier one.
 
@@ -40,7 +34,11 @@ The run sees the bank as one node: the points of its containers add, and so do t
 
 Wire made of a material that conducts XP (paper, quartz, amethyst, lapis, sculk, echo shard). Holders and wires that touch form one network. Containers on it settle toward one shared level and the total points stay the same. How fast depends on the weakest wire: it moves its conductance in points a tick for every level of difference. A poor wire leaks part of what it carries as XP orbs at the wire; echo shard leaks none, sculk a little, paper the most. Two holders touching without wire settle at once.
 
-Craft three XP Wire by placing three items of one material in a row on a crafting grid: any form (sheet, gem, vein and so on) of paper, quartz, amethyst, lapis, sculk or echo shard gives wire of that material. The wire is tinted the color of its material.
+```recipe
+feedback:xp_wire
+```
+
+Any form (sheet, gem, vein and so on) of paper, quartz, amethyst, lapis, sculk or echo shard gives wire of that material. The wire is tinted the color of its material.
 
 The Creative XP Source (operator tab) on a network holds the whole run at the level it is set to.
 
@@ -65,59 +63,40 @@ A vessel with no Smelter Tap keeps what it earned, up to a cap, and spills it as
 
 ### Crafting the taps
 
-All are crafted at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver). The Orb Absorber takes 3 screws and Experience Treatise I: Orbs and Vessels ([Treatise](Treatise.md)); the Ore, Trade and Smelter Taps take 3 screws and Experience Treatise II: Taps. The [Catalyst Tap and Sculk Relay](Sculk.md) are crafted there too.
+```recipe
+feedback:orb_absorber
+```
 
-```
-P L P      Orb Absorber
-A S A      L lever, S sculk shrieker
-P X P      X XP wire, A amethyst shard
-```
-P is a wrought iron plate. The shrieker draws orbs in, the amethyst focuses the pull, and the XP wire carries what is gathered into the run.
+In the Orb Absorber the shrieker draws orbs in, the amethyst focuses the pull, and the XP wire carries what is gathered into the run.
 
 The block shows its parts: a sculk shrieker core with an iron plate standing at each corner, two amethyst crystals and the lever on top, and a copper XP-wire outlet at the foot of the front. The lever leans one way when the draw is open and the other when it is shut.
 
-The Ore, Trade and Smelter Taps share one body, with a part in the middle:
+The Ore, Trade and Smelter Taps and the [Catalyst Tap](Sculk.md#catalyst-tap) share one body, with a part in the middle. [Sculk](Sculk.md) covers the Catalyst Tap and the [Sculk Relay](Sculk.md#sculk-relay).
 
+```recipe
+feedback:ore_tap
+feedback:trade_tap
+feedback:smelter_tap
 ```
-P L P
-P T P
-P X P
-```
-P is a wrought iron plate, L a lever, X an XP wire and T the tap's part:
-
-| Tap | Part (T) |
-|---|---|
-| Ore Tap | Ore Pickup |
-| Trade Tap | Token Reader |
-| Smelter Tap | Vessel Port |
-
-The [Catalyst Tap](Sculk.md#catalyst-tap) takes the same body with a Sculk Charge Cell.
 
 ### Tap parts
 
-Each part is crafted at the Engineering Table with a screwdriver, 2 screws and Experience Treatise II: Taps.
-
+```recipe
+feedback:ore_pickup
+feedback:token_reader
+feedback:charge_cell
+feedback:vessel_port
 ```
-  A        Ore Pickup       E        Token Reader
-W P W      A amethyst shard W P W    E emerald
 
-P C P      Sculk Charge Cell P A P   Vessel Port
-  W        C sculk catalyst    H     A amethyst shard, H hopper
-```
-P is a wrought iron plate and W a copper wire. In the Ore Pickup the amethyst resonates with breaking ore and the coils turn it into a signal. In the Token Reader the emerald is the token villagers' trades are matched against. In the Sculk Charge Cell the catalyst gathers the charge a death leaves and the wire carries it out. In the Vessel Port the hopper takes the banked experience out of a vessel and the amethyst couples to its crystal.
+In the Ore Pickup the amethyst resonates with breaking ore and the coils turn it into a signal. In the Token Reader the emerald is the token villagers' trades are matched against. In the Sculk Charge Cell the catalyst gathers the charge a death leaves and the wire carries it out. In the Vessel Port the hopper takes the banked experience out of a vessel and the amethyst couples to its crystal.
 
 ## Disenchanting Stone
 
-Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) and 4 screws, holding Experience Treatise III: Spending It ([Treatise](Treatise.md)).
+```recipe
+feedback:disenchant_stone
+```
 
 Right-click it with an attuned part, or an assembled tool carrying attuned parts, to grind one attunement off. Half of what an enchanting session costs comes back as XP, into a run touching the stone, or as orbs if none has room. Flaws from loading the part [past capacity](Enchanting_Table.md#writing-past-capacity) and flaws that are part of the effect go with it, as does anything it [leaked](Enchanting_Table.md#leaking). Flaws from a poorly written word stay. The stone takes one attunement at a time, in alphabetical order of the effect. On a tool it takes the first in that order across all its parts, from the first part carrying it, and the tool's stats are recalculated.
-
-```
-A P A
-P G P
-A A A
-```
-G is a grindstone, A an amethyst shard, P a steel plate.
 
 ## Drawing from a run
 

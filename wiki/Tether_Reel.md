@@ -4,22 +4,10 @@ A reel on an [electrical](Electricity.md) line that feeds a [robot](Robots.md) t
 
 ## Crafting
 
-Tether Reel:
-
+```recipe
+feedback:robot_reel
+feedback:robot_tether
 ```
- P S P
- W P W
-```
-
-P is a Steel Plate, S is string and W is [Copper Wire](Wire_Drawer.md). Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 2 [fasteners](Fasteners.md), holding Robotics Treatise II: Robots ([Treatise](Treatise.md)).
-
-Tether Cable:
-
-```
- W S W
-```
-
-The cable is crafted the same way, with no fasteners.
 
 ## Using it
 

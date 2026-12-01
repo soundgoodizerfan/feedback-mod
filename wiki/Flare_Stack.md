@@ -4,13 +4,9 @@ Burns off gas nobody wants. It is the safe vent for a line that makes more than 
 
 ## Crafting
 
+```recipe
+feedback:flare
 ```
-P   P
-P   P
-P T P
-```
-
-P is a Wrought Iron Plate and T is Copper Tubing. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row, 3 screws ([Fasteners](Fasteners.md)) and Chemical Treatise I: Pressure Vessels ([Treatise](Treatise.md)).
 
 ## Using it
 

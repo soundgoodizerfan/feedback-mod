@@ -4,12 +4,11 @@ A pan for cooking food in the world, a few pieces at a time. Set it on a lit [Fi
 
 ## Crafting
 
-```
-P P P
-  T
+```recipe
+feedback:skillet
 ```
 
-P is any plate of a metal that conducts heat (three of the same metal) and T is a Stick. The plate metal is the pan's material.
+The three plates are of one metal that conducts heat. The plate metal is the pan's material.
 
 ## Using it
 

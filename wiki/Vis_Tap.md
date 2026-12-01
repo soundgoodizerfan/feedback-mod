@@ -4,13 +4,9 @@ A coil that turns vis from a Thaumaturge vis relay network into current on an [e
 
 ## Crafting
 
+```recipe
+feedback:vis_tap
 ```
-  T  
-W W W
-P L P
-```
-
-T is Glass Tubing, W is Copper Fine Wire, P is a Brass Plate and L is [Copper Wire](Wire_Drawer.md). Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row, 2 screws ([Fasteners](Fasteners.md)) and Electrical Treatise II: Coils and Magnets ([Treatise](Treatise.md)).
 
 ## Using it
 

@@ -4,13 +4,9 @@ A block of iron packed with graphite, made to be set off by a blast. A blast of 
 
 ## Crafting
 
+```recipe
+feedback:shock_capsule
 ```
-P P P
-P G P
-P P P
-```
-
-P is a Steel Plate and G is [Graphite](Materials.md#graphite).
 
 ## Using it
 

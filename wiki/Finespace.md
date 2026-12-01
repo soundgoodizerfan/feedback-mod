@@ -18,13 +18,13 @@ The [Fine Gauge](#fine-gauge) sets single, line, box, mirror or wedge placement.
 
 A **Mote** is one voxel of a block: a 64th of it, a quarter of a block on a side. Motes are what you build with in finespace.
 
-Cut a whole block into 64 motes at the [Engineering Table](Engineering_Table.md) with a [Sawblade](Sawblade.md) in a tool slot. No fasteners are needed, and it needs Mechanical Treatise I: Engines, Flywheels and Dynamotors ([Treatise](Treatise.md)).
+Cut a whole block into motes:
 
-```
-B
+```recipe
+feedback:mote
 ```
 
-B is any plain, solid, whole block: stone, planks, a metal block, wool. A [shaft](Shaft.md), [cog](Cogs.md), [joint](Joints.md) or [tire hub](Tire.md#tire-hub) can be cut too, into motes of itself. A block with a menu or machinery, a half block, a fluid or anything that is not a full cube cannot be cut. The motes are named for their block ("Stone Mote") and motes of one block stack. Every cuttable block has its own mote in the **Feedback: Motes** creative tab. Mining a voxel with the right tool gives its mote back.
+The input is any plain, solid, whole block: stone, planks, a metal block, wool. A [shaft](Shaft.md), [cog](Cogs.md), [joint](Joints.md) or [tire hub](Tire.md#tire-hub) can be cut too, into motes of itself. A block with a menu or machinery, a half block, a fluid or anything that is not a full cube cannot be cut. The motes are named for their block ("Stone Mote") and motes of one block stack. Every cuttable block has its own mote in the **Feedback: Motes** creative tab. Mining a voxel with the right tool gives its mote back.
 
 Right-click any block or any piece of finespace with a mote in hand. It goes in the voxel in front of the face you clicked, at the exact spot you pointed. While you hold a mote, an outline shows the voxel it fills. Blocks place the way they do full size: a log lies along its axis, a stair takes the half you clicked. A mote in the inventory, in hand and on the ground is a small cube of its block's texture. In the world each voxel is drawn as its block's own model at a quarter of the size, and you walk on and bump into the exact voxels. A glowing block lights the space around it.
 
@@ -34,12 +34,9 @@ Parts that work in finespace ([shafts](Shaft.md), [cogs](Cogs.md), [joints](Join
 
 A gauge for building in finespace. It places nothing itself: held in either hand while you place or mine motes, it sets how they go.
 
+```recipe
+feedback:micro_core
 ```
-RP
-PR
-```
-
-R is a Steel Rod and P is a Steel Plate. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row, holding Electrical Treatise III: Circuits ([Treatise](Treatise.md)).
 
 **Sneak-use** the gauge, on a block or in the air, to cycle the mode. A strip under the crosshair lists every mode with the current one lit, and a line says what it does.
 
@@ -59,12 +56,9 @@ Line and box modes also work for mining. The first mining click marks a corner a
 
 A four-step ramp voxel, a quarter of a block long, falling away from you.
 
+```recipe
+feedback:micro_wedge
 ```
-S 
-SS
-```
-
-S is a Smooth Stone Slab. The recipe makes 2.
 
 Hold it and right-click a block or a piece of finespace as you would place a mote. The ramp falls away from you. Click the upper half of a face to hang it from above instead.
 
@@ -78,12 +72,9 @@ Set a Fine Gauge to **Wedge** mode, hold it in one hand and a mote in the other,
 
 A hinged iron case that carries one whole block of finespace, with everything in it.
 
+```recipe
+feedback:voxel_case
 ```
-PP
-RP
-```
-
-R is a Steel Rod and P is a Steel Plate. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row, holding Electrical Treatise III: Circuits ([Treatise](Treatise.md)).
 
 Use it empty on a block of Finespace: every voxel, its look, wear and spin, and every hosted machine with the item it was made from, goes into the case and the block becomes air. Use it full on the clicked block if it can be replaced, otherwise on the spot beside the face you clicked: the block comes back exactly as it was. The case holds one block and does not stack. A full case glints, and its tooltip says how many voxels and machines it holds.
 

@@ -4,12 +4,9 @@ A [Controller](Controller.md) powered from a cable instead of a shaft. It runs t
 
 ## Crafting
 
+```recipe
+feedback:electric_controller
 ```
-A B
-D C
-```
-
-A is a [Controller](Controller.md), B is a Memory Board, D is a [circuit](Basic_Electronic_Circuit.md) and C is Copper Wire. The finished controller keeps the circuit. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 2 [fasteners](Fasteners.md), holding Electrical Treatise III: Circuits ([Treatise](Treatise.md)).
 
 ## Using it
 
@@ -29,18 +26,21 @@ An [Endernet Upgrade](Endernet_Upgrade.md) makes an Electric Controller one end 
 
 ## Electric Programmer
 
-A [Programmer](Programming.md) that takes the Memory Board and the Floppy Disk. Crafted at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row, 2 screws ([Fasteners](Fasteners.md)) and Electrical Treatise III: Circuits ([Treatise](Treatise.md)):
+A [Programmer](Programming.md) that takes the Memory Board and the Floppy Disk.
 
-```
-  C
-W P W
+```recipe
+feedback:electric_programmer
 ```
 
-C is a [circuit](Basic_Electronic_Circuit.md), W is Copper Wire and P is a Programmer. **Erase** works on a printed Memory Board or Floppy Disk (see [Media](Programming.md#media)). It needs no power.
+**Erase** works on a printed Memory Board or Floppy Disk (see [Media](Programming.md#media)). It needs no power.
 
 ## Computer
 
-An Electric Programmer and an Electric Controller in one block, with a desktop. Crafted from a [Phosphor Screen](Phosphor_Screen.md) above an Electric Controller above an Electric Programmer, in a column, at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 2 [fasteners](Fasteners.md), holding Electrical Treatise III: Circuits ([Treatise](Treatise.md)).
+An Electric Programmer and an Electric Controller in one block, with a desktop.
+
+```recipe
+feedback:computer
+```
 
 It looks like a 1990s desktop PC: a beige case with drive slots and lamps, a CRT monitor with a blinking cursor, and a keyboard and mouse on the desk in front. The screen faces you when you place it.
 
@@ -150,9 +150,8 @@ Right-click with a medium in hand puts it straight into the RUN slot; the drive 
 
 A socket you fit to a Computer. With it fitted, the Computer's drive bays, running slot and editor take [USB Drives](Programming.md#media) as well as Floppy Disks.
 
-```
-K K K
-K P K
+```recipe
+feedback:usb_port
 ```
 
-K is a Ceramic and P is a Copper Plate. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row, 2 machine bolts ([Fasteners](Fasteners.md)) and Electrical Treatise III: Circuits ([Treatise](Treatise.md)). Use it on a Computer to fit it. A Computer carries one USB Port.
+Use it on a Computer to fit it. A Computer carries one USB Port.

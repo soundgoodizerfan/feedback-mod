@@ -4,13 +4,11 @@ A hook on a line. Throw it at a block or a creature and the line catches. You **
 
 ## Crafting
 
-```
-P R _
-_ R S
-_ _ S
+```recipe
+feedback:grapple
 ```
 
-P is a Wrought Iron Plate, R a Wrought Iron Rod and S String. Recipe appears once you have wrought iron plate. It has 240 durability.
+Recipe appears once you have wrought iron plate. It has 240 durability.
 
 ### Fittings
 
@@ -26,14 +24,11 @@ Put the grapple in the crafting grid with the parts, in any arrangement. Each fi
 
 A metal line can be fitted again with a different metal's wire. See [The line has a rating](#the-line-has-a-rating) for what the material changes.
 
-The **Grapple Winch** is its own item:
+The **Grapple Winch** is its own item.
 
+```recipe
+feedback:grapple_winch
 ```
-  R
-P S P
-```
-
-P is a Wrought Iron Plate, R is a Wrought Iron Rod and S is a [Shaft](Shaft.md). Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 2 [fasteners](Fasteners.md). It needs Mechanical Treatise I: Engines, Flywheels and Dynamotors ([Treatise](Treatise.md)).
 
 ## Using it
 
@@ -100,13 +95,9 @@ A metal line is a path for lightning. Out in a thunderstorm under open sky, a me
 
 A pulley wheel you set in the air, with no collision. A line that runs through it turns on it, like a bend at its center, and goes on from there. A sheave adds no load to the line, where a block edge saws at it. It lets you hang a line from a beam or post.
 
+```recipe
+feedback:sheave
 ```
-_ P _
-P I P
-_ P _
-```
-
-P is an Iron Plate and I an Iron Ingot.
 
 ### Counterweight hoist
 

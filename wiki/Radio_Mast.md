@@ -4,13 +4,9 @@ The base end of a radio link to a [robot](Robots.md). Paired with a robot that c
 
 ## Crafting
 
+```recipe
+feedback:robot_mast
 ```
-   W  
- W P W
- P P P
-```
-
-W is [Copper Wire](Wire_Drawer.md) and P is a Steel Plate. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 2 [fasteners](Fasteners.md), holding Robotics Treatise II: Robots ([Treatise](Treatise.md)).
 
 ## Using it
 

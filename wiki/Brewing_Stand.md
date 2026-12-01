@@ -4,12 +4,9 @@ The stand brews plants into potions: a pot of water over a heat source, loaded w
 
 ## Crafting
 
+```recipe
+feedback:brewing_stand
 ```
- B 
-CMC
-```
-
-B is a Blaze Rod, C is any stone crafting material (cobblestone and its kin), and M is a [Mortar](#mortar).
 
 ## What vanilla does
 
@@ -125,13 +122,9 @@ The Mortar is the bowl and pestle built into the stand, where plants are crushed
 
 ### Crafting
 
+```recipe
+feedback:mortar
 ```
-  S
-C C
- C
-```
-
-S is a Stick and C is any stone crafting material (cobblestone and its kin).
 
 The Mortar item is an ingredient of the Brewing Stand. Crushing happens in the stand's bowl.
 

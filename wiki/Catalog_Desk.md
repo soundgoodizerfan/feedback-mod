@@ -4,13 +4,9 @@ One searchable list over several [Warehouses](Warehouse.md). Link it to their [W
 
 ## Crafting
 
+```recipe
+feedback:catalogue_desk
 ```
-P G P
-D E D
-P W P
-```
-
-P is a Wrought Iron Plate, G is a glass pane, D is any wooden chest, E is a [Basic Electronic Circuit](Basic_Electronic_Circuit.md), which the finished desk keeps, and W is [Copper Wire](Wire_Drawer.md). Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver), 4 screws ([Fasteners](Fasteners.md)) and Electrical Treatise II: Coils and Magnets ([Treatise](Treatise.md)).
 
 ## Setting it up
 

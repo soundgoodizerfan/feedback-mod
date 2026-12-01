@@ -4,14 +4,11 @@ A pot that cooks a batch. It is made of a material, and the material sets how fa
 
 ## Crafting
 
-Five plates of one material in a U, three along the bottom and one up each side:
-
-```
- P   .   P
- P   P   P
+```recipe
+feedback:stockpot
 ```
 
-P is a plate of one heat-conducting material. Each plate material makes its own pot. A heavy material follows its fire slowly; a light, well-conducting one follows it quickly. Blocks with no material behave as wrought iron. On an [Induction Stove](Induction.md#induction-stove) only a magnetic material heats.
+The plates are all of one heat-conducting material, and each plate material makes its own pot. A heavy material follows its fire slowly; a light, well-conducting one follows it quickly. Blocks with no material behave as wrought iron. On an [Induction Stove](Induction.md#induction-stove) only a magnetic material heats.
 
 ## Using it
 

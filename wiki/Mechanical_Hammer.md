@@ -4,13 +4,9 @@ A powered hammer and anvil. The [Tilt Hammer](Tilt_Hammer.md) is the same machin
 
 ## Crafting
 
+```recipe
+feedback:mechanical_hammer
 ```
-P P P
-  S
-B B B
-```
-
-P is a Bronze Plate, S is a [Shaft](Shaft.md) and B is Cobblestone. Craft it at the [Engineering Table](Engineering_Table.md) with a [hammer](Hammer.md) in the tool row and 3 machine bolts ([Fasteners](Fasteners.md)). It needs Mechanical Treatise I: Engines, Flywheels and Dynamotors ([Treatise](Treatise.md)).
 
 ## Setting it up
 
@@ -43,7 +39,7 @@ The part is judged against the shape you asked for, not the shape the cam plays.
 
 ## The hammer cam
 
-A **Hammer Cam** carries one forged shape's pattern. Cut it in a crafting grid: one part of a forged shape (a part whose shape is played as a rhythm at the [Anvil](Anvil.md)) plus one metal plate, shapeless. The part comes back; the plate is used. The cam is named for the shape, and its tooltip reads *Cut for:* that shape. A blank cam, with no pattern, plays nothing.
+A **Hammer Cam** carries one forged shape's pattern. Cut it in a crafting grid: one part of a forged shape (a part whose shape is played as a rhythm at the [Anvil](Anvil.md)) plus one metal plate, in any arrangement. The part comes back; the plate is used. The cam is named for the shape, and its tooltip reads *Cut for:* that shape. A blank cam, with no pattern, plays nothing.
 
 - **Right-click the hammer with a cam** to seat it. A cam already seated comes back to your hand.
 - **Right-click with an empty hand**, with no workpiece on the anvil, to take the cam out. With a workpiece on the anvil, an empty hand takes the workpiece first.

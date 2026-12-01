@@ -6,6 +6,10 @@ A strip of moving band that carries items, dropped stacks and creatures along a 
 
 A belt is a modular item made at the [Woodworking Table](Woodworking_Table.md) (the [Smithing Table](Smithing_Table.md) for a steel link strip) from a **band** and an optional **cleat**, as for any [modular tool](Tools_and_Weapons.md).
 
+```recipe
+feedback:conveyor_belt
+```
+
 - **Band** (Belt Band): leather or a plate of any material that can bend into a strip.
   - The standard band is one strip.
   - A **textured** band has a rougher face and grips harder.
@@ -36,12 +40,9 @@ Place cells end to end facing the same way, and finish the run with a [Belt Head
 
 The driven roller at the exit end of a run. Every other cell of the run is an idler; the head turns the band.
 
+```recipe
+feedback:belt_head
 ```
-W W W
-W S W
-```
-
-W is a Wrought Iron Plate and S is a [Shaft](Shaft.md).
 
 Feed it a shaft from either side across the belt. The shaft's speed sets the belt's speed: cargo moves faster the higher the RPM. A shaft turning the other way runs the belt backward, toward the tail. The roller is seen to turn with its shaft.
 

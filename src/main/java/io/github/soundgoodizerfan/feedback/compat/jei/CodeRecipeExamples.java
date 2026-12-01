@@ -289,6 +289,12 @@ final class CodeRecipeExamples {
             out.add(holder("bootstrap_" + BuiltInRegistries.ITEM.getKey(layout.getResultItem(null).getItem()).getPath(),
                     in, layout.getWidth(), layout.getHeight(), List.of(made)));
         }
+        ItemStack firstHammer = io.github.soundgoodizerfan.feedback.modular.item.BootstrapToolRecipe.hammer();
+        if (!firstHammer.isEmpty()) {
+            var layout = io.github.soundgoodizerfan.feedback.modular.item.BootstrapToolRecipe.hammerLayout();
+            out.add(holder("bootstrap_hammer", layout.getIngredients().stream()
+                    .map(i -> i.isEmpty() ? (List<ItemStack>) null : List.of(i.getItems())).toList(), layout.getWidth(), layout.getHeight(), List.of(firstHammer)));
+        }
         modular(materials, out);
 
         // A charged blaze rod ground in a mortar gives powder that burns; a spent one gives dust with nothing left to burn.

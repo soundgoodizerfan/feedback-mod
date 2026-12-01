@@ -4,13 +4,9 @@ The capital route to a joint: a chamber that holds up to four pasted boards at o
 
 ## Crafting
 
+```recipe
+feedback:reflow_oven
 ```
-P P P
-C   C
-B B B
-```
-
-P is a Steel Plate, C is Ceramic and B is Bricks. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 2 [fasteners](Fasteners.md). It needs Electrical Treatise III: Circuits and Materials Treatise I: Machine-Shop Consumables ([Treatise](Treatise.md)).
 
 ## Using it
 

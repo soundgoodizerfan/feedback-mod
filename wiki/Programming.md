@@ -13,17 +13,12 @@ The desk where you write a program for a [Controller](Controller.md). You lay ou
 
 ## Crafting
 
-**Programmer**
-
-```
-W P W
-W S W
-W W W
+```recipe
+feedback:programmer
+feedback:punch_card
 ```
 
-W is any Planks, P is Paper and S is a [Shaft](Shaft.md).
-
-**Punch Card**: two Paper side by side make **four** blank cards. Blank cards stack; printed cards don't.
+Blank cards stack; printed cards don't.
 
 ## Opening it
 
@@ -117,16 +112,15 @@ The USB Drive has its own icon.
 A Memory Board, Floppy Disk or USB Drive holds the variables of a bare Controller, **4**. A [circuit](Basic_Electronic_Circuit.md) built into a USB Drive adds its memory on top: a circuit with a [Lattice](Lattice.md) gives extra variables, up to 8 more, and a circuit without one adds none. Print refuses a program that declares more variables than the medium holds and says why. A Punch Card is not limited this way; the Controller checks it against its fitted Memory Drums.
 
 - **Punch Card**: written once. Mechanical hosts only.
-- **Memory Board**: rewritable: press **Erase** at an electric Programmer to bring the program back into the editor, then print the next one onto the same board. Made at the [Engineering Table](Engineering_Table.md) from a Punch Card between two Copper Fine Wires in a column, with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row, holding Electrical Treatise III: Circuits ([Treatise](Treatise.md)); it spends no fasteners.
-- **Floppy Disk**: made at the Engineering Table with a screwdriver in the tool row and Electrical Treatise II: Coils and Magnets ([Treatise](Treatise.md)), from paper, a Punch Card, magnetite dust and a Wrought Iron Plate:
+- **Memory Board**: rewritable: press **Erase** at an electric Programmer to bring the program back into the editor, then print the next one onto the same board.
+- **Floppy Disk**: put a printed disk in the Programmer and press **Erase**: the program comes back into the editor, the disk is blank, and Print writes the next program onto the same disk.
+- **USB Drive**: the [circuit](Basic_Electronic_Circuit.md) it is crafted with is consumed into the drive and sets how many variables it holds. Rewritten the same way as a Floppy Disk. It goes only into a Computer fitted with a [USB Port](Electric_Controller.md#usb-port).
 
-  ```
-  P D P
-  M H M
-  ```
-
-  P is paper, D is a Punch Card, M is Magnetite Dust and H is a Wrought Iron Plate. It spends no fasteners. Put a printed disk in the Programmer and press **Erase**: the program comes back into the editor, the disk is blank, and Print writes the new program onto the same disk.
-- **USB Drive**: a Copper Plate above a [circuit](Basic_Electronic_Circuit.md) above a Ceramic, made at the Engineering Table with a screwdriver in the tool row and Electrical Treatise III: Circuits, with no fasteners. The circuit is consumed into the drive and sets how many variables it holds. Rewritten the same way as a Floppy Disk. It goes only into a Computer fitted with a [USB Port](Electric_Controller.md#usb-port).
+```recipe
+feedback:memory_board
+feedback:floppy_disk
+feedback:usb_drive
+```
 
 ## Text form
 

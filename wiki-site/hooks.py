@@ -3,7 +3,8 @@
 """MkDocs hook: the wiki's sidebar from Home.md's groups, and from wiki-data/ (written by the game's export) recipe
 panels, item icons beside links, an item's side box and its block's screen picture.
 
-A fenced block places panels; each line is a recipe id, or an item id for every recipe that makes it:
+A fenced block places panels; each line is a recipe id, an item id (how it is crafted, else every recipe that
+makes it) or item@category:
 
     ```recipe
     feedback:anvil
@@ -317,6 +318,15 @@ def ordered(ids):
     return sorted(set(ids), key=key)
 
 
+def making(line):
+    """What a block's line asks for: an item id gives its crafting and Engineering Table recipes, or every recipe
+    that makes it when it has neither; item@category gives that category's."""
+    item, _, category = line.partition("@")
+    ids = ordered(state["by_output"].get(item, []))
+    of = lambda *wanted: [i for i in ids if state["data"]["recipes"][i]["category"] in wanted]
+    return of(category) if category else of(*FIRST) or ids
+
+
 def on_page_markdown(markdown, page, config, files):
     if not state["data"]["recipes"]:
         return markdown
@@ -327,7 +337,7 @@ def on_page_markdown(markdown, page, config, files):
         placed = True
         ids = []
         for line in match.group(1).split():
-            found = [line] if line in state["data"]["recipes"] else ordered(state["by_output"].get(line, []))
+            found = [line] if line in state["data"]["recipes"] else making(line)
             if not found:
                 log.warning("%s: no recipe or made item '%s'", page.file.src_uri, line)
             ids.extend(i for i in found if i not in ids)

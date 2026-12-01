@@ -10,13 +10,9 @@ Feedback's Smithing Table keeps the trim half. Gear is not upgraded to netherite
 
 ## Crafting
 
+```recipe
+feedback:smithing_table
 ```
-B B
-P P
-P P
-```
-
-B is a Bronze Plate and P is any plank.
 
 ## Filing
 

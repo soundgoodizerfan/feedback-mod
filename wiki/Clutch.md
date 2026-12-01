@@ -4,12 +4,9 @@ A shaft coupling you can disconnect. Everything past it stops being driven.
 
 ## Crafting
 
+```recipe
+feedback:clutch
 ```
-P K P
-S S
-```
-
-P is a [Bronze Plate](Mechanical_Hammer.md), K is a [Coil Spring](Lathe.md#what-it-makes) of any metal and S is a [Shaft](Shaft.md). Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 2 screws ([Fasteners](Fasteners.md)). It needs Mechanical Treatise I: Engines, Flywheels and Dynamotors ([Treatise](Treatise.md)).
 
 ## Placing
 
@@ -45,14 +42,9 @@ A Clutch can be a voxel of [finespace](Finespace.md). A [Controller](Controller.
 
 An overrunning clutch: one shaft in, one shaft out. The input drives the output only while it turns the faster; otherwise the output turns on its own.
 
-At the Engineering Table, with a screwdriver in the tool row, 2 machine bolts and Mechanical Treatise II: Transmission ([Treatise](Treatise.md)):
-
+```recipe
+feedback:freewheel
 ```
-C K C
-S   S
-```
-
-C is a [Small Cog](Cogs.md), K is a Clutch and S is a [Shaft](Shaft.md).
 
 Put it inline on a shaft. The face you place it **against** is the **input**; the far face is the output.
 
@@ -66,11 +58,8 @@ Nothing is switched by hand: the faster side decides.
 
 A Clutch with spinning weights inside that **throws itself open** if its shaft turns too fast. It is a safety cutoff for gear trains that might run away.
 
-Two [Steel Ingots](Guide_Making_Steel.md) above a Clutch.
-
-```
-S S
- C
+```recipe
+feedback:overspeed_trip
 ```
 
 Place it inline on a shaft exactly like a clutch. The side you place it against is the driving side. Normally it just passes rotation through. If the driving shaft spins **faster than the trip is built for**, the weights fly out and it **disengages**, the same as if you had right-clicked a clutch. Everything downstream is cut off from the power and coasts down on its own momentum.

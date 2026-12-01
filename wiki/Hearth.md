@@ -4,12 +4,9 @@ A brick pan that keeps the [Anvil](Anvil.md) hot. Stock cooling in the Anvil's c
 
 ## Crafting
 
+```recipe
+feedback:hearth
 ```
-B   B
-B I B
-```
-
-B is any brick and I is any iron ingot.
 
 ## Using it
 

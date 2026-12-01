@@ -4,13 +4,9 @@ A hollow gear that turns whatever is built in front of it, driven by a cog besid
 
 ## Crafting
 
+```recipe
+feedback:ring_gear
 ```
-  C
-CBC
-  C
-```
-
-C is a Small Cog and B is a [Rotary Bearing](Rotary_Bearing.md). The corners are empty.
 
 ## Using it
 
@@ -31,13 +27,9 @@ A Ring Gear can also be a voxel of [finespace](Finespace.md), used with an empty
 
 A Ring Gear with the teeth of a large cog. A small cog driving it turns what it carries at half the speed a small Ring Gear would turn it.
 
+```recipe
+feedback:large_ring_gear
 ```
-  C
-CBC
-  C
-```
-
-C is a Large Cog and B is a [Rotary Bearing](Rotary_Bearing.md). The corners are empty.
 
 It is placed, assembled and put back the way a Ring Gear is: build in front of it and right-click with an empty hand. It can also be a voxel of [finespace](Finespace.md). Its rim meshes with cogs as a Large Cog's does: a Small Cog driving it turns it at half the speed a small Ring Gear would turn; a Large Cog beside it turns it as it would turn another large cog.
 

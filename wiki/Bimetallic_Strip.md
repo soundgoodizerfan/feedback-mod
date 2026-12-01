@@ -4,12 +4,11 @@ Two metals bonded together that bend when they get hot. Clip it to a [Crucible](
 
 ## Crafting
 
-```
-A A
-B B
+```recipe
+feedback:bimetallic_strip
 ```
 
-A is a [foil](Mechanical_Hammer.md) of one metal and B is a foil of another. Any two metals whose [thermal expansion](Materials.md#heat-and-other-figures) differs work, in either row order; a pair that expands almost alike makes nothing. The strip's tooltip names its two metals and its trip point.
+The two foils may be of any two metals whose [thermal expansion](Materials.md#heat-and-other-figures) differs; a pair that expands almost alike makes nothing. The strip's tooltip names its two metals and its trip point.
 
 ## Setting it up
 

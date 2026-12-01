@@ -4,7 +4,11 @@ One end of a bonded pair. An item put into one port comes out of its partner, wh
 
 ## Crafting
 
-Put one Ender Pearl or [Synthetic Pearl](Synthetic_Pearl.md) and two metal plates (any metals, any arrangement) in the crafting grid. The result is **two** ports that share one bond. Ports from different crafts are not bonded to each other.
+```recipe
+feedback:ender_port
+```
+
+A [Synthetic Pearl](Synthetic_Pearl.md) works in place of the Ender Pearl, and the plates can be of any metals, in any arrangement. The two ports from one craft share one bond. Ports from different crafts are not bonded to each other.
 
 ## Using it
 
@@ -28,10 +32,6 @@ A [Tuned Eye](Tuned_Eye.md) tuned to a port reads the distance, direction and he
 
 Use a Chunk Anchor on a port to keep its chunk loaded, so the pair works while nobody is near. Without one, the pair pauses whenever an end is in an unloaded chunk.
 
+```recipe
+feedback:ender_anchor
 ```
-S E S
-S   S
-S S S
-```
-
-S is a Steel Plate and E is an Ender Pearl or a [Synthetic Pearl](Synthetic_Pearl.md).

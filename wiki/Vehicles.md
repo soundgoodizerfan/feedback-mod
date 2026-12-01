@@ -27,13 +27,9 @@ An engine, transmission, propeller, jet or thruster weighs on a vehicle what the
 
 ## The Lift
 
+```recipe
+feedback:lift
 ```
-P P P
-B T B
-P S G
-```
-
-P is a Wrought Iron Plate, B is a Brass Ingot, T is Copper Tubing, S is a [Shaft](Shaft.md) and G is a Pressure Gauge. Craft it at the [Engineering Table](Engineering_Table.md) with a [hammer](Hammer.md) in the tool row, 4 machine bolts ([Fasteners](Fasteners.md)) and Mechanical Treatise I: Engines, Flywheels and Dynamotors ([Treatise](Treatise.md)).
 
 It is a broad light-gray housing with a mounting block at each corner, a verdigris-teal cylinder, and a platform with brass brackets under its edges. A front console with a dark display of small blue and green indicator lights faces the player who placed it.
 
@@ -144,13 +140,9 @@ Air thins with height in the Overworld, and wings, [propellers](Propeller.md) an
 
 ## The Driver's Seat
 
+```recipe
+feedback:driver_seat
 ```
-R S R
-  W
-  L
-```
-
-R is a Wrought Iron Rod, S is a Shaft, W is any Wool and L is any Wooden Slab.
 
 The seat is a plank base with a wool cushion at the back and a bronze column at the front carrying a steering wheel. It faces the way you look when you place it, so the wheel is ahead of the sitter.
 

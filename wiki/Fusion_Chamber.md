@@ -4,13 +4,9 @@ A held plasma loop that burns hydrogen into helium and gives off heat to the blo
 
 ## Crafting
 
+```recipe
+feedback:fusion_chamber
 ```
-T W T
-W   W
-T W T
-```
-
-T is a Tungsten Carbide Plate and W is Copper Wire. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row, 4 machine bolts ([Fasteners](Fasteners.md)) and Nuclear Treatise I: Reactors and Fuel ([Treatise](Treatise.md)).
 
 ## Using it
 

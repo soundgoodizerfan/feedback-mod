@@ -4,13 +4,9 @@ A cage that holds a creeper and feeds it. Fed the right things, the creeper grow
 
 ## Crafting
 
+```recipe
+feedback:creeper_pen
 ```
-B B B
-B   B
-P P P
-```
-
-B is Iron Bars and P is Wrought Iron Plate.
 
 ## Using it
 

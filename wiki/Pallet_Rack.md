@@ -44,31 +44,27 @@ The containers and treatments are all [Crafting Table](Crafting_Table.md) recipe
 
 ### Bulk Hopper
 
-```
-P . P
-P R P
+```recipe
+feedback:rack_fitting_hopper
 ```
 
-P is a Wrought Iron Plate and R is a Wrought Iron Rod. This makes the **Bulk Hopper Fitting**. The bay holds a single loose stuff by weight alone: a grain or granular material, or any material as dust, crushed rock or ore, concentrate, calcine, tailings, swarf, shavings, loose rock or ore. An item carrying details of its own, such as heat or damage, does not pour into it.
+The bay holds a single loose stuff by weight alone: a grain or granular material, or any material as dust, crushed rock or ore, concentrate, calcine, tailings, swarf, shavings, loose rock or ore. An item carrying details of its own, such as heat or damage, does not pour into it.
 
 ### Parts Bin
 
-```
-P R P
-P P P
+```recipe
+feedback:rack_fitting_bin
 ```
 
-P is a Wrought Iron Plate and R is a Wrought Iron Rod. This makes the **Parts Bin Fitting**. The bay holds up to **8** kinds of pieces that each weigh **0.2 Mu** or less.
+The bay holds up to **8** kinds of pieces that each weigh **0.2 Mu** or less.
 
 ### Cabinet
 
-```
-P R P
-W W W
-P R P
+```recipe
+feedback:rack_fitting_cabinet
 ```
 
-P is a Wrought Iron Plate, R is a Wrought Iron Rod and W is any plank. This makes the **Cabinet Fitting**. The bay holds up to **16** single pieces of any item, each keeping its own state: wear, charge and the like.
+The bay holds up to **16** single pieces of any item, each keeping its own state: wear, charge and the like.
 
 ## Treatments
 
@@ -76,22 +72,19 @@ A treatment goes on a bay beside its container fitting.
 
 ### Cold Plate
 
-```
-C C C
-R P R
+```recipe
+feedback:rack_fitting_cold_plate
 ```
 
-C is a Copper Plate, P is a Wrought Iron Plate and R is a Wrought Iron Rod. This makes the **Cold Plate Fitting**. Food in the bay spoils at the cold rate while a [Refrigeration Unit](Refrigeration_Unit.md) touches or cools the rack. With no running unit the bay spoils at the room's rate and looks fine until opened.
+Food in the bay spoils at the cold rate while a [Refrigeration Unit](Refrigeration_Unit.md) touches or cools the rack. With no running unit the bay spoils at the room's rate and looks fine until opened.
 
 ### Sealed Liner
 
-```
-L R L
-L . L
-L L L
+```recipe
+feedback:rack_fitting_liner
 ```
 
-L is a Lead Plate and R is a Wrought Iron Rod. This makes the **Sealed Liner Fitting**. Radioactive goods in a lined bay give off only what a lead lining lets out; the goods in a bare bay radiate in full. See [Hazards](Hazards.md).
+Radioactive goods in a lined bay give off only what a lead lining lets out; the goods in a bare bay radiate in full. See [Hazards](Hazards.md).
 
 ## Cooling the rack
 

@@ -4,13 +4,9 @@ A one-way fitting that turns essentia from a Thaumaturge essentia store into gas
 
 ## Crafting
 
+```recipe
+feedback:essentia_adapter
 ```
-  T  
-S S S
-S V S
-```
-
-T is Glass Tubing, S is a Wrought Iron Plate and V is a [Valve](Valve.md). Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 3 screws ([Fasteners](Fasteners.md)). It needs Mechanical Treatise I: Engines, Flywheels and Dynamotors ([Treatise](Treatise.md)).
 
 ## Using it
 

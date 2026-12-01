@@ -16,13 +16,9 @@ A rail turned across the line, or a gap in the line, ends the aisle there. Racks
 
 The drive of the aisle. The carriage's speed follows the speed of its shaft ([Rotation](Rotation.md)), in either direction: about 1 block a second for each 8 RPM. A still shaft stops the carriage where it is.
 
+```recipe
+feedback:shuttle_head
 ```
-P C P
-K S K
-P P P
-```
-
-P is a Wrought Iron Plate, C is a [Small Cog](Cogs.md), K is a chain and S is a [Shaft](Shaft.md). Craft it at the [Engineering Table](Engineering_Table.md) with a [Screwdriver](Hand_Tools.md#screwdriver), 4 screws and Mechanical Treatise I ([Treatise](Treatise.md)).
 
 The empty carriage loads the shaft with 8 Su. Each [Mu](Units.md#mass-mu) it carries adds 0.02 Su for every RPM, so a heavy load drags harder the faster the shaft turns, and a weak power source slows under it.
 
@@ -30,13 +26,9 @@ The empty carriage loads the shaft with 8 Su. Each [Mu](Units.md#mass-mu) it car
 
 The track the carriage runs on.
 
+```recipe
+feedback:warehouse_rail
 ```
-R . R
-P P P
-R . R
-```
-
-R is a Wrought Iron Rod and P is a Wrought Iron Plate. A [Crafting Table](Crafting_Table.md) recipe, making 4.
 
 ## Trips
 

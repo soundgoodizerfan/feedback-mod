@@ -4,12 +4,9 @@ An on/off cutoff that you put in the middle of a line. It works on **air** (from
 
 ## Crafting
 
+```recipe
+feedback:valve
 ```
-P R P
-P C P
-```
-
-P is a Wrought Iron Plate, R is a Wrought Iron Rod and C is a [Brass Plate](Mechanical_Hammer.md). Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 2 screws ([Fasteners](Fasteners.md)). It needs Mechanical Treatise I: Engines, Flywheels and Dynamotors ([Treatise](Treatise.md)).
 
 ## Placing
 
@@ -41,12 +38,9 @@ A **Thermal Valve** is a valve that a coil spring works, with no power and no ha
 
 ### Crafting
 
+```recipe
+feedback:thermal_valve
 ```
-  V
-P P P
-```
-
-V is a Valve and P is a Copper Plate. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 2 screws ([Fasteners](Fasteners.md)). It needs Mechanical Treatise I: Engines, Flywheels and Dynamotors ([Treatise](Treatise.md)).
 
 ### Using it
 

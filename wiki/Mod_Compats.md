@@ -152,15 +152,7 @@ A cap's vis cost is lower the better its metal conducts electricity, with silver
 
 The **Vis Coil** is a coil of fine wire on a steel core that holds primal vis. A Thaumaturge recharge pedestal fills it from the aura. The finer the conductor, the more it holds: copper holds the least, silver the most and gold sits between.
 
-Make it on the [Engineering Table](Engineering_Table.md) with a driver, in the Electrical II school. Eight fine wire of copper, silver or gold go around a steel rod:
-
-```
-W W W
-W R W
-W W W
-```
-
-W is fine wire of one metal and R is a steel rod.
+Make it on the [Engineering Table](Engineering_Table.md) with a driver, in the Electrical II school. Eight fine wire of copper, silver or gold go around a steel rod.
 
 ### Essentia and thaumium
 

@@ -4,25 +4,11 @@ Send [rotation](Rotation.md) between two shaft lines **without connecting them w
 
 ## Crafting
 
-**Small Pulley**
-
+```recipe
+feedback:small_pulley
+feedback:large_pulley
+feedback:belt
 ```
-P P
-S S
-P P
-```
-
-**Large Pulley**
-
-```
-P P P
-S S S
-P P P
-```
-
-P is any Planks and S is a [Shaft](Shaft.md).
-
-**Belt**: four Leather in a square.
 
 ## Linking
 

@@ -4,11 +4,9 @@ Joins full-size [rotation](Rotation.md) to the tiny shafts of [finespace](Finesp
 
 ## Crafting
 
+```recipe
+feedback:rotation_adapter
 ```
-CSC
-```
-
-C is a Small Cog and S is a [Shaft](Shaft.md).
 
 ## Using it
 

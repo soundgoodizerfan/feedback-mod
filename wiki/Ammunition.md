@@ -33,12 +33,9 @@ Two ways to make them:
 
 **Bullet Mold**:
 
+```recipe
+feedback:bullet_mold
 ```
-D R D
-S   S
-```
-
-D is a Wrought Iron Drilled Plate, R is a Wrought Iron Rod and S is a Stick. Craft it in the plain [Crafting Table](Crafting_Table.md).
 
 **Lead** is the usual bullet metal because it's dense (11.3, against iron's 7.9): heavy bullets keep their energy. But lead is soft. A **harder** bullet goes through armor and breaks less on hard faces; a brittle one shatters on a face harder than itself: see [What bullets do](Guns.md#hardness-glass-glancing-armor).
 
@@ -63,11 +60,10 @@ The shape is the bullet you seat: each shape is its own item, a Round Ball, a Fl
 - **Cast it.** The **Ball Mold** casts **round balls** the way the Bullet Mold casts round-nose bullets, eight to an ingot's worth. Any metal that melts in a crucible can be cast.
 - **Forge it.** Hammer a nugget into any shape, by hand or with a [Mechanical Hammer](Mechanical_Hammer.md). Pointed and hollow-point bullets take more work than round balls and flat noses, and a harder metal takes more again.
 
-**Ball Mold**: two Wrought Iron Drilled Plates with a Stick on each side.
+**Ball Mold**:
 
-```
-S D S
-  D
+```recipe
+feedback:ball_mold
 ```
 
 ### Jacket and core
@@ -95,7 +91,11 @@ The powder also caps what a shot can do. A wider bore or a longer barrel could t
 
 ### Gunpowder
 
-The standard propellant: **0.75 Pu per item** in a 9 mm case, so a standard four makes **3 Pu**. It's reliable and fairly gentle. It burns slowly, so it needs a long barrel to burn completely: a 0.2 m barrel burns 85% of it, a 0.1 m barrel less than half. Cooks off at **300 Tu**. Besides wild creepers, it is crafted from 3 [saltpetre](Materials.md#saltpetre) + 1 [sulfur](Materials.md#sulfur) + 1 charcoal (shapeless) for 4 gunpowder.
+The standard propellant: **0.75 Pu per item** in a 9 mm case, so a standard four makes **3 Pu**. It's reliable and fairly gentle. It burns slowly, so it needs a long barrel to burn completely: a 0.2 m barrel burns 85% of it, a 0.1 m barrel less than half. Cooks off at **300 Tu**. It comes from wild creepers and from crafting.
+
+```recipe
+minecraft:gunpowder
+```
 
 ### Creeper Charge
 

@@ -8,12 +8,11 @@ It cuts one stone block into stairs, slabs, walls and the like: one input, pick 
 
 ## Crafting
 
-```
-s W s
-p p p
+```recipe
+feedback:stonecutter
 ```
 
-s is a Stone Slab, W is a [Woodworking Table](Woodworking_Table.md) and p is any wooden slab. The tooltip reads "Also cuts wood!".
+The tooltip reads "Also cuts wood!".
 
 ## What Feedback does
 

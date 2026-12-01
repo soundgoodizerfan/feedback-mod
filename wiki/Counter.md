@@ -2,9 +2,8 @@
 
 A shop counter with a nine-slot shelf. Stock it and villagers walk over and buy at your prices, or feed it goods by hopper to hand to a villager as a delivery.
 
-```
-P E P
-P H P      P oak planks, E emerald, H hopper
+```recipe
+feedback:counter
 ```
 
 A Counter has a facing. Its front is the customer side and its back is the keeper side.
@@ -71,13 +70,10 @@ One end of a trade road. A linked pair of depots swaps goods by convoy each mark
 
 A depot is a clean wooden tray with a ring and an emerald mark.
 
+```recipe
+feedback:depot
+feedback:depot_link_card
 ```
-P E P
-P B P      P any plank, E emerald, B barrel
-P P P
-```
-
-The **Depot Link Card** is a column of black dye, paper and an emerald, top to bottom.
 
 ### Using it
 

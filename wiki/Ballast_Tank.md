@@ -4,13 +4,9 @@ A tank of water that weighs an [airship](Airship.md) down. Dumping the water lig
 
 ## Crafting
 
+```recipe
+feedback:ballast_tank
 ```
-P P P
-P V P
-P P P
-```
-
-P is a Steel Plate and V is a [Valve](Valve.md).
 
 ## Using it
 

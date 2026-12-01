@@ -26,37 +26,36 @@ Melting takes time. Each slot melts one piece at a time, and the slots [share th
 
 A mold's shape names a form. Any metal or glass with a molten fluid freezes into that form of itself at its own melting point. Each mold takes its full amount, **144 mB** unless its entry says otherwise.
 
-- **Ingot Mold**: casts one ingot. Craft it from three Bricks in a row, a flat tray. Fired clay, so no metal needed to make your first one.
-- **Rod Mold**: casts a melt straight into a rod, for any metal or glass that has a rod form (cast iron has none). Craft it from a Brick, a Stick and a Brick in a row.
+- **Ingot Mold**: casts one ingot. Fired clay, so no metal needed to make your first one.
+- **Rod Mold**: casts a melt straight into a rod, for any metal or glass that has a rod form (cast iron has none).
 - **Ball Mold**: casts **eight round balls** from one ingot's worth (see [Bullet shapes](Ammunition.md#bullet-shapes)).
-- **Bullet Mold**: casts **eight bullets** from one ingot's worth. Crafted from two Wrought Iron Drilled Plates and two Sticks (see [Ammunition](Ammunition.md#bullets)).
-- **Block Mold**: casts a glass block of the melt's glass (a [Block of Uranium Glass](Materials.md#uranium-glass-block), for one). It takes **1296 mB**, a block's worth, and a basin fills it across several pours. Four Wrought Iron Plates in a square.
+- **Bullet Mold**: casts **eight bullets** from one ingot's worth. See [Ammunition](Ammunition.md#bullets).
+- **Block Mold**: casts a glass block of the melt's glass (a [Block of Uranium Glass](Materials.md#uranium-glass-block), for one). It takes **1296 mB**, a block's worth, and a basin fills it across several pours.
 - **Glass Pane Mold**: casts **3 Glass Panes** from 144 mB of molten glass.
 - **Glass Bottle Mold**: casts a **Glass Bottle** from 144 mB of molten glass.
-- **Swage Block Mold**: casts a [Swage Block](Swage_Block.md) of the melt's metal. Eight Bricks around a Stick.
+- **Swage Block Mold**: casts a [Swage Block](Swage_Block.md) of the melt's metal.
 - **Atomising Mold**: see [below](#atomising-mold).
 
+```recipe
+feedback:ingot_mold
+feedback:rod_mold
+feedback:ball_mold
+feedback:bullet_mold
+feedback:glass_block_mold
+feedback:glass_pane_mold
+feedback:glass_bottle_mold
+feedback:swage_block_mold
 ```
-Block Mold         Glass Pane Mold   Glass Bottle Mold
-
-  D D                D D               D S D
-  D D                S                   D
-```
-
-D is a Wrought Iron Drilled Plate and S is a Stick.
 
 A mold's tooltip shows what it holds: *Empty*, or the melt and its amount, what it makes, and whether it is *Still molten* or *Set: use it to turn it out*. A melt the mold cannot shape reads *This mold can make nothing of it*.
 
 ### Atomising Mold
 
-Made from three Wrought Iron Drilled Plates over a Stick:
-
-```
-D D D
-_ S _
+```recipe
+feedback:atomising_mold
 ```
 
-D is a Wrought Iron Drilled Plate and S is a Stick. Set it in a [Casting Basin](Casting.md#casting-basin), pour a melt into it and right-click the basin with a Water Bucket: the melt shatters at once into **Dust** of that metal. This is the way to make dust of a ductile metal; the [Rolling Mill](Rolling_Mill.md#grinding-to-dust) only grinds brittle stock. Dust melts faster than an ingot, but burns off in an open vessel; see [Materials](Materials.md#dust).
+Set it in a [Casting Basin](Casting.md#casting-basin), pour a melt into it and right-click the basin with a Water Bucket: the melt shatters at once into **Dust** of that metal. This is the way to make dust of a ductile metal; the [Rolling Mill](Rolling_Mill.md#grinding-to-dust) only grinds brittle stock. Dust melts faster than an ingot, but burns off in an open vessel; see [Materials](Materials.md#dust).
 
 ### Tool part molds
 
@@ -70,20 +69,15 @@ D is a Wrought Iron Drilled Plate and S is a Stick. Set it in a [Casting Basin](
 
 Each takes one ingot's worth, **144 mB**, of copper, bronze, brass, iron, wrought iron, cast iron, tin, lead, zinc, gold or silver, and casts **one cell** of the part in that metal. A cast head is about a third of the weight and durability of a forged one. The part carries its metal: a Copper Pickaxe Head, a Silver Saw Blade. Assemble it at a bench as usual (see [Tools and Weapons](Tools_and_Weapons.md#putting-one-together)). Blades, and shears, are shaped at a bench instead.
 
+```recipe
+feedback:pickaxe_head_mold
+feedback:axe_head_mold
+feedback:shovel_head_mold
+feedback:hoe_head_mold
+feedback:sickle_head_mold
+feedback:hammer_head_mold
+feedback:saw_blade_mold
 ```
-P P P    P P    P
-  S      P S    P
-                S
-
-P P   P P     P P P
-  S     S P   S   S
-
-P P P
-P P P
-  S
-```
-
-The first row is the Pickaxe, Axe and Shovel Head Molds; the second is the Hoe, Sickle and Saw Blade Molds; the last is the Hammer Head Mold. P is a Brick and S is a Stick.
 
 ### Pouring
 
@@ -99,12 +93,9 @@ You can pour copper, gold, iron, wrought iron, cast iron, tin, zinc, lead, silve
 
 A trough that takes the pour from a [Crucible](Crucible.md) or vessel set above it and holds the melt while it sets. It holds up to four molds, or serves as an open pool when it holds none.
 
+```recipe
+feedback:casting_basin
 ```
-  B B B
-  B   B
-```
-
-B is any brick.
 
 - **Place a crucible or vessel directly above it.** Its melt runs down into the basin. A [Smeltery Faucet](Smeltery.md#faucet) pours into it from the side.
 - **Right-click** the basin to open its four mold slots. Only molds fit.

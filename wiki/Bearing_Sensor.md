@@ -4,15 +4,11 @@ A block that reads which way the End lies from a craft in the [Gap](The_Gap.md#t
 
 ## Crafting
 
-Made at the [Engineering Table](Engineering_Table.md) with a screwdriver and 3 screws, on an electrical volume of 2:
-
-```
-P G P
-C W C
-C P C
+```recipe
+feedback:bearing_sensor
 ```
 
-P is a wrought iron plate, G is glass (the lens at the front), C is a [Photocell](Sensors.md) (four, one in each quadrant) and W is copper wire (it joins them).
+The glass is the lens at the front. The four [Photocells](Sensors.md) sit one in each quadrant, and the copper wire joins them.
 
 ## Using it
 

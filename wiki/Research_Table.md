@@ -4,13 +4,9 @@ The Research Table is where what is not yet known is found out. It writes a [Bla
 
 ## Crafting
 
+```recipe
+feedback:research_table
 ```
-P P P
-W L W
-W W W
-```
-
-P is paper, W is any plank, L is a lectern.
 
 ## Using it
 
@@ -56,7 +52,11 @@ Keys, a low buzz on a denied word, a rising tone on a hack and the long tone on 
 
 ### Blank Rite
 
-A Blank Rite is shapeless: 2 paper + lapis lazuli + ink sac. It is used up when the research writes the rite.
+```recipe
+feedback:blank_rite
+```
+
+A Blank Rite is used up when the research writes the rite.
 
 Some attunements, Heat and Ward among them, name a potion. A brewed potion carrying the named effect, still potent, qualifies by itself and gives 3 ink, which gives the rite game more ink and leans its tray (see [Purifying a rite](#purifying-a-rite)). If the offering is not enough, the screen says it needs an offering that is good enough, or the potion it names.
 

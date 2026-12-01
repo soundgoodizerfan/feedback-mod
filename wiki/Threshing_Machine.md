@@ -4,13 +4,9 @@ A drum on a shaft under a hopper that beats wheat apart into seed, straw and cha
 
 ## Crafting
 
+```recipe
+feedback:thresher
 ```
-  P
-R S R
-B W B
-```
-
-P and W are any plank, R is a Wrought Iron Rod, S is a [Shaft](Shaft.md) and B is a [Bearing](Bearing.md). Craft it at the [Engineering Table](Engineering_Table.md) with a [hammer](Hammer.md) in the tool row and 2 [fasteners](Fasteners.md). It needs Mechanical Treatise I: Engines, Flywheels and Dynamotors ([Treatise](Treatise.md)).
 
 ## Using it
 

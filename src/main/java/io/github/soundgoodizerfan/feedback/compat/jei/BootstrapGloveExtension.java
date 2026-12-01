@@ -17,7 +17,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.neoforge.common.Tags;
 
-/** The bootstrap recipes in the crafting tab: only the glove (five leather, fingers over a palm) is shown; the tools are vanilla's own layouts. */
+/** The bootstrap recipe's own card in the crafting tab: the glove (five leather, fingers over a palm). The hammer and the vanilla-shaped tools are cards of {@code CodeRecipeExamples}. */
 public class BootstrapGloveExtension implements ICraftingCategoryExtension<BootstrapToolRecipe> {
 
     @Override

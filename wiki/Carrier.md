@@ -4,14 +4,9 @@ The capsule that rides a [Pneumatic Tube](Pneumatic_Tube.md). A carrier holds fo
 
 ## Crafting
 
-**Carrier** (makes 2):
-
+```recipe
+feedback:carrier
 ```
-P P
-P P
-```
-
-P is a Copper Plate.
 
 ## Using it
 
@@ -21,25 +16,23 @@ The address is a dye color. Junctions read it and nothing else, never the conten
 
 ## Dyeing
 
-Put a carrier (of any kind) and a dye in the crafting grid to get that carrier with the dye's color as its address. Whatever it holds stays in it. A [Tube Station](Tube_Station.md) also stamps its own address on the carriers it sends.
+Dyeing a carrier of any kind in the crafting grid sets the dye's color as its address. Whatever it holds stays in it. A [Tube Station](Tube_Station.md) also stamps its own address on the carriers it sends.
 
 ## Magnetic Carrier
 
 A carrier with a magnetic plate. A [Linear Motor Ring](Pneumatic_Tube.md#linear-motor-ring) drives it through a tube block at twice the speed; it otherwise rides like a plain carrier.
 
-Crafting: a Wrought Iron Plate above a Carrier.
+```recipe
+feedback:magnetic_carrier
+```
 
 ## Pod
 
 A one-seat capsule for a wide-bore run.
 
+```recipe
+feedback:pod
 ```
-S S S
-G C G
-S S S
-```
-
-S is a Steel Plate, G is a Glass Pane and C is a Carrier.
 
 - Stock a pod in a tube station, then **right-click the station with an empty hand** to board.
 - **Sneak** to leave: you step out at the tube.

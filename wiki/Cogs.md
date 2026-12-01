@@ -6,27 +6,12 @@ Cogs change **speed** (and with it, force) by their tooth counts. The gearbox ch
 
 A cog has a **tooth count** and a metal. Cut one from a metal plate at the [Gear Cutter](Gear_Cutter.md), at 8, 12, 16, 24 or 32 teeth. A cog of 8 or 12 teeth is a **Small Cog**; one of 16, 24 or 32 teeth is a **Large Cog**. A cut cog's tooltip names its metal and tooth count.
 
-A wooden cog is crafted from planks. A wooden Small Cog has 12 teeth and a wooden Large Cog 24.
+A wooden Small Cog has 12 teeth and a wooden Large Cog 24.
 
-**Wooden Small Cog:**
-
+```recipe
+feedback:small_cog
+feedback:large_cog
 ```
-  P
-P S P
-  P
-```
-
-P is any Planks and S is a [Shaft](Shaft.md).
-
-**Wooden Large Cog:**
-
-```
-  P
-P C P
-  P
-```
-
-P is any Planks and C is a Small Cog.
 
 ## How cogs work
 
@@ -53,13 +38,9 @@ Gearing **up** makes things faster, but the fast branch costs more power to fric
 
 ## Gearbox
 
+```recipe
+feedback:gearbox
 ```
-P C P
-C S C
-P C P
-```
-
-C is a Small Cog, S is a [Shaft](Shaft.md) and P is a Steel Plate. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 4 machine bolts ([Fasteners](Fasteners.md)). It needs Mechanical Treatise II: Transmission ([Treatise](Treatise.md)).
 
 A gearbox connects shafts on **any of its six faces** at the same speed, so you can take power round corners and split it. Its friction is **0.2 Su per RPM**, twice a plain shaft's 0.1.
 

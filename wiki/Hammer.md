@@ -16,13 +16,11 @@ The **Hammer Head** takes six cells of stock at its standard shape. Its **head s
 
 ## Crafting
 
-```
-S S S
-S T S
-  T
-```
+The first hammer is a small stone head on a wooden handle.
 
-S is Cobblestone and T is a Stick. This gives the first hammer: a small stone head on a wooden handle.
+```recipe
+feedback:jei/bootstrap_hammer
+```
 
 ## Making a better one
 

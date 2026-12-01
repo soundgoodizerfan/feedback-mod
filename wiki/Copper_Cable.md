@@ -4,21 +4,17 @@ The wire that connects [electrical](Electricity.md) blocks together.
 
 ## Crafting
 
-Cable comes in four **gauges**: thin, standard, heavy and bus bar. They are the same block with a thicker or thinner core, and each takes a different arrangement of [Copper Wire](Wire_Drawer.md) (or another metal's):
+Cable comes in four **gauges**: thin, standard, heavy and bus bar. They are the same block with a thicker or thinner core, and each takes a different arrangement of [Copper Wire](Wire_Drawer.md) (or another metal's).
 
-| Gauge | Grid | Makes |
-| --- | --- | --- |
-| Thin | 3 fine wires in a row | 3 cables |
-| Standard | 3 wires in a row | 3 cables |
-| Heavy | 4 wires in a 2x2 square | 1 cable |
-| Bus bar | 1 plate | 1 bus bar |
-
-```
-W W W
-I I I
+```recipe
+feedback:jei/cable_thin
+feedback:cable
+feedback:jei/cable_heavy
+feedback:jei/cable_bus
+feedback:jei/cable_insulated
 ```
 
-The grid shows standard cable: W is a wire and I is the optional insulating row. Thin cable takes fine wire; heavy cable takes the 2x2 square with a two-wide row under it; a bus bar takes one plate with one item under it. Each gauge carries four times the current of the one before it, for four times the metal.
+Each gauge carries four times the current of the one before it, for four times the metal.
 
 The row under the conductors is optional. Without it the cables are **bare**. Put a row of an insulating material under them (all the same band, as wide as the conductors) and the cables come out **insulated** to that material's band. Leather, wool and paper insulate to LV; terracotta and brick to MV; glass to HV; quartz glass to UHV; quartz to EHV. [Polymers](Materials.md#polymer-insulation) do too: bitumen to LV, polypropylene, PVC and soul resin to MV, polyethylene and synthetic rubber to HV, PTFE to Trunk. Their *Insulation* form works as the coat, and so does any other item of the material.
 

@@ -9,15 +9,13 @@ A Resonator is two parts ([Composed Parts](Composed_Parts.md)), each shaped at a
 - **Resonator Crystal**: from a crystal plate or a shard. Its material must ring: **quartz** rings best, then **amethyst**, then tourmaline. Two axes: **size** (4 to 20 mm) and **cut** (0 to 100%).
 - **Resonator Electrode**: from foil or fine wire. Its material must conduct; a better conductor couples the crystal to its wire better.
 
-Drawing and assembling a resonator take Electrical Treatise III: Circuits ([Treatise](Treatise.md)). Lay them side by side in the grid:
+Drawing and assembling a resonator take Electrical Treatise III: Circuits ([Treatise](Treatise.md)).
 
+```recipe
+feedback:resonator
 ```
-C E
-```
 
-C is a Resonator Crystal, E is a Resonator Electrode.
-
-Then solder the Resonator to a [Trace Board](Trace_Board.md) as one of its parts, as in [Making one](Basic_Electronic_Circuit.md#making-one): board plus Resonator in a crafting grid, then paste and solder. It counts as one of the board's four parts and adds a little noise of its own.
+Then solder the Resonator to a [Trace Board](Trace_Board.md) as one of its parts, as in [Making one](Basic_Electronic_Circuit.md#making-one): mount it on the board in a crafting grid, then paste and solder. It counts as one of the board's four parts and adds a little noise of its own.
 
 ## What it gives the circuit
 

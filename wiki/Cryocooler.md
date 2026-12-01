@@ -4,13 +4,9 @@ A cold head on a wire that chills the [Reactor](Reactor.md) it is set against fa
 
 ## Crafting
 
+```recipe
+feedback:cryocooler
 ```
-S S S
-N R N
-S S S
-```
-
-S is a Steel Plate, N is a [Condenser](Condenser.md) and R is a [Refrigeration Unit](Refrigeration_Unit.md). Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 4 [fasteners](Fasteners.md). It needs Chemical Treatise II: Heat and Compression ([Treatise](Treatise.md)).
 
 ## Using it
 

@@ -4,12 +4,9 @@ A waxed clay pot that carries one dish. Sealed in it, a dish does not spoil; set
 
 ## Crafting
 
+```recipe
+feedback:lidded_pot
 ```
- B H B
- B B B
-```
-
-B is a brick, H is a honeycomb.
 
 ## Using it
 

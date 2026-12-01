@@ -4,12 +4,9 @@ A phantom membrane film in a block that reads how sleepless the nearest player i
 
 ## Crafting
 
+```recipe
+feedback:membrane_sensor
 ```
-P M P
-W W W
-```
-
-P is a Brass Plate, M is a Phantom Membrane and W is Copper Fine Wire. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 2 screws. It needs electrical school 2.
 
 ## Using it
 

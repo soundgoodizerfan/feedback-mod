@@ -4,12 +4,9 @@ A hand-held camera that takes a small photograph of what you see. A [Telescope](
 
 ## Crafting
 
+```recipe
+feedback:camera
 ```
-L X
-P P
-```
-
-L is an Optical Glass Lens, X is a [Photocell](Sensors.md) and P is a Wrought Iron Plate. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row, 1 screw ([Fasteners](Fasteners.md)) and Electrical Treatise II: Coils and Magnets ([Treatise](Treatise.md)).
 
 ## Using it
 

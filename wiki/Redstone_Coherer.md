@@ -4,12 +4,9 @@ A glass tube of loose magnetite grains. It starts **open**. A nearby **spark** w
 
 ## Crafting
 
+```recipe
+feedback:coherer
 ```
-G G G
-W M W
-```
-
-G is Glass, W is [Copper Wire](Wire_Drawer.md) and M is Magnetite Dust. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row, holding Electrical Treatise II: Coils and Magnets ([Treatise](Treatise.md)); it spends no fasteners.
 
 ## Using it
 
@@ -43,12 +40,9 @@ The same trick listens to a real machine: put the coherer within 16 blocks of a 
 
 A small electromagnet and iron rod that taps the grains loose by itself. Without one, only a hand or a [Controller](Controller.md) taps the coherer.
 
+```recipe
+feedback:coherer_clapper
 ```
-W R
-P  
-```
-
-W is [Copper Wire](Wire_Drawer.md), R is a Wrought Iron Rod and P is a Wrought Iron Plate. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row, 1 screw ([Fasteners](Fasteners.md)) and Electrical Treatise I: Cells and Static Charge ([Treatise](Treatise.md)).
 
 Right-click a coherer with the clapper to seat it. After a spark welds the coherer, the clapper taps it loose about half a second later, and taps again while the grains hold. A coherer with a clapper therefore closes for a moment on each spark and then opens again.
 

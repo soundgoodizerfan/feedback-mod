@@ -4,13 +4,9 @@ The hand route to a joint: patience instead of a [Reflow Oven](Reflow_Oven.md).
 
 ## Crafting
 
+```recipe
+feedback:soldering_iron
 ```
-C
-I
-S
-```
-
-C is a Copper Rod, I a Wrought Iron Rod and S a Stick.
 
 ## Using it
 
@@ -37,8 +33,6 @@ A scorched pad lifts the trace, and the board is lost as in soldering. Leaded so
 
 A braid of copper wire that soaks molten solder off a joint. It lifts 8 parts before it is used up.
 
+```recipe
+feedback:wick
 ```
-W
-```
-
-W is [Copper Wire](Wire_Drawer.md). Craft it in the crafting grid.

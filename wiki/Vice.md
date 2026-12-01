@@ -4,13 +4,9 @@ A bench block that clamps a piece while you work it with a hand tool. Your other
 
 ## Crafting
 
+```recipe
+feedback:vice
 ```
-P   D
-R R R
-B B B
-```
-
-P and B are Wrought Iron Plates, D is a Wrought Iron Drilled Plate and R is a Wrought Iron Rod. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 3 machine bolts ([Fasteners](Fasteners.md)). It needs Mechanical Treatise I: Engines, Flywheels and Dynamotors ([Treatise](Treatise.md)).
 
 ## Using it
 

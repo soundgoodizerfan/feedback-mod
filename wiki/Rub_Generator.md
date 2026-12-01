@@ -4,13 +4,9 @@ Friction electricity by hand. Rub a rod of an insulator and it holds a charge, w
 
 ## Crafting
 
+```recipe
+feedback:rub_generator
 ```
-  F
-P W K
-P P P
-```
-
-P is a Wrought Iron Plate, W is White Wool, K is a Copper Plate and F is Copper Fine Wire. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 3 screws ([Fasteners](Fasteners.md)). It needs Electrical Treatise I: Cells and Static Charge ([Treatise](Treatise.md)).
 
 ## Using it
 

@@ -4,13 +4,9 @@ A hand tool that mends a worn part with filler metal and a battery's charge. A r
 
 ## Crafting
 
+```recipe
+feedback:arc_welder
 ```
-P C
-  I
-  S
-```
-
-P is a Wrought Iron Plate, C is a Copper Rod, I is a Wrought Iron Rod and S is a Stick.
 
 ## Using it
 

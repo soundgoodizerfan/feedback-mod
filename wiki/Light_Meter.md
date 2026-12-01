@@ -4,13 +4,9 @@ A photocell behind a pinhole. It reads the light at the face of a block, block l
 
 ## Crafting
 
+```recipe
+feedback:light_meter
 ```
-G
-W
-N
-```
-
-G is a Glass Pane, W is [Copper Wire](Wire_Drawer.md) and N is an Iron Nugget.
 
 ## Using it
 

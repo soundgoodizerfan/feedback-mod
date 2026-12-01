@@ -4,13 +4,9 @@ A wooden barrel with a dasher that turns a bucket of milk into butter by hand.
 
 ## Crafting
 
+```recipe
+feedback:churn
 ```
-       S
-     P   P
-     P P P
-```
-
-P is any plank, S is a stick.
 
 ## Using it
 

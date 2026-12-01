@@ -4,7 +4,9 @@ A pot of glaze brushed onto one placed block. A glazed machine does not corrode 
 
 ## Crafting
 
-Glazed Ceramic + 2 Clay Balls (shapeless) makes 2 Taint Glaze.
+```recipe
+feedback:taint_glaze
+```
 
 ## Using it
 

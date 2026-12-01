@@ -4,13 +4,9 @@ A probe that links to a machine and keeps its reach: the hottest it runs, the pr
 
 ## Crafting
 
+```recipe
+feedback:reach_probe
 ```
-  N
-  W
-  S
-```
-
-N is an Iron Nugget, W is [Copper Wire](Wire_Drawer.md) and S is a Stick.
 
 ## Using it
 

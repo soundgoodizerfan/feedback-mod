@@ -4,25 +4,20 @@ A vertical shaft whose arm sweeps a circle. The tip on the arm works every block
 
 ## Crafting
 
-```
-P S P
-P G P
-P B P
-```
+A Short arm reaches 3 blocks, a Medium arm 5 and a Long arm 8.
 
-P is a Steel Plate, S is a [Shaft](Shaft.md), G is a [Gearbox](Cogs.md#gearbox) and B is a [Bearing](Bearing.md). Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row, 3 machine bolts ([Fasteners](Fasteners.md)) and Mechanical Treatise II: Transmission ([Treatise](Treatise.md)).
-
-| Part | Recipe |
-| --- | --- |
-| Pivot Arm (Short), 3 blocks | three wrought iron rods in a row |
-| Pivot Arm (Medium), 5 blocks | three rods in a row, one beneath the left |
-| Pivot Arm (Long), 8 blocks | two rows of three rods |
-| Cutting Tip | two wrought iron rods and a wrought iron plate in a row, the plate at the right |
-| Breaking Tip | a wrought iron plate above two wrought iron rods |
-| Striking Tip | a [Joint Link](Joints.md#joint-link) between two wrought iron plates, in a column |
-| Planting Tip | a [Hopper](Hopper.md) above a wrought iron rod |
-| Feeding Tip | a [Dispenser](Dropper_and_Dispenser.md) above a wrought iron rod |
-| Collecting Tip | a [Hopper](Hopper.md) above a wrought iron plate |
+```recipe
+feedback:pivot_mast
+feedback:pivot_arm_short
+feedback:pivot_arm_medium
+feedback:pivot_arm_long
+feedback:pivot_tip_cut
+feedback:pivot_tip_break
+feedback:pivot_tip_strike
+feedback:pivot_tip_plant
+feedback:pivot_tip_feed
+feedback:pivot_tip_collect
+```
 
 ## Using it
 

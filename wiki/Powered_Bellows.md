@@ -4,12 +4,9 @@ Blows air into whatever it's touching. Air makes a fire burn **hotter**. It's th
 
 ## Crafting
 
+```recipe
+feedback:bellows
 ```
-L P L
-L S L
-```
-
-L is Leather, P is any Planks and S is a [Shaft](Shaft.md).
 
 ## Setting it up
 
