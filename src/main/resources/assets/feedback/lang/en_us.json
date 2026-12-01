@@ -9252,7 +9252,7 @@
   "age.feedback.machine": "Machine Age",
   "age.feedback.alloy": "Alloy Age",
   "tooltip.feedback.treatise_age": "Its specimen is the work of the %s.",
-  "tooltip.feedback.treatise": "Hold it, in a binder or on a shelf against a Blueprint Table, to draw blueprints of the types below. Each volume is its own subject.",
+  "tooltip.feedback.treatise": "Hold it, in a binder or on a shelf against a Blueprint Table or Engineering Table, to draw or build what is listed below. Each volume is its own subject.",
   "message.feedback.blueprint_table.no_treatise": "Drawing this takes %s: carry it, in a binder, or keep it on a shelf against the table.",
   "message.feedback.treatise.written": "Taking it apart, you write down what you learn: %s.",
   "feedback.jei.info.treatise_binder": "Holds treatises like a bundle; click a treatise onto it to put it in. The Blueprint Table counts the treatises inside as held.",

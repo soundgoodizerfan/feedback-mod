@@ -100,8 +100,9 @@ public final class ModularAssembly {
      * @param type   the type id, which is also the item.
      * @param role   for each slot, the role letter it filled, or null for an empty one.
      * @param tool   the baked item.
+     * @param spent  for each slot, how many items of its stack the build takes: all of a raw stock stack, as many parts as the role wants.
      */
-    public record Match(ResourceLocation type, String[] role, ItemStack tool) {}
+    public record Match(ResourceLocation type, String[] role, ItemStack tool, int[] spent) {}
 
     /**
      * The tool {@code slots} make, if they make one. Any number of slots up to the 3x3's nine: stacks of the same raw stock (one
@@ -126,13 +127,16 @@ public final class ModularAssembly {
                                         Map<ResourceLocation, ModularType> types, java.util.function.Predicate<ModularType> may,
                                         ModularFit.Start start) {
         // Stacks of one stock merge first; if nothing is made, each slot is its own part (two roles in the same material and form, like a boot's studs and spurs).
-        Optional<Match> made = infer(slots, plan, materials, types, may, start, true);
-        return made.isPresent() ? made : infer(slots, plan, materials, types, may, start, false);
+        Optional<Match> made = infer(slots, plan, materials, types, may, start, true, false);
+        if (made.isEmpty())
+            made = infer(slots, plan, materials, types, may, start, false, false);
+        // Last, a stack of shaped parts or components lends a role the number it wants and keeps the rest.
+        return made.isPresent() ? made : infer(slots, plan, materials, types, may, start, false, true);
     }
 
     private static Optional<Match> infer(List<ItemStack> slots, ItemStack plan, Map<ResourceLocation, Material> materials,
                                          Map<ResourceLocation, ModularType> types, java.util.function.Predicate<ModularType> may,
-                                         ModularFit.Start start, boolean merge) {
+                                         ModularFit.Start start, boolean merge, boolean spare) {
         // Merge raw stock of one material and form into one entry, remembering which slots fed it.
         List<ItemStack> merged = new ArrayList<>();
         List<List<Integer>> origin = new ArrayList<>();
@@ -172,7 +176,7 @@ public final class ModularAssembly {
                 for (ModularType.Assembly a : assemblies) {
                     Best one = new Best();
                     Map<String, Integer> quarter = io.github.soundgoodizerfan.feedback.vehicle.micro.FineHosts.fineCounts(a.counts());
-                    assign(type, e.getKey(), quarter, merged, used, what, 0, new String[used.size()], new boolean[used.size()], one);
+                    assign(type, e.getKey(), quarter, merged, used, what, 0, new String[used.size()], new boolean[used.size()], spare, one);
                     if (one.design != null && (best.key == null || one.key.compareTo(best.key) < 0)) {
                         best.key = one.key;
                         // The design is the full one, so its figures are the machine as drawn; only the cost was a quarter. Raw stock counts as
@@ -180,11 +184,12 @@ public final class ModularAssembly {
                         best.design = one.design.withFine(true).withParts(one.design.parts().stream()
                                 .map(p -> p.count() == quarter.get(p.role()) ? p.withCount(a.counts().get(p.role())) : p).toList());
                         best.roles = one.roles;
+                        best.counts = one.counts;
                     }
                 }
             if (best.design == null)
                 for (ModularType.Assembly a : assemblies)
-                    assign(type, e.getKey(), a.counts(), merged, used, what, 0, new String[used.size()], new boolean[used.size()], best);
+                    assign(type, e.getKey(), a.counts(), merged, used, what, 0, new String[used.size()], new boolean[used.size()], spare, best);
             if (best.design == null)
                 continue;
             ModularDesign design = best.design;
@@ -224,10 +229,13 @@ public final class ModularAssembly {
                 ModularStacks.assemble(tool.get(), built, materials, types);
             }
             String[] role = new String[slots.size()];
+            int[] spent = new int[slots.size()];
             for (int i = 0; i < used.size(); i++)
-                for (int slot : origin.get(i))
+                for (int slot : origin.get(i)) {
                     role[slot] = best.roles[i];
-            return Optional.of(new Match(e.getKey(), role, tool.get()));
+                    spent[slot] = spare && countsAsItems(slots.get(slot)) ? best.counts.get(best.roles[i]) : slots.get(slot).getCount();
+                }
+            return Optional.of(new Match(e.getKey(), role, tool.get(), spent));
         }
         return Optional.empty();
     }
@@ -292,10 +300,11 @@ public final class ModularAssembly {
         String key;
         ModularDesign design;
         String[] roles;
+        Map<String, Integer> counts;
     }
 
     private static void assign(ModularType type, ResourceLocation id, Map<String, Integer> counts, List<ItemStack> slots,
-                               List<Integer> used, List<Material.Located> what, int i, String[] chosen, boolean[] taken, Best best) {
+                               List<Integer> used, List<Material.Located> what, int i, String[] chosen, boolean[] taken, boolean spare, Best best) {
         List<String> letters = new ArrayList<>(counts.keySet());
         if (i == used.size()) {
             List<Part> parts = new ArrayList<>();
@@ -312,17 +321,18 @@ public final class ModularAssembly {
                 best.key = key.toString();
                 best.design = new ModularDesign(id, parts, Edge.STANDARD);
                 best.roles = chosen.clone();
+                best.counts = counts;
             }
             return;
         }
         ItemStack stack = slots.get(used.get(i));
         for (int r = 0; r < letters.size(); r++) {
             ModularType.Role role = type.roles().get(letters.get(r));
-            if (taken[r] || role == null || !fits(role, what.get(i), stack, counts.get(letters.get(r))) || (type.family() == ModularType.Family.HAFTED && !faceOrder(letters.get(r), chosen, i)))
+            if (taken[r] || role == null || !fits(role, what.get(i), stack, counts.get(letters.get(r)), spare) || (type.family() == ModularType.Family.HAFTED && !faceOrder(letters.get(r), chosen, i)))
                 continue;
             taken[r] = true;
             chosen[i] = letters.get(r);
-            assign(type, id, counts, slots, used, what, i + 1, chosen, taken, best);
+            assign(type, id, counts, slots, used, what, i + 1, chosen, taken, spare, best);
             taken[r] = false;
             chosen[i] = null;
         }
@@ -334,7 +344,7 @@ public final class ModularAssembly {
      * shaped takes one only if it names that part (a crossbow's lock takes a trigger group), so a
      * lining that takes anything fibrous cannot swallow a wool plate meant for another piece.
      */
-    private static boolean fits(ModularType.Role role, Material.Located what, ItemStack stack, int wanted) {
+    private static boolean fits(ModularType.Role role, Material.Located what, ItemStack stack, int wanted, boolean spare) {
         if (!role.accepts(what))
             return false;
         boolean shaped = role.part().isPresent() || role.striker();
@@ -346,7 +356,12 @@ public final class ModularAssembly {
         if (made != null && !made.variant().isEmpty() && role.part().filter(s -> !s.variants().isEmpty()).isPresent()
                 && role.part().get().variant(made.variant()).isEmpty())
             return false;
-        return stack.getCount() == wanted;
+        return spare && countsAsItems(stack) ? stack.getCount() >= wanted : stack.getCount() == wanted;
+    }
+
+    /** Whether each item of {@code stack} is a whole piece (a shaped part or a component), so a role takes some of the stack, not a size of it. */
+    private static boolean countsAsItems(ItemStack stack) {
+        return stack.getItem() instanceof ModularPartItem || ModularNest.holdable(stack);
     }
 
     /**

@@ -271,8 +271,9 @@ public final class EngineeringAssembly {
                 if (s < in.tools().size())
                     ToolAbilities.wear(in.tools().get(s), 1);
             supply.spend(in.fasteners());
-            for (ItemStack s : in.grid())
-                s.setCount(0);
+            int[] spent = made.get().spent();
+            for (int i = 0; i < spent.length && i < in.grid().size(); i++)
+                in.grid().get(i).shrink(spent[i]);
         }, rounds > 0 ? game : "", rounds, quality, data);
     }
 

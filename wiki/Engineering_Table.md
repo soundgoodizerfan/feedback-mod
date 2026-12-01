@@ -36,7 +36,7 @@ In this order, the first that matches:
 
 1. **Vanilla crafting recipes.** Anything the plain [Crafting Table](Crafting_Table.md) makes.
 2. **Engineering recipes.** Machines and parts that ask for a tool, fasteners and sometimes a treatise (below).
-3. **A modular item from its parts.** Lay the parts in the grid in any positions, one item to a slot, and the output shows the item. Every [tool](Tools_and_Weapons.md#putting-one-together), weapon, piece of [armor](Armor.md), [gun](Guns.md) and machine built from parts is assembled here. Optional extras (a tip, a pommel, a spring, an addon) are fitted afterward on the [Fit tab](#fit-tab).
+3. **A modular item from its parts.** Lay the parts in the grid in any positions, and the output shows the item. A slot can hold a stack of shaped parts or components: the craft takes the number the build needs and the rest stays in the slot. A stack of raw stock counts in full toward the amount a part takes. Every [tool](Tools_and_Weapons.md#putting-one-together), weapon, piece of [armor](Armor.md), [gun](Guns.md) and machine built from parts is assembled here. Optional extras (a tip, a pommel, a spring, an addon) are fitted afterward on the [Fit tab](#fit-tab).
 
 The plain Crafting Table assembles the **simple** types the same way. The Engineering Table also assembles the **complex** ones, the types drawn with a [blueprint](Blueprint_Table.md): guns, the crossbow, engines, boilers, flywheels and the rest, and every build that needs a [treatise](Treatise.md) (a mace, war hammer, butcher or bardiche head, a demolition charge): the volume must be in your inventory, the binder slot or a shelf touching the table. A complex type asks for fasteners.
 
