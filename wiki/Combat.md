@@ -165,7 +165,7 @@ The strike ring matters for [blades](Tools_and_Weapons.md#swing-or-stab); everyt
 
 ## Off-hand weapons
 
-You can **dual wield**. Right-click with a blade or hammer in the off hand and nothing else wants the click (a chest still opens, a shield still blocks) and the off hand swings, by its *own* damage, speed and reach, with its own cooldown, its own traits and perks, and its own wear. There is also an **Off-hand attack** key, unbound by default. The off-hand swing hits one target along your look, and its blow wears the off-hand weapon. [Guns](Guns.md#swinging-a-gun) swing the same way with the Bare hands grip.
+You can **dual wield**. Right-click with a blade or hammer in the off hand and the click is free (a chest still opens, a shield still blocks) and the off hand swings, by its *own* damage, speed and reach, with its own cooldown, its own traits and perks, and its own wear. There is also an **Off-hand attack** key, unbound by default. The off-hand swing hits one target along your look, and its blow wears the off-hand weapon. [Guns](Guns.md#swinging-a-gun) swing the same way with the Bare hands grip.
 
 ## Bare hands
 

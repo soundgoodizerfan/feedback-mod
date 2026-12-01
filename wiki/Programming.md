@@ -122,7 +122,7 @@ The [Computer's](Electric_Controller.md#computer) Editor window shows a program 
 Switching to Text prints the program in a standard form. Typing recompiles it on every edit. Findings are listed with their **line and column** and underlined in the text:
 
 - **Errors** stop **Apply**: a name that is not declared, a wire of the wrong kind, a loop with no Delay, a number where a card must stand, a limit passed.
-- **Warnings** allow **Apply**: an unwired operand, a division by a literal zero, a variable never used, written but never read or read but never written, a value nothing uses.
+- **Warnings** allow **Apply**: an unwired operand, a division by a literal zero, an unused variable, one written but not read or read but not written, a value nothing uses.
 - A card with no signal or kind, or an unwired input, does not stop **Apply** either; it is reported when you print, as on the canvas.
 
 **Apply**, leaving the Text view or closing the window takes a text that compiles as one undo step and prints it again in the standard form. A text that does not compile is dropped when you leave, and the program stays as it was. A printed medium's text is read-only. **Tab** completes the word at the caret from what the text declares (statement words, card names, signals, kinds, colors, variables, the two kinds); **Ctrl+Space** opens the list.

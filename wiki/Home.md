@@ -128,7 +128,7 @@ Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progre
 
 **Aether:** [Relics](Relics.md)
 
-## A few things worth knowing
+## Instruments, wear and rockets
 
 - **Instruments.** JEI and tooltips show requirements as exact figures. The state of a machine or item shows as words until you carry the matching [instrument](Instruments.md), such as calipers, a balance scale or a thermometer; Jade and tooltips then show exact figures.
 - **Machine wear** comes from misuse; a correctly run machine keeps its condition. A hand [Hammer](Hammer.md), an [Abrasive Wheel](Machine_Heads.md#wear)'s grit and a [Fuse](Fuse.md) wire are used up in normal use. Some mistakes destroy a block outright, such as an overloaded [cable](Copper_Cable.md#overloading) or an over-pressured [boiler](Boiler.md#pressure).

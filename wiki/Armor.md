@@ -1,6 +1,6 @@
 # Armor
 
-Helmets, chestplates, leggings and boots are shaped from plate at a bench and come out ready to wear.
+Helmets, chestplates, leggings and boots are shaped from plate at a bench and come out ready to wear. The shape picked at the bench is the piece's **Shell** (Helmet Shell, Chestplate Shell and so on); this page calls it the plate.
 
 ## Making the piece
 
@@ -12,6 +12,8 @@ Shape the plate at the bench for its stock: the [Smithing Table](Smithing_Table.
 | **Chestplate** | 8 |
 | **Leggings** | 7 |
 | **Boots** | 4 |
+
+Four variant shapes cost a different amount: a tailed helmet 6, a brigandine 7, a breastplate 9 and sabatons 6.
 
 Stock is ingots, plates, leather, gems or chain, all the same material. A metal with a hot-working window (steel) has to be hot to shape, as under any hammer.
 

@@ -21,5 +21,5 @@ Stop pumping and the fire falls back to normal within a second or so.
 | | Hand Bellows | [Powered Bellows](Powered_Bellows.md) |
 | --- | --- | --- |
 | Driven by | you, right-click | a [Crank Linkage](Crank_Linkage.md) on a shaft |
-| Load on a shaft | none | see the page |
+| Load on a shaft | none | [a rotation load](Rotation.md#power-su) |
 | Best fire | about half blown | fully blown |

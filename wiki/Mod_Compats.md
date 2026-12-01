@@ -688,6 +688,8 @@ The [Energy Fitting](Energy_Fitting.md) is the only Feedback block that exchange
 
 Other mods' pumps and tanks accept Feedback's fluids and gases, which carry the common fluid tags.
 
+An item from another mod that carries a common metal tag (ingots, nuggets, plates, storage blocks, ores, dusts and so on) counts as that material and form. A tagged brass ingot works in every process and recipe that takes brass, with the figures on [Materials](Materials.md).
+
 ### Vanilla blocks in other mods' recipes
 
 Other mods' recipes that ask for one of these vanilla blocks accept Feedback's block in its place, and JEI lists it among the ingredients.

@@ -4,7 +4,7 @@ A ring of rubber that is fitted to a [Tire Hub](#tire-hub), the part that makes 
 
 ## Obtaining
 
-Shape an ingot of a material with the **tire** trait into a tire with a blow step at the shaping tables ([Metalworking](Metalworking.md)). Natural rubber and synthetic rubber have the trait ([Materials](Materials.md#polymers)).
+Hammer an ingot of a material with the **tire** trait into a tire: in your hand with a [Hammer](Hammer.md), or under a [Mechanical Hammer](Mechanical_Hammer.md) or [Mechanical Press](Mechanical_Press.md). The [Smithing Table](Smithing_Table.md) and [Anvil](Anvil.md) refuse rubber. Natural rubber and synthetic rubber have the trait ([Materials](Materials.md#polymers)).
 
 ## Using it
 

@@ -68,8 +68,6 @@ One end of a trade road. A linked pair of depots swaps goods by convoy each mark
 
 ### Crafting
 
-A depot is a clean wooden tray with a ring and an emerald mark.
-
 ```recipe
 feedback:depot
 feedback:depot_link_card

@@ -34,7 +34,7 @@ It is a broad light-gray housing with a mounting block at each corner, a verdigr
 1. Place a **Lift** and build on top of it. Everything that touches the lift, block to block, becomes the vehicle: finespace, bearings and other joints, adapters, thrusters, seats. **It mustn't touch the ground or anything else**, or the lift complains *"Too big -- is it touching something besides the lift?"*
 2. **Right-click** the lift. Everything on it becomes one object, held still: *"Lifted."*
    The message also shows the vehicle's **total mass** in Mu and its **center of mass**, as an offset from the middle of the lift's top face; it shows again each time you raise or lower the lift. If thrusters with fuel are fitted, it also gives how many times its own weight their upward push would lift.
-   A body that a [joint](#joints) has turned out (a wheel on a bearing, an arm on a ball joint) rides along with the lift and keeps its angle. If the joints form closed loops, the message adds *"N closed joint loops: they will be stiff and may jitter."* A vehicle with loops still lifts.
+   A body that a [joint](#joints) has turned out (a wheel on a bearing, an arm on a ball joint) rides along with the lift and keeps its angle. If the joints form closed loops, the message adds *"N closed joint loops: they will be stiff and may jitter."* A vehicle with loops still lifts. Putting it back as blocks, or taking it into a Lift item, is refused with *"Something is in the way of putting it back as blocks."* if the joints form a ring in which every body holds another.
 3. **Right-click** again to raise it a step, and **sneak-right-click** to lower it. It goes up to 10 steps.
 4. **Sneak-right-click at the bottom** (step 0) to put the vehicle back into the world as ordinary blocks, where it stands: *"Back in the world as blocks."* Every hanging body is put back first, the outermost first, each at the nearest quarter turn, and then the finespace and blocks return. If anything is in the way you get *"Something is in the way..."* and nothing moves.
 5. **Break the lift** to drop the vehicle into the world, where gravity takes over. A [Wrench](Wrench.md) takes a lift apart quickly.
@@ -69,7 +69,7 @@ A joint is a block you place against a block or in finespace, with its **front**
 
 The [Ball](Joints.md#ball-joint), [Locked](Joints.md#locked-joint), [Slider](Joints.md#slider-joint) and [Piston](Joints.md#piston-joint) Joints work the same as full-size blocks and as voxels. A joint can sit on a body that another joint turned, so an arm can carry a wheel. Put the outermost body back first.
 
-Breaking an assembled bearing, as a voxel of finespace or as a full-size block, puts its body back into the world as voxels or blocks, as a click would. The body is let go only if something blocks the put-back or it carries a body of its own. A [Joint Link](Joints.md#joint-link) holds a lifted body to a joint voxel without making a new body; a Lift refuses a vehicle that has a link until it is let go.
+Breaking an assembled bearing, as a voxel of finespace or as a full-size block, puts its body back into the world as voxels or blocks, as a click would. The body is let go only if something blocks the put-back or it carries a body of its own. A [Joint Link](Joints.md#joint-link) holds a lifted body to a joint voxel without making another body. Putting the vehicle back as blocks, or taking it into a Lift item, lets its links go.
 
 Full-size blocks touching an arm in finespace join it when its bearing is inside a body. Putting such an arm back lands them only at turns that put them on the grid; otherwise the message says to turn it back first.
 
@@ -144,7 +144,7 @@ feedback:driver_seat
 
 The seat is a plank base with a wool cushion at the back and a bronze column at the front carrying a steering wheel. It faces the way you look when you place it, so the wheel is ahead of the sitter.
 
-Place it on the vehicle and right-click it to sit. **While you're seated, the keyboard is the seat's**: every key you press goes to the seat instead of the game (sneak, Escape, chat and the F-keys still work). Each key held **ramps from 0 to 1 over a second**, and falls back the same way when you let go: tap for a little, hold for full.
+Place it on the vehicle and right-click it to sit. **While you're seated, the keyboard is the seat's**: every key you press goes to the seat (sneak, Escape, chat and the F-keys still work). Each key held **ramps from 0 to 1 over a second**, and falls back the same way when you let go: tap for a little, hold for full.
 
 To drive with the seat, link it to a [Controller](Controller.md):
 

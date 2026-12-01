@@ -212,7 +212,7 @@ A machine's parts are attuned at the table like a tool's, and a built machine's 
 | **Piezo** | Each stroke of a seated head, and each knock beat of an engine, charges a Leyden jar or battery beside the machine a little | the same heads, Pistons |
 | **Gauge** | Tells whoever stands near, in words, how hard each stroke landed | the same heads, Pistons |
 | **Yield** | With Yield, a pivot mast head doubles the loot of the blocks it breaks; with Intact, it breaks them out whole | [Pivot Mast](Pivot_Mast.md) head |
-| **Recall** | A seated head goes to whoever breaks the machine, or the nearest player when it is blown up, instead of falling loose | hammer, press and mast heads |
+| **Recall** | A seated head goes to whoever breaks the machine, or the nearest player when it is blown up | hammer, press and mast heads |
 | **Hunger** | A working machine feeds the saturation of players within a few blocks | seated heads |
 | **Famine** | A working machine takes strength from players within a few blocks and weakens hostile mobs there | seated heads |
 
@@ -330,7 +330,7 @@ A [Bed](Bed.md) takes effects on its **mattress** and its **frame**. A placed be
 | **Heat** | mattress: the bed keeps more heat in, for more warmth in cold country and frost that thaws sooner | **Cold**: less warmth, but waking puts out fire on you and leaves you fire resistant a while |
 | **Edge** | frame: a placed bed cuts the hostile creatures beside it, and the sleeper has less comfort | **Spread**: mattress is softer, so a night's rest heals more |
 | **Hold** | frame holds you snug, so a night's rest heals more | **Free**: the frame lets you slide about, so it heals less |
-| **Echo** | mattress: a night's rest heals more | **Lag**: mattress: a night's rest heals in parts, a second apart, instead of at once |
+| **Echo** | mattress: a night's rest heals more | **Lag**: mattress: a night's rest heals in parts, a second apart |
 | **Wager** | mattress: a night's rest heals double or nothing | none |
 | **Yield** | mattress: a night sometimes leaves the bed unworn | none |
 | **Hunger** | mattress: you wake with more food points | **Famine**: with fewer |
@@ -346,7 +346,7 @@ A [Bed](Bed.md) takes effects on its **mattress** and its **frame**. A placed be
 | **Charge** | mattress: waking leaves static in the bed, and every Charge tool you carry takes some charge | **Drain**: mattress: waking earths you, and every Charge tool you carry bleeds some charge |
 | **Cling** | mattress or frame: a placed bed slows the hostile creatures beside it | **Glaze**: a placed bed throws them off |
 | **Pack** | mattress: a night's rest heals more for each ally near the bed (team, tamed by you, or a village guardian) | **Lone**: it heals more when no ally is near |
-| **Recall** | frame: a placed bed goes to your inventory when you break it, instead of dropping | **Anchor**: frame: a placed bed is slow to break |
+| **Recall** | frame: a placed bed goes to your inventory when you break it | **Anchor**: frame: a placed bed is slow to break |
 
 The frame also acts on its surroundings like a machine's frame: **Bait** and **Spook**, **Bane** and **Kin**, **Mark**, **Ring** and **Hush**, **Bloom** and **Reap**, **Grudge** and **Calm**, **Ground** and **Dowse** (see [Around the machine](#around-the-machine)). Bait, Bane, Mark, Bloom and Grudge also work from the mattress.
 

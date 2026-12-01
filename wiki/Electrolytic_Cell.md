@@ -73,7 +73,7 @@ Metal that didn't plate stays dissolved. The next anode you hang goes into the s
 
 ## Electroplating
 
-Hang a metal piece on a **side** of the cell. While it hangs, whatever plates goes onto the piece instead of the cell's own cathode, by exactly the same rules: the liquid picks the metal, current sets the speed. Right-click with an empty hand to take it back off. The tooltip says what it's plated with and how well.
+Hang a metal piece on a **side** of the cell. While it hangs, whatever plates goes onto the piece and off the cell's own cathode, by exactly the same rules: the liquid picks the metal, current sets the speed. Right-click with an empty hand to take it back off. The tooltip says what it's plated with and how well.
 
 How it comes out depends on how much metal went onto it (one Qu is the metal in a nugget, so an ingot is 9 Qu):
 

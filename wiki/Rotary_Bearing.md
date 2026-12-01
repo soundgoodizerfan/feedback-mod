@@ -49,6 +49,6 @@ A role 0 bearing whose piece holds a [Tire Hub](Tire.md#tire-hub) is a wheel; se
 
 ## See also
 
-- [Ring Gear](Ring_Gear.md): the same, driven from the side by a cog instead of from behind.
+- [Ring Gear](Ring_Gear.md): the same, driven from the side by a cog.
 - [Bearing](Bearing.md): the low-friction shaft, a different block.
 - [Vehicles](Vehicles.md#joints): the other joints finespace uses.

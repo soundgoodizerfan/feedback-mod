@@ -23,13 +23,13 @@ The drawer sits **directly on a shaft line**. Connect it from any side; no [Cran
 
 | From | Becomes | Then |
 | --- | --- | --- |
-| Rod | Wire | Fine Wire |
 | Plate | Case | |
-| Rod | Welding Rod | |
+| Metal rod | Welding Rod | |
+| Wire | Fine Wire | |
 | Solder ingot | Solder Wire | |
 | Glass Rod | Fiber | |
 
-The drawer needs a die to work. It keeps drawing after the wire is made: copper wire left in becomes **fine wire**. See [Metalworking](Metalworking.md).
+The drawer needs a die to work. Copper wire drawn here becomes **fine wire**. See [Metalworking](Metalworking.md).
 
 Fiber is what the [Data Connector](Data_Connector.md#fiber) spends to join two [Optical Terminals](Optical_Terminal.md); the rod's glass sets how clear it is ([Materials](Materials.md#glass-fiber)). A welding rod and solder wire are [fasteners](Fasteners.md). Rods come from the [Rolling Mill](Rolling_Mill.md) or a [Rod Mold](Casting.md#molds). Copper wire goes into [cable](Copper_Cable.md), [electromagnets](Electromagnet.md), instruments. Cases are for [ammunition](Ammunition.md).
 
@@ -40,7 +40,7 @@ The die's ceiling is the most a draw can pull with. **Slow** takes about a third
 - **Slow** carries no risk of snapping and is enough for a soft metal like copper. A metal that needs more than a third of the die's ceiling, steel for one, **can't** be drawn on slow.
 - **Fast** pulls with the die's full ceiling, enough for **steel** with a good die. But every draw that actually moves the metal has a **5%** chance of **snapping the wire**, and then the workpiece is **gone**. You'll hear it go.
 
-A steel rod takes about 7 draws to become wire, so about one steel rod in three is lost along the way.
+A steel rod takes several draws, and each fast one carries the snapping chance.
 
 The drawer is a **30 Su** load.
 

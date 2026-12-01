@@ -92,7 +92,7 @@ Any modular machine item, such as a dynamotor, thruster, jet, gas tank, heat exc
 
 A **Fine build** is the same machine made from a quarter of the parts: draw it with the Finespace toggle on the [Blueprint Table](Blueprint_Table.md#fine-blueprints) and build it at the [Engineering Table](Engineering_Table.md#fine-builds). It stands only in finespace, and mining its voxel returns the Fine item.
 
-The machine is scaled to a voxel's volume when placed. Figures that follow volume are a 64th of the full-size machine: mass, power, force, burn, capacity, tank, flow, push, pull, lift, current, supply, stored energy, slots, heat, work, intake, leak and seep. Rotational inertia is a 1024th. Figures that belong to the material, such as temperatures, speeds, efficiencies and voltage bands, stay as built.
+The machine is scaled to a voxel's volume when placed. Figures that follow volume are a 64th of the full-size machine: mass, power, force, burn, capacity, tank, flow, push, pull, lift, current, supply, stored energy, slots, heat, work, intake, leak and seep. A dynamotor and a pressure vessel are the exception: their own figures stay those of the full-size machine. Rotational inertia is a 1024th. Figures that belong to the material, such as temperatures, speeds, efficiencies and voltage bands, stay as built.
 
 Mine the voxel to get the machine back as an item with its figures as built. Breaking the cell or replacing the voxel drops it.
 
@@ -106,7 +106,7 @@ A hosted rotation machine, such as a dynamotor on a shaft or a flywheel-driven o
 
 Every hosted electric machine is its own point on the cable run. It connects to the voxel beside it, whether that is in the same cell, in the next cell or a whole block's face, so two machines in one cell are each on the line. Every hosted heat source, such as a heater, coil or burner, is likewise its own: two heaters in one cell heat separately, and a hosted burner heats the voxel beside it.
 
-A hosted crucible, boiler or thermal store reads fire from the voxels round it: the voxel beside it, a voxel of the next cell, or a whole burner beside the cell. Only a voxel on the cell's bottom row has lava under it. A dynamotor's and a pressure vessel's own figures stay as the full-size machine's.
+A hosted crucible, boiler or thermal store reads fire from the voxels round it: the voxel beside it, a voxel of the next cell, or a whole burner beside the cell. Only a voxel on the cell's bottom row has lava under it.
 
 A machine that toggles its own state shows it on its voxel: a burner lit, a lamp, a crucible or a boiler glowing, an electromagnet lit, a damper or a valve open. Hosted machines keep animating while they run. A machine that opens a screen, such as a crucible or a thermal vessel, opens it and keeps it open.
 

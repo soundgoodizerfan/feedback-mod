@@ -2,7 +2,7 @@
 
 Vanilla's ores do not appear when the world is made. In their place are **Feedback's own ores**: Coal, Iron, Copper, Gold, Lapis Lazuli, Redstone, Diamond and Emerald Ore, each in a stone and a deepslate kind, and the Nether's Gold and Quartz Ore. They look the same as vanilla's, dig the same, need the same pickaxe and drop the same things.
 
-Vanilla's own ore blocks turn up in structures, in the creative menu and in [two huge veins](None#vanilla-veins-and-deposits), and work as in vanilla.
+Vanilla's own ore blocks turn up in structures, in the creative menu and in [two huge veins](#vanilla-veins-and-deposits), and work as in vanilla.
 
 ## Finding them
 

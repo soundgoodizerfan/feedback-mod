@@ -28,7 +28,7 @@ You can bolt a [Current Sensor](Instruments.md#current-sensor) onto any face. If
 
 ## Bare cable arcs
 
-Bare cable (never insulated, or burnt) shocks, and it also **arcs across one block of air** to another bare cable in a straight line. The two lines become one while both are bare, with the usual results: the higher band wins, the lower side's machines wear from a band over their rating. Sparks and a crackle show a gap that is carrying. Put a solid block in the gap, or insulate either cable, to end it.
+Bare cable (uninsulated, or burnt) shocks, and it also **arcs across one block of air** to another bare cable in a straight line. The two lines become one while both are bare, with the usual results: the higher band wins, the lower side's machines wear from a band over their rating. Sparks and a crackle show a gap that is carrying. Put a solid block in the gap, or insulate either cable, to end it.
 
 ## How much it carries
 

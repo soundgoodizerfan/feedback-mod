@@ -16,7 +16,7 @@ It is a **40 Su** load.
 
 ## How it works
 
-- **Speed.** Above 64 RPM the seed is thrown onto the ground instead of landing in its tray.
+- **Speed.** Above 64 RPM the seed misses its tray and is thrown onto the ground.
 - **Full tray.** A tray that is full stalls the drum until you empty it.
 - **Soft items** that are not grain are shredded to nothing.
 - **Hard items** jam it. Anything harder than the teeth (hardness 4) stops the drum and wears the teeth by the excess. Worn teeth work slower, down to 40% of full speed. Threshing grain leaves them unworn.

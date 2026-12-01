@@ -44,7 +44,7 @@ A [Hand Drill](Hand_Tools.md#hand-drill) also drills a plate into a Drilled Plat
 
 Two Wrought Iron Drilled Plates make a **Bullet Mold** (see [Ammunition](Ammunition.md#bullets)).
 
-## Cutting is different from hammering
+## Cutting and hardness
 
 Cutting needs the **tool to be harder than the metal**. The drill bit's **edge hardness** decides what it cuts: a bit with an edge harder than the metal cuts it, one that is not does nothing but wear. Steel is 15, hardened steel 69, netherite 130 and tungsten carbide 157. A harder edge, or the [Grinding Wheel](Grinding_Wheel.md), reaches the hard stock. JEI shows each metal's hardness under *"Tool must beat"*.
 

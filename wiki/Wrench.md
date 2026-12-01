@@ -26,6 +26,6 @@ On a voxel of [finespace](Finespace.md#making-finespace) the wrench turns the vo
 
 Shafts and wires reconnect at once: a turned shaft joins whatever it now points at, and leaves what it pointed at before.
 
-The wrench takes the click before the block does, so wrenching an engine turns it rather than switching it on.
+The wrench takes the click before the block does, so wrenching an engine turns it and leaves it switched as it was.
 
 The wrench also takes a **[Lift](Vehicles.md#the-lift)** apart quickly: mine it with the wrench and it comes off in a moment.

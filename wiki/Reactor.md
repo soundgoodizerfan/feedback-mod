@@ -84,7 +84,7 @@ Some reactions give off heat, which warms the reactor.
 | **Reduce vanadinite** | one vanadinite concentrate, two pieces of aluminum (nugget, scrap or swarf) | one vanadium ingot and one Bloomery Slag; above 1600 Tu the batch is lost to slag | 900 to 1400 Tu, best 1100 |
 | **Roast molybdenite** | one molybdenite concentrate, 100 mB oxygen | one **Molybdenum Calcine**, one **Rhenium Oxide** and 100 mB [sulfur dioxide](Chemicals.md#sulfur-dioxide); above 800 Tu the batch spoils | 450 to 750 Tu, best 600 |
 | **Reduce rhenium oxide** | one Rhenium Oxide, 300 mB hydrogen | one **Rhenium Sponge**, and some heat | 300 to 600 Tu, best 400 |
-| **Ammonia** | 100 mB nitrogen, 300 mB hydrogen, an iron bed | 200 mB [ammonia](Chemicals.md#ammonia), and some heat | 400 to 500 Tu, best 450 |
+| **Ammonia** | 100 mB nitrogen, 300 mB hydrogen, a cast iron ingot bed | 200 mB [ammonia](Chemicals.md#ammonia), and some heat | 400 to 500 Tu, best 450 |
 | **Nitric acid** | 100 mB ammonia, 200 mB oxygen | 100 mB [nitric acid](Chemicals.md#nitric-acid), and some heat | 200 to 320 Tu, best 260 |
 | **Nitrate cellulose** | one Paper, 100 mB nitric acid, 100 mB sulfuric acid | one **Nitrocellulose Dust** and 60 mB sulfuric acid returned | 0 to 40 Tu, best 20 |
 | **Glycerol** | one Sugar in the hopper, 100 mB water, 20 mB [lye](Chemicals.md#lye) | 25 mB [glycerol](Chemicals.md#glycerol-nitroglycerin-and-dynamite) | 15 to 40 Tu, best 32 |
@@ -98,7 +98,7 @@ Some reactions give off heat, which warms the reactor.
 | **End stone** | one End Stone | 250 mB hydrogen, 100 mB [helium](Chemicals.md#helium) and one Porous Aggregate | 700 to 1300 Tu, best 900 |
 | **Alkaline Electrolyte** | 500 mB water, 10 mB [lye](Chemicals.md#lye) | 500 mB Alkaline Electrolyte | 0 to 80 Tu, best 20 |
 | **Roast a sulfide concentrate** | one concentrate of chalcopyrite, sphalerite, pentlandite, cobaltite or argentite, 100 mB oxygen | one Roasted concentrate, 100 mB sulfur dioxide, sulfur (and cast iron nuggets for some) | 500 to 900 Tu, best 700 |
-| **Diamond (high pressure)** | one Graphite and one Diamond Seed in the hopper, 160 mB [argon](Chemicals.md#argon), an iron, nickel or cobalt ingot bed, **3.8 Pu** at least (best at 4.6 Pu) | 1 Diamond, the argon returned; over 1700 Tu, a Graphite instead | 1400 to 1700 Tu, best 1550 |
+| **Diamond (high pressure)** | one Graphite and one Diamond Seed in the hopper, 160 mB [argon](Chemicals.md#argon), a cast iron, nickel or cobalt ingot bed, **3.8 Pu** at least (best at 4.6 Pu) | 1 Diamond, the argon returned; over 1700 Tu, a Graphite instead | 1400 to 1700 Tu, best 1550 |
 | **Diamond (vapor)** | one Diamond Seed, 8 mB [methane](Chemicals.md#fluorine-and-ptfe), 72 mB hydrogen, **1.5 Pu** at least (best at 2 Pu) | 2 Diamonds and 64 mB hydrogen; over 950 Tu, a Graphite instead | 780 to 950 Tu, best 880 |
 | **Purify redstone** | one Redstone dust, 50 mB sulfuric or hydrochloric acid | one [Purified Redstone](Materials.md#superconductor) | 40 to 120 Tu, best 60 |
 | **Superconductor anneal** | one fine wire of Redstone Filament with texture 1, 2 or 3, 160 mB oxygen, **3.8 Pu** at least (best at 4.6 Pu) | a poor, fair or best Redstone Superconductor Wire (by texture), the oxygen returned; too hot, redstone dust | 840 to 920 Tu, best 880 |
@@ -121,6 +121,13 @@ A catalyst speeds a reaction up without being used up. The bed is a single item,
 | **Brick** | 1× | high (2×) | 450 Tu | 700 Tu |
 | **Blaze Powder** | 2× | low (0.5×) | 450 Tu | 520 Tu |
 | **Charcoal** (molecular sieve) | 0.6× | 1× | 200 Tu | 500 Tu |
+| **Platinum ingot** | 1.6× | 0.1× | 500 Tu | 1200 Tu |
+| **Palladium ingot** | 1.4× | 0.1× | 600 Tu | 1300 Tu |
+| **Silver ingot** | 1.2× | 0.05× | 400 Tu | 900 Tu |
+| **Cast iron ingot** | 1× | 0.5× | 450 Tu | 900 Tu |
+| **Cobalt ingot** | 0.9× | 0.3× | 600 Tu | 1600 Tu |
+| **Nickel ingot** | 0.9× | 0.3× | 600 Tu | 1500 Tu |
+| **Manganese ingot** | 0.8× | 0.4× | 600 Tu | 1200 Tu |
 
 The bed's activity is shown as a percentage. It falls three ways:
 
@@ -128,7 +135,7 @@ The bed's activity is shown as a percentage. It falls three ways:
 - **Coke.** Every batch made above a reaction's top temperature coats the bed (5% a batch).
 - **Sinter.** A bed held **over its sinter temperature** loses activity for good, faster the further over.
 
-**Regeneration.** With no reaction running (the feed stopped) and the bed at least 450 Tu hot:
+**Regeneration.** With no reaction running (the feed stopped) and the bed at or above its burn-it-clean temperature:
 
 - An **oxidizer flowing in** (air) burns the coke off, and gives some heat back. Feed it too hot and a blaze-powder bed sinters before it is clean: the window is 450 to 520 Tu.
 - A **reducing gas flowing in** sweeps poison off, slowly.

@@ -24,7 +24,7 @@ Fifteen of these metals have their own page: see [Metals](Metals.md).
 | Wrought Iron | 10 | 7.8 | 10 | 1500 Tu | **Magnetic.** Soft, tough. Its own Wrought Iron Ingot, Nugget and Block, plates and rods, and vanilla's iron tools and armor, horse armor, Iron Bars, Door and Trapdoor, chain, anvil, bucket, shears, cauldron, hopper, heavy weighted pressure plate and chainmail. Moves between **900 and 1500 Tu**. Made by hammering the slag out of a bloom ([Guide: Making Wrought Iron](Guide_Making_Wrought_Iron.md)). |
 | Cast Iron | 20 | 7.2 | 10 | 1200 Tu | **Magnetic.** Carbon-rich iron: the vanilla Iron Ingot, Nugget and Block. Smelted straight from ore ([Iron](Iron.md#getting-it)). Too brittle for plates, rods or wire; good for steelmaking. |
 | Steel | 15 | 7.85 | 12 | 1450 Tu | **Magnetic.** Only moves between **900 and 1100 Tu**. See [Guide: Making Steel](Guide_Making_Steel.md). |
-| Hardened Steel | 69 | 7.85 | 75 | 1450 Tu | **Magnetic.** Too hard to hammer; cut with a harder drill bit or lathe bit, or the [Grinding Wheel](Grinding_Wheel.md). |
+| Hardened Steel | 69 | 7.85 | 75 | 1450 Tu | **Magnetic.** Too hard to hammer; see [Hardening](Guide_Heat_Treatment.md#hardening-quenching) for what cuts and grinds it. |
 | Tempered Steel | 44 | 7.85 | 55 | 1450 Tu | **Magnetic.** [Tempered](Guide_Heat_Treatment.md#tempering) hardened steel: tough again. Worked cold only. Springs, blades, gun parts. |
 | Chromium | 20 | 7.19 | 15 | 1907 Tu | Hard and stainless. For stainless steel and the redstone alloy. |
 | Nickel | 9 | 8.91 | 3.5 | 1455 Tu | **Magnetic.** For stainless steel and cermet. |
@@ -127,10 +127,6 @@ Magnetism is how strongly a magnet takes a material, as a share of iron's. A wea
 | Pentlandite, Bloomery Slag | 20% |
 | Ilmenite | 15% |
 | Monazite, Wolframite | 10% |
-
-## Items from other mods
-
-An item from another mod that carries a common metal tag (ingots, nuggets, plates, storage blocks, ores, dusts and so on) counts as that material and form. A tagged brass ingot works in every process and recipe that takes brass, with the figures on this page.
 
 ## Heat and other figures
 
@@ -376,10 +372,10 @@ The walls of the reactor shell must be dense: density 7 or more in the table abo
 A wire that carries current with no loss from the packet up to a limit. It is made in four steps.
 
 1. **Purify.** Purify Redstone dust in a [Reactor](Reactor.md) with sulfuric or hydrochloric acid to get Purified Redstone.
-2. **Blend and calcine.** Blend 62 to 70% Purified Redstone with 28 to 36% chromium in the [Mixer](Mixer.md) for Superconductor Blend. Calcine it in a [Crucible](Crucible.md) or [Kiln zone](Furnaces.md#kiln-zone) at 780 to 920 Tu for Calcined Blend. Hotter ruins it into redstone dust.
+2. **Blend and calcine.** Blend 62 to 70% Purified Redstone with 28 to 36% chromium in the [Mixer](Mixer.md) for Superconductor Blend. Calcine it in a [Crucible](Crucible.md) or [Kiln zone](Furnaces.md#kiln-zone) at 780 to 920 Tu (best 850) for Calcined Blend. Above 1000 Tu it is ruined into redstone dust.
 3. **Sheath.** Craft a Sheathed Billet from the Calcined Blend (recipe below the steps).
 4. **Draw it.** Roll the billet to a rod, draw it to a wire, draw that to a fine wire. The filament takes **one cold stage per anneal**, so anneal it (heat to 600 Tu in a Crucible or Kiln zone) after every stage. Each anneal taken at the limit adds one cycle of **texture** (tooltip *Texture: n*); an anneal taken early adds nothing. See [Work hardening](Metalworking.md#work-hardening).
-5. **Reaction anneal.** Put the fine wire in a Reactor at 840 to 920 Tu (best 880) with oxygen held at 3.8 to 4.6 Pu; burst danger starts at 5 Pu ([Pressure](Reactor.md#pressure)). Texture 3 gives Redstone Superconductor Wire, texture 2 a fair grade, texture 1 a poor grade, texture 0 nothing. Too hot gives redstone dust.
+5. **Reaction anneal.** Put the fine wire in a Reactor at 840 to 920 Tu (best 880) with oxygen above 3.8 Pu (full speed from 4.6 Pu); burst danger starts at 5 Pu ([Pressure](Reactor.md#pressure)). Texture 3 gives Redstone Superconductor Wire, texture 2 a fair grade, texture 1 a poor grade, texture 0 nothing. Too hot gives redstone dust.
 
 ```recipe
 feedback:sheathed_billet

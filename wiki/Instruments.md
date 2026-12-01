@@ -1,6 +1,6 @@
 # Instruments
 
-Instruments turn the words a machine or item gives you ("glowing orange", "nearly there", "battered") into numbers. Most work from anywhere in your inventory: carry one and tooltips and Jade show exact figures instead of words. Some are used with a right-click on the thing to measure, and a few are bolted onto a block so a [Controller](Controller.md) can read them.
+Instruments turn the words a machine or item gives you ("glowing orange", "nearly there", "battered") into numbers. Most work from anywhere in your inventory: carry one and tooltips and Jade turn the words into exact figures. Some are used with a right-click on the thing to measure, and a few are bolted onto a block so a [Controller](Controller.md) can read them.
 
 Every reading has a limit, shown in the last column. Sorted by what they measure: tools and materials, heat and pressure, electricity, other. The [Reach Probe](Reach_Probe.md), which links a machine so recipe cards show its reach, has its own page.
 
@@ -173,7 +173,7 @@ feedback:thermometer
 
 Carry it anywhere in your inventory; you do not need to hold it.
 
-- Hot **items** show a temperature in Tu on their tooltip instead of a color word.
+- Hot **items** swap the color word on their tooltip for a temperature in Tu.
 - **Crucibles**, cable, the Improved Furnace, the Improved Blast Furnace and other open blocks show a figure in Jade.
 - **Right-click** any hot block, even a **sealed** furnace, to take one reading through the door. Sealed furnaces cannot be *watched* (Jade says *"Sealed - cannot be measured"*), but you can always check them by hand.
 
@@ -418,7 +418,7 @@ An arrow marks every force on the vehicle, starting where it acts and colored by
 - The legend toggles each cause on and off.
 - **Merge arrows** joins the forces of one cause into a single arrow; unmerged, each force has its own.
 - **Center of mass** marks the vehicle's center of mass.
-- **Whole assembly** draws every body joined to this one by hinges and joints, and adds their forces, instead of the body alone.
+- **Whole assembly** draws every body joined to this one by hinges and joints, and adds their forces.
 
 The [Computer](Electric_Controller.md#built-in-apps)'s **Diagram** app shows the same page for a Flight Sensor linked to the Computer.
 

@@ -1,6 +1,6 @@
 # Electric Controller
 
-A [Controller](Controller.md) powered from a cable instead of a shaft. It runs the same programs, with the same upgrades, but takes the Memory Board and the Floppy Disk, two of the [program media](Programming.md#media). A mechanical Controller and Programmer take the Punch Card only.
+A [Controller](Controller.md) powered from a cable. It runs the same programs, with the same upgrades, but takes the Memory Board and the Floppy Disk, two of the [program media](Programming.md#media). A mechanical Controller and Programmer take the Punch Card only.
 
 ## Crafting
 
