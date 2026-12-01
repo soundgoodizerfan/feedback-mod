@@ -895,6 +895,8 @@ Not from any source above. Rights: the project's, released under CC0 1.0.
 | --- | --- | --- |
 | `wiki-site/fonts/minecraft-regular.otf`, `minecraft-bold.otf` | [Minecraft Font](https://www.fontspace.com/minecraft-font-f28180) by Jacob Debono (JDGraphics), unmodified, renamed (2026-12-01) | Listed as Public Domain on FontSpace; the files' own metadata says "Free for Commercial Use", copyright 2017 Jacob Debono. The letter shapes follow Minecraft's own font (Mojang) |
 
+`minecraft-extra.ttf` and `minecraft-mono.ttf` are built by `wiki-site/make_fonts.py` from Minecraft's own bitmap font sheets (Mojang).
+
 ## Sounds
 
 | File | Source | Licence |

@@ -70,6 +70,9 @@ def on_config(config):
     theme = os.environ.get("WIKI_THEME")
     if theme:
         config["extra_css"].append(f"{PREFIX}/theme.css")
+    if theme == "vanilla":
+        # Its own fonts only: nothing is fetched from a font service.
+        config["theme"]["font"] = False
     config["extra_javascript"].append(f"{PREFIX}/recipes.js")
     return config
 
