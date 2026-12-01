@@ -1,4 +1,4 @@
-/* Vanilla: the game's own grey panels and bevels, pixel headings. */
+/* The wiki's look: the game's grey panels and bevels, its font, a page window over a screenshot. */
 @font-face { font-family: "Minecraft"; src: url("fonts/minecraft-regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Minecraft"; src: url("fonts/minecraft-bold.otf") format("opentype"); font-weight: 700; font-display: swap; }
 [data-md-color-scheme="slate"] { --md-default-bg-color: #1d1d1d; --md-default-fg-color: #e8e8e8; --md-typeset-color: #e0e0e0; --md-primary-fg-color: #3b3b3b; --md-accent-fg-color: #ffff55; --md-typeset-a-color: #7fd4ff; --md-code-bg-color: #2b2b2b; }
@@ -42,13 +42,16 @@ body { -webkit-font-smoothing: none; font-smooth: never; }
   .md-sidebar--primary .md-nav__link--active, .md-sidebar--primary .md-nav__item .md-nav__link--active { color: #ffff55; }
 }
 
-/* The font is drawn on a ten-unit pixel grid, so sizes in whole tens of pixels keep its strokes even. */
-.md-typeset { font-size: 20px; line-height: 1.6; }
-.md-typeset h1 { font-size: 40px; }
-.md-typeset h2 { font-size: 30px; }
-.md-typeset h3 { font-size: 20px; }
+/* Sizes. The root is nine tenths of the theme's own at each width, which scales header, columns and spacing together. */
+html { font-size: 112.5%; }
+@media screen and (min-width: 100em) { html { font-size: 123.75%; } }
+@media screen and (min-width: 125em) { html { font-size: 135%; } }
+.md-typeset { font-size: 18px; line-height: 1.6; }
+.md-typeset h1 { font-size: 36px; }
+.md-typeset h2 { font-size: 27px; }
+.md-typeset h3 { font-size: 18px; }
 .md-typeset table:not([class]), .md-typeset pre, .md-typeset code { font-size: 1em; }
-.mcr-box { font-size: 16px; width: 14rem; }
-.mcr-box strong { font-size: 20px; }
-.md-typeset .mcr figcaption, .md-typeset figure.mcr-screen figcaption { font-size: 16px; }
-.md-sidebar .md-nav { font-size: 16px; }
+.mcr-box { font-size: 14.4px; width: 14rem; }
+.mcr-box strong { font-size: 18px; }
+.md-typeset .mcr figcaption, .md-typeset figure.mcr-screen figcaption { font-size: 14.4px; }
+.md-sidebar .md-nav { font-size: 14.4px; }

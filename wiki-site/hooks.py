@@ -16,7 +16,6 @@ a page uses are put in the site.
 import html
 import json
 import logging
-import os
 import posixpath
 import re
 import shutil
@@ -65,12 +64,9 @@ def on_config(config):
     config["theme"]["logo"] = f"{PREFIX}/brand/logo.png"
     config["theme"]["favicon"] = f"{PREFIX}/brand/favicon.png"
     config["extra_css"].append(f"{PREFIX}/recipes.css")
-    theme = os.environ.get("WIKI_THEME")
-    if theme:
-        config["extra_css"].append(f"{PREFIX}/theme.css")
-    if theme == "vanilla":
-        # Its own fonts only: nothing is fetched from a font service.
-        config["theme"]["font"] = False
+    config["extra_css"].append(f"{PREFIX}/theme.css")
+    # The wiki's own fonts only: nothing is fetched from a font service.
+    config["theme"]["font"] = False
     config["extra_javascript"].append(f"{PREFIX}/recipes.js")
     return config
 
@@ -123,12 +119,10 @@ def on_files(files, config):
         files.append(File.generated(config, f"{PREFIX}/{name}", abs_src_path=str(SITE / name)))
     for asset in sorted((SITE / "brand").iterdir()):
         files.append(File.generated(config, f"{PREFIX}/brand/{asset.name}", abs_src_path=str(asset)))
-    theme = os.environ.get("WIKI_THEME")
-    if theme:
-        files.append(File.generated(config, f"{PREFIX}/theme.css", abs_src_path=str(SITE / "themes" / f"{theme}.css")))
-        for folder in ("fonts", "backgrounds"):
-            for asset in sorted((SITE / folder).iterdir()):
-                files.append(File.generated(config, f"{PREFIX}/{folder}/{asset.name}", abs_src_path=str(asset)))
+    files.append(File.generated(config, f"{PREFIX}/theme.css", abs_src_path=str(SITE / "theme.css")))
+    for folder in ("fonts", "backgrounds"):
+        for asset in sorted((SITE / folder).iterdir()):
+            files.append(File.generated(config, f"{PREFIX}/{folder}/{asset.name}", abs_src_path=str(asset)))
     # Item name to the page titled after it, for slot and text links.
     for file in files.documentation_pages():
         title = heading(Path(file.abs_src_path).read_text()) if file.abs_src_path else None
