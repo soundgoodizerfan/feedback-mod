@@ -64,8 +64,9 @@ def on_config(config):
     config["nav"] = navigation(Path(config["docs_dir"]))
     logo = icon_named("engineering table")
     if logo is not None:
-        config["theme"]["logo"] = config["theme"]["favicon"] = f"{PREFIX}/logo.png"
+        config["theme"]["logo"] = f"{PREFIX}/logo.png"
         state["used"][f"{PREFIX}/logo.png"] = ("copy", DATA / "icons" / data["icons"][logo]["icon"])
+    config["theme"]["favicon"] = f"{PREFIX}/brand/favicon.png"
     config["extra_css"].append(f"{PREFIX}/recipes.css")
     theme = os.environ.get("WIKI_THEME")
     if theme:
@@ -123,6 +124,7 @@ def navigation(docs):
 def on_files(files, config):
     for name in ("recipes.css", "recipes.js"):
         files.append(File.generated(config, f"{PREFIX}/{name}", abs_src_path=str(SITE / name)))
+    files.append(File.generated(config, f"{PREFIX}/brand/favicon.png", abs_src_path=str(SITE / "brand/favicon.png")))
     theme = os.environ.get("WIKI_THEME")
     if theme:
         files.append(File.generated(config, f"{PREFIX}/theme.css", abs_src_path=str(SITE / "themes" / f"{theme}.css")))
