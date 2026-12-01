@@ -885,6 +885,12 @@ Not from any source above. Rights: the project's, released under CC0 1.0.
 - Armour layers: `models/armor/modular_layer_1.png`, `models/armor/modular_layer_2.png`.
 - `entity/feedbacker_skin.png` is a supplied Minecraft skin; see Skins below.
 
+## Wiki fonts
+
+| File | Source | Licence |
+| --- | --- | --- |
+| `wiki-site/fonts/minecraft-regular.otf`, `minecraft-bold.otf` | [Minecraft Font](https://www.fontspace.com/minecraft-font-f28180) by Jacob Debono (JDGraphics), unmodified, renamed (2026-12-01) | Listed as Public Domain on FontSpace; the files' own metadata says "Free for Commercial Use", copyright 2017 Jacob Debono. The letter shapes follow Minecraft's own font (Mojang) |
+
 ## Sounds
 
 | File | Source | Licence |

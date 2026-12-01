@@ -123,6 +123,8 @@ def on_files(files, config):
     theme = os.environ.get("WIKI_THEME")
     if theme:
         files.append(File.generated(config, f"{PREFIX}/theme.css", abs_src_path=str(SITE / "themes" / f"{theme}.css")))
+        for font in sorted((SITE / "fonts").glob("*.otf")):
+            files.append(File.generated(config, f"{PREFIX}/fonts/{font.name}", abs_src_path=str(font)))
     # Item name to the page titled after it, for slot and text links.
     for file in files.documentation_pages():
         title = heading(Path(file.abs_src_path).read_text()) if file.abs_src_path else None
