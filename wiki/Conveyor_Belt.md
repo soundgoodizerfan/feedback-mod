@@ -20,16 +20,17 @@ The [Blueprint Table](Blueprint_Table.md) shows a drawing's **grip on cargo** an
 
 ## Laying a run
 
-Place cells end to end facing the same way, and finish the run with a [Belt Head Roller](#belt-head-roller) at the exit end. A cell fed from the side or round a corner ends its run and hands its cargo to the middle of the next belt cell.
+Place cells end to end facing the same way, and finish the run with a [Belt Head Roller](#belt-head-roller) as its last cell. A run with a cell beyond its roller, or with no roller, stands still unless a [Linear Motor Coil](Belt_Modules.md#linear-motor-coil) drives it. A cell fed from the side or round a corner ends its run and hands its cargo to the middle of the next belt cell. Each straight run needs a roller or coil of its own.
 
 - **Sneak and use a belt item on a cell** to step it level, up one block, or down one block.
-- **Sneak with an empty hand** on a bare cell to turn it a quarter turn.
-- **Sneak with an empty hand** on a cell with a module pulls the module out.
+- **Sneak with both hands empty** on a bare cell to turn it a quarter turn.
+- **Sneak with both hands empty** on a cell with a module pulls the module out.
 
 ## Using it
 
 - **Dropped items** that land on a belt ride it. So do players and creatures standing on it; a sneaking player stays put.
-- **Cargo** leaving a run goes onto the next belt, into a container or inventory the end faces, or falls to the floor.
+- **Cargo** at a bare end moves onto the belt ahead. With no belt there it waits at the end. A [funnel (output)](Belt_Modules.md#belt-funnel-output), [chute](Belt_Modules.md#belt-chute) or other [end-of-run module](#belt-head-roller) takes it off.
+- **Loading.** A hopper cannot push items onto a belt. Drop them on it, or pull them from a container with a [funnel (input)](Belt_Modules.md#belt-funnel-input).
 - **Right-click the top** of a cell with an empty hand to take a unit of cargo off the belt. That clears a jam.
 - A run carries a limited mass of cargo, and a single unit is capped too: a heavy stack rides as several units, and heavier cargo spaces itself further apart.
 - **Look.** The band moves while the run moves and stands still when it stops. A cleated band shows its cleat bars sliding along the run.
@@ -46,7 +47,7 @@ feedback:belt_head
 
 Feed it a shaft from either side across the belt. The shaft's speed sets the belt's speed: cargo moves faster the higher the RPM. A shaft turning the other way runs the belt backward, toward the tail. The roller turns with its shaft.
 
-The head also carries the **end-of-run modules**: a [funnel (output)](Belt_Modules.md#belt-funnel-output), [chute](Belt_Modules.md#belt-chute), [gate](Belt_Modules.md#belt-gate), [diverter](Belt_Modules.md#belt-diverter) or [splitter](Belt_Modules.md#belt-splitter) fits on it as it does on a cell. Use the module item on the roller; sneak with an empty hand to pull it. [Jade](https://modrinth.com/mod/jade) shows the module.
+The head also carries the **end-of-run modules**: a [funnel (output)](Belt_Modules.md#belt-funnel-output), [chute](Belt_Modules.md#belt-chute), [gate](Belt_Modules.md#belt-gate), [diverter](Belt_Modules.md#belt-diverter) or [splitter](Belt_Modules.md#belt-splitter) fits on it as it does on a cell. Use the module item on the roller; sneak with both hands empty to pull it. [Jade](https://modrinth.com/mod/jade) shows the module.
 
 The roller loads the shaft with its own weight plus the weight of the cargo on the run, so an undersized shaft slows the whole belt. See [Rotation](Rotation.md) for what an overloaded line does.
 
@@ -65,6 +66,6 @@ Hot cargo and hot sources are [hazards](Hazards.md) like any other. A belt keeps
 
 ## Tips and automation
 
-A [Belt Counter](Belt_Modules.md#belt-counter) reports counts and rate to a [Controller](Controller.md). A [Linear Motor Coil](Belt_Modules.md#linear-motor-coil) drives a run on current alone. A [Belt Gate](Belt_Modules.md#belt-gate), diverter, electromagnet and air jet can be engaged and released by a controller.
+A [Belt Counter](Belt_Modules.md#belt-counter) reports counts and rate to a [Controller](Controller.md). A [Linear Motor Coil](Belt_Modules.md#linear-motor-coil) drives a run on current alone. A [Belt Gate](Belt_Modules.md#belt-gate), diverter, electromagnet and air jet on a belt cell can be engaged and released by a controller. A gate or diverter on the head roller is worked by hand only.
 
-[Tube Stations](Tube_Station.md) take items from a belt end and [funnels](Belt_Modules.md#belt-funnel-input) move cargo on and off a run.
+An output funnel aimed at a [Tube Station](Tube_Station.md), [Ender Port](Ender_Port.md) or [Warehouse Dock](Warehouse_Dock.md) feeds it from a belt. [Guide: Moving Items](Guide_Moving_Items.md) builds a line from the start.

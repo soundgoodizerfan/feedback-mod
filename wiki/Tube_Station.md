@@ -10,17 +10,20 @@ feedback:tube_station
 
 ## Using it
 
-The station is a wrought iron plate box with an open copper tube mouth on the side it faces. It faces the tube it loads into, in any of the six directions.
+The station is a wrought iron plate box with an open copper tube mouth on the side it faces. It faces the tube it loads into, in any of the six directions: place it by clicking that tube.
 
-- **Feed it** with a hopper or the end of a [belt](Conveyor_Belt.md). The station packs a carrier when its buffer is full, or when it has stood idle for a moment.
-- **Stock it**: use carriers on the station. It keeps carriers and pods separately.
-- **Use a dye** to set the address, the color stamped on every carrier it sends. **Sneak with an empty hand** to clear it.
-- Arriving carriers empty into an output buffer that pushes into neighboring inventories.
+- **Feed it** with a [Hopper](Hopper.md), or with a [Belt Funnel (Output)](Belt_Modules.md#belt-funnel-output) aimed at it. It has four load slots. It packs a carrier when all four hold something, or after about a second with nothing added, if it has a carrier in stock and the tube at its mouth is empty.
+- **Weight.** The station packs a load whatever it weighs. A carrier too heavy for the [bore](Pneumatic_Tube.md#kinds) sticks in the tube.
+- **Stock it**: use carriers on the station. It holds up to **16** empty, undyed carriers of one kind, and separately one pod. A dyed or loaded carrier is refused.
+- **Use a dye** to set the address, the color stamped on every carrier it sends. **Sneak with both hands empty** to clear it.
+- Arriving carriers empty into an output buffer that pushes into inventories on every side but the mouth. The empty carrier joins the stock and stays there.
+- A loaded carrier waits in the tube until the output is empty. A carrier or pod the stock cannot take, because it is full or holds the other kind of carrier, waits there too.
+- A hopper or [input funnel](Belt_Modules.md#belt-funnel-input) pulling from a station takes its carriers and pod once the output is empty.
 - **Right-click** with an empty hand to board a stocked [pod](Carrier.md#pod), or to read the station's state if there is none.
 
 ## Sorting at the station
 
-Sorting happens at the station. With a **Sort Gauge** fitted, the station reads each unit and sends it to one address if it is in the chosen band and another if not. Units with the same address share a carrier.
+Sorting happens at the station. With a stage set by a **Sort Gauge**, the station reads each unit and sends it to one address if it is in the chosen band and another if not. Units with the same address share a carrier.
 
 **Sort Gauge**:
 
@@ -28,13 +31,13 @@ Sorting happens at the station. With a **Sort Gauge** fitted, the station reads 
 feedback:sort_gauge
 ```
 
-- **Use the gauge on a station** to step its last stage through the bands, then to the next property.
+- **Use the gauge on a station** to add a first stage, then to step the last stage through the bands and on to the next property: magnet, sheen, density, hardness, grip, kind, heat, size. A use after the last size band removes the stage. The gauge stays in your hand.
 - **Sneak and use it** to add a stage, or to clear the stages when full.
 - **Sneak with a dye** to set the address for units that are in the band. A plain dye sets the address for everything else.
 
 ## Sorting Station
 
-A station with up to three sort stages. Each stage is a separate reader (a magnet, an optical head or a weigher) that a unit must pass. A unit that passes every stage goes to the in-band address; a unit it cannot place goes to the **reject address** (an off-hand dye sets it). It runs at the pace of its slowest stage; a weigher is the slowest and a magnet the quickest.
+A station with up to three sort stages. Each stage reads one of the gauge's properties, and a unit must pass it: an electromagnet reads magnetism, an optical head sheen, a weigher density and size, a spark and flame test kind, and a plain reader hardness, grip and heat. A unit that passes every stage goes to the in-band address; a unit it cannot place goes to the **reject address** (an off-hand dye sets it). It runs at the pace of its slowest stage: a weigher is the slowest, then the optical head, and the others are the quickest.
 
 ```recipe
 feedback:sorting_station
@@ -51,4 +54,4 @@ The gauge's **Kind** property sorts units as metallic, stony, granular, organic,
 - a **polymer**, or an organic that does not char, reads like the wrong kind, as does a **mineral that burns** (coal, say);
 - a **plated** stack hides what is under the plating.
 
-A station with more than one stage reads kind more cleanly. JEI's **Separation** card shows a **Spark and flame test** row for each material: *Reads true*, *Muddy (an alloy)* or *Fooled (soft metal, look-alike)*.
+A Sorting Station reads kind more cleanly. JEI's **Separation** card shows a **Spark and flame test** row for each material: *Reads true*, *Muddy (an alloy)* or *Fooled (soft metal, look-alike)*.
