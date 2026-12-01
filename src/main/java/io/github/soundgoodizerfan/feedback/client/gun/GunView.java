@@ -104,13 +104,8 @@ record GunView(GunLayout.Type type, String action, boolean slide, float len, flo
         Map<String, String> variants = new HashMap<>();
         MagazineSize mag = stack.get(FWeapons.MAGAZINE_SIZE.get());
         int rounds = GunAmmo.count(stack);
-        if (design == null || type == null) {
-            // A bare gun item (creative tab): a plain self-loading pistol, unpainted.
-            for (String k : new String[]{"R", "B", "A", "T", "G"})
-                colours.put(k, BARE);
-            return new GunView(GunLayout.Type.HANDGUN, "self_loading", true, 4f, 0.625f, 0.25f, 0, 0, colours, variants,
-                    Map.of(), Map.of(), 0, mag, rounds, false, null, -1f);
-        }
+        if (design == null || type == null)
+            return bare(stack, mag, rounds);
         Map<String, Surface> surfaces = new HashMap<>();
         Map<String, ResourceLocation> woods = new HashMap<>();
         Map<ResourceLocation, Material> materials = ClientMaterials.get();
@@ -221,6 +216,42 @@ record GunView(GunLayout.Type type, String action, boolean slide, float len, flo
         }
         float[] d = barrel(type, "D", design.part("D"));
         return new GunView(kind, action, slide, b[0], b[1], b[2], d[0], d[1], colours, variants, surfaces, woods, glow, mag, rounds, false, null, -1f);
+    }
+
+    /**
+     * A gun item with no design (creative tab, JEI, the web wiki): unpainted, in the shape of its own item, so the four read apart.
+     * A firearm is a self-loading pistol, a pulse gun a cylinder handgun, a launcher a spring launcher, a caster a squirt frame.
+     * Each of these types has exactly one item, so the item says which.
+     */
+    private static GunView bare(ItemStack stack, MagazineSize mag, int rounds) {
+        Map<String, Integer> colours = new HashMap<>();
+        Map<String, String> variants = new HashMap<>();
+        if (stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.item.ModularElectricGun) {
+            bare(colours, "R", "B", "s", "G", "T");
+            variants.put("s", "cylinder");
+            return new GunView(GunLayout.Type.HANDGUN, "none", false, 5f, 0.75f, 0.25f, 0, 0, colours, variants,
+                    Map.of(), Map.of(), 0, mag, rounds, true, Pulse.REST, -1f);
+        }
+        if (stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.item.ModularLauncher) {
+            bare(colours, "S", "B", "W", "P");
+            variants.put("W", "spring_seat");
+            return new GunView(GunLayout.Type.LONG_GUN, "launcher", false, 10f, 0.875f, 0.5f, 0, 0, colours, variants,
+                    Map.of(), Map.of(), 0, mag, rounds, false, null, -1f);
+        }
+        if (stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.item.ModularCaster) {
+            bare(colours, "S", "T", "N", "V");
+            variants.put("S", "squirt_frame");
+            return new GunView(GunLayout.Type.LONG_GUN, "caster", false, 8f, 0.5f, 0.25f, 10f, 1.5f, colours, variants,
+                    Map.of(), Map.of(), 0, mag, 0, false, null, -1f);
+        }
+        bare(colours, "R", "B", "A", "T", "G");
+        return new GunView(GunLayout.Type.HANDGUN, "self_loading", true, 4f, 0.625f, 0.25f, 0, 0, colours, variants,
+                Map.of(), Map.of(), 0, mag, rounds, false, null, -1f);
+    }
+
+    private static void bare(Map<String, Integer> colours, String... roles) {
+        for (String role : roles)
+            colours.put(role, BARE);
     }
 
     /**
