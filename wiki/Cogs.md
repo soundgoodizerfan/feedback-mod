@@ -30,7 +30,7 @@ Two Large Cogs side by side in one plane don't mesh, and neither do a Small and 
 
 When placed, a cog takes the axis of whatever you placed it against. **Sneak** while placing to point it along the face you clicked instead. A cut cog keeps its metal and tooth count when it is placed and when it is mined.
 
-### Why gear down?
+### Gearing down and up
 
 Slower and stronger is how you get a [hammer](Mechanical_Hammer.md) to hit hard enough for hard metals without switching to a short throw. Every metal has a hardness, and a blow below it does nothing. See [Metalworking](Metalworking.md).
 

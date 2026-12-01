@@ -178,8 +178,6 @@ A blueprint comes from the Print button, a copy, a villager or a chest, or from 
 
 A drawing of a machine that a [finespace](Finespace.md#machines-in-finespace) cell can hold (a boiler, lamp, electromagnet, pump, flywheel, heat exchanger, thermal store and the like) has a **Finespace** toggle at the top right of the canvas. Turned on, the parts list and the part icons show each part's count divided by 4, rounded up, at least 1, and the printed sheet is marked **Fine**. Its tooltip reads "Fine: a quarter of the parts, for finespace". The [Engineering Table](Engineering_Table.md#fine-builds) builds a Fine machine from those counts.
 
-Operators can make a blueprint of the item in their hand with `/feedback blueprint`; it works on any modular item that is not itself a blueprint.
-
 ## Naming, credit and the checklist
 
 The table has a **title** field: what you type goes on the printed blueprint, with a credit, **Designed by** your name (the table writes your name). Both show on the blueprint's tooltip. A copy keeps them. A thing made to the drawing is named by the title, whoever makes it, and carries the credit in its tooltip; if it departs from the drawing, the credit goes. Keys typed in the field stay in the field: the inventory key does not close the table while you type.

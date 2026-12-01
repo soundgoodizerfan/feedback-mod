@@ -323,7 +323,3 @@ feedback:unlearning_token
 ## Skills from gear
 
 A worn curio can **grant** a technique directly, as if you'd bought it. The [Feedbacker](Special_Loot.md#feedbacker) grants its projectile punch and the [Knuckleblaster](Special_Loot.md#knuckleblaster) its heavy punch this way.
-
-## Commands
-
-`/feedback skill grant <tree> <points>` (operators) gives points. `/feedback skill unlock <tree|all>` (operators) owns every node of one tree, or of every tree with `all`, free of cost and without spending points; of nodes sharing an exclusive choice only the first is taken. Trees: `anchor`, `veil`, `brute`, `onslaught`, `observation`, `proficiency`, `chaos`.

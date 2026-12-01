@@ -21,7 +21,7 @@ Zinc is a soft metal with a low melting point that corrodes in place of the meta
 | Conductivity | 0.29 |
 | Corrosion resistance | 0.6 |
 
-Zinc expands more than any other metal here and has the lowest corrosion resistance. It is a base metal, far behind copper in the [Electrolytic Cell](Electrolytic_Cell.md#the-liquid-picks-the-metal): the cell plates copper out of brass and leaves the zinc dissolved.
+Zinc expands more than any other metal here and has the lowest corrosion resistance. It is a base metal, far behind copper in the [Electrolytic Cell](Electrolytic_Cell.md#which-metal-plates): the cell plates copper out of brass and leaves the zinc dissolved.
 
 ## What it is used in
 

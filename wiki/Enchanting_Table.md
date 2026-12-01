@@ -358,7 +358,7 @@ Mend on any worn piece is paid first by that piece's own Reservoir, then by a Re
 
 A suit module's **casing**, **plating** and **wiring** take the armor effects, read while the piece that carries the module is worn: Heat on the plating sets attackers alight, Bane blunts undead and arthropod blows, Pack and Lone turn blows away by allies near or absent, Hunger spares or drains your food, and the rest as listed for armor above. The module's casing and the [Exosuit](Exosuit.md) it sits in count with your armor for every effect that reads what you wear.
 
-## The effect is on the part
+## Attunements on parts
 
 Attunements live on the **part**. Set an attuned part into a tool and it carries across. **Reheating a part past its attuning point erases its attunements**, so keep the part out of a furnace, crucible or Hearth once it is attuned. A finished tool heated past a part's attuning point loses that part's attunements the same way, judged against each part's own material.
 

@@ -273,10 +273,6 @@ A round that makes less than a tenth of the chamber's rating cannot push its bul
 
 A [Cleaning Rod](Cleaning_Rod.md) pushes the lodged round out. A light load in a high-rated chamber is how a squib happens.
 
-## Test commands
-
-Operators can use `/feedback build` (the item built exactly to the held blueprint, a gun or any tool), `/feedback build parts`, `/feedback barrel`, `/feedback round` and `/feedback magazine` to hand out items.
-
 ## Armed skeletons
 
 A few skeletons (and wither skeletons, a little more often) spawn holding an early gun. The gun is as hot as the dimension it is carried in: in the Nether it starts hot, heats as it fires, and can cook off or burst sooner. It may hurt the skeleton holding it.

@@ -17,7 +17,7 @@ Place it in a line like a [cable](Copper_Cable.md).
 - **Right-click** to open or close it: *"Breaker open"* / *"Breaker closed"*.
 - A [Controller](Controller.md) can switch it with a *Switch* card, the same as any other switchable block. A Controller with [Current Sensor](Instruments.md#current-sensor) inputs can open the Breakers on low-priority branches when supply sags: see [Substation](Substation.md).
 
-## It trips itself
+## Tripping
 
 If more than its rating flows through it, it opens on its own. The rating is that of the cable it was built from, for copper **1 A** thin, **4 A** standard, **16 A** heavy and **64 A** bus bar (see [Copper Cable](Copper_Cable.md#how-much-it-carries)). Close it again by hand once you've dealt with the cause.
 
@@ -37,6 +37,6 @@ A breaker carrying a coat of another metal (see [Plating](Tools_and_Weapons.md#p
 
 On an **EHV** line or higher, a breaker close to its trip current hums and sparks as a warning. Opening one under heavy current in those bands throws an **arc flash**: every living thing within **3 blocks** is burned (hot damage) and set alight. A player whose gear insulates for that band is spared. See [Hazards](Hazards.md#arc-flash).
 
-## Breaker or fuse?
+## Breakers and fuses
 
 A [Fuse](Fuse.md) blows at a rating you choose by its wire and is used up when it does. A breaker trips at its gauge's rating and can be closed again, but wears every time it opens under load.

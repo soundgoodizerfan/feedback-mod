@@ -72,8 +72,10 @@ def on_config(config):
     return config
 
 
-# Home.md's sections that make the sidebar, in its order; the last is split by its bold group names.
-SECTIONS = ["Guides", "Systems", "Life, food and magic", "Blocks and items"]
+# Home.md's sections that make the sidebar, in its order. A section in GROUPED is split by its bold group names, and a group named
+# "Group / Subgroup" nests under its group.
+SECTIONS = ["Guides", "Systems", "Life, food and magic", "Blocks and items", "Mod compats"]
+GROUPED = ["Blocks and items", "Mod compats"]
 LINK = re.compile(r"\]\(([A-Za-z0-9_()%'-]+\.md)\)")
 
 
@@ -93,20 +95,32 @@ def navigation(docs):
                 state["groups"][name] = group
         return sorted(found)
 
-    groups = {}
-    # Guides, living things and the item groups claim their pages first; "Systems" takes what is left.
-    groups["Guides"] = pages(sections.get("Guides", ""), "Guides")
-    groups["Life, food and magic"] = pages(sections.get("Life, food and magic", ""), "Life, food and magic")
-    blocks = []
-    for line in sections.get("Blocks and items", "").splitlines():
-        named = re.match(r"\*\*(.+?):?\*\*", line)
-        if named:
+    def grouped(section):
+        """The section's pages under its bold groups, subgroups nested, in Home's order. A line with no group name lists its pages bare."""
+        found, parents = [], {}
+        for line in sections.get(section, "").splitlines():
+            named = re.match(r"\*\*(.+?):?\*\*", line)
+            if not named:
+                found.extend(pages(line, section))
+                continue
             label = named.group(1).rstrip(":")
-            found = pages(line, label)
-            if found:
-                blocks.append({label: found})
-    groups["Blocks and items"] = blocks
-    groups["Systems"] = pages(sections.get("Systems", ""), "Systems")
+            group, _, sub = (part.strip() for part in label.partition("/"))
+            listed = pages(line, label)
+            if not listed:
+                continue
+            if not sub:
+                found.append({group: listed})
+                continue
+            if group not in parents:
+                parents[group] = []
+                found.append({group: parents[group]})
+            parents[group].append({sub: listed})
+        return found
+
+    groups = {}
+    # Mod compats, guides, living things and the item groups claim their pages first; "Systems" takes what is left.
+    for name in ("Mod compats", "Guides", "Life, food and magic", "Blocks and items", "Systems"):
+        groups[name] = grouped(name) if name in GROUPED else pages(sections.get(name, ""), name)
     nav = [{"Home": "index.md" if (docs / "index.md").exists() else "Home.md"}]
     nav += [{name: groups[name]} for name in SECTIONS if groups.get(name)]
     other = sorted(f.name for f in docs.glob("*.md") if f.name not in taken)

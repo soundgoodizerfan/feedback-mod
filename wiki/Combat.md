@@ -1,7 +1,6 @@
 # Combat
 
-How melee fighting works: swings, parries, casts, rolls, kicks, grabs and stances. **What a blow does comes from physical figures.** A weapon's reach, mass and balance (see [Tools and Weapons](Tools_and_Weapons.md)) decide its swept hit, its parry and how hard it staggers. A mob's weight comes from its size.
-
+How melee fighting works: swings, parries, casts, rolls, kicks, grabs and stances. A weapon's reach, mass and balance (see [Tools and Weapons](Tools_and_Weapons.md)) decide its swept hit, its parry and how hard it staggers. A mob's weight comes from its size.
 
 ## Keys
 
@@ -207,15 +206,6 @@ Fighters also move: the arm raises for a parry (a dagger fast, a greatsword slow
 ## The Wither
 
 A lit beacon within 20 blocks feeds a Wither: Regeneration and Strength by the beacon's pyramid level, Speed from level 2, and it takes 15% less damage for each level (at most 60%) and looses extra volleys of skulls, more often the higher the level. Only the strongest beacon counts. Cover or break the beam and the help ends.
-
-## Commands
-
-Operator-only testing commands:
-
-- `/feedback combat`: prints the window, recovery and cone your held weapon would parry with, and what your worn gear adds.
-- `/feedback feel light|heavy|custom ...`: plays the impact feel at the look point.
-- `/feedback skill grant <tree> <points>`: gives [skill points](Skills.md).
-- `/feedback skill unlock <tree|all>`: owns every node of one tree, or of every tree with `all`, free of cost and without spending points. Of nodes sharing an exclusive choice only the first is taken.
 
 ## See also
 

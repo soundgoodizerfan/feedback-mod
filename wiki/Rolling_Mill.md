@@ -53,7 +53,7 @@ A clad plate used as the wearing part at the bench gives the finished tool the c
 
 If the workpiece is an ingot and not a plate, the mill rolls it as usual and the skin stays laid.
 
-## Why not just use a hammer?
+## Compared with the hammer
 
 The hammer needs a linkage and someone to stop it in time. A mill running into a hopper can be left alone. It costs more to build and to drive.
 

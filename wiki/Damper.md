@@ -15,7 +15,7 @@ Place it against the crucible's side, the same way as [Insulation](Insulation.md
 - **Right-click** to open or close it.
 - A [Timer](Timer.md), [Bimetallic Strip](Bimetallic_Strip.md) or [Controller](Controller.md) can open and close it for you.
 
-## Why you'd want one
+## Uses
 
 A [Powered Bellows](Powered_Bellows.md) makes a fire hotter; a damper cools the crucible. A big insulated crucible with its heat cut and no open damper cools very slowly.
 

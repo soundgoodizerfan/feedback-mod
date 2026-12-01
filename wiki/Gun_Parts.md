@@ -144,7 +144,7 @@ The resonance weight is threaded on the barrel, and its **Position** is drawn fr
 
 A fitting takes the barrel's heat. Past its metal's service temperature it softens and what it did fades toward a bare barrel's. At its melting point it **runs off the gun** (*"The X runs off the gun."*) and has to be refitted. The Blueprint Table shows **Fitting wear** (the share of the gun's life a shot wears away through its fittings) and **Fitting limit** (the hottest barrel the weakest fitting survives).
 
-### Fittings made of the stuff itself
+### Fittings shaped from raw stock
 
 These four are shaped at a bench from raw stock, and the material decides what they do. All four act on the shot as you aim it, so the HUD and the spec sheet show the effect. Their effect depends on live heat and light, so the Blueprint Table gloss shows each one's best case: a cold barrel, a dark room. A barrel jacket's gloss shows its cut of the cold spread the same way.
 

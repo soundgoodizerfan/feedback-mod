@@ -38,7 +38,7 @@ A water wheel carries three hammers (240 Su) but not four.
 
 Sources on the same network add their capacity together.
 
-## When it's too much
+## Overload
 
 A network carrying more than its sources can give is **overloaded**. Its drive cuts out, and it **winds down** to a stop under its own load, undamaged.
 

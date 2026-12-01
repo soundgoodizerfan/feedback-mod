@@ -14,7 +14,7 @@ The holder is placed **empty**.
 
 **Right-click the holder with a Fine Wire** of any metal: *"Fuse wire fitted."* An empty or blown holder conducts nothing. Fine wire comes from the [Wire Drawer](Wire_Drawer.md).
 
-## The wire's metal is the fuse's rating
+## Rating
 
 Two figures, both from the metal:
 

@@ -20,7 +20,7 @@ You can see the state. Engaged, the copper pressure plate presses against the di
 
 A [Timer](Timer.md) touching it, or a [Controller](Controller.md) with a *Switch* card, can switch it for you.
 
-## What disengaging actually does
+## Disengaging
 
 A clutch **doesn't brake**. It stops *driving* the far side. Whatever is downstream keeps turning on its own momentum and coasts down, quickly if it's loaded, slowly if it's light or has heavy things on it. A [hammer](Mechanical_Hammer.md) behind a clutch can land a blow or two after you throw it, so allow for that.
 

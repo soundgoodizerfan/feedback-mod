@@ -117,7 +117,7 @@ Walking into one shocks you twice a second; right-clicking one shocks you once. 
 
 A shock that comes as a discharge (a jar's burst, a creeper's blast, an arc) also scales with the Eu in it: a small discharge does less than a whole packet of its band, a big one up to four times as much. Discharges carry a band too: a creeper's blast shocks at EHV, the arc of an overcharged weapon at UHV, and the arc of piezo armor steps up from LV with the force of the hit it answers.
 
-A [Leyden Jar](Leyden_Jar.md#careful) fed a band above its rating cracks: it shatters and shocks every living thing within 3 blocks at its own band. Gloves rated for that band stop it.
+A [Leyden Jar](Leyden_Jar.md#hazards) fed a band above its rating cracks: it shatters and shocks every living thing within 3 blocks at its own band. Gloves rated for that band stop it.
 
 A [Static ground](Brewing_Stand.md) potion cuts shock damage to two fifths while it lasts, and warms any metal held in your hands.
 
@@ -165,4 +165,4 @@ Time passes for blocks while you are away. A crucible over a lit [Firebox](Fireb
 
 ## Ringing crude
 
-A wellhead lifting [echo crude](Oil.md#the-crude-rings-under-the-lift) faster than about 30 RPM effective speed makes the crude ring, then shriek, then burst. Sculk hears the first two stages and answers; the burst is an explosion that grows with the casing depth. Slowing the lift or adding [flywheel](Flywheel.md) mass reverses it.
+A wellhead lifting [echo crude](Oil.md#echo-crude-strain) faster than about 30 RPM effective speed makes the crude ring, then shriek, then burst. Sculk hears the first two stages and answers; the burst is an explosion that grows with the casing depth. Slowing the lift or adding [flywheel](Flywheel.md) mass reverses it.

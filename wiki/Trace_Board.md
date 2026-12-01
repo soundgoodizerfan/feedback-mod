@@ -23,4 +23,4 @@ The traces lift at the lowest heat that either the substrate or the trace metal 
 
 ## The way to a first circuit
 
-The [Electronic circuit page in JEI](Basic_Electronic_Circuit.md#the-cheapest-way-to-a-first-circuit) lays the whole chain out with every item clickable. A short advancement trail under *Electronics* hints at the next step as you go.
+The [Electronic circuit page in JEI](Basic_Electronic_Circuit.md#first-circuit) lays the whole chain out with every item clickable. A short advancement trail under *Electronics* hints at the next step as you go.

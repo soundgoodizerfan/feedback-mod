@@ -69,7 +69,7 @@ A worn plate also hits back at whoever strikes the wearer with Fire aspect, Chil
 | Hyalium | **Shard** | a kill bursts into glass that cuts creatures within 2.5 blocks for 25% of the victim's max health |
 | Pteron | **Glide** | worn: sneak in the air to fall at a slow drift |
 
-## Why fire aspect burns you
+## Fire aspect burns
 
 A weapon with a blaze rod or blaze powder part burns a bare hand as any hot item does ([Hazards](Hazards.md)). Rated [gloves or tongs](Hazards.md#protection) make it safe.
 

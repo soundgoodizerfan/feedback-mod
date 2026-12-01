@@ -24,7 +24,7 @@ Steel's 60 Tu window sits across the yellow/pale yellow line, so the words alone
 
 Some landmarks: water boils at 100 Tu, wood chars at 300, magma is 600, lava is 1200, steel is made at 1350–1410, and iron burns at 1470 in a steel batch.
 
-## A fire is a temperature, not an amount
+## Fire temperature
 
 A fire has a **temperature**, and whatever sits on it **climbs toward that temperature** and slows down as it gets close. It cannot get **hotter** than the fire under it.
 
@@ -55,7 +55,7 @@ How fast something heats up and cools down depends on how heavy it is. A vessel'
 
 Some processes care how **fast** the temperature is changing as well as what it is (JEI shows this as *Max rate*). Steel allows 5 Tu a tick. A light crucible on a full blown fire is still climbing at about 9 Tu a tick inside steel's band, so it cannot make steel at full blast; a heavy one climbs at under 1 Tu a tick.
 
-## Hot items stay hot, and cool down anywhere
+## Cooling of hot items
 
 When you take something out of a hot vessel, it comes out **at the temperature it has reached** and starts cooling straight away, at a steady rate set by what it is made of: iron **1.5 Tu per tick** (30 Tu a second), steel 1.38, copper 1.54, gold 2.13, tin 3.19, lead 3.61. Anything that is not a material cools at 1.5 Tu per tick. It cools in your hand, on the ground, in a chest, in a hopper, even in an unloaded chunk. Hover over it to see how hot it is.
 
@@ -139,7 +139,7 @@ Which icons a card shows follows from what it asks for:
 | Dip | Crucibles and furnaces able to reach its temperature; a potion soak shows none |
 | Freezing in a mold | The matching mold and the [Casting Basin](Casting.md#casting-basin) |
 
-A card with a single input and no puddling can also show the [Kiln Zone](Furnaces.md#kiln-zone), for open-air work that makes an item and asks for no particular fire or atmosphere, or a [buried campfire](Campfire.md#buried-making-charcoal), for a cool airless card that makes an item and asks for no particular atmosphere. **Max rate** leaves every icon in place: a gently fired small vessel can hold a slow rate.
+A card with a single input and no puddling can also show the [Kiln Zone](Furnaces.md#kiln-zone), for open-air work that makes an item and asks for no particular fire or atmosphere, or a [buried campfire](Campfire.md#making-charcoal), for a cool airless card that makes an item and asks for no particular atmosphere. **Max rate** leaves every icon in place: a gently fired small vessel can hold a slow rate.
 
 Open a vessel's screen and look the recipe up in JEI within about a minute, and a card with a temperature requirement also lists that vessel's name with the temperature it **reaches**, and a *Your reading* line: the finest temperature instrument you carry and its step, or *by eye: words only* when you carry none.
 

@@ -96,7 +96,7 @@ Look at a line with Jade to see its state:
 
 For actual numbers you need an instrument somewhere in your inventory: an [Electroscope](Instruments.md#electroscope) adds the band to the Jade tooltip, and a [Galvanometer](Instruments.md#galvanometer) adds amps. You can also right-click any electrical block with one for a direct reading.
 
-## Things that will hurt you
+## Electrical hazards
 
 - **Overloaded cable** gets hot. Push it far enough and the insulation burns off, and then **bare cable carrying current shocks anyone touching it**. Keep pushing and the cable burns out completely. See [Copper Cable](Copper_Cable.md#overloading).
 - A **[Leyden Jar](Leyden_Jar.md)** rated MV or more and holding charge shocks you.

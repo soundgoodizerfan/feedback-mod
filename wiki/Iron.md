@@ -32,7 +32,7 @@ Iron is **magnetic** until it passes 770 Tu, so an [Electromagnet](Electromagnet
 
 - **Shafts.** Iron's yield strength just reaches the 7.5 St that [Shafts](Shaft.md) ask of an ingot.
 - **Batteries.** Iron is the anode of the iron and nickel cell, with [nickel](Nickel.md) as the cathode ([Battery](Battery.md)).
-- **Electrolysis.** A base metal behind lead and tin in the [Electrolytic Cell](Electrolytic_Cell.md#the-liquid-picks-the-metal).
+- **Electrolysis.** A base metal behind lead and tin in the [Electrolytic Cell](Electrolytic_Cell.md#which-metal-plates).
 - **Fuse wire.** Blows above about 5.9 A ([Fuse](Fuse.md)).
 - **Guns.** An iron chamber rates 5 Pu for a 9 mm bore and 3 mm wall ([Gun Parts](Gun_Parts.md#the-chamber)).
 - **Alloys.** [Steel](Steel.md) is iron with carbon; invar and alnico take iron ([Casting](Casting.md#alloys)).

@@ -15,7 +15,7 @@ Put the relay **directly against an [Electromagnet](Electromagnet.md)** (any sid
 - Pulls in when the magnet's field reaches **60%**, lets go below **30%**. The gap stops a weak coil from chattering.
 - To let a [Controller](Controller.md) switch a big load: put a [Breaker](Breaker.md) in the magnet's line and give the controller a *Switch* card for it. To let a controller watch the big load, link a [Current Sensor](Instruments.md#current-sensor) on the relay's line.
 
-## It wears when it switches under load
+## Wear
 
 Like a breaker, opening with current flowing draws an arc that pits the contacts (**1% per amp** broken), and the arc is a **spark** other detectors can hear. Carrying more than **4 A** wears it a little each tick. Closing, holding and sitting idle cause no wear.
 

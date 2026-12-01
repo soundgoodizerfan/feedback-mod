@@ -19,7 +19,7 @@ Any [Heating Coil](Heating_Coil.md) fits the recipe.
 - Right-click the unit with an empty hand to see where a room leaks (see [Cold Room](Cold_Room.md#finding-leaks)).
 - It has no thermostat and runs whenever it is fed, so switch it with a [Breaker](Breaker.md), a [Relay](Relay.md) or a controller.
 
-## It runs hot
+## Heat
 
 While running, the unit itself heats up past scalding (about 115 Tu) over half a minute, so a bare hand on it is burned. Switched off, it cools over a few minutes. It does not warm the blocks around it.
 

@@ -27,7 +27,7 @@ The coil is rated for LV. The power it turns into heat is the packet it receives
 
 The element runs a little hotter than what it's heating, and heats its vessel the same way a fire does: fast while there's a big difference, slower as they get close.
 
-## Not like a fire
+## Output
 
 - **It stops almost instantly.** The element is light, so cut the power and it has almost nothing left to give.
 - **It's steady and controllable.** Its output follows its supply, with no fuel or air to manage.

@@ -616,7 +616,7 @@ What a part of each holds of the seven [attunement elements](Enchanting_Table.md
 - Black Steel is **magnetic**, at 90% of iron's magnetism.
 - Ancient Metal, Cursium and Ignitium resist corrosion completely.
 - Witherite is the best electrical conductor of the five. Its Radiant perk comes without [radioactivity](Radiation.md).
-- Ignitium's Fire aspect burns a bare hand holding an Ignitium part, with a flame of **1400 Tu** ([why](Material_Perks.md#why-fire-aspect-burns-you)).
+- Ignitium's Fire aspect burns a bare hand holding an Ignitium part, with a flame of **1400 Tu** ([why](Material_Perks.md#fire-aspect-burns)).
 - The Black Steel sword and tools convert to modular items. The Black Steel Targe counts as Black Steel and stays a targe.
 - Cataclysm's Cursium and Ignitium gear, the Ignitium elytra chestplate among it, is not converted and keeps its own abilities.
 
