@@ -47,7 +47,7 @@ feedback:tube_junction
 
 - **Use a dye on a face** to name the color that leaves that way. The same dye on the same face clears it.
 - **Sneak with both hands empty** to clear every face.
-- A carrier with no matching color leaves by the first open face in the order down, up, north, south, west, east, even one dyed another color. The face it came in by is skipped.
+- A carrier with no matching color leaves by the first open face in the order down, up, north, south, west, east, even one addressed to another color. The face it came in by is skipped.
 - A junction is wide-bore and needs air pressure, so a carrier stops before it on an [evacuated](#kinds) run held under vacuum, as it does before any tube that is not evacuated.
 
 ### Programmed Junction

@@ -22,7 +22,7 @@ The [Blueprint Table](Blueprint_Table.md) shows a drawing's **grip on cargo** an
 
 Place cells end to end facing the same way, and finish the run with a [Belt Head Roller](#belt-head-roller) as its last cell. A run with a cell beyond its roller, or with no roller, stands still unless a [Linear Motor Coil](Belt_Modules.md#linear-motor-coil) drives it. A cell fed from the side or round a corner ends its run and hands its cargo to the middle of the next belt cell. Each straight run needs a roller or coil of its own.
 
-- **Sneak and use a belt item on a cell** to step it level, up one block, or down one block.
+- **Sneak and use a belt item**, held in the main hand, **on a cell** to change its slope: level, up, down, then level again. An up or down cell passes cargo to the cell ahead that is one block higher or lower. The head roller stays level.
 - **Sneak with both hands empty** on a bare cell to turn it a quarter turn.
 - **Sneak with both hands empty** on a cell with a module pulls the module out.
 

@@ -29,9 +29,10 @@ Failure points:
 
 ## Slopes and heat
 
-1. On a rise, the band's grip and the cargo's grip together decide whether cargo climbs ([Slopes](Conveyor_Belt.md#slopes)). A cleat or a grippier band helps; the [Blueprint Table](Blueprint_Table.md) shows a drawing's grip.
-2. Keep the band dry. A [Belt Hood](Belt_Modules.md#belt-hood) keeps rain and fluid from above off a cell.
-3. For hot cargo, use a link band, or cool the cargo first with a [Belt Cooler](Belt_Modules.md#belt-cooler) or [Belt Fan](Belt_Modules.md#belt-fan).
+1. To make a rise or a drop, place the cell level, then sneak and use a belt item in the main hand on it: once for up, twice for down. Place the next cell ahead of it, one block higher or lower. The head roller stays level.
+2. On a rise, the band's grip and the cargo's grip together decide whether cargo climbs ([Slopes](Conveyor_Belt.md#slopes)). A cleat or a grippier band helps; the [Blueprint Table](Blueprint_Table.md) shows a drawing's grip.
+3. Keep the band dry. A [Belt Hood](Belt_Modules.md#belt-hood) keeps rain and fluid from above off a cell.
+4. For hot cargo, use a link band, or cool the cargo first with a [Belt Cooler](Belt_Modules.md#belt-cooler) or [Belt Fan](Belt_Modules.md#belt-fan).
 
 Failure points:
 
@@ -56,7 +57,7 @@ Failure points:
 
 1. Craft [tubes](Pneumatic_Tube.md#crafting) from copper tubing, and lay them as one connected line.
 2. Craft two [Tube Stations](Tube_Station.md). Place each by clicking an end of the tube line, so that its mouth faces the tube.
-3. Craft [carriers](Carrier.md) and use them on the sending station. It takes empty, undyed carriers.
+3. Craft [carriers](Carrier.md) and use them on the sending station. It takes empty carriers with no address.
 4. Supply air. Either run a [pipe](Pipe.md) holding gas against a tube, or point the front of a [Gas Compressor](Gas_Compressor.md) at one. A compressor with no gas behind it needs an [Air Intake](Gas_Compressor.md#air-intake).
 5. Right-click a tube with an empty hand to read the run's pressure.
 6. Feed the sending station with a [Hopper](Hopper.md), or with an output funnel on a belt.
@@ -75,11 +76,11 @@ Failure points:
 3. Use the matching dye on the junction face that leads to the destination.
 4. To catch carriers that match no face, use a [Programmed Junction](Pneumatic_Tube.md#programmed-junction) and mark a face as the return line.
 
-A station can also read each item with a [Sort Gauge](Tube_Station.md#sorting-at-the-station): use the gauge on the station to choose a property and band. Items in the band ship in carriers with no address, and all others carry the station's address, so the two groups part at a junction.
+A station can also read each item with a [Sort Gauge](Tube_Station.md#sorting-at-the-station): use the gauge, held in the main hand, on the station to choose a property and band. Then sneak and use a dye in the main hand to set the address for items in the band. A dye used without sneaking sets the address for all others. With two different colors, the groups part at a junction. [Tube Station](Tube_Station.md#sorting-at-the-station) covers adding stages, and the [Sorting Station](Tube_Station.md#sorting-station) its reject address.
 
 Failure points:
 
-- **Strays.** A plain junction sends an unmatched carrier out of its [first open face](Pneumatic_Tube.md#tube-junction), even one dyed another color.
+- **Strays.** A plain junction sends an unmatched carrier out of its [first open face](Pneumatic_Tube.md#tube-junction), even one addressed to another color.
 - **Dead ends.** A carrier with no way on waits there. Carriers do not turn back.
 
 ## Keeping carriers moving

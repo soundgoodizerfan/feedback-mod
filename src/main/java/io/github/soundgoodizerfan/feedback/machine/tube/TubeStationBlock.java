@@ -96,9 +96,8 @@ public class TubeStationBlock extends Block implements EntityBlock {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (stack.getItem() instanceof DyeItem dye) {
             if (!level.isClientSide) {
-                // Plain: where unsorted units go. Sneaking: where units in every band go. Sneaking with
-                // the gauge in the other hand is not needed; the reject outlet of a multi-stage station is
-                // set by dyeing it while holding the gauge's cycle off hand.
+                // Plain: where unsorted units go. Sneaking: where units in every band go. From the off hand, with the
+                // main hand empty, on a multi-stage station: where rejects go.
                 if (player.isShiftKeyDown() && !st.rules().isEmpty())
                     st.setMatchAddress(dye.getDyeColor());
                 else if (hand == InteractionHand.OFF_HAND && st.multiStage())
@@ -125,6 +124,10 @@ public class TubeStationBlock extends Block implements EntityBlock {
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
+        // An empty main hand would end the click at the station's board; step aside so the off hand's dye gets its turn.
+        if (hand == InteractionHand.MAIN_HAND && stack.isEmpty() && st.multiStage()
+                && player.getOffhandItem().getItem() instanceof DyeItem)
+            return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 

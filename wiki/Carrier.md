@@ -14,10 +14,6 @@ A [Tube Station](Tube_Station.md) fills carriers. Stock carriers in it: the stat
 
 The address is a dye color. Junctions route by the address alone, whatever the contents. A heavy load slows a carrier.
 
-## Dyeing
-
-Dyeing a carrier of any kind in the crafting grid sets the dye's color as its address. Whatever it holds stays in it. A [Tube Station](Tube_Station.md) stocks only empty carriers with no address, so it refuses a dyed one, and it stamps its own address on the carriers it sends.
-
 ## Magnetic Carrier
 
 A carrier with a magnetic plate. A [Linear Motor Ring](Pneumatic_Tube.md#linear-motor-ring) drives it through a tube block at twice the speed; elsewhere it rides like a plain carrier.
