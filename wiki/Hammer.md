@@ -22,7 +22,7 @@ The first hammer is a small stone head on a wooden handle.
 feedback:jei/bootstrap_hammer
 ```
 
-## Making a better one
+## Hammer heads
 
 Shape a **Hammer Head** (ingots, blocks, gems or planks) at a bench ([Smithing Table](Smithing_Table.md) for metal, [Stonecutter](Stonecutter.md) for stone, [Woodworking Table](Woodworking_Table.md) for wood), aiming it small, then put it with a haft (stick, rod or bone) in a crafting grid. A head's material sets two things. **How well it carries a swing:** a light or soft head (bone, copper) lands only a share of it, and the hammer's tooltip shows the St you get. **How long it lasts:** an iron head lasts longer than a stone one. Your arm sets the blow: a better head carries it fully and lasts longer, and steel is out of reach of a swing by hand.
 

@@ -13,7 +13,7 @@ Lighting, water and shovels, smoke and damage work as in vanilla. Food is placed
 - **Under a vessel.** A [Crucible](Crucible.md) or [Boiler](Boiler.md) placed straight over a lit campfire (it always radiates up) climbs toward 760 Tu and stays there. Hot enough to boil water, cook, and melt the soft metals (tin, lead, zinc); too cool for copper, gold or iron. A soul campfire also melts copper, bronze, brass, gold and silver, but stays too cool for cast iron and [steel](Guide_Making_Steel.md); for those you still need [Lava](Lava.md) or a [Firebox](Firebox.md).
 - **An unlit campfire** gives no heat.
 
-## Buried: making charcoal
+## Making charcoal
 
 A campfire with **no air touching it** (all six neighbors, the block above included, are solid on the face towards the fire; water, leaves, fences, panes, plants and torches do not count) is **buried**. Build a hearth of dirt or stone around it, put logs on it (right-click, up to four) and cover it over.
 

@@ -69,7 +69,7 @@ Brass plating frames a sculk window. Listens like one (8 blocks, the same vibrat
 
 ## Echo crude
 
-A [wellhead](Oil.md#the-crude-rings-under-the-lift) lifting echo crude too fast rings: sculk hears it, grows around the well, and at the second stage sculk sensors and shriekers appear which can summon a warden.
+A [wellhead](Oil.md#echo-crude-strain) lifting echo crude too fast rings: sculk hears it, grows around the well, and at the second stage sculk sensors and shriekers appear which can summon a warden.
 
 ## What sculk hears
 

@@ -42,7 +42,7 @@ It works with anything that has a temperature: [crucibles](Crucible.md), [furnac
 
 It works without power or a switch.
 
-## Ideas
+## Uses
 
 - **Waste-heat boiler**: put a boiler on the far side of a hot crucible.
 - **Gentle cooling**: bleed heat out of a vessel into a cooler neighbor, without a [Damper](Damper.md).

@@ -45,7 +45,7 @@ A **metacarpal plate** (shaped from ingot or plate stock, laid over the back of 
 
 The plate comes in three shapes. The **knuckle plate** (a bar of four ingots) punches much harder but covers little of the hand, so it adds little armor. The **claw plate** (three prongs from six ingots, ground light) weighs little so it slows the swing least and adds almost no armor. Its blow lands a little softer than a plain plate's, but a barehanded hit opens a bleed (1 damage a second for 5 seconds, not stacking) that counts as your damage, kills included. The [Veil](Skills.md#veil) nodes Clawhold and Opening cut and the [Chaos](Skills.md#chaos) nodes Gouge and Tear straps build on claws.
 
-Heat protection comes from the body and lining. A broken glove does nothing. `/feedback combat` (operators) prints what your gear adds.
+Heat protection comes from the body and lining. A broken glove does nothing.
 
 ## Granting techniques
 

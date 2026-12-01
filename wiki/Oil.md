@@ -36,7 +36,7 @@ Deep under the Overworld, in the Deep Dark below **y -20**, lie rare **echo crud
 
 Echo crude is dense (**0.97**) with a small light fraction, so it gives less naphtha, kerosene and diesel than a typical crude. It carries **stored experience** in the fluid itself. The [column](Fractionating_Column.md#echo-crude) leaves the experience in the heavy bottoms, and heating the bottoms releases it into the vessel's bank for a [Smelter Tap](Experience.md#taps) to drain.
 
-#### The crude rings under the lift
+#### Echo crude strain
 
 Lifting echo crude fast makes it ring, and sculk hears it. A wellhead turns it at a speed set by the shaft's RPM held back by the [flywheel](Flywheel.md) mass on that shaft; above about **30 RPM** effective speed, strain builds. Jade shows each stage.
 

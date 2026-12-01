@@ -23,7 +23,7 @@ The bellows has a **push board**, leather pleats and a back board with a nozzle.
 
 A hand crank cannot drive it: the load below is more than a crank supplies. Without a shaft, the [Hand Bellows](Hand_Bellows.md) does the same job when you right-click it, at about half the air a full fire burns.
 
-## Throw: long is better here
+## Throw and air output
 
 On the bellows, the linkage's **long throw** moves **30 mB** of air per stroke and the short throw only **10 mB**. That's the opposite of the hammer, where short is the strong one.
 

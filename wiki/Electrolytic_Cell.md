@@ -34,7 +34,7 @@ Each amp moves metal at a fixed rate. One ingot of any metal takes:
 | Quarter demand | 2 A | 2 min |
 | [Galvanic Cell](Galvanic_Cell.md) | 1 A | 4 min |
 
-### The liquid picks the metal
+### Which metal plates
 
 The **noblest** metal in the liquid always plates. A less noble metal plates too only if it sits within the liquid's **window** behind the noblest. An LV line is enough to run the cell; a higher band does not change which metals plate.
 
@@ -67,7 +67,7 @@ Once the anode is gone, the only thing left to do is split the water, which need
 - **On LV** the cell stops.
 - **On MV or higher** it keeps going, stripping whatever is left in the water onto your finished cathode, zinc included. Leave it too long and a cathode of pure copper becomes copper scrap.
 
-### The water remembers
+### Dissolved metal
 
 Metal that didn't plate stays dissolved. The next anode you hang goes into the same water. Draining the tank takes the dissolved metal with it.
 

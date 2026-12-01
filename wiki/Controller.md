@@ -64,11 +64,11 @@ A **true** signal switches the target **on**: clutch engaged, valve open, damper
 
 A Controller binds **8** linked nodes, and **4** more for each [Card Rack](#memory-and-upgrades) fitted. An *Input* card asks for a signal, such as temperature, and may prefer a kind of block and a link color; the Controller answers it from what is linked to it. How cards choose among the linked nodes is on [Programming](Programming.md#the-cards). Nothing matching reads 0, and a *Switch* card with nothing matching does nothing.
 
-## It controls energy, not machines
+## Switching energy
 
 A Controller connects to the things that let energy through (a clutch passes rotation, a valve passes air or steam, a breaker passes current) and opens or closes them. To control a hammer or a bellows, switch what feeds it.
 
-Those are **on/off switches**, so the Controller sends them on or off. A crucible that swings back and forth around the target is steadied physically: a heavier vessel, insulation, less air per stroke. See [Bimetallic Strip](Bimetallic_Strip.md#it-overshoots-and-thats-expected).
+Those are **on/off switches**, so the Controller sends them on or off. A crucible that swings back and forth around the target is steadied physically: a heavier vessel, insulation, less air per stroke. See [Bimetallic Strip](Bimetallic_Strip.md#overshoot).
 
 It also connects to **car parts**. An engine's throttle (how much fuel and air the engine gets) takes a number, so a *Math* card's number can set it. A number sent to a clutch or valve does nothing.
 

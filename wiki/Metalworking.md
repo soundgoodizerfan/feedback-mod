@@ -2,7 +2,7 @@
 
 How machines and hand tools shape metal: work, strength, hardness, heat and wear.
 
-## Machines don't know when to stop
+## Continuous operation
 
 A shaping machine does **one physical thing**, such as hitting, pulling or rolling, to whatever you give it, and **keeps doing it for as long as it has power and something to work on**.
 
@@ -48,7 +48,7 @@ A strained piece's tooltip reads *Cold-worked: n of m steps*, in red at the limi
 
 A [Mechanical Hammer](Mechanical_Hammer.md), a [Mechanical Press](Mechanical_Press.md) or a [Grinding Wheel](Grinding_Wheel.md) stops a stage only when the piece has taken the work it asks, and the last stroke or pass can overshoot. Stock that was worked past its mark carries a ledger of it, and its tooltip reads *Worked past its mark: parts cut from it come out thin and light*. Parts cut from that stock at a part bench ([Smithing Table](Smithing_Table.md)) come out thin and light. Work that comes within a small margin of the mark carries no ledger, and stacks of the same ledger stack together.
 
-## Wear: hitting the wrong thing
+## Wear
 
 When a blow can't go into the metal, it goes into the **machine** instead. That happens when:
 

@@ -59,7 +59,7 @@ A fuel that **brings its own oxygen** (one whose material carries more oxidizer 
 
 The firebox holds a little air: about **half a second** of full burn. A full fire uses 4 mB of air a tick in each box.
 
-## Lava instead
+## Lava as a fire
 
 You can skip the firebox and put a crucible or boiler straight over **lava**. It's a fixed, steady fire, but it's not hot enough for steel and you can't blow it hotter.
 

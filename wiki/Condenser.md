@@ -17,7 +17,7 @@ It **pulls steam from anything touching it**, the way a [Steam Engine](Steam_Eng
 
 Both tanks hold 1000 mB.
 
-## It has to stay cool
+## Cooling
 
 Condensing gives heat back. Every mB of steam it condenses warms the condenser, and it **only condenses while it's below boiling (120 Tu)**. At boiling point it condenses nothing at all.
 

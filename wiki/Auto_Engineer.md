@@ -26,7 +26,7 @@ When the bay holds stock of every kind the stick recorded, in at least the recor
 
 It waits, spending nothing, when a tool is missing or broken, or the fastener stock is short.
 
-### Stock the stick does not cover
+### Stock outside the recording
 
 When the bay holds parts the recording does not cover, the machine picks one thing the whole bay could legally form, the same thing every time in a world, and consumes the bay to make it. If nothing could be formed, it scraps one stack to nuggets of its material, with half the material lost. Stock with no material or no nugget is lost. This never wears the tools and spends no fasteners.
 

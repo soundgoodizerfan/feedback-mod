@@ -17,7 +17,7 @@ feedback:timer
 
 It works on any switchable block it's touching: a [Clutch](Clutch.md), [Valve](Valve.md), [Damper](Damper.md), [Breaker](Breaker.md) and so on. It needs no wiring.
 
-## The catch
+## Fixed run time
 
 A timer switches off after the set time, whether or not the job is done. A hammer on a water wheel lands about one blow a second at 8 RPM, and a copper plate takes five blows on a long throw, so 5 seconds is about right. A faster [Water Wheel](Water_Wheel.md) or a slower spin-up changes the number of blows in the same wind, so a wind can overshoot a plate into foil.
 

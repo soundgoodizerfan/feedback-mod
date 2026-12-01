@@ -2,7 +2,7 @@
 
 Vanilla's ores do not appear when the world is made. In their place are **Feedback's own ores**: Coal, Iron, Copper, Gold, Lapis Lazuli, Redstone, Diamond and Emerald Ore, each in a stone and a deepslate kind, and the Nether's Gold and Quartz Ore. They look the same as vanilla's, dig the same, need the same pickaxe and drop the same things.
 
-Vanilla's own ore blocks turn up in structures, in the creative menu and in [two huge veins](#what-did-not-change), and work as in vanilla.
+Vanilla's own ore blocks turn up in structures, in the creative menu and in [two huge veins](None#vanilla-veins-and-deposits), and work as in vanilla.
 
 ## Finding them
 
@@ -122,7 +122,7 @@ Iron, copper and lapis want at least a stone pickaxe; gold, redstone, diamond an
 
 JEI's **Ore Vein** page lists every vein: its dimension, depth, size and richness, a rarity word with its share of the dimension's veins, its province, its biome factors, the companion ores it is found with, and which ores sit in its core, cap, rim and scatter.
 
-## What did not change
+## Vanilla veins and deposits
 
 Vanilla's two huge veins, the ones that hold raw iron and raw copper blocks, form in the ground with vanilla's ore blocks. Ancient debris is vanilla's block ([Ancient Debris](Vanilla_Changes.md#ancient-debris)), and so are the other Nether deposits (gravel, magma, soul sand, blackstone).
 

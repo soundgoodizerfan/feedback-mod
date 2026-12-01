@@ -27,7 +27,7 @@ A spark is the flash you get when current is cut off while it is flowing: the li
 
 A spark is a flash in the air, and anything that listens for it within **16 blocks** hears it, wired to the source or not. A spark thins with distance: the farther the coherer is, the weaker the spark it feels. A switch opened with nothing flowing makes no spark. Your own breakers are heard too: a coherer beside one that opens under load welds itself.
 
-## Your first test
+## A test circuit
 
 1. Lay one line with [Copper Cable](Copper_Cable.md): a [Galvanic Cell](Galvanic_Cell.md), the coherer, and an [Electromagnet](Electromagnet.md). Nothing happens, because the coherer is open and splits the line.
 2. A few blocks away, with no cable to that line, put down an [Electrostatic Generator](Electrostatic_Generator.md) and right-click it.

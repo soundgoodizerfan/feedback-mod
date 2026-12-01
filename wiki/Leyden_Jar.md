@@ -45,7 +45,7 @@ An addon is an optional extra part made from raw stock, added when you assemble 
 | **Foil** | foil | Burst current scales with the metal's ampacity. |
 | **Outer sleeve** | glass tubing | A second insulator over the jar that cuts the leak. The higher the voltage band its insulation holds off, the more it cuts, down to half the leak at best. |
 
-## A burst, not a battery
+## Discharge and leakage
 
 It gives its own band, and its last packet tapers as the Eu run out: a strong start that ends in a short tail. It also **leaks** charge every tick, whether or not anything is connected: at the default wall about 0.2% a tick, which halves it in roughly 17 seconds. A radioactive glass such as uranium glass ionises the gas in the jar and leaks about 50% faster than plain glass.
 
@@ -55,7 +55,7 @@ A jar smooths a pulse and covers a short gap in supply. A [Battery](Battery.md) 
 
 A lightning strike on a vanilla Lightning Rod with a Leyden Jar directly beneath it reaches the jar as a burst of **EHV**. A jar whose glass is rated EHV or higher fills to its full capacity. A jar rated lower punctures: the glass breaks, everyone right at the jar is shocked with the charge it held, and the jar is destroyed. The default jar (HV glass) punctures, so a jar meant for storms needs glass that insulates at EHV. A rod with nothing under it behaves as in vanilla.
 
-## Careful
+## Hazards
 
 **A band above its rating cracks the jar.** Fed a band higher than the glass is rated for, the jar shatters and drops nothing. It discharges at once as a shock at its own band to every living thing touching the jar, whatever the charge it held. The crack comes with the sound of breaking glass and a burst of electric sparks, even from an empty jar. [Gloves](Hazards.md#shock) rated for that band protect.
 

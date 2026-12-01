@@ -15,8 +15,6 @@ The Survival tab has four branches, each ending in a capstone:
 - **Hands**: **Handy** for building a hafted tool, **Taking Hold** for a [grapple](Grapple.md) line that bites something, **Pack Mule** for wearing a pack past its rating, and the capstone **Fit for Purpose** for breaking a block that needs the right tool with a hafted tool that is correct for it.
 - **Village**: **Piece Work** for a commission accepted, **Master's Mark** for an Exceptional delivery, **Fair Trade** for your first buy or sale at the villager screen, **Open for Business** for a villager buying from a [Counter](Counter.md) you keep, **Market Day** for being near a [Market Cross](Villages.md#market-cross) when the market opens, **Recovered Goods** for killing a raider that carried off goods, and the capstone **Well Regarded** for the top standing tier, earned when you open a [Ledger Board](Ledger_Board.md). See [Villagers](Villagers.md).
 
-Hidden entries branch off for odd things you can do along the way: burst a boiler, wear a machine out, have an overspeed trip fire, fire a flintlock, a gun with the longest barrel or a round the chamber was never built for, get thrown by your own recoil, burn yourself, carry a creeper charge into a fire, leave a batch in the heat far too long, put a phosphor screen on a controller, die to your own heat, steam or shock, eat spoiled or burnt food, have the same villager reject your work three times running, or sell a villager something from its own shop.
-
 ## 1. First fire, clay and copper
 
 This stage spans the Stone and Bronze Ages.

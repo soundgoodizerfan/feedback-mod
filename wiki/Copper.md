@@ -6,7 +6,7 @@ Copper is a soft metal and a very good conductor of electricity, the base of wir
 
 - **Ore.** Copper Ore lies in the Overworld from y -16 to 112, with the large masses in dripstone caves. Chalcopyrite, malachite and cuprite carry copper too (chalcopyrite carries iron beside it). See [Ores](Ores.md).
 - **Melting.** Put raw copper or crushed ore in a [Crucible](Crucible.md) or a [furnace](Furnaces.md) and it melts to molten copper at its melting point. The further the ore is processed, the more metal it gives ([Ore Processing](Ore_Processing.md)).
-- **Refining.** Pure copper plates out of brass or scrap in the [Electrolytic Cell](Electrolytic_Cell.md#the-liquid-picks-the-metal).
+- **Refining.** Pure copper plates out of brass or scrap in the [Electrolytic Cell](Electrolytic_Cell.md#which-metal-plates).
 
 Copper comes in the forms listed on [Materials](Materials.md#forms): plate, rod, wire, foil and the rest.
 

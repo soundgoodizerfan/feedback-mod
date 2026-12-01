@@ -36,9 +36,9 @@ A pass that takes more off than the stage asks leaves the piece overworked; see 
 
 ## Grinding makes heat
 
-The wheel **heats whatever it's grinding**, 0.4 Tu for every Wu it grinds. Enough grinding on hardened steel can push it back into tempering range. A piece that has been on the wheel a while comes off warm or hot, and it cools down like any other [hot item](Heat.md#hot-items-stay-hot-and-cool-down-anywhere).
+The wheel **heats whatever it's grinding**, 0.4 Tu for every Wu it grinds. Enough grinding on hardened steel can push it back into tempering range. A piece that has been on the wheel a while comes off warm or hot, and it cools down like any other [hot item](Heat.md#cooling-of-hot-items).
 
-## The wheel wears out, and that's normal
+## Wheel wear
 
 An abrasive wheel **wears every time it cuts**, because the grit is being used up; the other heads wear only when misused. A finer grit cuts gently and sheds slowly.
 

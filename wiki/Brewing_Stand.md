@@ -55,7 +55,7 @@ Landing inside a node makes its effect: the flask's center must be inside the no
 - **Vortices** (spirals) spin once the pot is hot. A spinning vortex turns a flask inside it, and a flask that reaches its center jumps to a fixed place, which shows on your map from then on.
 - **Heat** makes scorch zones drain potency and spins the vortices.
 
-### A failed brew teaches
+### Failed brews
 
 A dud leaves a **residue mark** on your map where the brew ended (or where a zone drained it away). Hovering the mark says what the nearest node you have not made *smells of*: the class of compound that node leans on, such as resin. The dud draught itself tastes of that class too. The mark stays until you make that node's potion.
 

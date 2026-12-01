@@ -24,7 +24,7 @@ An addon is an optional extra part made from raw stock, added when you assemble 
 | **Hoop bands** | rod | Bands round the shell. A band metal stronger than the shell's raises the danger line, by up to 60% at best. |
 | **Relief valve** | nugget | Opens above 90% of the danger line and vents gas, so a compressor that outruns what you draw off cannot burst the tank. A seat of a corrosion-resistant metal vents the most; a corroded one sticks and vents less. |
 
-## It can burst
+## Bursting
 
 Over the danger line on its tooltip the tank can burst, the chance climbing as the pressure does. At the critical pressure it is certain. The gas is lost with it, in an explosion. A tank gets past that line when a compressor fills it faster than you draw off. Burning the gas off or using it keeps the pressure down.
 

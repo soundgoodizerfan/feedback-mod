@@ -22,7 +22,7 @@ How hard it hurts depends on what the victim is wearing and standing in, as for 
 
 A charged baton carried in your pack is emptied into the [Exosuit](Exosuit.md)'s EMP pulse (Module Coil with a cell), which then hits harder, reaches farther and lasts longer; a baton holding more Eu adds more, up to a limit. Only one baton is spent per pulse.
 
-## Careful
+## Hazards
 
 The handle is rated for **HV**. Draw a jar of a higher band, or swing it while standing in water, and the discharge shocks **you** too. Insulating [gloves](Hazards.md) still protect a player.
 

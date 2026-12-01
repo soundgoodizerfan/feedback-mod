@@ -15,7 +15,7 @@ The Basic Electronic Circuit goes into recipes that call for a circuit: the [Rec
 
 Read them with a [Component Tester](Instruments.md#component-tester): hold it with the circuit in the other hand. A circuit with a resonator or a lattice says so on its tooltip.
 
-## The cheapest way to a first circuit
+## First circuit
 
 No wire machine:
 
