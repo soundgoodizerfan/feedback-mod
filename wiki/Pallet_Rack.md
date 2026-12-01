@@ -32,7 +32,7 @@ A rack has two bays across, two up and two deep. The front and back faces each r
 
 - **Right-click** a bay with an empty hand to read its fitting and contents.
 - **Right-click** an empty pallet bay with a fitting to install it.
-- **Sneak and right-click** an empty fitted bay with an empty hand to take the treatment out first, then the container fitting.
+- **Sneak and right-click** an empty fitted bay with both hands empty to take the treatment out first, then the container fitting.
 
 A bay takes one container fitting and one optional [treatment](#treatments), installed only while the bay is empty.
 

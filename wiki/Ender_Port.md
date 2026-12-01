@@ -12,13 +12,14 @@ A [Synthetic Pearl](Synthetic_Pearl.md) works in place of the Ender Pearl, and t
 
 ## Using it
 
-- Put items into a port with a hopper, a belt or a [tube station](Tube_Station.md); the partner pushes them into any inventory beside it.
+- Put items into a port with a hopper, a [Belt Funnel (Output)](Belt_Modules.md#belt-funnel-output) or a [tube station](Tube_Station.md)'s output; the partner pushes them into any inventory beside it.
+- One stack crosses per second at most, and only while the partner's output is empty.
 - **Right-click** a port to read its tank of liquid teleportant, whether its chunk is anchored and the state of its partner.
 - With [Jade](https://modrinth.com/mod/jade) installed, looking at a port shows the same without a click: whether it is paired, how many blocks away its partner is, its teleportant level in mB and whether its chunk is anchored.
-- A pair moves only so much mass per minute. A stack heavier than the whole allowance is handed back.
+- A pair moves only so much mass per minute. A stack heavier than the whole allowance is dropped on top of the port.
 - Each crossing costs [Liquid Teleportant](Liquid_Teleportant.md) from the port's tank, which a pipe fills: more for heavier items and for longer distances.
-- Shulker boxes, items that hold fluid and [pods](Carrier.md#pod) cannot cross.
-- A shulker box or [Shulker Shell](Vanilla_Changes.md#shulker) beside a port blocks pairing.
+- Shulker boxes, [Shulker Shells](Vanilla_Changes.md#shulker), items that hold fluid and [pods](Carrier.md#pod) cannot cross.
+- A shulker box placed beside either port blocks the pair.
 
 ## Running dry
 
@@ -30,8 +31,12 @@ A [Tuned Eye](Tuned_Eye.md) tuned to a port reads the distance, direction and he
 
 ## Chunk Anchor
 
-Use a Chunk Anchor on a port to keep its chunk loaded, so the pair works while nobody is near. Without one, the pair pauses whenever an end is in an unloaded chunk.
+Use a Chunk Anchor on a port to keep its chunk loaded, so the pair works while nobody is near. Without one, the pair pauses whenever an end is in an unloaded chunk. The anchor is used up, and breaking the port loses it.
 
 ```recipe
 feedback:ender_anchor
 ```
+
+## See also
+
+- [Guide: Moving Items](Guide_Moving_Items.md): setting up a pair, with belts and tubes

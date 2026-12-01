@@ -5,7 +5,7 @@ Twenty-one fittings that give a [Conveyor Belt](Conveyor_Belt.md) cell a job: lo
 ## Fitting and using
 
 - **Use the module item on a cell** to fit it. A module that acts to one side acts on the side face you clicked.
-- **Sneak with an empty hand** to pull the module back out.
+- **Sneak with both hands empty** to pull the module back out.
 - **Right-click the top** of a cell with an empty hand to take a unit of cargo off (the jam clear).
 - **Right-click a side** with an empty hand to wipe a fouled screen or a dirty optical reader, to cycle a reader's band or a screen's mesh, or to engage or release a gate, diverter, electromagnet or air jet.
 - A module that draws current ([Belt Electromagnet](#belt-electromagnet), [Belt Optical Reader](#belt-optical-reader), [Belt Weigher](#belt-weigher), [Belt Heat Reader](#belt-heat-reader), [Belt Fan](#belt-fan), [Linear Motor Coil](#linear-motor-coil)) needs a wire against its cell and does nothing without it. Each draws 1 A at LV. See [Electricity](Electricity.md).
@@ -18,7 +18,7 @@ Each module made at the [Engineering Table](Engineering_Table.md) wears the [scr
 
 ### Belt Funnel (Input)
 
-Pulls items out of the container on the side it was placed against, one unit at a time, as fast as the belt has room.
+Pulls items out of the container on the side it was placed against, one unit at a time, while the belt moves and has room. On a [Tube Station](Tube_Station.md) it takes arrived items, and once those are gone, the stocked carriers and pod.
 
 ```recipe
 feedback:belt_module_funnel_in
@@ -34,7 +34,7 @@ feedback:belt_module_funnel_out
 
 ### Belt Chute
 
-Drops cargo off the belt, down the column below its side, into whatever is there: a container, a lower belt or the floor. Brittle cargo (low toughness for its hardness) breaks on a long drop, three blocks or more.
+Drops cargo off the belt, down the column below its side, into whatever is there: a container, a lower belt or the floor. Brittle cargo (low toughness for its hardness) breaks on a drop of more than three blocks.
 
 ```recipe
 feedback:belt_module_chute
@@ -103,7 +103,7 @@ feedback:belt_module_electromagnet
 
 ### Belt Optical Reader
 
-Reads the sheen of passing cargo and sweeps one band (dull, mid or bright) to its side. Click to choose the band. A plated piece reads as its coat's metal, in proportion to how much of the coat is on it: a gold-plated iron ingot reads as gold. A dirty head is wiped by hand; it fouls with use. Draws current.
+Reads the sheen of passing cargo and sweeps one band (dull, mid or bright) to its side. Click to choose the band. A plated piece reads as its coat's metal, in proportion to how much of the coat is on it: a gold-plated iron ingot reads as gold. A head gets dirty after 200 units and is wiped by hand. Draws current.
 
 Crushed ore and dust it meets are **separated** instead: it tells the ore from its rock by their sheen. The concentrate is swept off its side, the tailings drop below the cell, and a unit it cannot tell goes on to be tried again. A dirty head separates nothing. Chain readers along a belt to raise the share that gets sorted ([Ore Processing](Ore_Processing.md#separating)).
 

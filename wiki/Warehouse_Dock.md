@@ -10,7 +10,7 @@ feedback:warehouse_dock
 
 ## Intake and output
 
-- **Intake:** feed the dock from any side with a [belt](Conveyor_Belt.md), a [Hopper](Hopper.md) or anything else that hands items to a container.
+- **Intake:** feed the dock from any side with a [Belt Funnel (Output)](Belt_Modules.md#belt-funnel-output) on a belt, a [Hopper](Hopper.md) or anything else that hands items to a container.
 - **Output:** retrieved goods are pushed out of the front onto a belt or into a container. They can also be pulled out from any side.
 
 The intake and the output each hold **128 Mu**; an empty one always takes at least one item, however heavy. A single item over **256 Mu**, such as a heavily loaded [Pallet Rack](Pallet_Rack.md), is refused.
@@ -25,7 +25,7 @@ The carriage picks a bay with room for the waiting goods, in this order:
 
 A filtered rack that does not accept the goods is passed over, even if it holds the same stack. A small delivery waits about 2 seconds for more to gather before the carriage sets out.
 
-Goods that no bay takes stay in the intake. **Sneak and right-click the dock with an empty hand**, on a face without a reader head, to take back everything waiting in the intake.
+Goods that no bay takes stay in the intake. **Sneak and right-click the dock with both hands empty**, on a face without a reader head, to take back everything waiting in the intake.
 
 ## Reader heads
 
@@ -46,7 +46,7 @@ Goods that no bay takes stay in the intake. **Sneak and right-click the dock wit
 - Heads have the [weaknesses they have on a belt](Belt_Modules.md#sorting) and can record the wrong band near a band edge. The weigher judges a single piece here, whatever the stack size. A second head on the same property lowers the chance of a mistake.
 - The Electromagnet, Optical Reader, Weigher and Heat Reader need an **LV** wire against the dock and draw **1 A** each. Without current they record nothing.
 - An Optical Reader or Screen fouls after **64** loads. A dirty optical reader reads everything duller; a fouled screen records nothing. **Right-click the head with an empty hand** to wipe it. [Jade](Mod_Compats.md#jade) shows when a head wants wiping.
-- **Sneak and right-click a head with an empty hand** to take it off.
+- **Sneak and right-click a head with both hands empty** to take it off.
 
 ## The screen
 
@@ -89,7 +89,7 @@ The four **watch slots** at the bottom right of the screen each hold one kind of
 
 The dock is a data node: link it with the [Data Connector](Data_Connector.md) to a [Controller](Controller.md) (see [Sensors](Sensors.md)). It offers five channels.
 
-| Channel | Sensor card reads | Actuator card does |
+| Channel | Input card reads | Switch card does |
 | --- | --- | --- |
 | 0, the switch | Nothing | Off holds retrievals while storing goes on; on lets them run |
 | 1 to 4 | The count of the goods in that watch slot that the aisle holds, or 0 when the slot is empty | A rising edge (off to on) queues a retrieval of one stack of the watched item |

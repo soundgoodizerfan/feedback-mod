@@ -44,10 +44,12 @@ Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progre
 
 ## Guides
 
+- [Guide: Building a Warehouse](Guide_Building_a_Warehouse.md)
 - [Guide: Heat Treatment](Guide_Heat_Treatment.md)
 - [Guide: Making Aluminum](Guide_Making_Aluminum.md)
 - [Guide: Making Steel](Guide_Making_Steel.md)
 - [Guide: Making Wrought Iron](Guide_Making_Wrought_Iron.md)
+- [Guide: Moving Items](Guide_Moving_Items.md)
 - [Guide: Progression](Guide_Progression.md)
 
 ## Blocks and items
