@@ -72270,6 +72270,34 @@
         "aspect": "thaumaturge:aqua"
       }
     ],
+    "feedback:welding_die": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:welding_die_blank": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
     "feedback:wellhead": [
       {
         "amount": 5,
