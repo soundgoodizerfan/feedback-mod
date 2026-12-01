@@ -8,13 +8,11 @@ It repairs, renames and combines tools and armor, spending experience levels. It
 
 ## Crafting
 
-```
-W W W
-W S W
-W W W
+```recipe
+feedback:anvil
 ```
 
-W is a Wrought Iron Plate and S is a [Smithing Table](Smithing_Table.md). The tooltip reads "Also forges! A Hearth beside it keeps the stock hot." Mine it with a pickaxe: without one it drops nothing.
+The tooltip reads "Also forges! A Hearth beside it keeps the stock hot." Mine it with a pickaxe: without one it drops nothing.
 
 ## What Feedback does
 

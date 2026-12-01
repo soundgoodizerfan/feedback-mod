@@ -4,13 +4,11 @@ The bench where parts are put together. It builds every [modular](Tools_and_Weap
 
 ## Crafting
 
-```
-C C C
-  T
-  B
+```recipe
+feedback:engineering_table
 ```
 
-C is any wooden slab, T is a Crafting Table and B is a Block of Iron (cast iron). Mine it with a pickaxe: without one it drops nothing.
+The Block of Iron is cast iron. Mine it with a pickaxe: without one it drops nothing.
 
 ## Using it
 

@@ -1,6 +1,15 @@
 site_name: Feedback Wiki
 site_url: https://wiki.jellytech.org/
 docs_dir: wiki
+hooks:
+  - wiki-site/hooks.py
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: false
 theme:
   name: material
   features:

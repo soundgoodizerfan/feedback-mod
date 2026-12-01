@@ -53,7 +53,8 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
  * GUI pixels, left button), {@code tabs} ({@code auto} reads the menu's {@code BTN_TAB} and {@code TABS}; or {@code N} or {@code N:base}: one
  * picture per tab, clicking each tab's button in turn, files {@code <out>_tab<i>}), {@code scale} (GUI scales to capture at, comma separated, default 2;
  * 0 is auto; files {@code ..._s<scale>.png}) and {@code wait} (ticks to let the screen settle, default 40). The answer is {@code <id>.done}: the pictures
- * written and each picture's overlap lines. A request named {@code quit.req} stops the client.
+ * written and each picture's overlap lines. A request named {@code quit.req} stops the client. A line {@code wiki out=<folder>} takes no pictures:
+ * it writes JEI's recipes into that folder for the web wiki ({@code compat/jei/WikiExport}).
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID, value = Dist.CLIENT)
 public final class GuiShot {
@@ -231,7 +232,7 @@ public final class GuiShot {
                     capture(mc);
             }
             case CLOSE -> {
-                if (mc.screen != null) {
+                if (mc.screen != null && mc.player != null) {
                     mc.player.closeContainer();
                     mc.setScreen(null);
                 }
@@ -338,6 +339,10 @@ public final class GuiShot {
 
     /** Server side: run the commands, put the block in front of the player and use it, so the real menu opens and syncs. */
     private static void open(Minecraft mc) {
+        if (shot.get("block").equals("wiki")) {
+            exportWiki(mc);
+            return;
+        }
         if (!opened && shot.containsKey("jei")) {
             opened = true;
             if (!io.github.soundgoodizerfan.feedback.compat.jei.JeiShots.open(shot.get("jei")))
@@ -373,6 +378,29 @@ public final class GuiShot {
             mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
         } else if (ticks - mark > 20 * 8)
             fail(mc, shot.containsKey("jei") ? "the recipes screen did not open" : "the block did not open a screen");
+    }
+
+    private static void exportWiki(Minecraft mc) {
+        try {
+            if (!opened) {
+                // JEI starts after the world does; wait for it rather than fail the first request.
+                opened = io.github.soundgoodizerfan.feedback.compat.jei.WikiExport.start(new File(shot.get("out")));
+                if (!opened && ticks - mark > 20 * 60)
+                    fail(mc, "JEI did not start");
+                return;
+            }
+            List<String> report = io.github.soundgoodizerfan.feedback.compat.jei.WikiExport.step();
+            // A long export is alive as long as it is stepping.
+            shotStart = ticks;
+            if (report != null) {
+                answer.addAll(report);
+                phase = Phase.CLOSE;
+                mark = ticks;
+            }
+        } catch (Exception e) {
+            Feedback.LOGGER.error("wiki export failed", e);
+            fail(mc, "wiki export failed: " + e);
+        }
     }
 
     private static void buildActions(Minecraft mc) {

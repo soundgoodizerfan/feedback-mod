@@ -51,3 +51,6 @@ AGENTS.md
 
 # Thaumaturge's API classes, built locally (scripts/build_thaumaturge_api.sh): source-available, publishing barred, never committed
 libs/
+
+# Recipe export for the web wiki (scripts/wiki_export.sh): tens of thousands of pictures
+/wiki-data/
