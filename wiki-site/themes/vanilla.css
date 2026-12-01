@@ -1,8 +1,9 @@
 /* Vanilla: the game's own grey panels and bevels, pixel headings. */
-@import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap");
+@font-face { font-family: "Minecraft"; src: url("fonts/minecraft-regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Minecraft"; src: url("fonts/minecraft-bold.otf") format("opentype"); font-weight: 700; font-display: swap; }
 [data-md-color-scheme="slate"] { --md-default-bg-color: #1d1d1d; --md-default-fg-color: #e8e8e8; --md-typeset-color: #e0e0e0; --md-primary-fg-color: #3b3b3b; --md-accent-fg-color: #ffff55; --md-typeset-a-color: #7fd4ff; --md-code-bg-color: #2b2b2b; }
 [data-md-color-scheme="default"] { --md-default-bg-color: #d8d8d8; --md-primary-fg-color: #5a5a5a; --md-typeset-a-color: #14507a; --md-code-bg-color: #c6c6c6; }
-.md-typeset h1, .md-typeset h2, .md-typeset h3, .md-header__title { font-family: "Pixelify Sans", monospace; letter-spacing: .02em; }
+.md-typeset h1, .md-typeset h2, .md-typeset h3, .md-header__title, .md-tabs__link, .md-typeset table:not([class]), .mcr-box strong, .md-typeset .mcr figcaption, #mcr-tip { font-family: "Minecraft", monospace; letter-spacing: .02em; }
 .md-typeset h1, .md-typeset h2, .md-typeset h3 { color: var(--md-default-fg-color); text-shadow: 2px 2px 0 rgba(0, 0, 0, .45); font-weight: 700; }
 [data-md-color-scheme="default"] .md-typeset :is(h1, h2, h3) { text-shadow: 2px 2px 0 #fff; }
 .md-typeset h2 { border-bottom: 3px solid var(--md-default-fg-color--lightest); padding-bottom: .15em; }
@@ -10,5 +11,5 @@
 .md-header { border-bottom: 3px solid #000; box-shadow: inset 0 3px 0 #6f6f6f; }
 .mcr-box, .md-typeset table:not([class]) { border: 3px solid !important; border-color: #6f6f6f #000 #000 #6f6f6f !important; border-radius: 0 !important; }
 [data-md-color-scheme="default"] :is(.mcr-box, .md-typeset table:not([class])) { border-color: #fff #555 #555 #fff !important; }
-.md-typeset table:not([class]) th { background: var(--md-code-bg-color); font-family: "Pixelify Sans", monospace; }
+.md-typeset table:not([class]) th { background: var(--md-code-bg-color); font-family: "Minecraft", monospace; }
 .md-typeset pre > code, .md-search__form, .md-typeset .admonition { border-radius: 0; }
