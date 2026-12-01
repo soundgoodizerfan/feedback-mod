@@ -37,5 +37,7 @@ body { -webkit-font-smoothing: none; font-smooth: never; }
   .md-sidebar--primary { --md-default-fg-color: #fff; --md-default-fg-color--light: rgba(255, 255, 255, .75); --md-default-fg-color--lighter: rgba(255, 255, 255, .5); --md-typeset-a-color: #ffff55; }
   .md-sidebar--primary .md-nav { color: #eee; text-shadow: 1px 1px 0 #000, 0 0 4px #000; }
   .md-sidebar--primary .md-nav__title { background: transparent; box-shadow: none; color: #fff; }
+  /* The open tab's own title would stick to the top on a block of page colour: on the backdrop it scrolls with the rest. */
+  .md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__link { background: transparent; box-shadow: none; position: static; }
   .md-sidebar--primary .md-nav__link--active, .md-sidebar--primary .md-nav__item .md-nav__link--active { color: #ffff55; }
 }
