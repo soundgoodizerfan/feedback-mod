@@ -1,6 +1,6 @@
 # Machine Heads
 
-The part of a shop machine that does the work and wears: a **Roll** for the [Rolling Mill](Rolling_Mill.md), a **Wire Die** for the [Wire Drawer](Wire_Drawer.md), a **Lathe Bit** for the [Lathe](Lathe.md), a **Drill Bit** for the [Drill Press](Drill_Press.md) and an **Abrasive Wheel** for the [Grinding Wheel](Grinding_Wheel.md). The loose Hammer Head that heads the [Mechanical Hammer](Mechanical_Hammer.md), [Mechanical Press](Mechanical_Press.md), [Pivot Mast](Pivot_Mast.md) and the [Dark Cell](Dark_Cell.md) crush head is shaped like any other head part ([Hammer](Hammer.md#in-machines)).
+The part of a shop machine that does the work and wears: a **Roll** for the [Rolling Mill](Rolling_Mill.md), a **Wire Die** or **Welding Die** for the [Wire Drawer](Wire_Drawer.md), a **Lathe Bit** for the [Lathe](Lathe.md), a **Drill Bit** for the [Drill Press](Drill_Press.md) and an **Abrasive Wheel** for the [Grinding Wheel](Grinding_Wheel.md). The loose Hammer Head that heads the [Mechanical Hammer](Mechanical_Hammer.md), [Mechanical Press](Mechanical_Press.md), [Pivot Mast](Pivot_Mast.md) and the [Dark Cell](Dark_Cell.md) crush head is shaped like any other head part ([Hammer](Hammer.md#in-machines)).
 
 ## Making one
 
@@ -12,6 +12,7 @@ Each head has an **edge** slot as well as a body: the edge material is what the 
 | --- | --- | --- |
 | Roll | roll diameter | broad roll, narrow roll |
 | Wire Die | die bore | short bearing, long bearing |
+| Welding Die | die bore | short bearing, long bearing |
 | Lathe Bit | none | negative rake, positive rake |
 | Drill Bit | drill flute | twist flute, spade flute |
 | Abrasive Wheel | wheel grit | straight wheel, cup wheel |

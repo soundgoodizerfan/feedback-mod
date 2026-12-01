@@ -42,7 +42,7 @@ A cut wire is not refunded.
 
 ## Linking nodes
 
-A Controller reaches a node only through a path of linked nodes. Right-click the first node, then right-click the second: the two are linked. After the first click a chip left of the crosshair says *"Linking from"* and the node's name until the link is made, fails or is cancelled. A chain of links works as a path, so a sensor can reach a Controller through other linked nodes. A node reached through another node has no link color.
+A Controller reaches a node only through a path of linked nodes. Right-click the first node, then right-click the second: the two are linked. After the first click a chip left of the crosshair says *"Linking from"* and the node's name until the link is made, fails or is canceled. A chain of links works as a path, so a sensor can reach a Controller through other linked nodes. A node reached through another node has no link color.
 
 While you hold the connector in your main hand after selecting the first node, a wire stretches from that node to wherever you aim. It is blue while it hangs in the air, turns green when it snaps to a node under your crosshair, and turns red when the distance is longer than the longest wire reaches.
 

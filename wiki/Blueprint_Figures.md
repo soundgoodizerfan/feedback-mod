@@ -1,0 +1,63 @@
+# Blueprint Figures
+
+The figures the [Blueprint Table](Blueprint_Table.md#reading-the-figures) shows for each type of drawing, grouped by kind. Fitted attachments and chosen variants add figures of their own, such as the brace of a stock or bipod, or the drive and loss of an armor servo. **Part sizes** (length, width, head size, limb length, face size, bore) are plain lines set by the steppers.
+
+## Tools, weapons and armor
+
+| Drawing | Shows |
+| --- | --- |
+| Hammer | Share of a hand-forging blow it carries, head mass, size of the striking face. |
+| Blade or hammer | [Parry](Combat.md#parry) window, recovery, cone and rating. |
+| Blade | How well it stabs and swings. |
+| Blade or axe | Thrown speed in blocks a tick. |
+| Hafted head | Its own figures, and **Cuts clean to**: the hardest block the edge cuts without chipping. A brittle edge cuts clean only to softer blocks. |
+| Digging tool | What it harvests: soft blocks only, or stone, iron or diamond class. |
+| File | Coarse, medium or fine cut; marks or a polish. |
+| Screwdriver bit | Screws, bolts or rivets; whether it ratchets. |
+| Knife | Whether the blade slides or grains. |
+| Spoon | Stirring and skimming against the standard spoon, and the heat it can be held over a pot at. |
+| Bow or crossbow | Draw time, speed, damage, spread, pierce and the slow while drawing, with limb or prod length, recurve, rest, stabilizer and magazine counted in. |
+| Shield | Slow while raised, heat it holds full strength to (or "never softens"), **wear rate**, and **chip damage** (the blocked damage a face takes without chipping). |
+| Armor | Share of slash turned, and of blunt on mail or shock on a rigid breastplate. |
+
+## Guns and explosives
+
+| Drawing | Shows |
+| --- | --- |
+| Gun | Rounds it holds itself, heat each shot adds to the barrel and heat shed a second (Tu), time for the sight to come up (ms), and **bore life** (shots to wear the bore to its floor). See also the [round test](Blueprint_Table.md#round-test). |
+| Electric gun | See [Electric Gun](Electric_Gun.md#reading-a-drawing). |
+| Launcher | Speed a shell leaves at. |
+| Demolition charge | Fragment damage, and fuse time or "on impact". |
+
+## Machines
+
+| Drawing | Shows |
+| --- | --- |
+| Engine | Cylinders, displacement, torque, redline, ignition window of its fuels, fuel burned a tick, spark plug life and fouling rate. |
+| Transmission | Gears and the list of ratios. |
+| Propeller | Disc, the RPM it tears apart at, pitch (fine, medium or coarse) and whether it has pitch control. |
+| Jet | Hottest flame it runs, tip speed at full power, fuel burned a tick. |
+| Thruster | Push per mB burned. |
+| Dynamotor | RPM, share of power lost as heat at rated load, heat shed. |
+| Battery | Cells, rated band, capacity (Eu), discharge amps, share of a charge kept, capacity when freezing. |
+| Galvanic cell | Band supplied, amps, minutes the anode lasts at full draw. |
+| Leyden jar | How long it keeps half its charge, and how long it takes to fill. |
+| Heating coil | Heating power, and Tu a second it warms unloaded. |
+| Thermal store | Time to lose half its heat. |
+| Boiler | Steam made a tick and water held. |
+| Gas tank | Safe fill in mB, short of the danger line, and venting a tick near that line. |
+| Pressure vessel | Safe air and valve relief. |
+| Gas centrifuge | How many times its starting speed it spins before tearing apart. |
+| Conveyor belt | Grip on cargo, hottest cargo carried, and the least cargo friction at which it still climbs, dry and wet. |
+| [Machine head](Machine_Heads.md#wear) | Wear per 1000 St of overload (per Wu ground, for a wheel). |
+| Lined or surfaced block | Time a corrosive liquid takes to eat through, set by the lining's corrosion resistance. |
+
+## Worn and carried
+
+| Drawing | Shows |
+| --- | --- |
+| [Backpack](Backpack.md) | Slots, carry rating, free carry, mounting points left, store slots, and the chance fire reaches the shell with a fire patch. |
+| [Bed](Bed.md) | Comfort, warmth, health healed a night (also in snow country) and nights it lasts. |
+| [Respirator](Respirator.md) | Filter life or cylinder air, as a time. |
+| [Robot](Robots.md) | Speed, tool head limit, ledge height or rotor lift left. |
+| Suit module | See [Exosuit](Exosuit.md#reading-a-drawing). |

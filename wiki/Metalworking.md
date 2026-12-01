@@ -69,7 +69,7 @@ The hammer is one of several. Each does a different action, and each makes a dif
 | Machine | Action | Chain |
 | --- | --- | --- |
 | [Hammer](Hammer.md), [Mechanical Hammer](Mechanical_Hammer.md), [Mechanical Press](Mechanical_Press.md) | hammering | ingot → plate → foil → scrap; nugget → bullet |
-| [Wire Drawer](Wire_Drawer.md) | drawing | metal rod → welding rod; wire → fine wire; plate → case |
+| [Wire Drawer](Wire_Drawer.md) | drawing | rod → wire → fine wire; plate → case; with a Welding Die, metal rod → welding rod |
 | [Rolling Mill](Rolling_Mill.md) | rolling | ingot → rod; plate → pipe |
 | [Swage Block](Swage_Block.md) in a Smithing Table or Anvil | swaging | ingot → rod, by hand |
 | [Rod Mold](Casting.md#molds) | casting | melt → rod |

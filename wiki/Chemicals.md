@@ -58,7 +58,7 @@ A fluid made from chorus fruit in four stages. It pays for each crossing of an [
 
 ## Heavy Water
 
-A scarce residue of electrolysing enriched water. See [Heavy Water](Heavy_Water.md).
+A scarce residue of electrolyzing enriched water. See [Heavy Water](Heavy_Water.md).
 
 ## Hypochlorite Bleach
 

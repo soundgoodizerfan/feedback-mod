@@ -92,7 +92,7 @@ Any modular machine item, such as a dynamotor, thruster, jet, gas tank, heat exc
 
 A **Fine build** is the same machine made from a quarter of the parts: draw it with the Finespace toggle on the [Blueprint Table](Blueprint_Table.md#fine-blueprints) and build it at the [Engineering Table](Engineering_Table.md#fine-builds). It stands only in finespace, and mining its voxel returns the Fine item.
 
-The machine is scaled to a voxel's volume when placed. Figures that follow volume are a 64th of the full-size machine: mass, power, force, burn, capacity, tank, flow, push, pull, lift, current, supply, stored energy, slots, heat, work, intake, leak and seep. A dynamotor and a pressure vessel are the exception: their own figures stay those of the full-size machine. Rotational inertia is a 1024th. Figures that belong to the material, such as temperatures, speeds, efficiencies and voltage bands, stay as built.
+The machine is scaled to a voxel's volume when placed. Figures that follow volume are a 64th of the full-size machine: mass, power, force, burn, capacity, tank, flow, push, pull, lift, current, supply, stored energy, slots, heat, work, intake, leak and seep. Rotational inertia is a 1024th. Figures that belong to the material, such as temperatures, speeds, efficiencies and voltage bands, stay as built.
 
 Mine the voxel to get the machine back as an item with its figures as built. Breaking the cell or replacing the voxel drops it.
 

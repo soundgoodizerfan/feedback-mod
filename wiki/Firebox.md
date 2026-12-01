@@ -43,7 +43,7 @@ An item burns according to what it's *made of*: logs, stripped logs, wood blocks
 **Blaze powder is oxygen-poor**: the figures above are what it makes *with an oxidizer*. In plain air it only smolders, at 40% of the flame temperature and half the time (800 Tu for 10 s). A [Blaze Rod](Vanilla_Changes.md#blaze-powder-and-blaze-rods) is not a fuel; grind it to powder first. Two oxidizers:
 
 - **Oxygen gas.** Pipe oxygen (or a bucket) into the Firebox's tank (500 mB). Each pinch of powder lit takes 25 mB and burns full strength for its full time.
-- **Saltpetre.** Put a piece of saltpetre in the Firebox (the same click as fuel: it goes in its own slot). Each pinch of powder lit uses one and burns at full strength for half its time, a short violent burn.
+- **Saltpeter.** Put a piece of saltpeter in the Firebox (the same click as fuel: it goes in its own slot). Each pinch of powder lit uses one and burns at full strength for half its time, a short violent burn.
 
 With neither, the powder smolders. Self-fired vessels have no oxidizer input, so blaze powder in one only smolders.
 

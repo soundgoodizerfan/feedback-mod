@@ -34,7 +34,7 @@ A mold's shape sets the form. Any metal or glass with a molten fluid freezes int
 - **Glass Pane Mold**: casts **3 Glass Panes** from 144 mB of molten glass.
 - **Glass Bottle Mold**: casts a **Glass Bottle** from 144 mB of molten glass.
 - **Swage Block Mold**: casts a [Swage Block](Swage_Block.md) of the melt's metal.
-- **Atomising Mold**: see [below](#atomising-mold).
+- **Atomizing Mold**: see [below](#atomizing-mold).
 
 ```recipe
 feedback:ingot_mold
@@ -49,7 +49,7 @@ feedback:swage_block_mold
 
 A mold's tooltip shows what it holds: *Empty*, or the melt and its amount, what it makes, and whether it is *Still molten* or *Set: use it to turn it out*. A melt the mold cannot shape reads *This mold can make nothing of it*.
 
-### Atomising Mold
+### Atomizing Mold
 
 ```recipe
 feedback:atomising_mold
@@ -100,7 +100,7 @@ feedback:casting_basin
 - **Place a crucible or vessel directly above it.** Its melt runs down into the basin. A [Smeltery Faucet](Smeltery.md#faucet) pours into it from the side.
 - **Right-click** the basin to open its four mold slots. Only molds fit.
 - **Sneak and right-click with an empty hand** to knock out whatever has set. Anything still molten stays.
-- **Right-click with a Water Bucket** to quench: everything in the basin drops to room temperature at once. A pour in an [Atomising Mold](#atomising-mold) shatters into dust.
+- **Right-click with a Water Bucket** to quench: everything in the basin drops to room temperature at once. A pour in an [Atomizing Mold](#atomizing-mold) shatters into dust.
 - **Right-click with a full Copper Bucket** of melt to pour the bucket into the basin, as a vessel above would.
 
 With molds set, the melt fills them in order, first slot to last: each mold takes its [full amount](#molds), then the next. Each is an ordinary filled mold, as hot as the pour, cooling by itself; you can also lift it out whole and use it by hand. Mold slots that hold a different melt are skipped.

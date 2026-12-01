@@ -20,7 +20,7 @@ Vanilla's own ore blocks turn up in structures, in the creative menu and in [two
 - **Thorianite** (thorium) deep in the Overworld between y -64 and -8, often beside a uranium lode, with a loose rock above.
 - **Stibnite** (antimony) in the Overworld between y -8 and 64 and **vanadinite** (vanadium) between y -24 and 40, each in veins with a loose rock above. **Cinnabar** (mercury) in the Nether between y 10 and 117, in the netherrack, with a loose rock above.
 - **Cryolite**, rare, in the overworld between y -20 and 60. It melts into the bath for [aluminum](Guide_Making_Aluminum.md).
-- **Saltpetre** in cave deposits from Y -16 to 64, with a loose rock on the surface.
+- **Saltpeter** in cave deposits from Y -16 to 64, with a loose rock on the surface.
 - **Deep Dark uraninite** in the deepslate between y -64 and -16, only where the Deep Dark lies; the sculk concentrates the isotope. It is [radioactive](Radiation.md).
 - **Nether ores**: **pentlandite**, **wolframite**, **chromite**, **cobaltite**, **uraninite** and **monazite** grow in the netherrack all through the Nether, richer in the hot Nether belt, with the same signs as their Overworld kin. Uraninite and monazite are [radioactive](Radiation.md).
 - **Ancient debris** in small, rare patches in the Nether between y 30 and 110. It is the scrap of [Netherite](Netherite.md#getting-the-scrap).
@@ -41,7 +41,7 @@ Vanilla's own ore blocks turn up in structures, in the creative menu and in [two
 | Sulfide belt | galena, sphalerite, zinc, lead, pyrite, stibnite, cobaltite, sulfur |
 | Pegmatite field | beryl, tourmaline, spodumene, monazite, garnet |
 | Mafic complex | chromite, pentlandite, magnetite, osmiridium sulfide |
-| Evaporite basin | borax, saltpetre |
+| Evaporite basin | borax, saltpeter |
 | River placers | osmiridium |
 | Hot Nether belt | Nether pentlandite, chromite, cobaltite, wolframite, uraninite, monazite, molybdenite |
 
@@ -57,7 +57,7 @@ Ores with no province (coal, iron, redstone, lapis, diamond, emerald and others)
 - Gold with silver.
 - Lead with zinc.
 
-**Biomes** tilt some ores: gold and saltpetre favor badlands, jade favors mountains. Emerald, beryl, borax, the large copper masses (dripstone caves), the extra gold (badlands) and the river osmiridium stay in their biomes.
+**Biomes** tilt some ores: gold and saltpeter favor badlands, jade favors mountains. Emerald, beryl, borax, the large copper masses (dripstone caves), the extra gold (badlands) and the river osmiridium stay in their biomes.
 
 ## Reading the surface
 
@@ -67,7 +67,7 @@ A vein near enough to the surface sends up a sign: up to three, scattered over i
 | --- | --- |
 | Tin | tin loose rock, or black sand |
 | Lead, galena | loose rock of that ore, or bladder campions |
-| Graphite, pyrite, saltpetre, sulfur | loose rock of that ore |
+| Graphite, pyrite, saltpeter, sulfur | loose rock of that ore |
 | Zinc, copper (both plain veins) | loose rock of that ore, or zinc violets or copper flowers |
 | Iron (high, middle and small veins) | iron loose rock |
 | Iron gossan | hematite loose rock, or rust-stained soil |

@@ -20,4 +20,4 @@ A campfire with **no air touching it** (all six neighbors, the block above inclu
 - The fire starves: a buried lit campfire (soul fire too) smolders at **420 Tu** (lit: 760 Tu, soul fire: 1050 Tu).
 - Logs on a buried campfire char like logs in a [Kiln](Furnaces.md): between 300 and 500 Tu, fastest near 400, each becomes one charcoal in about a minute. A buried fire stays below the 700 Tu at which logs are ruined into [Charred Remains](Heat.md#failed-batches).
 - Open any side and the fire flares back up to full heat; the logs stop charring (logs on an open fire stay as logs).
-- Break a block of the hearth to reach it and take the charcoal off with an empty hand. Jade shows "Buried: no air, smouldering".
+- Break a block of the hearth to reach it and take the charcoal off with an empty hand. Jade shows "Buried: no air, smoldering".

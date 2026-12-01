@@ -47,7 +47,7 @@ Many blocks answer a right-click with a report of their own (a pressure vessel, 
 
 A setting you change by clicking (a converter ratio, a differential mode, a drum size, a timer wind) shows as a **strip under the crosshair** that lists every option with the current one lit, plus a line saying what it does.
 
-A tool that links two things (the Data Connector, the Belt, the Joint Link) shows a chip left of the crosshair, *"Linking from"* and the first block's name, from the first click until the link is made, fails or is cancelled.
+A tool that links two things (the Data Connector, the Belt, the Joint Link) shows a chip left of the crosshair, *"Linking from"* and the first block's name, from the first click until the link is made, fails or is canceled.
 
 A refusal or result inside an open screen (the Mixer, a part bench filing, the enchanting table, the Blueprint Table, the Programmer, the Reloading Press) shows on a strip just under the screen's panel. On the Computer it appears as a desktop toast.
 

@@ -244,7 +244,7 @@ Beyond the parts of the pattern, a finished tool takes optional **fittings**, pu
 | edge guard | axe, blade, pickaxe, shovel | A plate strip down the haft that stiffens it, at a cost in mass. |
 | magazine | crossbow | A box of plate or plank: its volume sets how many bolts a load takes, scattered, slower to load; the plate's friction lengthens the draw. |
 | rest | bow, crossbow | A padded rest: steadier aim. |
-| stabiliser | bow, crossbow | A counter-mass slug: steadier, slower to raise. |
+| stabilizer | bow, crossbow | A counter-mass slug: steadier, slower to raise. |
 | boss | shield | A plate dome: a turned blow bashes and shoves the attacker, at a cost in mass and a weak spot. A competent plate raises the shield's durability. |
 | strap | shield | String or wire carrying the weight: the face holds a little more, and a stronger strap holds more. A stronger rim holds more too. |
 

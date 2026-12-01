@@ -91,7 +91,7 @@ A reusable tool that ties a joint voxel to a body that is already lifted, withou
 feedback:joint_link
 ```
 
-1. Click a joint voxel that has nothing in front of its front face. A chip left of the crosshair says *"Linking from"* and the joint's name until the link is made, fails or is cancelled.
+1. Click a joint voxel that has nothing in front of its front face. A chip left of the crosshair says *"Linking from"* and the joint's name until the link is made, fails or is canceled.
 2. Click a voxel of another lifted body within 1.5 blocks of that face.
 
 That body is held to the joint, as a body assembled from the blocks in front of it would be. **Right-click the joint voxel with an empty hand** to let the body go.

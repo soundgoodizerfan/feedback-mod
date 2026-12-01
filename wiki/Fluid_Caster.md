@@ -22,7 +22,7 @@ The nozzle comes in four variants:
 | **Jet** | A tight stream. |
 | **Fan** | A narrow cone. |
 | **Mist** | A wide cone. |
-| **Atomiser** | A cone of fine mist that hangs where it lands as a vapor cloud. |
+| **Atomizer** | A cone of fine mist that hangs where it lands as a vapor cloud. |
 
 The receiver comes in three frames:
 
@@ -114,7 +114,7 @@ The fluid's temperature, flash point, thickness, toxicity, corrosivity and radio
 - A heavy, fast flow **shoves** what it hits, like a fire hose. A fast, dense stream also **cuts**.
 - A **potion** gives its effect to each body in the stream, and acts where it lands; see [Sprayed from a fluid caster](Thrown_and_Imbued_Potions.md#sprayed-from-a-fluid-caster).
 - A **container** the stream lands on (a tank or other fluid block) takes the fluid in.
-- An **atomiser** leaves a vapor cloud where the stream lands or runs out; a fluid that burns makes a cloud a flame can set off. See [Hazards](Hazards.md).
+- An **atomizer** leaves a vapor cloud where the stream lands or runs out; a fluid that burns makes a cloud a flame can set off. See [Hazards](Hazards.md).
 
 ### Gases
 

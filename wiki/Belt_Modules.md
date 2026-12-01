@@ -42,7 +42,7 @@ feedback:belt_module_chute
 
 ### Belt Diverter
 
-A plough that sweeps every unit reaching it to its side. Engage or release it with an empty hand or a [Controller](Controller.md).
+A plow that sweeps every unit reaching it to its side. Engage or release it with an empty hand or a [Controller](Controller.md).
 
 ```recipe
 feedback:belt_module_diverter

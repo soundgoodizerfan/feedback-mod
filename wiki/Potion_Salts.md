@@ -10,7 +10,7 @@ A chamber set on a fire, with a vacuum pump on a shaft across it (the same shaft
 feedback:vacuum_dryer
 ```
 
-- Use a potion bottle on it to load it. A dud draught is refused.
+- Use a potion bottle on it to load it. A Dud Draft is refused.
 - It dries while the chamber is at least **60 Tu** and at or under **-0.5 Pu**, for 10 seconds. If either condition lapses the drying waits where it is.
 - An empty hand takes the salts out; with nothing finished it returns the bottle, or reads the temperature, pressure and progress.
 - The Pressure Gauge and a thermometer read the chamber.

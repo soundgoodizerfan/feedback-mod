@@ -124,7 +124,7 @@ A piece is named from its plate shape, the bands of its axes and the fittings on
 | Bow | **Yumi** | the recurve shape, limb length long, a back fitted |
 |  | **Warbow** | limb length long, a back fitted |
 |  | **Horse Bow** | the recurve shape, limb length short |
-|  | **Olympic Bow** | a stabiliser fitted, an arrow rest fitted |
+|  | **Olympic Bow** | a stabilizer fitted, an arrow rest fitted |
 |  | **Shortbow** | limb length short |
 |  | **Longbow** | limb length long |
 |  | **Composite Bow** | the recurve shape, limb length normal or long |
@@ -239,11 +239,11 @@ A gun is named by its frame. A bore of **14 mm or wider** is a *wide* gauge; nar
 |  | **Pepperbox** | a bank of barrels |
 |  | **Shot revolver** | a cylinder, smoothbore, wide gauge |
 |  | **Shot pistol** | smoothbore, wide gauge |
-|  | **Magnum revolver** | a cylinder, magnum calibre |
-|  | **Zip Gun** | a single-shot feed, smoothbore, rimfire calibre |
+|  | **Magnum revolver** | a cylinder, magnum caliber |
+|  | **Zip Gun** | a single-shot feed, smoothbore, rimfire caliber |
 |  | **Revolver** | a cylinder |
 |  | **Machine pistol** | select fire |
-|  | **Hand cannon** | magnum calibre |
+|  | **Hand cannon** | magnum caliber |
 |  | **Pistol** | any |
 | Long gun | **Sawn-off** | smoothbore, wide gauge, short barrel, two barrels |
 |  | **Coach Gun** | smoothbore, wide gauge, break action, medium or long barrel, two barrels |
@@ -256,23 +256,23 @@ A gun is named by its frame. A bore of **14 mm or wider** is a *wide* gauge; nar
 |  | **Shotgun** | smoothbore, wide gauge |
 |  | **Musket** | smoothbore |
 |  | **Slug gun** | rifled, wide gauge |
-| Machine gun | **Heavy Machine Gun** | magnum calibre |
-|  | **Squad Automatic Weapon** | intermediate calibre |
+| Machine gun | **Heavy Machine Gun** | magnum caliber |
+|  | **Squad Automatic Weapon** | intermediate caliber |
 |  | **General-purpose machine gun** | a belt feed |
 |  | **Gatling Gun** | a bank of barrels |
 |  | **Light machine gun** | any |
-| Long gun | **Personal Defense Weapon** | pistol calibre, short barrel, select fire |
-|  | **Submachine gun** | rimfire or pistol calibre, select fire |
-|  | **Assault rifle** | intermediate or magnum calibre, select fire |
-|  | **Anti-Materiel Rifle** | magnum calibre, long barrel, a scope, a single-shot feed |
+| Long gun | **Personal Defense Weapon** | pistol caliber, short barrel, select fire |
+|  | **Submachine gun** | rimfire or pistol caliber, select fire |
+|  | **Assault rifle** | intermediate or magnum caliber, select fire |
+|  | **Anti-Materiel Rifle** | magnum caliber, long barrel, a scope, a single-shot feed |
 |  | **Sniper rifle** | long barrel, a scope, bolt or self-loading action |
 |  | **Marksman rifle** | medium barrel, a scope, bolt or self-loading action |
-|  | **Battle Rifle** | magnum calibre, self-loading action |
+|  | **Battle Rifle** | magnum caliber, self-loading action |
 |  | **Carbine** | short barrel |
 |  | **Lever-action rifle** | lever action |
 |  | **Bolt-action rifle** | bolt action |
 |  | **Double Rifle** | rifled, break action, two barrels |
-|  | **Elephant Gun** | magnum calibre, break or bolt action |
+|  | **Elephant Gun** | magnum caliber, break or bolt action |
 |  | **Rifle** | any |
 
 ### Flintlocks
@@ -280,7 +280,7 @@ A gun is named by its frame. A bore of **14 mm or wider** is a *wide* gauge; nar
 | Frame | Name | What gives it |
 | --- | --- | --- |
 | Long gun | **Fowling Piece** | long barrel |
-| Handgun | **Duelling Pistol** | long barrel |
+| Handgun | **Dueling Pistol** | long barrel |
 |  | **Horse Pistol** | wide gauge |
 | Long gun | **Blunderbuss** | wide gauge |
 | Handgun | **Flintlock pistol** | any |

@@ -46,7 +46,7 @@ A finished piece takes fittings on the [Fit tab](Engineering_Table.md#fit-tab), 
 
 | Fitting | On | What its metal does |
 | --- | --- | --- |
-| **Spurs** | boots | Add knockback resistance; a harder metal adds more. Rowelled: your [kicks](Combat.md#kick) draw blood (1 damage a second for 4 seconds), a mount you urge forward goes 30% faster, you are noticed 15% sooner and you climb ladders slower. |
+| **Spurs** | boots | Add knockback resistance; a harder metal adds more. Roweled: your [kicks](Combat.md#kick) draw blood (1 damage a second for 4 seconds), a mount you urge forward goes 30% faster, you are noticed 15% sooner and you climb ladders slower. |
 | **Hobnails** | boots | Add knockback resistance; a higher-friction metal adds more. |
 | **Collar** | chestplate, helmet | Adds pierce resistance; a harder metal adds more. |
 | **Pauldron** | chestplate | Adds armor toughness; a tougher metal adds more. |

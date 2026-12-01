@@ -79,7 +79,7 @@ A swing's hook holds by the block it bit: its hardness sets the load it takes. S
 
 ## Fire and blades
 
-Fire or lava touching the line burns it through in about a second if the line's material oxidises below the flame's temperature (string does). A sword swung across the line, or an arrow flying through it (not your own), strains it by the attacker's damage over the line's rating: an iron sword parts string in a swing or two, a bare fist takes many.
+Fire or lava touching the line burns it through in about a second if the line's material oxidizes below the flame's temperature (string does). A sword swung across the line, or an arrow flying through it (not your own), strains it by the attacker's damage over the line's rating: an iron sword parts string in a swing or two, a bare fist takes many.
 
 ## The line has a rating
 
