@@ -255,15 +255,16 @@ public class MaterialStatsCategory implements IRecipeCategory<MaterialStatsCateg
     @Override
     public void draw(Card card, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX, double mouseY) {
         Font font = Minecraft.getInstance().font;
-        graphics.drawString(font, Component.translatable("material." + card.id().getNamespace() + "." + card.id().getPath())
-                .getString().toUpperCase(Locale.ROOT), 1, 1, TITLE_COLOUR, false);
+        // Short of the material's slot.
+        CardText.title(graphics, font, Component.translatable("material." + card.id().getNamespace() + "." + card.id().getPath())
+                .getString().toUpperCase(Locale.ROOT), 1, 1, WIDTH - 22, TITLE_COLOUR);
         graphics.fill(1, 22, WIDTH - 1, 23, 0x40000000);
         int y = ROWS_TOP;
         // shortcut: MAX_ROWS rows fit the card; a material with more stats loses the tail, widen HEIGHT if one does.
         for (String[] row : shown(card)) {
             // Value hugs the right edge so a long label has the whole row; one that still would not fit is cut short.
             int valueWidth = font.width(row[1]);
-            graphics.drawString(font, font.plainSubstrByWidth(label(row[0]).getString(), WIDTH - valueWidth - 6), 1, y, LABEL_COLOUR, false);
+            CardText.title(graphics, font, label(row[0]).getString(), 1, y, WIDTH - valueWidth - 6, LABEL_COLOUR);
             graphics.drawString(font, row[1], WIDTH - 1 - valueWidth, y, VALUE_COLOUR, false);
             y += ROW_HEIGHT;
         }

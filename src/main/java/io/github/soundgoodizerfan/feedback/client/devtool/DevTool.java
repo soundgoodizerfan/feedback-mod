@@ -249,7 +249,7 @@ public final class DevTool {
     }
 
     private static DevTask task(Map<String, String> line) {
-        return line.get("task").equals("wiki") ? new WikiTask(new File(line.get("out"))) : new ScreenTask(line);
+        return line.get("task").equals("wiki") ? new WikiTask(new File(line.get("out")), "1".equals(line.get("lint"))) : new ScreenTask(line);
     }
 
     private static void work(Minecraft mc) {

@@ -22,7 +22,7 @@ public class GunBlueprintPoolCategory implements IRecipeCategory<GunBlueprintPoo
     static final RecipeType<GunBlueprintPool.Listing> TYPE =
             RecipeType.create("feedback", "gun_blueprint_pool", GunBlueprintPool.Listing.class);
 
-    private static final int WIDTH = 168, HEIGHT = 30;
+    private static final int WIDTH = 168, HEIGHT = 44;
 
     private final IDrawable icon;
 
@@ -63,8 +63,9 @@ public class GunBlueprintPoolCategory implements IRecipeCategory<GunBlueprintPoo
     @Override
     public void draw(GunBlueprintPool.Listing entry, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX, double mouseY) {
         var font = Minecraft.getInstance().font;
-        graphics.drawString(font, Component.translatable("feedback.jei.gun_blueprint_pool.chests"), 1, 5, 0xFF262626, false);
+        // Short of the blueprint's slot.
+        int y = CardText.wrap(graphics, font, Component.translatable("feedback.jei.gun_blueprint_pool.chests"), 1, 3, 135, 0xFF262626);
         if (entry.early())
-            graphics.drawString(font, Component.translatable("feedback.jei.gun_blueprint_pool.early"), 1, 17, 0xFF7A7A7A, false);
+            CardText.wrap(graphics, font, Component.translatable("feedback.jei.gun_blueprint_pool.early"), 1, y + 2, 135, 0xFF7A7A7A);
     }
 }

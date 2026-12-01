@@ -22,6 +22,7 @@ import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
+import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 
@@ -43,7 +44,7 @@ public class PartBenchPartCategory implements IRecipeCategory<PartBenchShaping.O
 
     static final RecipeType<PartBenchShaping.Option> TYPE = RecipeType.create("feedback", "tool_table_part", PartBenchShaping.Option.class);
 
-    private static final int WIDTH = 168, HEIGHT = 150;
+    private static final int WIDTH = 192, HEIGHT = 150;
     private static final int TITLE_COLOUR = 0xFF3F3F3F, LABEL_COLOUR = 0xFF7A7A7A, VALUE_COLOUR = 0xFF262626;
     private static final int CELL = 10;
 
@@ -95,8 +96,9 @@ public class PartBenchPartCategory implements IRecipeCategory<PartBenchShaping.O
                         }));
         });
         builder.addInputSlot(1, 14).setStandardSlotBackground().addItemStacks(stock);
-        builder.addInputSlot(1, 34).setStandardSlotBackground().addItemStack(new ItemStack(FModular.HAFTED_TOOL.get()));
-        builder.addOutputSlot(143, 34).setOutputSlotBackground().addItemStacks(parts);
+        builder.addSlot(RecipeIngredientRole.CATALYST, 1, 34).setStandardSlotBackground()
+                .addItemStacks(EngineeringCategory.toolStacks(io.github.soundgoodizerfan.feedback.modular.engineering.ToolAbilities.HAMMER));
+        builder.addOutputSlot(WIDTH - 25, 34).setOutputSlotBackground().addItemStacks(parts);
     }
 
     @Override
@@ -122,7 +124,7 @@ public class PartBenchPartCategory implements IRecipeCategory<PartBenchShaping.O
         int n = Math.max(1, option.cells());
         int perRow = n <= 3 ? n : (int) Math.ceil(Math.sqrt(n));
         for (int i = 0; i < n; i++) {
-            int px = 122 + i % perRow * CELL;
+            int px = 120 + i % perRow * CELL;
             int py = 14 + i / perRow * CELL;
             graphics.fill(px, py, px + CELL - 1, py + CELL - 1, 0x30000000);
         }
