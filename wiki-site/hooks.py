@@ -62,10 +62,7 @@ def on_config(config):
     state.update(data=data, by_output=by_output, ids_by_name=ids_by_name, colours={}, used={}, pages={}, trims={})
     state.update(groups={}, titles={})
     config["nav"] = navigation(Path(config["docs_dir"]))
-    logo = icon_named("engineering table")
-    if logo is not None:
-        config["theme"]["logo"] = f"{PREFIX}/logo.png"
-        state["used"][f"{PREFIX}/logo.png"] = ("copy", DATA / "icons" / data["icons"][logo]["icon"])
+    config["theme"]["logo"] = f"{PREFIX}/brand/logo.png"
     config["theme"]["favicon"] = f"{PREFIX}/brand/favicon.png"
     config["extra_css"].append(f"{PREFIX}/recipes.css")
     theme = os.environ.get("WIKI_THEME")
@@ -124,7 +121,8 @@ def navigation(docs):
 def on_files(files, config):
     for name in ("recipes.css", "recipes.js"):
         files.append(File.generated(config, f"{PREFIX}/{name}", abs_src_path=str(SITE / name)))
-    files.append(File.generated(config, f"{PREFIX}/brand/favicon.png", abs_src_path=str(SITE / "brand/favicon.png")))
+    for asset in sorted((SITE / "brand").iterdir()):
+        files.append(File.generated(config, f"{PREFIX}/brand/{asset.name}", abs_src_path=str(asset)))
     theme = os.environ.get("WIKI_THEME")
     if theme:
         files.append(File.generated(config, f"{PREFIX}/theme.css", abs_src_path=str(SITE / "themes" / f"{theme}.css")))
