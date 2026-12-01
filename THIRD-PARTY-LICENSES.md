@@ -885,6 +885,10 @@ Not from any source above. Rights: the project's, released under CC0 1.0.
 - Armour layers: `models/armor/modular_layer_1.png`, `models/armor/modular_layer_2.png`.
 - `entity/feedbacker_skin.png` is a supplied Minecraft skin; see Skins below.
 
+## Wiki backdrop
+
+`wiki-site/backgrounds/dirt.png` is Minecraft's own dirt block texture (Mojang), unmodified, darkened by the page's style.
+
 ## Wiki fonts
 
 | File | Source | Licence |
