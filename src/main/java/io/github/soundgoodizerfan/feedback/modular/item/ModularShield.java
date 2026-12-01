@@ -60,7 +60,7 @@ public class ModularShield extends net.minecraft.world.item.ShieldItem implement
 
     @Override
     public int getEnchantmentValue(ItemStack stack) {
-        return ModularStacks.enchantability(stack, 1);
+        return 1;
     }
 
     @Override

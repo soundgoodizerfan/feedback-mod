@@ -9,7 +9,7 @@ Fifteen metals have a page of their own: how to get each, what it is good for an
 | [Bronze](Bronze.md) | Bronze | Copper with tin: shafts, bearings and machine plates. |
 | [Lead](Lead.md) | Bronze | Soft and dense; bullets, radiation shielding, batteries. Toxic. |
 | [Zinc](Zinc.md) | Bronze | Makes brass, the Galvanic Cell anode and a protective coat. |
-| [Gold](Gold.md) | Bronze | Soft, dense, never corrodes; takes enchantment best. |
+| [Gold](Gold.md) | Bronze | Soft, dense, never corrodes; holds a wide spread of attunements. |
 | [Silver](Silver.md) | Bronze | The best conductor; its smite hurts the undead. |
 | [Iron](Iron.md) | Iron | Pure, magnetic iron; ore does not smelt to it directly. |
 | [Steel](Steel.md) | Steel | Iron with carbon: boilers, engines, plates; quench-hardens. |

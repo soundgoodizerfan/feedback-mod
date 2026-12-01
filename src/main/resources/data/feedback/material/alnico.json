@@ -45,7 +45,6 @@
   },
   "ampacity": 0.23,
   "corrosion_resistance": 0.6,
-  "enchantability": 8,
   "toxicity": 0.4,
   "composition": {
     "feedback:iron": 0.51,

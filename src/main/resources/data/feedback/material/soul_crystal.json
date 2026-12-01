@@ -49,7 +49,7 @@
     "insulation": "hv"
   },
   "corrosion_resistance": 1,
-  "enchantability": 18,
+  "attuning_elements": {"ember": [5, 5], "brine": [5, 5], "loam": [5, 5], "zephyr": [5, 5], "fulgur": [5, 5], "anima": [70, 40], "umbra": [50, 5]},
   "toxicity": 0.2,
   "forms": {
     "gem": "deeperdarker:soul_crystal",

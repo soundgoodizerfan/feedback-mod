@@ -34,7 +34,6 @@
   "forms": {
     "rod": "feedback:spent_blaze_rod"
   },
-  "enchantability": 1,
   "food": {
     "moisture": 0,
     "compounds": {

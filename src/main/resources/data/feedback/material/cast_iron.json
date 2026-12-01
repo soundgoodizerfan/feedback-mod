@@ -61,7 +61,7 @@
     "drilled_plate",
     "turned_rod"
   ],
-  "enchantability": 5,
+  "attuning_elements": {"ember": [10, 10], "brine": [10, 10], "loam": [25, 10], "zephyr": [10, 25], "fulgur": [10, 20], "anima": [10, 10], "umbra": [10, 10]},
   "attuning": {
     "temperature": 800,
     "lock": 600,

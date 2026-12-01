@@ -55,6 +55,8 @@ import net.minecraft.world.entity.EquipmentSlot;
  * @param wearRole    the role whose material wears (and sets the bite).
  * @param primary     the role a vanilla item's own material fills when it is converted.
  * @param roles       by the letter patterns use.
+ * @param touches     pairs of role letters whose parts leak attunements into each other; when present it replaces what the patterns,
+ *                    board joins and primary role say ({@code AttunementField}).
  * @param patterns    rows of letters, a space for nothing; mirrored freely.
  * @param defaults    the material each other role takes in a converted vanilla item; a key {@code <vanilla form>:<role>} (e.g. {@code mace:S}) applies only when that vanilla form is converted.
  * @param vanilla     material form names that are this type in vanilla ({@code pickaxe},
@@ -100,7 +102,8 @@ public record ModularType(Family family, Slot slot, List<Mine> mines, float stri
                           Naming names, String trait, Map<String, Float> traitParams, Map<String, List<Integer>> ranges,
                           List<Shaping> shapes, boolean bakes, Board board, String school,
                           io.github.soundgoodizerfan.feedback.modular.engineering.Fasteners.Need fasteners, List<String> tools,
-                          String minigame, List<String> fitOrder, List<String> actions, boolean face, List<String> required, Measures measures) {
+                          String minigame, List<String> fitOrder, List<String> actions, boolean face, List<String> required, Measures measures,
+                          Optional<List<List<String>>> touches) {
 
     /**
      * Which figures matter for a type, in order: what the Blueprint Table's figure panel lists, what the material swatches can be
@@ -631,20 +634,20 @@ public record ModularType(Family family, Slot slot, List<Mine> mines, float stri
     public ModularType with(Family family, List<Mine> mines, float strike, float wearLitres, Map<String, Role> roles, String trait,
                             Map<String, Float> traitParams) {
         return new ModularType(family, slot, mines, strike, wearLitres, wearRole, primary, roles, patterns, defaults, vanilla, armourMax,
-                blueprint, names, trait, traitParams, ranges, shapes, bakes, board, school, fasteners, tools, minigame, fitOrder, actions, face, required, measures);
+                blueprint, names, trait, traitParams, ranges, shapes, bakes, board, school, fasteners, tools, minigame, fitOrder, actions, face, required, measures, touches);
     }
 
     /** This type with {@code measures} in place of its own: the hafted plan's as its faces say ({@link ModularFaces#measuresOf}). */
     public ModularType withMeasures(Measures measures) {
         return new ModularType(family, slot, mines, strike, wearLitres, wearRole, primary, roles, patterns, defaults, vanilla, armourMax,
-                blueprint, names, trait, traitParams, ranges, shapes, bakes, board, school, fasteners, tools, minigame, fitOrder, actions, face, required, measures);
+                blueprint, names, trait, traitParams, ranges, shapes, bakes, board, school, fasteners, tools, minigame, fitOrder, actions, face, required, measures, touches);
     }
 
     /** This type with {@code school} as its gate and, if it has one, as a complex type: the plan as a build of gated faces sees it. */
     public ModularType withGate(String school) {
         return new ModularType(family, slot, mines, strike, wearLitres, wearRole, primary, roles, patterns, defaults, vanilla, armourMax,
                 blueprint || !school.isEmpty(), names, trait, traitParams, ranges, shapes, bakes, board, school, fasteners, tools, minigame,
-                fitOrder, actions, face, required, measures);
+                fitOrder, actions, face, required, measures, touches);
     }
 
     /** Whether the part of role {@code key} has a mount to sit on among the parts {@code held}: it needs none, or some held part offers its kind. */
@@ -694,11 +697,12 @@ public record ModularType(Family family, Slot slot, List<Mine> mines, float stri
                                     Codec.mapPair(Codec.STRING.optionalFieldOf("minigame", ""),
                                             Codec.mapPair(Codec.STRING.listOf().optionalFieldOf("fit_order", List.of()),
                                                     Codec.mapPair(Codec.STRING.listOf().optionalFieldOf("actions", List.of()),
-                                                            Codec.mapPair(Codec.BOOL.optionalFieldOf("face", false), Measures.CODEC.optionalFieldOf("measures", Measures.NONE))))))))
+                                                            Codec.mapPair(Codec.BOOL.optionalFieldOf("face", false), Codec.mapPair(Measures.CODEC.optionalFieldOf("measures", Measures.NONE),
+                                                                    ROW.listOf().optionalFieldOf("touches")))))))))
                     .forGetter(t -> com.mojang.datafixers.util.Pair.of(t.traitParams(), com.mojang.datafixers.util.Pair.of(t.shapes(),
                             com.mojang.datafixers.util.Pair.of(t.board(), com.mojang.datafixers.util.Pair.of(t.minigame(),
                                     com.mojang.datafixers.util.Pair.of(t.fitOrder(), com.mojang.datafixers.util.Pair.of(t.actions(),
-                                            com.mojang.datafixers.util.Pair.of(t.face(), t.measures()))))))))
+                                            com.mojang.datafixers.util.Pair.of(t.face(), com.mojang.datafixers.util.Pair.of(t.measures(), t.touches())))))))))
     ).apply(instance, (family, slot, mines, strike, wearLitres, wearRole, primary, roles, patterns, defaults, vanilla, armourMax,
                        gate, namesNeeds, traitBakes, tail) -> new ModularType(family, slot, mines, strike, wearLitres, wearRole, primary,
             roles, patterns, defaults, vanilla, armourMax, gate.getFirst(), namesNeeds.getFirst(), traitBakes.getFirst(), tail.getFirst(), gate.getSecond(), tail.getSecond().getFirst(), traitBakes.getSecond().getFirst(), tail.getSecond().getSecond().getFirst(), traitBakes.getSecond().getSecond().getFirst(),
@@ -706,7 +710,8 @@ public record ModularType(Family family, Slot slot, List<Mine> mines, float stri
                     : new io.github.soundgoodizerfan.feedback.modular.engineering.Fasteners.Need(0, 1)), namesNeeds.getSecond().getSecond(),
             tail.getSecond().getSecond().getSecond().getFirst(), tail.getSecond().getSecond().getSecond().getSecond().getFirst(),
             tail.getSecond().getSecond().getSecond().getSecond().getSecond().getFirst(), tail.getSecond().getSecond().getSecond().getSecond().getSecond().getSecond().getFirst(),
-            traitBakes.getSecond().getSecond().getSecond(), tail.getSecond().getSecond().getSecond().getSecond().getSecond().getSecond().getSecond())));
+            traitBakes.getSecond().getSecond().getSecond(), tail.getSecond().getSecond().getSecond().getSecond().getSecond().getSecond().getSecond().getFirst(),
+            tail.getSecond().getSecond().getSecond().getSecond().getSecond().getSecond().getSecond().getSecond())));
 
     public static final StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, ModularType> STREAM_CODEC =
             ByteBufCodecs.fromCodecWithRegistries(CODEC);

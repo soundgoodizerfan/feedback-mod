@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.process;
 
+import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementElement;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.core.hazard.HazardTuning;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
@@ -126,7 +127,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
                        Molten molten, Separation separation, Optional<Float> ampacity,
                        Optional<Float> corrosionResistance, Optional<Combustion> combustion,
                        Electrical electrical, Map<ResourceLocation, Float> composition,
-                       Optional<Integer> enchantability, Optional<Integer> color,
+                       Map<AttunementElement, Held> attuningElements, Optional<Integer> color,
                        Map<Perk, Integer> perks, Optional<Attuning> attunement, Optional<Food> food,
                        Map<ResourceLocation, Float> bears, Optional<Ru> radioactivity, Optional<Catalyst> catalyst,
                        Optional<Potion> potion, Optional<XpCapacity> xpStore,
@@ -850,12 +851,12 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
             Combustion.CODEC.optionalFieldOf("combustion").forGetter(Material::combustion),
             // Sixteen is RecordCodecBuilder's ceiling, so the last keys ride as one group. The
             // JSON is unchanged: they stay plain top-level keys.
-            Tail.CODEC.forGetter(m -> new Tail(m.electrical(), m.composition(), m.enchantability(), m.color(), m.perks(), m.attunement(), m.food(), m.bears(), m.radioactivity(), m.catalyst(), m.potion(), m.xpStore(), m.neutron(), new Extras(m.luminance(), m.phosphor(), m.fastener(), m.toxicity(), m.corrosivity(), m.abundance(), m.ph(), m.attenuation(), m.transition(), m.refractiveIndex(), m.accepts(), m.tag(), m.relic(), m.setIn())))
+            Tail.CODEC.forGetter(m -> new Tail(m.electrical(), m.composition(), m.attuningElements(), m.color(), m.perks(), m.attunement(), m.food(), m.bears(), m.radioactivity(), m.catalyst(), m.potion(), m.xpStore(), m.neutron(), new Extras(m.luminance(), m.phosphor(), m.fastener(), m.toxicity(), m.corrosivity(), m.abundance(), m.ph(), m.attenuation(), m.transition(), m.refractiveIndex(), m.accepts(), m.tag(), m.relic(), m.setIn())))
     ).apply(instance, (hardness, min, max, forms, exclude, density, kind, traits, thermal, mechanical,
                        molten, separation, ampacity, corrosion, combustion, tail) -> new Material(
             hardness, min, max, forms, exclude, density, kind, traits, thermal, mechanical, molten,
             separation, ampacity, corrosion, combustion, tail.electrical(), tail.composition(),
-            tail.enchantability(), tail.color(), tail.perks(), tail.attunement(), tail.food().map(f -> f.heated(thermal.specificHeat())), tail.bears(), tail.radioactivity(), tail.catalyst(), tail.potion(), tail.xpStore(), tail.luminance(), tail.phosphor(), tail.neutron(), tail.fastener(), tail.toxicity(), tail.corrosivity(), tail.abundance(), tail.ph(), tail.attenuation(), tail.transition(), tail.refractiveIndex(), tail.accepts(), tail.tag(), tail.relic(), tail.setIn())));
+            tail.attuningElements(), tail.color(), tail.perks(), tail.attunement(), tail.food().map(f -> f.heated(thermal.specificHeat())), tail.bears(), tail.radioactivity(), tail.catalyst(), tail.potion(), tail.xpStore(), tail.luminance(), tail.phosphor(), tail.neutron(), tail.fastener(), tail.toxicity(), tail.corrosivity(), tail.abundance(), tail.ph(), tail.attenuation(), tail.transition(), tail.refractiveIndex(), tail.accepts(), tail.tag(), tail.relic(), tail.setIn())));
 
     /**
      * The keys that did not fit the codec's sixteen.
@@ -866,11 +867,10 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
      *                 and fit in one figure. Absent for a material that makes no fastener.
      * @param setIn the metal body a converted vanilla tool or armour of this crystal is made of, the crystal set in it ({@code ModularConvert});
      *              absent, {@link io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning#CRYSTAL_BODY}. Only read on a crystal-kind material.
-     * @param enchantability how well it takes an enchantment, on vanilla's scale (gold 22, stone 5):
-     *                       the one figure a modular item's enchanting reads, from its main part
-     *                      . Absent reads as poor.
+     * @param attuningElements what a part of it holds of each element's attunements, + and - ({@code AttunementField.capacity});
+     *                       an element not listed is derived from the other figures.
      */
-    private record Tail(Electrical electrical, Map<ResourceLocation, Float> composition, Optional<Integer> enchantability,
+    private record Tail(Electrical electrical, Map<ResourceLocation, Float> composition, Map<AttunementElement, Held> attuningElements,
                         Optional<Integer> color,
                         Map<Perk, Integer> perks, Optional<Attuning> attunement, Optional<Food> food,
                         Map<ResourceLocation, Float> bears, Optional<Ru> radioactivity, Optional<Catalyst> catalyst, Optional<Potion> potion, Optional<XpCapacity> xpStore,
@@ -893,7 +893,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         static final com.mojang.serialization.MapCodec<Tail> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
                 Electrical.CODEC.optionalFieldOf("electrical", Electrical.NONE).forGetter(Tail::electrical),
                 Codec.unboundedMap(ResourceLocation.CODEC, Codec.FLOAT).optionalFieldOf("composition", Map.of()).forGetter(Tail::composition),
-                Codec.INT.optionalFieldOf("enchantability").forGetter(Tail::enchantability),
+                Codec.unboundedMap(AttunementElement.CODEC, Held.CODEC).optionalFieldOf("attuning_elements", Map.of()).forGetter(Tail::attuningElements),
                 HEX.optionalFieldOf("color").forGetter(Tail::color),
                 Codec.unboundedMap(Perk.CODEC, Codec.intRange(1, 5)).optionalFieldOf("perks", Map.of()).forGetter(Tail::perks),
                 Attuning.CODEC.optionalFieldOf("attuning").forGetter(Tail::attunement),
@@ -1051,8 +1051,19 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         ).apply(instance, Attuning::new));
     }
 
+    /** The stated capacities of one element, written {@code [plus, minus]}. */
+    public record Held(int plus, int minus) {
+        static final Codec<Held> CODEC = Codec.intRange(0, Integer.MAX_VALUE).listOf().comapFlatMap(
+                l -> l.size() == 2 ? DataResult.success(new Held(l.get(0), l.get(1))) : DataResult.error(() -> "not [plus, minus]: " + l),
+                h -> List.of(h.plus(), h.minus()));
+
+        public int of(boolean mirror) {
+            return mirror ? minus : plus;
+        }
+    }
+
     /**
-     * Its attuning figures: the file's, else every material is enchantable but none is good at it. shortcut: the
+     * Its attuning figures: the file's, else every material can be attuned. shortcut: the
      * fallback borrows the cold end of the working window (a cold-worked material a flat point) and one loop
      * for all; give a material a {@code attuning} block when it should play differently.
      */

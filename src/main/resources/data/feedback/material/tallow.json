@@ -43,7 +43,6 @@
     "gun_stock",
     "paper_case"
   ],
-  "enchantability": 1,
   "electrical": {
     "insulation": "lv"
   },

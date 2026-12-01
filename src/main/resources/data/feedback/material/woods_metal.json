@@ -43,7 +43,6 @@
   },
   "ampacity": 0.0601,
   "corrosion_resistance": 0.7,
-  "enchantability": 3,
   "toxicity": 1.4,
   "composition": {
     "feedback:bismuth": 0.5,

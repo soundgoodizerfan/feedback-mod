@@ -52,7 +52,7 @@
   },
   "ampacity": 0.3,
   "corrosion_resistance": 0.9,
-  "enchantability": 20,
+  "attuning_elements": {"ember": [70, 5], "brine": [5, 5], "loam": [25, 5], "zephyr": [5, 5], "fulgur": [5, 5], "anima": [5, 5], "umbra": [5, 5]},
   "perks": {
     "fire_aspect": 3
   },

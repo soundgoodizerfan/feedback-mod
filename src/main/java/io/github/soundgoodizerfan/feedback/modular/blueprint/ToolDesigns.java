@@ -533,8 +533,8 @@ public final class ToolDesigns {
         }
     }
 
-    /** Figures that move but decide nothing worth building for (a gun's corrosion, enchantability): a place that moves only these reads WEAK. Edit as rulings come. */
-    private static final Set<String> AUDIT_WEAK = Set.of("CORROSION", "ENCHANTABILITY");
+    /** Figures that move but decide nothing worth building for (a gun's corrosion): a place that moves only these reads WEAK. Edit as rulings come. */
+    private static final Set<String> AUDIT_WEAK = Set.of("CORROSION");
     /** The edge's figures: read only by a type that cuts, digs or strikes, so on any other type they count as weak too. */
     private static final Set<String> AUDIT_EDGE = Set.of("HARDNESS", "EDGE_TOUGHNESS", "BITE", "HARDNESS_OFF", "EDGE_TOUGHNESS_OFF", "HARDNESS_THIRD", "EDGE_TOUGHNESS_THIRD");
     private static final Set<ModularType.Family> AUDIT_EDGED = Set.of(ModularType.Family.DIG, ModularType.Family.BLADE, ModularType.Family.HAMMER,

@@ -75,7 +75,7 @@ You won't see a stat sheet. Hold the tool and read the words on its tooltip: *he
 - **A longer handle reaches further** and puts more strain on the joint.
 - **Hardness decides what it can dig.** An edge needs to be at least **3** hardness for iron ore and the stone class, **6** for gold, diamond and redstone ore, and **40** for obsidian and ancient debris. So gold, tin and lead can't mine iron ore, copper can't mine gold or diamond ore, iron can't mine obsidian, and diamond and netherite can. (Stone has a very high number, so a stone pickaxe *can* mine diamond ore. It chips doing it.)
 - **How long it lasts** comes from how hard and strong the edge is. Iron lasts about as long as vanilla iron; gold barely lasts; a whole diamond head bites superbly but is [brittle](#brittle-heads), so diamond is better as a tip.
-- **Enchanting** is done to a **part**, not the finished tool, at the [Enchanting Table](Enchanting_Table.md). How well a part takes one depends on its material: gold is best, stone is worst.
+- **Enchanting** is done to a **part**, not the finished tool, at the [Enchanting Table](Enchanting_Table.md). A part's material holds a [capacity](Enchanting_Table.md#elements-and-capacity) for each element, which sets the effects it takes.
 
 ### Wearing it out the wrong way
 
@@ -102,7 +102,7 @@ A tool doesn't vanish when it's spent. It stops with one point left and acts lik
 
 ## Old vanilla tools
 
-Vanilla tools, weapons and armor that turn up (in chests, on mobs, or in your pockets) are converted on the spot into the modular item they would have been, with the same name, enchantments and wear. An iron pickaxe is an iron head on a wooden handle with a leather binding. A vanilla trident becomes a three-tined blade on a two-stick haft with a counterweight pommel, so it balances for throwing. A vanilla mace becomes a mace-shaped hammer head on a haft. A crystal or gem tool is the crystal set in a steel body; a diamond pickaxe is a diamond set in steel. Tools and armor from other mods that a material names (Thaumaturge's thaumium and void metal, see [Mod Compats](Mod_Compats.md#thaumaturge-items-as-materials)) convert the same way, and other mods' recipes that ask for such an item accept the converted one.
+Vanilla tools, weapons and armor that turn up (in chests, on mobs, or in your pockets) are converted on the spot into the modular item they would have been, with the same name and wear, and with the enchantments its parts [have room for](Enchanting_Table.md#the-effect-is-on-the-part). An iron pickaxe is an iron head on a wooden handle with a leather binding. A vanilla trident becomes a three-tined blade on a two-stick haft with a counterweight pommel, so it balances for throwing. A vanilla mace becomes a mace-shaped hammer head on a haft. A crystal or gem tool is the crystal set in a steel body; a diamond pickaxe is a diamond set in steel. Tools and armor from other mods that a material names (Thaumaturge's thaumium and void metal, see [Mod Compats](Mod_Compats.md#thaumaturge-items-as-materials)) convert the same way, and other mods' recipes that ask for such an item accept the converted one.
 
 **Diamond is the exception.** A diamond tool becomes a **steel** one with a **diamond tip** ("Diamond-tipped Steel Pickaxe"); diamond armor becomes steel with four diamond **studs**. A whole diamond head would be brittle and poor. The converted pick lasts about half as long as vanilla's diamond did and, as in vanilla, netherite remains the best tool in the game.
 

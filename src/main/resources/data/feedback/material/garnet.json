@@ -39,7 +39,6 @@
     "density": 3.69,
     "shear_thickening": 0
   },
-  "enchantability": 8,
   "exclude": [
     "ingot",
     "crushed",

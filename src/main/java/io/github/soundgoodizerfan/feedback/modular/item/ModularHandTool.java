@@ -176,7 +176,7 @@ public class ModularHandTool extends HandToolItem implements Modular {
 
     @Override
     public int getEnchantmentValue(ItemStack stack) {
-        return ModularStacks.enchantability(stack, 1);
+        return 1;
     }
 
     @Override

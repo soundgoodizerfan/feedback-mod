@@ -58,7 +58,7 @@
     "feedback:iron": 0.94,
     "feedback:essentia_alkimia": 0.06
   },
-  "enchantability": 27,
+  "attuning_elements": {"ember": [30, 15], "brine": [70, 25], "loam": [15, 15], "zephyr": [45, 15], "fulgur": [30, 15], "anima": [15, 15], "umbra": [15, 15]},
   "attuning": {
     "temperature": 700,
     "lock": 520,

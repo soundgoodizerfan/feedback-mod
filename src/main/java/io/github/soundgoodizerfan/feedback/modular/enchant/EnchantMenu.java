@@ -14,6 +14,7 @@ import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.registry.FMenus;
+import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementField;
 import io.github.soundgoodizerfan.feedback.modular.attunement.Attunements;
 import io.github.soundgoodizerfan.feedback.modular.attunement.Rites;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
@@ -44,8 +45,8 @@ import net.minecraft.world.item.ItemStack;
  *
  * <p>shortcut: one slot and no reagent. The spec's reagent slot waits on its [OPEN] questions; the cost is
  * {@link ModularTuning#ENCHANT_XP_COST} of experience, drawn from a Creative XP source beside the table (nothing else
- * produces XPu yet) or else the player's own points, spent whatever the outcome. A part takes several effects up to
- * its material's {@link EnchantGame#capacity}; a later one is an independent session and disturbs no earlier one (ruled 2026-10-23).
+ * produces XPu yet) or else the player's own points, spent whatever the outcome. A part takes effects while its
+ * material has room for their element ({@link AttunementField}); a later one is an independent session and disturbs no earlier one (ruled 2026-10-23).
  */
 public class EnchantMenu extends AbstractContainerMenu {
 
@@ -150,19 +151,26 @@ public class EnchantMenu extends AbstractContainerMenu {
         return l == null ? null : l.material();
     }
 
-    /**
-     * Whether the part holds all it can: its attunements count against its material's capacity
-     * ({@link EnchantGame#capacity}). Re-attuning an effect it already has replaces that one.
-     */
-    public boolean attuned(ResourceLocation effect) {
+    /** What the seated part already holds. */
+    public java.util.Map<String, Float> held() {
         MadeOf made = part().get(FDataComponents.MADE_OF.get());
+        return made == null ? java.util.Map.of() : made.measures().attuned();
+    }
+
+    /**
+     * Whether the part has no room for {@code effect}: level 1 of neither side fits within capacity plus
+     * {@link ModularTuning#ATTUNE_WRITE_OVER} ({@link AttunementField#room}). Re-attuning an effect it already has replaces that one.
+     */
+    public boolean full(ResourceLocation effect) {
         Material m = material();
-        if (made == null || m == null)
-            return false;
-        Attunements.Effect e = Attunements.get().effects().get(effect);
-        if (e != null && made.measures().attuned().containsKey(e.key()))
-            return false;
-        return made.measures().attuned().size() >= EnchantGame.capacity(m);
+        Attunements.Effect e = Attunements.known().get(effect);
+        return m != null && e != null && !AttunementField.room(held(), e, m, ClientMaterials.on(player.level()));
+    }
+
+    /** The level of {@code e} the part takes of {@code signed}: lowered until it fits, 0 when level 1 does not. */
+    public int fit(Attunements.Effect e, int signed) {
+        Material m = material();
+        return m == null ? 0 : AttunementField.fit(held(), e, signed, m, ClientMaterials.on(player.level()), ModularTuning.ATTUNE_WRITE_OVER);
     }
 
     /** The Creative XP source beside the table that can pay a session, or null. */
@@ -227,8 +235,8 @@ public class EnchantMenu extends AbstractContainerMenu {
         int owed = Math.max(1, Math.round(price(server, named, EnchantGame.cost(m.attuning(), temperature)) * room.costFactor()));
         if (room.top(named) <= 0) {
             say(server, "no_rite");
-        } else if (attuned(effect)) {
-            say(server, "attuned");
+        } else if (full(effect)) {
+            say(server, "no_room");
         } else if (!server.isCreative() && tap(owed) == null && run(owed) == null && io.github.soundgoodizerfan.feedback.modular.research.Researching.points(server) < owed) {
             say(server, "xp");
         } else
@@ -275,7 +283,9 @@ public class EnchantMenu extends AbstractContainerMenu {
             else
                 server.giveExperiencePoints(-cost);
         }
-        if (verdict.none()) {
+        // The judged level is lowered to what the part will take on that side.
+        int level = verdict.none() ? 0 : fit(e, verdict.level());
+        if (level == 0) {
             say(server, "nothing");
             return;
         }
@@ -284,7 +294,7 @@ public class EnchantMenu extends AbstractContainerMenu {
         if (made == null) // raw stock: the stamp carries the attunement, the item still says what it is
             made = new MadeOf(located().id(), located().form(), 1);
         stack.set(FDataComponents.MADE_OF.get(), new MadeOf(made.material(), made.stock(), made.cells(), made.variant(),
-                Math.min(ForgeRhythm.MAX_FLAW, made.flaw() + verdict.flaw()), made.measures().withAttuned(e.key(), verdict.level())));
+                Math.min(ForgeRhythm.MAX_FLAW, made.flaw() + verdict.flaw()), made.measures().withAttuned(e.key(), level)));
         broadcastChanges();
         say(server, verdict.flaw() > 0 ? "flawed" : "clean");
     }

@@ -56,7 +56,7 @@
     "deepslate_ore": "feedback:deepslate_copper_ore",
     "tubing": "feedback:copper_tubing"
   },
-  "enchantability": 8,
+  "attuning_elements": {"ember": [25, 10], "brine": [25, 10], "loam": [10, 10], "zephyr": [10, 10], "fulgur": [45, 30], "anima": [10, 10], "umbra": [10, 10]},
   "attuning": {
     "temperature": 400,
     "lock": 280,

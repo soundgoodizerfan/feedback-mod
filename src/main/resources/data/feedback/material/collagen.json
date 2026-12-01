@@ -40,7 +40,6 @@
     "density": 1.1,
     "shear_thickening": 0
   },
-  "enchantability": 1,
   "exclude": [
     "block"
   ],

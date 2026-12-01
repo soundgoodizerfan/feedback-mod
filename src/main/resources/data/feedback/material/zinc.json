@@ -50,7 +50,6 @@
     "ore": "feedback:zinc_ore",
     "deepslate_ore": "feedback:deepslate_zinc_ore"
   },
-  "enchantability": 6,
   "attuning": {
     "temperature": 150,
     "lock": 80,

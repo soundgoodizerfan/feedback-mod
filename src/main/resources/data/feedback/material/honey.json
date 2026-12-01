@@ -61,5 +61,5 @@
   },
   "corrosion_resistance": 0.6,
   "toxicity": 0,
-  "enchantability": 15
+  "attuning_elements": {"ember": [15, 15], "brine": [55, 15], "loam": [15, 15], "zephyr": [15, 15], "fulgur": [15, 15], "anima": [35, 15], "umbra": [15, 15]}
 }

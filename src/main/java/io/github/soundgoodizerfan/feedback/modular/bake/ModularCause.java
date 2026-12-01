@@ -58,7 +58,6 @@ public final class ModularCause {
                 case FIRE_CONDUCT -> p.role().equals(type.wearRole()) || role.name().equals("fire_patch");
                 case KNOCKBACK_RESISTANCE -> p.role().equals(type.wearRole()) || role.name().equals("spurs") || role.name().equals("hobnails");
                 case CORROSION -> p.role().equals(type.wearRole());
-                case ENCHANTABILITY -> p.role().equals(type.primary());
                 case REACH -> role.rod();
                 case DAMAGE, DIG_SPEED -> wearing || p.equals(heaviest(design, type, materials));
                 case MASS, SLOW, BALANCE, SWING, ATTACK_SPEED, IMPACT -> p.equals(heaviest(design, type, materials));

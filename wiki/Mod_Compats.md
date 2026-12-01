@@ -182,14 +182,14 @@ Each essentia crystal also grinds on a [Grinding Wheel](Grinding_Wheel.md) into 
 
 The six primal essentias:
 
-| Essentia | Melts at (Tu) | Density | Hardness | Toughness | Enchantability | Rectifying | Stands out for |
-|---|---|---|---|---|---|---|---|
-| Aer | 900 | 0.9 | 50 | 0.6 | 24 | 0.1 | Very light, faint glow |
-| Terra | 1750 | 5.2 | 150 | 4 | 14 | 0.2 | Dense, hard, very thick melt |
-| Ignis | 650 | 2.4 | 80 | 0.8 | 20 | 0.3 | Glows brightly |
-| Aqua | 550 | 1.4 | 40 | 1.2 | 18 | 0.1 | Takes much heat to warm and melt, very runny |
-| Ordo | 1500 | 3.1 | 130 | 2 | 30 | 0.05 | Highest enchantability of the six |
-| Perditio | 1100 | 2.0 | 35 | 0.4 | 8 | 0.95 | Brittle, toxic, strong rectifier |
+| Essentia | Melts at (Tu) | Density | Hardness | Toughness | Rectifying | Stands out for |
+|---|---|---|---|---|---|---|
+| Aer | 900 | 0.9 | 50 | 0.6 | 0.1 | Very light, faint glow |
+| Terra | 1750 | 5.2 | 150 | 4 | 0.2 | Dense, hard, very thick melt |
+| Ignis | 650 | 2.4 | 80 | 0.8 | 0.3 | Glows brightly |
+| Aqua | 550 | 1.4 | 40 | 1.2 | 0.1 | Takes much heat to warm and melt, very runny |
+| Ordo | 1500 | 3.1 | 130 | 2 | 0.05 | Very hard, weak rectifier |
+| Perditio | 1100 | 2.0 | 35 | 0.4 | 0.95 | Brittle, toxic, strong rectifier |
 
 #### Thaumium and aspect alloys
 
@@ -254,36 +254,126 @@ Each aspect has its own alloy. The six primals come first, then the compounds in
 
 Thaumium and some of the aspect alloys, the primals first:
 
-| Alloy | Hardness | Toughness | Enchantability | Stands out for |
-|---|---|---|---|---|
-| Thaumium | 14 | 60 | 22 | The alloy of Thaumaturge's own items |
-| Aerialite | 7 | 22 | 24 | Lighter than most |
-| Chthonium | 18 | 83 | 14 | Highest melting point and service temperature |
-| Cindersteel | 10 | 27 | 20 | Glows |
-| Thalassium | 5 | 36 | 18 | Soft, low friction |
-| Eunomium | 16 | 51 | 30 | High enchantability, lowest thermal expansion: holds its size with temperature |
-| Lysium | 5 | 17 | 8 | Soft, brittle, corrodes easily |
-| Organon | 21 | 93 | 24 | Hardest |
-| Adamantium | 17 | 135 | 22 | Very tough, second-best electrical conductor |
-| Ferinium | 12 | 140 | 26 | Joint toughest |
-| Aegis | 14 | 140 | 14 | Joint toughest, high yield strength |
-| Rotium | 16 | 68 | 25 | Highest yield strength, low friction |
-| Goetium | 10 | 32 | 36 | Highest enchantability |
-| Kinesis | 11 | 38 | 27 | Lowest friction |
-| Desmos | 8 | 97 | 18 | Highest friction |
-| Dawnsteel | 8 | 25 | 22 | Brightest glow |
-| Rimeiron | 8 | 22 | 14 | Lowest melting point and service temperature |
-| Necrium | 8 | 79 | 6 | Lowest enchantability |
-| Miasma | 7 | 25 | 22 | Most toxic, corrodes fastest |
-| Halcyon | 8 | 27 | 34 | Narrowest hysteresis loop; an enchantment locks in at a lower heat |
-| Daedalium | 16 | 111 | 21 | Easiest to work: workable from 600 Tu, hardens little under the hammer |
-| Briarsteel | 6 | 110 | 19 | Tough and soft, like green wood |
-| Anthropium | 11 | 113 | 26 | Barely conducts heat, comfortable in the hand |
-| Stormsteel | 13 | 40 | 25 | Best electrical conductor, carries the most current |
-| Aesthium | 8 | 68 | 20 | Lowest core loss |
-| Quickblood | 12 | 123 | 24 | Most corrosion-resistant, inert |
+| Alloy | Hardness | Toughness | Stands out for |
+|---|---|---|---|
+| Thaumium | 14 | 60 | The alloy of Thaumaturge's own items |
+| Aerialite | 7 | 22 | Lighter than most |
+| Chthonium | 18 | 83 | Highest melting point and service temperature |
+| Cindersteel | 10 | 27 | Glows |
+| Thalassium | 5 | 36 | Soft, low friction |
+| Eunomium | 16 | 51 | Lowest thermal expansion: holds its size with temperature |
+| Lysium | 5 | 17 | Soft, brittle, corrodes easily |
+| Organon | 21 | 93 | Hardest |
+| Adamantium | 17 | 135 | Very tough, second-best electrical conductor |
+| Ferinium | 12 | 140 | Joint toughest |
+| Aegis | 14 | 140 | Joint toughest, high yield strength |
+| Rotium | 16 | 68 | Highest yield strength, low friction |
+| Goetium | 10 | 32 | Holds every element alike, at 50 |
+| Kinesis | 11 | 38 | Lowest friction |
+| Desmos | 8 | 97 | Highest friction |
+| Dawnsteel | 8 | 25 | Brightest glow |
+| Rimeiron | 8 | 22 | Lowest melting point and service temperature |
+| Necrium | 8 | 79 | Holds mirror Anima and mirror Umbra best |
+| Miasma | 7 | 25 | Most toxic, corrodes fastest |
+| Halcyon | 8 | 27 | Narrowest hysteresis loop; an attunement locks in at a lower heat |
+| Daedalium | 16 | 111 | Easiest to work: workable from 600 Tu, hardens little under the hammer |
+| Briarsteel | 6 | 110 | Tough and soft, like green wood |
+| Anthropium | 11 | 113 | Barely conducts heat, comfortable in the hand |
+| Stormsteel | 13 | 40 | Best electrical conductor, carries the most current |
+| Aesthium | 8 | 68 | Lowest core loss |
+| Quickblood | 12 | 123 | Most corrosion-resistant, inert |
 
 Each aspect alloy also gives a perk to parts made of it; see [Aspect alloy perks](Material_Perks.md#aspect-alloy-perks).
+
+#### Attunement capacities
+
+What a part of each holds of the seven [attunement elements](Enchanting_Table.md#elements-and-capacity), written side / mirror side. An alloy and its essentia lean toward the same elements. Greatwood and silverwood hold what the common [woods](Materials.md#attunement-capacity) hold.
+
+Alloys and metals, thaumium first, then in the order of [aspect alloy names](#aspect-alloy-names):
+
+| Metal | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Umbra |
+|---|---|---|---|---|---|---|---|
+| Thaumium | 35/35 | 35/35 | 35/35 | 35/35 | 35/35 | 35/35 | 35/35 |
+| Aerialite | 15/15 | 15/15 | 15/15 | 70/70 | 15/15 | 15/15 | 15/15 |
+| Chthonium | 15/15 | 15/15 | 70/70 | 15/15 | 15/15 | 15/15 | 15/15 |
+| Cindersteel | 70/70 | 15/15 | 15/15 | 15/15 | 15/15 | 15/15 | 15/15 |
+| Thalassium | 15/15 | 70/70 | 15/15 | 15/15 | 15/15 | 15/15 | 15/15 |
+| Eunomium | 15/15 | 15/15 | 15/15 | 15/15 | 70/25 | 15/15 | 15/15 |
+| Lysium | 15/15 | 15/15 | 15/15 | 15/15 | 15/15 | 15/15 | 25/70 |
+| Xenium | 15/30 | 15/15 | 15/15 | 25/70 | 15/15 | 15/15 | 15/55 |
+| Azoth | 30/15 | 70/25 | 15/15 | 45/15 | 30/15 | 15/15 | 15/15 |
+| Halcyon | 25/15 | 15/15 | 15/15 | 70/25 | 25/15 | 15/15 | 15/15 |
+| Fangsteel | 15/15 | 15/15 | 15/15 | 15/15 | 15/15 | 15/50 | 25/70 |
+| Ferinium | 15/15 | 15/15 | 15/15 | 45/15 | 45/15 | 70/25 | 15/15 |
+| Noetium | 25/70 | 15/15 | 15/15 | 15/15 | 15/15 | 15/55 | 15/30 |
+| Tantalus' Metal | 15/15 | 15/15 | 15/15 | 15/50 | 15/15 | 25/70 | 25/70 |
+| Wiedergang | 15/15 | 15/15 | 15/15 | 45/45 | 45/45 | 45/45 | 45/45 |
+| Daedalium | 30/15 | 15/15 | 30/15 | 15/15 | 70/25 | 15/15 | 45/15 |
+| Rimeiron | 25/70 | 15/15 | 15/15 | 15/15 | 15/15 | 15/15 | 25/70 |
+| Briarsteel | 15/15 | 15/15 | 70/70 | 15/15 | 15/15 | 70/70 | 15/15 |
+| Anthropium | 15/15 | 15/15 | 15/15 | 15/15 | 15/15 | 25/70 | 15/25 |
+| Organon | 45/15 | 15/15 | 45/15 | 15/15 | 70/25 | 15/15 | 15/15 |
+| Dawnsteel | 70/70 | 15/15 | 15/15 | 70/70 | 15/15 | 15/15 | 15/15 |
+| Rotium | 30/15 | 15/15 | 30/15 | 45/15 | 70/25 | 15/15 | 15/15 |
+| Adamantium | 15/15 | 15/15 | 70/25 | 15/15 | 70/25 | 15/15 | 15/15 |
+| Necrium | 15/15 | 15/15 | 15/15 | 15/15 | 15/15 | 25/70 | 25/70 |
+| Kinesis | 15/15 | 15/15 | 15/15 | 70/25 | 70/25 | 15/15 | 15/15 |
+| Allagium | 15/15 | 15/15 | 15/15 | 15/15 | 70/70 | 15/15 | 70/70 |
+| Stormsteel | 70/25 | 15/15 | 15/15 | 15/15 | 70/25 | 15/15 | 15/15 |
+| Goetium | 50/50 | 50/50 | 50/50 | 50/50 | 50/50 | 50/50 | 50/50 |
+| Aegis | 15/15 | 15/15 | 25/70 | 15/15 | 15/15 | 15/55 | 15/30 |
+| Aesthium | 15/15 | 15/15 | 15/15 | 25/70 | 15/15 | 15/55 | 15/30 |
+| Eidolon | 15/15 | 15/15 | 15/15 | 15/15 | 15/15 | 25/70 | 15/35 |
+| Skotium | 15/45 | 15/15 | 15/15 | 25/70 | 15/15 | 15/15 | 15/45 |
+| Kenium | 15/15 | 15/15 | 15/15 | 25/70 | 15/15 | 15/15 | 25/70 |
+| Quickblood | 15/15 | 15/15 | 15/15 | 15/15 | 15/15 | 70/70 | 15/15 |
+| Desmos | 15/15 | 15/15 | 15/15 | 15/45 | 15/45 | 15/15 | 25/70 |
+| Miasma | 15/30 | 15/15 | 15/15 | 15/45 | 15/30 | 15/15 | 25/70 |
+| Hyalium | 15/15 | 15/15 | 70/70 | 70/70 | 15/15 | 15/15 | 15/15 |
+| Pteron | 15/15 | 15/15 | 15/15 | 70/25 | 35/15 | 15/15 | 15/15 |
+| Void Metal | 5/5 | 5/5 | 30/5 | 5/5 | 5/5 | 5/5 | 40/70 |
+
+Essentia crystals, in the same order. A side at 0 takes an attunement only [past capacity](Enchanting_Table.md#writing-past-capacity), at a flaw.
+
+| Essentia | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Umbra |
+|---|---|---|---|---|---|---|---|
+| Aer Essentia | 0/0 | 0/0 | 0/0 | 60/60 | 0/0 | 0/0 | 0/0 |
+| Terra Essentia | 0/0 | 0/0 | 60/60 | 0/0 | 0/0 | 0/0 | 0/0 |
+| Ignis Essentia | 60/60 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 |
+| Aqua Essentia | 0/0 | 60/60 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 |
+| Ordo Essentia | 0/0 | 0/0 | 0/0 | 0/0 | 60/0 | 0/0 | 0/0 |
+| Perditio Essentia | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 0/60 |
+| Alienis Essentia | 0/15 | 0/0 | 0/0 | 0/60 | 0/0 | 0/0 | 0/45 |
+| Alkimia Essentia | 15/0 | 60/0 | 0/0 | 30/0 | 15/0 | 0/0 | 0/0 |
+| Auram Essentia | 10/0 | 0/0 | 0/0 | 60/0 | 10/0 | 0/0 | 0/0 |
+| Aversio Essentia | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 0/35 | 0/60 |
+| Bestia Essentia | 0/0 | 0/0 | 0/0 | 30/0 | 30/0 | 60/0 | 0/0 |
+| Cognitio Essentia | 0/60 | 0/0 | 0/0 | 0/0 | 0/0 | 0/45 | 0/15 |
+| Desiderium Essentia | 0/0 | 0/0 | 0/0 | 0/40 | 0/0 | 0/60 | 0/60 |
+| Exanimis Essentia | 0/0 | 0/0 | 0/0 | 25/25 | 25/25 | 25/25 | 25/25 |
+| Fabrico Essentia | 15/0 | 0/0 | 15/0 | 0/0 | 60/0 | 0/0 | 30/0 |
+| Gelum Essentia | 0/60 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 0/60 |
+| Herba Essentia | 0/0 | 0/0 | 60/60 | 0/0 | 0/0 | 60/60 | 0/0 |
+| Humanus Essentia | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 0/60 | 0/10 |
+| Instrumentum Essentia | 30/0 | 0/0 | 30/0 | 0/0 | 60/0 | 0/0 | 0/0 |
+| Lux Essentia | 60/60 | 0/0 | 0/0 | 60/60 | 0/0 | 0/0 | 0/0 |
+| Machina Essentia | 15/0 | 0/0 | 15/0 | 30/0 | 60/0 | 0/0 | 0/0 |
+| Metallum Essentia | 0/0 | 0/0 | 60/0 | 0/0 | 60/0 | 0/0 | 0/0 |
+| Mortuus Essentia | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 0/60 | 0/60 |
+| Motus Essentia | 0/0 | 0/0 | 0/0 | 60/0 | 60/0 | 0/0 | 0/0 |
+| Permutatio Essentia | 0/0 | 0/0 | 0/0 | 0/0 | 60/60 | 0/0 | 60/60 |
+| Potentia Essentia | 60/0 | 0/0 | 0/0 | 0/0 | 60/0 | 0/0 | 0/0 |
+| Praecantatio Essentia | 30/30 | 30/30 | 30/30 | 30/30 | 30/30 | 30/30 | 30/30 |
+| Praemunio Essentia | 0/0 | 0/0 | 0/60 | 0/0 | 0/0 | 0/45 | 0/15 |
+| Sensus Essentia | 0/0 | 0/0 | 0/0 | 0/60 | 0/0 | 0/45 | 0/15 |
+| Spiritus Essentia | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 0/60 | 0/20 |
+| Tenebrae Essentia | 0/30 | 0/0 | 0/0 | 0/60 | 0/0 | 0/0 | 0/30 |
+| Vacuos Essentia | 0/0 | 0/0 | 0/0 | 0/60 | 0/0 | 0/0 | 0/60 |
+| Victus Essentia | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 60/60 | 0/0 |
+| Vinculum Essentia | 0/0 | 0/0 | 0/0 | 0/30 | 0/30 | 0/0 | 0/60 |
+| Vitium Essentia | 0/15 | 0/0 | 0/0 | 0/30 | 0/15 | 0/0 | 0/60 |
+| Vitreus Essentia | 0/0 | 0/0 | 60/60 | 60/60 | 0/0 | 0/0 | 0/0 |
+| Volatus Essentia | 0/0 | 0/0 | 0/0 | 60/0 | 20/0 | 0/0 | 0/0 |
 
 ### Foods
 
@@ -436,7 +526,7 @@ With Inventory Sorter installed, a sort merges stacks of one food whose states a
 | **Certus Quartz** | A quartz-like piezo crystal | ehv | 1.0 |
 | **Fluix** | A weaker mixed crystal | hv | 0.7 |
 
-Certus Quartz and Fluix crystals and dusts count as their material. Their blocks, buds and ores do not. Using one opens the material's stats card in JEI, whose item box lists it. Without Applied Energistics 2, neither material exists.
+Certus Quartz and Fluix crystals and dusts count as their material. Their blocks, buds and ores do not. Using one opens the material's stats card in JEI, whose item box lists it. Without Applied Energistics 2, neither material exists. Their [attunement capacities](#capacities-of-their-materials) are listed with the other mods' materials.
 
 AE2's own fluid cells already hold Feedback's fluids and gases. Feedback adds nothing for AE2 network storage: it is not part of Feedback's own logistics.
 
@@ -454,7 +544,7 @@ ServerEvents.recipes(event => {
 
 The recipe also takes these optional keys: `school`, `minigame`, `fit_order`, `carries_circuit`, `made_of` and `cuts_motes`. A recipe that asks for a hand tool or fasteners, and a shapeless recipe, is written with `event.custom({type: 'feedback:engineering', ...})`, using the same JSON as a datapack recipe.
 
-A material is a data file. A script writes one before the mods load, in the same format as the mod's own material files, and every material needs every figure:
+A material is a data file. A script writes one before the mods load, in the same format as the mod's own material files, and every material needs every figure (a material's [attunement capacities](Materials.md#attunement-capacity) can be left to follow from its other figures):
 
 ```js
 ServerEvents.generateData('before_mods', event => {
@@ -494,17 +584,42 @@ Night Vision Goggles, the Universal Attractor, the Helium Flamingo and the Warp 
 - A [perk](Material_Perks.md) listed for a material comes with any weapon part made of it.
 - **Quality** is the metal's [fastener quality](Fasteners.md#quality).
 
+### Capacities of their materials
+
+What a part of each holds of the seven [attunement elements](Enchanting_Table.md#elements-and-capacity), written side / mirror side. The table also covers the two [Applied Energistics 2](#applied-energistics-2) crystals and the four [relic](Relics.md) sword blades, in the order of the sections here.
+
+| Material | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Umbra |
+|---|---|---|---|---|---|---|---|
+| Black Steel | 5/5 | 5/5 | 50/5 | 5/5 | 5/30 | 5/5 | 5/5 |
+| Ancient Metal | 15/15 | 35/15 | 50/15 | 15/15 | 15/15 | 15/15 | 35/15 |
+| Cursium | 10/60 | 10/10 | 10/10 | 55/10 | 10/10 | 10/40 | 10/10 |
+| Witherite | 5/5 | 5/5 | 35/5 | 5/5 | 45/5 | 5/65 | 5/5 |
+| Ignitium | 70/5 | 5/5 | 40/5 | 5/5 | 20/5 | 5/5 | 5/5 |
+| Dark Metal | 5/5 | 5/5 | 30/5 | 5/5 | 5/5 | 5/50 | 5/35 |
+| Thauminite | 40/40 | 40/40 | 40/40 | 40/40 | 40/40 | 40/40 | 40/40 |
+| Resonarium | 5/5 | 5/5 | 5/5 | 40/5 | 40/5 | 5/5 | 50/5 |
+| Soul Crystal | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 | 70/40 | 50/5 |
+| Zanite | 5/5 | 5/5 | 45/5 | 25/5 | 5/5 | 5/5 | 40/5 |
+| Ambrosium | 35/5 | 5/5 | 5/5 | 30/5 | 5/5 | 45/5 | 5/5 |
+| Gravitite | 5/5 | 5/5 | 5/5 | 50/60 | 30/5 | 5/5 | 5/5 |
+| Certus Quartz | 5/5 | 5/5 | 5/5 | 5/5 | 50/5 | 5/5 | 45/5 |
+| Fluix | 5/5 | 5/5 | 5/5 | 5/5 | 45/30 | 5/5 | 40/5 |
+| Holy Sword blade | 25/5 | 5/5 | 5/5 | 5/5 | 5/5 | 60/5 | 5/5 |
+| Flaming Sword blade | 70/5 | 5/5 | 25/5 | 5/5 | 5/5 | 5/5 | 5/5 |
+| Lightning Sword blade | 5/5 | 5/5 | 5/5 | 25/5 | 70/5 | 5/5 | 5/5 |
+| Candy Cane Sword blade | 5/30 | 40/5 | 5/5 | 5/5 | 5/5 | 25/5 | 5/5 |
+
 ## Cataclysm
 
 **Optional.** With Cataclysm installed, five metals exist:
 
-| Metal | Hardness | Toughness | Yield strength | Density | Melts at (Tu) | Enchantability | Quality | Perk |
-|---|---|---|---|---|---|---|---|---|
-| **Black Steel** | 22 | 80 | 18 | 7.9 | 1450 | 10 | 3 | none |
-| **Ancient Metal** | 18 | 90 | 12 | 8.6 | 1100 | 20 | 3 | none |
-| **Cursium** | 70 | 30 | 35 | 3.0 | 2000 | 28 | 4 | Featherlight, Chill |
-| **Witherite** | 90 | 40 | 40 | 8.0 | 2400 | 12 | 4 | Radiant |
-| **Ignitium** | 110 | 35 | 60 | 6.5 | 3000 | 15 | 5 | Fire aspect |
+| Metal | Hardness | Toughness | Yield strength | Density | Melts at (Tu) | Quality | Perk |
+|---|---|---|---|---|---|---|---|
+| **Black Steel** | 22 | 80 | 18 | 7.9 | 1450 | 3 | none |
+| **Ancient Metal** | 18 | 90 | 12 | 8.6 | 1100 | 3 | none |
+| **Cursium** | 70 | 30 | 35 | 3.0 | 2000 | 4 | Featherlight, Chill |
+| **Witherite** | 90 | 40 | 40 | 8.0 | 2400 | 4 | Radiant |
+| **Ignitium** | 110 | 35 | 60 | 6.5 | 3000 | 5 | Fire aspect |
 
 - Black Steel is **magnetic**, at 90% of iron's magnetism.
 - Ancient Metal, Cursium and Ignitium resist corrosion completely.
@@ -517,9 +632,9 @@ Night Vision Goggles, the Universal Attractor, the Helium Flamingo and the Warp 
 
 **Optional.** With Born in Chaos installed, one metal exists:
 
-| Metal | Hardness | Toughness | Yield strength | Density | Melts at (Tu) | Enchantability | Quality | Perk |
-|---|---|---|---|---|---|---|---|---|
-| **Dark Metal** | 40 | 25 | 22 | 9.0 | 1800 | 14 | 3 | Smite |
+| Metal | Hardness | Toughness | Yield strength | Density | Melts at (Tu) | Quality | Perk |
+|---|---|---|---|---|---|---|---|
+| **Dark Metal** | 40 | 25 | 22 | 9.0 | 1800 | 3 | Smite |
 
 The Dark Metal armor and the Sharpened Dark Metal Sword stay Born in Chaos's own items with their own abilities.
 
@@ -527,9 +642,9 @@ The Dark Metal armor and the Sharpened Dark Metal Sword stay Born in Chaos's own
 
 **Optional.** With Thaumic Bases installed, one metal exists:
 
-| Metal | Hardness | Toughness | Yield strength | Density | Melts at (Tu) | Enchantability | Quality | Perk |
-|---|---|---|---|---|---|---|---|---|
-| **Thauminite** | 20 | 55 | 13 | 6.8 | 1550 | 26 | 3 | none |
+| Metal | Hardness | Toughness | Yield strength | Density | Melts at (Tu) | Quality | Perk |
+|---|---|---|---|---|---|---|---|
+| **Thauminite** | 20 | 55 | 13 | 6.8 | 1550 | 3 | none |
 
 Thauminite is **magnetic**, at 60% of iron's magnetism. It is [thaumium](#thaumium-and-aspect-alloys) with a little Praecantatio and Terra essentia. Its tools and armor convert to modular items; its shears count as Thauminite and stay shears.
 
@@ -537,10 +652,10 @@ Thauminite is **magnetic**, at 60% of iron's magnetism. It is [thaumium](#thaumi
 
 **Optional.** With Deeper and Darker installed, two materials exist:
 
-| Material | What it is | Hardness | Toughness | Density | Melts at (Tu) | Enchantability | Perk |
-|---|---|---|---|---|---|---|---|
-| **Resonarium** | A piezo composite | 25 | 20 | 3.5 | 1300 | 16 | Ring |
-| **Soul Crystal** | A brittle gem that holds experience | 70 | 1.5 | 2.8 | 1500 | 18 | none |
+| Material | What it is | Hardness | Toughness | Density | Melts at (Tu) | Perk |
+|---|---|---|---|---|---|---|
+| **Resonarium** | A piezo composite | 25 | 20 | 3.5 | 1300 | Ring |
+| **Soul Crystal** | A brittle gem that holds experience | 70 | 1.5 | 2.8 | 1500 | none |
 
 Both insulate to **HV**.
 
@@ -555,11 +670,11 @@ The [Energy Fitting](Energy_Fitting.md) is the one place Forge Energy (FE) leave
 
 **Optional.** With the Aether installed, three materials exist:
 
-| Material | Kind | Hardness | Toughness | Yield strength | Density | Melts at (Tu) | Enchantability |
-|---|---|---|---|---|---|---|---|
-| **Zanite** | gem | 200 | 3 | 10 | 3.95 | 2050 | 14 |
-| **Ambrosium** | crystal | 30 | 2 | 3 | 2.1 | 420 | 12 |
-| **Gravitite** | metal | 12 | 40 | 6 | 6.2 | 980 | 16 |
+| Material | Kind | Hardness | Toughness | Yield strength | Density | Melts at (Tu) |
+|---|---|---|---|---|---|---|
+| **Zanite** | gem | 200 | 3 | 10 | 3.95 | 2050 |
+| **Ambrosium** | crystal | 30 | 2 | 3 | 2.1 | 420 |
+| **Gravitite** | metal | 12 | 40 | 6 | 6.2 | 980 |
 
 - Zanite and Ambrosium are transparent crystals; Zanite is a gemstone.
 - Gravitite is **diamagnetic**: it floats over an [Electromagnet](Electromagnet.md).

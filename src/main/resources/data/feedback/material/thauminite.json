@@ -57,7 +57,7 @@
     "plate": "thaumicbases:thauminite_plate",
     "block": "thaumicbases:blockthauminite"
   },
-  "enchantability": 26,
+  "attuning_elements": {"ember": [40, 40], "brine": [40, 40], "loam": [40, 40], "zephyr": [40, 40], "fulgur": [40, 40], "anima": [40, 40], "umbra": [40, 40]},
   "attuning": {
     "temperature": 700,
     "lock": 520,

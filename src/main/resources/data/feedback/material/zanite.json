@@ -41,7 +41,7 @@
     "block": "aether:zanite_block",
     "ore": "aether:zanite_ore"
   },
-  "enchantability": 14,
+  "attuning_elements": {"ember": [5, 5], "brine": [5, 5], "loam": [45, 5], "zephyr": [25, 5], "fulgur": [5, 5], "anima": [5, 5], "umbra": [40, 5]},
   "electrical": {
     "piezo_coupling": 0.8
   },

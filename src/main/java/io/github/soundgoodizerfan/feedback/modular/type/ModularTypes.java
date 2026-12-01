@@ -48,6 +48,7 @@ public class ModularTypes extends SimpleJsonResourceReloadListener {
     public static void setClient(Map<ResourceLocation, ModularType> incoming) {
         client = Map.copyOf(incoming);
         generation++;
+        io.github.soundgoodizerfan.feedback.modular.attunement.AttunementField.clear();
     }
 
     /** Bumped on every reload, so a cache over the table knows it is stale. */
@@ -86,6 +87,7 @@ public class ModularTypes extends SimpleJsonResourceReloadListener {
                 .ifPresent(type -> loaded.put(id, type)));
         types = Map.copyOf(loaded);
         generation++;
+        io.github.soundgoodizerfan.feedback.modular.attunement.AttunementField.clear();
         // The Tool Table infers the type from the parts, so two types must never take the same parts.
         var materials = io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials();
         ModularMeasures.problems(loaded).forEach(problem -> Feedback.LOGGER.error("Modular types: {}", problem));

@@ -36,7 +36,7 @@
     "ore": "feedback:emerald_ore",
     "deepslate_ore": "feedback:deepslate_emerald_ore"
   },
-  "enchantability": 12,
+  "attuning_elements": {"ember": [15, 15], "brine": [15, 15], "loam": [15, 15], "zephyr": [15, 15], "fulgur": [15, 15], "anima": [45, 15], "umbra": [35, 15]},
   "corrosion_resistance": 1,
   "toxicity": 0.3,
   "molten": {

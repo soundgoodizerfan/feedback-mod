@@ -37,6 +37,5 @@
     "polished": "minecraft:polished_basalt",
     "smooth": "minecraft:smooth_basalt"
   },
-  "toxicity": 0,
-  "enchantability": 5
+  "toxicity": 0
 }

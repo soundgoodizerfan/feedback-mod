@@ -33,7 +33,6 @@
     "reflectivity": 0.7
   },
   "corrosion_resistance": 1.0,
-  "enchantability": 3,
   "forms": {
     "sponge": "feedback:osmium_sponge",
     "dust": "feedback:osmium_powder",

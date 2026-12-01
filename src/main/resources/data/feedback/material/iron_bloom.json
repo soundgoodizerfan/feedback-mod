@@ -87,7 +87,6 @@
   },
   "corrosion_resistance": 0.2,
   "toxicity": 0,
-  "enchantability": 8,
   "electrical": {
     "conductivity": 0.03,
     "drop": 1.67,

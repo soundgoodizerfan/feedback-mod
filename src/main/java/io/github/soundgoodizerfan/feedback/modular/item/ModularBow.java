@@ -48,7 +48,7 @@ public class ModularBow extends net.minecraft.world.item.BowItem implements Modu
 
     @Override
     public int getEnchantmentValue(ItemStack stack) {
-        return ModularStacks.enchantability(stack, 1);
+        return 1;
     }
 
     @Override

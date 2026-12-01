@@ -47,5 +47,5 @@
     "density": 0.99,
     "shear_thickening": 4
   },
-  "enchantability": 15
+  "attuning_elements": {"ember": [15, 15], "brine": [50, 15], "loam": [15, 15], "zephyr": [40, 15], "fulgur": [15, 15], "anima": [15, 15], "umbra": [15, 15]}
 }

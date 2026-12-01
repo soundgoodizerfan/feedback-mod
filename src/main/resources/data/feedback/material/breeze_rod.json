@@ -13,7 +13,7 @@
     "friction": 0.4,
     "abrasiveness": 0.147
   },
-  "enchantability": 20,
+  "attuning_elements": {"ember": [10, 10], "brine": [10, 10], "loam": [10, 10], "zephyr": [70, 35], "fulgur": [10, 10], "anima": [10, 10], "umbra": [10, 10]},
   "forms": {
     "rod": "minecraft:breeze_rod"
   },

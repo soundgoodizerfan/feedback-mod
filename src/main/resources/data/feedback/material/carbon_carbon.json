@@ -31,7 +31,6 @@
     "density": 1.62,
     "shear_thickening": 0
   },
-  "enchantability": 4,
   "electrical": {
     "conductivity": 0.006,
     "drop": 8

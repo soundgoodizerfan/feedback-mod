@@ -75,7 +75,7 @@
     "chainmail_boots": "minecraft:chainmail_boots",
     "burnt": "feedback:burnt_iron"
   },
-  "enchantability": 14,
+  "attuning_elements": {"ember": [15, 15], "brine": [15, 15], "loam": [40, 15], "zephyr": [15, 30], "fulgur": [30, 40], "anima": [15, 15], "umbra": [15, 15]},
   "attuning": {
     "temperature": 700,
     "lock": 480,

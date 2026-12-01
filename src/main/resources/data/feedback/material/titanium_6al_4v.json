@@ -47,7 +47,6 @@
   },
   "ampacity": 0.151,
   "corrosion_resistance": 1.0,
-  "enchantability": 11,
   "toxicity": 0.3,
   "composition": {
     "feedback:titanium": 0.9,

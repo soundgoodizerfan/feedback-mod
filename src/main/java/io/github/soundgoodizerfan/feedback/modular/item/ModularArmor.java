@@ -46,7 +46,7 @@ public class ModularArmor extends net.minecraft.world.item.ArmorItem implements 
 
     @Override
     public int getEnchantmentValue(ItemStack stack) {
-        return ModularStacks.enchantability(stack, 1);
+        return 1;
     }
 
     @Override

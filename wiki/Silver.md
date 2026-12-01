@@ -20,7 +20,7 @@ Silver comes from argentite (80% silver), which fills its own silver lode in the
 | Conductivity | 1.05 |
 | Corrosion resistance | 0.95 |
 
-Silver is a better conductor of both current and heat than copper, and it is soft. It carries the **smite** perk: a weapon part made of silver deals +2.5 damage against the undead ([Material Perks](Material_Perks.md#silver)). Silver holds two enchantment effects, one fewer than gold ([Enchanting Table](Enchanting_Table.md#how-strong-and-how-many)).
+Silver is a better conductor of both current and heat than copper, and it is soft. It carries the **smite** perk: a weapon part made of silver deals +2.5 damage against the undead ([Material Perks](Material_Perks.md#silver)). Its largest [attunement capacities](Materials.md#attunement-capacity) are written Fulgur and written Anima.
 
 ## What it is used in
 

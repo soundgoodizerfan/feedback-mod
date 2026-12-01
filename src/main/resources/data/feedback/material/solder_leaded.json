@@ -68,6 +68,5 @@
   "perks": {
     "toxic": 1
   },
-  "toxicity": 0.8,
-  "enchantability": 8
+  "toxicity": 0.8
 }

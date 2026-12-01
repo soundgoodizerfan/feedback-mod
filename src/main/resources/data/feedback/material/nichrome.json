@@ -43,7 +43,6 @@
   },
   "ampacity": 0.135,
   "corrosion_resistance": 0.95,
-  "enchantability": 8,
   "toxicity": 0.5,
   "composition": {
     "feedback:nickel": 0.8,

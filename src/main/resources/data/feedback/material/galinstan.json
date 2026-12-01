@@ -43,7 +43,6 @@
   },
   "ampacity": 0.0101,
   "corrosion_resistance": 0.5,
-  "enchantability": 4,
   "toxicity": 0.3,
   "composition": {
     "feedback:gallium": 0.685,

@@ -45,7 +45,6 @@
   },
   "ampacity": 0.115,
   "corrosion_resistance": 0.1,
-  "enchantability": 6,
   "forms": {
     "dust": "feedback:rare_earth_magnet_powder",
     "green_compact": "feedback:rare_earth_magnet_green_compact"

@@ -46,7 +46,6 @@
   },
   "ampacity": 0.275,
   "corrosion_resistance": 0.8,
-  "enchantability": 9,
   "toxicity": 0.3,
   "composition": {
     "feedback:copper": 0.78,

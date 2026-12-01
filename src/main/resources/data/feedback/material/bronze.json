@@ -1,7 +1,7 @@
 {
   "fastener": 2,
   "color": "#b8864b",
-  "enchantability": 9,
+  "attuning_elements": {"ember": [10, 10], "brine": [30, 10], "loam": [35, 10], "zephyr": [10, 10], "fulgur": [10, 10], "anima": [10, 10], "umbra": [10, 10]},
   "kind": "metal",
   "traits": [
     "alloy"

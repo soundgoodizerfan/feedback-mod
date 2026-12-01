@@ -55,7 +55,7 @@
     "nugget": "born_in_chaos_v1:dark_metal_nugget",
     "block": "born_in_chaos_v1:dark_metal_block"
   },
-  "enchantability": 14,
+  "attuning_elements": {"ember": [5, 5], "brine": [5, 5], "loam": [30, 5], "zephyr": [5, 5], "fulgur": [5, 5], "anima": [5, 50], "umbra": [5, 35]},
   "attuning": {
     "temperature": 800,
     "lock": 576,

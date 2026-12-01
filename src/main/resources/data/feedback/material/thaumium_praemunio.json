@@ -58,7 +58,7 @@
     "feedback:iron": 0.94,
     "feedback:essentia_praemunio": 0.06
   },
-  "enchantability": 14,
+  "attuning_elements": {"ember": [15, 15], "brine": [15, 15], "loam": [25, 70], "zephyr": [15, 15], "fulgur": [15, 15], "anima": [15, 55], "umbra": [15, 30]},
   "attuning": {
     "temperature": 700,
     "lock": 520,

@@ -44,7 +44,6 @@
   },
   "ampacity": 0.335,
   "corrosion_resistance": 0.5,
-  "enchantability": 4,
   "toxicity": 0.1,
   "composition": {
     "feedback:aluminium": 0.985,

@@ -35,7 +35,6 @@
     "reflectivity": 0.3
   },
   "corrosion_resistance": 1.0,
-  "enchantability": 2,
   "toxicity": 0.7,
   "electrical": {
     "conductivity": 1e-06,
