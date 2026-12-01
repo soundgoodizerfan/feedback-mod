@@ -218,6 +218,8 @@ public class DynamotorBlockEntity extends ElectricNode implements ThermalBody, W
             setChanged();
         }
         Heat.tick(this, ambient, ambient, false);
+        if (host != null)
+            tickServer();
     }
 
     // --- the shaft ------------------------------------------------------------------------------
@@ -257,10 +259,20 @@ public class DynamotorBlockEntity extends ElectricNode implements ThermalBody, W
     }
 
     /** The rotation node on the shaft face whose own axle points at this block, or null. */
+    /** The machine this motor is flanged onto as a Motor Fitting; null for a placed block. */
+    private RotationNode host;
+
+    /** Makes this a motor fitted to {@code machine}: it turns that shaft and the run's resolve steps it. */
+    public void mountedOn(RotationNode machine) {
+        host = machine;
+    }
+
     @Nullable
     private RotationNode shaft() {
         if (level == null)
             return null;
+        if (host != null)
+            return host;
         Direction facing = getBlockState().getValue(DynamotorBlock.FACING);
         BlockPos at = worldPosition.relative(facing);
         if (!level.isLoaded(at))

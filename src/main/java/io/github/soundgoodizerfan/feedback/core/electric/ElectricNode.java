@@ -63,6 +63,25 @@ public abstract class ElectricNode extends BlockEntity implements ElectricMember
         super(type, pos, state);
     }
 
+    // --- mounted as a fitting -------------------------------------------------------------------
+
+    @Nullable
+    private Direction mountFace;
+
+    /**
+     * Marks this node as an adapter fitting on a machine ({@code fitting/adapter/Adapters}): it shares the host's position and joins
+     * the line only across {@code face}.
+     */
+    public void mount(Direction face) {
+        mountFace = face;
+    }
+
+    /** The one face a fitted node touches the line across; null for a block, which touches on all six. */
+    @Nullable
+    public Direction mountFace() {
+        return mountFace;
+    }
+
     // --- the reading --------------------------------------------------------------------------
 
     /** The run's band at this node; LV when nothing arrives (read with {@link #getPacketEu}). */

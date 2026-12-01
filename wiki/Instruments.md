@@ -17,7 +17,7 @@ Every reading has a limit, shown in the last column. Sorted by what they measure
 | [Cook Probe](#cook-probe) | How far a food has cooked and charred, and its water | Nearest 0.1% |
 | [Thermometer](#thermometer) | Temperature of items and blocks | 25 Tu steps |
 | [Pyrometer](Optics.md#pyrometer) | Temperature of a vessel up to 24 blocks away | 10 Tu steps |
-| [Temperature Sensor](#temperature-sensor) | Temperature of a crucible or Improved Furnace, to a program | 10 Tu steps |
+| [Temperature Sensor](#temperature-sensor) | Temperature of a crucible, Improved Furnace or Improved Blast Furnace, to a program | 10 Tu steps |
 | [Pressure Gauge](#pressure-gauge) | Pressure in a boiler, vessel, pipe or tank | 0.5 Pu steps |
 | [Electroscope](#electroscope) | Band of a live line | Whole bands |
 | [Galvanometer](#galvanometer) | Current | 0.25 A steps |
@@ -174,7 +174,7 @@ feedback:thermometer
 Carry it anywhere in your inventory; you do not need to hold it.
 
 - Hot **items** show a temperature in Tu on their tooltip instead of a color word.
-- **Crucibles**, cable, the Improved Furnace and other open blocks show a figure in Jade.
+- **Crucibles**, cable, the Improved Furnace, the Improved Blast Furnace and other open blocks show a figure in Jade.
 - **Right-click** any hot block, even a **sealed** furnace, to take one reading through the door. Sealed furnaces cannot be *watched* (Jade says *"Sealed - cannot be measured"*), but you can always check them by hand.
 
 It reads in steps of **25 Tu**. Steel's window is 60 Tu wide, about two steps. For finer readings, and readings a Controller can use, bolt on a [Temperature Sensor](#temperature-sensor); for distance, use the [Pyrometer](Optics.md#pyrometer). A circuit can narrow the step ([below](#fitting-a-circuit)).
@@ -187,7 +187,7 @@ A thermometer you bolt onto a vessel so it reads all the time, and so a [Control
 feedback:temperature_sensor
 ```
 
-Right-click a face of a [Crucible](Crucible.md) or an **Improved Furnace** with it. It attaches to that side; one sensor per face, and it shows on that face as a short probe on a collar. It does not attach to the sealed [furnaces](Furnaces.md) (Furnace, Smoker, Crude Blast Furnace, Kiln, Annealing Furnace): they have no opening for it.
+Right-click a face of a [Crucible](Crucible.md), an **Improved Furnace** or an **Improved Blast Furnace** with it. It attaches to that side; one sensor per face (a face holding a [Coil Fitting](Coil_Fitting.md) or [Motor Fitting](Motor_Fitting.md) takes none), and it shows on that face as a short probe on a collar. It does not attach to the sealed [furnaces](Furnaces.md) (Furnace, Smoker, Crude Blast Furnace, Kiln, Annealing Furnace): they have no opening for it.
 
 Link it to the Controller with a [Data Connector](Data_Connector.md) and read it with an *Input* card of signal *Temperature* on the [Programmer](Programming.md), then compare the reading with *Greater Than* / *Less Than*. It reads in steps of **10 Tu**, fine enough to hold steel's 60 Tu window.
 

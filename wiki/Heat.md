@@ -176,11 +176,12 @@ Batch **progress** pauses while you're away. It picks up where it left off, at t
 | [Firebox](Firebox.md) | Burns fuel under a crucible or boiler |
 | [Fluid Burner](Fluid_Burner.md) | Burns liquid or gas fuel under a vessel |
 | [Heating Coil](Heating_Coil.md) | Electric heat next to a vessel |
+| [Coil Fitting](Coil_Fitting.md) | A heating coil clamped on a furnace, crucible or boiler |
 | [Star Burner](Star_Burner.md) | A Nether Star heating a vessel, always on |
 | [Induction](Induction.md) | Electric heat by field: a coil for a metal melt, a stove for magnetic cookware, a coil for a forging workpiece |
 | [Arc Furnace](Arc_Furnace.md) | An electric arc over a large melt, hot enough for tungsten |
 | [Crucible](Crucible.md) | The open, measurable vessel for steel, melting and alloys |
-| [Furnaces](Furnaces.md) | Furnace, Smoker, Crude Blast Furnace, Improved Furnace, Kiln, Annealing Furnace |
+| [Furnaces](Furnaces.md) | Furnace, Smoker, Crude Blast Furnace, Improved Blast Furnace, Improved Furnace, Kiln, Annealing Furnace |
 | [Powered Bellows](Powered_Bellows.md) | Makes a fire hotter |
 | [Hand Bellows](Hand_Bellows.md) | Makes a fire hotter, worked by hand |
 | [Insulation](Insulation.md) / [Damper](Damper.md) | Keep heat in / let heat out |

@@ -122,6 +122,8 @@ public class CoilBlockEntity extends ElectricNode implements ThermalBody, HeatSo
         }
         if (powered)
             Heat.warm(this, eu * amps * figures.get("Work", ElectricMachineTuning.COIL_WORK_PER_EU) * condition);
+        if (host != null)
+            tickServer();
     }
 
     /** The hottest the element runs without wearing: its metal's service temperature, a copper element's for a coil built from nothing. */
@@ -129,14 +131,24 @@ public class CoilBlockEntity extends ElectricNode implements ThermalBody, HeatSo
         return new Tu(figures.get("ServiceTu", 300f));
     }
 
+    /** The vessel this element is clamped to as a Coil Fitting; null for a placed block. */
+    private ThermalBody host;
+
+    /** Makes this an element fitted to {@code vessel}: it heats that alone and the run's resolve steps it. */
+    public void mountedOn(ThermalBody vessel) {
+        host = vessel;
+    }
+
     public void tickServer() {
         if (level == null)
             return;
-        HeatSource.radiate(this);
+        if (host == null)
+            HeatSource.radiate(this);
         Tu ambient = AmbientTable.at(level);
+        ThermalBody above = host != null ? host
+                : level.getBlockEntity(worldPosition.relative(heatFacing())) instanceof ThermalBody body ? body : null;
         // What the body above takes in its own Heat.tick, under the same condition it applies.
-        if (temperature > ambient.value()
-                && level.getBlockEntity(worldPosition.relative(heatFacing())) instanceof ThermalBody load)
+        if (temperature > ambient.value() && above instanceof ThermalBody load)
             Heat.warm(this, -ThermalTuning.FIRE_CONDUCTANCE.workPerTickPerTu()
                     * (temperature - load.getTemperature().value()));
         Heat.tick(this, ambient, ambient, false);

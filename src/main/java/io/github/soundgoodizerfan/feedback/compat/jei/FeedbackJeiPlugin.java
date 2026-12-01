@@ -514,6 +514,8 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, FItems.INTERFEROMETER.get(), "interferometer");
         info(registration, FItems.CLEANING_ROD.get(), "cleaning_rod");
         info(registration, FItems.VIS_COIL.get(), "vis_coil");
+        info(registration, io.github.soundgoodizerfan.feedback.registry.FModular.COIL_FITTING.get(), "coil_fitting");
+        info(registration, io.github.soundgoodizerfan.feedback.registry.FModular.MOTOR_FITTING.get(), "motor_fitting");
         // Thaumaturge's wand parts made of Feedback's materials, when that mod is loaded: one note each.
         if (net.neoforged.fml.ModList.get().isLoaded("thaumaturge"))
             for (String id : thaumaturgeWandParts()) {

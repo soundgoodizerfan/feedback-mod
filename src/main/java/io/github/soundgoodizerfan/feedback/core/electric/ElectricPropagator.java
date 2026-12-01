@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.core.electric;
 
+import io.github.soundgoodizerfan.feedback.core.rotation.RotationNode;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
@@ -226,6 +227,12 @@ public final class ElectricPropagator {
                 add(out, node);
         else if (be instanceof ElectricNode node)
             add(out, node);
+        else if (be instanceof RotationNode host)
+            for (Direction side : host.adapters().sides()) {
+                ElectricNode fitted = host.adapters().node(side);
+                if (fitted != null)
+                    add(out, fitted);
+            }
         return out;
     }
 
@@ -240,6 +247,8 @@ public final class ElectricPropagator {
      * face of a cell beside it.
      */
     private static void neighbours(Level level, ElectricNode node, Direction face, List<ElectricNode> out) {
+        if (node.mountFace() != null && node.mountFace() != face)
+            return;
         BlockPos pos = node.getBlockPos();
         MicroCellBlockEntity home = level.getBlockEntity(pos) instanceof MicroCellBlockEntity cell ? cell : null;
         int voxel = home == null ? -1 : home.voxelOf(node);
@@ -265,5 +274,11 @@ public final class ElectricPropagator {
                         add(out, other);
         } else if (be instanceof ElectricNode other)
             add(out, other);
+        else if (be instanceof RotationNode host) {
+            // A fitting on the face of a machine that looks this way.
+            ElectricNode fitted = host.adapters().node(face.getOpposite());
+            if (fitted != null)
+                add(out, fitted);
+        }
     }
 }

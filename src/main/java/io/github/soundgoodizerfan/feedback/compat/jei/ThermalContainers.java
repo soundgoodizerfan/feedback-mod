@@ -88,7 +88,7 @@ final class ThermalContainers {
             if (need <= ElectricMachineTuning.ARC_MAX_TU.value())
                 out.add(FItems.ARC_HEARTH.get());
         }
-        for (var item : List.of(FItems.FURNACE, FItems.SMOKER, FItems.BLAST_FURNACE, FItems.IMPROVED_FURNACE, FItems.KILN,
+        for (var item : List.of(FItems.FURNACE, FItems.SMOKER, FItems.BLAST_FURNACE, FItems.IMPROVED_BLAST_FURNACE, FItems.IMPROVED_FURNACE, FItems.KILN,
                 FItems.ANNEALING_FURNACE, FItems.PUDDLING_FURNACE)) {
             Block block = item.get().getBlock();
             if (!(block instanceof ThermalVesselBlock vessel))

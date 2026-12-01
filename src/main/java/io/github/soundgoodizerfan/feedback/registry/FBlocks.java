@@ -1202,6 +1202,16 @@ public class FBlocks {
                     .lightLevel(state -> Math.max(state.getValue(ThermalVesselBlock.LIT) ? 13 : 0, state.getValue(io.github.soundgoodizerfan.feedback.core.thermal.Incandescence.GLOW))),
                     VesselKind.BLAST_FURNACE));
 
+    /** The steel Blast Furnace: {@code VesselKind.IMPROVED_BLAST_FURNACE}. */
+    public static final DeferredBlock<ThermalVesselBlock> IMPROVED_BLAST_FURNACE = BLOCKS.register("improved_blast_furnace",
+            () -> new ThermalVesselBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(3.5f)
+                    .sound(SoundType.METAL)
+                    .requiresCorrectToolForDrops()
+                    .lightLevel(state -> Math.max(state.getValue(ThermalVesselBlock.LIT) ? 13 : 0, state.getValue(io.github.soundgoodizerfan.feedback.core.thermal.Incandescence.GLOW))),
+                    VesselKind.IMPROVED_BLAST_FURNACE));
+
     /** The steel-tier upgrade to the plain Furnace's mediocrity -- steadier, lower-loss, and the
      * one appliance-family vessel that actually carries a thermowell. See {@code
      * VesselTuning#IMPROVED_FURNACE_MASS}. */

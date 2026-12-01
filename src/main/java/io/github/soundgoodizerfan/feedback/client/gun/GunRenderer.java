@@ -181,6 +181,9 @@ public final class GunRenderer extends BlockEntityWithoutLevelRenderer {
         float tilt = flat && view.longGun() ? 30f : flat ? 8f : 0f;
         // A diagonal holds about 1.3 of the square's side for a slim gun.
         float room = flat ? (view.longGun() ? 1.25f : 0.92f) : context == ItemDisplayContext.GROUND ? 0.75f : 0.7f;
+        // A caster is deep for its length (tank over grip), so it takes less of the diagonal.
+        if (flat && view.action().equals("caster"))
+            room *= 0.8f;
         float s = room / Math.max(length, height * 1.6f);
         if (flat)
             pose.mulPose(Axis.ZP.rotationDegrees(tilt));

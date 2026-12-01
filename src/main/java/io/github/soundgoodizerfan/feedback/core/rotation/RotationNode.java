@@ -269,13 +269,25 @@ public abstract class RotationNode extends BlockEntity implements RotationMember
         return visualAngle + liveRpm() * DEGREES_PER_TICK_PER_RPM * partialTick;
     }
 
+    // --- adapter fittings -------------------------------------------------------------------
+
+    /** The adapter fittings on this machine: a coil that heats it, a motor that turns it. */
+    private final io.github.soundgoodizerfan.feedback.fitting.adapter.Adapters adapters =
+            new io.github.soundgoodizerfan.feedback.fitting.adapter.Adapters(this);
+
+    public io.github.soundgoodizerfan.feedback.fitting.adapter.Adapters adapters() {
+        return adapters;
+    }
+
     // --- lifecycle --------------------------------------------------------------------------
 
     @Override
     public void onLoad() {
         super.onLoad();
-        if (level != null && !level.isClientSide)
+        if (level != null && !level.isClientSide) {
             RotationPropagator.onAdded(level, worldPosition, this);
+            adapters.start();
+        }
     }
 
     /** Set by chunk unload, so setRemoved does not mistake an unload for the block being broken. */
@@ -292,6 +304,11 @@ public abstract class RotationNode extends BlockEntity implements RotationMember
         // Unload: leave the network without rebuilding, which could break blocks and load chunks.
         // Create's KineticBlockEntity makes the same distinction.
         if (level != null && !level.isClientSide) {
+            // Broken, not unloaded and not carried off as part of a moving build: the fittings fall off.
+            if (!unloaded && !io.github.soundgoodizerfan.feedback.machine.bearing.BlockMoves.active()
+                    && !level.getBlockState(worldPosition).is(getBlockState().getBlock()))
+                adapters.drops().forEach(stack -> net.minecraft.world.level.block.Block.popResource(level, worldPosition, stack));
+            adapters.stop(unloaded);
             if (!unloaded)
                 RotationPropagator.onRemoved(level, worldPosition, this);
             else if (getNetwork() != null)
@@ -319,6 +336,7 @@ public abstract class RotationNode extends BlockEntity implements RotationMember
         tag.putFloat("Ratio", ratio);
         tag.putFloat("CapacitySu", networkCapacitySu);
         tag.putFloat("LoadSu", networkLoadSu);
+        adapters.save(tag, registries);
     }
 
     @Override
@@ -329,6 +347,7 @@ public abstract class RotationNode extends BlockEntity implements RotationMember
         ratio = tag.contains("Ratio") ? tag.getFloat("Ratio") : 1f;
         networkCapacitySu = tag.getFloat("CapacitySu");
         networkLoadSu = tag.getFloat("LoadSu");
+        adapters.load(tag, registries);
     }
 
     // --- client sync ------------------------------------------------------------------------

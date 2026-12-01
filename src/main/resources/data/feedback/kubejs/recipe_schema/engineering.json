@@ -58,6 +58,12 @@
 			"role": "other",
 			"type": "boolean",
 			"optional": true
+		},
+		{
+			"name": "carries_part",
+			"role": "other",
+			"type": "boolean",
+			"optional": true
 		}
 	],
 	"unique": ["result"],

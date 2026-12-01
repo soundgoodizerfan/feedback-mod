@@ -139,6 +139,10 @@ Feedback's version of a [replaced vanilla block](#vanilla-blocks-in-other-mods-r
 - Research that asks for an enchanted book, such as one with Silk Touch, accepts a [Rite](Enchanting_Table.md#rites) of the matching attunement when its quality is high enough for the asked level. The research page shows that rite.
 - The golem press multiblock takes Feedback's [Anvil](Anvil.md) and a Feedback [Piston](Piston.md) facing up.
 
+### Arcane Workbench items
+
+The [Vis Coil](#vis-coil), [Vis Tap](Vis_Tap.md), [Aura Sensor](Aura_Sensor.md), [Essentia Adapter](Essentia_Adapter.md), [Essentia Vent](Essentia_Vent.md) and [Taint Glaze](Taint_Glaze.md) are made at Thaumaturge's Arcane Workbench after their Thaumonomicon research. They are craftable and listed in JEI and the creative tabs only with Thaumaturge installed.
+
 ### Wand caps and rods
 
 Feedback adds wand parts made of its own materials. They work in Thaumaturge's wand assembly, which offers recipes that combine them with Thaumaturge's own caps and rods.
@@ -150,9 +154,11 @@ A cap's vis cost is lower the better its metal conducts electricity, with silver
 
 ### Vis Coil
 
-The **Vis Coil** is a coil of fine wire on a steel core that holds primal vis. A Thaumaturge recharge pedestal fills it from the aura. The finer the conductor, the more it holds: copper holds the least, silver the most and gold sits between.
+The **Vis Coil** is a coil of fine wire on a steel core that holds primal vis. A Thaumaturge recharge pedestal fills it from the aura. The metal of the wire sets how much it holds.
 
-Make it on the [Engineering Table](Engineering_Table.md) with a driver, in the Electrical II school. Eight fine wire of copper, silver or gold go around a steel rod.
+Complete the **Vis Coil** research in the Thaumonomicon (Auromancy category). It follows Recharge Pedestal and asks you to hand in 8 Fine Copper Wire and 1 Steel Rod. Then make it at Thaumaturge's **Arcane Workbench**, for **25 vis** and 1 Aer and 1 Ordo crystal.
+
+The shaped recipe takes a Vis Resonator, a Steel Rod and 7 fine wire of one metal: copper, silver or gold. A copper coil holds **60 vis**, gold **90** and silver **120**.
 
 ### Essentia and thaumium
 
@@ -655,6 +661,8 @@ Both insulate to **HV**.
 - The Soul Crystal and Soul Dust items are Soul Crystal's gem and dust, and Feedback adds its crystal plate. It is an [Experience](Experience.md) material: an XP Container vial of it has a top level of **40**, higher than echo shard's, and holds more points. Three of either item in a row make three XP Wire, which moves experience faster than echo shard wire and leaks none.
 
 ## Energy Fitting
+
+The Energy Fitting appears in JEI and the creative tabs, and can be made, only when another installed mod has items that store Forge Energy.
 
 The [Energy Fitting](Energy_Fitting.md) is the only Feedback block that exchanges Forge Energy (FE). Placed against another mod's machine that takes FE, it hands that machine FE made from an electrical line's current, at a loss.
 

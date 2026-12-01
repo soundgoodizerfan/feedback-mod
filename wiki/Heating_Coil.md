@@ -33,6 +33,8 @@ The element runs a little hotter than what it's heating, and heats its vessel th
 - **It's steady and controllable.** Its output follows its supply, with no fuel or air to manage.
 - **It isn't hot enough to smelt.** It's for low, precise jobs: tempering, preheating, raising steam. To smelt, use an [Induction Coil](Induction.md#induction-coil) or an [Arc Furnace](Arc_Furnace.md).
 
+A built coil can be made into a [Coil Fitting](Coil_Fitting.md), which mounts on a face of the vessel it heats.
+
 ## The element's limit
 
 The coil holds as hot as its wire metal's service temperature. Above that the element **wears**, faster the further over, down to half condition. A worn element puts out less heat. Wear stops there, and the coil keeps working. A metal with a higher service temperature gives a coil that can run hotter.

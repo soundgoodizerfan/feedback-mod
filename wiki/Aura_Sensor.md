@@ -4,9 +4,9 @@ A pickup coil in a block. It reads the aura of the chunk it stands in and gives 
 
 ## Crafting
 
-```recipe
-feedback:aura_sensor
-```
+Complete the **Aura Sensor** research in the Thaumonomicon (Artifice category). It follows Redstone Relay and asks you to hand in 4 Redstone Dust and 4 Fine Copper Wire. Then make it at Thaumaturge's **Arcane Workbench**, for **25 vis** and 1 Aer and 1 Ordo crystal.
+
+The shaped recipe takes a Thaumometer, 2 Brass Plates and 3 Fine Copper Wire.
 
 ## Using it
 

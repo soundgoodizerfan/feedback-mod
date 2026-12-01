@@ -19,7 +19,7 @@ Place it **touching the crucible** and **touching the thing you want switched**,
 
 Jade shows its state and its **trip temperature**.
 
-It only works on a vessel it can reach, which means a crucible. It can't sense through the sealed walls of the [furnaces](Furnaces.md).
+It only works on a vessel it can reach: a crucible, an Improved Furnace or an Improved Blast Furnace. It can't sense through the sealed walls of the other [furnaces](Furnaces.md#sealed-vs-open).
 
 ## Trip temperature
 

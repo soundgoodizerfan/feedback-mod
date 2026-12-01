@@ -92,6 +92,26 @@ public class FClientSetup {
         // Fittable holders with no renderer of their own draw their fittings through the shared one; a shaft, a vessel and a crucible
         // call FittingRenderer.draw from theirs.
         event.registerBlockEntityRenderer(FBlockEntities.CABLE.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
+        // Shaft machines with nothing else to draw: registered so a motor or coil fitted to one is drawn (AdapterRenderMixin).
+        event.registerBlockEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FBlockEntities.FREEWHEEL.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
+        event.registerBlockEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FBlockEntities.DIFFERENTIAL.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
+        event.registerBlockEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FBlockEntities.GEAR_CUTTER.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
+        event.registerBlockEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FBlockEntities.CREATIVE_CONTROLLER.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
+        event.registerBlockEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FBlockEntities.CREATIVE_ROTATION.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
+        event.registerBlockEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FBlockEntities.DERRICK_BASE.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
+        event.registerBlockEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FBlockEntities.GAS_CENTRIFUGE.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
+        event.registerBlockEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FBlockEntities.MAGMA_HEAD.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
+        event.registerBlockEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FBlockEntities.WELLHEAD.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
+        event.registerBlockEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FBlockEntities.REBOILER.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
+        event.registerBlockEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FBlockEntities.REACTOR.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
+        event.registerBlockEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FBlockEntities.GAS_TURBINE.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
+        event.registerBlockEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FBlockEntities.THRESHER.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
+        event.registerBlockEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FBlockEntities.VACUUM_DRYER.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
+        event.registerBlockEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FBlockEntities.VACUUM_PUMP.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
+        event.registerBlockEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FAutomation.CRUSH_HEAD_ENTITY.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
+        event.registerBlockEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FAutomation.STOKER_ENTITY.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
+        event.registerBlockEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FAutomation.KILN_ZONE_ENTITY.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
+        event.registerBlockEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FVehicles.JET_ENTITY.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.VALVE.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.BOILER.get(), io.github.soundgoodizerfan.feedback.client.render.FittingRenderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.COMPRESSOR.get(), io.github.soundgoodizerfan.feedback.client.render.MachinePartsRenderer.Renderer::new);

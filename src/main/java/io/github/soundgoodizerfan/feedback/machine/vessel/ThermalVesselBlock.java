@@ -150,7 +150,7 @@ public class ThermalVesselBlock extends Block implements EntityBlock, io.github.
             return;
         SoundEvent crackle = switch (kind) {
             case SMOKER -> SoundEvents.SMOKER_SMOKE;
-            case BLAST_FURNACE -> SoundEvents.BLASTFURNACE_FIRE_CRACKLE;
+            case BLAST_FURNACE, IMPROVED_BLAST_FURNACE -> SoundEvents.BLASTFURNACE_FIRE_CRACKLE;
             default -> SoundEvents.FURNACE_FIRE_CRACKLE;
         };
         level.playLocalSound(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, crackle, SoundSource.BLOCKS,

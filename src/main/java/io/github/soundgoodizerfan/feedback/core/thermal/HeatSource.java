@@ -393,6 +393,9 @@ public interface HeatSource {
                 continue;
             best = Math.max(best, ambient.value() + share * (fire - ambient.value()));
         }
+        // An element clamped onto this machine (a Coil Fitting) reaches it whole.
+        if (voxel < 0 && level.getBlockEntity(pos) instanceof io.github.soundgoodizerfan.feedback.core.rotation.RotationNode fitted)
+            best = Math.max(best, fitted.adapters().elementTu());
         HeatTier tier = onFloor(voxel) ? HeatTier.below(level, pos) : null;
         if (tier != null)
             best = Math.max(best, tier.tu().value());

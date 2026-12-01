@@ -6,7 +6,7 @@ The Furnace, Smoker and Blast Furnace each cook one item at a time from an input
 
 ## What Feedback does
 
-Feedback **replaces** the vanilla Furnace, Smoker and Blast Furnace with its own. They belong to a family of seven self-fired furnaces, which differ in **how heavy they are, how well they hold heat and how hot they can get**.
+Feedback **replaces** the vanilla Furnace, Smoker and Blast Furnace with its own. They belong to a family of eight self-fired furnaces, which differ in **how heavy they are, how well they hold heat and how hot they can get**.
 
 Like the vanilla blocks they replace, they are mined with a pickaxe and drop nothing without one.
 
@@ -18,7 +18,7 @@ Every furnace has **nine slots**, all the same, plus a **fuel slot**, and a **he
 
 Each item in the nine slots has [its own temperature](Heat.md#warming-in-a-vessel), shown on its tooltip. A slot holding glowing stock, such as hot metal, shines with a faint bloom in the glow color of that item's heat, and the chamber flickers like fire. A slot shines once its item reaches the faint red band. Sparks lift off glowing stock, more of them the hotter the item, and food slots give off pale puffs of steam once the furnace is above 100 Tu. With reduce motion on, the sparks and steam do not appear.
 
-The Kiln, Annealing Furnace and Improved Furnace screens each have their own look, with panels tiled from the block's own texture: terracotta for the Kiln, brooding brick for the Annealing Furnace, sturdy brick with brass fittings for the Improved Furnace. The Smoker, Crude Blast Furnace and Puddling Furnace panels are lit by firelight along the bottom edge, brighter and flickering as the vessel heats.
+The Kiln, Annealing Furnace and Improved Furnace screens each have their own look, with panels tiled from the block's own texture: terracotta for the Kiln, brooding brick for the Annealing Furnace, sturdy brick with brass fittings for the Improved Furnace. The Smoker, Crude Blast Furnace, Improved Blast Furnace and Puddling Furnace panels are lit by firelight along the bottom edge, brighter and flickering as the vessel heats.
 
 Anything you take out (by hand or by hopper) comes out **at the temperature it has reached** and starts cooling.
 
@@ -44,14 +44,15 @@ Before you have bricks, bury a [Campfire](Campfire.md): cover it on every side, 
 
 The Annealing Furnace tops out at 380 Tu, so it can't overshoot; the Kiln needs watching. JEI shows the condition as *Atmosphere: Sealed: no air*.
 
-## The seven furnaces
+## The eight furnaces
 
 | Furnace | Character |
 | --- | --- |
 | **Furnace** | Light and quick. General purpose. Gets hot enough to burn food if you leave it. |
 | **Smoker** | **Can't get above 170 Tu**, so it can't burn food. Cooks food; too cool for metal. |
 | **Crude Blast Furnace** | Very heavy and very well sealed. Slow to heat, but gets hot and stays steady. Good for ore. |
-| **Improved Furnace** | Between the two. The only furnace with an opening, so a [Temperature Sensor](Instruments.md#temperature-sensor) can be fitted and a controller can watch it. |
+| **Improved Blast Furnace** | Heavier walls than the Crude Blast Furnace and less heat loss, so it heats slower and holds heat longer. Has an opening for a [Temperature Sensor](Instruments.md#temperature-sensor). |
+| **Improved Furnace** | Between the Furnace and the Crude Blast Furnace. Has an opening for a [Temperature Sensor](Instruments.md#temperature-sensor), so a controller can watch it. |
 | **Kiln** | For ceramics and sintered carbides. Tops out at **1330 Tu**: enough for **Firebrick** (1200–1500), short of steel (1350). |
 | **Annealing Furnace** | Tops out at **380 Tu**, inside tempering's 300–400, so it **can't overheat** a tempering batch. Heavy, so it cools slowly. |
 | **[Puddling Furnace](Puddling_Furnace.md)** | A shaft into its back stirs the charge. Turns cast iron into a clean iron bloom. |
@@ -60,6 +61,7 @@ The Annealing Furnace tops out at 380 Tu, so it can't overshoot; the Kiln needs 
 feedback:furnace
 feedback:smoker
 feedback:blast_furnace
+feedback:improved_blast_furnace
 feedback:improved_furnace
 feedback:kiln
 feedback:annealing_furnace
@@ -68,9 +70,9 @@ feedback:puddling_furnace
 
 ## Sealed vs. open
 
-All of them except the Improved Furnace are **sealed**. Jade can't tell you how hot they are (*"Sealed - cannot be measured"*), though it says [what each piece is doing](Heat.md#what-each-piece-is-doing), sensors won't fit, and a [Bimetallic Strip](Bimetallic_Strip.md) can't feel them. You can still right-click one with a [Thermometer](Instruments.md#thermometer) for a one-off reading.
+All of them except the Improved Furnace and the Improved Blast Furnace are **sealed**. Jade can't tell you how hot they are (*"Sealed - cannot be measured"*), though it says [what each piece is doing](Heat.md#what-each-piece-is-doing), sensors won't fit, and a [Bimetallic Strip](Bimetallic_Strip.md) can't feel them. You can still right-click one with a [Thermometer](Instruments.md#thermometer) for a one-off reading.
 
-Automating against temperature takes a [Crucible](Crucible.md) or the Improved Furnace.
+Automating against temperature takes a [Crucible](Crucible.md), the Improved Furnace or the Improved Blast Furnace. A [Coil Fitting](Coil_Fitting.md) heats any furnace by electricity.
 
 ## Sintering
 

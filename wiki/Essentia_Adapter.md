@@ -1,12 +1,12 @@
 # Essentia Adapter
 
-A one-way fitting that turns essentia from a Thaumaturge essentia store into gas. Set beside a reservoir or jar, it fills its own tank with air, steam or hot air. It needs [Thaumaturge](Mod_Compats.md#flux-scrubbing-and-rust); without that mod it does nothing.
+A one-way fitting that turns essentia from a Thaumaturge essentia store into gas. Set beside a reservoir or jar, it fills its own tank with air, steam or hot air. It needs [Thaumaturge](Mod_Compats.md#flux-scrubbing-and-rust); without that mod it cannot be made.
 
 ## Crafting
 
-```recipe
-feedback:essentia_adapter
-```
+Complete the **Essentia Adapter** research in the Thaumonomicon (Alchemy category). It follows Essentia Tubes and asks you to hand in 1 [Valve](Valve.md). Then make it at Thaumaturge's **Arcane Workbench**, for **30 vis** and 1 Aqua and 1 Ordo crystal.
+
+The shaped recipe takes an Essentia Tube, an Essentia Filter, 4 Wrought Iron Plates and a Valve.
 
 ## Using it
 

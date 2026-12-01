@@ -157,7 +157,7 @@ public class FCreativeTabs {
 
     /** Fire and furnaces (hand-fed to powered), crucibles, casting and moulds, then cold. */
     private static final List<DeferredItem<?>> HEAT = of(FItems.CAMPFIRE, FItems.SOUL_CAMPFIRE, FItems.FIREBOX,
-            FItems.HEARTH, FItems.FURNACE, FItems.SMOKER, FItems.BLAST_FURNACE, FItems.IMPROVED_FURNACE,
+            FItems.HEARTH, FItems.FURNACE, FItems.SMOKER, FItems.BLAST_FURNACE, FItems.IMPROVED_BLAST_FURNACE, FItems.IMPROVED_FURNACE,
             FItems.KILN, FItems.ANNEALING_FURNACE, FItems.PUDDLING_FURNACE, FItems.ARC_HEARTH, FItems.ARC_HEAD, FItems.SMELTERY_BRICK, FItems.SMELTERY_BRICKS, FItems.SMELTERY_CONTROLLER, FItems.SMELTERY_FAUCET, FItems.SLAG, FItems.STAR_BURNER, FItems.FUSION_CHAMBER, FItems.FISSION_DEVICE,
             FItems.INDUCTION_STOVE, FItems.REFLOW_OVEN, FModular.BURNER, FModular.BOILER, FModular.HEAT_EXCHANGER,
             FModular.THERMAL_STORE, FModular.CRUCIBLE, FItems.CASTING_BASIN,
@@ -224,7 +224,7 @@ public class FCreativeTabs {
 
     /** Machine tooling and linings: what wears or shields inside a machine. */
     private static final List<DeferredItem<?>> TOOLING = of(FItems.GRINDING_WHEEL,
-            FItems.MAGMA_HEAD, FItems.REFRACTORY_LINING, FItems.INSULATION, FItems.STARTER, FItems.RADIATOR,
+            FItems.MAGMA_HEAD, FModular.COIL_FITTING, FModular.MOTOR_FITTING, FItems.REFRACTORY_LINING, FItems.INSULATION, FItems.STARTER, FItems.RADIATOR,
             FItems.CRYSTAL_HOLDER, FItems.CRYSTAL_BANK, FItems.HEATSINK, FItems.BIMETALLIC_STRIP);
 
     /** Coils, then electrical components, passive to active. */

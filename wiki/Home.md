@@ -56,7 +56,7 @@ Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progre
 
 **Systems and processes:** [Ages](Ages.md) · [Ore Processing](Ore_Processing.md) · [Casting and Alloys](Casting.md)
 
-**Power and transmission:** [Hand Crank](Hand_Crank.md) · [Water Wheel](Water_Wheel.md) · [Steam Engine](Steam_Engine.md) · [Steam Turbine](Steam_Turbine.md) · [Gas Turbine](Gas_Turbine.md) · [Engine](Engine.md) · [Differential](Differential.md) · [Shaft](Shaft.md) · [Winch](Winch.md) · [Bearing](Bearing.md) · [Coupling Sleeve](Coupling_Sleeve.md) · [Rotation Adapter](Rotation_Adapter.md) · [Flywheel](Flywheel.md) · [Cogs and Gearbox](Cogs.md) · [Pulleys and Belt](Pulleys.md) · [Clutch](Clutch.md) · [Transmission](Transmission.md)
+**Power and transmission:** [Hand Crank](Hand_Crank.md) · [Water Wheel](Water_Wheel.md) · [Steam Engine](Steam_Engine.md) · [Steam Turbine](Steam_Turbine.md) · [Gas Turbine](Gas_Turbine.md) · [Engine](Engine.md) · [Differential](Differential.md) · [Shaft](Shaft.md) · [Winch](Winch.md) · [Bearing](Bearing.md) · [Coupling Sleeve](Coupling_Sleeve.md) · [Rotation Adapter](Rotation_Adapter.md) · [Motor Fitting](Motor_Fitting.md) · [Flywheel](Flywheel.md) · [Cogs and Gearbox](Cogs.md) · [Pulleys and Belt](Pulleys.md) · [Clutch](Clutch.md) · [Transmission](Transmission.md)
 
 **Vehicles / Ground and finespace:** [Finespace](Finespace.md) · [Joints](Joints.md) · [Rotary Bearing](Rotary_Bearing.md) · [Ring Gear](Ring_Gear.md) · [Tire](Tire.md) · [Vehicles](Vehicles.md)
 
@@ -80,7 +80,7 @@ Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progre
 
 **Shaping metal:** [Hammer](Hammer.md) · [Crank Linkage](Crank_Linkage.md) · [Mechanical Hammer](Mechanical_Hammer.md) · [Tilt Hammer](Tilt_Hammer.md) · [Mechanical Press](Mechanical_Press.md) · [Rolling Mill](Rolling_Mill.md) · [Machine Heads](Machine_Heads.md) · [Wire Drawer](Wire_Drawer.md) · [Drill Press](Drill_Press.md) · [Lathe](Lathe.md) · [Gear Cutter](Gear_Cutter.md) · [Vice](Vice.md) · [Grinding Wheel](Grinding_Wheel.md)
 
-**Heat / Fires and furnaces:** [Firebox](Firebox.md) · [Hearth](Hearth.md) · [Puddling Furnace](Puddling_Furnace.md) · [Arc Furnace](Arc_Furnace.md) · [Induction](Induction.md) · [Heating Coil](Heating_Coil.md) · [Star Burner](Star_Burner.md) · [Fluid Burner](Fluid_Burner.md) · [Powered Bellows](Powered_Bellows.md) · [Hand Bellows](Hand_Bellows.md)
+**Heat / Fires and furnaces:** [Firebox](Firebox.md) · [Hearth](Hearth.md) · [Puddling Furnace](Puddling_Furnace.md) · [Arc Furnace](Arc_Furnace.md) · [Induction](Induction.md) · [Heating Coil](Heating_Coil.md) · [Coil Fitting](Coil_Fitting.md) · [Star Burner](Star_Burner.md) · [Fluid Burner](Fluid_Burner.md) · [Powered Bellows](Powered_Bellows.md) · [Hand Bellows](Hand_Bellows.md)
 
 **Heat / Vessels and heat flow:** [Crucible](Crucible.md) · [Smeltery](Smeltery.md) · [Molten Metal](Molten_Metal.md) · [Boiler](Boiler.md) · [Thermal Store](Thermal_Store.md) · [Heat Exchanger](Heat_Exchanger.md) · [Thermal Valve](Valve.md#thermal-valve) · [Damper](Damper.md) · [Insulation](Insulation.md) · [Refractory Lining](Refractory_Lining.md)
 

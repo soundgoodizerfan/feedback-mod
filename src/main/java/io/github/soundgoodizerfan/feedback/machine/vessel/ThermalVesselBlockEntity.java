@@ -253,7 +253,10 @@ public class ThermalVesselBlockEntity extends ThermalVesselCore
         if (lit)
             fuelTicksLeft--;
 
-        Heat.tick(this, fireTu, AmbientTable.at(level), lit);
+        // A Coil Fitting on a face is a second fire: the hotter of the two heats the chamber, fuel or none.
+        float element = adapters().elementTu();
+        boolean electric = element > fireTu.value() && element > AmbientTable.at(level).value();
+        Heat.tick(this, electric ? new Tu(element) : fireTu, AmbientTable.at(level), lit || electric);
         // A clamp, not a leak, on purpose: the smoker's low ceiling is the vessel's material limit
         // (philosophy §19, "built as one wall"), and heat past it is lost through a box that
         // cannot hold more. See VesselTuning.SMOKER_CEILING_TU.
