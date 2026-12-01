@@ -70,7 +70,7 @@ public class MixtureCategory implements IRecipeCategory<Mixture> {
             if (trait != null) {
                 // A trait part: any material with the trait, each as its stock.
                 var stacks = materials.entrySet().stream().filter(e -> e.getValue().traits().contains(trait))
-                        .flatMap(e -> e.getValue().items(e.getKey()).values().stream()).map(ItemStack::new).toList();
+                        .flatMap(e -> e.getValue().shownStacks(e.getKey()).stream()).toList();
                 if (!stacks.isEmpty()) {
                     builder.addInputSlot(x, 84).setStandardSlotBackground().addItemStacks(stacks);
                     x += 18;

@@ -23,7 +23,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -33,7 +32,7 @@ import net.minecraft.world.item.ItemStack;
  */
 public class PotionShapeCategory implements IRecipeCategory<PotionShapeCategory.Card> {
 
-    public record Card(PotionShape.Type type, List<Item> plants) {
+    public record Card(PotionShape.Type type, List<ItemStack> plants) {
     }
 
     static final RecipeType<Card> TYPE = RecipeType.create("feedback", "potion_shape", Card.class);
@@ -52,10 +51,10 @@ public class PotionShapeCategory implements IRecipeCategory<PotionShapeCategory.
     public static List<Card> cards(Map<ResourceLocation, Material> materials) {
         List<Card> out = new ArrayList<>();
         for (PotionShape.Type type : PotionShape.Type.values()) {
-            List<Item> plants = new ArrayList<>();
+            List<ItemStack> plants = new ArrayList<>();
             materials.forEach((id, m) -> {
                 if (m.potion().isPresent() && m.potion().get().shape().type() == type)
-                    plants.addAll(m.items(id).values());
+                    plants.addAll(m.shownStacks(id));
             });
             out.add(new Card(type, plants));
         }
@@ -89,7 +88,7 @@ public class PotionShapeCategory implements IRecipeCategory<PotionShapeCategory.
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, Card card, IFocusGroup focuses) {
-        builder.addInputSlot(WIDTH - 19, 1).setStandardSlotBackground().addItemStacks(card.plants().stream().map(ItemStack::new).toList());
+        builder.addInputSlot(WIDTH - 19, 1).setStandardSlotBackground().addItemStacks(card.plants());
     }
 
     @Override
