@@ -200,11 +200,6 @@ public class FRecipes {
             ENDERNET_UPGRADE = SERIALIZERS.register("endernet_upgrade",
                     () -> new SimpleCraftingRecipeSerializer<>(io.github.soundgoodizerfan.feedback.machine.ender.EndernetUpgradeRecipe::new));
 
-    /** A carrier and a dye -> the carrier addressed in that colour. */
-    public static final DeferredHolder<RecipeSerializer<?>, SimpleCraftingRecipeSerializer<io.github.soundgoodizerfan.feedback.machine.tube.CarrierDyeRecipe>>
-            CARRIER_DYE = SERIALIZERS.register("carrier_dye",
-                    () -> new SimpleCraftingRecipeSerializer<>(io.github.soundgoodizerfan.feedback.machine.tube.CarrierDyeRecipe::new));
-
     private FRecipes() {
     }
 

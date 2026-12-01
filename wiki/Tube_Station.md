@@ -14,7 +14,7 @@ The station is a wrought iron plate box with an open copper tube mouth on the si
 
 - **Feed it** with a [Hopper](Hopper.md), or with a [Belt Funnel (Output)](Belt_Modules.md#belt-funnel-output) aimed at it. It has four load slots. It packs a carrier when all four hold something, or after about a second with nothing added, if it has a carrier in stock and the tube at its mouth is empty.
 - **Weight.** The station packs a load whatever it weighs. A carrier too heavy for the [bore](Pneumatic_Tube.md#kinds) sticks in the tube.
-- **Stock it**: use carriers on the station. It holds up to **16** empty, undyed carriers of one kind, and separately one pod. A dyed or loaded carrier is refused.
+- **Stock it**: use carriers on the station. It holds up to **16** empty carriers of one kind with no address, and separately one pod. A carrier dropped by a broken tube keeps its address, and the station refuses it.
 - **Use a dye** to set the address, the color stamped on every carrier it sends. **Sneak with both hands empty** to clear it.
 - Arriving carriers empty into an output buffer that pushes into inventories on every side but the mouth. The empty carrier joins the stock and stays there.
 - A loaded carrier waits in the tube until the output is empty. A carrier or pod the stock cannot take, because it is full or holds the other kind of carrier, waits there too.
@@ -31,13 +31,16 @@ Sorting happens at the station. With a stage set by a **Sort Gauge**, the statio
 feedback:sort_gauge
 ```
 
+Hold the gauge or dye in the main hand.
+
 - **Use the gauge on a station** to add a first stage, then to step the last stage through the bands and on to the next property: magnet, sheen, density, hardness, grip, kind, heat, size. A use after the last size band removes the stage. The gauge stays in your hand.
 - **Sneak and use it** to add a stage, or to clear the stages when full.
-- **Sneak with a dye** to set the address for units that are in the band. A plain dye sets the address for everything else.
+- **Sneak and use a dye** on a station with a stage to set the **in-band address**, for units that are in the band. With no stage, this sets the plain address.
+- **Use a dye** without sneaking to set the address for everything else.
 
 ## Sorting Station
 
-A station with up to three sort stages. Each stage reads one of the gauge's properties, and a unit must pass it: an electromagnet reads magnetism, an optical head sheen, a weigher density and size, a spark and flame test kind, and a plain reader hardness, grip and heat. A unit that passes every stage goes to the in-band address; a unit it cannot place goes to the **reject address** (an off-hand dye sets it). It runs at the pace of its slowest stage: a weigher is the slowest, then the optical head, and the others are the quickest.
+A station with up to three sort stages. Each stage reads one of the gauge's properties, and a unit must pass it: an electromagnet reads magnetism, an optical head sheen, a weigher density and size, a spark and flame test kind, and a plain reader hardness, grip and heat. A unit that passes every stage goes to the in-band address; a unit it cannot place goes to the **reject address**. To set that, hold a dye in the off hand with the main hand empty and use the station without sneaking. It runs at the pace of its slowest stage: a weigher is the slowest, then the optical head, and the others are the quickest.
 
 ```recipe
 feedback:sorting_station

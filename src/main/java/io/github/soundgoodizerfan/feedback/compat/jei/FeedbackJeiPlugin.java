@@ -127,7 +127,6 @@ public class FeedbackJeiPlugin implements IModPlugin {
                 io.github.soundgoodizerfan.feedback.item.HotToolRecipe.class, new HotToolCraftingExtension());
         ElectronicsCrafting.register(registration);
         registration.getCraftingCategory().addExtension(io.github.soundgoodizerfan.feedback.machine.ender.EnderPairRecipe.class, new EnderPairCraftingExtension());
-        registration.getCraftingCategory().addExtension(io.github.soundgoodizerfan.feedback.machine.tube.CarrierDyeRecipe.class, new CarrierDyeCraftingExtension());
         registration.getCraftingCategory().addExtension(io.github.soundgoodizerfan.feedback.machine.ender.DataPairRecipe.class, new EndernetCraftingExtensions.Pair());
         registration.getCraftingCategory().addExtension(io.github.soundgoodizerfan.feedback.machine.ender.EndernetUpgradeRecipe.class, new EndernetCraftingExtensions.Upgrade());
         CodeRecipeExamples.register(registration);
