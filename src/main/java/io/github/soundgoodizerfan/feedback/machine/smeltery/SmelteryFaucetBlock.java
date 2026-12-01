@@ -23,8 +23,9 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
- * A faucet set into a smeltery wall, spout turned out: open, it pours at a fixed rate into whatever takes a melt in the cell below its
- * outer face (a casting basin, or any fluid handler). A switch, not a dial: a click, or a redstone signal, opens or shuts it.
+ * A faucet set against a {@link SmelteryDrainBlock}, spout turned out: open, it reads the melt through the drain behind it and pours at a
+ * fixed rate into whatever takes a melt in the cell directly below it (a casting basin or table, or any fluid handler). A switch, not a dial:
+ * a click, or a redstone signal, opens or shuts it.
  */
 public class SmelteryFaucetBlock extends Block implements EntityBlock {
 
@@ -43,7 +44,9 @@ public class SmelteryFaucetBlock extends Block implements EntityBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite())
+        // Set against a drain it faces out of the clicked wall; anywhere else, towards the player.
+        Direction face = context.getClickedFace().getAxis().isHorizontal() ? context.getClickedFace() : context.getHorizontalDirection().getOpposite();
+        return defaultBlockState().setValue(FACING, face)
                 .setValue(OPEN, context.getLevel().hasNeighborSignal(context.getClickedPos()));
     }
 

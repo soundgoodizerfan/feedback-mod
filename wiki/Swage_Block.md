@@ -4,13 +4,7 @@ A cast block of one metal that sits in the die slot of a [Smithing Table](Smithi
 
 ## Crafting
 
-The block is cast in a [Casting Basin](Casting.md) from molten metal with a **Swage Block Mold**.
-
-```recipe
-feedback:swage_block_mold
-```
-
-Molten metal of any kind freezes into that metal's Swage Block ([Casting](Casting.md#molds)).
+A Swage Block is a form of a metal, so it works as a pattern at a [Casting Table](Casting_Table.md). Press one into a Clay Blank and the Pressed Mold casts a Swage Block of any metal you pour into it. Pour metal over a Swage Block on the table and the result is a Metal Mold of that shape ([Casting](Casting.md#molds)).
 
 ## Using it
 

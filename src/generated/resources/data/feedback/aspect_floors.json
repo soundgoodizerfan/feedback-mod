@@ -384,20 +384,6 @@
         "aspect": "thaumaturge:metallum"
       }
     ],
-    "feedback:atomising_mold": [
-      {
-        "amount": 5,
-        "aspect": "thaumaturge:fabrico"
-      },
-      {
-        "amount": 2,
-        "aspect": "thaumaturge:vinculum"
-      },
-      {
-        "amount": 2,
-        "aspect": "thaumaturge:terra"
-      }
-    ],
     "feedback:aura_sensor": [
       {
         "amount": 5,
@@ -420,20 +406,6 @@
       {
         "amount": 4,
         "aspect": "thaumaturge:cognitio"
-      }
-    ],
-    "feedback:axe_head_mold": [
-      {
-        "amount": 4,
-        "aspect": "thaumaturge:fabrico"
-      },
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:vinculum"
-      },
-      {
-        "amount": 1,
-        "aspect": "thaumaturge:terra"
       }
     ],
     "feedback:babbitt_block": [
@@ -508,20 +480,6 @@
       {
         "amount": 3,
         "aspect": "thaumaturge:vinculum"
-      }
-    ],
-    "feedback:ball_mold": [
-      {
-        "amount": 4,
-        "aspect": "thaumaturge:fabrico"
-      },
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:vinculum"
-      },
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:terra"
       }
     ],
     "feedback:ballast_tank": [
@@ -1172,20 +1130,6 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
-    "feedback:bullet_mold": [
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:fabrico"
-      },
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:vinculum"
-      },
-      {
-        "amount": 1,
-        "aspect": "thaumaturge:terra"
-      }
-    ],
     "feedback:cadmium_block": [
       {
         "amount": 49,
@@ -1496,6 +1440,20 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:clay_blank": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:vinculum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:terra"
       }
     ],
     "feedback:clutch": [
@@ -2870,48 +2828,6 @@
         "aspect": "thaumaturge:instrumentum"
       }
     ],
-    "feedback:glass_block_mold": [
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:fabrico"
-      },
-      {
-        "amount": 2,
-        "aspect": "thaumaturge:vinculum"
-      },
-      {
-        "amount": 2,
-        "aspect": "thaumaturge:terra"
-      }
-    ],
-    "feedback:glass_bottle_mold": [
-      {
-        "amount": 4,
-        "aspect": "thaumaturge:fabrico"
-      },
-      {
-        "amount": 1,
-        "aspect": "thaumaturge:vinculum"
-      },
-      {
-        "amount": 2,
-        "aspect": "thaumaturge:terra"
-      }
-    ],
-    "feedback:glass_pane_mold": [
-      {
-        "amount": 5,
-        "aspect": "thaumaturge:fabrico"
-      },
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:vinculum"
-      },
-      {
-        "amount": 2,
-        "aspect": "thaumaturge:terra"
-      }
-    ],
     "feedback:graphite_moderator": [
       {
         "amount": 5,
@@ -2988,20 +2904,6 @@
         "aspect": "thaumaturge:perditio"
       }
     ],
-    "feedback:hammer_head_mold": [
-      {
-        "amount": 5,
-        "aspect": "thaumaturge:fabrico"
-      },
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:vinculum"
-      },
-      {
-        "amount": 2,
-        "aspect": "thaumaturge:terra"
-      }
-    ],
     "feedback:hearth": [
       {
         "amount": 5,
@@ -3070,20 +2972,6 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:motus"
-      }
-    ],
-    "feedback:hoe_head_mold": [
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:fabrico"
-      },
-      {
-        "amount": 2,
-        "aspect": "thaumaturge:vinculum"
-      },
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:terra"
       }
     ],
     "feedback:hydride_bed": [
@@ -3210,20 +3098,6 @@
       {
         "amount": 2,
         "aspect": "thaumaturge:machina"
-      }
-    ],
-    "feedback:ingot_mold": [
-      {
-        "amount": 5,
-        "aspect": "thaumaturge:fabrico"
-      },
-      {
-        "amount": 1,
-        "aspect": "thaumaturge:vinculum"
-      },
-      {
-        "amount": 2,
-        "aspect": "thaumaturge:terra"
       }
     ],
     "feedback:instrument_bag": [
@@ -4500,20 +4374,6 @@
         "aspect": "thaumaturge:machina"
       }
     ],
-    "feedback:pickaxe_head_mold": [
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:fabrico"
-      },
-      {
-        "amount": 1,
-        "aspect": "thaumaturge:vinculum"
-      },
-      {
-        "amount": 2,
-        "aspect": "thaumaturge:terra"
-      }
-    ],
     "feedback:piston_joint": [
       {
         "amount": 4,
@@ -5440,20 +5300,6 @@
         "aspect": "thaumaturge:motus"
       }
     ],
-    "feedback:rod_mold": [
-      {
-        "amount": 4,
-        "aspect": "thaumaturge:fabrico"
-      },
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:vinculum"
-      },
-      {
-        "amount": 2,
-        "aspect": "thaumaturge:terra"
-      }
-    ],
     "feedback:rolling_mill": [
       {
         "amount": 8,
@@ -5494,20 +5340,6 @@
       {
         "amount": 3,
         "aspect": "thaumaturge:permutatio"
-      }
-    ],
-    "feedback:saw_blade_mold": [
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:fabrico"
-      },
-      {
-        "amount": 2,
-        "aspect": "thaumaturge:vinculum"
-      },
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:terra"
       }
     ],
     "feedback:saw_head": [
@@ -5672,34 +5504,6 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:metallum"
-      }
-    ],
-    "feedback:shovel_head_mold": [
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:fabrico"
-      },
-      {
-        "amount": 2,
-        "aspect": "thaumaturge:vinculum"
-      },
-      {
-        "amount": 1,
-        "aspect": "thaumaturge:terra"
-      }
-    ],
-    "feedback:sickle_head_mold": [
-      {
-        "amount": 5,
-        "aspect": "thaumaturge:fabrico"
-      },
-      {
-        "amount": 2,
-        "aspect": "thaumaturge:vinculum"
-      },
-      {
-        "amount": 2,
-        "aspect": "thaumaturge:terra"
       }
     ],
     "feedback:silica_aerogel_block": [
@@ -8268,20 +8072,6 @@
       {
         "amount": 2,
         "aspect": "thaumaturge:motus"
-      }
-    ],
-    "feedback:tube_mold": [
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:fabrico"
-      },
-      {
-        "amount": 1,
-        "aspect": "thaumaturge:vinculum"
-      },
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:terra"
       }
     ],
     "feedback:tube_station": [

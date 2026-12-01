@@ -7,7 +7,7 @@ The hand tools are the ones you carry and use yourself: a hammer, a file and a d
 - [Hand Drill](#hand-drill): drills a plate held in your other hand.
 - [Hand Knife](Prep_Table.md): cuts food and dough on the Prep Table. Its blade is one piece with a length, a width and a thickness; a harder edge can be set in its edge slot. A knife is a short blade (25 cm or less works in full, and one of 60 cm or more is no knife; a long haft makes it a poorer one). The blade can be forged at the Anvil as a skinning, utility, tanto or bowie blade ([what each does](Tools_and_Weapons.md#blade-shapes)). Made by shaping its blade hot at the [Smithing Table](Smithing_Table.md) or [Anvil](Anvil.md), then putting it together with a handle in a crafting grid.
 - [Mortar](Brewing_Stand.md#mortar): an ingredient of the [Brewing Stand](Brewing_Stand.md), whose bowl crushes plants. Made from a stick and stone in a crafting grid.
-- [Sawblade](Sawblade.md): saws a log or plank block you look at while you hold right-click, and goes in the Stonecutter's saw slot to cut stone and wood. Made by casting a saw blade in a [Saw Blade Mold](Casting.md#tool-part-molds), then putting it together in a crafting grid.
+- [Sawblade](Sawblade.md): saws a log or plank block you look at while you hold right-click, and goes in the Stonecutter's saw slot to cut stone and wood. Made by casting a saw blade in a [mold](Casting.md#molds), then putting it together in a crafting grid.
 - [Spatula](#spatula): flips food in a [Skillet](Skillet.md). Made from a spatula blade shaped from plate, planks or bone (metal is shaped hot), put with a handle.
 - [Wrench](Wrench.md): turns a placed block a quarter turn. Made by hot-hammering four ingots of one hard metal in a crafting grid with a hammer.
 - [Pry Bar](Pry_Bar.md): pries fittings off a machine and lifts nailed or pinned blocks off whole. A pry head on a haft.
@@ -38,7 +38,7 @@ A **Hand Drill** is a bit on a long haft. Shape a **Drill Tip** from a rod or an
 
 Hold the drill in one hand and **one plate** in the other, then **hold right-click**. Each stroke turns the bit into the plate, about every third of a second, until it is a **Drilled Plate**; a harder plate takes more strokes. Letting go hands the plate back as it is. The bit wears one point per stroke, and each stroke makes you a little hungrier.
 
-**The bit must be harder than the plate.** A softer bit cuts nothing. Drilled plates are the stock of the bullet, ball, atomizing and tube molds and of gun parts, so a hand drill opens them before the [Machine Age](Ages.md); the [Drill Press](Drill_Press.md) does the same work on a shaft.
+**The bit must be harder than the plate.** A softer bit cuts nothing. Drilled plates are the stock of gun parts, so a hand drill opens them before the [Machine Age](Ages.md); the [Drill Press](Drill_Press.md) does the same work on a shaft.
 
 The bit comes in two shapes:
 

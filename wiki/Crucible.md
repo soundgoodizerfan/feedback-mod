@@ -54,7 +54,7 @@ Put in the ingredients and hold the temperature inside the band. For example, an
 
 ### Melting
 
-Ores, raw metal and every form a metal comes in (nugget, ingot, plate, rod, foil, wire, block and the rest) melt into the crucible's **tank** once they're hot enough. Fill an [Ingot Mold or Bullet Mold](Casting.md) by right-clicking the crucible with it, or set the crucible above a [Casting Basin](Casting.md#casting-basin) to pour into molds there. Melt two metals in the right proportions and you get an alloy. See [Casting and Alloys](Casting.md).
+Ores, raw metal and every form a metal comes in (nugget, ingot, plate, rod, foil, wire, block and the rest) melt into the crucible's **tank** once they're hot enough. Fill a [mold](Casting.md#molds) by right-clicking the crucible with it, or set the crucible above a [Casting Basin](Casting.md#casting-basin) to pour into molds there. Melt two metals in the right proportions and you get an alloy. See [Casting and Alloys](Casting.md).
 
 Each form pours back the volume it holds: a nugget 16 mB, an ingot 144 mB, a block 1296 mB, and plates, rods and the like by their own size. A bigger piece takes longer to melt through. Scrap, swarf, dust and a whole made part melt back too. Swarf pours nine tenths of its volume (a part of metal filed down at a bench sheds it, and so do the [Lathe](Lathe.md) and other cutting machines); a whole made part pours nineteen twentieths of the metal it holds, a filed part less.
 

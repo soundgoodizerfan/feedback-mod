@@ -110,8 +110,8 @@ public class FCreativeTabs {
     private static final List<DeferredItem<?>> MELEE_AND_DEFENCE = of(FModular.SHIELD, FItems.WHIPLASH,
             FItems.FEEDBACKER, FItems.KNUCKLEBLASTER, FItems.GRAPPLE, FItems.GRAPPLE_WINCH);
 
-    /** Ammunition making: moulds, then the mixing and loading stations, then charges. */
-    private static final List<DeferredItem<?>> AMMUNITION_MAKING = of(FItems.BULLET_MOLD, FItems.BALL_MOLD,
+    /** Ammunition making: the mixing and loading stations, then charges. */
+    private static final List<DeferredItem<?>> AMMUNITION_MAKING = of(
             FWeapons.MIXER_ITEM, FWeapons.RELOADING_PRESS_ITEM, FModular.CHARGE, FWeapons.DEMOLITION_CHARGE_ITEM);
 
     // ---- Food & Farming ----
@@ -158,12 +158,10 @@ public class FCreativeTabs {
     /** Fire and furnaces (hand-fed to powered), crucibles, casting and moulds, then cold. */
     private static final List<DeferredItem<?>> HEAT = of(FItems.CAMPFIRE, FItems.SOUL_CAMPFIRE, FItems.FIREBOX,
             FItems.HEARTH, FItems.FURNACE, FItems.SMOKER, FItems.BLAST_FURNACE, FItems.IMPROVED_BLAST_FURNACE, FItems.IMPROVED_FURNACE,
-            FItems.KILN, FItems.ANNEALING_FURNACE, FItems.PUDDLING_FURNACE, FItems.ARC_HEARTH, FItems.ARC_HEAD, FItems.SMELTERY_BRICK, FItems.SMELTERY_BRICKS, FItems.SMELTERY_CONTROLLER, FItems.SMELTERY_FAUCET, FItems.SLAG, FItems.STAR_BURNER, FItems.FUSION_CHAMBER, FItems.FISSION_DEVICE,
+            FItems.KILN, FItems.ANNEALING_FURNACE, FItems.PUDDLING_FURNACE, FItems.ARC_HEARTH, FItems.ARC_HEAD, FItems.SMELTERY_BRICK, FItems.SMELTERY_BRICKS, FItems.SMELTERY_CONTROLLER, FItems.SMELTERY_DRAIN, FItems.SMELTERY_FAUCET, FItems.SLAG, FItems.STAR_BURNER, FItems.FUSION_CHAMBER, FItems.FISSION_DEVICE,
             FItems.INDUCTION_STOVE, FItems.REFLOW_OVEN, FModular.BURNER, FModular.BOILER, FModular.HEAT_EXCHANGER,
             FModular.THERMAL_STORE, FModular.CRUCIBLE, FItems.CASTING_BASIN,
-            FItems.INGOT_MOLD, FItems.ROD_MOLD, FItems.TUBE_MOLD,FItems.GLASS_BLOCK_MOLD, FItems.GLASS_PANE_MOLD,
-            FItems.GLASS_BOTTLE_MOLD, FItems.PICKAXE_HEAD_MOLD, FItems.AXE_HEAD_MOLD, FItems.SHOVEL_HEAD_MOLD,
-            FItems.HOE_HEAD_MOLD, FItems.SICKLE_HEAD_MOLD, FItems.HAMMER_HEAD_MOLD, FItems.SWAGE_BLOCK_MOLD, FItems.SAW_BLADE_MOLD, FItems.ATOMISING_MOLD,
+            FItems.CASTING_TABLE, FItems.CLAY_BLANK,
             FItems.ICE_BOX, FItems.REFRIGERATION_UNIT, FItems.CRYOCOOLER, FItems.VACUUM_DRYER, FItems.THRESHER,
             FItems.SPENT_BLAZE_ROD, FItems.INERT_BLAZE_DUST);
 
@@ -395,6 +393,17 @@ public class FCreativeTabs {
     private static void fillMachines(CreativeModeTab.Output out) {
         all(out, STATIONS);
         all(out, HEAT);
+        // One metal mold per metal, each with an ingot's cavity as the example.
+        forMaterials((id, material) -> {
+            var ingot = material.items(id).get("ingot");
+            if (ingot == null || material.kind().filter(k -> k == Material.Kind.METAL).isEmpty()
+                    || material.thermal().meltingPoint().isEmpty())
+                return;
+            ItemStack mold = madeOf(FItems.METAL_MOLD, id, "ingot");
+            mold.set(FDataComponents.MOLD_IMPRESSION.get(),
+                    new io.github.soundgoodizerfan.feedback.process.Impression(new ItemStack(ingot), false));
+            out.accept(mold);
+        });
         all(out, METALWORKING);
         all(out, POWER);
         all(out, FLUIDS);

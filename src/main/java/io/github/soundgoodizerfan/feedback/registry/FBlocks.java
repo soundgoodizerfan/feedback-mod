@@ -1530,6 +1530,11 @@ public class FBlocks {
             () -> new io.github.soundgoodizerfan.feedback.machine.smeltery.SmelteryFaucetBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_GRAY).strength(3.5f, 6.0f).sound(SoundType.STONE).requiresCorrectToolForDrops()));
 
+    /** A wall block that gives the smeltery's melt to the faucet set against its outer face (see {@code machine/smeltery}). */
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.smeltery.SmelteryDrainBlock> SMELTERY_DRAIN = BLOCKS.register("smeltery_drain",
+            () -> new io.github.soundgoodizerfan.feedback.machine.smeltery.SmelteryDrainBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GRAY).strength(3.5f, 6.0f).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+
     /** What a spilled melt sets into ({@code process/MoltenBlock}): inert, no value. */
     public static final DeferredBlock<Block> SLAG = BLOCKS.registerSimpleBlock("slag_block",
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(1.5f, 3.0f).sound(SoundType.NETHER_BRICKS).requiresCorrectToolForDrops());
@@ -1580,6 +1585,14 @@ public class FBlocks {
                     .noOcclusion()
                     .replaceable()
                     .randomTicks()));
+    /** One mold on a table: pressed from a pattern into a clay blank, or set round it in metal; takes a pour like the basin. */
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.casttable.CastingTableBlock> CASTING_TABLE = BLOCKS.register("casting_table",
+            () -> new io.github.soundgoodizerfan.feedback.machine.casttable.CastingTableBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .strength(2.0f)
+                    .sound(SoundType.STONE)
+                    .noOcclusion()
+                    .lightLevel(s -> s.getValue(io.github.soundgoodizerfan.feedback.core.thermal.Incandescence.GLOW))));
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.basin.CastingBasinBlock> CASTING_BASIN = BLOCKS.register("casting_basin",
             () -> new io.github.soundgoodizerfan.feedback.machine.basin.CastingBasinBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_ORANGE)

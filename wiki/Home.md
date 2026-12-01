@@ -82,7 +82,7 @@ Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progre
 
 **Heat / Fires and furnaces:** [Firebox](Firebox.md) · [Hearth](Hearth.md) · [Puddling Furnace](Puddling_Furnace.md) · [Arc Furnace](Arc_Furnace.md) · [Induction](Induction.md) · [Heating Coil](Heating_Coil.md) · [Coil Fitting](Coil_Fitting.md) · [Star Burner](Star_Burner.md) · [Fluid Burner](Fluid_Burner.md) · [Powered Bellows](Powered_Bellows.md) · [Hand Bellows](Hand_Bellows.md)
 
-**Heat / Vessels and heat flow:** [Crucible](Crucible.md) · [Smeltery](Smeltery.md) · [Molten Metal](Molten_Metal.md) · [Boiler](Boiler.md) · [Thermal Store](Thermal_Store.md) · [Heat Exchanger](Heat_Exchanger.md) · [Thermal Valve](Valve.md#thermal-valve) · [Damper](Damper.md) · [Insulation](Insulation.md) · [Refractory Lining](Refractory_Lining.md)
+**Heat / Vessels and heat flow:** [Crucible](Crucible.md) · [Smeltery](Smeltery.md) · [Casting Table](Casting_Table.md) · [Molten Metal](Molten_Metal.md) · [Boiler](Boiler.md) · [Thermal Store](Thermal_Store.md) · [Heat Exchanger](Heat_Exchanger.md) · [Thermal Valve](Valve.md#thermal-valve) · [Damper](Damper.md) · [Insulation](Insulation.md) · [Refractory Lining](Refractory_Lining.md)
 
 **Heat / Cooling:** [Radiator Panel](Radiator_Panel.md) · [Condenser](Condenser.md) · [Cryocooler](Cryocooler.md)
 

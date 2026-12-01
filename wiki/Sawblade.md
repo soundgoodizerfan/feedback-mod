@@ -4,7 +4,7 @@ A bare blade, with no handle, that saws logs and planks in your hands and goes i
 
 ## Crafting
 
-Cast a **Saw Blade** in a [Saw Blade Mold](Casting.md#tool-part-molds) from one ingot's worth of any metal the mold takes, or shape one from a metal plate, then put it together in a crafting grid as described in [Tools and Weapons](Tools_and_Weapons.md#putting-one-together). A sawblade also goes in a tool slot of the [Engineering Table](Engineering_Table.md) as its saw. The blade's material sets how long the sawblade lasts.
+Cast a **Saw Blade** in a [mold pressed from a saw blade](Casting.md#molds) from any metal, or shape one from a metal plate, then put it together in a crafting grid as described in [Tools and Weapons](Tools_and_Weapons.md#putting-one-together). A sawblade also goes in a tool slot of the [Engineering Table](Engineering_Table.md) as its saw. The blade's material sets how long the sawblade lasts.
 
 The blade's **edge** takes a gem or a lump such as Diamond Grit, and its **tip** takes a nugget, a gem or a lump such as Diamond Grit. Diamond Grit is the lump form of diamond ([Materials](Materials.md#synthetic-diamond)).
 

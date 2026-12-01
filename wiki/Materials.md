@@ -425,7 +425,7 @@ A glass rod drawn at the [Wire Drawer](Wire_Drawer.md#what-it-makes) becomes fib
 | Silica Glass | 0.0002 |
 | Quartz Glass | 0.0002 |
 
-Every glass casts into a placeable **Block of** that glass in the Block Mold. Vanilla glass and obsidian keep their vanilla blocks.
+Every glass casts into a placeable **Block of** that glass in a mold pressed from a block. Vanilla glass and obsidian keep their vanilla blocks.
 
 ### Uranium glass block
 
@@ -489,7 +489,7 @@ A polymer starts as a **melt**, a hot fluid.
 
 - **Polyester Melt** comes from the Reactor: terephthalic acid and ethylene glycol condensed at 260 to 300 Tu, no pressure needed ([Chemicals](Chemicals.md#polyester-chain)).
 
-Pour a melt into an **Ingot Mold** from a [crucible or ladle](Casting.md) and it sets into an **ingot** (polyethylene at 100 Tu, soul resin at 150, polyester at 255). From the ingot the other forms follow:
+Pour a melt into a mold pressed from an ingot, from a [crucible or ladle](Casting.md) and it sets into an **ingot** (polyethylene at 100 Tu, soul resin at 150, polyester at 255). From the ingot the other forms follow:
 
 | Form | Made by |
 | --- | --- |

@@ -5,7 +5,6 @@ package io.github.soundgoodizerfan.feedback.compat.jei;
 import java.util.ArrayList;
 import java.util.List;
 
-import io.github.soundgoodizerfan.feedback.item.MoldItem;
 import io.github.soundgoodizerfan.feedback.machine.ElectricMachineTuning;
 import io.github.soundgoodizerfan.feedback.machine.vessel.ThermalVesselBlock;
 import io.github.soundgoodizerfan.feedback.machine.vessel.VesselKind;
@@ -35,8 +34,7 @@ final class ThermalContainers {
     static List<ItemLike> of(ThermalProcess p) {
         List<ItemLike> out = new ArrayList<>();
         if (p.freeze().isPresent()) {
-            String shape = p.freeze().get().mold();
-            BuiltInRegistries.ITEM.stream().filter(i -> i instanceof MoldItem mold && mold.shape().equals(shape)).forEach(out::add);
+            out.add(FItems.CASTING_TABLE.get());
             out.add(FItems.CASTING_BASIN.get());
         } else if (p.electrolysis().isPresent()) {
             out.add(FItems.ELECTROLYSER.get());

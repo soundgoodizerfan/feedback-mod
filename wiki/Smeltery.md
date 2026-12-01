@@ -1,6 +1,6 @@
 # Smeltery
 
-A smeltery is a [Crucible](Crucible.md) built as a room: a box of masonry with a **Smeltery Controller** set in its wall. It holds blocks' worth of metal, and a **Smeltery Faucet** pours the melt into a [Casting Basin](Casting.md#casting-basin).
+A smeltery is a [Crucible](Crucible.md) built as a room: a box of masonry with a **Smeltery Controller** set in its wall. It holds blocks' worth of metal. A **Smeltery Drain** in the wall offers the melt to a **Smeltery Faucet**, which pours it into a [Casting Basin](Casting.md#casting-basin) or a [Casting Table](Casting_Table.md).
 
 ## Crafting
 
@@ -9,6 +9,7 @@ A smeltery is a [Crucible](Crucible.md) built as a room: a box of masonry with a
 ```recipe
 feedback:smeltery_brick
 feedback:smeltery_bricks
+feedback:smeltery_drain
 feedback:smeltery_faucet
 feedback:smeltery_controller
 ```
@@ -20,7 +21,7 @@ Build an open-topped box and set the controller into one of its walls with its f
 - The inside is **3 to 9 blocks** wide, **3 to 9** deep and **2 to 9** high.
 - The floor and the four walls are solid blocks, each made of a material that has a service temperature (brick, stone, metal and the like). Smeltery Bricks hold up to **1300 Tu** and pass only half as much heat through as plain brick, so a wall of them keeps more of the fire in.
 - The cells above the floor are air, and the top is open.
-- The controller and the faucet count as wall blocks.
+- The controller and any drains count as wall blocks.
 
 When the box is not whole, the controller does not run and Jade names what is missing.
 
@@ -54,11 +55,16 @@ A smeltery of Smeltery Bricks, at 1300 Tu, melts copper, bronze, brass, gold and
 
 Run hotter than that and the block wears and smokes. The weakest wall block glows white-hot and pulses as it wears, with smoke, sparks and crackle, so you can see which block will fail. When it is spent it breaks, and the melt runs out of the hole and settles into the world as [molten metal](Molten_Metal.md). Someone standing near the hole is burned by it. Replace the weakest block with one that stands more heat, or run the box cooler.
 
+## Drain
+
+A **Smeltery Drain** is set into the wall like any wall block and offers the melt at its outer face. It counts as wall and does not limit the smeltery's temperature.
+
 ## Faucet
 
-Set a Smeltery Faucet into the wall with its spout turned outward. A click or a redstone signal opens it; a second click shuts it. An open faucet pours **144 mB a second** (an ingot's worth) into the [Casting Basin](Casting.md#casting-basin), or any block that takes fluid, in the cell below its outer face. The pour shows as a falling stream with a sound, and a pop where it lands.
+Set a Smeltery Faucet against the outer face of a drain; placing it on that face points its spout outward. It reads the melt through the drain behind it. A click or a redstone signal opens it; a second click shuts it. An open faucet pours **144 mB a second** (an ingot's worth) into the block directly below it: a [Casting Basin](Casting.md#casting-basin), a [Casting Table](Casting_Table.md) or any block that takes fluid. The pour shows as a falling stream with a sound, and a pop where it lands.
 
 ## See also
 
 - [Heat](Heat.md): how vessels warm and cool
 - [Casting and Alloys](Casting.md): molds and alloys
+- [Casting Table](Casting_Table.md): pressing and pouring molds by hand

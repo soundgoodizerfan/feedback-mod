@@ -713,6 +713,12 @@ public class FBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.derrick.WellheadBlockEntity>> WELLHEAD =
             BLOCK_ENTITIES.register("wellhead", () -> BlockEntityType.Builder
                     .of(io.github.soundgoodizerfan.feedback.machine.derrick.WellheadBlockEntity::new, FBlocks.WELLHEAD.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.casttable.CastingTableBlockEntity>> CASTING_TABLE =
+            BLOCK_ENTITIES.register("casting_table", () -> BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.machine.casttable.CastingTableBlockEntity::new, FBlocks.CASTING_TABLE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.smeltery.SmelteryDrainBlockEntity>> SMELTERY_DRAIN =
+            BLOCK_ENTITIES.register("smeltery_drain", () -> BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.machine.smeltery.SmelteryDrainBlockEntity::new, FBlocks.SMELTERY_DRAIN.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.basin.CastingBasinBlockEntity>> CASTING_BASIN =
             BLOCK_ENTITIES.register("casting_basin", () -> BlockEntityType.Builder
                     .of(io.github.soundgoodizerfan.feedback.machine.basin.CastingBasinBlockEntity::new, FBlocks.CASTING_BASIN.get()).build(null));
