@@ -12,6 +12,8 @@ import java.util.Map;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiCheck;
 import io.github.soundgoodizerfan.feedback.compat.jei.JeiShots;
 
+import com.mojang.blaze3d.platform.NativeImage;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -28,7 +30,7 @@ import net.minecraft.world.phys.Vec3;
  * ids clicked in order), {@code clicks} ({@code x:y} GUI pixels, left button), {@code tabs} ({@code auto} reads the menu's {@code BTN_TAB} and
  * {@code TABS}; or {@code N} or {@code N:base}: one picture per tab, clicking each tab's button in turn, files {@code <out>_tab<i>}), {@code scale}
  * (GUI scales to capture at, comma separated, default 2; 0 is auto; files {@code ..._s<scale>.png}), {@code wait} (ticks to let the screen settle,
- * default 40), and for a JEI category {@code pages} (default 6, or {@code all}) and {@code png=overlaps}.
+ * default 40), {@code crop=1} (keep only the container screen and its tabs; a block opening any other screen fails), and for a JEI category {@code pages} (default 6, or {@code all}) and {@code png=overlaps}.
  */
 final class ScreenTask implements DevTask {
 
@@ -109,6 +111,8 @@ final class ScreenTask implements DevTask {
                 phase = Phase.CAPTURE;
             }
             case CAPTURE -> {
+                // The world's opening messages would lie over a picture.
+                mc.gui.getChat().clearMessages(false);
                 if (ticks - mark >= 14)
                     capture(mc);
             }
@@ -126,6 +130,24 @@ final class ScreenTask implements DevTask {
             }
         }
         return false;
+    }
+
+    /** GUI pixels kept round a cropped screen; the top holds the folder tabs. */
+    private static final int CROP_SIDE = 4, CROP_TOP = 22, CROP_BOTTOM = 4;
+
+    /** The part of {@code whole} the open container screen covers; closes {@code whole}. */
+    private static NativeImage cropped(Minecraft mc, NativeImage whole) {
+        try (whole) {
+            if (!(mc.screen instanceof AbstractContainerScreen<?> screen))
+                throw new IllegalStateException("not a container screen");
+            double scale = mc.getWindow().getGuiScale();
+            int x = (int) Math.max(0, (screen.getGuiLeft() - CROP_SIDE) * scale), y = (int) Math.max(0, (screen.getGuiTop() - CROP_TOP) * scale);
+            int width = (int) Math.min(whole.getWidth() - x, (screen.getXSize() + 2 * CROP_SIDE) * scale);
+            int height = (int) Math.min(whole.getHeight() - y, (screen.getYSize() + CROP_TOP + CROP_BOTTOM) * scale);
+            NativeImage out = new NativeImage(width, height, false);
+            whole.copyRect(out, x, y, 0, 0, width, height, false, false);
+            return out;
+        }
     }
 
     private void close() {
@@ -260,6 +282,8 @@ final class ScreenTask implements DevTask {
             // png=overlaps keeps only the pictures that have an overlap in them, for a sweep over many pages.
             if (!"overlaps".equals(shot.get("png")) || overlaps) {
                 var image = Screenshot.takeScreenshot(mc.getMainRenderTarget());
+                if (shot.containsKey("crop"))
+                    image = cropped(mc, image);
                 image.writeToFile(png);
                 image.close();
                 Files.write(txt.toPath(), lines, StandardCharsets.UTF_8);
