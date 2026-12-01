@@ -5,17 +5,34 @@
       "modid": "thaumaturge"
     }
   ],
-  "type": "feedback:engineering",
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "vis": 25,
+  "research": {
+    "entry": "feedback:vis_coil"
+  },
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 1
+    }
+  ],
   "key": {
     "W": {
       "item": "feedback:silver_fine_wire"
+    },
+    "V": {
+      "item": "thaumaturge:vis_resonator"
     },
     "R": {
       "item": "feedback:steel_rod"
     }
   },
   "pattern": [
-    "WWW",
+    "WVW",
     "WRW",
     "WWW"
   ],
@@ -27,16 +44,5 @@
         "capacity": 120
       }
     }
-  },
-  "tool": [
-    {
-      "ability": "feedback:driver",
-      "wear": 1
-    }
-  ],
-  "fasteners": {
-    "count": 0,
-    "floor": 1
-  },
-  "school": "electrical:2"
+  }
 }

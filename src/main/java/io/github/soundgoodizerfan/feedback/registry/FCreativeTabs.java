@@ -306,7 +306,11 @@ public class FCreativeTabs {
         return TABS.register(id, () -> CreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.feedback." + id))
                 .icon(icon)
-                .displayItems((params, output) -> fill.accept(output))
+                // Interop items stay out while their mod is absent (compat/Interop); JEI lists what the tabs hold.
+                .displayItems((params, output) -> fill.accept((stack, visibility) -> {
+                    if (!io.github.soundgoodizerfan.feedback.compat.Interop.hidden(stack.getItem()))
+                        output.accept(stack, visibility);
+                }))
                 .build());
     }
 

@@ -1,0 +1,61 @@
+{
+  "category": "thaumaturge:auromancy",
+  "name": "research.feedback.vis_coil.title",
+  "parents": [
+    "thaumaturge:recharge_pedestal"
+  ],
+  "column": 2,
+  "row": -6,
+  "icons": [
+    "feedback:vis_coil"
+  ],
+  "stages": [
+    {
+      "text": "research.feedback.vis_coil.stage_0",
+      "obtain": [
+        {
+          "items": [
+            "feedback:copper_fine_wire"
+          ],
+          "amount": 8
+        },
+        {
+          "items": [
+            "feedback:steel_rod"
+          ],
+          "amount": 1
+        }
+      ],
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:auromancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.feedback.vis_coil.stage_1",
+      "recipes": [
+        "feedback:vis_coil_copper",
+        "feedback:vis_coil_silver",
+        "feedback:vis_coil_gold"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 4
+    }
+  ],
+  "complexity": 1
+}

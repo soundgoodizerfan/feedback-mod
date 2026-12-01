@@ -1,0 +1,69 @@
+{
+  "category": "thaumaturge:auromancy",
+  "name": "research.feedback.vis_tap.title",
+  "parents": [
+    "thaumaturge:vis_relay",
+    "feedback:vis_coil"
+  ],
+  "column": 9,
+  "row": -6,
+  "icons": [
+    "feedback:vis_tap"
+  ],
+  "stages": [
+    {
+      "text": "research.feedback.vis_tap.stage_0",
+      "obtain": [
+        {
+          "items": [
+            "feedback:brass_plate"
+          ],
+          "amount": 2
+        },
+        {
+          "items": [
+            "feedback:copper_wire"
+          ],
+          "amount": 4
+        }
+      ],
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:auromancy",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:artifice",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.feedback.vis_tap.stage_1",
+      "recipes": [
+        "feedback:vis_tap"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 3
+    }
+  ],
+  "complexity": 2
+}

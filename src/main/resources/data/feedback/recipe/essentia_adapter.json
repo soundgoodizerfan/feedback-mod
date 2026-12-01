@@ -1,13 +1,46 @@
 {
-  "type": "feedback:engineering",
-  "key": {
-    "S": { "item": "feedback:wrought_iron_plate" },
-    "T": { "item": "feedback:glass_tubing" },
-    "V": { "item": "feedback:valve" }
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "vis": 30,
+  "research": {
+    "entry": "feedback:essentia_adapter"
   },
-  "pattern": [ " T ", "SSS", "SVS" ],
-  "result": { "count": 1, "id": "feedback:essentia_adapter" },
-  "tool": [ { "ability": "feedback:driver", "wear": 1 } ],
-  "fasteners": { "count": 3, "floor": 1, "forms": [ "screw" ] },
-  "school": "mechanical:1"
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 1
+    }
+  ],
+  "key": {
+    "S": {
+      "item": "feedback:wrought_iron_plate"
+    },
+    "T": {
+      "item": "thaumaturge:tube"
+    },
+    "F": {
+      "item": "thaumaturge:filter"
+    },
+    "V": {
+      "item": "feedback:valve"
+    }
+  },
+  "pattern": [
+    " T ",
+    "SFS",
+    "SVS"
+  ],
+  "result": {
+    "id": "feedback:essentia_adapter",
+    "count": 1
+  }
 }

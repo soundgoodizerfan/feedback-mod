@@ -1,13 +1,34 @@
 {
-  "type": "minecraft:crafting_shapeless",
-  "category": "misc",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "type": "thaumaturge:arcane_workbench_shapeless",
+  "vis": 10,
+  "research": {
+    "entry": "feedback:taint_glaze"
+  },
+  "crystals": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 1
+    }
+  ],
   "ingredients": [
-    { "item": "feedback:glazed_ceramic" },
-    { "item": "minecraft:clay_ball" },
-    { "item": "minecraft:clay_ball" }
+    {
+      "item": "feedback:glazed_ceramic"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "thaumaturge:bath_salts"
+    }
   ],
   "result": {
-    "count": 2,
-    "id": "feedback:taint_glaze"
+    "id": "feedback:taint_glaze",
+    "count": 2
   }
 }

@@ -1,0 +1,64 @@
+{
+  "category": "thaumaturge:artifice",
+  "name": "research.feedback.aura_sensor.title",
+  "parents": [
+    "thaumaturge:redstone_relay"
+  ],
+  "column": 1,
+  "row": -4,
+  "icons": [
+    "feedback:aura_sensor"
+  ],
+  "stages": [
+    {
+      "text": "research.feedback.aura_sensor.stage_0",
+      "obtain": [
+        {
+          "items": [
+            "minecraft:redstone"
+          ],
+          "amount": 4
+        },
+        {
+          "items": [
+            "feedback:copper_fine_wire"
+          ],
+          "amount": 4
+        }
+      ],
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:artifice",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:auromancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.feedback.aura_sensor.stage_1",
+      "recipes": [
+        "feedback:aura_sensor"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 3
+    }
+  ],
+  "complexity": 1
+}

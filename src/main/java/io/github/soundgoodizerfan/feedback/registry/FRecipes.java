@@ -208,7 +208,16 @@ public class FRecipes {
     private FRecipes() {
     }
 
+    /** The mod's own recipe load conditions. */
+    public static final DeferredRegister<com.mojang.serialization.MapCodec<? extends net.neoforged.neoforge.common.conditions.ICondition>> CONDITIONS =
+            DeferredRegister.create(net.neoforged.neoforge.registries.NeoForgeRegistries.Keys.CONDITION_CODECS, Feedback.MOD_ID);
+
+    static {
+        CONDITIONS.register("energy_mod", () -> io.github.soundgoodizerfan.feedback.compat.EnergyModCondition.CODEC);
+    }
+
     public static void register(IEventBus modBus) {
+        CONDITIONS.register(modBus);
         SERIALIZERS.register(modBus);
         INGREDIENT_TYPES.register(modBus);
     }

@@ -1,4 +1,5 @@
 {
+  "neoforge:conditions": [ { "type": "feedback:energy_mod" } ],
   "type": "feedback:engineering",
   "key": {
     "W": { "item": "feedback:copper_wire" },
