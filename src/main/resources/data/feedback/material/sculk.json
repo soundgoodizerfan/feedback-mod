@@ -1,4 +1,5 @@
 {
+  "attuning_elements": {"ember": [10, 10], "brine": [10, 10], "loam": [10, 10], "zephyr": [10, 10], "fulgur": [10, 10], "anima": [10, 45], "umbra": [10, 60]},
   "xp_store": {
     "top_level": 20,
     "capacitance": 250,

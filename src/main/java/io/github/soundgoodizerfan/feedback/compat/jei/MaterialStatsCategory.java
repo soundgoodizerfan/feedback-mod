@@ -11,6 +11,9 @@ import java.util.Optional;
 import io.github.soundgoodizerfan.feedback.client.tooltip.Readout;
 import io.github.soundgoodizerfan.feedback.core.unit.Unit;
 import io.github.soundgoodizerfan.feedback.core.unit.Units;
+import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementElement;
+import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementField;
+import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.registry.FItems;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -34,8 +37,11 @@ import net.minecraft.world.item.ItemStack;
  */
 public class MaterialStatsCategory implements IRecipeCategory<MaterialStatsCategory.Card> {
 
-    /** One material; equality is the record's, so a republish of an unchanged table keeps its cards. */
-    public record Card(ResourceLocation id, Material material) {
+    /**
+     * One material's card: its stats, or ({@code attuning}) the second card of what it holds of each element. Equality is the record's, so
+     * a republish of an unchanged table keeps its cards.
+     */
+    public record Card(ResourceLocation id, Material material, boolean attuning) {
     }
 
     static final RecipeType<Card> TYPE = RecipeType.create("feedback", "material_stats", Card.class);
@@ -53,8 +59,10 @@ public class MaterialStatsCategory implements IRecipeCategory<MaterialStatsCateg
     public static List<Card> cards(Map<ResourceLocation, Material> materials) {
         List<Card> out = new ArrayList<>();
         materials.forEach((id, m) -> {
-            if (!m.shownStacks(id).isEmpty())
-                out.add(new Card(id, m));
+            if (!m.shownStacks(id).isEmpty()) {
+                out.add(new Card(id, m, false));
+                out.add(new Card(id, m, true));
+            }
         });
         return out;
     }
@@ -90,6 +98,18 @@ public class MaterialStatsCategory implements IRecipeCategory<MaterialStatsCateg
         List<ItemStack> items = card.material().shownStacks(card.id());
         builder.addInputSlot(WIDTH - 19, 1).setStandardSlotBackground()
                 .addItemStacks(items);
+    }
+
+    /** The rows {@code card} shows. */
+    private static List<String[]> shown(Card card) {
+        if (!card.attuning())
+            return rows(card.material()).stream().limit(MAX_ROWS).toList();
+        var materials = ClientMaterials.get();
+        List<String[]> rows = new ArrayList<>();
+        for (AttunementElement element : AttunementElement.values())
+            rows.add(new String[] {"attuning_" + element.getSerializedName(), AttunementField.capacity(card.material(), element, false, materials)
+                    + " / " + AttunementField.capacity(card.material(), element, true, materials)});
+        return rows;
     }
 
     private static void add(List<String[]> rows, String key, Optional<? extends Unit> unit) {
@@ -218,7 +238,7 @@ public class MaterialStatsCategory implements IRecipeCategory<MaterialStatsCateg
     @Override
     public List<Component> getTooltipStrings(Card card, IRecipeSlotsView slots, double mouseX, double mouseY) {
         int row = (int) Math.floor((mouseY - ROWS_TOP) / ROW_HEIGHT);
-        List<String[]> rows = rows(card.material()).stream().limit(MAX_ROWS).toList();
+        List<String[]> rows = shown(card);
         if (mouseY < ROWS_TOP || row < 0 || row >= rows.size() || mouseX < 1 || mouseX > WIDTH)
             return List.of();
         String[] r = rows.get(row);
@@ -240,7 +260,7 @@ public class MaterialStatsCategory implements IRecipeCategory<MaterialStatsCateg
         graphics.fill(1, 22, WIDTH - 1, 23, 0x40000000);
         int y = ROWS_TOP;
         // shortcut: MAX_ROWS rows fit the card; a material with more stats loses the tail, widen HEIGHT if one does.
-        for (String[] row : rows(card.material()).stream().limit(MAX_ROWS).toList()) {
+        for (String[] row : shown(card)) {
             // Value hugs the right edge so a long label has the whole row; one that still would not fit is cut short.
             int valueWidth = font.width(row[1]);
             graphics.drawString(font, font.plainSubstrByWidth(label(row[0]).getString(), WIDTH - valueWidth - 6), 1, y, LABEL_COLOUR, false);

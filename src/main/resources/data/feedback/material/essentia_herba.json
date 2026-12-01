@@ -38,7 +38,7 @@
   "exclude": [
     "dust"
   ],
-  "enchantability": 19,
+  "attuning_elements": {"ember": [0, 0], "brine": [0, 0], "loam": [60, 60], "zephyr": [0, 0], "fulgur": [0, 0], "anima": [60, 60], "umbra": [0, 0]},
   "attuning": {
     "temperature": 538,
     "lock": 484,

@@ -35,7 +35,6 @@
     "density": 0.54,
     "shear_thickening": 0
   },
-  "enchantability": 12,
   "combustion": {
     "flame_temperature": 760,
     "burn_ticks": 600,

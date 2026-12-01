@@ -217,7 +217,7 @@ public final class FModular {
 
     /**
      * The one armour material vanilla's armour class insists on. Everything it would say -- defence,
-     * toughness, enchantability -- is on the stack, so this says nothing; its single dyeable layer
+     * toughness, how it enchants -- is on the stack, so this says nothing; its single dyeable layer
      * is the sprite every piece is drawn in, coloured by its plate.
      */
     public static final DeferredHolder<net.minecraft.world.item.ArmorMaterial, net.minecraft.world.item.ArmorMaterial> ARMOUR_MATERIAL =

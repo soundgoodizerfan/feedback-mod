@@ -1,4 +1,5 @@
 {
+  "element": "zephyr",
   "aspect": "air",
   "stages": 2,
   "draw_level": 10,

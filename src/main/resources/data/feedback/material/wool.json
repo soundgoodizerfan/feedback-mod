@@ -72,7 +72,7 @@
     "grip",
     "paper_case"
   ],
-  "enchantability": 15,
+  "attuning_elements": {"ember": [15, 15], "brine": [15, 15], "loam": [15, 15], "zephyr": [45, 20], "fulgur": [15, 15], "anima": [40, 15], "umbra": [15, 15]},
   "electrical": {
     "insulation": "lv"
   },

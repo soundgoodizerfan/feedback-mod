@@ -48,6 +48,7 @@ public class MaterialTable extends SimpleJsonResourceReloadListener {
                 .resultOrPartial(error -> Feedback.LOGGER.error("Bad material {}: {}", id, error))
                 .ifPresent(material -> loaded.put(id, material)));
         materials = java.util.Collections.unmodifiableSortedMap(loaded);
+        io.github.soundgoodizerfan.feedback.modular.attunement.AttunementField.clear();
         Feedback.LOGGER.info("Loaded {} materials", materials.size());
         FormTable.get().invalidate();
         ThermalProcessTable.get().invalidate();

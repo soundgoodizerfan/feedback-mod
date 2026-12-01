@@ -30,7 +30,6 @@
     "relief_vent",
     "grip"
   ],
-  "enchantability": 9,
   "min_temperature": null,
   "max_temperature": null
 }

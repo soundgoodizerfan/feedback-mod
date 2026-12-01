@@ -14,13 +14,17 @@ Nothing is rolled. Bookshelves matter only as places to keep a **rite** (see [Ri
 
 Put one part in the slot: a shaped part, or raw stock that some tool takes as a part (a rod, a grip, a bone). Any part can be attuned, hot or cold. A part you have just heated in a [furnace](Furnaces.md) or the [Hearth](Hearth.md) and carried over costs less experience, but it cools while you write and the window closes; a cold part costs full price and takes as long as it needs. The table doesn't heat anything.
 
-Pick an effect from the list on the left; an effect with no rite shelved at the table shows as **???**, except the four starters (Edge, Ward, Yield and Hold), which work at level 1 without one. Each row shows what the effect does on the part's role in its tooltip; a dimmed row does nothing on this part, and a gold pip marks an effect the part already has. A row of pips under the part's name shows how many attunements it can hold, filled for those it has. Then press **Begin**. Attuning costs **30 experience points** for a cold part (about three levels from the start), and down to 12 for a part at its attuning point or hotter, spent whatever the result. The room around the table (see [Rites](#rites)) takes up to 40% off. A Creative XP source touching the table pays instead, and Creative players pay nothing. The part stays on the table's pad when you close the screen, cooling on its own while it sits, and drops when the table is broken. Take it out of the slot to carry it away.
+Pick an effect from the list on the left; an effect with no rite shelved at the table shows as **???**, except the four starters (Edge, Ward, Yield and Hold), which work at level 1 without one. Each row shows what the effect does on the part's role in its tooltip; a dimmed row does nothing on this part or finds no room on it, and a gold pip marks an effect the part already has. Each row's tooltip also names the [element](#elements-and-capacity) it loads.
+
+Seven narrow **columns** show the seated part's [capacity](#elements-and-capacity), one per element, in the order Ember, Brine, Loam, Zephyr, Fulgur, Anima, Umbra. Each has a written-side bar over a mirror-side bar, filled by how much of the capacity is used and red when the load is past it. The picked effect's column is outlined. Hover a column to read *used* and *held* for both sides.
+
+Then press **Begin**. Attuning costs **30 experience points** for a cold part (about three levels from the start), and down to 12 for a part at its attuning point or hotter, spent whatever the result. The room around the table (see [Rites](#rites)) takes up to 40% off. A Creative XP source touching the table pays instead, and Creative players pay nothing. The part stays on the table's pad when you close the screen, cooling on its own while it sits, and drops when the table is broken. Take it out of the slot to carry it away.
 
 Some effects name a potion as a reagent (their tooltip says which: Heat takes a potion of fire, Ward a potion of resistance). A bottle of that potion in your inventory is burned with the session, whatever the result, and the empty bottle returns. A fresh potion saves up to half of the experience cost; a faded one saves less.
 
-Four lamps under the pad say what stands between you and Begin: a part seated, whether the part is hot (lit: cheaper but timed; dark: full price, no rush), an effect picked with room for it and a rite shelved for it (the four starters need none), and experience to pay (from an [XP run](Experience.md#drawing-from-a-run) touching the table if it stands high enough, else from you). Hover a lamp to read what it means.
+Four lamps under the pad say what stands between you and Begin: a part seated, whether the part is hot (lit: cheaper but timed; dark: full price, no rush), an effect picked with room for its element and a rite shelved for it (the four starters need none), and experience to pay (from an [XP run](Experience.md#drawing-from-a-run) touching the table if it stands high enough, else from you). Hover a lamp to read what it means.
 
-A line under the lamps reads **Room: N% cheaper, rite to level L**: the discount the room gives, and the highest level the shelved rite lets you write.
+A line on the screen reads **Cost -N%**, the discount the room gives. With a known effect picked it adds **Best +x / -y**: the highest level you can get on the written side and on the mirror side, limited by the shelved rite and by what the seated part takes. An effect with no mirror shows one figure.
 
 On the right of the screen is the **pad**, with the part's heat beside it.
 
@@ -47,31 +51,63 @@ The written word is graded on how well it matches the effect's name, letter by l
 | Past that, within two bands | two levels lower, **two flaws** |
 | Further, or the pen never marked | **nothing**. The part is never destroyed, but the experience is spent. |
 
-Flaws make a part weaker, as with [forging](Hammer.md). Some effects also add a flaw per level, or take one away, as part of what they do.
+Flaws make a part weaker, as with [forging](Hammer.md). Some effects also add a flaw per level, or take one away, as part of what they do. The level is then lowered if the part has no [room](#writing-past-capacity) for it.
 
 A word written **reversed** (Flip) that fits better than the normal one is judged as the mirror and gives the effect's **mirror**: the same coupling reversed (Bane's mirror is Kin, attraction to the undead). An effect with no mirror takes nothing there.
 
 A successful inscription flares the book with a warm flash, thumps the panel and rings a rising chime that climbs with the level taken.
 
-### How strong and how many
+## Elements and capacity
 
-The highest level you can write comes from the rite (see [Rites](#rites)). The material's **enchantability** (shown on the part's figures) sets how many effects a part holds, and scales each level's strength: lead's level 3 is weaker than gold's.
+Every effect belongs to one of seven **elements**. The effect itself is the **written side** of its element and its mirror is the **mirror side**.
 
-- **Slots:** one effect per 10 enchantability, rounded up, at least one.
+| Element | Effects |
+| --- | --- |
+| Ember | Heat, Gleam |
+| Brine | Tide, Cling |
+| Loam | Edge, Hold, Ward |
+| Zephyr | Impulse, Momentum, Spring, Ring |
+| Fulgur | Charge, Grudge, Conduct, Piezo, Lode |
+| Anima | Mend, Bane, Hunger, Bloom, Bait, Yield, Reservoir |
+| Umbra | Echo, Recall, Mark, Pack, Wager, the four Dowse effects |
 
-| Material | Enchantability | Effects it holds |
-| --- | --- | --- |
-| Gold | 22 | 3 |
-| Silver, blaze rod, breeze rod | 20 | 2 |
-| Leather, wood, wool, netherite | 15 | 2 |
-| Wrought iron | 14 | 2 |
-| Iron, bamboo, emerald | 12 | 2 |
-| Diamond, steel, quartz | 10 | 1 |
-| Copper | 8 | 1 |
-| Stone, cast iron | 5 | 1 |
-| Lead | 3 | 1 |
+A part's material holds a **capacity** for each element on each side ([capacities](Materials.md#attunement-capacity)). Each level of an effect puts a **load of 10** on its side. A part takes as many effects as its capacities carry. Attuning an effect the part already has, on either side, replaces it.
 
-Each further effect is an independent session and doesn't disturb the earlier ones. Attuning an effect the part already has replaces it; a part with no slots left refuses a new one.
+The highest level you can write comes from the rite (see [Rites](#rites)), up to 5.
+
+### Writing past capacity
+
+Load past capacity gives the part **one flaw for each started 10** over. The table writes up to **20 past capacity** on a side. A word that earns a higher level than fits is written at the highest level that does. If even level 1 does not fit, nothing takes, and the experience and any potion reagent are spent. **Begin** is refused when level 1 fits neither side of the effect.
+
+### Opposite sides
+
+A part loaded on both sides of one element has the two cancel in part: each side's load drops by half of the smaller load, and every effect of that element on the part acts at three quarters of its level (rounded, at least 1).
+
+### Leaking
+
+In an assembled thing, a written effect **leaks** into each touching part at up to **half** its level, rounded, scaled by how well both materials carry the element. Parts touch when they sit side by side in the item's recipe layout, or are joined on its build board; a part with no place in either touches the main part. Two parts of the same kind do not leak into each other.
+
+| Element | A material carries it well when it |
+| --- | --- |
+| Ember | conducts heat |
+| Brine | corrodes easily |
+| Loam | is tough |
+| Zephyr | is light |
+| Fulgur | conducts electricity |
+| Anima | is living matter |
+| Umbra | is a crystal, or less well a glass |
+
+- A leak comes only from what is written on a part; leaked effects do not leak onward.
+- It counts only where the effect does something on the receiving part.
+- Written and leaked levels of an effect add up, opposite sides subtracting, to at most 5.
+- A leaked level loads the receiving part like a written one, so it can cancel against the opposite side or push the part past capacity.
+- Dishes do not leak. A suit module fitted in a suit piece leaks within itself only.
+
+Raw stock, a cutter head and a loose part have nothing to leak into.
+
+### Reading capacities
+
+A shaped part, a cutter head or attuned stock lists in its tooltip each element side it holds **30** or more of, or has loaded, as in *Ember 70* and *Ember (mirror) 40*. Hold `Shift` for all fourteen. A finished item lists its written effects at the level they act at, then each leak as *Leaked from <part>: <effect> <level>*.
 
 ## Effects
 
@@ -326,7 +362,7 @@ A suit module's **casing**, **plating** and **wiring** take the armor effects, r
 
 Attunements live on the **part**, not the tool. Set an attuned part into a tool and it carries across. **Reheating a part past its attuning point erases its attunements**, so keep the part out of a furnace, crucible or Hearth once it is attuned. A finished tool heated past a part's attuning point loses that part's attunements the same way, judged against each part's own material.
 
-Vanilla enchanted tools that convert into modular gear have their enchantments turned into attunements on the best-fitting parts (Fire Aspect on the blade, never the handle), at the vanilla level. The vanilla enchantments are removed.
+Vanilla enchanted tools that convert into modular gear have their enchantments turned into attunements on the best-fitting parts (Fire Aspect on the blade, never the handle) that hold level 1 within capacity. Each is written at the vanilla level, up to 5, lowered to fit within capacity; one that no part can hold is left off. The vanilla enchantments are removed.
 
 ## Rites
 

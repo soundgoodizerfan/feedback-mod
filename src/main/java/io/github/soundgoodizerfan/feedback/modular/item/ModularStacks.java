@@ -719,11 +719,6 @@ public final class ModularStacks {
         return f == null || f.get(Fig.DRAW) <= 0 ? ModularTuning.DRAW_REFERENCE_TICKS : f.get(Fig.DRAW);
     }
 
-    public static int enchantability(ItemStack stack, int fallback) {
-        ModularFigures f = figures(stack);
-        return f == null ? fallback : (int) f.get(Fig.ENCHANTABILITY);
-    }
-
     /** "Iron Pickaxe": the main part's material and the type, as vanilla named its own. */
     public static Component name(ItemStack stack, Component typeName) {
         ModularDesign d = design(stack);

@@ -12,7 +12,6 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
-import io.github.soundgoodizerfan.feedback.modular.enchant.EnchantGame;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 import io.github.soundgoodizerfan.feedback.process.Material;
@@ -69,16 +68,6 @@ public final class Rites {
             if (quality >= band)
                 level++;
         return Math.min(ModularTuning.RITE_MAX_LEVEL, level);
-    }
-
-    /**
-     * How much of each level a part of this material gives: from {@link ModularTuning#RITE_STRENGTH_FLOOR} for one with no enchantability up to
-     * full at {@link ModularTuning#RITE_STRENGTH_ENCHANTABILITY}. Lead's level 3 burns less than gold's.
-     */
-    public static float strength(Material material) {
-        int e = material.enchantability().orElse(ModularTuning.ENCHANTABILITY_FALLBACK);
-        float f = Math.max(0f, Math.min(1f, e / (float) ModularTuning.RITE_STRENGTH_ENCHANTABILITY));
-        return ModularTuning.RITE_STRENGTH_FLOOR + (1f - ModularTuning.RITE_STRENGTH_FLOOR) * f;
     }
 
     /** A rite of {@code effect} at {@code quality}. */
@@ -231,7 +220,8 @@ public final class Rites {
     /**
      * A vanilla enchanted tool's enchantments laid onto the parts of its converted design: each goes on the part whose role does the most good with
      * its effect (a row with the fewest flaws, a working face over any other, the first in the type's order), at the vanilla level up to five, while
-     * the part has a slot left. An enchantment no attunement names, or no part fits, is dropped.
+     * level 1 fits within the part's capacity of its element,
+     * lowered to what fits. An enchantment no attunement names, or no part fits, is dropped.
      */
     public static List<ModularDesign.Part> attuneConverted(List<ModularDesign.Part> parts, ModularType type, ItemEnchantments enchantments, Map<ResourceLocation, Material> materials) {
         List<ModularDesign.Part> out = new ArrayList<>(parts);
@@ -248,7 +238,8 @@ public final class Rites {
                 if (role == null || m == null)
                     continue;
                 Attunements.Behaviour b = effect.on(role.name(), role.cls(), false);
-                if (b == null || p.measures().attuned().size() >= EnchantGame.capacity(m) || p.measures().attuned().containsKey(effect.key()))
+                if (b == null || p.measures().attuned().containsKey(effect.key())
+                        || AttunementField.fit(p.measures().attuned(), effect, 1, m, materials, 0) == 0)
                     continue;
                 int score = -10 * b.flaw() + ("working_face".equals(role.cls()) ? 5 : 0);
                 if (score > bestScore) {
@@ -258,7 +249,8 @@ public final class Rites {
             }
             if (best >= 0) {
                 ModularDesign.Part p = out.get(best);
-                out.set(best, p.withMeasures(p.measures().withAttuned(effect.key(), Math.min(ModularTuning.RITE_MAX_LEVEL, entry.getIntValue()))));
+                int level = AttunementField.fit(p.measures().attuned(), effect, entry.getIntValue(), materials.get(p.material()), materials, 0);
+                out.set(best, p.withMeasures(p.measures().withAttuned(effect.key(), level)));
             }
         }
         return out;

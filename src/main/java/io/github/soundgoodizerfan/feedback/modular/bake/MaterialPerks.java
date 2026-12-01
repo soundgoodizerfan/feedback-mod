@@ -12,7 +12,9 @@ import io.github.soundgoodizerfan.feedback.core.hazard.Protection;
 import io.github.soundgoodizerfan.feedback.core.unit.Tu;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.Material.Perk;
+import io.github.soundgoodizerfan.feedback.process.MaterialIngredient;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
+import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementField;
 import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementKinds;
 import io.github.soundgoodizerfan.feedback.modular.attunement.GearKinds;
 import io.github.soundgoodizerfan.feedback.modular.attunement.Attunements;
@@ -75,33 +77,24 @@ public final class MaterialPerks {
         return out;
     }
 
-    /** A written level as the part's material gives it: the level times its strength ({@code Rites.strength}), at least 1; lead's level 3 is less than gold's. */
-    private static int strength(float level, Material m) {
-        return Math.max(1, Math.round(Math.abs(level) * io.github.soundgoodizerfan.feedback.modular.attunement.Rites.strength(m)));
-    }
-
-    /** An attuned effect resolved for the role its part sits in: what it does there, how strong, and the part's material. */
+    /** An attuned effect resolved for the role its part sits in: what it does there, its acting level, and the part's material. */
     public record Attunement(String kind, int level, Material material) {}
 
     /**
-     * The attunements a tool's parts carry ({@code attuned.*} in a part's measures, {@link Attunements}), each resolved through the
+     * The attunements acting on a tool's parts, written there or leaked in ({@link AttunementField}), each resolved through the
      * effect's entry for <em>that part's role</em> (its mirror entry when the level is negative) -- never by what the
-     * whole tool is called. A role the effect has no entry for does nothing. The level is the magnitude; the side is already in the kind.
+     * whole tool is called. A role the effect has no entry for does nothing. The level is the acting magnitude; the side is already in the kind.
      */
     public static java.util.List<Attunement> attunements(ItemStack stack) {
         // A saw or plasma head is a single stamped part with attunements of its own, in the role of a working face.
         if (stack.getItem() instanceof io.github.soundgoodizerfan.feedback.machine.cutter.CutterHeadItem) {
             java.util.List<Attunement> out = new java.util.ArrayList<>();
             io.github.soundgoodizerfan.feedback.process.MadeOf made = stack.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get());
-            Material m = made == null ? null : MaterialTable.get().materials().get(made.material());
+            var materials = MaterialIngredient.materialsNow();
+            Material m = made == null ? null : materials.get(made.material());
             if (m != null)
-                for (Map.Entry<String, Float> e : made.measures().attuned().entrySet()) {
-                    Attunements.Effect effect = Attunements.byKey(e.getKey());
-                    Attunements.Behaviour b = effect == null ? null
-                            : effect.on(io.github.soundgoodizerfan.feedback.machine.cutter.CutterHeadItem.ROLE, "working_face", e.getValue() < 0f);
-                    if (b != null && !b.kind().isEmpty())
-                        out.add(new Attunement(b.kind(), strength(e.getValue(), m), m));
-                }
+                add(out, AttunementField.single(made.measures().attuned(), m, materials),
+                        io.github.soundgoodizerfan.feedback.machine.cutter.CutterHeadItem.ROLE, "working_face", m);
             return out;
         }
         return attunements(ModularStacks.design(stack));
@@ -113,7 +106,9 @@ public final class MaterialPerks {
         ModularType type = design == null ? null : ModularTypes.known(design.type());
         if (type == null)
             return out;
-        for (ModularDesign.Part part : design.parts()) {
+        AttunementField.Field field = AttunementField.of(design);
+        for (int i = 0; i < design.parts().size(); i++) {
+            ModularDesign.Part part = design.parts().get(i);
             // A suit module fitted in an armour piece acts as a part of that piece: its parts read like worn armour parts.
             if (!part.sub().isEmpty()) {
                 ModularDesign held = ModularStacks.design(part.sub());
@@ -123,17 +118,19 @@ public final class MaterialPerks {
                 continue;
             }
             ModularType.Role role = type.roles().get(part.role());
-            Material m = MaterialTable.get().materials().get(part.material());
-            if (role == null || m == null)
-                continue;
-            for (Map.Entry<String, Float> e : part.measures().attuned().entrySet()) {
-                Attunements.Effect effect = Attunements.byKey(e.getKey());
-                Attunements.Behaviour b = effect == null ? null : effect.on(role.name(), role.cls(), e.getValue() < 0f);
-                if (b != null && !b.kind().isEmpty())
-                    out.add(new Attunement(b.kind(), strength(e.getValue(), m), m));
-            }
+            Material m = MaterialIngredient.materialsNow().get(part.material());
+            if (role != null && m != null)
+                add(out, field.part(i), role.name(), role.cls(), m);
         }
         return out;
+    }
+
+    private static void add(java.util.List<Attunement> out, AttunementField.Resolved part, String role, String cls, Material m) {
+        part.acting().forEach((effect, level) -> {
+            Attunements.Behaviour b = effect.on(role, cls, level < 0);
+            if (b != null && !b.kind().isEmpty())
+                out.add(new Attunement(b.kind(), Math.abs(level), m));
+        });
     }
 
     /** The hottest flame among the parts of {@code stack} that give fire aspect, or null. */

@@ -36,6 +36,5 @@
     "block": "minecraft:granite",
     "polished": "minecraft:polished_granite"
   },
-  "toxicity": 0,
-  "enchantability": 5
+  "toxicity": 0
 }

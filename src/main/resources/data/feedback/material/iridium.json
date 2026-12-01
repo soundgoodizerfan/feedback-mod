@@ -30,7 +30,6 @@
     "reflectivity": 0.78
   },
   "corrosion_resistance": 1.0,
-  "enchantability": 3,
   "forms": {
     "sponge": "feedback:iridium_sponge",
     "dust": "feedback:iridium_powder",

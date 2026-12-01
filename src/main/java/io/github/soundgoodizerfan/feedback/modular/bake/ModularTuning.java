@@ -621,8 +621,6 @@ public final class ModularTuning {
 
     /** Strength of a material that states neither a yield nor a toughness. */
     public static final float STRENGTH_FALLBACK = 1f;
-    /** Enchantability of a material that states none: poor. */
-    public static final int ENCHANTABILITY_FALLBACK = 1;
 
     // --- throwing -----------------------------------------------------------------------------
 
@@ -942,14 +940,34 @@ public final class ModularTuning {
     public static final float ENCHANT_HOT_DISCOUNT = 0.6f;
     /** The share of the experience cost a fresh potion burned as an attunement's reagent saves, times its potency. [OPEN] until played */
     public static final float ENCHANT_REAGENT_DISCOUNT = 0.5f;
-    /** A part takes one attunement per this much enchantability, rounded up, at least one. */
-    public static final int ENCHANT_PER_SLOT = 10;
+    /** Load one level of an effect puts on its element's side of a part. */
+    public static final int ATTUNE_LOAD_PER_LEVEL = 10;
+    /** Share of the smaller load that comes off both sides where a part loads an element both ways, and the share its effects then act at. */
+    public static final float ATTUNE_CANCEL_SHARE = 0.5f, ATTUNE_CANCEL_LEVEL = 0.75f;
+    /** A flaw for each started this much load over capacity, and how far over capacity the table will write. */
+    public static final int ATTUNE_OVER_PER_FLAW = 10, ATTUNE_WRITE_OVER = 20;
+    /** Share of a written level that crosses to a touching part when both carry the element perfectly. */
+    public static final float ATTUNE_LEAK_SHARE = 0.5f;
+    /** The band a derived capacity is held to, and the capacity a part tooltip lists without Shift. */
+    public static final int ATTUNE_DERIVED_MIN = 10, ATTUNE_DERIVED_MAX = 40, ATTUNE_LISTED = 30;
+    /** Resolved designs kept before the cache is dropped. */
+    public static final int ATTUNE_CACHE_MAX = 4096;
+    /** Derived capacities: each scale times a figure over its reference (the ratio held to 0..1). */
+    public static final float ATTUNE_EMBER_PLUS = 40f, ATTUNE_EMBER_MELT = 2000f, ATTUNE_EMBER_MINUS = 30f, ATTUNE_EMBER_HEAT = 2f;
+    public static final float ATTUNE_BRINE_PLUS = 20f, ATTUNE_BRINE_MINUS = 20f;
+    public static final float ATTUNE_LOAM_PLUS_TOUGH = 20f, ATTUNE_LOAM_TOUGHNESS = 100f, ATTUNE_LOAM_PLUS_YIELD = 20f, ATTUNE_LOAM_YIELD = 15f,
+            ATTUNE_LOAM_MINUS = 40f, ATTUNE_LOAM_DUCTILITY = 20f;
+    public static final float ATTUNE_ZEPHYR_PLUS = 40f, ATTUNE_ZEPHYR_LIGHT = 8f, ATTUNE_ZEPHYR_MINUS = 40f, ATTUNE_ZEPHYR_HEAVY = 20f;
+    public static final float ATTUNE_FULGUR_PLUS = 40f, ATTUNE_FULGUR_MINUS = 30f;
+    public static final float ATTUNE_ANIMA_LIVING = 40f, ATTUNE_ANIMA_OTHER = 5f, ATTUNE_ANIMA_TOXIC = 15f;
+    public static final float ATTUNE_UMBRA_CRYSTAL = 30f, ATTUNE_UMBRA_GLASS = 20f, ATTUNE_UMBRA_OTHER = 5f, ATTUNE_UMBRA_XP = 4f;
+    /** What carries a leak: thermal conductivity of full carry (copper's), and glass's carry of Umbra against a crystal's 1. */
+    public static final float ATTUNE_CARRY_THERMAL = 0.1f, ATTUNE_CARRY_GLASS = 0.7f;
     /** Rites: the power count that is a fully fitted room (vanilla's best is 15), the share of the XP cost it takes off, how much wider it makes the word's band, and the quality a found or bought rite carries. */
     public static final int RITE_POWER_FULL = 15;
     public static final float RITE_POWER_COST_CUT = 0.4f, RITE_POWER_BAND_GAIN = 0.5f, RITE_FOUND_QUALITY = 0.5f, RITE_BOOK_QUALITY_SPREAD = 0.3f, RITE_BOOK_QUALITY_CAP = 0.8f;
-    /** The most a rite's quality lifts a level to (five bands, as treatise notes read), the enchantability a level of full strength needs, and the strength of a material with none of it. */
-    public static final int RITE_MAX_LEVEL = 5, RITE_STRENGTH_ENCHANTABILITY = 22;
-    public static final float RITE_STRENGTH_FLOOR = 0.5f;
+    /** The most a rite's quality lifts a level to (five bands, as treatise notes read). */
+    public static final int RITE_MAX_LEVEL = 5;
     /** Flame a handle burns the wielder at when its material has no flame temperature of its own, Tu. */
     public static final float ENCHANT_BURN_FALLBACK_TU = 500f;
     /** Placeholder [OPEN]. The spread of an as-built axis around its aim, as a share of the axis's range: a clean forging, a hand-laid part, and a forging far off its work. */

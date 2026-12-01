@@ -43,7 +43,6 @@
     "lens",
     "fibre"
   ],
-  "enchantability": 2,
   "electrical": {
     "insulation": "hv"
   },

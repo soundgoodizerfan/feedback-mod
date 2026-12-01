@@ -35,7 +35,7 @@
   "forms": {
     "rod": "minecraft:blaze_rod"
   },
-  "enchantability": 20,
+  "attuning_elements": {"ember": [70, 10], "brine": [10, 10], "loam": [10, 10], "zephyr": [30, 10], "fulgur": [10, 10], "anima": [10, 10], "umbra": [10, 10]},
   "perks": {
     "fire_aspect": 1,
     "warming": 1

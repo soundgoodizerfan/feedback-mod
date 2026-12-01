@@ -49,7 +49,7 @@ public class ModularItem extends Item implements Modular {
 
     @Override
     public int getEnchantmentValue(ItemStack stack) {
-        return ModularStacks.enchantability(stack, 1);
+        return 1;
     }
 
     @Override

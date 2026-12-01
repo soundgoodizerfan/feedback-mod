@@ -41,6 +41,5 @@
     "tiles": "minecraft:deepslate_tiles",
     "chiseled": "minecraft:chiseled_deepslate"
   },
-  "enchantability": 5,
   "toxicity": 0
 }

@@ -51,6 +51,5 @@
     "viscosity": 100,
     "density": 0.36,
     "shear_thickening": 0
-  },
-  "enchantability": 15
+  }
 }

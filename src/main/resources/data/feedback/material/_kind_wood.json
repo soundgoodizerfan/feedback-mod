@@ -35,7 +35,7 @@
     "spread": 0.12
   },
   "corrosion_resistance": 0.4,
-  "enchantability": 15,
+  "attuning_elements": {"ember": [20, 20], "brine": [35, 20], "loam": [20, 20], "zephyr": [30, 20], "fulgur": [20, 20], "anima": [45, 20], "umbra": [20, 20]},
   "exclude": [
     "paper_case"
   ],

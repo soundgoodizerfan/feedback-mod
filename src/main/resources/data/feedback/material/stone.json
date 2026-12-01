@@ -50,6 +50,6 @@
     "hoe": "minecraft:stone_hoe",
     "molten_bucket": "minecraft:lava_bucket"
   },
-  "enchantability": 5,
+  "attuning_elements": {"ember": [10, 10], "brine": [10, 10], "loam": [35, 10], "zephyr": [10, 25], "fulgur": [10, 10], "anima": [10, 10], "umbra": [10, 10]},
   "toxicity": 0
 }

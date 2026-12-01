@@ -43,6 +43,5 @@
   },
   "ampacity": 0.18,
   "corrosion_resistance": 1.0,
-  "enchantability": 10,
   "toxicity": 0.05
 }

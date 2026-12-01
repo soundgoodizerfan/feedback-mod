@@ -51,7 +51,7 @@
   "forms": {
     "ingot": "feedback:silver_ingot"
   },
-  "enchantability": 20,
+  "attuning_elements": {"ember": [20, 20], "brine": [20, 20], "loam": [20, 20], "zephyr": [20, 20], "fulgur": [50, 20], "anima": [50, 35], "umbra": [35, 20]},
   "attuning": {
     "temperature": 300,
     "lock": 210,

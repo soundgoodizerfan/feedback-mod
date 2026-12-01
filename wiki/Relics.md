@@ -30,7 +30,7 @@ A found Aether sword of any of the four kinds turns into a modular sword with th
 
 ## Using it
 
-A relic blade goes into a sword like any blade; the sword takes its perk from the blade. The blade has no material slot to change, so a blueprint for it shows no material stepper.
+A relic blade goes into a sword like any blade; the sword takes its perk from the blade. The blade has no material slot to change, so a blueprint for it shows no material stepper. Each relic blade has its own [attunement capacities](Mod_Compats.md#capacities-of-their-materials).
 
 ## Mending and scrap
 

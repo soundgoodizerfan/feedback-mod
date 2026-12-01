@@ -30,7 +30,6 @@
     "reflectivity": 0.65
   },
   "corrosion_resistance": 0.95,
-  "enchantability": 3,
   "forms": {
     "sponge": "feedback:rhenium_sponge",
     "dust": "feedback:rhenium_powder",

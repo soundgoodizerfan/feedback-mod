@@ -78,7 +78,7 @@
     "regeneration_temperature": 450,
     "sinter_temperature": 900
   },
-  "enchantability": 12,
+  "attuning_elements": {"ember": [15, 15], "brine": [15, 15], "loam": [40, 15], "zephyr": [15, 25], "fulgur": [30, 35], "anima": [15, 15], "umbra": [15, 15]},
   "attuning": {
     "temperature": 650,
     "lock": 450,

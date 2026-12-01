@@ -43,7 +43,6 @@
   },
   "ampacity": 0.355,
   "corrosion_resistance": 0.8,
-  "enchantability": 12,
   "toxicity": 0.6,
   "composition": {
     "feedback:bronze": 0.92,

@@ -44,7 +44,7 @@ public class ModularShears extends net.minecraft.world.item.ShearsItem implement
 
     @Override
     public int getEnchantmentValue(ItemStack stack) {
-        return ModularStacks.enchantability(stack, 1);
+        return 1;
     }
 
     @Override

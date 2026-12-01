@@ -41,7 +41,6 @@
   },
   "ampacity": 0.336,
   "corrosion_resistance": 0.5,
-  "enchantability": 3,
   "toxicity": 1.6,
   "exclude": [
     "lump"

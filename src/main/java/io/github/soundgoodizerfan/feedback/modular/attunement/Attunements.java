@@ -67,12 +67,13 @@ public final class Attunements extends SimpleJsonResourceReloadListener {
      * @param stages  how many grids that game is, 1 to 3.
      * @param drawLevel the XP level a run must stand at for a placed machine's active kinds of this effect to draw from it (0: no minimum level, the draw still costs points);
      *                  below it the machine's attunement is quiet, not lost ({@link MachineKinds#draw}).
+     * @param element which element a level of it loads a part with: + on its own side, - on the mirror ({@link AttunementField}).
      * @param reagent optional potion effect id: a bottle of that potion in the player's inventory is burned for the session and lowers its experience cost
      *                (potions spec 12.4, 14.9).
      */
     public record Effect(ResourceLocation id, float target, float band, Map<String, Behaviour> roles, Map<String, Behaviour> mirror,
             java.util.Optional<ResourceLocation> reagent, boolean starter, java.util.List<ResourceLocation> books, java.util.Optional<String> offering,
-            String aspect, int stages, float drawLevel) {
+            String aspect, int stages, float drawLevel, AttunementElement element) {
         public static final Codec<Effect> CODEC = RecordCodecBuilder.create(i -> i.group(
                 ResourceLocation.CODEC.fieldOf("id").forGetter(Effect::id),
                 Codec.floatRange(0.05f, 1f).fieldOf("target").forGetter(Effect::target),
@@ -87,7 +88,8 @@ public final class Attunements extends SimpleJsonResourceReloadListener {
                         ? com.mojang.serialization.DataResult.success(s) : com.mojang.serialization.DataResult.error(() -> "not an element: " + s))
                         .fieldOf("aspect").forGetter(Effect::aspect),
                 Codec.intRange(1, 3).fieldOf("stages").forGetter(Effect::stages),
-                Codec.floatRange(0f, 60f).optionalFieldOf("draw_level", 0f).forGetter(Effect::drawLevel)
+                Codec.floatRange(0f, 60f).optionalFieldOf("draw_level", 0f).forGetter(Effect::drawLevel),
+                AttunementElement.CODEC.fieldOf("element").forGetter(Effect::element)
         ).apply(i, Effect::new));
 
         public String key() {
@@ -130,6 +132,7 @@ public final class Attunements extends SimpleJsonResourceReloadListener {
 
     public static void setClient(Map<ResourceLocation, Effect> incoming) {
         client = Map.copyOf(incoming);
+        AttunementField.clear();
     }
 
     public Map<ResourceLocation, Effect> effects() {
@@ -162,22 +165,11 @@ public final class Attunements extends SimpleJsonResourceReloadListener {
     }
 
     /**
-     * Flaws the attunements on {@code part} add to it when baked in a role called {@code roleName}.
-     * Read at bake, so attuning a part before it goes into a tool is what counts.
+     * Flaws the attunements acting on {@code design}'s part {@code part} add to it when baked in a role called {@code roleName}:
+     * overload and each behaviour's own, from what the part holds and what leaks into it ({@link AttunementField}). Read at bake.
      */
-    public static int flawShift(ModularDesign.Part part, String roleName, String cls) {
-        int shift = 0;
-        for (Map.Entry<String, Float> e : part.measures().attuned().entrySet()) {
-            Effect effect = byKey(e.getKey());
-            Behaviour b = effect == null ? null : effect.on(roleName, cls, e.getValue() < 0f);
-            if (b != null) {
-                // The flaw follows the level as the material gives it, the same level the effect acts at ({@link Rites#strength}).
-                var m = io.github.soundgoodizerfan.feedback.process.MaterialIngredient.materialsNow().get(part.material());
-                int level = Math.abs(Math.round(e.getValue()));
-                shift += b.flaw() * (m == null ? level : Math.max(1, Math.round(level * Rites.strength(m))));
-            }
-        }
-        return shift;
+    public static int flawShift(ModularDesign design, ModularDesign.Part part, String roleName, String cls) {
+        return AttunementField.of(design).part(design.parts().indexOf(part)).flaw(roleName, cls);
     }
 
     /**
@@ -232,6 +224,7 @@ public final class Attunements extends SimpleJsonResourceReloadListener {
                     .ifPresent(effect -> loaded.put(id, effect));
         });
         effects = Map.copyOf(loaded);
+        AttunementField.clear();
         Feedback.LOGGER.info("Loaded {} attunement effects", effects.size());
     }
 }

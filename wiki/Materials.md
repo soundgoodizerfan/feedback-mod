@@ -149,6 +149,63 @@ Beyond the table, every material carries figures JEI's *Material Stats* page sho
 - **Corrosivity**: how hard an acid or a base burns flesh and eats metal on contact, its pH distance from neutral. 0 is neutral; a strong acid or a strong base is about 7. A [Fluid Caster](Fluid_Caster.md#what-the-stream-does) stream of it burns what it hits.
 - **Shear thickening**: how much thicker it gets the faster it is pushed. Soul oil has it: a [pump](Pump.md) turned fast on it moves less and labours.
 
+## Attunement capacity
+
+Every material holds a **capacity** for each of the seven [attunement elements](Enchanting_Table.md#elements-and-capacity), once for the written side and once for the mirror side. A part holds what its material holds. JEI's *Material Stats* shows the figures on a second card for each material, in seven rows marked *Element + / -*.
+
+The materials below have set figures, written side / mirror side:
+
+| Material | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Umbra |
+|---|---|---|---|---|---|---|---|
+| Gold | 35/25 | 25/25 | 25/25 | 25/25 | 50/25 | 45/25 | 45/25 |
+| Silver | 20/20 | 20/20 | 20/20 | 20/20 | 50/20 | 50/35 | 35/20 |
+| Copper | 25/10 | 25/10 | 10/10 | 10/10 | 45/30 | 10/10 | 10/10 |
+| Pure Iron | 15/15 | 15/15 | 40/15 | 15/25 | 30/35 | 15/15 | 15/15 |
+| Cast Iron | 10/10 | 10/10 | 25/10 | 10/25 | 10/20 | 10/10 | 10/10 |
+| Wrought Iron | 15/15 | 15/15 | 40/15 | 15/30 | 30/40 | 15/15 | 15/15 |
+| Steel, tempered and hardened too | 10/10 | 10/10 | 45/10 | 10/30 | 25/10 | 10/10 | 10/10 |
+| Lead | 10/10 | 10/10 | 10/10 | 10/45 | 10/10 | 10/35 | 10/10 |
+| Bronze | 10/10 | 30/10 | 35/10 | 10/10 | 10/10 | 10/10 | 10/10 |
+| Brass | 10/10 | 25/10 | 10/10 | 25/10 | 30/10 | 10/10 | 10/10 |
+| Netherite and Cast Netherite | 55/20 | 20/20 | 55/20 | 20/45 | 20/20 | 20/30 | 20/20 |
+| Diamond | 10/10 | 10/35 | 50/10 | 10/10 | 10/10 | 10/10 | 40/10 |
+| Quartz | 15/15 | 15/15 | 15/15 | 15/15 | 35/15 | 15/15 | 40/15 |
+| Amethyst | 15/15 | 15/15 | 15/15 | 30/15 | 15/15 | 30/15 | 55/15 |
+| Emerald | 15/15 | 15/15 | 15/15 | 15/15 | 15/15 | 45/15 | 35/15 |
+| Echo shard | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 | 10/35 | 70/50 |
+| Blaze rod | 70/10 | 10/10 | 10/10 | 30/10 | 10/10 | 10/10 | 10/10 |
+| Breeze rod | 10/10 | 10/10 | 10/10 | 70/35 | 10/10 | 10/10 | 10/10 |
+| Leather | 20/20 | 20/20 | 20/40 | 30/20 | 20/20 | 50/20 | 20/20 |
+| Wood and the species woods (oak, spruce, birch, jungle, acacia, dark oak, mangrove, cherry) | 20/20 | 35/20 | 20/20 | 30/20 | 20/20 | 45/20 | 20/20 |
+| Bamboo | 15/15 | 15/15 | 15/15 | 45/15 | 15/15 | 40/15 | 15/15 |
+| Wool | 15/15 | 15/15 | 15/15 | 45/20 | 15/15 | 40/15 | 15/15 |
+| Stone | 10/10 | 10/10 | 35/10 | 10/25 | 10/10 | 10/10 | 10/10 |
+| Bone | 15/15 | 15/15 | 30/15 | 15/15 | 15/15 | 15/50 | 15/15 |
+| Ender pearl | 10/10 | 10/10 | 10/10 | 10/35 | 10/10 | 10/10 | 60/10 |
+| Slime | 15/15 | 50/15 | 15/15 | 40/15 | 15/15 | 15/15 | 15/15 |
+| Honey | 15/15 | 55/15 | 15/15 | 15/15 | 15/15 | 35/15 | 15/15 |
+| Prismarine | 10/10 | 60/10 | 10/10 | 10/10 | 10/10 | 10/10 | 25/10 |
+| Ice | 10/55 | 10/35 | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 |
+| Blue ice | 10/70 | 10/40 | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 |
+| Glowstone | 45/10 | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 | 30/10 |
+| Redstone | 10/10 | 10/10 | 10/10 | 10/10 | 60/30 | 10/10 | 10/10 |
+| Lapis lazuli | 15/15 | 15/15 | 15/15 | 15/15 | 25/15 | 30/15 | 40/15 |
+| Sculk | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 | 10/45 | 10/60 |
+
+Every other material takes its capacities from its figures, between **10** and **40** a side:
+
+| Element | Written side rises with | Mirror side rises with |
+|---|---|---|
+| Ember | melting point | specific heat |
+| Brine | corrosion resistance | low friction |
+| Loam | toughness and yield strength | ductility |
+| Zephyr | lightness | density |
+| Fulgur | electrical conductivity | poor conduction; an insulator holds the most |
+| Anima | being living matter: woods, plants, foods and animal stuff | toxicity |
+| Umbra | being a crystal, or less so a glass; holding experience adds to it | the same as the written side |
+
+An alloy or mixture containing a material with set figures takes its constituents' capacities in proportion, and any remainder from its own figures.
+
 ## Other materials
 
 Not everything is metal. A few others matter for parts and protection:
@@ -178,8 +235,6 @@ Not everything is metal. A few others matter for parts and protection:
 | Silicon, glasses, graphite, polymers | | | | sections below |
 
 The species woods have a table of their own under [Woods](#woods).
-
-Every material also decides how well it **takes an enchantment** when it's the main part of a [tool or piece of armor](Tools_and_Weapons.md): gold is best, then leather, wood, iron and netherite, with stone worst.
 
 A material can carry a **permeability**: how fast a gas cell skinned in it lets gas through. A material without one is gas-tight. Ghast bladder has none; coated cloth seeps slowly.
 

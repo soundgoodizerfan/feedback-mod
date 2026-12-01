@@ -841,10 +841,6 @@ public final class ModularBake {
                 cm.electrical().coreLoss().orElse(FTuning.CORE_LOSS_DEFAULT) + friction, cooling != null && cooling.form().equals("pipe")));
     }
 
-    public static int enchantability(Material m) {
-        return m.enchantability().orElse(ModularTuning.ENCHANTABILITY_FALLBACK);
-    }
-
     /** Which step of the wear ladder {@code worn} (0 new to 1 spent) is on. */
     public static int wearStep(float worn) {
         int step = 0;
@@ -922,7 +918,7 @@ public final class ModularBake {
                 type.roles().get(type.wearRole()).section(wearPart)
                 * (setPart == null ? 1f : type.roles().get(setPart.role()).section(setPart)),
                 // An attunement can cost the part toughness (keen) or buy it back (ward on a plate): flaws, as forging leaves them.
-                Math.max(0, Math.min(ForgeRhythm.MAX_FLAW, wearPart.flaw() + Attunements.flawShift(wearPart, type.roles().get(type.wearRole()).name(), type.roles().get(type.wearRole()).cls())
+                Math.max(0, Math.min(ForgeRhythm.MAX_FLAW, wearPart.flaw() + Attunements.flawShift(design, wearPart, type.roles().get(type.wearRole()).name(), type.roles().get(type.wearRole()).cls())
                         // Coarse file marks left unpolished are stress risers: one flaw worse.
                         + (wearPart.measures().state(Filing.MARKS, 0f) >= ModularTuning.FILE_MARKS_FLAW_AT ? 1 : 0))));
         Material coatMetal = coat == null ? null : materials.get(coat.metal());
@@ -936,7 +932,6 @@ public final class ModularBake {
                 * (1f - hold * (coatMetal == null ? 0f : coatMetal.corrosionResistance().orElse(0f))));
         float durabilityComp = armour ? zone.wear() + ModularTuning.ARMOUR_DURABILITY_FLOOR : zone.wear();
         f.put(Fig.DURABILITY, (float) Math.max(1, Math.round(ModularTuning.DURABILITY_K * durabilityComp * type.wearLitres())));
-        f.put(Fig.ENCHANTABILITY, (float) enchantability(by.get(type.primary()) != null ? by.get(type.primary()) : edge));
         f.put(Fig.HARDNESS, zone.hardness());
         f.put(Fig.EDGE_TOUGHNESS, zone.toughness());
         switch (type.family()) {
@@ -1456,7 +1451,6 @@ public final class ModularBake {
             f.put(Fig.FOLDED_BRACE_KICK, folded.kick());
             f.put(Fig.FOLDED_BRACE_SPREAD, folded.spread());
         }
-        f.put(Fig.ENCHANTABILITY, (float) enchantability(by.get(type.primary())));
         return Optional.of(ModularFigures.of(f, step));
     }
 

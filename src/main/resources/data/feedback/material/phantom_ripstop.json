@@ -31,7 +31,6 @@
     "density": 0.81,
     "shear_thickening": 0
   },
-  "enchantability": 6,
   "electrical": {
     "insulation": "hv"
   }

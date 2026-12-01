@@ -51,7 +51,7 @@ public class ModularCrossbow extends net.minecraft.world.item.CrossbowItem imple
 
     @Override
     public int getEnchantmentValue(ItemStack stack) {
-        return ModularStacks.enchantability(stack, 1);
+        return 1;
     }
 
     @Override

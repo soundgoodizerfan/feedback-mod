@@ -43,7 +43,6 @@
   },
   "ampacity": 0.149,
   "corrosion_resistance": 0.95,
-  "enchantability": 8,
   "toxicity": 0.5,
   "composition": {
     "feedback:cobalt": 0.63,

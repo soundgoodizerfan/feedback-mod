@@ -5,6 +5,8 @@ package io.github.soundgoodizerfan.feedback.modular.bake;
 import java.util.List;
 
 import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign.Part;
+import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementField;
+import io.github.soundgoodizerfan.feedback.modular.attunement.Attunements;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.BlueprintCredit;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
@@ -59,12 +61,47 @@ public final class ModularTooltip {
             tooltip.add(mods);
         MaterialPerks.of(stack).forEach((perk, level) -> tooltip.add(Component.translatable(
                 "tooltip.feedback.modular.perk." + perk.getSerializedName(), level).withStyle(ChatFormatting.GOLD)));
-        MaterialPerks.attunements(stack).forEach(attunement -> tooltip.add(Component.translatable(
-                "tooltip.feedback.attuned." + attunement.kind(), attunement.level()).withStyle(ChatFormatting.LIGHT_PURPLE)));
+        attuned(design, tooltip);
         if (ModularStacks.broken(stack))
             tooltip.add(Component.translatable("tooltip.feedback.modular.broken").withStyle(ChatFormatting.RED));
         else if (f.step() > 0)
             tooltip.add(Component.translatable("tooltip.feedback.modular.wear." + Math.min(f.step(), 3)).withStyle(ChatFormatting.YELLOW));
+    }
+
+    /** The written effects at their acting level, then what leaks between the parts; a fitted suit module's after the piece's own. */
+    private static void attuned(ModularDesign design, List<Component> tooltip) {
+        ModularType type = ModularTypes.known(design.type());
+        if (type == null)
+            return;
+        AttunementField.Field field = AttunementField.of(design);
+        for (int i = 0; i < design.parts().size(); i++) {
+            Part part = design.parts().get(i);
+            if (!part.sub().isEmpty()) {
+                ModularDesign held = ModularStacks.design(part.sub());
+                ModularType heldType = held == null ? null : ModularTypes.known(held.type());
+                if (heldType != null && heldType.family() == ModularType.Family.SUIT_MODULE)
+                    attuned(held, tooltip);
+                continue;
+            }
+            ModularType.Role role = type.roles().get(part.role());
+            if (role == null)
+                continue;
+            field.part(i).acting().forEach((effect, level) -> {
+                Attunements.Behaviour b = effect.on(role.name(), role.cls(), level < 0);
+                if (part.measures().attuned().containsKey(effect.key()) && b != null && !b.kind().isEmpty())
+                    tooltip.add(Component.translatable("tooltip.feedback.attuned." + b.kind(), Math.abs(level)).withStyle(ChatFormatting.LIGHT_PURPLE));
+            });
+        }
+        // One line per source, effect and level, however many parts receive it.
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        for (AttunementField.Leak leak : field.leaks()) {
+            ModularType.Role from = type.roles().get(design.parts().get(leak.source()).role());
+            if (from == null || !seen.add(from.name() + "|" + leak.effect().id() + "|" + leak.level()))
+                continue;
+            tooltip.add(Component.translatable("tooltip.feedback.attuned.leaked", Component.translatable("modular.feedback.role." + from.name()),
+                    Component.translatable("attunement.feedback." + leak.effect().id().getPath() + (leak.level() < 0 ? ".mirror" : "")),
+                    Math.abs(leak.level())).withStyle(ChatFormatting.DARK_PURPLE));
+        }
     }
 
     /** One "contains Leather Binding (1)" line per part but the wearing one, whose material the item's name already gives. */

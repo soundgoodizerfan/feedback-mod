@@ -43,7 +43,6 @@
   },
   "ampacity": 0.225,
   "corrosion_resistance": 0.8,
-  "enchantability": 5,
   "toxicity": 0.3,
   "composition": {
     "feedback:tin": 0.89,

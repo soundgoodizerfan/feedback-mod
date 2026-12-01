@@ -44,7 +44,6 @@
   },
   "ampacity": 0.113,
   "corrosion_resistance": 0.8,
-  "enchantability": 8,
   "forms": {
     "dust": "feedback:netherite_powder",
     "green_compact": "feedback:netherite_green_compact"

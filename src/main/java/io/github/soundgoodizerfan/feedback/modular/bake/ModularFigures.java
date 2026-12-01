@@ -49,7 +49,6 @@ public record ModularFigures(List<Float> values, int step) {
         ATTACK_SPEED,
         DIG_SPEED,
         DURABILITY,
-        ENCHANTABILITY,
         /** The leverage the head puts on the joint over what the joint can carry. Over 1 it works loose. */
         JOINT,
         /** The edge's hardness, which gates what it can dig. */

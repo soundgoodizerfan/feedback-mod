@@ -5,7 +5,7 @@ package io.github.soundgoodizerfan.feedback.modular.part;
 import io.github.soundgoodizerfan.feedback.item.FormBlock;
 import io.github.soundgoodizerfan.feedback.process.MadeOf;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
-import io.github.soundgoodizerfan.feedback.modular.attunement.Attunements;
+import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementField;
 import io.github.soundgoodizerfan.feedback.modular.bench.ForgeRhythm;
 
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -45,8 +45,9 @@ public class ModularPartItem extends Item {
                 : Component.translatable("modular.feedback.variant_of",
                         Component.translatable("material." + made.material().getNamespace() + "." + made.material().getPath()),
                         Component.translatable("modular.feedback.variant." + made.variant()));
-        if (made.flaw() > 0)
-            name = Component.translatable("modular.feedback.flaw." + made.flaw(), name);
+        int flaw = flaw(made);
+        if (flaw > 0)
+            name = Component.translatable("modular.feedback.flaw." + flaw, name);
         return name;
     }
 
@@ -54,8 +55,8 @@ public class ModularPartItem extends Item {
     public void appendHoverText(ItemStack stack, TooltipContext context, java.util.List<Component> tooltip,
                                 net.minecraft.world.item.TooltipFlag flag) {
         MadeOf made = stack.get(FDataComponents.MADE_OF.get());
-        if (made != null && made.flaw() > 0)
-            tooltip.add(Component.translatable("tooltip.feedback.part.flaw", made.flaw(), ForgeRhythm.MAX_FLAW)
+        if (made != null && flaw(made) > 0)
+            tooltip.add(Component.translatable("tooltip.feedback.part.flaw", flaw(made), ForgeRhythm.MAX_FLAW)
                     .withStyle(net.minecraft.ChatFormatting.GRAY));
         if (made != null)
             made.measures().slots().forEach((name, slot) -> tooltip.add(Component.translatable("tooltip.feedback.part.slot",
@@ -93,15 +94,29 @@ public class ModularPartItem extends Item {
         });
     }
 
-    /** The attunement lines of a part, shaped or raw stock the enchanting table stamped. */
+    /**
+     * The flaw a lone part shows: what its making left, plus what its attunements add to it (overload past its capacity, and each
+     * behaviour's own in a role it could fill). The stamp keeps only the former.
+     */
+    private int flaw(MadeOf made) {
+        if (made.measures().attuned().isEmpty())
+            return made.flaw();
+        var materials = io.github.soundgoodizerfan.feedback.process.MaterialIngredient.materialsNow();
+        var part = AttunementField.single(made.measures().attuned(), materials.get(made.material()), materials);
+        net.minecraft.resources.ResourceLocation item = BuiltInRegistries.ITEM.getKey(this);
+        for (var type : io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known().values())
+            for (var role : type.roles().values())
+                if (role.part().isPresent() && role.part().get().item().equals(item))
+                    return Math.max(0, Math.min(ForgeRhythm.MAX_FLAW, made.flaw() + part.flaw(role.name(), role.cls())));
+        return Math.max(0, Math.min(ForgeRhythm.MAX_FLAW, made.flaw() + part.overload()));
+    }
+
+    /** The attunement lines of a lone part (shaped, a cutter head, or raw stock the enchanting table stamped), at their acting levels. */
     public static void attuned(MadeOf made, java.util.List<Component> tooltip) {
-        made.measures().attuned().forEach((key, level) -> {
-            Attunements.Effect effect = Attunements.byKey(key);
-            if (effect != null)
+        var materials = io.github.soundgoodizerfan.feedback.process.MaterialIngredient.materialsNow();
+        AttunementField.single(made.measures().attuned(), materials.get(made.material()), materials).acting().forEach((effect, level) ->
                 tooltip.add(Component.translatable("tooltip.feedback.part.attuned",
-                        Component.translatable("attunement.feedback." + effect.id().getPath() + (level < 0f ? ".mirror" : "")),
-                        Math.abs(Math.round(level)))
-                        .withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));
-        });
+                        Component.translatable("attunement.feedback." + effect.id().getPath() + (level < 0 ? ".mirror" : "")), Math.abs(level))
+                        .withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE)));
     }
 }

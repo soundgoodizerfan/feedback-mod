@@ -45,7 +45,6 @@
     "plate",
     "rod"
   ],
-  "enchantability": 2,
   "electrical": {
     "insulation": "hv"
   },

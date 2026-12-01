@@ -49,7 +49,7 @@
   },
   "ampacity": 0.35,
   "corrosion_resistance": 1,
-  "enchantability": 16,
+  "attuning_elements": {"ember": [5, 5], "brine": [5, 5], "loam": [5, 5], "zephyr": [50, 60], "fulgur": [30, 5], "anima": [5, 5], "umbra": [5, 5]},
   "attuning": {
     "temperature": 720,
     "lock": 518,

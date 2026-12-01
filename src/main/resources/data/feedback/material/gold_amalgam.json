@@ -43,7 +43,6 @@
   },
   "ampacity": 0.02,
   "corrosion_resistance": 0.9,
-  "enchantability": 6,
   "toxicity": 3.0,
   "forms": {
     "dust": "feedback:gold_amalgam"

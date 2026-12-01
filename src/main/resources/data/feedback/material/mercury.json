@@ -40,7 +40,6 @@
   },
   "ampacity": 0.0054,
   "corrosion_resistance": 1.0,
-  "enchantability": 6,
   "toxicity": 3.0,
   "potion": {
     "family": "toxin",

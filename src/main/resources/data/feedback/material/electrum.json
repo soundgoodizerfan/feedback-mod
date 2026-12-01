@@ -43,7 +43,6 @@
   },
   "ampacity": 0.449,
   "corrosion_resistance": 0.95,
-  "enchantability": 20,
   "toxicity": 0,
   "composition": {
     "feedback:gold": 0.75,

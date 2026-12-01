@@ -29,7 +29,7 @@
     "meal": "minecraft:bone_meal",
     "block": "minecraft:bone_block"
   },
-  "enchantability": 8,
+  "attuning_elements": {"ember": [15, 15], "brine": [15, 15], "loam": [30, 15], "zephyr": [15, 15], "fulgur": [15, 15], "anima": [15, 50], "umbra": [15, 15]},
   "exclude": [
     "paper_case"
   ],

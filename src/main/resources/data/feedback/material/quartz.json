@@ -50,7 +50,7 @@
     "smooth": "minecraft:smooth_quartz",
     "chiseled": "minecraft:chiseled_quartz_block"
   },
-  "enchantability": 10,
+  "attuning_elements": {"ember": [15, 15], "brine": [15, 15], "loam": [15, 15], "zephyr": [15, 15], "fulgur": [35, 15], "anima": [15, 15], "umbra": [40, 15]},
   "attuning": {
     "temperature": 300,
     "lock": 300,

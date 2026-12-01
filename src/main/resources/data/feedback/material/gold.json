@@ -68,7 +68,7 @@
     "leggings": "minecraft:golden_leggings",
     "boots": "minecraft:golden_boots"
   },
-  "enchantability": 22,
+  "attuning_elements": {"ember": [35, 25], "brine": [25, 25], "loam": [25, 25], "zephyr": [25, 25], "fulgur": [50, 25], "anima": [45, 25], "umbra": [45, 25]},
   "attuning": {
     "temperature": 300,
     "lock": 220,

@@ -42,7 +42,6 @@
   },
   "ampacity": 0.297,
   "corrosion_resistance": 0.95,
-  "enchantability": 8,
   "exclude": [
     "wire",
     "fine_wire",
