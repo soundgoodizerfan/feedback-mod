@@ -132,6 +132,10 @@ public final class Superobject {
                     leaf = h;
                     break;
                 }
+            // A closed ring has no outermost body. A Joint Link only ties a body that was already there, so letting one go loses
+            // nothing and opens the ring.
+            if (leaf == null)
+                leaf = below.stream().filter(h -> h.joint().linked()).findFirst().orElse(null);
             if (leaf == null)
                 return "loop";
             String result = leaf.index() < 0

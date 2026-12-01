@@ -157,7 +157,9 @@ public final class EngineeringRework {
                 if (role == null || old.equals(now.part(old.role())))
                     continue;
                 int count = old.role().equals(type.wearRole()) ? (int) Math.floor(old.count() * ModularRework.kept(item, salvage(server))) : old.count();
-                ToolDesigns.items(old, role, materials, count).forEach(i -> server.getInventory().placeItemBackInInventory(i));
+                var back = ToolDesigns.items(old, role, materials, count);
+                io.github.soundgoodizerfan.feedback.weapon.GunHazard.leaveWith(item, old.role(), type, back);
+                back.forEach(i -> server.getInventory().placeItemBackInInventory(i));
             }
         for (int n = 0; n < used; n++) {
             int slot = EngineeringTableBlockEntity.REPAIR_STOCK + owner.get(n);

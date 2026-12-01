@@ -84,6 +84,11 @@ public class DeformationCategory implements IRecipeCategory<Deformation> {
         // What the work drives out of the piece (a bloom's slag) is a second output.
         if (!recipe.byproduct().isEmpty())
             builder.addOutputSlot(1, 77).setOutputSlotBackground().addItemStack(recipe.byproduct());
+        // A step that only a particular die makes shows that die.
+        if (!recipe.die().isEmpty())
+            builder.addSlot(mezz.jei.api.recipe.RecipeIngredientRole.CATALYST, 1, 77).setStandardSlotBackground()
+                    .addItemStack(new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM
+                            .get(io.github.soundgoodizerfan.feedback.Feedback.id(recipe.die()))));
     }
 
     @Override

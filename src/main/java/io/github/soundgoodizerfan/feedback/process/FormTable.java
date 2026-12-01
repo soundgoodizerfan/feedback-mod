@@ -102,7 +102,7 @@ public class FormTable extends SimpleJsonResourceReloadListener {
                         step.operation(), swarf == null ? ItemStack.EMPTY : new ItemStack(swarf), step.finer()));
             } else {
                 deformed.add(new Deformation(from, work, material.hardness(), to,
-                        material.minTemperature(), material.maxTemperature(), step.operation(), step.byproduct()));
+                        material.minTemperature(), material.maxTemperature(), step.operation(), step.byproduct(), step.die()));
             }
         }));
         deformations = List.copyOf(deformed);

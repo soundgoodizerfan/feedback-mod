@@ -97,10 +97,15 @@ public final class Deforming {
      *              demand from a stamp and a tick rather than stored (philosophy 9)
      */
     public static Blow apply(ItemStack workpiece, St strength, Level level, Operation operation) {
+        return apply(workpiece, strength, level, operation, "");
+    }
+
+    /** {@link #apply(ItemStack, St, Level, Operation)} through a particular die: only that die's steps take. */
+    public static Blow apply(ItemStack workpiece, St strength, Level level, Operation operation, String die) {
         if (workpiece.isEmpty())
             return new Blow(workpiece, Outcome.NO_PROCESS);
 
-        Optional<Deformation> maybe = DeformationTable.get().find(workpiece, operation);
+        Optional<Deformation> maybe = DeformationTable.get().find(workpiece, operation, die);
         if (maybe.isEmpty())
             return new Blow(workpiece, Outcome.NO_PROCESS);
 
@@ -175,7 +180,7 @@ public final class Deforming {
             if (WorkLedger.keeps(operation))
                 WorkLedger.stamp(result, stageWorked, stageWork);
 
-            Optional<Deformation> next = DeformationTable.get().find(result, operation);
+            Optional<Deformation> next = DeformationTable.get().find(result, operation, die);
             if (next.isEmpty()) {
                 worked = 0;   // nothing further to become; the work has nowhere to go
                 break;

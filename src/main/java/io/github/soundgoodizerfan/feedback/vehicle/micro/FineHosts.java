@@ -132,8 +132,27 @@ public final class FineHosts {
         return net.minecraft.world.Container.stillValidBlockEntity(machine, player);
     }
 
+    /** The machines whose volume figures ride a component of their own, not {@code block_figures}, and which of its keys go by volume. */
+    private static void scaleOwn(ItemStack stack, float factor) {
+        scaleKeys(stack, FDataComponents.DYNAMOTOR.get(), factor, "FrameSu", "RatedAmps", "Mass", "Leak");
+        scaleKeys(stack, FDataComponents.PRESSURE_VESSEL.get(), factor, "Volume");
+    }
+
+    private static void scaleKeys(ItemStack stack, net.minecraft.core.component.DataComponentType<CompoundTag> component, float factor,
+                                  String... keys) {
+        CompoundTag held = stack.get(component);
+        if (held == null)
+            return;
+        CompoundTag out = held.copy();
+        for (String key : keys)
+            if (held.contains(key))
+                out.putFloat(key, held.getFloat(key) * factor);
+        stack.set(component, out);
+    }
+
     /** The stack with its figures back at full size: what a machine taken out of a voxel is, with whatever condition it has kept. */
     public static ItemStack unscaled(ItemStack stack) {
+        scaleOwn(stack, 1f / VOLUME);
         CompoundTag figures = stack.get(FDataComponents.BLOCK_FIGURES.get());
         if (figures == null)
             return stack;
@@ -147,9 +166,10 @@ public final class FineHosts {
         return stack;
     }
 
-    /** The stack with its figures at a voxel's scale ({@code block_figures} only; the design and the rest are the machine's own). */
+    /** The stack with its figures at a voxel's scale (its volume figures only; the design and the rest are the machine's own). */
     public static ItemStack scaled(ItemStack stack) {
         ItemStack out = stack.copyWithCount(1);
+        scaleOwn(out, VOLUME);
         CompoundTag figures = out.get(FDataComponents.BLOCK_FIGURES.get());
         if (figures == null)
             return out;

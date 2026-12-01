@@ -129,7 +129,9 @@ public class ModularSwapRecipe extends CustomRecipe {
             if (role == null || old.equals(now.part(old.role())))
                 continue;
             int count = old.role().equals(type.wearRole()) ? (int) Math.floor(old.count() * ModularRework.kept(g.tool(), 0f)) : old.count();
-            back.addAll(ToolDesigns.items(old, role, materials, count));
+            var parts = ToolDesigns.items(old, role, materials, count);
+            io.github.soundgoodizerfan.feedback.weapon.GunHazard.leaveWith(g.tool(), old.role(), type, parts);
+            back.addAll(parts);
         }
         List<Integer> room = new ArrayList<>();
         room.add(g.toolSlot());

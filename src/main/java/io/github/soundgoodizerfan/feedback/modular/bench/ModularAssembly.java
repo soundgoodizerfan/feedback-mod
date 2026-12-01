@@ -214,9 +214,18 @@ public final class ModularAssembly {
                 if (best.roles[i].equals(type.wearRole()))
                     coat = merged.get(used.get(i)).get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PLATING.get());
             io.github.soundgoodizerfan.feedback.process.Plating carried = coat;
+            // A barrel that was hurt by overpressure brings that damage into the gun it is built into.
+            ItemStack hurt = ItemStack.EMPTY;
+            for (int i = 0; i < used.size(); i++)
+                if (type.family() == ModularType.Family.GUN && best.roles[i].equals(type.wearRole())
+                        && io.github.soundgoodizerfan.feedback.weapon.GunHazard.damage(merged.get(used.get(i))) > 0f)
+                    hurt = merged.get(used.get(i));
+            ItemStack barrel = hurt;
             Optional<ItemStack> tool = ModularStacks.blank(e.getKey()).filter(stack -> {
                 if (carried != null)
                     stack.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PLATING.get(), carried);
+                if (!barrel.isEmpty())
+                    io.github.soundgoodizerfan.feedback.weapon.GunHazard.takeFrom(stack, barrel);
                 stack.set(FModular.FIT.get(), fit);
                 return ModularStacks.assemble(stack, built, materials, types);
             });

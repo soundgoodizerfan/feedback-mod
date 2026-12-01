@@ -78,6 +78,28 @@ public final class GunHazard {
             player.displayClientMessage(net.minecraft.network.chat.Component.translatable("gun.feedback.lodged"), true);
     }
 
+    // Overpressure damage is the barrel's: it leaves a gun on the barrel taken off and comes back with it (a modular type's wearing
+    // role is a gun's barrel). Only a barrel that never took any clears it.
+
+    /** Puts {@code gun}'s damage on the parts given back for {@code role}, if that role is its barrel. */
+    public static void leaveWith(ItemStack gun, String role, io.github.soundgoodizerfan.feedback.modular.type.ModularType type,
+                                 Iterable<ItemStack> parts) {
+        if (type.family() != io.github.soundgoodizerfan.feedback.modular.type.ModularType.Family.GUN || !role.equals(type.wearRole())
+                || damage(gun) <= 0f)
+            return;
+        for (ItemStack part : parts)
+            part.set(FWeapons.GUN_DAMAGE.get(), damage(gun));
+    }
+
+    /** Gives {@code gun} the damage of the barrel now going into it: that barrel's, or none. */
+    public static void takeFrom(ItemStack gun, ItemStack barrel) {
+        float damage = damage(barrel);
+        if (damage > 0f)
+            gun.set(FWeapons.GUN_DAMAGE.get(), damage);
+        else
+            gun.remove(FWeapons.GUN_DAMAGE.get());
+    }
+
     public static boolean isSpent(ItemStack gun) {
         return damage(gun) >= 1f;
     }

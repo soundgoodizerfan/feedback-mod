@@ -79,6 +79,12 @@ public class PartBenchPartCategory implements IRecipeCategory<PartBenchShaping.O
         return HEIGHT;
     }
 
+    /** Whether the part belongs to a dish, which is shaped at the Prep Table: a knife where the other tables take a hammer. */
+    private static boolean kitchen(PartBenchShaping.Option option) {
+        var type = io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known().get(option.type());
+        return type != null && type.family() == io.github.soundgoodizerfan.feedback.modular.type.ModularType.Family.DISH;
+    }
+
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, PartBenchShaping.Option option, IFocusGroup focuses) {
         List<ItemStack> stock = new ArrayList<>(), parts = new ArrayList<>();
@@ -97,7 +103,9 @@ public class PartBenchPartCategory implements IRecipeCategory<PartBenchShaping.O
         });
         builder.addInputSlot(1, 14).setStandardSlotBackground().addItemStacks(stock);
         builder.addSlot(RecipeIngredientRole.CATALYST, 1, 34).setStandardSlotBackground()
-                .addItemStacks(EngineeringCategory.toolStacks(io.github.soundgoodizerfan.feedback.modular.engineering.ToolAbilities.HAMMER));
+                .addItemStacks(kitchen(option) ? FeedbackJeiPlugin.templateTools(ClientMaterials.get()).stream()
+                        .filter(io.github.soundgoodizerfan.feedback.modular.bench.PartBenchBlockEntity::isKnife).toList()
+                        : EngineeringCategory.toolStacks(io.github.soundgoodizerfan.feedback.modular.engineering.ToolAbilities.HAMMER));
         builder.addOutputSlot(WIDTH - 25, 34).setOutputSlotBackground().addItemStacks(parts);
     }
 
@@ -108,7 +116,8 @@ public class PartBenchPartCategory implements IRecipeCategory<PartBenchShaping.O
         graphics.fill(1, 11, WIDTH - 1, 12, 0x40000000);
         graphics.drawString(font, Component.translatable("feedback.jei.tool_table_part.stock", option.cells()), 24, 19, VALUE_COLOUR, false);
         // Two lines when long, short of the output slot.
-        var hammer = font.split(Component.translatable("feedback.jei.tool_table_part.hammer"), 115);
+        var hammer = font.split(Component.translatable(kitchen(option) ? "feedback.jei.tool_table_part.knife"
+                : "feedback.jei.tool_table_part.hammer"), 115);
         for (int i = 0; i < hammer.size() && i < 2; i++)
             graphics.drawString(font, hammer.get(i), 24, 35 + (hammer.size() > 1 ? i * 9 : 4), VALUE_COLOUR, false);
         int y = 56;

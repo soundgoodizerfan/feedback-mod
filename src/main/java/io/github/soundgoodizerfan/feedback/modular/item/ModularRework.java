@@ -133,6 +133,8 @@ public final class ModularRework {
                 continue;
             if (r.getKey().equals(type.wearRole())) {
                 out.setDamageValue(0);
+                if (type.family() == ModularType.Family.GUN)
+                    io.github.soundgoodizerfan.feedback.weapon.GunHazard.takeFrom(out, stock.get(0));
                 // The new wearing stock brings its own coat (roll cladding), or none.
                 if (stock.get(0).has(FDataComponents.PLATING.get()))
                     out.set(FDataComponents.PLATING.get(), stock.get(0).get(FDataComponents.PLATING.get()));
@@ -237,7 +239,9 @@ public final class ModularRework {
             int count = part.role().equals(type.wearRole()) ? (int) Math.floor(part.count() * kept) : part.count();
             if (count <= 0)
                 continue;
-            out.addAll(ToolDesigns.items(part, role, materials, count));
+            var back = ToolDesigns.items(part, role, materials, count);
+            io.github.soundgoodizerfan.feedback.weapon.GunHazard.leaveWith(tool, part.role(), type, back);
+            out.addAll(back);
         }
         return out;
     }

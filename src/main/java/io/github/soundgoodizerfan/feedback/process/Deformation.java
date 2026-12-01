@@ -66,11 +66,12 @@ import net.minecraft.world.item.crafting.Ingredient;
  *                  a hammer reaches, one a draw plate reaches) without either shadowing the other.
  */
 public record Deformation(Ingredient input, int work, St hardness, ItemStack result,
-                          Tu minTemperature, Tu maxTemperature, Operation operation, ItemStack byproduct) {
+                          Tu minTemperature, Tu maxTemperature, Operation operation, ItemStack byproduct,
+                          String die) {
 
     /** A change that drives nothing out of the piece: every step but a bloom's. */
     public Deformation(Ingredient input, int work, St hardness, ItemStack result, Tu minTemperature, Tu maxTemperature, Operation operation) {
-        this(input, work, hardness, result, minTemperature, maxTemperature, operation, ItemStack.EMPTY);
+        this(input, work, hardness, result, minTemperature, maxTemperature, operation, ItemStack.EMPTY, "");
     }
 
     /**
@@ -107,13 +108,14 @@ public record Deformation(Ingredient input, int work, St hardness, ItemStack res
         public Deformation decode(RegistryFriendlyByteBuf buffer) {
             Deformation d = head.decode(buffer);
             return new Deformation(d.input, d.work, d.hardness, d.result, d.minTemperature, d.maxTemperature, d.operation,
-                    ItemStack.OPTIONAL_STREAM_CODEC.decode(buffer));
+                    ItemStack.OPTIONAL_STREAM_CODEC.decode(buffer), ByteBufCodecs.STRING_UTF8.decode(buffer));
         }
 
         @Override
         public void encode(RegistryFriendlyByteBuf buffer, Deformation d) {
             head.encode(buffer, d);
             ItemStack.OPTIONAL_STREAM_CODEC.encode(buffer, d.byproduct);
+            ByteBufCodecs.STRING_UTF8.encode(buffer, d.die);
         }
     };
 
