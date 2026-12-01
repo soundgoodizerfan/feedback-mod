@@ -1,6 +1,6 @@
 # Combat
 
-Fighting in Feedback is built on the same idea as everything else: **what a blow does comes from physical figures**, not from a fixed list of items. A weapon's reach, mass and balance (see [Tools and Weapons](Tools_and_Weapons.md)) decide its swept hit, its parry and how hard it staggers. A mob's weight is worked out from its size. Nothing is keyed on the name of a weapon.
+How melee fighting works: swings, parries, casts, rolls, kicks, grabs and stances. **What a blow does comes from physical figures.** A weapon's reach, mass and balance (see [Tools and Weapons](Tools_and_Weapons.md)) decide its swept hit, its parry and how hard it staggers. A mob's weight comes from its size.
 
 
 ## Keys
@@ -24,13 +24,13 @@ All of these can be rebound under the *Feedback* category in Controls.
 
 A blade or [hammer](Hammer.md) swing covers a volume in front of you, as long as the weapon's reach. Its half-width is **0.2 blocks plus 0.6 times the weapon's balance** (a spear is a thin deep box, a maul a wide one). **Everything in it is hit**, nearest first and up to **6 targets**, not only the thing under the crosshair, and a swing at empty air still hits something that was standing in the volume. A block between you and the target stops it.
 
-Each extra target takes the weapon's damage scaled by the swing's charge, as vanilla does, but never a critical hit. Traits and [material perks](Material_Perks.md) apply to each target hit, and every target knocks back a little. The weapon wears once per target landed.
+Each extra target takes the weapon's damage scaled by the swing's charge, as vanilla does. Extra targets take no critical hit. Traits and [material perks](Material_Perks.md) apply to each target hit, and every target knocks back a little. The weapon wears once per target landed.
 
 ## Parry
 
 Press **G** to open a short window in which a blow aimed at you is turned aside.
 
-**What can parry:** a blade or hammer that isn't broken, in the main hand or else the off hand. A **buckler** parries too (see [Shields](#shields)). A bow, a digging tool, a gun or any other shield does not parry a blow; with the [Return fire](Skills.md#anchor) skill any shield parries projectiles. With a [Feedbacker](Special_Loot.md#feedbacker) worn you can parry bare-handed, and so can a bare hand in a [fighting glove](Combat_Gear.md#glove) (blows only, not projectiles). The Feedbacker's window is a fixed **5 ticks** with **20 ticks** of recovery and a 75° cone, and it punches any projectile back at 2.5× its speed.
+**What can parry:** a blade or hammer that isn't broken, in the main hand or else the off hand. A **buckler** parries too (see [Shields](#shields)). A bow, a digging tool, a gun or any other shield does not parry a blow; with the [Return fire](Skills.md#anchor) skill any shield parries projectiles. With a [Feedbacker](Special_Loot.md#feedbacker) worn you can parry bare-handed, and so can a bare hand in a [fighting glove](Combat_Gear.md#glove) (melee blows only). The Feedbacker's window is a fixed **5 ticks** with **20 ticks** of recovery and a 75° cone, and it punches any projectile back at 2.5× its speed.
 
 A [tapered blade](Tools_and_Weapons.md#blade-shapes) bends past a parry or a raised shield, and part of its blow lands.
 
@@ -41,7 +41,7 @@ A [tapered blade](Tools_and_Weapons.md#blade-shapes) bends past a parry or a rai
 | Dagger (lightest) | about 3 ticks | about 10 ticks |
 | Greatsword (heaviest) | about 7 ticks | about 35 ticks |
 
-Heavy and long is a wide window and a long lockout: it sweeps across a lot of angle, and it is slow to bring back when it misses. Latency is covered by up to 2 extra ticks, never more, so ping can't buy a parry. The window only covers a **frontal cone**: 35° either side of your look for a pointlike weapon, up to 90° for a head-heavy one.
+Heavier and longer weapons have a wider window and a longer recovery. The window is extended by up to 2 ticks to cover latency. The window only covers a **frontal cone**: 35° either side of your look for a pointlike weapon, up to 90° for a head-heavy one.
 
 **When it lands**, the blow is canceled before any trait or perk sees it, and the attacker is **staggered**: held back and slowed to 40% for a time set by the impact of their blow against *their own mass*: 16 ticks for every Work of impact per Mu of their mass, kept between 0.2 and 2 seconds. A blow with no figure of its own counts 10 Work per point of damage. A heavy mob stumbles less than a light one. A staggered creeper has its fuse put out at once and cannot light another until the stagger ends. A parried arrow or other projectile is turned back at 1.5× its speed.
 
@@ -62,7 +62,7 @@ A bar under the crosshair shows the window and the recovery.
 - **Tower shield:** guards every angle while raised. A rectangular face over 75 cm can also be [planted](Tools_and_Weapons.md#other-tools-other-shapes) as cover.
 - **Bash** (a [skill](Skills.md#anchor)) drives any shield into what is ahead.
 
-These are builds, not separate items: a shield face's size is an axis, and a small face is a buckler, a large rectangular one a tower shield, a kite-shaped one a kite shield (see [Names](Tools_and_Weapons.md#names)). A small face parries, a large one is a bulwark; the shape (round, kite, heater, rectangular) is the rest.
+A shield's face sets which it is: a small face is a buckler, a large rectangular one a tower shield, a kite-shaped one a kite shield (see [Names](Tools_and_Weapons.md#names)). Faces come round, kite, heater and rectangular.
 
 ## Casts and stamina
 
@@ -72,17 +72,17 @@ The radial opens with its five wedges arriving one after another, clockwise, eac
 
 A cast needs the skill, to be rearmed (each lists its own rearm: a timer, a landed blow, a stagger, a parry) and enough **stamina**.
 
-Stamina is the one meter in the combat kit. The bar starts at **100** and [grows with training](#training-stamina). A second and a quarter after you last spent any, it refills at about **12 a second** on a bar of 100. A bigger bar refills faster, about 19 a second at 250, but still takes longer to fill from empty: about 8 seconds at 100 and about 13 at 250, once the pause is over. Refilling costs hunger: every 100 stamina refilled is about three quarters of a hunger point, so a faster refill drains hunger faster. A wall kick spends 10, a kick spends stamina too, and most casts 15 to 30.
+The stamina bar starts at **100** and [grows with training](#training-stamina). A second and a quarter after you last spent any, it refills at about **12 a second** on a bar of 100. A bigger bar refills faster, about 19 a second at 250, but still takes longer to fill from empty: about 8 seconds at 100 and about 13 at 250, once the pause is over. Refilling costs hunger: every 100 stamina refilled is about three quarters of a hunger point, so a faster refill drains hunger faster. A wall kick spends 10, a kick spends stamina too, and most casts 15 to 30.
 
 ### Training stamina
 
-Spending stamina, on casts, held casts, kicks, wall kicks or anything else that uses it, trains the bar. Each point of size it gains takes more spending than the one before, up to a ceiling of **250**. Only the stamina you actually pay counts, so a discounted cost trains by the discounted amount. The action bar reads "Your stamina has grown to" and the size each time it grows. The growth is permanent and survives death.
+Spending stamina on anything (casts, held casts, kicks, wall kicks) trains the bar. Each point of size it gains takes more spending than the one before, up to a ceiling of **250**. Only the stamina you actually pay counts, so a discounted cost trains by the discounted amount. The action bar reads "Your stamina has grown to" and the size each time it grows. The growth is permanent and survives death.
 
 ## Roll
 
 Press **Left Alt** to roll in the direction you are moving (forward if you aren't).
 
-- The whole 8-tick roll is **invulnerable**: it cancels every damage event, including fire and other ticking damage, though not the void or `/kill`.
+- The whole 8-tick roll is **invulnerable**: it cancels all damage, fire and other ticking damage included, except the void and `/kill`.
 - It slides about **3 blocks** on flat ground.
 - For the roll and its recovery your body is low: the hitbox drops to crawl height (0.6 blocks) at the same width, and the camera drops with it. You roll under a one-block gap, and shots aimed at your head pass over. When the recovery ends you stand again if there is headroom, and stay low until there is.
 - Afterwards you're open for **12 ticks** of recovery, then there is a **30 tick cooldown** before you can roll, kick *or* parry again.
@@ -97,7 +97,7 @@ A skill in the Veil tree. Sprint on the ground or roll, then jump; tap jump agai
 
 A skill (Onslaught tree; gear can grant it) you slot into a cast slot. It kicks whatever is in front of you, low (about waist height, so under a raised shield's face), within 1.6 blocks. A block in front of a creature takes the kick. You can't kick while holding someone.
 
-- A bare kick does **2 damage**: the kick is for position, not killing. A hard [boot](#boots-and-your-foot) adds more, and [spurs](Armor.md#fittings) make a kick draw blood.
+- A bare kick does **2 damage**. A hard [boot](#boots-and-your-foot) adds more, and [spurs](Armor.md#fittings) make a kick draw blood.
 - It **shoves** by the kick's impact against the target's mass, and **staggers** a free target only if the stagger comes to at least half a second. A very heavy target, such as an iron golem under a plain kick, is only shoved. The kick carries 1 Work for every Mu of your own mass (armor counts, so a heavy fighter kicks harder) and 6 for every Mu of your boots, plus 20 for the foot.
 - A target with a **raised shield loses its guard**: the shield goes on cooldown (1 to 5 seconds, longer the lighter the target) and the target staggers at least half a second.
 - A kick costs stamina and shares the 30 tick cooldown with the roll and the parry. The kick is a front push kick lasting about half a second: the leg snaps out level ahead, the torso leans back and the arms counterbalance, mirrored for a left-handed player. In first person your own leg swings up into view, with the leggings and boots you wear on it, and your held items stay on screen.
@@ -110,18 +110,18 @@ A kicked creature takes further damage when it **hits a wall or another creature
 
 Two creatures that collide share the blow, and the one struck is sent on, so it can strike another in turn. Its drops and experience count as yours.
 
-A launched body leaves a trail of dust, and kicks up the ground it skids over. One launched hard tumbles end over end in flight; the tumble is only its look.
+A launched body leaves a trail of dust, and kicks up the ground it skids over. One launched hard tumbles end over end in flight. The tumble is visual only.
 
 ### Recoil
 
-Kicking a **block** within reach throws you back. So does kicking a creature at least **1.5 times your mass** (armor counts on both sides), harder the heavier it is. Recoil works in the air too, and it leaves fall damage as it is.
+Kicking a **block** within reach throws you back. So does kicking a creature at least **1.5 times your mass** (armor counts on both sides), harder the heavier it is. Recoil works in the air too. Fall damage still applies.
 
 ### Boots and your foot
 
 - **Weight** adds to the kick's Work, so heavier boots hit harder.
 - **Hardness**, from the material of the boot's plate, adds damage. A heavier hard boot adds more.
 - **Hurting your foot:** striking something harder than your boot hurts you, more the harder it is and the bigger the kick. A bare foot counts as very soft. What you strike is the block, or the creature's raised shield or its chest and leg armor. Iron golems and shulkers are hard bodies. A creature with none of these is harmless to your foot.
-- **Soft blocks never hurt:** wool, carpet, leaves, beds, dirt, sand, snow, hay bales, slime blocks, honey blocks and sponges.
+- **Soft blocks are harmless to your foot:** wool, carpet, leaves, beds, dirt, sand, snow, hay bales, slime blocks, honey blocks and sponges.
 - **Wear:** a kick against something at least half as hard as your boot wears it by 1 point, and against something harder than the boot by 2. A broken boot protects no better than a bare foot and keeps its weight.
 
 ### Charged kick
@@ -130,13 +130,13 @@ A [Brute skill](Skills.md#brute) of its own: you don't need the plain kick to le
 
 While winding you move **70% slower** and can't parry, roll or make another kick. A sound and a flash mark the full draw. Holding past it keeps draining stamina. The kick also fires if your stamina runs out or you open a screen. A stagger, mounting something or grabbing someone spoils it, and the stamina is spent.
 
-Boots, launched bodies, recoil, Wall smash and Breach kick all work on it.
+Boots, launched bodies, recoil, Wall smash and Breach kick all apply to it.
 
 ## Grab
 
-A skill (Brute or Anchor tree) you slot into a cast slot: pressing it takes hold of something within 2 blocks, pressing it again lets go. It is free to cast, so you can always let go. A glove in the Curios *hands* slot ([leather gloves](Hazards.md#gloves) will do) isn't required, but it improves the grab.
+A skill (Brute or Anchor tree) you slot into a cast slot: pressing it takes hold of something within 2 blocks, pressing it again lets go. It costs no stamina. A glove in the Curios *hands* slot ([leather gloves](Hazards.md#gloves) will do) improves the grab.
 
-A grab is a **short rope** (1.5 blocks) with no reel. The held thing is pinned close, can't parry or roll, and **takes 25% more damage**. The hold ends when:
+A grab is a **short rope** (1.5 blocks). The held thing is pinned close, can't parry or roll, and **takes 25% more damage**. The hold ends when:
 
 - you press it again,
 - the hold runs out: **3 seconds**, plus 2 more with a glove, plus the grip skills (*Firm grip*, *Iron grip*, *Vice*),
@@ -144,9 +144,9 @@ A grab is a **short rope** (1.5 blocks) with no reel. The held thing is pinned c
 - you take a single hit of 4 or more damage,
 - either of you dies or leaves.
 
-**A thing more than twice your weight cannot be held**: it yanks you toward it instead. A glove raises that to three times. Mass is the same stand-in as the parry's (the size of its box).
+**A thing more than twice your weight cannot be held**: it yanks you toward it instead. A glove raises that to three times.
 
-**Throw** (a skill): let go of a hold while the held body is staggered and it is thrown past you along your look, farther the lighter it is against you; whatever stands there does the rest. It leaves you recovering for 14 ticks, and is spent until you stagger something. With *Bowling* the thrown body flies as a ball, and everything it strikes is staggered by its mass. *Human shield* is a cast that needs a hold.
+**Throw** (a skill): let go of a hold while the held body is staggered and it is thrown past you along your look, farther the lighter it is against you. It leaves you recovering for 14 ticks, and rearms when you stagger something. With *Bowling* the thrown body flies as a ball, and everything it strikes is staggered by its mass. *Human shield* is a cast that needs a hold.
 
 ## Stance wheel
 
@@ -166,7 +166,7 @@ The strike ring matters for [blades](Tools_and_Weapons.md#swing-or-stab); everyt
 
 ## Off-hand weapons
 
-You can **dual wield**. Right-click with a blade or hammer in the off hand and nothing else wants the click (a chest still opens, a shield still blocks) and the off hand swings, by its *own* damage, speed and reach, with its own cooldown, its own traits and perks, and its own wear. There is also an **Off-hand attack** key, unbound by default. The off-hand swing hits one target along your look rather than sweeping, and its blow wears the off-hand weapon. [Guns](Guns.md#swinging-a-gun) swing the same way with the Bare hands grip.
+You can **dual wield**. Right-click with a blade or hammer in the off hand and nothing else wants the click (a chest still opens, a shield still blocks) and the off hand swings, by its *own* damage, speed and reach, with its own cooldown, its own traits and perks, and its own wear. There is also an **Off-hand attack** key, unbound by default. The off-hand swing hits one target along your look, and its blow wears the off-hand weapon. [Guns](Guns.md#swinging-a-gun) swing the same way with the Bare hands grip.
 
 ## Bare hands
 
@@ -181,32 +181,32 @@ Your movement when a punch lands picks the move (each is a separate skill in the
 | Sprinting | **Lunge** | staggers 1.5× longer and leaves you guarded (invulnerable) for 4 ticks |
 | Falling | **Chop** | drives the target down and staggers it |
 
-**Chain them**: a Lunge or Sweep within 1.5 seconds of a Jab, or a Chop after a Lunge, hits **30% harder**. The chain is a bonus, not a gate. [Uppercut](Skills.md#brute) is a cast, not a stance.
+**Chain them**: a Lunge or Sweep within 1.5 seconds of a Jab, or a Chop after a Lunge, hits **30% harder**. Each move also works on its own. [Uppercut](Skills.md#brute) is a cast, not a stance.
 
 ## Melee riders
 
-Weapon skills that read how a blow landed, never what the weapon is called (see [Skills](Skills.md)):
+Weapon skills triggered by how a blow lands (see [Skills](Skills.md)):
 
 - **Far End** / **Close Work** (choose one): a blow landing in the outer quarter of your reach hits up to 45% harder the more head-heavy the weapon is; a blow inside half your reach recharges the next swing 4 ticks sooner.
 - **Pry Open**: a blow on a target whose weapon was just beaten (staggered, or guard up) binds that hand for about 1.5 seconds, longer for softer or more worn steel. A raised shield is disabled instead. Spent until you complete a parry.
 - **Blade flourish** takes 10 ticks off the roll cooldown on a blade hit. **Mace quake**: a blow of 5+ damage shoves and staggers every body within 2.5 blocks of the target. **Spear vault**: a sprinting stab that lands carries you up and over.
-- **Draw switch**: swapping to a weapon of a different kind gives the swing back at once, once in a while.
+- **Draw switch**: swapping to a weapon of a different kind gives the swing back at once. It rearms on a timer.
 
 ## Tethers
 
-A **tether** is a line that holds a living thing. A [barbed](Tools_and_Weapons.md#tines-and-barb) blade, a [grapple](Grapple.md) hook and a grab are all tethers. A tethered creature takes extra damage while held, but the extra is the **largest** of its tethers, not the sum: two barbs in one mob wound it no more than one, and one letting go leaves the other's bonus standing.
+A **tether** is a line that holds a living thing. A [barbed](Tools_and_Weapons.md#tines-and-barb) blade, a [grapple](Grapple.md) hook and a grab are all tethers. A tethered creature takes extra damage while held, and with several tethers only the **largest** extra applies: two barbs in one mob wound it as much as one. When one lets go, the other's bonus stays.
 
 ## How a hit feels
 
-**Landing on someone.** A fall of two blocks or more that ends on a creature lands on it, not the ground: it takes the fall by your share of the two masses (armor counts) and is staggered by the drop's energy, and you take half the fall damage. No skill is needed.
+**Landing on someone.** A fall of two blocks or more that ends on a creature lands on it, not the ground: it takes the fall by your share of the two masses (armor counts) and is staggered by the drop's energy, and you take half the fall damage.
 
-Landing a parry gives an **impact frame**: a one-to-two-frame white flash, a camera roll and field-of-view pop, sparks, and a sound that's heavier for a heavy blow. The two fighters get all of it; bystanders within 16 blocks get a third of the flash. There is no hit-stop (the world never freezes). Missed windows thud dully, a press you can't use clicks, and a faint tick tells you when you're free again.
+Landing a parry gives an **impact frame**: a one-to-two-frame white flash, a camera roll and field-of-view pop, sparks, and a sound that's heavier for a heavy blow. The two fighters get all of it; bystanders within 16 blocks get a third of the flash. Missed windows thud dully, a press you can't use clicks, and a faint tick tells you when you're free again.
 
 Fighters also move: the arm raises for a parry (a dagger fast, a greatsword slow and low), you tumble through a roll, and a stagger recoils the body.
 
 ## The Wither
 
-A lit beacon within 20 blocks feeds a Wither: Regeneration and Strength by the beacon's pyramid level, Speed from level 2, and it takes 15% less damage for each level (at most 60%) and looses extra volleys of skulls, more often the higher the level. The strongest beacon counts; two do not add. Cover or break the beam and the help ends.
+A lit beacon within 20 blocks feeds a Wither: Regeneration and Strength by the beacon's pyramid level, Speed from level 2, and it takes 15% less damage for each level (at most 60%) and looses extra volleys of skulls, more often the higher the level. Only the strongest beacon counts. Cover or break the beam and the help ends.
 
 ## Commands
 
@@ -224,7 +224,7 @@ Operator-only testing commands:
 
 ## Better Combat (required)
 
-Feedback needs [Better Combat](https://modrinth.com/mod/better-combat) and its Cloth Config installed. It supplies the animation player, the clips and the swing sounds; Feedback decides everything else (what a swing hits, how hard, how fast). **Report any problem to Feedback, never to Better Combat's author.**
+Feedback needs [Better Combat](https://modrinth.com/mod/better-combat) and its Cloth Config installed. It supplies the animation player, the clips and the swing sounds; Feedback decides everything else (what a swing hits, how hard, how fast). **Report any problem to Feedback, not to Better Combat's author.**
 
 ## The upswing
 
@@ -232,7 +232,7 @@ A blade, hammer or bare hand does not strike the instant you click. The swing wi
 
 ## Slash trail
 
-A blade leaves a trail in the air: an arc for a slash, a thrust streak for a stab. It appears when the blow lands and takes the color of the weapon's main part material. Slams, punches and other swings leave no trail.
+A blade leaves a trail in the air: an arc for a slash, a thrust streak for a stab. It appears when the blow lands and takes the color of the weapon's main part material.
 
 ## Two hands, or one in each
 

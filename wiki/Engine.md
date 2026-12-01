@@ -1,6 +1,6 @@
 # Engine
 
-A piston engine built from parts. Once built, it's a rotation source. Put it on a shaft and it drives your [mechanical network](Rotation.md), just like a [Steam Engine](Steam_Engine.md). It's also meant to be the heart of a [vehicle](Vehicles.md). An engine burns liquid or gas fuel from its own tank.
+A piston engine built from parts. Once built, it's a rotation source. Put it on a shaft and it drives your [mechanical network](Rotation.md), like a [Steam Engine](Steam_Engine.md). It also powers [vehicles](Vehicles.md). An engine burns liquid or gas fuel from its own tank.
 
 ## Designing one
 
@@ -29,7 +29,7 @@ The pistons' metal decides how fast the engine can rev. **Light, strong metals r
 
 ## Building it
 
-Make the five parts (a block, a piston set, a crankshaft, a cylinder head and a spark plug, each from stock of the metal you chose (the block from any lump, the crankshaft from a lump or a long piece), each with a fixed standard lining, valve, ring or insulator material that is never picked) at the [Smithing Table](Smithing_Table.md), then assemble them at the [Engineering Table](Engineering_Table.md): the five parts in the grid, two [fasteners](Fasteners.md) in the fastener slots, and the **Engine Blueprint** in the blueprint slot to judge the fit against your drawing. The Engine comes out with the bore and stroke of its parts, and the blueprint is kept.
+Make the five parts (a block, a piston set, a crankshaft, a cylinder head and a spark plug, each from stock of the metal you chose (the block from any lump, the crankshaft from a lump or a long piece)) at the [Smithing Table](Smithing_Table.md), then assemble them at the [Engineering Table](Engineering_Table.md): the five parts in the grid, two [fasteners](Fasteners.md) in the fastener slots, and the **Engine Blueprint** in the blueprint slot to judge the fit against your drawing. The Engine comes out with the bore and stroke of its parts, and the blueprint is kept.
 
 ## The spark plug
 
@@ -38,30 +38,30 @@ Every engine needs a spark plug: a metal electrode with a ceramic insulator, mad
 - **Life.** A metal that melts hotter erodes slower, so the plug lasts longer.
 - **Fouling.** A metal that carries heat away runs cold and fouls sooner as it wears.
 
-The plug wears **only while the engine runs in a vehicle**. On a stand it does not wear. As it wears, the engine **stumbles**: at times its torque drops out for a moment, more often the more worn and fouled the plug is. A stumble never stops the engine. Jade shows *Spark plug:* with the plug's condition, and a *Damaged by knock and heat* line with how much of its power the engine has lost to knock and overheating.
+The plug wears **only while the engine runs in a vehicle**. As it wears, the engine **stumbles**: at times its torque drops out for a moment, more often the more worn and fouled the plug is. The engine keeps running through a stumble. Jade shows *Spark plug:* with the plug's condition, and a *Damaged by knock and heat* line with how much of its power the engine has lost to knock and overheating.
 
 A picked-up engine keeps its plug's wear. Swap the plug at the [Engineering Table](Engineering_Table.md#repair-tab) for a fresh one.
 
 ## Fuel
 
-An engine runs on fuel in its own tank, 2000 mB. Fill it with a bucket or a [Pipe](Pipe.md) from a tank. It takes **any fluid** and never refuses: what you put in mixes **by mass** into one blend ([Fuels](Fuels.md#mixtures)), and it only burns what it holds, so you cannot pump it back out.
+An engine runs on fuel in its own tank, 2000 mB. Fill it with a bucket or a [Pipe](Pipe.md) from a tank. It takes **any fluid**, mixed **by mass** into one blend ([Fuels](Fuels.md#mixtures)). Fuel cannot be pumped back out.
 
-- **Power follows the flame.** A hotter-burning fuel gives more power, and lasts longer per mB, than a cooler one. Diesel (1350 Tu) is a little above the reference; heavy oil (1200 Tu) a little below. A fluid that does not burn gives nothing.
+- **Power follows the flame.** A hotter-burning fuel gives more power, and lasts longer per mB, than a cooler one. Diesel (1350 Tu) is a little above the reference; heavy oil (1200 Tu) a little below. A fluid that does not burn gives no power.
 - **Fuel is used at the throttle.** The engine burns in proportion to its displacement and how far the throttle is open, so a big engine at full throttle drinks the most. A 1.6 L engine at full throttle uses about 0.13 mB a second, so a full tank lasts hours. A switched-off engine uses none.
-- **No fuel, no power.** An engine out of fuel (or with nothing but a fluid that does not burn) makes no power; it coasts like a switched-off one.
+- **Empty tank.** An engine out of fuel (or holding only fluid that does not burn) makes no power and coasts like a switched-off one.
 
 ### Compression, fuel and knock
 
-Compression is a **part of the design**, set by the compression axis of the cylinder head you build with. It decides which fuels the engine can burn, judged by the blend's **ignition point** ([Fuels](Fuels.md)):
+The compression axis of the **cylinder head** decides which fuels the engine can burn, judged by the blend's **ignition point** ([Fuels](Fuels.md)):
 
 | Compression | Misfires on a fuel igniting above | Knocks on a fuel igniting below |
 | --- | --- | --- |
-| Low | 300 Tu | never |
+| Low | 300 Tu | none |
 | Medium | 340 Tu | 240 Tu |
-| High | never | 280 Tu |
+| High | none | 280 Tu |
 
-- **Misfire.** The fuel will not light. The engine makes **no power** and the fuel still goes through. Diesel (320 Tu) and heavy oil (330 Tu) misfire at low compression; ethylene and wisp gas misfire at medium.
-- **Knock.** The fuel lights before the spark. The engine still runs, but it **wears**: its condition falls (a clank sounds), down to a floor of 20% of its original power, and never lower. A worn engine is weaker in proportion. **Ward** on the block, pistons, crankshaft or cylinder head slows the wear ([Enchanting Table](Enchanting_Table.md#on-a-machine)). Naphtha (250 Tu) and soul oil (260 Tu) knock at high compression.
+- **Misfire.** The fuel fails to light. The engine makes **no power** and the fuel still goes through. Diesel (320 Tu) and heavy oil (330 Tu) misfire at low compression; ethylene and wisp gas misfire at medium.
+- **Knock.** The fuel lights before the spark. The engine still runs, but it **wears**: its condition falls (a clank sounds), down to a floor of 20% of its original power. A worn engine is weaker in proportion. **Ward** on the block, pistons, crankshaft or cylinder head slows the wear ([Enchanting Table](Enchanting_Table.md#on-a-machine)). Naphtha (250 Tu) and soul oil (260 Tu) knock at high compression.
 - **Medium** burns every liquid cut without trouble. Choose low or high only for a fuel the middle does not suit.
 
 A blend of two fuels has an ignition point between them, so a blend can sit inside a window neither fuel does.
@@ -74,13 +74,13 @@ Place the Engine on a shaft line. Its crankshaft runs straight through, so **bot
 - A [Controller](Controller.md) can start and stop it too (through the starter, if one is fitted), with a *Switch* card.
 - A Controller can also set its **throttle**, by sending a number (0 to 1) instead of yes/no, from a [Driver's Seat](Vehicles.md#the-drivers-seat) key or a *Math* card. With the throttle shut a running engine **idles** at 15% of its torque and speed, so it doesn't stall at a standstill. Engines start with the throttle wide open.
 
-An engine is **weak at low speed** and strongest around its peak. When you start it under load it has to work its way up. If the load is too heavy for it, it bogs down and stalls instead of reaching speed. Gear it so the load is light at first, or give it a bigger engine.
+An engine is **weak at low speed** and strongest around its peak. When you start it under load it has to work its way up. If the load is too heavy for it, it bogs down and stalls. Gear it so the load is light at first, or give it a bigger engine.
 
 When switched off, the line coasts down on its own momentum.
 
 ## Heat
 
-A running engine warms its own body and sheds heat to the air. Above a comfortable temperature it **loses power**, the hotter the weaker. Above the **service temperature** of the engine's metal it takes damage (the same *Damaged by knock and heat* wear as knock, with smoke as a warning). Near the metal's melting point it **seizes**: it stops, takes a hard hit, and will not start until it has cooled below its service temperature. Jade shows *Seized* while it is locked.
+A running engine warms its own body and sheds heat to the air. Above a comfortable temperature it **loses power**, the hotter the weaker. Above the **service temperature** of the engine's metal it takes damage (the same *Damaged by knock and heat* wear as knock, with smoke as a warning). Near the metal's melting point it **seizes**: it stops, takes a hard hit, and cannot start until it has cooled below its service temperature. Jade shows *Seized* while it is locked.
 
 A [radiator](#engine-radiator) sheds more heat than bare metal.
 
@@ -98,13 +98,13 @@ feedback:starter
 
 ### Engine radiator
 
-A radiator bolted to a face. It sheds more heat to the air than the bare engine, and it adds **coolant ports** on its own face: connect a [Pipe](Pipe.md) there to fill the engine's coolant tank with any liquid. Coolant adds thermal mass and carries the heat to the radiator, so it cools best with coolant in the tank. With the tank empty it still sheds a small share, so a dry radiator is a small air leak and never stops the engine.
+A radiator bolted to a face. It sheds more heat to the air than the bare engine, and it adds **coolant ports** on its own face: connect a [Pipe](Pipe.md) there to fill the engine's coolant tank with any liquid. Coolant adds thermal mass and carries the heat to the radiator, so it cools best with coolant in the tank. With the tank empty it still sheds a small share of heat.
 
 ```recipe
 feedback:radiator
 ```
 
-Breaking an engine keeps its design (compression included) and the wear of its spark plug. Place it again and it's the same engine.
+Breaking an engine keeps its design (compression included) and the wear of its spark plug.
 
 ## Tips
 

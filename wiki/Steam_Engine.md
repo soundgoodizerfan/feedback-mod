@@ -18,7 +18,7 @@ When it has steam it runs at a flat **16 RPM** with **64 Su** to give, drawing *
 
 What it burns comes out as cooler steam (40 Tu lower), in an exhaust tank of its own (200 mB). The engine only runs on steam at least 110 Tu hot. A [Condenser](Condenser.md) touching it pulls the exhaust and turns it back into water. A second engine can run on the exhaust only while it is still 110 Tu or hotter.
 
-If nothing takes the exhaust, it **vents to the air** once the tank is full. The engine keeps running; you just lose the water. Close the loop with a condenser and a [Pump](Pump.md) and the boiler never needs refilling.
+If nothing takes the exhaust, it **vents to the air** once the tank is full. The engine keeps running and the water is lost. A condenser and a [Pump](Pump.md) close the loop and keep the boiler filled.
 
 ## How much it can drive
 
@@ -30,4 +30,4 @@ Put a [Valve](Valve.md) between the boiler and the engine to shut the steam off.
 
 **Shutting the steam off traps it in the boiler.** On a hot fire a shut boiler builds pressure and can burst. Turn the fire down (or let it run out) when you shut an engine off for long. See [Boiler](Boiler.md#pressure).
 
-At 16 RPM a steam engine never trips an [Overspeed Trip](Clutch.md#overspeed-trip) (48 RPM) unless you gear it up threefold. It's also the speed the coarse (LV) and fine (MV) windings of a [Dynamotor](Dynamotor.md) are rated for.
+At 16 RPM a steam engine stays under the [Overspeed Trip](Clutch.md#overspeed-trip)'s 48 RPM unless you gear it up threefold. It's also the speed the coarse (LV) and fine (MV) windings of a [Dynamotor](Dynamotor.md) are rated for.

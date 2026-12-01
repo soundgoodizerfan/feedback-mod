@@ -23,7 +23,7 @@ It looks like an iron frame with a rod through the middle.
 | **Fuse** | optional: a [Fuse](Launcher.md#rounds) made at the part bench, for a shell or rocket |
 | **Round** | where the finished cartridge comes out |
 
-The top of the panel is a rail of sockets with the round being built drawn underneath: its case, powder, bullet, core and payload in the colours of what you seated, and the bullet in its real shape. A lead runs from each socket to its part. Under it the **Bore** stepper runs from 5 to 20 mm in 1 mm steps. Every round you seat comes out at that size, and only guns of that bore (within 1 mm, on a built gun; see [Gun Parts](Gun_Parts.md#hitting-the-target)) will take it. The shape is the bullet you seat; see [Bullet shapes](Ammunition.md#bullet-shapes).
+The top of the panel is a rail of sockets with the round being built drawn underneath: its case, powder, bullet, core and payload in the colors of what you seated, and the bullet in its real shape. A lead runs from each socket to its part. Under it the **Bore** stepper runs from 5 to 20 mm in 1 mm steps. Every round you seat comes out at that size, and only guns of that bore (within 1 mm, on a built gun; see [Gun Parts](Gun_Parts.md#hitting-the-target)) take it. The shape is the bullet you seat; see [Bullet shapes](Ammunition.md#bullet-shapes).
 
 Press **Seat** to make one round.
 
@@ -42,7 +42,7 @@ A sheet of paper put through a [Rolling Mill](Rolling_Mill.md) becomes a **Rolle
 
 ## How much charge goes in
 
-**The press seats everything in the charge slots.** Put in a stack of three and you get a three-powder round. The press doesn't decide how much is "right"; that's up to you. It refuses more than the case's bore can hold: 8 in total at 9 mm, more in a wider case (see [Charges](Ammunition.md#charges)).
+**The press seats everything in the charge slots.** Put in a stack of three and you get a three-powder round. You choose the amount. It refuses more than the case's bore can hold: 8 in total at 9 mm, more in a wider case (see [Charges](Ammunition.md#charges)).
 
 A Mixture seats as the loose powders it holds. A Mixture with fluid parts is refused. The [JEI](https://modrinth.com/mod/jei) *Mixing* card lists the recipes.
 
@@ -50,11 +50,11 @@ One case, one projectile and one payload are used per round. The charge slots ar
 
 ## The preview line
 
-The sheet along the bottom names the bullet's shape, with its drag, pierce and hurt multipliers. With a case and charge in, it also shows the pressure the charge will make **against what that case can hold**, e.g. *"Charge 4: 3.0 Pu against case 3.8 Pu"*. It turns **red** if the charge is more than the case can take.
+The sheet along the bottom names the bullet's shape, with its drag, pierce and hurt multipliers. With a case and charge in, it also shows the pressure the charge makes **against what that case can hold**, e.g. *"Charge 4: 3.0 Pu against case 3.8 Pu"*. It turns **red** if the charge is more than the case can take.
 
 The cartridge's tooltip names the same load as light, standard, heavy (+P) or over the case's rating ([Ammunition](Ammunition.md)).
 
-That line is about the **case**. Whether your **gun** can take it is a separate question: compare it with the *Chamber* line on the gun's tooltip.
+That line rates the **case**. For the **gun**, compare it with the *Chamber* line on the gun's tooltip.
 
 ## Messages
 

@@ -14,7 +14,7 @@ The **Bed Mattress** is the part you lie on. It comes in two shapes:
 Its stock is leather or carpet, the **cover**. It has three materials:
 
 - **Cover**: the leather or carpet you lie on. It is the part's main stock.
-- **Padding**: stuffing chosen in its own stock slot: moss, wool, leather, rabbit hide, grass, straw, chaff, wood shavings or feather down. A pad takes [cushioning materials](What_a_Part_Slot_Takes.md#uses), so planks and heavy metals do not fit. The softer it is, the better the sleep. [Feather down](Materials.md#feather-down-and-rabbit-hide) is the lightest and warmest; rabbit hide is warm and tough. A mattress padded with straw is a straw bed.
+- **Padding**: stuffing chosen in its own stock slot: moss, wool, leather, rabbit hide, grass, straw, chaff, wood shavings or feather down. A pad takes [cushioning materials](What_a_Part_Slot_Takes.md#uses). The softer it is, the better the sleep. [Feather down](Materials.md#feather-down-and-rabbit-hide) is the lightest and warmest; rabbit hide is warm and tough. A mattress padded with straw is a straw bed.
 - **Shell**: a leather case, fixed; it takes a share of the same stock.
 
 The **Bed Frame** lifts the mattress off the cold ground. Its stock is planks, rods or ingots. It comes in two shapes:
@@ -38,9 +38,9 @@ Villagers sleep in a placed bed and claim it as their home, as they do a vanilla
 - gives back a share of your health equal to half the bed's comfort,
 - resets the insomnia count that brings phantoms.
 
-A bedroll never sets your spawn point. Each use wears it a little.
+A bedroll leaves your spawn point as it is. Each use wears it a little.
 
-Messages tell you why it will not work: only on firm ground at night or in a storm, or monsters nearby.
+A message gives the reason when it refuses: it works only on firm ground at night or in a storm, or monsters are nearby.
 
 ## Warmth
 

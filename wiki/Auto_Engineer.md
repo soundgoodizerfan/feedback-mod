@@ -10,7 +10,7 @@ feedback:auto_engineer
 
 ## Recording
 
-Hold a blank Recipe Data Stick in your **off hand** while you take an Engineering Table craft from the output slot. The stick keeps what you made, the kinds of stock you used (a kind and a form, such as a metal plate, or the exact item for anything else), which hand tools the craft wore, how many fasteners it spent and the treatise volumes you held. Vanilla crafts, engineering recipes and modular assemblies are all recorded alike. A stick holds one recording or one [Power Cutter](Power_Cutter.md) cut, and another recording overwrites it.
+Hold a blank Recipe Data Stick in your **off hand** while you take an Engineering Table craft from the output slot. The stick keeps what you made, the kinds of stock you used (a kind and a form, such as a metal plate, or the exact item for anything else), which hand tools the craft wore, how many fasteners it spent and the treatise volumes you held. Vanilla crafts, engineering recipes and modular assemblies can all be recorded. A stick holds one recording or one [Power Cutter](Power_Cutter.md) cut, and another recording overwrites it.
 
 ## Using it
 
@@ -22,13 +22,13 @@ It is an [EHV](Electricity.md#bands-and-amps) sink, about **2.6 A** while parts 
 
 ## How it assembles
 
-When the bay holds stock of every kind the stick recorded, in at least the recorded amounts, the machine builds what the stick recorded. The stock may be a different material from the one you used, so the same recording turns out the same item in another metal. It lays the parts out as you did, wears each tool the recording called for one point and spends the fasteners from its stock. There is no hand-work game, and the item starts no better than the floor start: fasteners below the floor lower it. A [blueprint](Blueprint_Table.md) is not used.
+When the bay holds stock of every kind the stick recorded, in at least the recorded amounts, the machine builds what the stick recorded. The stock may be a different material from the one you used, so the same recording turns out the same item in another metal. It lays the parts out as you did, wears each tool the recording called for one point and spends the fasteners from its stock. The machine skips the hand-work game, so the item gets at best the floor start, and fasteners below the floor lower it. A [blueprint](Blueprint_Table.md) has no effect here.
 
 It waits, spending nothing, when a tool is missing or broken, or the fastener stock is short.
 
 ### Stock the stick does not cover
 
-Parts that do not match the recording are not refused. The machine picks one thing the whole bay could legally form, the same thing every time in a world, and consumes the bay to make it. If nothing could be formed, it scraps one stack to nuggets of its material, with half the material lost. Stock with no material or no nugget is lost. This never wears the tools and spends no fasteners.
+When the bay holds parts the recording does not cover, the machine picks one thing the whole bay could legally form, the same thing every time in a world, and consumes the bay to make it. If nothing could be formed, it scraps one stack to nuggets of its material, with half the material lost. Stock with no material or no nugget is lost. This never wears the tools and spends no fasteners.
 
 ## Circuit
 
@@ -42,4 +42,4 @@ The [circuit](Basic_Electronic_Circuit.md) the machine was crafted with is built
 
 ## Wear
 
-A correct assembly never wears the machine. It wears from stock too hard for it, from a full output slot, from scrapping and from a supply in a band above its rating. A worn machine works slower and never stops. [Calipers](Instruments.md#calipers) read its condition while it is stopped.
+The machine wears from stock too hard for it, from a full output slot, from scrapping and from a supply in a band above its rating. A worn machine works slower and keeps running. [Calipers](Instruments.md#calipers) read its condition while it is stopped.

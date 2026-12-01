@@ -10,8 +10,8 @@ feedback:cleaning_rod
 
 ## Using it
 
-Hold the rod in one hand and the gun in the other, then use the rod. The lodged round comes out (*"You push the round out of the bore."*) and the rod is busy for about 3 seconds, a lost turn. With nothing lodged, using it does nothing.
+Hold the rod in one hand and the gun in the other, then use the rod. The lodged round comes out (*"You push the round out of the bore."*) and the rod is busy for about 3 seconds.
 
 ## Misuse and hazards
 
-Firing a lodged gun puts many times the round's pressure on the chamber, which damages the gun and hurts you ([Overpressure](Guns.md#overpressure), [Hazards](Hazards.md)). Clear the bore first.
+Firing a lodged gun puts many times the round's pressure on the chamber, which damages the gun and hurts you ([Overpressure](Guns.md#overpressure), [Hazards](Hazards.md)).

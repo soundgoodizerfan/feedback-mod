@@ -1,6 +1,6 @@
 # Oil
 
-Black, flammable and underground. Crude oil is found in **oil basins** and refined in a [Fractionating Column](Fractionating_Column.md) into naphtha, kerosene and diesel. Deep under the Overworld lies **echo crude**, and the Nether's counterpart is **soul oil**, found in basins under soul sand valleys or cooked from soul sand in a [Reactor](Reactor.md).
+Crude oil is a black, flammable fluid found underground in **oil basins** and refined in a [Fractionating Column](Fractionating_Column.md) into naphtha, kerosene and diesel. Deep under the Overworld lies **echo crude**, and the Nether's counterpart is **soul oil**, found in basins under soul sand valleys or cooked from soul sand in a [Reactor](Reactor.md).
 
 ## Crude oil
 
@@ -9,7 +9,7 @@ Black, flammable and underground. Crude oil is found in **oil basins** and refin
 A basin is a flat circle of oil-soaked rock, about 40 blocks across the radius, lying between **y -48 and y 24** in the **Overworld**. It forms under plains, sunflower plains, desert, savanna, badlands, swamp, forest and river.
 
 - **Tar seeps** are the sign on the surface: a thin black patch on solid ground above a basin.
-- A [Survey Meter](Instruments.md#survey-meter) lists **Oil basin** among the ores, with a rough size and a bearing towards the center. It reads from how close the nearest basin's circle comes, rounded and wobbling like any other reading.
+- A [Survey Meter](Instruments.md#survey-meter) lists **Oil basin** among the ores, with a rough size and a bearing toward the center. It reads from how close the nearest basin's circle comes, rounded and wobbling like any other reading.
 
 ### Tar seeps
 
@@ -23,8 +23,8 @@ A derrick bores down to the basin and a wellhead on top controls the flow, with 
 
 Crude is one fluid, but every drop carries a **grade**: its density, its sulfur and its **light fraction** (how much distils off light). A typical basin gives density 0.85, 1% sulfur and a 30% light fraction. A seep gives a heavier, weathered crude with 5% light fraction.
 
-- **Grades blend by mass** when crudes mix in a tank or a pipe. A tank never filters by grade; whatever you take out is the blend.
-- A column reads the grade it is fed and never asks where it came from. More light fraction means more of every cut.
+- **Grades blend by mass** when crudes mix in a tank or a pipe. Whatever you take out is the blend.
+- A column's cuts follow the grade it is fed. More light fraction means more of every cut.
 
 ### Echo crude
 
@@ -41,7 +41,7 @@ Echo crude is dense (**0.97**) with a small light fraction, so it gives less nap
 Lifting echo crude fast makes it ring, and sculk hears it. A wellhead turns it at a speed set by the shaft's RPM held back by the [flywheel](Flywheel.md) mass on that shaft; above about **30 RPM** effective speed, strain builds. Jade shows each stage.
 
 1. **Ringing.** "The crude is ringing under the lift." The well makes vibrations that sculk sensors hear, and sculk grows over the ground around it.
-2. **Shrieking.** Jade warns that the crude is shrieking. Sculk sensors and sculk shriekers appear around the well, so a vanilla warden can answer.
+2. **Shrieking.** Jade warns that the crude is shrieking. Sculk sensors and sculk shriekers appear around the well, so a vanilla warden can be summoned.
 3. **Burst.** The well blows out in an explosion that grows with the casing depth.
 
 Slowing the lift, or adding flywheel mass to the shaft, brings every stage back down. A [Pump](Pump.md) moving echo crude rings too. See [Hazards](Hazards.md).
@@ -62,9 +62,9 @@ Crude oil itself flashes at 15 Tu. Heavy Oil is a fluid of its own, near black; 
 
 All of these burn.
 
-- **Open and hot is dangerous.** An unsealed vessel, a pool or a seep holding liquid **hotter than its flash point** gives off flammable vapor that spreads through the air above it. Crude gives off less the less light fraction it has.
+- **Vapor.** An unsealed vessel, a pool or a seep holding liquid **hotter than its flash point** gives off flammable vapor that spreads through the air above it. Crude gives off less the less light fraction it has.
 - Any open flame or lit [Firebox](Firebox.md) in or beside the cloud sets it off in a **flash fire** that runs through the cloud and burns whatever stands in it, then flashes back to the sources it touched.
-- Sealed and cold is safe. A closed tank or a closed pipe gives off nothing.
+- A closed tank or a closed pipe gives off no vapor.
 - A [Gas Compressor](Gas_Compressor.md) heats the vapor it moves. Naphtha vapor on a hot outlet is the one to watch.
 
 ## Soul oil
@@ -97,7 +97,7 @@ Past 900 Tu the batch spoils: the sand is used up and you get the wrong products
 | --- | --- |
 | **Soul Oil** | A liquid fuel for the [Fluid Burner](Fluid_Burner.md), [Engine](Engine.md), [Gas Turbine](Gas_Turbine.md) and [Thruster](Thruster.md). Flame **1050 Tu**, ignition **260 Tu**. |
 | **Wisp Gas** | A gas fuel in the same machines. Flame **1050 Tu**, ignition **1000 Tu**. It rises. |
-| **Husk Sand** | Nothing uses it; it is the residue. |
+| **Husk Sand** | A residue; no recipe uses it. |
 
 Soul oil:
 

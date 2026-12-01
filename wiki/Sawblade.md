@@ -1,6 +1,6 @@
 # Sawblade
 
-A bare blade, with no handle, that saws logs and planks in your hands and goes in the [Stonecutter](Stonecutter.md)'s saw slot. The stonecutter does nothing without one.
+A bare blade, with no handle, that saws logs and planks in your hands and goes in the [Stonecutter](Stonecutter.md)'s saw slot. The stonecutter needs one to work.
 
 ## Crafting
 

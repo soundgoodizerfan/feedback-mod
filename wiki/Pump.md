@@ -1,6 +1,6 @@
 # Pump
 
-Moves fluid from its back to its front while its shaft turns. Any fluid: water, steam, molten metal, another mod's oil.
+Moves fluid from its back to its front while its shaft turns. It moves any fluid, including water, steam and molten metal.
 
 ## Building it
 
@@ -36,14 +36,14 @@ The shaft can't share the fluid's direction, so it goes in **across** it: from a
 ## Where it draws from
 
 - **A tank** behind it: a [Condenser](Condenser.md), a boiler, a crucible, a [Pipe](Pipe.md) run, another mod's tank.
-- **A source block** behind it, if it's a fluid that **renews itself**. Water does, so a pump in a pool of water (two or more sources) draws water forever without draining it. Water drawn from the sea (an ocean or beach) is **sea water**: it carries salt, does not mix with fresh water in a tank, and leaves a crust of salt in a vessel that boils it. Lava doesn't renew, so a pump won't make lava from nothing.
+- **A source block** behind it, if it's a fluid that **renews itself**. Water does, so a pump in a pool of water (two or more sources) draws water forever without draining it. Water drawn from the sea (an ocean or beach) is **sea water**: it carries salt, does not mix with fresh water in a tank, and leaves a crust of salt in a vessel that boils it. Lava does not renew, so a pump draws nothing from a lava source block.
 
 If there's nowhere for the fluid to go in front, it doesn't pump.
 
 ## Notes
 
 - Pumping **up** adds a lift load on top of the flat load: 6 Su with a standard impeller, more with an axial one, less with a screw. Level and downward cost nothing extra.
-- **Soul oil** thickens the faster it is pushed: a pump turned fast on it moves less than its speed says and labours, wearing as it does when it runs against a closed line. Turn it slowly. The material's *Shear thickening* figure ([Materials](Materials.md#heat-and-other-figures)) says how much.
+- **Soul oil** thickens the faster it is pushed: a pump turned fast on it moves less than its speed says and labors, wearing as it does when it runs against a closed line. Turn it slowly. The material's *Shear thickening* figure ([Materials](Materials.md#heat-and-other-figures)) says how much.
 - It has no switch. Put a [Clutch](Clutch.md) on its shaft.
 
 ## Attunements

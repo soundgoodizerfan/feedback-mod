@@ -1,6 +1,6 @@
 # Leyden Jar
 
-A glass jar lined with copper foil that **stores a charge and gives it back as a burst**. It's what makes the [Electrostatic Generator](Electrostatic_Generator.md)'s one-second pulse useful.
+A glass jar lined with copper foil that **stores a charge and gives it back as a burst**. It stores the one-second pulse of an [Electrostatic Generator](Electrostatic_Generator.md).
 
 ## Building it
 
@@ -19,7 +19,7 @@ Shape the glass from a glass ingot at the [Stonecutter](Stonecutter.md), then as
 
 Put it on a line with a source. It switches between two jobs on its own:
 
-- **Charging.** While the line is in the jar's band or a higher one, the jar draws **1 A** and fills up. A higher band simply fills it; a lower band never charges it.
+- **Charging.** While the line is in the jar's band or a higher one, the jar draws **1 A** and fills up. A higher band simply fills it; a lower band does not charge it.
 - **Discharging.** When the supply goes (the pulse ends, the cell is cut off), the jar becomes a source itself and gives back packets of its own band, up to its burst amps (**8 A** at the default area), until its Eu run out.
 
 **Beside a generator.** On a line with a generator of the jar's own band, the jar is a **reserve**: the generator carries the load, the jar supplies only what the generator cannot, and it charges from any surplus.
@@ -38,7 +38,7 @@ Each type is cut from a different number of stock cells. The lined jar is the st
 
 ## Addons
 
-An addon is an optional extra part made from raw stock, added when you assemble the jar or afterward on the Engineering Table's [Fit tab](Engineering_Table.md#fit-tab). The jar works without either; each only adds.
+An addon is an optional extra part made from raw stock, added when you assemble the jar or afterward on the Engineering Table's [Fit tab](Engineering_Table.md#fit-tab). Both are optional.
 
 | Addon | Stock | What it does |
 | --- | --- | --- |
@@ -47,9 +47,9 @@ An addon is an optional extra part made from raw stock, added when you assemble 
 
 ## A burst, not a battery
 
-It always gives its own band, and its last packet tapers as the Eu run out: a strong start that ends in a short tail. It also **leaks** charge every tick, whether or not anything is connected: at the default wall about 0.2% a tick, which halves it in roughly 17 seconds. A radioactive glass such as uranium glass ionises the gas in the jar and leaks about 50% faster than plain glass.
+It gives its own band, and its last packet tapers as the Eu run out: a strong start that ends in a short tail. It also **leaks** charge every tick, whether or not anything is connected: at the default wall about 0.2% a tick, which halves it in roughly 17 seconds. A radioactive glass such as uranium glass ionises the gas in the jar and leaks about 50% faster than plain glass.
 
-A jar smooths a pulse and carries you over a gap. For power that lasts, use a [Battery](Battery.md).
+A jar smooths a pulse and covers a short gap in supply. A [Battery](Battery.md) holds power for longer.
 
 ## Storm strike
 

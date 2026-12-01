@@ -18,7 +18,7 @@ Each module made at the [Engineering Table](Engineering_Table.md) wears the [scr
 
 ### Belt Funnel (Input)
 
-Pulls items out of the container on the side it was placed against, one unit at a time, as fast as the belt has room. It reads nothing about what it pulls.
+Pulls items out of the container on the side it was placed against, one unit at a time, as fast as the belt has room.
 
 ```recipe
 feedback:belt_module_funnel_in
@@ -66,7 +66,7 @@ feedback:belt_module_gate
 
 ## Sorting
 
-A sorting module reads a property of the cargo, not its name, and sweeps cargo that matches to its side. Each reads in **bands** (for example dull, mid or bright), and each has a weakness, so a line mixes more than one kind.
+A sorting module reads one property of the cargo and sweeps cargo that matches to its side. Each reads in **bands** (for example dull, mid or bright), and each has a weakness.
 
 | Module | Reads | Weakness |
 | --- | --- | --- |
@@ -171,7 +171,7 @@ feedback:belt_module_thermo
 
 ### Belt Counter
 
-Counts what passes and reports to a linked [Controller](Controller.md) (see [Data Connector](Data_Connector.md)). Link it to the Controller and read it with an Input card: key **C** reads the count, any other key the rate. It controls nothing and reads nothing about the cargo.
+Counts what passes and reports to a linked [Controller](Controller.md) (see [Data Connector](Data_Connector.md)). Link it to the Controller and read it with an Input card: key **C** reads the count, any other key the rate.
 
 ```recipe
 feedback:belt_module_counter
@@ -195,7 +195,7 @@ feedback:belt_module_linear
 
 ### Belt Cooler
 
-A cold plate that cools cargo passing over it toward a window, as a hot ingot must be cooled before it meets a leather band.
+A cold plate that cools cargo passing over it, down to 60 Tu.
 
 ```recipe
 feedback:belt_module_cooler

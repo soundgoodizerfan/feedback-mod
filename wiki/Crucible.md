@@ -1,10 +1,10 @@
 # Crucible
 
-An open pot that sits over a [Firebox](Firebox.md) (or lava), or beside a [Heating Coil](Heating_Coil.md), [Induction Coil](Induction.md#induction-coil) or [Arc Head](Arc_Furnace.md#the-arc-head) or [Star Burner](Star_Burner.md). It's where you make steel, melt metal and mix alloys, and it's the one hot vessel you can **measure and automate**.
+An open pot that sits over a [Firebox](Firebox.md) (or lava), or beside a [Heating Coil](Heating_Coil.md), [Induction Coil](Induction.md#induction-coil) or [Arc Head](Arc_Furnace.md#the-arc-head) or [Star Burner](Star_Burner.md). It makes steel, melts metal and mixes alloys, and you can **measure and automate** it.
 
 ## Building it
 
-Shape a **Crucible Shell** from **brick** or from **plate** of a metal at the [Stonecutter](Stonecutter.md) (brick) or [Smithing Table](Smithing_Table.md) (plate), choosing its slots and wall there. Put the shell alone in the [crafting grid](Crafting_Table.md) and the crucible comes out with the shell's slots, wall and wall metal. It needs no blueprint, no treatise and no fasteners. Breaking the block gives the same crucible back, with its wear.
+Shape a **Crucible Shell** from **brick** or from **plate** of a metal at the [Stonecutter](Stonecutter.md) (brick) or [Smithing Table](Smithing_Table.md) (plate), choosing its slots and wall there. Put the shell alone in the [crafting grid](Crafting_Table.md) and the crucible comes out with the shell's slots, wall and wall metal. The shell is all it takes. Breaking the block gives the same crucible back, with its wear.
 
 The shell has two measures:
 
@@ -31,22 +31,22 @@ A wall of brick, glass, ceramic or another material with a **shock limit** (see 
 
 ## Wall heat
 
-A [Heat attunement](Enchanting_Table.md#paying-for-attunements) on the crucible shell makes the wall a small heat source. While the crucible holds anything and an XP run touching it stands at level 15 or higher, the wall draws experience and warms the pot a modest amount above its surroundings for each level: a slow trickle, not a furnace. A fire or coil hotter than that takes over. Running hotter than the wall material holds wears it as usual. Cut the supply and the heating stops.
+A [Heat attunement](Enchanting_Table.md#paying-for-attunements) on the crucible shell makes the wall a small heat source. While the crucible holds anything and an XP run touching it stands at level 15 or higher, the wall draws experience and warms the pot a modest amount above its surroundings for each level: a slow, weak heat. A fire or coil hotter than that takes over. Running hotter than the wall material holds wears it as usual. Cut the supply and the heating stops.
 
 ## How it looks
 
-A built crucible is drawn as a plain square box with straight vertical walls, a flat rim, a square opening and a full-width floor. A bigger tank makes a wider, taller box, and a heavier wall for its size makes thicker walls, so a glance tells a roomy light crucible from a small heavy one. Molten metal shows as a surface in the box, in the fluid's own color and texture, at the height the tank is filled. Each charge slot that holds something shows a lump on the floor. A hot crucible warms toward the glow color of its heat band (see [Heat](Heat.md)). Whatever its size, the outline when you look at it is the same.
+A built crucible is drawn as a plain square box with straight vertical walls, a flat rim, a square opening and a full-width floor. A bigger tank makes a wider, taller box, and a heavier wall for its size makes thicker walls. Molten metal shows as a surface in the box, in the fluid's own color and texture, at the height the tank is filled. Each charge slot that holds something shows a lump on the floor. A hot crucible warms toward the glow color of its heat band (see [Heat](Heat.md)).
 
 ## Using it
 
-- **Right-click with an item** to drop one in. Shift shows the same. A bucket or other fluid container is poured into the crucible's tank as far as it has room, and the empty bucket comes back (water here is what a dirt dip turns into clay, and what sets concrete powder into concrete). It holds as many items as it has charge slots.
+- **Right-click with an item** to drop one in. A bucket or other fluid container is poured into the crucible's tank as far as it has room, and the empty bucket comes back (water in the tank is what turns dipped dirt into clay and sets concrete powder into concrete). It holds as many items as it has charge slots.
 - **Right-click with an empty hand** to open its screen. Its item slots are in rows of three, beside a heat gauge and a tank gauge. Inputs and finished products share the slots: a product lands in a free slot.
 - The **heat gauge** is banded in the same ten bands as the glow of a Thermal Vessel; hover it to read the temperature in Tu.
 - Each charge has [its own temperature](Heat.md#warming-in-a-vessel). Its tooltip also says [what it is doing](Heat.md#what-each-piece-is-doing). Slots holding glowing stock shine with a faint bloom in the glow color of that item's heat, and sparks lift off them, more of them the hotter the item. The chamber gives off a soft, flickering halo as it heats. Once the crucible is above 480 Tu, bubbles rise in the melt in the tank. With reduce motion on, the sparks and bubbles do not appear.
-- The **tank gauge** is filled in the melt's color, which shines toward the glow color as the crucible heats; hover it to see the fluid and its amount in ingots. Molds fill from the tank, not from the screen.
+- The **tank gauge** is filled in the melt's color, which shines toward the glow color as the crucible heats; hover it to see the fluid and its amount in ingots. Molds fill from the tank.
 - Items taken out of a slot come out **at the temperature they have reached** and start cooling at once. Ingots taken a click apart differ by a few Tu and do not stack on their own. **Right-click** one held on the cursor onto the other in any inventory or container to merge them at their [average heat](Heat.md#merging-heated-stacks).
 
-Whatever is inside warms toward the crucible's temperature. The crucible doesn't know what you're making. It just gets hot, and the items do whatever they do at the crucible's temperature (see JEI's *Thermal process* pages).
+Whatever is inside warms toward the crucible's temperature, and items change according to the temperature they are held at (see JEI's *Thermal process* pages).
 
 ### Making things
 
@@ -78,9 +78,9 @@ The crucible notices what's built against it:
 
 Jade shows how hot it is in words, or as a figure with a [Thermometer](Instruments.md#thermometer) in your inventory. It also shows how many sides are insulated, what's inside and [what each piece is doing](Heat.md#what-each-piece-is-doing).
 
-For melting by the block, build a [Smeltery](Smeltery.md): a crucible made of a room.
+A crucible is open, so it can be watched; for the sealed furnaces see [Furnaces](Furnaces.md).
 
-Because it's open, a crucible can always be watched. The sealed furnaces can't; see [Furnaces](Furnaces.md).
+A [Smeltery](Smeltery.md), a room-sized crucible, melts metal by the block.
 
 ## Boiling
 

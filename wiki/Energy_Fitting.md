@@ -1,6 +1,6 @@
 # Energy Fitting
 
-The one block that gives Forge Energy (FE, the energy other mods use) from a Feedback [electrical](Electricity.md) line to another mod's machines, at a loss.
+A block that turns power from a Feedback [electrical](Electricity.md) line into Forge Energy (FE, the energy other mods use) for their machines, at a loss.
 
 ## Crafting
 
@@ -10,12 +10,12 @@ feedback:energy_fitting
 
 ## Using it
 
-Wire it to an MV line like any other load; it draws nothing from an LV line. Place it touching blocks from other mods that take FE. It pushes its stored FE into each of them, and anything that draws FE from it can do so too. It never takes FE in.
+Wire it to an MV line like any other load; it draws nothing from an LV line. Place it touching blocks from other mods that take FE. It pushes its stored FE into each of them, and anything that draws FE from it can do so too. FE cannot be fed into it.
 
 It asks the line for **2 A** while its buffer has room. The buffer holds **20000 FE** and gives up to **400 FE** a tick.
 
 ## How it works
 
-Each Eu taken from the line becomes 4 FE, and four fifths of that is kept; the rest is lost as heat. A full buffer stops it asking the line for current, so a load that stops leaves the line unharmed.
+Each Eu taken from the line becomes 4 FE, and four fifths of that is kept; the rest is lost as heat. A full buffer stops it asking the line for current.
 
-See [Mod Compats](Mod_Compats.md#energy-fitting) for how it sits among the mods Feedback works with.
+See [Mod Compats](Mod_Compats.md#energy-fitting).

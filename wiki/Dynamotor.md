@@ -16,11 +16,11 @@ At the [Smithing Table](Smithing_Table.md), the Dynamotor takes four parts:
 | **Machine Housing** (plate) | one shape | How well it sheds heat to the air: the more heat-conducting its metal, the better. |
 | **Cooling** (optional, two plates) | plate or pipe | An addon fitted to the finished machine. A plate is fins, and sheds more heat to the air, more the better its metal conducts. A pipe is a water jacket. |
 
-A bigger frame or winding takes more cells of its stock. Each part also has a fixed standard surface that is never picked ([Composed Parts](Composed_Parts.md)). Every part takes the material it is made of, and the tooltip of the finished machine shows the **band it makes** and its **rated amps**.
+A bigger frame or winding takes more cells of its stock. Every part takes the material it is made of, and the tooltip of the finished machine shows the **band it makes** and its **rated amps**.
 
 ### Winding
 
-The winding's turns pick a **band** and a **rated speed**, and the choice is discrete: the turns snap to the nearest of four windings.
+The winding's turns pick a **band** and a **rated speed**: the turns snap to the nearest of four windings.
 
 | Turns | Winding | Band | Rated speed | Fits |
 | --- | --- | --- | --- | --- |
@@ -59,11 +59,11 @@ A motor drives its shaft toward a no-load speed set by the band it is fed: at it
 
 A motor reverses by how it is wound: a left-wound winding turns the shaft the other way from a right-wound one at the same speed. To run a shaft backward, build the motor with a Left-wound winding; the switch and the wiring stay the same.
 
-It asks for current in proportion to how far below its no-load speed it is running. An idle motor already at speed draws almost nothing; a loaded motor slows, draws more and settles where its current carries the load; an under-powered motor runs slow and never stalls outright. Two motors on one shaft share the load, and a motor can share a shaft with a [belt](Pulleys.md).
+It asks for current in proportion to how far below its no-load speed it is running. An idle motor already at speed draws almost nothing; a loaded motor slows, draws more and settles where its current carries the load; an under-powered motor keeps turning, slowly. Two motors on one shaft share the load, and a motor can share a shaft with a [belt](Pulleys.md).
 
 ### Changing band
 
-A motor turning a generator wound differently is a **motor-generator set**, one way to change band in Feedback. A motor on a higher-band winding driving a generator on a lower-band winding steps the band down with more amps; the other way round steps it up. The only losses are the shaft's friction and the machines' own heat. See [Electricity](Electricity.md#changing-band).
+A motor turning a generator wound differently is a **motor-generator set**, one way to change band. A motor on a higher-band winding driving a generator on a lower-band winding steps the band down with more amps; the other way round steps it up. The only losses are the shaft's friction and the machines' own heat. See [Electricity](Electricity.md#changing-band).
 
 ## Heat and wear
 
@@ -77,11 +77,11 @@ Misuse heats the machine more and wears it:
 - as a motor, being fed a band above the one its winding makes, or drawing more current than its winding carries;
 - running hotter than the housing metal's service temperature.
 
-**Ward** on its frame, winding, core, housing or bearing slows this wear ([Enchanting Table](Enchanting_Table.md#on-a-machine)). Wear takes condition down to **half** and no further. A machine built by hand starts at 100%. One built at the [Engineering Table](Engineering_Table.md#hand-work) starts between 80% (lowest fitting score) and 120% (perfect score); the extra fifth is a buffer that wear spends first, and welding repair restores only up to 100%. Condition shows as a percentage on the [calipers](Instruments.md#calipers). The machine never refuses a line and is never destroyed; a worn one delivers less. An [Overspeed Trip](Clutch.md#overspeed-trip) on the shaft protects a motor that is fed too high a band and spins too fast.
+**Ward** on its frame, winding, core, housing or bearing slows this wear ([Enchanting Table](Enchanting_Table.md#on-a-machine)). Wear takes condition down to a minimum of **half**. A machine built by hand starts at 100%. One built at the [Engineering Table](Engineering_Table.md#hand-work) starts between 80% (lowest fitting score) and 120% (perfect score); the extra fifth is a buffer that wear spends first, and welding repair restores only up to 100%. Condition shows as a percentage on the [calipers](Instruments.md#calipers). A worn machine still works on its line and delivers less; wear does not destroy it. An [Overspeed Trip](Clutch.md#overspeed-trip) on the shaft protects a motor that is fed too high a band and spins too fast.
 
 ## Uses
 
-- A steady supply that never runs out, from any shaft you already have.
+- A steady supply from any turning shaft.
 - A fine winding on a steam engine makes MV, enough to charge an MV-rated [Battery](Battery.md) through a [Charger](Charger.md).
 - A heavy-dense winding on a turbine makes EHV and powers an [Arc Furnace](Arc_Furnace.md#power).
 - A motor starts a [Gas Turbine](Gas_Turbine.md) spinning.

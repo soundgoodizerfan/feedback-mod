@@ -1,6 +1,6 @@
 # Tools and Weapons
 
-Pickaxes, axes, swords, bows, shields and the rest are not a fixed list of wooden, stone, iron, golden, diamond and netherite kinds. Every one is **assembled from parts**, and what it does comes from what those parts are made of. Vanilla's tool recipes do not exist (a wooden or stone pickaxe, axe and shovel still craft by hand, so you can build the first table, and are converted like any old tool, below); make the parts at a bench (the [Smithing Table](Smithing_Table.md), [Woodworking Table](Woodworking_Table.md) or [Stonecutter](Stonecutter.md)) and put them together in a crafting grid or at the [Engineering Table](Engineering_Table.md).
+Pickaxes, axes, swords, bows, shields and the rest are **assembled from parts**, and what each does comes from what its parts are made of. Of the vanilla tool recipes, the wooden and stone pickaxe, axe and shovel craft by hand, so you can build the first table, and are converted like any vanilla tool ([below](#old-vanilla-tools)). For everything else, make the parts at a bench (the [Smithing Table](Smithing_Table.md), [Woodworking Table](Woodworking_Table.md) or [Stonecutter](Stonecutter.md)) and put them together in a crafting grid or at the [Engineering Table](Engineering_Table.md).
 
 Armor works the same way: see [Armor](Armor.md).
 
@@ -8,7 +8,7 @@ Armor works the same way: see [Armor](Armor.md).
 
 A pickaxe is a **head** on a **handle** held with a **binding**, and the head is a part of its own. Shape it first at the bench for its stock: the [Smithing Table](Smithing_Table.md) (metal, with a [Hammer](Hammer.md)), the [Woodworking Table](Woodworking_Table.md) (wood, bone, leather, fiber, with an axe) or the [Stonecutter](Stonecutter.md) (stone, ceramic, glass, crystal, with a [Sawblade](Sawblade.md)). Put stock in the cells first; the list then shows only the parts that stock can make. Fill the cells (the **cells** column below); the hammer, axe or saw loses a point. What comes out is one `Pickaxe Head`, whatever it's made of; the material rides on the item.
 
-| Part | Cells (the shape is only a picture) | Notes |
+| Part | Cells (drawn as a picture) | Notes |
 | --- | --- | --- |
 | **Pickaxe head** | `XXX` | |
 | **Axe head** | `XX / X_` | |
@@ -46,21 +46,21 @@ The Crafting Table assembles the tools below except the crossbow. The Engineerin
 
 You can add:
 
-- A hafted tool needs a **binding** (leather, string or wire) where head meets haft: a head alone, or a head and a handle, does not assemble. The binding's **wraps** axis (1 to 3) sets how many turns, for a stronger joint. It may also add a **guard**, a **pommel**, a weight behind the hand (its **weight** axis, 1 to 3: the light knob up to the heavy counterweight). A heavier pommel behind the hand brings the head round faster. A **tip**'s **thickness** is an axis too. The wrap on each of these is a fixed standard leather that is never picked ([Composed Parts](Composed_Parts.md)).
+- A hafted tool needs a **binding** (leather, string or wire) where head meets haft: a head alone, or a head and a handle, does not assemble. The binding's **wraps** axis (1 to 3) sets how many turns, for a stronger joint. It may also add a **guard**, a **pommel**, a weight behind the hand (its **weight** axis, 1 to 3: the light knob up to the heavy counterweight). A heavier pommel behind the hand brings the head round faster. A **tip**'s **thickness** is an axis too. The wrap on each of these is a standard leather ([Composed Parts](Composed_Parts.md)).
 - A **tip** part, below.
 - Armor and shields can take a **grip** or **lining**.
 
 A plain sword guard is drawn as a thin cross bar centered on the haft. The **crossguard** variant is a thick solid bar with quillons turned toward the blade, so a sword that can block looks different from a plain one: hold use to raise the blade across your body and the bar catches part of a blow from the front, at a point of wear a blow.
 
-A tip, binding, guard, pommel, rim and crossbow prod are shaped at a bench first, like a head, so a stack of ingots is never ambiguous: the item says what it is. A tip, a pommel and the other optional extras are added to a finished tool on the Engineering Table's [Fit tab](Engineering_Table.md#fit-tab).
+A tip, binding, guard, pommel, rim and crossbow prod are shaped at a bench first, like a head. A tip, a pommel and the other optional extras are added to a finished tool on the Engineering Table's [Fit tab](Engineering_Table.md#fit-tab).
 
 ### Tips
 
-A pickaxe, axe, shovel, hoe, sickle, hammer, blade or tool with two heads can have a **tip**: shape one gem, shard or nugget into a **Tip** at a bench, then fit it to the finished tool on the Fit tab and the tool is tipped. **The tip decides hardness**, so what the edge can dig is the tip's. It bites like the two together, and the body keeps the toughness and most of the wear. A steel pick with a diamond tip digs what diamond digs, chips like steel, and lasts about 1.6× as long as plain steel. A tip no harder than its body does nothing (a gold tip on iron is a pad). **Bows, crossbows, shields and shears take no tip.** A tool made without a tip can be given one at any time on the Fit tab; swapping in a different gem replaces it.
+A pickaxe, axe, shovel, hoe, sickle, hammer, blade or tool with two heads can have a **tip**: shape one gem, shard or nugget into a **Tip** at a bench, then fit it to the finished tool on the Fit tab and the tool is tipped. **The tip decides hardness**, so what the edge can dig is the tip's. It bites like the two together, and the body keeps the toughness and most of the wear. A steel pick with a diamond tip digs what diamond digs, chips like steel, and lasts about 1.6× as long as plain steel. A tip no harder than its body does nothing, as with a gold tip on iron. **Bows, crossbows, shields and shears take no tip.** A tool made without a tip can be given one at any time on the Fit tab; swapping in a different gem replaces it.
 
 ### Brittle heads
 
-A whole diamond head is possible and bites superbly, but diamond is brittle: it keeps only a sixteenth of the durability its hardness suggests. Anything tougher than a fifth of its hardness (iron, stone, steel) is unaffected. Set diamond as a tip instead.
+A whole diamond head can be made, but diamond is brittle: it keeps only a sixteenth of the durability its hardness suggests. Anything tougher than a fifth of its hardness (iron, stone, steel) is unaffected. A diamond [tip](#tips) leaves the body to take the wear.
 
 ### Crossbow
 
@@ -69,12 +69,12 @@ The crossbow is the one tool with a mechanism. It is a complex type: it takes We
 The time you hold the use key to load a bolt comes from the prod and string, as a bow's draw does: a stiffer prod loads slower and shoots harder, a softer one loads faster and shoots lighter.
 ## What the parts do
 
-You won't see a stat sheet. Hold the tool and read the words on its tooltip: *head-heavy*, *light in the hand*, *heavy*, *keen*, *blunt*, *brittle*, *soft*, *loose-jointed*, *worn*. A tool is a physical object, and these are the things you'd feel picking it up. Below the words, the tooltip lists every part except the head (or blade) as a line such as "contains Leather Binding (1)", with the count at the end: a pickaxe's handle reads "(2)".
+Hold the tool and read the words on its tooltip: *head-heavy*, *light in the hand*, *heavy*, *keen*, *blunt*, *brittle*, *soft*, *loose-jointed*, *worn*. Below the words, the tooltip lists every part except the head (or blade) as a line such as "contains Leather Binding (1)", with the count at the end: a pickaxe's handle reads "(2)".
 
 - **A heavier head hits harder and swings slower.** Gold is nearly three times iron's weight; a gold pickaxe is slow and hits hard, but gold is soft.
 - **A longer handle reaches further** and puts more strain on the joint.
 - **Hardness decides what it can dig.** An edge needs to be at least **3** hardness for iron ore and the stone class, **6** for gold, diamond and redstone ore, and **40** for obsidian and ancient debris. So gold, tin and lead can't mine iron ore, copper can't mine gold or diamond ore, iron can't mine obsidian, and diamond and netherite can. (Stone has a very high number, so a stone pickaxe *can* mine diamond ore. It chips doing it.)
-- **How long it lasts** comes from how hard and strong the edge is. Iron lasts about as long as vanilla iron; gold barely lasts; a whole diamond head bites superbly but is [brittle](#brittle-heads), so diamond is better as a tip.
+- **How long it lasts** comes from how hard and strong the edge is. Iron lasts about as long as vanilla iron; gold barely lasts; a whole diamond head is [brittle](#brittle-heads).
 - **Enchanting** is done to a **part**, not the finished tool, at the [Enchanting Table](Enchanting_Table.md). A part's material holds a [capacity](Enchanting_Table.md#elements-and-capacity) for each element, which sets the effects it takes.
 
 ### Wearing it out the wrong way
@@ -83,18 +83,18 @@ A tool wears with use, like any hand tool, but misuse costs extra and tells you 
 
 - **An edge on something much harder than it can take chips.** A diamond pickaxe on obsidian wears quickly, because diamond is hard but brittle. A **keen** edge chips sooner; a **blunt** one is tougher.
 - **A head too heavy for its handle works the joint loose.** Netherite or gold on a wooden handle gets *loose-jointed* and loses a bit more each swing. A stronger handle (bone, a rod) or a binding fixes it.
-- **Wet use rusts.** In rain or in water, loosing a bow or crossbow, landing a blow with a hafted weapon or a punch in a glove, blocking with a shield, stirring or skimming a pot, flipping with a spatula and a stroke at the part bench each give up a point of durability every so often. How often depends on how little the metal and its coat resist water (the **Corrosion** figure). It is a slow loss, never sudden, and repair mends it.
-- **A bow's string is the limit.** Stiff limbs on a weak string shoot faster and draw slower, until the string is the weak point. Use wire for a string.
+- **Wet use rusts.** In rain or in water, loosing a bow or crossbow, landing a blow with a hafted weapon or a punch in a glove, blocking with a shield, stirring or skimming a pot, flipping with a spatula and a stroke at the part bench each give up a point of durability every so often. How often depends on how little the metal and its coat resist water (the **Corrosion** figure). The loss is slow, and repair mends it.
+- **A bow's string is the limit.** Stiff limbs on a weak string shoot faster and draw slower, until the string is the weak point. Wire can be used as the string.
 
 ## Edge
 
 A blade, axe, hoe, hammer, pickaxe, shovel or sickle head can carry a second material along its **edge slot**: a harder edge on a softer body (see [Composed Parts](Composed_Parts.md)). A tool also has an edge setting: **keen**, **standard** or **blunt**. Keen bites harder and chips sooner. Blunt is tougher.
 
-A tool comes with the standard edge unless a [Blueprint](Blueprint_Table.md) says otherwise. **Regrind** it at a **grindstone**: sneak and right-click the grindstone with the tool in hand to step to the next edge. Each grind costs **2 points of durability** (never the last), so an edge is a choice, not a toggle.
+A tool comes with the standard edge unless a [Blueprint](Blueprint_Table.md) says otherwise. **Regrind** it at a **grindstone**: sneak and right-click the grindstone with the tool in hand to step to the next edge. Each grind costs **2 points of durability**, and cannot take the last point.
 
 ## When it breaks, mending, and swapping parts
 
-A tool doesn't vanish when it's spent. It stops with one point left and acts like an empty hand until you repair it. It also gets visibly worse on the way down: *Worn*, *Battered*, *Nearly spent*.
+A spent tool stops with one point left and acts like an empty hand until you repair it. It also gets visibly worse on the way down: *Worn*, *Battered*, *Nearly spent*.
 
 **Repairing:** on the Repair tab of the [Engineering Table](Engineering_Table.md#repair-tab), put the tool in the item slot and stock of the material of its wearing part in the part stock (an iron pickaxe with iron ingots), and press **Repair**. Each ingot puts back its share.
 
@@ -104,7 +104,7 @@ A tool doesn't vanish when it's spent. It stops with one point left and acts lik
 
 Vanilla tools, weapons and armor that turn up (in chests, on mobs, or in your pockets) are converted on the spot into the modular item they would have been, with the same name and wear, and with the enchantments its parts [have room for](Enchanting_Table.md#the-effect-is-on-the-part). An iron pickaxe is an iron head on a wooden handle with a leather binding. A vanilla trident becomes a three-tined blade on a two-stick haft with a counterweight pommel, so it balances for throwing. A vanilla mace becomes a mace-shaped hammer head on a haft. A crystal or gem tool is the crystal set in a steel body; a diamond pickaxe is a diamond set in steel. Tools and armor from other mods that a material names (Thaumaturge's thaumium and void metal, see [Mod Compats](Mod_Compats.md#thaumaturge-items-as-materials)) convert the same way, and other mods' recipes that ask for such an item accept the converted one.
 
-**Diamond is the exception.** A diamond tool becomes a **steel** one with a **diamond tip** ("Diamond-tipped Steel Pickaxe"); diamond armor becomes steel with four diamond **studs**. A whole diamond head would be brittle and poor. The converted pick lasts about half as long as vanilla's diamond did and, as in vanilla, netherite remains the best tool in the game.
+**Diamond is the exception.** A diamond tool becomes a **steel** one with a **diamond tip** ("Diamond-tipped Steel Pickaxe"); diamond armor becomes steel with four diamond **studs**. The converted pick lasts about half as long as a vanilla diamond pickaxe.
 
 With the Aether installed, its four named swords become modular swords with a fixed [relic](Relics.md) blade.
 
@@ -114,19 +114,19 @@ A tool or armor piece whose main part is metal can be plated three ways: hung in
 
 ## Measuring
 
-The tooltip gives words for free. To see a design's numbers *before* you make it, draw it at the [Blueprint Table](Blueprint_Table.md). For numbers on a finished piece, carry a [Balance Scale](Instruments.md#balance-scale) (mass) or a [Scratch File Set](Instruments.md#scratch-file-set) (hardness). The [Impact Pendulum](Instruments.md#impact-pendulum) reports edge toughness and the [Strike Post](Instruments.md#strike-post) reports the Work and damage of a blow.
+The tooltip gives words. To see a design's numbers *before* you make it, draw it at the [Blueprint Table](Blueprint_Table.md). For numbers on a finished piece, carry a [Balance Scale](Instruments.md#balance-scale) (mass) or a [Scratch File Set](Instruments.md#scratch-file-set) (hardness). The [Impact Pendulum](Instruments.md#impact-pendulum) reports edge toughness and the [Strike Post](Instruments.md#strike-post) reports the Work and damage of a blow.
 
 ### Forging variants by rhythm
 
-Some variants are not laid out in cells but **forged**, at the [Anvil](Anvil.md#forging): put the stock in the center (the same cells as the standard shape, and hot if it is a hot-worked metal) and click the variant in the fan. Play the pattern around the stock: **tap** on the left lane (left click or Z) and **heavy** on the right (right click or X) as notes fall to a ring. A **metronome** clicks the tempo and counts four beats in before the first note. The window is generous, and each blow flashes Clean, Loose or Miss. A harder metal plays slower.
+Some variants are not laid out in cells but **forged**, at the [Anvil](Anvil.md#forging): put the stock in the center (the same cells as the standard shape, and hot if it is a hot-worked metal) and click the variant in the fan. Play the pattern around the stock: **tap** on the left lane (left click or Z) and **heavy** on the right (right click or X) as notes fall to a ring. A **metronome** clicks the tempo and counts four beats in before the first note. Each blow flashes Clean, Loose or Miss. A harder metal plays slower.
 
-The stock cools as you play. Notes struck while it is too cold (or still too hot) are dead and count against you. A sloppy run never ruins the part, but it leaves **flaws**: each one takes a share of the edge's toughness and durability (a ruined part starts at half), and the part reads "rough", "flawed" or "ruined" on its tooltip. A clean run leaves none, though even a good player is sometimes a hair off.
+The stock cools as you play. Notes struck while it is too cold (or still too hot) are dead and count against you. A sloppy run still yields the part, with **flaws**: each one takes a share of the edge's toughness and durability (a ruined part starts at half), and the part reads "rough", "flawed" or "ruined" on its tooltip. A clean run leaves none.
 
 **What you can forge:** a blade is forged **curved**, **tapered**, **serrated**, **fullered**, **leaf**-shaped, **skinning**, **utility**, **tanto** or **bowie**; the plain blade is straight. A hammer head is forged as a **war hammer**, an axe head as a **butcher** cleaver, and a pickaxe head as a **prospector**, **miner** or **war pick**. A blade, a head or a limb also has **axes**: length (10 to 130 cm), width and thickness of a blade, head size and edge length of a head, face size of a shield, limb length of a bow. Aim them at the bench before you make the part (see [Armor](Armor.md#axes-aiming-and-names) for how aiming works). More length reaches further, a wider blade hits harder, a thicker one resists chipping and a thinner one bites, and all of it is more stock and more weight. The range an axis sits in is a **band**, and a band can carry a signature: a **long** blade (over 105 cm) hits overhead, a **small** axe head is thrown, a **large** one fells trees, a large pickaxe head quarries.
 
 ### Names
 
-A finished tool or weapon is named by rule from its blade, head, face or limb: its shape and the bands its axes sit in. A name gives no bonus: the perks come only from the parts, the bands and the shapes. Every name, the figure each band covers and what gives each one is on [Designations](Designations.md#swords-axes-and-other-hafted-tools); shields and bows are under [Shields and bows](Designations.md#shields-and-bows). What the shield names do in a fight is under [Shields](Combat.md#shields).
+A finished tool or weapon is named by rule from its blade, head, face or limb: its shape and the bands its axes sit in. Perks come from the parts, the bands and the shapes. Every name, the figure each band covers and what gives each one is on [Designations](Designations.md#swords-axes-and-other-hafted-tools); shields and bows are under [Shields and bows](Designations.md#shields-and-bows). What the shield names do in a fight is under [Shields](Combat.md#shields).
 
 ## How each one fights
 
@@ -146,7 +146,7 @@ Hold use with any blade, without sneaking, to level its point and run at things;
 
 ### Throw
 
-**Sneak and hold use**, then release, to throw a blade that is balanced toward the middle of its haft, a blade with a spring fitted, or a **small** axe head. Hold for about half a second at least; a full second throws hardest. A sprung blade leaves almost at once. A small axe head hits harder the farther it flies (up to 2.5 times) and costs 2 durability a throw. A thrown weapon lands as an item to pick up. A head-heavy blade is for charging, not throwing.
+**Sneak and hold use**, then release, to throw a blade that is balanced toward the middle of its haft, a blade with a spring fitted, or a **small** axe head. Hold for about half a second at least; a full second throws hardest. A sprung blade leaves almost at once. A small axe head hits harder the farther it flies (up to 2.5 times) and costs 2 durability a throw. A thrown weapon lands as an item to pick up. A head-heavy blade suits charging.
 
 ### Tines and barb
 
@@ -154,7 +154,7 @@ Any blade has two further axes. **Tines** (1 to 5) spread a stab into a wider co
 
 ### Hammers
 
-Every hammer head does these by being one:
+Every hammer head does these:
 
 - **Stagger.** A blow slows the target, longer the harder the impact, up to 3 seconds.
 - **Smash.** A blow struck while falling lands like a vanilla mace's, scaled by the head's weight.
@@ -179,7 +179,7 @@ A smash and a slam cost [stamina](Combat.md#casts-and-stamina), more for a heavi
 ### Heads that dig
 
 - **Prospector's pick head.** It digs like any pickaxe head and has two right-click jobs. Right-click on a block to assay it: if the block bears metal, glints in each metal's own color fly off the struck face, more where more of the metal is held; a block that bears nothing puffs gray dust. Every assay wears the pick. The **point** setting (0.6 to 1.4, on this shape only) trades a finer point, with more glints and faster wear, for a blunter one. Right-click in the air to **Ping!**: for 6 seconds every ore outlines through the stone, out to 4 blocks for each stick of the haft, along with hidden water, lava and hollows. Ore is outlined in the color of its metal or mineral (amber if it has none), water blue, lava orange and hollows pale gray. A ping takes 10 seconds to recharge and costs 4 durability.
-- **Miner's pick.** Mine one ore and the connected ore of the same kind comes with it, up to 8 more, at a small extra wear each. It will not spend the pick's last point. Sneak to mine a single block.
+- **Miner's pick.** Mine one ore and the connected ore of the same kind comes with it, up to 8 more, at a small extra wear each. It stops short of spending the pick's last point. Sneak to mine a single block.
 - **War pick.** It hits hard and digs nothing. Use it on the side of a sturdy block to drive it in and leave it: a [planted pick](Piton.md#planted-pick) to stand on and tie a line to.
 - **Large axe head (a felling axe).** Break a log and the whole connected tree comes down, up to 96 logs within 24 blocks of the first log. Every two logs cost one extra durability, and sneaking breaks one log only.
 - **Small axe head (a hatchet).** Sneak, hold use and release to [throw](#throw) it.
@@ -218,7 +218,7 @@ The blade's **length** axis sets what it is good at. Coarse clipping (wool, leav
 
 ### Other tools, other shapes
 
-Every shaped part comes in several shapes, laid in a different layout or forged to a different rhythm. Each is a way to play, with its price.
+Shaped parts come in several shapes, each laid in its own layout or forged to its own rhythm.
 
 - **Pickaxes.** A heavy pick (the four-ingot head) mines a three-by-three square of the face you strike, at a point of extra wear for each extra block. Sneak to mine one.
 - **Shovels, hoes and sickles.** A scoop shovel digs a row three wide and a trench shovel digs a block deeper, both at extra wear. A kama tills a row of three, with a short wait afterwards. A rake pulls a harvest's drops to your feet. A scythe cuts a five-by-five of crops and leaves but hits mobs weakly. A billhook leaves a bleed on whatever it hits but its own blow is weaker. Bleed damage counts as yours: a creature that bleeds out drops its loot and XP as if you had struck the last blow, and the bleed ticks trigger no weapon traits. A reaping hook replants what it cuts from the seeds it drops, one plant at a time. Sneak to use any of them as the ordinary tool.
@@ -228,7 +228,7 @@ Every shaped part comes in several shapes, laid in a different layout or forged 
 
 A shield is drawn as a vanilla-style shield sized by its face: a buckler is small, a kite shield tall, a tower shield large. The face and grip are tinted by their materials, and a frame in the rim's material runs round the face, thicker for a wider rim (the rim's **rim width** axis, 1 to 3). Raising it shows the vanilla guard pose.
 
-**Shields get hot.** Every blow a shield stops leaves heat in its face, more for a light face than a heavy one, and the heat stacks until the shield has rested (it cools by itself, even in a chest). Fire and lava warm the face towards their own temperature and no further. A hot face is felt: a shield too hot to hold hurts the hand, unless its grip or its face is wood, leather or another thing that does not carry heat, or you wear gloves. Near the temperature its material softens at, the shield holds less of each blow, and past it every blow wears it twice as hard. It never breaks all at once. A metal face takes heat slowly and softens late; a wooden one warms fast but burns its holder less. Shift on the shield's tooltip says where the line is. A harder face takes less wear from each blocked blow and holds full strength closer to its softening heat. A brittle face (low edge toughness) chips under a heavy blow, losing extra points of durability; the Blueprint Table shows the blocked damage a face takes without chipping.
+**Shields get hot.** Every blow a shield stops leaves heat in its face, more for a light face than a heavy one, and the heat stacks until the shield has rested (it cools by itself, even in a chest). Fire and lava warm the face towards their own temperature and no further. A hot face is felt: a shield too hot to hold hurts the hand, unless its grip or its face is wood, leather or another thing that does not carry heat, or you wear gloves. Near the temperature its material softens at, the shield holds less of each blow, and past it every blow wears it twice as hard. A metal face takes heat slowly and softens late; a wooden one warms fast but burns its holder less. Shift on the shield's tooltip says where the line is. A harder face takes less wear from each blocked blow and holds full strength closer to its softening heat. A brittle face (low edge toughness) chips under a heavy blow, losing extra points of durability; the Blueprint Table shows the blocked damage a face takes without chipping.
 
 ## Fittings
 

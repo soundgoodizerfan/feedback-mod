@@ -8,7 +8,11 @@ A 4/16 slab of a diamagnetic material that a powered [Electromagnet](Electromagn
 
 ### Crafting
 
-Two plates of the same diamagnetic material side by side in the crafting grid make one Levitation Plate in that material. See [Materials](Materials.md#the-metals) for the rest.
+```recipe
+feedback:levitation_plate
+```
+
+Both plates are one diamagnetic material, and the Levitation Plate takes it. See [Materials](Materials.md#the-metals) for the diamagnetic materials.
 
 ### Using it
 
@@ -17,7 +21,7 @@ Place it up to 3 blocks above a powered Electromagnet (center to center). Jade s
 ### How it works
 
 - **Slippery surface.** The plate's surface friction is a block's ordinary 0.6 over no magnet. Over a powered magnet it rises toward ice's 0.98, more for a stronger field and a higher diamagnetism of its material.
-- **Weight.** A plate weighs what its material weighs, set against bismuth. A denser plate pulls its body down harder and needs more lift. It weighs the same with no magnet under it.
+- **Weight.** A plate weighs what its material weighs, set against bismuth. A denser plate pulls its body down harder and needs more lift. Its weight is the same with or without a magnet under it.
 - **Floating.** Inside a vehicle body (made on the [Lift](Vehicles.md#the-lift)) each plate is lifted by a springy force. At full field and full diamagnetism, with the plate touching the magnet, the lift is twice the plate's own weight, and it falls steadily to nothing 3 blocks up. A bare plate settles about a block above the magnet; a load pressed on it sits lower. The plate bounces a little before it settles. Sparks show while it floats.
 
 ## Levitation Sleeve
@@ -26,7 +30,11 @@ A sleeve of diamagnetic material that cuts the drag of a [Shaft](Shaft.md), [Fly
 
 ### Crafting
 
-One plate and one rod of the same diamagnetic material, anywhere in the grid, make one Levitation Sleeve in that material. See [Materials](Materials.md#the-metals) for the diamagnetic materials.
+```recipe
+feedback:levitation_sleeve
+```
+
+The plate and rod are one diamagnetic material, and the Levitation Sleeve takes it. See [Materials](Materials.md#the-metals) for the diamagnetic materials.
 
 ### Using it
 

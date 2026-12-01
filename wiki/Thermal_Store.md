@@ -4,7 +4,7 @@ A tank of salt in a ceramic wall that holds heat. A fire, [Heating Coil](Heating
 
 ## Building it
 
-Draw it at the [Blueprint Table](Blueprint_Table.md) (pick *Thermal Store* in the type row); the wall thickness is set there, along with the store type and addons. It needs a blueprint but no treatise. It has one part, the **Store Core**, with three choices:
+Draw it at the [Blueprint Table](Blueprint_Table.md) (pick *Thermal Store* in the type row); the wall thickness is set there, along with the store type and addons. It needs a blueprint. It has one part, the **Store Core**, with three choices:
 
 | Choice | What it sets |
 | --- | --- |
@@ -26,7 +26,7 @@ Each type is cut from a different number of stock cells. The walled store is the
 
 ## Addons
 
-An addon is an optional extra part made from raw stock, added when you assemble the store or afterward on the Engineering Table's [Fit tab](Engineering_Table.md#fit-tab). The store works without either; each only adds.
+An addon is an optional extra part made from raw stock, added when you assemble the store or afterward on the Engineering Table's [Fit tab](Engineering_Table.md#fit-tab). Both are optional.
 
 | Addon | Stock | What it does |
 | --- | --- | --- |
@@ -39,12 +39,11 @@ Set it over a heat source, and set a Boiler on top of it. The store warms toward
 
 ## How it works
 
-- It holds heat, not electricity.
 - It cannot get hotter than what charges it.
 - It cools slowly to the air while it holds heat; a thick wall of a poor conductor cools slowest.
 - Only part of the heat comes back out, so the round trip from fuel or power to steam is poor.
 
-A coil charging a store from spare electricity and a Boiler drawing it down at night is the use. See [Heat](Heat.md) for how heat moves between touching blocks.
+A coil can charge the store from spare electricity for a Boiler to draw down at night. See [Heat](Heat.md) for how heat moves between touching blocks.
 
 ## Attunements
 

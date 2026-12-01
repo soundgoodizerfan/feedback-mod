@@ -35,13 +35,13 @@ feedback:grapple_winch
 Use it to throw. The hook flies fast on a short arc and bites the first block or living thing in its path. The bare line is **16 blocks** long, with a slow reel.
 
 - **Hold use** to winch yourself toward the anchor. With two lines out, both reel.
-- **Sneak** to let go of every line. You keep your speed, with a small boost. Using the grapple again does not let go.
-- **A block:** the line is fixed at the bite. Its length is how far you were from the anchor when it caught, up to the line's length. Fall, or run past the line's length, and you arc around the anchor, keeping your sideways speed. The swing is a smooth pendulum; a hook straight overhead does not bounce.
+- **Sneak** to let go of every line. You keep your speed, with a small boost.
+- **A block:** the line is fixed at the bite. Its length is how far you were from the anchor when it caught, up to the line's length. Fall, or run past the line's length, and you arc around the anchor, keeping your sideways speed. The swing is a smooth pendulum.
 - **A vehicle:** a hook that bites a [vehicle](Vehicles.md) rides on the body as it moves, and the line to it runs straight.
 - **A creature, without a barb:** the creature is a swing anchor, whatever its size.
-- **A creature, with a barb:** a creature up to three times your mass is dragged to you, slower the heavier it is than you. A heavier one is a swing anchor. Mass is judged by body size, the same stand-in as the [parry](Combat.md#parry)'s.
+- **A creature, with a barb:** a creature up to three times your mass is dragged to you, slower the heavier it is than you. A heavier one is a swing anchor. Mass is judged by body size, as for the [parry](Combat.md#parry).
 
-With a second hook fitted, using the grapple while a line is out throws the second hook, and both lines hold you as you swing. The two lines hold together: you cannot slip one by leaning on the other.
+With a second hook fitted, using the grapple while a line is out throws the second hook, and both lines hold you as you swing.
 
 ### Swinging
 
@@ -68,7 +68,7 @@ A grapple ties a line between two [Pitons](Piton.md), or a piton and a [Winch](W
 - **Tie.** Use the grapple on one piton, then on another. The line is made of the grapple's line material (string by default) and runs between the two. The two ends can be as far apart as the grapple's longest line (16 blocks, 28 with the extra coil). The grapple takes 1 wear for every 4 blocks of line.
 - **Cut.** Sneak and use the grapple on a piton to cut its line.
 - **Take hold.** Anyone off the ground within about a block of the line takes hold of it: jump at it. Forward and back climb along it, forward being the end you look toward. Sneak to drop off; you cannot take hold again at once. While you hold the line you do not fall.
-- **Load.** Everyone hanging on a line is its load. The line is rated like a grapple's line, by [material](#the-line-has-a-rating): over the rating it gains strain until it parts, and a load under it costs nothing however long it hangs. A [Winch](Winch.md) that cannot lift its load makes the line take the weight and strain hard.
+- **Load.** Everyone hanging on a line is its load. The line is rated like a grapple's line, by [material](#the-line-has-a-rating): over the rating it gains strain until it parts, and a load under it can hang indefinitely. A [Winch](Winch.md) that cannot lift its load makes the line take the weight and strain hard.
 - **Ends.** A piton holds only as well as the block behind it (see [below](#what-the-hook-bites-into)): in soft blocks it works loose. Breaking a piton or a winch cuts its line.
 
 A [Tension Gauge](Sensors.md) reads how taut a fixed line is.
@@ -83,7 +83,7 @@ Fire or lava touching the line burns it through in about a second if the line's 
 
 ## The line has a rating
 
-The line's material sets the load it can take: string rates as wool, and a metal line rates at that metal's yield strength. The load is the mass of the body on the line, plus the weight of the line itself (the material's density times the line's length), so a steel chain is stronger than string but heavier, and a longer line weighs more. A creature being hauled in counts as far heavier on any tick its reel stalls (caught on a corner, held by the ground). While you swing, your own weight is the load, plus a quarter of it for every edge the line is bent over, so a heavy player on a weak line can part it. Over the rating the line gains strain every tick and **parts at full strain**; a heavier overload parts it sooner. The grapple takes 20 wear when the line parts. A load under the rating never strains it, and wear is for misuse: a pull or swing under the rating costs nothing.
+The line's material sets the load it can take: string rates as wool, and a metal line rates at that metal's yield strength. The load is the mass of the body on the line, plus the weight of the line itself (the material's density times the line's length), so a steel chain is stronger than string but heavier, and a longer line weighs more. A creature being hauled in counts as far heavier while its reel stalls (caught on a corner, held by the ground). While you swing, your own weight is the load, plus a quarter of it for every edge the line is bent over, so a heavy player on a weak line can part it. Over the rating the line gains strain every tick and **parts at full strain**; a heavier overload parts it sooner. The grapple takes 20 wear when the line parts. A pull or swing under the rating causes no strain or wear.
 
 A string or wool line is weaker when wet: in water or rain it holds 75% of its rating.
 
@@ -93,7 +93,7 @@ A metal line is a path for lightning. Out in a thunderstorm under open sky, a me
 
 ## Sheave
 
-A pulley wheel you set in the air, with no collision. A line that runs through it turns on it, like a bend at its center, and goes on from there. A sheave adds no load to the line, where a block edge saws at it. It lets you hang a line from a beam or post.
+A pulley wheel you set in the air, with no collision. A line that runs through it turns on it, like a bend at its center, and goes on from there. Unlike a block edge, a sheave adds no load to the line. It lets you hang a line from a beam or post.
 
 ```recipe
 feedback:sheave

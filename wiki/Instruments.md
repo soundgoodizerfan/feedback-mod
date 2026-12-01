@@ -2,7 +2,7 @@
 
 Instruments turn the words a machine or item gives you ("glowing orange", "nearly there", "battered") into numbers. Most work from anywhere in your inventory: carry one and tooltips and Jade show exact figures instead of words. Some are used with a right-click on the thing to measure, and a few are bolted onto a block so a [Controller](Controller.md) can read them.
 
-Nothing is locked behind an instrument; they are how you do on purpose what you could do by luck. Every reading has a limit, shown in the last column. Sorted by what they measure: tools and materials, heat and pressure, electricity, other. A [Reach Probe](Reach_Probe.md) is not an instrument: it links a machine so recipe cards show its reach.
+Every reading has a limit, shown in the last column. Sorted by what they measure: tools and materials, heat and pressure, electricity, other. The [Reach Probe](Reach_Probe.md), which links a machine so recipe cards show its reach, has its own page.
 
 | Name | What it detects | Quality |
 | --- | --- | --- |
@@ -55,13 +55,13 @@ The card takes the look of the tool in your hand (brass and wood, forge iron, la
 
 ## Calipers
 
-Turns "kind of flattened" into an exact number, and tells you exactly how worn a machine is.
+Reads work done on a piece, machine wear, part dimensions and gun barrel size.
 
 ```recipe
 feedback:calipers
 ```
 
-**Work in progress.** Without calipers, a half-worked item tells you what it **needs** as a number (*"Needs 14 Wu"*) but only roughly how far it has got: *Barely marked*, *Taking shape*, *Visibly worked*, *Nearly there*. Carry calipers anywhere in your inventory and that changes to an exact figure, like *"Calipers: 9 / 14 Wu"*, on the item's tooltip and in Jade, on whatever is sitting in a hammer, press, mill, drawer, drill, lathe or grinder. You do not need calipers to make a plate; the words are enough to avoid ruining one. You need them to **aim** at something that only lasts a blow or two, like copper foil, and hit it every time.
+**Work in progress.** Without calipers, a half-worked item tells you what it **needs** as a number (*"Needs 14 Wu"*) but only roughly how far it has got: *Barely marked*, *Taking shape*, *Visibly worked*, *Nearly there*. Carry calipers anywhere in your inventory and that changes to an exact figure, like *"Calipers: 9 / 14 Wu"*, on the item's tooltip and in Jade, on whatever is sitting in a hammer, press, mill, drawer, drill, lathe or grinder. The exact figure matters for a result that lasts only a blow or two, like copper foil.
 
 **Part dimensions.** A part shaped by hand shows what its maker aimed each measurement at (*"Length cut to 15 cm"*); calipers show where the cut actually landed. See the [Smithing Table](Smithing_Table.md#what-feedback-does).
 
@@ -101,7 +101,7 @@ feedback:scratch_files
 
 The top row takes a soft metal (hardness 12 or less), the middle row a harder one (14 to 60), and the gems have hardness 100 or more.
 
-Carry it anywhere in your inventory. A modular item's tooltip gains a line like *"Scratch files: scratched by file 5, not by file 4"*. The set has eight files, each harder than the last. A file scratches anything softer than itself, so the reading is a **rung**, not a number: your edge is harder than file 4 and softer than file 5.
+Carry it anywhere in your inventory. A modular item's tooltip gains a line like *"Scratch files: scratched by file 5, not by file 4"*. The set has eight files, each harder than the last. A file scratches anything softer than itself, so the reading is a **rung**: your edge is harder than file 4 and softer than file 5.
 
 Hardness decides what a tool can dig (see [Tools and Weapons](Tools_and_Weapons.md#what-the-parts-do)) and how hard a plate is to pierce. [Materials](Materials.md) lists the numbers if you would rather look them up than measure.
 
@@ -123,7 +123,7 @@ A block that swings into an edge and reports its toughness. The tooltip gives to
 feedback:impact_pendulum
 ```
 
-**Right-click** it holding a tool or armor piece made at a bench. The card shows the edge's toughness, to the nearest 5. A twin-headed tool reports both heads. An armor piece reports its armor toughness. Anything else says *"Nothing here to test."* A plain right-click does not mark or wear the piece.
+**Right-click** it holding a tool or armor piece made at a bench. The card shows the edge's toughness, to the nearest 5. A twin-headed tool reports both heads. An armor piece reports its armor toughness. Anything else says *"Nothing here to test."* A plain right-click leaves the piece unharmed.
 
 **Sneak and right-click** with the specimen and the bob breaks it. The piece is spent, with the item-break sound, and the card gives the toughness at which it broke, to the nearest 1. The break test is five times finer than the plain reading and costs the piece.
 
@@ -135,7 +135,7 @@ A block that takes a blow and reports what it carried.
 feedback:strike_post
 ```
 
-**Swing at it** (left-click, or a [Better Combat](Combat.md#better-combat-required) swing) with a weapon or tool made at a bench. The card shows the Work the blow carries and the damage it deals, both to the nearest half. A tool that is not made at a bench says *"Nothing here to test."* The post does not mark or wear the tool.
+**Swing at it** (left-click, or a [Better Combat](Combat.md#better-combat-required) swing) with a weapon or tool made at a bench. The card shows the Work the blow carries and the damage it deals, both to the nearest half. A tool that is not made at a bench says *"Nothing here to test."* The strike leaves the tool unharmed.
 
 ## Test Strip
 
@@ -145,9 +145,9 @@ Turns color with the toxin in a food, in four shades.
 feedback:test_strip
 ```
 
-Carry it anywhere in your inventory. A food or dish's tooltip, and the held-item card (key H), gain a line like *"Test strip: Toxin: 0.050 Qu/mB"*. It reads in quarter steps of a full dose, so it tells a trace from a lot and no more.
+Carry it anywhere in your inventory. A food or dish's tooltip, and the held-item card (key H), gain a line like *"Test strip: Toxin: 0.050 Qu/mB"*. It reads in quarter steps of a full dose.
 
-It reads toxin only. Heat does not clear a toxin, and your senses do not show one until it is deep in the food, so this is how you check a dish before you eat it. A live organism (cooking cures it) the strip does not read; the bite tells you. You can also [bite](Food.md#reading-what-you-made) the food and find out the hard way.
+Heat does not clear a toxin, and your senses do not show one until it is deep in the food. The strip reads toxin; a live organism (cooking cures it) shows only when you [bite](Food.md#reading-what-you-made) the food.
 
 ## Cook Probe
 
@@ -159,11 +159,11 @@ feedback:cook_probe
 
 Carry it anywhere in your inventory. A food's tooltip gains *Cooked* and *Charred* lines beside the water line, each in percent to the nearest tenth.
 
-**Right-click a [Skillet](Skillet.md) or a [Campfire](Campfire.md)** and it reads every piece on it at once: the name, then cooked, charred and water percent for each. An empty pan or fire says *"Nothing on it to read."* The probe only reads; it does not mark or change the food. See [Food](Food.md#reading-what-you-made).
+**Right-click a [Skillet](Skillet.md) or a [Campfire](Campfire.md)** and it reads every piece on it at once: the name, then cooked, charred and water percent for each. An empty pan or fire says *"Nothing on it to read."* See [Food](Food.md#reading-what-you-made).
 
 ## Thermometer
 
-Turns "glowing orange" into a number.
+Reads the temperature of items and blocks.
 
 With Legendary Survival Overhaul installed, carrying it also shows your body temperature ([Mod Compats](Mod_Compats.md#legendary-survival-overhaul)).
 
@@ -177,7 +177,7 @@ Carry it anywhere in your inventory; you do not need to hold it.
 - **Crucibles**, cable, the Improved Furnace and other open blocks show a figure in Jade.
 - **Right-click** any hot block, even a **sealed** furnace, to take one reading through the door. Sealed furnaces cannot be *watched* (Jade says *"Sealed - cannot be measured"*), but you can always check them by hand.
 
-It reads in steps of **25 Tu**. Steel's window is 60 Tu wide, so that is about two steps: you know you are in it but not exactly where. It is enough to make steel reliably by hand: heat, check, wait, check, adjust. For finer readings, and readings a Controller can use, bolt on a [Temperature Sensor](#temperature-sensor); for distance, use the [Pyrometer](Optics.md#pyrometer). A circuit can narrow the step ([below](#fitting-a-circuit)).
+It reads in steps of **25 Tu**. Steel's window is 60 Tu wide, about two steps. For finer readings, and readings a Controller can use, bolt on a [Temperature Sensor](#temperature-sensor); for distance, use the [Pyrometer](Optics.md#pyrometer). A circuit can narrow the step ([below](#fitting-a-circuit)).
 
 ## Temperature Sensor
 
@@ -187,7 +187,7 @@ A thermometer you bolt onto a vessel so it reads all the time, and so a [Control
 feedback:temperature_sensor
 ```
 
-Right-click a face of a [Crucible](Crucible.md) or an **Improved Furnace** with it. It attaches to that side; one sensor per face, and it shows on that face as a short probe on a collar. It does not attach to the sealed [furnaces](Furnaces.md) (Furnace, Smoker, Crude Blast Furnace, Kiln, Annealing Furnace): they have no opening for it. Being unwatchable is the price of a sealed furnace.
+Right-click a face of a [Crucible](Crucible.md) or an **Improved Furnace** with it. It attaches to that side; one sensor per face, and it shows on that face as a short probe on a collar. It does not attach to the sealed [furnaces](Furnaces.md) (Furnace, Smoker, Crude Blast Furnace, Kiln, Annealing Furnace): they have no opening for it.
 
 Link it to the Controller with a [Data Connector](Data_Connector.md) and read it with an *Input* card of signal *Temperature* on the [Programmer](Programming.md), then compare the reading with *Greater Than* / *Less Than*. It reads in steps of **10 Tu**, fine enough to hold steel's 60 Tu window.
 
@@ -196,17 +196,17 @@ Link it to the Controller with a [Data Connector](Data_Connector.md) and read it
 
 ## Pressure Gauge
 
-Turns "the boiler is groaning" into a number.
+Reads gas and steam pressure.
 
 ```recipe
 feedback:pressure_gauge
 ```
 
-**Right-click** a Boiler, a Pressure Vessel, a [Pipe](Pipe.md) or a [Gas Tank](Gas_Tank.md) to read its pressure in Pu on the card. It only reads; it cannot vent or relieve anything. It reads in steps of **0.5 Pu**. A boiler's danger line is 5 Pu, its critical pressure 7, and it starts to seep at 3.5, so you can see the danger line coming without the exact figure. A circuit can narrow the step ([below](#fitting-a-circuit)).
+**Right-click** a Boiler, a Pressure Vessel, a [Pipe](Pipe.md) or a [Gas Tank](Gas_Tank.md) to read its pressure in Pu on the card. It reads in steps of **0.5 Pu**. A boiler's danger line is 5 Pu, its critical pressure 7, and it starts to seep at 3.5. A circuit can narrow the step ([below](#fitting-a-circuit)).
 
 ## Electroscope
 
-Two thin leaves of copper foil in a glass jar that spread apart when they touch something charged. The cheapest [electrical](Electricity.md) instrument, and a deliberately rough one.
+Two thin leaves of copper foil in a glass jar that spread apart when they touch something charged. The cheapest [electrical](Electricity.md) instrument; it reads whole bands.
 
 ```recipe
 feedback:electroscope
@@ -215,7 +215,7 @@ feedback:electroscope
 - **Right-click** any electrical block (cable, cell, generator, magnet) to get a band reading on the card, like *LV*. A dead line reads *No charge reaches it*.
 - **Carry it anywhere in your inventory** and Jade's tooltip on electrical blocks shows the band as well as *Live/Dead*.
 
-It shows the band only, in whole bands, so the smaller packet at the far end of a long cable reads the same band as the source. It tells you a line is live and how big its packets are; for current, use a [Galvanometer](#galvanometer).
+The smaller packet at the far end of a long cable reads the same band as the source. It tells you a line is live and how big its packets are; for current, use a [Galvanometer](#galvanometer).
 
 - Touch it to an [Electrostatic Generator](Electrostatic_Generator.md) while someone turns the handle, and the leaves jump and fall again.
 - Read two lines side by side to see which band each runs in, for example before wiring a machine to one of them.
@@ -229,10 +229,10 @@ feedback:galvanometer
 ```
 
 - **Right-click** any electrical block to read the current on the card, e.g. *1.00 A*, in steps of **0.25 A**.
-- On a **machine**, it shows what the machine is getting next to what it wants, e.g. *"0.50 of 1.00 A"*: the quickest way to tell a starved machine from one that is simply weak.
+- On a **machine**, it shows what the machine is getting next to what it wants, e.g. *"0.50 of 1.00 A"*: which tells a starved machine from a weak one.
 - **Carry it anywhere in your inventory** and Jade's tooltip on electrical blocks gains an amps line.
 
-Reading a live cable is free and safe while it is insulated, and nothing has to stop while you measure. Right-clicking a **bare** live cable or a live [fence](Electrified_Fence.md) is a hand on the wire: you still get the reading, and it shocks you as touching it would. A glove rated for the band stops it. Idle wires shock nothing.
+Reading an insulated live cable is safe. Right-clicking a **bare** live cable or a live [fence](Electrified_Fence.md) is a hand on the wire: you still get the reading, and it shocks you as touching it would. A glove rated for the band stops it.
 
 - Find which cable on a busy line carries the most (and is about to overheat).
 - Check whether adding another [Galvanic Cell](Galvanic_Cell.md) helped.
@@ -276,13 +276,13 @@ Watches the current in a cable and shows it on a [Phosphor Screen](Phosphor_Scre
 feedback:oscilloscope
 ```
 
-Put it **against a cable** and **against a screen**. It joins no line; it only reads. Every tenth of a second it samples the cable and drives the screen to match (four levels). **Right-click** it to see the last 32 samples as a row of bars, to the nearest 0.25 A. The same 32 samples are drawn on the glass of a lit screen (see [Phosphor Screen](Phosphor_Screen.md#the-trace)).
+Put it **against a cable** and **against a screen**. It reads the cable without joining the line. Every tenth of a second it samples the cable and drives the screen to match (four levels). **Right-click** it to see the last 32 samples as a row of bars, to the nearest 0.25 A. The same 32 samples are drawn on the glass of a lit screen (see [Phosphor Screen](Phosphor_Screen.md#the-trace)).
 
-Above 4 A the trace sits pegged at the top, exact and wrong. A pegged screen is also at full brightness, which is what [burns it in](Phosphor_Screen.md#overrun). It changes nothing in the line.
+Above 4 A the trace sits pegged at the top. A pegged screen is also at full brightness, which is what [burns it in](Phosphor_Screen.md#overrun).
 
 ## Component Tester
 
-Says how a part responds. It is never needed; it saves guesswork.
+Says how a part responds.
 
 ```recipe
 feedback:component_tester
@@ -300,7 +300,7 @@ feedback:component_tester
 
 ## Dosimeter
 
-Reads the dose your body has taken: the running total that makes you ill in steps, after your armor has had its say. It is not the rate; the [Geiger Counter](#geiger-counter) reads that. Carry one and instruments show your dose as a figure in Ru s, to the nearest 10; hold it and the figure shows on your hand card. See [Radiation](Radiation.md).
+Reads the dose your body has taken: the running total, counted after your armor, that makes you ill in steps. The [Geiger Counter](#geiger-counter) reads the rate. Carry one and instruments show your dose as a figure in Ru s, to the nearest 10; hold it and the figure shows on your hand card. See [Radiation](Radiation.md).
 
 ```recipe
 feedback:dosimeter
@@ -316,7 +316,7 @@ feedback:flux_meter
 
 ## Geiger Counter
 
-Listens for [radiation](Radiation.md). Hold it and it clicks: a few clicks a second with nothing near, more the stronger the field. It reads the field at you **before** your armor, so it tells you why to put lead on, not how much got through.
+Listens for [radiation](Radiation.md). Hold it and it clicks: a few clicks a second with nothing near, more the stronger the field. It reads the field at you **before** your armor reduces it.
 
 ```recipe
 feedback:geiger_counter
@@ -324,7 +324,7 @@ feedback:geiger_counter
 
 A field under **0.3 Ru** is **too faint to read**: the counter gives no figure and says so.
 
-Carry one and instruments read radiation as a figure in Ru. Hold it and the same figure shows on your hand card. The figure comes from counting the clicks of the last five seconds, so it jitters the way a real counter does, and a weak source can read as nothing for a moment. Listen as much as you look.
+Carry one and instruments read radiation as a figure in Ru. Hold it and the same figure shows on your hand card. The figure comes from counting the clicks of the last five seconds, so it jitters, and a weak source can read as nothing for a moment.
 
 ## XP Meter
 
@@ -346,13 +346,13 @@ Carried in your inventory, it also turns the words on container tooltips and Jad
 
 ## Survey Meter
 
-Tells you what ore, and what oil, lies around you, so you do not dig blind. Read-only and needs no power.
+Tells you what ore, and what oil, lies around you. It needs no power.
 
 ```recipe
 feedback:survey_meter
 ```
 
-Right-click. It lists up to four kinds of ore within 16 blocks, each with a rough block count and which way most of it lies. It then needs a couple of seconds before the next reading. The count is rounded to the nearest 8 and wobbles a little each time, so a thin vein may read as nothing and a fat one does not read the same twice.
+Right-click. It lists up to four kinds of ore within 16 blocks, each with a rough block count and which way most of it lies. It then needs a couple of seconds before the next reading. The count is rounded to the nearest 8 and wobbles a little each time, so a thin vein may read as nothing and a large one varies between readings.
 
 An **oil basin** reads as a line of its own, from how close the nearest basin's circle comes, with a bearing towards its center. Same rounding, same wobble. A **soul oil basin** in the Nether reads the same way. See [Oil](Oil.md#finding-a-basin) and [Soul oil basins](Oil.md#soul-oil-basins).
 
@@ -378,25 +378,25 @@ feedback:mass_probe
 | Standard | 1.08 Qu | 0.045 Qu |
 | Fine | 0.54 Qu | 0.009 Qu |
 
-A thin cut sees fine detail and not far. A thick cut sees far and coarsely. Pick by how much coat you mean to lay down. A good coat on a piece is 0.45 to 1.8 Qu.
+A thinner cut tells smaller differences apart and has a shorter range. A good coat on a piece is 0.45 to 1.8 Qu.
 
-**Using it.** Right-click a side of the cell with the probe, as for any piece to plate. While it hangs, the metal the cell plates goes onto it, and a Jade tooltip on the cell shows the reading. Take it out with an empty hand and the probe's tooltip shows the coat it carries. Carrying a probe also counts as carrying that instrument. It does not change what the cell does; it only tells you.
+**Using it.** Right-click a side of the cell with the probe, as for any piece to plate. While it hangs, the metal the cell plates goes onto it, and a Jade tooltip on the cell shows the reading. Take it out with an empty hand and the probe's tooltip shows the coat it carries. Carrying a probe also counts as carrying that instrument.
 
-- **Past its range the reading stops at the top and stays there**, while the coat keeps growing underneath. Leave it long enough and the coat spalls off, as on any piece (you get the crystal back bare and the metal as nuggets). Trust a stuck reading and you lose the coat.
-- Every reading wobbles a little. Even the fine cut is never perfectly steady.
-- Run the cell above its rating and the crystal cracks: condition falls and the reading gets noisier. It never refuses to work.
+- **Past its range the reading stops at the top and stays there**, while the coat keeps growing underneath. Leave it long enough and the coat spalls off, as on any piece (you get the crystal back bare and the metal as nuggets).
+- Every reading wobbles a little, the fine cut included.
+- Run the cell above its rating and the crystal cracks: condition falls and the reading gets noisier.
 - A coat cannot be cleaned off. Hang it again and the coat grows on from where it was.
 
 ## Flight Sensor
 
-A block that reads how its vehicle is flying and hands the figure to a [Controller](Controller.md), so an [autopilot](Vehicles.md#autopilot) is only cards.
+A block that reads how its vehicle is flying and hands the figure to a [Controller](Controller.md), for an [autopilot](Vehicles.md#autopilot).
 
 Place it on the vehicle. Its front is the way it faces; pitch and roll are measured about that. **Sneak-right-click** steps what it reads; a strip under the crosshair lists the readings with the current one lit:
 
 | Reading | What it is |
 | --- | --- |
 | **Altitude** | Height above the bottom of the world, in blocks, to the nearest block. |
-| **Airspeed** | How fast the vehicle is moving, in blocks per second, to the nearest half. There is no wind, so this is also its speed over the ground. |
+| **Airspeed** | How fast the vehicle is moving, in blocks per second, to the nearest half. This is also its speed over the ground. |
 | **Pitch** | Nose up (positive) or down, in degrees, to the nearest two. |
 | **Roll** | Tilt to either side of the front, in degrees, to the nearest two. |
 | **Vertical speed** | How fast the vehicle climbs, in blocks per second (negative when it sinks). |
@@ -424,11 +424,11 @@ The [Computer](Electric_Controller.md#built-in-apps)'s **Diagram** app shows the
 
 ## Fitting a circuit
 
-The Thermometer, Pressure Gauge, Electroscope, Galvanometer, [Light Meter](Light_Meter.md), Dosimeter, Geiger Counter, Survey Meter, Flux Meter, Pyrometer and Component Tester can carry a circuit. Fit a live [Basic Electronic Circuit](Basic_Electronic_Circuit.md) to the instrument in a crafting grid: the instrument comes out carrying the circuit and reads in finer steps than the usual figure in the table. A quiet circuit takes the step down to about half; a noisy one, such as a cold joint, helps little; a dead one cannot be fitted. A fitted instrument still never reads the exact figure. Its tooltip says how fine it reads, and its signature on readings says it is circuit-fitted.
+The Thermometer, Pressure Gauge, Electroscope, Galvanometer, [Light Meter](Light_Meter.md), Dosimeter, Geiger Counter, Survey Meter, Flux Meter, Pyrometer and Component Tester can carry a circuit. Fit a live [Basic Electronic Circuit](Basic_Electronic_Circuit.md) to the instrument in a crafting grid: the instrument comes out carrying the circuit and reads in finer steps than the usual figure in the table. A quiet circuit takes the step down to about half; a noisy one, such as a cold joint, helps little; a dead one cannot be fitted. A fitted instrument still reads in steps. Its tooltip says how fine it reads, and its signature on readings says it is circuit-fitted.
 
 ## Instrument Bag
 
-A bag for your instruments. Instruments read from your inventory, so a pack with eight of them spends eight slots on things nobody holds. The bag keeps up to **6 instruments** in one slot, and they **still read**: Jade and tooltips look inside it as they look along your hotbar. It is not an instrument itself and has no figures of its own.
+A bag for your instruments. It keeps up to **6 instruments** in one slot, and they **still read**: Jade and tooltips look inside it as they look along your hotbar.
 
 ```recipe
 feedback:instrument_bag
@@ -437,4 +437,4 @@ feedback:instrument_bag
 - Click an instrument onto the bag (or the bag onto an instrument) with a **right-click** to stow it.
 - Right-click the bag on an empty slot, or on its own slot with an empty cursor, to take the last one stowed back out.
 
-Only instruments go in (those above and the like). The limit is a count, not a weight.
+Only instruments go in (those above and the like).

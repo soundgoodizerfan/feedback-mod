@@ -12,7 +12,7 @@ Shape the **Thermo Legs** at a part bench from two different metals; they are th
 
 ## Using it
 
-Place it touching [Copper Cable](Copper_Cable.md) or a machine. There is no screen and no off switch.
+Place it touching [Copper Cable](Copper_Cable.md) or a machine. It has no screen or off switch.
 
 - **Hot side**: whatever heat source or hot vessel touches the block, such as a [Crucible](Crucible.md), a [Boiler](Boiler.md), a fire or a [Heating Coil](Heating_Coil.md).
 - **Cold side**: a [Cryocooler](Cryocooler.md)'s cold head touching it, else water or ice touching it, else the air.
@@ -21,7 +21,7 @@ Its tooltip and Jade show the **Seebeck gap**, the **supply** in amps and the **
 
 ## How it works
 
-The metals decide the voltage a degree of difference drives: the gap between their Seebeck figures. Copper against constantan is a good pair; the same metal twice gives nothing. The pair is the design.
+The metals decide the voltage a degree of difference drives: the gap between their Seebeck figures. Copper against constantan is a good pair; the same metal twice gives nothing.
 
 Current rises with the square of that voltage: twice the temperature difference gives four times the current, up to what the section carries. Stubby legs lose some of the difference to conduction, so they need a bigger one to reach the same current; slender legs keep more of it but carry less.
 

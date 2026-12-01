@@ -14,4 +14,4 @@ feedback:taint_glaze
 
 ## How it works
 
-Without Thaumaturge, flux never builds up and the glaze changes nothing. With it, bare [shafts](Shaft.md), [pulleys](Pulleys.md), [dynamotors](Dynamotor.md), [converters](Converter.md), [heating coils](Heating_Coil.md), [relays](Relay.md), [electromagnets](Electromagnet.md) and [batteries](Battery.md) in a flooded chunk slowly lose condition; a glazed one does not. A [Scrubbing Bed](Scrubbing_Bed.md) that brings the flux down protects every machine in the chunk at once, where a glaze protects one.
+The glaze matters only with Thaumaturge installed. There, bare [shafts](Shaft.md), [pulleys](Pulleys.md), [dynamotors](Dynamotor.md), [converters](Converter.md), [heating coils](Heating_Coil.md), [relays](Relay.md), [electromagnets](Electromagnet.md) and [batteries](Battery.md) in a flooded chunk slowly lose condition; a glazed one does not. A [Scrubbing Bed](Scrubbing_Bed.md) that brings the flux down protects every machine in the chunk at once, where a glaze protects one.

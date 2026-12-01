@@ -1,6 +1,6 @@
 # Steam Turbine
 
-Turns hot steam into [rotation](Rotation.md) at factory scale: a [Steam Engine](Steam_Engine.md) with a bladed rotor, fast and strong, and hungry for steam.
+Turns hot steam into [rotation](Rotation.md): a bladed rotor that is faster and stronger than a [Steam Engine](Steam_Engine.md) and uses much more steam.
 
 ## Crafting
 

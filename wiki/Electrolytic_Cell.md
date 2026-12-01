@@ -36,7 +36,7 @@ Each amp moves metal at a fixed rate. One ingot of any metal takes:
 
 ### The liquid picks the metal
 
-This is the important part. The **noblest** metal in the liquid always plates. A less noble metal plates too only if it sits within the liquid's **window** behind the noblest. The band never picks a metal: it only has to be enough to run the cell, and an LV line does.
+The **noblest** metal in the liquid always plates. A less noble metal plates too only if it sits within the liquid's **window** behind the noblest. An LV line is enough to run the cell; a higher band does not change which metals plate.
 
 | Metal | Nobility |
 | --- | --- |
@@ -52,22 +52,20 @@ The window is **narrow in water** and **wide in an acid or a base**. In water, a
 - In **water** the cell plates pure copper and leaves the zinc dissolved, even on a single [Galvanic Cell](Galvanic_Cell.md). Slow, but clean. Bronze's tin stays dissolved too.
 - In **acid or lye** the window is wide enough for zinc, so both plate. Fast, but the copper comes out mixed.
 
-A metal outside the window does not plate however much current you give it. That is a real limit, not a slow one.
+A metal outside the window does not plate at any current.
 
 ### Taking the copper off
 
 Right-click with an empty hand to strip every whole ingot's worth off the cathode. If at least **95%** of the deposit is one metal, you get **ingots** of it. Below that, you get that metal's **scrap**. Anything less than a full ingot stays on the cathode.
 
-Scrap can be hung as an anode again, so a bad batch costs time and current, not metal.
+Scrap can be hung as an anode again and refined.
 
 ### When the anode runs out
 
 Once the anode is gone, the only thing left to do is split the water, which needs the **MV** band.
 
-- **On LV** the cell simply stops. A low-band refinery is safe to forget about.
+- **On LV** the cell stops.
 - **On MV or higher** it keeps going, stripping whatever is left in the water onto your finished cathode, zinc included. Leave it too long and a cathode of pure copper becomes copper scrap.
-
-The higher-band supply is the one that punishes you for coming back late.
 
 ### The water remembers
 
@@ -91,7 +89,7 @@ At 1 A, a piece is in the good window from about **12 s to 48 s**. At 2 A, half 
 
 **Burning** depends on the size of the piece. An ingot-sized piece takes up to **2.5 A** before its coat burns; a nugget takes about a quarter of that, a block about four times. So a Galvanic Cell plates an ingot cleanly, while a supply that delivers many amps can burn an ingot, and suits a whole block.
 
-A plated piece hung again keeps its coat and grows it further. Plated iron is still iron to everything else in the game. A piece can also take a zinc or tin coat by [hot dipping](Casting.md#hot-dipping) in a vessel of molten metal, with no current at all.
+A plated piece hung again keeps its coat and grows it further. A plated iron piece stays an iron item. A piece can also take a zinc or tin coat by [hot dipping](Casting.md#hot-dipping) in a vessel of molten metal, without current.
 
 A [Mass Probe](Instruments.md#mass-probe) hung on a side reads how much the cell is plating.
 
@@ -107,6 +105,6 @@ The cell has no heater, so a [tube](Vacuum_Tube.md) in the circuit stays as cold
 
 ## Wear
 
-The glass-and-plate lining resists acid and lye, so running them as an electrolyte costs the cell nothing.
+Acid and lye used as the electrolyte cause the cell no wear.
 
-It's rated for the LV band. A higher band heats it and wears it, faster the further over, down to half condition: an MV line is four times the packet it is rated for. It never breaks and never refuses to run.
+It's rated for the LV band. A higher band heats it and wears it, faster the further over, down to half condition: an MV line is four times the packet it is rated for. A worn cell keeps running.

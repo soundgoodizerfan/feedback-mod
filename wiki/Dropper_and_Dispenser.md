@@ -4,8 +4,6 @@ A dropper pushes an item out of its inventory, and a dispenser uses one (fires a
 
 ## Crafting
 
-The dispenser's actuator has its own icon: an iron housing, a plunger arm and a coil spring.
-
 ```recipe
 feedback:dropper
 feedback:dispenser
@@ -13,11 +11,11 @@ feedback:dispenser
 
 ## What vanilla does
 
-A redstone signal makes a dropper drop one item from its inventory, and a dispenser use one. The signal is all it needs.
+A redstone signal makes a dropper drop one item from its inventory, and a dispenser use one.
 
 ## What Feedback does
 
-Redstone only carries a **signal**; it cannot push an item out. A signal **releases** a cocked spring, which pushes the item out, and the spring is then **spent**. A signal on a spent spring only clicks.
+A redstone signal **releases** a cocked spring, which pushes the item out, and the spring is then **spent**. A signal on a spent spring only clicks.
 
 **Cock it again** by sneaking and using it with an empty hand, or by putting it against a **turning shaft**, which winds it. A new one starts spent.
 

@@ -1,12 +1,12 @@
 # Vanilla changes
 
-Vanilla blocks and fluids that Feedback changes in a way that is not a page of its own, one section each: what vanilla does, what Feedback does, and where the full process lives. Furnaces, the Crafting Table, the Anvil and the other changed blocks have their own pages, listed on [Home](Home.md).
+Changed vanilla blocks, items and fluids without a page of their own, one section each: what vanilla does, what Feedback does, and where the full process lives. Furnaces, the Crafting Table, the Anvil and the other changed blocks have their own pages, listed on [Home](Home.md).
 
 ## Ancient Debris
 
 **What vanilla does:** ancient debris is smelted or blasted into netherite scrap. Four scrap and four gold ingots make a netherite ingot, and a netherite ingot, a template and diamond gear in a smithing table make netherite gear.
 
-**What Feedback does:** the block is mined as before (a pick of hardness 40 digs it) and found in small, rare Nether patches ([Ore Deposits](Ore_Deposits.md)). Furnaces and blast furnaces do not turn it into scrap, the scrap-and-gold recipe does not exist, and the [Smithing Table](Smithing_Table.md) does not upgrade gear to netherite. Debris and scrap are metal to melt: at 2600 Tu they become Molten Cast Netherite, which is cast and soul-quenched into a netherite ingot. See [Netherite](Netherite.md).
+**What Feedback does:** the block is mined as in vanilla (a pick of hardness 40 digs it) and found in small, rare Nether patches ([Ore Deposits](Ore_Deposits.md)). Furnaces and blast furnaces do not turn it into scrap, the scrap-and-gold recipe does not exist, and the [Smithing Table](Smithing_Table.md) does not upgrade gear to netherite. Debris and scrap are metal to melt: at 2600 Tu they become Molten Cast Netherite, which is cast and soul-quenched into a netherite ingot. See [Netherite](Netherite.md).
 
 ## Beds
 
@@ -68,16 +68,16 @@ The mortar is kept. A spent rod heated anywhere between 700 Tu and 1100 Tu (any 
 
 **What vanilla does:** the Redstone Lamp lights while it is powered by a redstone signal and goes dark when the signal stops. It is crafted from glowstone and redstone dust.
 
-**What Feedback does:** it is replaced by the [Glowstone Lamp](Lamp.md). It has no crafting recipe, and Redstone Lamps already in a world turn into Glowstone Lamps. The Glowstone Lamp is a load on a power line, not a block watching a redstone signal: it takes 0.5 A on an MV line, glows in four steps by how well the line feeds it, dims when starved and burns out if given twice its rated packet. See [Electricity](Electricity.md).
+**What Feedback does:** it is replaced by the [Glowstone Lamp](Lamp.md). It has no crafting recipe, and Redstone Lamps already in a world turn into Glowstone Lamps. The Glowstone Lamp is a load on a power line: it takes 0.5 A on an MV line, glows in four steps by how well the line feeds it, dims when starved and burns out if given twice its rated packet. See [Electricity](Electricity.md).
 
 ## Shulker
 
 **What vanilla does:** a shulker drops a shell, which crafts into a shulker box.
 
-**What Feedback does:** the shell is a ceramic, light, tough and heat-resistant, so it is a material like any other. Five shells and three phantom membranes craft an [Elytra](Elytra.md). A shell can also be ground flat on the [Grinding Wheel](Grinding_Wheel.md) into a Shulker Shell Plate, which any part that takes plate stock accepts: light, tough and heat resistant. Shulker boxes stay out of the [Ender Port](Ender_Port.md#using-it) system: a shulker box or Shulker Shell beside a port blocks pairing, and a shulker box never crosses a port.
+**What Feedback does:** the shell is a ceramic material, light, tough and heat-resistant. Five shells and three phantom membranes craft an [Elytra](Elytra.md). A shell can also be ground flat on the [Grinding Wheel](Grinding_Wheel.md) into a Shulker Shell Plate, which any part that takes plate stock accepts: light, tough and heat resistant. Shulker boxes stay out of the [Ender Port](Ender_Port.md#using-it) system: a shulker box or Shulker Shell beside a port blocks pairing, and a shulker box never crosses a port.
 
 ## Water
 
 **What vanilla does:** water extinguishes fire, carries items and mobs along, lets you swim, and fills cauldrons and farmland.
 
-**What Feedback does:** all of that works. On top of it, water cools a workpiece by hand. Right-click a water source with a hot piece in hand and it snaps to room temperature; drop a hot piece in water and it is cooled instantly. For hot steel this is [quenching](Guide_Heat_Treatment.md#hardening-quenching). Room temperature depends on the dimension ([Heat](Heat.md#room-temperature)).
+**What Feedback does:** all of that works, and water also cools a workpiece by hand. Right-click a water source with a hot piece in hand and it snaps to room temperature; drop a hot piece in water and it is cooled instantly. For hot steel this is [quenching](Guide_Heat_Treatment.md#hardening-quenching). Room temperature depends on the dimension ([Heat](Heat.md#room-temperature)).

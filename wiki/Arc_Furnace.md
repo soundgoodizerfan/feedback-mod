@@ -24,7 +24,7 @@ feedback:arc_electrode
 
 ## The Arc Hearth
 
-A crucible four times over: **6 charge slots** and a tank of **5184 mB**, 36 ingots. It has no fire of its own, and it is far heavier than a crucible, so it heats and cools slowly. Its screen, pouring into molds, hopper behavior and tapping work as on the [Crucible](Crucible.md).
+A large crucible with **6 charge slots** and a tank of **5184 mB**, 36 ingots. It is heated from outside and is far heavier than a crucible, so it heats and cools slowly. Its screen, pouring into molds, hopper behavior and tapping work as on the [Crucible](Crucible.md).
 
 **Wall wear.** A bath hotter than **2,200 Tu** wears the hearth's wall, faster the further over. With a [Refractory Lining](Refractory_Lining.md) fitted the limit is **3,300 Tu**. A worn wall leaks more heat, down to a floor of half condition; the hearth keeps working.
 
@@ -41,7 +41,7 @@ Run an [EHV](Electricity.md#bands-and-amps) line to it. With three electrodes it
 
 ### How hot
 
-The arc is capped by the **weakest electrode**: about 97% of the temperature at which its material sublimes (graphite, 3600 Tu) or boils (any conducting metal), and never above **3500 Tu**. A crucible or hearth under the arc climbs toward that, as it does under any fire ([Heat](Heat.md)).
+The arc is capped by the **weakest electrode**: about 97% of the temperature at which its material sublimes (graphite, 3600 Tu) or boils (any conducting metal), up to a limit of **3500 Tu**. A crucible or hearth under the arc climbs toward that, as it does under any fire ([Heat](Heat.md)).
 
 ## Sintering under gas
 
@@ -49,7 +49,7 @@ The hearth has a fluid face that takes **nitrogen** or **argon** and holds it un
 
 ## Power
 
-The arc needs EHV. A large [Dynamotor](Dynamotor.md) (frame size 8) on a heavy-dense winding (8 turns), as a generator on a [Gas Turbine](Gas_Turbine.md) or a [Steam Turbine](Steam_Turbine.md) turning 240 RPM, makes the EHV band and supplies it in survival.
+The arc needs EHV. A large [Dynamotor](Dynamotor.md) (frame size 8) on a heavy-dense winding (8 turns), as a generator on a [Gas Turbine](Gas_Turbine.md) or a [Steam Turbine](Steam_Turbine.md) turning 240 RPM, supplies the EHV band.
 
 The cable must be insulated to the band: quartz holds EHV ([Copper Cable](Copper_Cable.md)).
 
@@ -67,6 +67,6 @@ Put a bar (rod, ingot or lump) of a material that can take more heat than the el
 ## Hazards
 
 - **Flash and splash.** A bath above **3000 Tu** that holds metal now and then splashes and flashes. Anything within 6 blocks takes heat damage, and a player without a helmet is blinded. A snapping electrode flashes the same way.
-- **Boiling metal.** Molten metal in any vessel that is held past its boiling point boils away a share each tick, giving off a poisonous metal fume. The alloy drifts as it does: zinc, lead and tin go first. See [Hazards](Hazards.md).
-- **Steel left hot** is ruined like any steel batch held past its spoil line ([Guide: Making Steel](Guide_Making_Steel.md)).
+- **Boiling metal.** Molten metal in any vessel that is held past its boiling point steadily boils away, giving off a poisonous metal fume. The alloy drifts as it does: zinc, lead and tin go first. See [Hazards](Hazards.md).
+- **Steel left hot** is ruined once it passes its spoil line ([Guide: Making Steel](Guide_Making_Steel.md)).
 - The line is EHV, the strongest shock band ([Hazards](Hazards.md#shock)).

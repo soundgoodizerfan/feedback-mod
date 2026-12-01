@@ -10,7 +10,7 @@ feedback:puddling_furnace
 
 ## Using it
 
-It is a furnace in every way except the stirring: nine slots, a fuel slot, a heat gauge, a sealed body. Put in an **Iron Ingot** and an oxidizer: **hematite, magnetite, limonite** (lump, crushed, concentrate or dust) or **Burnt Iron**. Run a [Shaft](Shaft.md) into the **back** of the furnace, opposite the door. It adds a load of **60 Su** to the shaft.
+It has a furnace's nine slots, fuel slot, heat gauge and sealed body. Put in an **Iron Ingot** and an oxidizer: **hematite, magnetite, limonite** (lump, crushed, concentrate or dust) or **Burnt Iron**. Run a [Shaft](Shaft.md) into the **back** of the furnace, opposite the door. It adds a load of **60 Su** to the shaft.
 
 - Hold it between **1250 and 1450 Tu**, fastest near 1350.
 - Keep the shaft between **20 and 60 RPM**. Slower or faster and the charge crusts: progress stops.
@@ -20,4 +20,4 @@ The result is an Iron Bloom with a little slag (*a little slag in the iron*). Sh
 
 ### The rabble window
 
-Right of the heat gauge, a window shows the stirring rod end-on, turning at the speed of the shaft. It is still when the shaft is stopped. Under it a speed dial marks the working speed band of the recipe being run, with a needle at the rod's speed. The needle is plain inside the band and the warning color outside it, so a charge that is not changing because the rod is stalled or racing shows why on the screen.
+Right of the heat gauge, a window shows the stirring rod end-on, turning at the speed of the shaft. It is still when the shaft is stopped. Under it a speed dial marks the working speed band of the recipe being run, with a needle at the rod's speed. The needle is plain inside the band and the warning color outside it, where the rod is stalled, too slow or too fast.

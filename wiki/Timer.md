@@ -1,6 +1,6 @@
 # Timer
 
-A wind-up timer. It switches the blocks it touches **on** when you start it, and **off** when it runs out. It's the first automation in the game.
+A wind-up timer. It switches the blocks it touches **on** when you start it, and **off** when it runs out.
 
 ## Crafting
 
@@ -15,14 +15,14 @@ feedback:timer
 - When it runs out it ticks, and everything touching it turns **off**.
 - Right-click while it's running to stop it early.
 
-It works on any switchable block it's touching: a [Clutch](Clutch.md), [Valve](Valve.md), [Damper](Damper.md), [Breaker](Breaker.md) and so on. There's no wiring; whatever it's touching is what it controls.
+It works on any switchable block it's touching: a [Clutch](Clutch.md), [Valve](Valve.md), [Damper](Damper.md), [Breaker](Breaker.md) and so on. It needs no wiring.
 
 ## The catch
 
-A timer doesn't know whether the job is done. It only knows how long you told it to wait. A hammer on a water wheel lands about one blow a second at 8 RPM, and a copper plate takes five blows on a long throw, so 5 seconds is about right. But if your [Water Wheel](Water_Wheel.md) is a bit faster today, or the line takes a bit longer to spin up, the same wind gives a different number of hammer blows. Usually you get plates. Sometimes you get foil.
+A timer switches off after the set time, whether or not the job is done. A hammer on a water wheel lands about one blow a second at 8 RPM, and a copper plate takes five blows on a long throw, so 5 seconds is about right. A faster [Water Wheel](Water_Wheel.md) or a slower spin-up changes the number of blows in the same wind, so a wind can overshoot a plate into foil.
 
-It's still a big step up from doing it by hand. When you want the machine to stop because the **job** is done rather than because time ran out, you need sensors and a [Controller](Controller.md).
+When you want the machine to stop when the **job** is done, you need sensors and a [Controller](Controller.md).
 
 ## Typical setup
 
-Water wheel → shaft → **Clutch with a Timer next to it** → Crank Linkage → Mechanical Hammer. Put an ingot on the anvil, wind the timer, and come back to a plate (usually).
+Water wheel → shaft → **Clutch with a Timer next to it** → Crank Linkage → Mechanical Hammer. Put an ingot on the anvil, and wind the timer. The line stops when the wind runs out.

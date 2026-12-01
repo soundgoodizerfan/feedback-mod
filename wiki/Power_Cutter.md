@@ -13,8 +13,8 @@ feedback:power_cutter
 The cutter does nothing without a head. The head's material sets the hardness of stock it can take; its tooltip reads "Takes stock up to hardness (n), condition (n)%".
 
 - **Saw Head** cuts cold stock: stone, wood, ceramic, glass, crystal and bone.
-- **Plasma Head** cuts conducting metal plate only, since the arc needs something to conduct.
-- **Waterjet Head** cuts cold stock as a saw head does and any metal plate as a plasma head does, with no current needed. It cuts only with grit loaded in it.
+- **Plasma Head** cuts conducting metal plate only.
+- **Waterjet Head** cuts cold stock as a saw head does and any metal plate. It cuts only with grit loaded in it.
 
 ```recipe
 feedback:saw_head
@@ -56,17 +56,17 @@ Each piece of stock is cut in turn, two a second.
   - **scrap**: the piece turns into scrap of its material, if the material has a scrap form; otherwise it gets the seeded cut.
 - **Stock the head cannot cut at all**, or harder than the head's material allows, is voided.
 
-A stick that covers the stock keeps the cutter clear of all but the recorded cut, so record what you mean to cut.
+A stick that covers the stock keeps the cutter to the recorded cut.
 
 ## Head wear
 
-A correct cut wears nothing. A head wears from misuse only:
+A Waterjet Head's nozzle wears with each cut, more with more abrasive grit. A saw or plasma head wears only from misuse, and misuse wears all three:
 
 - stock harder than the head,
 - a full output (the cut waits and wears the head each time it retries),
 - a supply over the EHV rating.
 
-A worn head cuts slower and never stops. See [Hazards](Hazards.md).
+A worn head cuts slower and keeps cutting. See [Hazards](Hazards.md).
 
 ## Attunements
 

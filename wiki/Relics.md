@@ -1,10 +1,10 @@
 # Relics
 
-A relic is a part that is its own thing: it has no material to pick, and its properties are fixed. Four blades are relics, and they come with the Aether mod.
+A relic is a part with fixed properties and no choice of material. Four blades are relics, and they come with the Aether mod.
 
 ## Obtaining
 
-A relic blade is a **Blade** like any other, but it is made of one named thing instead of a metal. It needs no [blueprint](Blueprint_Table.md).
+A relic blade is a **Blade** and needs no [blueprint](Blueprint_Table.md).
 
 All four blades are made at the [Engineering Table](Engineering_Table.md). A hard plate below is any plate of hardness 10 or more.
 
@@ -26,11 +26,11 @@ A found Aether sword of any of the four kinds turns into a modular sword with th
 
 ## Using it
 
-A relic blade goes into a sword like any blade; the sword takes its perk from the blade. The blade has no material slot to change, so a blueprint for it shows no material stepper. Each relic blade has its own [attunement capacities](Mod_Compats.md#capacities-of-their-materials).
+A relic blade goes into a sword like any blade; the sword takes its perk from the blade. A blueprint for it has no material stepper. Each relic blade has its own [attunement capacities](Mod_Compats.md#capacities-of-their-materials).
 
 ## Mending and scrap
 
-Mending a relic blade repairs it and never melts it. Scrapping one gives nothing back.
+Mending repairs a relic blade. Scrapping one gives nothing back.
 
 ## See also
 

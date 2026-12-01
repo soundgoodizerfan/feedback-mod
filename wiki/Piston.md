@@ -21,7 +21,7 @@ A redstone signal on a piston or sticky piston pushes it out, and a sticky pisto
 
 ## What Feedback does
 
-Redstone only carries a **signal**; it is too weak to move anything. The piston needs the signal, or a [Controller](Controller.md) switch, to say when, and **gas** to do the work. Place a [gas tank](Gas_Tank.md), [pressure vessel](Pressure_Vessel.md), [compressor](Gas_Compressor.md) or [pipe](Pipe.md) against any face of the cylinder except the front. Each stroke out uses gas equal to the bore area swept over the reach, plus what the seal lets slip, and the tank's gauge falls as it does. With a signal but no gas the piston does not move.
+A redstone **signal** or a [Controller](Controller.md) switch tells the piston when to move, and **gas** does the work. Place a [gas tank](Gas_Tank.md), [pressure vessel](Pressure_Vessel.md), [compressor](Gas_Compressor.md) or [pipe](Pipe.md) against any face of the cylinder except the front. Each stroke out uses gas equal to the bore area swept over the reach, plus what the seal lets slip, and the tank's gauge falls as it does. With a signal but no gas the piston does not move.
 
 Retracting costs no gas. A piston with a **slime face** pulls the block behind its head back with it.
 

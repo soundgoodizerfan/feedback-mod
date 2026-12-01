@@ -14,6 +14,6 @@ minecraft:elytra
 
 Gliding works as in vanilla, but a firework rocket used while gliding does nothing and stays in your hand.
 
-A wing lifts by the air under it. In thin air, such as the End's, a glide sinks faster the thinner the air is, so there it is a controlled descent rather than a free glide.
+A wing lifts by the air under it. In thin air, such as the End's, a glide sinks faster the thinner the air is, so a glide there is a steady descent.
 
-A wing carries its glider. Armour is carried on it: the heavier the armour, the faster a glide sinks. The phantom membrane in the wing tears only when the load passes what it can take, a heavy suit of armour, and then the elytra wears faster the further over it is. A worn elytra lifts less, so it sinks a little more the more damaged it is.
+The heavier your armor, the faster a glide sinks. A heavy enough suit of armor passes what the phantom membrane in the wing can take: it tears, and the elytra takes extra wear, more the further over the load is. A worn elytra lifts less, so it sinks a little more the more damaged it is.

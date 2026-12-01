@@ -6,7 +6,7 @@ A body put back lands at the nearest of the 24 ways a cube can be turned. Put ba
 
 ## Ball Joint
 
-Lets one body swing in every direction inside a cone. It is the joint for a suspension arm, a turret or a leg.
+Lets one body swing in every direction inside a cone. Uses include a suspension arm, a turret or a leg.
 
 ```recipe
 feedback:ball_joint
@@ -35,9 +35,9 @@ Placed against a world block, it anchors the build to that block.
 
 ### Docking
 
-With nothing in front of its face, but another body touching the cell in front of it, **use it with an empty hand** to dock: the joint holds that body as it stands, rigid, at the pose it has. The message reads *"Docked: it holds the body in front of it"*. A craft made fast to a station or to a second craft this way flies as one with it. The docked body is never turned back into blocks.
+With nothing in front of its face, but another body touching the cell in front of it, **use it with an empty hand** to dock: the joint holds that body as it stands, rigid, at the pose it has. The message reads *"Docked: it holds the body in front of it"*. A craft made fast to a station or to a second craft this way flies as one with it.
 
-**Use the joint again** to let go; the message reads *"Let go"* and a small spring kick parts the two bodies. A Release channel set to one half or more ([Staging](#staging)) lets go the same way. A docked joint is kept when the world is saved and holds again on reload.
+**Use the joint again** to let go; the message reads *"Let go"* and a small spring kick parts the two bodies, leaving the docked one as a body. A Release channel set to one half or more ([Staging](#staging)) lets go the same way. A docked joint is kept when the world is saved and holds again on reload.
 
 ### Staging
 
@@ -45,7 +45,7 @@ Link a Locked Joint to a Controller with a [Data Connector](Data_Connector.md) a
 
 ## Slider Joint
 
-Lets a body slide along its front axis against a spring. It is a suspension: a wheel on a slider rides over bumps and rebounds, since a [Tire Hub](Tire.md#tire-hub) has no suspension of its own.
+Lets a body slide along its front axis against a spring. It serves as suspension: a wheel on a slider rides over bumps and rebounds. A [Tire Hub](Tire.md#tire-hub) has no suspension of its own.
 
 ```recipe
 feedback:slider_joint@feedback:engineering
@@ -81,7 +81,7 @@ feedback:piston_joint
 3. **Use it again** to put the body back.
 4. Link the piston to a Controller with a [Data Connector](Data_Connector.md) and add a *Switch* card on its **Piston level** channel. A number from -1 to 1 sets the level; the travel is 0.5 block in all.
 
-The piston holds the level the card sets against a load. It wears the joint if a load keeps it from reaching the level for 5 seconds or more ([Wear](Vehicles.md#wear)). A [Slider Joint](#slider-joint) slides by a spring instead.
+The piston holds the level the card sets against a load. It wears the joint if a load keeps it from reaching the level for 5 seconds or more ([Wear](Vehicles.md#wear)).
 
 ## Joint Link
 
@@ -94,6 +94,6 @@ feedback:joint_link
 1. Click a joint voxel that has nothing in front of its front face. A chip left of the crosshair says *"Linking from"* and the joint's name until the link is made, fails or is cancelled.
 2. Click a voxel of another lifted body within 1.5 blocks of that face.
 
-That body is held to the joint, as a body assembled from the blocks in front of it would be. Nothing is made and nothing is used up. **Right-click the joint voxel with an empty hand** to let the body go.
+That body is held to the joint, as a body assembled from the blocks in front of it would be. **Right-click the joint voxel with an empty hand** to let the body go.
 
 A chain of joints closed this way is a loop. The Lift reports loops when it lifts the vehicle, and refuses a vehicle that has a link until the link is let go.

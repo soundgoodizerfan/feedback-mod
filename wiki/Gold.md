@@ -1,6 +1,6 @@
 # Gold
 
-Gold is a very soft, very dense metal that never corrodes. It is the noblest metal in the [Electrolytic Cell](Electrolytic_Cell.md#the-liquid-picks-the-metal), and it holds a wide spread of [attunements](Enchanting_Table.md). It belongs to the Bronze [age](Ages.md).
+Gold is a very soft, very dense metal that does not corrode. It is the noblest metal in the [Electrolytic Cell](Electrolytic_Cell.md#the-liquid-picks-the-metal), and it holds a wide spread of [attunements](Enchanting_Table.md). It belongs to the Bronze [age](Ages.md).
 
 ## Getting it
 
@@ -28,7 +28,7 @@ Gold holds every attunement element on both sides, most of all Fulgur, Anima and
 
 ## What it is used in
 
-- **Dosimeter.** Gold Foil, glass tubing and a wrought iron plate make the [Dosimeter](Instruments.md#dosimeter).
+- **Dosimeter.** Gold Foil goes into the [Dosimeter](Instruments.md#dosimeter).
 - **Fuse wire.** Carries 11.2 A forever and blows above about 13 A ([Fuse](Fuse.md)).
 - **Alloys.** Electrum with silver and shakudo with copper ([Casting](Casting.md#alloys)).
 - **Fasteners.** Quality 1 ([Fasteners](Fasteners.md)).

@@ -1,6 +1,6 @@
 # Interferometer
 
-A hand instrument that counts light fringes to read a length a hundred times finer than [Calipers](Instruments.md#calipers). It reads length and nothing else.
+A hand instrument that counts light fringes to read a length a hundred times finer than [Calipers](Instruments.md#calipers).
 
 ## Crafting
 
@@ -10,6 +10,6 @@ feedback:interferometer
 
 ## Using it
 
-Carry it anywhere in your inventory: every length a part shows prints to 0.001 mm, where calipers print to 0.1 mm. It has no battery and no screen of its own. Like any [instrument](Instruments.md) it unlocks nothing; it lets you read, and so aim at, a tolerance the shop could not otherwise check.
+Carry it anywhere in your inventory: every length a part shows prints to 0.001 mm, where calipers print to 0.1 mm. Like any [instrument](Instruments.md), it lets you read, and so aim at, a finer tolerance.
 
 A [Laser](Laser.md) firing over a made part stamps its axes exact without any instrument.

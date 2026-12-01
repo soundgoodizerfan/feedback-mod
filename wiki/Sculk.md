@@ -1,6 +1,6 @@
 # Sculk
 
-Sculk in Feedback is a living material you can keep, tap and listen through. A warden's drops start a culture you grow in a dish, the Catalyst Tap and Sculk Relay join sculk to the [XP network](Experience.md), the Data Sensor reads what sculk hears, and what you do (and what your gear does) decides how far sculk hears you.
+Sculk is a living material you can culture, tap and listen through. A warden's drops start a culture you grow in a dish, the Catalyst Tap and Sculk Relay join sculk to the [XP network](Experience.md), the Data Sensor reads what sculk hears, and what you do (and what your gear does) decides how far sculk hears you.
 
 A warden leaves a **Culture Seed**: the starter for a living sculk culture you keep in a dish. The culture is wetware, fed **XP** and **air**. Fed, it grows and holds a small, high-level store of XP that grows with it. Neglected, it goes quiet, then wastes, and a culture left ripe for long enough calls a warden.
 
@@ -69,7 +69,7 @@ Brass plating frames a sculk window. Listens like one (8 blocks, the same vibrat
 
 ## Echo crude
 
-A [wellhead](Oil.md#the-crude-rings-under-the-lift) lifting echo crude too fast rings: sculk hears it, grows around the well, and at the second stage sculk sensors and shriekers appear so a warden can answer.
+A [wellhead](Oil.md#the-crude-rings-under-the-lift) lifting echo crude too fast rings: sculk hears it, grows around the well, and at the second stage sculk sensors and shriekers appear which can summon a warden.
 
 ## What sculk hears
 

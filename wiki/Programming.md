@@ -1,11 +1,6 @@
 # Programming
 
-A [Controller](Controller.md) runs a program, and a program is written on a **programmer**. Programmers differ in what they write onto and how easy it is to change your mind; what a program can say is the same on all of them.
-
-| Programmer | Writes onto | Changing a program |
-| --- | --- | --- |
-| **Programmer** | Punch Card | Print a new card |
-
+A [Controller](Controller.md) runs a program, and a program is written on a **programmer**. The [Programmer](#the-programmer) writes Punch Cards; the Electric Programmer and the Computer write other [media](#media). All of them use the same cards.
 
 ## The Programmer
 
@@ -47,7 +42,7 @@ A program can have up to **16** cards, more with Card Racks fitted to the Contro
 The panel at the top right of the canvas declares the program's **variables**: named values a program can store with *Write* and read back with *Read*. Type a name (up to 12 letters, digits, spaces, `_` or `-`), pick **number** or **yes/no**, press **+**. A bare Controller holds 4 variables; Memory Drums add more, and so does a [Lattice](Lattice.md) on the Controller's circuit (the panel shows how many you have declared out of the most any Controller can hold).
 
 - Click a variable's name to rename it; Read and Write cards that use it follow.
-- Click its kind to switch between number and yes/no; wires the new kind refuses are cut.
+- Click its kind to switch between number and yes/no; wires that do not fit the kind are cut.
 - Click **x** to delete it. A variable that a Read or Write card still uses can't be deleted.
 - Names must be different from each other.
 
@@ -66,7 +61,7 @@ A program may loop back on itself only through a *Delay*, since a Delay's output
 
 ## Input and Switch cards
 
-A card names no block. It describes what it wants, and the [Controller](Controller.md#linked-nodes) the card runs on finds it among the nodes linked to it with the [Data Connector](Data_Connector.md). Click a row of the card to choose from a list or to cycle.
+A card describes what it wants, and the [Controller](Controller.md#linked-nodes) the card runs on finds it among the nodes linked to it with the [Data Connector](Data_Connector.md). Click a row of the card to choose from a list or to cycle.
 
 An **Input** card has these rows:
 
@@ -80,7 +75,7 @@ Once a kind is picked, the Signal list shows the signals that kind reports on it
 
 A kind is a preference for an Input card. When no linked node of that kind offers the signal, any linked node that does offer it answers, so one program works with a crucible or an arc hearth. A card for *On or off* reads yes while the block is on.
 
-A **Switch** card has a **Kind**, an optional **Color** and, for blocks with several inputs, a **Channel** row. It drives every linked node that matches. It never falls back: if no node of that kind (and color) is linked, it does nothing.
+A **Switch** card has a **Kind**, an optional **Color** and, for blocks with several inputs, a **Channel** row. It drives every linked node that matches. If no node of that kind (and color) is linked, it does nothing.
 
 When nothing matches, an Input card reads 0.
 
@@ -99,15 +94,13 @@ Press **Print**. The program is checked first, and you'll be told if:
 - the program declares more variables than a Memory Board, Floppy Disk or USB Drive can hold (see [Media](#media)), or
 - a Read or Write card names a variable that isn't declared, or a Delay length is out of range.
 
-Print does not know which Controller the card will go in. A Controller refuses to take a card that needs more cards or variables than it has room for, or a typed or wired Delay length without an Escapement fitted, and says why.
+Print checks against the most any Controller holds. A Controller refuses to take a card that needs more cards or variables than it has room for, or a typed or wired Delay length without an Escapement fitted, and says why.
 
-A printed Punch Card is **read-only**: *"Printed -- read only."* To change a program, print a new card.
+A printed Punch Card is **read-only**: *"Printed -- read only."* To change a program, print another card.
 
 ## Media
 
 Each host takes its own media. The mechanical Controller and Programmer take the Punch Card only. The [Electric Controller and Electric Programmer](Electric_Controller.md) take the Memory Board and the Floppy Disk. The [Computer's](Electric_Controller.md#computer) drive bays, running slot and editor take the Floppy Disk, and the USB Drive once a [USB Port](Electric_Controller.md#usb-port) is fitted. A Computer takes neither a Punch Card nor a Memory Board.
-
-The USB Drive has its own icon.
 
 A Memory Board, Floppy Disk or USB Drive holds the variables of a bare Controller, **4**. A [circuit](Basic_Electronic_Circuit.md) built into a USB Drive adds its memory on top: a circuit with a [Lattice](Lattice.md) gives extra variables, up to 8 more, and a circuit without one adds none. Print refuses a program that declares more variables than the medium holds and says why. A Punch Card is not limited this way; the Controller checks it against its fitted Memory Drums.
 
@@ -124,15 +117,15 @@ feedback:usb_drive
 
 ## Text form
 
-The [Computer's](Electric_Controller.md#computer) Editor window shows a program a second way, as text. The **Text** button switches to it and **Nodes** back. The text is the same program: nothing is stored twice, and the cards and positions on the node canvas are kept.
+The [Computer's](Electric_Controller.md#computer) Editor window shows a program a second way, as text. The **Text** button switches to it and **Nodes** back. Both views show one program, and the cards and their positions on the node canvas are kept.
 
 Switching to Text prints the program in a standard form. Typing recompiles it on every edit. Findings are listed with their **line and column** and underlined in the text:
 
 - **Errors** stop **Apply**: a name that is not declared, a wire of the wrong kind, a loop with no Delay, a number where a card must stand, a limit passed.
-- **Warnings** never stop it: an unwired operand, a division by a literal zero, a variable never used, written but never read or read but never written, a value nothing uses.
+- **Warnings** allow **Apply**: an unwired operand, a division by a literal zero, a variable never used, written but never read or read but never written, a value nothing uses.
 - A card with no signal or kind, or an unwired input, does not stop **Apply** either; it is reported when you print, as on the canvas.
 
-**Apply**, leaving the Text view or closing the window takes a text that compiles as one undo step and prints it again in the standard form. A text that does not compile never changes the program: it is dropped when you leave. A printed medium's text is read-only. **Tab** completes the word at the caret from what the text declares (statement words, card names, signals, kinds, colors, variables, the two kinds); **Ctrl+Space** opens the list.
+**Apply**, leaving the Text view or closing the window takes a text that compiles as one undo step and prints it again in the standard form. A text that does not compile is dropped when you leave, and the program stays as it was. A printed medium's text is read-only. **Tab** completes the word at the caret from what the text declares (statement words, card names, signals, kinds, colors, variables, the two kinds); **Ctrl+Space** opens the list.
 
 Names such as `s1` or `c2` are not kept: after Apply the program is the cards, and the text prints them again under names that follow their kind and order.
 
@@ -156,7 +149,7 @@ Linking a sensor or block to the Controller happens in the world with the [Data 
 
 ## Function Cards
 
-A **Function Card** (a Punch Card and a piece of paper) saves a part of a program. Select cards in the editor, hold a blank Function Card and press **Save fn**: the selected cards go onto it, with any wire that led outside the selection cut. Hold a saved Function Card and press **Stamp**: its cards appear at the cursor as ordinary cards, inputs unwired, with the variables they use declared. Input and Switch cards keep what they ask for. A stamped function is just cards, so it counts against the Controller's card limit like any others.
+A **Function Card** (a Punch Card and a piece of paper) saves a part of a program. Select cards in the editor, hold a blank Function Card and press **Save fn**: the selected cards go onto it, with any wire that led outside the selection cut. Hold a saved Function Card and press **Stamp**: its cards appear at the cursor as ordinary cards, inputs unwired, with the variables they use declared. Input and Switch cards keep what they ask for. Stamped cards count against the Controller's card limit like any others.
 
 **Close the Programmer only after printing.** Unprinted edits are lost when you close it.
 

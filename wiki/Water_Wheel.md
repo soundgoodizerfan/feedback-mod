@@ -1,10 +1,10 @@
 # Water Wheel
 
-Free, continuous [rotation](Rotation.md) from flowing water. It's the first source that can actually run machines.
+A source of continuous [rotation](Rotation.md), driven by flowing water.
 
 ## Building it
 
-It looks like a drum ringed with buckets. It needs no blueprint, no treatise and no fasteners. It has one part, the **Wheel Rim**, with three choices:
+It looks like a drum ringed with buckets. It has one part, the **Wheel Rim**, with three choices:
 
 | Choice | What it sets |
 | --- | --- |
@@ -22,7 +22,7 @@ feedback:water_wheel
 
 ## Addons
 
-An addon is an optional extra part made from raw stock, added in the crafting grid with the rim or afterward on the Engineering Table's [Fit tab](Engineering_Table.md#fit-tab). The wheel works without it.
+An addon is an optional extra part made from raw stock, added in the crafting grid with the rim or afterward on the Engineering Table's [Fit tab](Engineering_Table.md#fit-tab).
 
 - **Rim ring** (plate): adds momentum by the metal's density, so a denser metal adds more. The wheel is slower to spin up.
 
@@ -38,13 +38,13 @@ Where you put it matters. A wheel set into a running stream with water on severa
 
 ## How much it can drive
 
-A water wheel is strong: the Su on its tooltip. A 200 cm, 8-bucket wheel can carry **three [Mechanical Hammers](Mechanical_Hammer.md)** (80 each), but not four. A bigger wheel with more buckets carries more; so do more wheels on the same line.
+A water wheel gives the Su on its tooltip. A 200 cm, 8-bucket wheel can carry **three [Mechanical Hammers](Mechanical_Hammer.md)** (80 each), but not four. A bigger wheel with more buckets carries more; so do more wheels on the same line.
 
 It's heavy, so a network with a water wheel on it is slow to spin up but steady once it's going, and it coasts a long way when disconnected. A bigger wheel of a heavier wood has more momentum.
 
 ## Notes
 
-- Its speed wanders with the water, which is why a [Timer](Timer.md) run off a water wheel doesn't always give the same result twice.
+- Its speed wanders with the water, so a [Timer](Timer.md) run off a water wheel gives varying results.
 
 ## Creel
 
@@ -54,7 +54,7 @@ A wicker basket trap for fish, with a narrow funnel mouth, set under water.
 feedback:creel
 ```
 
-Place it so it sits in a body of water; a puddle catches nothing. Every couple of minutes it draws a catch from the fish and junk the water gives a rod, never treasure. Bait in the top slot shortens the wait and is spent; rotten flesh, spider eyes, bone meal and raw meat and fish are bait. An empty hand empties the basket, and a hopper can take from it. A full basket stops.
+Place it so it sits in a body of water; a puddle catches nothing. Every couple of minutes it draws a catch from the fish and junk the water gives a rod, treasure excluded. Bait in the top slot shortens the wait and is spent; rotten flesh, spider eyes, bone meal and raw meat and fish are bait. An empty hand empties the basket, and a hopper can take from it. A full basket stops.
 
 ## Fish Wheel
 
@@ -64,7 +64,7 @@ A Water Wheel with baskets on its blades. It turns in a current as any wheel doe
 feedback:fish_wheel
 ```
 
-The Fish Wheel is built on the Water Wheel it is crafted from: it has the same rim material, addons and tooltip figures, and keeps them when you break it and pick it up. Place and drive it like a Water Wheel; where the Water Wheel is a bucketed drum, it is a spar carrying two scoop baskets on a small frame. It draws a catch from the same fish the water gives a rod, never treasure, and more blades in the current catch faster. An empty hand empties the baskets, and a hopper can take from them. A full basket stops the catch, not the wheel.
+The Fish Wheel is built on the Water Wheel it is crafted from: it has the same rim material, addons and tooltip figures, and keeps them when you break it and pick it up. Place and drive it like a Water Wheel; where the Water Wheel is a bucketed drum, it is a spar carrying two scoop baskets on a small frame. It draws a catch from the same fish the water gives a rod, treasure excluded, and more blades in the current catch faster. An empty hand empties the baskets, and a hopper can take from them. A full basket stops the catch; the wheel keeps turning.
 
 ## Attunements
 

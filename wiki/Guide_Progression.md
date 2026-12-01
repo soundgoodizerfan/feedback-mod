@@ -1,8 +1,8 @@
 # Guide: Progression
 
-A loose order of play, from the first fire to oil and circuits. Each stage names what you do and the problem that sends you to the next. Nothing is locked: if you can reach the temperature, strength or hardness, you can skip ahead. The guide only says where the problems usually show up first. The [Ages](Ages.md) mark the spine: Stone, Bronze, Iron, Steel, Machine and Alloy, each entered by making your first tool or part of its material.
+A loose order of play, from the first fire to oil and circuits. Each stage names what you do and the problem that sends you to the next. You can skip ahead if you can already reach the temperature, strength or hardness a later stage needs. The [Ages](Ages.md) are Stone, Bronze, Iron, Steel, Machine and Alloy, each entered by making your first tool or part of its material.
 
-Advancements are in three tabs: **Technology**, **Combat** and **Survival**. Technology runs along the ages, and each science's first study hangs on the age that provides its tools: Iron opens electricity, heat and blaze, and XP and sculk; Steel opens chemistry and ender; Machine opens radiation and flight; Alloy opens fission and space. After its age, the sciences can be taken in any order. Each entry describes the wall you have hit, not the answer, and none of them unlocks anything. Every entry is visible except the jokes.
+Advancements are in three tabs: **Technology**, **Combat** and **Survival**. Technology runs along the ages, and each science's first study hangs on the age that provides its tools: Iron opens electricity, heat and blaze, and XP and sculk; Steel opens chemistry and ender; Machine opens radiation and flight; Alloy opens fission and space. After its age, the sciences can be taken in any order.
 
 Side entries along the Technology branches mark things you find or survive on the way: tin, lead, brass, glass, quartz glass, firebrick and graphite in the heat branch; carrying hot things with tongs or gloves; a fuel-free fire such as lava; standing in boiler steam and backing a weeping boiler off before it lets go; carrying a dosimeter through radiation sickness; arriving in the Nether and the End; growing in a sealed dark void; recording what the Deep Dark's vibrations say; drying food on a rack and pulling a dish off at the right moment.
 
@@ -15,7 +15,7 @@ The Survival tab has four branches, each ending in a capstone:
 - **Hands**: **Handy** for building a hafted tool, **Taking Hold** for a [grapple](Grapple.md) line that bites something, **Pack Mule** for wearing a pack past its rating, and the capstone **Fit for Purpose** for breaking a block that needs the right tool with a hafted tool that is correct for it.
 - **Village**: **Piece Work** for a commission accepted, **Master's Mark** for an Exceptional delivery, **Fair Trade** for your first buy or sale at the villager screen, **Open for Business** for a villager buying from a [Counter](Counter.md) you keep, **Market Day** for being near a [Market Cross](Villages.md#market-cross) when the market opens, **Recovered Goods** for killing a raider that carried off goods, and the capstone **Well Regarded** for the top standing tier, earned when you open a [Ledger Board](Ledger_Board.md). See [Villagers](Villagers.md).
 
-Hidden entries branch off for odd things you can do along the way: burst a boiler, wear a machine out, let an overspeed trip earn its keep, fire a flintlock, a gun with the longest barrel or a round the chamber was never built for, get thrown by your own recoil, burn yourself, carry a creeper charge into a fire, leave a batch in the heat far too long, put a phosphor screen on a controller, die to your own heat, steam or shock, eat spoiled or burnt food, have the same villager reject your work three times running, or sell a villager something from its own shop.
+Hidden entries branch off for odd things you can do along the way: burst a boiler, wear a machine out, have an overspeed trip fire, fire a flintlock, a gun with the longest barrel or a round the chamber was never built for, get thrown by your own recoil, burn yourself, carry a creeper charge into a fire, leave a batch in the heat far too long, put a phosphor screen on a controller, die to your own heat, steam or shock, eat spoiled or burnt food, have the same villager reject your work three times running, or sell a villager something from its own shop.
 
 ## 1. First fire, clay and copper
 
@@ -25,17 +25,17 @@ You start with stone and wood tools and no fire you control. Build a [Campfire](
 
 Read: [Heat](Heat.md), [Metalworking](Metalworking.md), [Casting and Alloys](Casting.md), [Hand Tools](Hand_Tools.md), [Tools and Weapons](Tools_and_Weapons.md).
 
-**The wall:** copper and bronze are soft, and your fire is too cool to melt iron. Look for a way to push more air through a fire, to hold heat in, and to line a chamber so it survives the temperature.
+Copper and bronze are soft, and this fire is too cool to melt iron. Iron needs more air through the fire, a chamber that holds heat in and a lining that survives the temperature.
 
 ## 2. Iron
 
 Your first wrought or cast iron tool or part enters the Iron Age, and electricity, heat and blaze, and XP and sculk open.
 
-Iron needs a hotter fire that also strips the oxygen from the ore. Feed the fire air with a [Hand Bellows](Hand_Bellows.md), then with a [Powered Bellows](Powered_Bellows.md). Wrap the chamber in [Insulation](Insulation.md), line it with [Refractory Lining](Refractory_Lining.md) and trim the draft with a [Damper](Damper.md). The [Furnaces](Furnaces.md) page covers the vessels that take the place of the vanilla furnace. Iron ore does not smelt to an ingot: it becomes a spongy bloom that you hammer clean into wrought iron ([Guide: Making Wrought Iron](Guide_Making_Wrought_Iron.md)), or melts to cast iron, and charcoal steel appears when the iron stays in a narrow temperature window.
+Iron needs a hotter fire that also strips the oxygen from the ore. Feed the fire air with a [Hand Bellows](Hand_Bellows.md), then with a [Powered Bellows](Powered_Bellows.md). Wrap the chamber in [Insulation](Insulation.md), line it with [Refractory Lining](Refractory_Lining.md) and trim the draft with a [Damper](Damper.md). The [Furnaces](Furnaces.md) page covers the vessels that take the place of the vanilla furnace. Iron ore becomes a spongy bloom that you hammer clean into wrought iron ([Guide: Making Wrought Iron](Guide_Making_Wrought_Iron.md)), or, hotter, melts to cast iron. Charcoal steel appears when the iron stays in a narrow temperature window.
 
 Read: [Furnaces](Furnaces.md), [Guide: Making Wrought Iron](Guide_Making_Wrought_Iron.md), [Ore Processing](Ore_Processing.md), [Guide: Making Steel](Guide_Making_Steel.md), [Fuels](Fuels.md), [Materials](Materials.md).
 
-**The wall:** a tool of fresh steel is either brittle or soft. Look for how heat and cooling change the hardness of a finished part.
+A tool of fresh steel is either brittle or soft. Heating and cooling change the hardness of a finished part.
 
 ## 3. Treated steel and alloys
 
@@ -45,7 +45,7 @@ Quench and temper steel to the hardness a job needs. A hotter [kiln or furnace](
 
 Read: [Guide: Heat Treatment](Guide_Heat_Treatment.md), [Casting and Alloys](Casting.md), [Mixer](Mixer.md), [Material Perks](Material_Perks.md).
 
-**The wall:** all of this is hand work, and your own arm is the only source of power. Look for a way to make a machine do the swinging.
+Up to this point your own arm powers the work. Rotation drives machines that do the swinging.
 
 ## 4. Rotation
 
@@ -53,7 +53,7 @@ Turn a [Hand Crank](Hand_Crank.md) and carry the motion along a [Shaft](Shaft.md
 
 Read: [Rotation](Rotation.md), [Units](Units.md), [Transmission](Transmission.md).
 
-**The wall:** hand-made parts are loose and rough. Look for machines that cut, press and draw metal to a size.
+Hand-made parts are loose and rough. Machine tools cut, press and draw metal to size.
 
 ## 5. The machine shop
 
@@ -63,7 +63,7 @@ Shaft-driven machines shape metal more exactly than any hand. The [Mechanical Ha
 
 Read: [Metalworking](Metalworking.md), [Gun Parts](Gun_Parts.md), [Engine](Engine.md).
 
-**The wall:** a shaft carries power only as far as the line of gears. Look for a way to send power through a thin wire.
+A shaft carries power only as far as its line of gears. Electricity sends power through a thin wire.
 
 ## 6. Electricity
 
@@ -71,7 +71,7 @@ Make a small charge with a [Galvanic Cell](Galvanic_Cell.md) or an [Electrostati
 
 Read: [Electricity](Electricity.md), [Breaker](Breaker.md), [Fuse](Fuse.md), [Hazards](Hazards.md).
 
-**The wall:** a running machine is never told when to stop. Look for a way to make a machine act on what it measures.
+A running machine does not stop by itself. Timers, sensors and controllers make a machine act on what it measures.
 
 ## 7. Control
 
@@ -79,7 +79,7 @@ Start with simple stops: a [Timer](Timer.md), a [Bimetallic Strip](Bimetallic_St
 
 Read: [Programming](Programming.md), [Controller](Controller.md), [Instruments](Instruments.md).
 
-**The wall:** pure metals and fuel fires cannot make everything. Look for substances made from salt, water, air and the oil under the ground.
+Some substances need more than metals and fuel fires: they come from salt, water, air and the oil under the ground.
 
 ## 8. Chemistry and oil
 
@@ -93,5 +93,5 @@ These paths run in parallel with the ones above.
 
 - **Food and survival:** [Crops](Crops.md) and the [Food](Food.md) chain from foraging to cooking in a [Skillet](Skillet.md) or [Stockpot](Stockpot.md), then preserving with a [Drying Rack](Drying_Rack.md), [Ice Box](Ice_Box.md) and [Cold Room](Cold_Room.md). [Brewing Stand](Brewing_Stand.md) potions need a brew map.
 - **Trading:** [Villagers](Villagers.md) take commissions for tools, weapons and armor.
-- **Fighting:** [Combat](Combat.md) is timing and stamina first. Assembled gear, then [Guns](Guns.md) built at the [Engineering Table](Engineering_Table.md), then the [Grapple](Grapple.md) widens what you carry.
-- **Experience and radiation:** the [Enchanting Table](Enchanting_Table.md) and [Experience](Experience.md) store and spend XP, and [Radiation](Radiation.md) is a hazard you learn to measure and shield against.
+- **Fighting:** [Combat](Combat.md) runs on timing and stamina. Assembled gear, [Guns](Guns.md) built at the [Engineering Table](Engineering_Table.md) and the [Grapple](Grapple.md) add to what you carry.
+- **Experience and radiation:** the [Enchanting Table](Enchanting_Table.md) and [Experience](Experience.md) store and spend XP, and [Radiation](Radiation.md) is a hazard you can measure and shield against.

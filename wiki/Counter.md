@@ -31,7 +31,7 @@ A villager comes to a stocked Counter when it:
 - has errands left for the day (one plus half its level, rounded down), and
 - has a walkable path to the front face.
 
-It walks over and buys at the keeper's price. The default price of a slot is the villager's line price for that item. A villager sealed in a cell has no path and never comes. When more than one stocked Counter is in reach, the nearest wins.
+It walks over and buys at the keeper's price. The default price of a slot is the villager's line price for that item. A villager sealed in a cell has no path to it. When more than one stocked Counter is in reach, the nearest wins.
 
 A villager pays above the market price up to one and a half times it (at least 1 emerald more), and gossips against the keeper for it. Above that it refuses.
 
@@ -58,7 +58,7 @@ Emeralds come out of the till slots, and whatever the villager did not take come
 
 ## Misuse
 
-The Counter does not choose or read what it is given. Poor work pays little, and a run of similar pieces fills the villager's saturation for days. With nothing sorting upstream, rejected goods fill the return slots and the intake stalls until they are emptied.
+The Counter hands over whatever it is fed. Poor work pays little, and a run of similar pieces fills the villager's saturation for days. With nothing sorting upstream, rejected goods fill the return slots and the intake stalls until they are emptied.
 
 Raiders go for a Counter whose shelf holds 20 or more emeralds' worth of stock. See [Ledger Board](Ledger_Board.md#raids).
 
@@ -91,9 +91,9 @@ The trip takes about 12 ticks per block of distance, and at least a minute. A do
 
 #### Raiders
 
-Each stack on the road is lost to raiders with a 20% chance. Each bell within 12 blocks of either depot lowers the chance by 15%; up to 3 bells count, and the chance never falls below 3%.
+Each stack on the road is lost to raiders with a 20% chance. Each bell within 12 blocks of either depot lowers the chance by 15%; up to 3 bells count, down to a minimum of 3%.
 
-Villages pay differently for the same goods (see [Regional prices](#regional-prices)): carry what the other village wants.
+Villages pay differently for the same goods (see [Regional prices](#regional-prices)).
 
 ## See also
 

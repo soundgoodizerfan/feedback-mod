@@ -43,7 +43,7 @@ Goods that no bay takes stay in the intake. **Sneak and right-click the dock wit
 | Belt Screen | Size, by the weight of one piece: small, mid or large |
 
 - What the heads read is **recorded with the goods** and kept in their bay. A later delivery of the same stack to that bay replaces the record for each property read. An item with no known material gets no record.
-- Heads have the [weaknesses they have on a belt](Belt_Modules.md#sorting) and can record the wrong band near a band edge. The weigher judges a single piece here, so a stack does not blur it. A second head on the same property lowers the chance of a mistake.
+- Heads have the [weaknesses they have on a belt](Belt_Modules.md#sorting) and can record the wrong band near a band edge. The weigher judges a single piece here, whatever the stack size. A second head on the same property lowers the chance of a mistake.
 - The Electromagnet, Optical Reader, Weigher and Heat Reader need an **LV** wire against the dock and draw **1 A** each. Without current they record nothing.
 - An Optical Reader or Screen fouls after **64** loads. A dirty optical reader reads everything duller; a fouled screen records nothing. **Right-click the head with an empty hand** to wipe it. [Jade](Mod_Compats.md#jade) shows when a head wants wiping.
 - **Sneak and right-click a head with an empty hand** to take it off.

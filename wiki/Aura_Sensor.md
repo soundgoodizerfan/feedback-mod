@@ -4,8 +4,6 @@ A pickup coil in a block. It reads the aura of the chunk it stands in and gives 
 
 ## Crafting
 
-The wire is wound on the tube as a coil, and the aura bends the field through it.
-
 ```recipe
 feedback:aura_sensor
 ```
@@ -18,4 +16,4 @@ Link it to a Controller with the [Data Connector](Data_Connector.md) and read it
 - Channel 1 is how full of flux the chunk is, from empty to a chunk at its limit.
 - Channels 2 to 15 switch on one by one as the flux climbs past each fourteenth of that limit.
 
-It only measures. What a program does with the reading, such as running a [Scrubbing Bed](Scrubbing_Bed.md) before flux overruns the chunk, is up to the Controller.
+A program can use the flux reading to run a [Scrubbing Bed](Scrubbing_Bed.md).

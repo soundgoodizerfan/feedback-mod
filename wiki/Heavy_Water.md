@@ -8,7 +8,7 @@ A scarce fluid left over when enriched water is electrolysed. A few mB of it dam
 2. **Enriched Water.** Run Alkaline Electrolyte through an [Electrolyser](Electrolyser.md#what-it-splits) on an MV line. It gives hydrogen and oxygen, and about 1 mB of Enriched Water stays behind for every 25 mB split.
 3. **Heavy Water.** Run Enriched Water through the Electrolyser on an MV line. It gives hydrogen and oxygen, and about 1 mB of Heavy Water stays behind for every 20 mB split.
 
-Draw the residue off the cell like the lye from brine. A great deal of water goes through for a little Heavy Water.
+Draw the residue off the cell like the lye from brine.
 
 ## Using it
 

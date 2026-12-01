@@ -28,7 +28,7 @@ The [Blueprint Table](Blueprint_Table.md#robots-respirators-backpacks-and-beds) 
 - **Sneak and right-click with an empty hand** to pick it up. It keeps its battery, program and cargo.
 - **Right-click with a [Battery](Battery.md) item** to fit one. Without a battery the robot has no power and does nothing.
 - **Right-click with a Punch Card** to load a program. It is an ordinary [Controller](Controller.md) program written at the [Programmer](Programming.md). A card already loaded comes back to you.
-- **Sneak and right-click with a Punch Card** to take the loaded program back out into your inventory. The robot keeps nothing loaded.
+- **Sneak and right-click with a Punch Card** to take the loaded program back out into your inventory.
 - **Right-click with an empty hand** to read its charge and whether a program is loaded.
 
 The robot holds nine slots of cargo.
@@ -56,7 +56,7 @@ A **Robot Sensor** comes in three kinds; the probe is the basic one. Each gates 
 - **Rangefinder**: reads *Distance ahead*, the blocks to the first solid thing in front, up to a short reach.
 - **Inertial**: reads *Heading* and cuts the position error that wheels gather as they roll (see [Position](#position)).
 
-A robot with no sensor still feels what is directly ahead through its other readings.
+Readings such as *Blocked ahead* and *Breakable ahead* work without a sensor.
 
 A **Robot Chunk Loader** keeps the chunk the robot stands in loaded while it runs a program, so it does not halt when you walk away. It drains the battery, and the server limits how many chunks may be held this way.
 
@@ -66,7 +66,7 @@ A **Robot Radio** is the robot's end of a link to a [Radio Mast](Radio_Mast.md).
 
 ## The brain
 
-A live [circuit](Basic_Electronic_Circuit.md) seated in a robot when it is assembled at the [Engineering Table](Engineering_Table.md) is its brain. A robot with no circuit still works, only worse; nothing is refused. A [Robot Arm](Robots.md#robot-arm) takes a circuit by hand and uses it the same way.
+A live [circuit](Basic_Electronic_Circuit.md) seated in a robot when it is assembled at the [Engineering Table](Engineering_Table.md) is its brain. A robot with no circuit still works, with a short program, a clumsy hand and noisy senses. A [Robot Arm](Robots.md#robot-arm) takes a circuit by hand and uses it the same way.
 
 - **Dexterity.** A faster, quieter circuit is better, and a cold joint halves it. Dexterity decides how steadily the hand lands when the robot uses a held item (see *Use held item ahead* below).
 - **Heater.** A circuit with a [tube](Vacuum_Tube.md) draws its heater's current from the robot's battery, which is how a robot keeps it warm; a cold tube gives less speed and gain.
@@ -89,7 +89,7 @@ An [Endernet Upgrade](Endernet_Upgrade.md) **used on the robot** fits it. While 
 
 ## Programming a robot
 
-A robot's own program asks for its senses with an *Input* card, whose signal list holds them, and for its actions with a *Switch* card of kind *Robot*. Nothing needs linking: the cards read and drive the robot that carries the program. A Controller elsewhere reaches the robot through a [Radio Mast](Radio_Mast.md) or an [endernet leash](#endernet-leash).
+A robot's own program asks for its senses with an *Input* card, whose signal list holds them, and for its actions with a *Switch* card of kind *Robot*. The cards read and drive the robot that carries the program, with no linking. A Controller elsewhere reaches the robot through a [Radio Mast](Radio_Mast.md) or an [endernet leash](#endernet-leash).
 
 Switches (a *Switch* card turns them on and off):
 
@@ -148,7 +148,7 @@ Readings (an *Input* card reads them):
 
 A robot with a radio part shares work through a [Job Board](Job_Board.md). A program can read the chosen slot (*Chosen board slot*, *Chosen slot state*, *Chosen slot figure*), claim it with *Claim chosen slot*, mark it done, post a haul, or step to the next slot. A claim lasts only while *Claim* stays on. Without a radio part, or when no board hears it, every board channel reads 0. The chosen slot is kept when the robot is picked up.
 
-*Dock ahead is free* tells a robot whether the dock or reel in front is powered and unoccupied, so a fleet queues for a charge instead of piling onto one pad.
+*Dock ahead is free* tells a robot whether the dock or reel in front is powered and unoccupied, so a fleet can queue for a charge.
 
 ### Using the held item
 
@@ -158,7 +158,7 @@ A robot with a radio part shares work through a [Job Board](Job_Board.md). A pro
 
 - **Speed** falls as the robot gets heavier: a heavy frame or tool head slows it.
 - **Digging** depends on the tool head's material. Its yield strength decides which blocks it can break and how fast. Breaking a block costs battery charge in proportion to the block's hardness.
-- **Claims**: a robot claims the block it is breaking for the time it takes, so several robots on one face spread out instead of digging the same block.
+- **Claims**: a robot claims the block it is breaking for the time it takes, so several robots on one face spread out.
 - **A flat battery** stops the robot where it stands.
 - **Damage** drops the robot as its item.
 - A robot in an unloaded chunk halts, as any other creature does, unless it carries a chunk loader.
@@ -211,7 +211,7 @@ A robot reads *Dock ahead* when a dock is the block in front, so a program can d
 
 ## Robot Arm
 
-A robot fixed on a mount and run off an [electrical](Electricity.md) line instead of a battery. It works the space it faces.
+A robot fixed on a mount and powered by an [electrical](Electricity.md) line, with no battery. It works the space it faces.
 
 ### Crafting
 

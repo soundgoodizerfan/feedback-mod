@@ -18,11 +18,11 @@ A [vehicle](Vehicles.md) that floats on a lift gas. Its envelope is a block of [
 
 - **Hydrogen**: from the [Electrolyser](Electrolyser.md) or from heating [End Stone](Reactor.md#the-reactions). It burns.
 - **Wisp gas**: it burns.
-- **[Helium](Chemicals.md#helium)**: the lightest noble gas, from heating End Stone or a cold cut of nitrogen. It never burns.
+- **[Helium](Chemicals.md#helium)**: the lightest noble gas, from heating End Stone or a cold cut of nitrogen. It does not burn.
 
 ## How lift works
 
-Lift is physical. A cell displaces air, and when that air weighs more than the gas inside, the difference lifts the cell **at the cell's own position**. Where the cells and the load sit therefore trims the ship: a heavy engine at the tail with cells forward tips the nose up.
+A cell displaces air, and when that air weighs more than the gas inside, the difference lifts the cell **at the cell's own position**. Where the cells and the load sit therefore trims the ship: a heavy engine at the tail with cells forward tips the nose up.
 
 Air thins with height in the Overworld, so a cell lifts less the higher it climbs (see [air density](Vehicles.md#air-density)). A ship climbs until its lift and its weight match.
 
@@ -34,4 +34,4 @@ Air thins with height in the Overworld, so a cell lifts less the higher it climb
 
 ## Hazards
 
-Hydrogen and wisp gas burn, and a burning envelope takes the ship with it. Arrows and bullets leave holes that leak. See [Gas Cell](Gas_Cell.md#fire) and [Gas Cell](Gas_Cell.md#holes-and-patches), and [Hazards](Hazards.md).
+Hydrogen and wisp gas burn, and a fire beside one cell lights the whole connected envelope. Arrows and bullets leave holes that leak. See [Gas Cell](Gas_Cell.md#fire) and [Gas Cell](Gas_Cell.md#holes-and-patches), and [Hazards](Hazards.md).

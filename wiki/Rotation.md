@@ -19,7 +19,7 @@ Every source can carry a certain load, and every machine adds load. Both are mea
 | [Hand Crank](Hand_Crank.md) | 12 | 32 RPM |
 | [Steam Engine](Steam_Engine.md) | 64 | 16 RPM |
 | [Water Wheel](Water_Wheel.md) | 256 for a 200 cm, 8-bucket wheel | 4 RPM per side of flowing water for that wheel, up to four sides |
-| [Engine](Engine.md) | by design | by design |
+| [Engine](Engine.md) | set by its design | set by its design |
 
 | Machine | Su |
 | --- | --- |
@@ -40,15 +40,15 @@ Sources on the same network add their capacity together.
 
 ## When it's too much
 
-A network carrying more than its sources can give is **overloaded**. It isn't driven any more, and it **winds down** to a stop under its own load. Nothing breaks.
+A network carrying more than its sources can give is **overloaded**. Its drive cuts out, and it **winds down** to a stop under its own load, undamaged.
 
 You'll know because the **sources smoke and creak**: every so often when the network is close to its limit, and more insistently when it's overloaded. Jade shows *Straining* (above 90% of capacity) or *Overloaded* on any part of the network. A straining network takes much longer to come up to speed, because only the spare 10% is left to accelerate it. Take some load off, or add another source.
 
 ## Speed and momentum
 
-A network doesn't jump to speed. It **spins up** using whatever spare power it has, so a lightly loaded network gets up to speed fast and a heavily loaded one takes a while. Heavy things on the line (water wheels, steam engines, big cogs) make it slower to change speed in both directions.
+A network **spins up** using whatever spare power it has, so a lightly loaded network gets up to speed fast and a heavily loaded one takes a while. Heavy things on the line (water wheels, steam engines, big cogs) make it slower to change speed in both directions.
 
-Cut the power and a network **coasts** down instead of stopping dead. Machines on it keep working, a little, until it stops. That matters when you're trying to stop a hammer at exactly the right moment.
+Cut the power and a network **coasts** down. Machines on it keep working, a little, until it stops.
 
 Jade describes speed in words: *Stopped*, *Turning slowly* (under 8 RPM), *Turning*, *Spinning fast* (24 RPM and up).
 
@@ -63,7 +63,7 @@ Every shaft, cog and gearbox costs a little power, and more the faster it spins:
 | Large Cog | 0.15 Su |
 | [Gearbox](Cogs.md#gearbox), [Flywheel](Flywheel.md), [Rotation Adapter](Rotation_Adapter.md), [Rotary Bearing](Rotary_Bearing.md), [Ring Gear](Ring_Gear.md) | 0.2 Su |
 
-So twenty shafts at 16 RPM cost 32 Su, half a steam engine. A network speeds up until its spare power runs out, so a long run doesn't stall; it just turns slower. A stopped shaft costs nothing. Gearing a branch *up* to a higher speed makes its friction costlier still. A straight run of more than 4 plain shafts with no bearing or other block in it costs double ([Shaft](Shaft.md#unsupported-spans)). Distance itself is free: every block in the network costs the same wherever the machine is.
+So twenty shafts at 16 RPM cost 32 Su, half a steam engine. A network speeds up until its spare power runs out, so a long run turns slower. A stopped shaft costs nothing. Gearing a branch *up* to a higher speed makes its friction costlier still. A straight run of more than 4 plain shafts with no bearing or other block in it costs double ([Shaft](Shaft.md#unsupported-spans)). A block costs the same friction at any distance from the source.
 
 ## Gearing
 
@@ -76,4 +76,4 @@ Gearing trades speed for force. Slow a line down with [cogs](Cogs.md) and each t
 - A [Flywheel](Flywheel.md) smooths a line out and makes it coast longer.
 - A [Timer](Timer.md) or [Controller](Controller.md) can work a clutch for you.
 
-Remember that disconnecting doesn't brake anything. The far side coasts down.
+Disconnecting applies no brake: the far side coasts down.

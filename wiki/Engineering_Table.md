@@ -52,28 +52,28 @@ With a **sawblade** (no fasteners): a whole block cut into 64 [Motes](Finespace.
 
 With a **file** (no fasteners): [Calipers](Instruments.md#calipers), [Saw Head and Plasma Head](Power_Cutter.md) and the [Scratch File Set](Instruments.md#scratch-file-set).
 
-Each page lists its own grid. The [Auto Engineer](Auto_Engineer.md) is crafted from an Engineering Table, a [Dynamotor](Dynamotor.md) and steel plates in the plain Crafting Table.
+The [Auto Engineer](Auto_Engineer.md) is crafted from an Engineering Table, a [Dynamotor](Dynamotor.md) and steel plates in the plain Crafting Table.
 
 ## Hand work
 
-Taking an assembled item can start a hand-work game. A build the plain [Crafting Table](Crafting_Table.md) makes as well (no school, no blueprint, no dish, no fasteners spent: a sword, bow, shield, armor or hafted tool) plays no game here; the games are for work the plain table cannot do, such as a mace, a dynamotor or a build that spends fasteners. The item is only made when you finish it, and no result refuses the craft: a poor play makes a worse start, never nothing.
+Taking an assembled item can start a hand-work game. A build the plain [Crafting Table](Crafting_Table.md) makes as well (no school, no blueprint, no dish, no fasteners spent: a sword, bow, shield, armor or hafted tool) plays no game here. Work such as a mace, a dynamotor or a build that spends fasteners plays one. The item is made when you finish the game; any result makes it, and a poor play gives it a worse start.
 
 - **Torque.** Played for a type that spends fasteners, once per fastener. Hold the mouse to wind the gauge (about two seconds to the top) and let go inside the **green band**. Letting go short leaves the fastener loose; holding past the band strips the thread. A better fastener widens the band. A screwdriver with a [ratchet](Hand_Tools.md#screwdriver) keeps each pull partly wound and steadies the band, but a weak pawl stalls short of it.
 - **Rivet.** Played when the work takes rivets only, once per rivet. Hold the mouse to raise the hammer and let go to strike. A strike in the **green band** sets a tight domed head; lighter leaves the head loose, harder flattens it, and harder still splits it. Soft metal (lead, copper) forgives a wide band at a light blow; hard metal (steel, titanium) wants a harder blow in a narrower band. A better fastener widens the band.
-- **Fitting.** Played for a tool with a mace, war hammer, butcher or bardiche head, and for dynamotors. The bench plays a sequence of tool strokes (file, tap, turn, press), each lit on its tool with a sound; repeat it by clicking the tools or pressing 1 to 4. Harder stock makes a longer sequence, tougher stock slows the strokes down and forgives a slip. A wrong stroke ends the fitting where you got to; how far you got sets how well the assembly starts. It never stops you finishing. A dynamotor built after it starts at a condition the score sets: 80% at the lowest score, 120% at a perfect one (see [Dynamotor](Dynamotor.md#heat-and-wear)).
+- **Fitting.** Played for a tool with a mace, war hammer, butcher or bardiche head, and for dynamotors. The bench plays a sequence of tool strokes (file, tap, turn, press), each lit on its tool with a sound; repeat it by clicking the tools or pressing 1 to 4. Harder stock makes a longer sequence, tougher stock slows the strokes down and forgives a slip. A wrong stroke ends the fitting and the item is made; how far you got sets how well the assembly starts. A dynamotor built after it starts at a condition the score sets: 80% at the lowest score, 120% at a perfect one (see [Dynamotor](Dynamotor.md#heat-and-wear)).
 
 Press Esc to back out; the craft stays offered. A **blueprint** in the blueprint slot skips the game and counts as a small bonus.
 
 ## Fit and head start
 
-Two figures are set when an item is assembled here, and both only fall short of what its parts allow:
+Two figures are set when an item is assembled here, each capped by what its parts allow:
 
 - **Fit** is how well the joints are made: a looser fit weakens the joints, and for a gun widens the spread.
-- **Head start** is the durability the item starts with. A machine has a starting condition instead.
+- **Head start** is the durability the item starts with. For a machine it is the starting condition.
 
 Three things move them. The **fasteners** (a complex type spends them): quality above the type's floor helps, below it hurts. The **hand work** (the better the torque, rivet or fitting game, the better the start; a build with no game starts as the parts allow). And the **fit to the drawing**.
 
-A [blueprint](Blueprint_Table.md#what-a-blueprint-is-for) is a drawn fit. Parts of a material inside the drawn properties fit clean; any other material still builds, and the item is marked **off the drawing**. Each part also has **axes** (a bore, a length). Hand-fitted parts may be off their mate by 20% of the axis range before the joint takes a fit flaw; parts built to a blueprint may be off the drawing by 5%. Past that the item takes a flaw: looser joints and, for a gun, a wider spread. Nothing is refused.
+A [blueprint](Blueprint_Table.md#what-a-blueprint-is-for) is a drawn fit. Parts of a material inside the drawn properties fit clean; any other material still builds, and the item is marked **off the drawing**. Each part also has **axes** (a bore, a length). Hand-fitted parts may be off their mate by 20% of the axis range before the joint takes a fit flaw; parts built to a blueprint may be off the drawing by 5%. Past that the item is still made, with a flaw: looser joints and, for a gun, a wider spread.
 
 ## Fine builds
 
@@ -89,7 +89,7 @@ Put a finished item in the **Item** slot and up to sixteen extras in the **Attac
 
 Put a modular item in the **Item** slot and stock in the **Part stock** slots. A hammer in the tool row loses a point for each:
 
-- **Repair** mends the wearing part with stock of its own material, as many pieces as it takes. On a gun, stock of the barrel's own material takes bore wear off by the stock's cells over the barrel's cells; overpressure damage is not mended by stock, a new barrel (**Swap part**) answers it.
+- **Repair** mends the wearing part with stock of its own material, as many pieces as it takes. On a gun, stock of the barrel's own material takes bore wear off by the stock's cells over the barrel's cells; overpressure damage takes a fresh barrel (**Swap part**).
 - **Swap part** replaces a part with stock of a different material or shape. The old part comes back to you, the wearing part short by its wear. The replacement wearing part is fresh.
 - **Take apart** returns every part. A worn wearing part comes back short by its wear (the Salvage skill lessens it, see [Skills](Skills.md)); a held item comes back whole.
 - **Take apart** on a machine built with a circuit (the [Auto Engineer](Auto_Engineer.md), [Power Cutter](Power_Cutter.md), [Electric Controller](Electric_Controller.md), [Computer](Electric_Controller.md#computer), [Converter](Converter.md), [Ripeness Probe and Fill Gauge](Sensors.md#crafting), [Catalog Desk](Catalog_Desk.md)) returns its circuit and consumes the machine; it needs the hammer like the other acts.
@@ -101,7 +101,7 @@ The plain [Crafting Table](Crafting_Table.md) swaps a part too: lay one finished
 
 The Crafting Table also **repairs** such an item: lay it in the grid with stock of the material its wearing part is made of, and durability comes back, a share for each cell of stock that depends on the material's properties. The item takes no wear for it.
 
-Repairing and a like-for-like swap need no treatise. The Repair and Fit tabs refuse a dish: cooking does not undo, so a dish cannot be taken apart.
+Repairing and a like-for-like swap need no treatise. The Repair and Fit tabs refuse a dish.
 
 ## Treatise tab
 

@@ -14,7 +14,7 @@ feedback:charger
 
 ### Using it
 
-- **Right-click with a Battery** to seat it (one at a time, and only while the clip is empty). It charges as a placed battery does: it draws its own charge current while the line is in the battery's band or a higher one, and a line over its case's insulation band wears it. A lower band never charges it.
+- **Right-click with a Battery** to seat it (one at a time, and only while the clip is empty). It charges as a placed battery does: it draws its own charge current while the line is in the battery's band or a higher one, and a line over its case's insulation band wears it.
 - **Right-click with an empty hand** to take out what is in it.
 
 Connect it to a line.
@@ -31,7 +31,7 @@ feedback:charging_gantry
 
 ### Using it
 
-Connect it to a line like any electrical block. Stand in the frame; only its floor plate is solid. While the line is in the battery's band or a higher one, the battery in the worn suit's chestplate bay takes charge as a placed battery does. Nothing is drawn when you are not wearing a suit or the bay is empty.
+Connect it to a line like any electrical block. Stand in the frame; only its floor plate is solid. While the line is in the battery's band or a higher one, the battery in the worn suit's chestplate bay takes charge as a placed battery does. It draws power only while it charges a suit's battery.
 
 ### Misuse and hazards
 

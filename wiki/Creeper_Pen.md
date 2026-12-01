@@ -18,7 +18,7 @@ feedback:creeper_pen
 
 ## How it works
 
-While both halves of the stomach have food, the reserve grows toward a cap of 64 units of charge. The best case takes 20 minutes. A pen in an unloaded chunk catches up when you return. A creeper only grows while fed.
+While both halves of the stomach have food, the reserve grows toward a cap of 64 units of charge. The best case takes 20 minutes. A pen in an unloaded chunk catches up when you return.
 
 ### Charged creeper
 
@@ -42,4 +42,4 @@ A dropped sac or charge in fire or lava goes off. A player carrying them who tak
 
 A powder that carries its own oxygen, with a peak pressure of 12 Pu against gunpowder's 3, and it burns fast. It works wherever a powder does: the [Reloading Press](Reloading_Press.md), the [Mixer](Mixer.md), and demolition charges. A gun chamber rated below its pressure fails ([Overpressure](Guns.md#overpressure)). See [Ammunition](Ammunition.md#creeper-charge).
 
-Wild creepers still drop gunpowder, like half-digested feed. A penned creeper eats gunpowder and gives nothing back.
+Wild creepers drop gunpowder. Gunpowder fed to a penned creeper goes into its reserve and comes out only in a Creeper Sac.

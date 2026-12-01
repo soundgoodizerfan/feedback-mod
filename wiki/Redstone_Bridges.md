@@ -4,7 +4,7 @@ Three blocks join Feedback machines to vanilla redstone, and every machine with 
 
 ## Redstone on a switch
 
-Any Feedback machine a [Controller](Controller.md) can start and stop also starts and stops from redstone. A redstone signal arriving at the machine switches it on; the signal dropping switches it off. Nothing needs to be fitted. A machine that a controller is also driving takes whichever change arrived last.
+Any Feedback machine a [Controller](Controller.md) can start and stop also starts and stops from redstone. A redstone signal arriving at the machine switches it on; the signal dropping switches it off. A machine that a controller is also driving takes whichever change arrived last.
 
 ## Redstone Emitter
 

@@ -2,7 +2,7 @@
 
 A **Reactor Core** and the lattice of fuel and control rods under it make heat from uranium. The core makes heat only: a [Heat Exchanger](Heat_Exchanger.md) carries it to a [Boiler](Boiler.md), and the boiler's steam drives a [Steam Turbine](Steam_Turbine.md). It is a different machine from the chemical [Reactor](Reactor.md).
 
-**A fission reactor cannot be switched off at once, and it can burst.** Read [Stopping it](#stopping-it) and [Misuse and hazards](#misuse-and-hazards) before you load a rod.
+**A fission reactor keeps making heat after shutdown, and it can burst.** Read [Stopping it](#stopping-it) and [Misuse and hazards](#misuse-and-hazards) before you load a rod.
 
 ## Crafting
 
@@ -18,7 +18,7 @@ The reactor is a hollow cube **7 blocks on a side**. The core sits in the **midd
 
 - **The shell.** The six faces of the cube must be made of dense material: a block whose material has a **density of 7 or more** (lead, steel and iron do; see the density column of [Materials](Materials.md)). The twelve edges of the cube can stay empty or hold anything.
 - **Things that count as shell.** A [Heat Exchanger](Heat_Exchanger.md), a [Boiler](Boiler.md) or any other block with a temperature, and a [Scram Trip](#scram-trip), can stand in a face in place of a wall block. Put a heat exchanger in the lid beside the core, with a boiler on its far side.
-- **The lattice.** The **5 by 5 by 5 space** inside the cube under the core is where the fuel goes. Fill it with [Fuel Channels](#fuel-channel), [Control Rod Assemblies](Control_Rod.md) and [Graphite Moderators](#graphite-moderator). Everything else in it does nothing, except that other blocks of moderating material count as moderator.
+- **The lattice.** The **5 by 5 by 5 space** inside the cube under the core is where the fuel goes. Fill it with [Fuel Channels](#fuel-channel), [Control Rod Assemblies](Control_Rod.md) and [Graphite Moderators](#graphite-moderator), plus [Coolant Channels](#coolant-channels-and-the-coolant-port) and a [Star Seat](#star-seat) if wanted. Any other block of a moderating material counts as moderator; the rest have no effect.
 
 The core checks its shell about once a second. Jade shows the core's power, temperature, number of live fuel cells and whether the shell is sealed or has holes. A core with holes in its shell still runs, but it smokes. Jade lists the flaws, up to eight wall positions.
 
@@ -40,7 +40,7 @@ Only a channel with a live rod counts as a fuel cell. An empty channel or one ho
 feedback:graphite_moderator
 ```
 
-A moderator slows neutrons, so a fuel cell touching one runs hotter. The block works because graphite's material says it moderates, not because of its name: any block of a moderating material in the lattice does the same.
+A moderator slows neutrons, so a fuel cell touching one runs hotter. Any block of a moderating material in the lattice does the same.
 
 ## Scram Trip
 
@@ -50,9 +50,9 @@ A passive safety block that drops every control rod the moment the core runs too
 feedback:scram_trip
 ```
 
-Build it into the shell of the reactor in place of one wall block. It counts as shell. One is enough; more do no harm. When the core passes **850 Tu**, every [Control Rod Assembly](Control_Rod.md) drops all the way in at once. The core lets the rods out again to their targets once it has fallen to **650 Tu**.
+Build it into the shell of the reactor in place of one wall block. It counts as shell. One is enough. When the core passes **850 Tu**, every [Control Rod Assembly](Control_Rod.md) drops all the way in at once. The core lets the rods out again to their targets once it has fallen to **650 Tu**.
 
-A scram ends the chain, not the heat. The fuel keeps heating the core as decay heat afterward ([Stopping it](#stopping-it)), so the cooling loop must keep working. A core without a scram trip is stopped only by hand or by a [Controller](Controller.md).
+A scram ends the chain reaction. The fuel keeps heating the core as decay heat afterward ([Stopping it](#stopping-it)), so the cooling loop must keep working. A core without a scram trip is stopped by hand or by a [Controller](Controller.md).
 
 ## How it works
 
@@ -61,7 +61,7 @@ Each fuel cell has a **multiplication**: how many neutrons its fission leaves to
 - A uranium rod on its own sits right at **1.0**, the point where the chain just holds. Power appears once the average rises above 1.0 and reaches full at **1.8**.
 - Every live fuel cell touching a cell raises it a little. A moderator touching a cell raises it more than a neighboring rod does. Pack rods together and put graphite among them to raise the average.
 - [Control rods](Control_Rod.md) pull it down. Rods touching fuel cells take far more off than the same rods elsewhere in the lattice.
-- Power does not jump to its target. It chases it with a lag and overshoots a little, so a change takes several seconds to settle. Watch the reading, not the setting.
+- Power does not jump to its target. It chases it with a lag and overshoots a little, so a change takes several seconds to settle.
 - **Heat throttles it.** Above about 400 Tu the core makes less power the hotter it gets, so a core with its heat carried away runs freely and a core that cannot shed heat eases itself down. Worn fuel also runs the core lower (the mean condition of the rods scales the power).
 
 Power is shown as a percentage of the design output. 100% is full power; the core can be pushed to 150%. At 100% each fuel cell makes heat steadily and burns its rod down in about two hours ([Nuclear Fuel](Nuclear_Fuel.md)).
@@ -84,7 +84,7 @@ feedback:coolant_channel
 
 A Coolant Port also takes **molten sodium** (see [Materials](Materials.md#sodium)) by pipe or bucket. The cold metal goes in and leaves the same port hot, for a pipe to carry to a [Heat Exchanger](Heat_Exchanger.md) or a [Boiler](Boiler.md). With metal in the port the core's coolant carries heat by the mass that passes, its specific heat and how far it warms, in place of boiling water; the core is cooled without making steam, and without the pressure of boiling.
 
-**Never let a water-reactive metal (sodium, lithium) share a port with water or steam.** The port blasts, and both its tanks empty. See [Misuse and hazards](#misuse-and-hazards).
+**A water-reactive metal (sodium, lithium) sharing a port with water or steam blasts the port** and empties both its tanks. See [Misuse and hazards](#misuse-and-hazards).
 
 ### Reflectors
 
@@ -96,7 +96,7 @@ feedback:neutron_reflector
 
 ### Star Seat
 
-A **Star Seat** is a lattice cell that seats one Nether star (right-click with it; an empty hand takes it back). It looks like an open obsidian cradle with four stainless steel corner posts and a funnel inside where the star sits. The star is never used up. Every live fuel cell multiplies more, the heat throttle starts about 300 Tu later, and a core with no fuel at all holds a low idle and a little heat. Taking the star out of a running core drops its power back to the fuel's own.
+A **Star Seat** is a lattice cell that seats one Nether star (right-click with it; an empty hand takes it back). It looks like an open obsidian cradle with four stainless steel corner posts and a funnel inside where the star sits. The star is not used up. Every live fuel cell multiplies more, the heat throttle starts about 300 Tu later, and a core with no fuel at all holds a low idle and a little heat. Taking the star out of a running core drops its power back to the fuel's own.
 
 ```recipe
 feedback:star_seat
@@ -104,19 +104,19 @@ feedback:star_seat
 
 ### Carrying the heat
 
-The core is heavy: it warms and cools slowly. A [Heat Exchanger](Heat_Exchanger.md) touching the core carries its heat to whatever is on the far side, hot to cold. Put a [Boiler](Boiler.md) there with water in it and the boiler makes steam for a [Steam Turbine](Steam_Turbine.md) or a [Steam Engine](Steam_Engine.md). A core with nothing taking its heat climbs until something gives.
+The core is heavy: it warms and cools slowly. A [Heat Exchanger](Heat_Exchanger.md) touching the core carries its heat to whatever is on the far side, hot to cold. Put a [Boiler](Boiler.md) there with water in it and the boiler makes steam for a [Steam Turbine](Steam_Turbine.md) or a [Steam Engine](Steam_Engine.md). A core with nothing taking its heat keeps climbing (see [Misuse and hazards](#misuse-and-hazards)).
 
 ## Stopping it
 
-Dropping the control rods in ends the chain, but a shut-down core is not cold.
+Dropping the control rods in ends the chain reaction, and the core stays hot afterward.
 
 - **Decay heat.** After the rods go in, the fuel keeps heating the core at **6% of the last power**, falling away over about **30 minutes**. Keep the heat exchanger and boiler working through that time.
-- A [Scram Trip](#scram-trip) in the shell drops every rod by itself when the core passes **850 Tu**, and the core lets the rods out again after it falls to 650 Tu. Without one, nothing drops the rods but you or a [Controller](Controller.md).
+- A [Scram Trip](#scram-trip) in the shell drops every rod by itself when the core passes **850 Tu**, and the core lets the rods out again after it falls to 650 Tu. Without one, you or a [Controller](Controller.md) must drop the rods.
 - A core in a chunk nobody has loaded keeps running for up to an hour of the time away: power, fuel burn, coolant and damage carry on, and a core with nobody to scram it can still overheat and burst. Time beyond the hour settles as cooling and decay heat.
 
 ## Misuse and hazards
 
-- **Fuel damage.** Rods lose condition when the core is over **1100 Tu**, and when power runs over **115%**. Worn rods make less power. A rod's condition never falls below a small remainder.
+- **Fuel damage.** Rods lose condition when the core is over **1100 Tu**, and when power runs over **115%**. Worn rods make less power. A rod's condition bottoms out at a small remainder.
 - **Pressure.** Over **900 Tu** the vessel builds pressure, reported in Pu on Jade, like any [pressure vessel](Pressure_Vessel.md). It hisses and puffs steam well before it fails. Above **5 Pu** each tick it may burst, and at **7 Pu** it does. A burst is a steam blast, and the core and a scatter of blocks around it become **Core Slag**.
 - **Sodium and water.** Molten sodium in the same Coolant Port as water or steam blasts the port and empties its tanks. The blast is larger the more water and steam are in it.
 - **Core Slag.** Slag drops nothing, gives off radiation and keeps doing so for hours of play. See [Radiation](Radiation.md#the-reactor).

@@ -10,7 +10,7 @@ feedback:thorium_fuel_rod
 feedback:plutonium_fuel_rod
 ```
 
-The rods are radioactive from the moment they are made ([Radiation](Radiation.md)). A clad rod is a finished assembly: it cannot serve as the material of a tool, gun or any other modular part.
+The rods are radioactive from the moment they are made ([Radiation](Radiation.md)).
 
 ## Fuel Rod
 
@@ -68,4 +68,4 @@ feedback:spent_fuel_pool
 A channel reads two figures for the rod it holds, in percent:
 
 - **Burnt**: how much of its life is used. It rises with power and stays with the rod when you take it out and put it in elsewhere.
-- **Condition**: how much damage the rod has taken from heat and overpower ([Fission Reactor](Fission_Reactor.md#misuse-and-hazards)). A damaged rod makes less power and never recovers.
+- **Condition**: how much damage the rod has taken from heat and overpower ([Fission Reactor](Fission_Reactor.md#misuse-and-hazards)). A damaged rod makes less power, and the damage is permanent.

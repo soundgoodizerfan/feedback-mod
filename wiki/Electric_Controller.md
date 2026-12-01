@@ -10,7 +10,7 @@ feedback:electric_controller
 
 ## Using it
 
-Right-click with a medium to put it in; right-click with an empty hand to take it out. Link what it reads and switches to it with the [Data Connector](Data_Connector.md): select a node, then use the connector on the Electric Controller. It binds **8** nodes, and **4** more for each Card Rack fitted. A node it reaches only through a path of linked nodes ([Linking nodes](Data_Connector.md#linking-nodes)); with no path the reading is 0, and the wire's grade sets how exact the reading is. A card asks for a signal, kind and link color rather than a block: see [Programming](Programming.md#input-and-switch-cards). It evaluates only while the line delivers at least half of the current it wants; with less the outputs, variables and delay clocks hold, as a mechanical Controller's do on a dead shaft.
+Right-click with a medium to put it in; right-click with an empty hand to take it out. Link what it reads and switches to it with the [Data Connector](Data_Connector.md): select a node, then use the connector on the Electric Controller. It binds **8** nodes, and **4** more for each Card Rack fitted. It reaches a node only through a path of linked nodes ([Linking nodes](Data_Connector.md#linking-nodes)); with no path the reading is 0, and the wire's grade sets how exact the reading is. A card asks for a signal, kind and link color: see [Programming](Programming.md#input-and-switch-cards). It evaluates only while the line delivers at least half of the current it wants; with less the outputs, variables and delay clocks hold, as a mechanical Controller's do on a dead shaft.
 
 ## Circuit slot
 
@@ -84,7 +84,7 @@ A bottom panel holds the **Menu** launcher, one task button per open window, and
 
 ### Apps
 
-**Drive**, **Editor**, **Files**, **Settings**, **Monitor**, **Links**, **Diagram** and **Console** are built in. Every other app comes on an **app disk**, a Floppy Disk that carries the app. An app runs while its disk sits in one of the four drive bays or is installed on the [internal disk](#internal-disk). Pull the disk and the app disappears from the Menu and its window closes; the disk can go into another Computer and the app is there. An app disk is not a program medium: the Computer will not edit, run or copy onto it, and a [Programmer](Programming.md) will not take it. In a Drive window an app disk shows that it runs while in a drive. The creative tab lists each app disk.
+**Drive**, **Editor**, **Files**, **Settings**, **Monitor**, **Links**, **Diagram** and **Console** are built in. Every other app comes on an **app disk**, a Floppy Disk that carries the app. An app runs while its disk sits in one of the four drive bays or is installed on the [internal disk](#internal-disk). Pull the disk and the app disappears from the Menu and its window closes; the disk can go into another Computer and the app is there. An app disk is not a program medium: the Computer cannot edit, run or copy onto it, and a [Programmer](Programming.md) will not take it. In a Drive window an app disk shows that it runs while in a drive. The creative tab lists each app disk.
 
 Each app disk is researched at the [Research Table](Research_Table.md#apps): a blank Floppy Disk (no app, no program) plus the thing the app is about, won by breaking into a terminal.
 
@@ -132,7 +132,7 @@ A Computer with power shows sensors linked straight to it (made with the [Data C
 
 Every Computer has an internal disk of **16 files**, each at most **16 KiB**. The files stay with the Computer: break it and place the dropped item again and the files are there; a copy of the Computer gets a copy of the files.
 
-The Internal disk window lists the files, each with a **Run**, **Edit** and **Delete** button. **Edit** opens the program in an Editor window, and closing the Editor saves it back. A right-click menu offers **Copy to** and **Move to** a drive, which needs a blank Floppy Disk (or USB Drive, with a USB Port fitted) alone in that bay. An app is installed, not copied: saving an app disk leaves the disk blank, and an app can only be moved back onto a blank disk. A program or app disk goes onto the internal disk from its drive icon's menu (**Save to internal disk**, **Install on internal disk**). An app installed on the internal disk runs with no disk in a bay. A program received over the network is kept on the internal disk when there is room.
+The Internal disk window lists the files, each with a **Run**, **Edit** and **Delete** button. **Edit** opens the program in an Editor window, and closing the Editor saves it back. A right-click menu offers **Copy to** and **Move to** a drive, which needs a blank Floppy Disk (or USB Drive, with a USB Port fitted) alone in that bay. Saving an app disk to the internal disk installs the app and leaves the disk blank, and an app can only be moved back onto a blank disk. A program or app disk goes onto the internal disk from its drive icon's menu (**Save to internal disk**, **Install on internal disk**). An app installed on the internal disk runs with no disk in a bay. A program received over the network is kept on the internal disk when there is room.
 
 Media have a capacity (Punch Card 1, USB Drive 4, Floppy Disk 8), but a medium still holds one program or one app.
 

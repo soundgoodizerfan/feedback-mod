@@ -1,8 +1,8 @@
 # Induction
 
-Heat made by a changing field inside the metal itself, with no flame and no smoke. Three [MV](Electricity.md) blocks use it: the Induction Coil melts metal in a [Crucible](Crucible.md), the Induction Stove heats magnetic cookware, and the Forging Preheat Coil brings a workpiece to forging heat.
+Heat made by a changing field inside the metal itself. Three [MV](Electricity.md) blocks use it: the Induction Coil melts metal in a [Crucible](Crucible.md), the Induction Stove heats magnetic cookware, and the Forging Preheat Coil brings a workpiece to forging heat.
 
-A field only heats what couples to it. The coil and the preheat coil need metal; the stove needs a magnetic material. Everything else sitting in the field stays cold, and a block with nothing to heat draws no current.
+The coil and the preheat coil heat metal; the stove heats magnetic material. A block with nothing to heat draws no current.
 
 ## Induction Coil
 
@@ -37,12 +37,11 @@ feedback:preheat_coil
 
 - **Right-click** with a piece to lay it in the coil; **right-click** empty-handed to take it back.
 - **Right-click** empty-handed on an empty coil, or **sneak and right-click** with a piece in it, to step the target temperature: off, then 600, 800, 1,000, 1,200, 1,400, 1,600 and 1,800 Tu. The target shows on the reading card and on the Jade readout.
-- Powered, it heats the piece to the target and holds it there while the power lasts. It draws **8 A** in the MV band while the piece is below that heat. It does not know the piece's forging window; choose a target that suits the metal.
+- Powered, it heats the piece to the target and holds it there while the power lasts. It draws **8 A** in the MV band while the piece is below that heat. Set the target to suit the metal's forging window.
 - Unpowered, the piece cools in the slot as it would anywhere.
-- Only metals heat.
 
 See [Guide: Heat Treatment](Guide_Heat_Treatment.md) and [Smithing Table](Smithing_Table.md) for the forging windows.
 
 ## Automation
 
-None of the three has a switch. Put a [Breaker](Breaker.md) in the supply line to cut them by hand or from a [Controller](Controller.md).
+To switch any of the three, put a [Breaker](Breaker.md) in the supply line and work it by hand or from a [Controller](Controller.md).

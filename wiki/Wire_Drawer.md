@@ -12,7 +12,7 @@ The die is a [machine head](Machine_Heads.md): draw it at the Blueprint Table an
 
 ## Setting it up
 
-The drawer sits **directly on a shaft line**. Connect it from any side; you don't need a [Crank Linkage](Crank_Linkage.md). The faster the shaft turns, the faster it draws.
+The drawer sits **directly on a shaft line**. Connect it from any side; no [Crank Linkage](Crank_Linkage.md) is needed. The faster the shaft turns, the faster it draws.
 
 - **Right-click with a Wire Die** to seat it; the die it replaces comes back.
 - **Right-click with an item** to put a workpiece in (or swap it for what's there).
@@ -29,18 +29,18 @@ The drawer sits **directly on a shaft line**. Connect it from any side; you don'
 | Solder ingot | Solder Wire | |
 | Glass Rod | Fiber | |
 
-With no die the drawer does nothing. Like every machine, it doesn't stop when the wire is done. Leave copper wire in and it becomes **fine wire**. See [Metalworking](Metalworking.md).
+The drawer needs a die to work. It keeps drawing after the wire is made: copper wire left in becomes **fine wire**. See [Metalworking](Metalworking.md).
 
-Fiber is what the [Data Connector](Data_Connector.md#fiber) spends to join two [Optical Terminals](Optical_Terminal.md); the rod's glass sets how clear it is ([Materials](Materials.md#glass-fiber)). A welding rod and solder wire are [fasteners](Fasteners.md). Rods come from the [Rolling Mill](Rolling_Mill.md) or a [Rod Mold](Casting.md#molds). Copper wire is used all over the mod: [cable](Copper_Cable.md), [electromagnets](Electromagnet.md), instruments. Cases are for [ammunition](Ammunition.md).
+Fiber is what the [Data Connector](Data_Connector.md#fiber) spends to join two [Optical Terminals](Optical_Terminal.md); the rod's glass sets how clear it is ([Materials](Materials.md#glass-fiber)). A welding rod and solder wire are [fasteners](Fasteners.md). Rods come from the [Rolling Mill](Rolling_Mill.md) or a [Rod Mold](Casting.md#molds). Copper wire goes into [cable](Copper_Cable.md), [electromagnets](Electromagnet.md), instruments. Cases are for [ammunition](Ammunition.md).
 
 ## Slow vs. fast
 
 The die's ceiling is the most a draw can pull with. **Slow** takes about a third of it; **fast** takes all of it.
 
-- **Slow** is gentle and completely safe, and it's all a soft metal like copper needs. A metal that needs more than a third of the die's ceiling, steel for one, **can't** be drawn on slow at all.
+- **Slow** carries no risk of snapping and is enough for a soft metal like copper. A metal that needs more than a third of the die's ceiling, steel for one, **can't** be drawn on slow.
 - **Fast** pulls with the die's full ceiling, enough for **steel** with a good die. But every draw that actually moves the metal has a **5%** chance of **snapping the wire**, and then the workpiece is **gone**. You'll hear it go.
 
-Steel wire is only possible on fast, so you have to accept losing the odd piece. A steel rod takes about 7 draws to become wire, so about one steel rod in three is lost along the way.
+A steel rod takes about 7 draws to become wire, so about one steel rod in three is lost along the way.
 
 The drawer is a **30 Su** load.
 
@@ -50,7 +50,7 @@ A [circuit](Basic_Electronic_Circuit.md) is optional; the drawer works without o
 
 ## Wear
 
-A draw that can't move the metal goes into the **die** instead and wears it ([Machine Heads](Machine_Heads.md#wear)). That happens when the metal is too hard for the setting, when the piece is cold-worked to its limit and needs an anneal ([Work hardening](Metalworking.md#work-hardening)), or there's nothing left to draw (fine wire is as far as it goes). Correct use never wears the die.
+A draw that can't move the metal goes into the **die** instead and wears it ([Machine Heads](Machine_Heads.md#wear)). That happens when the metal is too hard for the setting, when the piece is cold-worked to its limit and needs an anneal ([Work hardening](Metalworking.md#work-hardening)), or there's nothing left to draw (fine wire is as far as it goes). Draws that move the metal leave the die unworn.
 
 ## Steel Cable
 

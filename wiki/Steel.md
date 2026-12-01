@@ -4,7 +4,7 @@ Steel is iron with carbon: harder and stronger than iron, and the metal of boile
 
 ## Making it
 
-Steel is not a mixture of melts. Put an **Iron Ingot** (cast iron) and **Charcoal** in a [Crucible](Crucible.md) and hold it between **1350 and 1410 Tu**; above 1470 Tu the batch spoils to Burnt Iron. A **Wrought Iron Ingot** with charcoal also gives steel, slowly, between **1000 and 1250 Tu**, best near 1100, spoiling above 1400. The full path, with the failure points, is [Guide: Making Steel](Guide_Making_Steel.md).
+Put an **Iron Ingot** (cast iron) and **Charcoal** in a [Crucible](Crucible.md) and hold it between **1350 and 1410 Tu**; above 1470 Tu the batch spoils to Burnt Iron. A **Wrought Iron Ingot** with charcoal also gives steel, slowly, between **1000 and 1250 Tu**, best near 1100, spoiling above 1400. The full path, with the failure points, is [Guide: Making Steel](Guide_Making_Steel.md).
 
 Molten steel is the base of [stainless steel](Stainless_Steel.md), manganese steel and high-speed steel ([Casting](Casting.md#alloys)).
 
@@ -30,7 +30,7 @@ Steel only moves under the hammer between **900 and 1100 Tu**, so it has to be h
 - **Engines.** Steel pistons make a good all-round engine ([Engine](Engine.md)).
 - **Couplings.** A steel sleeve carries a bearing's whole torque limit ([Coupling Sleeve](Coupling_Sleeve.md)).
 - **Guns.** A steel chamber rates 8 Pu for a 9 mm bore and 3 mm wall, and a steel case holds 9 Pu ([Gun Parts](Gun_Parts.md#the-chamber), [Ammunition](Ammunition.md#cases)).
-- **Fuse wire.** Carries 1.6 A forever and blows above about 4.5 A ([Fuse](Fuse.md)).
+- **Fuse wire.** Carries 1.6 A indefinitely and blows above about 4.5 A ([Fuse](Fuse.md)).
 - **Fasteners.** Quality 3 ([Fasteners](Fasteners.md)).
 
 See [Metals](Metals.md) for the other metals.

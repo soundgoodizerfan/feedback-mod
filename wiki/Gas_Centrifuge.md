@@ -12,7 +12,7 @@ Put the centrifuge on a [shaft](Shaft.md) (the shaft crosses the block). Right-c
 
 ## How it works
 
-A batch takes **4 ingots and 50 mB of hydrofluoric acid** and makes **1 Enriched Uranium and 3 Depleted Uranium ingot**. Nothing happens below a minimum shaft speed, **24 RPM** for the default 25 cm rotor. Above it the batch advances with the square of the speed, so a shaft at twice the speed finishes four times as fast. It draws a steady load from the shaft. The machine keeps its feed, acid and finished ingots until you take them.
+A batch takes **4 ingots and 50 mB of hydrofluoric acid** and makes **1 Enriched Uranium and 3 Depleted Uranium ingot**. A batch needs a minimum shaft speed, **24 RPM** for the default 25 cm rotor. Above it the batch advances with the square of the speed, so a shaft at twice the speed finishes four times as fast. It draws a steady load from the shaft. The machine keeps its feed, acid and finished ingots until you take them.
 
 ### The rotor
 

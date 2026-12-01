@@ -19,7 +19,7 @@ Breaking the burner drops the star.
 
 ## How it works
 
-A seated star heats the vessel at a constant temperature above the arc's cap, enough to melt [tungsten](Tungsten.md). It needs no cable, fuel or power, and nothing dims it: the heat stays until the star is taken out or spent. The vessel climbs toward that temperature as it does under any fire.
+A seated star heats the vessel at a constant temperature above the arc's cap, enough to melt [tungsten](Tungsten.md). It runs without cable, fuel or power, at full heat until the star is taken out or spent. The vessel climbs toward that temperature as it does under any fire.
 
 The star decays very slowly, about 20 hours of loaded time. When it is spent the burner goes cold and is empty.
 

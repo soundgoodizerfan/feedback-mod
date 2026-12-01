@@ -1,20 +1,18 @@
 # Ore Deposits
 
-Vanilla's ores do not appear when the world is made. In their place are **Feedback's own ores**: Coal, Iron, Copper, Gold, Lapis Lazuli, Redstone, Diamond and Emerald Ore, each in a stone and a deepslate kind, and the Nether's Gold and Quartz Ore. They look the same, dig the same, need the same pickaxe and drop the same things. They are different blocks, and that is the point: every ore in the world is one the mod knows about and places by its own rules.
+Vanilla's ores do not appear when the world is made. In their place are **Feedback's own ores**: Coal, Iron, Copper, Gold, Lapis Lazuli, Redstone, Diamond and Emerald Ore, each in a stone and a deepslate kind, and the Nether's Gold and Quartz Ore. They look the same as vanilla's, dig the same, need the same pickaxe and drop the same things.
 
-Vanilla's old ore blocks still exist, so one you find in a structure or take from the creative menu works as before. They do not grow in the ground.
+Vanilla's own ore blocks turn up in structures, in the creative menu and in [two huge veins](#what-did-not-change), and work as in vanilla.
 
 ## Finding them
-
-Dig, as before. Each ore sits where it always did.
 
 - **Coal** in the open: high up in the hills, and again as buried seams through the middle of the world. The buried ones show less in cave walls.
 - **Iron** in three places: small flecks all through the rock, richer pockets in the middle depths, and plenty high in the mountains.
 - **Copper** in the middle depths, in bigger masses inside dripstone caves.
 - **Gold** deep, with a rare extra at the very bottom, and in the open on badlands mesas.
-- **Lapis** around the low-middle depths, with more buried seams that never show in a cave wall.
+- **Lapis** around the low-middle depths, with more buried seams hidden from cave walls.
 - **Redstone** right at the bottom of the world.
-- **Diamond** deep, in small flecks, bigger pockets, rare large masses, and buried ones that never show in a cave wall.
+- **Diamond** deep, in small flecks, bigger pockets, rare large masses, and buried ones hidden from cave walls.
 - **Emerald** scattered thin through mountain rock, in the mountain and windswept biomes only.
 - **Chromite** deep in the lower rock, **pentlandite** (nickel) through the middle depths, **cobaltite** deep, **pyrolusite** (manganese) in the upper rock, **bauxite** (aluminum) high up and near the surface, **wolframite** (tungsten) very deep, **monazite** (thorium) in the lower rock. Monazite is [radioactive](Radiation.md).
 - **Spodumene** (lithium) in the upper rock between y 16 and 128, **beryl** (beryllium) between y 32 and 256 in the same mountain and windswept biomes as emerald, **molybdenite** (molybdenum) low, between y -16 and 48, and **dolomite** (magnesium) in broad veins between y 0 and 96.
@@ -33,8 +31,6 @@ Dig, as before. Each ore sits where it always did.
 - **Nether gold and nether quartz** in the netherrack, all through the Nether. Gold still angers piglins when you mine it.
 
 ## Rarity, provinces and companions
-
-**Rarity follows the material.** A common ore (coal, iron, copper) turns up more often than a rare one (diamond, emerald).
 
 **Provinces.** Large areas of the world, a few hundred blocks across, are rich or barren in a group of ores together. Find a belt and more of its ores lie nearby; in a barren area they are few. Each province is drawn separately for each world.
 
@@ -106,7 +102,7 @@ The [Gap](The_Gap.md#salvage) holds asteroids of iron, pentlandite, sperrylite, 
 
 ## Crystals and clay
 
-- **Galena** and **Pyrite** are crystal veins in stone, in the middle and lower depths. Both rectify, which is why a cat's whisker detector wants one. Galena also melts down to lead. Galena veins hold a thin scatter of argentite, the silver ore.
+- **Galena** and **Pyrite** are crystal veins in stone, in the middle and lower depths. Both rectify, so they serve in a cat's whisker detector. Galena also melts down to lead. Galena veins hold a thin scatter of argentite, the silver ore.
 - **Kaolinite** is a soft white clay, in lumps near the surface in the hills. It digs by hand, and fires into firebrick.
 - **Magnetite** is a magnetic iron mineral in veins through the low and middle depths, ringed with hematite, with loose rock on the ground above. Four magnetite lumps round a stick (in a diamond) make a compass.
 
@@ -118,7 +114,7 @@ Salt also lies on the surface as **salt flats**: patches of Salt Deposit blocks 
 
 ## Mining them
 
-Same tools, same drops. Coal ore gives coal, iron ore raw iron, copper ore several raw copper, gold ore raw gold, lapis ore a handful of lapis, redstone ore a few redstone dust, diamond ore a diamond, emerald ore an emerald, nether gold ore a few gold nuggets and nether quartz ore a quartz. Fortune gives more, and Silk Touch gives the ore block itself. Coal, lapis, diamond, emerald and the Nether's two also drop a little experience, and redstone too. Redstone ore lights up and glows when you touch or mine it, as before.
+Tools and drops match vanilla. Coal ore gives coal, iron ore raw iron, copper ore several raw copper, gold ore raw gold, lapis ore a handful of lapis, redstone ore a few redstone dust, diamond ore a diamond, emerald ore an emerald, nether gold ore a few gold nuggets and nether quartz ore a quartz. Fortune gives more, and Silk Touch gives the ore block itself. Coal, lapis, diamond, emerald and the Nether's two also drop a little experience, and redstone too. Redstone ore lights up and glows when you touch or mine it, as in vanilla.
 
 What a mined ore is worth as metal depends on how far you process it; the raw rock gives the least ([Ore Processing](Ore_Processing.md)). Iron ore smelts to an Iron Ingot only with charcoal at a high heat ([Iron](Iron.md#getting-it)).
 
@@ -128,6 +124,6 @@ JEI's **Ore Vein** page lists every vein: its dimension, depth, size and richnes
 
 ## What did not change
 
-Vanilla's two huge veins, the ones that hold raw iron and raw copper blocks, still form in the ground and still hold vanilla's ore blocks. Ancient debris is vanilla's block ([Ancient Debris](Vanilla_Changes.md#ancient-debris)), and so are the other Nether deposits (gravel, magma, soul sand, blackstone).
+Vanilla's two huge veins, the ones that hold raw iron and raw copper blocks, form in the ground with vanilla's ore blocks. Ancient debris is vanilla's block ([Ancient Debris](Vanilla_Changes.md#ancient-debris)), and so are the other Nether deposits (gravel, magma, soul sand, blackstone).
 
 See also [Ores](Ores.md), [Ore Processing](Ore_Processing.md), [Guide: Making Wrought Iron](Guide_Making_Wrought_Iron.md), [Graphite](Materials.md#graphite), [Materials](Materials.md) and [Heat](Heat.md).

@@ -49,4 +49,4 @@ Arrows and bullets that hit a cell leave a **hole** that leaks gas until patched
 
 ### Fire
 
-Hydrogen and wisp gas burn; helium never does. A fire, lava or a running [Thruster](Thruster.md) beside a cell lights the whole connected envelope. The gas burns out at the rate its material burns, creatures nearby catch fire, and cloth, rubberized, bladder and coated cloth cells burn away with their gas. A plate cell survives the burn. See [Hazards](Hazards.md).
+Hydrogen and wisp gas burn. Helium does not. A fire, lava or a running [Thruster](Thruster.md) beside a cell lights the whole connected envelope. The gas burns out at the rate its material burns, creatures nearby catch fire, and cloth, rubberized, bladder and coated cloth cells burn away with their gas. A plate cell survives the burn. See [Hazards](Hazards.md).

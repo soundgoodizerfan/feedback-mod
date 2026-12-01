@@ -4,7 +4,7 @@ Titanium is a light, strong, corrosion-proof metal that stands a high heat. Its 
 
 ## Getting it
 
-Its ore is ilmenite, which lies in the Nether from y 10 to 117 ([Ores](Ores.md)). Ilmenite is **refractory**: a crucible or furnace never melts it to metal. Two routes give titanium ([Ore Processing](Ore_Processing.md#reducing-refractory-ores)):
+Its ore is ilmenite, which lies in the Nether from y 10 to 117 ([Ores](Ores.md)). Ilmenite is **refractory**: a crucible or furnace does not melt it to metal. Two routes give titanium ([Ore Processing](Ore_Processing.md#reducing-refractory-ores)):
 
 1. **Kroll.** Two magnesium ingots and 144 mB titanium tetrachloride, held at 800 to 1050 Tu (best near 900), give 9 titanium nuggets.
 2. **Sulfate.** Leach ilmenite concentrate with sulfuric acid, then precipitate the titanium with hydrogen.

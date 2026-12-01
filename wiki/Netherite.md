@@ -1,10 +1,10 @@
 # Netherite
 
-The hardest metal, made from Nether scrap or synthesized from powders. Both routes end the same way: a **Cast Netherite Ingot**, soul-quenched into a netherite ingot.
+A very hard, magnetic metal, made from Nether scrap or synthesized from powders. Both routes end the same way: a **Cast Netherite Ingot**, soul-quenched into a netherite ingot.
 
 ## What netherite is
 
-Netherite is a **cermet**: hard carbide grains held in a ferromagnetic metal binder. The grains make it the hardest metal there is, so only a lathe bit or a grinding wheel cuts it. The binder makes it magnetic, and the carbide makes it stand lava's heat. **Ancient debris** is the corroded remains of old cermet metalwork, a buried archaeological deposit. The powder route under [Synthesis](#synthesis) (a cermet blend from the Mixer, sintered under heat) makes the same material from scratch.
+Netherite is a **cermet**: hard carbide grains held in a ferromagnetic metal binder. The grains make it very hard (hardness 130), so only a harder lathe bit or a grinding wheel cuts it. The binder makes it magnetic, and the carbide lets it stand lava's heat.
 
 ## Getting the scrap
 
@@ -36,11 +36,11 @@ A Cast Netherite Ingot becomes netherite only by quenching in soul oil.
 2. Heat the Cast Netherite Ingot to **1200 Tu** or more.
 3. Right-click the tank with the hot ingot in hand.
 
-The ingot comes out as a vanilla **netherite ingot** (hardness **130**) and the tank loses 50 mB of soul oil. A cooler ingot is not transformed. Carry hot pieces with [tongs or gloves](Hazards.md#tongs).
+The ingot comes out as a vanilla **netherite ingot** (hardness **130**) and the tank loses 50 mB of soul oil. A cooler ingot stays unchanged. Carry hot pieces with [tongs or gloves](Hazards.md#tongs).
 
 ## Synthesis
 
-Netherite can be made without the Nether's scrap.
+Netherite can also be made from powders, with no Nether scrap.
 
 1. Mix **Netherite Powder** in a [Mixer](Mixer.md): 55 to 65% cermet, 20 to 30% tungsten and 10 to 20% cobalt, with the drum at 600 Tu or under.
 2. Press the powder into a **Netherite Green Compact** in the [Mechanical Press](Mechanical_Press.md#pressing-powder).

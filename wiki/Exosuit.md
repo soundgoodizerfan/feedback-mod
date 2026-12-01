@@ -8,7 +8,7 @@ Make the pieces as described on [Armor](Armor.md), then add parts on the [Fit ta
 
 | Fitting | Made from | Goes on | What it does |
 | --- | --- | --- | --- |
-| **Servo** | a finished motor ([Dynamotor](Dynamotor.md)) held whole | any piece | Drives the abilities. The motor's rated amps set how hard it pulls and how much of the power it wastes as heat. |
+| **Servo** | a finished motor ([Dynamotor](Dynamotor.md)) held whole | any piece | Drives the abilities. |
 | **Gauge** | a lens | any piece | Without any gauge the suit reports in words; with one it reports in figures, finer with clearer glass. The full step needs hard clear glass; a soft glass scratches and loses some of it. It takes lens or gem stock. |
 | **Sensor head** | fibre, 2 cells | helmet | Night sight and thermal view. Its reach follows the lead's electrical conductivity: a better conductor reaches further per cell. It takes fibre, wire or fine wire. |
 | **Battery bay** | plates, 2 cells | chestplate | Holds the battery the whole suit runs on, and its plate adds a little armor. |
@@ -18,7 +18,7 @@ A servo's drive and waste come from its motor's rated amps: a motor rated higher
 
 ## The battery
 
-Open the **Suit diagnostic** screen (key `J`) and use **Fit battery** or **Take battery** to seat or remove a [Battery](Battery.md) from your inventory. The diagnostic shows each piece, the charge, the draw, the suit's mass, each servo's drive and loss, and the condition. Without a battery, or with it flat, the suit is dead weight and the plate is plain armor; it never locks you.
+Open the **Suit diagnostic** screen (key `J`) and use **Fit battery** or **Take battery** to seat or remove a [Battery](Battery.md) from your inventory. The diagnostic shows each piece, the charge, the draw, the suit's mass, each servo's drive and loss, and the condition. Without a battery, or with it flat, the suit is dead weight and the plate is plain armor.
 
 Charge the battery by taking the suit's battery out and seating it in a [Charger](Charger.md), or by standing in a [Charging Gantry](Charger.md#charging-gantry) with the suit on.
 
@@ -58,15 +58,13 @@ A segment whose fitting is missing shows hatched and does nothing. A pulse fires
 
 Floor items, hot blocks and machines show at their real [Tu](Units.md), mobs by a body-heat class (warm-blooded, cold-blooded and so on), and lava. Walls block it. The reticle names the temperature of what is nearest the crosshair: a word, or a figure if the suit has a gauge. More fibre in the sensor head reaches farther.
 
-Mob body heat is a datapack folder; entity-type tags such as `feedback:warm_blooded` map to a temperature.
-
 ## Upgrade modules
 
 Each of the four pieces takes one **Suit Module**, a finished item built from a casing, wiring, attachments and support parts, shaped at a bench and assembled at the [Engineering Table](Engineering_Table.md) like any other complex item. A module has at most six parts: the casing, the wiring and four others. Modules need a treatise; see [Learning a module](#learning-a-module).
 
 - **Module Casing**: plate, 2 cells. Its material sets the module's weight.
 - **Module Wiring**: wire, 1, 2 or 4 cells. The conductor sets how much of what the module draws is wasted as heat, and how many attachments it can feed. Heavier wiring feeds more attachments, up to four, and wastes less.
-- **Attachments**: one to four, each is a part of one of ten kinds (Module Optic, Module Filter, Module Thermal, Module Plating, Module Actuator, Module Spring, Module Tread, Module Thruster, Module Coil, Module Dispenser), cut from an ingot, plate or rod and tuned by one setting (focal length, bed depth, thickness, stroke, span, bore, core length or dose) rather than cut in a shape. The material sets how strongly the upgrade works. Heat upgrades follow the material's thermal conductivity, sturdy ones its hardness and strength, optic ones its reflectivity, thruster ones its melting point, coils whether it is magnetic and dispensers its corrosion resistance.
+- **Attachments**: one to four, each is a part of one of ten kinds (Module Optic, Module Filter, Module Thermal, Module Plating, Module Actuator, Module Spring, Module Tread, Module Thruster, Module Coil, Module Dispenser), cut from an ingot, plate or rod and tuned by one setting (focal length, bed depth, thickness, stroke, span, bore, core length or dose). The material sets how strongly the upgrade works. Heat upgrades follow the material's thermal conductivity, sturdy ones its hardness and strength, optic ones its reflectivity, thruster ones its melting point, coils whether it is magnetic and dispensers its corrosion resistance.
 - **Support parts**: some upgrades need a **controller** (a circuit), a **power cell** (a [Battery](Battery.md)) or a **motor** (a [Dynamotor](Dynamotor.md)) set beside the attachments, as the table below lists. A better circuit, a higher-capacity battery or a motor rated for more current makes the upgrade stronger. An upgrade whose support part is missing does not work.
 
 A module fits any armor piece. To fit it, put the armor piece in the item slot of the Engineering Table's Fit tab and the module in an attachment slot; it goes into the piece's upgrade place, one per piece. Taking the piece apart on the Repair tab gives the module back whole. The Suit diagnostic screen (`J`) shows the upgrade each piece carries.
@@ -94,7 +92,7 @@ The [Blueprint Table](Blueprint_Table.md#suit-modules) shows what a module drawi
 
 ### Learning a module
 
-A module is drawn at the [Blueprint Table](Blueprint_Table.md), and assembled at the Engineering Table, only while you hold Robotics Treatise I: Suit Modules ([Treatise](Treatise.md)). A blueprint is not required to assemble one; it judges the fit against the drawing, and a [Blueprint Book](Blueprint_Table.md#blueprint-book) in the blueprint slot offers every sheet inside it.
+A module is drawn at the [Blueprint Table](Blueprint_Table.md), and assembled at the Engineering Table, only while you hold Robotics Treatise I: Suit Modules ([Treatise](Treatise.md)). A blueprint is optional at assembly; it judges the fit against the drawing, and a [Blueprint Book](Blueprint_Table.md#blueprint-book) in the blueprint slot offers every sheet inside it.
 
 Blueprints come from:
 
@@ -129,12 +127,11 @@ A thin Module Thermal plate also runs a **coolant**: the first fluid container i
 
 The suit's diagnostic screen slides its parts in the first time it opens in a session; any click skips that. Every other opening shows everything at once.
 
-
 A card at the bottom left shows five lamps (ST, JP, PL, NV, TH) for the abilities, one more lamp for each fitted module ability, a charge bar and a heat bar. **PACK OVERLOAD** shows when the [Backpack](Backpack.md) is heavier than you can carry.
 
 ## Misuse and hazards
 
-The suit wears only by misuse. See [Hazards](Hazards.md).
+Misuse is what wears the suit. See [Hazards](Hazards.md).
 
 - Holding the dash while the servos are cut out from heat wears the chestplate.
 - Dashing into a wall wears the leggings.

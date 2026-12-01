@@ -1,28 +1,28 @@
 # Food
 
-Vanilla food items. They still feed you; Feedback changes how they are cooked and what is left in them.
+Vanilla food items. Feedback changes how they are cooked and what they carry.
 
 ## What vanilla does
 
-Raw meat and fish are cooked in a furnace, smoker or campfire (here the [Campfire](Campfire.md) warms food like a pan does) into a fixed cooked item. Overcooking does nothing: the cooked item just sits there.
+Raw meat and fish are cooked in a furnace, smoker or campfire into a fixed cooked item, which stays as it is however long it is left.
 
 ## What Feedback does
 
 With Legendary Survival Overhaul installed, food also hydrates and warms or chills the body ([Mod Compats](Mod_Compats.md#legendary-survival-overhaul)).
 
-- **Cooking is heat on a food, not a recipe.** A [Furnace, Smoker or Crude Blast Furnace](Furnaces.md) heats whatever food is inside. Raw meat first cooks through (the live organisms in it die), then becomes its cooked item.
+- **Cooking is heat on a food.** A [Furnace, Smoker or Crude Blast Furnace](Furnaces.md) heats whatever food is inside, and a [Campfire](Campfire.md) warms food like a pan. Raw meat first cooks through (the live organisms in it die), then becomes its cooked item.
 - **Keep it on and it spoils.** Past done, the water boils off and the food is *dried out*: it keeps the same item but feeds you less. Hotter than it can take and it *chars*: it feeds you almost nothing and can make you sick. The Smoker's low ceiling keeps food in the good window; a hot furnace left unattended takes it past.
-- **Food heats by its own specific heat.** A wet food takes more heat to warm than a dry one, so it comes up to temperature more slowly in the same pan.
+- **Wet food heats slowly.** A wet food takes more heat to warm than a dry one, so it comes up to temperature more slowly in the same pan.
 - **Thick cuts cook slowly.** A big piece (raw beef, pork, mutton) takes longer to cook and to dry through than a small one, in a furnace, a campfire, a rack or a [Skillet](Skillet.md), where its core also lags the pan longer. Low and slow suits it; a hot fast pan chars the outside before the middle is done.
 - **Raw food is a risk.** Raw chicken, pork and rabbit carry something live that hunger-poisons you; cook it through. A raw food's tooltip says *Raw*; whether something live is still in it you learn by the [bite](#reading-what-you-made).
 - **Raw eggs.** A vanilla egg is thrown; sneak and use it to eat it instead (it feeds a little). How safe it is depends on the flock it came from: a chicken laying alone (free range) gives an egg that is *usually* fine and occasionally carries something live, and every other chicken crowded within a few blocks makes it worse, up to the risk of raw chicken. Left lying, an egg goes off like any food. Cooking it (a [Skillet](Skillet.md)) makes it safe.
 - **Combining stacks.** Two stacks of one food that differ only in how fresh or cooked they are do not merge in vanilla. Click one onto the other in an inventory and they combine, and they merge with every figure (rot, live load, toxin, char, cook, water, salt, smoke) set to the lower of the two. That includes cook, salt and smoke, so mixing a cooked stack into a raw one gives raw food. Shift-click and picking up from the ground do not combine them; a sort with [Inventory Sorter](Mod_Compats.md#inventory-sorter-and-inventory-profiles-next) merges stacks whose states are nearly the same. A crucible or furnace that finishes a dip or a cook beside the same food, close in state, stacks them itself (see [Crucible](Crucible.md#cooking)).
 - **Rotten food gives no buff.** The compounds and perks of a food or dish that has gone rotten are not taken up when it is eaten (its hazards still are).
-- **Toxins are different.** Rotten flesh, poisonous potato, spider eye and pufferfish carry a stable toxin. Heat does not remove it; cooking them never makes them safe.
-- Eating gives vanilla hunger and saturation, scaled by how the food was cooked. Nothing new enters your meters.
+- **Toxins survive cooking.** Rotten flesh, poisonous potato, spider eye and pufferfish carry a stable toxin that heat does not remove.
+- Eating gives vanilla hunger and saturation, scaled by how the food was cooked.
 
-- **Food figures are in Qu.** What a food carries (its sugar, vitamins, perks, live germs and toxin) is an amount in **Qu** per item, and a pot or dish holds it as a concentration in **Qu/mB**, so more water thins it. One Qu is the amount of metal in a nugget, a ninth of an ingot: equal Qu of different things hold the same amount of stuff. A full dose of any one active is 0.1 Qu, a tenth of a nugget. JEI's Material Stats card lists each figure in Qu.
-- **Food gives buffs.** The tooltip lists what a food carries (quick sugar, stimulant, protein, minerals, vitamins). Eating it gives the matching effect. Fat and fiber slow it: a fatty or fibrous food comes on later and lasts longer; bare sugar comes on at once, ends fast and leaves a short crash. Dry food comes on later too. Charred food gives nothing. A stew's buffs are diluted by its water like its toxin is, so a thin soup is a weak dose. Pick the food for the trip: a quick bar before a fight, a stew before a shift.
+- **Food figures are in Qu.** What a food carries (its sugar, vitamins, perks, live germs and toxin) is an amount in **Qu** per item, and a pot or dish holds it as a concentration in **Qu/mB**, so more water thins it. One Qu is the amount of metal in a nugget, a ninth of an ingot: A full dose of any one active is 0.1 Qu, a tenth of a nugget. JEI's Material Stats card lists each figure in Qu.
+- **Food gives buffs.** The tooltip lists what a food carries (quick sugar, stimulant, protein, minerals, vitamins). Eating it gives the matching effect. Fat and fiber slow it: a fatty or fibrous food comes on later and lasts longer; bare sugar comes on at once, ends fast and leaves a short crash. Dry food comes on later too. Charred food gives nothing. A stew's buffs are diluted by its water like its toxin is, so a thin soup is a weak dose.
 - **Food spoils.** It rots at a rate set by how warm it is and how wet it is, even in a chest or a pocket. On a server, food does not spoil or thaw while no player is online. A going-off food (the bite says *something live*, then *spoiled*) is first carrying something live (cooking cures that) and later turns toxic (cooking does not). Cold slows it: an [Ice Box](Ice_Box.md), kept cold by ice or by an electric [Refrigeration Unit](Refrigeration_Unit.md), which can also hold a whole [Cold Room](Cold_Room.md) cold. Cold below freezing stops it altogether (see [Freezing](#freezing)). Dry food keeps: a [Drying Rack](Drying_Rack.md). Food that has never been near a machine or the ground is timeless until it is first dropped or put in a machine. A finished [dish](Prep_Table.md) spoils too, as fast as its worst part, and keeps in the same Ice Box and Drying Rack. An attuned container slows or speeds that rot, and eating its dish can pay out the container's effects (see [food containers](Enchanting_Table.md#on-a-food-container)).
 
 Cook one piece by hand in the [Skillet](Skillet.md).
@@ -40,11 +40,11 @@ Every animal and seafood material (beef, pork, mutton, chicken, rabbit, cod, sal
 
 ## Reading what you made
 
-A tooltip shows how far a food is cooked through, dried out, smoked, salted or frozen, but not what has gone wrong in it; the bite and the Test Strip do that. A dish shows adjectives worked out from what is in it, and holding Shift says what each one means: *soggy* or *dry* (how much water the parts blend to), *rich* (fat), *dense* or *light* (hunger for the size of the container), *bright* (a strong compound in it) or *bland* (none), and *risky* (something live is in it). Nothing is set per dish; change the parts and the words change. A dish never gets a tool's *brittle* or *soft*.
+A tooltip shows how far a food is cooked through, dried out, smoked, salted or frozen, but not what has gone wrong in it; the bite and the Test Strip do that. A dish shows adjectives worked out from what is in it, and holding Shift says what each one means: *soggy* or *dry* (how much water the parts blend to), *rich* (fat), *dense* or *light* (hunger for the size of the container), *bright* (a strong compound in it) or *bland* (none), and *risky* (something live is in it).
 
 Figures cost an instrument, carried in your inventory. A [Test Strip](Instruments.md#test-strip) reads a food's toxin in four bands. A [Cook Probe](Instruments.md#cook-probe) adds *Cooked*, *Charred* and water lines to the tooltip, and reads every piece on a skillet or campfire at once. Live load has no instrument and only shows in the bite.
 
-**The bite.** Sneak and tap right-click on a food or dish to take a nibble (sneak and hold eats it as usual; if you are too full to eat, the tap nibbles as well). It eats nothing, but you take a small share of whatever it would do to you, and the screen says which kind of bad it is: *fine*, *something live in it*, *poisonous*, *spoiled* or *burnt*. You can nibble again after a second. While sneaking you cannot eat; stand up to eat.
+**The bite.** Sneak and tap right-click on a food or dish to take a nibble (sneak and hold eats it as usual; if you are too full to eat, the tap nibbles as well). It eats nothing, but you take a small share of whatever it would do to you, and the screen says which kind of bad it is: *fine*, *something live in it*, *poisonous*, *spoiled* or *burnt*. You can nibble again after a second.
 
 ## Canning
 
@@ -66,19 +66,19 @@ A sealed [Lidded Pot](Lidded_Pot.md) holds one dish and stops its spoilage while
 
 ## Smoke and salt
 
-- **Smoke.** Food cooked in a [Smoker](Furnaces.md) picks up a smoke coat (the tooltip says *Smoked*). It slows spoilage, but it wears off over a few minutes of game time, so it buys time and does not replace drying. Other furnaces vent their smoke and leave none.
+- **Smoke.** Food cooked in a [Smoker](Furnaces.md) picks up a smoke coat (the tooltip says *Smoked*). It slows spoilage, but it wears off over a few minutes of game time, so it only buys time. Other furnaces vent their smoke and leave none.
 - **Salt.** Boil a [Stockpot](Stockpot.md) of water dry on a fire hot enough to do it, standing in an ocean or beach biome, and it leaves salt: about two per bucket. Take it with an empty hand on the dry pot. Anywhere else a pot boiled dry leaves only a scorched bottom. Salt also comes from [Salt Deposits](Ore_Deposits.md#salt-deposits) on the ocean floor and from salt flats in deserts and badlands.
 - **Salting.** Put one food and one salt in the crafting grid, in any arrangement. The food comes back *Salted*: some of its water is drawn out, it spoils much more slowly, and it takes more of a bad thing to hurt you (live organisms and toxin both). Salt does not wear off. Salt is also a seasoning: poured on a finished dish at the Prep Table it makes the dish safer to eat. A salted food in a stockpot salts the whole pot, and a salted dish soaked in a pot of water gives its salt up to it (see [Stockpot](Stockpot.md#using-it)).
 
 ## Food perks
 
-Some foods carry a trait that belongs to them alone, apart from the sugar, protein and vitamins everything has. Ginger is the first: its *Settling* perk eases nausea and hunger. A perk works in proportion to how much of the meal is that food, so a pinch of a potent food goes a long way while a mild one needs most of the bowl. When the meal's effects arrive (fat and fiber slow them), settling takes a share off the time left on nausea and hunger, and clears them if the share is whole. It only eases the weak cases: nausea or hunger above level II, and anything else such as poison or wither, are left alone. The tooltip lists a food's perks beside what it carries, and Shift says what each does.
+Some foods carry a **perk** besides their sugar, protein and vitamins. Ginger's *Settling* perk eases nausea and hunger. A perk works in proportion to how much of the meal is that food, so a pinch of a potent food goes a long way while a mild one needs most of the bowl. When the meal's effects arrive (fat and fiber slow them), settling takes a share off the time left on nausea and hunger, and clears them if the share is whole. It only eases the weak cases: nausea or hunger above level II, and anything else such as poison or wither, are left alone. The tooltip lists a food's perks beside what it carries, and Shift says what each does.
 
-Perks come in a few kinds, and all of them scale smoothly with how much of the meal carries them:
+Perks come in a few kinds, and all of them scale with how much of the meal carries them:
 
 - **Easing** (settling, antivenin, sobering, bitter tonic): cuts the time left on the weak form of certain bad effects, as above. Each has its own list and its own level limit.
 - **Warding** (night sight, steadying, sleep ward): for a while, certain things cannot land: blindness, a knockback shove, or the phantoms' count of sleepless nights, which is set back. The more of the meal, the longer it lasts. Most leave you a little slowed afterwards.
-- **Resisting** (warming, cooling, breathing, bracing): for a while powder-snow cold stops building, burning goes out sooner, air lasts longer underwater, or a small shield absorbs a hit. Warming and cooling do nothing against fire or lava respectively.
+- **Resisting** (warming, cooling, breathing, bracing): for a while powder-snow cold stops building, burning goes out sooner, air lasts longer underwater, or a small shield absorbs a hit. Warming gives no protection from fire, and cooling none from lava.
 - **Tuning** (fortifying, slow release, quickening, digestive, hearth, mending, lightfoot, keen edge): reshapes the same meal's other effects. Fortifying lengthens them up to double; slow release stretches them but holds them back; quickening and digestive bring them on sooner (quickening ends sooner too, and a crash can follow, as with sugar); hearth lengthens the regeneration from a warm meal. Mending speeds natural healing while you are fed, lightfoot gives brief speed and a quicker stamina refill, and keen edge (chile, pepper, garlic) makes your blows land harder for a short while but makes you easier to hurt. Each boosted blow that lands uses up 2 seconds of its 30 second window. In the Nether the window is half again as long. Under an open daytime sky (not in rain) the damage boost is 30% weaker; the extra damage you take is unchanged.
 - **Purging** (antitoxin, antibiotic): lowers the toxin or live germs in the meal you are eating, the way salt does. Only a fraction: a deadly food stays deadly and rotten food is past help.
 - **Tolerance** (brine tolerance): makes the salt in a dish protect it better against live germs; it does nothing for toxin.
@@ -89,11 +89,11 @@ A few perks also cost you something, such as a little hunger or a short slowness
 
 ### What vanilla does
 
-A food has one fixed name. Slicing, drying or mashing it does not exist, and bread is crafted from three wheat in a row.
+A food has one fixed name and cannot be sliced, dried or mashed. Bread is crafted from three wheat in a row.
 
 ### What Feedback does
 
-Foods and dishes are named from what they are and what was done to them. Hunger, saturation, hazards and buffs come from the food's state; the name is how you call the thing.
+Foods and dishes are named from what they are and what was done to them. Hunger, saturation, hazards and buffs come from the food's state.
 
 Every name a food or a dish can earn (fries, chips, croutons, kebab, ramen, pizza, biltong and the rest) is listed under [Food](Designations.md#food) on the Designations page.
 
@@ -103,7 +103,7 @@ A food remembers how it was cooked: fried in a [Skillet](Skillet.md), boiled in 
 
 ### Dish Codex
 
-A notebook for the dishes you have tried. It records and gives no bonus.
+A notebook that records the dishes you have tried.
 
 ```recipe
 feedback:dish_codex
@@ -113,7 +113,7 @@ Carry it in your inventory. Each named food or dish you eat is written into it o
 
 ## Bread
 
-Bread is a dish: formed raw at the Prep Table from a dough, optional enrichments and a shape, then baked whole in a heated vessel like a pie. There is one Bread item; what it is called comes from what went in.
+Bread is a dish: formed raw at the Prep Table from a dough, optional enrichments and a shape, then baked whole in a heated vessel like a pie. All baked bread is one Bread item, named from what went in.
 
 - **Dough** (the container): [kneaded dough](Dough.md) is best, but any dough forms. How it was kneaded scales the baked bread's hunger and saturation, and a glossy, crumbly or tough dough names the bread so.
 - **Enrichment** (up to two, optional): an egg, sugar, honey or [butter](Churn.md#butter) worked in. A rich dough feeds more than a lean one.

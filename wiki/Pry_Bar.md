@@ -13,7 +13,7 @@ The head's **length** axis is the lever: a longer bar lifts a heavier fixing but
 Right-click a block.
 
 - **A machine with fittings** ([Crucible](Crucible.md), a furnace, a [Controller](Controller.md), a cable): a sensor on the face you click comes off first. With none there, the last upgrade fitted comes off, such as a [Refractory Lining](Refractory_Lining.md). A Controller keeps a part its card needs. The fitting drops as its item and the bar wears a point.
-- **A fastened block**: rails, doors, trapdoors, signs, buttons, pressure plates, ladders, iron bars, chains and glass panes come off whole and drop as the item they are, with no breaking.
+- **A fastened block**: rails, doors, trapdoors, signs, buttons, pressure plates, ladders, iron bars, chains and glass panes come off whole and drop as the item they are.
 
 ## How it works
 

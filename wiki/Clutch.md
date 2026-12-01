@@ -50,9 +50,7 @@ Put it inline on a shaft. The face you place it **against** is the **input**; th
 
 - While the input turns faster than the output, in the same sense, the freewheel drives the output.
 - When the output turns faster (a flywheel coasting, a load that keeps spinning), the output is let go and runs at its own speed.
-- The output never drives the input back.
-
-Nothing is switched by hand: the faster side decides.
+- Drive passes from the input to the output only.
 
 ## Overspeed Trip
 
@@ -69,10 +67,10 @@ It **stays open** until someone resets it:
 - **Right-click** it to close it again, or
 - have a [Controller](Controller.md) flip it with a *Switch* card.
 
-If the shaft is still spinning too fast when you reset it, it trips again immediately. That is your hint that whatever caused it is still going on.
+If the shaft is still spinning too fast when you reset it, it trips again immediately.
 
-It is built with a **light spring** that trips it at **48 RPM**. **Sneak and right-click** it to swap the spring: light (48 RPM), medium (120 RPM) or heavy (300 RPM), then back to light. A message shows the speed it now trips at. Three springs only; there is no finer setting.
+It is built with a **light spring** that trips it at **48 RPM**. **Sneak and right-click** it to swap the spring: light (48 RPM), medium (120 RPM) or heavy (300 RPM), then back to light. A message shows its trip speed.
 
-A shaft turning at the speed of its own source (a [Hand Crank](Hand_Crank.md) at 32, a [Steam Engine](Steam_Engine.md) at 16, a [Water Wheel](Water_Wheel.md) at up to 16) never trips the light spring. A [Steam Turbine](Steam_Turbine.md) at 240 RPM trips the light and medium springs at once and needs the heavy one. It lets go when you have **geared up** past the fitted spring with [cogs](Cogs.md) or [pulleys](Pulleys.md).
+A shaft turning at the speed of a [Hand Crank](Hand_Crank.md) (32 RPM), a [Steam Engine](Steam_Engine.md) (16 RPM) or a [Water Wheel](Water_Wheel.md) (up to 16 RPM) stays under the light spring. A [Steam Turbine](Steam_Turbine.md) at 240 RPM trips the light and medium springs at once and needs the heavy one. A trip also opens when you **gear up** past the fitted spring with [cogs](Cogs.md) or [pulleys](Pulleys.md).
 
-It does not slow anything down or hold a speed. It is all-or-nothing, like a fuse for rotation. Tripping does it no harm at all; it never wears out, however often it fires.
+It is all-or-nothing: it passes the shaft's full speed or disengages, and does not limit or hold a speed. Tripping causes no wear.

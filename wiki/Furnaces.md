@@ -2,19 +2,19 @@
 
 ## What vanilla does
 
-The Furnace, Smoker and Blast Furnace each cook one item at a time from an input slot with a fuel slot beside it. Cooking takes a fixed time per recipe, a fuel's burn time is just a count of items it can smelt, and each block only accepts its own kind of recipe: the Smoker food, the Blast Furnace ores and metal, the Furnace anything.
+The Furnace, Smoker and Blast Furnace each cook one item at a time from an input slot with a fuel slot beside it. Cooking takes a fixed time per recipe, a fuel's burn time is a count of items it can smelt, and each block only accepts its own kind of recipe: the Smoker food, the Blast Furnace ores and metal, the Furnace anything.
 
 ## What Feedback does
 
-Feedback **replaces** the vanilla Furnace, Smoker and Blast Furnace with its own. It has no vanilla furnace recipe; there is a family of seven self-fired furnaces. They all work the same way, and what makes each one different is **how heavy it is, how well it holds heat, and how hot it can physically get**.
+Feedback **replaces** the vanilla Furnace, Smoker and Blast Furnace with its own. They belong to a family of seven self-fired furnaces, which differ in **how heavy they are, how well they hold heat and how hot they can get**.
 
 Like the vanilla blocks they replace, they are mined with a pickaxe and drop nothing without one.
 
-None of them is restricted to certain items. Any of them will *try* to cook anything. Each one just turns out to be good at certain jobs because of how it heats.
+Every furnace accepts every item; how it heats decides which jobs it suits.
 
 ## The screen
 
-Every furnace has **nine slots**, all the same, plus a **fuel slot**, and a **heat gauge** that steps through the glow colors. There's no "input" or "output" slot. Things change where they sit, and the finished item replaces the raw one in place.
+Every furnace has **nine slots**, all the same, plus a **fuel slot**, and a **heat gauge** that steps through the glow colors. Any of the nine takes any item, and the finished item replaces the raw one in place.
 
 Each item in the nine slots has [its own temperature](Heat.md#warming-in-a-vessel), shown on its tooltip. A slot holding glowing stock, such as hot metal, shines with a faint bloom in the glow color of that item's heat, and the chamber flickers like fire. A slot shines once its item reaches the faint red band. Sparks lift off glowing stock, more of them the hotter the item, and food slots give off pale puffs of steam once the furnace is above 100 Tu. With reduce motion on, the sparks and steam do not appear.
 
@@ -30,13 +30,13 @@ Every vanilla (and modded) smelting, smoking and blasting recipe still works, in
 
 - **Metal and ore** recipes don't progress at all below **800 Tu**, and go fastest around 1000 (blasting recipes around 1400). A furnace burning only logs (760 Tu) **can't smelt ore**; coal or charcoal can.
 - A smelting, blasting or other cooking recipe (not smoking) whose result is a form of a metal with a molten fluid pours that molten metal instead of an item, at the metal's melting point: 2 ingots give 288 mB.
-- Each smelting, smoking or blasting recipe also earns experience, as in vanilla, but it is banked in the furnace rather than paid out. A [Smelter Tap](Experience.md#taps) beside the furnace moves it to an XP run; a broken furnace spills what it holds as orbs.
-- **Food** cooks fastest around **250 Tu**. **Food in a furnace above 400 Tu burns away to nothing.** An unwatched furnace running on coal will do this.
+- Each smelting, smoking or blasting recipe also earns experience, as in vanilla, but it is banked in the furnace. A [Smelter Tap](Experience.md#taps) beside the furnace moves it to an XP run; a broken furnace spills what it holds as orbs.
+- **Food** cooks fastest around **250 Tu**. **Food in a furnace above 400 Tu burns away to nothing.** A furnace burning coal gets that hot.
 - Every stack has its own timer and they all run in parallel, so a stack of eight beef takes the same time as one.
 
 ## Charcoal
 
-Vanilla smelted a log into charcoal in any furnace. Here charcoal is wood heated **without air**, and a furnace with a fire blowing on the logs just cannot do it.
+In vanilla any furnace smelts a log into charcoal. In Feedback charcoal is wood heated **without air**.
 
 Only the **Kiln** and the **Annealing Furnace** are air-tight enough. Put logs in one, keep it between **300 and 500 Tu** (fastest near 400), and each log slowly becomes one charcoal (about a minute at the best temperature). Above **700 Tu** the logs are ruined into [Charred Remains](Heat.md#failed-batches). Blowing a [Powered Bellows](Powered_Bellows.md) into the furnace lets air in and stalls the batch. In any other furnace, or a [Crucible](Crucible.md), logs just sit there.
 
@@ -49,10 +49,10 @@ The Annealing Furnace tops out at 380 Tu, so it can't overshoot; the Kiln needs 
 | Furnace | Character |
 | --- | --- |
 | **Furnace** | Light and quick. General purpose. Gets hot enough to burn food if you leave it. |
-| **Smoker** | **Physically can't get above 170 Tu**, so it can't burn food. Great for food, useless for metal. |
+| **Smoker** | **Can't get above 170 Tu**, so it can't burn food. Cooks food; too cool for metal. |
 | **Crude Blast Furnace** | Very heavy and very well sealed. Slow to heat, but gets hot and stays steady. Good for ore. |
 | **Improved Furnace** | Between the two. The only furnace with an opening, so a [Temperature Sensor](Instruments.md#temperature-sensor) can be fitted and a controller can watch it. |
-| **Kiln** | For ceramics and sintered carbides. Tops out at **1330 Tu**: enough for **Firebrick** (1200–1500), never enough for steel (1350). |
+| **Kiln** | For ceramics and sintered carbides. Tops out at **1330 Tu**: enough for **Firebrick** (1200–1500), short of steel (1350). |
 | **Annealing Furnace** | Tops out at **380 Tu**, inside tempering's 300–400, so it **can't overheat** a tempering batch. Heavy, so it cools slowly. |
 | **[Puddling Furnace](Puddling_Furnace.md)** | A shaft into its back stirs the charge. Turns cast iron into a clean iron bloom. |
 
@@ -70,7 +70,7 @@ feedback:puddling_furnace
 
 All of them except the Improved Furnace are **sealed**. Jade can't tell you how hot they are (*"Sealed - cannot be measured"*), though it says [what each piece is doing](Heat.md#what-each-piece-is-doing), sensors won't fit, and a [Bimetallic Strip](Bimetallic_Strip.md) can't feel them. You can still right-click one with a [Thermometer](Instruments.md#thermometer) for a one-off reading.
 
-Sealed furnaces are excellent vessels, but you can't automate them against temperature. For that you need a [Crucible](Crucible.md) or the Improved Furnace.
+Automating against temperature takes a [Crucible](Crucible.md) or the Improved Furnace.
 
 ## Sintering
 
@@ -87,9 +87,9 @@ Besides vanilla recipes, the furnaces run the same processes a crucible does (st
 
 ## Melting, boiling and cooking
 
-Furnaces and both [Crucibles](Crucible.md) are one family of vessels, and each does everything the others do:
+Furnaces and both [Crucibles](Crucible.md) all melt, boil and cook:
 
-- **Melting.** Metal melts into one shared tank, and two metals in the right proportions alloy there: copper and tin make bronze in a furnace too ([Casting and Alloys](Casting.md#alloys)). A melt will not pour into a tank holding crude oil or a gas.
+- **Melting.** Metal melts into one shared tank, and two metals in the right proportions alloy there: copper and tin make bronze in a furnace too ([Casting and Alloys](Casting.md#alloys)). A melt does not pour into a tank holding crude oil or a gas.
 - **Boiling.** Water, or any liquid that boils, boils in the tank once it reaches its boiling point. The vapor goes to the furnace's vapor tank and on to a neighboring [Condenser](Condenser.md). Crude oil distilled by hand in a furnace leaves the crude heavier, as the light cuts leave.
 - **Cooking.** Food goes through raw, done, dried, charred and spoiled; see [Food](Food.md). Furnace-type vessels stack a food that finishes into the same food already held when their states are close; see [Crucible](Crucible.md#cooking).
 
@@ -103,6 +103,6 @@ feedback:kiln_zone
 
 Point a [Firebox](Firebox.md) or other heat source at it and put a vertical shaft into the top or bottom. A hopper or belt feeds the back; a hopper, belt or chest at the front takes what comes out. The car has four positions: a cool start, two hot, and a cool finish. The zone runs every item the way a furnace would, by the heat in its position: food goes up its cooking ladder, and anything else runs the one-ingredient process it matches, with the same holds and the same ruin. It does not melt metal. A [Stoker](Firebox.md#stoker) keeps a firebox fed.
 
-The shaft sets how long ware stays. A slow shaft gives a clean result and few items; a fast one leaves ware raw. A stopped car is the overrun: ware sits in the fire and goes past done to char, crack or spoil. The same line through a hot zone cooks ore-bearing stock and through a cool one dries food; nothing in the kiln says which.
+The shaft sets how long ware stays. A slow shaft gives a clean result and few items; a fast one leaves ware raw. A stopped car is the overrun: ware sits in the fire and goes past done to char, crack or spoil. The same line through a hot zone cooks ore-bearing stock and through a cool one dries food.
 
-It starts and stops from a [Controller](Controller.md) or redstone. Stop the car and the stoker together.
+It starts and stops from a [Controller](Controller.md) or redstone. A stoker that runs on while the car is stopped keeps heating the ware.

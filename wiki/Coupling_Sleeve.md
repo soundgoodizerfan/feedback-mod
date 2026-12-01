@@ -1,10 +1,14 @@
 # Coupling Sleeve
 
-A sleeve that gears the piece a [Rotary Bearing](Rotary_Bearing.md) holds to its shaft, so the piece and the line pass torque to each other in both directions instead of the piece acting as a flywheel.
+A sleeve that gears the piece a [Rotary Bearing](Rotary_Bearing.md) holds to its shaft, so the piece and the line pass torque to each other in both directions.
 
 ## Crafting
 
-One plate and one rod of the same metal, anywhere in the grid, make one Coupling Sleeve in that metal. Any material with a yield strength works; see [Materials](Materials.md#the-metals).
+```recipe
+feedback:coupling_sleeve
+```
+
+The sleeve takes the metal of its parts. Any material with a yield strength works; see [Materials](Materials.md#the-metals).
 
 ## Using it
 
@@ -19,4 +23,4 @@ Without a sleeve, the held piece counts as a flywheel on the line. With one fitt
 - The line's sources and loads put torque on the piece, and the shaft turns at the piece's real spin.
 - A piece spinning faster than the line speeds the line up, so a spinning body can drive a line, and a loaded line slows the body. The piece's own weight is the flywheel.
 
-The torque the sleeve carries depends on the metal's yield strength. Steel and stronger metals carry the bearing's whole torque limit; weaker metals carry a share of it, iron about 62 percent. The bearing wears only the way a stalled drive does; see [Rotary Bearing](Rotary_Bearing.md#roles).
+The torque the sleeve carries depends on the metal's yield strength. Steel and stronger metals carry the bearing's whole torque limit; weaker metals carry a share of it, iron about 62 percent. A stalled drive wears the bearing; see [Rotary Bearing](Rotary_Bearing.md#roles).

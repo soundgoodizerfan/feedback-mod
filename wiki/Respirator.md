@@ -15,7 +15,7 @@ The Blueprint Table shows how long the filter lasts and how long the cylinder's 
 
 ## Using it
 
-Wear it in the Face slot. It acts by itself whenever you would otherwise suffer from [thin air](Hazards.md#thin-air) or a fume dose; there is nothing to switch on.
+Wear it in the Face slot. It acts by itself against [thin air](Hazards.md#thin-air) and fume doses.
 
 ### Filter
 

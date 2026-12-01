@@ -4,7 +4,7 @@ Experience is a stored, transferable quantity with two numbers: the **level** it
 
 ## Containers
 
-An **XP Container** is a vial of crystal, mineral or paper, made at the Stonecutter (crystal, mineral) or the Woodworking Table (paper). A vial is a solid crystal that glows when it holds XP. The **volume** axis (1 to 9) is the size: one, three and nine are a vial, a flask and a carboy, holding that many times the points of a vial. The **material** sets the top level and how many points a vial holds; the size sets only how many vials' worth. Paper tops out at a low level, quartz and amethyst in the middle, lapis a little higher, sculk higher still (a vein makes a vial), echo shard highest and roomiest. The bench offers a vial body only in materials that can hold XP; diamond, for one, is not offered.
+An **XP Container** is a vial of crystal, mineral or paper, made at the Stonecutter (crystal, mineral) or the Woodworking Table (paper). A vial is a solid crystal that glows when it holds XP. The **volume** axis (1 to 9) is the size: one, three and nine are a vial, a flask and a carboy, holding that many times the points of a vial. The **material** sets the top level and how many points a vial holds; the size sets only how many vials' worth. Paper tops out at a low level, quartz and amethyst in the middle, lapis a little higher, sculk higher still (a vein makes a vial), echo shard highest and roomiest. The bench offers a vial body in materials that can hold XP.
 
 Use a container (right-click) with points in it to pour all of them into yourself and empty it; your levels follow the vanilla curve.
 
@@ -44,7 +44,7 @@ The Creative XP Source (operator tab) on a network holds the whole run at the le
 
 ## Taps
 
-Four blocks put the world's experience into the run they sit on. Each joins the network by touching wire or a holder, and holds nothing itself. What the run cannot hold is not taken: it drops or stays as orbs as usual.
+Four blocks put the world's experience into the run they sit on. Each joins the network by touching wire or a holder, and holds nothing itself. XP the run cannot hold drops or stays as orbs.
 
 | Block | Takes | Reach |
 |---|---|---|
@@ -55,11 +55,11 @@ Four blocks put the world's experience into the run they sit on. Each joins the 
 
 Each tap has a **lever** on it. Right-click the tap with an empty hand to open or shut its draw; a redstone signal on it holds it shut. This holds for the four blocks above and the [Catalyst Tap](Sculk.md#catalyst-tap).
 
-The taps share one look: an iron-plated body, the lever on top, a copper XP-wire outlet low on the back and a front plate that shows the sensing part (amethyst on the Ore Tap, emerald on the Trade Tap, a sculk catalyst on the Catalyst Tap, a hopper on the Smelter Tap). The lever leans one way when the draw is open and the other when it is shut.
+The lever leans one way when the draw is open and the other when it is shut. A tap's front plate shows its sensing part: amethyst on the Ore Tap, emerald on the Trade Tap, a sculk catalyst on the Catalyst Tap, a hopper on the Smelter Tap.
 
 Echo crude bottoms heated in a vessel add their experience to the same bank ([Echo crude](Fractionating_Column.md#echo-crude)), and a Smelter Tap drains it the same way.
 
-A vessel with no Smelter Tap keeps what it earned, up to a cap, and spills it as orbs when it is broken. Authored processes (steel, ceramics, alloys) earn none; only vanilla and modded cooking recipes do.
+A vessel with no Smelter Tap keeps what it earned, up to a cap, and spills it as orbs when it is broken. Smelting, smoking and blasting recipes, vanilla or from other mods, earn XP. Steel, ceramics and alloys earn none.
 
 ### Crafting the taps
 
@@ -67,11 +67,7 @@ A vessel with no Smelter Tap keeps what it earned, up to a cap, and spills it as
 feedback:orb_absorber
 ```
 
-In the Orb Absorber the shrieker draws orbs in, the amethyst focuses the pull, and the XP wire carries what is gathered into the run.
-
-The block shows its parts: a sculk shrieker core with an iron plate standing at each corner, two amethyst crystals and the lever on top, and a copper XP-wire outlet at the foot of the front. The lever leans one way when the draw is open and the other when it is shut.
-
-The Ore, Trade and Smelter Taps and the [Catalyst Tap](Sculk.md#catalyst-tap) share one body, with a part in the middle. [Sculk](Sculk.md) covers the Catalyst Tap and the [Sculk Relay](Sculk.md#sculk-relay).
+[Sculk](Sculk.md) covers the Catalyst Tap and the [Sculk Relay](Sculk.md#sculk-relay).
 
 ```recipe
 feedback:ore_tap
@@ -87,8 +83,6 @@ feedback:token_reader
 feedback:charge_cell
 feedback:vessel_port
 ```
-
-In the Ore Pickup the amethyst resonates with breaking ore and the coils turn it into a signal. In the Token Reader the emerald is the token villagers' trades are matched against. In the Sculk Charge Cell the catalyst gathers the charge a death leaves and the wire carries it out. In the Vessel Port the hopper takes the banked experience out of a vessel and the amethyst couples to its crystal.
 
 ## Disenchanting Stone
 

@@ -10,7 +10,7 @@ feedback:essentia_adapter
 
 ## Using it
 
-Place it touching an essentia store, on any side. The gas leaves through its fluid port: a [pipe](Pipe.md) or a [gas tank](Gas_Tank.md) beside it draws the gas out. Nothing can be pushed into it.
+Place it touching an essentia store, on any side. The gas leaves through its fluid port, which only gives gas out: a [pipe](Pipe.md) or a [gas tank](Gas_Tank.md) beside it draws it.
 
 ## How it works
 
@@ -22,7 +22,7 @@ About once a second it draws up to **4 essentia** from the store, and each unit 
 | Aqua | Steam |
 | Ignis | Air at 600 Tu |
 
-Every other aspect stays in the store untouched. The adapter never puts anything back: there is no way from gas into essentia.
+Every other aspect stays in the store.
 
 ## Misuse and hazards
 

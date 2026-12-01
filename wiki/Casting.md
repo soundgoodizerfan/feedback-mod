@@ -24,9 +24,9 @@ Melting takes time. Each slot melts one piece at a time, and the slots [share th
 
 ## Molds
 
-A mold's shape names a form. Any metal or glass with a molten fluid freezes into that form of itself at its own melting point. Each mold takes its full amount, **144 mB** unless its entry says otherwise.
+A mold's shape sets the form. Any metal or glass with a molten fluid freezes into that form of itself at its own melting point. Each mold takes its full amount, **144 mB** unless its entry says otherwise.
 
-- **Ingot Mold**: casts one ingot. Fired clay, so no metal needed to make your first one.
+- **Ingot Mold**: casts one ingot. Made of fired clay.
 - **Rod Mold**: casts a melt straight into a rod, for any metal or glass that has a rod form (cast iron has none).
 - **Ball Mold**: casts **eight round balls** from one ingot's worth (see [Bullet shapes](Ammunition.md#bullet-shapes)).
 - **Bullet Mold**: casts **eight bullets** from one ingot's worth. See [Ammunition](Ammunition.md#bullets).
@@ -55,7 +55,7 @@ A mold's tooltip shows what it holds: *Empty*, or the melt and its amount, what 
 feedback:atomising_mold
 ```
 
-Set it in a [Casting Basin](Casting.md#casting-basin), pour a melt into it and right-click the basin with a Water Bucket: the melt shatters at once into **Dust** of that metal. This is the way to make dust of a ductile metal; the [Rolling Mill](Rolling_Mill.md#grinding-to-dust) only grinds brittle stock. Dust melts faster than an ingot, but burns off in an open vessel; see [Materials](Materials.md#dust).
+Set it in a [Casting Basin](Casting.md#casting-basin), pour a melt into it and right-click the basin with a Water Bucket: the melt shatters at once into **Dust** of that metal. This makes dust of a ductile metal; the [Rolling Mill](Rolling_Mill.md#grinding-to-dust) grinds brittle stock only. Dust melts faster than an ingot, but burns off in an open vessel; see [Materials](Materials.md#dust).
 
 ### Tool part molds
 
@@ -109,7 +109,7 @@ In the basin's screen a hot ingot glows in its mold, sparks lift off glowing sto
 
 With no molds, the basin is an **open pool** that takes one block's worth, **1296 mB**, and cools as a single heap. Once it has set, knocking it out gives the block of that metal, or nine ingots where the metal has no block.
 
-The basin keeps pouring into whatever has room and does not know whether the last pour has set. Leave a pour in and the next one lands on top of it.
+The basin pours into whatever has room, whether or not the last pour has set. Leave a pour in and the next one lands on top of it.
 
 ## Alloys
 
@@ -143,7 +143,7 @@ Melt two metals into the **same crucible or furnace** in the right proportions a
 | **Lead-aluminum alloy** | about 90% aluminum, 10% lead (86 to 94% aluminum; **only in free fall**, see below) |
 | **Redstone-chromium** | about 1 part chromium to 1 part molten redstone (each 40 to 60%) |
 
-The ratio has some leeway, but not much. If the mix is **off**, the tank looks **empty**. The metal is still in there, but it isn't anything with a name, so nothing pours. **Add more of whichever metal is short** to bring it back into range.
+The ratio has some leeway, but not much. If the mix is **off**, the tank looks **empty**. The metal stays in the tank, and nothing pours. **Add more of whichever metal is short** to bring it back into range.
 
 JEI's *Mixing* card lists every alloy with the share of each metal it needs, and both crucibles are catalysts of that card.
 
@@ -151,7 +151,7 @@ JEI's *Mixing* card lists every alloy with the share of each metal it needs, and
 
 ### Solids stirred into a melt
 
-Some mixtures carry a **dispersed solid**: a part that does not melt at the pour. For amethyst bronze it is amethyst. Put the stock into a vessel that already holds the melt and it joins as a suspended solid. It counts by volume toward the alloy's window, fills the tank like any melt and leaves with the melt when you pour. JEI's *Mixing* card marks such a part "(solid, stirred in)".
+Some mixtures carry a **dispersed solid**: a part that stays solid at the pour. For amethyst bronze it is amethyst. Put the stock into a vessel that already holds the melt and it joins as a suspended solid. It counts by volume toward the alloy's window, fills the tank like any melt and leaves with the melt when you pour. JEI's *Mixing* card marks such a part "(solid, stirred in)".
 
 ### Free-fall casting
 
@@ -161,7 +161,7 @@ Lead-aluminum alloy resolves only in a vessel standing in the [Gap](The_Gap.md#l
 
 Mercury and galinstan are liquid at room temperature. Their fluids are cool, dark and runny and give off no glow. A frozen piece of either, made in a casting basin chilled by a [Cryocooler](Cryocooler.md), melts back where it lies loose on the ground: a block's worth becomes a source block, a nugget runs into the floor, and anything else spreads as a flowing level for each eighth of a bucket. In a pack or a chest it stays frozen.
 
-Alloys that need a solid item beside the melt (the carbides) are made in the [Mixer](Mixer.md#alloying-with-heat). The Mixer can also alloy molten metals with no solid item, as the crucible does. Cermet is pressed and sintered instead, see [Furnaces](Furnaces.md#sintering).
+Alloys that need a solid item beside the melt (the carbides) are made in the [Mixer](Mixer.md#alloying-with-heat). The Mixer can also alloy molten metals with no solid item, as the crucible does. Cermet is pressed and sintered, see [Furnaces](Furnaces.md#sintering).
 
 ## Glazing
 
@@ -171,7 +171,7 @@ Ceramic itself comes from firing a **Clay Ball** in a [Kiln](Furnaces.md) or oth
 
 ## Hot dipping
 
-Dip a finished metal piece into a hot bath of zinc or tin and it comes out with a coat of that metal. Tools, weapons and armor qualify: pickaxe, axe, shovel, hoe, sword, shield, sickle, shears, saw blade, hammer, hand knife, spatula, helmet, chestplate, leggings and boots. Only finished pieces take a coat, not raw ingots or plates.
+Dip a finished metal piece into a hot bath of zinc or tin and it comes out with a coat of that metal. Tools, weapons and armor qualify: pickaxe, axe, shovel, hoe, sword, shield, sickle, shears, saw blade, hammer, hand knife, spatula, helmet, chestplate, leggings and boots. Raw ingots and plates cannot be dipped.
 
 Hold the piece and right-click a vessel (a Thermal Vessel or a Crucible) that holds the melt, at the temperature below:
 
@@ -195,9 +195,9 @@ Dipping a piece in a different metal replaces its coat. Dipping it in the same m
 
 ### Enamel
 
-Enamel is fired, not dipped. Put a piece that can take a coat and a **Glass Ingot** (the frit) in a [Kiln](Furnaces.md) and hold it between **1100 and 1320 Tu**, best at 1250, for the firing time shown in JEI. The piece comes out with a **glass coat** of 0.5 Qu, which is proof against corrosion. The coat's thickness also scales how much corrosion resistance and armor skin the piece gets, and on a shield a thick coat halves the heat that reaches the hand, up to a point.
+Enamel is fired in a kiln. Put a piece that can take a coat and a **Glass Ingot** (the frit) in a [Kiln](Furnaces.md) and hold it between **1100 and 1320 Tu**, best at 1250, for the firing time shown in JEI. The piece comes out with a **glass coat** of 0.5 Qu, which is proof against corrosion. The coat's thickness also scales how much corrosion resistance and armor skin the piece gets, and on a shield a thick coat halves the heat that reaches the hand, up to a point.
 
-Glass is brittle. A hard hit chips a share of the coat off, and the tooltip reads **Coat chipped**. Fire the piece in the Kiln again with another Glass Ingot and the coat is made whole. Zinc and tin coats never chip.
+Glass is brittle. A hard hit chips a share of the coat off, and the tooltip reads **Coat chipped**. Fire the piece in the Kiln again with another Glass Ingot and the coat is made whole.
 
 ## Washing clay
 
@@ -213,4 +213,4 @@ Then right-click a vessel holding the dye fluid with a **Glass Block** or **Glas
 
 ## Notes
 
-Tin, zinc and lead grow in the ground like any ore. Kaolinite lies as soft white deposits in the hills (see [Ore Deposits](Ore_Deposits.md)).
+Tin, zinc and lead are mined as ores. Kaolinite lies as soft white deposits in the hills (see [Ore Deposits](Ore_Deposits.md)).

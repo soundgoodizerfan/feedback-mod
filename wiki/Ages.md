@@ -1,10 +1,10 @@
 # Ages
 
-Six ages name how far your materials have come: Stone, Bronze, Iron, Steel, Machine and Alloy. Each is an advancement you earn by making something. No age is required for any recipe, tool or machine.
+Six ages mark how far your materials have come: Stone, Bronze, Iron, Steel, Machine and Alloy. Each is an advancement you earn by making something.
 
 ## Entering an age
 
-You enter a material age by making your first tool or part of that age's materials, in the crafting grid, at a part bench or at the [Engineering Table](Engineering_Table.md). Gear you find or trade for never counts.
+You enter a material age by making your first tool or part of that age's materials, in the crafting grid, at a part bench or at the [Engineering Table](Engineering_Table.md). Only gear you make counts.
 
 | Age | Materials | Entered by |
 | --- | --- | --- |
@@ -15,11 +15,11 @@ You enter a material age by making your first tool or part of that age's materia
 | Machine | none | the first part cut on a [Lathe](Lathe.md), [Drill Press](Drill_Press.md) or [Grinding Wheel](Grinding_Wheel.md); players standing nearby get it too |
 | Alloy | stainless steel, nickel, chromium, aluminum, titanium, tungsten, cobalt, the carbides, cermet, netherite, osmium and their alloys | your first tool or part of any of them |
 
-Ages follow in this order in the advancement tree, but nothing stops you making an Iron tool before a Bronze one.
+The advancement tree lists the ages in this order. You can enter them in any order.
 
 ## Sciences
 
-Each science's first study hangs on the age that provides its tools. Once the age is entered, the sciences under it can be taken in any order.
+In the advancement tree, each science's first study hangs under the age that provides its tools. Once the age is entered, the sciences under it can be taken in any order.
 
 | Age | Sciences |
 | --- | --- |
@@ -31,6 +31,6 @@ Each science's first study hangs on the age that provides its tools. Once the ag
 
 ## Treatises
 
-Each [Treatise](Treatise.md) volume names the age its types belong to. Reading is never gated by age.
+Each [Treatise](Treatise.md) volume names the age its types belong to.
 
 See the [Guide: Progression](Guide_Progression.md) for the order of play.

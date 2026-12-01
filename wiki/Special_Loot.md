@@ -1,12 +1,12 @@
 # Special Loot
 
-Items that turn up as finds in chests and are also crafted at the [Engineering Table](Engineering_Table.md). Each section says where the item is found and how it is crafted. The three below are bracer-slot [combat gear](Combat_Gear.md): you wear one of the three.
+Three bracer-slot [combat gear](Combat_Gear.md) pieces, crafted at the [Engineering Table](Engineering_Table.md); you wear one of the three. The Feedbacker and the Knuckleblaster are also found in chests.
 
 ## Feedbacker
 
-A gauntlet that **punches any projectile back** at whoever sent it, faster than it came. The name is borrowed from the [Feedbacker](https://ultrakill.fandom.com/wiki/Feedbacker) arm in ULTRAKILL, whose parry it echoes; it is not named after this mod.
+A gauntlet that **punches any projectile back** at whoever sent it, faster than it came.
 
-It is a bracer-slot [combat gear](Combat_Gear.md) piece, so it shares its slot with the [Knuckleblaster](#knuckleblaster) and the [Whiplash](#whiplash). It grants the technique itself: no skill needed.
+It is a bracer-slot [combat gear](Combat_Gear.md) piece, so it shares its slot with the [Knuckleblaster](#knuckleblaster) and the [Whiplash](#whiplash). It grants the technique without any skill.
 
 ### Where to find it and how to craft it
 
@@ -20,11 +20,11 @@ It is also a **rare find** (about 4%) in dungeon, stronghold and ancient city ch
 
 ### Using it
 
-Wear it in the bracer slot, and press **G** (parry) with **nothing in your hand**. A window opens (5 ticks, a 75° cone, 20 ticks of recovery).
+Wear it in the bracer slot, and press **G** (parry) with **nothing in your hand**. A window opens for a quarter second in a 75° cone, followed by 1 second of recovery.
 
 - **Any projectile** (arrow, bolt, thrown weapon) that reaches you in the window is turned and sent back along your look at **2.5×** their speed.
 - **A ghast fireball** comes back as well, without exploding on you. It costs much more of the gauntlet.
-- **Bullets** from a [gun](Guns.md): if you punch as a shot is fired, facing the shooter, it is negated and a return shot hits the shooter for **2.5× the bullet's damage**, credited to you. A punched-back shot can't be parried again. (A *weapon* parry doesn't catch bullets: they land.)
+- **Bullets** from a [gun](Guns.md): if you punch as a shot is fired, facing the shooter, it is negated and a return shot hits the shooter for **2.5× the bullet's damage**, credited to you. A punched-back shot can't be parried again. (A *weapon* parry lets bullets through.)
 
 It plays its own sound, and the arm you punch with is drawn with the gauntlet's skin, in first and third person, for you and anyone watching.
 
@@ -32,13 +32,13 @@ It plays its own sound, and the arm you punch with is drawn with the gauntlet's 
 
 A punch takes **1 wear plus 12 for every whole multiple of the gauntlet's rating** (150 impulse, raised by the worn gear's joint share) the projectile carried. An arrow is about 45; a ghast fireball is 120 to 150; anything much heavier is far over. A punch that is over the rating wrecks it for 150 wear.
 
-It has 400 durability, and **it is never destroyed**: at its last point it simply stops granting the punch. It cannot be repaired.
+It has 400 durability. At its last point it stays in the slot and stops granting the punch. It cannot be repaired.
 
 ## Knuckleblaster
 
 A gauntlet for **heavy punches and a shockwave**: one slow blow that hits hard and breaks glass, and a burst that shoves creatures and turns projectiles away from you.
 
-It is a bracer-slot [combat gear](Combat_Gear.md) piece, so it shares its slot with the [Feedbacker](#feedbacker) and the [Whiplash](#whiplash). It grants its techniques itself; no skill needed.
+It is a bracer-slot [combat gear](Combat_Gear.md) piece, so it shares its slot with the [Feedbacker](#feedbacker) and the [Whiplash](#whiplash). It grants its techniques without any skill.
 
 ### Where to find it and how to craft it
 
@@ -57,7 +57,7 @@ Wear it in the bracer slot and press **G** (the parry key) with **nothing in you
 - **Heavy punch.** A slow blow that deals **6 damage** and knocks the target back hard: the lighter the target, the farther it flies. It also breaks glass and glass panes in reach. It costs stamina and wears the gauntlet.
 - **Shockwave.** Click for the punch, then keep the key held for a full second after it and the gauntlet fires a burst ahead of you, in a radius of **3.5 blocks**. Creatures in it take **1 damage** and are shoved away; you are unharmed. Projectiles in it are turned along your look at **1.5×** their speed. The burst costs more stamina and wear.
 
-There is no parry and no healing. The left arm is drawn with a red and black gauntlet skin, in first and third person, for you and anyone watching.
+The left arm is drawn with a red and black gauntlet skin, in first and third person, for you and anyone watching.
 
 ### What it costs
 
@@ -71,9 +71,9 @@ After a shockwave the arm is spent for about **1.9 seconds**.
 
 ## Whiplash
 
-An arm that throws a **barbed spear on a lanyard** from your wrist, so both hands stay free for a sword or a gun. One press throws it, and the line reels at once.
+An arm that throws a **barbed spear on a lanyard** from your wrist, leaving both hands free for a sword or a gun. One press throws it, and the line reels at once.
 
-It is a bracer-slot [combat gear](Combat_Gear.md) piece, so it shares its slot with the [Feedbacker](#feedbacker) and the [Knuckleblaster](#knuckleblaster). It grants its technique itself; no skill needed.
+It is a bracer-slot [combat gear](Combat_Gear.md) piece, so it shares its slot with the [Feedbacker](#feedbacker) and the [Knuckleblaster](#knuckleblaster). It grants its technique without any skill.
 
 ### How to craft it
 
@@ -85,7 +85,7 @@ The Grapple Winch is covered in [Grapple](Grapple.md#crafting). The recipe appea
 
 ### Using it
 
-Wear it in the bracer slot. Press **B** (*Whiplash*, rebindable) once to throw the spear along your look. It lands where it likes (a block, a creature, an item or a projectile) and the line reels at once, with no holding or releasing. The reel ends when you and the spear are together.
+Wear it in the bracer slot. Press **B** (*Whiplash*, rebindable) once to throw the spear along your look. It lands on the block, creature, item or projectile it hits, and the line reels at once. The reel ends when you and the spear are together.
 
 - **A creature up to three times your mass** (by body size, the same stand-in as the [parry](Combat.md#parry)'s) is dragged to you, slower the heavier it is than you.
 - **A heavier creature or a block** pulls you to it, at a steady speed on the ground as in the air.

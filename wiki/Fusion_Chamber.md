@@ -19,10 +19,10 @@ The chamber faces the block it was placed against, like an [Arc Head](Arc_Furnac
 
 ## How it works
 
-Once lit, the plasma climbs to a very high temperature on its own and the chamber gives heat to the block it faces, up to **4500 Tu** ([Heat](Heat.md)). It burns **2 mB** of hydrogen every tick and makes **0.25 mB** of helium for each mB burned. It leaves no solid waste.
+Once lit, the plasma climbs to a very high temperature on its own and the chamber gives heat to the block it faces, up to **4500 Tu** ([Heat](Heat.md)). It burns **2 mB** of hydrogen every tick and makes **0.25 mB** of helium for each mB burned.
 
 When the fuel runs out the plasma goes out and the chamber cools.
 
 ## Misuse and hazards
 
-The field must hold the plasma. If the field falls below **90 percent** of full while the chamber is lit, the wall wears every tick; a starved or broken line, a long cable run or a tripped breaker all do it. At zero condition the chamber explodes with great force. Read the condition in Jade, where it shows as *Wearing*. Running out of fuel only cools it and does not wear the wall. See [Hazards](Hazards.md).
+The field must hold the plasma. If the field falls below **90 percent** of full while the chamber is lit, the wall wears every tick; a starved or broken line, a long cable run or a tripped breaker all do it. At zero condition the chamber explodes with great force. Read the condition in Jade, where it shows as *Wearing*. Running out of fuel cools it without wearing the wall. See [Hazards](Hazards.md).

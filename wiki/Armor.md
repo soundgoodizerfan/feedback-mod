@@ -1,17 +1,17 @@
 # Armor
 
-Helmets, chestplates, leggings and boots are shaped from plate at a bench, and the plate is the piece: it comes out ready to wear.
+Helmets, chestplates, leggings and boots are shaped from plate at a bench and come out ready to wear.
 
 ## Making the piece
 
-Shape the plate at the bench for its stock: the [Smithing Table](Smithing_Table.md) (metal, with a [Hammer](Hammer.md)), the [Woodworking Table](Woodworking_Table.md) (wood, bone, leather, fiber, with an axe) or the [Stonecutter](Stonecutter.md) (stone, ceramic, glass, crystal, with a [Sawblade](Sawblade.md)). Wooden plates are sawn and shaped at the Woodworking Table. The tool loses a point. Put stock in as many cells as the shape has. What comes out is the finished piece, plain, and it can be worn at once.
+Shape the plate at the bench for its stock: the [Smithing Table](Smithing_Table.md) (metal, with a [Hammer](Hammer.md)), the [Woodworking Table](Woodworking_Table.md) (wood, bone, leather, fiber, with an axe) or the [Stonecutter](Stonecutter.md) (stone, ceramic, glass, crystal, with a [Sawblade](Sawblade.md)). The tool loses a point. What comes out is the finished piece, plain.
 
-| Piece | Plate shape (cells; the shape is only a picture) |
+| Piece | Stock for the plain shape |
 | --- | --- |
-| **Helmet** | `XXX / X_X` |
-| **Chestplate** | `X_X / XXX / XXX` |
-| **Leggings** | `XXX / X_X / X_X` |
-| **Boots** | `X_X / X_X` |
+| **Helmet** | 5 |
+| **Chestplate** | 8 |
+| **Leggings** | 7 |
+| **Boots** | 4 |
 
 Stock is ingots, plates, leather, gems or chain, all the same material. A metal with a hot-working window (steel) has to be hot to shape, as under any hammer.
 
@@ -28,13 +28,13 @@ Shape the parts at a part bench like a plate: an **Armor Lining** (stuffing stoc
 | studs | studded |
 | lining, studs | lined and studded |
 
-The lining has a **thickness** axis (2 to 20 mm, aimed at 6): a thicker pad protects more, with less extra for each added millimeter, and weighs more. A soft foam such as aluminum foam pads by what it absorbs as it is crushed, so a lining of it protects about as well as a hard metal one. A lining of slime balls is soft under a slow push and stiffens against a fast blow, so it protects well for something so soft. Chestplates, helmets, leggings and boots take it; gloves do not.
+The lining has a **thickness** axis (2 to 20 mm, aimed at 6): a thicker pad protects more, with less extra for each added millimeter, and weighs more. A soft foam such as aluminum foam pads by what it absorbs as it is crushed, so a lining of it protects about as well as a hard metal one. A lining of slime balls is soft under a slow push and stiffens against a fast blow, so it protects well for something so soft. Chestplates, helmets, leggings and boots take it.
 
 To take a lining or studs off, take the piece apart on the Repair tab and fit the rest again; a plain piece is worn as it is.
 
 ### Studs
 
-**Studs** are gems, shards or nuggets made into a Stud Plate and set into the plate (on any plate; diamond studs in steel plate). Each stud covers a tenth of the piece, up to half, and that share takes the stud's hardness, toughness and wear. Four diamond studs in a steel chestplate lift it from steel's 6.7 points to about 7.2 and keep steel's toughness, where a whole diamond plate is 7.5 points and glass. Armor takes no tip: a plate has no edge.
+**Studs** are gems, shards or nuggets made into a Stud Plate and set into any plate. Each stud covers a tenth of the piece, up to half, and that share takes the stud's hardness, toughness and wear. Four diamond studs in a steel chestplate lift it from steel's 6.7 points to about 7.2 and keep steel's toughness, where a whole diamond plate is 7.5 points and glass. Armor takes no tip.
 
 The Stud Plate has a **spacing** axis (2 to 8 cm, aimed at 4). Closer spacing sets more studs in the plate: more pierce resistance and a harder bite on whoever strikes the wearer in melee, at the cost of more stock and more mass. Wider spacing sets fewer.
 
@@ -53,25 +53,25 @@ A finished piece takes fittings on the [Fit tab](Engineering_Table.md#fit-tab), 
 
 ## Axes, aiming and names
 
-Each plate has **axes**: continuous measures you aim at the bench before you make it. A chestplate has **width** and **torso length**, a helmet **face opening** and **crown height**, leggings **length** and **width**, boots **shaft height** and **sole thickness**. The axes also shape the piece you wear: a taller crown, a wider chest, longer legs stretch it, a closed face opening shows a visor, and a boot with a high shaft shows a cuff. Pick the plate's shape in the fan, then use the strip that appears (minus and plus, or drag the plate preview) to set each axis, and click the shape again to make it. More material means more cover and more weight, and more stock. How well the work goes sets how close the made part is to what you aimed at: over or under by chance, never exactly, and a poor forging misses by more.
+Each plate has **axes**: continuous measures you aim at the bench before you make it. A chestplate has **width** and **torso length**, a helmet **face opening** and **crown height**, leggings **length** and **width**, boots **shaft height** and **sole thickness**. The axes also shape the piece you wear: a taller crown, a wider chest, longer legs stretch it, a closed face opening shows a visor, and a boot with a high shaft shows a cuff. Pick the plate's shape in the fan, then use the strip that appears (minus and plus, or drag the plate preview) to set each axis, and click the shape again to make it. More material means more cover and more weight, and more stock. How well the work goes sets how close the made part is to what you aimed at: a little over or under by chance, and a poor forging misses by more.
 
 A word for the range an axis sits in (narrow, wide, short, long, closed, open, thin, thick...) is a **band**. Some bands carry a trait: a long torso is cramped to crouch in, a tall crown is a lever for blows to the head, long leggings tire a sprint and drag in water, a high boot shaft keeps water and powder snow out, a thick sole cuts fall damage, a closed face is a closed visor and an open one sees well.
 
 ### Names
 
-A finished piece is named by rule from its plate shape, the bands its axes sit in and the fittings on it. A name gives no bonus: the piece does what its parts, bands and shapes do. The rules, and the figure each band covers, are on [Designations](Designations.md#armor).
+A finished piece is named by rule from its plate shape, the bands its axes sit in and the fittings on it. A piece's effects come from its parts, bands and shapes. The rules, and the figure each band covers, are on [Designations](Designations.md#armor).
 
 ## What it gives
 
 With Legendary Survival Overhaul installed, worn armor also insulates the body ([Mod Compats](Mod_Compats.md#legendary-survival-overhaul)).
 
-- **Protection depends on how hard and strong the plate is.** Iron gives what it does in vanilla: six points in a chestplate. Diamond and netherite give more; **gold and leather give much less**, because they're soft. A plate that is better than iron gives less and less extra: there's a ceiling.
+- **Protection depends on how hard and strong the plate is.** Iron gives what it does in vanilla: six points in a chestplate. Diamond and netherite give more; **gold and leather give much less**, because they're soft. A plate better than iron gives less and less extra, up to a ceiling.
 - **Chain covers less than plate** (three quarters as much).
 - **Armor toughness** only comes from the very best plate (diamond, netherite).
 - **Dense metal resists being pushed.** Heavy metals like gold and netherite give knockback resistance.
-- **Weight slows you.** A chestplate of dense metal (gold is nearly three times iron's weight) makes you a little slower. Iron is light enough not to.
+- **Weight slows you.** A chestplate of dense metal (gold is nearly three times iron's weight) makes you a little slower. Iron does not slow you.
 
-The piece is drawn on the vanilla armor shape, **tinted by the plate**, so you can see at a glance what someone is wearing. Each plate variant adds its own pieces to the silhouette:
+The piece is drawn on the vanilla armor shape, **tinted by the plate**. Each plate variant adds its own pieces to the silhouette:
 
 | Piece | Shape | Added shape |
 | --- | --- | --- |

@@ -1,7 +1,5 @@
 # Vehicles
 
-> Build it in finespace, put joints where it should bend, lift it: it moves.
-
 A vehicle is a build of [finespace](Finespace.md) and full-size blocks that a [Lift](#the-lift) turns into one moving physics body. Joints let parts of it turn, swing or slide, wheels carry it over the ground, wings carry it through the air, and every part has the weight of what it is made of.
 
 ## The parts
@@ -36,7 +34,7 @@ It is a broad light-gray housing with a mounting block at each corner, a verdigr
 1. Place a **Lift** and build on top of it. Everything that touches the lift, block to block, becomes the vehicle: finespace, bearings and other joints, adapters, thrusters, seats. **It mustn't touch the ground or anything else**, or the lift complains *"Too big -- is it touching something besides the lift?"*
 2. **Right-click** the lift. Everything on it becomes one object, held still: *"Lifted."*
    The message also shows the vehicle's **total mass** in Mu and its **center of mass**, as an offset from the middle of the lift's top face; it shows again each time you raise or lower the lift. If thrusters with fuel are fitted, it also gives how many times its own weight their upward push would lift.
-   A body that a [joint](#joints) has turned out (a wheel on a bearing, an arm on a ball joint) rides along with the lift and keeps its angle. If the joints form closed loops, the message adds *"N closed joint loops: they will be stiff and may jitter."* The lift never refuses a loop.
+   A body that a [joint](#joints) has turned out (a wheel on a bearing, an arm on a ball joint) rides along with the lift and keeps its angle. If the joints form closed loops, the message adds *"N closed joint loops: they will be stiff and may jitter."* A vehicle with loops still lifts.
 3. **Right-click** again to raise it a step, and **sneak-right-click** to lower it. It goes up to 10 steps.
 4. **Sneak-right-click at the bottom** (step 0) to put the vehicle back into the world as ordinary blocks, where it stands: *"Back in the world as blocks."* Every hanging body is put back first, the outermost first, each at the nearest quarter turn, and then the finespace and blocks return. If anything is in the way you get *"Something is in the way..."* and nothing moves.
 5. **Break the lift** to drop the vehicle into the world, where gravity takes over. A [Wrench](Wrench.md) takes a lift apart quickly.
@@ -49,7 +47,7 @@ Right-click any creation with a **Lift item** and the whole thing goes *into the
 
 ## Building in finespace
 
-Cut a block into [motes](Finespace.md#motes) and place them with right-click: each mote is a voxel a quarter of a block on a side, up to 64 to a block of [Finespace](Finespace.md). Mine a voxel to take it out and get its mote back. A [Fine Gauge](Finespace.md#fine-gauge) in either hand changes how motes go in: a line, a filled box, a ramp, or mirrored across up to three planes. A block of Finespace weighs its voxels by what they are made of, and a hosted machine by its design. Bodies collide voxel by voxel, so several spinning arms fit in one block as long as their voxels never meet.
+Cut a block into [motes](Finespace.md#motes) and place them with right-click: each mote is a voxel a quarter of a block on a side, up to 64 to a block of [Finespace](Finespace.md). Mine a voxel to take it out and get its mote back. A [Fine Gauge](Finespace.md#fine-gauge) in either hand changes how motes go in: a line, a filled box, a ramp, or mirrored across up to three planes. A block of Finespace weighs its voxels by what they are made of, and a hosted machine by its design. Bodies collide voxel by voxel, so several spinning arms fit in one block as long as their voxels do not touch.
 
 Shafts, cogs and bearings in finespace join full-size rotation through a [Rotation Adapter](Rotation_Adapter.md). [Pulleys](Pulleys.md#pulleys-in-finespace) in finespace join each other by belt. A [Differential](Differential.md) shares a drive shaft between two axles.
 
@@ -83,7 +81,7 @@ A [Levitation Plate](Levitation.md#levitation-plate) in a vehicle floats above a
 
 ## Wheels
 
-A [Rotary Bearing](Rotary_Bearing.md) with role 0 whose turned body holds a [Tire Hub](Tire.md#tire-hub) is a wheel. The hub is placed on the axle, as a block or as a voxel, and a [tire](Tire.md) is fitted to it. The tire has no collision; the wheel finds the ground with a ray from the axle, and a ring of rays round the rim keeps it out of walls.
+A [Rotary Bearing](Rotary_Bearing.md) with role 0 whose turned body holds a [Tire Hub](Tire.md#tire-hub) is a wheel. The hub is placed on the axle, as a block or as a voxel, and a [tire](Tire.md) is fitted to it. The tire has no collision box of its own; the wheel rides on the ground below its axle, and its rim is stopped by walls.
 
 - **Radius.** The hub's size sets the wheel's radius, from the axle to the tread.
 - **Springing.** The hub has no suspension, so the wheel is wherever it is mounted. Build a [Slider Joint](Joints.md#slider-joint) into the mount to make the ride smoother.
@@ -104,7 +102,7 @@ An attuned machine on a moving vehicle body works as it does on the ground. It d
 
 ## Wings
 
-Any voxel with nothing on either side along one axis and neighbors in its plane belongs to a **sheet**, and a sheet is a wing. A slab 1 to 4 voxel layers thick is a wing; a thicker slab stalls later and drags more. A column over 4 voxels thick is not a wing. Moving through air, a wing pushes the vehicle sideways to its own face (lift) and slows it (drag), both stronger the faster you go and the thinner the air. Lift grows as the sheet tilts into the wind, up to a stall angle; tilt past that and lift collapses while drag climbs, so a nose pitched too high mushes and sinks. Because the force acts at the sheet, a wing behind the center of mass steadies the nose and one off to a side rolls the vehicle. Wings work in air only. The sheets of a vehicle are found again about every 2 seconds, so a wing finished mid-flight starts to work after a short wait.
+Any voxel with nothing on either side along one axis and neighbors in its plane belongs to a **sheet**, and a sheet is a wing. A slab 1 to 4 voxel layers thick is a wing; a thicker slab stalls later and drags more. A column over 4 voxels thick is not a wing. Moving through air, a wing pushes the vehicle sideways to its own face (lift) and slows it (drag), both stronger the faster you go and the thinner the air. Lift grows as the sheet tilts into the wind, up to a stall angle; tilt past that and lift collapses while drag climbs, so a nose pitched too high mushes and sinks. Because the force acts at the sheet, a wing behind the center of mass steadies the nose and one off to a side rolls the vehicle. Wings work in air only. A wing finished mid-flight starts to work within about 2 seconds.
 
 A sheet on a hinged part turns with it, so a rotary bearing set as a roll, pitch or yaw surface changes the lift on its own sheet. See [Control surfaces](#control-surfaces).
 
@@ -122,7 +120,7 @@ Then use the bearing with an empty hand to assemble the sheet as the turning par
 
 ## Air drag
 
-Every moving body is slowed by the air, in proportion to its speed **squared** and the dimension's **air density**: twice as fast is four times the drag. A craft pushed by [Thrusters](Thruster.md) tops out where its push equals the drag, about 20 blocks a second for one standard thruster and higher with more. The Nether's air is a little thicker than the Overworld's and the **End's is very thin** and holds no oxygen for a thruster to burn. The [acid-cloud world's](The_Gap.md#the-acid-cloud-world-by-rocket) is far thicker than the Overworld's and holds no oxygen either. A body with a thruster is held to about 40 blocks a second so it cannot fly through walls.
+Every moving body is slowed by the air, in proportion to its speed **squared** and the dimension's **air density**: twice as fast is four times the drag. A craft pushed by [Thrusters](Thruster.md) tops out where its push equals the drag, about 20 blocks a second for one standard thruster and higher with more. The Nether's air is a little thicker than the Overworld's and the **End's is very thin** and holds no oxygen for a thruster to burn. The [acid-cloud world's](The_Gap.md#the-acid-cloud-world-by-rocket) is far thicker than the Overworld's and holds no oxygen either. A body with a thruster is held to about 40 blocks a second.
 
 ### Air density
 
@@ -148,7 +146,7 @@ The seat is a plank base with a wool cushion at the back and a bronze column at 
 
 Place it on the vehicle and right-click it to sit. **While you're seated, the keyboard is the seat's**: every key you press goes to the seat instead of the game (sneak, Escape, chat and the F-keys still work). Each key held **ramps from 0 to 1 over a second**, and falls back the same way when you let go: tap for a little, hold for full.
 
-The seat drives nothing on its own. Link it to a [Controller](Controller.md):
+To drive with the seat, link it to a [Controller](Controller.md):
 
 1. Link the seat to the Controller with a [Data Connector](Data_Connector.md).
 2. On the [Programmer](Programming.md), add an *Input* card with signal *Control key* and kind *Driver seat*. Its key row says which key it reads (*"key: W"*); click it and press a key to change it.
@@ -164,10 +162,10 @@ Link a *Switch* card to a [Rotary Bearing](Rotary_Bearing.md#roles) voxel and a 
 
 ## Autopilot
 
-An autopilot is a program you write, running on an [Electric Controller](Electric_Controller.md) or a [Computer](Electric_Controller.md#computer) that sits in the vehicle. Link the [Flight Sensor](Instruments.md#flight-sensor), the engines, bearings and surfaces to the Controller, as for the Driver's Seat, and ask for them with Input and Switch cards; write it in cards or in the Computer's [text view](Programming.md#text-form). Nothing is stabilized for you: holding a heading or a height is a program.
+An autopilot is a program you write, running on an [Electric Controller](Electric_Controller.md) or a [Computer](Electric_Controller.md#computer) that sits in the vehicle. Link the [Flight Sensor](Instruments.md#flight-sensor), the engines, bearings and surfaces to the Controller, as for the Driver's Seat, and ask for them with Input and Switch cards; write it in cards or in the Computer's [text view](Programming.md#text-form). Holding a heading or a height takes a program.
 
 - **Program size.** A Controller riding in a vehicle runs a program of **6 cards** with no circuit, and **5 more for each element on its [circuit](Basic_Electronic_Circuit.md)**, up to 40. Card Racks do not count on a vehicle; a Controller on the ground keeps them.
-- **The circuit does the rest.** Its speed sets how often the program steps and its noise how much readings wobble; a [Resonator](Resonator.md) steadies both. A circuit with a [tube](Vacuum_Tube.md) draws its heater from the vehicle's own line.
+- **Circuit.** Its speed sets how often the program steps and its noise how much readings wobble; a [Resonator](Resonator.md) steadies both. A circuit with a [tube](Vacuum_Tube.md) draws its heater from the vehicle's own line.
 - **Waypoints.** A [Lattice](Lattice.md) adds variables. Write the Flight Sensor's *position east* and *position south* readings into two variables when a trigger turns yes, and compare the readings against them to know where you have been.
 
 ## Shove and carry
@@ -175,6 +173,6 @@ An autopilot is a program you write, running on an [Electric Controller](Electri
 With the Brute skill [Shove](Skills.md#brute) slotted to a cast key, you put your hands on a vehicle body and keep the key down. What your hands do depends on the **mass ratio**: the body's mass over yours plus your worn armor's.
 
 - **At or under your carry ratio** (1 to start, 1.5 with Heavy lift, 2 with Deadlift): you hold the body up like a prop, at a point in front of the camera. Holding up more weight costs more stamina.
-- **Over it**: you shove the body along the ground in the direction you look while you walk or sprint forward, or drag it toward you while you step back. A shove delivers your mass times your speed at the spot you touched, and the body pushes back on you equally. Nothing in your hands decides whether it rolls: the wheels' grip and brakes resist, so a car with its brakes set stays put and a car on slick ground slides. Stamina is spent for the work you actually deliver, so leaning on a braked car costs almost nothing and moves nothing.
+- **Over it**: you shove the body along the ground in the direction you look while you walk or sprint forward, or drag it toward you while you step back. A shove delivers your mass times your speed at the spot you touched, and the body pushes back on you equally. The wheels' grip and brakes resist the push, so a car with its brakes set stays put and a car on slick ground slides. Stamina is spent for the work you actually deliver, so leaning on a braked car costs almost nothing and moves nothing.
 
-You let go when you release the key, stand on the body, run out of stamina, or are pulled too far from the spot you took hold of. Bodies lighter than a scrap, and blocks tagged `feedback:unshovable`, cannot be taken hold of. When the key finds nothing to take hold of, the action bar says why: nothing in reach, not a loose body (part of the ground), too light, or you are standing on it. Pushing a body earns Brute points, fewer the more you repeat it on the same body.
+You let go when you release the key, stand on the body, run out of stamina, or are pulled too far from the spot you took hold of. Bodies lighter than a scrap cannot be taken hold of. When the key finds nothing to take hold of, the action bar says why: nothing in reach, not a loose body (part of the ground), too light, or you are standing on it. Pushing a body earns Brute points, fewer the more you repeat it on the same body.

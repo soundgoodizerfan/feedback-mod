@@ -1,12 +1,12 @@
 # Villages
 
-Generated villages can contain market stalls, a plaza with a Market Cross and guild yards, and villagers of one profession form guilds. A village is a place to trade; what villagers buy and sell is on [Villagers](Villagers.md), and trade between villages is the [Depot](Counter.md#depot).
+Generated villages can contain market stalls, a plaza with a Market Cross and guild yards, and villagers of one profession form guilds. What villagers buy and sell is on [Villagers](Villagers.md), and trade between villages is the [Depot](Counter.md#depot).
 
 ## Stalls and plazas
 
 ### What vanilla does
 
-A vanilla village has houses, farms, a bell, a well and job-site buildings. Nothing in it sells goods from a shelf or posts contracts.
+A vanilla village has houses, farms, a bell, a well and job-site buildings.
 
 ### What Feedback does
 
@@ -17,15 +17,13 @@ Newly generated plains, desert, savanna, snowy and taiga villages can contain:
 - **A plaza center:** a paved square with the bell, a [Market Cross](#market-cross) and a [Ledger Board](Ledger_Board.md).
 - **Guild yards:** smithing and stonecutter yards where [guilds](#guilds) form.
 
-Villages that already exist are unchanged.
-
 Villagers who are farmers plant and harvest the mod's [crops](Crops.md) (not rice) and carry starter seeds.
 
 A [Block Camera](Block_Camera.md) beside a road can report a player carrying Bad Omen, and the raid comes to the village center when a village is within 64 blocks.
 
 ## House chests
 
-About 1 chest in 6 in a village house, workshop or temple holds a [blueprint](Blueprint_Table.md) of a random type's starting design: any tool, weapon, armor piece, machine part or similar, but never a gun, dish, face or suit module. Open it at the Blueprint Table, change it and print it. Villagers sell more blueprints (see [Villagers](Villagers.md#blueprints)). The same chests can hold a [Recipe Card](Prep_Table.md#recipe-cards) in the village's cuisine.
+About 1 chest in 6 in a village house, workshop or temple holds a [blueprint](Blueprint_Table.md) of a random type's starting design: any tool, weapon, armor piece, machine part or similar, except guns, dishes, faces and suit modules. Open it at the Blueprint Table, change it and print it. Villagers sell more blueprints (see [Villagers](Villagers.md#blueprints)). The same chests can hold a [Recipe Card](Prep_Table.md#recipe-cards) in the village's cuisine.
 
 ## Guilds
 
@@ -33,7 +31,7 @@ A guild forms among villagers of one profession who work close together. It post
 
 ### How a guild forms
 
-Three or more villagers of one profession with job sites within 16 blocks of each other form a guild. No block is needed. Jade on a villager shows "Guild of X, N members, tier T".
+Three or more villagers of one profession with job sites within 16 blocks of each other form a guild, in a guild yard or anywhere else. Jade on a villager shows "Guild of X, N members, tier T".
 
 ### What a guild does
 

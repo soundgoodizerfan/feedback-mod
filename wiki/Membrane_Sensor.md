@@ -16,5 +16,3 @@ Link it to a Controller with the [Data Connector](Data_Connector.md#linking-node
 - **Channel 1** reads 1 when any player is within reach, else 0.
 - **Channel 2** reads the strongest loose toxic gas cloud within reach, from 0 up to 1 at the strongest cloud a material gives off.
 - **Channel 3** reads the kind of that cloud: 0.5 for a gas that hangs in the air, 1 for a heavy gas that has settled to the floor (chlorine, sulfur dioxide), 0 when there is none.
-
-The film answers to the volatiles a tired creature gives off, the same ones that draw phantoms to a sleepless player. A creature that does not sleep gives it nothing. It only measures; what a Controller does with the reading is up to the program.

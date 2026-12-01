@@ -1,6 +1,6 @@
 # Heat Exchanger
 
-A wall of tubes that lets heat flow between the two things on either side of it, **from hot to cold**, all the time. It is built from a blueprint.
+A wall of tubes that lets heat flow between the two things on either side of it, **from hot to cold**. It is built from a blueprint.
 
 ## Designing and building
 
@@ -28,7 +28,7 @@ Each type is cut from a different number of stock cells, and the ones that carry
 
 ## Addons
 
-An addon is an optional extra part made from raw stock, added when you assemble the exchanger or afterward on the Engineering Table's [Fit tab](Engineering_Table.md#fit-tab). The exchanger works without it.
+An addon is an optional extra part made from raw stock, added when you assemble the exchanger or afterward on the Engineering Table's [Fit tab](Engineering_Table.md#fit-tab).
 
 - **Fin stack** (plate of a second metal): its conductivity adds 60% of its value to the tubes', so the exchanger carries more heat.
 
@@ -40,12 +40,12 @@ It works with anything that has a temperature: [crucibles](Crucible.md), [furnac
 
 **Thermal shock** is misuse. When its two sides stand more than **600 Tu** apart, the wall cracks, a little more the wider the gap, down to half condition and no further. A cracked wall passes less heat. [Ward](Enchanting_Table.md#on-a-machine) slows the cracking.
 
-There's no power, no switch and no direction to set. Heat always runs downhill. The decisions are **where you put it** and what you build it from.
+It works without power or a switch.
 
 ## Ideas
 
-- **Waste-heat boiler**: put a boiler on the far side of a crucible that's running hot anyway.
-- **Gentle cooling**: bleed heat out of a vessel into a cooler neighbor instead of opening a [Damper](Damper.md).
+- **Waste-heat boiler**: put a boiler on the far side of a hot crucible.
+- **Gentle cooling**: bleed heat out of a vessel into a cooler neighbor, without a [Damper](Damper.md).
 - Cooling through an exchanger counts as cooling for processes like tempering.
 - **Cooling a [Condenser](Condenser.md)**: a condenser only works below boiling. An exchanger between it and the boiler hands the steam's heat back to the boiler.
 

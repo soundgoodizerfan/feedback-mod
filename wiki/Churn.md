@@ -12,7 +12,7 @@ feedback:churn
 
 1. Right-click with a **milk bucket**. The milk pours in and you keep the empty bucket.
 2. Right-click with an **empty hand** to work the dasher. Each stroke knocks on the wood, a little higher in pitch.
-3. On the eighth stroke the barrel empties and gives **2 butter**. The buttermilk is not kept. The butter goes to your inventory, or drops at your feet when it is full.
+3. On the eighth stroke the barrel empties and gives **2 butter**. The butter goes to your inventory, or drops at your feet when it is full.
 
 A barrel holds one bucket at a time.
 

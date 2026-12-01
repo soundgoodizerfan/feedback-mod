@@ -27,7 +27,7 @@ Breaking the bearing puts its piece back into the world as blocks, as a click wo
 
 ## Bearings in finespace
 
-A Rotary Bearing can be a voxel of [finespace](Finespace.md), used with an empty hand. It turns the voxels joined to its front face; the rest of their cell stays. Putting back lands the voxels at the nearest quarter turn. A piece can hold up to 16384 voxels. Several spinning arms fit in one block as long as their voxels never meet. Breaking the voxel puts its voxels back, as a click would.
+A Rotary Bearing can be a voxel of [finespace](Finespace.md), used with an empty hand. It turns the voxels joined to its front face; the rest of their cell stays. Putting back lands the voxels at the nearest quarter turn. A piece can hold up to 16384 voxels. Several spinning arms fit in one block as long as their voxels do not meet. Breaking the voxel puts its voxels back, as a click would.
 
 When the bearing is inside a body, full-size blocks touching the arm join it. Putting back lands them only at turns that put them on the grid; otherwise the message says to turn it back first. A [Joint Link](Joints.md#joint-link) holds another lifted body to a bearing voxel.
 
@@ -43,7 +43,7 @@ Before assembling, **sneak-use** the bearing with an empty hand to cycle its rol
 
 A bearing that is stopped and undriven holds its angle and does not sag. While it is driven or turning, an arm off the hinge's center is a load going up and a help coming down on the rotation run; a held arm pushes nothing.
 
-A hinge drive that sits at its torque cap while the arm does not turn is stalled, and a stalled drive loses condition down to a floor of 30%, which cuts its torque. Time spent running costs nothing. A drive pushing against a held brake wears the brake pad and lowers the brake's grip. See [Wear](Vehicles.md#wear).
+A hinge drive that sits at its torque cap while the arm does not turn is stalled, and a stalled drive loses condition down to a floor of 30%, which cuts its torque. Normal running causes no wear. A drive pushing against a held brake wears the brake pad and lowers the brake's grip. See [Wear](Vehicles.md#wear).
 
 A role 0 bearing whose piece holds a [Tire Hub](Tire.md#tire-hub) is a wheel; see [Wheels](Vehicles.md#wheels). A hub on a body with no bearing turning it is not a wheel.
 

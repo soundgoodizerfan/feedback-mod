@@ -1,6 +1,6 @@
 # Fission Device
 
-A plutonium core inside a shell of conventional explosive, set off by a redstone signal. It is a weapon: one huge blast and a field of radioactive slag.
+A weapon: a plutonium core inside a shell of conventional explosive, set off by a redstone signal. It makes one very large blast and a field of radioactive slag.
 
 ## Crafting
 
@@ -20,4 +20,4 @@ A server switch, **nuclearArms** in the nuclear config file (`feedback-nuclear.t
 
 ## What it does
 
-The device is removed and a very large blast follows, which breaks blocks only where the world's game rules allow blast damage, like any other explosion. The ground around the crater is left as **Core Slag**: it drops nothing and gives off radiation for hours of play ([Radiation](Radiation.md#the-reactor)).
+The device is removed and a very large blast follows, which breaks blocks only where the world's game rules allow blast damage. The ground around the crater is left as **Core Slag**: it drops nothing and gives off radiation for hours of play ([Radiation](Radiation.md#the-reactor)).

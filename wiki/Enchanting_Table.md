@@ -2,17 +2,17 @@
 
 ## What vanilla does
 
-You put an item and some lapis lazuli in the table, spent experience levels, and picked one of three offered enchantments. The offers were rolled: which enchantments and how strong came from the level you spent and a hidden roll, and bookshelves around the table nudged the roll up. The enchantment sat on the whole item.
+You put an item and some lapis lazuli in the table, spend experience levels and pick one of three offered enchantments. The offers are random, set by the level you spend and a hidden roll, and bookshelves around the table raise them. The enchantment sits on the whole item.
 
 ## What Feedback does
 
-Feedback **replaces** the Enchanting Table with its own. It is crafted the same way (a Book, two Diamonds and four Obsidian) and looks the same, with the same low shape (three quarters of a block high). The vanilla table has no recipe. Any vanilla table that appears in the world, in a village or a generated structure or placed by command, turns into Feedback's the next tick.
+Feedback **replaces** the Enchanting Table with its own. It is crafted the same way (a Book, two Diamonds and four Obsidian) and looks the same, with the same low shape (three quarters of a block high). The vanilla table has no recipe. Any vanilla table that appears in the world, in a village or a generated structure or placed by command, turns into Feedback's at once.
 
-Nothing is rolled. Bookshelves matter only as places to keep a **rite** (see [Rites](#rites)). An enchantment is called an **attunement**: a coupling laid onto a single **part**, a pickaxe head, a handle, a chestplate's plate, by writing its name into the part with a pen of light. What it does depends on **which part it sits in** and **what the part is made of**. Some pairings are bad on purpose: Heat on a sword blade sets what you hit alight, but on a handle it sets *you* alight.
+You choose the effect and write it yourself. Bookshelves around the table lower the cost and widen the margin for error, and a chiseled bookshelf among them holds a **rite** (see [Rites](#rites)). An enchantment is called an **attunement**: a coupling laid onto a single **part**, a pickaxe head, a handle, a chestplate's plate, by writing its name into the part with a pen of light. What it does depends on **which part it sits in** and **what the part is made of**. Some pairings harm you: Heat on a sword blade sets what you hit alight, but on a handle it sets *you* alight.
 
 ## The screen
 
-Put one part in the slot: a shaped part, or raw stock that some tool takes as a part (a rod, a grip, a bone). Any part can be attuned, hot or cold. A part you have just heated in a [furnace](Furnaces.md) or the [Hearth](Hearth.md) and carried over costs less experience, but it cools while you write and the window closes; a cold part costs full price and takes as long as it needs. The table doesn't heat anything.
+Put one part in the slot: a shaped part, or raw stock that some tool takes as a part (a rod, a grip, a bone). Any part can be attuned, hot or cold. A part you have just heated in a [furnace](Furnaces.md) or the [Hearth](Hearth.md) and carried over costs less experience, but it cools while you write and the window closes; a cold part costs full price and takes as long as it needs.
 
 Pick an effect from the list on the left; an effect with no rite shelved at the table shows as **???**, except the four starters (Edge, Ward, Yield and Hold), which work at level 1 without one. Each row shows what the effect does on the part's role in its tooltip; a dimmed row does nothing on this part or finds no room on it, and a gold pip marks an effect the part already has. Each row's tooltip also names the [element](#elements-and-capacity) it loads.
 
@@ -28,8 +28,8 @@ A line on the screen reads **Cost -N%**, the discount the room gives. With a kno
 
 On the right of the screen is the **pad**, with the part's heat beside it.
 
-- **The pad:** the effect's name is written in the table's script, the same alphabet vanilla's enchanting table floats over its book. One letter shows at a time as a constellation of glowing stars. Hold the left mouse button over the pad and drag the pen through the stars to light them; lift the pen for a moment and the letter is finished, shrinks into the margin (gold when it was written well) and the next letter appears. The pen follows the mouse rather than sitting on it, and the part's material decides how: a stiff stock drags and rounds corners, a hard stock only marks under a firm, fast hand, and a forgiving stock lets a stroke stray and still count. A bar of **ink** at the pad's edge runs down as the pen marks, and with none left the pen marks nothing, so a wandering hand runs dry before the word is done. Effects with a mirror show a **Flip** box: tick it to write the word reversed. The result lands as a stamp, and the written word stays until the next Begin.
-- **Heat:** a hot part cools while you write, at the usual 1.5 Tu a tick. The gold stretch is its **attuning window**. The pen only marks while the part is inside it. Above it nothing happens yet; below it (the lock) the part locks and the result is judged as it stands. Press **Commit** to stop early. A session is never longer than 20 seconds.
+- **The pad:** the effect's name is written in the table's script, the same alphabet vanilla's enchanting table floats over its book. One letter shows at a time as a constellation of glowing stars. Hold the left mouse button over the pad and drag the pen through the stars to light them; lift the pen for a moment and the letter is finished, shrinks into the margin (gold when it was written well) and the next letter appears. The pen trails the mouse, and the part's material decides how: a stiff stock drags and rounds corners, a hard stock only marks under a firm, fast hand, and a forgiving stock lets a stroke stray and still count. A bar of **ink** at the pad's edge runs down as the pen marks, and with none left the pen marks nothing. Effects with a mirror show a **Flip** box: tick it to write the word reversed. The result lands as a stamp, and the written word stays until the next Begin.
+- **Heat:** a hot part cools while you write, about 30 Tu a second. The gold stretch is its **attuning window**. The pen only marks while the part is inside it. Above it nothing happens yet; below it (the lock) the part locks and the result is judged as it stands. Press **Commit** to stop early. A session lasts at most 20 seconds.
 
 ### How the pen answers
 
@@ -37,7 +37,7 @@ Each material has its own attuning point, lock, coercive field, loop width and l
 
 ### Hot or cold
 
-A cold part is held: the window never closes, the pen is steady, and it costs the full 30. A hot part is cheaper, but it cools as you write; the hotter it starts, the cheaper it is, and the more the pen shakes at the hot end. When it cools to its lock the session ends and the word is judged as far as you got. Reheating an attuned part past its attuning point erases what you wrote.
+A cold part is held: the window stays open, the pen is steady, and it costs the full 30. A hot part is cheaper, but it cools as you write; the hotter it starts, the cheaper it is, and the more the pen shakes at the hot end. When it cools to its lock the session ends and the word is judged as far as you got. Reheating an attuned part past its attuning point erases what you wrote.
 
 ## The result
 
@@ -49,7 +49,7 @@ The written word is graded on how well it matches the effect's name, letter by l
 | Within the band | one level lower |
 | Past the band, within one and a half bands | two levels lower, **one flaw** |
 | Past that, within two bands | two levels lower, **two flaws** |
-| Further, or the pen never marked | **nothing**. The part is never destroyed, but the experience is spent. |
+| Further, or the pen marked nothing | **nothing**. The part survives, and the experience is spent. |
 
 Flaws make a part weaker, as with [forging](Hammer.md). Some effects also add a flaw per level, or take one away, as part of what they do. The level is then lowered if the part has no [room](#writing-past-capacity) for it.
 
@@ -128,7 +128,7 @@ Each effect does something different on a different **role** (the part's place i
 | **Yield** | more from what it breaks or kills; armor adds to experience orbs | **Intact**: breaks blocks out whole |
 | **Hunger** | restores food on a kill, costs hunger per blow; armor cuts hunger burn | **Famine**: drains food from a player hit, weakens a mob |
 | **Echo** | repeats each blow a beat later at a share of damage | **Lag**: each swing lands a few seconds after it is struck; armor delays part of each hit |
-| **Charge** | blows build charge, released on a sneak-use blow; too much arcs through you unless the handle insulates | **Drain**: handle bleeds charge, never arcs you |
+| **Charge** | blows build charge, released on a sneak-use blow; too much arcs through you unless the handle insulates | **Drain**: handle bleeds charge, so it does not arc through you |
 | **Grudge** | damage you take is stored as charge | **Calm**: it bleeds charge away |
 | **Reservoir** | holds experience points: 60 per level of the effect, at a level set by the part's material (sneak-use in the air moves up to 20 points from whoever stands at the higher level to whoever stands at the lower; a Creative XP source fills it up to the source's level; seated in a Crystal Holder it joins the [XP network](Experience.md)) | none |
 | **Bloom** | a swing at the ground grows crops and grass; boots do it as you walk | **Reap**: harvests and replants ripe crops |
@@ -211,18 +211,14 @@ A machine's parts are attuned at the table like a tool's, and a built machine's 
 | **Pack** / **Lone** | A stroke hits harder for each other attuned machine within a few blocks (Pack) or when none stands near (Lone) | the same heads |
 | **Piezo** | Each stroke of a seated head, and each knock beat of an engine, charges a Leyden jar or battery beside the machine a little | the same heads, Pistons |
 | **Gauge** | Tells whoever stands near, in words, how hard each stroke landed | the same heads, Pistons |
-| **Yield** | A pivot mast head with Fortune doubles the loot of the blocks it breaks, one with Intact breaks them out whole | [Pivot Mast](Pivot_Mast.md) head |
+| **Yield** | With Yield, a pivot mast head doubles the loot of the blocks it breaks; with Intact, it breaks them out whole | [Pivot Mast](Pivot_Mast.md) head |
 | **Recall** | A seated head goes to whoever breaks the machine, or the nearest player when it is blown up, instead of falling loose | hammer, press and mast heads |
 | **Hunger** | A working machine feeds the saturation of players within a few blocks | seated heads |
 | **Famine** | A working machine takes strength from players within a few blocks and weakens hostile mobs there | seated heads |
 
-### Around the machine
-
-These act on the world near a running machine, every 2 seconds or so. A machine that wears acts only while it runs; Mend, Reservoir and Grudge work either way.
-
 ### Paying for attunements
 
-Mend, Bait, Spook, Bloom, Reap, Ring, Bane and Heat on a crucible wall cost experience, drawn from a reservoir: first a **Reservoir** attunement on the machine itself, then any [XP wire, Crystal Holder or Crystal Bank run](Experience.md#drawing-from-a-run) touching the machine. A player standing near pays nothing. Each effect needs the run to stand at a minimum level, shown here by effect:
+Mend, Bait, Spook, Bloom, Reap, Ring, Bane and Heat on a crucible wall cost experience, drawn from a reservoir: first a **Reservoir** attunement on the machine itself, then any [XP wire, Crystal Holder or Crystal Bank run](Experience.md#drawing-from-a-run) touching the machine. Each effect needs the run to stand at a minimum level, shown here by effect:
 
 | Effect | Run level |
 | --- | --- |
@@ -230,9 +226,13 @@ Mend, Bait, Spook, Bloom, Reap, Ring, Bane and Heat on a crucible wall cost expe
 | Bait, Spook, Bloom, Reap, Ring, Bane | 10 |
 | Heat (Crucible Shell) | 15 |
 
-Below that level, or with the run empty, the attunement is quiet and nothing is lost. A draw shows as a soft green glyph particle and a chime. Jade on the machine reads *Attunement drawing*, *Attunement quiet: no experience reaches it* or *Attunement quiet: the run stands too low*. Effects that only shape the figure, such as scaling, are free.
+Below that level, or with the run empty, the attunement is quiet and nothing is lost. A draw shows as a soft green glyph particle and a chime. Jade on the machine reads *Attunement drawing*, *Attunement quiet: no experience reaches it* or *Attunement quiet: the run stands too low*. Effects that only change a machine's figures cost nothing.
 
 An attuned machine on a moving [vehicle](Vehicles.md) body (an engine, a propeller and the like) works the same way: it draws from a Crystal Holder, Crystal Bank or XP wire riding on that vehicle, and the effects that act on the world (Bait, Spook, Bloom, Reap, Ring, Bane, wall Heat) act where the vehicle is.
+
+### Around the machine
+
+These act on the world near a running machine, every 2 seconds or so. A machine that wears acts only while it runs; Mend, Reservoir and Grudge work either way.
 
 | Effect | In a machine | Parts |
 | --- | --- | --- |
@@ -360,13 +360,13 @@ A suit module's **casing**, **plating** and **wiring** take the armor effects, r
 
 ## The effect is on the part
 
-Attunements live on the **part**, not the tool. Set an attuned part into a tool and it carries across. **Reheating a part past its attuning point erases its attunements**, so keep the part out of a furnace, crucible or Hearth once it is attuned. A finished tool heated past a part's attuning point loses that part's attunements the same way, judged against each part's own material.
+Attunements live on the **part**. Set an attuned part into a tool and it carries across. **Reheating a part past its attuning point erases its attunements**, so keep the part out of a furnace, crucible or Hearth once it is attuned. A finished tool heated past a part's attuning point loses that part's attunements the same way, judged against each part's own material.
 
-Vanilla enchanted tools that convert into modular gear have their enchantments turned into attunements on the best-fitting parts (Fire Aspect on the blade, never the handle) that hold level 1 within capacity. Each is written at the vanilla level, up to 5, lowered to fit within capacity; one that no part can hold is left off. The vanilla enchantments are removed.
+Vanilla enchanted tools that convert into modular gear have their enchantments turned into attunements on the best-fitting parts (Fire Aspect on the blade) that hold level 1 within capacity. Each is written at the vanilla level, up to 5, lowered to fit within capacity; one that no part can hold is left off. The vanilla enchantments are removed.
 
 ## Rites
 
-A **Rite** names one attunement and carries a quality: **guessed**, **rough**, **fair**, **clean** or **exact**. Keep it in a **chiseled bookshelf** standing where a bookshelf would go around the table (the vanilla ring, two blocks out, with the gap between left clear). A shelved rite makes its attunement available at that table, and is never used up.
+A **Rite** names one attunement and carries a quality: **guessed**, **rough**, **fair**, **clean** or **exact**. Keep it in a **chiseled bookshelf** standing where a bookshelf would go around the table (the vanilla ring, two blocks out, with the gap between left clear). A shelved rite makes its attunement available at that table, and stays on the shelf.
 
 The rite's quality sets the highest level you can write:
 

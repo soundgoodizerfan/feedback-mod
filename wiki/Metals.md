@@ -9,14 +9,14 @@ Fifteen metals have a page of their own: how to get each, what it is good for an
 | [Bronze](Bronze.md) | Bronze | Copper with tin: shafts, bearings and machine plates. |
 | [Lead](Lead.md) | Bronze | Soft and dense; bullets, radiation shielding, batteries. Toxic. |
 | [Zinc](Zinc.md) | Bronze | Makes brass, the Galvanic Cell anode and a protective coat. |
-| [Gold](Gold.md) | Bronze | Soft, dense, never corrodes; holds a wide spread of attunements. |
+| [Gold](Gold.md) | Bronze | Soft, dense, does not corrode; holds a wide spread of attunements. |
 | [Silver](Silver.md) | Bronze | The best conductor; its smite hurts the undead. |
 | [Iron](Iron.md) | Iron | Pure, magnetic iron; ore does not smelt to it directly. |
 | [Steel](Steel.md) | Steel | Iron with carbon: boilers, engines, plates; quench-hardens. |
 | [Stainless Steel](Stainless_Steel.md) | Alloy | Steel with chromium and nickel; does not corrode. |
 | [Nickel](Nickel.md) | Alloy | Magnetic and tough; battery cathode and alloy partner. |
 | [Chromium](Chromium.md) | Alloy | Very hard and brittle; makes steel stainless. |
-| [Aluminum](Aluminum.md) | Alloy | Light and soft; made by electrolysis, never smelted. |
+| [Aluminum](Aluminum.md) | Alloy | Light and soft; made by electrolysis. |
 | [Titanium](Titanium.md) | Alloy | Light, strong and corrosion-proof; stores hydrogen. |
 | [Tungsten](Tungsten.md) | Alloy | The highest melting point; plasma heads and carbide. |
 

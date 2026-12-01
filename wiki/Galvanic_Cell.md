@@ -1,6 +1,6 @@
 # Galvanic Cell
 
-A zinc–copper battery. It's the steady [electricity](Electricity.md) source: **1 A in the LV band**, for as long as its anode lasts. Five cells make a pack that gives MV.
+A zinc–copper battery. It supplies [electricity](Electricity.md) steadily, **1 A in the LV band**, for as long as its anode lasts. Five cells make a pack that gives MV.
 
 ## Building it
 
@@ -22,7 +22,7 @@ The anode has one measure, its **size**, from 20 to 100 percent (50 by default).
 
 ## Using it
 
-Place it touching [Copper Cable](Copper_Cable.md) or a machine. It supplies power straight away, and keeps supplying it until the anode is spent. There's no GUI and no off switch. To turn it off, break it or cut the cable.
+Place it touching [Copper Cable](Copper_Cable.md) or a machine. It supplies power straight away, and keeps supplying it until the anode is spent. It runs whenever it is connected. To stop it, break it or cut the cable.
 
 It's a weak source. One cell runs one [Electromagnet](Electromagnet.md) at full strength. A cell can be drawn up to twice its 1 A, so a second magnet on the same cell still runs; hang a third and all three get two thirds of what they want.
 
@@ -30,7 +30,7 @@ The band comes from how far apart the two electrode metals sit in nobility: a cl
 
 ## Using several
 
-Cells touching the same line pool together and share the load, so two cells feed two magnets about as well as one cell feeds one. They don't *raise* the band, though. Placing more cells side by side won't make a single magnet any stronger than one cell can.
+Cells touching the same line pool together and share the load, so two cells feed two magnets about as well as one cell feeds one. Cells side by side stay in the same band, and a single magnet is only as strong as on one cell.
 
 ### Cell Pack
 
@@ -42,7 +42,7 @@ feedback:galvanic_cell_pack
 
 The pack gives the same 1 A, at its higher band. A higher band carries more energy in each packet, so the pack spends its anode faster for the same current.
 
-If a turning Electrostatic Generator is on the same line, its higher band overrules the cells for as long as the pulse lasts. Jade shows the cells as *"Outbid by a higher band"* during that time. That's normal.
+If a turning Electrostatic Generator is on the same line, its higher band overrules the cells for as long as the pulse lasts. Jade shows the cells as *"Outbid by a higher band"* during that time.
 
 Jade also shows the anode in words: spent, nearly spent, part used or plentiful.
 

@@ -1,6 +1,6 @@
 # Hand Bellows
 
-A bellows you work yourself. No shaft, no power: right-click it and it blows air into whatever it touches. Air makes a fire burn hotter.
+A bellows worked by hand, without a shaft: right-click it and it blows air into whatever it touches. Air makes a fire burn hotter.
 
 ## Crafting
 

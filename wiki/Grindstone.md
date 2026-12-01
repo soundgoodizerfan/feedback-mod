@@ -1,6 +1,6 @@
 # Grindstone
 
-A vanilla block. Feedback keeps its old use and adds a new one.
+A vanilla block that also regrinds the edge of tools and weapons.
 
 ## What vanilla does
 
@@ -8,12 +8,10 @@ Right-click it to open a screen. It strips the enchantments off an item (giving 
 
 ## What Feedback does
 
-Everything above still works. On top of it, the grindstone is where you **regrind the edge** of a [tool or weapon](Tools_and_Weapons.md#edge):
+It does everything above, and it is where you **regrind the edge** of a [tool or weapon](Tools_and_Weapons.md#edge):
 
 - **Sneak and right-click** the grindstone with an edged tool in hand.
 - The edge steps to the next choice: **keen**, **standard**, **blunt**. Keen bites harder and chips sooner; blunt is tougher.
-- Each grind costs **2 points of durability**, and never the last one.
+- Each grind costs **2 points of durability**. A grind cannot take the last point.
 
-The cost is the point. Without it an edge would be a free toggle (keen for the dig, blunt for the walk home), and a choice that costs nothing isn't a choice.
-
-Any block in the `#feedback:grindstones` tag works, so a modpack's grinding block can join. Only things with an edge can be ground: bows, shields, maces and armor have none.
+Bows, shields, maces and armor have no edge to grind.

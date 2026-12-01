@@ -1,6 +1,6 @@
 # Mod Compats
 
-The mods Feedback works with, and what each one gives you. Some are required, some are optional, and Thaumaturge changes nothing without it.
+The mods Feedback works with, and what each one gives you. Some are required and some are optional.
 
 | Mod | Status | What it does for you |
 |---|---|---|
@@ -46,7 +46,7 @@ The mods Feedback works with, and what each one gives you. Some are required, so
 
 ## Flywheel
 
-**Required** on the client. It draws moving machine parts and bodies. A dedicated server does not need it, and it adds no items or screens of its own.
+**Required** on the client. It draws moving machine parts and bodies. A dedicated server does not need it.
 
 ## JEI
 
@@ -54,11 +54,11 @@ The mods Feedback works with, and what each one gives you. Some are required, so
 
 - Cards for thermal processes (melting, smelting, reactions, boiling, quenching, dips, electrolysis, freezing), deformation and removal, alloy mixes, fuels, ore veins and fluid deposits, villager goods, brewing ingredients, soldering, guns and tool and part benches. [Heat](Heat.md) describes the thermal cards.
 - A **Material Stats** card for every material, and a **Separation** card per material that a separator can tell apart. See [Materials](Materials.md). The item box of a stats card lists every item that is the material, from other mods too.
-- Info pages on machines, stations and items that have no recipe card, saying what they do. They never give away a puzzle's answer.
+- Info pages on machines, stations and items that have no recipe card, saying what they do.
 - Crafting cards for recipes that take any material, cycling through every material that fits.
-- Vanilla smelting, blasting and smoking cards, vanilla ores and the vanilla beds are hidden, because Feedback replaces them.
+- Vanilla smelting, blasting and smoking cards, vanilla ores and the vanilla beds are hidden.
 
-The [Engineering Table](Engineering_Table.md) screen and the [Computer](Electric_Controller.md) screen give JEI room: a Computer window in fullscreen hides JEI's lists.
+The [Engineering Table](Engineering_Table.md) screen and the [Computer](Electric_Controller.md) screen leave room for JEI. A Computer window in fullscreen hides JEI's lists.
 
 ## Jade
 
@@ -68,7 +68,7 @@ Readouts follow the instrument rule: a requirement printed on a part shows exact
 
 ## Thaumaturge
 
-**Optional.** With the **Thaumaturge** mod installed (a Thaumcraft port with aspects and a Thaumometer for scanning), nearly every Feedback item carries Thaumaturge aspects, so you can scan it with the Thaumometer. Amounts differ from item to item. [Modular items and parts](#scanning-modular-items-and-parts) are scanned build by build. Without Thaumaturge, nothing changes.
+**Optional.** With the **Thaumaturge** mod installed (a Thaumcraft port with aspects and a Thaumometer for scanning), nearly every Feedback item carries Thaumaturge aspects, so you can scan it with the Thaumometer. Amounts differ from item to item. [Modular items and parts](#scanning-modular-items-and-parts) are scanned build by build.
 
 ### Vanilla items and replacements
 
@@ -84,7 +84,7 @@ Part counts, stock forms, forging quality and wear make no difference: two items
 
 ### Crafted items
 
-Other crafted Feedback items, [Engineering Table](Engineering_Table.md) ones included, add up the aspects of their ingredients, as Thaumaturge does for vanilla crafting. They also carry the aspects of their [function](#machines-and-hardware), even when no ingredient has them: a sensing tool has Sensus (senses).
+Other crafted Feedback items, [Engineering Table](Engineering_Table.md) ones included, add up the aspects of their ingredients, as Thaumaturge does for vanilla crafting. They also carry the aspects of their [function](#machines-and-hardware): a sensing tool has Sensus (senses).
 
 ### Materials
 
@@ -127,7 +127,7 @@ Thaumaturge items that match a Feedback material are read as that material in ev
 - Thaumaturge's thaumium and void swords, pickaxes, axes, shovels, hoes, helmets, chestplates, leggings and boots are converted on the spot into the modular item of that kind, headed or plated in that metal, like vanilla tools (see [Old vanilla tools](Tools_and_Weapons.md#old-vanilla-tools)). Robes and shields are not converted. Other mods' recipes and JEI pages that ask for one of these items accept the converted item too.
 - Greatwood and silverwood logs are wood materials. Greatwood is a dense hardwood that burns long; silverwood is a lighter, pale wood that burns shorter.
 - Cinderpearl is a pyrophoric herb: it burns at a low temperature, short and hot, as fuel.
-- Fabric is cloth, mirrored glass is mirrored glass and tallow is tallow. These three have no items of their own, and anything tagged tallow or animal fat from any mod counts as tallow.
+- Fabric is cloth, mirrored glass is mirrored glass and tallow is tallow. These three have no Feedback items; other mods' tallow and animal fat count as tallow.
 - Flux Goo, Thaumaturge's fluid, is a corrosive acidic sludge with pH 3.
 
 ### Vanilla blocks Feedback replaces
@@ -413,7 +413,7 @@ What the item does adds aspects too:
 | Swords | Aversio (conflict), more with higher attack damage |
 | Launchers | Aversio and Volatus (flight) |
 
-The aspects also show on the item's tooltip, and right-clicking a tube filter with one sets the filter to its first aspect. The item is not an essentia container: nothing can be drawn from it.
+The aspects also show on the item's tooltip, and right-clicking a tube filter with one sets the filter to its first aspect. Essentia cannot be drawn from the item.
 
 Scanning Feedback's entities with the Thaumometer also yields aspects: the robot, the steam cloud, the grenade, the thrown potion bottle, the grapple hook and the thrown weapon.
 
@@ -426,14 +426,14 @@ Thaumaturge tracks **flux** in each chunk. Five Feedback blocks and one item dea
 - The [Essentia Vent](Essentia_Vent.md) bleeds essentia from a full essentia store into the chunk as flux.
 - The [Essentia Adapter](Essentia_Adapter.md) turns essentia from a store into gas. A full tank spills the rest into the chunk as flux.
 - The [Vis Tap](Vis_Tap.md) turns vis from a vis relay network into current. With no load, the vis it cannot hold backs up into the chunk as flux.
-- **Flux rust.** In a chunk whose flux stands well above its base, bare metal machines slowly corrode: [shafts](Shaft.md), [pulleys](Pulleys.md), [dynamotors](Dynamotor.md), [converters](Converter.md), [coils](Heating_Coil.md), [relays](Relay.md), [electromagnets](Electromagnet.md) and [batteries](Battery.md) lose condition, faster the more flux there is. It is the place doing it, not the machine's use. It happens in chunks near a player. A machine whose block wears a [Taint Glaze](Taint_Glaze.md) does not corrode, and neither does anything once a scrubbing bed brings the flux back down.
+- **Flux rust.** In a chunk whose flux stands well above its base, bare metal machines slowly corrode: [shafts](Shaft.md), [pulleys](Pulleys.md), [dynamotors](Dynamotor.md), [converters](Converter.md), [coils](Heating_Coil.md), [relays](Relay.md), [electromagnets](Electromagnet.md) and [batteries](Battery.md) lose condition, faster the more flux there is. It happens in chunks near a player. A machine whose block wears a [Taint Glaze](Taint_Glaze.md) does not corrode, and corrosion stops once a scrubbing bed brings the flux back down.
 - **Flux goo into brine.** 200 mB of Thaumaturge's Flux Goo and 100 mB of [lye](Chemicals.md#lye) in a [Reactor](Reactor.md) make 300 mB of [brine](Chemicals.md#brine). The Reactor wants it cool, 10 to 120 Tu, best near 40.
 
 ### Taint and portable holes
 
 Feedback machines are immune to Thaumaturge's taint: it does not convert them. A portable hole does not take them either.
 
-Core Slag, Crude Pools, Tar Seeps and Soul Seeps count as physical flux for Thaumaturge: they feed a chunk's flux floor and taint outbreaks, where Thaumaturge's options for that are on. Crude Pools, Tar Seeps and Soul Seeps can also be cleared by Thaumaturge's scrubbers. Without Thaumaturge, nothing changes.
+Core Slag, Crude Pools, Tar Seeps and Soul Seeps count as physical flux for Thaumaturge: they feed a chunk's flux floor and taint outbreaks, where Thaumaturge's options for that are on. Crude Pools, Tar Seeps and Soul Seeps can also be cleared by Thaumaturge's scrubbers.
 
 ### Spectrometer and aspects
 
@@ -471,11 +471,11 @@ Drinking a placed Feedback fluid has a cost: **Brine** dehydrates and sickens, a
 
 ### Reading the body
 
-LSO's icon and its word states work as they do without Feedback. While you carry a Feedback temperature instrument (the [Thermometer](Instruments.md#thermometer)), a line **Body: N Tu** shows above the left end of the hotbar. It reads to a tenth of the instrument's step, which is **2.5 Tu** for the Thermometer, and never finer. It is hidden while LSO's own thermometer is worn, which shows its own number.
+LSO's icon and its word states work as they do without Feedback. While you carry a Feedback temperature instrument (the [Thermometer](Instruments.md#thermometer)), a line **Body: N Tu** shows above the left end of the hotbar. It reads to a tenth of the instrument's step, which is **2.5 Tu** for the Thermometer. It is hidden while LSO's own thermometer is worn, which shows its own number.
 
 ## EMI
 
-**Optional.** EMI shows Feedback's JEI cards (see [JEI](#jei)) through EMI's own JEI bridge, so the recipe, process and info pages appear in EMI's browser. Feedback has no EMI plugin of its own, and none for REI or WTHIT; Jade is the block readout it supports.
+**Optional.** EMI shows Feedback's JEI cards (see [JEI](#jei)) through EMI's own JEI bridge, so the recipe, process and info pages appear in EMI's browser.
 
 ## Iris
 
@@ -483,11 +483,11 @@ LSO's icon and its word states work as they do without Feedback. While you carry
 
 ## Serene Seasons
 
-**Optional.** With Serene Seasons installed, the season shifts the Overworld's [room temperature](Heat.md#room-temperature) for every vessel and workpiece there: winter is **15 Tu** colder, autumn **4 Tu** colder, spring unchanged and summer **4 Tu** warmer. The room never goes above 60 Tu or below 0 Tu. A kiln or crucible loses heat faster in a winter room and a little slower in a summer one. The Nether and the other dimensions keep their own figures.
+**Optional.** With Serene Seasons installed, the season shifts the Overworld's [room temperature](Heat.md#room-temperature) for every vessel and workpiece there: winter is **15 Tu** colder, autumn **4 Tu** colder, spring unchanged and summer **4 Tu** warmer. The room stays between 0 and 60 Tu. A kiln or crucible loses heat faster in a winter room and a little slower in a summer one.
 
 ## Other mods' foods
 
-Any food from another mod (an item that is edible and is not from Minecraft or Feedback) keeps, spoils and feeds through the [Food](Food.md) state model. Its keeping figures come from its nutrition: a heartier food is drier, and a sweeter food holds more fat. An item tagged as a fruit, vegetable, raw meat or grain also counts when it has no food value of its own: pots and skillets take it, a fruit carrying sugar and vitamins, a vegetable vitamins and a meat protein. Each potion effect on the food becomes every [perk](Food.md#food-perks) that grants that effect, so a foreign food with night vision shows the Night Sight perk and acts like it. It has no other compounds, and cooking it yields nothing. A material file for the item overrides these figures.
+Any food from another mod (an item that is edible and is not from Minecraft or Feedback) keeps, spoils and feeds through the [Food](Food.md) state model. Its keeping figures come from its nutrition: a heartier food is drier, and a sweeter food holds more fat. An item tagged as a fruit, vegetable, raw meat or grain also counts when it has no food value of its own: pots and skillets take it, a fruit carrying sugar and vitamins, a vegetable vitamins and a meat protein. Each potion effect on the food becomes every [perk](Food.md#food-perks) that grants that effect, so a foreign food with night vision shows the Night Sight perk and acts like it. It carries no other food compounds and has no cooked form.
 
 ## Inventory Sorter and Inventory Profiles Next
 
@@ -499,7 +499,7 @@ With Inventory Sorter installed, a sort merges stacks of one food whose states a
 
 ## Simple Voice Chat
 
-**Optional.** With Simple Voice Chat installed on the server and for players, holding the talk key on a [Radio Set](Radio_Set.md) sends your voice to everyone holding a set on the same band, and replaces your proximity voice while you talk. Without it a set still tunes and carries [room sound](Radio_Set.md#room-sound), and no voice.
+**Optional.** With Simple Voice Chat installed on the server and for players, holding the talk key on a [Radio Set](Radio_Set.md) sends your voice to everyone holding a set on the same band, and replaces your proximity voice while you talk. Without it a set still tunes and carries [room sound](Radio_Set.md#room-sound) only.
 
 ## LambDynamicLights
 
@@ -507,7 +507,7 @@ With Inventory Sorter installed, a sort merges stacks of one food whose states a
 
 ## Xaero's Minimap
 
-**Optional.** With Xaero's Minimap installed, every [Survey Meter](Instruments.md#survey-meter) reading pins to the map. The pins sit in a waypoint set named **Feedback survey**, one yellow waypoint for each line the meter read: each kind of ore, oil, and the Thaumaturge field anomaly. A pin marks where most of that kind lies, rounded to 8 blocks, not the exact block. The next reading clears the set and fills it again, and a reading that finds nothing leaves it empty.
+**Optional.** With Xaero's Minimap installed, every [Survey Meter](Instruments.md#survey-meter) reading pins to the map. The pins sit in a waypoint set named **Feedback survey**, one yellow waypoint for each line the meter read: each kind of ore, oil, and the Thaumaturge field anomaly. A pin marks where most of that kind lies, rounded to 8 blocks. The next reading clears the set and fills it again, and a reading that finds nothing leaves it empty.
 
 ## Applied Energistics 2
 
@@ -518,9 +518,9 @@ With Inventory Sorter installed, a sort merges stacks of one food whose states a
 | **Certus Quartz** | A quartz-like piezo crystal | ehv | 1.0 |
 | **Fluix** | A weaker mixed crystal | hv | 0.7 |
 
-Certus Quartz and Fluix crystals and dusts count as their material. Their blocks, buds and ores do not. Using one opens the material's stats card in JEI, whose item box lists it. Without Applied Energistics 2, neither material exists. Their [attunement capacities](#capacities-of-their-materials) are listed with the other mods' materials.
+Certus Quartz and Fluix crystals and dusts count as their material. Their blocks, buds and ores do not. Using one opens the material's stats card in JEI, whose item box lists it. Their [attunement capacities](#capacities-of-their-materials) are listed with the other mods' materials.
 
-AE2's own fluid cells already hold Feedback's fluids and gases. Feedback adds nothing for AE2 network storage: it is not part of Feedback's own logistics.
+AE2's fluid cells hold Feedback's fluids and gases.
 
 ## KubeJS
 
@@ -548,7 +548,7 @@ The shaped recipes the [Crafting Table](Crafting_Table.md) makes from parts are 
 
 ## Artifacts
 
-**Optional.** With Artifacts installed, each of its 48 items (everything but the Mimic Spawn Egg) has an [Engineering Table](Engineering_Table.md#engineering-recipes) recipe. Crafting is a second route: the items also turn up as loot, as Artifacts places them. JEI shows each recipe with its hand tool, [fasteners](Fasteners.md) and treatise. A recipe that spends fasteners takes screws.
+**Optional.** With Artifacts installed, each of its 48 items (everything but the Mimic Spawn Egg) has an [Engineering Table](Engineering_Table.md#engineering-recipes) recipe. The items also turn up as loot, as Artifacts places them. JEI shows each recipe with its hand tool, [fasteners](Fasteners.md) and treatise. A recipe that spends fasteners takes screws.
 
 Every recipe needs one [treatise](Treatise.md) volume held:
 
@@ -618,7 +618,7 @@ What a part of each holds of the seven [attunement elements](Enchanting_Table.md
 - Witherite is the best electrical conductor of the five. Its Radiant perk comes without [radioactivity](Radiation.md).
 - Ignitium's Fire aspect burns a bare hand holding an Ignitium part, with a flame of **1400 Tu** ([why](Material_Perks.md#why-fire-aspect-burns-you)).
 - The Black Steel sword and tools convert to modular items. The Black Steel Targe counts as Black Steel and stays a targe.
-- Cataclysm's Cursium and Ignitium gear, the Ignitium elytra chestplate among it, stays Cataclysm's own items with their own abilities.
+- Cataclysm's Cursium and Ignitium gear, the Ignitium elytra chestplate among it, is not converted and keeps its own abilities.
 
 ## Born in Chaos
 
@@ -628,7 +628,7 @@ What a part of each holds of the seven [attunement elements](Enchanting_Table.md
 |---|---|---|---|---|---|---|---|
 | **Dark Metal** | 40 | 25 | 22 | 9.0 | 1800 | 3 | Smite |
 
-The Dark Metal armor and the Sharpened Dark Metal Sword stay Born in Chaos's own items with their own abilities.
+The Dark Metal armor and the Sharpened Dark Metal Sword are not converted and keep their own abilities.
 
 ## Thaumic Bases
 
@@ -656,7 +656,7 @@ Both insulate to **HV**.
 
 ## Energy Fitting
 
-The [Energy Fitting](Energy_Fitting.md) is the one place Forge Energy (FE) leaves a Feedback electrical line. Placed against another mod's machine that takes FE, it hands that machine FE made from the line's current, at a loss. Nothing else in Feedback gives or takes FE.
+The [Energy Fitting](Energy_Fitting.md) is the only Feedback block that exchanges Forge Energy (FE). Placed against another mod's machine that takes FE, it hands that machine FE made from an electrical line's current, at a loss.
 
 ## Aether
 
@@ -678,7 +678,7 @@ The [Energy Fitting](Energy_Fitting.md) is the one place Forge Energy (FE) leave
 
 ## Other mods
 
-Every Feedback fluid and gas is published under the common fluid tags, so other mods' pumps and tanks accept them. Gases lighter than air are tagged `c:gaseous`, and each fluid has a tag of its own named for it, such as `c:molten_copper`.
+Other mods' pumps and tanks accept Feedback's fluids and gases, which carry the common fluid tags.
 
 ### Vanilla blocks in other mods' recipes
 
@@ -699,4 +699,4 @@ Other mods' recipes that ask for one of these vanilla blocks accept Feedback's b
 | Comparator | Fill Gauge |
 | Redstone Lamp | Glowstone Lamp |
 
-The biome lists for oil, evaporite and emerald deposits also accept other mods' biomes through the common biome tags (`c:is_desert`, `c:is_plains`, `c:is_mountain`). Ore that generates in Nether stone also generates in other mods' stone tagged `c:netherrack`.
+Oil, evaporite and emerald deposits also generate in other mods' deserts, plains and mountains. Ore that generates in Nether stone also generates in other mods' netherrack-type stone.

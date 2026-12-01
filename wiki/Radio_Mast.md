@@ -1,6 +1,6 @@
 # Radio Mast
 
-The base end of a radio link to a [robot](Robots.md). Paired with a robot that carries a Robot Radio, it lets an ordinary [Controller](Controller.md) read the robot's senses and hold its actions on or off from a distance, with no wire and no tether.
+The base end of a radio link to a [robot](Robots.md). Paired with a robot that carries a Robot Radio, it lets an ordinary [Controller](Controller.md) read the robot's senses and hold its actions on or off from a distance.
 
 ## Crafting
 
@@ -10,7 +10,7 @@ feedback:robot_mast
 
 ## Using it
 
-The mast is a sink on an [electrical](Electricity.md) line: feed it and it listens. Unpowered, it hears nothing.
+The mast is a sink on an [electrical](Electricity.md) line and listens only while powered.
 
 1. Build a robot with a **Robot Radio** part (see [Robots](Robots.md#the-radio)).
 2. Right-click the mast with the [Data Connector](Data_Connector.md) to select it.
@@ -30,7 +30,7 @@ The robot works its actions as a hand-programmed robot does, so one base Control
 
 The link reaches farther the more current the mast is fed, up to a limit that rises with the line's band ([Electricity](Electricity.md#bands-and-amps)). A starved mast reaches less.
 
-Out of range, or in noise, the mast hears nothing: every reading is zero and every action the Controller held is let go. Nothing is refused; the robot just stops hearing.
+Out of range, or in noise, the mast hears nothing: every reading is zero and every action the Controller held is let go.
 
 **Sparks drown the link.** An [Arc Head](Arc_Furnace.md#the-arc-head) within a few blocks of the robot or of the mast is noise.
 

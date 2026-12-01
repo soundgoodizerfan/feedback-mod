@@ -1,6 +1,6 @@
 # Swage Block
 
-A cast block of one metal that sits in the die slot of a [Smithing Table](Smithing_Table.md) or [Anvil](Anvil.md) and lets you hammer an ingot into a rod by hand. Every metal makes its own, named for it (for example *Iron Swage Block*).
+A cast block of one metal that sits in the die slot of a [Smithing Table](Smithing_Table.md) or [Anvil](Anvil.md) and lets you hammer an ingot into a rod by hand. Each metal has its own, named for it (for example *Iron Swage Block*).
 
 ## Crafting
 
@@ -14,7 +14,7 @@ Molten metal of any kind freezes into that metal's Swage Block ([Casting](Castin
 
 ## Using it
 
-Put the swage block in the **Die** slot, left of the hammer slot. With a [Hammer](Hammer.md) in the hammer slot and an ingot in the center, the fan's **Hammer out** node becomes **Swage Rod**. Click it and play the same [work session](Smithing_Table.md#work-sessions) as for a plate: set-up, the hot-metal pull, charged blows or **Auto**. Swaging an ingot into a rod takes more work than rolling one in the [Rolling Mill](Rolling_Mill.md#using-it), which still makes rods.
+Put the swage block in the **Die** slot, left of the hammer slot. With a [Hammer](Hammer.md) in the hammer slot and an ingot in the center, the fan's **Hammer out** node becomes **Swage Rod**. Click it and play the same [work session](Smithing_Table.md#work-sessions) as for a plate: set-up, the hot-metal pull, charged blows or **Auto**. Swaging an ingot into a rod takes more work than rolling one in the [Rolling Mill](Rolling_Mill.md#using-it).
 
 With the die slot empty, **Hammer out** works on the flat anvil face as usual.
 

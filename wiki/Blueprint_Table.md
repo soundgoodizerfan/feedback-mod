@@ -17,7 +17,7 @@ Right-click it to open the board. The item is drawn as a **diagram**: each part 
   - The **Shape** page opens with a **Moves** line naming the figures that differ between the part's variants. Below it come tabs for the head kinds (on hafted heads) and a scrollable list with one row per variant (a rapier blade, a hatchet head), each showing a turning render of the part in the chosen material and the variant's name. The variant drawn is open: its description is indented under the name (ending in an ellipsis when it is too long for the list) and, under that, come the part's steppers (count, the edge, and axes such as edge length or head size). Hover any row to read its full description in a tooltip and to see the figures it would give on the bars; click a row to draw that variant. Right-click in the list to shut the open row so every row shows only its name; right-click again, or click a variant, to open one again.
   - The **Material** page holds a **search box** (it matches a material's name, its kind and its traits) and a scrolling grid of **material swatches** for the materials that fit the part, filling the panel. Each swatch is a cell showing the part's own item in that material, turning under the pointer. Hover one for a card with the material's name, its kind and up to six figures the whole design would gain (green up arrow) or lose (red down arrow) with it, the biggest change first. A material the part cannot take says so in red on its card. Hovering a part's role in the diagram prints **Takes:** (the shapes) and **Needs:** (the properties) for its slot, and holding Shift shows the thresholds; see [What a Part Slot Takes](What_a_Part_Slot_Takes.md). A part made of several materials shows a slot picker first. With only one material that fits, the swatches and the search box are hidden.
 
-  A material the part cannot be made from (a [Battery](Battery.md)'s plates need a metal whose plates take a charge, such as lead) is not listed.
+  Only materials the part can be made from are listed (a [Battery](Battery.md)'s plates need a metal whose plates take a charge, such as lead).
 - **Required parts.** A type cannot be printed until every part it cannot be made without is drawn (a gun needs a receiver, a barrel, a trigger and a grip; a hafted tool needs a head, a handle and a binding, except a hammer head, which a machine takes on its own). The list beside the figures names what is missing.
 - **Paint a part** by carrying a material item on the cursor and clicking the part. A **sample** item in the sample slot sets the selected part's material once.
 - **Dashed + slots** are optional parts the type could take (a tip, a guard...). Click one to add the part, and use the **x** on a part's box in the diagram to take it off again. Which parts a type can take, and how long its handle is, follow from what you have drawn.
@@ -34,7 +34,7 @@ A gun's name (pistol, rifle, shotgun...), read from its parts, is shown beside t
 
 ### Figures
 
-The sheet shows the design's figures as **one list of bars**, and only the figures that matter for the type drawn (a pickaxe does not list armor figures). The list scrolls, so no figure is cut off. The selected part's own figures come first. Machine numbers are bars like the rest, each with a short label (an engine's cylinders, displacement, torque and redline, a gearbox's gears, a propeller's disc, a dynamotor's rpm, a tank's room, a belt's grip). Fitted attachments and chosen variants add their own figures too: a stock or bipod adds brace figures, an armor servo adds drive and loss. Bars show, for a battery: cells, the band it is rated and its capacity in Eu; for a backpack: slots, carry rating, mounting points left and store slots; for a [bed](Bed.md): comfort and warmth; for a belt: its grip on cargo and the hottest cargo it carries. Figures that are words, ranks or yes/no (a pulse gun's voltage band rating, a divergent nozzle) stay text rows at the end of the list; they sort by rank like the bars. Qualities and adjectives the design earns sit along the bottom edge.
+The sheet shows the design's figures as **one scrolling list of bars**, holding the figures that matter for the type drawn. The selected part's own figures come first. Machine numbers are bars like the rest, each with a short label (an engine's cylinders, displacement, torque and redline, a gearbox's gears, a propeller's disc, a dynamotor's rpm, a tank's room, a belt's grip). Fitted attachments and chosen variants add their own figures too: a stock or bipod adds brace figures, an armor servo adds drive and loss. Bars show, for a battery: cells, the band it is rated and its capacity in Eu; for a backpack: slots, carry rating, mounting points left and store slots; for a [bed](Bed.md): comfort and warmth; for a belt: its grip on cargo and the hottest cargo it carries. Figures that are words, ranks or yes/no (a pulse gun's voltage band rating, a divergent nozzle) stay text rows at the end of the list; they sort by rank like the bars. Qualities and adjectives the design earns sit along the bottom edge.
 
 Machine parts give more figures:
 
@@ -54,8 +54,8 @@ Machine parts give more figures:
 - **Machine heads:** how much the head wears per 1000 St of overload (per Wu ground, for a wheel); see [Machine Heads](Machine_Heads.md#wear).
 - **Lined or surfaced blocks:** how long a corrosive liquid takes to eat through; the lining's corrosion resistance sets it.
 
-- The figures follow the part: a sword lists no dig speed, and a file, drill, knife or screwdriver head lists no damage, impact or bite. Each hafted head lists its own.
-- **Part sizes** (length, width, head size, limb length, face size, bore and the like) show as plain lines. They are set by the steppers, not by the material, so they cannot be sorted by.
+- Each hafted head lists its own figures.
+- **Part sizes** (length, width, head size, limb length, face size, bore and the like) show as plain lines. The steppers set them, and clicking one does not sort.
 - Further lines name what a type does with its numbers:
   - A hammer shows the share of a hand-forging blow it carries, its head mass and the size of its striking face.
   - A blade shows how well it stabs and how well it swings.
@@ -82,13 +82,13 @@ Every row behaves the same way:
 - **Click a row** to sort the material swatches by that figure, using the figure the whole design would have with each material. The first click puts the highest first, a second click the lowest first, a third click turns the sort off. The sorted figure's label turns the accent color. Rows the selected part does not move are dimmed and do not sort.
 - **Pin** keeps a draft: each pinned draft puts its own colored mark on every row to compare against, up to three. Click a pinned draft to open it, Shift-click to drop it.
 
-A blueprint's tooltip lists the same figures. Blueprints stack to sixteen. The table offers exactly what a [crafting grid](Tools_and_Weapons.md#putting-one-together) can assemble, because it asks the same rules: if a drawing is on the sheet, those parts put together at the [Engineering Table](Engineering_Table.md) make that tool. Heat and forging flaws are not part of a drawing: a blueprint is paper, and flaws are what forging adds. Requirements and blueprints are free; what a finished piece *has* still costs an instrument ([Balance Scale](Instruments.md#balance-scale), [Scratch Files](Instruments.md#scratch-file-set)).
+A blueprint's tooltip lists the same figures. Blueprints stack to sixteen. Parts that match a drawing on the sheet make that item when [put together](Tools_and_Weapons.md#putting-one-together) or assembled at the [Engineering Table](Engineering_Table.md). A drawing's figures leave out heat and forging flaws and need no instrument; reading a finished piece's figures takes one ([Balance Scale](Instruments.md#balance-scale), [Scratch Files](Instruments.md#scratch-file-set)).
 
-**Print**, at the bottom right, turns a sheet of paper in the paper slot into a **Blueprint** carrying the design and its figures. The pinned drafts print onto the paper too, and come back as pins when you put the Blueprint back in the slot to open it for drawing again. The table keeps nothing; the paper, the source blueprint, the samples and the test round come back to you when you close it.
+**Print**, at the bottom right, turns a sheet of paper in the paper slot into a **Blueprint** carrying the design and its figures. The pinned drafts print onto the paper too, and come back as pins when you put the Blueprint back in the slot to open it for drawing again. Closing the table returns the paper, the source blueprint, the samples and the test round to you.
 
 ### Round test
 
-The **test round slot** on the bottom row, between the sample slot and the copy slot, takes a cartridge. With a gun drawn on the board, a **Round test** plaque shows the drawing worked out against that round on paper: the parts exactly to drawing, in ideal conditions. Nothing is fired and nothing is measured, so the figures are exact and need no instrument. The real gun's figures still come off the item with an [instrument](Instruments.md).
+The **test round slot** on the bottom row, between the sample slot and the copy slot, takes a cartridge. With a gun drawn on the board, a **Round test** plaque shows the drawing worked out against that round on paper: the parts exactly to drawing, in ideal conditions. The figures are exact and need no instrument. A built gun's figures are read from the item with an [instrument](Instruments.md).
 
 The plaque lists:
 
@@ -100,7 +100,7 @@ The plaque lists:
 - **Heat:** what each shot adds to the barrel and how much the barrel sheds a second, in Tu.
 - **Damage:** the most one hit can be worth, the muzzle Work at 10 Work per damage with every bit landing. The round's shape and the target take their share of it.
 
-A round the drawn gun cannot fire says why in red instead of the figures: a shot charge does not fire from a rifled bore, a bore that is not the round's does not chamber it, or the round cannot be fired from this gun. The round is never spent.
+A round the drawn gun cannot fire says why in red instead of the figures: a shot charge does not fire from a rifled bore, a bore that is not the round's does not chamber it, or the round cannot be fired from this gun. Testing does not use up the round.
 
 ### Copying
 
@@ -112,7 +112,7 @@ Blueprints and Blueprint Books on a [Treatise Shelf](Treatise.md#treatise-shelf)
 
 A [Computer](Electric_Controller.md#apps) can run the same board as the **Blueprint App Disk**, in the desktop's colors. It cannot print onto paper and has no sample slot.
 
-The [Prep Table](Prep_Table.md#recipe-tab) has a Recipe tab that reads a dish the same way; the Blueprint Table itself does not draw dishes.
+The [Prep Table](Prep_Table.md#recipe-tab) has a Recipe tab that reads a dish the same way.
 
 ### Suit modules
 
@@ -134,7 +134,7 @@ A drawing with a motor, controller or cell predicts power as if a middling one w
 
 ## Schools
 
-Some **parts** and **shapes** belong to a school too (the servos of a powered suit need Robotics Treatise I): they are offered only while you hold the volume. A type that belongs to a **school** is drawn here only while you hold the right numbered volume of that school's [treatise](Treatise.md); each volume is a subject of its own. Press **Print** without it and the table says which volume the type takes. A volume's types are left out of the type row and list while you do not hold it, and the treatise's tooltip lists what it opens. A treatise counts as held when it lies loose in your inventory, sits inside a [Treatise Binder](Treatise.md#treatise-binder-and-shelf) in your inventory, or sits in a [Treatise Shelf](Treatise.md#treatise-binder-and-shelf) touching the table. It is kept, never used up.
+Some **parts** and **shapes** belong to a school too (the servos of a powered suit need Robotics Treatise I): they are offered only while you hold the volume. A type that belongs to a **school** is drawn here only while you hold the right numbered volume of that school's [treatise](Treatise.md); each volume is a subject of its own. Press **Print** without it and the table says which volume the type takes. A volume's types are left out of the type row and list while you do not hold it, and the treatise's tooltip lists what it opens. A treatise counts as held when it lies loose in your inventory, sits inside a [Treatise Binder](Treatise.md#treatise-binder-and-shelf) in your inventory, or sits in a [Treatise Shelf](Treatise.md#treatise-binder-and-shelf) touching the table. It is kept after use.
 
 | Volume | Types |
 | --- | --- |
@@ -165,7 +165,7 @@ Every other type (tools, armor, backpack, bed, thermal store, pump, lamp, belt a
 
 ## What a blueprint is for
 
-A blueprint is a **drawn fit**: a specification that the [Engineering Table](Engineering_Table.md) judges an assembly against. It is never required to build anything.
+A blueprint is a **drawn fit**: a specification that the [Engineering Table](Engineering_Table.md) judges an assembly against. It is optional.
 
 - Put it in the Engineering Table's blueprint slot (a [Blueprint Book](#blueprint-book) works too) with the parts in the grid. A part whose material lies inside the properties the drawing names (strength, hardness, conductivity, insulation, density) fits clean. Another material still builds, and the item is marked **off the drawing**.
 - Each axis (a bore, a wall, a length) has a target. Parts built to a blueprint may be off by 5% of the axis range; past that the item takes a **fit flaw** (looser joints, and for a gun a wider spread). Without a blueprint the parts are judged against each other at 20%.
@@ -182,9 +182,9 @@ Operators can make a blueprint of the item in their hand with `/feedback bluepri
 
 ## Naming, credit and the checklist
 
-The table has a **title** field: what you type goes on the printed blueprint, with a credit, **Designed by** your name (the table writes it, you cannot sign someone else's). Both show on the blueprint's tooltip. A copy keeps them. A thing made to the drawing is named by the title, whoever makes it, and carries the credit in its tooltip; if it departs from the drawing, the credit goes. Keys typed in the field stay in the field: the inventory key does not close the table while you type.
+The table has a **title** field: what you type goes on the printed blueprint, with a credit, **Designed by** your name (the table writes your name). Both show on the blueprint's tooltip. A copy keeps them. A thing made to the drawing is named by the title, whoever makes it, and carries the credit in its tooltip; if it departs from the drawing, the credit goes. Keys typed in the field stay in the field: the inventory key does not close the table while you type.
 
-A blueprint is never required and gates nothing; it gives the credit and a **recipe card**. Right-click a blueprint to open the card, a wide window that grows with your screen. It lists the steps in order, numbered 1., 2. and so on, with each part's materials, shapes and axis values. A step shows a green **[x]** when your inventory holds a matching part and **[ ]** when it does not. A row too long for the window scrolls across as a marquee; hover it for the full text and a line saying either "You carry a matching part." or "Make this part, then fit it to the tool." The footer reads "Steps in order. [x] = carried." The card never refuses to work for a missing material.
+A blueprint also gives a **recipe card**. Right-click a blueprint to open the card, a wide window that grows with your screen. It lists the steps in order, numbered 1., 2. and so on, with each part's materials, shapes and axis values. A step shows a green **[x]** when your inventory holds a matching part and **[ ]** when it does not. A row too long for the window scrolls across as a marquee; hover it for the full text and a line saying either "You carry a matching part." or "Make this part, then fit it to the tool." The footer reads "Steps in order. [x] = carried."
 
 A part with **axes** (a chestplate's width, a blade's length) shows steppers on the drawing for the target value of each. A part that is made of several materials (a blade with a harder edge, a scope's lens) also shows a **material stepper** for each slot you choose; the drawing pins those materials. See [Composed Parts](Composed_Parts.md).
 
@@ -198,7 +198,7 @@ A pulse gun's drawing also shows how it fires, in three rows (hover a row for th
 - **N shots from a full battery:** how many pulses a full stock battery of the most cells the receiver takes gives, counting what a tether lead loses in the line.
 - **Bounces off stone: N:** with a coherence lens fitted, how many bounces the pulse makes off stone. Each bounce keeps only the share the surface reflects, and a pulse that has fallen very low stops, so the lining's own bounce count is cut short; stone keeps little, so a pulse survives at most one stone bounce.
 
-The real-world name of the build you are drawing shows beside the type's name: a gun is named by its action and barrel, and armor, blades, shields, bows and electric guns by their shape and the ranges their axes sit in (a cuirass, a rapier, a tower shield, a Railcannon). A build with no recognised name shows none here; the item itself still gets a name from its size, shape and material.
+The real-world name of the build you are drawing shows beside the type's name: a gun is named by its action and barrel, and armor, blades, shields, bows and electric guns by their shape and the ranges their axes sit in (a cuirass, a rapier, a tower shield, a Railcannon). A name shows here only for a recognized build; the finished item is named from its size, shape and material.
 
 ## Blueprint Book
 
@@ -208,4 +208,4 @@ Carries up to sixteen blueprints, the way a bundle carries items. The [Engineeri
 feedback:blueprint_book
 ```
 
-Click a blueprint onto the book to put it in. Click the book on an empty slot to take a sheet out. Only blueprints go in. The sheets in a book count exactly as if each lay in the blueprint slot on its own; see [Learning a module](Exosuit.md#learning-a-module).
+Click a blueprint onto the book to put it in. Click the book on an empty slot to take a sheet out. Only blueprints go in. The sheets in a book count as if each lay in the blueprint slot on its own; see [Learning a module](Exosuit.md#learning-a-module).
