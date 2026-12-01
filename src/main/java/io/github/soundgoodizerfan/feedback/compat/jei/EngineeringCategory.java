@@ -217,9 +217,11 @@ public class EngineeringCategory implements IRecipeCategory<EngineeringCategory.
 
     /** Every item that does {@code ability}: the modular hand tools by what they are, anything answering it, and the ability's item tag. */
     static List<ItemStack> toolStacks(ItemAbility ability) {
-        List<ItemStack> out = new ArrayList<>();
-        for (Item item : BuiltInRegistries.ITEM) {
-            ItemStack s = new ItemStack(item);
+        List<ItemStack> out = new ArrayList<>(), candidates = new ArrayList<>();
+        // A hafted hand tool does what its face does, so a bare stack of the item does nothing: ask built ones too.
+        candidates.addAll(FeedbackJeiPlugin.templateTools(ClientMaterials.get()));
+        BuiltInRegistries.ITEM.forEach(item -> candidates.add(new ItemStack(item)));
+        for (ItemStack s : candidates) {
             boolean has;
             try {
                 has = ToolAbilities.of(s) == ability || s.is(ToolAbilities.tag(ability)) || s.canPerformAction(ability);

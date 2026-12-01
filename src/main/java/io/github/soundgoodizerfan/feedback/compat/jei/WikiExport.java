@@ -4,6 +4,7 @@ package io.github.soundgoodizerfan.feedback.compat.jei;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -12,6 +13,7 @@ import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.HexFormat;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -79,9 +81,15 @@ public final class WikiExport {
     private static final long TICK_BUDGET_NANOS = 40_000_000L;
     private static final Set<String> NAMESPACES = Set.of(Feedback.MOD_ID, "minecraft");
     private static final String FORM_PREFIX = "item/form/";
+    private static final String[] FOLDERS = { "icons", "panels" };
 
     private final IJeiRuntime runtime;
     private final Path out;
+    /** Also look for cards drawing past their edge or under a slot; it costs more than the export itself. */
+    private final boolean lint;
+    /** Every picture this export names; others in the folders are an earlier export's and go at the end. */
+    private final Set<Path> pictures = new HashSet<>();
+    private int written;
     private final List<Runnable> work = new ArrayList<>();
     private final Map<String, Integer> iconIndex = new HashMap<>();
     private final List<Map<String, Object>> icons = new ArrayList<>();
@@ -90,6 +98,8 @@ public final class WikiExport {
     private final Map<ResourceLocation, ResourceLocation> materialOf = new HashMap<>();
     private final List<String> problems = new ArrayList<>();
     private final Map<String, Spill> spills = new TreeMap<>();
+    private final Map<String, Spill> covered = new TreeMap<>();
+    private final long began = System.currentTimeMillis();
     private int next, skipped;
 
     /** A category's cards that draw past their own edge: how many, the furthest (GUI pixels) and one of them. */
@@ -98,17 +108,18 @@ public final class WikiExport {
 
     private static WikiExport running;
 
-    private WikiExport(IJeiRuntime runtime, Path out) {
+    private WikiExport(IJeiRuntime runtime, Path out, boolean lint) {
         this.runtime = runtime;
         this.out = out;
+        this.lint = lint;
     }
 
     /** Starts an export into {@code dir}; false when JEI is not up. */
-    public static boolean start(File dir) throws IOException {
+    public static boolean start(File dir, boolean lint) throws IOException {
         IJeiRuntime runtime = FeedbackJeiPlugin.runtime();
         if (runtime == null)
             return false;
-        WikiExport export = new WikiExport(runtime, dir.toPath());
+        WikiExport export = new WikiExport(runtime, dir.toPath(), lint);
         export.prepare();
         running = export;
         return true;
@@ -137,15 +148,8 @@ public final class WikiExport {
     }
 
     private void prepare() throws IOException {
-        for (String folder : new String[] { "icons", "panels" }) {
-            Path dir = out.resolve(folder);
-            if (Files.isDirectory(dir))
-                try (var files = Files.list(dir)) {
-                    for (Path file : files.filter(f -> f.toString().endsWith(".png")).toList())
-                        Files.delete(file);
-                }
-            Files.createDirectories(dir);
-        }
+        for (String folder : FOLDERS)
+            Files.createDirectories(out.resolve(folder));
         FormItems.materials().forEach((id, material) -> material.forms().forEach((form, item) -> materialOf.put(item, id)));
         FormItems.all().forEach(g -> materialOf.put(BuiltInRegistries.ITEM.getKey(g.item().get()), g.material()));
         runtime.getRecipeManager().createRecipeCategoryLookup().get()
@@ -224,9 +228,12 @@ public final class WikiExport {
             out.put("items", items);
             slots.add(out);
         }
+        if (lint && covers(category, recipe, layout, drawn, border))
+            covered.merge(category.getRecipeType().getUid().toString(), new Spill(1, 0, 0, name != null ? name.toString() : "#" + index),
+                    (a, b) -> new Spill(a.cards() + 1, 0, 0, a.example()));
         // An empty override draws the slot's frame and nothing in it.
         drawn.forEach(IRecipeSlotDrawable::createDisplayOverrides);
-        int[] spill = new int[2];
+        int[] spill = lint ? new int[2] : null;
         String panel = picture("panels", border.getWidth(), border.getHeight(), PANEL_SCALE, spill, graphics -> {
             layout.setPosition(left, top);
             layout.drawRecipe(graphics, -10000, -10000);
@@ -242,11 +249,28 @@ public final class WikiExport {
         entry.put("panel", panel);
         entry.put("slots", slots);
         recipes.put(id, entry);
-        if (spill[0] > 0 || spill[1] > 0) {
+        if (spill != null && (spill[0] > 0 || spill[1] > 0)) {
             String example = id;
             spills.merge(uid, new Spill(1, spill[0], spill[1], example), (a, b) -> new Spill(a.cards() + 1,
                     Math.max(a.right(), b.right()), Math.max(a.bottom(), b.bottom()), b.bottom() > a.bottom() ? b.example() : a.example()));
         }
+    }
+
+    /** Whether the card draws anything of its own where a slot (and its frame) then goes over it: words a player cannot read. */
+    private <T> boolean covers(IRecipeCategory<T> category, T recipe, IRecipeLayoutDrawable<T> layout, List<IRecipeSlotDrawable> slots, Rect2i border) {
+        boolean[] hit = new boolean[1];
+        render(border.getWidth(), border.getHeight(), 1,
+                graphics -> category.draw(recipe, layout.getRecipeSlotsView(), graphics, -10000, -10000),
+                own -> {
+                    for (IRecipeSlotDrawable slot : slots) {
+                        // The slot and the one pixel of frame round it.
+                        Rect2i area = slot.getRect();
+                        for (int y = Math.max(0, area.getY() - 1); y < Math.min(own.getHeight(), area.getY() + area.getHeight() + 1); y++)
+                            for (int x = Math.max(0, area.getX() - 1); x < Math.min(own.getWidth(), area.getX() + area.getWidth() + 1); x++)
+                                hit[0] |= (own.getPixelRGBA(x, y) >>> 24) != 0;
+                    }
+                });
+        return hit[0];
     }
 
     /** {@code [icon, amount]} for an ingredient, or null for another mod's. */
@@ -323,22 +347,57 @@ public final class WikiExport {
     }
 
     /**
-     * Draws into an off-screen target of {@code width} by {@code height} GUI pixels and saves it, named by its content; the file name. With
-     * {@code spill}, also draws a margin past the right and bottom edges, left out of the picture, and writes there how far anything reached.
+     * Draws off screen and saves {@code width} by {@code height} GUI pixels of it, named by its pixels (one already on disk is not encoded or
+     * written again); the file name. With {@code spill}, also
+     * draws a margin past the right and bottom edges, left out of the picture, and writes there how far anything reached.
      */
     private String picture(String folder, int width, int height, int scale, int[] spill, Consumer<GuiGraphics> draw) {
+        String[] file = new String[1];
+        int margin = spill == null ? 0 : SPILL;
+        render(width + margin, height + margin, scale, draw, canvas -> {
+            try (NativeImage image = new NativeImage(width * scale, height * scale, false)) {
+                canvas.copyRect(image, 0, 0, 0, 0, image.getWidth(), image.getHeight(), false, false);
+                if (spill != null)
+                    for (int y = 0; y < canvas.getHeight(); y++)
+                        for (int x = 0; x < canvas.getWidth(); x++)
+                            if ((x >= image.getWidth() || y >= image.getHeight()) && (canvas.getPixelRGBA(x, y) >>> 24) != 0) {
+                                spill[0] = Math.max(spill[0], x / scale - width + 1);
+                                spill[1] = Math.max(spill[1], y / scale - height + 1);
+                            }
+                file[0] = name(image);
+                Path path = out.resolve(folder).resolve(file[0]);
+                if (pictures.add(path) && !Files.exists(path)) {
+                    Files.write(path, image.asByteArray());
+                    written++;
+                }
+            } catch (IOException | NoSuchAlgorithmException e) {
+                throw new IllegalStateException("cannot save a wiki picture", e);
+            }
+        });
+        return file[0];
+    }
+
+    private static String name(NativeImage image) throws NoSuchAlgorithmException {
+        ByteBuffer bytes = ByteBuffer.allocate(8 + 4 * image.getWidth() * image.getHeight());
+        bytes.putInt(image.getWidth()).putInt(image.getHeight());
+        for (int y = 0; y < image.getHeight(); y++)
+            for (int x = 0; x < image.getWidth(); x++)
+                bytes.putInt(image.getPixelRGBA(x, y));
+        return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-1").digest(bytes.array()), 0, 8) + ".png";
+    }
+
+    /** Draws into a clear off-screen target of {@code width} by {@code height} GUI pixels and hands over the pixels. */
+    private static void render(int width, int height, int scale, Consumer<GuiGraphics> draw, Consumer<NativeImage> read) {
         Minecraft mc = Minecraft.getInstance();
-        int canvasWidth = width + (spill == null ? 0 : SPILL), canvasHeight = height + (spill == null ? 0 : SPILL);
-        TextureTarget target = new TextureTarget(canvasWidth * scale, canvasHeight * scale, true, Minecraft.ON_OSX);
+        TextureTarget target = new TextureTarget(width * scale, height * scale, true, Minecraft.ON_OSX);
         Matrix4fStack view = RenderSystem.getModelViewStack();
         RenderSystem.backupProjectionMatrix();
         view.pushMatrix();
-        try (NativeImage canvas = new NativeImage(canvasWidth * scale, canvasHeight * scale, false);
-                NativeImage image = new NativeImage(width * scale, height * scale, false)) {
+        try (NativeImage pixels = new NativeImage(width * scale, height * scale, false)) {
             target.setClearColor(0, 0, 0, 0);
             target.clear(Minecraft.ON_OSX);
             target.bindWrite(true);
-            RenderSystem.setProjectionMatrix(new Matrix4f().setOrtho(0, canvasWidth, canvasHeight, 0, 1000, ClientHooks.getGuiFarPlane()),
+            RenderSystem.setProjectionMatrix(new Matrix4f().setOrtho(0, width, height, 0, 1000, ClientHooks.getGuiFarPlane()),
                     VertexSorting.ORTHOGRAPHIC_Z);
             view.translation(0, 0, 10000 - ClientHooks.getGuiFarPlane());
             RenderSystem.applyModelViewMatrix();
@@ -347,22 +406,9 @@ public final class WikiExport {
             draw.accept(graphics);
             graphics.flush();
             RenderSystem.bindTexture(target.getColorTextureId());
-            canvas.downloadTexture(0, false);
-            canvas.flipY();
-            canvas.copyRect(image, 0, 0, 0, 0, image.getWidth(), image.getHeight(), false, false);
-            if (spill != null)
-                for (int y = 0; y < canvas.getHeight(); y++)
-                    for (int x = 0; x < canvas.getWidth(); x++)
-                        if ((x >= image.getWidth() || y >= image.getHeight()) && (canvas.getPixelRGBA(x, y) >>> 24) != 0) {
-                            spill[0] = Math.max(spill[0], x / scale - width + 1);
-                            spill[1] = Math.max(spill[1], y / scale - height + 1);
-                        }
-            byte[] png = image.asByteArray();
-            String file = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-1").digest(png), 0, 8) + ".png";
-            Files.write(out.resolve(folder).resolve(file), png);
-            return file;
-        } catch (IOException | NoSuchAlgorithmException e) {
-            throw new IllegalStateException("cannot save a wiki picture", e);
+            pixels.downloadTexture(0, false);
+            pixels.flipY();
+            read.accept(pixels);
         } finally {
             view.popMatrix();
             RenderSystem.applyModelViewMatrix();
@@ -381,12 +427,22 @@ public final class WikiExport {
         // One recipe or icon to a line, so a re-export's diff reads.
         String json = gson.toJson(root).replace("},{\"id\":", "},\n{\"id\":").replace("]},\"", "]},\n\"");
         Files.writeString(out.resolve("recipes.json"), json + "\n", StandardCharsets.UTF_8);
+        int removed = 0;
+        for (String folder : FOLDERS)
+            try (var files = Files.list(out.resolve(folder))) {
+                for (Path file : files.filter(f -> f.toString().endsWith(".png") && !pictures.contains(f)).toList()) {
+                    Files.delete(file);
+                    removed++;
+                }
+            }
         List<String> report = new ArrayList<>();
         report.add("wiki export: " + recipes.size() + " recipes in " + categories.size() + " categories, " + icons.size() + " ingredients, "
                 + icons.stream().filter(i -> i.containsKey("form")).count() + " tinted at build, " + skipped + " skipped, " + problems.size() + " failed");
+        report.add("pictures: " + pictures.size() + ", " + written + " new, " + removed + " dropped, in " + (System.currentTimeMillis() - began) / 1000 + " s");
         report.addAll(problems.stream().limit(40).toList());
         spills.forEach((uid, s) -> report.add("spill: " + uid + " " + s.cards() + " cards draw past the edge, up to " + s.right() + " right and "
                 + s.bottom() + " down, such as " + s.example()));
+        covered.forEach((uid, c) -> report.add("covered: " + uid + " " + c.cards() + " cards draw under a slot, such as " + c.example()));
         return report;
     }
 }

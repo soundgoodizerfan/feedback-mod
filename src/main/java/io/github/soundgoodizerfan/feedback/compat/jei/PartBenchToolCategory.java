@@ -55,6 +55,9 @@ public class PartBenchToolCategory implements IRecipeCategory<PartBenchToolCateg
     /** Rows of slots in a column; a type with more roles than this (a gun) takes a second column. */
     private static final int ROWS = 8;
 
+    /** The output slot's top, in the top right corner; the words under the roles start below it. */
+    private static final int OUTPUT_Y = 18, UNDER_OUTPUT = OUTPUT_Y + 24;
+
     private static int column(Map<String, Integer> roles, int i) {
         return roles.size() > ROWS ? i / ROWS * 84 : 0;
     }
@@ -109,7 +112,7 @@ public class PartBenchToolCategory implements IRecipeCategory<PartBenchToolCateg
                     .addItemStacks(stacks(type.roles().get(r.getKey()), r.getValue(), materials));
             i++;
         }
-        builder.addOutputSlot(143, roles.size() > ROWS ? 14 : 62).setOutputSlotBackground()
+        builder.addOutputSlot(WIDTH - 25, OUTPUT_Y).setOutputSlotBackground()
                 .addItemStack(new ItemStack(BuiltInRegistries.ITEM.get(card.type())));
     }
 
@@ -154,7 +157,7 @@ public class PartBenchToolCategory implements IRecipeCategory<PartBenchToolCateg
             graphics.drawString(font, line, 24 + column(roles, i), 19 + 20 * (i % ROWS), VALUE_COLOUR, false);
             i++;
         }
-        int y = 20 + 20 * Math.min(ROWS, roles.size()) - 2;
+        int y = Math.max(UNDER_OUTPUT, 20 + 20 * Math.min(ROWS, roles.size()) - 2);
         boolean dish = type.family() == ModularType.Family.DISH;
         y = note(graphics, font, y, dish ? "feedback.jei.tool_table_tool.dish" : "feedback.jei.tool_table_tool.slots");
         if (dish)

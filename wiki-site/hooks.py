@@ -34,6 +34,8 @@ PREFIX = "recipe-data"
 ZOOM = 2
 # Panels a section shows before the rest fold away, and the most it holds at all.
 SHOWN, MOST = 4, 24
+# GUI pixels: a panel's bottom frame, the blank kept under the content, and how far a slot's frame reaches past it.
+FRAME, PAD, SLOT_FRAME = 4, 6, 6
 # Auto sections list making before reference cards.
 FIRST = ["minecraft:crafting", "feedback:engineering"]
 BLOCK = re.compile(r"^```recipe[ \t]*\n(.*?)^```[ \t]*$", re.M | re.S)
@@ -54,7 +56,7 @@ def on_config(config):
     for icon in data["icons"]:
         ids_by_name.setdefault(icon["name"].lower(), set()).add(icon["id"])
     state.clear()
-    state.update(data=data, by_output=by_output, ids_by_name=ids_by_name, colours={}, used={}, pages={})
+    state.update(data=data, by_output=by_output, ids_by_name=ids_by_name, colours={}, used={}, pages={}, trims={})
     config["extra_css"].append(f"{PREFIX}/recipes.css")
     config["extra_javascript"].append(f"{PREFIX}/recipes.js")
     return config
@@ -102,11 +104,44 @@ def picture(index):
     return name
 
 
+def trimmed(recipe):
+    """The panel cut to its content. The game gives every card of a kind the height of the longest; a page need not.
+    Returns the picture's name and height."""
+    name = recipe["panel"]
+    if name not in state["trims"]:
+        source = DATA / "panels" / name
+        height, out = recipe["h"], None
+        if source.exists():
+            image = Image.open(source).convert("RGBA")
+            row = lambda y: image.crop((0, y, image.width, y + 1)).tobytes()
+            # The bottom frame is the rows under the last one that matches the blank body.
+            end = image.height - FRAME
+            blank = row(end - 1)
+            start = end
+            while start > 0 and row(start - 1) == blank:
+                start -= 1
+            floor = max((s["y"] + s["h"] + SLOT_FRAME for s in recipe["slots"]), default=0)
+            keep = max(start + PAD, floor)
+            if keep < end:
+                height = keep + FRAME
+                out = Image.new("RGBA", (image.width, height))
+                out.paste(image.crop((0, 0, image.width, keep)), (0, 0))
+                out.paste(image.crop((0, end, image.width, image.height)), (0, keep))
+        state["trims"][name] = (out, height)
+    out, height = state["trims"][name]
+    if out is None:
+        target = f"{PREFIX}/panels/{name}"
+        state["used"][target] = ("copy", DATA / "panels" / name)
+    else:
+        target = f"{PREFIX}/panels/trim_{height}_{name}"
+        state["used"][target] = ("image", out)
+    return target, height
+
+
 def panel(rid, page):
     recipe = state["data"]["recipes"][rid]
     category = state["data"]["categories"].get(recipe["category"], recipe["category"])
-    background = f"{PREFIX}/panels/{recipe['panel']}"
-    state["used"][background] = ("copy", DATA / "panels" / recipe["panel"])
+    background, tall = trimmed(recipe)
 
     def url(target):
         return html.escape(get_relative_url(target, page.url))
@@ -127,7 +162,7 @@ def panel(rid, page):
         count = amount if amount > 1 else ""
         slots.append(f'<a class="mcr-slot"{href} style="{style}" data-alts="{packed}">'
                      f'<img src="{html.escape(source)}" alt="{html.escape(name)}" loading="lazy"><span>{count}</span></a>')
-    width, height = recipe["w"] * ZOOM, recipe["h"] * ZOOM
+    width, height = recipe["w"] * ZOOM, tall * ZOOM
     return (f'<figure class="mcr"><figcaption>{html.escape(category)}</figcaption><div class="mcr-scroll">'
             f'<div class="mcr-panel" style="width:{width}px;height:{height}px">'
             f'<img class="mcr-back" src="{url(background)}" alt="" loading="lazy">{"".join(slots)}</div></div></figure>')
@@ -190,6 +225,9 @@ def on_post_build(config):
                 shutil.copyfile(job[1], target)
             else:
                 log.warning("missing picture %s", job[1])
+            continue
+        if job[0] == "image":
+            job[1].save(target)
             continue
         _, form, colour = job
         source = RESOURCES / "assets/feedback/textures/item/form" / f"{form}.png"

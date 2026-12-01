@@ -760,9 +760,15 @@ public class FeedbackJeiPlugin implements IModPlugin {
     private static void showTemplateTools(Map<ResourceLocation, io.github.soundgoodizerfan.feedback.process.Material> materials) {
         if (runtime == null)
             return;
-        var types = io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known();
-        if (types.isEmpty())
+        List<ItemStack> tools = templateTools(materials);
+        if (tools.isEmpty())
             return;
+        runtime.getIngredientManager().addIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK, tools);
+    }
+
+    /** The tools {@link #showTemplateTools} lists, or none while the client has no types. */
+    static List<ItemStack> templateTools(Map<ResourceLocation, io.github.soundgoodizerfan.feedback.process.Material> materials) {
+        var types = io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known();
         ResourceLocation iron = ResourceLocation.fromNamespaceAndPath("feedback", "wrought_iron");
         List<ItemStack> tools = new ArrayList<>();
         types.forEach((id, type) -> {
@@ -773,9 +779,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
                     .flatMap(d -> io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.build(d, types, materials))
                     .ifPresent(tools::add);
         });
-        if (tools.isEmpty())
-            return;
-        runtime.getIngredientManager().addIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK, tools);
+        return tools;
     }
 
     /**
