@@ -4,5 +4,8 @@
     "metal"
   ],
   "durability": 240,
-  "die": "swage"
+  "die": "swage",
+  "traits": [
+    "woody"
+  ]
 }
