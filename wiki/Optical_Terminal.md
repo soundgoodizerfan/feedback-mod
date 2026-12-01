@@ -4,12 +4,9 @@ One end of a fiber data link. Two terminals joined by fiber carry data across a 
 
 ## Crafting
 
+```recipe
+feedback:optical_terminal
 ```
-P T P
-P W P
-```
-
-P is a Brass Plate, T is Glass Tubing and W is Copper Fine Wire. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 4 screws. It needs electrical school 2.
 
 ## Using it
 

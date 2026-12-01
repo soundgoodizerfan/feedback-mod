@@ -6,8 +6,8 @@ A hand-held telescope built from three parts: an objective lens, an eyepiece len
 
 Shape the three parts at a part bench (see [Composed Parts](Composed_Parts.md)), then put them side by side in a crafting grid.
 
-```
- Objective Lens | Eyepiece Lens | Telescope Tube
+```recipe
+feedback:telescope@feedback:tool_table_tool
 ```
 
 | Part | Axes | Stock |

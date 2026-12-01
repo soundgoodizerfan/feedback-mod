@@ -6,6 +6,10 @@ A zinc–copper battery. It's the steady [electricity](Electricity.md) source: *
 
 Draw it at the [Blueprint Table](Blueprint_Table.md) (pick *Galvanic Cell* in the type row); the size is set there, along with the anode shape and addon. It needs Electrical Treatise I: Cells and Static Charge ([Treatise](Treatise.md)). Shape a **Cell Anode** from a lump, a long piece or a sheet of metal at the [Smithing Table](Smithing_Table.md), then assemble it at the [Engineering Table](Engineering_Table.md) with two [fasteners](Fasteners.md); the Galvanic Cell Blueprint in the blueprint slot judges the fit against your drawing. The cell comes out with the design of the anode, and the blueprint is kept.
 
+```recipe
+feedback:galvanic_cell
+```
+
 The anode has one measure, its **size**, from 20 to 100 percent (50 by default). A bigger anode gives more current and lasts longer; the Blueprint Table shows its life in minutes at full draw. Its **shape** trades current against life:
 
 | Anode | Current | Life |
@@ -30,15 +34,13 @@ Cells touching the same line pool together and share the load, so two cells feed
 
 ### Cell Pack
 
-Cells in series raise the band: the first cell sets it by its pair, and every 4 cells past the first raise it one band. A **Galvanic Cell Pack** is 5 cells in series, so it is one band up: MV for zinc and copper. Craft it from five Galvanic Cells at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row, 2 screws ([Fasteners](Fasteners.md)) and Electrical Treatise I: Cells and Static Charge ([Treatise](Treatise.md)):
+Cells in series raise the band: the first cell sets it by its pair, and every 4 cells past the first raise it one band. A **Galvanic Cell Pack** is 5 cells in series, so it is one band up: MV for zinc and copper.
 
-```
-C C C
-C W C
-K K K
+```recipe
+feedback:galvanic_cell_pack
 ```
 
-C is a Galvanic Cell, W is [Copper Wire](Wire_Drawer.md) and K is a Ceramic. The pack gives the same 1 A, at its higher band. A higher band carries more energy in each packet, so the pack spends its anode faster for the same current.
+The pack gives the same 1 A, at its higher band. A higher band carries more energy in each packet, so the pack spends its anode faster for the same current.
 
 If a turning Electrostatic Generator is on the same line, its higher band overrules the cells for as long as the pulse lasts. Jade shows the cells as *"Outbid by a higher band"* during that time. That's normal.
 

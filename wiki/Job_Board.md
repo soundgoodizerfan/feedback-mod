@@ -4,13 +4,11 @@ A board of sixteen slots that a fleet of [robots](Robots.md) shares over radio. 
 
 ## Crafting
 
-```
-   W  
- P E P
- P P P
-```
+The circuit stays in the board.
 
-W is [Copper Wire](Wire_Drawer.md), E is any [circuit](Basic_Electronic_Circuit.md) and P is a Steel Plate. Craft it at the [Engineering Table](Engineering_Table.md) with a driver in the tool row and 2 [screws](Fasteners.md), holding Robotics Treatise II: Robots ([Treatise](Treatise.md)). The circuit stays in the board.
+```recipe
+feedback:robot_board
+```
 
 ## Using it
 

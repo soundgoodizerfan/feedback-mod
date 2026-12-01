@@ -4,35 +4,14 @@ A smeltery is a [Crucible](Crucible.md) built as a room: a box of masonry with a
 
 ## Crafting
 
-**Smeltery Brick** is fired, not crafted. Put 2 clay balls and any sand in a hot vessel such as a [Crucible](Crucible.md) and hold it between 800 and 1100 Tu (best near 900 Tu). It gives 2 bricks. Held too hot (past 1300 Tu) the batch cracks.
+**Smeltery Brick** is fired, not crafted: hold the batch in a hot vessel such as a [Crucible](Crucible.md) between 800 and 1100 Tu (best near 900 Tu). Held too hot (past 1300 Tu) the batch cracks.
 
-**Smeltery Bricks** (the block):
-
+```recipe
+feedback:smeltery_brick
+feedback:smeltery_bricks
+feedback:smeltery_faucet
+feedback:smeltery_controller
 ```
-  B B
-  B B
-```
-
-B is a Smeltery Brick.
-
-**Smeltery Faucet:**
-
-```
-  B R B
-    B
-```
-
-B is a Smeltery Brick, R is a bronze rod.
-
-**Smeltery Controller** is made at the [Engineering Table](Engineering_Table.md) with a [Hammer](Hammer.md) and 2 rivets:
-
-```
-  B B B
-  R P R
-  B B B
-```
-
-B is a Smeltery Bricks block, R is a bronze rod, P is a bronze plate.
 
 ## Building it
 

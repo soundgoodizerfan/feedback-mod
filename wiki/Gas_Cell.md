@@ -4,57 +4,19 @@ One cell of an [airship](Airship.md)'s envelope. It holds a lift gas lighter tha
 
 ## Crafting
 
-Each craft makes 2 cells. There are five skins.
+There are five skins.
 
-**Gas Cell (Cloth)**
-
-```
-W S W
-S W S
-W S W
-```
-
-W is any wool and S is string.
-
-**Gas Cell (Rubberized)**
-
-```
-R S R
-S R S
-R S R
+```recipe
+feedback:gas_cell_cloth
+feedback:gas_cell_rubber
+feedback:gas_cell_plate
+feedback:gas_cell_bladder
+feedback:gas_cell_membrane
 ```
 
-R is a synthetic rubber ingot and S is string.
+The bladder skin is the lightest, and gas-tight. A ghast killed by a player drops Ghast Bladders ([Oil](Oil.md) has the rest).
 
-**Gas Cell (Plate)**
-
-```
-P P P
-P   P
-P P P
-```
-
-P is an aluminum plate.
-
-**Gas Cell (Bladder)**
-
-```
-B S B
-S B S
-B S B
-```
-
-B is a Ghast Bladder and S is string. The lightest skin, and gas-tight. A ghast killed by a player drops bladders ([Oil](Oil.md) has the rest).
-
-**Gas Cell (Coated Cloth)**
-
-```
-W L W
-L W L
-W L W
-```
-
-W is any wool and L is a slimeball. Heavier than a bladder skin, and it slowly seeps gas, so a full cell loses a little even at rest.
+Coated cloth is heavier than a bladder skin, and it slowly seeps gas, so a full cell loses a little even at rest.
 
 ## Using it
 

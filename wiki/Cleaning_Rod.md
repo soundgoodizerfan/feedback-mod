@@ -4,12 +4,9 @@ A steel rod with a rag at its tip. It pushes a round that lodged in a gun's bore
 
 ## Crafting
 
+```recipe
+feedback:cleaning_rod
 ```
-W
-R
-```
-
-W is white wool and R is a Steel Rod.
 
 ## Using it
 

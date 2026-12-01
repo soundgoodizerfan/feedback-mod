@@ -4,12 +4,9 @@ A bellows you work yourself. No shaft, no power: right-click it and it blows air
 
 ## Crafting
 
+```recipe
+feedback:hand_bellows
 ```
-P S P
-L L L
-```
-
-P is any Planks, S is a Stick and L is Leather.
 
 ## Using it
 

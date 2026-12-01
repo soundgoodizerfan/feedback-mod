@@ -4,12 +4,9 @@ The one block that gives Forge Energy (FE, the energy other mods use) from a Fee
 
 ## Crafting
 
+```recipe
+feedback:energy_fitting
 ```
-W R W
-P P P
-```
-
-W is [Copper Wire](Wire_Drawer.md), R is a [Rectifier](Rectifier.md) and P is a Copper Plate. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 2 screws, holding Electrical Treatise I: Cells and Static Charge ([Treatise](Treatise.md)).
 
 ## Using it
 

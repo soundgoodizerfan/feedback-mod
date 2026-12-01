@@ -23,33 +23,11 @@ The part that makes a body turned by a [Rotary Bearing](Rotary_Bearing.md) a whe
 
 The hub is a round flange on a short bronze stub axle along its axis, with a ring of bolt heads painted on the flange: four on the small, six on the medium, eight on the large. The large flange is steel, the others iron. The outline follows the flange and axle.
 
-Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row, machine bolts ([Fasteners](Fasteners.md)) and Mechanical Treatise I: Engines, Flywheels and Dynamotors ([Treatise](Treatise.md)).
-
-Small (4 machine bolts):
-
+```recipe
+feedback:tire_hub_small
+feedback:tire_hub_medium
+feedback:tire_hub_large
 ```
- P
-PSP
- P
-```
-
-Medium (6 machine bolts):
-
-```
-PPP
-PSP
-PPP
-```
-
-Large (8 machine bolts), the same grid as the medium:
-
-```
-PPP
-PSP
-PPP
-```
-
-S is a [Shaft](Shaft.md). P is a Wrought Iron Plate for every hub.
 
 To make a wheel:
 
@@ -77,9 +55,8 @@ The hub has no suspension: the wheel is wherever it is mounted. For a smoother r
 
 A block of pressed [synthetic rubber](Materials.md#polymers): a soft, grippy building block that collides like any other. It is not a wheel; a wheel is a [Tire Hub](#tire-hub) fitted with a tire.
 
-```
-RR
-RR
+```recipe
+feedback:tire_rubber
 ```
 
-R is a Synthetic Rubber Ingot. The recipe makes 1. Place it as a block, or cut it into [motes](Finespace.md#motes) and place them in [finespace](Finespace.md). Rubber has a friction of 1.2, so it grips more than most blocks.
+Place it as a block, or cut it into [motes](Finespace.md#motes) and place them in [finespace](Finespace.md). Rubber has a friction of 1.2, so it grips more than most blocks.

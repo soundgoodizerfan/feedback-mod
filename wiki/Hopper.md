@@ -4,13 +4,9 @@ A hopper carries one item at a time from the container above it into the block i
 
 ## Crafting
 
+```recipe
+feedback:hopper
 ```
-P   P
-P C P
-  P
-```
-
-P is a [Wrought Iron Plate](Guide_Making_Wrought_Iron.md) and C is any wooden chest.
 
 ## What vanilla does
 

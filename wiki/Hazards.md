@@ -35,12 +35,11 @@ Right-click a hot block (a crucible, a furnace, a hot cable, anything with a tem
 
 A [glove](Combat_Gear.md#glove) has a leather or cloth body (wool carpet, shaped at the [Woodworking Table](Woodworking_Table.md)); a metacarpal plate on it adds punch and armor but protects from neither heat nor shock.
 
-```
-L   L
-L L L
+```recipe
+feedback:glove
 ```
 
-L is Leather. Wear them in the **hands** slot (from Curios).
+Wear them in the **hands** slot (from Curios).
 
 A glove sits against your palm, so you feel a **quarter** of how much hotter a piece is than the room. Wool stands 100 Tu, so in wool gloves you can hold things up to **about 340 Tu**, warm work but nothing glowing. Over that, the gloves aren't protecting you.
 
@@ -50,7 +49,11 @@ Gloves don't wear out. A glove in the hands slot is also what lets you [grab](Co
 
 ## Tongs
 
-Two **rods** of one metal and one **grip**, with a striking hand tool such as a [Hammer](Hammer.md), in any arrangement in a crafting grid. Both rods must be at their metal's working temperature; the hammer loses one point of wear. The tongs are made of exactly those: the tooltip shows *Grip* and *Arms*.
+```recipe
+feedback:tongs
+```
+
+The tool is a striking hand tool such as a [Hammer](Hammer.md), and the pieces go in any arrangement in a crafting grid. Both **rods** must be of one metal and at its working temperature; the hammer loses one point of wear. The tongs are made of exactly those rods and that **grip**: the tooltip shows *Grip* and *Arms*.
 
 Hold the tongs in **one hand** and the hot piece in the **other**. Tongs put an arm's length between you and the work, so you feel only **a tenth** of the excess. Their limit is the lower of two things:
 

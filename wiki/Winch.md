@@ -4,13 +4,9 @@ A drum on a shaft in a frame. Tie a fixed line to it and, turned, it draws in wh
 
 ## Crafting
 
+```recipe
+feedback:winch
 ```
-P _ P
-R S R
-P _ P
-```
-
-P is a Wrought Iron Plate, R a Wrought Iron Rod and S a [Shaft](Shaft.md).
 
 ## Using it
 

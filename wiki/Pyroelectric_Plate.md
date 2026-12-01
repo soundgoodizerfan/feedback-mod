@@ -4,7 +4,11 @@ A thin crystal plate that answers only to change in temperature. Set against a h
 
 ## Crafting
 
-Shapeless: one **Plate, Cut** of a pyroelectric crystal + two metal wires, anywhere in the grid. The plate carries its crystal's name (a *Tourmaline Pyroelectric Plate*). [Tourmaline](Materials.md#gems) is the pyroelectric crystal.
+```recipe
+feedback:pyro_plate
+```
+
+The plate carries its crystal's name (a *Tourmaline Pyroelectric Plate*). [Tourmaline](Materials.md#gems) is the pyroelectric crystal.
 
 ## Using it
 

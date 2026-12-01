@@ -4,13 +4,9 @@ A relief valve with a built-in gauge for Thaumaturge's essentia stores. Set agai
 
 ## Crafting
 
+```recipe
+feedback:essentia_vent
 ```
-  G
-S K S
-S V S
-```
-
-S is a Wrought Iron Plate, G is a Pressure Gauge, K is a Coil Spring of any material and V is a [Valve](Valve.md). Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 3 screws ([Fasteners](Fasteners.md)). It needs Mechanical Treatise I: Engines, Flywheels and Dynamotors ([Treatise](Treatise.md)).
 
 ## Using it
 

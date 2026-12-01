@@ -4,13 +4,9 @@ A hand instrument that counts light fringes to read a length a hundred times fin
 
 ## Crafting
 
+```recipe
+feedback:interferometer
 ```
-L   L
-P T P
-  W
-```
-
-L is an Optical Glass Lens, P is a Steel Plate, T is Glass Tubing and W is Copper Fine Wire. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 2 screws. It needs Electrical Treatise IV: Lasers ([Treatise](Treatise.md)).
 
 ## Using it
 

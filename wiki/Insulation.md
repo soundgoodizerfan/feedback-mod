@@ -4,12 +4,9 @@ Packed terracotta and wool. Build it against a [Crucible](Crucible.md) and the c
 
 ## Crafting
 
+```recipe
+feedback:insulation
 ```
-T W
-W T
-```
-
-T is Terracotta and W is any Wool. Makes **two**.
 
 ## Using it
 

@@ -4,44 +4,23 @@ A machine that cuts stock fed to it, two cuts a second, repeating a cut recorded
 
 ## Crafting
 
+```recipe
+feedback:power_cutter
 ```
-S S S
-W C W
-S D S
-```
-
-S is a Steel Plate, W is [Copper Wire](Wire_Drawer.md), C is Ceramic and D is a [Basic Electronic Circuit](Basic_Electronic_Circuit.md), which the finished cutter keeps. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row, 3 machine bolts or welding rods ([Fasteners](Fasteners.md)) and Electrical Treatise III: Circuits ([Treatise](Treatise.md)).
 
 ### Heads
 
 The cutter does nothing without a head. The head's material sets the hardness of stock it can take; its tooltip reads "Takes stock up to hardness (n), condition (n)%".
 
 - **Saw Head** cuts cold stock: stone, wood, ceramic, glass, crystal and bone.
-
-```
-T T T
-T S T
-```
-
-T is a Tungsten Carbide Plate and S is a Steel Plate. Craft it at the [Engineering Table](Engineering_Table.md) with a [file](Hand_Tools.md#file) in the tool row. It needs Materials Treatise I: Machine-Shop Consumables ([Treatise](Treatise.md)).
-
 - **Plasma Head** cuts conducting metal plate only, since the arc needs something to conduct.
-
-```
-  T
-T C T
-```
-
-T is a Tungsten Plate and C is Ceramic. Craft it at the [Engineering Table](Engineering_Table.md) with a [file](Hand_Tools.md#file) in the tool row. It needs Materials Treatise I: Machine-Shop Consumables ([Treatise](Treatise.md)).
-
 - **Waterjet Head** cuts cold stock as a saw head does and any metal plate as a plasma head does, with no current needed. It cuts only with grit loaded in it.
 
+```recipe
+feedback:saw_head
+feedback:plasma_head
+feedback:waterjet_head
 ```
-N
-P
-```
-
-N is a Tungsten Carbide Drilled Plate and P is a Steel Pipe. Craft it at the [Engineering Table](Engineering_Table.md) with a [file](Hand_Tools.md#file) in the tool row. It needs Materials Treatise I: Machine-Shop Consumables ([Treatise](Treatise.md)).
 
 Right-click the cutter with a gem or dust of a hard, abrasive material (abrasiveness 0.5 or more; garnet is the natural one, ruby and diamond also work) to load the Waterjet Head. Each piece loads eight cuts' worth, up to sixty-four. Each cut spends one grit and some water. A head with no grit holds the cycle and keeps the input. The nozzle wears by how abrasive the grit is.
 

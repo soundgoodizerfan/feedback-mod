@@ -4,27 +4,23 @@ An electric furnace in two blocks: an **Arc Hearth** that holds the melt, and an
 
 ## Crafting
 
-**Arc Hearth**: a ring of [Insulation](Insulation.md) blocks around a [Crucible](Crucible.md). Craft it at the [Engineering Table](Engineering_Table.md) with a [hammer](Hammer.md) in the tool row, holding Electrical Treatise II: Coils and Magnets and Materials Treatise II: Metallurgy and Heat Treatment ([Treatise](Treatise.md)).
+**Arc Hearth**
 
+```recipe
+feedback:arc_hearth
 ```
-I I I
-I L I
-I I I
-```
-
-I is an Insulation block and L is a Crucible.
 
 **Arc Head**
 
-```
-S W S
-C S C
-C   C
+```recipe
+feedback:arc_head
 ```
 
-S is a Steel Plate, C is Ceramic and W is [Copper Wire](Wire_Drawer.md). Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row, 3 machine bolts ([Fasteners](Fasteners.md)) and Electrical Treatise III: Circuits ([Treatise](Treatise.md)).
+**Electrode**: three bars of one material make an electrode of that material. A bar is a rod, an ingot or a lump. The material is graphite or any conducting metal. A bar of a tougher material adds a [tip](#tipped-electrodes).
 
-**Electrode**: three bars of one material in a vertical column make an electrode of that material. A bar is a rod, an ingot or a lump. The material is graphite or any conducting metal. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row, 2 machine bolts ([Fasteners](Fasteners.md)) and Electrical Treatise II: Coils and Magnets ([Treatise](Treatise.md)). A bar of a tougher material above an electrode in the crafting grid adds a [tip](#tipped-electrodes).
+```recipe
+feedback:arc_electrode
+```
 
 ## The Arc Hearth
 
@@ -66,7 +62,7 @@ An electrode is a rod of a material that can carry the arc. Its tooltip shows th
 
 ### Tipped electrodes
 
-Put a bar (rod, ingot or lump) of a material that can take more heat than the electrode directly above an electrode, in a column in the crafting grid, and the electrode gets that material as a **tip**. The tip lifts the electrode's limit and slows its wear near that heat: a graphite electrode with a tungsten tip wears far slower near tungsten's melt. The electrode keeps its condition. A bar of the electrode's own material, or of one that takes less heat, does nothing.
+Put a bar (rod, ingot or lump) of a material that can take more heat than the electrode directly above an electrode in the crafting grid, and the electrode gets that material as a **tip**. The tip lifts the electrode's limit and slows its wear near that heat: a graphite electrode with a tungsten tip wears far slower near tungsten's melt. The electrode keeps its condition. A bar of the electrode's own material, or of one that takes less heat, does nothing.
 
 ## Hazards
 

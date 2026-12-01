@@ -4,12 +4,9 @@ A plate that sheds heat from a [vessel](Heat.md) it touches where the air is thi
 
 ## Crafting
 
+```recipe
+feedback:radiator_panel
 ```
- Steel Plate   Steel Plate
- Steel Plate   Steel Plate
-```
-
-Steel Plate is a steel plate.
 
 ## How it works
 

@@ -4,12 +4,9 @@ Turns shaft rotation into back-and-forth strokes. Machines that work in strokes,
 
 ## Crafting
 
+```recipe
+feedback:crank_linkage
 ```
-C P
-P S
-```
-
-C is a [Small Cog](Cogs.md), P is a [Bronze Plate](Mechanical_Hammer.md) and S is a [Shaft](Shaft.md).
 
 ## Placing
 

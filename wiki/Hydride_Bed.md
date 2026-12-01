@@ -4,13 +4,9 @@ A box of hydrogen-absorbing metal. It soaks up hydrogen from a [Pipe](Pipe.md) a
 
 ## Crafting
 
+```recipe
+feedback:hydride_bed
 ```
- S  G  S
- G  C  G
- S  G  S
-```
-
-S is a steel plate, G is iron bars, C is a ceramic.
 
 ## Using it
 

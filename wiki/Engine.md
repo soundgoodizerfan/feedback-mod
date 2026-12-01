@@ -92,24 +92,17 @@ An engine takes one fitting on each face: an Engine Starter or an Engine Radiato
 
 Turns the engine over on battery charge. With a starter fitted, starting the engine spends charge from a [Battery](Battery.md) in the block the starter touches, or in the electrical run of wire it touches. A flat battery gives no start (a click sounds and the engine stays off). Without a starter, right-click toggles the engine for free.
 
+```recipe
+feedback:starter
 ```
-S S S
-M W G
-```
-
-S is a Wrought Iron Plate, M is an Electromagnet, W is Copper Wire and G is a Small Cog. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 3 machine bolts ([Fasteners](Fasteners.md)).
 
 ### Engine radiator
 
 A radiator bolted to a face. It sheds more heat to the air than the bare engine, and it adds **coolant ports** on its own face: connect a [Pipe](Pipe.md) there to fill the engine's coolant tank with any liquid. Coolant adds thermal mass and carries the heat to the radiator, so it cools best with coolant in the tank. With the tank empty it still sheds a small share, so a dry radiator is a small air leak and never stops the engine.
 
+```recipe
+feedback:radiator
 ```
-B B B
-P F P
-B B B
-```
-
-B is a Bronze Plate, P is a Pipe (the material stock) and F is Copper Foil. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 4 rivets ([Fasteners](Fasteners.md)).
 
 Breaking an engine keeps its design (compression included) and the wear of its spark plug. Place it again and it's the same engine.
 

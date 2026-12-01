@@ -12,7 +12,7 @@ Twenty-one fittings that give a [Conveyor Belt](Conveyor_Belt.md) cell a job: lo
 
 ## Crafting
 
-The plain [Crafting Table](Crafting_Table.md) makes the funnels, chute, diverter, magnet, screen, air jet, scratch reader, drag reader, spark reader, hood and cooler. The gate, splitter, counter, fan, linear coil, electromagnet, optical reader, weigher and heat reader are made at the [Engineering Table](Engineering_Table.md): each line below names the screws and the [treatise](Treatise.md) volume held, and every one wears the [screwdriver](Hand_Tools.md#screwdriver) a point.
+Each module made at the [Engineering Table](Engineering_Table.md) wears the [screwdriver](Hand_Tools.md#screwdriver) a point.
 
 ## Moving cargo
 
@@ -20,37 +20,49 @@ The plain [Crafting Table](Crafting_Table.md) makes the funnels, chute, diverter
 
 Pulls items out of the container on the side it was placed against, one unit at a time, as fast as the belt has room. It reads nothing about what it pulls.
 
-Crafting: 2 Wrought Iron Plates + Hopper.
+```recipe
+feedback:belt_module_funnel_in
+```
 
 ### Belt Funnel (Output)
 
 Pushes passing cargo into the container on its side. At the end of a run, a full container leaves the cargo queued on the belt.
 
-Crafting: Hopper + 2 Wrought Iron Plates.
+```recipe
+feedback:belt_module_funnel_out
+```
 
 ### Belt Chute
 
 Drops cargo off the belt, down the column below its side, into whatever is there: a container, a lower belt or the floor. Brittle cargo (low toughness for its hardness) breaks on a long drop, three blocks or more.
 
-Crafting: 3 Wrought Iron Plates.
+```recipe
+feedback:belt_module_chute
+```
 
 ### Belt Diverter
 
 A plough that sweeps every unit reaching it to its side. Engage or release it with an empty hand or a [Controller](Controller.md).
 
-Crafting: 3 Wrought Iron Plates + Wrought Iron Rod.
+```recipe
+feedback:belt_module_diverter
+```
 
 ### Belt Splitter
 
 Sends passing cargo to alternate sides of the belt. If one side is full the other takes it.
 
-Crafting: 2 Wrought Iron Plates + Wrought Iron Rod + Escapement. Engineering Table, screwdriver, 2 screws, Mechanical Treatise I.
+```recipe
+feedback:belt_module_splitter
+```
 
 ### Belt Gate
 
 Holds cargo at its cell while engaged. Release it with an empty hand or a controller.
 
-Crafting: 2 Wrought Iron Plates + Wrought Iron Rod + [Ball Joint](Joints.md#ball-joint). Engineering Table, screwdriver, 2 screws, Mechanical Treatise I.
+```recipe
+feedback:belt_module_gate
+```
 
 ## Sorting
 
@@ -77,13 +89,17 @@ Cargo a reader cannot place at all (an item with no known material) is handled b
 
 A permanent magnet over the belt. It sweeps magnetic cargo to its side.
 
-Crafting: 2 Magnetite Lumps + 3 Wrought Iron Plates.
+```recipe
+feedback:belt_module_magnet
+```
 
 ### Belt Electromagnet
 
 A switchable magnet that draws current. Engage or release it with an empty hand or a controller.
 
-Crafting: [Electromagnet](Electromagnet.md) + 3 Wrought Iron Plates + 2 Copper Wire. Engineering Table, screwdriver, 2 screws, Electrical Treatise II.
+```recipe
+feedback:belt_module_electromagnet
+```
 
 ### Belt Optical Reader
 
@@ -91,49 +107,65 @@ Reads the sheen of passing cargo and sweeps one band (dull, mid or bright) to it
 
 Crushed ore and dust it meets are **separated** instead: it tells the ore from its rock by their sheen. The concentrate is swept off its side, the tailings drop below the cell, and a unit it cannot tell goes on to be tried again. A dirty head separates nothing. Chain readers along a belt to raise the share that gets sorted ([Ore Processing](Ore_Processing.md#separating)).
 
-Crafting: Optical Glass Lens + [Photocell](Sensors.md) + 2 Steel Plates + a [Basic Electronic Circuit](Basic_Electronic_Circuit.md). Engineering Table, screwdriver, 3 screws, Electrical Treatise III.
+```recipe
+feedback:belt_module_optical
+```
 
 ### Belt Weigher
 
 Weighs passing cargo and sweeps one density band (light, mid or heavy) to its side. Click to choose the band. Draws current.
 
-Crafting: Balance Scale + 2 Steel Plates + a [Basic Electronic Circuit](Basic_Electronic_Circuit.md). Engineering Table, screwdriver, 3 screws, Electrical Treatise III.
+```recipe
+feedback:belt_module_weigher
+```
 
 ### Belt Air Jet
 
 A nozzle that blows light, dry cargo off the belt. It needs a gas pipe with pressure beside it and takes a little air with each puff; the pressure sets how dense a unit it can lift. Engage or release it with an empty hand or a controller.
 
-Crafting: Copper Tubing + [Powered Bellows](Powered_Bellows.md) + Wrought Iron Plate.
+```recipe
+feedback:belt_module_air_jet
+```
 
 ### Belt Screen
 
 A mesh the cargo passes over. Units lighter than the aperture fall through. Click to choose fine, medium or coarse. Fines clog the mesh and blind it until it is wiped by hand.
 
-Crafting: 4 Wrought Iron Plates + 5 Wrought Iron Rods.
+```recipe
+feedback:belt_module_screen
+```
 
 ### Belt Scratch Reader
 
 Drags a hard point over passing cargo and sweeps one hardness band (soft, mid or hard) to its side. Click to choose the band. The point blunts on very hard cargo, which it can misread even far from a band edge.
 
-Crafting: 2 Wrought Iron Plates + Wrought Iron Rod + Diamond.
+```recipe
+feedback:belt_module_scratch
+```
 
 ### Belt Drag Reader
 
 Drags a weighted shoe over passing cargo and sweeps one grip band (slick, mid or grippy) to its side. Click to choose the band. A sticky piece reads grippier than it is.
 
-Crafting: 2 Wrought Iron Rods + String + Wrought Iron Plate.
+```recipe
+feedback:belt_module_drag
+```
 
 ### Belt Spark Reader
 
 Tests passing cargo by spark and flame and sweeps one kind to its side: metallic, stony, granular, organic, polymer or other. Click to choose the kind. The test works from a sample, so even a plain piece is now and then mistaken. Alloys, plated pieces, soft metals and [look-alikes](Tube_Station.md#sorting-by-kind) fool it more often.
 
-Crafting: 2 Wrought Iron Plates + Flint + Wrought Iron Rod.
+```recipe
+feedback:belt_module_spark
+```
 
 ### Belt Heat Reader
 
 An optical thermometer that sweeps one heat band to its side: **cold** (up to 60 Tu), **warm** (above 60 Tu) or **hot** (200 Tu and over). Click to choose the band. A bright surface reads colder than it is. Draws current.
 
-Crafting: Optical Glass Lens + [Photocell](Sensors.md) + 2 Steel Plates + 2 Copper Wire + a [Basic Electronic Circuit](Basic_Electronic_Circuit.md). Engineering Table, screwdriver, 3 screws, Electrical Treatise III.
+```recipe
+feedback:belt_module_thermo
+```
 
 ## Counting and conditioning
 
@@ -141,28 +173,38 @@ Crafting: Optical Glass Lens + [Photocell](Sensors.md) + 2 Steel Plates + 2 Copp
 
 Counts what passes and reports to a linked [Controller](Controller.md) (see [Data Connector](Data_Connector.md)). Link it to the Controller and read it with an Input card: key **C** reads the count, any other key the rate. It controls nothing and reads nothing about the cargo.
 
-Crafting: Pivot Arm (Short) + [Small Cog](Cogs.md) + Escapement + 2 Wrought Iron Plates. Engineering Table, screwdriver, 2 screws, Mechanical Treatise I.
+```recipe
+feedback:belt_module_counter
+```
 
 ### Belt Hood
 
 A cover over a belt cell. Rain and fluid above do not wet the band there, so a rise keeps its grip. Cargo that holds fluid still wets it.
 
-Crafting: 3 Wrought Iron Plates + 2 Leather.
+```recipe
+feedback:belt_module_hood
+```
 
 ### Linear Motor Coil
 
 A coil in place of a roller. While it has current it drives the whole run at a fixed speed, with or without a head roller or a shaft. Draws current.
 
-Crafting: 2 Copper Wire + Wrought Iron Rod + 3 Wrought Iron Plates. Engineering Table, screwdriver, 2 screws, Electrical Treatise II.
+```recipe
+feedback:belt_module_linear
+```
 
 ### Belt Cooler
 
 A cold plate that cools cargo passing over it toward a window, as a hot ingot must be cooled before it meets a leather band.
 
-Crafting: Heatsink + Copper Plate + Wrought Iron Plate.
+```recipe
+feedback:belt_module_cooler
+```
 
 ### Belt Fan
 
 Blows air over passing cargo and cools it. Draws current.
 
-Crafting: 4 Wrought Iron Plates + [Dynamotor](Dynamotor.md). Engineering Table, screwdriver, 4 screws, Mechanical Treatise I.
+```recipe
+feedback:belt_module_fan
+```

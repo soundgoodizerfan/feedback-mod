@@ -4,32 +4,19 @@ A small battery-powered crawler you build from three parts. It rolls, digs, plac
 
 ## Crafting
 
-A **Robot** is made from three parts ([Composed Parts](Composed_Parts.md)), each shaped from plate stock at a part bench. Lay them in a column in a crafting grid, chassis on top:
+A **Robot** is made from three parts ([Composed Parts](Composed_Parts.md)), each shaped from plate stock at a part bench.
 
-```
- C 
- D 
- T 
+```recipe
+feedback:robot@feedback:tool_table_tool
 ```
 
-C is a Robot Chassis, D is a Robot Drive, T is a Robot Tool Head. A robot takes Robotics Treatise II: Robots ([Treatise](Treatise.md)) held, to draw it and to assemble it.
+A robot takes Robotics Treatise II: Robots ([Treatise](Treatise.md)) held, to draw it and to assemble it.
 
 - **Robot Chassis**: the frame. It carries the drive, the battery and the program, and sets how much the robot weighs.
 - **Robot Drive**: what moves it. A lighter robot on the same drive moves faster. It comes in four kinds, see [Drives](#drives).
 - **Robot Tool Head**: the working end. Its material decides what the robot can dig and how fast.
 
-Three optional parts go below the tool head in the column, in this order: a **Robot Sensor**, a **Robot Chunk Loader** and a **Robot Radio** (see [Sensors and the chunk loader](#sensors-and-the-chunk-loader) and [The radio](#the-radio)). A robot may carry one of each, and may leave any out.
-
-```
- C 
- D 
- T 
- S 
- L 
- R 
-```
-
-S is a Robot Sensor, L is a Robot Chunk Loader, R is a Robot Radio.
+There are three optional parts: a **Robot Sensor**, a **Robot Chunk Loader** and a **Robot Radio** (see [Sensors and the chunk loader](#sensors-and-the-chunk-loader) and [The radio](#the-radio)). A robot may carry one of each, and may leave any out.
 
 A robot may also carry an electronic circuit as its **brain** (see [The brain](#the-brain)).
 
@@ -196,13 +183,9 @@ A landmark that corrects a robot's idea of where it is.
 
 ### Crafting
 
+```recipe
+feedback:robot_beacon
 ```
-  G  
-  W  
- P P P
-```
-
-G is Glass, W is [Copper Wire](Wire_Drawer.md) and P is a Steel Plate. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 2 [fasteners](Fasteners.md), holding Robotics Treatise II: Robots ([Treatise](Treatise.md)).
 
 ### How it works
 
@@ -214,12 +197,9 @@ A pad on an [electrical](Electricity.md) line that charges the robot standing on
 
 ### Crafting
 
+```recipe
+feedback:robot_dock
 ```
- W P W
- P P P
-```
-
-W is [Copper Wire](Wire_Drawer.md) and P is a Steel Plate. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 2 [fasteners](Fasteners.md), holding Robotics Treatise II: Robots ([Treatise](Treatise.md)).
 
 ### Using it
 
@@ -235,13 +215,9 @@ A robot fixed on a mount and run off an [electrical](Electricity.md) line instea
 
 ### Crafting
 
+```recipe
+feedback:robot_arm
 ```
- P W P
-   P  
- P P P
-```
-
-W is [Copper Wire](Wire_Drawer.md) and P is a Steel Plate. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 2 [fasteners](Fasteners.md), holding Robotics Treatise II: Robots ([Treatise](Treatise.md)).
 
 ### Using it
 

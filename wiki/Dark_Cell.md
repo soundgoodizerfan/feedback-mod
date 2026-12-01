@@ -8,15 +8,9 @@ Enclose a room, put a Dark Cell controller in its wall, and keep the inside dark
 
 ## Crafting
 
-A Dark Cell is crafted at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row, holding Electrical Treatise III: Circuits ([Treatise](Treatise.md)); it spends no fasteners:
-
+```recipe
+feedback:dark_cell
 ```
-P X P
-W C W
-P P P
-```
-
-P is a Steel Plate, X is Galena, W is Copper Wire and C is a [circuit](Basic_Electronic_Circuit.md).
 
 Hostile mobs gather up to a limit set by the room's volume. The overworld, the Nether and the End each draw from their own kinds.
 
@@ -35,24 +29,18 @@ Set kill-method blocks in the wall so they touch the inside. They work together;
 
 Heat cooks food drops; food left in the output chars. A Shock Plate scorches what large bodies leave. A Radiation Source makes the drops contaminated and gives off radiation itself. A Fume Port with a full tank and nothing to do seeps into the room outside.
 
-```
-Fall Plate   P P P / S . S       Fire Plate    P P P / C C C
-Crush Head   P X P / P B P       Fume Port     P G P / P T P
-Shock Plate  C C C / P P P
-P wrought iron plate, S stick, C copper plate, X shaft, B bearing, G glass pane, T tube
+```recipe
+feedback:fall_plate
+feedback:fire_plate
+feedback:crush_head
+feedback:fume_port
+feedback:shock_plate
+feedback:radiation_source
 ```
 
 Each block looks like its recipe. The Fall Plate is a wrought iron plate on two stick legs. The Fire Plate is an iron plate over a copper element. The Shock Plate is copper contacts over an iron plate. The Crush Head is an iron casing with a shaft in a bearing. The Fume Port is an iron frame round a glass pane with a tube.
 
-The Crush Head is crafted at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 4 screws ([Fasteners](Fasteners.md)); it needs Mechanical Treatise I: Engines, Flywheels and Dynamotors ([Treatise](Treatise.md)).
-
-```
-L L L
-L U L
-L L
-```
-
-The Radiation Source is made at the Engineering Table: L is a Lead Plate and U is a Uranium Ingot. It takes a [hammer](Hammer.md) in the tool row, 4 rivets and Nuclear Treatise I: Reactors and Fuel. It looks like a lead plate shell round a uranium core.
+The Radiation Source looks like a lead plate shell round a uranium core.
 
 ## The shield
 

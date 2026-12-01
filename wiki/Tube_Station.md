@@ -4,13 +4,9 @@ The door of a [tube](Pneumatic_Tube.md) run. Items go in, are packed into a [car
 
 ## Crafting
 
+```recipe
+feedback:tube_station
 ```
-S S S
-S T S
-S S S
-```
-
-S is a Wrought Iron Plate and T is a Pneumatic Tube.
 
 ## Using it
 
@@ -28,13 +24,9 @@ Sorting happens once, here, not in the tube. With a **Sort Gauge** fitted, the s
 
 **Sort Gauge**:
 
+```recipe
+feedback:sort_gauge
 ```
-W
-P
-P
-```
-
-W is Copper Wire and P is a Copper Plate.
 
 - **Use the gauge on a station** to step its last stage through the bands, then to the next property.
 - **Sneak and use it** to add a stage, or to clear the stages when full.
@@ -44,15 +36,9 @@ W is Copper Wire and P is a Copper Plate.
 
 A station with up to three sort stages. Each stage is a separate reader (a magnet, an optical head or a weigher) that a unit must pass. A unit that passes every stage goes to the in-band address; a unit it cannot place goes to the **reject address** (an off-hand dye sets it). It runs at the pace of its slowest stage; a weigher is the slowest and a magnet the quickest.
 
-Crafting, at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row, 3 screws ([Fasteners](Fasteners.md)) and Electrical Treatise III: Circuits ([Treatise](Treatise.md)):
-
+```recipe
+feedback:sorting_station
 ```
-E L G
-  C
-  T
-```
-
-E is an [Electromagnet](Electromagnet.md), L is a [Glowstone Lamp](Lamp.md), G is a Sort Gauge, C is a [circuit](Basic_Electronic_Circuit.md) and T is a Tube Station.
 
 The readers share the weaknesses of the [belt sorters](Belt_Modules.md#sorting).
 

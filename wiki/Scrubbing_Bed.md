@@ -4,13 +4,9 @@ A packed bed that takes **flux** out of the chunk it stands in. It is for keepin
 
 ## Crafting
 
+```recipe
+feedback:scrubbing_bed
 ```
-  A
-S D S
-S S S
-```
-
-S is a Wrought Iron Plate, D is a Drilled Wrought Iron Plate and A is an Air Intake. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 4 screws ([Fasteners](Fasteners.md)). It needs Mechanical Treatise I: Engines, Flywheels and Dynamotors ([Treatise](Treatise.md)).
 
 ## Using it
 

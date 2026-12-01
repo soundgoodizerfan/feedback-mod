@@ -4,12 +4,9 @@ A pair of driven rollers, a [Roll](Machine_Heads.md) in the mill, that rolls ing
 
 ## Crafting
 
+```recipe
+feedback:rolling_mill
 ```
-I B I
-S S S
-```
-
-I is a Steel Plate, B is a [Bearing](Bearing.md) and S is a [Shaft](Shaft.md). Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 3 [fasteners](Fasteners.md). It needs Mechanical Treatise I: Engines, Flywheels and Dynamotors and Materials Treatise I: Machine-Shop Consumables ([Treatise](Treatise.md)).
 
 The roll is a [machine head](Machine_Heads.md): draw it at the Blueprint Table and put it together in a crafting grid.
 

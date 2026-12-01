@@ -4,12 +4,10 @@ Carries [rotation](Rotation.md) in a straight line along its length. It's the mo
 
 ## Crafting
 
-Three ingots of any metal with a yield strength of **7.5 St** or more, such as bronze, iron or steel, in a vertical line make **four** shafts.
+Any metal with a yield strength of **7.5 St** or more, such as bronze, iron or steel, makes shafts.
 
-```
-C
-C
-C
+```recipe
+feedback:shaft
 ```
 
 ## Placing

@@ -4,13 +4,9 @@ The end of a [Warehouse](Warehouse.md) aisle: goods go in here, retrieved goods 
 
 ## Crafting
 
+```recipe
+feedback:warehouse_dock
 ```
-P H P
-G C R
-P C P
-```
-
-P is a Wrought Iron Plate, H is a [Hopper](Hopper.md), G is a [Small Cog](Cogs.md), C is any wooden chest and R is a Wrought Iron Rod. Craft it at the [Engineering Table](Engineering_Table.md) with a [Screwdriver](Hand_Tools.md#screwdriver), 4 screws and Mechanical Treatise I ([Treatise](Treatise.md)).
 
 ## Intake and output
 

@@ -4,13 +4,9 @@ A stamping press: a few very heavy strokes instead of many light hammer blows. I
 
 ## Crafting
 
+```recipe
+feedback:mechanical_press
 ```
-I I I
-I B I
-  S
-```
-
-I is a Wrought Iron Plate, B is a [Bearing](Bearing.md) and S is a [Shaft](Shaft.md). Craft it at the [Engineering Table](Engineering_Table.md) with a [hammer](Hammer.md) in the tool row and 3 [fasteners](Fasteners.md). It needs Mechanical Treatise I: Engines, Flywheels and Dynamotors ([Treatise](Treatise.md)).
 
 ## Using it
 

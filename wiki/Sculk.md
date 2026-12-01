@@ -10,7 +10,11 @@ A warden drops one **Culture Seed** and one **Relay Organ**, besides the sculk c
 
 ## Culture Dish
 
-Made from glass, a sculk block and wrought iron plates. Use a Culture Seed on an empty dish to start a culture. A dish sits on the [XP network](Experience.md): wire, holders and other nodes that touch it join its run, and the culture eats XP out of its own store, which the run keeps filling.
+```recipe
+feedback:culture_dish
+```
+
+Use a Culture Seed on an empty dish to start a culture. A dish sits on the [XP network](Experience.md): wire, holders and other nodes that touch it join its run, and the culture eats XP out of its own store, which the run keeps filling.
 
 - **Upkeep.** A living culture eats a little XP all the time, more the bigger it is.
 - **Growth.** Below full mass it eats more, as fast as the run can supply, up to about ten minutes for a whole culture. Its store grows with it: a seed's store is a sliver, a full culture's is a sculk container's worth.
@@ -21,14 +25,11 @@ Made from glass, a sculk block and wrought iron plates. Use a Culture Seed on an
 
 ## Sculk Grower
 
-A node on the [XP network](Experience.md) that harvests a ripe Culture Dish beside it without a hand. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) and 3 screws, holding Experience Treatise II: Taps ([Treatise](Treatise.md)).
+A node on the [XP network](Experience.md) that harvests a ripe Culture Dish beside it without a hand.
 
+```recipe
+feedback:sculk_grower
 ```
-  S
-X H X
-P P P
-```
-S is a sculk sensor, H is a hoe (any), X is XP wire, P is a wrought iron plate.
 
 It works in the dark, in ambient temperature between 10 and 30 Tu, once the run it sits on stands at level 10 or higher. Each harvest spends 20 points from the run. What comes out (the Relay Organ if it is ready, sculk, veins, Echo Shards, maybe a spare Culture Seed) pops above the dish, as with a hoe. The grower holds no XP of its own; the dish's growth sets the pace.
 
@@ -44,30 +45,27 @@ An atrophied or suffocated culture that dies leaves an empty dish. The dish puls
 
 ## Catalyst Tap
 
-Crafted at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver), 3 screws and Experience Treatise II: Taps ([Treatise](Treatise.md)), from a Sculk Charge Cell in the same body as the other [taps](Experience.md#crafting-the-taps):
-
-```
-P L P
-P C P
-P X P
+```recipe
+feedback:catalyst_tap
 ```
 
-P is a wrought iron plate, L a lever, C a Sculk Charge Cell and X an XP wire. A node on the XP network that takes the XP of anything dying within 8 blocks into the run it sits on, as the catalyst takes it in vanilla, without spreading any sculk. What the run cannot hold drops as orbs as usual. Players' deaths are not taken.
+It shares its body with the other [taps](Experience.md#crafting-the-taps). A node on the XP network that takes the XP of anything dying within 8 blocks into the run it sits on, as the catalyst takes it in vanilla, without spreading any sculk. What the run cannot hold drops as orbs as usual. Players' deaths are not taken.
 
 ## Sculk Relay
 
-Made from any Relay Organ, a warden's or a grown one, and two Sculk Veins at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) and 2 screws, with Experience Treatise II: Taps ([Treatise](Treatise.md)):
-
-```
-V O V
-  P
+```recipe
+feedback:sculk_relay
 ```
 
-V is a Sculk Vein, O is a Relay Organ and P is a Wrought Iron Plate. Every relay within 24 blocks of another joins its run, with no wire between and no line of sight needed, in the same dimension.
+Either Relay Organ works, a warden's or a grown one. Every relay within 24 blocks of another joins its run, with no wire between and no line of sight needed, in the same dimension.
 
 ## Data Sensor
 
-Made at the [Engineering Table](Engineering_Table.md) from a Sculk Sensor, two Brass Plates and two Copper Fine Wire, with a [screwdriver](Hand_Tools.md#screwdriver), 2 screws and Electrical Treatise II: Coils and Magnets ([Treatise](Treatise.md)). Brass plating frames a sculk window. Listens like one (8 blocks, the same vibration frequencies) and holds the last frequency for two seconds. Link it to a [Controller](Controller.md) with a Data Connector and read it with an Input card: channel 0 is the frequency over 15, channels 1 to 15 are on while that exact frequency was just heard. Like a sculk sensor, it does not hear someone sneaking, and a wool block on the straight line between the vibration and the sensor muffles it.
+```recipe
+feedback:data_sensor
+```
+
+Brass plating frames a sculk window. Listens like one (8 blocks, the same vibration frequencies) and holds the last frequency for two seconds. Link it to a [Controller](Controller.md) with a Data Connector and read it with an Input card: channel 0 is the frequency over 15, channels 1 to 15 are on while that exact frequency was just heard. Like a sculk sensor, it does not hear someone sneaking, and a wool block on the straight line between the vibration and the sensor muffles it.
 
 ## Echo crude
 

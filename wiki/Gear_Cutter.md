@@ -6,13 +6,9 @@ The first part cut on a gear cutter enters the [Machine Age](Ages.md) for you an
 
 ## Crafting
 
+```recipe
+feedback:gear_cutter
 ```
-  W
-I S I
-I B I
-```
-
-W is a Saw Head, I is a Steel Plate, S is a [Shaft](Shaft.md) and B is a [Bearing](Bearing.md). Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 3 machine bolts ([Fasteners](Fasteners.md)). It needs Mechanical Treatise I: Engines, Flywheels and Dynamotors and Materials Treatise I: Machine-Shop Consumables ([Treatise](Treatise.md)).
 
 ## Using it
 

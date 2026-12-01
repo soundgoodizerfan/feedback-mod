@@ -6,13 +6,10 @@ It takes any vapor that has a boiling point, not only steam, and gives back that
 
 ## Crafting
 
+```recipe
+feedback:condenser
+feedback:copper_tubing
 ```
-C T C
-T   T
-C T C
-```
-
-C is a [Copper Plate](Mechanical_Hammer.md) and T is Copper Tubing (two Copper Plates stacked make two Tubing).
 
 ## Using it
 

@@ -9,13 +9,11 @@ A Lattice is two parts ([Composed Parts](Composed_Parts.md)), each shaped at a p
 - **Lattice Body** (the mesh): from a vein, a shard or a block. Its material must hold experience: **sculk** and **echo shard** do. Two axes: **cells** (1 to 8) and **mesh** (0 to 100%).
 - **Lattice Frame**: from a plate or foil. Its material must insulate; a better insulator keeps what the mesh holds when power is lost.
 
-Drawing and assembling a lattice take Electrical Treatise III: Circuits ([Treatise](Treatise.md)). Lay them side by side in the grid:
+Drawing and assembling a lattice take Electrical Treatise III: Circuits ([Treatise](Treatise.md)).
 
+```recipe
+feedback:lattice
 ```
-L F
-```
-
-L is a Lattice Body, F is a Lattice Frame.
 
 Then solder the Lattice to a [Trace Board](Trace_Board.md) as one of its parts, as in [Making one](Basic_Electronic_Circuit.md#making-one). It counts as one of the board's four parts and adds a little noise of its own.
 

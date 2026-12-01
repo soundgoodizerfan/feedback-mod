@@ -57,12 +57,9 @@ The card takes the look of the tool in your hand (brass and wood, forge iron, la
 
 Turns "kind of flattened" into an exact number, and tells you exactly how worn a machine is.
 
+```recipe
+feedback:calipers
 ```
-P   P
-  R
-```
-
-P is a Steel Plate and R is a Steel Rod. Craft it at the [Engineering Table](Engineering_Table.md) with a [file](Hand_Tools.md#file) in the tool row, holding Materials Treatise I: Machine-Shop Consumables ([Treatise](Treatise.md)); it spends no fasteners.
 
 **Work in progress.** Without calipers, a half-worked item tells you what it **needs** as a number (*"Needs 14 Wu"*) but only roughly how far it has got: *Barely marked*, *Taking shape*, *Visibly worked*, *Nearly there*. Carry calipers anywhere in your inventory and that changes to an exact figure, like *"Calipers: 9 / 14 Wu"*, on the item's tooltip and in Jade, on whatever is sitting in a hammer, press, mill, drawer, drill, lathe or grinder. You do not need calipers to make a plate; the words are enough to avoid ruining one. You need them to **aim** at something that only lasts a blow or two, like copper foil, and hit it every time.
 
@@ -76,13 +73,9 @@ P is a Steel Plate and R is a Steel Rod. Craft it at the [Engineering Table](Eng
 
 Tells you exactly how heavy a [tool, weapon or piece of armor](Tools_and_Weapons.md) is. The tooltip already says *head-heavy* or *heavy* for free; the scale says how many.
 
+```recipe
+feedback:balance_scale
 ```
-  R
-I   I
-I I I
-```
-
-R is a Stick and I is a Wrought Iron Plate.
 
 Carry it anywhere in your inventory. Every modular item's tooltip gains a line like *"Balance scale: 3.4 Mu"*. Mass matters because a heavier head hits harder and swings slower, and because a head that is too heavy for its handle works the joint loose.
 
@@ -94,25 +87,19 @@ The balance scale, the calipers and the [draw gauge](#draw-gauge) also stamp a r
 
 A spring balance with a hook. Held with a bow, a crossbow, a spring or a launcher in the other hand it stamps the weapon's draw time, launch speed and stored energy.
 
+```recipe
+feedback:draw_gauge
 ```
-  R
-P K P
-  R
-```
-
-R is a Wrought Iron Rod (the ring and the hook), P is a Wrought Iron Plate (the scale rails) and K is a [Coil Spring](Lathe.md#what-it-makes) of any metal. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 2 screws ([Fasteners](Fasteners.md)). It needs Mechanical Treatise I: Engines, Flywheels and Dynamotors ([Treatise](Treatise.md)).
 
 ## Scratch File Set
 
 Tells you how hard an edge or a plate is, by which file bites it.
 
-```
-I I I
-S S S
-G G L
+```recipe
+feedback:scratch_files
 ```
 
-I is an ingot of a soft metal (hardness 12 or less), S is an ingot of a harder metal (hardness 14 to 60), G is a gem of hardness 100 or more and L is Leather. Craft it at the [Engineering Table](Engineering_Table.md) with a [file](Hand_Tools.md#file) in the tool row, holding Materials Treatise I: Machine-Shop Consumables ([Treatise](Treatise.md)); it spends no fasteners.
+The top row takes a soft metal (hardness 12 or less), the middle row a harder one (14 to 60), and the gems have hardness 100 or more.
 
 Carry it anywhere in your inventory. A modular item's tooltip gains a line like *"Scratch files: scratched by file 5, not by file 4"*. The set has eight files, each harder than the last. A file scratches anything softer than itself, so the reading is a **rung**, not a number: your edge is harder than file 4 and softer than file 5.
 
@@ -122,12 +109,9 @@ Hardness decides what a tool can dig (see [Tools and Weapons](Tools_and_Weapons.
 
 Tells you what an alloy is made of and which metals an ore bears.
 
+```recipe
+feedback:spectrometer
 ```
-L G
-X P
-```
-
-L is an Optical Glass Lens, G is a Quartz Glass Ingot (the prism), X is a [Photocell](Sensors.md) and P is a Wrought Iron Plate (the housing). Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row, 1 screw ([Fasteners](Fasteners.md)) and Electrical Treatise I: Cells and Static Charge ([Treatise](Treatise.md)).
 
 Carry it anywhere in your inventory. The tooltip of an alloy gains a line listing its constituents and their shares, like *"Spectrometer: Makeup: Copper 90%, Tin 10%"*. The tooltip of an ore lists the metals it bears and how much of each. Shares are told to the nearest 5%. With the Thaumaturge mod, a further line lists the aspects of the sample you have already discovered; see [Mod Compats](Mod_Compats.md#spectrometer-and-aspects).
 
@@ -135,13 +119,9 @@ Carry it anywhere in your inventory. The tooltip of an alloy gains a line listin
 
 A block that swings into an edge and reports its toughness. The tooltip gives toughness in words; the pendulum gives a figure.
 
+```recipe
+feedback:impact_pendulum
 ```
-P B P
-  R
-  I
-```
-
-P is a Wrought Iron Plate, B is a [Bearing](Bearing.md), R is a Wrought Iron Rod and I is an Iron Ingot.
 
 **Right-click** it holding a tool or armor piece made at a bench. The card shows the edge's toughness, to the nearest 5. A twin-headed tool reports both heads. An armor piece reports its armor toughness. Anything else says *"Nothing here to test."* A plain right-click does not mark or wear the piece.
 
@@ -151,13 +131,9 @@ P is a Wrought Iron Plate, B is a [Bearing](Bearing.md), R is a Wrought Iron Rod
 
 A block that takes a blow and reports what it carried.
 
+```recipe
+feedback:strike_post
 ```
-P
-L
-L
-```
-
-P is a Wrought Iron Plate and L is any log.
 
 **Swing at it** (left-click, or a [Better Combat](Combat.md#better-combat-required) swing) with a weapon or tool made at a bench. The card shows the Work the blow carries and the damage it deals, both to the nearest half. A tool that is not made at a bench says *"Nothing here to test."* The post does not mark or wear the tool.
 
@@ -165,7 +141,9 @@ P is a Wrought Iron Plate and L is any log.
 
 Turns color with the toxin in a food, in four shades.
 
-Shapeless: Paper and a Beetroot.
+```recipe
+feedback:test_strip
+```
 
 Carry it anywhere in your inventory. A food or dish's tooltip, and the held-item card (key H), gain a line like *"Test strip: Toxin: 0.050 Qu/mB"*. It reads in quarter steps of a full dose, so it tells a trace from a lot and no more.
 
@@ -175,13 +153,9 @@ It reads toxin only. Heat does not clear a toxin, and your senses do not show on
 
 A spike pushed into food: it reads how far the food has cooked, how much of it has charred and how much water is left.
 
+```recipe
+feedback:cook_probe
 ```
- N
- S
- W
-```
-
-N is an iron nugget, S is a stick and W is [Copper Wire](Wire_Drawer.md).
 
 Carry it anywhere in your inventory. A food's tooltip gains *Cooked* and *Charred* lines beside the water line, each in percent to the nearest tenth.
 
@@ -193,13 +167,9 @@ Turns "glowing orange" into a number.
 
 With Legendary Survival Overhaul installed, carrying it also shows your body temperature ([Mod Compats](Mod_Compats.md#legendary-survival-overhaul)).
 
+```recipe
+feedback:thermometer
 ```
-G
-F
-P
-```
-
-G is a Glass Pane, F is [Copper Foil](Mechanical_Hammer.md) and P is a [Brass Plate](Mechanical_Hammer.md).
 
 Carry it anywhere in your inventory; you do not need to hold it.
 
@@ -213,12 +183,9 @@ It reads in steps of **25 Tu**. Steel's window is 60 Tu wide, so that is about t
 
 A thermometer you bolt onto a vessel so it reads all the time, and so a [Controller](Controller.md) can use the reading.
 
+```recipe
+feedback:temperature_sensor
 ```
-P T P
-W C W
-```
-
-P is a Steel Plate, T is a [Thermometer](#thermometer), W is [Copper Wire](Wire_Drawer.md) and C is a [circuit](Basic_Electronic_Circuit.md). Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row, 2 screws ([Fasteners](Fasteners.md)) and Electrical Treatise III: Circuits ([Treatise](Treatise.md)).
 
 Right-click a face of a [Crucible](Crucible.md) or an **Improved Furnace** with it. It attaches to that side; one sensor per face, and it shows on that face as a short probe on a collar. It does not attach to the sealed [furnaces](Furnaces.md) (Furnace, Smoker, Crude Blast Furnace, Kiln, Annealing Furnace): they have no opening for it. Being unwatchable is the price of a sealed furnace.
 
@@ -231,13 +198,9 @@ Link it to the Controller with a [Data Connector](Data_Connector.md) and read it
 
 Turns "the boiler is groaning" into a number.
 
+```recipe
+feedback:pressure_gauge
 ```
-G
-T
-P
-```
-
-G is a Glass Pane, T is a Copper Tubing and P is a [Brass Plate](Mechanical_Hammer.md).
 
 **Right-click** a Boiler, a Pressure Vessel, a [Pipe](Pipe.md) or a [Gas Tank](Gas_Tank.md) to read its pressure in Pu on the card. It only reads; it cannot vent or relieve anything. It reads in steps of **0.5 Pu**. A boiler's danger line is 5 Pu, its critical pressure 7, and it starts to seep at 3.5, so you can see the danger line coming without the exact figure. A circuit can narrow the step ([below](#fitting-a-circuit)).
 
@@ -245,11 +208,8 @@ G is a Glass Pane, T is a Copper Tubing and P is a [Brass Plate](Mechanical_Hamm
 
 Two thin leaves of copper foil in a glass jar that spread apart when they touch something charged. The cheapest [electrical](Electricity.md) instrument, and a deliberately rough one.
 
-A [Copper Foil](Mechanical_Hammer.md) above a Glass block.
-
-```
-F
-G
+```recipe
+feedback:electroscope
 ```
 
 - **Right-click** any electrical block (cable, cell, generator, magnet) to get a band reading on the card, like *LV*. A dead line reads *No charge reaches it*.
@@ -264,12 +224,9 @@ It shows the band only, in whole bands, so the smaller packet at the far end of 
 
 A needle that swings when current runs through it. It tells you how much current is flowing through an [electrical](Electricity.md) block.
 
+```recipe
+feedback:galvanometer
 ```
-W W W
-N G N
-```
-
-W is [Copper Wire](Wire_Drawer.md), N is an Iron Nugget and G is a Glass Pane.
 
 - **Right-click** any electrical block to read the current on the card, e.g. *1.00 A*, in steps of **0.25 A**.
 - On a **machine**, it shows what the machine is getting next to what it wants, e.g. *"0.50 of 1.00 A"*: the quickest way to tell a starved machine from one that is simply weak.
@@ -289,12 +246,9 @@ A circuit can narrow the step ([below](#fitting-a-circuit)).
 
 Samples the acid of a [Battery](Battery.md), whose density falls as the cells discharge, and so reads the charge.
 
+```recipe
+feedback:hydrometer
 ```
-  W
-P G P
-```
-
-W is [Copper Wire](Wire_Drawer.md), P is a Glass Pane and G is a Glass Bottle.
 
 - **Right-click** a battery to read its charge on the card, in steps of **5%**.
 - **Carry it in your inventory** (or an [Instrument Bag](#instrument-bag)) and a battery's Jade tooltip gains a charge figure.
@@ -303,12 +257,9 @@ W is [Copper Wire](Wire_Drawer.md), P is a Glass Pane and G is a Glass Bottle.
 
 A small galvanometer that you bolt onto one face of a [Copper Cable](Copper_Cable.md). It reads the current through that cable all the time, so a [Controller](Controller.md) program can act on it.
 
+```recipe
+feedback:current_sensor
 ```
-P G P
-W C W
-```
-
-P is a Steel Plate, G is a [Galvanometer](#galvanometer), W is [Copper Wire](Wire_Drawer.md) and C is a [circuit](Basic_Electronic_Circuit.md). Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row, 2 screws ([Fasteners](Fasteners.md)) and Electrical Treatise III: Circuits ([Treatise](Treatise.md)).
 
 Right-click the face of a cable you want it on. You can put one on each of the six faces. Breaking the cable drops the sensor. It fits on cable only, not directly on sources or machines.
 
@@ -321,12 +272,9 @@ To use it: link the sensor to the Controller with a [Data Connector](Data_Connec
 
 Watches the current in a cable and shows it on a [Phosphor Screen](Phosphor_Screen.md).
 
+```recipe
+feedback:oscilloscope
 ```
-P S P
-W C W
-```
-
-P is a Steel Plate, S is a [Phosphor Screen](Phosphor_Screen.md), W is [Copper Wire](Wire_Drawer.md) and C is a [circuit](Basic_Electronic_Circuit.md). Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row, 2 screws ([Fasteners](Fasteners.md)) and Electrical Treatise III: Circuits ([Treatise](Treatise.md)).
 
 Put it **against a cable** and **against a screen**. It joins no line; it only reads. Every tenth of a second it samples the cable and drives the screen to match (four levels). **Right-click** it to see the last 32 samples as a row of bars, to the nearest 0.25 A. The same 32 samples are drawn on the glass of a lit screen (see [Phosphor Screen](Phosphor_Screen.md#the-trace)).
 
@@ -336,12 +284,9 @@ Above 4 A the trace sits pegged at the top, exact and wrong. A pegged screen is 
 
 Says how a part responds. It is never needed; it saves guesswork.
 
+```recipe
+feedback:component_tester
 ```
-W   W
-C G C
-```
-
-W is Copper Wire, C is Ceramic and G is a [Galvanometer](#galvanometer). Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row, 1 screw ([Fasteners](Fasteners.md)) and Electrical Treatise I: Cells and Static Charge ([Treatise](Treatise.md)).
 
 **Right-click a placed part** to read it, to the nearest 5%:
 
@@ -357,37 +302,25 @@ W is Copper Wire, C is Ceramic and G is a [Galvanometer](#galvanometer). Craft i
 
 Reads the dose your body has taken: the running total that makes you ill in steps, after your armor has had its say. It is not the rate; the [Geiger Counter](#geiger-counter) reads that. Carry one and instruments show your dose as a figure in Ru s, to the nearest 10; hold it and the figure shows on your hand card. See [Radiation](Radiation.md).
 
+```recipe
+feedback:dosimeter
 ```
-  T
-  F
-  I
-```
-
-T is Glass Tubing, F is Gold Foil and I is a Wrought Iron Plate. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row, 1 screw ([Fasteners](Fasteners.md)) and Electrical Treatise I: Cells and Static Charge ([Treatise](Treatise.md)).
 
 ## Flux Meter
 
 Reads the neutron flux of a [Fission Reactor](Fission_Reactor.md) core as a fraction of full power, to the nearest 5%. Right-click the core with it.
 
+```recipe
+feedback:flux_meter
 ```
-  T
-W P W
-  S
-```
-
-T is Glass Tubing, W is [Copper Wire](Wire_Drawer.md), P is a Lead Plate and S is a Stainless Steel Plate. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row, 2 screws ([Fasteners](Fasteners.md)) and Nuclear Treatise I: Reactors and Fuel ([Treatise](Treatise.md)).
 
 ## Geiger Counter
 
 Listens for [radiation](Radiation.md). Hold it and it clicks: a few clicks a second with nothing near, more the stronger the field. It reads the field at you **before** your armor, so it tells you why to put lead on, not how much got through.
 
+```recipe
+feedback:geiger_counter
 ```
-  T
-I W I
-  I
-```
-
-T is Glass Tubing, I is a Wrought Iron Plate and W is [Copper Wire](Wire_Drawer.md). Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row, 2 screws ([Fasteners](Fasteners.md)) and Electrical Treatise I: Cells and Static Charge ([Treatise](Treatise.md)).
 
 A field under **0.3 Ru** is **too faint to read**: the counter gives no figure and says so.
 
@@ -395,7 +328,11 @@ Carry one and instruments read radiation as a figure in Ru. Hold it and the same
 
 ## XP Meter
 
-Reads experience as numbers: the level something stands at, and the points it holds. See [Experience](Experience.md). Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) and 2 screws, holding Experience Treatise I: Orbs and Vessels ([Treatise](Treatise.md)).
+Reads experience as numbers: the level something stands at, and the points it holds. See [Experience](Experience.md).
+
+```recipe
+feedback:xp_meter
+```
 
 Right-click:
 
@@ -411,13 +348,9 @@ Carried in your inventory, it also turns the words on container tooltips and Jad
 
 Tells you what ore, and what oil, lies around you, so you do not dig blind. Read-only and needs no power.
 
+```recipe
+feedback:survey_meter
 ```
-  N
-I W I
-  R
-```
-
-N is a Compass, I is a Wrought Iron Plate, W is [Copper Wire](Wire_Drawer.md) and R is a Wrought Iron Rod. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row, 2 screws ([Fasteners](Fasteners.md)) and Electrical Treatise I: Cells and Static Charge ([Treatise](Treatise.md)).
 
 Right-click. It lists up to four kinds of ore within 16 blocks, each with a rough block count and which way most of it lies. It then needs a couple of seconds before the next reading. The count is rounded to the nearest 8 and wobbles a little each time, so a thin vein may read as nothing and a fat one does not read the same twice.
 
@@ -431,9 +364,13 @@ Every vein can show itself on the surface above it, if it is not buried too deep
 
 ## Mass Probe
 
-A slice of quartz or amethyst on a metal backing. Hang it in an [Electrolytic Cell](Electrolytic_Cell.md) and it tells you how much metal has plated onto it. A crystal rings at one pitch, and a coat of metal on it drags the pitch down; the drop is the mass.
+A slice of quartz, amethyst or tourmaline on a metal backing. Hang it in an [Electrolytic Cell](Electrolytic_Cell.md) and it tells you how much metal has plated onto it. A crystal rings at one pitch, and a coat of metal on it drags the pitch down; the drop is the mass.
 
-**Making one.** Grind a quartz or amethyst into a plate on the Grinding Wheel; it comes out a **coarse cut**. Put the plate back on the wheel and it goes **standard cut**, then **fine cut**: stop when it is as thin as you want. Hover a plate to see its cut. Craft the plate with any metal plate (shapeless) and the probe has the same cut. Only crystals that ring work (quartz and amethyst; a diamond does not). Quartz and amethyst (hardness 108) are within reach of either [Grinding Wheel](Grinding_Wheel.md).
+**Making one.** Grind a quartz, amethyst or tourmaline into a plate on the Grinding Wheel; it comes out a **coarse cut**. Put the plate back on the wheel and it goes **standard cut**, then **fine cut**: stop when it is as thin as you want. Hover a plate to see its cut. The probe has the same cut as the crystal plate it is made from. Only crystals that ring work (a diamond does not). Quartz and amethyst (hardness 108) are within reach of either [Grinding Wheel](Grinding_Wheel.md).
+
+```recipe
+feedback:mass_probe
+```
 
 | Cut | Reads up to | Tells apart |
 | --- | --- | --- |
@@ -487,19 +424,15 @@ The [Computer](Electric_Controller.md#built-in-apps)'s **Diagram** app shows the
 
 ## Fitting a circuit
 
-The Thermometer, Pressure Gauge, Electroscope, Galvanometer, [Light Meter](Light_Meter.md), Dosimeter, Geiger Counter, Survey Meter, Flux Meter, Pyrometer and Component Tester can carry a circuit. Put the instrument and a live [Basic Electronic Circuit](Basic_Electronic_Circuit.md) in a crafting grid, in any arrangement: the instrument comes out carrying the circuit and reads in finer steps than the usual figure in the table. A quiet circuit takes the step down to about half; a noisy one, such as a cold joint, helps little; a dead one cannot be fitted. A fitted instrument still never reads the exact figure. Its tooltip says how fine it reads, and its signature on readings says it is circuit-fitted.
+The Thermometer, Pressure Gauge, Electroscope, Galvanometer, [Light Meter](Light_Meter.md), Dosimeter, Geiger Counter, Survey Meter, Flux Meter, Pyrometer and Component Tester can carry a circuit. Fit a live [Basic Electronic Circuit](Basic_Electronic_Circuit.md) to the instrument in a crafting grid: the instrument comes out carrying the circuit and reads in finer steps than the usual figure in the table. A quiet circuit takes the step down to about half; a noisy one, such as a cold joint, helps little; a dead one cannot be fitted. A fitted instrument still never reads the exact figure. Its tooltip says how fine it reads, and its signature on readings says it is circuit-fitted.
 
 ## Instrument Bag
 
 A bag for your instruments. Instruments read from your inventory, so a pack with eight of them spends eight slots on things nobody holds. The bag keeps up to **6 instruments** in one slot, and they **still read**: Jade and tooltips look inside it as they look along your hotbar. It is not an instrument itself and has no figures of its own.
 
+```recipe
+feedback:instrument_bag
 ```
-S L S
-L _ L
-L L L
-```
-
-S is String and L is Leather.
 
 - Click an instrument onto the bag (or the bag onto an instrument) with a **right-click** to stow it.
 - Right-click the bag on an empty slot, or on its own slot with an empty cursor, to take the last one stowed back out.

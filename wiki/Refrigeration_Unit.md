@@ -4,13 +4,11 @@ A heat pump that holds an [Ice Box](Ice_Box.md) or a whole walled [cold room](Co
 
 ## Crafting
 
-```
-P P P
-K N K
-P P P
+```recipe
+feedback:refrigeration_unit
 ```
 
-P is a Steel Plate, K is a [Heating Coil](Heating_Coil.md) (any) and N is a [Condenser](Condenser.md). Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 3 [fasteners](Fasteners.md). It needs Chemical Treatise II: Heat and Compression ([Treatise](Treatise.md)).
+Any [Heating Coil](Heating_Coil.md) fits the recipe.
 
 ## Using it
 

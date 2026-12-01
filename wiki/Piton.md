@@ -4,13 +4,9 @@ A spike with an eye, driven into the face of a block. Two pitons joined with a [
 
 ## Crafting
 
+```recipe
+feedback:piton
 ```
-P P
-_ R
-_ R
-```
-
-P is a Wrought Iron Plate and R a Wrought Iron Rod. Makes 2 pitons.
 
 ## Using it
 

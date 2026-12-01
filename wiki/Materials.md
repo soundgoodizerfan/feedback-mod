@@ -298,8 +298,11 @@ Graphite ore sits in veins in stone and deepslate, rarer than coal, in small sea
 
 Diamond can be grown. Everything starts from a **Diamond Seed**, a chip of diamond for a crystal to grow on. Two ways make one:
 
-- 1 Diamond cuts into 2 Diamond Seeds (shapeless).
-- 8 Diamond Grit press into 1 Diamond Seed (shapeless). Diamond Grit comes from a [Shock Capsule](Shock_Capsule.md) set off by a blast. It is also diamond's lump form, so it serves as the grit stock of an [Abrasive Wheel](Grinding_Wheel.md) and as edge or tip stock of a [Sawblade](Sawblade.md).
+```recipe
+feedback:diamond_seed
+```
+
+Diamond Grit comes from a [Shock Capsule](Shock_Capsule.md) set off by a blast. It is also diamond's lump form, so it serves as the grit stock of an [Abrasive Wheel](Grinding_Wheel.md) and as edge or tip stock of a [Sawblade](Sawblade.md).
 
 A seed then grows in a [Reactor](Reactor.md#the-reactions), two ways:
 
@@ -310,10 +313,10 @@ Held too hot, either one gives Graphite instead. The windows and the pressure to
 
 ## Saltpetre
 
-A pale mineral mined from cave deposits (Y -16 to 64; [Ore Deposits](Ore_Deposits.md)). It supplies oxygen to a burn: a creeper in a [Creeper Pen](Creeper_Pen.md) eats it as oxidiser. Crafted with sulfur and charcoal it makes gunpowder.
+A pale mineral mined from cave deposits (Y -16 to 64; [Ore Deposits](Ore_Deposits.md)). It supplies oxygen to a burn: a creeper in a [Creeper Pen](Creeper_Pen.md) eats it as oxidiser. It goes into gunpowder.
 
-```
-3 saltpetre + 1 sulfur + 1 charcoal (shapeless) -> 4 gunpowder
+```recipe
+minecraft:gunpowder
 ```
 
 ## Sulfur
@@ -374,9 +377,13 @@ A late-game wire that carries current with no loss from the packet up to a limit
 
 1. **Purify.** Purify Redstone dust in a [Reactor](Reactor.md) with sulfuric or hydrochloric acid to get Purified Redstone.
 2. **Blend and calcine.** Blend 62 to 70% Purified Redstone with 28 to 36% chromium in the [Mixer](Mixer.md) for Superconductor Blend. Calcine it in a [Crucible](Crucible.md) or [Kiln zone](Furnaces.md#kiln-zone) at 780 to 920 Tu for Calcined Blend. Hotter ruins it into redstone dust.
-3. **Sheath.** Four Calcined Blend and a Silver Ingot, shapeless, make a Sheathed Billet.
+3. **Sheath.** Craft a Sheathed Billet from the Calcined Blend (recipe below the steps).
 4. **Draw it.** Roll the billet to a rod, draw it to a wire, draw that to a fine wire. The filament takes **one cold stage per anneal**, so anneal it (heat to 600 Tu in a Crucible or Kiln zone) after every stage. Each anneal taken at the limit adds one cycle of **texture** (tooltip *Texture: n*); an anneal taken early adds nothing. See [Work hardening](Metalworking.md#work-hardening).
 5. **Reaction anneal.** Put the fine wire in a Reactor at 840 to 920 Tu (best 880) with oxygen held at 3.8 to 4.6 Pu; burst danger starts at 5 Pu ([Pressure](Reactor.md#pressure)). Texture 3 gives Redstone Superconductor Wire, texture 2 a fair grade, texture 1 a poor grade, texture 0 nothing. Too hot gives redstone dust.
+
+```recipe
+feedback:sheathed_billet
+```
 
 Cable made from the wire is a superconductor: see [Superconducting cable](Copper_Cable.md#superconducting-cable). All figures are placeholders.
 
@@ -523,7 +530,11 @@ A hard, **transparent** polymer. It bakes from a honey bottle in a vessel at 200
 
 ### Polymer insulation
 
-Every polymer has an **insulation band**, shown in the table: how high a band it holds back. Put three of any polymer item (the *Insulation* form is the neat one) in a row under three [Copper Wire](Wire_Drawer.md) and the [cable](Copper_Cable.md) comes out insulated to that band. A cable that carries a band above its own loses its coat. The bands run LV, MV, HV, UHV, EHV, Trunk: polyethylene and rubber hold HV, which quartz glass and quartz beat, and PTFE holds Trunk, above any other insulator. PTFE is a powder made in the [Reactor](Reactor.md#the-reactions) ([Chemicals](Chemicals.md#fluorine-and-ptfe)) and sintered at 360 to 410 Tu into its *Insulation* form in any vessel that holds that heat; above 450 Tu the powder spoils into charred remains.
+Every polymer has an **insulation band**, shown in the table: how high a band it holds back. Crafting [Copper Wire](Wire_Drawer.md) with any polymer item (the *Insulation* form is the neat one) makes [cable](Copper_Cable.md) insulated to that band. A cable that carries a band above its own loses its coat. The bands run LV, MV, HV, UHV, EHV, Trunk: polyethylene and rubber hold HV, which quartz glass and quartz beat, and PTFE holds Trunk, above any other insulator. PTFE is a powder made in the [Reactor](Reactor.md#the-reactions) ([Chemicals](Chemicals.md#fluorine-and-ptfe)) and sintered at 360 to 410 Tu into its *Insulation* form in any vessel that holds that heat; above 450 Tu the powder spoils into charred remains.
+
+```recipe
+feedback:jei/cable_insulated
+```
 
 ### Polymer grips
 

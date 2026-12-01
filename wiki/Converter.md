@@ -4,31 +4,13 @@ Steps a line's band down one, down two or up one, with a Converter Tap on the ot
 
 ## Crafting
 
-```
-C E C
-A A A
-```
-
-**Solid-State Converter**: C is an [Induction Coil](Induction.md#induction-coil), E is a [Basic Electronic Circuit](Basic_Electronic_Circuit.md), which the finished converter keeps, and A is an Aluminum Plate.
-
-```
-C R C
-A A A
+```recipe
+feedback:converter
+feedback:converter_tap
+feedback:heatsink
 ```
 
-**Converter Tap**: C is an [Induction Coil](Induction.md#induction-coil), R is a [Rectifier](Rectifier.md) and A is an Aluminum Plate.
-
-Both are crafted at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 3 screws ([Fasteners](Fasteners.md)). Both need Electrical Treatise III: Circuits ([Treatise](Treatise.md)); the Converter Tap also needs Experience Treatise III: Spending It.
-
-The **Heatsink** is crafted in the plain [Crafting Table](Crafting_Table.md):
-
-```
-A A
-A A
-A A A
-```
-
-**Heatsink**: A is an Aluminum Plate.
+The finished converter keeps its [Basic Electronic Circuit](Basic_Electronic_Circuit.md).
 
 ## Using it
 

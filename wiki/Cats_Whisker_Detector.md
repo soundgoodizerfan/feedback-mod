@@ -8,13 +8,9 @@ It is the [Redstone Coherer](Redstone_Coherer.md)'s fussier cousin. The coherer 
 
 ## Crafting
 
+```recipe
+feedback:whisker
 ```
-W
-C
-P
-```
-
-W is [Copper Wire](Wire_Drawer.md), C is Ceramic and P is a Wrought Iron Plate.
 
 ## Using it
 

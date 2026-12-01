@@ -4,15 +4,13 @@ A cast block of one metal that sits in the die slot of a [Smithing Table](Smithi
 
 ## Crafting
 
-The block is cast in a [Casting Basin](Casting.md) from molten metal with a **Swage Block Mold**. The mold is a ring of eight bricks around a stick:
+The block is cast in a [Casting Basin](Casting.md) from molten metal with a **Swage Block Mold**.
 
-```
-P P P
-P S P
-P P P
+```recipe
+feedback:swage_block_mold
 ```
 
-P is a Brick and S is a Stick. Molten metal of any kind freezes into that metal's Swage Block ([Casting](Casting.md#molds)).
+Molten metal of any kind freezes into that metal's Swage Block ([Casting](Casting.md#molds)).
 
 ## Using it
 

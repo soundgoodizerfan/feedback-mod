@@ -4,13 +4,11 @@ A wooden helve rocking on posts over a cobblestone anvil, with a cast iron hamme
 
 ## Crafting
 
-```
-L L L
-F I F
-B B B
-```
+Mine it with an axe.
 
-L is any log, F is any wooden fence post, I is an Iron Ingot (cast iron) and B is Cobblestone. Mine it with an axe.
+```recipe
+feedback:tilt_hammer
+```
 
 ## Using it
 

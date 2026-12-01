@@ -4,13 +4,11 @@ Holds one thin wire in an [electrical](Electricity.md) line. If too much current
 
 ## Crafting
 
-```
-C C C
-W   W
-C C C
+```recipe
+feedback:fuse
 ```
 
-C is Ceramic and W is [Copper Wire](Wire_Drawer.md). The holder is placed **empty**.
+The holder is placed **empty**.
 
 ## Fitting a wire
 

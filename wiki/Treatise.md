@@ -72,8 +72,8 @@ Types outside every volume (tools, armor, water wheel, thermal store, pump, flui
 
 ### Blank Treatise
 
-```
-Paper + Paper + Leather + Ink Sac (shapeless)
+```recipe
+feedback:blank_treatise
 ```
 
 ### Specimens
@@ -99,12 +99,9 @@ The Treatise Binder and the Treatise Shelf carry treatises so that the [Blueprin
 
 Carries up to sixteen treatises the way a bundle carries items. The treatises inside count as held while the binder is in your inventory, or in the binder slot of the Engineering Table.
 
+```recipe
+feedback:treatise_binder
 ```
-S L S
-  N
-```
-
-S is String, L is Leather and N is an Iron Nugget.
 
 Click a treatise onto the binder to put it in. Click the binder on an empty slot to take one out. Only treatises go in.
 
@@ -112,10 +109,6 @@ Click a treatise onto the binder to put it in. Click the binder on an empty slot
 
 A shelf of 18 slots that opens like a chest. It takes treatises, binders and blueprints (blueprint sheets and [Blueprint Books](Blueprint_Table.md#blueprint-book)) in any slot. Placed touching a Blueprint Table or an Engineering Table, the treatises it holds count as held by whoever draws or assembles there, and its blueprints are listed on the table to pick from (see [Blueprint Table](Blueprint_Table.md#blueprints-on-shelves)). Its contents drop when it is broken.
 
+```recipe
+feedback:treatise_shelf
 ```
-P P P
-Z Z Z
-P P P
-```
-
-P is any plank and Z is Paper.

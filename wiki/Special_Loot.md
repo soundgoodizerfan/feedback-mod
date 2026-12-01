@@ -10,13 +10,11 @@ It is a bracer-slot [combat gear](Combat_Gear.md) piece, so it shares its slot w
 
 ### Where to find it and how to craft it
 
-```
-P C P
-P E P
-  L
+```recipe
+feedback:feedbacker
 ```
 
-P is a Steel Plate, C is a [Heating Coil](Heating_Coil.md) (any), E is an [Electromagnet](Electromagnet.md) and L is Leather. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 3 [fasteners](Fasteners.md). It needs Electrical Treatise III: Circuits ([Treatise](Treatise.md)). The gauntlet comes out tempered steel.
+Any [Heating Coil](Heating_Coil.md) fits the recipe. The gauntlet comes out tempered steel.
 
 It is also a **rare find** (about 4%) in dungeon, stronghold and ancient city chests, already 30 to 70% worn.
 
@@ -44,13 +42,11 @@ It is a bracer-slot [combat gear](Combat_Gear.md) piece, so it shares its slot w
 
 ### Where to find it and how to craft it
 
-```
-P P P
-C E C
-  L
+```recipe
+feedback:knuckleblaster
 ```
 
-P is a Steel Plate, C is a [Heating Coil](Heating_Coil.md) (any), E is an [Electromagnet](Electromagnet.md) and L is Leather. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 3 [fasteners](Fasteners.md). It needs Weapons Treatise I: Blades and Heads ([Treatise](Treatise.md)). The recipe appears once you have unlocked the tempered steel plate. The gauntlet comes out tempered steel.
+Any [Heating Coil](Heating_Coil.md) fits the recipe. The recipe appears once you have unlocked the tempered steel plate. The gauntlet comes out tempered steel.
 
 It is also a **rare find** (about 3%) in dungeon, stronghold and ancient city chests, already 30 to 70% worn.
 
@@ -81,13 +77,11 @@ It is a bracer-slot [combat gear](Combat_Gear.md) piece, so it shares its slot w
 
 ### How to craft it
 
-```
-P R P
-C W C
-  L
+```recipe
+feedback:whiplash
 ```
 
-P is a Wrought Iron Plate, R a Wrought Iron Rod, C a Chain, W a Grapple Winch (see [Grapple](Grapple.md#crafting)) and L Leather. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 3 [fasteners](Fasteners.md). It needs Weapons Treatise I: Blades and Heads ([Treatise](Treatise.md)). The recipe appears once you have unlocked the wrought iron plate. The arm comes out wrought iron.
+The Grapple Winch is covered in [Grapple](Grapple.md#crafting). The recipe appears once you have unlocked the wrought iron plate. The arm comes out wrought iron.
 
 ### Using it
 

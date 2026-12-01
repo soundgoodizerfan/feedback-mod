@@ -4,13 +4,9 @@ A pumped-crystal laser. A crystal that lases sits inside it; powered, it measure
 
 ## Crafting
 
+```recipe
+feedback:laser
 ```
-P L P
-T W T
-P P P
-```
-
-P is a Steel Plate, L is an Optical Glass Lens, T is Glass Tubing and W is Copper Fine Wire. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 4 screws. It needs Electrical Treatise IV: Lasers ([Treatise](Treatise.md)).
 
 The lens is the beam's exit, the tubes are the flash lamps that pump the crystal, and the wire is the pump's supply. It takes no circuit: it has no figure for one to set.
 

@@ -46,28 +46,25 @@ The Annealing Furnace tops out at 380 Tu, so it can't overshoot; the Kiln needs 
 
 ## The seven furnaces
 
-| Furnace | Recipe | Character |
-| --- | --- | --- |
-| **Furnace** | Ring of Cobblestone | Light and quick. General purpose. Gets hot enough to burn food if you leave it. |
-| **Smoker** | Furnace with four Logs around it | **Physically can't get above 170 Tu**, so it can't burn food. Great for food, useless for metal. |
-| **Crude Blast Furnace** | Furnace, Wrought Iron Plates, Copper Tubing and Bricks (Engineering Table) | Very heavy and very well sealed. Slow to heat, but gets hot and stays steady. Good for ore. |
-| **Improved Furnace** | Furnace, Steel Plates and Copper Tubing (Engineering Table) | Between the two. The only furnace with an opening, so a [Temperature Sensor](Instruments.md#temperature-sensor) can be fitted and a controller can watch it. |
-| **Kiln** | Bricks: a row of three over two columns (`###` / `#_#` / `#_#`) | For ceramics and sintered carbides. Tops out at **1330 Tu**: enough for **Firebrick** (1200–1500), never enough for steel (1350). |
-| **Annealing Furnace** | [Firebox](Firebox.md), Steel Plate and [Insulation](Insulation.md) (Engineering Table) | Tops out at **380 Tu**, inside tempering's 300–400, so it **can't overheat** a tempering batch. Heavy, so it cools slowly. |
-| **[Puddling Furnace](Puddling_Furnace.md)** | Bricks, a Furnace, a Shaft, a Wrought Iron Rod and Plate (Engineering Table) | A shaft into its back stirs the charge. Turns cast iron into a clean iron bloom. |
+| Furnace | Character |
+| --- | --- |
+| **Furnace** | Light and quick. General purpose. Gets hot enough to burn food if you leave it. |
+| **Smoker** | **Physically can't get above 170 Tu**, so it can't burn food. Great for food, useless for metal. |
+| **Crude Blast Furnace** | Very heavy and very well sealed. Slow to heat, but gets hot and stays steady. Good for ore. |
+| **Improved Furnace** | Between the two. The only furnace with an opening, so a [Temperature Sensor](Instruments.md#temperature-sensor) can be fitted and a controller can watch it. |
+| **Kiln** | For ceramics and sintered carbides. Tops out at **1330 Tu**: enough for **Firebrick** (1200–1500), never enough for steel (1350). |
+| **Annealing Furnace** | Tops out at **380 Tu**, inside tempering's 300–400, so it **can't overheat** a tempering batch. Heavy, so it cools slowly. |
+| **[Puddling Furnace](Puddling_Furnace.md)** | A shaft into its back stirs the charge. Turns cast iron into a clean iron bloom. |
 
-Recipes shown as grids:
-
+```recipe
+feedback:furnace
+feedback:smoker
+feedback:blast_furnace
+feedback:improved_furnace
+feedback:kiln
+feedback:annealing_furnace
+feedback:puddling_furnace
 ```
-Furnace          Smoker           Crude Blast      Improved         Kiln             Annealing
-# # #              L              P P P            S S S            B B B            N N N
-#   #            L F L            T F P            S F S            B   B            N S N
-# # #              L              B B B            S T S            B   B            N X N
-```
-
-`#` Cobblestone, `L` Log, `F` Furnace, `P` Wrought Iron Plate (Crude Blast Furnace), `T` Copper Tubing, `S` Steel Plate (Improved Furnace and Annealing Furnace), `B` Brick, `N` Insulation, `X` Firebox. The Crude Blast Furnace, Improved Furnace and Annealing Furnace grids are laid out at the [Engineering Table](Engineering_Table.md); the Kiln, Furnace and Smoker are crafted in the plain Crafting Table.
-
-The three Engineering Table furnaces are built with a [hammer](Hammer.md) in the tool row and rivets ([Fasteners](Fasteners.md)): 3 for the Crude Blast Furnace and the Improved Furnace, 2 for the Annealing Furnace. Each needs Materials Treatise II: Metallurgy and Heat Treatment ([Treatise](Treatise.md)).
 
 ## Sealed vs. open
 
@@ -100,10 +97,8 @@ Furnaces and both [Crucibles](Crucible.md) are one family of vessels, and each d
 
 A tunnel kiln: ware goes in at the back, rides a car through the heat and comes out the front.
 
-```
-B B B
-P X P      B bricks, P wrought iron plate, X shaft
-B B B
+```recipe
+feedback:kiln_zone
 ```
 
 Point a [Firebox](Firebox.md) or other heat source at it and put a vertical shaft into the top or bottom. A hopper or belt feeds the back; a hopper, belt or chest at the front takes what comes out. The car has four positions: a cool start, two hot, and a cool finish. The zone runs every item the way a furnace would, by the heat in its position: food goes up its cooking ladder, and anything else runs the one-ingredient process it matches, with the same holds and the same ruin. It does not melt metal. A [Stoker](Firebox.md#stoker) keeps a firebox fed.

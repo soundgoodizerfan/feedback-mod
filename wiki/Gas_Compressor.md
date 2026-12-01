@@ -29,11 +29,10 @@ Like a [Pump](Pump.md): place it **against the block it should draw from**. It d
 
 ## Air Intake
 
-The **Air Intake** is an upgrade for the compressor: steel plates (S) and iron bars (B).
+The **Air Intake** is an upgrade for the compressor.
 
-```
-S B S
-S B S
+```recipe
+feedback:air_intake
 ```
 
 Use the item on a compressor to fit it (one per compressor); a [Pry Bar](Pry_Bar.md) takes it off. With it, a compressor that has no gas behind it draws open air into its front. How much it draws scales with the air density of the dimension; the End gives 5% of the Overworld's. A compressor with gas behind it works as before.

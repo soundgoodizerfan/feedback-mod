@@ -58,7 +58,13 @@ public class BootstrapToolRecipe extends CustomRecipe {
     private static final ShapedRecipe HAMMER = shaped(Map.of('S', Ingredient.of(Items.COBBLESTONE), 'T', STICK), Items.COBBLESTONE,
             "SSS", "STS", " T ");
 
-    private static ItemStack hammer() {
+    /** The first hand hammer's layout, for the recipe browser. */
+    public static ShapedRecipe hammerLayout() {
+        return HAMMER;
+    }
+
+    /** The hand hammer {@link #hammerLayout} crafts, or empty before the types are known. */
+    public static ItemStack hammer() {
         Map<ResourceLocation, ModularType> types = ModularTypes.known();
         Map<ResourceLocation, Material> materials = io.github.soundgoodizerfan.feedback.process.MaterialIngredient.materialsNow();
         return ToolDesigns.starter(io.github.soundgoodizerfan.feedback.Feedback.id("hammer"), types, materials)

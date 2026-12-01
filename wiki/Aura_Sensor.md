@@ -4,14 +4,11 @@ A pickup coil in a block. It reads the aura of the chunk it stands in and gives 
 
 ## Crafting
 
-At the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row, 2 screws ([Fasteners](Fasteners.md)) and Electrical Treatise II: Coils and Magnets ([Treatise](Treatise.md)):
+The wire is wound on the tube as a coil, and the aura bends the field through it.
 
+```recipe
+feedback:aura_sensor
 ```
-P T P
-W W W
-```
-
-P is a Brass Plate, T is Glass Tubing and W is Copper Fine Wire. The wire is wound on the tube as a coil, and the aura bends the field through it.
 
 ## Using it
 

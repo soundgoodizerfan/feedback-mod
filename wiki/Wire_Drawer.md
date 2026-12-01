@@ -4,12 +4,9 @@ Pulls metal through a [Wire Die](Machine_Heads.md), again and again for as long 
 
 ## Crafting
 
+```recipe
+feedback:wire_drawer
 ```
-I B I
-  S
-```
-
-I is a Steel Plate, B is a [Bearing](Bearing.md) and S is a [Shaft](Shaft.md). Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 2 [fasteners](Fasteners.md). It needs Mechanical Treatise I: Engines, Flywheels and Dynamotors and Materials Treatise I: Machine-Shop Consumables ([Treatise](Treatise.md)).
 
 The die is a [machine head](Machine_Heads.md): draw it at the Blueprint Table and put it together in a crafting grid.
 
@@ -57,4 +54,8 @@ A draw that can't move the metal goes into the **die** instead and wears it ([Ma
 
 ## Steel Cable
 
-Three Steel Wire (drawn on the fast setting) stacked vertically in a crafting grid make one **Steel Cable**.
+Steel Wire twists into **Steel Cable** in a crafting grid.
+
+```recipe
+feedback:cable
+```

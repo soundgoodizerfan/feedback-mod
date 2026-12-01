@@ -4,13 +4,9 @@ A heat source that burns a Nether Star. Set against a [Crucible](Crucible.md) or
 
 ## Crafting
 
+```recipe
+feedback:star_burner
 ```
-T S T
-C   C
-T C T
-```
-
-T is a Tungsten Carbide Plate, S is a Steel Plate and C is Ceramic. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row, 4 machine bolts ([Fasteners](Fasteners.md)) and Nuclear Treatise I: Reactors and Fuel ([Treatise](Treatise.md)).
 
 ## Using it
 

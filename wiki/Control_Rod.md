@@ -4,13 +4,9 @@ A bundle of absorber that slides between five positions in the lattice of a [Fis
 
 ## Crafting
 
+```recipe
+feedback:control_assembly
 ```
-P P P
-L R L
-P P P
-```
-
-P is a Steel Plate, L is a Lead Plate and R is a Steel Rod. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 3 [fasteners](Fasteners.md). It needs Electrical Treatise III: Circuits ([Treatise](Treatise.md)).
 
 ## Using it
 

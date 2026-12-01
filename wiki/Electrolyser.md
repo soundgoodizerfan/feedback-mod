@@ -4,13 +4,9 @@ Runs electric current through a liquid and collects what comes apart at each ele
 
 ## Crafting
 
+```recipe
+feedback:electrolyser
 ```
-W   W
-G G G
-P P P
-```
-
-W is [Copper Wire](Wire_Drawer.md), G is Glass and P is a Wrought Iron Plate. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 2 [fasteners](Fasteners.md). It needs Chemical Treatise I: Pressure Vessels and Electrical Treatise I: Cells and Static Charge ([Treatise](Treatise.md)).
 
 ## Using it
 

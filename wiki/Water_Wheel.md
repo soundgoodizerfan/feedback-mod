@@ -16,6 +16,10 @@ A 200 cm wheel with 8 buckets makes 256 Su and turns 4 RPM for each flowing side
 
 Shape the rim from a board (planks) at the [Woodworking Table](Woodworking_Table.md) or from a sheet, setting the diameter and bucket count there. Put the rim alone in the [crafting grid](Crafting_Table.md) and the Water Wheel comes out with the design of the rim; addons go in the same grid. Its tooltip shows the Su it makes, the RPM per flowing side and its momentum. Breaking the block gives the same wheel back.
 
+```recipe
+feedback:water_wheel
+```
+
 ## Addons
 
 An addon is an optional extra part made from raw stock, added in the crafting grid with the rim or afterward on the Engineering Table's [Fit tab](Engineering_Table.md#fit-tab). The wheel works without it.
@@ -46,10 +50,8 @@ It's heavy, so a network with a water wheel on it is slow to spin up but steady 
 
 A wicker basket trap for fish, with a narrow funnel mouth, set under water.
 
-```
-S S S
-S . S      S stick
-S S S
+```recipe
+feedback:creel
 ```
 
 Place it so it sits in a body of water; a puddle catches nothing. Every couple of minutes it draws a catch from the fish and junk the water gives a rod, never treasure. Bait in the top slot shortens the wait and is spent; rotten flesh, spider eyes, bone meal and raw meat and fish are bait. An empty hand empties the basket, and a hopper can take from it. A full basket stops.
@@ -58,7 +60,11 @@ Place it so it sits in a body of water; a puddle catches nothing. Every couple o
 
 A Water Wheel with baskets on its blades. It turns in a current as any wheel does, gives half the power, and catches fish while it turns.
 
-Craft it with a [Creel](#creel) directly above a Water Wheel, one column and two rows. The Fish Wheel is built on that Water Wheel: it has the same rim material, addons and tooltip figures, and keeps them when you break it and pick it up. Place and drive it like a Water Wheel; where the Water Wheel is a bucketed drum, it is a spar carrying two scoop baskets on a small frame. It draws a catch from the same fish the water gives a rod, never treasure, and more blades in the current catch faster. An empty hand empties the baskets, and a hopper can take from them. A full basket stops the catch, not the wheel.
+```recipe
+feedback:fish_wheel
+```
+
+The Fish Wheel is built on the Water Wheel it is crafted from: it has the same rim material, addons and tooltip figures, and keeps them when you break it and pick it up. Place and drive it like a Water Wheel; where the Water Wheel is a bucketed drum, it is a spar carrying two scoop baskets on a small frame. It draws a catch from the same fish the water gives a rod, never treasure, and more blades in the current catch faster. An empty hand empties the baskets, and a hopper can take from them. A full basket stops the catch, not the wheel.
 
 ## Attunements
 

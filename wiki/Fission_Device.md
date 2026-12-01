@@ -4,13 +4,11 @@ A plutonium core inside a shell of conventional explosive, set off by a redstone
 
 ## Crafting
 
-```
-S T S
-P P P
-S T S
+```recipe
+feedback:fission_device
 ```
 
-S is a Steel Plate, T is TNT and P is a Plutonium Ingot ([Nuclear Fuel](Nuclear_Fuel.md#reprocessing)). Craft it at the [Engineering Table](Engineering_Table.md) with a driver in the tool row and 4 machine bolts ([Fasteners](Fasteners.md)), holding Nuclear Treatise I: Reactors and Fuel ([Treatise](Treatise.md)).
+Plutonium comes from [reprocessing](Nuclear_Fuel.md#reprocessing).
 
 ## Using it
 

@@ -4,26 +4,13 @@ Sealed tubes that move [carriers](Carrier.md) by air pressure. Connected tubes f
 
 ## Crafting
 
-**Pneumatic Tube** (makes 3): three Copper Tubing in a row (two stacked [Copper Plates](Mechanical_Hammer.md) make two Tubing).
-
-**Lined Tube**: a Pneumatic Tube between two Wrought Iron Plates, top and bottom.
-
-**Wide-Bore Tube** (makes 3): two rows of three Steel Plates with a gap between.
-
+```recipe
+feedback:tube
+feedback:copper_tubing
+feedback:lined_tube
+feedback:wide_tube
+feedback:evacuated_tube
 ```
-S S S
-
-S S S
-```
-
-**Evacuated Tube**:
-
-```
-S T S
-L   L
-```
-
-S is a Steel Plate, T is a Wide-Bore Tube and L is a Lead Plate. Craft it at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row, 2 screws ([Fasteners](Fasteners.md)) and Electrical Treatise III: Circuits ([Treatise](Treatise.md)).
 
 ## Using it
 
@@ -51,13 +38,9 @@ If an evacuated run's pressure rises past the level that holds the vacuum (a lea
 
 Routes [carriers](Carrier.md) in a tube run by their address color, never by what they hold.
 
+```recipe
+feedback:tube_junction
 ```
-  T
-T W T
-  T
-```
-
-T is Copper Tubing and W is a Wide-Bore Tube.
 
 - **Use a dye on a face** to name the color that leaves that way. The same dye on the same face clears it.
 - **Sneak with an empty hand** to clear every face.
@@ -65,7 +48,11 @@ T is Copper Tubing and W is a Wide-Bore Tube.
 
 ### Programmed Junction
 
-A junction that returns what it cannot place. A [circuit](Basic_Electronic_Circuit.md) above a Tube Junction, with a Copper Wire on each side of the junction. Craft it at the Engineering Table with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and Electrical Treatise III: Circuits ([Treatise](Treatise.md)); it spends no fasteners.
+A junction that returns what it cannot place.
+
+```recipe
+feedback:programmed_junction
+```
 
 Dye a face to name its color, and **click a face with an empty hand** to make it the return line. A carrier with no matching color goes to the return line, and waits while that line is full rather than going astray.
 
@@ -73,7 +60,9 @@ Dye a face to name its color, and **click a face with an empty hand** to make it
 
 A shaft-driven pump that draws air out of the tube run it faces, with its shaft across the flow. Faster shaft, deeper vacuum. It loads the shaft like any [pump](Pump.md). It looks like a tube coupled to a pump housing.
 
-Crafting: a Pneumatic Tube beside a Pump, in a row, at the [Engineering Table](Engineering_Table.md) with a [screwdriver](Hand_Tools.md#screwdriver) in the tool row and 2 [fasteners](Fasteners.md), screws or machine bolts, holding Chemical Treatise I: Pressure Vessels ([Treatise](Treatise.md)).
+```recipe
+feedback:vacuum_pump
+```
 
 ## Linear Motor Ring
 
