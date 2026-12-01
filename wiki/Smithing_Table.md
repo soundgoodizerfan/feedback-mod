@@ -30,7 +30,7 @@ Every bench has the same screen: a bench top with a center slot and a column of 
 
 ## Work sessions
 
-A part with measurable axes, or a stock form with a blow deformation (an ingot to a plate, a nugget to a rivet; the fan's **Hammer out** node), is worked as a session rather than one click. Click the shape and a set-up row appears; both choices are optional and start preselected.
+A part with measurable axes, or a stock form with a blow deformation (an ingot to a plate, a nugget to a rivet; the fan's **Hammer out** node), is worked as a session of several steps. Click the shape and a set-up row appears; both choices are optional and start preselected.
 
 - **Piece:** which axis is laid along the grain. The axis laid along it takes less of the noise.
 - **Clamp:** **loose** lets the piece shift, so blows land less true; **firm** holds it but cools the stock faster.

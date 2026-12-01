@@ -25,7 +25,7 @@ Vanilla droppers and dispensers found in the world turn into these.
 
 ### Dispenser Actuator
 
-A **Dispenser Actuator** fits into a spring dispenser: use it on the dispenser. When the spring releases, the dispenser then uses the first item in it on the block in front, or on the block beyond an empty cell, the way a hand would, instead of throwing it. It applies bone meal, strikes flint and steel, empties or fills a bucket, shears and places a block. The actuator comes back as an item when the dispenser breaks.
+A **Dispenser Actuator** fits into a spring dispenser: use it on the dispenser. When the spring releases, the dispenser then uses the first item in it on the block in front, or on the block beyond an empty cell, the way a hand would. It applies bone meal, strikes flint and steel, empties or fills a bucket, shears and places a block. The actuator comes back as an item when the dispenser breaks.
 
 ```recipe
 feedback:dispenser_actuator

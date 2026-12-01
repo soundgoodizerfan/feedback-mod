@@ -100,7 +100,7 @@ The plaque lists:
 - **Heat:** what each shot adds to the barrel and how much the barrel sheds a second, in Tu.
 - **Damage:** the most one hit can be worth, the muzzle Work at 10 Work per damage with every bit landing. The round's shape and the target take their share of it.
 
-A round the drawn gun cannot fire says why in red instead of the figures: a shot charge does not fire from a rifled bore, a bore that is not the round's does not chamber it, or the round cannot be fired from this gun. Testing does not use up the round.
+A round the drawn gun cannot fire shows the reason in red in place of the figures: a shot charge does not fire from a rifled bore, a bore that is not the round's does not chamber it, or the round cannot be fired from this gun. Testing does not use up the round.
 
 ### Copying
 

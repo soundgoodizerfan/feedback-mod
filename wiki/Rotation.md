@@ -12,7 +12,7 @@ Everything touching along a shaft line is one **network**, and the whole network
 
 ## Power: Su
 
-Every source can carry a certain load, and every machine adds load. Both are measured in **Su**. A machine's load is printed on it.
+Every source can carry a certain load, and every machine adds load. Both are measured in **Su**. The tables below list them. With an [instrument](Instruments.md) that reads speed, Jade shows a network's load against its capacity in Su; without one it shows a word.
 
 | Source | Su | Speed |
 | --- | --- | --- |

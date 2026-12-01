@@ -11,7 +11,7 @@ Take a [Steel Ingot](Guide_Making_Steel.md) out of the crucible while it's still
 - **Right-clicking** a water source with a hot piece in hand also cools it, to room temperature ([Heat](Heat.md#room-temperature)). Dropping the piece in the water cools it the same way, and is the quench.
 - A steel ingot that's too cool just gets cooled. Reheat it and try again.
 
-Hardened steel is too hard to hammer. A [Drill Press](Drill_Press.md) or [Lathe](Lathe.md) cuts it only with a bit whose edge is harder than it; the [Grinding Wheel](Grinding_Wheel.md) also shapes it.
+Hardened steel is too hard to hammer. A [Drill Press](Drill_Press.md) or [Lathe](Lathe.md) cuts it only with a bit whose edge is harder than its 69. From a Hardened Steel ingot the Lathe turns a grip and the Drill Press drills a pipe or a receiver. The [Grinding Wheel](Grinding_Wheel.md) grinds the ingot into Ground Hardened Steel, which drills into a cylinder.
 
 [High-speed steel](Materials.md#high-speed-steel) quenches the same way, from 1220 Tu or more, into Hardened High-Speed Steel.
 

@@ -16,7 +16,7 @@ Put the grapple in the crafting grid with the parts, in any arrangement. Each fi
 
 | Fitting | Parts | Effect |
 | --- | --- | --- |
-| Extra coil | 4 string items (anything in string form whose material is at least as strong as wool) | The line is 28 blocks long instead of 16 |
+| Extra coil | 4 string items (anything in string form whose material is at least as strong as wool) | The line is 28 blocks long (16 without) |
 | Winch | 1 Grapple Winch | The reel runs twice as fast |
 | Barbed head | 2 rods of a material at least as strong as wrought iron | A creature up to three times your mass is reeled to you |
 | Second hook | 3 plates of a material at least as strong as wrought iron | A second line, thrown by using the grapple again with a line out |
@@ -46,7 +46,7 @@ With a second hook fitted, using the grapple while a line is out throws the seco
 ### Swinging
 
 - **The line catches on edges.** A line that runs over a block corner bends round it and the swing hangs from the corner, with the line that is left. Up to eight bends. Each edge the line is dragged over saws at it: a bent line takes more load than a straight one (see below), so a line a straight swing would not part may part round corners. A [sheave](#sheave) is a bend that does not saw.
-- **Winch.** The drum comes up to speed over half a second of holding use, then pulls you along the line at a steady speed, on the ground as in the air. Near the anchor the line drags your speed down so you stop at the anchor instead of hitting it.
+- **Winch.** The drum comes up to speed over half a second of holding use, then pulls you along the line at a steady speed, on the ground as in the air. Near the anchor the line drags your speed down so you come to a stop at the anchor.
 - **Pay out.** Hold **X** (*Grapple: pay out line*, rebindable) to let line out, up to the grapple's longest line (16 blocks, 28 with the extra coil).
 - **Pump.** In the air on a taut line, hold a direction to add speed along it, up to a limit. Air drag is lighter on a line and for a second after letting go, so a swing keeps the speed it was given.
 - **Jump** to let go with an upward kick (in the air) and the swing's momentum.

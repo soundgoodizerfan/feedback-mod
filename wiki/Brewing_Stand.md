@@ -42,7 +42,7 @@ Landing inside a node makes its effect: the flask's center must be inside the no
 
 **The wall.** The edge of the map pushes the flask back at no cost, so a flask driven into it slides along it.
 
-**View.** The mouse wheel over the map zooms about the cursor, and dragging with the right or middle button pans it, never past the wall. R puts the view back on the whole map. Stirring is the same at any zoom, since it is read from how fast the cursor circles the middle of the view.
+**View.** The mouse wheel over the map zooms about the cursor, and dragging with the right or middle button pans it, stopping at the wall. R puts the view back on the whole map. Stirring is the same at any zoom, since it is read from how fast the cursor circles the middle of the view.
 
 **Stir pace.** How fast you stir matters near a hazard. A slow stir moves the flask in fine steps and spends little path in a zone; a fast stir covers ground but loses more potency for each bit of path it crosses there.
 

@@ -52,7 +52,7 @@ The **barrel** sets how the bore is finished.
 
 ### Flintlock
 
-A **Flintlock** is a gun made from five parts: a **receiver** (handgun or long-gun frame), a **smoothbore barrel**, a **trigger**, a **grip** and a **lock** (shaped from a rod or an ingot). A **stock**, shaped and fitted as on a gun, gives it bracing. Nothing else fits it: no sights, feeds or fittings. It fires **one round at a time, loaded from the muzzle by hand**, and takes about **2.2 s** between shots. Roughly **one pull in eight flashes in the pan**: a click and a puff of smoke, the charge stays loaded and the pull still costs the cycle. A flintlock with a handgun frame is a **flintlock pistol**, with a long-gun frame a **flintlock musket**.
+A **Flintlock** is a gun made from five parts: a **receiver** (handgun or long-gun frame), a **smoothbore barrel**, a **trigger**, a **grip** and a **lock** (shaped from a rod or an ingot). A **stock**, shaped and fitted as on a gun, gives it bracing. It takes no sights, feeds or fittings. It fires **one round at a time, loaded from the muzzle by hand**, and takes about **2.2 s** between shots. Roughly **one pull in eight flashes in the pan**: a click and a puff of smoke, the charge stays loaded and the pull still costs the cycle. A flintlock with a handgun frame is a **flintlock pistol**, with a long-gun frame a **flintlock musket**.
 
 ### Traits
 
@@ -61,7 +61,7 @@ A gun's **traits** are read from its parts, and it has as many as its parts show
 | Trait | From | Does |
 | --- | --- | --- |
 | Hammer | lever, pump, break, flintlock | lets a cylinder be fitted |
-| Open Gate | a cylinder | on a gun with nothing else on the option key, a tap of **V** turns the cylinder one round on, so you pick from a mixed load. Emptying it at a slap is the [Fan](Skills.md#onslaught) skill |
+| Open Gate | a cylinder | on a gun with no other use for the option key, a tap of **V** turns the cylinder one round on, so you pick from a mixed load. Emptying it at a slap is the [Fan](Skills.md#onslaught) skill |
 | Double barrel | a second barrel | crouched, a pull fires both barrels at once for one recoil |
 | Select fire | a selector switch | semi, burst or full auto, switched in hand |
 | Manual cycle | bolt, lever, pump, break, flintlock | the shooter brings the next round up: the action's time between shots |
@@ -147,7 +147,7 @@ Gunpowder burns slowly and a short barrel wastes most of it, which is why a shor
 
 ## Handling
 
-**Spread** starts at **2°** for a medium barrel, scales down with a longer barrel (and up with a shorter one), and never goes below **0.25°**. What you're doing multiplies it:
+**Spread** starts at **2°** for a medium barrel, scales down with a longer barrel (and up with a shorter one), with a floor of **0.25°**. What you're doing multiplies it:
 
 | Doing | Spread |
 | --- | --- |
@@ -176,7 +176,7 @@ A **rangefinder** or **laser sight** is a reflex sight that runs on a [Battery](
 
 **Strain.** A view only turns so far, so kick that is too much for your hands goes into them. Every shot adds its kick in degrees to your strain (aimed shots add less), and the strain drains at 90 degrees a second while you are not firing. When it passes 90 degrees, a view's worth from level to straight up, **the gun leaves your hand** and drops at your feet. Past 180 degrees it also **hurts you**, more the further over you are, and armor does not help. One huge shot does it alone, and so does a long burst from a gun that is merely hard to hold, and the direction you face does not change the strain. A gun with an **Impulse** grip stays in your hand, and the overshoot throws **you** back along the line of the shot instead.
 
-**Cycle** is 90 ms, plus a little for every bit of recoil, plus the action's hand time. Big bores and fast bullets cycle a little slower. **Haste** speeds the cycle and the reload by 20% a level, and Mining Fatigue slows them the same way (never below a fifth).
+**Cycle** is 90 ms, plus a little for every bit of recoil, plus the action's hand time. Big bores and fast bullets cycle a little slower. **Haste** speeds the cycle and the reload by 20% a level, and Mining Fatigue slows them the same way (down to a fifth at most).
 
 ### Balance
 
@@ -192,7 +192,7 @@ A gun light enough to carry at arm's length (**4 Mu or less**) and soft enough t
 
 ## Swinging a gun
 
-With the [Bare hands](Combat.md#bare-hands) grip, attacking with a gun swings it as a **bludgeon** instead of firing it. Its mass sets the figures below. With anything else in hand, that grip punches.
+With the [Bare hands](Combat.md#bare-hands) grip, attacking with a gun swings it as a **bludgeon** and does not fire it. Its mass sets the figures below. With anything else in hand, that grip punches.
 
 | | |
 | --- | --- |
@@ -253,7 +253,7 @@ A gun cools down wherever it is: in your hand, in your hotbar, in a chest. A [Ba
 
 ## Wear
 
-The bore wears a little with every shot, faster when the barrel is hot and slower the harder the barrel's metal is. The tooltip shows it as **Bore wear**. A worn gun hits less hard and spreads wider, down to a floor: at its worst it delivers **30% less** energy, and wear alone does not stop it working. Fittings wear the gun too: a muzzle brake's ports are cut by the gas, and a relief vent's seat wears each time it opens, more in a soft metal. A **box feed** or **belt feed** can **jam** by chance (*"The feed jams."*): tough feed lips jam less, and a harder-kicking gun jams more. An [Arc Welder](Arc_Welder.md) repairs a worn gun, at the cost of a lower best condition each time. At the [Engineering Table](Engineering_Table.md#repair-tab), **Repair** with a hammer and stock of the barrel's own material takes bore wear off, by the stock's cells over the barrel's cells. Stock does not mend overpressure damage. To change a fitting, **Take apart** the gun there (the fitting comes back whole) and fit the new one.
+The bore wears a little with every shot, faster when the barrel is hot and slower the harder the barrel's metal is. The tooltip shows it as **Bore wear**. A worn gun hits less hard and spreads wider, down to a floor: at its worst it delivers **30% less** energy, and wear alone does not stop it working. Fittings wear the gun too: a muzzle brake's ports are cut by the gas, and a relief vent's seat wears each time it opens, more in a soft metal. A **box feed** or **belt feed** can **jam** by chance (*"The feed jams."*): tough feed lips jam less, and a harder-kicking gun jams more. An [Arc Welder](Arc_Welder.md) repairs a worn gun, at the cost of a lower best condition each time. At the [Engineering Table](Engineering_Table.md#repair-tab), **Repair** with a hammer and stock of the barrel's own material takes bore wear off, by the stock's cells over the barrel's cells. Stock repair and part swaps leave overpressure damage in place. Taking the gun apart on the Repair tab and assembling the parts again gives an undamaged gun, including from a Spent one. To change a fitting, **Take apart** the gun there (the fitting comes back whole) and fit another.
 
 ## Overpressure
 

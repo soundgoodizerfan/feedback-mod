@@ -23,7 +23,7 @@ With Legendary Survival Overhaul installed, food also hydrates and warms or chil
 
 - **Food figures are in Qu.** What a food carries (its sugar, vitamins, perks, live germs and toxin) is an amount in **Qu** per item, and a pot or dish holds it as a concentration in **Qu/mB**, so more water thins it. One Qu is the amount of metal in a nugget, a ninth of an ingot: A full dose of any one active is 0.1 Qu, a tenth of a nugget. JEI's Material Stats card lists each figure in Qu.
 - **Food gives buffs.** The tooltip lists what a food carries (quick sugar, stimulant, protein, minerals, vitamins). Eating it gives the matching effect. Fat and fiber slow it: a fatty or fibrous food comes on later and lasts longer; bare sugar comes on at once, ends fast and leaves a short crash. Dry food comes on later too. Charred food gives nothing. A stew's buffs are diluted by its water like its toxin is, so a thin soup is a weak dose.
-- **Food spoils.** It rots at a rate set by how warm it is and how wet it is, even in a chest or a pocket. On a server, food does not spoil or thaw while no player is online. A going-off food (the bite says *something live*, then *spoiled*) is first carrying something live (cooking cures that) and later turns toxic (cooking does not). Cold slows it: an [Ice Box](Ice_Box.md), kept cold by ice or by an electric [Refrigeration Unit](Refrigeration_Unit.md), which can also hold a whole [Cold Room](Cold_Room.md) cold. Cold below freezing stops it altogether (see [Freezing](#freezing)). Dry food keeps: a [Drying Rack](Drying_Rack.md). Food that has never been near a machine or the ground is timeless until it is first dropped or put in a machine. A finished [dish](Prep_Table.md) spoils too, as fast as its worst part, and keeps in the same Ice Box and Drying Rack. An attuned container slows or speeds that rot, and eating its dish can pay out the container's effects (see [food containers](Enchanting_Table.md#on-a-food-container)).
+- **Food spoils.** It rots at a rate set by how warm it is and how wet it is, even in a chest or a pocket. On a server, food does not spoil or thaw while no player is online. A going-off food (the bite says *something live*, then *spoiled*) is first carrying something live (cooking cures that) and later turns toxic (cooking does not). Cold slows it: an [Ice Box](Ice_Box.md), kept cold by ice or by an electric [Refrigeration Unit](Refrigeration_Unit.md), which can also hold a whole [Cold Room](Cold_Room.md) cold. Cold below freezing stops it altogether (see [Freezing](#freezing)). Dry food keeps: a [Drying Rack](Drying_Rack.md). Food is timeless until it is first dropped or put in a machine. A finished [dish](Prep_Table.md) spoils too, as fast as its worst part, and keeps in the same Ice Box and Drying Rack. An attuned container slows or speeds that rot, and eating its dish can pay out the container's effects (see [food containers](Enchanting_Table.md#on-a-food-container)).
 
 Cook one piece by hand in the [Skillet](Skillet.md).
 
@@ -83,7 +83,7 @@ Perks come in a few kinds, and all of them scale with how much of the meal carri
 - **Purging** (antitoxin, antibiotic): lowers the toxin or live germs in the meal you are eating, the way salt does. Only a fraction: a deadly food stays deadly and rotten food is past help.
 - **Tolerance** (brine tolerance): makes the salt in a dish protect it better against live germs; it does nothing for toxin.
 
-A few perks also cost you something, such as a little hunger or a short slowness, scaled to how much of the meal carries them. Eating more of the same perk lengthens it rather than stacking it, and dying clears them.
+A few perks also cost you something, such as a little hunger or a short slowness, scaled to how much of the meal carries them. Eating more of the same perk makes it last longer without stacking it, and dying clears them.
 
 ## Naming
 
@@ -117,7 +117,7 @@ Bread is a dish: formed raw at the Prep Table from a dough, optional enrichments
 
 - **Dough** (the container): [kneaded dough](Dough.md) is best, but any dough forms. How it was kneaded scales the baked bread's hunger and saturation, and a glossy, crumbly or tough dough names the bread so.
 - **Enrichment** (up to two, optional): an egg, sugar, honey or [butter](Churn.md#butter) worked in. A rich dough feeds more than a lean one.
-- **Shape**: lay one dough in the Prep Table's Parts tab as a **Loaf**, **Flat**, **Roll** or **Laminated** (two dough folded over fat in layers, a loaf-sized open bread). Unshaped dough forms a loaf.
+- **Shape**: put one dough in the center of the Prep Table and pick its shape in the fan: **Loaf**, **Flat**, **Roll** or **Laminated** (two dough folded over fat in layers, a loaf-sized open bread). Unshaped dough forms a loaf.
 
 | Name | What makes it |
 | :--- | :--- |

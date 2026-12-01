@@ -6,7 +6,7 @@ A walled room held cold by a [Refrigeration Unit](Refrigeration_Unit.md): a walk
 
 1. Enclose a space with walls of full blocks. Closed doors, trapdoors and fence gates count as wall.
 2. Place a Refrigeration Unit against the inside of the room and connect it to a line. Several units can serve one room; their pull adds.
-3. Optionally put a [Condenser](Condenser.md) against a unit as a compressor stage. The room then holds **Frozen** (-18 Tu) instead of **Chilled** (2 Tu), and food in it [freezes](Food.md#freezing).
+3. Optionally put a [Condenser](Condenser.md) against a unit as a compressor stage. This takes the room from **Chilled** (2 Tu) to **Frozen** (-18 Tu), and food in it [freezes](Food.md#freezing).
 
 The room reaches up to 7 blocks each way from the unit. Past that distance the edge of the box is an opening.
 

@@ -133,7 +133,7 @@ Lean blends (more than one blaze to two gunpowder) don't burn completely and los
 
 ## Shot shells
 
-Put a **nugget** or another kind of shot in the projectile slot instead of a bullet and the press makes a **shot shell**. A **smoothbore** barrel fires shells; a rifled barrel cannot, because rifling spins the pellets into a ring.
+Put a **nugget** or another kind of shot in the projectile slot and the press makes a **shot shell**. A **smoothbore** barrel fires shells; a rifled barrel cannot, because rifling spins the pellets into a ring.
 
 Shot is its own item. A plain **nugget** seats as buckshot; **Birdshot**, **Large Shot** and **Flechettes** are forged from a nugget the same way bullets are. The pellet count is the bore's projectile volume cut into balls of the shot's size, up to the shot's own limit:
 

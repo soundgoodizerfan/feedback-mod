@@ -96,4 +96,4 @@ feedback:joint_link
 
 That body is held to the joint, as a body assembled from the blocks in front of it would be. **Right-click the joint voxel with an empty hand** to let the body go.
 
-A chain of joints closed this way is a loop. The Lift reports loops when it lifts the vehicle, and refuses a vehicle that has a link until the link is let go.
+A chain of joints closed this way is a loop. The Lift reports loops when it lifts the vehicle. Putting the vehicle back as blocks, or taking it into a Lift item, lets its links go; see [Vehicles](Vehicles.md#the-lift) for when a loop blocks this.

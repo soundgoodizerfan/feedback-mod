@@ -103,7 +103,7 @@ feedback:casting_basin
 - **Right-click with a Water Bucket** to quench: everything in the basin drops to room temperature at once. A pour in an [Atomising Mold](#atomising-mold) shatters into dust.
 - **Right-click with a full Copper Bucket** of melt to pour the bucket into the basin, as a vessel above would.
 
-With molds set, the melt fills them in order, first slot to last: each mold takes its [full amount](#molds), then the next. Each is an ordinary filled mold, as hot as the pour, cooling by itself; you can lift it out and use it by hand instead of knocking it out. Mold slots that hold a different melt are skipped.
+With molds set, the melt fills them in order, first slot to last: each mold takes its [full amount](#molds), then the next. Each is an ordinary filled mold, as hot as the pour, cooling by itself; you can also lift it out whole and use it by hand. Mold slots that hold a different melt are skipped.
 
 In the basin's screen a hot ingot glows in its mold, sparks lift off glowing stock and steam rises off warm ingots. A ring runs across a bar, and a clink sounds when an ingot sets.
 

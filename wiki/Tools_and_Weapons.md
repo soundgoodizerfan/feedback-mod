@@ -77,7 +77,7 @@ Hold the tool and read the words on its tooltip: *head-heavy*, *light in the han
 - **How long it lasts** comes from how hard and strong the edge is. Iron lasts about as long as vanilla iron; gold barely lasts; a whole diamond head is [brittle](#brittle-heads).
 - **Enchanting** is done to a **part**, not the finished tool, at the [Enchanting Table](Enchanting_Table.md). A part's material holds a [capacity](Enchanting_Table.md#elements-and-capacity) for each element, which sets the effects it takes.
 
-### Wearing it out the wrong way
+### Misuse wear
 
 A tool wears with use, like any hand tool, but misuse costs extra and tells you which kind:
 

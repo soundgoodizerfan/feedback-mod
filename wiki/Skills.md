@@ -51,7 +51,7 @@ Anchor covers parries, bracing, taking blows without moving and answering them. 
 | Tight redirect | 30 | Wider window | A turned projectile flies straighter (-1.5 degrees of spread) |
 | Challenge | 40 | Quick recovery | Cast: ring your weapon on your guard; every hostile within ten blocks turns on you. The weapon pays a point of wear for the noise. Costs 15 stamina. |
 | Hard stagger | 40 | Tight redirect | Parried attackers stagger +25% longer |
-| Roll with it | 50 | Quick recovery | A parry on the last tick takes the blow on the weapon's flat: excess force becomes extra stagger on the attacker instead of weapon wear. |
+| Roll with it | 50 | Quick recovery | A parry on the last tick takes the blow on the weapon's flat: excess force goes into extra stagger on the attacker and spares the weapon that wear. |
 | Brace | 60 | Quick recovery | Cast: plant yourself for four seconds. Knockback cannot move you and you can barely walk, and every blow taken is held by your mass (armor counts) against the attacker's: the held share is not taken, it goes into the attacker as stagger, and the held weapon wears for it. Costs 20 stamina. *(once used, rearms on a timer.)* |
 | Plate up | 40 | Brace | Brace holds with your worn armor's toughness as well as its mass: each point adds to what holds a blow. |
 | Grit teeth | 50 | Brace | Cast: set your body for four seconds. Every blow lands lighter by a share read off the armor you wear: 15% bare, up to 55% in full plate. You are rooted, three tenths slower, while it lasts. Rearms on the clock. *(once used, rearms on a timer.)* |
@@ -180,7 +180,7 @@ Onslaught covers fist and kick chains, dual-wield tempo and running gunfire.
 | Follow-through | 50 | Blade flourish | A kill by hand readies your next swing at once and quickens your feet for 2 seconds. |
 | Cadence | 40 | Rising tempo | At the Anvil, every three clean blows in a row raise your tempo one step (a pip lights under the beat), and each blow struck at a step lands eight percent more Work, filling what lighter blows left short. A miss drops the tempo to nothing. Clean streaks also earn Onslaught points, fewer for each repeat of the same shape. |
 | Deep cadence | 40 | Cadence | Your tempo climbs two steps higher. |
-| Steady cadence | 50 | Deep cadence | A loose blow holds your tempo instead of dropping it, once per run. |
+| Steady cadence | 50 | Deep cadence | A loose blow keeps your tempo, once per run. |
 | Running bolt | 30 | Walking fire | An open-bolt gun kept firing has 20% less spread and kick |
 | Twin reload | 30 | Walking fire | The extra reload time of a gun in each hand is 50% shorter |
 | Practised reload | 30 | Twin reload | Every reload beat takes a fifth less time. |

@@ -31,7 +31,7 @@ Pitted contacts take a slice off every packet: **0.02 Eu** in a standard breaker
 
 ## Plated contacts
 
-A breaker carrying a coat of another metal (see [Plating](Tools_and_Weapons.md#plating) and [hot dipping](Casting.md#hot-dipping)) loses volts across its contacts by that metal instead of copper. A coat of a metal that conducts better than copper, such as silver, shrinks the slice each packet loses; a poorer metal enlarges it. The effect follows how much of the coat is left: a worn coat counts for less, and a bare patch is the plain copper contact again. The coat stays on the item when the breaker is picked up.
+A breaker carrying a coat of another metal (see [Plating](Tools_and_Weapons.md#plating) and [hot dipping](Casting.md#hot-dipping)) loses volts across its contacts according to that metal. A coat of a metal that conducts better than copper, such as silver, shrinks the slice each packet loses; a poorer metal enlarges it. The effect follows how much of the coat is left: a worn coat counts for less, and a bare patch is the plain copper contact again. The coat stays on the item when the breaker is picked up.
 
 ## Arc flash
 
