@@ -3,5 +3,6 @@
   "to": "welding_rod",
   "operation": "draw",
   "base": 8,
-  "slope": 1.0
+  "slope": 1.0,
+  "die": "welding_die"
 }

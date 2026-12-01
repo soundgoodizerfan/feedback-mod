@@ -37,10 +37,15 @@ public final class DeformationTable {
         return FormTable.get().deformations();
     }
 
-    /** What this stack turns into under the given {@link Operation}, if anything does. */
+    /** What this stack turns into under the given {@link Operation} by the plain route (no special die), if anything does. */
     public Optional<Deformation> find(ItemStack stack, Operation operation) {
+        return find(stack, operation, "");
+    }
+
+    /** As {@link #find(ItemStack, Operation)}, for the head type a step names ({@code die}; empty for the plain route). */
+    public Optional<Deformation> find(ItemStack stack, Operation operation, String die) {
         for (Deformation entry : entries())
-            if (entry.operation() == operation && entry.input().test(stack))
+            if (entry.operation() == operation && entry.die().equals(die) && entry.input().test(stack))
                 return Optional.of(entry);
         return Optional.empty();
     }

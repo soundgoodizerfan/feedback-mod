@@ -54,6 +54,18 @@ public class WireDrawerBlockEntity extends HeadedShopMachineBlockEntity {
         return "wire_die";
     }
 
+    /** The head type whose seated die draws rod into welding rod; any other head takes the plain route (wire). */
+    private static final String WELDING_DIE = "welding_die";
+
+    @Override
+    protected boolean takesHead(net.minecraft.world.item.ItemStack stack) {
+        return super.takesHead(stack) || io.github.soundgoodizerfan.feedback.modular.item.ModularMachineHead.is(stack, WELDING_DIE);
+    }
+
+    private String die() {
+        return io.github.soundgoodizerfan.feedback.modular.item.ModularMachineHead.is(getHead().get(), WELDING_DIE) ? WELDING_DIE : "";
+    }
+
     public boolean isFastDraw() {
         return getBlockState().getValue(WireDrawerBlock.FAST);
     }
@@ -70,7 +82,7 @@ public class WireDrawerBlockEntity extends HeadedShopMachineBlockEntity {
         boolean changed = false;
         for (int due = strokesDue(); due > 0 && !workpiece.isEmpty(); due--) {
             St strength = new St(getHead().stroke(level.random, this).value() * (fast ? 1f : MachineTuning.WIRE_DRAWER_SLOW_SHARE));
-            Deforming.Blow blow = Deforming.apply(workpiece, strength, level, OPERATION);
+            Deforming.Blow blow = Deforming.apply(workpiece, strength, level, OPERATION, die());
             if (!blow.landed()) {
                 wear(strength.value());
                 continue;

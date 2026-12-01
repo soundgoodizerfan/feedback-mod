@@ -50,7 +50,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * <li>{@code lure}/{@code scare} (bait, mount): animals nearby walk toward or away from the machine.</li>
  * <li>{@code grow}/{@code reap} (bloom, working face): crops beside the machine take a bone-meal step or are harvested, every {@link #WORK_EVERY} periods.</li>
  * <li>{@code ring}/{@code hush} (ring, working face): the machine rings a vibration sculk and wandering hostiles notice; a hushed one silences game events near it ({@link #hushed}).</li>
- * <li>{@code mend}: a motor, generator, battery, engine or seated head closes its wear, one experience point per mend from the nearest player.</li>
+ * <li>{@code mend}: a motor, generator, battery, engine or seated head closes its wear, one experience point per mend from an experience reservoir or run.</li>
  * </ul>
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)

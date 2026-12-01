@@ -37,7 +37,8 @@ import net.minecraft.world.item.ItemStack;
  *                  empty for most steps.
  */
 public record FormStep(String from, String to, Operation operation, boolean finer, float base, float slope, java.util.List<Material.Kind> kinds,
-                       java.util.Optional<net.minecraft.resources.ResourceLocation> into, net.minecraft.world.item.ItemStack byproduct) {
+                       java.util.Optional<net.minecraft.resources.ResourceLocation> into, net.minecraft.world.item.ItemStack byproduct,
+                       String die) {
 
     public static final Codec<FormStep> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.STRING.fieldOf("from").forGetter(FormStep::from),
@@ -48,7 +49,9 @@ public record FormStep(String from, String to, Operation operation, boolean fine
             Codec.FLOAT.fieldOf("slope").forGetter(FormStep::slope),
             Material.Kind.CODEC.listOf().optionalFieldOf("kinds", java.util.List.of()).forGetter(FormStep::kinds),
             net.minecraft.resources.ResourceLocation.CODEC.optionalFieldOf("into").forGetter(FormStep::into),
-            net.minecraft.world.item.ItemStack.OPTIONAL_CODEC.optionalFieldOf("byproduct", net.minecraft.world.item.ItemStack.EMPTY).forGetter(FormStep::byproduct)
+            net.minecraft.world.item.ItemStack.OPTIONAL_CODEC.optionalFieldOf("byproduct", net.minecraft.world.item.ItemStack.EMPTY).forGetter(FormStep::byproduct),
+            // The machine head type this step needs; empty for the plain route (a wire die, a bench, the hand).
+            Codec.STRING.optionalFieldOf("die", "").forGetter(FormStep::die)
     ).apply(instance, FormStep::new));
 
     /** Whether the step applies to a material of this kind. */

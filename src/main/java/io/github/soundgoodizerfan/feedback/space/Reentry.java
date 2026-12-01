@@ -32,7 +32,9 @@ import org.joml.Vector3d;
  * <p>
  * A voxel's material is its form block's, or the material its block's item is a form of ({@link #hullMaterial}), so vanilla blocks that are a
  * material's form (iron, wool, wood) burn or hold by that material; a block that is no material's form is inert.
- * shortcut: only micro-cell voxels are scanned, and the windward face is found along the one axis the velocity points most along.
+ * A full-size block is lost the same way, whole, at one {@code N}th of a voxel's chance: it is {@code N} voxels thick, so a wall of one
+ * material lasts about as long however it is built.
+ * shortcut: the windward face is found along the one axis the velocity points most along.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class Reentry {
@@ -92,6 +94,34 @@ public final class Reentry {
                     }
             if (changed)
                 cell.commit();
+        }
+        scorchBlocks(level, body, tu, lead);
+    }
+
+    /** {@link #scorch} for the body's full-size blocks. */
+    private static void scorchBlocks(ServerLevel level, ServerSubLevel body, double tu, Direction lead) {
+        var materials = MaterialTable.get().materials();
+        var box = body.getPlot().getBoundingBox();
+        // Chosen first and removed after, so a block uncovered this pass is not burnt in the same one.
+        java.util.List<BlockPos> lost = new java.util.ArrayList<>();
+        for (BlockPos p : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
+            BlockState state = level.getBlockState(p);
+            if (state.isAir() || level.getBlockEntity(p) instanceof MicroCellBlockEntity || state.getDestroySpeed(level, p) < 0
+                    || !level.getBlockState(p.relative(lead)).isAir())
+                continue;
+            var hull = hullMaterial(state);
+            var material = hull == null ? null : materials.get(hull);
+            if (material == null || material.failureTemperature().isEmpty())
+                continue;
+            double fails = material.failureTemperature().get().value();
+            if (tu <= fails || level.random.nextDouble() > Math.min(1.0, (tu - fails) / fails) / MicroCellBlockEntity.N)
+                continue;
+            lost.add(p.immutable());
+        }
+        for (BlockPos p : lost) {
+            var at = body.logicalPose().transformPosition(net.minecraft.world.phys.Vec3.atCenterOf(p));
+            level.removeBlock(p, false);
+            level.sendParticles(ParticleTypes.FLAME, at.x, at.y, at.z, 8, 0.3, 0.3, 0.3, 0.02);
         }
     }
 

@@ -48,6 +48,12 @@ public abstract class HeadedShopMachineBlockEntity extends ShopMachineBlockEntit
         return null;
     }
 
+    /** Whether {@code stack} is a machine head this machine seats: its {@link #headKind}, unless it takes more than one. */
+    protected boolean takesHead(ItemStack stack) {
+        String kind = headKind();
+        return kind != null && io.github.soundgoodizerfan.feedback.modular.item.ModularMachineHead.is(stack, kind);
+    }
+
     /**
      * A player right-clicks with {@code stack}: if it is this machine's kind of head it is seated and the one it
      * replaces comes back to the player. Returns whether it was a head.
@@ -60,8 +66,7 @@ public abstract class HeadedShopMachineBlockEntity extends ShopMachineBlockEntit
             }
             return true;
         }
-        String kind = headKind();
-        if (kind == null || !io.github.soundgoodizerfan.feedback.modular.item.ModularMachineHead.is(stack, kind))
+        if (!takesHead(stack))
             return false;
         if (!player.level().isClientSide)
             give(player, seatHead(stack));
