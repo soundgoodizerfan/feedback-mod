@@ -31,13 +31,13 @@ feedback:tire_hub_large
 
 To make a wheel:
 
-1. Build the body a role 0 Rotary Bearing turns, and put the hub on its axle: as a block in ordinary space, or as a voxel in [finespace](Finespace.md). The hinge is what makes the wheel.
+1. Build the body a role 0 Rotary Bearing turns, and put the hub on its axle: as a block in ordinary space, or as a voxel in [finespace](Finespace.md).
 2. Use a tire on the hub to fit it. A hub comes with no tire.
 3. Assemble the bearing as usual. The body is a wheel.
 
 **Sneak-use** the hub with an empty hand to take the tire off. Breaking the hub gives the tire back.
 
-A hub on a body fixed to its vehicle, with no Rotary Bearing turning it, is not a wheel: it does nothing, has no ring to roll on, and slides along with the body. Four hubs fixed on a block slide.
+A hub works as a wheel only on a body that a Rotary Bearing turns. On a body fixed to its vehicle it does nothing and slides along with the body.
 
 The hub declares the wheel's radius, from the axle to the tread:
 
@@ -49,11 +49,11 @@ The hub declares the wheel's radius, from the axle to the tread:
 
 The tire is drawn as a true cylinder about the axle. How the wheel grips, wears and rolls is in [Wheels](Vehicles.md#wheels).
 
-The hub has no suspension: the wheel is wherever it is mounted. For a smoother ride, build a [Slider Joint](Joints.md#slider-joint) into the mount.
+The hub has no suspension. For a smoother ride, build a [Slider Joint](Joints.md#slider-joint) into the mount.
 
 ## Tire Rubber
 
-A block of pressed [synthetic rubber](Materials.md#polymers): a soft, grippy building block that collides like any other. It is not a wheel; a wheel is a [Tire Hub](#tire-hub) fitted with a tire.
+A block of pressed [synthetic rubber](Materials.md#polymers): a soft, grippy building block. Wheels are made with a [Tire Hub](#tire-hub) fitted with a tire.
 
 ```recipe
 feedback:tire_rubber

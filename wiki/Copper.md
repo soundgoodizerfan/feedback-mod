@@ -1,6 +1,6 @@
 # Copper
 
-Copper is the first metal you work: soft, a very good conductor of electricity, and the base of wire, cable, tubing and bronze. It belongs to the Bronze [age](Ages.md).
+Copper is a soft metal and a very good conductor of electricity, the base of wire, cable, tubing and bronze. It belongs to the Bronze [age](Ages.md).
 
 ## Getting it
 
@@ -28,10 +28,17 @@ Copper is the reference conductor: every other metal's conductivity is read agai
 
 ## What it is used in
 
-- **Wire and cable.** [Copper Cable](Copper_Cable.md) carries 1, 4, 16 or 64 A by gauge, and every other metal's cable is read against it. Copper wire also goes into the [Arc Furnace](Arc_Furnace.md), the [Breaker](Breaker.md), the [Charger](Charger.md), [Induction](Induction.md) coils.
-- **Tubing and buckets.** Two Copper Plates stacked make two Copper Tubing, used by the [Condenser](Condenser.md), the [Fission Reactor](Fission_Reactor.md) and the crude blast and improved [furnaces](Furnaces.md). Three Copper Plates in a V make a Copper Bucket, which scoops oil and carries melt ([Casting](Casting.md#casting-basin)).
+- **Wire and cable.** [Copper Cable](Copper_Cable.md) carries 1, 4, 16 or 64 A by gauge. Copper wire also goes into the [Arc Furnace](Arc_Furnace.md), the [Breaker](Breaker.md), the [Charger](Charger.md), [Induction](Induction.md) coils.
+- **Tubing and buckets.** Copper Tubing is used by the [Condenser](Condenser.md), the [Fission Reactor](Fission_Reactor.md) and the crude blast and improved [furnaces](Furnaces.md). A Copper Bucket scoops oil and carries melt ([Casting](Casting.md#casting-basin)).
 - **Electrodes.** Copper is the cathode of the [Galvanic Cell](Galvanic_Cell.md) and the noble metal of the [Electrolytic Cell](Electrolytic_Cell.md). As fuse wire it carries 16 A ([Fuse](Fuse.md)).
 - **Alloys.** [Bronze](Bronze.md) with tin, brass with zinc, and the other copper alloys on [Casting](Casting.md#alloys).
 - **Fasteners.** Quality 1 ([Fasteners](Fasteners.md)).
 
 See [Metals](Metals.md) for the other metals.
+
+## Recipes
+
+```recipe
+feedback:copper_tubing@minecraft:crafting
+feedback:copper_bucket
+```

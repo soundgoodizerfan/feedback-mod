@@ -15,7 +15,7 @@ A very light, flammable gas. The Electrolyser makes it from water.
 
 A gas that makes fire burn harder and that a lung can breathe at full strength. The Electrolyser makes it from water.
 
-- **Oxidizer.** Oxygen carries oxygen of its own, so a fuel burned with it burns as if blown on. See [Fuels](Fuels.md).
+- **Oxidizer.** A fuel burned with it burns as if blown on. See [Fuels](Fuels.md).
 - **Breathable.** Its oxygen share is 1: all of it is usable. Open air has about a fifth of that. A [Culture Dish](Sculk.md) breathes it at full rate.
 
 JEI's Material Stats page lists the figure as **Oxygen share**.
@@ -83,7 +83,7 @@ An inert gas from the last cold cut of air. It does the work of nitrogen as a si
 
 ## Helium
 
-The lightest noble gas, and a lift gas for an [airship](Airship.md) that never burns. It has two sources:
+The lightest noble gas, and a non-flammable lift gas for an [airship](Airship.md). It has two sources:
 
 - **End stone.** Heating [End Stone](Reactor.md#the-reactions) in a Reactor releases 100 mB of helium along with the hydrogen.
 - **Cold cut.** 100 mB of nitrogen in a Reactor at **-196 to -189 Tu** (best -193) gives 4 mB of helium and returns 96 mB of nitrogen. Too warm and the nitrogen comes back unchanged.
@@ -92,7 +92,7 @@ Store it in a [Gas Tank](Gas_Tank.md) and carry it by [Pipe](Pipe.md) like any g
 
 ## Osmium tetroxide
 
-A volatile, toxic gas made by leaching osmiridium with sulfuric acid and oxygen in a [Reactor](Reactor.md#the-reactions). It is the way osmium leaves the ore; hydrogen reduces it to osmium sponge. Loose in a room it forms a [fume cloud](Hazards.md#fume-clouds).
+A volatile, toxic gas made by leaching osmiridium with sulfuric acid and oxygen in a [Reactor](Reactor.md#the-reactions). This is how osmium is extracted from the ore; hydrogen reduces the gas to osmium sponge. Loose in a room it forms a [fume cloud](Hazards.md#fume-clouds).
 
 ## Ammonia
 
@@ -133,7 +133,7 @@ Thin, clear, flammable liquids ([Fuels](Fuels.md)). Ethanol flashes at 13 Tu and
 5. **PTFE Powder** from tetrafluoroethylene and water, under pressure.
 6. **PTFE Insulation** by sintering the powder in any vessel that holds the heat.
 
-PTFE does not flow when heated, so it is never cast from a melt; it is a powder sintered like cermet. Windows and amounts are in the [Reactor](Reactor.md#the-reactions) table; the finished polymer is on [Materials](Materials.md#polymers).
+PTFE does not flow when heated: it is sintered from powder, like cermet. Windows and amounts are in the [Reactor](Reactor.md#the-reactions) table; the finished polymer is on [Materials](Materials.md#polymers).
 
 ## Ethylene
 

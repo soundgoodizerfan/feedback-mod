@@ -1,6 +1,6 @@
 # Hazards
 
-Hot metal is hot wherever it is, a full boiler is full of pressure, and a bare wire is live. Feedback lets those things hurt you. None of it stops you doing anything: you can grab a red-hot ingot bare-handed, once, and learn why tongs exist.
+Hot items and blocks, boiler pressure, live wire, toxic gas and thin air hurt you. This page lists each danger, what it costs and what protects against it.
 
 ## Hot things
 
@@ -8,7 +8,7 @@ Hot metal is hot wherever it is, a full boiler is full of pressure, and a bare w
 
 A hot item **in either hand** hurts you **twice a second** while it's hotter than you can handle. In your pockets, your hotbar or a chest it does nothing; only what you're holding counts.
 
-There are three bands, named the way they feel:
+There are three bands:
 
 | Item temperature | Band | Damage, twice a second | Also |
 | --- | --- | --- | --- |
@@ -18,18 +18,18 @@ There are three bands, named the way they feel:
 
 You'll see *"Too hot to hold."*
 
-A [Smelter's blood](Brewing_Stand.md) draught raises what a bare hand holds by 150 Tu for a while. It moves the bands up for bare skin only; a piece hotter than the raised ceiling burns as usual. Gloves and tongs are unaffected.
+A [Smelter's blood](Brewing_Stand.md) draught raises what a bare hand holds by 150 Tu for a while. It raises the bands for bare skin only; a piece hotter than the raised ceiling burns as usual.
 
 ### Touching a hot block
 
-Right-click a hot block (a crucible, a furnace, a hot cable, anything with a temperature) with a bare hand and you take one hit from the same table, *"Too hot to touch."* Whatever you were doing still happens. You just pay for it.
+Right-click a hot block (a crucible, a furnace, a hot cable, anything with a temperature) with a bare hand and you take one hit from the same table, *"Too hot to touch."* The click still does what it normally does.
 
 ### Protection
 
-**Fire Resistance** protects you from all of it. Otherwise there are two physical answers:
+**Fire Resistance** protects you from all of it. Gloves and tongs also protect:
 
 - **[Gloves](#gloves)**: a leather or cloth hand covering; always on, covers warm work.
-- **[Tongs](#tongs)**: cost you a hand, cover glowing work.
+- **[Tongs](#tongs)**: take up a hand, cover glowing work.
 
 ## Gloves
 
@@ -41,7 +41,7 @@ feedback:glove
 
 Wear them in the **hands** slot (from Curios).
 
-A glove sits against your palm, so you feel a **quarter** of how much hotter a piece is than the room. Wool stands 100 Tu, so in wool gloves you can hold things up to **about 340 Tu**, warm work but nothing glowing. Over that, the gloves aren't protecting you.
+A glove sits against your palm, so you feel a **quarter** of how much hotter a piece is than the room. Wool stands 100 Tu, so in wool gloves you can hold things up to **about 340 Tu**, warm work below a red glow. Over that, the gloves give no protection.
 
 A glove is rated to a band by its body and lining materials, the better of the two: dry wool and leather stop **LV** shocks only, while a rubber body or lining stops up to **HV**. See [Shock](#shock).
 
@@ -57,7 +57,7 @@ The tool is a striking hand tool such as a [Hammer](Hammer.md), and the pieces g
 
 Hold the tongs in **one hand** and the hot piece in the **other**. Tongs put an arm's length between you and the work, so you feel only **a tenth** of the excess. Their limit is the lower of two things:
 
-- **The grip**, which has to insulate. Metal grips don't. Wood and bamboo stand 150 Tu, bone 200 Tu.
+- **The grip**, which has to insulate. A metal grip does not. Wood and bamboo stand 150 Tu, bone 200 Tu.
 - **The arms**, which give out at their metal's melting point.
 
 | Grip | Arms | Safe up to | |
@@ -76,7 +76,7 @@ Holding tongs when the piece isn't hot enough to need them: *"Not hot enough to 
 
 Tongs hold **one item** between the jaws, like a bundle. In any inventory, right-click a carried item onto the tongs, or the tongs onto an item, to clamp it. Right-click the tongs with an empty cursor to take the piece out; tongs on the cursor also unload onto an empty slot. The tooltip shows *Holding* and the piece's name, marked *(hot)* when it is. The piece keeps cooling in the jaws, and the hand burns only if the piece is hotter than the tongs' limit, checked about twice a second as for a held stack.
 
-With a [Hammer](Hammer.md), [File](Hand_Tools.md#file) or [Hand Drill](Hand_Tools.md#hand-drill) in one hand and loaded tongs in the other, hold right-click to work the clamped piece where it is: each stroke changes it in the jaws and nothing moves.
+With a [Hammer](Hammer.md), [File](Hand_Tools.md#file) or [Hand Drill](Hand_Tools.md#hand-drill) in one hand and loaded tongs in the other, hold right-click to work the clamped piece where it is: each stroke changes it in the jaws.
 
 ### Reheating in the fire
 
@@ -95,7 +95,7 @@ A [Boiler](Boiler.md) with nowhere to send its steam builds pressure:
 - **Weeping:** above 3.5 Pu (on a shell with a 5 Pu danger line; see [Boiler](Boiler.md#designing-and-building)) its seams leak. It hisses, vents a cloud, and **scalds** anyone within about 1.5 blocks for 1 heart at a time.
 - **Bursting:** a boiler that keeps climbing explodes, wrecking blocks and scalding everyone within 4 blocks for 4 hearts.
 
-Steam gets in under a glove. Only **Fire Resistance** helps.
+Gloves do not stop steam. **Fire Resistance** does.
 
 ## Shock
 
@@ -117,11 +117,11 @@ Walking into one shocks you twice a second; right-clicking one shocks you once. 
 
 A shock that comes as a discharge (a jar's burst, a creeper's blast, an arc) also scales with the Eu in it: a small discharge does less than a whole packet of its band, a big one up to four times as much. Discharges carry a band too: a creeper's blast shocks at EHV, the arc of an overcharged weapon at UHV, and the arc of piezo armor steps up from LV with the force of the hit it answers.
 
-A [Leyden Jar](Leyden_Jar.md#careful) fed a band above its rating cracks: it shatters and shocks every living thing within 3 blocks at its own band, so stand back from a line you have not checked. Gloves rated for that band stop it.
+A [Leyden Jar](Leyden_Jar.md#careful) fed a band above its rating cracks: it shatters and shocks every living thing within 3 blocks at its own band. Gloves rated for that band stop it.
 
 A [Static ground](Brewing_Stand.md) potion cuts shock damage to two fifths while it lasts, and warms any metal held in your hands.
 
-**Armor doesn't help**; a chestplate isn't insulation. A glove stops every shock up to the band it is rated for. They also stop the arc of an [electric gun](Electric_Gun.md#misuse-and-hazards) fired in water or rain, as long as the gun's battery is within what they stop.
+**Armor gives no protection from shock.** A glove stops every shock up to the band it is rated for. They also stop the arc of an [electric gun](Electric_Gun.md#misuse-and-hazards) fired in water or rain, as long as the gun's battery is within what they stop.
 
 Right-clicking a bare live wire with a [Galvanometer](Instruments.md#galvanometer) or [Electroscope](Instruments.md#electroscope) is a hand on the wire: you get the reading and it shocks you. A glove rated for the band stops it.
 
@@ -135,17 +135,17 @@ A lithium-ion [Battery](Battery.md#thermal-runaway) that overheats, overcharges 
 
 ## Fume clouds
 
-A toxic gas that has nowhere to go does not poison at once; it hangs as a **cloud** about 3 blocks across where it was let go. [Osmium tetroxide](Chemicals.md#osmium-tetroxide) makes one when a [Reactor](Reactor.md) has no room for it, when osmium powder is heated without its protective gas (see the [Heavy Core](Heavy_Core.md#making-it)), and when a batch of toxic [dust](Materials.md#dust) finishes in an open vessel, such as [Gold Amalgam](Ore_Processing.md#gold-by-amalgam) retorted in the open. Fine dust of a fuel such as coal or sulfur in an open vessel at its ignition temperature flashes and lights the air above it.
+A toxic gas that has nowhere to go hangs as a **cloud** about 3 blocks across where it was let go. [Osmium tetroxide](Chemicals.md#osmium-tetroxide) makes one when a [Reactor](Reactor.md) has no room for it, when osmium powder is heated without its protective gas (see the [Heavy Core](Heavy_Core.md#making-it)), and when a batch of toxic [dust](Materials.md#dust) finishes in an open vessel, such as [Gold Amalgam](Ore_Processing.md#gold-by-amalgam) retorted in the open. Fine dust of a fuel such as coal or sulfur in an open vessel at its ignition temperature flashes and lights the air above it.
 
-A gas denser than air, such as chlorine or sulfur dioxide, does not hang at the vent: vented from a vessel or [Reactor](Reactor.md), its cloud settles to the floor below.
+When a gas denser than air, such as chlorine or sulfur dioxide, is vented from a vessel or [Reactor](Reactor.md), its cloud settles to the floor below.
 
 A [Fluid Caster](Fluid_Caster.md#gases) throwing a toxic fluid hotter than its boiling point leaves the same kind of cloud, and one that burns leaves a vapor a flame sets off.
 
-Staying inside builds up exposure, and leaving lets it drain, twice as fast. First the eyes sting and the head swims (nausea); then the sight goes (blindness); then the lungs burn and you take slow damage. The damage stops with **one heart** left, so a cloud can be walked out of. A [Respirator](Respirator.md) worn in the Face slot cuts the poison from any fume to a fifth. A sealed vessel with room in its tank lets nothing out.
+Staying inside builds up exposure, and leaving lets it drain, twice as fast. First the eyes sting and the head swims (nausea); then the sight goes (blindness); then the lungs burn and you take slow damage. The damage stops with **one heart** left. A [Respirator](Respirator.md) worn in the Face slot cuts the poison from any fume to a fifth. A sealed vessel with room in its tank keeps its gas in.
 
 ### Leaking vessels
 
-A toxic fluid carried in a vessel that is not sealed, such as a Copper Bucket of it, leaks when the vessel is inside another container: in a worn [Backpack](Backpack.md), in a shulker box or bundle you carry, or in a chest, barrel or other block inventory near you. The container lets go a fume cloud, strong as the fluid is toxic. Respirator cylinders, [Fluid Caster](Fluid_Caster.md) tanks and potion bottles are sealed and never leak. A vessel loose in your inventory is not inside a container and lets nothing out.
+A toxic fluid carried in a vessel that is not sealed, such as a Copper Bucket of it, leaks when the vessel is inside another container: in a worn [Backpack](Backpack.md), in a shulker box or bundle you carry, or in a chest, barrel or other block inventory near you. The container lets go a fume cloud, strong as the fluid is toxic. Respirator cylinders, [Fluid Caster](Fluid_Caster.md) tanks and potion bottles are sealed. A vessel loose in your inventory does not leak.
 
 ## Thin air
 
@@ -157,11 +157,11 @@ A [Creeper Sac](Creeper_Pen.md#creeper-sac) or Creeper Charge goes off in fire o
 
 ## Wards
 
-A [brewed](Brewing_Stand.md) ward lets only a fraction of one kind of hazard through, never all of it, and costs something else while it lasts. Antivenom cuts poison damage to two fifths and slows stamina refilling; Static ground cuts shock damage to two fifths and warms held metal; Heat ward shields from fire at the price of colder cold; Radiation ward lets a little over half of the dose through and slows all healing.
+A [brewed](Brewing_Stand.md) ward lets only part of one kind of hazard through and costs something else while it lasts. Antivenom cuts poison damage to two fifths and slows stamina refilling; Static ground cuts shock damage to two fifths and warms held metal; Heat ward shields from fire at the price of colder cold; Radiation ward lets a little over half of the dose through and slows all healing.
 
 ## When you're away
 
-Blocks keep living while you're gone. A crucible over a lit [Firebox](Firebox.md) in a chunk you walked away from **burns its fuel and cools** across the time you were away. When you come back it's where it would have been, not frozen as you left it. See [Heat](Heat.md#while-youre-away).
+Time passes for blocks while you are away. A crucible over a lit [Firebox](Firebox.md) in a chunk you walked away from **burns its fuel and cools** over that time. See [Heat](Heat.md#while-youre-away).
 
 ## Ringing crude
 

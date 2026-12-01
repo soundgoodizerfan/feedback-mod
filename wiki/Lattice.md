@@ -1,6 +1,6 @@
 # Lattice
 
-A living mesh in an insulating frame. Soldered to a [circuit](Basic_Electronic_Circuit.md) as an element, it gives a host extra program variables, lets it learn repeated readings, and gives a [robot's brain](Robots.md#remembered-places) places to remember.
+A mesh in an insulating frame. Soldered to a [circuit](Basic_Electronic_Circuit.md) as an element, it gives a host extra program variables, lets it learn repeated readings, and gives a [robot's brain](Robots.md#remembered-places) places to remember.
 
 ## Crafting
 

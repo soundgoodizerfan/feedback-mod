@@ -1,6 +1,6 @@
 # Aluminum
 
-Aluminum is a light, soft metal that conducts well for its weight. It is never smelted from its ore: bauxite is dissolved in lye and the alumina is split by electrolysis. It belongs to the Alloy [age](Ages.md).
+Aluminum is a light, soft metal that conducts well for its weight. It is made by dissolving bauxite in lye and splitting the alumina by electrolysis. It belongs to the Alloy [age](Ages.md).
 
 ## Getting it
 

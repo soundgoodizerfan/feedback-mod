@@ -18,10 +18,10 @@ Hostile mobs gather up to a limit set by the room's volume. The overworld, the N
 
 Set kill-method blocks in the wall so they touch the inside. They work together; stack more than one.
 
-| Block | Harms | Does nothing to |
+| Block | Harms | Immune |
 | --- | --- | --- |
-| Fall Plate | anything that takes fall damage; empty hand steps the height, shown on a strip under the crosshair | mobs immune to falls |
-| Fire Plate | anything that burns, as hot as the heat pointed at it | mobs immune to fire |
+| Fall Plate | anything that takes fall damage; empty hand steps the height, shown on a strip under the crosshair | mobs that take no fall damage |
+| Fire Plate | anything that burns, as hot as the heat pointed at it | fireproof mobs |
 | Crush Head | everything, with the strength of a seated [Hammer Head](Hammer.md#in-machines) turned by a shaft | |
 | Fume Port | mobs that breathe, with the toxicity of the gas piped in | undead and non-breathers |
 | Shock Plate | anything, with the power fed to it | a few mobs, such as creepers |
@@ -38,7 +38,7 @@ feedback:shock_plate
 feedback:radiation_source
 ```
 
-Each block looks like its recipe. The Fall Plate is a wrought iron plate on two stick legs. The Fire Plate is an iron plate over a copper element. The Shock Plate is copper contacts over an iron plate. The Crush Head is an iron casing with a shaft in a bearing. The Fume Port is an iron frame round a glass pane with a tube.
+The Fall Plate is a wrought iron plate on two stick legs. The Fire Plate is an iron plate over a copper element. The Shock Plate is copper contacts over an iron plate. The Crush Head is an iron casing with a shaft in a bearing. The Fume Port is an iron frame round a glass pane with a tube.
 
 The Radiation Source looks like a lead plate shell round a uranium core.
 
@@ -48,7 +48,7 @@ Mobs the methods do not kill crowd the room. Past half full they wear down the s
 
 ## Drops and XP
 
-Drops come from each mob's loot table as when nobody kills it, so only drops that need no player appear. A hopper, belt or chest beside the controller takes them. A full output stops the killing. Kills give no XP of their own. A Catalyst Tap (see [Experience](Experience.md)) in reach takes part of the XP of zombies, skeletons and their kin, less than a player's kill would give.
+Mobs drop what they drop when no player kills them. A hopper, belt or chest beside the controller takes them. A full output stops the killing. Kills give no XP of their own. A Catalyst Tap (see [Experience](Experience.md)) in reach takes part of the XP of zombies, skeletons and their kin, less than a player's kill would give.
 
 ## See also
 

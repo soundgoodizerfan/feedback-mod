@@ -18,7 +18,7 @@ The plate metal sets how much charge a plate holds, how it fares in the cold, an
 | Iron anode, nickel cathode (Edison) | half | about 65% | most of it kept at 0 Tu | none |
 | Lithium-ion (graphite anode, cobalt, manganese or vanadium cathode) | set by the pair of metals | about 95% | most of it kept at 0 Tu | none |
 
-A metal with no stated cell chemistry acts as a plain plate: it gasses like lead, has no cold cliff, cannot run away and is not sealed.
+Any other electrode metal acts as a plain plate: it gasses like lead, keeps its capacity in the cold, is free of thermal runaway and is unsealed.
 
 The charge per plate of a lithium-ion cell follows the pairing: the further apart the two metals sit in the reactivity order, the more an ingot holds. The cathode metal also sets how hot the case may get before the cell runs away (see below): cobalt 120 Tu, manganese 180 Tu, vanadium 320 Tu.
 
@@ -27,7 +27,7 @@ The charge per plate of a lithium-ion cell follows the pairing: the further apar
 Place the battery and fill it from a bucket or a [pipe](Pipe.md):
 
 - **Electrolyte**: 250 mB per cell of any fluid that carries ions (see [The electrolyte](#the-electrolyte)). Without it the battery is dry and does nothing.
-- **Water**: a 1000 mB tank, topped up the same way, for every cell that takes a water solution. A sealed lithium-ion battery has no water tank and takes no water. See [Water](Vanilla_Changes.md#water).
+- **Water**: a 1000 mB tank, topped up the same way, for every cell that takes a water solution. A sealed lithium-ion battery has no water tank. See [Water](Vanilla_Changes.md#water).
 
 A lithium-ion battery is sealed. Keep rain off its top and water out of the blocks beside it.
 
@@ -46,8 +46,6 @@ The battery switches between three states on its own, shown in Jade:
 - **Charging**: the line is in a band above the battery's, or the battery is empty on a line in its own band. It draws current and fills, from empty to full in about 2.5 minutes at its limit, or about 1 minute beside a powered [Rectifier](Rectifier.md).
 - **Supplying**: the battery holds charge and the line is in its own band or a lower one. It is a source of its own band, and a full battery can run flat in about 5 minutes at its limit.
 - **Holding**: nothing flows, for example a full battery on a line above its band, or a battery on no line.
-
-A line in a lower band never charges it.
 
 ### As a reserve
 

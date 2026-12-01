@@ -36,7 +36,7 @@ If an evacuated run's pressure rises past the level that holds the vacuum (a lea
 
 ## Tube Junction
 
-Routes [carriers](Carrier.md) in a tube run by their address color, never by what they hold.
+Routes [carriers](Carrier.md) in a tube run by their address color. Their contents do not matter.
 
 ```recipe
 feedback:tube_junction
@@ -54,7 +54,7 @@ A junction that returns what it cannot place.
 feedback:programmed_junction
 ```
 
-Dye a face to name its color, and **click a face with an empty hand** to make it the return line. A carrier with no matching color goes to the return line, and waits while that line is full rather than going astray.
+Dye a face to name its color, and **click a face with an empty hand** to make it the return line. A carrier with no matching color goes to the return line, and waits while that line is full.
 
 ## Vacuum Pump
 
@@ -73,4 +73,4 @@ A modular block built from one part, a **Motor Winding** cut from wire or fine w
 - **Turns**, 1 to 8: more turns push a magnetic capsule harder and draw more current.
 - **Gauge**, 20 to 100 percent: a thicker wire pushes harder, in step with the gauge, but draws with the square of the gauge.
 
-The ring is rated for the lesser of its draw and the current its wire's metal carries (the **Carries** bar on the [Blueprint Table](Blueprint_Table.md)); a ring held down to what its wire carries pushes by the share of its draw that is allowed. Fed a higher band than rated, it draws more, and current past what its wire carries wears the ring: it pushes less, down to half. It never breaks.
+The ring is rated for the lesser of its draw and the current its wire's metal carries (the **Carries** bar on the [Blueprint Table](Blueprint_Table.md)); a ring held down to what its wire carries pushes by the share of its draw that is allowed. Fed a higher band than rated, it draws more, and current past what its wire carries wears the ring: it pushes less, down to half. Wear stops there.

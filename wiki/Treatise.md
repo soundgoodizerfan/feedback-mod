@@ -1,10 +1,10 @@
 # Treatise
 
-A treatise is a numbered book on one **school** of engineering. Holding a volume lets the [Blueprint Table](Blueprint_Table.md) draw blueprints of the types that volume covers and lets the [Engineering Table](Engineering_Table.md) assemble them. It is kept, never used up.
+A treatise is a numbered book on one **school** of engineering. Holding a volume lets the [Blueprint Table](Blueprint_Table.md) draw blueprints of the types that volume covers and lets the [Engineering Table](Engineering_Table.md) assemble them. It is kept after use.
 
 ## Volumes
 
-Each school has one item per volume. Every volume is a subject of its own: holding Weapons Treatise II does not give you Weapons Treatise I, and nothing in one school opens a type in another. A volume opens **types** (drawn at the [Blueprint Table](Blueprint_Table.md) and assembled at the [Engineering Table](Engineering_Table.md)) and **machines and parts** (crafted at the Engineering Table).
+Each school has one item per volume. Every volume is separate and opens only its own list: holding Weapons Treatise II does not give you Weapons Treatise I. A volume opens **types** (drawn at the [Blueprint Table](Blueprint_Table.md) and assembled at the [Engineering Table](Engineering_Table.md)) and **machines and parts** (crafted at the Engineering Table).
 
 | Treatise | Types it opens | Machines and parts it opens |
 | --- | --- | --- |
@@ -89,7 +89,7 @@ A treatise counts as held, at the Blueprint Table and at the Engineering Table, 
 - inside a [Treatise Shelf](#treatise-binder-and-shelf) touching the table, or
 - inside a [Treatise Binder](#treatise-binder-and-shelf) in the Engineering Table's binder slot.
 
-Without a volume, the types it covers are left out of the Blueprint Table's type row and list altogether, so nothing of them can be picked or drawn, and the Engineering Table does not offer to assemble them: its status line names the volume it needs. A machine that needs several volumes is crafted only with all of them held; the status line names the first one missing. The treatise's tooltip lists, by name in alphabetical order, everything the volume gates (types, part shapes, addons and the results of Engineering Table recipes that ask for it) and names the [age](Ages.md) its specimen belongs to ("Its specimen is the work of the Iron Age"); reading is never gated by age. The same holding rule decides which part shapes the [Smithing Table](Smithing_Table.md) fan (and the Anvil, Woodworking Table, Stonecutter and Prep Table) lists, with a binder in your inventory or a shelf touching the table counting: parts of a gated type stay out of the fan until its volume is held. Treatises stack to sixteen. Copying a blueprint needs no treatise, and neither do repairing an item and taking it apart.
+Without a volume, the types it covers are left out of the Blueprint Table's type row and list, and the Engineering Table does not offer to assemble them: its status line names the volume it needs. A machine that needs several volumes is crafted only with all of them held; the status line names the first one missing. The treatise's tooltip lists, by name in alphabetical order, everything the volume gates (types, part shapes, addons and the results of Engineering Table recipes that ask for it) and names the [age](Ages.md) its specimen belongs to ("Its specimen is the work of the Iron Age"). The same holding rule decides which part shapes the [Smithing Table](Smithing_Table.md) fan (and the Anvil, Woodworking Table, Stonecutter and Prep Table) lists, with a binder in your inventory or a shelf touching the table counting: parts of a gated type stay out of the fan until its volume is held. Treatises stack to sixteen. Copying a blueprint needs no treatise, and neither do repairing an item and taking it apart.
 
 ## Treatise Binder and Shelf
 

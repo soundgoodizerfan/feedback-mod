@@ -14,7 +14,7 @@ Place it against the face of a [Shaft](Shaft.md) end, [Gearbox](Cogs.md#gearbox)
 
 ## How it works
 
-Nothing behind it drives it: a shaft or gearbox face behind turns freely inside the ring. Its rim meshes with cogs the way a Small Cog's does, so it is turned from the side by:
+A shaft or gearbox face behind it turns freely inside the ring without driving it. Its rim meshes with cogs the way a Small Cog's does, so it is turned from the side by:
 
 - a Small Cog beside it in its plane, at the same speed and reversed, or
 - a Large Cog diagonally in its plane, on its rim: the ring turns twice as fast as the cog, reversed, with half the force.

@@ -18,7 +18,7 @@ Gun bolts are a different part; see [Gun Parts](Gun_Parts.md).
 
 ## Quality
 
-Quality is a figure from 1 to 5 read from the material; a screw, a bolt and a rivet of one metal share it (a rolled screw or bolt is one level above). A welding rod, solder wire and glue move it by their form: a welding rod gives 1 more than the metal, solder wire 1 less and glue 2 less, never below 1 or above 5. A weld holds best, solder less, glue least.
+Quality is a figure from 1 to 5 read from the material; a screw, a bolt and a rivet of one metal share it (a rolled screw or bolt is one level above). A welding rod, solder wire and glue move it by their form: a welding rod gives 1 more than the metal, solder wire 1 less and glue 2 less, within the range 1 to 5. A weld holds best, solder less, glue least.
 
 | Quality | Metals |
 | --- | --- |
@@ -41,9 +41,9 @@ Either counts as a screw or a machine bolt wherever a recipe, a driver or a haft
 
 ## Using them
 
-Put fixings in the three fixings slots of the Engineering Table. An assembly spends as many as it asks for (two for a complex item), taking the best stacks first. The count is the only gate: a craft with too few is not offered.
+Put fixings in the three fixings slots of the Engineering Table. An assembly spends as many as it asks for (two for a complex item), taking the best stacks first. A craft with too few is not offered.
 
-Most machine recipes name the forms they take, and a fastener of another form does not count for them. A recipe can also refuse forms, so a pressure vessel can turn glue away. Rivets suit permanent, hot or pressurised work (furnaces, engines, turbines, cooling plant). Machine bolts suit frames and moving gear that carries load (gearboxes, presses, mills, lathes, lifts). Screws suit housings, electrics and anything meant to be taken apart again. A welding rod suits a frame that is welded rather than bolted. Solder wire and glue hold light, low-load work. Where two forms fit, the recipe lists both (the [Power Cutter](Power_Cutter.md) takes machine bolts or welding rods), and the recipe's JEI card shows which. A recipe that names no form takes any.
+Most machine recipes name the forms they take, and a fastener of another form does not count for them. A recipe can also refuse forms, so a pressure vessel can turn glue away. Rivets suit permanent, hot or pressurized work (furnaces, engines, turbines, cooling plant). Machine bolts suit frames and moving gear that carries load (gearboxes, presses, mills, lathes, lifts). Screws suit housings, electrics and anything meant to be taken apart again. A welding rod suits a welded frame. Solder wire and glue hold light, low-load work. Where two forms fit, the recipe lists both (the [Power Cutter](Power_Cutter.md) takes machine bolts or welding rods), and the recipe's JEI card shows which. A recipe that names no form takes any.
 
 Every type and recipe has a **floor**, the quality it is built for. Fasteners above the floor give the finished item a better start, fasteners below it a worse one, and the item is made either way ([Fit and head start](Engineering_Table.md#fit-and-head-start)). A fastener also widens the green band of the torque game ([Hand work](Engineering_Table.md#hand-work)). A machine recipe makes a plain item with no fit to improve, so it only counts the fasteners.
 

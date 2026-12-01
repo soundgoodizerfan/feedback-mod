@@ -1,6 +1,6 @@
 # Solid-State Converter
 
-Steps a line's band down one, down two or up one, with a Converter Tap on the other side. It changes band with no moving parts, at up to about 95 percent efficiency.
+Steps a line's band down one, down two or up one, with a Converter Tap on the other side. It runs at up to about 95 percent efficiency.
 
 ## Crafting
 
@@ -18,13 +18,13 @@ The finished converter keeps its [Basic Electronic Circuit](Basic_Electronic_Cir
 2. Set a **Converter Tap** against the converter and wire the line you step **to** to the tap.
 3. **Right-click the converter with an empty hand** to cycle its step (a strip under the crosshair lists the options with the current one lit): *down one band*, *down two bands*, *up one band*. A step that would leave the list of bands (down from LV, up from Trunk) gives nothing.
 
-The two lines never share a run: the converter is a load on the first, and the tap is a source on the second. A tap with no converter beside it supplies nothing.
+Keep the two lines on separate runs: the converter is a load on the first, and the tap is a source on the second. A tap with no converter beside it supplies nothing.
 
 ## How it works
 
 The converter passes a fixed amount of power, so a lower band out means more amps out, and a higher band out means fewer. Asked for more than that, it gives no more. A starved input line shrinks the output in proportion.
 
-With a full-speed circuit about 5 percent of the power is lost, and the loss is **heat in the converter block**. A hot converter loses condition, down to a floor, and a worn one wastes more of what passes. It never refuses a line and is never destroyed.
+With a full-speed circuit about 5 percent of the power is lost, and the loss is **heat in the converter block**. A hot converter loses condition, down to a floor, and a worn one wastes more of what passes.
 
 ### The circuit
 

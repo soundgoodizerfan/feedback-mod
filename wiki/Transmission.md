@@ -24,7 +24,7 @@ A transmission also has a **clutch** input, channel 1 (the shifter is channel 0)
 
 ## Wear
 
-Shifting while the input shaft is turning fast grinds the teeth, in proportion to the speed, softer metals worse, and less with a synchromesh or a better-oiled case. A badly worn transmission jumps out of gear under load, more often the more worn it is. Stopping, going through neutral or pressing the clutch costs nothing, and running it never wears it.
+Shifting while the input shaft is turning fast grinds the teeth, in proportion to the speed, softer metals worse, and less with a synchromesh or a better-oiled case. A badly worn transmission jumps out of gear under load, more often the more worn it is. Running, stopping, going through neutral and pressing the clutch cause no wear.
 
 ## Attunements
 

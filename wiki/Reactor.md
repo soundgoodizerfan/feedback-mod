@@ -1,8 +1,8 @@
 # Reactor
 
-A steel pressure vessel that holds a mixture hot, under pressure, over a catalyst, and lets whatever reaction fits happen. It knows no recipes: it looks at what is inside and runs the reaction (a JEI *reaction* page) that matches. (The nuclear machine is the [Fission Reactor](Fission_Reactor.md).) Heavy oil from a [Fractionating Column](Fractionating_Column.md) cracks into diesel and naphtha here; ethylene polymerizes into plastic; soul sand cooks into [soul oil](Oil.md#soul-oil).
+A steel pressure vessel that holds a mixture hot, under pressure, over a catalyst, and runs whichever reaction its contents match (each has a JEI *reaction* page). (The nuclear machine is the [Fission Reactor](Fission_Reactor.md).) Heavy oil from a [Fractionating Column](Fractionating_Column.md) cracks into diesel and naphtha here; ethylene polymerizes into plastic; soul sand cooks into [soul oil](Oil.md#soul-oil).
 
-**A reactor holds its gas under pressure, and it can burst.** Read [Pressure](#pressure) before you pipe gas into one.
+**A reactor holds its gas under pressure, and it can burst** ([Pressure](#pressure)).
 
 ## Crafting
 
@@ -15,7 +15,7 @@ Its casing is riveted steel plate.
 ## Using it
 
 1. **Heat it.** Set it on a [Firebox](Firebox.md), a [Fluid Burner](Fluid_Burner.md), a [Heating Coil](Heating_Coil.md) or lava, like a [Crucible](Crucible.md). It climbs toward the fire's temperature.
-2. **Feed it fluid.** A bucket or a [Pipe](Pipe.md) fills it. It has **three input tanks** of 2000 mB, and it reaches for any fluid that some reaction lists as an input from a tank or pipe touching any side, whenever it has room. It does not take fluids no reaction wants.
+2. **Feed it fluid.** A bucket or a [Pipe](Pipe.md) fills it. It has **three input tanks** of 2000 mB, and whenever it has room it draws any fluid that some reaction uses from a tank or pipe touching any side.
 3. **Feed it solids.** Right-click with an item and it goes into the **hopper**, three slots; a reaction that wants items takes one of each per batch.
 4. **Pack a bed** if the reaction needs a catalyst: right-click with the catalyst (see [Catalysts](#catalysts)). It takes one item, and only if a reaction names it.
 5. **Take the product.** The **two output tanks** (2000 mB each) push themselves out of any side into whatever accepts them; a reaction with two fluid products fills one tank with each: a pipe, a column, a tank. A solid product pops out on top.
@@ -26,7 +26,7 @@ Its casing is riveted steel plate.
 
 A reaction runs when every input is there (the fluids at their full amount, the items in the hopper, the catalyst bed if it needs one). Each tick it adds progress:
 
-- **Temperature.** Every reaction has a window with a best temperature in the middle. Progress is fastest at the best and falls to nothing at either edge, the way a crucible batch does ([Steel](Guide_Making_Steel.md)). A slip out of the window only slows it, and the progress it has made decays instead of vanishing.
+- **Temperature.** Every reaction has a window with a best temperature in the middle. Progress is fastest at the best and falls to nothing at either edge, the way a crucible batch does ([Steel](Guide_Making_Steel.md)). Outside the window, the progress made drains away gradually.
 - **Pressure.** A gas reaction wants a minimum pressure and is fastest above its best. Under the minimum nothing happens.
 - **The bed.** A worn bed slows it; below 20% activity it stops.
 - **Heating too fast.** A reactor whose temperature is swinging faster than the reaction can follow makes no progress either. Heat it steadily.
@@ -35,7 +35,7 @@ When the progress is full the batch happens: the inputs are used up and the prod
 
 **Solvent hops things.** Unstable Spatial Solvent and its vapor throw nearby items and creatures a few blocks when a product has nowhere to go or the reactor holds the solvent at or above 160 Tu ([Liquid Teleportant](Liquid_Teleportant.md#unstable-solvent)).
 
-**Too hot makes a worse product, never a lock.** Past a reaction's top temperature, a reaction that has a side product makes that instead. Cracking past 520 Tu hands back the heavy oil unchanged and cokes the bed; the inputs are gone either way.
+**Too hot makes a worse product.** Past a reaction's top temperature, a reaction that has a side product makes that instead. Cracking past 520 Tu hands back the heavy oil unchanged and cokes the bed; the inputs are gone either way.
 
 Some reactions give off heat, which warms the reactor.
 
@@ -110,11 +110,11 @@ Porous Aggregate, left by the End stone row, is a very light rock that barely co
 
 **Leach rows.** Every ore concentrate has a leach row that dissolves its metal into a liquor, with a reagent (sulfuric acid, lye, or brine and hypochlorite) and a window of its own, and a row that precipitates a dissolved metal out with hydrogen or sulfur dioxide. They are laid out ore by ore in [Ore Processing](Ore_Processing.md#leaching-and-winning) and listed in JEI.
 
-The cold rows need no catalyst bed. Their temperatures are set by the Cryocooler against the reactor, not by a fire. A toxic gas the output tanks have no room for escapes as a [fume cloud](Hazards.md#fume-clouds). JEI shows every row, including the ones a pack adds. Polymerization, soul polymerization and polycondensation make the melts that become [Polymers](Materials.md#polymers); soul oil and wisp gas are fuels ([Soul Oil](Oil.md#soul-oil), [Fuels](Fuels.md)); the retort needs no bed.
+The cold rows need no catalyst bed. Their temperatures are set by the Cryocooler against the reactor. A toxic gas the output tanks have no room for escapes as a [fume cloud](Hazards.md#fume-clouds). JEI shows every row. Polymerization, soul polymerization and polycondensation make the melts that become [Polymers](Materials.md#polymers); soul oil and wisp gas are fuels ([Soul Oil](Oil.md#soul-oil), [Fuels](Fuels.md)).
 
 ## Catalysts
 
-A catalyst speeds a reaction up without being used up. The bed is an item whose **material** says it is a catalyst, so any item of that material works, and a reaction names a *kind* of catalyst, not an item. Two are known for cracking and sulfuric acid; nitrogen separation takes a **molecular sieve** bed, which is charcoal; ammonia is made over an iron ingot bed, and the high-pressure diamond row over an iron, nickel or cobalt ingot bed.
+A catalyst speeds a reaction up without being used up. The bed is a single item, and each reaction that needs one accepts particular items. A **catalyst bed** in the table above (cracking, both polymerizations, sulfuric acid, methane) is a brick or blaze powder; nitrogen separation takes a **molecular sieve** bed, which is charcoal; the other rows name their ingots.
 
 | Bed | Speed | Sulfur tolerance | Burn it clean at | Sinters at |
 | --- | --- | --- | --- | --- |
@@ -126,20 +126,18 @@ The bed's activity is shown as a percentage. It falls three ways:
 
 - **Poison.** Sulfur in the feed (a sulfurous crude's cuts carry it) fouls the bed in proportion to how much you feed it. A high tolerance fouls slower.
 - **Coke.** Every batch made above a reaction's top temperature coats the bed (5% a batch).
-- **Sinter.** A bed held **over its sinter temperature** loses activity for good, faster the further over. Blaze powder sinters 180 Tu sooner than brick. The reactor's own temperature tells you before it happens.
+- **Sinter.** A bed held **over its sinter temperature** loses activity for good, faster the further over.
 
 **Regeneration.** With no reaction running (the feed stopped) and the bed at least 450 Tu hot:
 
 - An **oxidizer flowing in** (air) burns the coke off, and gives some heat back. Feed it too hot and a blaze-powder bed sinters before it is clean: the window is 450 to 520 Tu.
 - A **reducing gas flowing in** sweeps poison off, slowly.
 
-Both read the fluid's properties, never its name.
-
 ## Shell wear
 
-A reactor starts with a sound steel shell. While any of its tanks holds a corrosive fluid (an acid such as [sulfuric acid](Chemicals.md#acids), or a base such as [lye](Chemicals.md#lye)), the shell wears a little every second, never all at once. It wears down to about a third of its condition and no further, and stops wearing when the tanks hold nothing corrosive. Condition shows in Jade as *Wearing*.
+A reactor starts with a sound steel shell. While any of its tanks holds a corrosive fluid (an acid such as [sulfuric acid](Chemicals.md#acids), or a base such as [lye](Chemicals.md#lye)), the shell wears a little every second, down to about a third of its condition. It stops wearing when the tanks hold nothing corrosive. Condition shows in Jade as *Wearing*.
 
-A worn shell gives way at a lower pressure: the risk line and the burst line in [Pressure](#pressure) both come down as condition falls. A [Pipe](Pipe.md) carrying acid is eaten through instead ([Corrosion](Pipe.md#corrosion)).
+A worn shell gives way at a lower pressure: the risk line and the burst line in [Pressure](#pressure) both come down as condition falls. A [Pipe](Pipe.md) carrying acid is eaten through ([Corrosion](Pipe.md#corrosion)).
 
 ## Pressure
 

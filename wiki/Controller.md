@@ -1,6 +1,6 @@
 # Controller
 
-A mechanical logic box. It reads sensors, compares numbers, and switches things **on or off**, following a program punched into a **Punch Card**. It takes the Punch Card only; the [Electric Controller](Electric_Controller.md) takes the Memory Board and the Floppy Disk, and the [Computer](Electric_Controller.md#computer) takes the Floppy Disk and USB Drive ([program media](Programming.md#media)).
+A mechanical logic box. It reads sensors, compares numbers, and switches things **on or off**, following a program punched into a **Punch Card**. It takes the Punch Card; the [Electric Controller](Electric_Controller.md) takes the Memory Board and the Floppy Disk, and the [Computer](Electric_Controller.md#computer) takes the Floppy Disk and USB Drive ([program media](Programming.md#media)).
 
 It's the step up from a [Timer](Timer.md) or [Bimetallic Strip](Bimetallic_Strip.md): it can watch more than one thing, compare against any number you like, and switch several things at once.
 
@@ -24,14 +24,14 @@ If the shaft stops, the controller stops making decisions, and everything it con
 A [circuit](Basic_Electronic_Circuit.md) is optional. **Right-click the Controller with a circuit** to seat it; an empty hand takes out the card first, then the circuit.
 
 - **Pace.** A Controller with no circuit steps its program about **4 times a second**. A fast circuit raises that, up to **20 a second**; a slow, cold or dead one stays near the bottom.
-- **Reading.** A circuit's noise makes the numbers an Input card reads wobble by a few percent; a quiet circuit reads steadily, and with none the reading is as noisy as a circuit can be. A yes/no reading never wobbles.
+- **Reading.** A circuit's noise makes the numbers an Input card reads wobble by a few percent; a quiet circuit reads steadily, and with none the reading is as noisy as a circuit can be. Yes/no readings are exact.
 - **Steadiness.** A [Resonator](Resonator.md) on the circuit makes the clock step evenly and cuts the wobble of readings further.
 - **Extra variables.** A [Lattice](Lattice.md) on the circuit adds program variables on top of the Memory Drums, up to 8 more. A program that uses them does not run without the circuit, so the circuit stays in while it does.
 - **Learned readings.** A lattice also holds a reading that stays close to the last one, so noise does not show, and lets a real change through at once.
 - **Forgetting.** After a long time with the shaft stopped, the extra variables go back to zero or false unless the lattice [holds](Lattice.md#power-loss). The variables of Memory Drums are kept.
 - **Longer links.** A circuit with gain lengthens a [Data Connector](Data_Connector.md#linking-nodes) link that ends at the Controller.
 
-The Controller has no power of its own to heat a [tubed](Vacuum_Tube.md) circuit; see [Warming up](Basic_Electronic_Circuit.md#warming-up).
+The Controller does not heat a [tubed](Vacuum_Tube.md) circuit; see [Warming up](Basic_Electronic_Circuit.md#warming-up).
 
 ## What it can read
 
@@ -62,15 +62,15 @@ A **true** signal switches the target **on**: clutch engaged, valve open, damper
 
 ## Linked nodes
 
-A Controller binds **8** linked nodes, and **4** more for each [Card Rack](#memory-and-upgrades) fitted. A card never names a block. An *Input* card asks for a signal, such as temperature, and may prefer a kind of block and a link color; the Controller answers it from what is linked to it. How cards choose among the linked nodes is on [Programming](Programming.md#the-cards). Nothing matching reads 0, and a *Switch* card with nothing matching does nothing.
+A Controller binds **8** linked nodes, and **4** more for each [Card Rack](#memory-and-upgrades) fitted. An *Input* card asks for a signal, such as temperature, and may prefer a kind of block and a link color; the Controller answers it from what is linked to it. How cards choose among the linked nodes is on [Programming](Programming.md#the-cards). Nothing matching reads 0, and a *Switch* card with nothing matching does nothing.
 
 ## It controls energy, not machines
 
-A controller never runs a machine. It can only connect to the things that let energy through (a clutch passes rotation, a valve passes air or steam, a breaker passes current) and open or close them. The hammer, the crucible and the bellows don't know it exists.
+A Controller connects to the things that let energy through (a clutch passes rotation, a valve passes air or steam, a breaker passes current) and opens or closes them. To control a hammer or a bellows, switch what feeds it.
 
-In a factory those are all **on/off switches**, so the controller's whole answer is on or off. There's no "half open". If your crucible swings back and forth around the target, that isn't a programming problem. Fix it physically: a heavier vessel, insulation, less air per stroke. See [Bimetallic Strip](Bimetallic_Strip.md#it-overshoots-and-thats-expected).
+Those are **on/off switches**, so the Controller sends them on or off. A crucible that swings back and forth around the target is steadied physically: a heavier vessel, insulation, less air per stroke. See [Bimetallic Strip](Bimetallic_Strip.md#it-overshoots-and-thats-expected).
 
-**Car parts** are the other thing it can connect to, and the rule is the same there. An engine's throttle is how much fuel and air the engine gets, so it's a flow of energy too. It just takes a number instead of on/off, which is why a *Math* card's number can set it. A number sent to a clutch or valve does nothing.
+It also connects to **car parts**. An engine's throttle (how much fuel and air the engine gets) takes a number, so a *Math* card's number can set it. A number sent to a clutch or valve does nothing.
 
 ## Holding a band
 
@@ -101,7 +101,7 @@ A bare Controller runs a program of up to **16 cards** with **4 variables** (nam
 | **Card Rack** | 8 more cards and 4 more linked nodes | 3 |
 | **Escapement** | Delay cards may use a typed or wired length | 1 |
 
-A card whose program needs more than the fitted parts give is refused when you try to put it in. A [Pry Bar](Pry_Bar.md) will not pry off a part the card in the Controller needs. Variable values survive a reload; Delay history does not, and a Delay restarts from whatever its input reads. A stopped shaft freezes variables and delays along with everything else.
+A card whose program needs more than the fitted parts give is refused when you try to put it in. A [Pry Bar](Pry_Bar.md) does not pry off a part the card in the Controller needs. Variable values survive a reload; Delay history does not, and a Delay restarts from whatever its input reads. A stopped shaft freezes variables and delays along with everything else.
 
 When a new card goes in, variables it declares with the same name and kind keep their values; the rest are cleared.
 

@@ -36,7 +36,7 @@ Melting raw rock or crushed ore also leaves that ore's own **Tailings** beside t
 
 Melting raw or crushed chalcopyrite gives molten copper, and its iron leaves as **Bloomery Slag**, which you can crush and melt for iron. Its concentrate and tailings leave no slag.
 
-Native copper, gold, tin, zinc and lead ores take the same ladder: they are separated from their rock rather than ground.
+Native copper, gold, tin, zinc and lead ores take the same ladder, skipping grinding.
 
 ## Stained soil as ore
 
@@ -55,11 +55,11 @@ Sooty Soil bears no metal.
 ## Crushing and grinding
 
 1. **Crush** raw rock to Crushed with the [Mechanical Hammer](Mechanical_Hammer.md#crushing-ore) or by hand on an [Anvil](Anvil.md).
-2. **Grind** crushed ore to Dust in the [Rolling Mill](Rolling_Mill.md#grinding-to-dust). Only brittle ores grind; a native metal is separated from its rock instead.
+2. **Grind** crushed ore to Dust in the [Rolling Mill](Rolling_Mill.md#grinding-to-dust). Brittle ores grind; native metals go straight to separating.
 
 ## Separating
 
-A separation sorts crushed ore or dust a unit at a time. A unit either reports to the concentrate (you get one Concentrate and one Tailings) or stays where it was to go round again, so a weak separator costs passes and loses nothing. How often a unit reports depends on how different the ore is from its host rock in the property the separator reads, and crushed grains report less often than dust because some are still locked in rock. JEI's **Separation** card lists, per ore, the host rock, which separator suits it and its share a pass for crushed ore and for dust.
+A separation sorts crushed ore or dust a unit at a time. A unit either reports to the concentrate (you get one Concentrate and one Tailings) or stays where it was to go round again, so a weak separator costs only extra passes. How often a unit reports depends on how different the ore is from its host rock in the property the separator reads, and crushed grains report less often than dust because some are still locked in rock. JEI's **Separation** card lists, per ore, the host rock, which separator suits it and its share a pass for crushed ore and for dust.
 
 | Separator | Reads | Setup |
 | --- | --- | --- |
@@ -100,11 +100,11 @@ Leaching dissolves the metal out of a concentrate into a **liquor**, a fluid nam
 
 Tailings of each of these leach too, at a lower yield. Rows and windows are on the Reactor's JEI cards; the Reactor page has the layout of a reaction.
 
-**Ores that stop at the concentrate** (apart from the refractory ones above) are smelted from it: galena roasts to molten lead with oxygen, leaving sulfur, a silver nugget and, one time in ten, a bismuth nugget; tin and pyrolusite are reduced with charcoal to molten tin and manganese; chromite with charcoal to molten chromium and iron nuggets. Cinnabar concentrate roasts in the [Reactor](Reactor.md#the-reactions) with oxygen at **400 to 620 Tu** (best near 520) to a mercury ingot and sulfur dioxide; above 750 Tu the mercury is lost and the batch spoils to scrap metal. Stibnite concentrate is precipitated with iron: one concentrate and three pieces of iron (nugget, scrap or swarf) in the Reactor at **600 to 950 Tu** (best near 750) give an antimony ingot and a Bloomery Slag, and above 1100 Tu the batch is lost to slag. Stibnite also melts directly. Vanadinite concentrate is reduced with aluminum: one concentrate and two pieces of aluminum (nugget, scrap or swarf) in the Reactor at **900 to 1400 Tu** (best near 1100) give a vanadium ingot and a Bloomery Slag, and above 1600 Tu the batch is lost to slag. Vanadinite also melts directly.
+**Ores that stop at the concentrate** (apart from the [refractory ones](#reducing-refractory-ores)) are smelted from it: galena roasts to molten lead with oxygen, leaving sulfur, a silver nugget and, one time in ten, a bismuth nugget; tin and pyrolusite are reduced with charcoal to molten tin and manganese; chromite with charcoal to molten chromium and iron nuggets. Cinnabar concentrate roasts in the [Reactor](Reactor.md#the-reactions) with oxygen at **400 to 620 Tu** (best near 520) to a mercury ingot and sulfur dioxide; above 750 Tu the mercury is lost and the batch spoils to scrap metal. Stibnite concentrate is precipitated with iron: one concentrate and three pieces of iron (nugget, scrap or swarf) in the Reactor at **600 to 950 Tu** (best near 750) give an antimony ingot and a Bloomery Slag, and above 1100 Tu the batch is lost to slag. Stibnite also melts directly. Vanadinite concentrate is reduced with aluminum: one concentrate and two pieces of aluminum (nugget, scrap or swarf) in the Reactor at **900 to 1400 Tu** (best near 1100) give a vanadium ingot and a Bloomery Slag, and above 1600 Tu the batch is lost to slag. Vanadinite also melts directly.
 
 ## Reducing refractory ores
 
-**Ilmenite, dolomite and beryl are refractory**: a crucible or furnace gives crushed ore, concentrate and tailings of them but never melts them to metal. Their metal comes only from a reducing process, run as a heat process in a vessel (bands and holds are on the JEI cards).
+**Ilmenite, dolomite and beryl are refractory**: a crucible or furnace cannot melt their crushed ore, concentrate or tailings to metal. Their metal comes from a reducing process, run as a heat process in a vessel (bands and holds are on the JEI cards).
 
 | Metal | Feed | Heat | Gives |
 | --- | --- | --- | --- |
@@ -121,7 +121,7 @@ Ilmenite concentrate with charcoal and 600 mB chlorine at 800 to 1200 Tu, best n
 
 Mercury takes gold out of its concentrate without acid. In the [Reactor](Reactor.md#the-reactions), a gold concentrate and a mercury ingot kept at **10 to 60 Tu** (best near 30) make one **Gold Amalgam**; above 90 Tu the batch spoils to scrap metal. Gold Amalgam is a toxic dust ([Materials](Materials.md#dust)).
 
-Heat the amalgam in a vessel at **360 to 600 Tu** (best near 450) and it gives **12 gold nuggets** and the mercury ingot back, ready for the next batch. Above 700 Tu the batch spoils to scrap metal. Finishing the batch in a vessel open to the air lets a toxic [fume cloud](Hazards.md#fume-clouds) go; a sealed vessel lets nothing out.
+Heat the amalgam in a vessel at **360 to 600 Tu** (best near 450) and it gives **12 gold nuggets** and the mercury ingot back, ready for the next batch. Above 700 Tu the batch spoils to scrap metal. Finishing the batch in a vessel open to the air lets a toxic [fume cloud](Hazards.md#fume-clouds) go; a sealed vessel holds it in.
 
 ## Hazards
 

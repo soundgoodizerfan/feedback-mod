@@ -1,39 +1,34 @@
 # Feedback Wiki
 
-**Feedback** is a science overhaul of Minecraft, close to a total conversion where physics demands it, and still Minecraft: a sandbox in which you are an **inventor** in a world whose physics is the same everywhere.
-
-You build everything from parts you put together yourself. A sword, a furnace, an engine, a gun, a dish and a potion are all designed from parts and materials, and the properties of those materials decide what they do. Things are named after what you built, parts have measurements to set rather than styles to pick, you can add to anything, and behavior is never chosen by a click: it falls out of the build. The question behind every mechanic is whether it lets you make something that does not exist, or only pick from a short list.
-
-The strange parts of Minecraft are ordinary science here. Blazes, ender, [experience](Experience.md) and sculk obey rules that mean exactly what they say; there is no magic path and no exotic material. Vanilla blocks and systems are replaced only where they contradict the physics.
+**Feedback** is a science overhaul mod for Minecraft. Tools, weapons, armor, machines, guns, food and potions are built from parts and materials, and the properties of those materials set what they do. Items are named from what they are built of ([Designations](Designations.md)). The mod also changes vanilla blocks and systems, including furnaces, brewing, enchanting, villages and combat.
 
 ## How progress works
 
-- **Progress is ability.** It is a growing power to make, observe, control and reproduce physical things. A stage that only does the same job faster is not a step, so each stage changes the kind of problem you solve. The [ages](Ages.md) (Stone, Bronze, Iron, Steel, Machine, Alloy) name where your materials have come to, and every recipe is open at any age.
-- **One world, one physics.** Machines are one part of it. Combat, survival, food, potions, enchanting and villages follow the same physics and the same inventor rule.
-- **Properties, not names.** Machines apply a physical action such as heat or force, and sorting and processing read properties such as density, magnetism and particle size. If you can reach the temperature, strength or hardness, you can attempt a job by hand, badly. Automation makes a job practical; it unlocks nothing.
+- The [ages](Ages.md) (Stone, Bronze, Iron, Steel, Machine, Alloy) are advancements that mark how far your materials have come. Recipes are open at any age.
+- Some types and machines need a [Treatise](Treatise.md) volume.
+- Sorting and processing read material properties such as density, magnetism and particle size.
 
 ## How it plays
 
-- **Sandbox first.** Getting from spawn to owning machines and instruments is the opening stretch. After that you choose which sciences to chase, in any order.
-- **Machines don't know when the job is done.** A hammer keeps hammering after your plate is finished and a crucible keeps heating after your steel is ready, and whatever is worked on keeps changing. Measuring, timing and stopping your machines at the right moment is part of the craft.
-- **Energies are plural.** Mechanical, thermal, chemical, electrical and magic energy each work on their own and each fails and stops differently. [Electricity](Electricity.md) carries the middle and late game, but it is not what everything runs on.
-- **Gear is assembled.** Every tool, weapon, shield, bow, piece of armor and gun is built from parts at a bench for its stock, and the materials set every figure. There is no iron sword, only a blade of one metal on a grip of another.
-- **Fighting takes skill.** [Combat](Combat.md) has parries, rolls, kicks, grabs and a skill tree that unlocks technique, never capability.
-- **Hazards are real.** Hot metal burns bare hands, a shut boiler bursts and bare wire shocks. Protection is a material you wear. See [Hazards](Hazards.md).
-- **Vehicles are physics bodies** built from a frame, with engines, tires and drivetrains you design.
+- **Machines run until stopped.** A hammer keeps striking a finished plate and a crucible keeps heating finished steel, and the work keeps changing. Stop a machine by hand or with a [Controller](Controller.md).
+- **Energy** is mechanical, thermal, chemical, electrical or magic, and each fails in its own way. See [Rotation](Rotation.md), [Heat](Heat.md) and [Electricity](Electricity.md).
+- **Gear is assembled.** Tools, weapons, shields, bows, armor and guns are built from parts shaped at the bench for their stock, and the materials set their figures. Vanilla's tool, weapon and armor recipes are removed.
+- **Combat** has parries, rolls, kicks, grabs and a [skill tree](Skills.md). See [Combat](Combat.md).
+- **Hazards.** Hot metal burns bare hands, a shut boiler bursts and bare wire shocks. See [Hazards](Hazards.md) for the protective gear.
+- **Vehicles** are builds that a [Lift](Vehicles.md#the-lift) turns into moving physics bodies, with engines, tires and drivetrains you design.
 
-New here? Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). Want to fight? See [Combat](Combat.md). Cooking, brewing and attuning are under [Life, food and magic](#life-food-and-magic). Not sure what to build next? The [Guide: Progression](Guide_Progression.md) walks the order of play.
+Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progression](Guide_Progression.md) lists the order of play. Cooking, brewing and attuning are under [Life, food and magic](#life-food-and-magic).
 
 ## Life, food and magic
 
 - [Food](Food.md) and [Crops](Crops.md): growing, cooking and keeping food
 - [Threshing Machine](Threshing_Machine.md): wheat into seed, straw and chaff
-- [Brewing Stand](Brewing_Stand.md), [Potion Salts](Potion_Salts.md) and [Thrown and Imbued Potions](Thrown_and_Imbued_Potions.md): potions are built from parts too
+- [Brewing Stand](Brewing_Stand.md), [Potion Salts](Potion_Salts.md) and [Thrown and Imbued Potions](Thrown_and_Imbued_Potions.md): potions brewed from plants, kept as salts, thrown or imbued
 - [Enchanting Table](Enchanting_Table.md): attunements laid onto single parts
 - [Experience](Experience.md) and [Sculk](Sculk.md)
 - [Villagers](Villagers.md) and [Villages](Villages.md): stalls, plazas, guilds and market day
-- [Bed](Bed.md), [Campfire](Campfire.md), [Backpack](Backpack.md) and [Elytra](Elytra.md): living off the land
-- [Creeper Pen](Creeper_Pen.md) and [Vanilla Changes](Vanilla_Changes.md): the oddities, explained
+- [Bed](Bed.md), [Campfire](Campfire.md), [Backpack](Backpack.md) and [Elytra](Elytra.md): rest, cooking, carrying and gliding
+- [Creeper Pen](Creeper_Pen.md) and [Vanilla Changes](Vanilla_Changes.md): creepers kept for their produce, and changed vanilla blocks and fluids
 - [Combat](Combat.md), [Skills](Skills.md), [Material Perks](Material_Perks.md) and [Combat Gear](Combat_Gear.md)
 - [Hazards](Hazards.md): heat, steam and shock
 
@@ -56,7 +51,7 @@ New here? Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). Want
 - [Optics](Optics.md)
 - [Rotation](Rotation.md): shafts, power and gearing
 - [Heat](Heat.md): fires, vessels, processes
-- [Electricity](Electricity.md): bands, amps, and what happens when you get them wrong
+- [Electricity](Electricity.md): bands, amps and overload
 - [Guns](Guns.md) · [Launcher](Launcher.md) · [Fluid Caster](Fluid_Caster.md) · [Electric Gun](Electric_Gun.md) and [Gun Parts](Gun_Parts.md)
 - [Tools and Weapons](Tools_and_Weapons.md), [Armor](Armor.md) and [Exosuit](Exosuit.md)
 - [Designations](Designations.md): every name a gun, tool, armor piece or dish earns, and what gives it
@@ -115,8 +110,6 @@ New here? Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). Want
 
 ## A few things worth knowing
 
-- **Instruments work from your inventory.** Carry an [instrument](Instruments.md) such as calipers, a balance scale or a thermometer and Jade and tooltips show exact figures instead of words.
-- **What you need is always shown exactly; what you have costs an instrument.** JEI and tooltips give requirements as hard numbers. The state of your machine is words until you measure it.
-- **Machines only wear when misused.** A correctly built line never wears out. If a machine is worn, something specific went wrong with it. The rule covers machines; things consumed by nature are used up: the [Hammer](Hammer.md), the [Abrasive Wheel](Machine_Heads.md#wear)'s grit and a [Fuse](Fuse.md) wire. Two things can be destroyed outright, only by a mistake left unfixed: overloaded [cable](Copper_Cable.md#overloading) and an over-pressured [boiler](Boiler.md#pressure).
-- **Rockets do not boost an elytra.** A firework rocket used while gliding does nothing and stays in your hand. Crossbows and dispensers fire rockets as vanilla does.
-- **Nothing is locked.** [Ages](Ages.md) are named moments (your first tool or part of a material); no recipe requires one. If you can reach the temperature, strength or hardness, you can do it, even if it is unreliable at first.
+- **Instruments.** JEI and tooltips show requirements as exact figures. The state of a machine or item shows as words until you carry the matching [instrument](Instruments.md), such as calipers, a balance scale or a thermometer; Jade and tooltips then show exact figures.
+- **Machine wear** comes from misuse; a correctly run machine keeps its condition. A hand [Hammer](Hammer.md), an [Abrasive Wheel](Machine_Heads.md#wear)'s grit and a [Fuse](Fuse.md) wire are used up in normal use. Some mistakes destroy a block outright, such as an overloaded [cable](Copper_Cable.md#overloading) or an over-pressured [boiler](Boiler.md#pressure).
+- **Elytra and rockets.** A firework rocket used while gliding does nothing and stays in your hand. Crossbows and dispensers fire rockets as vanilla does.

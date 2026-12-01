@@ -1,6 +1,6 @@
 # Shaft
 
-Carries [rotation](Rotation.md) in a straight line along its length. It's the most basic block in any machine setup.
+Carries [rotation](Rotation.md) in a straight line along its length.
 
 ## Crafting
 
@@ -12,7 +12,7 @@ feedback:shaft
 
 ## Placing
 
-A shaft points along the face you click. To make a long line quickly, **right-click the end of an existing shaft while holding a shaft**. The new one goes on at the far end of the line instead of where you clicked. Clicking the side of a shaft extends the line away from you.
+A shaft points along the face you click. To make a long line quickly, **right-click the end of an existing shaft while holding a shaft**. It goes on at the far end of the line. Clicking the side of a shaft extends the line away from you.
 
 ## Friction
 

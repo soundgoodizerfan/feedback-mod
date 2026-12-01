@@ -19,7 +19,7 @@ A weld costs **2,000 Eu** of charge and one ingot. The status line reports "Noth
 
 ## Weak spots
 
-Every part has a best condition it can reach. A weld restores the part to that best and then lowers the best by **0.1**, down to **0.5**. A part welded again and again is never as good as new, and cannot be mended past half.
+Every part has a best condition it can reach. A weld restores the part to that best and then lowers the best by **0.1**, down to a floor of **0.5**.
 
 The welder's own electrode wears a little with each weld and keeps working; its tooltip reads sound, marked, battered or spent.
 

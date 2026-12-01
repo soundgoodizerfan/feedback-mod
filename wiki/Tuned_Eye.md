@@ -4,7 +4,11 @@ A pearl tuned to a bonded [Ender Port](Ender_Port.md) or [Data Port](Data_Port.m
 
 ## Crafting
 
-An Ender Pearl or [Synthetic Pearl](Synthetic_Pearl.md) + Redstone dust, shapeless.
+```recipe
+feedback:tuned_eye
+```
+
+A [Synthetic Pearl](Synthetic_Pearl.md) serves as the pearl.
 
 ## Using it
 

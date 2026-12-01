@@ -10,7 +10,7 @@ feedback:control_assembly
 
 ## Using it
 
-The assembly is empty until you load it. It does nothing, in or out, without absorber.
+The assembly is empty until you load it. It absorbs only while it holds absorber, at any position.
 
 - **Right-click with absorber in hand** to load it: a cobalt, tungsten or lead item. It takes up to **8** items of the **same kind**.
 - **Right-click with an empty hand** to step its **target** one place: 0 (out) to 4 (in), then back to 0. A line shows the rods' current position, out of 4, and the target. The assembly moves toward the target one position about each second.
@@ -33,4 +33,4 @@ The figure is for a full bundle of 8 items; a part-full bundle absorbs in propor
 
 Any item whose material absorbs neutrons works ([Materials](Materials.md#neutrons)).
 
-A [Controller](Controller.md) actuator card aimed at an assembly offers three channels: the plain switch (all the way in or out), **step in** and **step out**. A step channel moves the rod one position on the change of its input to true, and does nothing while the input holds, so a program walks a rod by pulsing it.
+A [Controller](Controller.md) actuator card aimed at an assembly offers three channels: the plain switch (all the way in or out), **step in** and **step out**. A step channel moves the rod one position each time its input turns true; an input held true moves it once, so a program walks a rod by pulsing it.

@@ -1,6 +1,6 @@
 # Materials
 
-In Feedback, **what something is made of matters more than what item it is**. Machines, magnets and guns don't check for "an iron ingot". They look at the **material**: how hard it is, how dense, whether it's magnetic, how strong. Any item made of that material behaves the same way.
+An item's **material** decides how it behaves in machines, magnets and guns: how hard it is, how dense, whether it is magnetic, how strong. This page lists the materials and their figures.
 
 ## Amounts: Qu
 
@@ -12,11 +12,11 @@ Fifteen of these metals have their own page: see [Metals](Metals.md).
 
 | Metal | Hardness | Density | Yield strength | Melts at | Notes |
 | --- | --- | --- | --- | --- | --- |
-| Lead | 0.5 | 11.34 | 0.5 | 327 Tu | Dense: the classic bullet metal. Useless for guns. |
+| Lead | 0.5 | 11.34 | 0.5 | 327 Tu | Dense; used for bullets. Too weak for gun parts under pressure. |
 | Silver | 2.5 | 10.49 | 3 | 962 Tu | Soft and bright; the best conductor. Its [smite](Material_Perks.md) hurts the undead. |
 | Gold | 2.5 | 19.3 | 1.5 | 1064 Tu | Soft and dense. |
 | Tin | 1 | 7.29 | 1 | 232 Tu | For bronze. |
-| Copper | 4 | 8.96 | 3.5 | 1085 Tu | The first metal you'll work. Wire, cable, plates, foil. |
+| Copper | 4 | 8.96 | 3.5 | 1085 Tu | Wire, cable, plates, foil. |
 | Zinc | 3.5 | 7.14 | 5 | 420 Tu | For brass and the [Galvanic Cell](Galvanic_Cell.md). |
 | Brass | 8 | 8.5 | 6 | 930 Tu | 65% copper, 35% zinc. Good cartridge cases. |
 | Bronze | 10 | 8.8 | 10 | 1000 Tu | 90% copper, 10% tin. |
@@ -24,8 +24,8 @@ Fifteen of these metals have their own page: see [Metals](Metals.md).
 | Wrought Iron | 10 | 7.8 | 10 | 1500 Tu | **Magnetic.** Soft, tough. Its own Wrought Iron Ingot, Nugget and Block, plates and rods, and vanilla's iron tools and armor, horse armor, Iron Bars, Door and Trapdoor, chain, anvil, bucket, shears, cauldron, hopper, heavy weighted pressure plate and chainmail. Moves between **900 and 1500 Tu**. Made by hammering the slag out of a bloom ([Guide: Making Wrought Iron](Guide_Making_Wrought_Iron.md)). |
 | Cast Iron | 20 | 7.2 | 10 | 1200 Tu | **Magnetic.** Carbon-rich iron: the vanilla Iron Ingot, Nugget and Block. Smelted straight from ore ([Iron](Iron.md#getting-it)). Too brittle for plates, rods or wire; good for steelmaking. |
 | Steel | 15 | 7.85 | 12 | 1450 Tu | **Magnetic.** Only moves between **900 and 1100 Tu**. See [Guide: Making Steel](Guide_Making_Steel.md). |
-| Hardened Steel | 69 | 7.85 | 75 | 1450 Tu | **Magnetic.** No blow moves it; only a drill bit, a lathe bit or the [Grinding Wheel](Grinding_Wheel.md) cuts it. |
-| Tempered Steel | 44 | 7.85 | 55 | 1450 Tu | **Magnetic.** [Tempered](Guide_Heat_Treatment.md#tempering) hardened steel: tough again. Worked cold, never hot. Springs, blades, gun parts. |
+| Hardened Steel | 69 | 7.85 | 75 | 1450 Tu | **Magnetic.** Too hard to hammer; cut with a harder drill bit or lathe bit, or the [Grinding Wheel](Grinding_Wheel.md). |
+| Tempered Steel | 44 | 7.85 | 55 | 1450 Tu | **Magnetic.** [Tempered](Guide_Heat_Treatment.md#tempering) hardened steel: tough again. Worked cold only. Springs, blades, gun parts. |
 | Chromium | 20 | 7.19 | 15 | 1907 Tu | Hard and stainless. For stainless steel and the redstone alloy. |
 | Nickel | 9 | 8.91 | 3.5 | 1455 Tu | **Magnetic.** For stainless steel and cermet. |
 | Cobalt | 18 | 8.9 | 12 | 1495 Tu | **Magnetic.** The binder in cermet. |
@@ -57,7 +57,7 @@ Fifteen of these metals have their own page: see [Metals](Metals.md).
 | Constantan | 12 | 8.9 | 12 | 1270 Tu | Copper and nickel. Stands 500 Tu. |
 | Cupronickel | 12 | 8.94 | 7 | 1240 Tu | Copper with less nickel than constantan. Stands 500 Tu. |
 | High-Speed Steel | 25 | 8.16 | 25 | 1430 Tu | **Magnetic** below **760 Tu**. Steel with tungsten, molybdenum, chromium and vanadium. Stands 600 Tu. Hardens in a quench: see [High-speed steel](#high-speed-steel). |
-| Hardened High-Speed Steel | 75 | 8.16 | 90 | 1430 Tu | **Magnetic.** No blow moves it; only a drill bit, a lathe bit or the [Grinding Wheel](Grinding_Wheel.md) cuts it. Stands 600 Tu, where hardened steel stands 250. |
+| Hardened High-Speed Steel | 75 | 8.16 | 90 | 1430 Tu | **Magnetic.** Too hard to hammer; cut with a harder drill bit or lathe bit, or the [Grinding Wheel](Grinding_Wheel.md). Stands 600 Tu, where hardened steel stands 250. |
 | Titanium 6Al-4V | 34 | 4.43 | 44 | 1650 Tu | Titanium with aluminum and vanadium. Light and strong; soaks up hydrogen like titanium. |
 | Stellite | 39 | 8.4 | 30 | 1285 Tu | Cobalt, chromium and tungsten. Hard, and stands 800 Tu. |
 | Pewter | 1.5 | 7.28 | 1.5 | 235 Tu | Tin with antimony and a little copper. Soft. |
@@ -69,7 +69,7 @@ Fifteen of these metals have their own page: see [Metals](Metals.md).
 | Redstone-Chromium | 29 | 4.5 | 15 | 1300 Tu | Redstone with a little chromium. A drawn alloy of redstone. |
 | Duralumin | 13.5 | 2.78 | 16 | 640 Tu | Aluminum hardened with a little copper, magnesium and manganese. Light and strong. |
 | Lead-Aluminum Alloy | 2.2 | 3.56 | 20 | 660 Tu | Aluminum with a little lead, a low-friction bearing metal (grip friction 0.25). Made only in free fall ([Casting](Casting.md#free-fall-casting)). |
-| Aluminium Foam | 0.5 | 0.4 | 0.25 | 640 Tu | **Porous**, lighter than any wood; it gives under a blow and absorbs it (**10** crush energy per liter, shown on its JEI page), so as an armor lining it pads about as well as plain iron. 97 to 99.5% aluminum, 0.5 to 3% titanium, alloyed in the crucible ([Casting and Alloys](Casting.md)). |
+| Aluminum Foam | 0.5 | 0.4 | 0.25 | 640 Tu | **Porous**, lighter than any wood; it gives under a blow and absorbs it (**10** crush energy per liter, shown on its JEI page), so as an armor lining it pads about as well as plain iron. 97 to 99.5% aluminum, 0.5 to 3% titanium, alloyed in the crucible ([Casting and Alloys](Casting.md)). |
 | Nichrome | 17.5 | 8.4 | 15.5 | 1400 Tu | Nickel and chromium. Stands 1150 Tu and barely corrodes; a poor conductor. |
 | Wood's Metal | 1 | 9.58 | 1 | 70 Tu | Bismuth, lead, tin and cadmium. Melts in hot water. Toxic. |
 | Beryllium Copper | 36 | 8.25 | 50 | 980 Tu | Copper with 2% beryllium. Springy and strong, and still conducts well. |
@@ -81,12 +81,12 @@ Fifteen of these metals have their own page: see [Metals](Metals.md).
 | [Osmium](Heavy_Core.md) | 39 | 22.59 | 30 | 3033 Tu | The densest metal. Its only forms are powder, sponge, compact and the [Heavy Core](Heavy_Core.md). |
 | [Iridium](#iridium-and-rhenium) | 18 | 22.56 | 20 | 2446 Tu | Nearly as dense as osmium, and it stands 2300 Tu. Its only forms are powder, sponge, compact and slug. |
 | [Rhenium](#iridium-and-rhenium) | 25 | 21.02 | 15 | 3186 Tu | Stands 2500 Tu. Its only forms are powder, sponge, compact and slug. |
-| [Netherite](Netherite.md) | 130 | 7.5 | 100 | 2200 Tu | **Magnetic.** A cermet: hard carbide grains in a magnetic metal binder, so it is magnetic and stands lava, and only a lathe bit or a grinding wheel cuts it. Ancient debris is the corroded remains of old cermet metalwork. |
+| [Netherite](Netherite.md) | 130 | 7.5 | 100 | 2200 Tu | **Magnetic.** A cermet: hard carbide grains in a magnetic metal binder, so it is magnetic and stands lava. Only a harder lathe bit or a grinding wheel cuts it. |
 | Cast Netherite | 83 | 7.5 | 60 | 1380 Tu | **Magnetic.** The ingot before soul quenching ([Netherite](Netherite.md#soul-quenching)). |
 
 What the columns mean in play:
 
-- **Hardness** (in St: copper 4, iron 8, steel 15, netherite 130) decides what can shape a metal. A blow weaker than the hardness, or a cutting tool not harder than the metal, does nothing at all. Above that, each blow does **strength of the blow ÷ hardness** in work. See [Metalworking](Metalworking.md). It also decides what a bullet goes through: see [Guns](Guns.md#hardness-glass-glancing-armor).
+- **Hardness** (in St: copper 4, iron 8, steel 15, netherite 130) decides what can shape a metal. A blow weaker than the hardness, or a cutting tool not harder than the metal, does nothing. Above that, each blow does **strength of the blow ÷ hardness** in work. See [Metalworking](Metalworking.md). It also decides what a bullet goes through: see [Guns](Guns.md#hardness-glass-glancing-armor).
 - **Density** (Mu per mB, water is 1) decides how heavy things are: bullets, guns, engines and vehicle plates. Dense bullets keep their energy.
 - **Yield strength** (in St: steel is 12) decides how much pressure a gun chamber or a cartridge case holds, and how fast an engine can rev. A 9 mm chamber with a 3 mm wall holds 0.67 × yield strength in Pu. See [Gun Parts](Gun_Parts.md#the-chamber).
 - **Melting point** is where a crucible melts it, and where a [Fuse](Fuse.md) wire or a pair of [tongs](Hazards.md#tongs) gives out. Stuff that melts above lava's 1200 Tu is fire resistant ([Lava](Lava.md)).
@@ -130,11 +130,11 @@ Magnetism is how strongly a magnet takes a material, as a share of iron's. A wea
 
 ## Items from other mods
 
-An item from another mod that carries a common metal tag counts as that material and form. An item tagged as a brass ingot is a brass ingot in every process: it smelts, casts, forms and machines like ours, and works in any recipe that asks for brass. It has the same figures as the material on this page: it glows when hot, shields and radiates by the material's density and activity, is pulled by electromagnets, pushed by diamagnetism and counts as coolant in an ice box, as ours does. Tags exist per form (ingots, nuggets, plates, storage blocks, ores, dusts and so on). Feedback's own items are always read as themselves.
+An item from another mod that carries a common metal tag (ingots, nuggets, plates, storage blocks, ores, dusts and so on) counts as that material and form. A tagged brass ingot works in every process and recipe that takes brass, with the figures on this page.
 
 ## Heat and other figures
 
-Beyond the table, every material carries figures JEI's *Material Stats* page shows:
+JEI's *Material Stats* page also shows these figures:
 
 - **Specific heat** (Wu/Mu/Tu): the work to warm one Mu of it by one Tu. High means it soaks up a lot of heat before it gets hot. A vessel's thermal mass is its walls plus what it holds, each by its mass and specific heat, so a full crucible heats slower than an empty one, and food warms at its own rate.
 - **Melting heat** (Wu/Mu): the work to melt one Mu at its melting point, with no change in temperature. Melting takes it out of the vessel, so the pot cools while a charge melts.
@@ -147,7 +147,7 @@ Beyond the table, every material carries figures JEI's *Material Stats* page sho
 - **Toxicity**: how harmful it is swallowed, a log scale of the real lethal dose. 0 is harmless; each step is ten times deadlier.
 - **pH**: shown on a fluid in the material stats and on the probe. Under 7 is an acid, over 7 a base, 7 neutral. A fluid that carries ions, an electrolyte, can fill a [Battery](Battery.md#the-electrolyte).
 - **Corrosivity**: how hard an acid or a base burns flesh and eats metal on contact, its pH distance from neutral. 0 is neutral; a strong acid or a strong base is about 7. A [Fluid Caster](Fluid_Caster.md#what-the-stream-does) stream of it burns what it hits.
-- **Shear thickening**: how much thicker it gets the faster it is pushed. Soul oil has it: a [pump](Pump.md) turned fast on it moves less and labours.
+- **Shear thickening**: how much thicker it gets the faster it is pushed. Soul oil has it: a [pump](Pump.md) turned fast on it moves less and labors.
 
 ## Attunement capacity
 
@@ -208,7 +208,7 @@ An alloy or mixture containing a material with set figures takes its constituent
 
 ## Other materials
 
-Not everything is metal. A few others matter for parts and protection:
+Other materials used for parts and protection:
 
 | Material | Hardness | Grip friction | Stands | Used for |
 | --- | --- | --- | --- | --- |
@@ -228,8 +228,8 @@ Not everything is metal. A few others matter for parts and protection:
 | Jade | 65 | | 836 Tu | tough mineral |
 | Garnet | 120 | | 789 Tu | transparent crystal |
 | Tourmaline | 100 | | 660 Tu | transparent crystal that makes a voltage when squeezed or when its temperature changes |
-| Fibreglass | 3.5 | 0.3 | 130 Tu | composite; see [Composites](#composites) |
-| Carbon Fibre | 5 | 0.3 | 150 Tu | composite; see [Composites](#composites) |
+| Fiberglass | 3.5 | 0.3 | 130 Tu | composite; see [Composites](#composites) |
+| Carbon Fiber | 5 | 0.3 | 150 Tu | composite; see [Composites](#composites) |
 | Carbon-Carbon | 10 | 0.3 | 2500 Tu | composite; see [Composites](#composites) |
 | Plywood | 2.5 | 0.4 | 100 Tu | composite; see [Composites](#composites) |
 | Silicon, glasses, graphite, polymers | | | | sections below |
@@ -292,11 +292,11 @@ A hard, transparent crystal (hardness 140, density 3.58) that stands 1243 Tu and
 
 A soft, dark, fireproof mineral. Coal baked at 2200 to 2600 Tu turns to graphite; above 2900 Tu the batch is ruined into Silicate Slag. Graphite is also mined as an ore. It is the carbon mixed into molten titanium and tungsten to make [titanium carbide and tungsten carbide](Mixer.md#alloying-with-heat). Rolled to a plate, it is the anode of a lithium-ion [Battery](Battery.md).
 
-Graphite ore sits in veins in stone and deepslate, rarer than coal, in small seams of dark flecks; the two look alike apart from the rock around them. It is soft, softer than coal ore, but needs a pickaxe. Mining it gives graphite lumps; Silk Touch gives the ore block. A loose rock on the surface marks a vein ([Ore Deposits](Ore_Deposits.md)). Graphite stands heat that would ruin most things, which suits the parts of a build next to the hottest fires ([Refractory Lining](Refractory_Lining.md), [Heat](Heat.md)).
+Graphite ore sits in veins in stone and deepslate, rarer than coal, in small seams of dark flecks; the two look alike apart from the rock around them. It is soft, softer than coal ore, but needs a pickaxe. Mining it gives graphite lumps; Silk Touch gives the ore block. A loose rock on the surface marks a vein ([Ore Deposits](Ore_Deposits.md)). Graphite is fireproof, which suits the parts of a build next to the hottest fires ([Refractory Lining](Refractory_Lining.md), [Heat](Heat.md)).
 
 ## Synthetic diamond
 
-Diamond can be grown. Everything starts from a **Diamond Seed**, a chip of diamond for a crystal to grow on. Two ways make one:
+Diamond can be grown, starting from a **Diamond Seed**, a chip of diamond for a crystal to grow on. Two ways make one:
 
 ```recipe
 feedback:diamond_seed
@@ -309,11 +309,11 @@ A seed then grows in a [Reactor](Reactor.md#the-reactions), two ways:
 - **High pressure.** Graphite and a seed in the hopper, an iron, nickel or cobalt ingot as the bed, argon as the pressure medium. One Diamond, then the argon comes back.
 - **Vapor growth.** A seed in the hopper, a thin mix of methane and hydrogen. Two Diamonds, and most of the hydrogen comes back.
 
-Held too hot, either one gives Graphite instead. The windows and the pressure to hold are in the Reactor's table.
+Held too hot, either one gives Graphite. The windows and the pressure to hold are in the Reactor's table.
 
 ## Saltpetre
 
-A pale mineral mined from cave deposits (Y -16 to 64; [Ore Deposits](Ore_Deposits.md)). It supplies oxygen to a burn: a creeper in a [Creeper Pen](Creeper_Pen.md) eats it as oxidiser. It goes into gunpowder.
+A pale mineral mined from cave deposits (Y -16 to 64; [Ore Deposits](Ore_Deposits.md)). It supplies oxygen to a burn: a creeper in a [Creeper Pen](Creeper_Pen.md) eats it as oxidizer. It goes into gunpowder.
 
 ```recipe
 minecraft:gunpowder
@@ -363,7 +363,7 @@ With a little uranium, thorium makes the [Thorium Fuel Rod](Nuclear_Fuel.md#thor
 
 ## Neutrons
 
-In a [Fission Reactor](Fission_Reactor.md) a material meets neutrons one of three ways, read from the material and never from the item's name:
+In a [Fission Reactor](Fission_Reactor.md) a material meets neutrons in one of three ways:
 
 - **Fuel.** Uranium and thorium rods make the chain ([Nuclear Fuel](Nuclear_Fuel.md)).
 - **Moderator.** [Graphite](#graphite) slows neutrons, so fuel beside a [Graphite Moderator](Fission_Reactor.md#graphite-moderator) runs hotter.
@@ -373,7 +373,7 @@ The walls of the reactor shell must be dense: density 7 or more in the table abo
 
 ## Superconductor
 
-A late-game wire that carries current with no loss from the packet up to a limit. It is made in four steps.
+A wire that carries current with no loss from the packet up to a limit. It is made in four steps.
 
 1. **Purify.** Purify Redstone dust in a [Reactor](Reactor.md) with sulfuric or hydrochloric acid to get Purified Redstone.
 2. **Blend and calcine.** Blend 62 to 70% Purified Redstone with 28 to 36% chromium in the [Mixer](Mixer.md) for Superconductor Blend. Calcine it in a [Crucible](Crucible.md) or [Kiln zone](Furnaces.md#kiln-zone) at 780 to 920 Tu for Calcined Blend. Hotter ruins it into redstone dust.
@@ -385,11 +385,11 @@ A late-game wire that carries current with no loss from the packet up to a limit
 feedback:sheathed_billet
 ```
 
-Cable made from the wire is a superconductor: see [Superconducting cable](Copper_Cable.md#superconducting-cable). All figures are placeholders.
+Cable made from the wire is a superconductor: see [Superconducting cable](Copper_Cable.md#superconducting-cable).
 
 ## Silicon
 
-A dark, brittle metalloid. It casts like a metal but breaks like glass, and it is for glass and optics. Hardness 98.1, melts at 1414 Tu.
+A dark, brittle metalloid. It casts like a metal but breaks like glass, and it is used for glass and optics. Hardness 98.1, melts at 1414 Tu.
 
 - **Crude Silicon**: sand with charcoal at 1600 to 1800 Tu. Above 1950 Tu the batch is ruined into Porous Sinter.
 - **Silicon**: nether quartz with charcoal at 1600 to 1800 Tu. Purer. Above 1950 Tu the batch is ruined into Silicate Slag.
@@ -402,7 +402,7 @@ A dark, hard metalloid that soaks up neutrons better than any metal: a bundle of
 
 ## Silica Glass and Optical Glass
 
-Melt sand with a silicon ingot in a crucible at 1500 Tu or more and it makes glass. Crude silicon makes **Silica Glass**; pure silicon makes **Optical Glass**, the clearest there is. Silica glass has hardness 78.5 and optical glass 58.9; both insulate to HV, cast into ingots, and plates and rods are worked from them. See [Optics](Optics.md).
+Melt sand with a silicon ingot in a crucible at 1500 Tu or more and it makes glass. Crude silicon makes **Silica Glass**; pure silicon makes **Optical Glass**, the clearest glass. Silica glass has hardness 78.5 and optical glass 58.9; both insulate to HV, cast into ingots, and plates and rods are worked from them. See [Optics](Optics.md).
 
 ## Borosilicate Glass and Uranium Glass
 
@@ -429,11 +429,11 @@ A glass rod drawn at the [Wire Drawer](Wire_Drawer.md#what-it-makes) becomes fib
 | Silica Glass | 0.0002 |
 | Quartz Glass | 0.0002 |
 
-Every glass, these two included, casts into a placeable **Block of** that glass in the Block Mold. Vanilla glass and obsidian keep their vanilla blocks.
+Every glass casts into a placeable **Block of** that glass in the Block Mold. Vanilla glass and obsidian keep their vanilla blocks.
 
 ### Uranium glass block
 
-The **Block of Uranium Glass** fluoresces. With no radiation near it stays dark; as the [dose](Radiation.md) around it climbs it lights from level 1 to level 8, starting at **0.02 Ru** and brightening at 0.1, 0.3, 1, 3, 10, 30 and 100 Ru. It never gets brighter than level 8. It looks at the dose about every 2 seconds, so the glow follows a change after a moment. The glass is faintly radioactive itself, so a heap of blocks glows at level 1 on its own. Jade reads **Dark**, **Faint glow**, **Glowing** or **Bright glow**.
+The **Block of Uranium Glass** fluoresces. With no radiation near it stays dark; as the [dose](Radiation.md) around it climbs it lights from level 1 to level 8, starting at **0.02 Ru** and brightening at 0.1, 0.3, 1, 3, 10, 30 and 100 Ru. The glow follows a change in dose within about 2 seconds. The glass is faintly radioactive itself, so a heap of blocks glows at level 1 on its own. Jade reads **Dark**, **Faint glow**, **Glowing** or **Bright glow**.
 
 ## Silica Aerogel
 
@@ -441,11 +441,11 @@ A glass that is almost all air: density 0.1, hardness 0.2, yield strength 0.02, 
 
 ## High-speed steel
 
-Steel alloyed with tungsten, molybdenum, chromium and a little vanadium, melted in a [crucible](Casting.md#alloys). Throw an ingot into water at **1220 Tu or more** and it becomes **Hardened High-Speed Steel**, which, unlike hardened steel, keeps its edge to 600 Tu. Only the [Grinding Wheel](Grinding_Wheel.md) shapes it, and it has only the ingot, ground ingot and swarf. See [Guide: Heat Treatment](Guide_Heat_Treatment.md#hardening-quenching) for the quench.
+Steel alloyed with tungsten, molybdenum, chromium and a little vanadium, melted in a [crucible](Casting.md#alloys). Throw an ingot into water at **1220 Tu or more** and it becomes **Hardened High-Speed Steel**, which, unlike hardened steel, keeps its edge to 600 Tu. It has only the ingot, ground ingot and swarf. See [Guide: Heat Treatment](Guide_Heat_Treatment.md#hardening-quenching) for the quench.
 
 ## Solders
 
-Plain **tin** is a solder: a Tin Ingot pastes a board as it is, no alloying needed, which makes it the solder for a first circuit. Two better ones are made by melting tin with lead or with a little copper in a [crucible](Crucible.md) or [mixer](Casting.md) and casting ingots like any metal.
+Plain **tin** is a solder: a Tin Ingot pastes a board as it is, no alloying needed. Two better ones are made by melting tin with lead or with a little copper in a [crucible](Crucible.md) or [mixer](Casting.md) and casting ingots like any metal.
 
 | Solder | Mix | Melts at | Good window | Hazard |
 | --- | --- | --- | --- | --- |
@@ -453,7 +453,7 @@ Plain **tin** is a solder: a Tin Ingot pastes a board as it is, no alloying need
 | Leaded Solder | tin and lead | 183 Tu | 60 Tu above | poisons while hot |
 | Lead-Free Solder | tin and a little copper | 217 Tu | 30 Tu above | none |
 
-The **window** is how far above its melting point a joint is still good. A thinner melt wets better, so lead solder forgives more; lead-free is cleaner but wants a steadier hand or a better oven. Pure tin skins over with oxide and gives the narrowest window of the three: the iron has to be held close to the melting point. A printed board's traces lift at 260 Tu, so on one the tin window leaves little room above it.
+The **window** is how far above its melting point a joint is still good. Leaded solder has the widest window. Pure tin has the narrowest: hold the iron close to its melting point. A printed board's traces lift at 260 Tu, so on one the tin window leaves little room above it.
 
 What makes a good joint:
 
@@ -461,11 +461,11 @@ What makes a good joint:
 - Stay inside the window. Above it the flux burns and the joint goes **cold**.
 - Stay under what the traces and substrate stand (a printed trace lifts first). Past that the traces **lift**.
 
-Working leaded solder while it is hot poisons whoever is within 3 blocks. Poison never kills. Any other mod's alloy works if its material file marks it as a solder. The [Soldering Iron](Soldering_Iron.md) and [Reflow Oven](Reflow_Oven.md) apply it to a [Trace Board](Trace_Board.md).
+Working leaded solder while it is hot poisons whoever is within 3 blocks. Like vanilla Poison, it cannot kill. The [Soldering Iron](Soldering_Iron.md) and [Reflow Oven](Reflow_Oven.md) apply it to a [Trace Board](Trace_Board.md).
 
 ## Polymers
 
-Plastics and rubbers. They are light, soft, poor conductors and cheap to shape, and they come from oil. Like a metal, a polymer is a material: any item made of one behaves the same, and it comes in a family of **forms**.
+Plastics and rubbers. They are light, soft, poor conductors. Each polymer is a material with its own family of **forms**.
 
 | Polymer | Hardness | Density | Melts at | Stands | Grip friction | Insulates |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -489,7 +489,7 @@ Plastics and rubbers. They are light, soft, poor conductors and cheap to shape, 
 A polymer starts as a **melt**, a hot fluid.
 
 - **Polyethylene Melt** comes from the [Reactor](Reactor.md): ethylene gas, polymerized over a catalyst at 120 to 220 Tu and a little pressure.
-- **Soul Resin Melt** is the Nether's plastic, a stranger and tougher cousin of polyethylene. It comes from the Reactor too: [soul oil](Oil.md#soul-oil) polymerized over a catalyst at 180 to 300 Tu and a little pressure (100 mB gives 20 mB).
+- **Soul Resin Melt** is the Nether's plastic, tougher than polyethylene. It comes from the Reactor too: [soul oil](Oil.md#soul-oil) polymerized over a catalyst at 180 to 300 Tu and a little pressure (100 mB gives 20 mB).
 
 - **Polyester Melt** comes from the Reactor: terephthalic acid and ethylene glycol condensed at 260 to 300 Tu, no pressure needed ([Chemicals](Chemicals.md#polyester-chain)).
 
@@ -522,7 +522,7 @@ Natural rubber is sticky and has the highest grip of any polymer. It comes from 
 | Bakelite ingot | 144 mB resin and a stick | 140 to 190 Tu, best near 160 | A thermoset: it does not remelt, and chars to charcoal past 300 Tu. Stands 150 Tu. |
 | Aramid ingot | 100 mB resin, 100 mB [ammonia](Chemicals.md) and 50 mB [chlorine](Chemicals.md) | 100 to 200 Tu, best near 140 | Yield strength 150. Stands 250 Tu. |
 
-Each is cooked at a pressure of 1 Pu or more. Micarta, Carbon-Carbon and Ceramic-Steel Armour, other uses of the resin, are under [Composites](#composites).
+Each is cooked at a pressure of 1 Pu or more. Micarta, Carbon-Carbon and Ceramic-Steel Armor, other uses of the resin, are under [Composites](#composites).
 
 ### Amber
 
@@ -542,15 +542,15 @@ A polymer grip on a tool or gun raises how securely it is held, by its friction.
 
 ## Composites
 
-A **composite** is two materials mixed into one plate: light, tough and cheap to shape. Each is a mixture of two materials in the stated shares, and comes out as a plate.
+A **composite** is two materials mixed into one plate: light and tough. Each is a mixture of two materials in the stated shares, and comes out as a plate.
 
 | Composite | Mix | Notes |
 | --- | --- | --- |
-| Fibreglass | 30 to 40% silica glass, 60 to 70% polypropylene | Insulates to HV. Stands 130 Tu. |
-| Carbon Fibre | 55 to 65% graphite, 35 to 45% polypropylene | Strong for its weight (yield strength 30) and conducts a little. Stands 150 Tu. |
+| Fiberglass | 30 to 40% silica glass, 60 to 70% polypropylene | Insulates to HV. Stands 130 Tu. |
+| Carbon Fiber | 55 to 65% graphite, 35 to 45% polypropylene | Strong for its weight (yield strength 30) and conducts a little. Stands 150 Tu. |
 | Plywood | 85 to 95% any wood (the generic wood or any [species](#woods)), 5 to 15% slime | Flammable and fibrous. Stands 100 Tu. |
 | Cob | 60 to 72% clay, 14 to 24% sand, 8 to 18% wheat | Soft and rough (grip friction 0.7). Stands 900 Tu. Porous. |
-| Basalt Fibre | 60 to 70% basalt, 30 to 40% polypropylene | Tough (yield strength 20) and insulates to HV. Stands 250 Tu. |
+| Basalt Fiber | 60 to 70% basalt, 30 to 40% polypropylene | Tough (yield strength 20) and insulates to HV. Stands 250 Tu. |
 
 Composites come as ingot, block, plate and rod.
 
@@ -559,8 +559,8 @@ Three more are cooked from phenolic resin ([above](#phenolic-resin-and-its-plast
 | Composite | Made from | Heat | Notes |
 | --- | --- | --- | --- |
 | Micarta | 144 mB resin and 2 string | 140 to 190 Tu, best near 160; chars past 250 | Hardness 3, yield strength 5. Stands 130 Tu. Needs 1 Pu or more. |
-| Ceramic-Steel Armour | 50 mB resin, a steel plate and a Sintered Alumina Tile | 140 to 190 Tu, best near 160; chars past 300 | Hardness 150, density 5.2, yield strength 40. Stands 600 Tu. Needs 1 Pu or more. |
-| Carbon-Carbon | 100 mB resin and a carbon fibre plate, in nitrogen, then 100 mB resin and the resulting Porous Carbon-Carbon plate (density 1.2) in nitrogen again | 1000 to 1400 Tu both passes, best near 1200 | Light (density 1.8) and stands 2500 Tu. **Burns away in air** from 450 Tu. |
+| Ceramic-Steel Armor | 50 mB resin, a steel plate and a Sintered Alumina Tile | 140 to 190 Tu, best near 160; chars past 300 | Hardness 150, density 5.2, yield strength 40. Stands 600 Tu. Needs 1 Pu or more. |
+| Carbon-Carbon | 100 mB resin and a carbon fiber plate, in nitrogen, then 100 mB resin and the resulting Porous Carbon-Carbon plate (density 1.2) in nitrogen again | 1000 to 1400 Tu both passes, best near 1200 | Light (density 1.8) and stands 2500 Tu. **Burns away in air** from 450 Tu. |
 
 A **Sintered Alumina Tile** is alumina powder pressed in the [Mechanical Press](Mechanical_Press.md#pressing-powder) into an **Alumina Green Compact**, then sintered at 1450 to 1650 Tu in air; a compact that goes wrong comes out as a **Porous Sinter**. Alumina also comes as an **Alumina Slug**, its pressed form.
 
@@ -573,7 +573,7 @@ Two more are laminated in a vessel, each a plate:
 
 ## Iridium and rhenium
 
-Two dense metals that melt too high to cast. Like [osmium](Heavy_Core.md), each is made as a powder, pressed and sintered, never cast. Neither has an ingot, plate, rod or wire.
+Two dense metals that melt too high to cast. Like [osmium](Heavy_Core.md), each is made as a powder, then pressed and sintered. Neither has an ingot, plate, rod or wire.
 
 1. **Sponge.** Iridium comes with osmium: leaching osmiridium in the [Reactor](Reactor.md#the-reactions) also leaves **Iridium Residue**, and a Reactor with hydrogen between **450 and 800 Tu** (best 550) reduces it to an **Iridium Sponge**. Rhenium comes with molybdenum: roasting a molybdenite concentrate with oxygen in the Reactor leaves a **Molybdenum Calcine**, sulfur dioxide and a **Rhenium Oxide** beside it, and hydrogen between **300 and 600 Tu** (best 400) reduces the oxide to a **Rhenium Sponge**.
 2. **Mix** 85 to 98% sponge with 2 to 15% nickel in the [Mixer](Mixer.md#mixing-powders-for-pressing) for **Iridium Powder** or **Rhenium Powder**.
@@ -584,7 +584,7 @@ Iridium is hard, brittle and gives off a toxic dust; rhenium is tough and more t
 
 ## Ore minerals
 
-Ore minerals are not metal. Most melt into the metal they carry the most of, and give more of it the further they are processed: crushed, separated into a concentrate, roasted and leached. **Ilmenite, dolomite and beryl are refractory**: they do not melt to metal, and their metal comes only from a reducing process ([Ore Processing](Ore_Processing.md#reducing-refractory-ores)). See [Ore Processing](Ore_Processing.md). Find them in [Ore Deposits](Ore_Deposits.md).
+Most ore minerals melt into the metal they carry the most of, and give more of it the further they are processed: crushed, separated into a concentrate, roasted and leached. **Ilmenite, dolomite and beryl are refractory**: they do not melt to metal, and their metal comes only from a reducing process ([Ore Processing](Ore_Processing.md#reducing-refractory-ores)). See [Ore Processing](Ore_Processing.md). Find them in [Ore Deposits](Ore_Deposits.md).
 
 | Mineral | Gives |
 | --- | --- |
@@ -643,7 +643,7 @@ Every metal comes in a family of **forms**, each made by a particular machine:
 | Crushed, Concentrate, Tailings, Roasted | ore stages: see [Ore Processing](Ore_Processing.md) |
 | Gun Barrel, Receiver, Slide, Bolt, Trigger Group, Grip, Cylinder, Magazine Tube, Suppressor, Muzzle Brake, Relief Vent, Barrel Shroud | machined: see [Gun Parts](Gun_Parts.md) |
 
-So there's a *Bronze Plate*, *Lead Wire*, *Gold Foil* and so on, for every metal. A few don't exist: cast iron is too brittle to be made into plates, rods or wire, and neither is hardened steel. Tempered steel is: plate, rod, wire and the machined parts, but no foil, nuggets or blocks.
+So there's a *Bronze Plate*, *Lead Wire*, *Gold Foil* and so on, for every metal. Cast iron is too brittle to be made into plates, rods or wire, and hardened steel has none of the three either. Tempered steel is: plate, rod, wire and the machined parts, but no foil, nuggets or blocks.
 
 How much work each step takes depends on the metal: **a fixed amount plus a little more for every point of hardness**. A copper plate takes about 19 Wu; a steel plate about 42. JEI shows the figure for every step and every metal.
 

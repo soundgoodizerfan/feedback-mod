@@ -19,7 +19,7 @@ It is a **40 Su** load.
 - **Speed.** Above 64 RPM the seed is thrown onto the ground instead of landing in its tray.
 - **Full tray.** A tray that is full stalls the drum until you empty it.
 - **Soft items** that are not grain are shredded to nothing.
-- **Hard items** jam it. Anything harder than the teeth (hardness 4) stops the drum and wears the teeth by the excess. Worn teeth work slower, down to 40% of full speed, and never stop. Running the drum never wears them.
+- **Hard items** jam it. Anything harder than the teeth (hardness 4) stops the drum and wears the teeth by the excess. Worn teeth work slower, down to 40% of full speed. Threshing grain leaves them unworn.
 - **Clearing a jam.** Right-click with an empty hand: the stuck piece comes back to you.
 
 Straw and chaff are loose fibers that burn and insulate; straw also pads a [bed](Bed.md).

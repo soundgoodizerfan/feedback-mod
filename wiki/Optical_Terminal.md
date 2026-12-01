@@ -1,6 +1,6 @@
 # Optical Terminal
 
-One end of a fiber data link. Two terminals joined by fiber carry data across a long distance with no powered relay between them.
+One end of a fiber data link. Two terminals joined by fiber carry data across a long distance.
 
 ## Crafting
 
@@ -26,4 +26,4 @@ The **clean reach** is the loss budget divided by the fiber's loss per meter, up
 
 ## Circuit
 
-Right-click a terminal with a circuit to seat it. The terminal works without one. Only its gain matters here.
+Right-click a terminal with a circuit to seat it. The terminal works without one. The circuit's gain lengthens the reach.

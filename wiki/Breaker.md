@@ -1,6 +1,6 @@
 # Breaker
 
-A switch for [electricity](Electricity.md). Closed, it's a piece of wire. Open, nothing passes and the line is split in two.
+A switch for [electricity](Electricity.md). Closed, it's a piece of wire. Open, it passes nothing and splits the line in two.
 
 ## Crafting
 
@@ -25,17 +25,17 @@ If more than its rating flows through it, it opens on its own. The rating is tha
 
 Opening a breaker while current is flowing draws an **arc** that pits the contacts. Each opening under load costs condition, **1% per amp** broken. A tripped breaker counts too.
 
-Pitted contacts take a slice off every packet: **0.02 Eu** in a standard breaker, less in a thicker gauge (a quarter as much per step up) and more in a thinner one, and more as the condition drops. A worn breaker shows up as a smaller packet on the far side of it. It bottoms out at 25% and keeps switching forever after that.
+Pitted contacts take a slice off every packet: **0.02 Eu** in a standard breaker, less in a thicker gauge (a quarter as much per step up) and more in a thinner one, and more as the condition drops. A worn breaker shows up as a smaller packet on the far side of it. Condition bottoms out at 25%, and a breaker there still switches.
 
-**Opening it with no current flowing costs nothing.** Switch the load off first, or open the breaker on a line that's already idle, and it lasts forever. A controller flapping a breaker on and off under load with no gap between "on" and "off" will wear it out. See [Controller](Controller.md#holding-a-band).
+**Opening it with no current flowing costs no condition**, as on an idle line or with the load switched off first. A controller flapping a breaker on and off under load with no gap between "on" and "off" wears it out. See [Controller](Controller.md#holding-a-band).
 
 ## Plated contacts
 
-A breaker carrying a coat of another metal (see [Plating](Tools_and_Weapons.md#plating) and [hot dipping](Casting.md#hot-dipping)) loses volts across its contacts by that metal instead of copper. A coat of a metal that conducts better than copper, such as silver, shrinks the slice each packet loses; a poorer metal enlarges it. The effect follows how much of the coat is left: a worn coat counts for less, and a bare patch is the plain copper contact again. The coat stays on the item when the breaker is picked up. A [Relay](Relay.md)'s contacts carry no such effect.
+A breaker carrying a coat of another metal (see [Plating](Tools_and_Weapons.md#plating) and [hot dipping](Casting.md#hot-dipping)) loses volts across its contacts by that metal instead of copper. A coat of a metal that conducts better than copper, such as silver, shrinks the slice each packet loses; a poorer metal enlarges it. The effect follows how much of the coat is left: a worn coat counts for less, and a bare patch is the plain copper contact again. The coat stays on the item when the breaker is picked up.
 
 ## Arc flash
 
-On an **EHV** line or higher, a breaker close to its trip current hums and sparks as a warning. Opening one under heavy current in those bands throws an **arc flash**: every living thing within **3 blocks** is burned (hot damage) and set alight. A player whose gear insulates for that band is spared. Open the load first, or keep a trunk breaker out of reach. See [Hazards](Hazards.md#arc-flash).
+On an **EHV** line or higher, a breaker close to its trip current hums and sparks as a warning. Opening one under heavy current in those bands throws an **arc flash**: every living thing within **3 blocks** is burned (hot damage) and set alight. A player whose gear insulates for that band is spared. See [Hazards](Hazards.md#arc-flash).
 
 ## Breaker or fuse?
 

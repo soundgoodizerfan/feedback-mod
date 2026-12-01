@@ -52,7 +52,7 @@ The sky is teal. The sun wears a halo with sundogs, a pillar of light and prisma
 
 Crystal spires stand on the ground: **Mint Crystal** spires 6 to 18 blocks tall and smaller **Rose Crystal** spires 3 to 9 blocks tall. **Mint Crystal Clusters** and **Rose Crystal Clusters** grow on their sides and on the ground around them. Spires and clusters glow faintly. All are mined with a pickaxe and drop themselves.
 
-The geodes ring. Every few seconds a craft standing in this world can lose a brittle block, one with a hardness of 0.6 or under (glass and glass panes), cracked with a chime. Tougher parts are untouched; the damage is a lost block you can see and patch.
+The geodes ring. Every few seconds a craft standing in this world can lose a brittle block, one with a hardness of 0.6 or under (glass and glass panes), cracked with a chime. Tougher parts are untouched.
 
 ## The rim
 
@@ -60,7 +60,7 @@ The Gap has an edge. Beyond about **1100 blocks** from its origin point, past th
 
 ## Salvage
 
-Sparse **asteroids** drift in the Gap: tuff with veins of iron, pentlandite (nickel), sperrylite and osmiridium (platinum-group) and, rarely, beryl ore. Rare **derelict wrecks** with iron hulls hold a chest of iron, aluminum, copper and lead ingots, coal and redstone. Like everything else in the Gap they are scaled bodies, the right size beside a craft. They appear around players and not near the Gap's origin point, about 160 blocks across; each place is rolled once.
+Sparse **asteroids** drift in the Gap: tuff with veins of iron, pentlandite (nickel), sperrylite and osmiridium (platinum-group) and, rarely, beryl ore. Rare **derelict wrecks** with iron hulls hold a chest of iron, aluminum, copper and lead ingots, coal and redstone. They are scaled down as a craft is. They appear around players and not near the Gap's origin point, about 160 blocks across; each place is rolled once.
 
 ## Vacuum refining
 
@@ -68,7 +68,7 @@ A Thermal Vessel standing where the air has no oxygen (the Gap, the End) runs ai
 
 ## Coming back
 
-A body moving fast through air heats on its leading face. Blocks on the windward side burn off a voxel at a time when the heat passes what their material can take: burnable ones oxidize and metals melt. A block counts by the material it is a form of, so an iron block holds until iron melts and a wool block burns away at wool's oxidation temperature. A block that is no material's form does not burn. Thick burnable layers last longer, and refractory plates hold. Blocks that are only touching are not broken. A hard landing hurts everyone aboard like a fall of the speed change. A landing worse than a fall of about 10 blocks also shatters brittle blocks aboard, those with a hardness of 0.6 or under (glass and glass panes): each one breaks with a chance that rises from nothing at that fall to certain at twice it, and which ones go is not tied to where the craft touched.
+A body moving fast through air heats on its leading face. [Finespace](Finespace.md) voxels on the windward side burn off one at a time when the heat passes what their material can take: burnable ones oxidize and metals melt. A voxel counts by the material its block is a form of, so iron holds until it melts and wool burns away at its oxidation temperature. A block that is not a form of any material does not burn. Thick burnable layers last longer, and refractory plates hold. A hard landing hurts everyone aboard like a fall of the speed change. A landing worse than a fall of about 10 blocks also shatters brittle blocks aboard, those with a hardness of 0.6 or under (glass and glass panes): each one breaks with a chance that rises from nothing at that fall to certain at twice it, and they can be anywhere aboard.
 
 ## Living in it
 
@@ -95,7 +95,3 @@ Each planet grows as you close on it: the gas giant as you close on the End, the
 ## Radiation
 
 In the Gap the sky's radiation adds to the [dose](Radiation.md) you carry, once a second. Armor shields it by density, as for any source, and so do the dense plates of a hull around you: more open sides to the sky means more dose.
-
-## Commands
-
-Operators can move a craft by hand: `/feedback space send`, `/feedback space back` and `/feedback space scale <k>` act on the craft you stand on or look at (send, back, and set its scale).

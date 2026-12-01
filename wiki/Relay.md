@@ -17,6 +17,6 @@ Put the relay **directly against an [Electromagnet](Electromagnet.md)** (any sid
 
 ## It wears when it switches under load
 
-Like a breaker, opening with current flowing draws an arc that pits the contacts (**1% per amp** broken), and the arc is a **spark** other detectors can hear. Carrying more than **4 A** wears it a little each tick. Closing, holding and sitting idle cost nothing.
+Like a breaker, opening with current flowing draws an arc that pits the contacts (**1% per amp** broken), and the arc is a **spark** other detectors can hear. Carrying more than **4 A** wears it a little each tick. Closing, holding and sitting idle cause no wear.
 
-Worn contacts let go **late**: each tick it should open, it manages it with a chance equal to its condition. It never refuses. Its condition bottoms out at 20%.
+Worn contacts let go **late**: each tick it should open, it manages it with a chance equal to its condition. Its condition bottoms out at 20%.

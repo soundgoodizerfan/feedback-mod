@@ -1,12 +1,12 @@
 # Gun Parts
 
-A [gun](Guns.md) isn't crafted from ingots. It's **assembled from machined parts**, each made on the workshop machines and each made of whatever metal you chose for it. The gun's figures come from the parts you actually put in, not from the blueprint. A sloppy barrel makes a worse gun, never a refused one.
+A [gun](Guns.md) is **assembled from machined parts**, each made on the workshop machines from the metal you choose. The gun's figures come from the parts you put in.
 
 Parts can also be shaped from stock at the bench for the stock's material (metal at the [Smithing Table](Smithing_Table.md) or [Anvil](Anvil.md) with a [hammer](Hammer.md), wood, bone and leather at the [Woodworking Table](Woodworking_Table.md), cold stock at the [Stonecutter](Stonecutter.md)), at the standard dimensions of their variant (the barrel at its variant's bore, length and wall); a machine then cuts them to any size: the drill grows the bore, the lathe thins the wall and the cutoff wheel shortens the length.
 
 ## The parts
 
-Every metal has these part forms. Each is made by one step on a machine, like any other [form](Materials.md#forms). A part is one item (a *Gun Barrel*, say) and the metal it's made of rides on it, shown on its tooltip:
+Each part is made by one step on a machine, like any other [form](Materials.md#forms). A part is one item (a *Gun Barrel*, say) and the metal it's made of rides on it, shown on its tooltip:
 
 | Part | Made from | By | Work (Wu) | Steel |
 | --- | --- | --- | --- | --- |
@@ -20,7 +20,6 @@ Every metal has these part forms. Each is made by one step on a machine, like an
 | **Belt Feed** | Plate | Rolling Mill | 4 + 0.5 × hardness | 12 |
 | **Box Feed** | Plate | Rolling Mill | 4 + 0.5 × hardness | 12 |
 
-A Bolt can also be filed from a rod by hand ([Filing a rod](Hand_Tools.md#filing-a-rod)).
 | **Cylinder** | Ground Ingot | Drill Press | 8 + 1.5 × hardness | 31 |
 | **Magazine Tube** | Rod | Drill Press | 6 + hardness | 21 |
 | **Suppressor** | Cylinder | Lathe | 4 + 0.5 × hardness | 12 |
@@ -28,11 +27,13 @@ A Bolt can also be filed from a rod by hand ([Filing a rod](Hand_Tools.md#filing
 | **Relief Vent** | Nugget | Drill Press | 4 + 0.5 × hardness | 12 |
 | **Barrel Shroud** | Drilled Plate | [Rolling Mill](Rolling_Mill.md) | 4 + 0.5 × hardness | 12 |
 
+A Bolt can also be filed from a rod by hand ([Filing a rod](Hand_Tools.md#filing-a-rod)).
+
 The cutting machines also have to be **harder than the metal**: the drill bit is 78, the lathe bit 150, the grinding wheel 196. So hardened steel (69) parts can be drilled, turned and ground, but netherite (130) is past the drill bit and tungsten carbide (157) past the lathe bit too, so only the grinding wheel cuts them, which rules out anything drilled.
 
 ### Grips from bone and wood
 
-A grip carries no load, so it doesn't have to be a strong metal. The lathe also turns grips from:
+The lathe also turns grips from:
 
 | From | Grip | Work (Wu) | Grip friction |
 | --- | --- | --- | --- |
@@ -59,7 +60,7 @@ A stock has a **core** and a **pad**, each a choice of material. The cut it make
 
 ## The barrel
 
-The drill press makes a Gun Barrel by piercing a turned rod. A fresh barrel is a **3 mm** pilot bore through a rod **30 mm** across and **0.6 m** long. It's nowhere near a gun yet. You cut it to shape, and **each machine changes one dimension** for as long as you keep it working:
+The drill press makes a Gun Barrel by piercing a turned rod. A fresh barrel is a **3 mm** pilot bore through a rod **30 mm** across and **0.6 m** long. You cut it to shape, and **each machine changes one dimension** for as long as you keep it working:
 
 | Machine | Changes | Per Wu of work |
 | --- | --- | --- |
@@ -69,7 +70,7 @@ The drill press makes a Gun Barrel by piercing a turned rod. A fresh barrel is a
 
 The **wall** is what's left between the bore and the outside: (outside − bore) ÷ 2.
 
-The machines don't know what you're aiming for. Drill until the wall is under **0.5 mm**, or grind it shorter than **5 cm**, and the barrel is **swarf**.
+Drill until the wall is under **0.5 mm**, or grind it shorter than **5 cm**, and the barrel is **swarf**.
 
 Work per cut is the machine's strength (St) divided by the metal's hardness. For example, a fast drill feed (48 St) on steel (15) is 3 Wu a push, so each push widens the bore by 0.3 mm.
 
@@ -83,7 +84,7 @@ The blueprint names a target bore (5 to 20 mm), outside diameter and barrel leng
 - **Too loose:** gas leaks past. For every mm loose the round loses 60% of its energy (down to a floor of 30%) and spreads **3° wider**.
 - **Too tight:** the round is squeezed. For every mm tight, peak pressure rises by **150%**, which can easily take a gun into [overpressure](Guns.md#overpressure).
 
-Get the bore to within a few tenths of a millimetre of your cartridges.
+Get the bore to within a few tenths of a millimeter of your cartridges.
 
 ## Assembling
 
@@ -118,7 +119,7 @@ The other parts read their metal too. A trigger group or receiver that flexes wi
 
 ## Fittings
 
-Optional parts change what a gun does. They are tip-like parts, machined like any other and added to a finished gun on the Engineering Table's [Fit tab](Engineering_Table.md#fit-tab). Each weighs what its metal weighs. A fitting may only change figures, only add a trait, or both.
+Optional parts change what a gun does. They are machined like other parts and added to a finished gun on the Engineering Table's [Fit tab](Engineering_Table.md#fit-tab). Each weighs what its metal weighs.
 
 The metal a fitting is machined in decides what it does. A fitting takes only a metal that states what it needs: a suppressor or shroud needs a heat conductivity, an eddy sleeve an electrical conductor, and every fitting needs a service temperature and a melting point.
 
@@ -126,9 +127,9 @@ The metal a fitting is machined in decides what it does. A fitting takes only a 
 | --- | --- |
 | **Suppressor** | Baffles pull heat from the gas. The metal's heat conductivity sets how much it quiets the report, and its mass how much heat it holds; the heat it keeps in the gun rises with its cut. Copper quiets best; lead and other soft metals soften first. Sculk only hears a suppressed shot close by. |
 | **Muzzle Brake** | Cancels part of the gas's share of recoil, as much as its ports let out, and makes the report louder. The gas cuts the ports, so a soft metal wears the gun with every shot (a lead brake spends a gun in a few hundred shots) and steel barely ages it. |
-| **Relief Vent** | Opens at a share of the chamber's rating set by its metal's yield strength against the barrel's: a weaker vent opens sooner. While it holds, the chamber sees no more than that, so no overpressure damage and no blast in your face. It leaks part of every shot's energy, less the harder its seat; a soft seat wears the gun each time it opens. |
+| **Relief Vent** | Opens at a share of the chamber's rating set by its metal's yield strength against the barrel's: a weaker vent opens sooner. While it holds, the chamber sees no more than that, which prevents overpressure damage and a blast in your face. It leaks part of every shot's energy, less the harder its seat; a soft seat wears the gun each time it opens. |
 | **Barrel Shroud** | Fins: the barrel sheds heat by the metal's conductivity over its mass, so copper sheds far more than steel. |
-| **Eddy Sleeve** | A conducting tube round the muzzle drags the bullet once it has left the barrel, and the lost energy heats the sleeve. Drains **50%** of a **magnetic** bullet's energy at copper's conductivity (steel barely drags; a non-magnetic bullet only a tenth as much). Recoil is unchanged, so what it buys is a slower, quieter bullet: slow it under the speed of sound and the crack goes. Costs muzzle energy and **1.5×** the drained share in extra heat. |
+| **Eddy Sleeve** | A conducting tube round the muzzle drags the bullet once it has left the barrel, and the lost energy heats the sleeve. Drains **50%** of a **magnetic** bullet's energy at copper's conductivity (steel barely drags; a non-magnetic bullet only a tenth as much). Recoil is unchanged. The bullet leaves slower and quieter: slow it under the speed of sound and the crack goes. Costs muzzle energy and **1.5×** the drained share in extra heat. |
 | **Selector Switch** | A switch on the trigger group that adds select fire: semi, burst or full auto, switched in hand. |
 
 A suppressor, a brake and an eddy sleeve all go on the muzzle, so a gun has one of them.
@@ -149,7 +150,7 @@ These four are shaped at a bench from raw stock, and the material decides what t
 
 | Fitting | Made of | Effect |
 | --- | --- | --- |
-| **Obturator** | Leather, or any raw stock such as phantom membrane | A ring that seals a loose chamber (a Flat Ring, a Cup Seal that cuts the most kick, or a Double Ring that tightens the group most). The softer the stuff, the more it cuts: up to **25%** less kick and **15%** tighter group. Once the barrel is hotter than the stuff's oxidation temperature it has burned away and leaks: **10%** more kick and **20%** wider group, until the barrel cools. |
+| **Obturator** | Leather, or any raw stock such as phantom membrane | A ring that seals a loose chamber (a Flat Ring, a Cup Seal that cuts the most kick, or a Double Ring that tightens the group most). The softer the material, the more it cuts: up to **25%** less kick and **15%** tighter group. Once the barrel is hotter than the material's oxidation temperature it has burned away and leaks: **10%** more kick and **20%** wider group, until the barrel cools. |
 | **Hydraulic Buffer** | Something sticky: honey, slime | A sealed chamber of fluid the recoil pushes through. Honey takes kick to **50%** and slows the cycle by **30%**; thinner fluids do less. The fluid thins as the barrel heats and is no use at the round's ignition temperature. |
 | **Lit Reticle** | Something luminous, as dust, a block, a rod, an ingot or raw stock: glowstone, redstone | Glowing mineral in the sight, needing no power. A **Dot** shows at light level 7 or less and tightens the group by up to **20%**; a **Ring** shows in dim light (11 or less) and tightens it less; a **Cross** shows only in deep dark (4 or less) and tightens it most. In daylight it does nothing. |
 | **Magnetic Sear** | A magnetic metal: iron, steel, nickel | A magnet holds the sear: up to **15%** tighter group and a **10%** quicker cycle, scaled by the metal's [magnetism](Materials.md#magnetism). The pull fades as the barrel warms and is gone at the metal's Curie temperature. A non-magnetic metal does nothing. |
@@ -160,12 +161,12 @@ Add a fitting to a finished gun on the [Fit tab](Engineering_Table.md#fit-tab) o
 
 ### Fire control
 
-A finished, live [circuit](Basic_Electronic_Circuit.md) clipped onto the receiver is a **fire control** fitting. The gun shoots as built without one.
+A finished, live [circuit](Basic_Electronic_Circuit.md) clipped onto the receiver is a **fire control** fitting. It is optional.
 
 - **Spread.** A quiet circuit tightens the group by up to 45%; a noisy one tightens it less, and a dead circuit not at all.
 - **The range card.** While the gun is held, a card on the [HUD](Guns.md#the-hud) shows **Range**, **Lead** and **Drop** to what the crosshair is on, in meters, or *No target in range*. Lead is how far ahead of a moving target to aim and drop how far below the line of sight the shot falls; neither counts drag. A noisy circuit gives coarser figures.
 - **Rangefinder.** It reaches 64 blocks, longer with the circuit's gain.
-- **Heater.** A gun has no heater, so a [tube](Vacuum_Tube.md) in the circuit reads cold: slower and noisier, never refused.
+- **Heater.** A [tube](Vacuum_Tube.md) in a gun's circuit runs unheated, so it is slower and noisier.
 
 A [Launcher](Launcher.md#fuse-control) takes a circuit for its fuse.
 
@@ -192,12 +193,8 @@ A standard round of gunpowder makes **3 Pu**; a chamber rated under the pressure
 | Tin | 1 | 0.7 Pu |
 | Lead | 0.5 | 0.3 Pu |
 
-Halving the bore doubles the rating; so does going from a 1.5 mm wall to 3 mm. The other parts don't affect the chamber: they add weight and their own metal. The action then scales it: a bolt's locking lugs rate the same steel 25% higher, a pump or self-loading action holds it as is, a lever rates it 25% lower and a break action 40% lower, so a break gun takes shot and low-pressure rounds while a bolt rifle takes the hot ones.
+Halving the bore doubles the rating; so does going from a 1.5 mm wall to 3 mm. The action then scales it: a bolt's locking lugs rate the same steel 25% higher, a pump or self-loading action holds it as is, a lever rates it 25% lower and a break action 40% lower, so a break gun takes shot and low-pressure rounds while a bolt rifle takes the hot ones.
 
 **The receiver.** On a bolt, lever, pump, break or self-loading gun (any gun without a slide), the receiver holds the breech shut, so it caps the rating at **half its metal's yield strength**, whatever the barrel could take. A stronger receiver metal lifts the cap; a polymer or soft-metal receiver (lead, tin, polyethylene) holds only weak loads, and the chamber figure turns red when a round is over it. A slide pistol is exempt: the slide carries the breech, and the receiver takes none of the pressure.
 
 **A softening receiver.** Every receiver material has a service temperature, and the barrel's heat reaches the receiver. Polyethylene softens at **80 Tu**. Each shot fired with the barrel above the receiver's service temperature wears the gun faster, more the further over it runs, so a plastic frame wants a cool barrel.
-
-## Test commands
-
-Operators can skip the shop for testing: `/feedback build parts` gives every part the held blueprint lists, and `/feedback build` gives the finished gun. `/feedback barrel` gives a barrel of any shape. These are for testing, not for survival.

@@ -1,18 +1,18 @@
 # Guns
 
-Feedback doesn't have a list of guns. A gun is a **tool type** like a pick or a sword: you make **parts** (a receiver, a barrel, an action, a trigger group, a grip, and any fittings), each of a metal, and put them together at the [Engineering Table](Engineering_Table.md). You make the ammunition yourself at the [Reloading Press](Reloading_Press.md). Everything about how the gun behaves (how hard it hits, how far it throws, how much it kicks, how hot it gets, whether it blows up in your hand) comes from those parts and the round.
+A gun is a **tool type** like a pick or a sword: you make **parts** (a receiver, a barrel, an action, a trigger group, a grip, and any fittings), each of a metal, and put them together at the [Engineering Table](Engineering_Table.md). You make the ammunition yourself at the [Reloading Press](Reloading_Press.md). Everything about how the gun behaves (how hard it hits, how far it throws, how much it kicks, how hot it gets, whether it blows up in your hand) comes from those parts and the round.
 
 A gun burns powder in a chamber and throws a projectile with the gas. The barrel you choose sets how the bore is finished (see [Barrels](#barrels)). The [flintlock](#flintlock) is a chamber gun of its own, made without a blueprint.
 
 ## What it looks like
 
-A gun is drawn from its parts, each in its own metal's or wood's color. The barrel shows at the length and thickness it was drilled to, the stock and forend take the grip's material, and every fitting appears where it mounts: a suppressor or brake on the muzzle, a tube under the barrel, a scope or reflex sight on top, a bipod, a bayonet. Wooden parts are drawn in the bark of their wood, softened, metal parts are brushed or plated, and plastic ones are smooth. A hot barrel glows, dull red through orange to yellow as it heats, and lights itself in the dark. A long gun or machine gun shows its grip behind the trigger. A fixed stock starts right behind a pistol, finger-groove or palm-swell grip, which serves as its wrist, and keeps its own wrist behind a straight grip. A long gun or machine gun is held in both hands. In first person your own arms are drawn on the gun: the grip hand always, the support hand when the other hand is empty. The hands work the gun: the grip hand leaves the grip to run a bolt or lever, and the support hand rides a pumped forend, pushes a break action's barrels down, swings out a cylinder, lifts a machine gun's belt cover and pulls and seats magazines. Handguns take their second hand too, if it is empty: it comes in to load a revolver a round at a time (the cylinder turns to each empty chamber and the rounds show standing in it), push a top-break's barrel down, change a pistol's magazine, or slap a fanned revolver's hammer on every shot. The client setting **gunArms** (in the mod's client config) switches the arms off. A scope is an open tube: you see straight down it, with no lens in the way.
+A gun is drawn from its parts, each in its own metal's or wood's color. The barrel shows at the length and thickness it was drilled to, the stock and forend take the grip's material, and every fitting appears where it mounts: a suppressor or brake on the muzzle, a tube under the barrel, a scope or reflex sight on top, a bipod, a bayonet. Wooden parts are drawn in the bark of their wood, softened, metal parts are brushed or plated, and plastic ones are smooth. A hot barrel glows, dull red through orange to yellow as it heats, and lights itself in the dark. A long gun or machine gun shows its grip behind the trigger. A fixed stock starts right behind a pistol, finger-groove or palm-swell grip, which serves as its wrist, and keeps its own wrist behind a straight grip. A long gun or machine gun is held in both hands. In first person your own arms are drawn on the gun: the grip hand always, the support hand when the other hand is empty. The hands work the gun: the grip hand leaves the grip to run a bolt or lever, and the support hand rides a pumped forend, pushes a break action's barrels down, swings out a cylinder, lifts a machine gun's belt cover and pulls and seats magazines. Handguns take their second hand too, if it is empty: it comes in to load a revolver a round at a time (the cylinder turns to each empty chamber and the rounds show standing in it), push a top-break's barrel down, change a pistol's magazine, or slap a fanned revolver's hammer on every shot. The client setting **gunArms** (in the mod's client config) switches the arms off. A scope is an open tube that you look straight down.
 
 In your hands it moves: it kicks back and up on each shot (barely at all when aimed), the slide or bolt carrier snaps back and returns, and a bolt, lever or pump is worked between shots. An empty self-loading gun stays open, for you and for anyone looking at it. Reloading tips the gun over: a magazine drops out and a fresh one goes in, a revolver's cylinder swings out, a break action hinges open, a tube is thumbed full round by round. The gun lags a little behind fast turns, dips when you land, and lowers while you sprint.
 
 ## Getting one
 
-1. Optionally, draw the gun on paper at the [Blueprint Table](Blueprint_Table.md) (it takes Weapons Treatise II: Firearms, see [Treatise](Treatise.md)) and print it: a **blueprint** of the gun. It shows the figures the gun will have (at the reference round) before you make it. A cartridge in the table's test round slot shows how the drawn gun handles that round (see [Round test](Blueprint_Table.md#round-test)).
+1. Optionally, draw the gun on paper at the [Blueprint Table](Blueprint_Table.md) (it takes Weapons Treatise II: Firearms, see [Treatise](Treatise.md)) and print it: a **blueprint** of the gun. It shows the gun's figures (at the reference round) before you make it. A cartridge in the table's test round slot shows how the drawn gun handles that round (see [Round test](Blueprint_Table.md#round-test)).
 2. Make the parts: shape them at the bench for their stock (metal at the [Smithing Table](Smithing_Table.md) or [Anvil](Anvil.md), wood, bone and leather at the [Woodworking Table](Woodworking_Table.md), cold stock at the [Stonecutter](Stonecutter.md)) or machine them ([Gun Parts](Gun_Parts.md)).
 3. Put the parts in the grid of the Engineering Table with two [fasteners](Fasteners.md), holding Weapons Treatise II. You get the **Gun**. A blueprint in the blueprint slot judges the fit of the parts against the drawing and skips the hand work.
 4. Make [ammunition](Ammunition.md) and load it.
@@ -28,10 +28,10 @@ A gun has one **variant**, told by the **receiver**: its frame, which is only a 
 | Frame | Cells of stock | What makes it different |
 | --- | --- | --- |
 | **Handgun** | 1 | Held in one hand: kick and spread are the wrist's, unless it has a stock. |
-| **Long gun** | 2 | A longer receiver for a long barrel to steady the bullet. It has no shoulder of its own: add a stock (see below). |
+| **Long gun** | 2 | A longer receiver for a long barrel to steady the bullet. A stock is added separately (see below). |
 | **Machine gun** | 3 | A heavy frame and an open bolt, built for sustained fire. |
 
-A **stock** is its own part, on any frame, and changes what a gun is like to hold. A **fixed** stock (two cells) is the longest, a **skeleton** one (one cell) shorter, a **folding** one (one cell) the shortest; a longer stock cuts more kick and tightens the group more when braced. How much comes from its materials: a stiff core and a soft, tough pad (see [the stock](Gun_Parts.md#the-stock)); the Blueprint Table shows the cut as **Braced kick** and **Braced spread**. A gun with none has no braced bonus and, being a long gun, is a long handgun: hard on your hands (see Strain under Recoil). A stock is cut from a plate or from planks.
+A **stock** is its own part, on any frame, and changes what a gun is like to hold. A **fixed** stock (two cells) is the longest, a **skeleton** one (one cell) shorter, a **folding** one (one cell) the shortest; a longer stock cuts more kick and tightens the group more when braced. How much comes from its materials: a stiff core and a soft, tough pad (see [the stock](Gun_Parts.md#the-stock)); the Blueprint Table shows the cut as **Braced kick** and **Braced spread**. A long gun or machine gun without a stock has no braced bonus and is hard on your hands (see Strain under [Handling](#handling)). A stock is cut from a plate or from planks.
 
 A **foregrip** is a hold for the off hand under the forend of a long gun or machine gun, shaped from a turned grip in any metal, wood or polymer. It works standing or crouched and stacks with a stock. It holds by its material's friction and a stiff frame, and its cut is built into the gun's kick and spread; its shape sets the leverage: a **vertical** post (one cell), an **angled** one (two cells), a **folding** one (two cells) or a **hand stop** (one cell). A handgun frame takes none.
 
@@ -54,9 +54,9 @@ The **barrel** sets how the bore is finished.
 
 A **Flintlock** is a gun made from five parts: a **receiver** (handgun or long-gun frame), a **smoothbore barrel**, a **trigger**, a **grip** and a **lock** (shaped from a rod or an ingot). A **stock**, shaped and fitted as on a gun, gives it bracing. Nothing else fits it: no sights, feeds or fittings. It fires **one round at a time, loaded from the muzzle by hand**, and takes about **2.2 s** between shots. Roughly **one pull in eight flashes in the pan**: a click and a puff of smoke, the charge stays loaded and the pull still costs the cycle. A flintlock with a handgun frame is a **flintlock pistol**, with a long-gun frame a **flintlock musket**.
 
-It is slow and unreliable beside a modern gun: the weapon of the time before real guns.
+### Traits
 
-Everything else is a **trait**, read from the parts, and a gun has as many as its parts show (hold Shift on the tooltip for what each does):
+A gun's **traits** are read from its parts, and it has as many as its parts show (hold Shift on the tooltip for what each does):
 
 | Trait | From | Does |
 | --- | --- | --- |
@@ -68,7 +68,7 @@ Everything else is a **trait**, read from the parts, and a gun has as many as it
 | Lockup | bolt, lever, break, single action, double action | how firmly the breech is held shut: a bolt rates the chamber 25% above the barrel's own strength and groups tighter, a lever 25% below, a break action 40% below, a single action holds the barrel's own rating and groups 15% tighter, a double action 10% below and 20% looser. Pump and self-loading actions hold the barrel's own rating |
 | Blowback | a slide | only the bolt's mass holds the breech: a round above 3.6 Pu kicks harder and wears the bore faster |
 | Gas operated | a bolt-type self-loading or automatic action | a quicker cycle that pressure does not hurt, paid in heat and mass |
-| Tube chain-fire | a lever with a tube | rounds in the tube lie nose to primer, and the recoil of each shot drives a bullet onto the primer ahead of it: behind a **pointed** bullet, the round in front goes off inside the tube, hurting you and the gun. Round, flat-nosed and hollow-point bullets never do it |
+| Tube chain-fire | a lever with a tube | rounds in the tube lie nose to primer, and the recoil of each shot drives a bullet onto the primer ahead of it: behind a **pointed** bullet, the round in front goes off inside the tube, hurting you and the gun. Round, flat-nosed and hollow-point bullets are safe |
 | Closed bolt | most actions | a round in the hot chamber can cook off |
 | Open bolt | a machine gun frame | nothing in the chamber to cook off; the first shot after a pause sprays wider |
 | Belt fed | a belt feed | a long reload |
@@ -78,7 +78,7 @@ Everything else is a **trait**, read from the parts, and a gun has as many as it
 
 ### Names
 
-The **name** on the tooltip, and beside the type name in the Blueprint Table, is read by rule from the frame, action, feed, barrel finish, gauge and traits. A name gives no bonus. The full list, and what gives each name, is under [Guns](Designations.md#guns) on the Designations page.
+The **name** on the tooltip, and beside the type name in the Blueprint Table, is read by rule from the frame, action, feed, barrel finish, gauge and traits. The full list, and what gives each name, is under [Guns](Designations.md#guns) on the Designations page.
 
 ## Controls
 
@@ -94,7 +94,7 @@ The **name** on the tooltip, and beside the type name in the Blueprint Table, is
 
 All of these keys can be rebound under the *Feedback* category in Controls.
 
-**Reloading is held, not tapped.**
+**Hold R to reload.**
 
 - A **magazine** gun swaps in the fullest magazine of the right size from your inventory once R has been held for the whole **1.4 s**. Let go early and nothing changes.
 - A gun cannot be reloaded until it could fire again: a reload held down during the cycle waits for the cycle to finish.
@@ -116,7 +116,7 @@ Hold the key about 0.2 seconds on a gun with two or more switches and a **wheel*
 
 While you hold a gun, the bottom-right corner shows:
 
-- **Rounds** in the gun: feed plus the one in the chamber. The count turns **orange-red** when the next round will put more pressure on the chamber than it can take (see [Overpressure](#overpressure)).
+- **Rounds** in the gun: feed plus the one in the chamber. The count turns **orange-red** when the next round puts more pressure on the chamber than it can take (see [Overpressure](#overpressure)).
 - **Spare** rounds of the right size you're carrying, loose or in magazines.
 - **Barrel**: *cool*, *warm*, *hot* or ***SMOKING***.
 - Your **fire mode**.
@@ -135,7 +135,7 @@ Every gun and blueprint shows its spec sheet:
 - **Sight cell**: on a gun with a powered sight, how full the loaded battery is, as a word: none loaded, flat, low, about half, most of a charge or full. Shift shows the limits: low is under 20% of the cell, half under 50%, full from 90%.
 - The tooltip also lists the parts and what is fitted, part by part, and the Shift glossary.
 
-Those figures are for a standard round: the standard charge for the bore (four gunpowder at 9 mm) behind a lead bullet. What you actually load can push them up or down. JEI's material pages list each metal's own figures (hardness, density, melting point) to read against them.
+Those figures are for a standard round: the standard charge for the bore (four gunpowder at 9 mm) behind a lead bullet. Other loads raise or lower them. JEI's material pages list each metal's own figures (hardness, density, melting point) to read against them.
 
 ## Damage
 
@@ -174,7 +174,7 @@ A **rangefinder** or **laser sight** is a reflex sight that runs on a [Battery](
 
 **Recoil** throws your view upward. It's the bullet's push (plus a quarter again for the gas) divided by the gun's weight, and scaled by how grippy the grip is (see [Gun Parts](Gun_Parts.md#grip-friction)). A heavy gun with a grippy grip kicks least. Aiming takes 35% off it. A long string of shots climbs up to about twice the first shot's kick by the tenth, and settles when you stop. Gun techniques that fire the gun kick the view the same way (see [Skills](Skills.md)).
 
-**Strain.** A view only turns so far, so kick that is too much for your hands goes into them. Every shot adds its kick in degrees to your strain (aimed shots add less), and the strain drains at 90 degrees a second while you are not firing. When it passes 90 degrees, a view's worth from level to straight up, **the gun leaves your hand** and drops at your feet. Past 180 degrees it also **hurts you**, more the further over you are, and armor does not help. One huge shot does it alone, and so does a long burst from a gun that is merely hard to hold, but moderate kick fired while looking up does not, because strain counts the kick and not where you are facing. A gun with an **Impulse** grip stays in your hand, and the overshoot throws **you** back along the line of the shot instead.
+**Strain.** A view only turns so far, so kick that is too much for your hands goes into them. Every shot adds its kick in degrees to your strain (aimed shots add less), and the strain drains at 90 degrees a second while you are not firing. When it passes 90 degrees, a view's worth from level to straight up, **the gun leaves your hand** and drops at your feet. Past 180 degrees it also **hurts you**, more the further over you are, and armor does not help. One huge shot does it alone, and so does a long burst from a gun that is merely hard to hold, and the direction you face does not change the strain. A gun with an **Impulse** grip stays in your hand, and the overshoot throws **you** back along the line of the shot instead.
 
 **Cycle** is 90 ms, plus a little for every bit of recoil, plus the action's hand time. Big bores and fast bullets cycle a little slower. **Haste** speeds the cycle and the reload by 20% a level, and Mining Fatigue slows them the same way (never below a fifth).
 
@@ -182,7 +182,7 @@ A **rangefinder** or **laser sight** is a reflex sight that runs on a [Battery](
 
 A gun has a front and a back. **Ahead of the grip:** the barrel, muzzle devices, a shroud, a bipod and a tube magazine. **Behind it:** the grip, the trigger group, a stock and a hydraulic buffer. The receiver, slide, box magazine and cylinder sit over the grip and count half each way. The heavier the front is against the back, the more **nose-heavy** the gun is. Balance matters only for guns held in one hand (see below); a two-handed gun is held up by the other hand and feels no nose-heaviness.
 
-A nose-heavy gun is felt, not read: the Blueprint Table and the tooltip do not show it. While you hold one in one hand, your view **slowly sinks** as the hand fights to keep the muzzle up. Its shots **spread wider and kick harder**, and harder kick throws the gun from your hand sooner (see Strain above). A **bipod** takes the front's weight off the hand: crouched and standing still, a one-handed gun with one feels none of it.
+The Blueprint Table and the tooltip do not show balance. While you hold one in one hand, your view **slowly sinks** as the hand fights to keep the muzzle up. Its shots **spread wider and kick harder**, and harder kick throws the gun from your hand sooner (see Strain above). A **bipod** takes the front's weight off the hand: crouched and standing still, a one-handed gun with one feels none of it.
 
 A long barrel is mostly front, so it is impractical on a gun with nothing behind it. A grip of dense metal, a stock and a counterweight behind the grip (a hydraulic buffer is all back) balance it.
 
@@ -192,7 +192,7 @@ A gun light enough to carry at arm's length (**4 Mu or less**) and soft enough t
 
 ## Swinging a gun
 
-With the [Bare hands](Combat.md#bare-hands) grip, attacking with a gun swings it as a **bludgeon** instead of firing it. No gun has a row for this: everything comes from its baked mass. With anything else in hand, that grip punches.
+With the [Bare hands](Combat.md#bare-hands) grip, attacking with a gun swings it as a **bludgeon** instead of firing it. Its mass sets the figures below. With anything else in hand, that grip punches.
 
 | | |
 | --- | --- |
@@ -201,7 +201,7 @@ With the [Bare hands](Combat.md#bare-hands) grip, attacking with a gun swings it
 | Knockback | 0.3 plus 0.08 per Mu |
 | Hits | the nearest thing on a short line from your eye |
 
-The slam animation starts at the click, and other players see it too; the blow lands when the swing strikes, a few ticks in. A swing doesn't wear the gun (a swing isn't misuse). Traits and [material perks](Material_Perks.md) resolve as for any hit.
+The slam animation starts at the click, and other players see it too; the blow lands when the swing strikes, a few ticks in. Swinging does not wear the gun. Traits and [material perks](Material_Perks.md) resolve as for any hit.
 
 This is **gun-fu**, and the moves are learned in the [Brute skill tree](Skills.md#brute): the swing itself (*pistol whip*), a **free shot** (*chamber*: a blow that staggers its target chambers one shot, which fires at it if the gun is loaded and working; a gun too light to stagger gives nothing), swinging the **off-hand** gun too (*dual*), and a sneaking **spin** that hits everything within 2 blocks.
 
@@ -226,11 +226,11 @@ This is **gun-fu**, and the moves are learned in the [Brute skill tree](Skills.m
 
 What the **bullet** is made of matters when it hits something hard. Hardness figures are on the [Materials](Materials.md) page: lead 0.5, copper 4, iron 8, steel 15.
 
-- **Blocks that shatter** (glass, obsidian, stone, granite, deepslate) break if the bullet hits with enough momentum, and it carries on, a little slower. The stronger the block, the more momentum it takes: a pistol round breaks glass, a rifle round breaks stone, and granite and tougher blocks need heavier rounds. Blocks that give or bend (dirt, sand, gravel, snow, ice, brick, clay, wood and every metal) never break. Protected areas and adventure mode stop this.
+- **Blocks that shatter** (glass, obsidian, stone, granite, deepslate) break if the bullet hits with enough momentum, and it carries on, a little slower. The stronger the block, the more momentum it takes: a pistol round breaks glass, a rifle round breaks stone, and granite and tougher blocks need heavier rounds. Blocks that give or bend (dirt, sand, gravel, snow, ice, brick, clay, wood and every metal) stay intact. Protected areas and adventure mode stop this.
 - A bullet **softer than the face it hits**, coming in at a shallow angle (more than about 70° from head-on), **glances off** with half its energy. It can glance twice.
-- **Armor** is rated by what it's made of: leather 1, gold 2.5, iron 8, netherite 130, diamond 981. A bullet **harder** than the hardest piece someone wears puts a share of the hit straight through, ignoring the armor: **1 − (armor ÷ bullet)**. A steel bullet against iron armor puts 47% through. A bullet no harder than the armor is stopped by it like any hit. Lead never pierces anything but bare skin.
+- **Armor** is rated by what it's made of: leather 1, gold 2.5, iron 8, netherite 130, diamond 981. A bullet **harder** than the hardest piece someone wears puts a share of the hit straight through, ignoring the armor: **1 − (armor ÷ bullet)**. A steel bullet against iron armor puts 47% through. A bullet no harder than the armor is stopped by it like any hit. Lead pierces only bare skin.
 - **Bodies** meet a bullet with their own tissue when nothing is worn over it: skeletons (skeleton, stray, wither skeleton, bogged) are bone, and an iron golem is cast iron. The same rule applies: a bullet harder than that sends a share of its damage through, ignoring armor.
-- A **brittle** bullet, one whose metal is hard and weak enough to shatter as a block would (a brittle metal such as chromium, alnico or manganese), **shatters** when it hits a block or a body harder than itself. It breaks into six fragments, thrown back off the face of a block or in every direction off a body, and the round is spent. Iron, steel and lead bullets never shatter.
+- A **brittle** bullet, one whose metal is hard and weak enough to shatter as a block would (a brittle metal such as chromium, alnico or manganese), **shatters** when it hits a block or a body harder than itself. It breaks into six fragments, thrown back off the face of a block or in every direction off a body, and the round is spent. Iron, steel and lead bullets do not shatter.
 
 ## Heat
 
@@ -253,17 +253,17 @@ A gun cools down wherever it is: in your hand, in your hotbar, in a chest. A [Ba
 
 ## Wear
 
-The bore wears a little with every shot, faster when the barrel is hot and slower the harder the barrel's metal is. The tooltip shows it as **Bore wear**. A worn gun hits less hard and spreads wider, down to a floor: at its worst it delivers **30% less** energy, but it never stops working from wear alone. Fittings wear the gun too: a muzzle brake's ports are cut by the gas, and a relief vent's seat wears each time it opens, more in a soft metal. A **box feed** or **belt feed** can **jam** by chance (*"The feed jams."*): tough feed lips jam less, and a harder-kicking gun jams more. An [Arc Welder](Arc_Welder.md) repairs a worn gun, at the cost of a lower best condition each time. At the [Engineering Table](Engineering_Table.md#repair-tab), **Repair** with a hammer and stock of the barrel's own material takes bore wear off, by the stock's cells over the barrel's cells. Overpressure damage is not mended by stock; a new barrel (**Swap part**) answers it. To change a fitting, **Take apart** the gun there (the fitting comes back whole) and fit the new one.
+The bore wears a little with every shot, faster when the barrel is hot and slower the harder the barrel's metal is. The tooltip shows it as **Bore wear**. A worn gun hits less hard and spreads wider, down to a floor: at its worst it delivers **30% less** energy, and wear alone does not stop it working. Fittings wear the gun too: a muzzle brake's ports are cut by the gas, and a relief vent's seat wears each time it opens, more in a soft metal. A **box feed** or **belt feed** can **jam** by chance (*"The feed jams."*): tough feed lips jam less, and a harder-kicking gun jams more. An [Arc Welder](Arc_Welder.md) repairs a worn gun, at the cost of a lower best condition each time. At the [Engineering Table](Engineering_Table.md#repair-tab), **Repair** with a hammer and stock of the barrel's own material takes bore wear off, by the stock's cells over the barrel's cells. Stock does not mend overpressure damage. To change a fitting, **Take apart** the gun there (the fitting comes back whole) and fit the new one.
 
 ## Overpressure
 
 Every gun's chamber has a **rating**: the pressure it holds. It's the barrel metal's strength times the wall, divided by half the bore (see [Gun Parts](Gun_Parts.md#the-chamber)). A steel 9 mm with a 3 mm wall holds **8 Pu**; a standard gunpowder round makes **3 Pu**.
 
-Load a round that makes more pressure than the rating, and every shot **damages the gun**: **15% for each whole rating over** (a round at 1.5× the rating costs 7.5% a shot). The tooltip shows *Damaged by overpressure* as a percentage. At 100% the gun is **Spent**: *"the chamber has let go."* It stays in your inventory but will never fire again.
+Load a round that makes more pressure than the rating, and every shot **damages the gun**: **15% for each whole rating over** (a round at 1.5× the rating costs 7.5% a shot). The tooltip shows *Damaged by overpressure* as a percentage. At 100% the gun is **Spent**: *"the chamber has let go."* It stays in your inventory and cannot fire.
 
-Go **more than 1.5×** over the limit, the chamber's or the cartridge case's, and the blast **hurts you** too: about 3 hearts for every rating past 1.5×, never more than 8 hearts.
+Go **more than 1.5×** over the limit, the chamber's or the cartridge case's, and the blast **hurts you** too: about 3 hearts for every rating past 1.5×, up to 8 hearts.
 
-None of this is random. If the tooltip and the HUD aren't red, a round can't hurt the gun. A [Relief Vent](Gun_Parts.md#fittings) keeps the chamber under its rating, at a price.
+A round that overpressures the gun shows red on the tooltip and the HUD. A [Relief Vent](Gun_Parts.md#fittings) keeps the chamber under its rating, at a price.
 
 To make a gun that holds more pressure: use a stronger metal, a thicker chamber wall, or a smaller bore. On a gun without a slide the receiver is a limit too (see [Gun Parts](Gun_Parts.md#the-chamber)).
 
@@ -275,14 +275,13 @@ A [Cleaning Rod](Cleaning_Rod.md) pushes the lodged round out. A light load in a
 
 ## Test commands
 
-Operators can use `/feedback build` (the item built exactly to the held blueprint, a gun or any tool), `/feedback build parts`, `/feedback barrel`, `/feedback round` and `/feedback magazine`. They hand out items carrying data no recipe browser can show, for testing. They aren't a survival route.
-
-## See also
-
+Operators can use `/feedback build` (the item built exactly to the held blueprint, a gun or any tool), `/feedback build parts`, `/feedback barrel`, `/feedback round` and `/feedback magazine` to hand out items.
 
 ## Armed skeletons
 
 A few skeletons (and wither skeletons, a little more often) spawn holding an early gun. The gun is as hot as the dimension it is carried in: in the Nether it starts hot, heats as it fires, and can cook off or burst sooner. It may hurt the skeleton holding it.
+
+## See also
 
 - [Combat](Combat.md) · [Skills](Skills.md#brute)
 - [Engineering Table](Engineering_Table.md) · [Gun Parts](Gun_Parts.md) · [Ammunition](Ammunition.md) · [Reloading Press](Reloading_Press.md) · [Magazine](Magazine.md)

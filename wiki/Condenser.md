@@ -24,15 +24,13 @@ Condensing gives heat back. Every mB of steam it condenses warms the condenser, 
 - At full speed it condenses **10 mB a tick**, one engine's exhaust.
 - Left on its own it can only lose heat to the air, and that's slow: it settles near boiling and trickles about **a quarter of an mB a tick**.
 
-So **getting the heat out is your job.** Anything that takes heat out of a block works. A [Heat Exchanger](Heat_Exchanger.md) to something cold does, and so does a Heat Exchanger to the **boiler itself**, which hands the heat back to where it came from.
+So **the heat has to be carried away.** Anything that takes heat out of a block works. A [Heat Exchanger](Heat_Exchanger.md) to something cold does, and so does a Heat Exchanger to the **boiler itself**, which hands the heat back to where it came from.
 
 ## Closing the loop
 
 Boiler → Steam Engine → Condenser → Pump → Boiler.
 
-The engine's exhaust goes to the condenser, the pump sends the water back to the boiler, and a heat exchanger between the condenser and the boiler recovers the heat. Built that way, the boiler never needs a water bucket again.
-
-Condensing live steam straight from a boiler works too. It's just wasteful.
+The engine's exhaust goes to the condenser, the pump sends the water back to the boiler, and a heat exchanger between the condenser and the boiler recovers the heat. Built that way, the boiler runs on the returned water without further buckets.
 
 ## On top of a column
 

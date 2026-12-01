@@ -1,6 +1,6 @@
 # Launcher
 
-The launcher is a gun that drives a **shell** or a **rocket** with work stored in its **seat** instead of burning powder. It is built from parts like any [gun](Guns.md), but it takes only powderless rounds, and a [firearm](Guns.md) refuses them.
+The launcher is a gun that drives a **shell** or a **rocket** with work stored in its **seat**. It is built from parts like any [gun](Guns.md), but it takes only powderless rounds, and a [firearm](Guns.md) refuses them.
 
 ## Parts
 

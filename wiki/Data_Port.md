@@ -4,7 +4,11 @@ One end of a bonded pair that carries data across any distance with no wire betw
 
 ## Crafting
 
-Put one Ender Pearl or [Synthetic Pearl](Synthetic_Pearl.md), two metal plates and one length of metal fine wire (any metals, any arrangement) in the crafting grid. The result is **two** Data Ports that share one bond. Ports from different crafts are not bonded to each other.
+```recipe
+feedback:data_port
+```
+
+The plates and the fine wire can be of any metals, in any arrangement, and a [Synthetic Pearl](Synthetic_Pearl.md) serves as the pearl. The two Data Ports from one craft share a bond; ports from different crafts are separate pairs.
 
 ## Using it
 
@@ -19,28 +23,28 @@ Put one Ender Pearl or [Synthetic Pearl](Synthetic_Pearl.md), two metal plates a
 
 Right-click a port with a [circuit](Basic_Electronic_Circuit.md) to seat it; sneak and right-click with an empty hand takes it out. The port works without one.
 
-- **Bandwidth.** A circuit with a [Resonator](Resonator.md) raises the signals a minute the port carries, in proportion to the resonator's bandwidth. The far end has no say: the port pays.
+- **Bandwidth.** A circuit with a [Resonator](Resonator.md) raises the signals a minute the port carries, in proportion to the resonator's bandwidth. Only the circuit in the port that pays for a crossing counts.
 - **Channels.** The resonator's selectivity sets how many [channels](#channels) the port can be tuned to: 1 with no circuit, up to 16 with the best.
 - **Reach.** A circuit with gain lengthens a data link made to the port with the [Data Connector](Data_Connector.md#linking-nodes). A port has no heater, so a [tube](Vacuum_Tube.md) in the circuit gives gain only while something else keeps it warm; a cold tube gives none.
 
 ## Endernet
 
-A bonded pair is an **endernet** link. It is the one place data crosses a gap with no wire: the pair counts as a single hop of the best grade, so a reading that crosses it comes out as exact as the wire on either side allows. The rules:
+A bonded pair is an **endernet** link. Data crosses it with no wire: the pair counts as a single hop of the best grade, so a reading that crosses it comes out as exact as the wire on either side allows. The rules:
 
 - **One dimension.** Both ends must be in the same dimension.
 - **A port at one end at least.** One end of every pair must be a Data Port, because the port's tank pays for the crossing. The other end may be a second port or an Endernet Upgrade; a pair with an upgrade at both ends carries nothing.
 - **Each crossing costs teleportant.** Every signal that crosses spends a little [Liquid Teleportant](Liquid_Teleportant.md) from the port's tank, more at a greater distance, and uses up a share of the port's **bandwidth**, which refills over about a minute. A pipe fills the tank, which holds 500 mB and takes only teleportant.
-- **Dry or saturated means dark.** A pair whose port is out of teleportant or bandwidth carries nothing until it recovers. Nothing is lost or destroyed.
+- **Dry or saturated means dark.** A pair whose port is out of teleportant or bandwidth carries nothing until it recovers.
 
 A Computer can list and switch what is linked to the far end in its [Network app](Electric_Controller.md#disk-apps).
 
 ## Channels
 
-A port can be tuned to a **channel**, a plain number. Tuning is off until you right-click it. Every port in one dimension tuned to the same channel shares it, with no names and no addresses.
+A port can be tuned to a **channel**, a plain number. Tuning is off until you right-click it. Every port in one dimension tuned to the same channel shares it.
 
 - **One shared allowance.** A channel carries 1200 signals a minute for everything on it, however many ports and Computers share it. A busy channel starves its own listeners.
 - **Four signal slots.** A tuned port that is carrying, and whose pair holds no robot or suit, offers four slots. A *Switch* card on the port writes a slot; an [Input card](Programming.md#input-and-switch-cards) on any port tuned to the same channel reads it. A value that is not rewritten goes stale after about a minute.
-- **Anyone tuned hears it.** A slot has no address, so every port on the channel can read it.
+- **Anyone tuned hears it.** Every port on the channel can read every slot.
 - **Each signal costs** a share of the channel's allowance, plus the port's own teleportant and bandwidth over the distance, as any crossing does.
 - **Robots and suits come first.** A port whose pair carries a [robot's leash](Robots.md#endernet-leash) or a [suit's scan](Exosuit.md#sharing-a-scan) gives its channels to that and offers no slots.
 

@@ -1,7 +1,11 @@
 # Synthetic Pearl
 
-A pearl made from glass, metal and [Liquid Teleportant](Liquid_Teleportant.md). It does everything an Ender Pearl does: it makes a bonded [Ender Port](Ender_Port.md) pair, tunes a [Tuned Eye](Tuned_Eye.md) and gives the blink perk.
+A pearl made from glass, metal and [Liquid Teleportant](Liquid_Teleportant.md). It works in place of an Ender Pearl to make a bonded [Ender Port](Ender_Port.md) pair, to tune a [Tuned Eye](Tuned_Eye.md) and for the blink perk. It cannot be thrown.
 
 ## Making it
 
-Heat in a vessel at **1100 to 1500 Tu**, best at 1250 Tu: one Silica Glass ingot, one Redstone Chromium ingot and **250 mB** of Liquid Teleportant. See [Materials](Materials.md#silica-glass-and-optical-glass) for the glass.
+```recipe
+feedback:synthetic_pearl
+```
+
+Heat the vessel to **1100 to 1500 Tu**, best at 1250 Tu. See [Materials](Materials.md#silica-glass-and-optical-glass) for the glass.

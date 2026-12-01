@@ -20,7 +20,7 @@ The lenses must be of a material that bends light: glass, quartz, amber or a gem
 
 ## Using it
 
-Hold right click to look through it. The view narrows by the **magnification** inside a round scope mask, and a pale haze over the view shows the **blur**. Release to lower it. Looking does not wear it. The tooltip shows magnification, mass and the blur as built, for a tube at the Overworld's ambient temperature; the haze in the view also counts how far the tube's temperature is from that, so a steel tube is a little soft in a cold winter and much softer in the Nether or the Gap.
+Hold right click to look through it. The view narrows by the **magnification** inside a round scope mask, and a pale haze over the view shows the **blur**. Release to lower it. The tooltip shows magnification, mass and the blur as built, for a tube at the Overworld's ambient temperature; the haze in the view also counts how far the tube's temperature is from that, so a steel tube is a little soft in a cold winter and much softer in the Nether or the Gap.
 
 ## How it works
 
@@ -67,6 +67,6 @@ Under each resolved planet a last line gives its transfer window, the time until
 
 A planet you have not seen shows a dark gray line, "An empty line, waiting for a planet."
 
-Because the tube length is its own axis, match it to the lenses: for a 300 mm objective and a 30 mm eyepiece, a 330 mm tube.
+Match the tube length to the sum of the focal lengths: for a 300 mm objective and a 30 mm eyepiece, a 330 mm tube.
 
 See also [Optics](Optics.md) for lenses and the pyrometer, and [Camera](Camera.md), which takes a photograph through a telescope.

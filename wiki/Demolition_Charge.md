@@ -4,7 +4,7 @@ A casing packed with powder that blasts when its fuse runs out. It is placed as 
 
 ## Making one
 
-Shape the **casing** (a plate of a metal) at a [Smithing Table](Smithing_Table.md) or [Anvil](Anvil.md), then put it with one or two **fillers** (powders), up to 16 in all, in a crafting grid; the [Engineering Table](Engineering_Table.md) assembles it too. You can design one first at the [Blueprint Table](Blueprint_Table.md) (under Technology); drawing it, and assembling it at the Engineering Table, take Chemical Treatise III, see [Treatise](Treatise.md). The blast is read from what is inside, never from a name.
+Shape the **casing** (a plate of a metal) at a [Smithing Table](Smithing_Table.md) or [Anvil](Anvil.md), then put it with one or two **fillers** (powders), up to 16 in all, in a crafting grid; the [Engineering Table](Engineering_Table.md) assembles it too. You can design one first at the [Blueprint Table](Blueprint_Table.md) (under Technology); drawing it, and assembling it at the Engineering Table, take Chemical Treatise III, see [Treatise](Treatise.md). The casing, parts and fillers decide the blast.
 
 ## Casing, primer and payload
 
@@ -14,7 +14,7 @@ An optional **primer** changes how the filler burns. A **Booster** burns the fil
 
 ### Shaped Casing
 
-The **Shaped Casing** is a cone-lined casing. Placed against a block, the charge bores a narrow line into that block instead of blasting all round. See [The blast](#the-blast) for what it cuts.
+The **Shaped Casing** is a cone-lined casing. Placed against a block, the charge bores a narrow line into that block. See [The blast](#the-blast) for what it cuts.
 
 ## Fuse
 
@@ -30,7 +30,7 @@ Right-click in the air to throw it. The throw lights the fuse. A wick fuse lets 
 
 ## The blast
 
-Power rises with the square root of the powder's burned energy, so twice the powder is not twice the blast. A stronger casing metal holds the gas in longer and adds power. A powder-poor, fuel-rich blend burns short and throws fire instead. A charge too weak to blast only smokes. A charge is a dud under water unless its casing keeps the water out: when it goes off in a block holding water, it smokes and fizzles instead of blasting. A casing of a porous material (cob, brick, terracotta) lets the water in, and so does no casing at all; a casing of any other material keeps the powder dry, so the charge blasts under water, placed or thrown. A blast, placed or thrown, breaks blocks the way TNT does.
+Power rises with the square root of the powder's burned energy. A stronger casing metal holds the gas in longer and adds power. A powder-poor, fuel-rich blend burns short and throws fire instead. A charge too weak to blast only smokes. A charge is a dud under water unless its casing keeps the water out: when it goes off in a block holding water, it smokes and fizzles instead of blasting. A casing of a porous material (cob, brick, terracotta) lets the water in, and so does no casing at all; a casing of any other material keeps the powder dry, so the charge blasts under water, placed or thrown. A blast, placed or thrown, breaks blocks the way TNT does.
 
 A placed charge with a Shaped Casing bores straight into the block it is set against. It breaks 1 block of depth per point of power, through blocks up to 1.5 hardness per point of power, and stops at the first block that is too hard. The broken blocks drop as items. Around the charge it spills a blast of half its power that breaks no blocks but still hurts anyone close. Thrown, it blasts like any other charge.
 

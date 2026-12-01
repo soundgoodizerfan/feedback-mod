@@ -1,6 +1,6 @@
 # Tube Station
 
-The door of a [tube](Pneumatic_Tube.md) run. Items go in, are packed into a [carrier](Carrier.md) stamped with an address and sent into the tube the station faces; arriving carriers are emptied out.
+The loading and unloading point of a [tube](Pneumatic_Tube.md) run. Items go in, are packed into a [carrier](Carrier.md) stamped with an address and sent into the tube the station faces; arriving carriers are emptied out.
 
 ## Crafting
 
@@ -20,7 +20,7 @@ The station is a wrought iron plate box with an open copper tube mouth on the si
 
 ## Sorting at the station
 
-Sorting happens once, here, not in the tube. With a **Sort Gauge** fitted, the station reads each unit and sends it to one address if it is in the chosen band and another if not. Units with the same address share a carrier.
+Sorting happens at the station. With a **Sort Gauge** fitted, the station reads each unit and sends it to one address if it is in the chosen band and another if not. Units with the same address share a carrier.
 
 **Sort Gauge**:
 

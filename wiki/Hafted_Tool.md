@@ -1,13 +1,13 @@
 # Hafted Tool
 
-Every tool you hold by a haft is one item, the **hafted tool**: a pick, an axe, a shovel, a hoe, a knife, a sword, a spear, a hammer, a sickle, a file, a hand drill, a screwdriver. It is a **haft** with one to three **faces** on it, and what it does is what its faces do. The name you see is worked out from the faces, their size and the length of the haft.
+Every tool you hold by a haft is one item, the **hafted tool**: a pick, an axe, a shovel, a hoe, a knife, a sword, a spear, a hammer, a sickle, a file, a hand drill, a screwdriver. It is a **haft** with one to three **faces** on it, and its faces decide what it does. The name you see is worked out from the faces, their size and the length of the haft.
 
 ## Faces and the haft
 
 A face is a head, a blade or a point made at a bench like any part ([Tools and Weapons](Tools_and_Weapons.md#making-the-parts)): a pickaxe head, an axe head, a shovel head, a hoe head, a hammer head, a sickle head, a blade, a file head, a drill tip, a screwdriver bit or a pry head. The haft is one to four sticks, rods or bones, or a leather grip. Lay them in the 3 by 3 grid of the [Crafting Table](Crafting_Table.md) or the [Engineering Table](Engineering_Table.md), one item to a slot, any positions:
 
 - **One face** and a haft make an ordinary tool. A blade is about 10 to 130 cm long: a very short one is a knife, a longer one on one stick a sword, on two sticks a spear or glaive, and on three or more a pole arm such as a pike. A hammer head is a hand hammer, a maul or a sledgehammer by its size and haft.
-- **Two or three faces** make a tool nobody wrote down. The first face in reading order (top row first, left to right) is the **front**, the one the swing lands with; the next is the **back**, the third the **top**.
+- **Two or three faces** make a combined tool. The first face in reading order (top row first, left to right) is the **front**, the one the swing lands with; the next is the **back**, the third the **top**.
 - A **hammer head with no haft** is the head a machine takes ([Mechanical Hammer](Mechanical_Hammer.md), [Mechanical Press](Mechanical_Press.md)).
 
 Everything else is optional and added afterward on the Fit tab of the Engineering Table: a **binding** where head meets haft (it makes the joint stronger), a **guard**, a **pommel**, a **tip**, a **spring**, a **lanyard**, an **edge guard**. Each sits on a mount the item offers (see [Engineering Table](Engineering_Table.md#fit-tab)).
@@ -41,8 +41,8 @@ A hafted tool carries the [Suits line](Tools_and_Weapons.md#the-suits-line) of i
 
 ## Treatises
 
-A **mace**, **war hammer**, **butcher** or **bardiche** head needs Weapons Treatise I ([Treatise](Treatise.md)). A tool with one of them is assembled at the Engineering Table, which checks the volume; the plain crafting table refuses it. Every other head, a spear's blade included, is free of treatises.
+A **mace**, **war hammer**, **butcher** or **bardiche** head needs Weapons Treatise I ([Treatise](Treatise.md)). A tool with one of them is assembled at the Engineering Table, which checks the volume; the plain crafting table refuses it. Other heads, a spear's blade included, need no treatise.
 
 ## Wearing it out
 
-A worn face can be filed back at a bench ([Filing](Smithing_Table.md#filing)). A tool whose faces are all spent is broken, not gone: it is repaired on the Repair tab of the Engineering Table.
+A worn face can be filed back at a bench ([Filing](Smithing_Table.md#filing)). A tool whose faces are all spent is broken and is repaired on the Repair tab of the Engineering Table.

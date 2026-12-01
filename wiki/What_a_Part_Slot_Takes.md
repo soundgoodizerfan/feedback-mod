@@ -1,6 +1,6 @@
 # What a Part Slot Takes
 
-Every material slot of a modular part accepts stock by its **shape** and by its **properties**, not by a fixed list of items. A slot that takes a shape and a property takes any material that has both.
+Every material slot of a modular part accepts stock by its **shape** and by its **properties**. A slot that takes a shape and a property takes any material that has both.
 
 ## Shapes
 
@@ -47,7 +47,7 @@ A use is a named bundle of properties that slots ask for.
 | cordage | it is tough; not food, explosive, corrosive or a fluid |
 | inert fill | it is medium weight or heavier; not food, explosive, corrosive or a fluid |
 
-Soft metals such as tin and lead are not cushioning: they are heavy and conduct heat. A [bed](Bed.md) pad takes moss, wool, down, grass, straw, chaff, shavings and leather, and does not take planks.
+Soft metals such as tin and lead fail cushioning: they are heavy and conduct heat. A [bed](Bed.md) pad takes moss, wool, down, grass, straw, chaff, shavings and leather.
 
 ## Examples
 

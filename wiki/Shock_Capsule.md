@@ -18,6 +18,6 @@ Place it, step back and set off a blast beside it. The capsule is used up and it
 | 2.5 to 5.5 | creeper, TNT, respawn anchor | 4 **Diamond Grit** |
 | over 5.5 | charged creeper, end crystal | 1 Graphite |
 
-A [Demolition Charge](Demolition_Charge.md) of your own design works the same way: only its blast radius counts. Too weak a blast does no harm to the capsule; too strong a one vaporizes the carbon, and it comes back as plain graphite.
+A [Demolition Charge](Demolition_Charge.md) of your own design works the same way: only its blast radius counts. Too strong a blast vaporizes the carbon, and it comes back as plain graphite.
 
 Eight Diamond Grit press into a Diamond Seed ([Materials](Materials.md#synthetic-diamond)).

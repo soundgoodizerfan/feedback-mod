@@ -1,6 +1,6 @@
 # Job Board
 
-A board of sixteen slots that a fleet of [robots](Robots.md) shares over radio. Each slot is free, claimed or done and holds a figure, so robots can split work between them without a [Controller](Controller.md) in the loop.
+A board of sixteen slots that a fleet of [robots](Robots.md) shares over radio. Each slot is free, claimed or done and holds a figure, so robots can split work between them directly.
 
 ## Crafting
 
@@ -12,7 +12,7 @@ feedback:robot_board
 
 ## Using it
 
-The board is a sink on an [electrical](Electricity.md) line: feed it and it listens. Unpowered, it hears nothing. A robot needs a **Robot Radio** part ([Robots](Robots.md#the-radio)) to use it. Nothing is paired: a robot the board hears is on it.
+The board is a sink on an [electrical](Electricity.md) line: feed it and it listens. Unpowered, it hears nothing. A robot needs a **Robot Radio** part ([Robots](Robots.md#the-radio)) to use it. Every robot the board hears is on it, with no pairing.
 
 Hover with Jade to see how many robots it hears out of how many are in reach, and which robot holds each claimed slot.
 
@@ -38,6 +38,6 @@ It hears only as many robots as the current pays for: two per amp, nearest first
 A base Controller reads and posts slots without a robot:
 
 - A **Sensor** card on channels 0 to 15 reads each slot's state (0 free, 1 claimed, 2 done); channels 16 to 31 read each slot's figure.
-- An **Actuator** card on channel *n* posts slot *n* while it is on and clears it when it goes off. A claimed slot is never overwritten.
+- An **Actuator** card on channel *n* posts slot *n* while it is on and clears it when it goes off. A claimed slot keeps its claim.
 
 See also [Robots](Robots.md#fleets) for programs that work a board.

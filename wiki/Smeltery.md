@@ -1,10 +1,10 @@
 # Smeltery
 
-A smeltery is a [Crucible](Crucible.md) built as a room: a box of masonry with a **Smeltery Controller** set in its wall. It melts by the block instead of the ingot, and a **Smeltery Faucet** pours the melt into a [Casting Basin](Casting.md#casting-basin).
+A smeltery is a [Crucible](Crucible.md) built as a room: a box of masonry with a **Smeltery Controller** set in its wall. It holds blocks' worth of metal, and a **Smeltery Faucet** pours the melt into a [Casting Basin](Casting.md#casting-basin).
 
 ## Crafting
 
-**Smeltery Brick** is fired, not crafted: hold the batch in a hot vessel such as a [Crucible](Crucible.md) between 800 and 1100 Tu (best near 900 Tu). Held too hot (past 1300 Tu) the batch cracks.
+**Smeltery Brick** is made by firing: hold the batch in a hot vessel such as a [Crucible](Crucible.md) between 800 and 1100 Tu (best near 900 Tu). Held too hot (past 1300 Tu) the batch cracks.
 
 ```recipe
 feedback:smeltery_brick
@@ -20,7 +20,7 @@ Build an open-topped box and set the controller into one of its walls with its f
 - The inside is **3 to 9 blocks** wide, **3 to 9** deep and **2 to 9** high.
 - The floor and the four walls are solid blocks, each made of a material that has a service temperature (brick, stone, metal and the like). Smeltery Bricks hold up to **1300 Tu** and pass only half as much heat through as plain brick, so a wall of them keeps more of the fire in.
 - The cells above the floor are air, and the top is open.
-- The controller and the faucet can stand in the wall like any wall block.
+- The controller and the faucet count as wall blocks.
 
 When the box is not whole, the controller does not run and Jade names what is missing.
 
@@ -28,7 +28,7 @@ When the box is not whole, the controller does not run and Jade names what is mi
 
 - **Right-click the controller with an empty hand** to open its screen, laid out like the [Crucible](Crucible.md#using-it): charge slots, a heat gauge and a tank gauge.
 - **Drop items into the open top** and they fall into free charge slots one at a time, then melt as they heat. Anything living that stands in the pit while it is hot and holds melt is burned.
-- Every interior cell holds **1296 mB** of melt (a block of metal), and every floor cell gives one charge slot. A 9 by 9 by 9 box holds a great deal of metal.
+- Every interior cell holds **1296 mB** of melt (a block of metal), and every floor cell gives one charge slot.
 - The screen shows three rows of nine slots. With more slots than that, scroll the rows with the mouse wheel. Shift-clicking a stack fills free slots out of sight too.
 - Slots [share the heat](Crucible.md#melting) and each tooltip says [what its piece is doing](Heat.md#what-each-piece-is-doing).
 

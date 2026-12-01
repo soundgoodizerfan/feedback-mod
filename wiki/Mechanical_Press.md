@@ -1,6 +1,6 @@
 # Mechanical Press
 
-A stamping press: a few very heavy strokes instead of many light hammer blows. It makes the same things a [hammer](Mechanical_Hammer.md) does (plate, foil, scrap, bullets), but it runs straight off a shaft without a linkage.
+A stamping press that works in a few very heavy strokes. It makes the same things a [hammer](Mechanical_Hammer.md) does (plate, foil, scrap, bullets), but it runs straight off a shaft without a linkage.
 
 ## Crafting
 
@@ -18,7 +18,7 @@ It sits **directly on a shaft line**; connect it from any side. It presses once 
 
 ## Things to know
 
-- Every stroke is the seated head's **full ceiling**, the St on its tooltip, with no throw to pick a share. That also means it **overshoots soft metals easily**: a heavy stroke on copper goes from ingot to foil in one.
+- Every stroke is the seated head's **full ceiling**, the St on its tooltip, with no throw setting. That means it **overshoots soft metals easily**: a heavy stroke on copper goes from ingot to foil in one.
 - It doesn't stop when the plate is done. Plates become foil, foil becomes scrap. See [Metalworking](Metalworking.md).
 - Steel still has to be hot.
 - A stroke that carries the piece past its mark leaves it overworked; see [Worked past its mark](Metalworking.md#worked-past-its-mark).
@@ -31,7 +31,7 @@ Cermet Powder, Tungsten Carbide Powder, alumina powder and the Osmium, Iridium a
 
 ## Press or hammer?
 
-The hammer is cheap, gentle and adjustable, but needs a linkage and attention. The press is expensive and blunt, but simple to drive. Pick the press when you want force without building a gear train; pick the hammer when you need a light touch.
+The hammer is cheap, gentle and adjustable, and needs a linkage and attention. The press is expensive, gives full force without a gear train and runs straight off a shaft.
 
 ## Attunements
 

@@ -33,6 +33,6 @@ An ingot holds its uptake times 144 mB. A mixed bed releases at the average of i
 
 ## Misuse and hazards
 
-Taken more than 100 Tu past its release temperature with gas in it, the metal cracks as the gas leaves too fast. Its condition falls, and its capacity with it, to half of what it was. It never fails outright, and it cracks only while it holds gas and stays that hot. See [Hazards](Hazards.md).
+Taken more than 100 Tu past its release temperature with gas in it, the metal cracks as the gas leaves too fast. Its condition falls, and its capacity with it. It cracks only while it holds gas and stays that hot, and capacity bottoms out at half. See [Hazards](Hazards.md).
 
 Hydrogen burns: a bed full of it beside a flame is a flammable-gas risk (see [Hazards](Hazards.md)).

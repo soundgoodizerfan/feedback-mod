@@ -1,6 +1,6 @@
 # Fuse Holder
 
-Holds one thin wire in an [electrical](Electricity.md) line. If too much current flows, the wire melts and the line opens. The wire is used up; the holder isn't.
+Holds one thin wire in an [electrical](Electricity.md) line. If too much current flows, the wire melts and the line opens. The wire is used up and the holder is reusable.
 
 ## Crafting
 
@@ -23,7 +23,7 @@ Two figures, both from the metal:
 
 Over its rating the wire heats up, and a thin wire heats fast. It settles at a temperature that depends on how far over it is. If that's above its melting point, it blows, usually within a second or two.
 
-| Wire | Carries forever | Blows above about |
+| Wire | Carries without warming | Blows above about |
 | --- | --- | --- |
 | Lead | 1.3 A | 1.9 A |
 | Steel | 1.6 A | 4.5 A |
@@ -47,6 +47,4 @@ A fuse should blow **before** the thing it protects is harmed. A standard [Coppe
 
 ## Notes
 
-- Blowing is the fuse doing its job. It's one of the few things in Feedback that's *meant* to be used up.
-- The holder itself never wears out.
-- Want something you can reset? See the [Breaker](Breaker.md).
+For a switch you can reset, see the [Breaker](Breaker.md).

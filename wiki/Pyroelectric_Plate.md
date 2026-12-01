@@ -1,6 +1,6 @@
 # Pyroelectric Plate
 
-A thin crystal plate that answers only to change in temperature. Set against a hot or cold block, it gives a [Controller](Controller.md) reading for as long as that block warms or cools.
+A thin crystal plate that responds to changes in temperature. Set against a hot or cold block, it gives a [Controller](Controller.md) reading for as long as that block warms or cools.
 
 ## Crafting
 
@@ -22,6 +22,6 @@ About twice a second it compares each touching block's temperature with the last
 
 ## How it works
 
-The plate makes charge from change of temperature, not from temperature itself. A weaker pyroelectric material gives less charge for the same change, so it resolves the rate in coarser steps.
+The plate makes charge from change of temperature. A weaker pyroelectric material gives less charge for the same change, so it resolves the rate in coarser steps.
 
-It gives no power and controls nothing; it only reports. Use it where a thermometer reading would not tell you the thing you need, such as a furnace that has just been lit, a vessel that has just been fed cold stock, or a [Heating Coil](Heating_Coil.md) that has been switched off.
+It reports a reading and supplies no power. It shows changes such as a furnace being lit, a vessel being fed cold stock or a [Heating Coil](Heating_Coil.md) being switched off.

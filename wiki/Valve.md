@@ -22,19 +22,19 @@ Typical uses:
 **Right-click** to open or close it. You'll hear a trapdoor-like clunk. A valve is placed **open**.
 
 - **Open**: everything passes straight through. The T-shaped handle on top lies along the pipe.
-- **Closed**: air blown into it is simply lost, and anything trying to draw fluid through it gets nothing. The handle lies across the pipe.
+- **Closed**: air blown into it is lost, and anything trying to draw fluid through it gets nothing. The handle lies across the pipe.
 
-The valve doesn't hold anything itself, so there's nothing to drain and nothing to lose when you break it.
+The valve holds nothing itself.
 
 ## Automating it
 
 A [Controller](Controller.md) can open and close a valve. Link it to the Controller with the [Data Connector](Data_Connector.md) and ask for it with a *Switch* card of kind *Valve or damper* in your [Programmer](Programming.md) program, the same way you would a [Clutch](Clutch.md). Pair that with a [Temperature Sensor](Instruments.md#temperature-sensor) and you have a thermostat that cuts the air to a fire when it gets too hot.
 
-Keep in mind that closing a valve doesn't put out a fire or empty a boiler. It only stops *more* from arriving, and what's already there carries on until it runs down.
+Closing a valve stops the supply. A fire or boiler carries on with what has already arrived until it runs down.
 
 ## Thermal Valve
 
-A **Thermal Valve** is a valve that a coil spring works, with no power and no hand on it. It has the same faces and the same line as a valve: what is behind it feeds in, what is in front gets fed.
+A **Thermal Valve** is a valve worked by a coil spring; it needs no power. It has the same faces and the same line as a valve: what is behind it feeds in, what is in front gets fed.
 
 ### Crafting
 

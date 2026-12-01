@@ -1,6 +1,6 @@
 # Damper
 
-A vent flap that you build against a [Crucible](Crucible.md). Open, it **lets heat out**. It's the opposite of the [Powered Bellows](Powered_Bellows.md).
+A vent flap that you build against a [Crucible](Crucible.md). Open, it **lets heat out**.
 
 ## Crafting
 
@@ -17,11 +17,11 @@ Place it against the crucible's side, the same way as [Insulation](Insulation.md
 
 ## Why you'd want one
 
-The bellows can only make things **hotter**. Without a damper, the only way to cool a crucible is to stop heating it and wait, and a big insulated crucible waits a long time.
+A [Powered Bellows](Powered_Bellows.md) makes a fire hotter; a damper cools the crucible. A big insulated crucible with its heat cut and no open damper cools very slowly.
 
 With dampers you can:
 
 - **Cool on demand**, so you don't overshoot.
 - **Temper steel**, which only counts while the metal is **cooling** through its band. Heat past the band, then open the dampers and let it fall through slowly. See [Guide: Heat Treatment](Guide_Heat_Treatment.md).
 
-A damper is open or shut, nothing in between. To cool slowly, open and close it in a rhythm (by hand, or with a controller).
+A damper is either fully open or shut. To cool slowly, open and close it in a rhythm (by hand, or with a controller).

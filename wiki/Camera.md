@@ -12,7 +12,7 @@ feedback:camera
 
 **Hold right click** to expose and **let go** to take the photograph. Let go before half a second has passed and nothing is taken. Between photographs the camera needs about 2 seconds.
 
-The photograph is a **Photograph** item holding a small picture of 64 by 48 dots. Right-click with it to open the picture. A Photograph that has taken nothing is blank.
+The photograph is a **Photograph** item holding a small picture of 64 by 48 dots. Right-click with it to open the picture.
 
 ## The lens
 

@@ -17,7 +17,7 @@ The grid is optional: a tube without one is a diode. Drawing and assembling a tu
 
 ## Putting one together
 
-Lay the envelope, the cathode, the plate and, if you want one, the grid in a crafting grid. What you get is a Vacuum Tube **open to the air**: its tooltip says *Open to the air. Seal it in a vacuum dryer before it goes on a board.* An open tube mounts as nothing. Taking a tube apart and building it again opens it.
+Lay the envelope, the cathode, the plate and, if you want one, the grid in a crafting grid. What you get is a Vacuum Tube **open to the air**: its tooltip says *Open to the air. Seal it in a vacuum dryer before it goes on a board.* An open tube does nothing on a board. Taking a tube apart and building it again opens it.
 
 ## Sealing
 
@@ -29,11 +29,11 @@ Three things set how good the vacuum is:
 - **Bake**: the hotter the chamber, the better, up to a little under what the glass can stand.
 - **The glass**: an inert, stiff glass is tight; a runny or reactive envelope leaks and caps the vacuum.
 
-A shallow or cool seal leaves gas in. A chamber hotter than the envelope can stand slumps the glass and seals no vacuum at all. Neither destroys the tube: you get a gassy, poor tube.
+A shallow or cool seal leaves gas in. A chamber hotter than the envelope can stand slumps the glass and seals no vacuum at all. Either way you get a gassy, poor tube.
 
 ## Character
 
-The tube's character follows from what you built and how well it was sealed. It is never chosen.
+The tube's character follows from its grids and how well it was sealed.
 
 | Character | What makes it |
 | --- | --- |
@@ -62,4 +62,4 @@ Mount a sealed tube in a crafting grid like any other part (see [Making one](Bas
 
 ## Misuse and hazards
 
-A chamber hotter than the glass stands gives a gassy tube, never a destroyed one. A board carrying a tube lifts its traces under heat like any other circuit ([Overrun](Basic_Electronic_Circuit.md#overrun)); the heater stops short of that limit.
+A chamber hotter than the glass stands gives a gassy tube. A board carrying a tube lifts its traces under heat like any other circuit ([Overrun](Basic_Electronic_Circuit.md#overrun)); the heater alone stays below that limit.

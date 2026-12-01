@@ -1,6 +1,6 @@
 # Electrolyser
 
-Runs electric current through a liquid and collects what comes apart at each electrode. It splits water into [hydrogen](Chemicals.md#hydrogen) and [oxygen](Chemicals.md#oxygen), [brine](Chemicals.md#brine) into hydrogen, [chlorine](Chemicals.md#chlorine) and [lye](Chemicals.md#lye), the [leach liquors](Chemicals.md#leach-liquors) of copper, zinc, nickel and cobalt into metal plated on the cathode and oxygen, and a molten [cryolite bath](Chemicals.md#cryolite-bath) into [aluminum](Guide_Making_Aluminum.md) and oxygen, and hot lye into [molten sodium](Materials.md#sodium) and oxygen. It is a different machine from the [Electrolytic Cell](Electrolytic_Cell.md), which dissolves and plates metal.
+Runs electric current through a liquid and collects what comes apart at each electrode. It splits water into [hydrogen](Chemicals.md#hydrogen) and [oxygen](Chemicals.md#oxygen), [brine](Chemicals.md#brine) into hydrogen, [chlorine](Chemicals.md#chlorine) and [lye](Chemicals.md#lye), the [leach liquors](Chemicals.md#leach-liquors) of copper, zinc, nickel and cobalt into metal plated on the cathode and oxygen, and a molten [cryolite bath](Chemicals.md#cryolite-bath) into [aluminum](Guide_Making_Aluminum.md) and oxygen, and hot lye into [molten sodium](Materials.md#sodium) and oxygen. For dissolving and plating metal, see the [Electrolytic Cell](Electrolytic_Cell.md).
 
 ## Crafting
 
@@ -44,7 +44,7 @@ The lye the brine leaves behind stays in the cell. Draw it off from a side face 
 
 ### Aluminum bath
 
-The cryolite bath is the solvent and is not used up; the cell needs a good measure of it (500 mB) to run. Feed **alumina** into the cell by hand or from a hopper; each alumina gives **72 mB** of molten aluminum at the cathode and oxygen at the anode.
+The cryolite bath is the solvent and stays in the cell; the cell needs a good measure of it (500 mB) to run. Feed **alumina** into the cell by hand or from a hopper; each alumina gives **72 mB** of molten aluminum at the cathode and oxygen at the anode.
 
 The cell warms from its own current (the packet it receives times the amps) while it is powered and cools toward room temperature when idle. A cold bath takes current to warm before it splits anything, and the cell holds its heat while it works.
 
@@ -56,6 +56,6 @@ It splits 0.05 mB of feed per tick for every amp, so a full 8 A uses 0.4 mB a ti
 
 ## Wear and hazards
 
-A band above its MV rating costs condition, down to a floor of 20%. It never stops running because of it.
+A band above its MV rating costs condition, down to a floor of 20%. The cell keeps running.
 
 Its glass-and-plate lining resists the acids and bases it makes. A toxic gas such as chlorine in a full electrode tank with nowhere to go seeps out and poisons anyone nearby; keep the electrode tanks drained ([Hazards](Hazards.md)).

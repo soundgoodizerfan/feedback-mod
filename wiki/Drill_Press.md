@@ -46,11 +46,11 @@ Two Wrought Iron Drilled Plates make a **Bullet Mold** (see [Ammunition](Ammunit
 
 ## Cutting is different from hammering
 
-Hammering is about **force**. Cutting is about the **tool being harder than the metal**. The drill bit's **edge hardness** decides what it cuts: a bit with an edge harder than the metal cuts it, one that is not does nothing but wear. Steel is 15, hardened steel 69, netherite 130 and tungsten carbide 157. A harder edge, or the [Grinding Wheel](Grinding_Wheel.md), reaches the hard stock. JEI shows each metal's hardness under *"Tool must beat"*.
+Cutting needs the **tool to be harder than the metal**. The drill bit's **edge hardness** decides what it cuts: a bit with an edge harder than the metal cuts it, one that is not does nothing but wear. Steel is 15, hardened steel 69, netherite 130 and tungsten carbide 157. A harder edge, or the [Grinding Wheel](Grinding_Wheel.md), reaches the hard stock. JEI shows each metal's hardness under *"Tool must beat"*.
 
 ## Slow vs. fast feed
 
-- **Slow** (22 St) cuts less per push and never jams.
+- **Slow** (22 St) cuts less per push, without jamming.
 - **Fast** (48 St) cuts more than twice as much per push, but **one push in twenty** the bit **binds**: you hear a clank and that push is wasted. Nothing is damaged.
 
 Each push removes strength ÷ hardness in work. A drilled steel plate (about 13 Wu) is about 5 fast pushes or 13 slow ones.

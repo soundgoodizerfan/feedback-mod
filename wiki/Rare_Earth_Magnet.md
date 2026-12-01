@@ -11,4 +11,4 @@ A strong permanent magnet, used as the core of a [Dynamotor](Dynamotor.md). As a
 
 ## Using it
 
-Use the ingot as the core in the Dynamotor's tool-table build.
+Use the ingot as the **Core** of a [Dynamotor](Dynamotor.md#building-it).

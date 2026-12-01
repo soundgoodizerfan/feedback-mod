@@ -26,7 +26,7 @@ The mill has three places: the **roll**, the **workpiece**, and a **skin** for [
 
 **Ingot → Rod** and **Plate → Pipe**, for every metal. A rod is rolled further to a **Thread Rolled** rod, a metal's rod with a thread on it. A rolled thread rod is turned on a [Lathe](Lathe.md) to a **Rolled Screw** or **Rolled Machine Bolt** ([Fasteners](Fasteners.md#thread-forms)).
 
-There's nothing further to roll a rod or a pipe into. That makes the mill more forgiving than the [hammer](Mechanical_Hammer.md): a finished piece doesn't get ruined if you leave it. But the mill keeps rolling, and **rolling a finished rod or pipe wears the roll**. So does rolling a piece that is cold-worked to its limit; anneal it first ([Work hardening](Metalworking.md#work-hardening)). Take it out promptly, or use a hopper.
+Rod and pipe are the last forms, so a piece left in the mill keeps its shape. The mill keeps rolling, though, and **rolling a finished rod or pipe wears the roll**. So does rolling a piece that is cold-worked to its limit; anneal it first ([Work hardening](Metalworking.md#work-hardening)). Take it out promptly, or use a hopper.
 
 The roll's material, mass and diameter set how hard the mill rolls; a roll strong enough works steel (heat steel to 900–1100 Tu first; see [Metalworking](Metalworking.md#hot-metal)). It's a **50 Su** load.
 
@@ -55,6 +55,6 @@ If the workpiece is an ingot and not a plate, the mill rolls it as usual and the
 
 ## Why not just use a hammer?
 
-The hammer needs a linkage and someone to stop it in time. A mill running into a hopper can be left alone. It costs more to build and to drive, but it needs less attention.
+The hammer needs a linkage and someone to stop it in time. A mill running into a hopper can be left alone. It costs more to build and to drive.
 
 Pipes go to the [Pipe](Pipe.md) network. Rods go on to the [Wire Drawer](Wire_Drawer.md) and the [Lathe](Lathe.md).

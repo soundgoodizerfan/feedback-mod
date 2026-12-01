@@ -7,7 +7,7 @@ The inside of a block, divided into 4 by 4 by 4 voxels, each a quarter of a bloc
 [Cut](#motes) a whole block into motes, then right-click a block or an empty spot with a [Mote](#motes). Where there was only air, the click makes the **Finespace** block there and puts the mote in the voxel in front of the face you clicked. A Finespace block holds up to 64 voxels.
 
 - **Mine a voxel** with the right tool for its block to take it out and get its mote back. Mining Finespace takes one voxel at a time, the one you look at.
-- A face on the edge of a block of Finespace is hidden when the voxel in the next block covers it, or when a full-size block beside it does. A hosted machine hides no neighbor's face.
+- A face on the edge of a block of Finespace is hidden when the voxel in the next block covers it, or when a full-size block beside it does.
 - **Jade** names the voxel under the cursor: "Stone Mote" for a stone voxel.
 - A [Wrench](Wrench.md) on a voxel turns that voxel by its block's own rules (facing or axis), keeping its look, wear and any hosted machine. Joints do not turn.
 - A block of Finespace weighs its voxels by what they are made of; a hosted machine weighs by its design (see [Machines in finespace](#machines-in-finespace)). A build in finespace lifts on a [Lift](Vehicles.md#the-lift) like any other.
@@ -32,7 +32,7 @@ Parts that work in finespace ([shafts](Shaft.md), [cogs](Cogs.md), [joints](Join
 
 ## Fine Gauge
 
-A gauge for building in finespace. It places nothing itself: held in either hand while you place or mine motes, it sets how they go.
+A gauge for building in finespace. Held in either hand while you place or mine motes, it sets how they go.
 
 ```recipe
 feedback:micro_core
@@ -62,7 +62,7 @@ feedback:micro_wedge
 
 Hold it and right-click a block or a piece of finespace as you would place a mote. The ramp falls away from you. Click the upper half of a face to hang it from above instead.
 
-Each of the four steps is 1/16 of a block. What you see is what collides and what the outline shows: the same four steps. The wedge has a single look.
+Each of the four steps is 1/16 of a block. Collision and the outline follow the four steps. The wedge has a single look.
 
 ### Wedge mode
 
@@ -96,17 +96,17 @@ The machine is scaled to a voxel's volume when placed. Figures that follow volum
 
 Mine the voxel to get the machine back as an item with its figures as built. Breaking the cell or replacing the voxel drops it.
 
-A hosted machine answers its own use. Click it with an item or an empty hand and the machine decides, exactly as the full-size block would: fill a tank with a bucket, work a machine's controls. The click is mapped into the voxel.
+Clicking a hosted machine with an item or an empty hand works it as it does the full-size block: fill a tank with a bucket, work a machine's controls.
 
-Fluid and item pipes, hoppers and the like see a hosted machine. The cell answers fluid and item connections for the machines it holds, and the machine on the face they touch first takes the connection.
+Fluid and item pipes, hoppers and the like connect to hosted machines. The machine on the face they touch takes the connection first.
 
-A hosted machine weighs a 64th of the mass figure of its design, not the stuff its block is made of.
+A hosted machine weighs a 64th of the mass figure of its design.
 
 A hosted rotation machine, such as a dynamotor on a shaft or a flywheel-driven or water-driven machine, joins the finespace rotation network. It couples to the shafts and cogs beside its voxel by the same shaft and tooth rules as the full-size block, so a finespace shaft can turn it or be turned by it.
 
 Every hosted electric machine is its own point on the cable run. It connects to the voxel beside it, whether that is in the same cell, in the next cell or a whole block's face, so two machines in one cell are each on the line. Every hosted heat source, such as a heater, coil or burner, is likewise its own: two heaters in one cell heat separately, and a hosted burner heats the voxel beside it.
 
-A hosted crucible, boiler or thermal store reads fire from the voxels round it: the voxel beside it, a voxel of the next cell, or a whole burner beside the cell. Only a voxel on the cell's bottom row has lava under it. When a hosted machine's figures ride the machine's standard figures they are a 64th of the full-size ones; a dynamotor's and a pressure vessel's own figures stay as the full-size machine's.
+A hosted crucible, boiler or thermal store reads fire from the voxels round it: the voxel beside it, a voxel of the next cell, or a whole burner beside the cell. Only a voxel on the cell's bottom row has lava under it. A dynamotor's and a pressure vessel's own figures stay as the full-size machine's.
 
 A machine that toggles its own state shows it on its voxel: a burner lit, a lamp, a crucible or a boiler glowing, an electromagnet lit, a damper or a valve open. Hosted machines keep animating while they run. A machine that opens a screen, such as a crucible or a thermal vessel, opens it and keeps it open.
 

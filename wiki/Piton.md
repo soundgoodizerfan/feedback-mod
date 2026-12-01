@@ -14,7 +14,7 @@ Place it against the face of a block. It has no collision, so you walk through i
 
 ## Planted pick
 
-A [war pick](Tools_and_Weapons.md#heads-that-dig) used on the side of a sturdy block is driven in and left there as a **Planted Pick**: a step to stand on, and an anchor a line ties to as to any piton. Right-click it to pull the pick out. The pick comes back whole, however the block goes.
+A [war pick](Tools_and_Weapons.md#heads-that-dig) used on the side of a sturdy block is driven in and left there as a **Planted Pick**: a step to stand on, and an anchor a line ties to as to any piton. Right-click it to pull the pick out. The pick comes back whole, including when it is broken some other way.
 
 ## How it works
 

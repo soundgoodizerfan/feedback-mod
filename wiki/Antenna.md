@@ -19,4 +19,4 @@ The set's tooltip then shows the fitted antenna length. A broken antenna cannot 
 
 ## How it works
 
-A set hears its band best when its antenna is a quarter of that band's wavelength; see [Tuning](Radio_Set.md#tuning) for the length each band wants. A short whip suits a high band and a long one a low band. The metal matters as well: a metal that conducts worse than copper hears less at any length, and one that conducts better does not hear more than a tuned copper whip.
+A set hears its band best when its antenna is a quarter of that band's wavelength; see [Tuning](Radio_Set.md#tuning) for the length each band wants. A short whip suits a high band and a long one a low band. The metal matters as well: a metal that conducts worse than copper hears less at any length, and copper and better conductors hear the same.

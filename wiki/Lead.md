@@ -27,7 +27,7 @@ Lead is **toxic**: a weapon part made of lead poisons its target for 3 seconds (
 
 ## What it is used in
 
-- **Lead Plate.** Goes into the [Fission Reactor](Fission_Reactor.md) core, the [Control Rod Assembly](Control_Rod.md), the Radiation Source of the [Dark Cell](Dark_Cell.md), the spent fuel pool of [Nuclear Fuel](Nuclear_Fuel.md#cooling-a-spent-rod), the Evacuated Tube of the [Pneumatic Tube](Pneumatic_Tube.md) and the Flux Meter ([Instruments](Instruments.md#flux-meter)). Lead plates and smooth stone make the reactor's Neutron Reflector.
+- **Lead Plate.** Goes into the [Fission Reactor](Fission_Reactor.md) core, the [Control Rod Assembly](Control_Rod.md), the Radiation Source of the [Dark Cell](Dark_Cell.md), the spent fuel pool of [Nuclear Fuel](Nuclear_Fuel.md#cooling-a-spent-rod), the Evacuated Tube of the [Pneumatic Tube](Pneumatic_Tube.md) and the Flux Meter ([Instruments](Instruments.md#flux-meter)). Lead plates also go into the reactor's Neutron Reflector.
 - **Batteries.** Lead plates are the standard cell: about 85% of the charge returns, and half the capacity is lost at 0 Tu ([Battery](Battery.md)).
 - **Neutron absorber.** A bundle of lead in a control rod absorbs neutrons (0.15).
 - **Fuse wire.** Blows above about 1.9 A ([Fuse](Fuse.md)).

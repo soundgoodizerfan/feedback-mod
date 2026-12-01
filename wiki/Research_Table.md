@@ -1,6 +1,6 @@
 # Research Table
 
-The Research Table is where what is not yet known is found out. It writes a [Blank Treatise](Treatise.md#blank-treatise) into a treatise volume, writes a [Rite](Enchanting_Table.md#rites) for an attunement, or writes an app onto a blank Floppy Disk. A treatise is worked out by playing rows of concept cards for a score on a notebook page, an attunement by purifying a grid of murk, and an app by breaking into a terminal.
+The Research Table writes a [Blank Treatise](Treatise.md#blank-treatise) into a treatise volume, writes a [Rite](Enchanting_Table.md#rites) for an attunement, or writes an app onto a blank Floppy Disk. A treatise is worked out by playing rows of concept cards for a score on a notebook page, an attunement by purifying a grid of murk, and an app by breaking into a terminal.
 
 ## Crafting
 
@@ -30,9 +30,9 @@ The **Research** button opens a green phosphor terminal. A column of hex address
 
 Click a word to try it. The terminal answers **LIKENESS=n**, how many of its letters match the answer in the same place, and spends a try. A wrong word gives ENTRY DENIED. Use the likeness to narrow the words down. Finding the answer writes the app onto the disk with a long tone; the About item is only studied and stays in its slot. Running out of tries locks the terminal: the 40 experience points are spent and the disk stays blank.
 
-A matched pair of brackets on one row, such as `( )`, `[ ]`, `{ }` or `< >`, can be clicked as a **hack**, once per pair. Three times in four it removes a wrong word, shown as dots. One time in four it refills the tries. A stamp grades the notes by whether the answer was found, the tries left and the hacks unused. The grade does not change the app.
+A matched pair of brackets on one row, such as `( )`, `[ ]`, `{ }` or `< >`, can be clicked as a **hack**, once per pair. Three times in four it removes a wrong word, shown as dots. One time in four it refills the tries. A stamp grades the notes by whether the answer was found, the tries left and the hacks unused.
 
-A plain run has 3 tries and 5 bracket pairs. Each ink above the base of seven adds a try, up to 6, and every 2 ink above the base adds another bracket pair. The extra ink comes from having done the real thing before. Doing it enough times gives the bonus:
+A plain run has 3 tries and 5 bracket pairs. Each ink above the base of seven adds a try, up to 6, and every 2 ink above the base adds another bracket pair. Extra ink comes from having done the matching deed enough times:
 
 | App | Done before | Extra ink |
 | --- | --- | --- |
@@ -46,7 +46,7 @@ A plain run has 3 tries and 5 bracket pairs. Each ink above the base of seven ad
 | Power | crafted 4 redstone lamps | 2 |
 | Scope | crafted 1 spyglass | 3 |
 
-A three-step guide in terminal capitals shows over the terminal the first time you play it in a game session; click to dismiss it, and the **?** button in the top right corner brings it back.
+A three-step guide shows over the terminal the first time you play it in a game session; click to dismiss it, and the **?** button in the top right corner brings it back.
 
 Keys, a low buzz on a denied word, a rising tone on a hack and the long tone on success sound as you play.
 
@@ -58,7 +58,7 @@ feedback:blank_rite
 
 A Blank Rite is used up when the research writes the rite.
 
-Some attunements, Heat and Ward among them, name a potion. A brewed potion carrying the named effect, still potent, qualifies by itself and gives 3 ink, which gives the rite game more ink and leans its tray (see [Purifying a rite](#purifying-a-rite)). If the offering is not enough, the screen says it needs an offering that is good enough, or the potion it names.
+Some attunements, Heat and Ward among them, name a potion. A brewed potion carrying the named effect, still potent, qualifies by itself, gives the rite game 3 ink and leans its tray (see [Purifying a rite](#purifying-a-rite)). If the offering is not enough, the screen says it needs an offering that is good enough, or the potion it names.
 
 One offering is used up per run, and the potion with it.
 
@@ -79,7 +79,7 @@ Reaching the target score ends the run. The page then replays what was found, as
 
 A card that shares nothing with the rest of a row of 2 or more **burns**: it counts as a bad play and scores nothing. Burned, played and discarded cards come back on the next reshuffle. A run that spends its hands before the target is reached still gives notes, at a low grade.
 
-A run has 4 hands and 2 discards. A discard throws chosen cards back for fresh ones and costs no hand. There is no clock.
+A run has 4 hands and 2 discards. A discard throws chosen cards back for fresh ones and costs no hand.
 
 A three-step protocol window shows over the notebook page the first time you play it in a game session; click to dismiss it, and the **?** button in the top right corner brings it back.
 
@@ -104,15 +104,15 @@ A run that does not reach the target gives 0.05 to 0.25 by how close the score c
 
 ## Purifying a rite
 
-The Rites tab's **Research** button opens a 5 by 5 grid. Its cells are **murk**, the raw effect, each of one of six elements, drawn as its own tile: fire, water, earth, air, light and dark. Fire and water, earth and air, and light and dark are opposites. A few **anchors**, cells of the effect's own element, sit in the grid. Anchors never clear, and they count as filled when a line is checked.
+The Rites tab's **Research** button opens a 5 by 5 grid. Its cells are **murk**, the raw effect, each of one of six elements, drawn as its own tile: fire, water, earth, air, light and dark. Fire and water, earth and air, and light and dark are opposites. A few **anchors**, cells of the effect's own element, sit in the grid. Anchors stay in the grid, and they count as filled when a line is checked.
 
 Under the grid is a tray of 3 pieces, each of a single element and 1 to 4 cells. Press a piece and drag it: it lifts onto the pointer at full size. Release it over the grid to set it on the nearest cells where it fits, centered on the pointer. While you hold it, the cells it would cover show green where it fits and red where it does not, and any row or column it would complete glows. Released elsewhere, or where it does not fit, the piece flies back to its tray slot (with a shake if it was over the grid). Clicking a cell places nothing. Pieces do not rotate.
 
 When a row or column is full, it clears and your own pieces in it vanish. A murk cell in the line is cleansed only if the line also holds the opposite of that murk's element, in any cell, anchors and other murk included. A full line without it clears your pieces and leaves the murk.
 
-A grid is done when all its murk is gone. A rite takes 1 to 3 grids depending on the attunement, and each grid is thicker than the one before. There is no clock.
+A grid is done when all its murk is gone. A rite takes 1 to 3 grids depending on the attunement, and each grid is thicker than the one before.
 
-A three-step guide in a wizard's flourishing voice shows over the grid the first time you play it in a game session; click to dismiss it, and the **?** button in the top right corner brings it back.
+A three-step guide shows over the grid the first time you play it in a game session; click to dismiss it, and the **?** button in the top right corner brings it back.
 
 - **Draw again** costs 1 ink and deals a whole new tray of pieces that fit the grid as it stands. The ink comes from the base, the offering and the reagent, as for a treatise.
 - **Take the residue** ends the run at once with what has been cleansed, at a lower grade. It is taken for you when no piece in the tray fits and no ink is left.
@@ -123,7 +123,7 @@ The **offering** shapes the grids. The further its property ranks over the attun
 
 ## What comes out
 
-An app is written onto the disk as it is, whatever the grade. A treatise carries the quality as its notes. An attunement gives a [Rite](Enchanting_Table.md#rites) whose quality is the quality of the purify game. The experience is spent either way, and a scrawl still turns the Blank Treatise into the volume. Pressing Esc before closing the notebook spends nothing.
+An app is the same at every grade. A treatise carries the quality as its notes. An attunement gives a [Rite](Enchanting_Table.md#rites) whose quality is the quality of the purify game. The experience is spent either way, and even a scrawl turns the Blank Treatise into the volume. Pressing Esc before closing the notebook spends nothing.
 
 ## See also
 

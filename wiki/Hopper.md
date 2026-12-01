@@ -1,6 +1,6 @@
 # Hopper
 
-A hopper carries one item at a time from the container above it into the block it faces. It holds nothing itself, so it links two blocks and does not store, queue or sort.
+A hopper carries one item at a time from the container above it into the block it faces. It has no inventory of its own.
 
 ## Crafting
 

@@ -1,6 +1,6 @@
 # Pipe
 
-Carries fluid from one place to another. Joined pipes act as one **run** that holds its fluid together, so a long pipe is not a chain of little tanks filling one block at a time.
+Carries fluid from one place to another. Joined pipes act as one **run** that holds its fluid together.
 
 ## Obtaining
 
@@ -11,7 +11,7 @@ Every metal and every polymer has its own pipe, named after it (Copper Pipe, Ste
 Pipes that touch join into one run. An arm shows towards every neighbor the pipe joins: another pipe, or any block that has a fluid tank or port on the facing side.
 
 - **Each pipe block adds 500 mB** to the run's capacity. Fluid belongs to the run, not to any one block, so it can be drawn from any pipe in it.
-- **A pipe never pulls.** It only pushes: each tick the run hands up to **200 mB** to whatever it touches. Something has to put fluid in: a [Pump](Pump.md), a [Gas Compressor](Gas_Compressor.md), or a [tray](Fractionating_Column.md#trays) with something drawn off it (a tray pushes its draw into a pipe beside it).
+- **A pipe only pushes:** each tick the run hands up to **200 mB** to whatever it touches. Something has to put fluid in: a [Pump](Pump.md), a [Gas Compressor](Gas_Compressor.md), or a [tray](Fractionating_Column.md#trays) with something drawn off it (a tray pushes its draw into a pipe beside it).
 - A run holds one fluid at a time, at one temperature. Hot fluid makes a hot line; it cools as the line's contents mix.
 
 **Right-click** a pipe with an empty hand to read its run: the fluid, how much it holds of what it can, its temperature in Tu, its pressure in Pu and how many pipes it has.
@@ -28,7 +28,7 @@ A run held over **5 Pu** can burst, the same way a [Boiler](Boiler.md#pressure) 
 
 ## Corrosion
 
-A corrosive fluid (an acid such as [nitric acid](Chemicals.md#nitric-acid) or [sulfuric acid](Chemicals.md#acids), or a base such as [lye](Chemicals.md#lye)) eats at a pipe whose material resists it poorly. About every 5 seconds one pipe of the run is checked; the poorer the material's resistance (below 0.9), the likelier that pipe is eaten through. The pipe breaks away and the run's fluid is lost with it, so the damage shows and the gap can be patched. A pipe of a material that resists well is never touched, and a run with no corrosive fluid is safe. A material's corrosion resistance is in JEI's Material Stats.
+A corrosive fluid (an acid such as [nitric acid](Chemicals.md#nitric-acid) or [sulfuric acid](Chemicals.md#acids), or a base such as [lye](Chemicals.md#lye)) eats at a pipe whose material resists it poorly. About every 5 seconds one pipe of the run is checked; the poorer the material's resistance (below 0.9), the likelier that pipe is eaten through. The pipe breaks away and the run's fluid is lost with it, so the damage shows and the gap can be patched. Pipes of a material with resistance 0.9 or higher are safe, as is a run with no corrosive fluid. A material's corrosion resistance is in JEI's Material Stats.
 
 ## Notes
 

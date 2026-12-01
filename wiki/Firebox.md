@@ -1,6 +1,6 @@
 # Firebox
 
-A brick hole with a fire in it. Put fuel in and set a [Crucible](Crucible.md) or [Boiler](Boiler.md) on top.
+A brick box that holds a fire. Put fuel in and set a [Crucible](Crucible.md) or [Boiler](Boiler.md) on top.
 
 ## Crafting
 
@@ -28,7 +28,7 @@ Fireboxes touching side by side join into one **hearth** of up to **16** boxes, 
 
 ## Fuels
 
-Only real fuels burn here, and an item burns because of what it's *made of*: logs, stripped logs, wood blocks and planks are all wood, and a plank is a quarter of a log. Each tree species burns for its own time ([Woods](Materials.md#woods)); the table gives the range. Nether stems and other mods' planks don't burn. Each one has its own **flame temperature** and burn time:
+An item burns according to what it's *made of*: logs, stripped logs, wood blocks and planks are all wood, and a plank is a quarter of a log. Each tree species burns for its own time ([Woods](Materials.md#woods)); the table gives the range. Nether stems and other mods' planks don't burn. Each one has its own **flame temperature** and burn time:
 
 | Fuel | Flame | Fully blown | Lasts | Varies by |
 | --- | --- | --- | --- | --- |
@@ -40,28 +40,28 @@ Only real fuels burn here, and an item burns because of what it's *made of*: log
 | Block of Coal | 1180 Tu | 1770 Tu | 18 min | 10% |
 | Blaze Powder | 2000 Tu | 3000 Tu | 20 s | 12% |
 
-**Blaze powder is oxygen-poor**: the figures above are what it makes *with an oxidiser*. In plain air it only smoulders, at 40% of the flame temperature and half the time (800 Tu for 10 s). A [Blaze Rod](Vanilla_Changes.md#blaze-powder-and-blaze-rods) is not a fuel; grind it to powder first. Two oxidisers:
+**Blaze powder is oxygen-poor**: the figures above are what it makes *with an oxidizer*. In plain air it only smolders, at 40% of the flame temperature and half the time (800 Tu for 10 s). A [Blaze Rod](Vanilla_Changes.md#blaze-powder-and-blaze-rods) is not a fuel; grind it to powder first. Two oxidizers:
 
 - **Oxygen gas.** Pipe oxygen (or a bucket) into the Firebox's tank (500 mB). Each pinch of powder lit takes 25 mB and burns full strength for its full time.
 - **Saltpetre.** Put a piece of saltpetre in the Firebox (the same click as fuel: it goes in its own slot). Each pinch of powder lit uses one and burns at full strength for half its time, a short violent burn.
 
-With neither, the powder smoulders. Self-fired vessels have no oxidiser input, so blaze powder in one only smoulders. Nothing is damaged by a smouldering fuel.
+With neither, the powder smolders. Self-fired vessels have no oxidizer input, so blaze powder in one only smolders.
 
 Wood fires are too cool for any metalwork. Coal and charcoal will melt copper (1085 Tu) and gold (1064 Tu) but **won't reach steel** (1350 Tu) on their own.
 
-**Every piece of fuel burns a little differently.** Each piece runs a bit hotter or cooler than the last, for its whole burn, so you'll notice good and bad batches.
+Each piece of fuel runs a bit hotter or cooler than the last for its whole burn, by up to the **Varies by** figure.
 
 ## Air
 
-A [Powered Bellows](Powered_Bellows.md) touching the firebox makes the fire up to **1.5× as hot**; a [Hand Bellows](Hand_Bellows.md) you squeeze yourself gets it about halfway. It doesn't make the fuel last longer. Air raises the fire *relative to the fuel*, so a cool fuel blown hard is still a fairly cool fire. Charcoal plus a bellows is how you reach steel temperatures, and fully blown it's 1830 Tu: well past where iron burns. The trick is knowing when to stop blowing.
+A [Powered Bellows](Powered_Bellows.md) touching the firebox makes the fire up to **1.5× as hot**; a [Hand Bellows](Hand_Bellows.md) you squeeze yourself gets it about halfway. Burn time stays the same. Air raises the fire *relative to the fuel*, so a cool fuel blown hard is still a fairly cool fire. Charcoal plus a bellows is how you reach steel temperatures, and fully blown it's 1830 Tu, well past where iron burns, so ease off the bellows in time.
 
-A fuel that **brings its own oxygen** (one whose material carries more oxidizer than it needs) burns as if it were being blown on, even with no bellows: the firebox reads the fuel's oxygen balance as well as the air. Ordinary fuels carry none.
+A fuel that **brings its own oxygen** (one whose material carries more oxidizer than it needs) burns as if it were being blown on, even with no bellows: the firebox reads the fuel's oxygen balance as well as the air.
 
 The firebox holds a little air: about **half a second** of full burn. A full fire uses 4 mB of air a tick in each box.
 
 ## Lava instead
 
-You can skip the firebox and put a crucible or boiler straight over **lava**. It's a fixed, perfectly steady fire, but it's not hot enough for steel and you can't blow it hotter.
+You can skip the firebox and put a crucible or boiler straight over **lava**. It's a fixed, steady fire, but it's not hot enough for steel and you can't blow it hotter.
 
 ## Stoker
 

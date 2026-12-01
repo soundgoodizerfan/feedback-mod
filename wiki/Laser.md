@@ -8,8 +8,6 @@ A pumped-crystal laser. A crystal that lases sits inside it; powered, it measure
 feedback:laser
 ```
 
-The lens is the beam's exit, the tubes are the flash lamps that pump the crystal, and the wire is the pump's supply. It takes no circuit: it has no figure for one to set.
-
 ## Using it
 
 - **Place it facing the way you look.** The beam leaves the front face.
@@ -28,10 +26,10 @@ A beam puts energy into the block it hits, and a clearer crystal puts in more. W
 
 Anything living in the beam takes fire damage and burns.
 
-A made part lying in the beam while it fires is marked: its axes are stamped exact, as [Calipers](Instruments.md#calipers) would stamp them by hand, with a spark where it happens. Marking needs no instrument in your inventory.
+A made part lying in the beam while it fires is marked: its axes are stamped exact, as [Calipers](Instruments.md#calipers) would stamp them by hand, with a spark where it happens. It works without Calipers in your inventory.
 
 ## The crystal
 
-The crystal turns the share of the pump it does not emit into heat, more the less clear it is, and sheds that heat only while the beam is off. Fired too long, it cracks and is lost, with a sound. The housing is never harmed. A hard cut is therefore made in pulses: fire, let it cool, fire again; the energy already put into a block stays while the beam rests. A clearer crystal runs longer before it cracks.
+The crystal turns the share of the pump it does not emit into heat, more the less clear it is, and sheds that heat only while the beam is off. Fired too long, it cracks and is lost, with a sound. The laser block survives. A hard cut is therefore made in pulses: fire, let it cool, fire again; the energy already put into a block stays while the beam rests. A clearer crystal runs longer before it cracks.
 
 The beam is drawn in the color of the crystal's material.

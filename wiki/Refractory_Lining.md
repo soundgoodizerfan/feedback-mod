@@ -1,6 +1,6 @@
 # Refractory Lining
 
-A thicker brick wall that you fit inside a [Crucible](Crucible.md) or a furnace (see [Furnaces](Furnaces.md)). It makes the crucible **heat up and cool down more slowly**. It does **not** make it any hotter.
+A thicker brick wall that you fit inside a [Crucible](Crucible.md) or a furnace (see [Furnaces](Furnaces.md)). It makes the crucible **heat up and cool down more slowly**.
 
 ## Crafting
 
@@ -21,7 +21,7 @@ A lined crucible behaves like a heavier crucible:
 - **Steadier.** Short flickers in the fire barely show up in the crucible's temperature. That helps a lot with processes that go wrong if the temperature swings or climbs too fast.
 - **Slower to respond to a thermostat.** A [Bimetallic Strip](Bimetallic_Strip.md) or [Controller](Controller.md) driving it will overshoot a bit more, because the crucible keeps rising after the heat is cut.
 
-What it **won't** do is raise the crucible's final temperature. A crucible still settles just under the temperature of the fire beneath it, lined or not. To get hotter you need a hotter fire. See [Powered Bellows](Powered_Bellows.md).
+The crucible's final temperature is set by its fire: lined or bare, it settles just under the temperature of the fire beneath it. To get hotter, use a hotter fire. See [Powered Bellows](Powered_Bellows.md).
 
 ## Light vs. heavy crucibles
 
@@ -29,5 +29,5 @@ On a **light crucible** (few slots, a thin wall) the difference is dramatic: it 
 
 ## When to use it
 
-- **Yes:** long holds at a steady temperature, or jobs that are ruined by heating too fast.
-- **No:** jobs where you need the crucible to get hot *quickly*, or to cool down fast between batches. Leave a light crucible bare for those.
+- A lining suits long holds at a steady temperature and jobs that are ruined by heating too fast.
+- It slows jobs where the crucible must heat quickly or cool fast between batches.

@@ -1,6 +1,6 @@
 # Chromium
 
-Chromium is a very hard, brittle, corrosion-proof metal. Alone it is little use; alloyed it makes steel stainless. It belongs to the Alloy [age](Ages.md).
+Chromium is a very hard, brittle, corrosion-proof metal. It is mostly used in alloys, and it makes steel stainless. It belongs to the Alloy [age](Ages.md).
 
 ## Getting it
 
@@ -20,7 +20,7 @@ Its ore is chromite (70% chromium): Overworld y -48 to 16 in the mafic complex, 
 | Conductivity | 0.13 |
 | Corrosion resistance | 1 |
 
-Chromium is harder than steel and does not corrode, but its toughness of 3 is very low, so it is alloyed rather than worked.
+Chromium is harder than steel and does not corrode, but its toughness of 3 is very low, so it is mainly alloyed.
 
 ## What it is used in
 

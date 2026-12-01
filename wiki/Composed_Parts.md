@@ -8,27 +8,27 @@ When a part has a slot you choose, the part bench shows **one more stock slot** 
 
 | Slot | On | What it does |
 | --- | --- | --- |
-| **Edge** | blade, axe, hoe, hammer head, pickaxe, shovel, sickle, file head, saw blade, shears blade | A harder material inlaid along the cutting edge of a softer body: the katana trick. The edge sets how well it bites; the body behind it sets how well it holds. |
+| **Edge** | blade, axe, hoe, hammer head, pickaxe, shovel, sickle, file head, saw blade, shears blade | A harder material inlaid along the cutting edge of a softer body. The edge sets how well it bites; the body behind it sets how well it holds. |
 | **Lens** | gun sight, pulse gun sight, suit optic module | The glass of a scope. Its clarity decides how much light the scope loses at its zoom. |
 | **Media** | suit filter module | The porous packing of a cartridge, charcoal or brick. How open it is decides how strongly the filter works. |
 | **Jacket** | gun barrel | A second layer around the liner. A jacket of a damping material (sculk) steadies the spread, cold and hot. |
-| **Anode and cathode** | battery plates, galvanic cell anode | The two electrodes, each of its own metal. A battery cell holds the mean of the pair's charge per ingot; a galvanic cell's current follows the gap between the two metals' electrode potentials. |
+| **Anode and cathode** | battery plates, galvanic cell anode | The two electrodes, each of its own metal. A battery cell's charge per ingot depends on the pair ([Battery](Battery.md)); a galvanic cell's current follows the gap between the two metals' electrode potentials. |
 | **Back** | bow limbs, crossbow prod | A backing on the limb: its stiffness joins the core's by share, so a stiffer back draws harder and shoots faster. |
 | **Balls** | bearings (in the [Dynamotor](Dynamotor.md)) | The friction of the balls scales the bearing's drag. |
 | **Wrap** | gun grip | The wrap sets the hold. |
 | **Padding** | bed mattress | The padding sets the [comfort and warmth](Bed.md). |
 
-A slot you choose only counts when something is in it. Mass uses the main material across the whole part.
+Mass uses the main material across the whole part.
 
 Each slot accepts stock by shape and by property; see [What a Part Slot Takes](What_a_Part_Slot_Takes.md).
 
 ## Fixed materials
 
-Most other parts carry a slot whose material is fixed: the lining of a boiler, vessel or tank, the valves of a cylinder head, the surface of a machine part or fitting, the leather wrap of a binding, pommel or tip, the facing of a shield, the pad of a stock. You never pick it and it asks for no extra stock slot; it takes a share of the same stock you already put in.
+Most other parts carry a slot whose material is fixed: the lining of a boiler, vessel or tank, the valves of a cylinder head, the surface of a machine part or fitting, the leather wrap of a binding, pommel or tip, the facing of a shield, the pad of a stock. It takes a share of the stock you put in, with no extra stock slot.
 
 ## Axes in place of variants
 
-Counts and sizes are **axes**, set with a stepper on the Blueprint Table, rather than separate shapes: engine cylinders and compression, propeller blades and pitch, transmission gears, dynamotor size and turns, vial volume, backpack capacity, binding wraps, pommel weight, tip thickness, hand crank arm length, fuse delay, flywheel rim mass, shield rim width, beam lens count, battery cell size and cell count, blade length, width, thickness, tines and barb, hammer head size and edge length, and the one setting of each suit module attachment (see [Exosuit](Exosuit.md#upgrade-modules)). See [Armor](Armor.md#axes-aiming-and-names) for how aiming works. The [Telescope](Telescope.md) is three parts put together in a crafting grid, each with its own axes.
+Counts and sizes are **axes**, set with a stepper on the Blueprint Table: engine cylinders and compression, propeller blades and pitch, transmission gears, dynamotor size and turns, vial volume, backpack capacity, binding wraps, pommel weight, tip thickness, hand crank arm length, fuse delay, flywheel rim mass, shield rim width, beam lens count, battery cell size and cell count, blade length, width, thickness, tines and barb, hammer head size and edge length, and the one setting of each suit module attachment (see [Exosuit](Exosuit.md#upgrade-modules)). See [Armor](Armor.md#axes-aiming-and-names) for how aiming works. The [Telescope](Telescope.md) is three parts put together in a crafting grid, each with its own axes.
 
 ## How a part looks
 

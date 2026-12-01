@@ -33,7 +33,7 @@ Put a bellows against it and run the bellows. Air builds up inside: **1 Pu is th
 
 | Pressure | What happens |
 | --- | --- |
-| up to the danger line | nothing, however long it sits there |
+| up to the danger line | safe, however long it sits there |
 | above the danger line | each tick there's a chance it **explodes**, climbing the further over it is |
 | at the critical pressure | it **explodes** |
 
@@ -43,7 +43,7 @@ The [Boiler](Boiler.md) follows the same ladder.
 
 ## Addons
 
-An addon is an optional extra part made from raw stock, added when you assemble the vessel or afterward on the Engineering Table's [Fit tab](Engineering_Table.md#fit-tab). The vessel works without either; each only adds.
+An addon is an optional extra part made from raw stock, added when you assemble the vessel or afterward on the Engineering Table's [Fit tab](Engineering_Table.md#fit-tab).
 
 | Addon | Stock | What it does |
 | --- | --- | --- |
@@ -52,11 +52,11 @@ An addon is an optional extra part made from raw stock, added when you assemble 
 
 ## Canning
 
-Set the vessel on a [Firebox](Firebox.md) (or lava) and it can sterilize jars of food (see [Food](Food.md)). Right click with a jarred food to put one in (up to four); sneak with an empty hand to take the last one out; breaking the vessel drops them. Pressure raises the boiling point, so with a fire under it the inside climbs past the 100 Tu a pot tops out at, up to 6 Tu for each Pu. Sterilising needs 116 Tu, which about 2.7 Pu and a fire that hot give. Keep that under the vessel's danger line: pump to the working window, not to the limit. A jar of food is not a hazard, and jars do not change when the vessel bursts.
+Set the vessel on a [Firebox](Firebox.md) (or lava) and it can sterilize jars of food (see [Food](Food.md)). Right click with a jarred food to put one in (up to four); sneak with an empty hand to take the last one out; breaking the vessel drops them. Pressure raises the boiling point, so with a fire under it the inside climbs past the 100 Tu a pot tops out at, up to 6 Tu for each Pu. Sterilizing needs 116 Tu, which about 2.7 Pu and a fire that hot give. That pressure has to sit under the vessel's danger line. Jars are unchanged when the vessel bursts.
 
-Nothing draws the stored air back out, and no instrument reads its pressure. It's mostly a demonstration that equipment can be pushed past its limits, and a reason to put a [Valve](Valve.md) or [Clutch](Clutch.md) on a bellows line.
+Stored air leaves only by leaking or through a relief valve, and no instrument reads the pressure. A [Valve](Valve.md) or [Clutch](Clutch.md) on the bellows line stops the pumping.
 
-With Jade, the vessel shows its inside temperature (read as a thermometer would), how many jars it holds, how many are sealed or gone mushy, and how far the slowest jar is from sealing (in words; the exact percentage only at the truth tier). A jar not yet sealed says *Partly sterilized* in its tooltip once heating has begun.
+With Jade, the vessel shows its inside temperature (read as a thermometer would), how many jars it holds, how many are sealed or gone mushy, and how far the slowest jar is from sealing (in words; the exact percentage only at the truth tier). An unsealed jar says *Partly sterilized* in its tooltip once heating has begun.
 
 ## Attunements
 

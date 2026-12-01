@@ -10,9 +10,9 @@ feedback:carrier
 
 ## Using it
 
-You do not fill a carrier by hand. Stock carriers in a [Tube Station](Tube_Station.md): the station packs items into one, stamps its address, and sends it into the tube. A carrier arriving at a station is emptied into the station's output.
+A [Tube Station](Tube_Station.md) fills carriers. Stock carriers in it: the station packs items into one, stamps its address, and sends it into the tube. A carrier arriving at a station is emptied into the station's output.
 
-The address is a dye color. Junctions read it and nothing else, never the contents. A heavy load slows a carrier.
+The address is a dye color. Junctions route by the address alone, whatever the contents. A heavy load slows a carrier.
 
 ## Dyeing
 
@@ -20,7 +20,7 @@ Dyeing a carrier of any kind in the crafting grid sets the dye's color as its ad
 
 ## Magnetic Carrier
 
-A carrier with a magnetic plate. A [Linear Motor Ring](Pneumatic_Tube.md#linear-motor-ring) drives it through a tube block at twice the speed; it otherwise rides like a plain carrier.
+A carrier with a magnetic plate. A [Linear Motor Ring](Pneumatic_Tube.md#linear-motor-ring) drives it through a tube block at twice the speed; elsewhere it rides like a plain carrier.
 
 ```recipe
 feedback:magnetic_carrier

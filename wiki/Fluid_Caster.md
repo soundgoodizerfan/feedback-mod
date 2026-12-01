@@ -83,12 +83,12 @@ The tooltip names what the tank holds and how many mB, and says when it is under
 
 ## Using it
 
-Hold **left click** to open the valve; release to close it. A stream with nothing to throw, or with no pressure behind it, gives a dry click. The only fire mode is held-open.
+Hold **left click** to open the valve; release to close it. A stream with nothing to throw, or with no pressure behind it, gives a dry click.
 
 The push comes in one of two ways, set by whether a pump is fitted.
 
 - **No pump: a pressurized tank.** The tank's gauge pressure throws the stream. The pressure falls as the tank empties, because the gas has more room, so the stream weakens and shortens. The **reload key** works the tank's own air pump and raises the pressure; it climbs faster the fuller the tank is.
-- **With a hand pump: a steady head.** The **reload key** is a pump stroke. Each stroke primes the stream for a while at a steady pressure, whatever the gauge says; strokes add up to a limit. A pump never drives harder than the walls hold.
+- **With a hand pump: a steady head.** The **reload key** is a pump stroke. Each stroke primes the stream for a while at a steady pressure, independent of the gauge; strokes add up to a limit. A pump drives no harder than the walls hold.
 - **With an electric pump: a motor.** Holding left click spins the motor up in about half a second, then it holds the stream at a steady head for as long as you hold. The reload key does nothing. A bigger motor in a stronger metal holds a higher head, still kept under what the walls hold.
 
 ### Seating a cell
@@ -99,12 +99,12 @@ A denser fluid leaves slower at the same pressure. A wide bore empties the tank 
 
 ## What the stream does
 
-Every effect is read from the fluid's own figures (temperature, flash point, thickness, toxicity, corrosivity, radioactivity), not its name. A fluid can do several things at once.
+The fluid's temperature, flash point, thickness, toxicity, corrosivity and radioactivity set the effects. A fluid can do several things at once.
 
 - **Hot** fluid (over **55 Tu**) scalds what it hits; the hotter and heavier the flow, the more. At **250 Tu** or over (lava, molten metal) it also sets the target alight.
 - **Cold** fluid (**0 Tu** or under) chills what it hits, building frost faster the colder it is. Well under 0 Tu it freezes flesh outright.
 - A fluid that **burns** (it has a flash point it is at or over) lights from an open flame in the stream's path: fire, lava, a burning body, or you alight. A lit stream sets bodies alight for as long as it burns, from 3 to 15 seconds, longer and harder the hotter its flame, and starts fires where it lands.
-- An **oxidiser** (oxygen, air, liquid oxygen, liquid air) does not burn itself and leaves no vapor a flame sets off. A flame in its path (the pilot flame, a fire, a burning wielder) makes the stream flare: bodies in it take fire damage and are set alight for longer, and bodies already alight flare too. The more oxygen the fluid carries, the stronger the flare; argon or other inert filler in it dilutes the flare.
+- An **oxidizer** (oxygen, air, liquid oxygen, liquid air) does not burn itself and leaves no vapor a flame sets off. A flame in its path (the pilot flame, a fire, a burning wielder) makes the stream flare: bodies in it take fire damage and are set alight for longer, and bodies already alight flare too. The more oxygen the fluid carries, the stronger the flare; argon or other inert filler in it dilutes the flare.
 - **Water** puts out burning bodies and fires, douses lit blocks, waters farmland and fills a cauldron a level at a time. Creatures that hate water are hurt.
 - A **thick** fluid (viscosity 5 or more) clings to what it hits and slows it; the thicker, the slower.
 - An **acid or a base** burns flesh as chemical burn and bites the armor of what it hits. How hard depends on the fluid's **corrosivity**, its pH distance from neutral (see [Materials](Materials.md#heat-and-other-figures)). Hydrofluoric acid is a weaker acid than most but very toxic.
@@ -112,35 +112,34 @@ Every effect is read from the fluid's own figures (temperature, flash point, thi
 - A **radioactive** fluid (uranyl sulfate, thorium hydroxide) withers what it hits and outlines it with a glow.
 - A **spatially unstable** fluid hops whatever stands near it from place to place.
 - A heavy, fast flow **shoves** what it hits, like a fire hose. A fast, dense stream also **cuts**.
-- A stream of a fluid with no color of its own takes the average color of the fluid's texture.
 - A **potion** gives its effect to each body in the stream, and acts where it lands; see [Sprayed from a fluid caster](Thrown_and_Imbued_Potions.md#sprayed-from-a-fluid-caster).
 - A **container** the stream lands on (a tank or other fluid block) takes the fluid in.
 - An **atomiser** leaves a vapor cloud where the stream lands or runs out; a fluid that burns makes a cloud a flame can set off. See [Hazards](Hazards.md).
 
 ### Gases
 
-A fluid hotter than its boiling point leaves the nozzle as a gas. It makes no ribbon and does not shove. A toxic gas leaves a lingering poison cloud where it goes; a gas that burns leaves a vapor that a flame sets off. See [Fume clouds](Hazards.md#fume-clouds).
+A fluid hotter than its boiling point leaves the nozzle as a gas. It does not shove. A toxic gas leaves a lingering poison cloud where it goes; a gas that burns leaves a vapor that a flame sets off. See [Fume clouds](Hazards.md#fume-clouds).
 
-Nothing places a fluid block in the world.
+A stream leaves no fluid blocks in the world.
 
 ### Pilot
 
 Tap the **Gun option** key (**V** by default) with a piloted caster in hand to turn the pilot flame off or on; the action bar reads *Pilot flame: lit* or *Pilot flame: out*. With the pilot out there is no flame at the nozzle and no trickle drawn from the tank.
 
-The pilot is lit only while the valve is open, the tank's fluid burns or is an oxidiser, and the muzzle is not under water; closing the valve puts it out. While lit it shows as a small flame at the nozzle and draws a trickle from the tank, more through a wider orifice. It counts as an open flame in the stream's path, so a burning stream, a body set alight, fires and a vapor cloud going off all follow as above.
+The pilot is lit only while the valve is open, the tank's fluid burns or is an oxidizer, and the muzzle is not under water; closing the valve puts it out. While lit it shows as a small flame at the nozzle and draws a trickle from the tank, more through a wider orifice. It counts as an open flame in the stream's path, so a burning stream, a body set alight, fires and a vapor cloud going off all follow as above.
 
 Its tip also lights a campfire or a candle, starts a fire beside a flammable block where the game's fire spread allows it, and sets off a flammable block the tip is inside, about four times a second.
 
 ## How the stream looks
 
-The stream is drawn from the fluid and the nozzle, so you can read what is in the tank and how hard it is driven from the spray.
+The spray's look follows the fluid, the nozzle and the pressure.
 
 - **Liquid** leaves as droplets in a cone and falls in an arc. A weakly driven gun sags and drops its stream short. A wider spread makes smaller droplets; a thicker fluid makes bigger ones. A hard-driven jet keeps a bright core near the nozzle.
 - **Gas and mist** leave as soft puffs that slow as they go.
-- **Burning fuel** is a billowing flame that runs white-yellow, then orange, then red, with a rim of soot, and glows where it lands. The flame is drawn with a flickering shader; the **shaderFlame** setting in the mod's client config (on by default) turns it off, and a shader that fails to load leaves the plain flame. A cooler fuel leaves more soot; a hotter one burns whiter.
+- **Burning fuel** is a billowing flame that runs white-yellow, then orange, then red, with a rim of soot, and glows where it lands. The flame is drawn with a flickering shader; the **shaderFlame** setting in the mod's client config (on by default) turns it off, leaving the plain flame. A cooler fuel leaves more soot; a hotter one burns whiter.
 - **Cold fluid** (0 Tu or under) is pale, trails fog and leaves frost motes where it lands.
 - **A potion** sparkles.
-- **An oxidiser** with a flame in its path whitens as the drops fly.
+- **An oxidizer** with a flame in its path whitens as the drops fly.
 
 A stream 48 blocks or more away is drawn as a bare strip. A lower **Particles** setting in the video options thins the droplets.
 
@@ -152,7 +151,7 @@ The caster is safe when the fluid and the pressure suit its parts. See [Hazards]
 - **Corrosive fluid** eats the tank, valve and nozzle, the weakest of them first, both in the tank and as it flows.
 - **Hot fluid.** A fluid hotter than the tank's metal can take wears the walls; one at the metal's melting point lets the tank go.
 - **Dry pump.** A pump stroked with an empty tank heats and wears. An electric pump held on with an empty tank wears the same way and spends no charge.
-- **Flashback.** A burning stream of a fluid that gives off vapor, through a bore of **6 mm** or more, with the flame near the muzzle (a lit pilot is such a flame, and runs back about once in 25 ticks of flow), runs back into the tank: the tank loses half its fluid and its pressure, the gun wears, and you take fire damage and are set alight. A narrower bore stays safe.
+- **Flashback.** A burning stream of a fluid that gives off vapor, through a bore of **6 mm** or more, with the flame near the muzzle (a lit pilot is such a flame, and runs back on average about once every 1.25 seconds of flow), runs back into the tank: the tank loses half its fluid and its pressure, the gun wears, and you take fire damage and are set alight. A narrower bore stays safe.
 - **Hot fluid and the pilot.** A fluid hotter than the pilot's metal can take slowly wears the gun.
 
 A worn caster loses some of its push.

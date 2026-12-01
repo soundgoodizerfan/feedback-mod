@@ -33,6 +33,6 @@ A bigger crystal is steadier and carries less; a narrower cut separates more cha
 
 - A [Controller](Controller.md#circuit-slot), [Electric Controller](Electric_Controller.md#circuit-slot) or [Computer](Electric_Controller.md#circuit-slot) steps more evenly and reads steadier.
 - A [Data Port](Data_Port.md#circuit) takes the circuit for bandwidth.
-- The host works without a Resonator; it is steadier and carries more with one.
+- A Resonator is optional on every host.
 
 See [Lattice](Lattice.md) for the circuit element that remembers.

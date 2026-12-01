@@ -1,6 +1,6 @@
 # Fractionating Column
 
-Splits [crude oil](Oil.md#crude-oil) into naphtha, kerosene and diesel by boiling it at the bottom and letting the vapor climb through trays that are colder the higher they sit. A reboiler at the bottom, one or more trays above it, and optionally a [Condenser](Condenser.md) on top: stack them upward and they join into one column on their own. There is no controller block.
+Splits [crude oil](Oil.md#crude-oil) into naphtha, kerosene and diesel by boiling it at the bottom and letting the vapor climb through trays that are colder the higher they sit. A reboiler at the bottom, one or more trays above it, and optionally a [Condenser](Condenser.md) on top: stack them upward and they join into one column on their own.
 
 ## Building it
 
@@ -16,8 +16,8 @@ A column with a single tray works, but smears its cuts. A column with no condens
 
 The base of the column. Like a [Boiler](Boiler.md) it takes heat from **below**: a [Firebox](Firebox.md), lava, or a [Heating Coil](Heating_Coil.md). It holds **4,000 mB** of crude.
 
-- **Feed it** with a bucket (right-click), a [Pipe](Pipe.md), or a [Pump](Pump.md). It also reaches for crude from any neighbor at its sides and underneath, the way a [Steam Engine](Steam_Engine.md) reaches for steam. It only accepts a crude: water or anything else that is not boiled in cuts is refused.
-- **Steam cleans the trays.** Steam pumped into the reboiler is not stored. While the reboiler is under **420 Tu** it lifts coke off every tray.
+- **Feed it** with a bucket (right-click), a [Pipe](Pipe.md), or a [Pump](Pump.md). It also reaches for crude from any neighbor at its sides and underneath, the way a [Steam Engine](Steam_Engine.md) reaches for steam. It accepts only crude; water is boiled in a [Boiler](Boiler.md).
+- **Steam cleans the trays.** Steam pumped into the reboiler is spent on cleaning: while the reboiler is under **420 Tu** it lifts coke off every tray.
 - The heavy bottoms stay in the reboiler while it still has lights to boil; only the light cuts leave. Once the lights are boiled off, the spent bottoms drain out of the reboiler through a pipe.
 - Each cut starts boiling once the reboiler passes its boiling point: **naphtha 100 Tu, kerosene 180 Tu, diesel 300 Tu**. A hotter reboiler makes every tray hotter, so every cut moves heavier.
 
@@ -39,7 +39,7 @@ More reflux trades throughput for cleaner cuts.
 
 Each tray is a cut point. The vapor rising from the reboiler meets the tray at a temperature: the column is a straight line from the reboiler's temperature at the bottom to the condenser's body temperature at the top (with no condenser, the top sits halfway between the reboiler and the air). A tray **colder than a cut's boiling point** holds back part of that cut as liquid and lets the rest rise to the next tray.
 
-The liquid a tray catches collects in its **draw tank (1,000 mB)** and is pushed out sideways, up to 40 mB a tick, into any fluid block beside it: a [Pipe](Pipe.md), a [Pump](Pump.md), a tank. Nothing can be put into a tray from outside. **Right-click** a tray with an empty hand to read its condition and what it is drawing.
+The liquid a tray catches collects in its **draw tank (1,000 mB)** and is pushed out sideways, up to 40 mB a tick, into any fluid block beside it: a [Pipe](Pipe.md), a [Pump](Pump.md), a tank. A tray only gives liquid out. **Right-click** a tray with an empty hand to read its condition and what it is drawing.
 
 ### Building a tray
 
@@ -59,7 +59,7 @@ The sharper the tray the less it flows. Vapor a tray cannot take rides up to the
 
 ### Coke
 
-A tray hotter than **420 Tu** cokes up, faster for a heavier feed and faster the hotter it runs. Coke lowers both what the tray holds back and what it can take, down to nothing. Running correctly never cokes a tray: only running it too hot does. Clear it with steam through the reboiler (once the reboiler is cooler than 420 Tu).
+A tray hotter than **420 Tu** cokes up, faster for a heavier feed and faster the hotter it runs. Coke lowers both what the tray holds back and what it can take, down to nothing. Clear it with steam through the reboiler (once the reboiler is cooler than 420 Tu).
 
 ## Echo crude
 
@@ -77,5 +77,4 @@ The reboiler also takes **Raw Spatial Slurry** ([Liquid Teleportant](Liquid_Tele
 
 ## Notes
 
-- The column does nothing for time spent unloaded.
-- Water is not a crude, and is boiled in a [Boiler](Boiler.md).
+- The column pauses while its chunk is unloaded.

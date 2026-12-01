@@ -1,12 +1,12 @@
 # Ammunition
 
-There's no "9 mm round" item that you craft. A cartridge is made of up to three things:
+A cartridge is assembled from:
 
 - a **case**, made of some metal
 - a **charge**: powder
 - a **projectile**: a bullet, or a nugget for [shot](#shot-shells), with an optional **core** inside a bullet
 
-You can also add a **payload** if you like. You put these together at the [Reloading Press](Reloading_Press.md), at whatever size (bore) you set the press to. A gun takes any cartridge that fits its bore, whoever made it and whatever it's made of.
+You can also add a **payload** if you like. You put these together at the [Reloading Press](Reloading_Press.md), at whatever size (bore) you set the press to. A gun takes any cartridge that fits its bore.
 
 Hover over a cartridge to see what it is: size, case metal, bullet metal, what's in the charge and how much pressure it makes against what the case can hold. The tooltip also names the load: **light** (under 50% of the case's rating), **standard**, **heavy (+P)** (from 85%) or **over its case's rating** (shown red). Hold Shift for the thresholds. More powder in the press is a heavier load. A load under a tenth of the gun's chamber rating [lodges in the bore](Guns.md#squibs).
 
@@ -41,7 +41,7 @@ feedback:bullet_mold
 
 ### Bullet shapes
 
-A bullet has a shape. Each shape trades one thing for another and none is best; figures are against a plain round-nose bullet of the same metal.
+A bullet has a shape. Figures are against a plain round-nose bullet of the same metal.
 
 | Shape | Drag | Hurt | Armor and stone | Glass | Glances off | Bore wear |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -83,9 +83,9 @@ Two advancements belong to rubber rounds:
 
 ## Charges
 
-The charge is loose powder. The press takes **everything** in its charge slots, so the size of the stack you put in is how much powder goes into the round. A case holds only as much charge as its room allows, and the room grows quickly with the bore: **at most 3** items at 5 mm, **8** at 9 mm, **12** at 12 mm and **27** at 20 mm, never more than **40**. The "standard" charge the spec sheets are read against grows with it: about **2** at 5 mm, **4** at 9 mm, **6** at 12 mm and **13** at 20 mm. The same count in a wider case makes less pressure, because the powder has more room.
+The charge is loose powder. The press takes **everything** in its charge slots, so the size of the stack you put in is how much powder goes into the round. A case holds only as much charge as its room allows, and the room grows quickly with the bore: **at most 3** items at 5 mm, **8** at 9 mm, **12** at 12 mm and **27** at 20 mm, up to a ceiling of **40**. The "standard" charge the spec sheets are read against grows with it: about **2** at 5 mm, **4** at 9 mm, **6** at 12 mm and **13** at 20 mm. The same count in a wider case makes less pressure, because the powder has more room.
 
-The powder also caps what a shot can do. A wider bore or a longer barrel could throw a bullet harder, but never with more energy than the powder holds, so a big gun costs a lot of powder.
+The powder's energy also caps a shot, however wide the bore or long the barrel, so a big gun costs a lot of powder.
 
 **More charge means more pressure.** More pressure means a faster bullet, but too much is dangerous to the gun and to you. See [Overpressure](Guns.md#overpressure).
 
@@ -111,7 +111,7 @@ A powder made from clay or charcoal soaked in nitroglycerin ([Chemicals](Chemica
 
 ### Blaze Powder
 
-**2.25 Pu per item**, three times gunpowder, but it's pure fuel. On its own it **barely burns**, because there's nothing in it to burn *with*: a blaze-only round gives about a tenth of its pressure.
+**2.25 Pu per item**, three times gunpowder, but it's pure fuel. On its own it **barely burns**, because it carries no oxygen: a blaze-only round gives about a tenth of its pressure.
 
 ### Blends
 
@@ -166,9 +166,9 @@ The **payload** slot is optional. Whatever you put there is carried in the bulle
 | **Siphon** (sculk) | A kill with it yields a little extra experience. |
 | A brewed **potion** (any bottle that isn't a dud) | **Potion round**: the potion is sealed in a glass vial in the bullet and let go where the round lands, as a [thrown bottle](Thrown_and_Imbued_Potions.md) lets it go, over half the reach. It breaks on the first thing the round meets, and its strength fades on its own clock like any potion's, so an old round is a weak one. The bottle is used up. |
 | A lump of something sticky (**slime ball**, **magma cream**, red mud) | **Anchor round**: glues what it hits to the spot for 5 s (Slowness VIII). Slime also **bounces** (below). |
-| A strand of **string** (or any fibrous thread) | **Tether round**: trails a line to the hit. A creature is reeled to you, and if the round hits a block it reels *you* to the block, a grapple with no hook. The pull is stronger the further away it is, up to a cap. |
-| A **seed** (any item that plants a crop) | **Seed round**: planted on the farmland the round lands on, if the crop can stand there. The round is the seed spent. |
-| Slime (**bounce**) fired at a surface within 4 blocks | **Recoil cancel**: the moment you pull the trigger it throws you *backwards along your aim*, a rocket jump with a pellet. Aim down at your feet and you go up; aim straight ahead and you go back. Nothing within 4 blocks in line, nothing to push off. |
+| A strand of **string** (or any fibrous thread) | **Tether round**: trails a line to the hit. A creature is reeled to you, and if the round hits a block it reels *you* to the block. The pull is stronger the further away it is, up to a cap. |
+| A **seed** (any item that plants a crop) | **Seed round**: planted on the farmland the round lands on, if the crop can stand there. The round uses up the seed. |
+| Slime (**bounce**) fired at a surface within 4 blocks | **Recoil cancel**: the moment you pull the trigger it throws you *backwards along your aim*. Aim down at your feet and you go up; aim straight ahead and you go back. It needs a surface within 4 blocks along your aim. |
 
 ## Shells and rockets
 

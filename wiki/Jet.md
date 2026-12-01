@@ -34,7 +34,7 @@ Thrust is the air the jet swallows times how much faster the exhaust leaves than
 
 ## Misuse and hazards
 
-Misuse only wears the jet, down to **20% condition** with thrust falling with it; it never destroys it. See [Hazards](Hazards.md).
+Misuse wears the jet down to as low as **20% condition**, and thrust falls with it. See [Hazards](Hazards.md).
 
 - A flame hotter than the **blades**, the **liner** or the **afterburner** metal stands.
 - **Compressor tips** faster than their metal holds.

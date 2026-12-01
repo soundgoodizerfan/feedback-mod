@@ -1,6 +1,6 @@
 # Tungsten
 
-Tungsten is the metal with the highest melting point: dense, very hard and strong, and not tough. It is made by leaching wolframite and precipitating the metal. It belongs to the Alloy [age](Ages.md).
+Tungsten is the metal with the highest melting point: dense, very hard and strong, with low toughness. It is made by leaching wolframite and precipitating the metal. It belongs to the Alloy [age](Ages.md).
 
 ## Getting it
 
@@ -21,7 +21,7 @@ Tungsten is the metal with the highest melting point: dense, very hard and stron
 | Conductivity | 0.31 |
 | Corrosion resistance | 0.9 |
 
-Tungsten is nearly as dense as gold and has the highest melting point of any metal. Its toughness is low. A blow must beat its hardness of 34 before it works at all ([Metalworking](Metalworking.md)). It expands very little when warmed.
+Tungsten is nearly as dense as gold. A blow must beat its hardness of 34 before it works at all ([Metalworking](Metalworking.md)). It expands very little when warmed.
 
 ## What it is used in
 

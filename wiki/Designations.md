@@ -1,10 +1,10 @@
 # Designations
 
-A **designation** is the name a finished thing earns from what it is made of and how it is built. A gun is a revolver, an axe and a blade on one haft are a halberd, a bowl of broth and noodles is a ramen. Nothing is chosen from a menu: the name is read off the finished item by rule, the moment it exists, so a build that nobody planned can still turn out to be a known thing.
+A **designation** is the name a finished thing earns from what it is made of and how it is built. A gun is a revolver, an axe and a blade on one haft are a halberd, a bowl of broth and noodles is a ramen. The finished item is named by the rules below.
 
-A designation never changes what an item does. The perks come only from the parts, the bands and the shapes; a name is how you and the game call it. You can write your own name on a blueprint at the [Blueprint Table](Blueprint_Table.md).
+A designation is a name only: an item's perks come from its parts, bands and shapes. You can write your own name on a blueprint at the [Blueprint Table](Blueprint_Table.md).
 
-Every list below is read top to bottom, and **the first row that fits is the name**. A row lists every condition that must hold; a condition that gives several words ("normal or long") accepts any one of them. A build that fits no row is named by its size, shape and material: size words for the bands that are not normal, then the shape and material, then the type, as in "Wide Serrated Iron Sword" or "Long Scale Iron Chestplate". A name never repeats a word its rule already needs: a Dagger is not a "Short Dagger". A hard tip or stud set into the part goes in front ("Iron-tipped Steel Sword").
+Every list below is read top to bottom, and **the first row that fits is the name**. A row lists every condition that must hold; a condition that gives several words ("normal or long") accepts any one of them. A build that fits no row is named by its size, shape and material: size words for the bands that are not normal, then the shape and material, then the type, as in "Wide Serrated Iron Sword" or "Long Scale Iron Chestplate". A name leaves out the size words its row already requires. A hard tip or stud set into the part goes in front ("Iron-tipped Steel Sword").
 
 ## Bands
 
@@ -114,8 +114,8 @@ A piece is named from its plate shape, the bands of its axes and the fittings on
 | --- | --- | --- |
 | Shield | **Swashbuckler** | face size small, a boss fitted, a rim fitted |
 |  | **Targe** | face size normal, a boss fitted |
-|  | **Heater Shield** | the heater shape, face size normal, rim_width narrow |
-|  | **Knight's Shield** | the heater shape, rim_width normal|wide |
+|  | **Heater Shield** | the heater shape, face size normal, rim width narrow |
+|  | **Knight's Shield** | the heater shape, rim width normal or wide |
 |  | **Norman Shield** | the kite shield shape, a boss fitted |
 |  | **Siege Shield** | face size large, the rectangular shape, a boss fitted |
 |  | **Tower Shield** | face size large, the rectangular shape |
@@ -234,8 +234,8 @@ A gun is named by its frame. A bore of **14 mm or wider** is a *wide* gauge; nar
 | Frame | Name | What gives it |
 | --- | --- | --- |
 | Handgun | **Derringer** | two barrels |
-|  | **Big Iron** | a cylinder, a barrel of the maximum length, 80 cm (named with its material, "Steel Big Iron"; firing one earns a hidden advancement of the same name) |
-|  | **Long-Ass Gun** | no cylinder, a barrel of the maximum length, 80 cm (firing one earns the hidden advancement "A Gun, of the Long-Ass Variety") |
+|  | **Big Iron** | a cylinder, a barrel of the maximum length, 80 cm (named with its material, "Steel Big Iron") |
+|  | **Long-Ass Gun** | no cylinder, a barrel of the maximum length, 80 cm |
 |  | **Pepperbox** | a bank of barrels |
 |  | **Shot revolver** | a cylinder, smoothbore, wide gauge |
 |  | **Shot pistol** | smoothbore, wide gauge |
@@ -263,7 +263,7 @@ A gun is named by its frame. A bore of **14 mm or wider** is a *wide* gauge; nar
 |  | **Light machine gun** | any |
 | Long gun | **Personal Defense Weapon** | pistol calibre, short barrel, select fire |
 |  | **Submachine gun** | rimfire or pistol calibre, select fire |
-|  | **Assault rifle** | intermediate or magnum calibre, select fire (firing one with a pistol grip earns the hidden advancement "This is Very Illegal") |
+|  | **Assault rifle** | intermediate or magnum calibre, select fire |
 |  | **Anti-Materiel Rifle** | magnum calibre, long barrel, a scope, a single-shot feed |
 |  | **Sniper rifle** | long barrel, a scope, bolt or self-loading action |
 |  | **Marksman rifle** | medium barrel, a scope, bolt or self-loading action |
@@ -290,22 +290,22 @@ A gun is named by its frame. A bore of **14 mm or wider** is a *wide* gauge; nar
 
 | Name | What gives it |
 | --- | --- |
-| **Rotary Slinger** | seat cylinder |
-| **Railcannon** | seat capacitor_bank |
-| **Core Breech** | seat core_breech |
-| **Triplet** | seat burst_bank |
-| **Spinner** | seat flywheel |
-| **Hotshot** | seat thermopile |
-| **Flux Cycler** | seat flux_cycler |
-| **Pulse Hand Cannon** | seat recoil_dynamo, frame handgun, bore wide |
-| **Pulse Pistol** | seat recoil_dynamo, frame handgun |
-| **Pulse Cannon** | seat recoil_dynamo, frame long_gun, bore wide |
-| **Pulse Sniper Rifle** | seat recoil_dynamo, frame long_gun, barrel_length long, a sight fitted |
-| **Pulse Marksman Rifle** | seat recoil_dynamo, frame long_gun, barrel_length long |
-| **Pulse Carbine** | seat recoil_dynamo, frame long_gun, barrel_length short |
-| **Pulse Rifle** | seat recoil_dynamo, frame long_gun |
-| **Pulse Machine Gun** | seat recoil_dynamo, frame machine_gun |
-| **Pulse Gun** | seat recoil_dynamo |
+| **Rotary Slinger** | a Cylinder Seat |
+| **Railcannon** | a Capacitor Bank Seat |
+| **Core Breech** | a Core Breech Seat |
+| **Triplet** | a Burst Bank Seat |
+| **Spinner** | a Flywheel Seat |
+| **Hotshot** | a Thermopile Seat |
+| **Flux Cycler** | a Flux Cycler Seat |
+| **Pulse Hand Cannon** | a Recoil Dynamo Seat, handgun frame, wide bore |
+| **Pulse Pistol** | a Recoil Dynamo Seat, handgun frame |
+| **Pulse Cannon** | a Recoil Dynamo Seat, long gun frame, wide bore |
+| **Pulse Sniper Rifle** | a Recoil Dynamo Seat, long gun frame, long barrel, a sight fitted |
+| **Pulse Marksman Rifle** | a Recoil Dynamo Seat, long gun frame, long barrel |
+| **Pulse Carbine** | a Recoil Dynamo Seat, long gun frame, short barrel |
+| **Pulse Rifle** | a Recoil Dynamo Seat, long gun frame |
+| **Pulse Machine Gun** | a Recoil Dynamo Seat, machine gun frame |
+| **Pulse Gun** | a Recoil Dynamo Seat |
 
 ## Food
 

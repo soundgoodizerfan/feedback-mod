@@ -1,6 +1,6 @@
 # Anvil
 
-A vanilla block. Feedback keeps the block and makes it the [Smithing Table](Smithing_Table.md)'s upgrade: it shapes metal the same way, **forges**, and **repairs and renames** items.
+A vanilla block. In Feedback it is the [Smithing Table](Smithing_Table.md)'s upgrade: it shapes metal the same way, **forges**, and **repairs and renames** items.
 
 ## What vanilla does
 
@@ -22,7 +22,7 @@ The Anvil has vanilla's shape and turns to face the way you place it. A [Hearth]
 
 ## Forging
 
-A forged variant is played in the Anvil's screen: put the stock in the center and click the variant in the fan. **Tap** on the left lane (left click or Z) and **heavy** on the right (right click or X) as notes fall to the ring. A metronome clicks the tempo and counts four beats in. Each blow flashes Clean, Loose or Miss and shakes the panel, heavy blows and clean strikes the most; a harder metal plays slower. The stock cools while you play: notes struck out of its window are dead. A sloppy run leaves **flaws** that take a share of the edge's toughness and durability. Players who learned Cadence ([Onslaught](Skills.md#onslaught)) see tempo pips under the beat: clean blows in a row light them, and each lit pip makes the next blows land a little more Work. The screen is a cold cast-iron panel with polished-steel trim, and the bench rings like an anvil. The pattern is played around the stock on the bench; nothing covers the screen. A driven [Mechanical Hammer](Mechanical_Hammer.md#forging-at-a-bench) with a head seated, standing against the Anvil, plays the notes of the [Hammer Cam](Mechanical_Hammer.md#the-hammer-cam) seated in it for you.
+A forged variant is played in the Anvil's screen: put the stock in the center and click the variant in the fan. **Tap** on the left lane (left click or Z) and **heavy** on the right (right click or X) as notes fall to the ring. A metronome clicks the tempo and counts four beats in. Each blow flashes Clean, Loose or Miss and shakes the panel, heavy blows and clean strikes the most; a harder metal plays slower. The stock cools while you play: notes struck out of its window are dead. A sloppy run leaves **flaws** that take a share of the edge's toughness and durability. Players who learned Cadence ([Onslaught](Skills.md#onslaught)) see tempo pips under the beat: clean blows in a row light them, and each lit pip makes the next blows land a little more Work. The screen is a cold cast-iron panel with polished-steel trim, and the bench rings like an anvil. The pattern is played around the stock on the bench. A driven [Mechanical Hammer](Mechanical_Hammer.md#forging-at-a-bench) with a head seated, standing against the Anvil, plays the notes of the [Hammer Cam](Mechanical_Hammer.md#the-hammer-cam) seated in it for you.
 
 ## Repair tab
 
@@ -37,7 +37,7 @@ Enchantments are not merged.
 
 ## Shingling
 
-A hot **Iron Bloom** in the center of the Anvil, with a hammer in the hammer slot, is not shaped but **shingled**: press **Shingle**. Left click strikes lightly, right click strikes heavily, `R` turns the piece a quarter and Space puts the hammer down. The piece is drawn with its slag pockets, and the blows squeeze them out through the edges before the piece cools. A good job gives a Wrought Iron Ingot and Bloomery Slag; an unfinished bloom comes back with its slag. A heavy blow can split the piece, which costs iron, and a piece held over about 1400 Tu burns. The Hearth beside the Anvil keeps it hot. The full walk-through is in [Guide: Making Wrought Iron](Guide_Making_Wrought_Iron.md#shingling-at-the-anvil).
+A hot **Iron Bloom** in the center of the Anvil, with a hammer in the hammer slot, is **shingled**: press **Shingle**. Left click strikes lightly, right click strikes heavily, `R` turns the piece a quarter and Space puts the hammer down. The piece is drawn with its slag pockets, and the blows squeeze them out through the edges before the piece cools. A good job gives a Wrought Iron Ingot and Bloomery Slag; an unfinished bloom comes back with its slag. A heavy blow can split the piece, which costs iron, and a piece held over about 1400 Tu burns. The Hearth beside the Anvil keeps it hot. The full walk-through is in [Guide: Making Wrought Iron](Guide_Making_Wrought_Iron.md#shingling-at-the-anvil).
 
 ## Crushing ore
 

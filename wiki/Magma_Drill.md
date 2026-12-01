@@ -27,13 +27,13 @@ The melt is pushed into any tank or pipe that touches the head.
 
 ### The bit
 
-A bit in a hot hole wears only when the fire is **hotter than the bit material's service temperature**, faster the further over. A bit of a material that stands the heat does not wear. A worn bit pumps less, so read its condition.
+A bit in a hot hole wears only when the fire is **hotter than the bit material's service temperature**, faster the further over. A worn bit pumps less.
 
-A bit that takes **1800 Tu or more** brings up **Rich Magma Melt** instead of the lean melt; a lesser bit only reaches the lean one.
+A bit that takes **1800 Tu or more** brings up **Rich Magma Melt**; a lesser bit brings up the lean melt.
 
 ### Settling the melt
 
-Magma Melt is not a metal yet. Feed it into a [Reactor](Reactor.md#the-reactions) at **1550 Tu or more** (best 1700 Tu). Each **1000 mB** gives:
+Magma Melt settles into metals in a reactor. Feed it into a [Reactor](Reactor.md#the-reactions) at **1550 Tu or more** (best 1700 Tu). Each **1000 mB** gives:
 
 | Product | Amount |
 | --- | --- |

@@ -1,6 +1,6 @@
 # Stainless Steel
 
-Stainless steel is steel with chromium and nickel: strong, hard and almost immune to corrosion, which is why it lines reactors and holds nuclear fuel. It belongs to the Alloy [age](Ages.md).
+Stainless steel is steel with chromium and nickel: strong, hard and corrosion-proof, used in reactors and nuclear fuel rods. It belongs to the Alloy [age](Ages.md).
 
 ## Making it
 

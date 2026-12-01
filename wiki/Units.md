@@ -4,7 +4,7 @@ Every figure in Feedback has a unit, and the same symbol is used on screens, too
 
 ## Temperature (Tu)
 
-**Tu** is temperature, and nothing else: a piece at 900 Tu has more glow than one at 800 Tu, not more of anything. Without an instrument you only see words for it. A [Thermometer](Instruments.md#thermometer) gives the figure. The scale is on [Heat](Heat.md#temperature-tu).
+**Tu** is temperature. Without an instrument you only see words for it. A [Thermometer](Instruments.md#thermometer) gives the figure. The scale is on [Heat](Heat.md#temperature-tu).
 
 ## Load and speed (Su, RPM)
 
@@ -32,7 +32,7 @@ Every figure in Feedback has a unit, and the same symbol is used on screens, too
 
 ## Amount (Qu)
 
-**Qu** is an amount of stuff. One Qu is the amount of metal in a nugget, so an ingot is 9 Qu and a block 81. Molten, 1 Qu of metal is 16 mB. Equal Qu of different substances hold the same amount of stuff, while their masses differ (as with the mole before 2019, no atoms are meant). A concentration is Qu per mB. The [Electrolytic Cell](Electrolytic_Cell.md) moves metal in Qu, and a food's sugar, vitamins, live germs and toxin are in Qu too ([Food](Food.md)).
+**Qu** is an amount of stuff. One Qu is the amount of metal in a nugget, so an ingot is 9 Qu and a block 81. Molten, 1 Qu of metal is 16 mB. Equal Qu of different substances hold the same amount of stuff, while their masses differ. A concentration is Qu per mB. The [Electrolytic Cell](Electrolytic_Cell.md) moves metal in Qu, and a food's sugar, vitamins, live germs and toxin are in Qu too ([Food](Food.md)).
 
 ## Pressure (Pu)
 

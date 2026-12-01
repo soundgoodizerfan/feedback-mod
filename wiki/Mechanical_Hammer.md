@@ -1,6 +1,6 @@
 # Mechanical Hammer
 
-A powered hammer and anvil. The [Tilt Hammer](Tilt_Hammer.md) is the same machine with a cast iron head fixed in, crafted at the plain crafting table. Driven by a [Crank Linkage](Crank_Linkage.md), it hits whatever is on its anvil **over and over, for as long as it's turning**. It's the first real machine in the mod, and the clearest example of how every Feedback machine behaves.
+A powered hammer and anvil. The [Tilt Hammer](Tilt_Hammer.md) is the same machine with a cast iron head fixed in, crafted at the plain crafting table. Driven by a [Crank Linkage](Crank_Linkage.md), it hits whatever is on its anvil **over and over, for as long as it's turning**.
 
 ## Crafting
 
@@ -27,13 +27,13 @@ The hammer does nothing without a loose **[Hammer Head](Hammer.md#in-machines)**
 
 - **Right-click with an item** to put it on the anvil. One item at a time.
 - **Right-click** again (with anything, even a full hand) to take it back off.
-- Hoppers can take items off the anvil too. But a hopper doesn't know when the piece is "done" either; it just grabs whatever is there at that moment.
+- Hoppers can take items off the anvil too. A hopper takes whatever is on the anvil at that moment, finished or not.
 
 While the linkage turns, a copper head clamp on a bronze guide rod lifts and drops the seated head onto the cobblestone anvil in time with the crank. A short throw drops it less far than a long one, and it stops when the linkage stops. With no head seated nothing moves. Each blow puts work into the piece. When the piece has taken enough, it becomes the next thing (ingot → plate), and **the hammer keeps right on hitting that**. A blow that carries the piece past its mark leaves it overworked ([Worked past its mark](Metalworking.md#worked-past-its-mark)). Take it off at the right time. See [Metalworking](Metalworking.md).
 
 ## Forging at a bench
 
-A driven Mechanical Hammer with a head seated, standing against a part bench ([Anvil](Anvil.md)), plays a forged shape's pattern itself. Pick the shape in the fan as usual; no hand hammer is needed in the bench's hammer slot. The hammer strikes the notes of the [Hammer Cam](#the-hammer-cam) seated in it, with the one force its throw and gearing give it, and holds the part until the last note has landed (a harder metal plays slower, so it takes longer). The part then goes to the player who started it, with the usual result line, or drops above the hammer if they have left. The hammer takes no second job while it works. A blow it cannot land wears the head, not your hand hammer.
+A driven Mechanical Hammer with a head seated, standing against a part bench ([Anvil](Anvil.md)), plays a forged shape's pattern itself. Pick the shape in the fan as usual; no hand hammer is needed in the bench's hammer slot. The hammer strikes the notes of the [Hammer Cam](#the-hammer-cam) seated in it, with the one force its throw and gearing give it, and holds the part until the last note has landed (a harder metal plays slower, so it takes longer). The part then goes to the player who started it, with the usual result line, or drops above the hammer if they have left. The hammer takes no second job while it works. A blow it cannot land wears the seated head.
 
 The part is judged against the shape you asked for, not the shape the cam plays. With a cam cut for another shape the hammer strikes the wrong notes and the part comes out worse. With no cam seated the hammer plays nothing and says *The hammer has no cam seated.*
 
@@ -60,9 +60,9 @@ A hot **Iron Bloom** on the anvil is driven into a Wrought Iron Ingot with a lum
 | Ingot | Plate | Foil | Scrap |
 | Nugget | Bullet | | |
 
-This works on every metal in the game, provided the blow is strong enough for it.
+Each metal needs a blow strong enough for it.
 
-Foil isn't just a mistake. It's a useful material in its own right (the [Electroscope](Instruments.md#electroscope) and [Thermometer](Instruments.md#thermometer) use it), and on copper it sits in a narrow window just past plate.
+The [Electroscope](Instruments.md#electroscope) and [Thermometer](Instruments.md#thermometer) use foil. On copper it sits in a narrow window just past plate.
 
 ## Reading it
 
@@ -99,14 +99,14 @@ The hammer wears **only** when a blow can't go into the metal:
 - scrap, which can't become anything else, or
 - gearing past the ceiling.
 
-The wear falls on the **head**. A worn head hits softer and takes less before it's over its ceiling. It bottoms out at half condition and never breaks or stops entirely. Pounding an **empty** anvil does no harm.
+The wear falls on the **head**. A worn head hits softer and takes less before it's over its ceiling. Wear stops at half condition, and the head keeps working. Pounding an **empty** anvil does no harm.
 
-A head attuned with **Ward** takes only part of that wear, and one with **Edge** hits 25% harder for each level; see [Enchanting Table](Enchanting_Table.md#on-a-machine). Replacing a spent head resets it; the hammer itself never wears. [Calipers](Instruments.md#calipers) give you an exact condition reading of the head, but only while the hammer is **stopped**.
+A head attuned with **Ward** takes only part of that wear, and one with **Edge** hits 25% harder for each level; see [Enchanting Table](Enchanting_Table.md#on-a-machine). Replacing a spent head restores full condition. [Calipers](Instruments.md#calipers) give you an exact condition reading of the head, but only while the hammer is **stopped**.
 
 ## Tips
 
 - A [Clutch](Clutch.md) between the source and the linkage lets you stop the hammer without stopping everything else.
-- A [Timer](Timer.md) or a [Controller](Controller.md) can stop it for you. That's the first real automation problem in the mod.
+- A [Timer](Timer.md) or a [Controller](Controller.md) can stop it for you.
 - A hot ingot is cooling from the moment it leaves the fire, so keep the hammer close to the crucible.
 
 ## Attunements

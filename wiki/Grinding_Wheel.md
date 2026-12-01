@@ -28,7 +28,7 @@ With no wheel the machine does nothing.
 
 **Ingot → Ground Ingot → Swarf**
 
-It doesn't stop when the ingot is ground. Leave it and the ingot is ground down to swarf.
+Grinding continues past the Ground Ingot: an ingot left on the wheel is ground down to swarf.
 
 It also grinds [gun parts](Gun_Parts.md): a plate into a **Slide**, a rod into a **Bolt**, a drilled plate into a **Trigger Group**. And it shortens a **Gun Barrel**, 5 mm per Wu: grind it under 5 cm and it's swarf.
 
@@ -40,6 +40,6 @@ The wheel **heats whatever it's grinding**, 0.4 Tu for every Wu it grinds. Enoug
 
 ## The wheel wears out, and that's normal
 
-Every other head wears only when misused. An abrasive wheel is different: **it wears every time it cuts**, because the grit is being used up. A finer grit cuts gently and sheds slowly.
+An abrasive wheel **wears every time it cuts**, because the grit is being used up; the other heads wear only when misused. A finer grit cuts gently and sheds slowly.
 
 A fully worn (bald) wheel **can't cut anything at all**. The wear goes with the wheel, so taking it out and putting it back does not help. Make another.

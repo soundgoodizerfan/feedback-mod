@@ -4,7 +4,7 @@
 
 Sneak and use a bottle of potion to throw it. Every potion can also be drunk, and the fire and explosion potions then act on the drinker (see [Brewing Stand](Brewing_Stand.md)). The thrown bottle breaks on the first thing it hits and splashes its potion on every living body within about two and a half blocks, you and mobs included. Bodies at the center get the full length, and it falls off to nothing at the edge; the level is the bottle's own after its potency has faded. A dud draught cannot be thrown.
 
-The **fire** potion is a quick heat release: creatures in reach are scalded by heat (worse per level, softer with distance, answered by fire resistance) and set alight, and flammable blocks next to the burst catch fire. The **explosion** potion detonates where the bottle lands, like TNT, breaking blocks and hurting bodies; the higher the level, the bigger the blast.
+The **fire** potion is a quick heat release: creatures in reach are scalded by heat (worse per level, softer with distance, reduced by fire resistance) and set alight, and flammable blocks next to the burst catch fire. The **explosion** potion detonates where the bottle lands, like TNT, breaking blocks and hurting bodies; the higher the level, the bigger the blast.
 
 ### Thrown effects that differ from drinking
 
@@ -31,19 +31,19 @@ A potion is a fluid as well as a bottle. A potion bottle holds 250 mB. In an inv
 
 Two potions of one brew (same effect, level and length, in the same solvent) run together in one tank, their potency averaged by amount. Different brews do not mix; the caster refuses the second.
 
-Sprayed, each body in the stream gets the potion's effect for the share of the bottle's length that lands on it: 50 mB, a fifth of a bottle, is the full length. It adds to the time the body has left and never stacks levels. The stream takes the potion's tint.
+Sprayed, each body in the stream gets the potion's effect for the share of the bottle's length that lands on it: 50 mB, a fifth of a bottle, is the full length. It adds to the time the body has left; levels do not stack. The stream takes the potion's tint.
 
-- The **fire** potion sets bodies alight and lights one flame where it lands for about every 8 mB sprayed, a little less fire than a flamethrower gives for the same tank. The flames it lights stay lit. The **explosion** potion sets off a tiny blast at the landing point for about every 4 mB sprayed, a rattle of small bursts rather than a few big ones.
+- The **fire** potion sets bodies alight and lights one flame where it lands for about every 8 mB sprayed, a little less fire than a flamethrower gives for the same tank. The flames it lights stay lit. The **explosion** potion sets off a tiny blast at the landing point for about every 4 mB sprayed.
 - Green thumb, quench, static ground and the laced-food reveal act where the stream lands, as thrown.
 - Second wind, springheel, slipstream and quench fire about once per 50 mB sprayed.
-- A potion carried in water wets what it hits: it puts out fire and hurts creatures that hate water, but never fills a cauldron or waters farmland.
+- A potion carried in water wets what it hits: it puts out fire and hurts creatures that hate water, but does not fill cauldrons or water farmland.
 - An **atomiser** nozzle leaves a potion mist where the stream lands. It hangs for about 5 seconds and doses whatever stands in it.
 
 ## Imbuing
 
 A tool can be soaked in a potion so that its blows carry the potion's effect for a while. Hold the tool in one hand and the potion in the other and sneak and use: the bottle is spent and the tool takes a **soak**. Any [hafted tool](Hafted_Tool.md) takes one, and only potions of an elemental effect do it: poison, fire and frost.
 
-Each blow you land lays the effect on the creature you hit and spends one of the soak's hits: twelve for fire and frost, twenty-four for poison, which clings to the blade longer (fewer if the potion had faded). A soak is not worn down by waiting. The effect it lays is weaker and shorter than the potion itself: half the level, a fifth of the length, at most eight seconds. The tool's tooltip shows the soak and the hits left. Soaking again replaces the old soak. An enchantment is unaffected.
+Each blow you land lays the effect on the creature you hit and spends one of the soak's hits: twelve for fire and frost, twenty-four for poison, which clings to the blade longer (fewer if the potion had faded). A soak does not run out over time. The effect it lays is weaker and shorter than the potion itself: half the level, a fifth of the length, at most eight seconds. The tool's tooltip shows the soak and the hits left. Soaking again replaces the old soak.
 
 ## Fired from a gun
 

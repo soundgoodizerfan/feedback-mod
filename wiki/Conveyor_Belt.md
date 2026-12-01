@@ -28,7 +28,7 @@ Place cells end to end facing the same way, and finish the run with a [Belt Head
 
 ## Using it
 
-- **Dropped items** that land on a belt ride it. So do creatures standing on it, unless they sneak. A belt carries a player along on their own screen.
+- **Dropped items** that land on a belt ride it. So do players and creatures standing on it; a sneaking player stays put.
 - **Cargo** leaving a run goes onto the next belt, into a container or inventory the end faces, or falls to the floor.
 - **Right-click the top** of a cell with an empty hand to take a unit of cargo off the belt. That clears a jam.
 - A run carries a limited mass of cargo, and a single unit is capped too: a heavy stack rides as several units, and heavier cargo spaces itself further apart.
@@ -44,7 +44,7 @@ The driven roller at the exit end of a run. Every other cell of the run is an id
 feedback:belt_head
 ```
 
-Feed it a shaft from either side across the belt. The shaft's speed sets the belt's speed: cargo moves faster the higher the RPM. A shaft turning the other way runs the belt backward, toward the tail. The roller is seen to turn with its shaft.
+Feed it a shaft from either side across the belt. The shaft's speed sets the belt's speed: cargo moves faster the higher the RPM. A shaft turning the other way runs the belt backward, toward the tail. The roller turns with its shaft.
 
 The head also carries the **end-of-run modules**: a [funnel (output)](Belt_Modules.md#belt-funnel-output), [chute](Belt_Modules.md#belt-chute), [gate](Belt_Modules.md#belt-gate), [diverter](Belt_Modules.md#belt-diverter) or [splitter](Belt_Modules.md#belt-splitter) fits on it as it does on a cell. Use the module item on the roller; sneak with an empty hand to pull it. [Jade](https://modrinth.com/mod/jade) shows the module.
 
@@ -58,7 +58,7 @@ A band turns **wet** when rain or a fluid falls on it, or when cargo that holds 
 
 ## Heat
 
-- **Hot cargo wears the band.** Cargo hotter than the band's limit wears the cells it lies on. A worn band slips and slows the run but never stops it. Cool the cargo first with a [Belt Cooler](Belt_Modules.md#belt-cooler) or [Belt Fan](Belt_Modules.md#belt-fan), or use a link band.
+- **Hot cargo wears the band.** Cargo hotter than the band's limit wears the cells it lies on. A worn band slips and slows the run. Cool the cargo first with a [Belt Cooler](Belt_Modules.md#belt-cooler) or [Belt Fan](Belt_Modules.md#belt-fan), or use a link band.
 - **Heat above a belt** burns creatures riding it. A plain [Heating Coil](Heating_Coil.md) block set on a belt heats the cargo riding that cell.
 
 Hot cargo and hot sources are [hazards](Hazards.md) like any other. A belt keeps its built parts when broken. **Ward** on the band or cleats slows the wear from hot cargo; **Mend** closes it, paid in experience ([Enchanting Table](Enchanting_Table.md#on-a-machine)).

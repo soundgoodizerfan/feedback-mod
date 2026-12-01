@@ -1,6 +1,6 @@
 # Guide: Making Steel
 
-Steel is the first big wall in Feedback. Nothing locks it away, but you have to hold a crucible inside a **narrow, hot temperature window** for a while, and that's hard. Everything you learn about [heat](Heat.md) comes together here.
+A path from iron and charcoal to a steel ingot. The crucible has to be held inside a **narrow, hot temperature window** for a while; see [Heat](Heat.md).
 
 Check JEI's *Thermal process* page for **Steel Ingot** for the exact figures; they're summarized below.
 
@@ -25,7 +25,7 @@ Put the iron and the charcoal into the crucible, then get the crucible into stee
 
 What that means in practice:
 
-- **Below the band** nothing happens, and progress you'd made slowly slips away. That's safe, just slow.
+- **Below the band** nothing happens, and progress you've made slowly slips away.
 - **Inside the band** it progresses, fastest near the middle.
 - **Above the band** it stops progressing again, and you're getting close to the spoil line.
 - **Above the spoil line** the batch is **ruined instantly**. The iron and charcoal become Burnt Iron.
@@ -33,17 +33,17 @@ What that means in practice:
 
 ## Tips
 
-- With only words to go on, steel's window straddles *yellow / pale yellow* (1300–1400 Tu), which is too vague. The thermometer reads in 25 Tu steps, about two steps inside the window, which makes this doable by hand: heat, check, ease off, check again.
+- With only words to go on, steel's window straddles *yellow / pale yellow* (1300–1400 Tu), which is too coarse to hold it. The thermometer reads in 25 Tu steps, about two steps inside the window, which makes this doable by hand: heat, check, ease off, check again.
 - **Insulation** helps a heavy crucible sit steadily in the band.
 - Run the bellows through a [Clutch](Clutch.md) so you can stop the air without stopping your whole line.
-- A **[Bimetallic Strip](Bimetallic_Strip.md)** can switch the bellows for you, but a copper and wrought iron strip trips at about **1440 Tu**, above steel's band (top 1410). It holds a heavy crucible within about 20 Tu either side of 1440: no progress, but no burnt iron either. On a light crucible it swings past 1470 and burns the batch.
+- A **[Bimetallic Strip](Bimetallic_Strip.md)** can switch the bellows for you, but a copper and wrought iron strip trips at about **1440 Tu**, above steel's band (top 1410). It holds a heavy crucible within about 20 Tu either side of 1440: progress stops and the batch survives. On a light crucible it swings past 1470 and burns the batch.
 - For proper automatic control, bolt a [Temperature Sensor](Instruments.md#temperature-sensor) on and use a [Controller](Controller.md).
 
 ## Other routes
 
 - **Iron Ingot from ore.** Raw iron, crushed ore, concentrate or dust with charcoal, held between **1420 and 1650 Tu**, fastest near 1500, spoiling to Burnt Iron above 1750, gives the Iron Ingot ([Iron](Iron.md#getting-it)).
 - **Wrought iron to steel.** A Wrought Iron Ingot (nugget, scrap, swarf or dust) with charcoal held between **1000 and 1250 Tu**, fastest near 1100, spoiling to Burnt Iron above 1400, gives steel more slowly ([Guide: Making Wrought Iron](Guide_Making_Wrought_Iron.md)). Dust or swarf holds for less than an ingot: a finer form carburizes sooner.
-- **Four Steel Swarf** (from [drilling](Drill_Press.md), [turning](Lathe.md) or [grinding](Grinding_Wheel.md) steel) can be melted back into a steel ingot in the same band, with an even shorter hold. Nothing has to go to waste.
+- **Four Steel Swarf** (from [drilling](Drill_Press.md), [turning](Lathe.md) or [grinding](Grinding_Wheel.md) steel) can be melted back into a steel ingot in the same band, with an even shorter hold.
 
 ## After steel
 

@@ -4,7 +4,7 @@ A [sensor](Sensors.md) that reads the temperature of the block it is placed agai
 
 ## Building it
 
-Shape the **Thermo Wires** at a part bench from two different metals; they are the part's two slots (see [Composed Parts](Composed_Parts.md)). The probe is a modular block, so the wires carry their design into it. It is assembled with the same electrical knowledge as the [Thermoelectric Generator](Thermoelectric_Generator.md).
+Shape the **Thermo Wires** at a part bench from two different metals; they are the part's two slots (see [Composed Parts](Composed_Parts.md)). The probe takes its design from the wires.
 
 ## Using it
 
