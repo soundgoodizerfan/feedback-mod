@@ -89,6 +89,10 @@
     "feedback:cryocooler",
     "feedback:crystal_bank",
     "feedback:crystal_holder",
+    {
+      "id": "feedback:cthonic_gold_pipe",
+      "required": false
+    },
     "feedback:culture_dish",
     "feedback:cupronickel_pipe",
     {
