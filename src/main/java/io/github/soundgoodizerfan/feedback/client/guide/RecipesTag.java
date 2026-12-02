@@ -74,6 +74,8 @@ public class RecipesTag extends BlockTagCompiler {
         if (holder.isPresent()) {
             if (holder.get().value() instanceof CraftingRecipe)
                 out.add(new LytCraftingRecipe((RecipeHolder<CraftingRecipe>) (RecipeHolder<?>) holder.get()));
+            else if (holder.get().value() instanceof io.github.soundgoodizerfan.feedback.modular.engineering.EngineeringRecipe e)
+                out.add(new LytCard(io.github.soundgoodizerfan.feedback.client.card.cards.EngineeringCard.of(holder.get().id(), e)));
             return out;
         }
         Item item = BuiltInRegistries.ITEM.get(id);

@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
+import io.github.soundgoodizerfan.feedback.client.card.cards.EngineeringCard;
 import io.github.soundgoodizerfan.feedback.client.card.cards.FuelCard;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 
@@ -16,7 +17,19 @@ import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 public final class CardKinds {
 
     private static final Map<String, Supplier<List<? extends CardView>>> KINDS = Map.of(
-            FuelCard.KIND, () -> FuelCard.cards(ClientMaterials.get()));
+            FuelCard.KIND, () -> FuelCard.cards(ClientMaterials.get()),
+            EngineeringCard.KIND, CardKinds::engineering);
+
+    /** Every engineering recipe the client holds, then a default build of each complex modular type. */
+    private static List<EngineeringCard> engineering() {
+        var level = net.minecraft.client.Minecraft.getInstance().level;
+        List<EngineeringCard> out = new java.util.ArrayList<>();
+        if (level != null)
+            for (var holder : level.getRecipeManager().getAllRecipesFor(io.github.soundgoodizerfan.feedback.registry.FEngineering.TYPE.get()))
+                out.add(EngineeringCard.of(holder.id(), holder.value()));
+        out.addAll(EngineeringCard.generated(io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known()));
+        return out;
+    }
 
     private CardKinds() {
     }
