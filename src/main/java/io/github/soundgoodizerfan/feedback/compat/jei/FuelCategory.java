@@ -23,7 +23,7 @@ public class FuelCategory extends ViewCategory<FuelCard> {
 
     public FuelCategory(IGuiHelper guiHelper) {
         super(TYPE, Component.translatable("feedback.jei.fuel"),
-                guiHelper.createDrawableItemStack(new ItemStack(FItems.FIREBOX.get())), FuelCard.WIDTH, FuelCard.HEIGHT);
+                guiHelper.createDrawableItemStack(new ItemStack(FItems.FIREBOX.get())), FuelCard.WIDTH, FuelCard.HEIGHT, c -> c);
     }
 
     public static List<FuelCard> cards(Map<ResourceLocation, Material> materials) {

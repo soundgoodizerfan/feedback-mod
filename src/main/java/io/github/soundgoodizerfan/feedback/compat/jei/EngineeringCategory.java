@@ -24,7 +24,7 @@ public class EngineeringCategory extends ViewCategory<EngineeringCard> {
 
     public EngineeringCategory(IGuiHelper guiHelper) {
         super(TYPE, Component.translatable("feedback.jei.engineering"),
-                guiHelper.createDrawableItemStack(new ItemStack(FModular.ENGINEERING_TABLE_ITEM.get())), EngineeringCard.WIDTH, EngineeringCard.HEIGHT);
+                guiHelper.createDrawableItemStack(new ItemStack(FModular.ENGINEERING_TABLE_ITEM.get())), EngineeringCard.WIDTH, EngineeringCard.HEIGHT, c -> c);
     }
 
     static EngineeringCard of(ResourceLocation id, EngineeringRecipe recipe) {

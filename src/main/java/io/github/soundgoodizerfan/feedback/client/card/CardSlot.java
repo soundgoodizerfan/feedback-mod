@@ -22,6 +22,11 @@ public record CardSlot(int x, int y, Role role, List<ItemStack> items, List<Flui
         this(x, y, role, items, List.of(), List.of());
     }
 
+    /** The stack on show now: slots holding several cycle through them every two seconds. */
+    public ItemStack shownItem() {
+        return items.isEmpty() ? ItemStack.EMPTY : items.get(items.size() <= 1 ? 0 : (int) (System.currentTimeMillis() / 2000 % items.size()));
+    }
+
     public boolean isEmpty() {
         return items.isEmpty() && fluids.isEmpty();
     }

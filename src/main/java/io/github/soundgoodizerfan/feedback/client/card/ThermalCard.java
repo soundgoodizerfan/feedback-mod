@@ -1,6 +1,6 @@
 // Copyright (C) 2026 soundgoodizerfan
 // SPDX-License-Identifier: GPL-3.0-or-later
-package io.github.soundgoodizerfan.feedback.compat.jei;
+package io.github.soundgoodizerfan.feedback.client.card;
 
 import io.github.soundgoodizerfan.feedback.client.card.CardText;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
@@ -14,9 +14,6 @@ import io.github.soundgoodizerfan.feedback.client.tooltip.Readout;
 import io.github.soundgoodizerfan.feedback.process.Dip;
 import io.github.soundgoodizerfan.feedback.process.FormType;
 import io.github.soundgoodizerfan.feedback.process.ThermalProcess;
-import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
-import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
-import mezz.jei.api.recipe.RecipeIngredientRole;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -33,9 +30,9 @@ import net.neoforged.neoforge.fluids.FluidStack;
  * freezes and fired coats are all rows of {@code thermal_process}; they differ in which slots fill
  * and which rows print, never in the shape of the card.
  */
-final class ThermalCard {
+public final class ThermalCard {
 
-    static final int HEIGHT = 220;
+    public static final int HEIGHT = 220;
     private static final int WIDTH = 168, MAX_ROWS = 3, TOP = 14, VALUE_X = 72, CONTAINERS_PER_LINE = WIDTH / 18;
     private static final int TITLE_COLOUR = 0xFF3F3F3F, LABEL_COLOUR = 0xFF7A7A7A, VALUE_COLOUR = 0xFF262626, SPOIL_COLOUR = 0xFF8A2B12;
 
@@ -44,22 +41,22 @@ final class ThermalCard {
 
     /** Fills slots column by column: {@code index} counts slots already placed on that side. */
     private static final class Side {
-        final IRecipeLayoutBuilder builder;
-        final RecipeIngredientRole role;
+        final CardLayout builder;
+        final CardSlot.Role role;
         final boolean right;
         int n;
 
-        Side(IRecipeLayoutBuilder builder, RecipeIngredientRole role, boolean right) {
+        Side(CardLayout builder, CardSlot.Role role, boolean right) {
             this.builder = builder;
             this.role = role;
             this.right = right;
         }
 
-        private mezz.jei.api.gui.builder.IRecipeSlotBuilder next() {
+        private CardLayout.Slot next() {
             int col = n / MAX_ROWS, row = n++ % MAX_ROWS;
             int x = right ? WIDTH - 19 - 18 * col : 1 + 18 * col;
             var slot = builder.addSlot(role, x, TOP + 18 * row);
-            return role == RecipeIngredientRole.OUTPUT ? slot.setOutputSlotBackground() : slot.setStandardSlotBackground();
+            return role == CardSlot.Role.OUTPUT ? slot.setOutputSlotBackground() : slot.setStandardSlotBackground();
         }
 
         void item(Ingredient ingredient) {
@@ -98,15 +95,15 @@ final class ThermalCard {
         return HEIGHT - 18 * ((count + CONTAINERS_PER_LINE - 1) / CONTAINERS_PER_LINE);
     }
 
-    static void layout(IRecipeLayoutBuilder builder, ThermalProcess p) {
+    public static void layout(CardLayout builder, ThermalProcess p) {
         // Containers are catalyst slots, so looking up the uses of one finds exactly the cards that show it.
         var containers = ThermalContainers.of(p);
         for (int i = 0; i < containers.size(); i++)
-            builder.addSlot(RecipeIngredientRole.CATALYST, 1 + 18 * (i % CONTAINERS_PER_LINE),
+            builder.addSlot(CardSlot.Role.CATALYST, 1 + 18 * (i % CONTAINERS_PER_LINE),
                             containersY(containers.size()) + 18 * (i / CONTAINERS_PER_LINE))
                     .setStandardSlotBackground().addItemStack(new ItemStack(containers.get(i)));
-        Side in = new Side(builder, RecipeIngredientRole.INPUT, false);
-        Side out = new Side(builder, RecipeIngredientRole.OUTPUT, true);
+        Side in = new Side(builder, CardSlot.Role.INPUT, false);
+        Side out = new Side(builder, CardSlot.Role.OUTPUT, true);
         if (p.dip().isPresent()) {
             Dip d = p.dip().get();
             in.item(d.input());
@@ -163,7 +160,7 @@ final class ThermalCard {
         for (var a : reaction.map(ThermalProcess.Reaction::fluidInputs).orElse(List.of()))
             in.fluids(a.fluids(), a.mb());
         reaction.flatMap(ThermalProcess.Reaction::catalyst).ifPresent(tag ->
-                builder.addSlot(RecipeIngredientRole.CATALYST, WIDTH / 2 - 9, TOP).setStandardSlotBackground()
+                builder.addSlot(CardSlot.Role.CATALYST, WIDTH / 2 - 9, TOP).setStandardSlotBackground()
                         .addItemStacks(java.util.stream.StreamSupport.stream(BuiltInRegistries.ITEM.getTagOrEmpty(tag).spliterator(), false)
                                 .map(h -> new ItemStack(h.value())).toList()));
         if (p.fire().isPresent() && !p.inputs().isEmpty())
@@ -184,30 +181,32 @@ final class ThermalCard {
      * The form on display in a form-agnostic row: of the input slots whose ingredient spans more than one form (the others are fuel
      * or reagent), the displayed item of the coarsest, which is the one that sets the hold. Null for any other row.
      */
-    private static FormType.Shown shownForm(ThermalProcess p, IRecipeSlotsView slots) {
+    private static FormType.Shown shownForm(ThermalProcess p, List<CardSlot> slots) {
         if (!p.agnostic() || !p.hasHold())
             return null;
         FormType.Shown best = null;
-        for (var slot : slots.getSlotViews(RecipeIngredientRole.INPUT)) {
-            long forms = slot.getItemStacks().map(s -> FormType.shown(s).form()).filter(f -> !f.isEmpty()).distinct().count();
+        for (var slot : slots) {
+            if (slot.role() != CardSlot.Role.INPUT)
+                continue;
+            long forms = slot.items().stream().map(s -> FormType.shown(s).form()).filter(f -> !f.isEmpty()).distinct().count();
             if (forms < 2)
                 continue;
-            var shown = slot.getDisplayedItemStack().map(FormType::shown);
+            var shown = java.util.Optional.of(slot.shownItem()).filter(s -> !s.isEmpty()).map(FormType::shown);
             if (shown.isPresent() && !shown.get().form().isEmpty() && (best == null || shown.get().grain() > best.grain()))
                 best = shown.get();
         }
         return best;
     }
 
-    static void draw(ThermalProcess p, IRecipeSlotsView slots, GuiGraphics graphics) {
+    public static void draw(ThermalProcess p, List<CardSlot> slots, GuiGraphics graphics) {
         Font font = Minecraft.getInstance().font;
         CardText.title(graphics, font, title(p).toUpperCase(Locale.ROOT), 1, 1, WIDTH - 2, TITLE_COLOUR);
         int containers = ThermalContainers.of(p).size();
         if (containers > 0)
             graphics.drawString(font, t("feedback.jei.containers"), 1, containersY(containers) - 10, LABEL_COLOUR, false);
         // The figures start under the tallest column of slots.
-        int slotRows = Math.min(MAX_ROWS, Math.max(slots.getSlotViews(RecipeIngredientRole.INPUT).size(),
-                slots.getSlotViews(RecipeIngredientRole.OUTPUT).size()));
+        int slotRows = Math.min(MAX_ROWS, Math.max((int) slots.stream().filter(s -> s.role() == CardSlot.Role.INPUT).count(),
+                (int) slots.stream().filter(s -> s.role() == CardSlot.Role.OUTPUT).count()));
         int y = TOP + 18 * Math.max(1, slotRows) + 4;
         for (Row r : rows(p, shownForm(p, slots))) {
             if (r.value.isEmpty()) {
