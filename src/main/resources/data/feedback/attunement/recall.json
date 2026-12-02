@@ -211,7 +211,9 @@
     }
   },
   "books": [
-    "minecraft:loyalty"
+    "minecraft:loyalty",
+    "goety:magnet",
+    "malum:rebound"
   ],
   "offering": "conductivity"
 }

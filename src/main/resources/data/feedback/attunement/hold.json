@@ -137,7 +137,8 @@
   },
   "starter": true,
   "books": [
-    "minecraft:unbreaking"
+    "minecraft:unbreaking",
+    "goety:duration"
   ],
   "offering": "yield"
 }

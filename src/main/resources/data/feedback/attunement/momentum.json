@@ -233,7 +233,9 @@
   },
   "books": [
     "minecraft:sweeping_edge",
-    "minecraft:efficiency"
+    "minecraft:efficiency",
+    "goety:range",
+    "malum:weavers_haste"
   ],
   "offering": "density"
 }

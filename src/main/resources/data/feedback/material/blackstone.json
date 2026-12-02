@@ -6,7 +6,7 @@
   "hardness": 49,
   "density": 2.9,
   "thermal": {
-    "expansion": 6e-6,
+    "expansion": 6e-06,
     "melting_point": 1250,
     "cooling_rate": 1.94,
     "conductivity": 0.000499,
@@ -38,5 +38,17 @@
     "viscosity": 100,
     "density": 2.61,
     "shear_thickening": 0
+  },
+  "accepts": {
+    "block": [
+      "goety:shade_stone"
+    ],
+    "polished": [
+      "goety:shade_stone_polished"
+    ],
+    "bricks": [
+      "goety:shade_stone_bricks",
+      "goety:shade_bricks"
+    ]
   }
 }

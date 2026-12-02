@@ -4,7 +4,7 @@
   "hardness": 6.0,
   "density": 1.0,
   "thermal": {
-    "expansion": 5e-6,
+    "expansion": 5e-06,
     "cooling_rate": 1.17,
     "conductivity": 6.23e-05
   },
@@ -21,7 +21,11 @@
     "density": 0.9
   },
   "accepts": {
-    "dark_oak_log": ["#minecraft:dark_oak_logs"]
+    "dark_oak_log": [
+      "#minecraft:dark_oak_logs",
+      "#goety:haunted_logs",
+      "#goety:rotten_logs"
+    ]
   },
   "forms": {
     "dark_oak_log": "minecraft:dark_oak_log",

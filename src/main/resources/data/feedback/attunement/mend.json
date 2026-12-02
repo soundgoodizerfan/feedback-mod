@@ -817,7 +817,8 @@
     }
   },
   "books": [
-    "minecraft:mending"
+    "minecraft:mending",
+    "malum:replenishing"
   ],
   "offering": "toughness"
 }

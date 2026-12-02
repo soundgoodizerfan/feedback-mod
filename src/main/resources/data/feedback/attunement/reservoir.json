@@ -163,7 +163,8 @@
     }
   },
   "books": [
-    "minecraft:infinity"
+    "minecraft:infinity",
+    "malum:capacitor"
   ],
   "mirror": {},
   "offering": "specific_heat"

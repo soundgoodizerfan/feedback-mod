@@ -358,5 +358,11 @@
       "flaw": 0
     }
   },
-  "offering": "toughness"
+  "offering": "toughness",
+  "books": [
+    "goety:fealty",
+    "goety:royalty",
+    "goety:wanting",
+    "malum:weavers_propagation"
+  ]
 }

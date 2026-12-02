@@ -1,0 +1,28 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    }
+  ],
+  "kind": "herb",
+  "traits": [
+    "vegetal",
+    "fibrous"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "goety:henbane_flower"
+  },
+  "potion": {
+    "family": "alkaloid",
+    "heading": 200,
+    "reach": 0.38,
+    "shape": {
+      "type": "arc",
+      "bulge": 0.15
+    }
+  },
+  "parent": "_kind_herb",
+  "color": "#c9c27a"
+}
