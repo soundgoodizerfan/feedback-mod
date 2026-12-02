@@ -67,6 +67,13 @@ public final class MaterialDescription {
         k.yieldStrength().ifPresent(v -> row(out, 2, "yield", num(v.value())));
         k.friction().ifPresent(v -> row(out, 2, "friction", num(v)));
         k.abrasiveness().ifPresent(v -> row(out, 2, "abrasiveness", percent(v)));
+        Material.Additive add = m.additiveOrNone();
+        if (add.quench() > 0f)
+            row(out, 2, "additive_quench", num(add.quench()) + " Tu");
+        if (add.draft() > 0f)
+            row(out, 2, "additive_draft", num(add.draft()) + " mB");
+        if (add.purify() > 0f)
+            row(out, 2, "additive_purify", num(add.purify()));
         row(out, 2, "quench", Component.translatable(k.hardenable() ? "screen.feedback.probe.hardens" : "screen.feedback.probe.cools").getString());
 
         m.molten().viscosity().ifPresent(v -> row(out, 3, "viscosity", num(v) + "x water"));

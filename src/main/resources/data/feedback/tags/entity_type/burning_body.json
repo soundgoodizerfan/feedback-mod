@@ -17,6 +17,10 @@
     {
       "id": "irons_spellbooks:fire_boss",
       "required": false
+    },
+    {
+      "id": "#feedback:goety/burning_body",
+      "required": false
     }
   ]
 }

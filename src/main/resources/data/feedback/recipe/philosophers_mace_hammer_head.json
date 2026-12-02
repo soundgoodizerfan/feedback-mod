@@ -1,0 +1,52 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    }
+  ],
+  "type": "feedback:engineering",
+  "key": {
+    "S": {
+      "type": "feedback:material",
+      "form": "plate",
+      "material": "feedback:pale_steel"
+    },
+    "G": {
+      "type": "feedback:material",
+      "form": "plate",
+      "material": "feedback:gold"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "SSS",
+    "SSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:hammer_head",
+    "components": {
+      "feedback:made_of": {
+        "material": "feedback:philosophers_mace",
+        "stock": "ingot",
+        "cells": 1
+      }
+    }
+  },
+  "tool": [
+    {
+      "ability": "feedback:hammer",
+      "wear": 1
+    },
+    {
+      "ability": "feedback:file",
+      "wear": 1
+    }
+  ],
+  "fasteners": {
+    "count": 0,
+    "floor": 1
+  },
+  "school": "weapons:1"
+}

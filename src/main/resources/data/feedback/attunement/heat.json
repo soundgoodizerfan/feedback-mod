@@ -312,7 +312,8 @@
   },
   "books": [
     "minecraft:fire_aspect",
-    "minecraft:flame"
+    "minecraft:flame",
+    "goety:burning"
   ],
   "offering": "melting_point"
 }

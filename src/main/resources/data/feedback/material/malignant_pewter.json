@@ -1,0 +1,98 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "malum"
+    }
+  ],
+  "fastener": 3,
+  "color": "#5d4a63",
+  "kind": "metal",
+  "traits": [
+    "alloy"
+  ],
+  "hardness": 28,
+  "density": 10.5,
+  "thermal": {
+    "expansion": 1.2e-05,
+    "melting_point": 900,
+    "boiling_point": 2600,
+    "cooling_rate": 1.5,
+    "conductivity": 0.01,
+    "oxidation_temperature": 540,
+    "anneal_temperature": 405,
+    "service_temperature": 450,
+    "specific_heat": 0.42,
+    "latent_heat_fusion": 230,
+    "latent_heat_vaporisation": 5500
+  },
+  "mechanical": {
+    "toughness": 40,
+    "ductility": 3,
+    "work_hardening": 1,
+    "yield_strength": 20,
+    "friction": 0.6,
+    "abrasiveness": 0.48
+  },
+  "molten": {
+    "viscosity": 6,
+    "density": 9.45,
+    "shear_thickening": 0
+  },
+  "separation": {
+    "magnetism": 0.0,
+    "reflectivity": 0.15
+  },
+  "electrical": {
+    "conductivity": 0.08,
+    "drop": 0.625,
+    "electrode_potential": 0
+  },
+  "ampacity": 0.3,
+  "corrosion_resistance": 0.8,
+  "forms": {
+    "ingot": "malum:malignant_pewter_ingot",
+    "nugget": "malum:malignant_pewter_nugget",
+    "block": "malum:block_of_malignant_pewter"
+  },
+  "attuning_elements": {
+    "ember": [
+      0,
+      0
+    ],
+    "brine": [
+      0,
+      0
+    ],
+    "loam": [
+      0,
+      0
+    ],
+    "zephyr": [
+      0,
+      0
+    ],
+    "fulgur": [
+      0,
+      0
+    ],
+    "anima": [
+      0,
+      0
+    ],
+    "umbra": [
+      0,
+      0
+    ]
+  },
+  "attuning": {
+    "temperature": 405,
+    "lock": 576,
+    "coercive": 0.35,
+    "loop_width": 0.2,
+    "lag": 9
+  },
+  "toxicity": 0.3,
+  "perks": {},
+  "accepts": {}
+}

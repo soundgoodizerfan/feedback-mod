@@ -1,0 +1,98 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "malum"
+    }
+  ],
+  "fastener": 3,
+  "color": "#f2dc7a",
+  "kind": "metal",
+  "traits": [
+    "alloy"
+  ],
+  "hardness": 4,
+  "density": 19.0,
+  "thermal": {
+    "expansion": 1.2e-05,
+    "melting_point": 1060,
+    "boiling_point": 2760,
+    "cooling_rate": 1.5,
+    "conductivity": 0.01,
+    "oxidation_temperature": 636,
+    "anneal_temperature": 477,
+    "service_temperature": 530,
+    "specific_heat": 0.42,
+    "latent_heat_fusion": 230,
+    "latent_heat_vaporisation": 5500
+  },
+  "mechanical": {
+    "toughness": 90,
+    "ductility": 3,
+    "work_hardening": 1,
+    "yield_strength": 3,
+    "friction": 0.6,
+    "abrasiveness": 0.48
+  },
+  "molten": {
+    "viscosity": 6,
+    "density": 17.1,
+    "shear_thickening": 0
+  },
+  "separation": {
+    "magnetism": 0.0,
+    "reflectivity": 0.15
+  },
+  "electrical": {
+    "conductivity": 0.08,
+    "drop": 0.625,
+    "electrode_potential": 0
+  },
+  "ampacity": 0.3,
+  "corrosion_resistance": 0.8,
+  "forms": {
+    "ingot": "malum:hallowed_gold_ingot",
+    "nugget": "malum:hallowed_gold_nugget",
+    "block": "malum:block_of_hallowed_gold"
+  },
+  "attuning_elements": {
+    "ember": [
+      5,
+      5
+    ],
+    "brine": [
+      5,
+      5
+    ],
+    "loam": [
+      5,
+      5
+    ],
+    "zephyr": [
+      5,
+      5
+    ],
+    "fulgur": [
+      30,
+      10
+    ],
+    "anima": [
+      85,
+      20
+    ],
+    "umbra": [
+      5,
+      5
+    ]
+  },
+  "attuning": {
+    "temperature": 477,
+    "lock": 576,
+    "coercive": 0.35,
+    "loop_width": 0.2,
+    "lag": 9
+  },
+  "toxicity": 0,
+  "perks": {},
+  "accepts": {}
+}

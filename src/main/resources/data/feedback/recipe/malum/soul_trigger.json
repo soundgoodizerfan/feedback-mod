@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [ { "type": "neoforge:mod_loaded", "modid": "malum" } ],
+  "type": "feedback:engineering",
+  "key": {
+    "P": { "type": "feedback:material", "form": "plate", "material": "feedback:wrought_iron" },
+    "S": { "item": "malum:refined_soulstone" },
+    "W": { "item": "feedback:copper_fine_wire" },
+    "K": { "item": "malum:soulwoven_silk" },
+    "R": { "item": "malum:runewood_planks" }
+  },
+  "pattern": [ "PKP", "WSW", "RRR" ],
+  "result": { "count": 1, "id": "feedback:soul_trigger" },
+  "tool": [ { "ability": "feedback:driver", "wear": 1 } ],
+  "fasteners": { "count": 2, "floor": 1, "forms": [ "screw" ] },
+  "school": "electrical:2"
+}

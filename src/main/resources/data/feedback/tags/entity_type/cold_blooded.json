@@ -23,6 +23,10 @@
     {
       "id": "ars_nouveau:alakarkinos",
       "required": false
+    },
+    {
+      "id": "#feedback:goety/cold_blooded",
+      "required": false
     }
   ]
 }

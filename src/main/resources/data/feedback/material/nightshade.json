@@ -1,0 +1,28 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    }
+  ],
+  "kind": "herb",
+  "traits": [
+    "vegetal",
+    "fibrous"
+  ],
+  "hardness": 1,
+  "forms": {
+    "raw": "goety:nightshade_blossom"
+  },
+  "potion": {
+    "family": "alkaloid",
+    "heading": 226,
+    "reach": 0.62,
+    "shape": {
+      "type": "arc",
+      "bulge": -0.15
+    }
+  },
+  "parent": "_kind_herb",
+  "color": "#4b2e6e"
+}

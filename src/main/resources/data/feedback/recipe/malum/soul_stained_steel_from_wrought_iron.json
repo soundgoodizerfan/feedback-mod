@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [ { "type": "neoforge:mod_loaded", "modid": "malum" } ],
+  "type": "malum:spirit_infusion",
+  "extraInputs": [ { "count": 3, "item": "malum:refined_soulstone" } ],
+  "input": { "count": 1, "item": "feedback:wrought_iron_ingot" },
+  "result": { "count": 1, "id": "malum:soul_stained_steel_ingot" },
+  "spirits": [
+    { "type": "malum:wicked", "count": 3 },
+    { "type": "malum:earthen", "count": 1 },
+    { "type": "malum:arcane", "count": 1 }
+  ]
+}

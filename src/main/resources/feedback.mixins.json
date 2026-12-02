@@ -13,7 +13,13 @@
     "thaumaturge.ItemMatchMixin",
     "thaumaturge.ResearchRequirementMixin",
     "thaumaturge.ScanGenericMixin",
-    "sorter.ItemStackComparatorMixin"
+    "sorter.ItemStackComparatorMixin",
+    "goety.RitualStructuresMixin",
+    "goety.SoulDiscountMixin",
+    "goety.CauldronFireMixin",
+    "goety.BrewCatalystMixin",
+    "goety.GravestoneAnvilMixin",
+    "malum.FurnaceRiteMixin"
   ],
   "client": [
     "AdapterRenderMixin",

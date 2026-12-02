@@ -12,7 +12,7 @@
   "hardness": 108,
   "density": 2.65,
   "thermal": {
-    "expansion": 1.2e-5,
+    "expansion": 1.2e-05,
     "melting_point": 1710,
     "cooling_rate": 2.62,
     "conductivity": 0.00175,
@@ -38,8 +38,19 @@
     "reflectivity": 0.1
   },
   "accepts": {
-    "cluster": ["thaumaturge:cluster_quartz"],
-    "nugget": ["#c:nuggets/quartz"]
+    "cluster": [
+      "thaumaturge:cluster_quartz"
+    ],
+    "nugget": [
+      "#c:nuggets/quartz"
+    ],
+    "gem": [
+      "malum:natural_quartz"
+    ],
+    "ore": [
+      "malum:natural_quartz_ore",
+      "malum:deepslate_quartz_ore"
+    ]
   },
   "forms": {
     "gem": "minecraft:quartz",
@@ -50,7 +61,36 @@
     "smooth": "minecraft:smooth_quartz",
     "chiseled": "minecraft:chiseled_quartz_block"
   },
-  "attuning_elements": {"ember": [15, 15], "brine": [15, 15], "loam": [15, 15], "zephyr": [15, 15], "fulgur": [35, 15], "anima": [15, 15], "umbra": [40, 15]},
+  "attuning_elements": {
+    "ember": [
+      15,
+      15
+    ],
+    "brine": [
+      15,
+      15
+    ],
+    "loam": [
+      15,
+      15
+    ],
+    "zephyr": [
+      15,
+      15
+    ],
+    "fulgur": [
+      35,
+      15
+    ],
+    "anima": [
+      15,
+      15
+    ],
+    "umbra": [
+      40,
+      15
+    ]
+  },
   "attuning": {
     "temperature": 300,
     "lock": 300,
