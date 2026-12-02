@@ -93,5 +93,8 @@
     "sword": [
       "botania:terra_blade"
     ]
+  },
+  "perks": {
+    "beam": 1
   }
 }

@@ -93,5 +93,8 @@
     "sword": [
       "botania:starcaller"
     ]
+  },
+  "perks": {
+    "stars": 1
   }
 }

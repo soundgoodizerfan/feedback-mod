@@ -119,6 +119,25 @@ public final class BotaniaMana {
         }
     }
 
+    /**
+     * Takes {@code mana} from the mana items {@code player} carries, on behalf of the tool {@code tool}, and says whether it got it all.
+     * False without Botania. Botania's {@code ManaItemHandler.requestManaExactForTool}, by reflection.
+     */
+    public static boolean spend(net.minecraft.world.entity.player.Player player, net.minecraft.world.item.ItemStack tool, int mana) {
+        if (!present())
+            return false;
+        try {
+            Class<?> handler = Class.forName("org.violetmoon.botania.api.mana.ManaItemHandler");
+            Object instance = handler.getMethod("instance").invoke(null);
+            Method m = handler.getMethod("requestManaExactForTool", net.minecraft.world.item.ItemStack.class,
+                    net.minecraft.world.entity.player.Player.class, int.class, boolean.class);
+            return (boolean) m.invoke(instance, tool, player, mana, true);
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            Feedback.LOGGER.debug("botania: mana request failed", e);
+            return false;
+        }
+    }
+
     private static Object call(Object o, String name) throws ReflectiveOperationException {
         return find(o.getClass(), name).invoke(o);
     }
