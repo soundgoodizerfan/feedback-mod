@@ -284,7 +284,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         registerTables(registration);
         var level = Minecraft.getInstance().level;
         if (level != null) {
-            List<EngineeringCategory.Card> cards = new ArrayList<>();
+            List<io.github.soundgoodizerfan.feedback.client.card.cards.EngineeringCard> cards = new ArrayList<>();
             for (var holder : level.getRecipeManager().getAllRecipesFor(io.github.soundgoodizerfan.feedback.registry.FEngineering.TYPE.get()))
                 cards.add(EngineeringCategory.of(holder.id(), holder.value()));
             registration.addRecipes(EngineeringCategory.TYPE, cards);
@@ -805,18 +805,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
 
     /** The tools {@link #showTemplateTools} lists, or none while the client has no types. */
     static List<ItemStack> templateTools(Map<ResourceLocation, io.github.soundgoodizerfan.feedback.process.Material> materials) {
-        var types = io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known();
-        ResourceLocation iron = ResourceLocation.fromNamespaceAndPath("feedback", "wrought_iron");
-        List<ItemStack> tools = new ArrayList<>();
-        types.forEach((id, type) -> {
-            if (!type.face())
-                return;
-            io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.specimen(id, iron, types, materials)
-                    .map(d -> io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.toPlan(d, type))
-                    .flatMap(d -> io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.build(d, types, materials))
-                    .ifPresent(tools::add);
-        });
-        return tools;
+        return io.github.soundgoodizerfan.feedback.client.card.CardTools.templateTools(materials);
     }
 
     /**
