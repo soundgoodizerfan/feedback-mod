@@ -1,13 +1,13 @@
 // Copyright (C) 2026 soundgoodizerfan
 // SPDX-License-Identifier: GPL-3.0-or-later
-package io.github.soundgoodizerfan.feedback.compat.jei;
+package io.github.soundgoodizerfan.feedback.client.card;
 
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 
 /** Text a JEI card shares: a label and its value on one row, whatever the words are. */
-final class CardText {
+public final class CardText {
 
     private static final int GAP = 6;
 
@@ -15,10 +15,10 @@ final class CardText {
     }
 
     /** The height of one wrapped line. */
-    static final int LINE = 10;
+    public static final int LINE = 10;
 
     /** A card's heading on one line, drawn smaller when its words are wider than {@code width}. */
-    static void title(GuiGraphics graphics, Font font, String text, int x, int y, int width, int colour) {
+    public static void title(GuiGraphics graphics, Font font, String text, int x, int y, int width, int colour) {
         float scale = Math.min(1f, width / (float) Math.max(1, font.width(text)));
         graphics.pose().pushPose();
         graphics.pose().translate(x, y + (1f - scale) * 4f, 0f);
@@ -28,7 +28,7 @@ final class CardText {
     }
 
     /** Words wrapped to {@code width} from {@code y} down; the y the next line goes at. */
-    static int wrap(GuiGraphics graphics, Font font, Component text, int x, int y, int width, int colour) {
+    public static int wrap(GuiGraphics graphics, Font font, Component text, int x, int y, int width, int colour) {
         for (var line : font.split(text, width)) {
             graphics.drawString(font, line, x, y, colour, false);
             y += LINE;
@@ -41,7 +41,7 @@ final class CardText {
      * label is. If both cannot fit side by side the value goes on a second line under the label. Returns the lines used (1 or 2); a card whose
      * rows are stacked adds that many row heights.
      */
-    static int row(GuiGraphics graphics, Font font, int width, int labelX, int y, Component label, String value, int labelColour, int valueColour) {
+    public static int row(GuiGraphics graphics, Font font, int width, int labelX, int y, Component label, String value, int labelColour, int valueColour) {
         return row(graphics, font, width, labelX, y, label, value, labelColour, valueColour, true);
     }
 
@@ -49,7 +49,7 @@ final class CardText {
      * As above; with {@code wrap} false the row stays one line whatever the words are: the value is cut with an ellipsis to the room the label leaves
      * (for a card whose rows sit at fixed heights beside slots, where a slot's tooltip carries the full name).
      */
-    static int row(GuiGraphics graphics, Font font, int width, int labelX, int y, Component label, String value, int labelColour, int valueColour, boolean wrap) {
+    public static int row(GuiGraphics graphics, Font font, int width, int labelX, int y, Component label, String value, int labelColour, int valueColour, boolean wrap) {
         if (!wrap) {
             graphics.drawString(font, label.getString(), labelX, y, labelColour, false);
             int room = width - 1 - labelX - font.width(label.getString()) - GAP;

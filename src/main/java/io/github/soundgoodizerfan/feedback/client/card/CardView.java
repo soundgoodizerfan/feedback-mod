@@ -1,0 +1,55 @@
+// Copyright (C) 2026 soundgoodizerfan
+// SPDX-License-Identifier: GPL-3.0-or-later
+package io.github.soundgoodizerfan.feedback.client.card;
+
+import java.util.List;
+
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+
+/**
+ * A recipe or reference card as the player reads it, with no recipe browser in it: its size, the slots it holds and everything drawn
+ * around them. One implementation per card kind serves JEI ({@code compat/jei/ViewCategory}) and the in-game guide
+ * ({@code client/guide}), so the wording and the instrument-rule text cannot drift between them. Slots are asked for when the card is
+ * shown, never at construction, because materials arrive after the recipe browser starts.
+ */
+public interface CardView {
+
+    int width();
+
+    int height();
+
+    /** Slots, in card pixels. */
+    List<CardSlot> slots();
+
+    /** Everything but the slots and their frames, in card pixels with the origin at the card's top left. */
+    void draw(GuiGraphics graphics, int mouseX, int mouseY);
+
+    /** The card's own name, for a heading above it (the category title). */
+    Component heading();
+
+    /** True when an output slot of this card holds {@code item}. */
+    default boolean makes(Item item) {
+        for (CardSlot slot : slots())
+            if (slot.role() == CardSlot.Role.OUTPUT && holds(slot, item))
+                return true;
+        return false;
+    }
+
+    /** True when any slot of this card holds {@code item}. */
+    default boolean involves(Item item) {
+        for (CardSlot slot : slots())
+            if (holds(slot, item))
+                return true;
+        return false;
+    }
+
+    private static boolean holds(CardSlot slot, Item item) {
+        for (ItemStack stack : slot.items())
+            if (stack.is(item))
+                return true;
+        return false;
+    }
+}

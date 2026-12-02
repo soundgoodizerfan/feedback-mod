@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.compat.jei;
 
+import io.github.soundgoodizerfan.feedback.client.card.ReachCard;
+import io.github.soundgoodizerfan.feedback.client.card.CardText;
 import io.github.soundgoodizerfan.feedback.process.ProcessTuning;
 import java.util.ArrayList;
 import java.util.List;

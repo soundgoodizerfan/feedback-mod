@@ -86,6 +86,7 @@ public class Feedback {
         io.github.soundgoodizerfan.feedback.registry.FCombat.register(modBus);
         io.github.soundgoodizerfan.feedback.registry.FWorldgen.register(modBus);
         io.github.soundgoodizerfan.feedback.registry.FVillage.register(modBus);
+        io.github.soundgoodizerfan.feedback.guide.UnifiedTheory.register(modBus);
         // Thaumaturge's wand parts in Feedback's materials: reached by reflection, only when it is loaded (compat/thaumaturge/api is compile-only against its API).
         if (net.neoforged.fml.ModList.get().isLoaded("thaumaturge")) {
             try {

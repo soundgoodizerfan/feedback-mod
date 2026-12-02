@@ -9288,6 +9288,8 @@
   "item.feedback.treatise_experience_2": "Experience Treatise II: Taps",
   "item.feedback.treatise_experience_3": "Experience Treatise III: Spending It",
   "item.feedback.blank_treatise": "Blank Treatise",
+  "item.feedback.unified_theory": "Unified Theory",
+  "tooltip.feedback.unified_theory": "Everything the world has taught so far, in one book. Use to open it.",
   "item.feedback.treatise_binder": "Treatise Binder",
   "block.feedback.treatise_shelf": "Treatise Shelf",
   "age.feedback.stone": "Stone Age",
