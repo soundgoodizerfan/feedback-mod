@@ -4,10 +4,13 @@ package io.github.soundgoodizerfan.feedback.machine.smeltery;
 
 import javax.annotation.Nullable;
 
+import io.github.soundgoodizerfan.feedback.core.FacingShapes;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -21,6 +24,8 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * A faucet set against a {@link SmelteryDrainBlock}, spout turned out: open, it reads the melt through the drain behind it and pours at a
@@ -32,6 +37,10 @@ public class SmelteryFaucetBlock extends Block implements EntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
 
+    /** The model's boxes facing north ({@code scripts/smeltery_faucet_model.py}): the trough, and the gate shut or lifted. */
+    private static final VoxelShape[] SHUT_SHAPES = FacingShapes.horizontal(new int[][] {{4, 4, 10, 12, 10, 16}});
+    private static final VoxelShape[] OPEN_SHAPES = FacingShapes.horizontal(new int[][] {{4, 4, 10, 12, 10, 16}, {6, 10, 12, 10, 12, 14}});
+
     public SmelteryFaucetBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(OPEN, false));
@@ -40,6 +49,11 @@ public class SmelteryFaucetBlock extends Block implements EntityBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, OPEN);
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return (state.getValue(OPEN) ? OPEN_SHAPES : SHUT_SHAPES)[state.getValue(FACING).get2DDataValue()];
     }
 
     @Override

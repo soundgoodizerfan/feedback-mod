@@ -1572,7 +1572,7 @@ public class FBlocks {
     /** A spout set into a smeltery's wall: open, it pours the melt into the basin or handler below its face. */
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.smeltery.SmelteryFaucetBlock> SMELTERY_FAUCET = BLOCKS.register("smeltery_faucet",
             () -> new io.github.soundgoodizerfan.feedback.machine.smeltery.SmelteryFaucetBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_GRAY).strength(3.5f, 6.0f).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+                    .mapColor(MapColor.COLOR_GRAY).strength(3.5f, 6.0f).sound(SoundType.STONE).requiresCorrectToolForDrops().noOcclusion()));
 
     /** A wall block that gives the smeltery's melt to the faucet set against its outer face (see {@code machine/smeltery}). */
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.smeltery.SmelteryDrainBlock> SMELTERY_DRAIN = BLOCKS.register("smeltery_drain",

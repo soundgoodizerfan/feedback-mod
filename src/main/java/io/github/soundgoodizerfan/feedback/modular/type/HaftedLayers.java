@@ -134,7 +134,7 @@ public final class HaftedLayers {
             Map.entry("driver_bit", "screwdriver"), Map.entry("drill_tip", "hand_drill"),
             Map.entry("pry_head", "pry_bar"));
     /** The kinds whose edge runs with the haft rather than across it. */
-    private static final Set<String> ALONG = Set.of("blade", "hand_drill");
+    private static final Set<String> ALONG = Set.of("blade", "hand_drill", "file", "screwdriver", "pry_bar");
 
     /** The file name of a head kind (a form such as {@code pickaxe_head}), or empty. */
     public static Optional<String> kindFile(String form) {
@@ -150,7 +150,6 @@ public final class HaftedLayers {
      * head); {@link #seat} gives a shape its own.
      */
     private static final Map<String, int[]> SEAT = Map.of("axe", new int[] {-1, -1}, "pickaxe", new int[] {-1, -1}, "hoe", new int[] {-1, -1},
-            "screwdriver", new int[] {1, 1},
             // A long blade is seated one step down its own haft (along (-1,+1)), so its base meets the guard and binding and no bare haft shows between them.
             "blade", new int[] {-1, 1});
 
@@ -359,10 +358,12 @@ public final class HaftedLayers {
         int[] seat = Optional.ofNullable(seat(kind, face.variant())).orElse(new int[] {0, 0});
         int sx = mirrored ? -seat[0] : seat[0], sy = mirrored ? -seat[1] : seat[1];
         boolean oddToBack = dirY == -1 || oddSliceToBack(sprites, use, r, steps, sx, sy, side);
+        // A crescent hung by its heel grows from the point's end only, or the heel would walk off the haft; the heel is the front cut (the back one mirrored).
+        boolean heel = kind.equals("sickle") && !face.variant().equals("billhook");
         for (int k = face.edge(); k >= 0; k--) {
             // The back end steps out by half the extra slices, the front by the rest; the slices fill between. A head across the haft
             // gives its odd slice to the end that keeps it nearest the haft's line, so it grows about the rod and not off to one side.
-            int a = oddToBack ? (k + 1) / 2 : k / 2, c = oddToBack ? k / 2 : (k + 1) / 2;
+            int a = heel ? (mirrored ? 0 : k) : oddToBack ? (k + 1) / 2 : k / 2, c = k - a;
             List<Placement> cut = new ArrayList<>();
             cut.add(new Placement(use + "_back" + r, face.letter(), steps - a * dirX + sx, -steps - a * dirY + sy, side));
             for (int j = -a; j <= c; j++)
