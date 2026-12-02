@@ -8,8 +8,6 @@ import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularHeads;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
-import io.github.soundgoodizerfan.feedback.process.Material;
-import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
@@ -74,7 +72,6 @@ public final class AetherToolSpeed {
         }
         if (head == null)
             return false;
-        Material material = MaterialTable.get().materials().get(head.material());
-        return material != null && material.forms().values().stream().anyMatch(id -> AETHER.equals(id.getNamespace()));
+        return io.github.soundgoodizerfan.feedback.compat.HostMaterials.of(head, AETHER);
     }
 }

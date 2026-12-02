@@ -127,8 +127,10 @@ public final class CombatKeys {
         while (!fist && PARRY.consumeClick()) {
             var stats = ParryStats.of(player);
             // A worn Feedbacker parries with nothing in hand, so a weapon is not the only way to press.
-            boolean gauntlet = stats.isEmpty() && !io.github.soundgoodizerfan.feedback.combat.gear.CombatGear
-                    .granting(player, io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning.PUNCH_PROJECTILES).isEmpty();
+            boolean gauntlet = stats.isEmpty() && (!io.github.soundgoodizerfan.feedback.combat.gear.CombatGear
+                    .granting(player, io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning.PUNCH_PROJECTILES).isEmpty()
+                    || !io.github.soundgoodizerfan.feedback.combat.gear.CombatGear
+                            .granting(player, io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning.MAGIC_DEFLECT).isEmpty());
             if (CombatState.of(player).ready() && (stats.isPresent() || gauntlet)) {
                 PacketDistributor.sendToServer(new ParryPayload());
                 player.swing(stats.map(ParryStats::hand).orElse(io.github.soundgoodizerfan.feedback.combat.punch.Punching.hand(player)));

@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:magic",
+    "minecraft:indirect_magic",
+    "minecraft:sonic_boom",
+    {
+      "id": "#c:is_magic",
+      "required": false
+    }
+  ]
+}

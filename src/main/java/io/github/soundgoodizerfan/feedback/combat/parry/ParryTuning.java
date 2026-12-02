@@ -83,6 +83,20 @@ public final class ParryTuning {
     /** Wear per punch: extra per whole rating of impulse (on top of {@link #WEAR_CLEAN}), and the wreck when over the rating. */
     public static final int FEEDBACKER_WEAR_PER_RATING = 12, FEEDBACKER_WRECK_WEAR = 150;
 
+    /** Technique id the deflector bracer grants: a parry that turns any {@code #feedback:magic} damage, whatever mod it comes from. */
+    public static final net.minecraft.resources.ResourceLocation MAGIC_DEFLECT = Feedback.id("magic_deflect");
+    /** The deflector's window ticks and recovery (a bare arm, so the shell decides how long it holds) and the half-angle of its cone. */
+    public static final int DEFLECT_WINDOW_MAX = 8, DEFLECT_RECOVERY = 24;
+    public static final float DEFLECT_CONE_DEG = 80f;
+    /**
+     * A shell's attunement capacity summed over all fourteen sides of the seven elements, at and above which magic takes hold of it and it
+     * deflects nothing. Capacity is how much magic a material lets form in it ({@code AttunementField.capacity}); a shell where none can
+     * form turns a spell, and the window falls off linearly with the capacity it does hold.
+     */
+    public static final int DEFLECT_CAPACITY_CEILING = 280;
+    /** Wear per deflected spell: the blow's damage times this, on top of {@link #WEAR_CLEAN} (a spell that cannot be turned, a beam, wears more). */
+    public static final int DEFLECT_WEAR_PER_DAMAGE = 3;
+
     private ParryTuning() {
     }
 
