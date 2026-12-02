@@ -1,6 +1,6 @@
 // Copyright (C) 2026 soundgoodizerfan
 // SPDX-License-Identifier: GPL-3.0-or-later
-package io.github.soundgoodizerfan.feedback.compat.jei;
+package io.github.soundgoodizerfan.feedback.client.card;
 
 import io.github.soundgoodizerfan.feedback.client.card.CardText;
 import java.util.Locale;
@@ -9,7 +9,6 @@ import io.github.soundgoodizerfan.feedback.client.tooltip.Readout;
 import io.github.soundgoodizerfan.feedback.core.unit.St;
 import io.github.soundgoodizerfan.feedback.process.Operation;
 
-import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -23,10 +22,10 @@ import net.minecraft.world.item.crafting.Ingredient;
  * down the left, a headed list of figures to the right. The two records differ only in what their
  * hardness means, so the caller names that row's label.
  */
-final class WorkCard {
+public final class WorkCard {
 
-    static final int WIDTH = 192;
-    static final int HEIGHT = 102;
+    public static final int WIDTH = 192;
+    public static final int HEIGHT = 102;
 
     /** Where the labels start, clear of the slot column, and where their values line up. */
     private static final int LABEL_X = 24;
@@ -47,7 +46,7 @@ final class WorkCard {
     private WorkCard() {
     }
 
-    static void slots(IRecipeLayoutBuilder builder, Ingredient input, ItemStack result) {
+    public static void slots(CardLayout builder, Ingredient input, ItemStack result) {
         builder.addInputSlot(1, 13).setStandardSlotBackground().addIngredients(input);
         builder.addOutputSlot(1, 57).setOutputSlotBackground().addItemStack(result);
     }
@@ -58,7 +57,7 @@ final class WorkCard {
      *                  leave out -- steel's plate read as if any heat would do.
      * @param lastValue that row's value.
      */
-    static void draw(GuiGraphics graphics, Operation operation, Ingredient input, int work,
+    public static void draw(GuiGraphics graphics, Operation operation, Ingredient input, int work,
                      String hardnessKey, St hardness, ItemStack result, String lastKey, String lastValue) {
         Font font = Minecraft.getInstance().font;
         CardText.title(graphics, font, result.getHoverName().getString().toUpperCase(Locale.ROOT), 1, 1, WIDTH - 2, TITLE_COLOUR);

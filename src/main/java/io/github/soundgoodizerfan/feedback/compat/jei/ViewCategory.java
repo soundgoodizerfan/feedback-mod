@@ -18,17 +18,19 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 
 /**
- * A JEI category whose cards are {@link CardView}s: the slots and the drawing live in the card (shared with the in-game guide), and this
+ * A JEI category whose recipes are shown as {@link CardView}s (a recipe may be its own card, or be wrapped by one): the slots and the drawing live in the card (shared with the in-game guide), and this
  * class only hands them to JEI. A category with a drawing JEI does itself (an arrow it takes from its helper) is not one of these yet.
  */
-public class ViewCategory<V extends CardView> implements IRecipeCategory<V> {
+public class ViewCategory<V> implements IRecipeCategory<V> {
 
     private final RecipeType<V> type;
     private final Component title;
     private final IDrawable icon;
     private final int width, height;
+    private final java.util.function.Function<V, ? extends CardView> view;
 
-    public ViewCategory(RecipeType<V> type, Component title, IDrawable icon, int width, int height) {
+    public ViewCategory(RecipeType<V> type, Component title, IDrawable icon, int width, int height, java.util.function.Function<V, ? extends CardView> view) {
+        this.view = view;
         this.type = type;
         this.title = title;
         this.icon = icon;
@@ -63,7 +65,7 @@ public class ViewCategory<V extends CardView> implements IRecipeCategory<V> {
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, V card, IFocusGroup focuses) {
-        for (CardSlot slot : card.slots()) {
+        for (CardSlot slot : view.apply(card).slots()) {
             IRecipeSlotBuilder b = switch (slot.role()) {
                 case INPUT -> builder.addInputSlot(slot.x(), slot.y()).setStandardSlotBackground();
                 case OUTPUT -> builder.addOutputSlot(slot.x(), slot.y()).setOutputSlotBackground();
@@ -80,6 +82,6 @@ public class ViewCategory<V extends CardView> implements IRecipeCategory<V> {
 
     @Override
     public void draw(V card, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX, double mouseY) {
-        card.draw(graphics, (int) mouseX, (int) mouseY);
+        view.apply(card).draw(graphics, (int) mouseX, (int) mouseY);
     }
 }
