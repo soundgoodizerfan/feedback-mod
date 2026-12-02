@@ -11684,5 +11684,6 @@
   "screen.feedback.probe.row.additive_draft": "Draft additive",
   "screen.feedback.probe.row.additive_draft.tip": "A piece burned in a firebox's oxidizer slot blows this much air through the hearth; it is spent.",
   "screen.feedback.probe.row.additive_purify": "Purifier",
-  "screen.feedback.probe.row.additive_purify.tip": "Held against a bloom in the other hand it takes this many grades of slag out; it is spent."
+  "screen.feedback.probe.row.additive_purify.tip": "Held against a bloom in the other hand it takes this many grades of slag out; it is spent.",
+  "material.feedback.sundering_anchor": "Sundering Anchor"
 }
