@@ -42,6 +42,8 @@ FRAME, PAD, SLOT_FRAME = 4, 6, 6
 # Auto sections list making before reference cards.
 FIRST = ["minecraft:crafting", "feedback:engineering"]
 BLOCK = re.compile(r"^```recipe[ \t]*\n(.*?)^```[ \t]*$", re.M | re.S)
+# Page titles that share an item's name but are about another item: Lead is the metal, and "Lead" in game is the leash.
+STANDS_FOR = {"lead": "lead ingot"}
 
 state = {}
 
@@ -142,7 +144,7 @@ def on_files(files, config):
     for file in files.documentation_pages():
         title = heading(Path(file.abs_src_path).read_text()) if file.abs_src_path else None
         if title:
-            state["pages"].setdefault(title.lower(), file.url)
+            state["pages"].setdefault(item_name(title), file.url)
             state["titles"][file.url] = title
     return files
 
@@ -174,7 +176,7 @@ def on_page_content(content, page, config, files):
             return match.group(0)
         target = posixpath.normpath(posixpath.join("/", page.url, html.unescape(href))).strip("/")
         title = state["titles"].get(target + "/") if target else None
-        index = icon_named(title) if title else None
+        index = icon_named(item_name(title)) if title else None
         if index is None:
             return match.group(0)
         return f'<a href="{href}">{image(index, page, "mcr-ico")}{text}</a>'
@@ -182,7 +184,7 @@ def on_page_content(content, page, config, files):
     # Links to a whole page only; a link to a section keeps its plain words.
     content = re.sub(r'<a href="([^"#]+)">(.*?)</a>', decorate, content, flags=re.S)
     title = state["titles"].get(page.url)
-    index = icon_named(title) if title else None
+    index = icon_named(item_name(title)) if title else None
     if index is None:
         return content
     item = state["data"]["icons"][index]["id"]
@@ -215,6 +217,11 @@ def screen(content, page, item, title):
         return placed
     placed, count = re.subn(r"(<h2 )", lambda m: figure + m.group(1), content, count=1)
     return placed if count else content + figure
+
+
+def item_name(title):
+    """The lower-case name of the item a page titled so is about."""
+    return STANDS_FOR.get(title.lower(), title.lower())
 
 
 def heading(markdown):
@@ -361,7 +368,7 @@ def on_page_markdown(markdown, page, config, files):
     if placed:
         return markdown
     title = heading(markdown)
-    items = state["ids_by_name"].get(title.lower(), set()) if title else set()
+    items = state["ids_by_name"].get(item_name(title), set()) if title else set()
     # The mod's own item wins a name vanilla shares.
     own = {i for i in items if i.startswith("feedback:")}
     ids = ordered(rid for item in (own or items) for rid in state["by_output"].get(item, []))
