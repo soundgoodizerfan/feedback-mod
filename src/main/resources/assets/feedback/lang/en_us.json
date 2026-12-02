@@ -11654,5 +11654,10 @@
   "botania.entry.feedback_amperellia": "Amperellia",
   "botania.page.feedback_amperellia0": "The $(item)Amperellia$(0) drinks $(thing)Mana$(0) from a nearby $(item)Mana Pool$(0), as all $(thing)Functional Flora$(0) do, and then does something rude with it: it throws it away as a spark.$(p)That is only a waste if nothing is there to catch it.",
   "botania.page.feedback_amperellia1": "Grow it at a $(item)Petal Apothecary$(0) from petals and a silver filament. It draws mana whether or not it has anything to throw at, so plant it only beside a collector.",
-  "botania.page.feedback_amperellia2": "A $(item)Spark Collector$(0) beside the flower catches each spark and turns it into current, though never all of it. If the collector is already full the spark is lost, and each lost spark burns the coil a little. Keep something connected to it."
+  "botania.page.feedback_amperellia2": "A $(item)Spark Collector$(0) beside the flower catches each spark and turns it into current, though never all of it. If the collector is already full the spark is lost, and each lost spark burns the coil a little. Keep something connected to it.",
+  "tooltip.feedback.bed.fresh": "Seed bed: fresh",
+  "tooltip.feedback.bed.working": "Seed bed: working",
+  "tooltip.feedback.bed.worn": "Seed bed: worn",
+  "tooltip.feedback.bed.spent": "Seed bed: spent",
+  "feedback.jei.info.gaia_spirit_seed": "A Gaia spirit set in a Reactor's bed is a seed: with terrasteel, a mana diamond and pixie dust in the hopper and the vessel above the terrasteel's melting point, it grows more spirit round itself. The seed is not used up but wears with each batch, and its tooltip says how worn it is. Held hot enough, a worn seed is reactivated by terrasteel melting over it (put terrasteel in the hopper). With no seed the reaction does not run: the first one is the guardian's."
 }

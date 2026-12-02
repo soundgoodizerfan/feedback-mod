@@ -51,7 +51,8 @@
   "ampacity": 0.35,
   "corrosion_resistance": 0.7,
   "forms": {
-    "ingot": "botania:gaia_ingot"
+    "ingot": "botania:gaia_ingot",
+    "spirit": "botania:gaia_spirit"
   },
   "attuning_elements": {
     "ember": [
@@ -90,5 +91,12 @@
     "loop_width": 0.2,
     "lag": 9
   },
-  "toxicity": 0
+  "toxicity": 0,
+  "catalyst": {
+    "activity": 1.0,
+    "sulfur_tolerance": 1,
+    "regeneration_temperature": 1650,
+    "sinter_temperature": 2300,
+    "bath": "feedback:terrasteel"
+  }
 }
