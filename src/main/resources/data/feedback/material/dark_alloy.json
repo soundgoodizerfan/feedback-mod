@@ -124,6 +124,9 @@
     ],
     "boots": [
       "goety:dark_boots"
+    ],
+    "scythe": [
+      "goety:dark_metal_scythe"
     ]
   }
 }

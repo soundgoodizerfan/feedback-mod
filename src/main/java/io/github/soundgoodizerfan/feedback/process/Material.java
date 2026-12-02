@@ -135,7 +135,27 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
                        Optional<Float> toxicity, Optional<Float> corrosivity, Optional<Float> abundance, Optional<Float> ph, Optional<Float> attenuation,
                        Optional<Float> transition, Optional<Float> refractiveIndex,
                        Map<String, List<String>> accepts, Optional<String> tag, Optional<String> relic,
-                       Optional<ResourceLocation> setIn) {
+                       Optional<ResourceLocation> setIn, Optional<Additive> additive) {
+
+    /**
+     * What a piece of it does when it is added to a process (author 2026-12-02; every figure optional, absent meaning none): a
+     * {@code quench} additive lets a bath harden stock that has cooled that many Tu below the window, a {@code draft} additive gives
+     * that many mB of air to a firebox it is burned in, a {@code purify} additive takes that many grades of slag out of a bloom.
+     * Each is spent on use. The consumers are {@code Quenching}, {@code FireboxBlockEntity} and {@code process/Purifying}.
+     */
+    public record Additive(float quench, float draft, float purify) {
+        public static final Additive NONE = new Additive(0f, 0f, 0f);
+        public static final Codec<Additive> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codec.floatRange(0f, 2000f).optionalFieldOf("quench", 0f).forGetter(Additive::quench),
+                Codec.floatRange(0f, 100_000f).optionalFieldOf("draft", 0f).forGetter(Additive::draft),
+                Codec.floatRange(0f, 3f).optionalFieldOf("purify", 0f).forGetter(Additive::purify)
+        ).apply(i, Additive::new));
+    }
+
+    /** The additive figures of this material, all zero when it states none. */
+    public Additive additiveOrNone() {
+        return additive.orElse(Additive.NONE);
+    }
 
     /**
      * The name this material goes by in the common {@code c:<form>s/<name>} tags: its own {@code tag} when the file states one, else the end of its id.
@@ -857,12 +877,12 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
             Combustion.CODEC.optionalFieldOf("combustion").forGetter(Material::combustion),
             // Sixteen is RecordCodecBuilder's ceiling, so the last keys ride as one group. The
             // JSON is unchanged: they stay plain top-level keys.
-            Tail.CODEC.forGetter(m -> new Tail(m.electrical(), m.composition(), m.attuningElements(), m.color(), m.perks(), m.attunement(), m.food(), m.bears(), m.radioactivity(), m.catalyst(), m.potion(), m.xpStore(), m.neutron(), new Extras(m.luminance(), m.phosphor(), m.fastener(), m.toxicity(), m.corrosivity(), m.abundance(), m.ph(), m.attenuation(), m.transition(), m.refractiveIndex(), m.accepts(), m.tag(), m.relic(), m.setIn())))
+            Tail.CODEC.forGetter(m -> new Tail(m.electrical(), m.composition(), m.attuningElements(), m.color(), m.perks(), m.attunement(), m.food(), m.bears(), m.radioactivity(), m.catalyst(), m.potion(), m.xpStore(), m.neutron(), new Extras(m.luminance(), m.phosphor(), m.fastener(), m.toxicity(), m.corrosivity(), m.abundance(), m.ph(), m.attenuation(), m.transition(), m.refractiveIndex(), m.accepts(), m.tag(), m.relic(), m.setIn(), m.additive())))
     ).apply(instance, (hardness, min, max, forms, exclude, density, kind, traits, thermal, mechanical,
                        molten, separation, ampacity, corrosion, combustion, tail) -> new Material(
             hardness, min, max, forms, exclude, density, kind, traits, thermal, mechanical, molten,
             separation, ampacity, corrosion, combustion, tail.electrical(), tail.composition(),
-            tail.attuningElements(), tail.color(), tail.perks(), tail.attunement(), tail.food().map(f -> f.heated(thermal.specificHeat())), tail.bears(), tail.radioactivity(), tail.catalyst(), tail.potion(), tail.xpStore(), tail.luminance(), tail.phosphor(), tail.neutron(), tail.fastener(), tail.toxicity(), tail.corrosivity(), tail.abundance(), tail.ph(), tail.attenuation(), tail.transition(), tail.refractiveIndex(), tail.accepts(), tail.tag(), tail.relic(), tail.setIn())));
+            tail.attuningElements(), tail.color(), tail.perks(), tail.attunement(), tail.food().map(f -> f.heated(thermal.specificHeat())), tail.bears(), tail.radioactivity(), tail.catalyst(), tail.potion(), tail.xpStore(), tail.luminance(), tail.phosphor(), tail.neutron(), tail.fastener(), tail.toxicity(), tail.corrosivity(), tail.abundance(), tail.ph(), tail.attenuation(), tail.transition(), tail.refractiveIndex(), tail.accepts(), tail.tag(), tail.relic(), tail.setIn(), tail.additive())));
 
     /**
      * The keys that did not fit the codec's sixteen.
@@ -895,6 +915,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         Optional<String> tag() { return extras.tag(); }
         Optional<String> relic() { return extras.relic(); }
         Optional<ResourceLocation> setIn() { return extras.setIn(); }
+        Optional<Additive> additive() { return extras.additive(); }
 
         static final com.mojang.serialization.MapCodec<Tail> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
                 Electrical.CODEC.optionalFieldOf("electrical", Electrical.NONE).forGetter(Tail::electrical),
@@ -948,7 +969,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
                           Optional<Float> corrosivity, Optional<Float> abundance, Optional<Float> ph, Optional<Float> attenuation,
                           Optional<Float> transition, Optional<Float> refractiveIndex,
                           Map<String, List<String>> accepts, Optional<String> tag, Optional<String> relic,
-                          Optional<ResourceLocation> setIn) {
+                          Optional<ResourceLocation> setIn, Optional<Additive> additive) {
         static final com.mojang.serialization.MapCodec<Extras> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
                 Codec.intRange(0, 15).optionalFieldOf("luminance").forGetter(Extras::luminance),
                 Codec.BOOL.optionalFieldOf("phosphor", false).forGetter(Extras::phosphor),
@@ -963,7 +984,8 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
                 Codec.unboundedMap(Codec.STRING, Codec.STRING.listOf()).optionalFieldOf("accepts", Map.of()).forGetter(Extras::accepts),
                 Codec.STRING.optionalFieldOf("tag").forGetter(Extras::tag),
                 Codec.STRING.optionalFieldOf("relic").forGetter(Extras::relic),
-                ResourceLocation.CODEC.optionalFieldOf("set_in").forGetter(Extras::setIn)
+                ResourceLocation.CODEC.optionalFieldOf("set_in").forGetter(Extras::setIn),
+                Additive.CODEC.optionalFieldOf("additive").forGetter(Extras::additive)
         ).apply(instance, Extras::new));
     }
 

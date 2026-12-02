@@ -72,5 +72,8 @@
       5
     ]
   },
-  "color": "#3f8fd6"
+  "color": "#3f8fd6",
+  "additive": {
+    "quench": 300
+  }
 }

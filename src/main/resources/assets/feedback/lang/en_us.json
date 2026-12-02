@@ -11675,5 +11675,14 @@
   "malum.gui.book.entry.feedback.furnaces": "A Quickened Fire",
   "malum.gui.book.entry.feedback.furnaces.description": "Only what already burns",
   "malum.gui.book.entry.page.headline.feedback.furnaces": "A Quickened Fire",
-  "malum.gui.book.entry.page.text.feedback.furnaces.1": "My rite of quickening finds nothing to grasp in an engineer's furnace that is cold. Their fire answers to air, fuel and mass. Once it burns, the rite lends it a little warmth, slowly and never past a certain heat. I shall still feed it like everyone else."
+  "malum.gui.book.entry.page.text.feedback.furnaces.1": "My rite of quickening finds nothing to grasp in an engineer's furnace that is cold. Their fire answers to air, fuel and mass. Once it burns, the rite lends it a little warmth, slowly and never past a certain heat. I shall still feed it like everyone else.",
+  "material.feedback.stormlander": "Stormlander",
+  "material.feedback.philosophers_mace": "Philosopher's Mace",
+  "material.feedback.dark_scythe": "Dark Scythe",
+  "screen.feedback.probe.row.additive_quench": "Quench additive",
+  "screen.feedback.probe.row.additive_quench.tip": "A piece in the bath lets stock that has cooled this far below its window still harden; it is spent.",
+  "screen.feedback.probe.row.additive_draft": "Draft additive",
+  "screen.feedback.probe.row.additive_draft.tip": "A piece burned in a firebox's oxidizer slot blows this much air through the hearth; it is spent.",
+  "screen.feedback.probe.row.additive_purify": "Purifier",
+  "screen.feedback.probe.row.additive_purify.tip": "Held against a bloom in the other hand it takes this many grades of slag out; it is spent."
 }

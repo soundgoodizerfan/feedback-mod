@@ -265,7 +265,9 @@
     "S": "feedback:wood",
     "B": "feedback:leather"
   },
-  "vanilla": {},
+  "vanilla": {
+    "scythe": "ingot"
+  },
   "board": {
     "layout": {
       "T": [
