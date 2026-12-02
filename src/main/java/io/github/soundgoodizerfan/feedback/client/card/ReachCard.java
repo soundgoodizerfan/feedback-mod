@@ -1,6 +1,6 @@
 // Copyright (C) 2026 soundgoodizerfan
 // SPDX-License-Identifier: GPL-3.0-or-later
-package io.github.soundgoodizerfan.feedback.compat.jei;
+package io.github.soundgoodizerfan.feedback.client.card;
 
 import java.util.Locale;
 
@@ -20,15 +20,15 @@ import net.minecraft.network.chat.Component;
  * figure, an equipment spec printed exactly, and how finely the player's best carried instrument reads what the card asks (words only
  * when none is carried). Never a verdict. {@link #HEIGHT} is the room a card leaves for it; it draws nothing when no machine is linked.
  */
-final class ReachCard {
+public final class ReachCard {
 
     /** Two rows: the machine's figure, then the player's reading of the requirement. */
-    static final int HEIGHT = 20;
+    public static final int HEIGHT = 20;
 
     private ReachCard() {
     }
 
-    static void draw(GuiGraphics graphics, int width, int y, Quantity quantity, int labelColour, int valueColour) {
+    public static void draw(GuiGraphics graphics, int width, int y, Quantity quantity, int labelColour, int valueColour) {
         LinkedMachine.Reach machine = LinkedMachine.current();
         if (machine == null || machine.of(quantity) >= Reachable.Reach.UNSTATED)
             return;

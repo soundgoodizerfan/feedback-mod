@@ -99,7 +99,7 @@ public class FCreativeTabs {
 
     /** Knowledge: blank, then written, then what holds it. */
     private static final List<DeferredItem<?>> KNOWLEDGE = of(FModular.BLANK_TREATISE, FModular.BLANK_RITE, FModular.BLUEPRINT, FModular.DISH_CARD,
-            FModular.BLUEPRINT_BOOK, FModular.TREATISE_BINDER, FItems.UNLEARNING_TOKEN);
+            FModular.BLUEPRINT_BOOK, FModular.TREATISE_BINDER, FItems.UNLEARNING_TOKEN, FItems.UNIFIED_THEORY);
 
     // ---- Weapons & Combat ----
 

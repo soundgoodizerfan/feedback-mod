@@ -57,6 +57,18 @@ neoForge {
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
+// The Unified Theory guide is wiki/ converted to GuideME pages at build; nothing generated is committed (scripts/guide_export.py).
+def guideOut = layout.buildDirectory.dir('generated/guide')
+def generateGuide = tasks.register('generateGuide', Exec) {
+    inputs.dir('wiki')
+    inputs.file('scripts/guide_export.py')
+    inputs.file('src/main/resources/assets/feedback/lang/en_us.json')
+    outputs.dir(guideOut)
+    commandLine 'python3', 'scripts/guide_export.py', guideOut.get().dir('assets/feedback/unified_theory').asFile.absolutePath
+}
+sourceSets.main.resources { srcDir guideOut }
+tasks.matching { it.name in ['processResources', 'sourcesJar'] }.configureEach { dependsOn generateGuide }
+
 // LambDynamicLights' API classes, for compat/lambdynlights only. The mod's jar carries its NeoForge build, which carries the API jar: both
 // are unpacked into build/ and compileOnly keeps them out of our jar (nothing of it ships with Feedback).
 configurations { ldlMod { canBeConsumed = false } }
@@ -140,6 +152,17 @@ dependencies {
         version {
             strictly flywheel_version_range
             prefer flywheel_version
+        }
+    })
+
+    // GuideME -- shipped (LGPL-3, unmodified). The in-game guide: the Unified Theory item opens a guide generated at build
+    // from wiki/ (scripts/guide_export.py). The API is compileOnly so a dedicated server never loads its client classes; the
+    // implementation is jarJar'd so a player never installs it by hand.
+    compileOnly "org.appliedenergistics:guideme:${guideme_version}:api"
+    jarJar(runtimeOnly("org.appliedenergistics:guideme:${guideme_version}") {
+        version {
+            strictly guideme_version_range
+            prefer guideme_version
         }
     })
 
@@ -283,6 +306,7 @@ tasks.named('jar', Jar).configure {
 
 repositories {
     mavenLocal()
+    mavenCentral()
     maven {
         name = 'BlameJared'          // JEI, Veil (Sable's base)
         url = 'https://maven.blamejared.com'

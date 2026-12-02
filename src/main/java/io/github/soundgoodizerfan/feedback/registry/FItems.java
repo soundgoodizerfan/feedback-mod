@@ -227,6 +227,9 @@ public class FItems {
 
     // --- beat 2: heat -----------------------------------------------------------------------
 
+    /** The in-game guide (GuideME): wiki/ as pages, with live recipe cards. Given once on first join; crafted if lost. */
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.guide.UnifiedTheoryItem> UNIFIED_THEORY = ITEMS.register("unified_theory",
+            () -> new io.github.soundgoodizerfan.feedback.guide.UnifiedTheoryItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<BlockItem> FIREBOX = ITEMS.registerSimpleBlockItem(FBlocks.FIREBOX);
     public static final DeferredItem<BlockItem> ICE_BOX = ITEMS.registerSimpleBlockItem(FBlocks.ICE_BOX);
     public static final DeferredItem<BlockItem> REFRIGERATION_UNIT = ITEMS.registerSimpleBlockItem(FBlocks.REFRIGERATION_UNIT);

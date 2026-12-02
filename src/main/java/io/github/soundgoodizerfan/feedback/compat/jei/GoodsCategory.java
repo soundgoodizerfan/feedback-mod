@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.compat.jei;
 
+import io.github.soundgoodizerfan.feedback.client.card.CardText;
 import java.util.Locale;
 
 import io.github.soundgoodizerfan.feedback.village.Good;

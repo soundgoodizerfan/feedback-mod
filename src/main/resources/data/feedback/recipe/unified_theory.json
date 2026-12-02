@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": { "item": "minecraft:leather" },
+    "P": { "item": "minecraft:paper" },
+    "S": { "item": "minecraft:string" },
+    "I": { "item": "minecraft:ink_sac" }
+  },
+  "pattern": [
+    "LP",
+    "SP",
+    "LI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:unified_theory"
+  }
+}
