@@ -2764,16 +2764,6 @@
         "aspect": "thaumaturge:perditio"
       }
     ],
-    "feedback:amethyst_gem": [
-      {
-        "amount": 10,
-        "aspect": "thaumaturge:vitreus"
-      },
-      {
-        "amount": 10,
-        "aspect": "thaumaturge:ordo"
-      }
-    ],
     "feedback:ancient_metal_birdshot": [
       {
         "amount": 1,
@@ -16242,6 +16232,36 @@
       {
         "amount": 5,
         "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:edified_grip": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:herba"
+      }
+    ],
+    "feedback:edified_shaving": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:herba"
+      }
+    ],
+    "feedback:edified_swage_block": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:herba"
       }
     ],
     "feedback:electric_gun": [
@@ -41277,6 +41297,20 @@
       },
       {
         "amount": 4,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:slate_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:terra"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 5,
         "aspect": "thaumaturge:perditio"
       }
     ],

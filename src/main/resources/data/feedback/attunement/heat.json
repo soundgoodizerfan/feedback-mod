@@ -315,5 +315,8 @@
     "minecraft:flame",
     "goety:burning"
   ],
+  "mirror_books": [
+    "apothic_enchanting:icy_thorns"
+  ],
   "offering": "melting_point"
 }

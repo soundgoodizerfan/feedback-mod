@@ -41,9 +41,50 @@ versionRange = "[0,)"
 ordering = "AFTER"
 side = "BOTH"
 
+# Optional. After it, so the directrix recipe override (data/hexcasting/recipe/directrix/empty.json, which takes Feedback's
+# fill gauge and observer where Hex asks for a comparator and an observer) wins over Hex's own file.
+[[dependencies.${mod_id}]]
+modId = "hexcasting"
+type = "optional"
+versionRange = "[0.11,)"
+ordering = "AFTER"
+side = "BOTH"
+
+# Optional. After it, so Feedback's data sits over apotheosis's where both name a key (its smithing, salvaging and loot data (the disabled sized-upgrade recipes) are overridden by ours).
+[[dependencies.${mod_id}]]
+modId = "apotheosis"
+type = "optional"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
 # Optional. After it, so Feedback's book entries load beside its own.
 [[dependencies.${mod_id}]]
 modId = "botania"
+type = "optional"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+# Optional. After it, so Feedback's data sits over apothic_enchanting's where both name a key (our enchanting table replaces its table and reads its room stats; its recipes are overridden by ours).
+[[dependencies.${mod_id}]]
+modId = "apothic_enchanting"
+type = "optional"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+# Optional. After it, so Feedback's data sits over apothic_attributes's where both name a key (its attribute formulas are read, not changed).
+[[dependencies.${mod_id}]]
+modId = "apothic_attributes"
+type = "optional"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+# Optional. After it, so Feedback's data sits over apothic_spawners's where both name a key (its spawner recipes and silk rules are overridden by ours).
+[[dependencies.${mod_id}]]
+modId = "apothic_spawners"
 type = "optional"
 versionRange = "[0,)"
 ordering = "AFTER"

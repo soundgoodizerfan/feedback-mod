@@ -196,7 +196,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
             @Override
             public void onTake(Player p, ItemStack stack) {
                 io.github.soundgoodizerfan.feedback.process.Ages.made(p, stack);
-                taken();
+                taken(stack);
             }
         });
         addSlot(new TableSlot(PartBenchBlockEntity.HAMMER, HAMMER_X, HAMMER_Y, () -> station.usesTool() && !trim() && !blueprintTab() && !scene, 1, this::workTool));
@@ -928,6 +928,11 @@ public class PartBenchMenu extends AbstractContainerMenu {
 
     /** The output was taken: spend what made it, and a point of the hammer. */
     private void taken() {
+        taken(ItemStack.EMPTY);
+    }
+
+    /** {@code out} is what the player took (empty when the output was not handed over as a stack); a smithing recipe's reaction may change it. */
+    private void taken(ItemStack out) {
         if (player.level().isClientSide || !(player instanceof ServerPlayer server))
             return;
         Level level = server.level();
@@ -935,6 +940,8 @@ public class PartBenchMenu extends AbstractContainerMenu {
             AnvilRepair.Made made = repaired(level);
             table.setItem(PartBenchBlockEntity.TOOL, ItemStack.EMPTY);
             table.removeItem(PartBenchBlockEntity.STOCK, made.used());
+            // A tome returns more rites than the one output slot holds: the rest go to the player.
+            made.extra().forEach(r -> server.getInventory().placeItemBackInInventory(r.copy()));
             rename = null;
             level.playSound(null, pos, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.8f, 1f);
             wearHammer();
@@ -942,6 +949,10 @@ public class PartBenchMenu extends AbstractContainerMenu {
             return;
         }
         if (smithing()) {
+            // Apotheosis' smithing recipes (withdrawal, malice, supremacy) do their work in a reaction their own menu mixin calls; ours is the one place it can run.
+            var input = smithInput();
+            level.getRecipeManager().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.SMITHING, input, level).ifPresent(r ->
+                    io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicCarry.craft(r.value(), input.template(), input.base(), input.addition(), player, out));
             table.removeItem(PartBenchBlockEntity.TOOL, 1);
             table.removeItem(PartBenchBlockEntity.STOCK, 1);
             table.removeItem(PartBenchBlockEntity.STOCK + 1, 1);
@@ -1277,7 +1288,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
             ItemStack made = output.getItem(0).copy();
             if (made.isEmpty())
                 return false;
-            taken();
+            taken(made);
             server.getInventory().placeItemBackInInventory(made);
         } else
             return false;

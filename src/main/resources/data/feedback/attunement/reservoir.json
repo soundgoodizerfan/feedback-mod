@@ -165,7 +165,8 @@
   "books": [
     "minecraft:infinity",
     "ars_nouveau:mana_boost",
-    "malum:capacitor"
+    "malum:capacitor",
+    "apothic_enchanting:endless_quiver"
   ],
   "mirror": {},
   "offering": "specific_heat"

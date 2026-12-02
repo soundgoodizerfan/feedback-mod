@@ -370,7 +370,8 @@
   },
   "books": [
     "minecraft:thorns",
-    "ars_nouveau:reactive"
+    "ars_nouveau:reactive",
+    "apothic_enchanting:reflective_defenses"
   ],
   "offering": "hardness"
 }

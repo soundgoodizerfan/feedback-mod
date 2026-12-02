@@ -4,6 +4,7 @@ package io.github.soundgoodizerfan.feedback.compat;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.registry.FItems;
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -24,6 +25,7 @@ public final class Interop {
     public static final String IRONS_SPELLBOOKS = "irons_spellbooks";
     public static final String OCCULTISM = "occultism";
     public static final String BOTANIA = "botania";
+    public static final String APOTHIC_ENCHANTING = "apothic_enchanting";
 
     private static Boolean energyMod;
 
@@ -46,6 +48,8 @@ public final class Interop {
             return !ModList.get().isLoaded(OCCULTISM);
         if (item == FItems.MANA_GAUGE.get() || item == FItems.AMPERELLIA.get() || item == FItems.AMPERELLIA_COLLECTOR.get())
             return !ModList.get().isLoaded(BOTANIA);
+        if (item == FModular.RAVEN_ENCHANTING_TABLE_ITEM.get())
+            return !ModList.get().isLoaded(APOTHIC_ENCHANTING);
         return thaumaturge(item) && !ModList.get().isLoaded(THAUMATURGE);
     }
 

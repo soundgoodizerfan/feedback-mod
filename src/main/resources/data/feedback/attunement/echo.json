@@ -262,6 +262,7 @@
   },
   "offering": "toughness",
   "books": [
-    "goety:radius"
+    "goety:radius",
+    "apothic_enchanting:crescendo_of_bolts"
   ]
 }

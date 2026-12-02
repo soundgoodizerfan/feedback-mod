@@ -1,0 +1,9 @@
+{
+  "values": [
+    { "id": "hexcasting:slate_block", "required": false },
+    { "id": "hexcasting:slate_bricks", "required": false },
+    { "id": "hexcasting:slate_bricks_small", "required": false },
+    { "id": "hexcasting:slate_tiles", "required": false },
+    { "id": "hexcasting:slate_pillar", "required": false }
+  ]
+}

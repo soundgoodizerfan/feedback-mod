@@ -282,6 +282,9 @@ public class Feedback {
                 .playToServer(io.github.soundgoodizerfan.feedback.net.EnchantBeginPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.EnchantBeginPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.EnchantBeginPayload::handle)
+                .playToServer(io.github.soundgoodizerfan.feedback.net.RavenDialPayload.TYPE,
+                        io.github.soundgoodizerfan.feedback.net.RavenDialPayload.STREAM_CODEC,
+                        io.github.soundgoodizerfan.feedback.net.RavenDialPayload::handle)
                 .playToServer(io.github.soundgoodizerfan.feedback.net.EnchantFinishPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.EnchantFinishPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.EnchantFinishPayload::handle)

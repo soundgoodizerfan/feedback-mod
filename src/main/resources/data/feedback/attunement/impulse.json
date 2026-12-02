@@ -412,7 +412,9 @@
   "books": [
     "minecraft:knockback",
     "minecraft:punch",
-    "goety:velocity"
+    "goety:velocity",
+    "apothic_enchanting:rebounding",
+    "apothic_enchanting:shield_bash"
   ],
   "offering": "yield"
 }

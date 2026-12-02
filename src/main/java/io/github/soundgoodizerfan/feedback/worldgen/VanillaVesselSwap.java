@@ -65,7 +65,14 @@ public final class VanillaVesselSwap {
         for (var bed : net.minecraft.core.registries.BuiltInRegistries.BLOCK)
             if (bed instanceof net.minecraft.world.level.block.BedBlock && !(bed instanceof io.github.soundgoodizerfan.feedback.modular.part.ModularBedBlock))
                 all.put(bed, FModular.PLACED_BED.get());
+        // Apothic Enchanting's two tables (when it is loaded) become ours: its plain table the Enchanting Table, its raven table the Raven one.
+        swapIn(all, "apothic_enchanting:apothic_enchanting_table", FModular.ENCHANTING_TABLE.get());
+        swapIn(all, "apothic_enchanting:raven_enchanting_table", FModular.RAVEN_ENCHANTING_TABLE.get());
         return Map.copyOf(all);
+    }
+
+    private static void swapIn(Map<Block, Block> all, String id, Block ours) {
+        net.minecraft.core.registries.BuiltInRegistries.BLOCK.getOptional(net.minecraft.resources.ResourceLocation.parse(id)).ifPresent(b -> all.put(b, ours));
     }
 
     /** A vanilla job site's block states live in its point-of-interest type; ours join it, so a villager still claims the swapped block (toolsmith, mason, armorer, butcher, cleric). */
