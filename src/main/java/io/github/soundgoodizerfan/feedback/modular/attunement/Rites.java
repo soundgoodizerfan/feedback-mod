@@ -217,7 +217,7 @@ public final class Rites {
                 // The debug shelf is a perfect room by itself: full power, every effect exact.
                 Map<ResourceLocation, Float> all = new HashMap<>();
                 Attunements.known().keySet().forEach(id -> all.put(id, 1f));
-                return new Library(ModularTuning.RITE_POWER_FULL, all);
+                return new Library(ModularTuning.RITE_POWER_FULL, all, io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicRoom.perfect());
             }
             if (!level.getBlockState(table.offset(offset.getX() / 2, offset.getY(), offset.getZ() / 2)).is(BlockTags.ENCHANTMENT_POWER_TRANSMITTER))
                 continue;
