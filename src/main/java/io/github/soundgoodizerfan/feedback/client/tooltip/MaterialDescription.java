@@ -74,6 +74,7 @@ public final class MaterialDescription {
             row(out, 2, "additive_draft", num(add.draft()) + " mB");
         if (add.purify() > 0f)
             row(out, 2, "additive_purify", num(add.purify()));
+        m.conduit().ifPresent(v -> row(out, 2, v > 0f ? "conduit" : "conduit_resist", percent(Math.abs(v))));
         row(out, 2, "quench", Component.translatable(k.hardenable() ? "screen.feedback.probe.hardens" : "screen.feedback.probe.cools").getString());
 
         m.molten().viscosity().ifPresent(v -> row(out, 3, "viscosity", num(v) + "x water"));

@@ -52,7 +52,19 @@
     "feedback:bitumen_block",
     "feedback:bitumen_pipe",
     {
+      "id": "feedback:black_iron_block",
+      "required": false
+    },
+    {
+      "id": "feedback:black_iron_pipe",
+      "required": false
+    },
+    {
       "id": "feedback:black_steel_pipe",
+      "required": false
+    },
+    {
+      "id": "feedback:blazing_quartz_loose_rock",
       "required": false
     },
     "feedback:borax_deepslate_ore",
@@ -99,13 +111,29 @@
     "feedback:cryolite_deepslate_ore",
     "feedback:cryolite_loose_rock",
     "feedback:cryolite_ore",
+    {
+      "id": "feedback:cthonic_gold_loose_rock",
+      "required": false
+    },
+    {
+      "id": "feedback:cthonic_gold_pipe",
+      "required": false
+    },
     "feedback:cuprite_deepslate_ore",
     "feedback:cuprite_loose_rock",
     "feedback:cuprite_ore",
     "feedback:cupronickel_block",
     "feedback:cupronickel_pipe",
     {
+      "id": "feedback:cursed_metal_pipe",
+      "required": false
+    },
+    {
       "id": "feedback:cursium_pipe",
+      "required": false
+    },
+    {
+      "id": "feedback:dark_alloy_pipe",
       "required": false
     },
     {
@@ -120,6 +148,10 @@
     "feedback:duralumin_pipe",
     "feedback:electrum_block",
     "feedback:electrum_pipe",
+    {
+      "id": "feedback:elementium_pipe",
+      "required": false
+    },
     "feedback:emerald_loose_rock",
     "feedback:end_stone_deepslate_ore",
     "feedback:end_stone_loose_rock",
@@ -128,6 +160,14 @@
     "feedback:feather_down_block",
     "feedback:fibreglass_block",
     "feedback:fuel_rod_pipe",
+    {
+      "id": "feedback:gaia_block",
+      "required": false
+    },
+    {
+      "id": "feedback:gaia_pipe",
+      "required": false
+    },
     "feedback:galena_deepslate_ore",
     "feedback:galena_loose_rock",
     "feedback:galinstan_block",
@@ -148,6 +188,10 @@
       "id": "feedback:gravitite_pipe",
       "required": false
     },
+    {
+      "id": "feedback:hallowed_gold_pipe",
+      "required": false
+    },
     "feedback:hardened_high_speed_steel_pipe",
     "feedback:hardened_steel_pipe",
     "feedback:hematite_deepslate_ore",
@@ -155,6 +199,14 @@
     "feedback:hematite_ore",
     "feedback:high_speed_steel_block",
     "feedback:high_speed_steel_pipe",
+    {
+      "id": "feedback:iesnium_loose_rock",
+      "required": false
+    },
+    {
+      "id": "feedback:iesnium_pipe",
+      "required": false
+    },
     {
       "id": "feedback:ignitium_pipe",
       "required": false
@@ -190,6 +242,14 @@
     "feedback:malachite_deepslate_ore",
     "feedback:malachite_loose_rock",
     "feedback:malachite_ore",
+    {
+      "id": "feedback:malignant_pewter_pipe",
+      "required": false
+    },
+    {
+      "id": "feedback:manasteel_pipe",
+      "required": false
+    },
     "feedback:manganese_block",
     "feedback:manganese_pipe",
     "feedback:manganese_steel_block",
@@ -227,6 +287,10 @@
     "feedback:osmiridium_deepslate_ore",
     "feedback:osmiridium_loose_rock",
     "feedback:osmiridium_ore",
+    {
+      "id": "feedback:pale_steel_pipe",
+      "required": false
+    },
     "feedback:palladium_block",
     "feedback:palladium_pipe",
     "feedback:pentlandite_deepslate_ore",
@@ -283,6 +347,14 @@
     "feedback:solder_leaded_pipe",
     "feedback:soul_resin_block",
     "feedback:soul_resin_pipe",
+    {
+      "id": "feedback:soul_stained_steel_pipe",
+      "required": false
+    },
+    {
+      "id": "feedback:soulstone_loose_rock",
+      "required": false
+    },
     "feedback:spent_fuel_rod_pipe",
     "feedback:sperrylite_deepslate_ore",
     "feedback:sperrylite_loose_rock",
@@ -306,6 +378,10 @@
     "feedback:synthetic_rubber_block",
     "feedback:synthetic_rubber_pipe",
     "feedback:tempered_steel_pipe",
+    {
+      "id": "feedback:terrasteel_pipe",
+      "required": false
+    },
     {
       "id": "feedback:thauminite_pipe",
       "required": false
@@ -695,6 +771,7 @@
     },
     "feedback:amethyst_bronze_block",
     "feedback:amethyst_bronze_pipe",
+    "feedback:amperellia_collector",
     {
       "id": "feedback:ancient_metal_pipe",
       "required": false
@@ -711,9 +788,6 @@
     "feedback:argentite_loose_rock",
     "feedback:argentite_ore",
     "feedback:aura_sensor",
-    "feedback:matrix_tally",
-    "feedback:mana_gauge",
-    "feedback:amperellia_collector",
     "feedback:auto_engineer",
     "feedback:babbitt_block",
     "feedback:babbitt_pipe",
@@ -744,12 +818,24 @@
     "feedback:bismuth_pipe",
     "feedback:bitumen_block",
     "feedback:bitumen_pipe",
+    {
+      "id": "feedback:black_iron_block",
+      "required": false
+    },
+    {
+      "id": "feedback:black_iron_pipe",
+      "required": false
+    },
     "feedback:black_sand",
     {
       "id": "feedback:black_steel_pipe",
       "required": false
     },
     "feedback:blast_furnace",
+    {
+      "id": "feedback:blazing_quartz_loose_rock",
+      "required": false
+    },
     "feedback:bleached_rock",
     "feedback:bleached_soil",
     "feedback:block_camera",
@@ -837,6 +923,14 @@
     "feedback:crystal_bank",
     "feedback:crystal_holder",
     "feedback:crystal_rock",
+    {
+      "id": "feedback:cthonic_gold_loose_rock",
+      "required": false
+    },
+    {
+      "id": "feedback:cthonic_gold_pipe",
+      "required": false
+    },
     "feedback:culture_dish",
     "feedback:cuprite_deepslate_ore",
     "feedback:cuprite_loose_rock",
@@ -844,10 +938,18 @@
     "feedback:cupronickel_block",
     "feedback:cupronickel_pipe",
     {
+      "id": "feedback:cursed_metal_pipe",
+      "required": false
+    },
+    {
       "id": "feedback:cursium_pipe",
       "required": false
     },
     "feedback:damper",
+    {
+      "id": "feedback:dark_alloy_pipe",
+      "required": false
+    },
     "feedback:dark_cell",
     {
       "id": "feedback:dark_metal_pipe",
@@ -895,6 +997,10 @@
     "feedback:electrostatic_generator",
     "feedback:electrum_block",
     "feedback:electrum_pipe",
+    {
+      "id": "feedback:elementium_pipe",
+      "required": false
+    },
     "feedback:emerald_loose_rock",
     "feedback:emerald_ore",
     "feedback:enchanting_table",
@@ -929,6 +1035,14 @@
     "feedback:furnace",
     "feedback:fuse",
     "feedback:fusion_chamber",
+    {
+      "id": "feedback:gaia_block",
+      "required": false
+    },
+    {
+      "id": "feedback:gaia_pipe",
+      "required": false
+    },
     "feedback:galena_deepslate_ore",
     "feedback:galena_loose_rock",
     "feedback:galena_ore",
@@ -967,6 +1081,10 @@
       "required": false
     },
     "feedback:grinding_wheel",
+    {
+      "id": "feedback:hallowed_gold_pipe",
+      "required": false
+    },
     "feedback:hand_bellows",
     "feedback:hand_crank",
     "feedback:hardened_high_speed_steel_pipe",
@@ -982,6 +1100,14 @@
     "feedback:high_speed_steel_pipe",
     "feedback:hopper",
     "feedback:hydride_bed",
+    {
+      "id": "feedback:iesnium_loose_rock",
+      "required": false
+    },
+    {
+      "id": "feedback:iesnium_pipe",
+      "required": false
+    },
     {
       "id": "feedback:ignitium_pipe",
       "required": false
@@ -1046,11 +1172,21 @@
     "feedback:malachite_deepslate_ore",
     "feedback:malachite_loose_rock",
     "feedback:malachite_ore",
+    {
+      "id": "feedback:malignant_pewter_pipe",
+      "required": false
+    },
+    "feedback:mana_gauge",
+    {
+      "id": "feedback:manasteel_pipe",
+      "required": false
+    },
     "feedback:manganese_block",
     "feedback:manganese_pipe",
     "feedback:manganese_steel_block",
     "feedback:manganese_steel_pipe",
     "feedback:market_cross",
+    "feedback:matrix_tally",
     "feedback:mechanical_hammer",
     "feedback:mechanical_press",
     "feedback:membrane_sensor",
@@ -1103,6 +1239,10 @@
     "feedback:osmiridium_loose_rock",
     "feedback:osmiridium_ore",
     "feedback:overspeed_trip",
+    {
+      "id": "feedback:pale_steel_pipe",
+      "required": false
+    },
     "feedback:palladium_block",
     "feedback:palladium_pipe",
     "feedback:pallet_rack",
@@ -1235,8 +1375,19 @@
     "feedback:sooty_soil",
     "feedback:sorting_station",
     "feedback:soul_campfire",
+    "feedback:soul_coil",
+    "feedback:soul_gauge",
     "feedback:soul_resin_block",
     "feedback:soul_resin_pipe",
+    {
+      "id": "feedback:soul_stained_steel_pipe",
+      "required": false
+    },
+    "feedback:soul_trigger",
+    {
+      "id": "feedback:soulstone_loose_rock",
+      "required": false
+    },
     "feedback:source_gauge",
     "feedback:source_hearth",
     "feedback:spell_receiver",
@@ -1275,6 +1426,10 @@
     "feedback:tarnished_soil",
     "feedback:tempered_steel_pipe",
     "feedback:tension_gauge",
+    {
+      "id": "feedback:terrasteel_pipe",
+      "required": false
+    },
     {
       "id": "feedback:thauminite_pipe",
       "required": false
