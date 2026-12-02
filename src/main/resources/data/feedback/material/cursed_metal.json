@@ -112,6 +112,15 @@
     ],
     "sword": [
       "goety:fell_blade"
+    ],
+    "pickaxe": [
+      "goety:eerie_pickaxe"
+    ],
+    "axe": [
+      "goety:rampaging_axe"
+    ],
+    "shovel": [
+      "goety:graverobber_shovel"
     ]
   }
 }

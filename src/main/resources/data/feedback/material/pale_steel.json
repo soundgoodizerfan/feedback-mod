@@ -93,5 +93,9 @@
   },
   "toxicity": 0,
   "perks": {},
-  "accepts": {}
+  "accepts": {
+    "sword": [
+      "goety:fanged_dagger"
+    ]
+  }
 }
