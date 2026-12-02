@@ -56,8 +56,8 @@ public class SmelteryFaucetBlockEntity extends BlockEntity {
         smeltery.onDrained(tank.drain(took, IFluidHandler.FluidAction.EXECUTE));
         if (level instanceof ServerLevel server) {
             // A stream, not a drop: a falling line from the spout to the pool, a flash where it lands, and its sound.
-            double x = worldPosition.getX() + 0.5 + out.getStepX() * 0.25, z = worldPosition.getZ() + 0.5 + out.getStepZ() * 0.25;
-            double top = worldPosition.getY() + 0.2, bottom = target.getY() + 0.9;
+            double x = worldPosition.getX() + 0.5 - out.getStepX() * 0.12, z = worldPosition.getZ() + 0.5 - out.getStepZ() * 0.12;
+            double top = worldPosition.getY() + 0.3, bottom = target.getY() + 0.9;
             for (double y = top; y > bottom; y -= 0.25)
                 server.sendParticles(ParticleTypes.FALLING_LAVA, x, y, z, 1, 0.02, 0.0, 0.02, 0.0);
             server.sendParticles(ParticleTypes.LAVA, x, bottom, z, 2, 0.1, 0.0, 0.1, 0.0);

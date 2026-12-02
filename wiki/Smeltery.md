@@ -61,7 +61,7 @@ A **Smeltery Drain** is set into the wall like any wall block and offers the mel
 
 ## Faucet
 
-Set a Smeltery Faucet against the outer face of a drain; placing it on that face points its spout outward. It reads the melt through the drain behind it. A click or a redstone signal opens it; a second click shuts it. An open faucet pours **144 mB a second** (an ingot's worth) into the block directly below it: a [Casting Basin](Casting.md#casting-basin), a [Casting Table](Casting_Table.md) or any block that takes fluid. The pour shows as a falling stream with a sound, and a pop where it lands.
+Set a Smeltery Faucet against the outer face of a drain; placing it on that face points its spout outward. It reads the melt through the drain behind it. The faucet is an open stone trough sticking out from the drain, with a bronze gate in the channel. A click or a redstone signal opens it, lifting the gate; a second click shuts it. An open faucet pours **144 mB a second** (an ingot's worth) into the block directly below it: a [Casting Basin](Casting.md#casting-basin), a [Casting Table](Casting_Table.md) or any block that takes fluid. The pour shows as a falling stream with a sound, and a pop where it lands.
 
 ## See also
 
