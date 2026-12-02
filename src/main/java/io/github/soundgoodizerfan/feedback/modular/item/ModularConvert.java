@@ -239,6 +239,7 @@ public final class ModularConvert {
             return vanilla;
         out.setDamageValue(Math.min(out.getMaxDamage() - 1, Math.round(worn * out.getMaxDamage())));
         ModularStacks.refresh(out);
+        io.github.soundgoodizerfan.feedback.compat.irons.IronsCompat.carry(vanilla, out);
         return out;
     }
 }

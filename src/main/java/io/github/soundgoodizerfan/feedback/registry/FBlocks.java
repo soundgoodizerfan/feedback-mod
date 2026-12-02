@@ -1403,6 +1403,11 @@ public class FBlocks {
                     .strength(3.0f)
                     .sound(SoundType.METAL)
                     .lightLevel(s -> s.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT) ? 10 : 0)));
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.ward.WardGaugeBlock> WARD_GAUGE = BLOCKS.register("ward_gauge",
+            () -> new io.github.soundgoodizerfan.feedback.machine.ward.WardGaugeBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .strength(1.5f)
+                    .sound(SoundType.METAL)));
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.membrane.MembraneSensorBlock> MEMBRANE_SENSOR = BLOCKS.register("membrane_sensor",
             () -> new io.github.soundgoodizerfan.feedback.machine.membrane.MembraneSensorBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_GRAY)

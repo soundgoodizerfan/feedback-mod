@@ -197,6 +197,14 @@
     "feedback:mercury_block",
     "feedback:mercury_pipe",
     "feedback:micarta_block",
+    {
+      "id": "feedback:mithril_block",
+      "required": false
+    },
+    {
+      "id": "feedback:mithril_pipe",
+      "required": false
+    },
     "feedback:molybdenite_deepslate_ore",
     "feedback:molybdenite_loose_rock",
     "feedback:molybdenite_ore",
@@ -1049,6 +1057,14 @@
     "feedback:micro_wedge",
     "feedback:mint_crystal",
     "feedback:mint_crystal_cluster",
+    {
+      "id": "feedback:mithril_block",
+      "required": false
+    },
+    {
+      "id": "feedback:mithril_pipe",
+      "required": false
+    },
     "feedback:mixer",
     "feedback:molybdenite_deepslate_ore",
     "feedback:molybdenite_loose_rock",
@@ -1621,6 +1637,7 @@
     "feedback:vent_valve",
     "feedback:vice",
     "feedback:vis_tap",
+    "feedback:ward_gauge",
     "feedback:warehouse_dock",
     "feedback:warehouse_rail",
     "feedback:water_wheel",

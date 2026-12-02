@@ -21,6 +21,7 @@ public final class Interop {
 
     public static final String THAUMATURGE = "thaumaturge";
     public static final String ARS_NOUVEAU = "ars_nouveau";
+    public static final String IRONS_SPELLBOOKS = "irons_spellbooks";
 
     private static Boolean energyMod;
 
@@ -32,6 +33,8 @@ public final class Interop {
         if (item == FItems.ENERGY_FITTING.get())
             return !energyModPresent();
         if (arsNouveau(item) && !ModList.get().isLoaded(ARS_NOUVEAU))
+            return true;
+        if (item == FItems.WARD_GAUGE.get() && !ModList.get().isLoaded(IRONS_SPELLBOOKS))
             return true;
         return thaumaturge(item) && !ModList.get().isLoaded(THAUMATURGE);
     }

@@ -110,6 +110,13 @@ public class FDataComponents {
                     .networkSynchronized(ByteBufCodecs.COMPOUND_TAG)
                     .build());
 
+    /** The attribute modifiers a converted foreign item (an Iron's Spells robe) gave its wearer, still granted by the converted piece ({@code compat/irons}). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.world.item.component.ItemAttributeModifiers>> CARRIED_ATTRIBUTES =
+            COMPONENTS.register("carried_attributes", () -> DataComponentType.<net.minecraft.world.item.component.ItemAttributeModifiers>builder()
+                    .persistent(net.minecraft.world.item.component.ItemAttributeModifiers.CODEC)
+                    .networkSynchronized(net.minecraft.world.item.component.ItemAttributeModifiers.STREAM_CODEC)
+                    .build());
+
     /** The named figures a modular block was baked to (a heat exchanger's conductance, a water wheel's capacity), carried by the item and the block alike. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.nbt.CompoundTag>> BLOCK_FIGURES =
             COMPONENTS.register("block_figures", () -> DataComponentType.<net.minecraft.nbt.CompoundTag>builder()

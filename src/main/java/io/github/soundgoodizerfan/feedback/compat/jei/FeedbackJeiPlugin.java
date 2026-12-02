@@ -662,6 +662,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, FItems.SOURCE_GAUGE.get(), "source_gauge");
         info(registration, FItems.SPELL_RECEIVER.get(), "spell_receiver");
         info(registration, FItems.SOURCE_HEARTH.get(), "source_hearth");
+        info(registration, FItems.WARD_GAUGE.get(), "ward_gauge");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.OPTICAL_TERMINAL.get().asItem(), "optical_terminal");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.LASER.get().asItem(), "laser");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.MEMBRANE_SENSOR.get().asItem(), "membrane_sensor");

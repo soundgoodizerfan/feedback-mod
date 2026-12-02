@@ -638,6 +638,9 @@ public class FBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.glow.AuraSensorBlockEntity>> AURA_SENSOR =
             BLOCK_ENTITIES.register("aura_sensor", () -> BlockEntityType.Builder
                     .of(io.github.soundgoodizerfan.feedback.machine.glow.AuraSensorBlockEntity::new, FBlocks.AURA_SENSOR.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.ward.WardGaugeBlockEntity>> WARD_GAUGE =
+            BLOCK_ENTITIES.register("ward_gauge", () -> BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.machine.ward.WardGaugeBlockEntity::new, FBlocks.WARD_GAUGE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.source.SourceGaugeBlockEntity>> SOURCE_GAUGE =
             BLOCK_ENTITIES.register("source_gauge", () -> BlockEntityType.Builder
                     .of(io.github.soundgoodizerfan.feedback.machine.source.SourceGaugeBlockEntity::new, FBlocks.SOURCE_GAUGE.get()).build(null));
