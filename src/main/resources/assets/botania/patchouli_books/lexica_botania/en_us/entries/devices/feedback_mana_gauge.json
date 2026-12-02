@@ -1,0 +1,17 @@
+{
+  "name": "botania.entry.feedback_mana_gauge",
+  "category": "botania:devices",
+  "icon": "feedback:mana_gauge",
+  "advancement": "botania:main/mana_pool_pickup_lexicon",
+  "pages": [
+    {
+      "type": "text",
+      "text": "botania.page.feedback_mana_gauge0"
+    },
+    {
+      "type": "spotlight",
+      "item": "feedback:mana_gauge",
+      "text": "botania.page.feedback_mana_gauge1"
+    }
+  ]
+}

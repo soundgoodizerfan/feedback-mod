@@ -39,7 +39,8 @@
   },
   "accepts": {
     "cluster": ["thaumaturge:cluster_quartz"],
-    "nugget": ["#c:nuggets/quartz"]
+    "nugget": ["#c:nuggets/quartz"],
+    "gem": ["botania:smokey_quartz", "botania:mana_quartz", "botania:blaze_quartz", "botania:lavender_quartz", "botania:red_quartz", "botania:elven_quartz", "botania:sunny_quartz"]
   },
   "forms": {
     "gem": "minecraft:quartz",

@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "occultism"
+    }
+  ],
+  "parent": "_kind_wood",
+  "color": "#4a6f7a",
+  "hardness": 2.5,
+  "density": 0.75,
+  "thermal": {
+    "expansion": 5e-06,
+    "cooling_rate": 1.56,
+    "conductivity": 4.67e-05
+  },
+  "mechanical": {
+    "toughness": 3.8,
+    "yield_strength": 2.5,
+    "abrasiveness": 0.036
+  },
+  "combustion": {
+    "burn_ticks": 750
+  },
+  "corrosion_resistance": 0.45,
+  "molten": {
+    "density": 0.68
+  },
+  "forms": {
+    "otherworld_log": "occultism:otherworld_log",
+    "stripped_otherworld_log": "occultism:stripped_otherworld_log",
+    "otherworld_wood": "occultism:otherworld_wood",
+    "stripped_otherworld_wood": "occultism:stripped_otherworld_wood",
+    "otherworld_planks": "occultism:otherplanks"
+  }
+}
