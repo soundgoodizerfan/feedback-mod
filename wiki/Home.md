@@ -28,12 +28,15 @@ Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progre
 
 ## Systems
 
+- [Ages](Ages.md): the advancements that mark how far your materials have come
 - [Metalworking](Metalworking.md): work, hardness, overrun and wear
 - [Materials](Materials.md): every metal, gem, mineral, polymer, composite, glass and solder, and the forms they take
 - [Metals](Metals.md): [Copper](Copper.md), [Tin](Tin.md), [Bronze](Bronze.md), [Lead](Lead.md), [Zinc](Zinc.md), [Gold](Gold.md), [Silver](Silver.md), [Iron](Iron.md), [Steel](Steel.md), [Stainless Steel](Stainless_Steel.md), [Nickel](Nickel.md), [Chromium](Chromium.md), [Aluminum](Aluminum.md), [Titanium](Titanium.md) and [Tungsten](Tungsten.md): how to get each, what it is good for and what it is used in
 - [Units](Units.md): what Tu, Su, mB, Qu, Wu, Fu and the other figures measure
 - [Ore Deposits](Ore_Deposits.md): where ores and crystals grow
 - [Ores](Ores.md): every metal-bearing ore, its metal and its depths
+- [Ore Processing](Ore_Processing.md): from ore to metal
+- [Casting and Alloys](Casting.md): molds, pouring and mixing metals
 - [Netherite](Netherite.md): scrap, melting, soul quenching and synthesis
 - [Radiation](Radiation.md)
 - [Optics](Optics.md)
@@ -53,8 +56,6 @@ Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progre
 - [Guide: Progression](Guide_Progression.md)
 
 ## Blocks and items
-
-**Systems and processes:** [Ages](Ages.md) · [Ore Processing](Ore_Processing.md) · [Casting and Alloys](Casting.md)
 
 **Power and transmission:** [Hand Crank](Hand_Crank.md) · [Water Wheel](Water_Wheel.md) · [Steam Engine](Steam_Engine.md) · [Steam Turbine](Steam_Turbine.md) · [Gas Turbine](Gas_Turbine.md) · [Engine](Engine.md) · [Differential](Differential.md) · [Shaft](Shaft.md) · [Winch](Winch.md) · [Bearing](Bearing.md) · [Coupling Sleeve](Coupling_Sleeve.md) · [Rotation Adapter](Rotation_Adapter.md) · [Motor Fitting](Motor_Fitting.md) · [Flywheel](Flywheel.md) · [Cogs and Gearbox](Cogs.md) · [Pulleys and Belt](Pulleys.md) · [Clutch](Clutch.md) · [Transmission](Transmission.md)
 
@@ -118,18 +119,28 @@ Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progre
 
 **Vanilla changes:** [Vanilla Changes](Vanilla_Changes.md) · [Crafting Table](Crafting_Table.md) · [Furnaces](Furnaces.md) · [Grindstone](Grindstone.md) · [Hopper](Hopper.md) · [Dropper and Dispenser](Dropper_and_Dispenser.md) · [Piston](Piston.md) · [Note Block](Note_Block.md) · [Lava](Lava.md) · [Campfire](Campfire.md) · [Bed](Bed.md) · [Elytra](Elytra.md)
 
+## Mod integrations
+
+**Ars Nouveau:** [Ars Nouveau](Mod_Ars_Nouveau.md) · [Glyph of Gauge](Glyph_of_Gauge.md) · [Source Gauge](Source_Gauge.md) · [Source Hearth](Source_Hearth.md) · [Spell Receiver](Spell_Receiver.md)
+
+**Botania:** [Botania](Mod_Botania.md) · [Amperellia](Amperellia.md) · [Mana Gauge](Mana_Gauge.md) · [Spark Collector](Spark_Collector.md)
+
+**Forge Energy:** [Energy Fitting](Energy_Fitting.md)
+
+**Goety:** [Goety](Mod_Goety.md) · [Soul Coil](Soul_Coil.md) · [Soul Gauge](Soul_Gauge.md)
+
+**Iron's Spells:** [Iron's Spells 'n Spellbooks](Mod_Irons_Spells_n_Spellbooks.md) · [Ward Gauge](Ward_Gauge.md)
+
+**Malum:** [Malum](Mod_Malum.md) · [Soul Trigger](Soul_Trigger.md) · [Spirit Gauge](Spirit_Gauge.md)
+
+**Occultism:** [Occultism](Mod_Occultism.md) · [Bound Resonator Crystal](Bound_Resonator_Crystal.md) · [Matrix Tally](Matrix_Tally.md)
+
+**Thaumaturge:** [Thaumaturge](Mod_Thaumaturge.md) · [Aspect Alloys](Aspect_Alloys.md) · [Aura Sensor](Aura_Sensor.md) · [Essentia Adapter](Essentia_Adapter.md) · [Essentia Vent](Essentia_Vent.md) · [Scrubbing Bed](Scrubbing_Bed.md) · [Taint Glaze](Taint_Glaze.md) · [Vis Coil](Vis_Coil.md) · [Vis Tap](Vis_Tap.md) · [Wand Caps and Rods](Wand_Caps_and_Rods.md)
+
 ## Mod compats
 
 **Mods:** [Mod Compats](Mod_Compats.md)
 
-**Thaumaturge:** [Essentia Adapter](Essentia_Adapter.md) · [Essentia Vent](Essentia_Vent.md) · [Aura Sensor](Aura_Sensor.md) · [Vis Tap](Vis_Tap.md) · [Taint Glaze](Taint_Glaze.md) · [Scrubbing Bed](Scrubbing_Bed.md)
+**Interface and controls:** [Better Combat](Mod_Better_Combat.md) · [Curios](Mod_Curios.md) · [EMI](Mod_EMI.md) · [Flywheel (mod)](Mod_Flywheel.md) · [Inventory Sorter and Inventory Profiles Next](Mod_Inventory_Sorter_and_Inventory_Profiles_Next.md) · [Iris](Mod_Iris.md) · [Jade](Mod_Jade.md) · [JEI](Mod_JEI.md) · [KubeJS](Mod_KubeJS.md) · [LambDynamicLights](Mod_LambDynamicLights.md) · [Simple Voice Chat](Mod_Simple_Voice_Chat.md) · [Xaero's Minimap](Mod_Xaeros_Minimap.md)
 
-**Forge Energy:** [Energy Fitting](Energy_Fitting.md)
-
-**Aether:** [Relics](Relics.md)
-
-## Instruments, wear and rockets
-
-- **Instruments.** JEI and tooltips show requirements as exact figures. The state of a machine or item shows as words until you carry the matching [instrument](Instruments.md), such as calipers, a balance scale or a thermometer; Jade and tooltips then show exact figures.
-- **Machine wear** comes from misuse; a correctly run machine keeps its condition. A hand [Hammer](Hammer.md), an [Abrasive Wheel](Machine_Heads.md#wear)'s grit and a [Fuse](Fuse.md) wire are used up in normal use. Some mistakes destroy a block outright, such as an overloaded [cable](Copper_Cable.md#overloading) or an over-pressured [boiler](Boiler.md#pressure).
-- **Elytra and rockets.** A firework rocket used while gliding does nothing and stays in your hand. Crossbows and dispensers fire rockets as vanilla does.
+**World and content:** [Aether](Mod_Aether.md) · [Apotheosis and the Apothic mods](Mod_Apotheosis.md) · [Applied Energistics 2](Mod_Applied_Energistics_2.md) · [Ars 'n Spells](Mod_Ars_n_Spells.md) · [Artifacts](Mod_Artifacts.md) · [Born in Chaos](Mod_Born_in_Chaos.md) · [Cataclysm](Mod_Cataclysm.md) · [Deeper and Darker](Mod_Deeper_and_Darker.md) · [Hex Casting](Mod_Hex_Casting.md) · [Legendary Survival Overhaul](Mod_Legendary_Survival_Overhaul.md) · [Relics](Relics.md) · [Sable, Dimensional Sable and Sable Scaling](Mod_Sable.md) · [Serene Seasons](Mod_Serene_Seasons.md) · [Thaumic Bases](Mod_Thaumic_Bases.md)

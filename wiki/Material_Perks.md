@@ -25,7 +25,7 @@ A weapon's tooltip lists its perks in gold. All numbers are per level.
 
 ## Aspect alloy perks
 
-Each of the thirty-seven [aspect alloys](Mod_Compats.md#aspect-alloy-names) gives one perk, always at level 1. A part of the alloy gives it when the part is on a held modular tool or weapon, on worn modular armor, or as the head of a [Pivot Mast](Pivot_Mast.md). The item's tooltip lists it. Perks marked with a cooldown work once per wielder in that time. Blow perks also apply when a Pivot Mast head of that alloy strikes a creature. Thrown weapons and guns use only the perks in the table above.
+Each of the thirty-seven [aspect alloys](Aspect_Alloys.md#aspect-alloy-names) gives one perk, always at level 1. A part of the alloy gives it when the part is on a held modular tool or weapon, on worn modular armor, or as the head of a [Pivot Mast](Pivot_Mast.md). The item's tooltip lists it. Perks marked with a cooldown work once per wielder in that time. Blow perks also apply when a Pivot Mast head of that alloy strikes a creature. Thrown weapons and guns use only the perks in the table above.
 
 A worn plate also hits back at whoever strikes the wearer with Fire aspect, Chill, Cling and Toxic.
 

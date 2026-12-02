@@ -1,0 +1,35 @@
+# Malum
+
+**Optional.** With Malum installed, a steel carries souls, nine spirit crystals feed Feedback processes, and two blocks sense souls.
+
+## Soul sensing
+
+- [Soul Trigger](Soul_Trigger.md): a sensor that pulses when a soul shatters.
+- [Spirit Gauge](Spirit_Gauge.md): an instrument that reads a creature's soul.
+
+## Soul-stained steel
+
+**Soul-Stained Steel** carries the **Soul Edge** perk. A blow from a part made of it exposes the soul of the target, as a Malum weapon does, and a kill sheds spirits: held, worn against whoever strikes the wearer, or on a machine head. Malum's soul-stained tools and armor convert to modular gear in it. A [Wrought Iron](Guide_Making_Wrought_Iron.md) ingot also becomes the steel in Malum's spirit infusion, with three refined soulstone.
+
+## Spirit crystals
+
+| Crystal | What it does |
+|---|---|
+| Infernal Spirit | Fuel: burns at **1450 Tu** for about 10 seconds |
+| Aqueous Spirit | A piece in a quench bath lets stock up to **300 Tu** below its hardening window still harden |
+| Aerial Spirit | Burned in a [Firebox](Firebox.md)'s oxidiser slot, it blows **400 mB** of air through the hearth |
+| Earthen Spirit | A hard, abrasive grit for lapping |
+| Sacred Spirit | Held against a bloom in the other hand, it takes a grade of slag out |
+| Arcane Spirit | Lights a fire as an igniter |
+| Wicked, Umbral, Eldritch Spirit | Feed attunements |
+
+The nine crystals feed the [attunement elements](Enchanting_Table.md#elements-and-capacity) of the matching name.
+
+## Other changes
+
+- **Soul ward** absorbs hot contact, scalds, chemical burns, shocks and molten metal poorly. Other damage is Malum's.
+- An **infernal rite** on a burning Feedback furnace heats it faster, up to **1300 Tu**, once it is above **400 Tu**.
+- Malum's enchantments are attunements: Haunted is **Bane**, Spirit Plunder **Yield**, Rebound **Recall**, Ascension **Spring**, Animated **Charge**, Capacitor **Reservoir**, Replenishing **Mend**, Weaver's Haste **Momentum** and Weaver's Propagation **Pack**. A Malum enchanted book becomes a [rite](Enchanting_Table.md#rites).
+- Hallowed Gold, Malignant Pewter, Arcane Charcoal (burns twice as long as charcoal), Cthonic Gold, Hex Ash, Grim Talc, Null Slate, Soulstone, Brilliance, Blazing Quartz, Runewood and Soulwood count as materials. The soul hunter set converts to leather gear. Malum's spell and spirit damage counts as magic.
+- The **Sundering Anchor** and the soul-stained scythe convert to [relic](Relics.md) parts. The Sundering Anchor carries Ratchet and Soul Edge.
+- Malum's codex carries entries on Soul Edge, cast iron, the Spirit Gauge and the furnaces.

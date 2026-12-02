@@ -1,0 +1,53 @@
+# Apotheosis and the Apothic mods
+
+**Optional.** Apotheosis, Apothic Enchanting, Apothic Attributes and Apothic Spawners each add to the [Enchanting Table](Enchanting_Table.md), [Anvil](Anvil.md) and [Brewing Stand](Brewing_Stand.md) when installed.
+
+## The enchanting table
+
+With Apothic Enchanting installed, the Feedback Enchanting Table replaces Apothic's two tables. It reads the room's Apothic stats from the shelves:
+
+- **Eterna** gives power. Above 30 it raises the top level of an exact rite, so levels beyond 5 are possible.
+- **Quanta** widens the judging band of the pen.
+- **Arcana** raises how far a part can be written over its capacity. Overload still costs flaws.
+- A **filtering shelf** holding rites supplies no stats and hides those effects. A **library** in the table's ring holds, for each enchantment an attunement names, a rite of that effect at the quality a book of that level gives.
+
+The screen prints the room's Eterna, Quanta, Arcana and Clues in its lower right corner. With 2 Clues it also shows the aim of the chosen effect, with 3 the level it can reach in that room.
+
+The **Raven Enchanting Table** takes its room from three dials on its screen (Eterna, Quanta and Arcana) and takes rites from shelves as the table does.
+
+It is crafted from an Enchanting Table, two Apotheosis God-Fused Pearls, an Apotheosis Gem-Fused Slate and three obsidian, with the slate on top, the pearls either side of the table and the obsidian in the bottom row. The recipe exists only with Apotheosis installed.
+
+## Infusion
+
+The table has a second tab, **Infusion**. Seat any item and write the word **infusion** with the pen; a clean word runs Apothic's infusion recipe on the item. The experience cost rises with the Eterna the recipe asks for, and no lapis is used. A faltering word, or a room that has weakened since, spends the experience and keeps the item.
+
+## Attunements
+
+Four attunements exist for Apothic enchantments:
+
+- **Lore** (Knowledge of the Ages): what the part kills and the ore it breaks drop more experience, up to double.
+- **Fury** (Berserker's Fury): each blow lands harder and costs the holder a little health, and stops at the last point. On a cutter head, wheel or bit it cuts deeper and loads the machine more.
+- **Felling** (Chainsaw): a log it cuts brings down the logs joined to it, each costing a point of wear. It also acts on a cutter head, wheel or bit.
+- **Chromatic**: the part's name cycles through colors.
+
+Other Apothic enchantments are attunements too: Crescendo of Bolts is **Echo**, Growth Serum and Nature's Blessing **Bloom**, Tempting **Bait**, Stable Footing **Cling**, Reflective Defenses **Grudge**, Rebounding and Shield Bash **Impulse**, Life Mending **Mend**, Miner's Fervor **Momentum**, Endless Quiver **Reservoir**, and Boon of the Earth, Scavenger and Worker Exploitation **Yield**. Icy Thorns is a mirror reading of **Heat**.
+
+**Virtual enchantment levels** granted by Apotheosis affixes and gems act on a modular item as attunements on the part where the effect does most good. They are not written.
+
+A **Rite offering** recipe takes a rite, an Apothic Warden Tendril or Infused Breath, and an amethyst shard, and returns the rite at a higher quality. The recipe exists only with Apothic Enchanting installed.
+
+## Anvil tomes
+
+In the [Anvil](Anvil.md)'s Repair tab, a **Scrap Tome** or **Improved Scrap Tome** in the material slot destroys an attuned part or tool and returns half its attunements, rounded up, as rites. An **Extraction Tome** returns all of them as rites and keeps the item stripped. Each rite comes at the lowest quality that holds the level, so a round trip does not gain.
+
+## Affixes, gems and salvage
+
+- Affixes, sockets and gems ride the item's primary part through take-apart and rebuild.
+- Apothic's smithing upgrades apply at Feedback's smithing bench, and its sized upgrade recipes that turn one tier into another are disabled.
+- Salvaging an affixed item returns rarity material only, and vanilla tools and armor have no salvage rows. A hammer blow on a gem gives gem dust at the Engineering Table.
+- Guns are a loot category, with three affixes (Nimble, Marksman's and Steady, giving movement speed, crit chance and knockback resistance on the holder) and one gem, the Gunsmith's, for crit chance. They change the holder, not the gun's figures.
+
+## Spawners and potions
+
+- A tool with an **Intact** reading lifts a spawner out whole. A kill by a tool with a **Mark** reading leaves the creature's spawn egg at a low chance per level. The spawner's redstone control rune takes a Redstone Emitter, so a [Controller](Controller.md) can drive a spawner from a sensor.
+- Seven nodes join the [potion map](Brewing_Stand.md#potion-effects): Absorption and Mining Fatigue from vanilla, and Sundering, Knowledge, Vitality, Grievous and Flying from Apothic Attributes. A bottle of one effect also stands in where another mod's recipe asks for the matching vanilla potion, and three bottles of one effect over blaze powder make an Apotheosis potion charm.

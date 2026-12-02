@@ -60,7 +60,7 @@ When a blow can't go into the metal, it goes into the **machine** instead. That 
 
 The machine slowly wears from this: *Head is marked* (below 98% condition), *battered* (below 85%), *spent* (below 65%). A worn machine hits softer and can take less. It bottoms out at **50%** and keeps working. About 600 wasted short-throw blows (ten minutes on a water wheel) takes a hammer from new to its floor.
 
-**Running a machine correctly causes no wear**, and neither does a hammer pounding empty air. [Calipers](Instruments.md#calipers) can measure exactly how worn a machine is (switch it off first).
+**Running a machine correctly causes no wear**, and neither does a hammer pounding empty air. A hand [Hammer](Hammer.md), an [Abrasive Wheel](Machine_Heads.md#wear)'s grit and a [Fuse](Fuse.md) wire are used up in normal use. Some mistakes destroy a block outright, such as an overloaded [cable](Copper_Cable.md#overloading) or an over-pressured [boiler](Boiler.md#pressure). [Calipers](Instruments.md#calipers) can measure exactly how worn a machine is (switch it off first).
 
 ## The other shaping machines
 

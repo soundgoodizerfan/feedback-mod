@@ -52,7 +52,7 @@ While you hold the talk key, the set's microphone hears game sounds made within 
 
 ## Voice chat
 
-With [Simple Voice Chat](Mod_Compats.md#simple-voice-chat) installed on the server and on the players, your voice travels over the set as well, and replaces your proximity voice while you talk. Without it the set carries room sound only.
+With [Simple Voice Chat](Mod_Simple_Voice_Chat.md) installed on the server and on the players, your voice travels over the set as well, and replaces your proximity voice while you talk. Without it the set carries room sound only.
 
 ## Loudspeaker
 

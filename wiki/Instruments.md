@@ -1,6 +1,6 @@
 # Instruments
 
-Instruments turn the words a machine or item gives you ("glowing orange", "nearly there", "battered") into numbers. Most work from anywhere in your inventory: carry one and tooltips and Jade turn the words into exact figures. Some are used with a right-click on the thing to measure, and a few are bolted onto a block so a [Controller](Controller.md) can read them.
+Instruments turn the words a machine or item gives you ("glowing orange", "nearly there", "battered") into numbers. Most work from anywhere in your inventory: carry one and tooltips and Jade turn the words into exact figures. Requirements show as exact figures in JEI and tooltips without one. Some are used with a right-click on the thing to measure, and a few are bolted onto a block so a [Controller](Controller.md) can read them.
 
 Every reading has a limit, shown in the last column. Sorted by what they measure: tools and materials, heat and pressure, electricity, other. The [Reach Probe](Reach_Probe.md), which links a machine so recipe cards show its reach, has its own page.
 
@@ -113,7 +113,7 @@ Tells you what an alloy is made of and which metals an ore bears.
 feedback:spectrometer
 ```
 
-Carry it anywhere in your inventory. The tooltip of an alloy gains a line listing its constituents and their shares, like *"Spectrometer: Makeup: Copper 90%, Tin 10%"*. The tooltip of an ore lists the metals it bears and how much of each. Shares are told to the nearest 5%. With the Thaumaturge mod, a further line lists the aspects of the sample you have already discovered; see [Mod Compats](Mod_Compats.md#spectrometer-and-aspects).
+Carry it anywhere in your inventory. The tooltip of an alloy gains a line listing its constituents and their shares, like *"Spectrometer: Makeup: Copper 90%, Tin 10%"*. The tooltip of an ore lists the metals it bears and how much of each. Shares are told to the nearest 5%. With the Thaumaturge mod, a further line lists the aspects of the sample you have already discovered; see [Thaumaturge](Mod_Thaumaturge.md#spectrometer-and-aspects).
 
 ## Impact Pendulum
 
@@ -135,7 +135,7 @@ A block that takes a blow and reports what it carried.
 feedback:strike_post
 ```
 
-**Swing at it** (left-click, or a [Better Combat](Combat.md#better-combat-required) swing) with a weapon or tool made at a bench. The card shows the Work the blow carries and the damage it deals, both to the nearest half. A tool that is not made at a bench says *"Nothing here to test."* The strike leaves the tool unharmed.
+**Swing at it** (left-click, or a [Better Combat](Mod_Better_Combat.md) swing) with a weapon or tool made at a bench. The card shows the Work the blow carries and the damage it deals, both to the nearest half. A tool that is not made at a bench says *"Nothing here to test."* The strike leaves the tool unharmed.
 
 ## Test Strip
 
@@ -165,7 +165,7 @@ Carry it anywhere in your inventory. A food's tooltip gains *Cooked* and *Charre
 
 Reads the temperature of items and blocks.
 
-With Legendary Survival Overhaul installed, carrying it also shows your body temperature ([Mod Compats](Mod_Compats.md#legendary-survival-overhaul)).
+With Legendary Survival Overhaul installed, carrying it also shows your body temperature ([Legendary Survival Overhaul](Mod_Legendary_Survival_Overhaul.md)).
 
 ```recipe
 feedback:thermometer
@@ -356,9 +356,9 @@ Right-click. It lists up to four kinds of ore within 16 blocks, each with a roug
 
 An **oil basin** reads as a line of its own, from how close the nearest basin's circle comes, with a bearing towards its center. Same rounding, same wobble. A **soul oil basin** in the Nether reads the same way. See [Oil](Oil.md#finding-a-basin) and [Soul oil basins](Oil.md#soul-oil-basins).
 
-With [Thaumaturge](Mod_Compats.md#thaumaturge) installed, the Survey Meter adds a line, **Field anomaly, no ore**, with a bearing towards a chunk within 16 blocks whose vis stands well above its base. It shows only some of the time at the margin.
+With [Thaumaturge](Mod_Thaumaturge.md) installed, the Survey Meter adds a line, **Field anomaly, no ore**, with a bearing towards a chunk within 16 blocks whose vis stands well above its base. It shows only some of the time at the margin.
 
-With [Xaero's Minimap](Mod_Compats.md#xaeros-minimap) installed, each reading also pins itself to the map.
+With [Xaero's Minimap](Mod_Xaeros_Minimap.md) installed, each reading also pins itself to the map.
 
 Every vein can show itself on the surface above it, if it is not buried too deep: up to three small signs scattered over the vein, each on dirt, sand or bare stone. Follow one down. See [Ore Deposits](Ore_Deposits.md#reading-the-surface) for which sign marks which ore.
 

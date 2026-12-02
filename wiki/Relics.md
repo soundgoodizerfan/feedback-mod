@@ -26,7 +26,18 @@ A found Aether sword of any of the four kinds turns into a modular sword with th
 
 ## Using it
 
-A relic blade goes into a sword like any blade; the sword takes its perk from the blade. A blueprint for it has no material stepper. Each relic blade has its own [attunement capacities](Mod_Compats.md#capacities-of-their-materials).
+A relic blade goes into a sword like any blade; the sword takes its perk from the blade. A blueprint for it has no material stepper.
+
+## Attunement capacities
+
+What each blade holds of the seven [attunement elements](Enchanting_Table.md#elements-and-capacity), written side / mirror side.
+
+| Material | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Umbra |
+|---|---|---|---|---|---|---|---|
+| Holy Sword blade | 25/5 | 5/5 | 5/5 | 5/5 | 5/5 | 60/5 | 5/5 |
+| Flaming Sword blade | 70/5 | 5/5 | 25/5 | 5/5 | 5/5 | 5/5 | 5/5 |
+| Lightning Sword blade | 5/5 | 5/5 | 5/5 | 25/5 | 70/5 | 5/5 | 5/5 |
+| Candy Cane Sword blade | 5/30 | 40/5 | 5/5 | 5/5 | 5/5 | 25/5 | 5/5 |
 
 ## Mending and scrap
 
@@ -35,4 +46,4 @@ Mending repairs a relic blade. Scrapping one gives nothing back.
 ## See also
 
 - [Composed Parts](Composed_Parts.md): parts made of several materials
-- [Mod Compats](Mod_Compats.md#aether): the mod the relics come from
+- [Aether](Mod_Aether.md): the mod the relics come from

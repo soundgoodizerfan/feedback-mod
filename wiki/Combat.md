@@ -209,12 +209,8 @@ A lit beacon within 20 blocks feeds a Wither: Regeneration and Strength by the b
 
 ## See also
 
-[Skills](Skills.md) · [Combat Gear](Combat_Gear.md) · [Feedbacker](Special_Loot.md#feedbacker) · [Knuckleblaster](Special_Loot.md#knuckleblaster) · [Whiplash](Special_Loot.md#whiplash) · [Deflector Bracer](Special_Loot.md#deflector-bracer) · [Grapple](Grapple.md) · [Material Perks](Material_Perks.md) · [Tools and Weapons](Tools_and_Weapons.md) · [Guns](Guns.md) · [Jar Baton](Jar_Baton.md)
+[Skills](Skills.md) · [Combat Gear](Combat_Gear.md) · [Feedbacker](Special_Loot.md#feedbacker) · [Knuckleblaster](Special_Loot.md#knuckleblaster) · [Whiplash](Special_Loot.md#whiplash) · [Deflector Bracer](Special_Loot.md#deflector-bracer) · [Grapple](Grapple.md) · [Material Perks](Material_Perks.md) · [Tools and Weapons](Tools_and_Weapons.md) · [Guns](Guns.md) · [Jar Baton](Jar_Baton.md) · [Better Combat](Mod_Better_Combat.md)
 
-
-## Better Combat (required)
-
-Feedback needs [Better Combat](https://modrinth.com/mod/better-combat) and its Cloth Config installed. It supplies the animation player, the clips and the swing sounds; Feedback decides everything else (what a swing hits, how hard, how fast). **Report any problem to Feedback, not to Better Combat's author.**
 
 ## The upswing
 

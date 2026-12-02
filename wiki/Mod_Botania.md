@@ -1,0 +1,38 @@
+# Botania
+
+**Optional.** With Botania installed, a sensor reads mana pools, a flower turns mana into current, and its metals and armor exist.
+
+## Blocks
+
+- [Mana Gauge](Mana_Gauge.md): a sensor for a mana pool.
+- [Amperellia](Amperellia.md): a flower that throws mana as sparks.
+- [Spark Collector](Spark_Collector.md): offers the Amperellia's sparks as current.
+
+## Materials and armor
+
+Manasteel, Elementium, Terrasteel, Gaia, Mana Diamond, Dragonstone, Livingwood, Dreamwood, Livingrock, Mana Powder, Pixie Dust, Mana String and Manaweave count as materials. Botania's quartz gems count as Quartz, and its managlass and alfglass as Glass. Its manasteel and elementium tools and armor, and the terrasteel armor, convert to modular gear.
+
+A modular armor piece with a manasteel, elementium or terrasteel plate belongs to that set, and four worn pieces of one set give its bonus:
+
+- **Mana discount** on the helmet: a tenth for manasteel and elementium, a fifth for terrasteel, with the full set.
+- **Elementium** pieces add to the chance of pixies.
+- A full **terrasteel** set heals the wearer while food is below 18 and they are hurt; the helmet draws mana for it.
+- A plate or lining of **Manaweave** counts as the manaweave set, with a mana discount of two fifths.
+
+## Mana Enchanter
+
+The Mana Enchanter works on a plain book only. The book it enchants turns into a [rite](Enchanting_Table.md#rites) of an attunement that names the enchantment. The mana cost is Botania's.
+
+## Gaia spirit
+
+A Gaia spirit set in a [Reactor](Reactor.md)'s bed is a seed catalyst. With terrasteel, a mana diamond and pixie dust in the hopper and the vessel at 1500 to 2000 Tu, it grows more spirit round itself. The seed wears with each batch; its tooltip says how worn it is. A worn seed is reactivated at heat by terrasteel melting over it, when terrasteel is in the hopper. With no seed the reaction does not run.
+
+## Relic swords
+
+The Terra Blade, Thundercaller and Starcaller convert to modular swords with a [relic](Relics.md) blade.
+
+- **Beam** (Terra Blade): a full-strength swing sends the blow down the line of sight at the first other creature within 15 blocks, for 70% of the wielder's attack damage. It costs 100 mana each swing.
+- **Stars** (Starcaller): a blow, or a swing at a block with a creature within 6 blocks of it, calls a star on the creature every 12 ticks for half the wielder's attack damage, double one time in four. It costs 20 mana each.
+- **Arc** (Thundercaller): a blow jumps to creatures beside the target.
+
+Beam and Stars take mana from the wielder's mana items; with none they do nothing. The weapon does not wear. Botania's relic damage counts as magic. The lexicon carries entries on the three blocks, the rites, the seed, the relic blades and the armor.

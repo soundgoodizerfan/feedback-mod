@@ -76,8 +76,8 @@ def on_config(config):
 
 # Home.md's sections that make the sidebar, in its order. A section in GROUPED is split by its bold group names, and a group named
 # "Group / Subgroup" nests under its group.
-SECTIONS = ["Guides", "Systems", "Life, food and magic", "Blocks and items", "Mod compats"]
-GROUPED = ["Blocks and items", "Mod compats"]
+SECTIONS = ["Guides", "Systems", "Life, food and magic", "Blocks and items", "Mod integrations", "Mod compats"]
+GROUPED = ["Blocks and items", "Mod integrations", "Mod compats"]
 LINK = re.compile(r"\]\(([A-Za-z0-9_()%'-]+\.md)\)")
 
 
@@ -120,8 +120,8 @@ def navigation(docs):
         return found
 
     groups = {}
-    # Mod compats, guides, living things and the item groups claim their pages first; "Systems" takes what is left.
-    for name in ("Mod compats", "Guides", "Life, food and magic", "Blocks and items", "Systems"):
+    # Mod pages, guides, living things and the item groups claim their pages first; "Systems" takes what is left.
+    for name in ("Mod integrations", "Mod compats", "Guides", "Life, food and magic", "Blocks and items", "Systems"):
         groups[name] = grouped(name) if name in GROUPED else pages(sections.get(name, ""), name)
     nav = [{"Home": "index.md" if (docs / "index.md").exists() else "Home.md"}]
     nav += [{name: groups[name]} for name in SECTIONS if groups.get(name)]
