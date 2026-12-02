@@ -1,0 +1,14 @@
+{
+  "name": "Ward Gauge",
+  "icon": "feedback:ward_gauge",
+  "category": "irons_spellbooks:root",
+  "sortnum": 11,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Ward Gauge",
+      "text": "A ward gauge reads how full the mana of the nearest caster is and passes the reading along a data wire. It takes none of your mana. Expect an answer in rough steps. It is made at an Engineering Table from arcane essence, silver wire and brass plate."
+    }
+  ]
+}

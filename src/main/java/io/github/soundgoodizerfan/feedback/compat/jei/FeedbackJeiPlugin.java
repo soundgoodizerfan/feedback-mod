@@ -663,6 +663,9 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, FItems.SPELL_RECEIVER.get(), "spell_receiver");
         info(registration, FItems.SOURCE_HEARTH.get(), "source_hearth");
         info(registration, FItems.WARD_GAUGE.get(), "ward_gauge");
+        if (net.neoforged.fml.ModList.get().isLoaded("ars_nouveau"))
+            net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.ResourceLocation.parse("ars_nouveau:wixie_charm"))
+                    .ifPresent(charm -> registration.addIngredientInfo(charm, Component.translatable("feedback.jei.info.wixie_charm")));
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.OPTICAL_TERMINAL.get().asItem(), "optical_terminal");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.LASER.get().asItem(), "laser");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.MEMBRANE_SENSOR.get().asItem(), "membrane_sensor");
