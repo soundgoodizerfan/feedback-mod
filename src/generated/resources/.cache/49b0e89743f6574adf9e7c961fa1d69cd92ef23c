@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-01T20:37:36.716576816	Item Models: feedback
+// 1.21.1	2026-12-01T21:40:03.651773844	Item Models: feedback
 65f5ba7f72e4fca87b13d4ce890377b47b0160dd assets/feedback/models/item/acacia_grip.json
 1cbe171cef7392663517643cbe471f06b808ce0b assets/feedback/models/item/acacia_shaving.json
 bdd6f37e08e6beb846846632564935982271d353 assets/feedback/models/item/acacia_swage_block.json
@@ -205,7 +205,6 @@ bdd6f37e08e6beb846846632564935982271d353 assets/feedback/models/item/amethyst_br
 45b92b867fd674f9299593d0fc5b99feac2976b0 assets/feedback/models/item/amethyst_bronze_wire.json
 21846dfdaf5a3ea62826b14b823c76e6d9131271 assets/feedback/models/item/amethyst_crystal_plate.json
 94405843f6403f879bec90012bcb581772bbbf76 assets/feedback/models/item/amethyst_dust.json
-9f5da4f33f7e27f88158709198a610f79e88bf1a assets/feedback/models/item/amethyst_gem.json
 73e726da459876a2f12985c5cd3247f952c6eb88 assets/feedback/models/item/ancient_metal_birdshot.json
 49daa5676c97ca3e81e097077fcde704793d52a1 assets/feedback/models/item/ancient_metal_bullet.json
 ff79ab50270fe1b648f4bd4de325622d80debbc7 assets/feedback/models/item/ancient_metal_case.json
@@ -1180,6 +1179,9 @@ bdd6f37e08e6beb846846632564935982271d353 assets/feedback/models/item/duralumin_s
 45b92b867fd674f9299593d0fc5b99feac2976b0 assets/feedback/models/item/duralumin_wire.json
 94405843f6403f879bec90012bcb581772bbbf76 assets/feedback/models/item/dynamite_dust.json
 21846dfdaf5a3ea62826b14b823c76e6d9131271 assets/feedback/models/item/echo_shard_crystal_plate.json
+65f5ba7f72e4fca87b13d4ce890377b47b0160dd assets/feedback/models/item/edified_grip.json
+1cbe171cef7392663517643cbe471f06b808ce0b assets/feedback/models/item/edified_shaving.json
+bdd6f37e08e6beb846846632564935982271d353 assets/feedback/models/item/edified_swage_block.json
 73e726da459876a2f12985c5cd3247f952c6eb88 assets/feedback/models/item/electrum_birdshot.json
 49daa5676c97ca3e81e097077fcde704793d52a1 assets/feedback/models/item/electrum_bullet.json
 ff79ab50270fe1b648f4bd4de325622d80debbc7 assets/feedback/models/item/electrum_case.json
@@ -2815,6 +2817,7 @@ bdd6f37e08e6beb846846632564935982271d353 assets/feedback/models/item/silver_swag
 1cbe171cef7392663517643cbe471f06b808ce0b assets/feedback/models/item/silverwood_shaving.json
 bdd6f37e08e6beb846846632564935982271d353 assets/feedback/models/item/silverwood_swage_block.json
 94405843f6403f879bec90012bcb581772bbbf76 assets/feedback/models/item/slag_dust.json
+94405843f6403f879bec90012bcb581772bbbf76 assets/feedback/models/item/slate_dust.json
 94405843f6403f879bec90012bcb581772bbbf76 assets/feedback/models/item/smeltery_brick_dust.json
 e3991f2d463c3b0cfad870541bc54976c80e4422 assets/feedback/models/item/smeltery_brick_substrate.json
 73e726da459876a2f12985c5cd3247f952c6eb88 assets/feedback/models/item/sodium_birdshot.json

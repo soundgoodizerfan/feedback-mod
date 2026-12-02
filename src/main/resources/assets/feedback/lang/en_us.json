@@ -5717,6 +5717,8 @@
   "feedback.jei.info.rub_generator": "Friction electricity by hand. Seat a rod of an insulator, amber is the classic one, by right-clicking with it (sneak with an empty hand to take it out), then rub it with an empty hand: each rub leaves charge on the rod, more for a better insulator, because only an insulator holds it. The charge leaks away slowly on its own and is drawn off into a low-voltage line as a small burst. Wire it to a Leyden jar and the rubs add up.",
   "material.feedback.certus_quartz": "Certus Quartz",
   "material.feedback.fluix": "Fluix",
+  "material.feedback.slate": "Slate",
+  "material.feedback.edified": "Edified Wood",
   "block.feedback.thermal_valve": "Thermal Valve",
   "message.feedback.thermal_valve.fitted": "Spring fitted: the valve opens when the fluid reaches the spring's temperature.",
   "message.feedback.thermal_valve.no_memory": "Spring fitted, but its metal remembers no shape: the valve stays shut.",
