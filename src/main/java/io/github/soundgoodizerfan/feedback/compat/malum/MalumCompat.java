@@ -75,4 +75,68 @@ public final class MalumCompat {
             // a creature that cannot be exposed (a soulless one) is left alone
         }
     }
+
+    // --- Encyclopedia Arcana (1.8.2: AbstractProgressionCodexScreen posts SetupMalumCodexEntriesEvent while laying out) ----------------
+
+    /** One entry: its id (title key {@code malum.gui.book.entry.<id>}), where it sits, the icon item, and its page count (lang {@code ...page.text.<id>.<n>}). */
+    private record Entry(String id, int x, int y, String icon, int pages) {
+    }
+
+    /** Placements are STAND-INS picked blind: the screen has no free-cell query; adjust against the real map. */
+    private static final Entry[] ENTRIES = {
+            new Entry("feedback.soul_edge", 14, 6, "malum:soul_stained_steel_ingot", 2),
+            new Entry("feedback.cast_iron", 14, 9, "minecraft:iron_ingot", 2),
+    };
+
+    /** Client only, when Malum is loaded: puts Feedback's entries on the Arcana codex screen. Called from {@code Feedback}. */
+    @SuppressWarnings("unchecked")
+    public static void initClient() {
+        try {
+            Class<net.neoforged.bus.api.Event> event = (Class<net.neoforged.bus.api.Event>) Class.forName("com.sammy.malum.core.systems.events.SetupMalumCodexEntriesEvent");
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.NORMAL, false, event, MalumCompat::codex);
+        } catch (ReflectiveOperationException | LinkageError e) {
+            Feedback.LOGGER.warn("Malum is present but its codex could not be hooked (1.8.2 expected): {}", e.toString());
+        }
+    }
+
+    private static void codex(net.neoforged.bus.api.Event event) {
+        try {
+            Object screen = event.getClass().getMethod("getScreen").invoke(event);
+            if (!screen.getClass().getName().endsWith(".ArcanaProgressionScreen"))
+                return;
+            Class<?> headline = Class.forName("com.sammy.malum.client.screen.codex.pages.text.HeadlineTextPage");
+            Class<?> text = Class.forName("com.sammy.malum.client.screen.codex.pages.text.TextPage");
+            Class<?> page = Class.forName("com.sammy.malum.client.screen.codex.pages.BookPage");
+            Class<?> builder = Class.forName("com.sammy.malum.client.screen.codex.BookEntryBuilder");
+            java.lang.reflect.Method addPage = builder.getMethod("addPage", page);
+            java.lang.reflect.Method configure = Class.forName("com.sammy.malum.client.screen.codex.PlacedBookEntryBuilder").getMethod("configureWidget", java.util.function.Consumer.class);
+            java.lang.reflect.Method setIcon = Class.forName("com.sammy.malum.client.screen.codex.objects.progression.ProgressionEntryObject")
+                    .getMethod("setIcon", net.minecraft.world.item.Item.class);
+            java.lang.reflect.Method addEntry = Class.forName("com.sammy.malum.client.screen.codex.PlacedEntryAcceptor")
+                    .getMethod("addEntry", String.class, int.class, int.class, java.util.function.Consumer.class);
+            for (Entry e : ENTRIES) {
+                net.minecraft.world.item.Item icon = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(e.icon()));
+                java.util.function.Consumer<Object> build = b -> {
+                    try {
+                        addPage.invoke(b, headline.getConstructor(String.class).newInstance(e.id()));
+                        for (int n = 1; n <= e.pages(); n++)
+                            addPage.invoke(b, text.getConstructor(String.class).newInstance(e.id() + "." + n));
+                        java.util.function.Consumer<Object> widget = w -> {
+                            try {
+                                setIcon.invoke(w, icon);
+                            } catch (ReflectiveOperationException ex) {
+                                // an entry without its icon still shows
+                            }
+                        };
+                        configure.invoke(b, widget);
+                    } catch (ReflectiveOperationException ex) {
+                        Feedback.LOGGER.warn("Malum codex entry {} could not be built: {}", e.id(), ex.toString());
+                    }
+                };
+                addEntry.invoke(screen, e.id(), e.x(), e.y(), build);
+            }
+        } catch (ReflectiveOperationException | LinkageError ex) {
+            Feedback.LOGGER.warn("Malum codex entries could not be added: {}", ex.toString());
+        }
+    }
 }
