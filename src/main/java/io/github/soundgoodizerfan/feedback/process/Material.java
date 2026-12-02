@@ -368,6 +368,8 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         WARMING,
         /** A struck target rings: it is slowed by the sound, and hostile mobs near it turn on the one who struck. */
         RING,
+        /** A needle of the dowse attunements made of it reaches this many times {@code DowseKinds.REACH_PER_LEVEL} blocks further. */
+        DOWSE_REACH,
         // Traits a material grants (each a ModularTrait of the same id). Blow perks: held, hit back when worn, and in a machine head.
         /** A struck target is soaked: its fire goes out, and a water-shy one (blaze, enderman) is hurt. */
         DRENCH,

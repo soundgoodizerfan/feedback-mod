@@ -11608,5 +11608,22 @@
   "tooltip.feedback.mold.forming": "Setting round its pattern",
   "feedback.jei.info.casting_table": "One thing on it, worked by hand. Set a Clay Blank on it and right-click with any part or form of a material: the blank takes its shape and becomes a Pressed Mold, and you keep the pattern. Set a pattern on it and pour metal over it: the pattern is spent and the metal sets round it as a Metal Mold with the same shape. Set a mold on it and pour: a faucet, a vessel above it or a full copper bucket fills it. Right-click it with an empty hand to turn out a set cast. A clay mold breaks on every pour; a metal mold lasts as long as its own metal melts hotter than the melt, and melts into the pour if not.",
   "feedback.jei.info.smeltery_drain": "Set into a smeltery wall like any wall block. It offers the smeltery's melt at its outer face to a Smeltery Faucet set against it.",
-  "feedback.jei.info.clay_blank": "Pressed with a pattern at a Casting Table it becomes a Pressed Mold of that shape. Any part, ingot, rod or other form will do, so a wooden part gives a mold for the same part in any metal."
+  "feedback.jei.info.clay_blank": "Pressed with a pattern at a Casting Table it becomes a Pressed Mold of that shape. Any part, ingot, rod or other form will do, so a wooden part gives a mold for the same part in any metal.",
+  "material.feedback.iesnium": "Iesnium",
+  "material.feedback.spirit_attuned_crystal": "Spirit-Attuned Crystal",
+  "material.feedback.bound_resonator_crystal": "Bound Resonator Crystal",
+  "material.feedback.datura": "Datura",
+  "material.feedback.demons_dream": "Demon's Dream",
+  "block.feedback.matrix_tally": "Matrix Tally",
+  "feedback.jei.perk.dowse_reach": "Dowse reach",
+  "feedback.jei.perk.dowse_reach.tip": "A dowsing needle made of it reaches further.",
+  "feedback.jei.info.matrix_tally": "An attuned gem in a block that listens to an Occultism storage actuator touching it, or an accessor linked to one. It tells a controller how full the matrix is: channel 0 is the share of item types used, channel 1 the share of total capacity used, and channels 2 to 15 switch on as the types fill. It counts and nothing else; it never says what is stored. What a controller does with the count, such as stopping a line before the actuator refuses a delivery, is the controller's business.",
+  "book.occultism.dictionary_of_spirits.storage.feedback_matrix_tally.name": "Matrix Tally",
+  "book.occultism.dictionary_of_spirits.storage.feedback_matrix_tally.description": "Listening at the matrix",
+  "book.occultism.dictionary_of_spirits.storage.feedback_matrix_tally.intro.title": "Matrix Tally",
+  "book.occultism.dictionary_of_spirits.storage.feedback_matrix_tally.intro.text": "The [#](ad03fc)Foliot[#]() in your actuator will not tell you how full its matrix is. It can, however, be overheard. A matrix tally listens through an attuned gem and reports how much room remains, though never what occupies it.\\\\Wire it to a controller and your machines will stop before the spirit starts refusing deliveries.",
+  "book.occultism.dictionary_of_spirits.crafting_rituals.feedback_bound_resonator.name": "Bound Resonator",
+  "book.occultism.dictionary_of_spirits.crafting_rituals.feedback_bound_resonator.description": "A crystal that rings on purpose",
+  "book.occultism.dictionary_of_spirits.crafting_rituals.feedback_bound_resonator.intro.title": "Bound Resonator",
+  "book.occultism.dictionary_of_spirits.crafting_rituals.feedback_bound_resonator.intro.text": "A crystal rings. A crystal with a spirit persuaded into it rings on purpose. The iesnium frame is not optional.\\\\The authors note that engineers who distrust spirits may reach the same crystal with a galvanometer and patience; the ring is a little less willing."
 }

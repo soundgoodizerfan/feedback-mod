@@ -20,6 +20,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 public final class Interop {
 
     public static final String THAUMATURGE = "thaumaturge";
+    public static final String OCCULTISM = "occultism";
 
     private static Boolean energyMod;
 
@@ -30,6 +31,8 @@ public final class Interop {
     public static boolean hidden(Item item) {
         if (item == FItems.ENERGY_FITTING.get())
             return !energyModPresent();
+        if (item == FItems.MATRIX_TALLY.get())
+            return !ModList.get().isLoaded(OCCULTISM);
         return thaumaturge(item) && !ModList.get().isLoaded(THAUMATURGE);
     }
 

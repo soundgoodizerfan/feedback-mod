@@ -476,6 +476,8 @@ public class FItems {
     public static final DeferredItem<BlockItem> SCULK_RELAY = ITEMS.registerSimpleBlockItem(FBlocks.SCULK_RELAY);
     public static final DeferredItem<BlockItem> DATA_SENSOR = ITEMS.registerSimpleBlockItem(FBlocks.DATA_SENSOR);
     public static final DeferredItem<BlockItem> AURA_SENSOR = ITEMS.registerSimpleBlockItem(FBlocks.AURA_SENSOR);
+    /** Reads an Occultism storage actuator's fill; interop item, see {@code compat/Interop}. */
+    public static final DeferredItem<BlockItem> MATRIX_TALLY = ITEMS.registerSimpleBlockItem(FBlocks.MATRIX_TALLY);
     public static final DeferredItem<BlockItem> MEMBRANE_SENSOR = ITEMS.registerSimpleBlockItem(FBlocks.MEMBRANE_SENSOR);
     public static final DeferredItem<BlockItem> RADIATION_SENSOR = ITEMS.registerSimpleBlockItem(FBlocks.RADIATION_SENSOR);
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.machine.xp.XpWireItem> XP_WIRE = ITEMS.register("xp_wire",

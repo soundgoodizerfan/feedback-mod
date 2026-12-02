@@ -19,6 +19,22 @@
     "minecraft:creeper",
     "minecraft:guardian",
     "minecraft:elder_guardian",
-    "minecraft:tadpole"
+    "minecraft:tadpole",
+    {
+      "id": "occultism:possessed_guardian",
+      "required": false
+    },
+    {
+      "id": "occultism:possessed_elder_guardian",
+      "required": false
+    },
+    {
+      "id": "occultism:wild_spider",
+      "required": false
+    },
+    {
+      "id": "occultism:wild_cave_spider",
+      "required": false
+    }
   ]
 }
