@@ -16,7 +16,8 @@
     "goety.SoulDiscountMixin",
     "goety.CauldronFireMixin",
     "goety.BrewCatalystMixin",
-    "goety.GravestoneAnvilMixin"
+    "goety.GravestoneAnvilMixin",
+    "malum.FurnaceRiteMixin"
   ],
   "client": [
     "AdapterRenderMixin",

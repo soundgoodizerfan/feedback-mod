@@ -11650,5 +11650,17 @@
   "malum.gui.book.entry.feedback.cast_iron.description": "The rougher kind",
   "malum.gui.book.entry.page.headline.feedback.cast_iron": "On Mundane Iron",
   "malum.gui.book.entry.page.text.feedback.cast_iron.1": "The common ingot of this land is brittle stuff, heavy with carbon. Soulstone is not particular, and attunes it without complaint. Those who forge say a softer, wrought iron serves for plate and haft; the altar, it seems, prefers the rougher kind.",
-  "malum.gui.book.entry.page.text.feedback.cast_iron.2": "A warning to myself. Offering the altar a suit of iron costs me the whole suit: every plate, every careful marking on it."
+  "malum.gui.book.entry.page.text.feedback.cast_iron.2": "A warning to myself. Offering the altar a suit of iron costs me the whole suit: every plate, every careful marking on it.",
+  "block.feedback.soul_trigger": "Soul Trigger",
+  "item.feedback.spirit_gauge": "Spirit Gauge",
+  "feedback.jei.info.soul_trigger": "Gives a controller a pulse when a soul shatters within sixteen blocks: a creature whose soul was bared dies before the soul is spent. It listens and controls nothing. Channel 0 reads on for half a second.",
+  "feedback.jei.info.spirit_gauge": "An instrument for souls. Use it on a creature to learn whether its soul is whole, laid bare or already spent; use it in the air to learn how much soul ward you hold. It answers in words, never figures.",
+  "message.feedback.spirit_gauge.soul.-1": "The needle will not settle.",
+  "message.feedback.spirit_gauge.soul.0": "The soul is whole.",
+  "message.feedback.spirit_gauge.soul.1": "The soul lies bare.",
+  "message.feedback.spirit_gauge.soul.2": "There is no soul left.",
+  "message.feedback.spirit_gauge.ward.unknown": "The needle will not settle.",
+  "message.feedback.spirit_gauge.ward.none": "You hold no soul ward.",
+  "message.feedback.spirit_gauge.ward.thin": "Your soul ward is thin.",
+  "message.feedback.spirit_gauge.ward.firm": "Your soul ward is firm."
 }
