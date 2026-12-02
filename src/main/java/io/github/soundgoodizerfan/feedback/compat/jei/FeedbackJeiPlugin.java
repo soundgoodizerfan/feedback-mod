@@ -670,6 +670,12 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, io.github.soundgoodizerfan.feedback.compat.goety.GoetyRegistry.SOUL_COIL_ITEM.get(), "soul_coil");
         info(registration, io.github.soundgoodizerfan.feedback.compat.malum.MalumRegistry.SOUL_TRIGGER_ITEM.get(), "soul_trigger");
         info(registration, io.github.soundgoodizerfan.feedback.compat.malum.MalumRegistry.SPIRIT_GAUGE.get(), "spirit_gauge");
+        info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.MATRIX_TALLY.get().asItem(), "matrix_tally");
+        info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.MANA_GAUGE.get().asItem(), "mana_gauge");
+        net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("botania", "gaia_spirit"))
+                .ifPresent(spirit -> registration.addIngredientInfo(spirit, Component.translatable("feedback.jei.info.gaia_spirit_seed")));
+        info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.AMPERELLIA.get().asItem(), "amperellia");
+        info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.AMPERELLIA_COLLECTOR.get().asItem(), "amperellia_collector");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.OPTICAL_TERMINAL.get().asItem(), "optical_terminal");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.LASER.get().asItem(), "laser");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.MEMBRANE_SENSOR.get().asItem(), "membrane_sensor");

@@ -32,6 +32,8 @@ public final class ReactorTuning {
             REACTOR_POISON_CLEAR_PER_MB = 0.0004f, REACTOR_REGEN_HEAT_PER_MB = 6f;
 
     /** Invented. A bed held over this sinters, permanently: activity lost a tick per share of it over. Reached by regenerating too hot, readable on the bed's own temperature first. */
+    /** Fouling a piece of a bed's bath metal clears when it melts over the bed (a seed reactivated in its own metal); invented. */
+    public static final float REACTOR_BATH_CLEAR_PER_PIECE = 0.3f, REACTOR_BATH_BELOW = 0.45f;
     public static final float REACTOR_SINTER_TU = 600f, REACTOR_SINTER_PER_TICK = 0.01f;
 
 

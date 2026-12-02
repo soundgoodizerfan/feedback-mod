@@ -133,7 +133,7 @@ public class FCreativeTabs {
 
     /** Signals: a note, a redstone line, then sensors by what they sense. */
     private static final List<DeferredItem<?>> SIGNALS = of(FItems.REDSTONE_EMITTER, FItems.REDSTONE_RECEIVER,
-            FItems.ANALOG_ADAPTER, FItems.TEMPERATURE_SENSOR, FItems.CURRENT_SENSOR, FItems.DATA_SENSOR, FItems.RADIATION_SENSOR, FItems.AURA_SENSOR, FItems.MEMBRANE_SENSOR,
+            FItems.ANALOG_ADAPTER, FItems.TEMPERATURE_SENSOR, FItems.CURRENT_SENSOR, FItems.DATA_SENSOR, FItems.RADIATION_SENSOR, FItems.AURA_SENSOR, FItems.MATRIX_TALLY, FItems.MANA_GAUGE, FItems.MEMBRANE_SENSOR,
             FItems.SOURCE_GAUGE, FItems.SPELL_RECEIVER, FItems.WARD_GAUGE);
 
     /** Controllers: mechanical, electric, then computing; media and cards last. */
@@ -175,7 +175,7 @@ public class FCreativeTabs {
     private static final List<DeferredItem<?>> POWER = of(FModular.HAND_CRANK, FModular.WATER_WHEEL,
             FItems.STEAM_ENGINE, FItems.STEAM_TURBINE, FItems.GAS_TURBINE, FModular.DYNAMOTOR,
             FModular.GALVANIC_CELL, FItems.GALVANIC_CELL_PACK, FModular.THERMOELECTRIC_GENERATOR, FModular.THERMOCOUPLE_PROBE, FItems.ELECTROSTATIC_GENERATOR, FItems.RUB_GENERATOR, FModular.LEYDEN_JAR,
-            FModular.BATTERY, FItems.CHARGER, FItems.ENERGY_FITTING, FItems.VIS_TAP, FItems.ROBOT_DOCK, FItems.ROBOT_MAST, FItems.LOUDSPEAKER, FItems.ROBOT_BOARD, FItems.ROBOT_ARM, FItems.ROBOT_BEACON, FItems.ROBOT_REEL, FItems.ROBOT_TETHER, FItems.CHARGING_GANTRY, FItems.RECTIFIER, FItems.CONVERTER,
+            FModular.BATTERY, FItems.CHARGER, FItems.ENERGY_FITTING, FItems.VIS_TAP, FItems.AMPERELLIA_COLLECTOR, FItems.AMPERELLIA, FItems.ROBOT_DOCK, FItems.ROBOT_MAST, FItems.LOUDSPEAKER, FItems.ROBOT_BOARD, FItems.ROBOT_ARM, FItems.ROBOT_BEACON, FItems.ROBOT_REEL, FItems.ROBOT_TETHER, FItems.CHARGING_GANTRY, FItems.RECTIFIER, FItems.CONVERTER,
             FItems.CONVERTER_TAP, FModular.ELECTROMAGNET, FModular.LAMP, FItems.ELECTROLYTIC_CELL, FItems.ELECTROLYSER);
 
     /** Fluids and gases: move, hold, control, treat, then the oil field. */

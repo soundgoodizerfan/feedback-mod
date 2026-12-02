@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "occultism"
+    }
+  ],
+  "type": "feedback:engineering",
+  "key": {
+    "C": {
+      "item": "occultism:spirit_attuned_crystal"
+    },
+    "I": {
+      "tag": "c:ingots/iesnium"
+    },
+    "W": {
+      "item": "feedback:silver_fine_wire"
+    },
+    "G": {
+      "item": "feedback:galvanometer"
+    }
+  },
+  "pattern": [
+    "WCW",
+    " I ",
+    " G "
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:resonator_crystal",
+    "components": {
+      "feedback:made_of": {
+        "material": "feedback:bound_resonator_crystal",
+        "stock": "crystal",
+        "cells": 2
+      }
+    }
+  },
+  "tool": [
+    {
+      "ability": "feedback:driver",
+      "wear": 1
+    }
+  ],
+  "fasteners": {
+    "count": 0,
+    "floor": 1
+  },
+  "school": "electrical:3"
+}

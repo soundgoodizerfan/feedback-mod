@@ -1,0 +1,16 @@
+{
+  "name": "botania.entry.feedback_gaia_seed",
+  "category": "botania:challenges",
+  "icon": "botania:gaia_spirit",
+  "advancement": "botania:main/terrasteel_pickup_lexicon",
+  "pages": [
+    {
+      "type": "text",
+      "text": "botania.page.feedback_gaia_seed0"
+    },
+    {
+      "type": "text",
+      "text": "botania.page.feedback_gaia_seed1"
+    }
+  ]
+}

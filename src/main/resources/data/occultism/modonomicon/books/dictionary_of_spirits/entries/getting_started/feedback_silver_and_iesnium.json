@@ -1,0 +1,44 @@
+{
+  "load_condition": {
+    "type": "modonomicon:mod_loaded",
+    "mod_id": "occultism"
+  },
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "getting_started",
+  "condition": {
+    "type": "modonomicon:entry_read",
+    "entry_id": "getting_started/iesnium"
+  },
+  "description": "book.occultism.dictionary_of_spirits.getting_started.feedback_silver_and_iesnium.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "occultism:iesnium_ingot"
+  },
+  "name": "book.occultism.dictionary_of_spirits.getting_started.feedback_silver_and_iesnium.name",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.occultism.dictionary_of_spirits.getting_started.feedback_silver_and_iesnium.intro.text",
+      "title": "book.occultism.dictionary_of_spirits.getting_started.feedback_silver_and_iesnium.intro.title",
+      "use_markdown_in_title": false
+    }
+  ],
+  "parents": [
+    {
+      "draw_arrow": true,
+      "entry": "getting_started/iesnium",
+      "line_enabled": true,
+      "line_reversed": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 50,
+  "x": 7,
+  "y": -4
+}

@@ -1,0 +1,44 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "type": "feedback:engineering",
+  "key": {
+    "M": {
+      "type": "feedback:material",
+      "form": "plate",
+      "material": "feedback:manasteel"
+    },
+    "L": {
+      "item": "botania:livingrock"
+    },
+    "W": {
+      "item": "feedback:copper_fine_wire"
+    }
+  },
+  "pattern": [
+    "MLM",
+    "WWW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:amperellia_collector"
+  },
+  "tool": [
+    {
+      "ability": "feedback:driver",
+      "wear": 1
+    }
+  ],
+  "fasteners": {
+    "count": 2,
+    "floor": 1,
+    "forms": [
+      "screw"
+    ]
+  },
+  "school": "electrical:2"
+}
