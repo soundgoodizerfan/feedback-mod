@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-01T17:26:29.619327267	Tags for minecraft:block mod id feedback
+// 1.21.1	2026-12-01T21:40:03.689467137	Tags for minecraft:block mod id feedback
 5299fba2cf8a4d2241cff1374fa635c78187d415 data/c/tags/block/cobbles/deepslate.json
 e46c61e630c70c05b43ebfc298ed188210359830 data/c/tags/block/cobbles/stone.json
 ff5f6a7fd186e4aca55ed7b60721a78c9241c219 data/c/tags/block/deepslate_ores/alumina.json
@@ -51,6 +51,7 @@ a85e4d9c901537b121b4f234e704195329c62a8b data/c/tags/block/deepslate_ores/uranin
 6225407a7bb794b32673132e8dd2f8d309a91fe1 data/c/tags/block/deepslate_ores/vanadinite.json
 e979406a5b2e7beb6d99a903dcf28d3ad718931f data/c/tags/block/deepslate_ores/wolframite.json
 42629679e164588331f76494293577a5748aaa29 data/c/tags/block/deepslate_ores/zinc.json
+205d1f7b0de7d264990b84ddb1b896e878244232 data/c/tags/block/gem_blocks/amethyst.json
 bddaeed843834d86ca6d881b0649f158787850f0 data/c/tags/block/heavy_cores/osmium.json
 56b715596ff673b7f2af07557e33cf745fb30f86 data/c/tags/block/loose_rocks/alumina.json
 99b308332fc4cb0cc90ae338eea1109683c8a193 data/c/tags/block/loose_rocks/ambrosium.json
@@ -305,7 +306,6 @@ ea479b6935828ece76c68316722b04918a70fe0b data/c/tags/block/storage_blocks/alumin
 55edd955ce0f4762d61b8754fc580aeb06c26ab1 data/c/tags/block/storage_blocks/aluminium_foam.json
 03abbbfbe6ecda9c2a578e40ba67feeb796f0484 data/c/tags/block/storage_blocks/aluminium_lead.json
 08160006b051e6d0b9c5378b9b0eeeb33fee80f3 data/c/tags/block/storage_blocks/amber.json
-205d1f7b0de7d264990b84ddb1b896e878244232 data/c/tags/block/storage_blocks/amethyst.json
 20f2ef141f382d38526fb661324b80e9d8bb6591 data/c/tags/block/storage_blocks/amethyst_bronze.json
 9322a9d4bc237c537c1a7ba46c49d37fa3bcefc2 data/c/tags/block/storage_blocks/ancient_debris.json
 74d21536eb1b9f9f11f60396abd3132f93d46a6e data/c/tags/block/storage_blocks/andesite.json

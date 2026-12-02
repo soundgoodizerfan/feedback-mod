@@ -33,6 +33,15 @@ versionRange = "[1.1.0,)"
 ordering = "AFTER"
 side = "BOTH"
 
+# Optional. After it, so the directrix recipe override (data/hexcasting/recipe/directrix/empty.json, which takes Feedback's
+# fill gauge and observer where Hex asks for a comparator and an observer) wins over Hex's own file.
+[[dependencies.${mod_id}]]
+modId = "hexcasting"
+type = "optional"
+versionRange = "[0.11,)"
+ordering = "AFTER"
+side = "BOTH"
+
 # Rendering only, so the dedicated server neither needs it nor loads it. Required rather than
 # optional on the client: without instancing a shaft run does not turn, and a factory that looks
 # identical running and stopped is the one thing philosophy 10 cannot survive.

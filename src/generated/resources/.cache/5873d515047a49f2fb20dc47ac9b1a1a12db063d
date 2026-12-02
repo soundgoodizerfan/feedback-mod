@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-01T20:37:36.740990672	Tags for minecraft:item mod id feedback
+// 1.21.1	2026-12-01T21:40:03.695386864	Tags for minecraft:item mod id feedback
 3073a61ba898ee96262dfccbc399f1d5818039eb data/c/tags/item/birdshots/alnico.json
 574ad0a0f2ff288ea1128b7267ecde3cdd2af387 data/c/tags/item/birdshots/aluminium.json
 3b858b2b1f82950d60df7edc28f511d16bcaa4d0 data/c/tags/item/birdshots/aluminium_foam.json
@@ -1574,6 +1574,7 @@ aca7793febb3c0c5d87942bcbdb943b985cce936 data/c/tags/item/dusts/silica_glass.jso
 c3a1ffe1ac2610aa9904a10deee895d3d084be52 data/c/tags/item/dusts/silicon_crude.json
 8ae2aa8a70ab4c320712fedbf3bd7aa504b3213c data/c/tags/item/dusts/silver.json
 9ec559b18b5c31c7e0c7f90a289672df4f48a3f4 data/c/tags/item/dusts/slag.json
+a8dedaa184b29f4daa5d341ec729720585078fe3 data/c/tags/item/dusts/slate.json
 9826520eb53a2aaf77296a3e9a1412154ee2bbba data/c/tags/item/dusts/smeltery_brick.json
 1896e3fe6b43083615eaa51a12a1244787ee3669 data/c/tags/item/dusts/snow.json
 68fe83279e05d3e1195b48104d614e0c8355c555 data/c/tags/item/dusts/sodium.json
@@ -2179,7 +2180,8 @@ dabf77dfe869a9971bd5e6e6b43411b104d05501 data/c/tags/item/foils/uranium_depleted
 67985674f336b3ad7e12445c6cf4eb4d911e9f34 data/c/tags/item/foils/woods_metal.json
 5a480c29434c22f1a3a8b9854d3f3bc7ace43026 data/c/tags/item/foils/wrought_iron.json
 49230f661b9a81c520f0e7d2b73e7dddf6337a74 data/c/tags/item/foils/zinc.json
-bb78923976d3d8d0ddbd5c306d2ae32386586b28 data/c/tags/item/gems/amethyst.json
+205d1f7b0de7d264990b84ddb1b896e878244232 data/c/tags/item/gem_blocks/amethyst.json
+b8671934ffb1d62b1acc0804034cc10bc62318d0 data/c/tags/item/gems/amethyst.json
 82a7d56733b74a8dc36b4026d8bca59570a1f608 data/c/tags/item/gems/beryl.json
 89d7df11cfcd0b9991ca2454ec30fab295f83731 data/c/tags/item/gems/diamond.json
 e99538836b754e91f7f16b0ab0dfaf6ee15cb467 data/c/tags/item/gems/emerald.json
@@ -2229,6 +2231,7 @@ dc06d7ef3630dbc480a48837277a72fc80b0be7f data/c/tags/item/grips/chromium.json
 d58be8f559a9d98f0add5103294bfb7cf72e044e data/c/tags/item/grips/dark_metal.json
 3ed4714e4297ee58b4899d193a2596c5204e95c6 data/c/tags/item/grips/dark_oak.json
 fd7ede4af37756366b3369cac7279fd170bf24d9 data/c/tags/item/grips/duralumin.json
+7b843c118354f5637ae706d6c4adb22a1e56f1e5 data/c/tags/item/grips/edified.json
 533b10f10c0710760e2eaa13854255410e234ce1 data/c/tags/item/grips/electrum.json
 790a02ab9a4263ebf3fdd3f8a17e64e0ec9be967 data/c/tags/item/grips/enriched_fuel_rod.json
 c6463866fb3e5cbbdfb6143f7163e30d90923fc0 data/c/tags/item/grips/fuel_rod.json
@@ -4848,7 +4851,6 @@ fe954425c0bb2581efc6e7f3b2f43bdb4134a0be data/c/tags/item/screws/woods_metal.jso
 0f76965fd737e97dbaea6c7479cc01691f90bd3b data/c/tags/item/screws/zinc.json
 dec176cec1c3c26b09b5613c6b8bebf85eacdd2b data/c/tags/item/shards/alumina.json
 5126153fc8c856a3a60f8223b0f84ad19d6a0dab data/c/tags/item/shards/ambrosium.json
-b8671934ffb1d62b1acc0804034cc10bc62318d0 data/c/tags/item/shards/amethyst.json
 1b687730cfaa34cfb8b69c8fc6460ee979c9c9ec data/c/tags/item/shards/ceramic.json
 e589200c9aada01dfc1aa20f4a0fadbb033a3ace data/c/tags/item/shards/concrete.json
 b20015cc23070ec72626cac2c6135b2e2d2aae73 data/c/tags/item/shards/echo_shard.json
@@ -4860,6 +4862,7 @@ d71af9cbad2db32be3a23b510a598eacb2999441 data/c/tags/item/shavings/acacia.json
 9f3875665339a0f4dd2a97a3c08bd9700425051d data/c/tags/item/shavings/birch.json
 313b790cf986e768e2f5dcd4103c83fcfef6a94c data/c/tags/item/shavings/cherry.json
 adba77a5c00dbb6e033751da5ce5c8c2b3978912 data/c/tags/item/shavings/dark_oak.json
+16bdb13fe61cd2031cb7467ff5d97d7ba301d9ab data/c/tags/item/shavings/edified.json
 ee37b4ff2be91c5cf21201a5cca9706b88bec700 data/c/tags/item/shavings/greatwood.json
 0cd0835f43969b4de80c5c9d7f2457b32312f769 data/c/tags/item/shavings/jungle.json
 1443543c5e37d43dd55123e0b881198602c5eec9 data/c/tags/item/shavings/mangrove.json
@@ -4880,7 +4883,6 @@ ea479b6935828ece76c68316722b04918a70fe0b data/c/tags/item/storage_blocks/alumini
 03abbbfbe6ecda9c2a578e40ba67feeb796f0484 data/c/tags/item/storage_blocks/aluminium_lead.json
 08160006b051e6d0b9c5378b9b0eeeb33fee80f3 data/c/tags/item/storage_blocks/amber.json
 3e224918c014db13acb064ac7c4106f759a65980 data/c/tags/item/storage_blocks/ambrosium.json
-205d1f7b0de7d264990b84ddb1b896e878244232 data/c/tags/item/storage_blocks/amethyst.json
 20f2ef141f382d38526fb661324b80e9d8bb6591 data/c/tags/item/storage_blocks/amethyst_bronze.json
 9322a9d4bc237c537c1a7ba46c49d37fa3bcefc2 data/c/tags/item/storage_blocks/ancient_debris.json
 d76f26922e0e1d1d9b8ee14d2c377166563dd752 data/c/tags/item/storage_blocks/ancient_metal.json
@@ -5010,6 +5012,7 @@ a51ced254fa7c06e88aa6c31d50f597429985a4d data/c/tags/item/storage_blocks/sandsto
 9637ee6235fddf2c8afe35617a1fc187660731c2 data/c/tags/item/storage_blocks/silica_aerogel.json
 1c45725c3d27d6bbebcc3652d2761080346fa8e9 data/c/tags/item/storage_blocks/silica_glass.json
 a239cabdb1411527d7eacb96d0bb16fd49626027 data/c/tags/item/storage_blocks/silver.json
+770c07ac3f77e13be43ccd73e89e51b1137dcbd8 data/c/tags/item/storage_blocks/slate.json
 995a07c518903890174cd04fac668ad48f279d2e data/c/tags/item/storage_blocks/slime.json
 dda46b3a8784a22a64402d1eb12d90acd1cd608f data/c/tags/item/storage_blocks/smeltery_brick.json
 a9d582264a2c43fa7e46bff6b6330dd464fba1f6 data/c/tags/item/storage_blocks/snow.json
@@ -5146,6 +5149,7 @@ b012cc4e44eca4622359d1ca3c85097498f30221 data/c/tags/item/swage_blocks/cursium.j
 5fb7ac7387ec38dab4a0d95138305942cba4b2dc data/c/tags/item/swage_blocks/dark_metal.json
 3a655471dbfaa8b684a388c274b0408ccc591929 data/c/tags/item/swage_blocks/dark_oak.json
 cc223bf6ae909c988b2fcc5129208292227b6139 data/c/tags/item/swage_blocks/duralumin.json
+cc0ed9d5628400407bb80460e061da61d797a7c8 data/c/tags/item/swage_blocks/edified.json
 10fb6bcf1f6d86c6e6180ff5a97425c1c96f4c5d data/c/tags/item/swage_blocks/electrum.json
 82d491d117d8dadb9d050bcabf2ca3e6ea94d2f1 data/c/tags/item/swage_blocks/enriched_fuel_rod.json
 24f49ec12732f5154ba701a92d8836a62854cab7 data/c/tags/item/swage_blocks/fuel_rod.json

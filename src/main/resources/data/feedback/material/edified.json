@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "hexcasting" }
+  ],
+  "parent": "_kind_wood",
+  "color": "#8d5fb0",
+  "hardness": 2.6,
+  "density": 0.62,
+  "thermal": {
+    "expansion": 5e-6,
+    "cooling_rate": 1.9,
+    "conductivity": 3.9e-05
+  },
+  "mechanical": {
+    "toughness": 3.2,
+    "yield_strength": 2.4,
+    "abrasiveness": 0.04
+  },
+  "combustion": {
+    "burn_ticks": 700
+  },
+  "corrosion_resistance": 0.5,
+  "molten": {
+    "density": 0.58
+  },
+  "accepts": {
+    "edified_log": ["#hexcasting:edified_logs"],
+    "edified_planks": ["#hexcasting:edified_planks"]
+  }
+}
