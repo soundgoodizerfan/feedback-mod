@@ -11625,5 +11625,11 @@
   "book.occultism.dictionary_of_spirits.crafting_rituals.feedback_bound_resonator.name": "Bound Resonator",
   "book.occultism.dictionary_of_spirits.crafting_rituals.feedback_bound_resonator.description": "A crystal that rings on purpose",
   "book.occultism.dictionary_of_spirits.crafting_rituals.feedback_bound_resonator.intro.title": "Bound Resonator",
-  "book.occultism.dictionary_of_spirits.crafting_rituals.feedback_bound_resonator.intro.text": "A crystal rings. A crystal with a spirit persuaded into it rings on purpose. The iesnium frame is not optional.\\\\The authors note that engineers who distrust spirits may reach the same crystal with a galvanometer and patience; the ring is a little less willing."
+  "book.occultism.dictionary_of_spirits.crafting_rituals.feedback_bound_resonator.intro.text": "A crystal rings. A crystal with a spirit persuaded into it rings on purpose. The iesnium frame is not optional.\\\\The authors note that engineers who distrust spirits may reach the same crystal with a galvanometer and patience; the ring is a little less willing.",
+  "material.feedback.manasteel": "Manasteel",
+  "material.feedback.elementium": "Elementium",
+  "material.feedback.terrasteel": "Terrasteel",
+  "material.feedback.gaia": "Gaia",
+  "material.feedback.mana_diamond": "Mana Diamond",
+  "material.feedback.dragonstone": "Dragonstone"
 }
