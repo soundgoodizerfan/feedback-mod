@@ -940,6 +940,8 @@ public class PartBenchMenu extends AbstractContainerMenu {
             AnvilRepair.Made made = repaired(level);
             table.setItem(PartBenchBlockEntity.TOOL, ItemStack.EMPTY);
             table.removeItem(PartBenchBlockEntity.STOCK, made.used());
+            // A tome returns more rites than the one output slot holds: the rest go to the player.
+            made.extra().forEach(r -> server.getInventory().placeItemBackInInventory(r.copy()));
             rename = null;
             level.playSound(null, pos, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.8f, 1f);
             wearHammer();
