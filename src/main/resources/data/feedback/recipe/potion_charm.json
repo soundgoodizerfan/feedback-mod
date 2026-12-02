@@ -1,0 +1,7 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "apotheosis" }
+  ],
+  "type": "feedback:potion_charm",
+  "category": "misc"
+}
