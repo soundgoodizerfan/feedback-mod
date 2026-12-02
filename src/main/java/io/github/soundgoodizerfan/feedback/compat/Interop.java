@@ -4,6 +4,7 @@ package io.github.soundgoodizerfan.feedback.compat;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.registry.FItems;
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -20,6 +21,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 public final class Interop {
 
     public static final String THAUMATURGE = "thaumaturge";
+    public static final String APOTHIC_ENCHANTING = "apothic_enchanting";
 
     private static Boolean energyMod;
 
@@ -30,6 +32,8 @@ public final class Interop {
     public static boolean hidden(Item item) {
         if (item == FItems.ENERGY_FITTING.get())
             return !energyModPresent();
+        if (item == FModular.RAVEN_ENCHANTING_TABLE_ITEM.get())
+            return !ModList.get().isLoaded(APOTHIC_ENCHANTING);
         return thaumaturge(item) && !ModList.get().isLoaded(THAUMATURGE);
     }
 

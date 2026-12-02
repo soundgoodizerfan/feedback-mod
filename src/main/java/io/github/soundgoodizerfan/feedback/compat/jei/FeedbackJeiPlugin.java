@@ -469,6 +469,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, FModular.CREATIVE_TOOL_TABLE_ITEM.get(), "creative_tool_table");
         info(registration, FModular.BLUEPRINT_TABLE_ITEM.get(), "blueprint_table");
         info(registration, FModular.ENCHANTING_TABLE_ITEM.get(), "enchanting_table");
+        info(registration, FModular.RAVEN_ENCHANTING_TABLE_ITEM.get(), "raven_enchanting_table");
         info(registration, FModular.BLUEPRINT.get(), "modular_blueprint");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FVehicles.ENGINE_ITEM.get(), "engine");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FVehicles.PROPELLER_ITEM.get(), "propeller");

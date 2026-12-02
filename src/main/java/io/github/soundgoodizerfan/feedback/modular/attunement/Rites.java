@@ -85,9 +85,13 @@ public final class Rites {
     // --- the room ---------------------------------------------------------------------------------
 
     /** What stands around a table: its enchanting power and the best quality it holds of each effect. Read when the screen opens, never per tick. */
-    public record Library(int power, Map<ResourceLocation, Float> rites) {
+    public record Library(int power, Map<ResourceLocation, Float> rites, Room room) {
 
         public static final Library NONE = new Library(0, Map.of());
+
+        public Library(int power, Map<ResourceLocation, Float> rites) {
+            this(power, rites, Room.NONE);
+        }
 
         public static final StreamCodec<RegistryFriendlyByteBuf, Library> STREAM_CODEC = StreamCodec.of(
                 (buf, l) -> {
@@ -97,20 +101,30 @@ public final class Rites {
                         buf.writeResourceLocation(id);
                         buf.writeFloat(q);
                     });
+                    Room.STREAM_CODEC.encode(buf, l.room);
                 },
                 buf -> {
                     int power = buf.readVarInt(), n = buf.readVarInt();
                     Map<ResourceLocation, Float> rites = new HashMap<>();
                     for (int i = 0; i < n; i++)
                         rites.put(buf.readResourceLocation(), buf.readFloat());
-                    return new Library(power, rites);
+                    return new Library(power, rites, Room.STREAM_CODEC.decode(buf));
                 });
 
-        /** The highest level that can be written of {@code effect} here: a shelved rite's, at least 1 for a starter, else 0 (none: it cannot be attempted). */
+        /** The highest level that can be written of {@code effect} here: a shelved rite's, at least 1 for a starter, else 0 (none: it cannot be attempted, or a filtering shelf hides it). A room of high Eterna lets an exact rite go past the ordinary top. */
         public int top(Attunements.Effect effect) {
+            if (room.hidden().contains(effect.id()))
+                return 0;
             Float quality = rites.get(effect.id());
             int level = quality == null ? 0 : maxLevel(quality);
+            if (level >= ModularTuning.RITE_MAX_LEVEL)
+                level += room.extraLevels();
             return effect.starter() ? Math.max(1, level) : level;
+        }
+
+        /** What the room adds to the write ceiling over an element's capacity (Arcana). */
+        public int writeHeadroom() {
+            return ModularTuning.ATTUNE_WRITE_OVER + room.arcana() * ModularTuning.ROOM_ARCANA_OVER / 100;
         }
 
         /** The room's power as a share of a fully fitted one, 0 to 1. */
@@ -123,16 +137,72 @@ public final class Rites {
             return 1f - ModularTuning.RITE_POWER_COST_CUT * fitted();
         }
 
-        /** What an effect's band is scaled by: wider in a fitted room, so the word may miss by more. */
+        /** What an effect's band is scaled by: wider in a fitted room (and by Quanta), so the word may miss by more. */
         public float bandFactor() {
-            return 1f + ModularTuning.RITE_POWER_BAND_GAIN * fitted();
+            return 1f + ModularTuning.RITE_POWER_BAND_GAIN * fitted() + ModularTuning.ROOM_QUANTA_BAND * room.quanta() / 100f;
+        }
+    }
+
+    /**
+     * The room's Apothic Enchanting stats, all zero without that mod (see {@code ApothicRoom}): Eterna (0-100; the first 30 are power), Quanta
+     * (0-100, widens the judging band, no chance in it), Arcana (0-100, headroom over a part's capacity), Clues, and the effects a filtering shelf hides.
+     */
+    public record Room(int eterna, int quanta, int arcana, int clues, java.util.Set<ResourceLocation> hidden, boolean raven) {
+
+        public static final Room NONE = new Room(0, 0, 0, 0, java.util.Set.of(), false);
+
+        public Room(int eterna, int quanta, int arcana, int clues, java.util.Set<ResourceLocation> hidden) {
+            this(eterna, quanta, arcana, clues, hidden, false);
+        }
+
+        public static final StreamCodec<RegistryFriendlyByteBuf, Room> STREAM_CODEC = StreamCodec.of(
+                (buf, r) -> {
+                    buf.writeVarInt(r.eterna);
+                    buf.writeVarInt(r.quanta);
+                    buf.writeVarInt(r.arcana);
+                    buf.writeVarInt(r.clues);
+                    buf.writeVarInt(r.hidden.size());
+                    r.hidden.forEach(buf::writeResourceLocation);
+                    buf.writeBoolean(r.raven);
+                },
+                buf -> {
+                    int eterna = buf.readVarInt(), quanta = buf.readVarInt(), arcana = buf.readVarInt(), clues = buf.readVarInt(), n = buf.readVarInt();
+                    java.util.Set<ResourceLocation> hidden = new java.util.HashSet<>();
+                    for (int i = 0; i < n; i++)
+                        hidden.add(buf.readResourceLocation());
+                    return new Room(eterna, quanta, arcana, clues, hidden, buf.readBoolean());
+                });
+
+        /** This room with {@code more} effects hidden as well. */
+        public Room hiding(java.util.Set<ResourceLocation> more) {
+            if (more.isEmpty())
+                return this;
+            java.util.Set<ResourceLocation> all = new java.util.HashSet<>(hidden);
+            all.addAll(more);
+            return new Room(eterna, quanta, arcana, clues, all, raven);
+        }
+
+        /** Levels past the ordinary top an exact rite reaches: one for every {@link ModularTuning#ROOM_ETERNA_PER_LEVEL} of Eterna above 30. */
+        public int extraLevels() {
+            return Math.max(0, (eterna - 30) / ModularTuning.ROOM_ETERNA_PER_LEVEL);
+        }
+
+        /** The highest level a write can reach in this room. */
+        public int ceiling() {
+            return ModularTuning.RITE_MAX_LEVEL + extraLevels();
         }
     }
 
     /** Reads the shelves around the table at {@code table}: the vanilla ring of positions (a transmitter block between), power from the block tags, rites from chiseled bookshelves. */
     public static Library scan(Level level, BlockPos table) {
+        return scan(level, table, null);
+    }
+
+    /** As {@link #scan(Level, BlockPos)}, Eterna read for {@code player} (their attribute limits it); null reads the table's own. */
+    public static Library scan(Level level, BlockPos table, net.minecraft.world.entity.player.Player player) {
         int power = 0;
         Map<ResourceLocation, Float> rites = new HashMap<>();
+        java.util.Set<ResourceLocation> shelved = new java.util.HashSet<>();
         for (BlockPos offset : EnchantingTableBlock.BOOKSHELF_OFFSETS) {
             BlockPos at = table.offset(offset);
             if (level.getBlockState(at).is(io.github.soundgoodizerfan.feedback.registry.FBlocks.DEBUG_SHELF.get())) {
@@ -147,11 +217,21 @@ public final class Rites {
             if (level.getBlockEntity(at) instanceof ChiseledBookShelfBlockEntity shelf)
                 for (int slot = 0; slot < ChiseledBookShelfBlockEntity.MAX_BOOKS_IN_STORAGE; slot++) {
                     Rite rite = of(shelf.getItem(slot));
-                    if (rite != null)
+                    // A filtering shelf (Apothic Enchanting) hides what it holds: its rites name the effects that are not offered, and supply nothing.
+                    if (rite != null && io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicRoom.filtering(level.getBlockState(at)))
+                        shelved.add(rite.effect());
+                    else if (rite != null)
                         rites.merge(rite.effect(), rite.quality(), Math::max);
                 }
         }
-        return new Library(power, rites);
+        Room room = io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicRoom.read(level, table, player).hiding(shelved);
+        if (level.getBlockState(table).getBlock() instanceof io.github.soundgoodizerfan.feedback.modular.enchant.RavenEnchantingTableBlock
+                && level.getBlockEntity(table) instanceof io.github.soundgoodizerfan.feedback.modular.enchant.EnchantingTableBlockEntity raven)
+            // The raven table's dials stand in for the shelves' stats.
+            room = new Room(raven.dial(0), raven.dial(1), raven.dial(2), room.clues(), room.hidden(), true);
+        if (room.eterna() > 0)
+            power = Math.max(power, Math.min(ModularTuning.RITE_POWER_FULL, room.eterna() / 2));
+        return new Library(power, rites, room);
     }
 
     // --- vanilla ----------------------------------------------------------------------------------

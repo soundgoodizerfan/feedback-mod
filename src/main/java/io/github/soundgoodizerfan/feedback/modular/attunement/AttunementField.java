@@ -177,7 +177,7 @@ public final class AttunementField {
     }
 
     private static int clamp(int level) {
-        return Math.max(-ModularTuning.RITE_MAX_LEVEL, Math.min(ModularTuning.RITE_MAX_LEVEL, level));
+        return Math.max(-ModularTuning.riteCeiling(), Math.min(ModularTuning.riteCeiling(), level));
     }
 
     /** The written levels of a part by effect, an effect no row names and a level of 0 left out. */
@@ -240,7 +240,7 @@ public final class AttunementField {
             return 0;
         int limit = capacity(material, effect.element(), sign < 0, materials) + headroom;
         Map<Attunements.Effect, Integer> held = written(attuned);
-        for (int level = Math.min(Math.abs(signed), ModularTuning.RITE_MAX_LEVEL); level > 0; level--) {
+        for (int level = Math.min(Math.abs(signed), ModularTuning.riteCeiling()); level > 0; level--) {
             held.put(effect, sign * level);
             if (resolve(held, material, materials).load()[side(effect.element(), sign < 0)] <= limit)
                 return sign * level;

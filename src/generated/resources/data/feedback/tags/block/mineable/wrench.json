@@ -254,6 +254,7 @@
     "feedback:pyro_plate",
     "feedback:radiation_sensor",
     "feedback:radiation_source",
+    "feedback:raven_enchanting_table",
     "feedback:reactor",
     "feedback:reactor_core",
     "feedback:reboiler",
