@@ -1387,6 +1387,22 @@ public class FBlocks {
                     .mapColor(MapColor.COLOR_PURPLE)
                     .strength(1.5f)
                     .sound(SoundType.METAL)));
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.source.SourceGaugeBlock> SOURCE_GAUGE = BLOCKS.register("source_gauge",
+            () -> new io.github.soundgoodizerfan.feedback.machine.source.SourceGaugeBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .strength(1.5f)
+                    .sound(SoundType.METAL)));
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.source.SpellReceiverBlock> SPELL_RECEIVER = BLOCKS.register("spell_receiver",
+            () -> new io.github.soundgoodizerfan.feedback.machine.source.SpellReceiverBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .strength(1.5f)
+                    .sound(SoundType.METAL)));
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.source.SourceHearthBlock> SOURCE_HEARTH = BLOCKS.register("source_hearth",
+            () -> new io.github.soundgoodizerfan.feedback.machine.source.SourceHearthBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .strength(3.0f)
+                    .sound(SoundType.METAL)
+                    .lightLevel(s -> s.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT) ? 10 : 0)));
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.membrane.MembraneSensorBlock> MEMBRANE_SENSOR = BLOCKS.register("membrane_sensor",
             () -> new io.github.soundgoodizerfan.feedback.machine.membrane.MembraneSensorBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_GRAY)

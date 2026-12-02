@@ -3660,6 +3660,36 @@
         "aspect": "thaumaturge:praemunio"
       }
     ],
+    "feedback:archwood_grip": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:herba"
+      }
+    ],
+    "feedback:archwood_shaving": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:herba"
+      }
+    ],
+    "feedback:archwood_swage_block": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:herba"
+      }
+    ],
     "feedback:argentite_calcine": [
       {
         "amount": 9,
@@ -42390,6 +42420,44 @@
         "aspect": "thaumaturge:herba"
       }
     ],
+    "feedback:source_gem_crystal_plate": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:vitreus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:source_gem_dust": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:vitreus"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:sourcestone_dust": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:terra"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:soybean": [
       {
         "amount": 4,
@@ -72390,6 +72458,18 @@
       {
         "amount": 3,
         "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:wilden_horn_grip": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:wilden_spike_grip": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
       }
     ],
     "feedback:wire_die": [
