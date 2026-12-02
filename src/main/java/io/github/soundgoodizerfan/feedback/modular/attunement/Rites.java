@@ -70,6 +70,11 @@ public final class Rites {
         return Math.min(ModularTuning.RITE_MAX_LEVEL, level);
     }
 
+    /** The lowest quality at which a rite lets {@code level} be written (the inverse of {@link #maxLevel}). */
+    public static float qualityFor(int level) {
+        return level <= 1 ? 0.1f : BANDS[Math.min(level - 2, BANDS.length - 1)];
+    }
+
     /** A rite of {@code effect} at {@code quality}. */
     public static ItemStack of(ResourceLocation effect, float quality) {
         ItemStack stack = new ItemStack(FModular.RITE.get());
