@@ -337,6 +337,7 @@
       "id": "feedback:soul_stained_steel_pipe",
       "required": false
     },
+    "feedback:soul_trigger",
     "feedback:spent_fuel_pool",
     "feedback:spent_fuel_rod_pipe",
     "feedback:stainless_steel_pipe",

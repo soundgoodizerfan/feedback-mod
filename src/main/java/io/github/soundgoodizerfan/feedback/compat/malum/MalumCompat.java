@@ -31,7 +31,8 @@ public final class MalumCompat {
 
     private static boolean tried;
     private static AttachmentType<Object> soulInfo;
-    private static MethodHandle setExposed;
+    private static MethodHandle setExposed, dropsSpirits, soulless, wardAmount;
+    private static AttachmentType<Object> wardInfo;
 
     private MalumCompat() {
     }
@@ -53,10 +54,15 @@ public final class MalumCompat {
             soulInfo = supplier.get();
             setExposed = MethodHandles.publicLookup().findVirtual(Class.forName("com.sammy.malum.common.data.attachment.soul_data.LivingSoulData"),
                     "setExposed", MethodType.methodType(void.class));
+            Class<?> data = Class.forName("com.sammy.malum.common.data.attachment.soul_data.LivingSoulData");
+            dropsSpirits = MethodHandles.publicLookup().findVirtual(data, "shouldDropSpirits", MethodType.methodType(boolean.class));
+            soulless = MethodHandles.publicLookup().findVirtual(data, "isSoulless", MethodType.methodType(boolean.class));
+            wardInfo = ((Supplier<AttachmentType<Object>>) Class.forName("com.sammy.malum.registry.common.MalumAttachmentTypes").getField("SOUL_WARD").get(null)).get();
+            wardAmount = MethodHandles.publicLookup().findVirtual(Class.forName("com.sammy.malum.common.data.attachment.SoulWardData"), "getSoulWard", MethodType.methodType(double.class));
         } catch (ReflectiveOperationException | LinkageError | ClassCastException e) {
             Feedback.LOGGER.warn("Malum is present but its soul exposure could not be bound (1.8.2 expected): {}", e.toString());
             soulInfo = null;
-            setExposed = null;
+            setExposed = dropsSpirits = soulless = wardAmount = null;
         }
     }
 
@@ -73,6 +79,86 @@ public final class MalumCompat {
             setExposed.invoke(target.getData(soulInfo));
         } catch (Throwable t) {
             // a creature that cannot be exposed (a soulless one) is left alone
+        }
+    }
+
+    /** A creature's soul: 0 whole, 1 exposed (a kill now sheds spirits), 2 spent (soulless), -1 when Malum cannot say. */
+    public static int soulState(LivingEntity target) {
+        bind();
+        if (soulInfo == null)
+            return -1;
+        try {
+            Object data = target.getData(soulInfo);
+            return (boolean) soulless.invoke(data) ? 2 : (boolean) dropsSpirits.invoke(data) ? 1 : 0;
+        } catch (Throwable t) {
+            return -1;
+        }
+    }
+
+    /** The soul ward {@code who} holds now, in Malum's points of damage it can still absorb; -1 when Malum cannot say. */
+    public static double ward(LivingEntity who) {
+        bind();
+        if (wardInfo == null)
+            return -1;
+        try {
+            return (double) wardAmount.invoke(who.getData(wardInfo));
+        } catch (Throwable t) {
+            return -1;
+        }
+    }
+
+    // --- Infernal furnace rite ---------------------------------------------------------------------------------------------------
+
+    /** Tu a vessel gains per unit of rite impact (a rite pulse is about twenty), STAND-IN: slow against a firebox, so the rite helps a fire and is no fire. */
+    public static final float RITE_TU_PER_IMPACT = 0.6f;
+    /** The rite only warms a vessel that is already hot, and never past this: a quickened fire, not a made one. */
+    public static final float RITE_MIN_TU = 400f, RITE_CEILING_TU = 1300f;
+
+    /** The infernal furnace rite reaches {@code pos}: a thermal vessel there that is already burning warms toward the ceiling. */
+    public static void quickenVessel(ServerLevel level, net.minecraft.core.BlockPos pos, float impact) {
+        if (level.getBlockEntity(pos) instanceof io.github.soundgoodizerfan.feedback.core.thermal.ThermalBody body) {
+            float now = body.getTemperature().value();
+            if (now >= RITE_MIN_TU && now < RITE_CEILING_TU)
+                body.setTemperature(new io.github.soundgoodizerfan.feedback.core.unit.Tu(Math.min(RITE_CEILING_TU, now + RITE_TU_PER_IMPACT * 20f * impact)));
+        }
+    }
+
+    // --- Soul ward ---------------------------------------------------------------------------------------------------------------
+
+    /** Share of its usual absorption a soul ward keeps against a Feedback hazard (heat, scald, acid, current): arcana turns a blow, not a burn. STAND-IN. */
+    public static final float HAZARD_ABSORPTION = 0.35f;
+    private static final net.minecraft.tags.TagKey<net.minecraft.world.damagesource.DamageType> POOR = net.minecraft.tags.TagKey.create(
+            net.minecraft.core.registries.Registries.DAMAGE_TYPE, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Feedback.MOD_ID, "soul_ward_poor"));
+
+    /** Called from {@link #initCommon}: Malum's {@code ModifySoulWardPropertiesEvent} lowers a ward's absorption for the damage types of {@link #POOR}. */
+    @SuppressWarnings("unchecked")
+    public static void initCommon() {
+        try {
+            Class<net.neoforged.bus.api.Event> event = (Class<net.neoforged.bus.api.Event>) Class.forName("com.sammy.malum.core.systems.events.ModifySoulWardPropertiesEvent");
+            java.lang.reflect.Method source = Class.forName("com.sammy.malum.core.systems.events.SoulWardEvent").getMethod("getSource");
+            var l = MethodHandles.publicLookup();
+            MethodHandle getPhys = l.findVirtual(event, "getNewPhysicalDamageAbsorption", MethodType.methodType(double.class));
+            MethodHandle setPhys = l.findVirtual(event, "setNewPhysicalDamageAbsorption", MethodType.methodType(void.class, double.class));
+            MethodHandle getMagic = l.findVirtual(event, "getNewMagicDamageAbsorption", MethodType.methodType(double.class));
+            MethodHandle setMagic = l.findVirtual(event, "setNewMagicDamageAbsorption", MethodType.methodType(void.class, double.class));
+            // A soul that is about to shatter (exposed, not spent) pulses every Soul Trigger in reach, before Malum's own death handler spends it.
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, false,
+                    net.neoforged.neoforge.event.entity.living.LivingDeathEvent.class, d -> {
+                        if (!d.getEntity().level().isClientSide && soulState(d.getEntity()) == 1)
+                            SoulTriggerBlockEntity.pulse(d.getEntity().level(), d.getEntity().blockPosition());
+                    });
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.NORMAL, false, event, e -> {
+                try {
+                    if (((net.minecraft.world.damagesource.DamageSource) source.invoke(e)).is(POOR)) {
+                        setPhys.invoke(e, (double) getPhys.invoke(e) * HAZARD_ABSORPTION);
+                        setMagic.invoke(e, (double) getMagic.invoke(e) * HAZARD_ABSORPTION);
+                    }
+                } catch (Throwable t) {
+                    // a ward that cannot be asked absorbs as it did
+                }
+            });
+        } catch (ReflectiveOperationException | LinkageError e) {
+            Feedback.LOGGER.warn("Malum is present but its soul ward could not be hooked (1.8.2 expected): {}", e.toString());
         }
     }
 

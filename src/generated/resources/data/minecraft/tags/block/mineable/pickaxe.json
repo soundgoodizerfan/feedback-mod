@@ -63,6 +63,10 @@
       "id": "feedback:black_steel_pipe",
       "required": false
     },
+    {
+      "id": "feedback:blazing_quartz_loose_rock",
+      "required": false
+    },
     "feedback:borax_deepslate_ore",
     "feedback:borax_loose_rock",
     "feedback:borax_ore",
@@ -305,6 +309,10 @@
     "feedback:soul_resin_pipe",
     {
       "id": "feedback:soul_stained_steel_pipe",
+      "required": false
+    },
+    {
+      "id": "feedback:soulstone_loose_rock",
       "required": false
     },
     "feedback:spent_fuel_rod_pipe",
@@ -778,6 +786,10 @@
       "required": false
     },
     "feedback:blast_furnace",
+    {
+      "id": "feedback:blazing_quartz_loose_rock",
+      "required": false
+    },
     "feedback:bleached_rock",
     "feedback:bleached_soil",
     "feedback:block_camera",
@@ -1280,6 +1292,11 @@
     "feedback:soul_resin_pipe",
     {
       "id": "feedback:soul_stained_steel_pipe",
+      "required": false
+    },
+    "feedback:soul_trigger",
+    {
+      "id": "feedback:soulstone_loose_rock",
       "required": false
     },
     "feedback:spent_fuel_pool",

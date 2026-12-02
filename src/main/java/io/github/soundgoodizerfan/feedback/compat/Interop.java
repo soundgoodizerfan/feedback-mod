@@ -30,6 +30,8 @@ public final class Interop {
     public static boolean hidden(Item item) {
         if (item == FItems.ENERGY_FITTING.get())
             return !energyModPresent();
+        if (io.github.soundgoodizerfan.feedback.compat.malum.MalumRegistry.hidden(item))
+            return true;
         if (io.github.soundgoodizerfan.feedback.compat.goety.GoetyRegistry.hidden(item))
             return true;
         return thaumaturge(item) && !ModList.get().isLoaded(THAUMATURGE);

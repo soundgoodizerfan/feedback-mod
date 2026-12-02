@@ -97,9 +97,12 @@ public class Feedback {
 
         // Goety's events and soul interface: by class name and method handle, so nothing of it is linked (compat/goety).
         io.github.soundgoodizerfan.feedback.compat.goety.GoetyRegistry.register(modBus);
+        io.github.soundgoodizerfan.feedback.compat.malum.MalumRegistry.register(modBus);
         if (net.neoforged.fml.ModList.get().isLoaded("goety"))
             io.github.soundgoodizerfan.feedback.compat.goety.GoetyHooks.init();
 
+        if (net.neoforged.fml.ModList.get().isLoaded("malum"))
+            io.github.soundgoodizerfan.feedback.compat.malum.MalumCompat.initCommon();
         // Malum's codex entries (client only; the one class that names Malum is compat/malum/MalumCompat).
         if (net.neoforged.fml.ModList.get().isLoaded("malum") && net.neoforged.fml.loading.FMLEnvironment.dist.isClient())
             io.github.soundgoodizerfan.feedback.compat.malum.MalumCompat.initClient();
