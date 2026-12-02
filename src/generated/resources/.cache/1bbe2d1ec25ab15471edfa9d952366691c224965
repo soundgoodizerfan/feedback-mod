@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-01T21:45:33.836490645	Tags for minecraft:block mod id feedback
+// 1.21.1	2026-12-02T07:50:27.980196664	Tags for minecraft:block mod id feedback
 5299fba2cf8a4d2241cff1374fa635c78187d415 data/c/tags/block/cobbles/deepslate.json
 e46c61e630c70c05b43ebfc298ed188210359830 data/c/tags/block/cobbles/stone.json
 ff5f6a7fd186e4aca55ed7b60721a78c9241c219 data/c/tags/block/deepslate_ores/alumina.json
@@ -51,12 +51,14 @@ a85e4d9c901537b121b4f234e704195329c62a8b data/c/tags/block/deepslate_ores/uranin
 6225407a7bb794b32673132e8dd2f8d309a91fe1 data/c/tags/block/deepslate_ores/vanadinite.json
 e979406a5b2e7beb6d99a903dcf28d3ad718931f data/c/tags/block/deepslate_ores/wolframite.json
 42629679e164588331f76494293577a5748aaa29 data/c/tags/block/deepslate_ores/zinc.json
+205d1f7b0de7d264990b84ddb1b896e878244232 data/c/tags/block/gem_blocks/amethyst.json
 bddaeed843834d86ca6d881b0649f158787850f0 data/c/tags/block/heavy_cores/osmium.json
 56b715596ff673b7f2af07557e33cf745fb30f86 data/c/tags/block/loose_rocks/alumina.json
 99b308332fc4cb0cc90ae338eea1109683c8a193 data/c/tags/block/loose_rocks/ambrosium.json
 c9216fd1491d453038e11780ab90cb8e330f740a data/c/tags/block/loose_rocks/argentite.json
 8ae0398fbd6d16377cc63dc6e6949b8b6d1a2f63 data/c/tags/block/loose_rocks/bauxite.json
 32a5538c68fdfc5169ce4b7209d194b4e400f847 data/c/tags/block/loose_rocks/beryl.json
+a14c313e717f5535702e0d0d3f189de6654d25ec data/c/tags/block/loose_rocks/blazing_quartz.json
 f9de481153f6ac5c796f70652eae3db1762c6b5d data/c/tags/block/loose_rocks/borax.json
 5362054fd8109f8a1292d12130fecd76115cf756 data/c/tags/block/loose_rocks/chalcopyrite.json
 3fc985fcf2a82eb80e6164c103b2ab3a57c23b47 data/c/tags/block/loose_rocks/chromite.json
@@ -65,6 +67,7 @@ f9de481153f6ac5c796f70652eae3db1762c6b5d data/c/tags/block/loose_rocks/borax.jso
 913f84bdc9ae68e6b6f22ee611abfb93d1534ee8 data/c/tags/block/loose_rocks/cobaltite.json
 0babc0c2c009ab309c90ef52df932936bb7690e5 data/c/tags/block/loose_rocks/copper.json
 9dcf4fc5dd5ae9fef5b3406f8ecc86add1b16ca9 data/c/tags/block/loose_rocks/cryolite.json
+29c5fbc0fb920766652d3649780a46ed854d08dd data/c/tags/block/loose_rocks/cthonic_gold.json
 c92435cb139b1c349d74e8f21bab9ddcd478af0c data/c/tags/block/loose_rocks/cuprite.json
 e4d43019e3f119821213f606c046bde47f0cdb65 data/c/tags/block/loose_rocks/diamond.json
 f73e5bbf7ded62891bcf51340b80932b2e0ba9af data/c/tags/block/loose_rocks/dolomite.json
@@ -76,6 +79,7 @@ b05d146fa9ac7cd09c7514f6af305e9705bfcc78 data/c/tags/block/loose_rocks/gold.json
 ca8231400d28d64c2b88973dd150c0fc8aaf2511 data/c/tags/block/loose_rocks/graphite.json
 a12c1c4ea95b5d5947da272864b8cab648d223c7 data/c/tags/block/loose_rocks/gravitite.json
 5ed15e230a68059c34237958dc05bb66fc5cb9e0 data/c/tags/block/loose_rocks/hematite.json
+91231a5b6484ef43503d11012327e157f9753574 data/c/tags/block/loose_rocks/iesnium.json
 ab2e16a1fd4632c7ad60ea51f97c579f9fbb7225 data/c/tags/block/loose_rocks/ilmenite.json
 9c8721cb8a981c091188ff66fb021471cc325210 data/c/tags/block/loose_rocks/iron.json
 d6815717960a213ff789db89f0f702e41815a28f data/c/tags/block/loose_rocks/jade.json
@@ -95,6 +99,7 @@ a5f86255b4a4c69e8901db1968de825261670f05 data/c/tags/block/loose_rocks/osmiridiu
 2bf101e9674d9c53c6a4d59cf5866b14bf674858 data/c/tags/block/loose_rocks/rheniite.json
 ac77558326b90247208f579e52299de644b5c095 data/c/tags/block/loose_rocks/ruby.json
 f1e459bbf05a931a68a2914870b2feafe0fdbe63 data/c/tags/block/loose_rocks/saltpetre.json
+4284ffbad8429db1a721be75cdfc81dc47be1422 data/c/tags/block/loose_rocks/soulstone.json
 10981e20fb3571902d1db5b3ce56a689f970b9c6 data/c/tags/block/loose_rocks/sperrylite.json
 27cae528c6dbd4790018580b4122529f118a2565 data/c/tags/block/loose_rocks/sphalerite.json
 830ee16c0b1a7495ed76f04e864e5f2a5c36965b data/c/tags/block/loose_rocks/spodumene.json
@@ -178,6 +183,7 @@ c673b84edbfbbec8c403c933781949ef7fa70534 data/c/tags/block/pipes/antimony.json
 1cacb325a433a311327ddeef839ef8646aeed970 data/c/tags/block/pipes/beryllium_copper.json
 0a176326cb1dc301ede681787f513512f774ed0a data/c/tags/block/pipes/bismuth.json
 eb6e5589a603b559239ec1ebd02ddc60c5539bb6 data/c/tags/block/pipes/bitumen.json
+f4b4ff16b58ebb87e65c47f31a3e578d3688768f data/c/tags/block/pipes/black_iron.json
 38abba2073571dc0866a222241293bb7cad4b26b data/c/tags/block/pipes/black_steel.json
 0b75ec03141e5023d709e7bba44ea7270b32f634 data/c/tags/block/pipes/brass.json
 05301ecd9978165ae50bbe34660eec00b33278d7 data/c/tags/block/pipes/breeder_rod.json
@@ -189,20 +195,27 @@ e2759b766a639e16318c6512063c390651da3213 data/c/tags/block/pipes/cast_netherite.
 23f24677ef3200dfd6adaf2eab1bd5e01be330ff data/c/tags/block/pipes/cobalt.json
 c65f65118b30b7cfef9c8df681825cab18802161 data/c/tags/block/pipes/constantan.json
 db38170e530cd31ab63ff1deb562afaee9f4af90 data/c/tags/block/pipes/copper.json
+08a8c5a37c1ef209f166a3d3fc0059a5cc145b62 data/c/tags/block/pipes/cthonic_gold.json
 849d1c42c3b8350d8afdf568f85729ecc0e8d5d0 data/c/tags/block/pipes/cupronickel.json
+2f14b87a15d03a6fe5ae977d43d0ea54d9c5ca7c data/c/tags/block/pipes/cursed_metal.json
 8bb055db32dc2c988df9d2252c6861827f14b49d data/c/tags/block/pipes/cursium.json
+8dc6e95d3bb49351146965867f690463e398f3ae data/c/tags/block/pipes/dark_alloy.json
 a244be88f78300a5a36fe6ffce691cbf2d6a905a data/c/tags/block/pipes/dark_metal.json
 4e5144dd8a6e474d0195233e5e2a2671c7a48686 data/c/tags/block/pipes/duralumin.json
 76ac3591a63097ff9f5e45e649dcb1530c8617b5 data/c/tags/block/pipes/electrum.json
+cf8ef549e3575d11a2f70b5ab88d32b737f7ac3a data/c/tags/block/pipes/elementium.json
 ff623052353f3b70731562c7fd44cc8c49dd0374 data/c/tags/block/pipes/enriched_fuel_rod.json
 8badcbb58cb2c2620ba48ae9511692f0530839ba data/c/tags/block/pipes/fuel_rod.json
+ed7f2cf851f8591606e4215f334711fd27400377 data/c/tags/block/pipes/gaia.json
 6780e95627fca4401783750dce14a880b3af9fec data/c/tags/block/pipes/galinstan.json
 68fb0656a3da849fb195b472ec1c49ce229f9e36 data/c/tags/block/pipes/gallium.json
 466f4e9f37457c41778109d6289629eaaaabcb3a data/c/tags/block/pipes/gold.json
 2ffce08f2b1b595400c5da4127eae65221a823cc data/c/tags/block/pipes/gravitite.json
+1134b51803a4c874c6834289d81a763c6e321572 data/c/tags/block/pipes/hallowed_gold.json
 73d2735187cbc68c1294c1c7afadfe417338b40d data/c/tags/block/pipes/hardened_high_speed_steel.json
 f2b634377c199eb865bd8e69ee02b81d4a7b299b data/c/tags/block/pipes/hardened_steel.json
 0a1bb2b32c9a5aa8df368d45a461155ffe96ae1f data/c/tags/block/pipes/high_speed_steel.json
+00f0af16b38e60dc8fdc13b27ce3580c2cae5fba data/c/tags/block/pipes/iesnium.json
 bd936711394356c4dd64a3882b00de5d27d65b8f data/c/tags/block/pipes/ignitium.json
 833b74a7f4cd71e3291a09a5b9c71674ddd2ac20 data/c/tags/block/pipes/indium.json
 97f7fb8d3878ed989aa2a3b1c330123ac3591884 data/c/tags/block/pipes/invar.json
@@ -210,6 +223,8 @@ e6edcb0399d041f0c33735f7f4e23b519c4e4589 data/c/tags/block/pipes/iron.json
 ca9e2532941ffd0461599597363755669fbd4df0 data/c/tags/block/pipes/lead.json
 957650e22b5a687489c23e95ed3cd5d934990052 data/c/tags/block/pipes/lithium.json
 c775d7e694280de612d9a55c46355f9061a95467 data/c/tags/block/pipes/magnesium.json
+c39b4121152f4ac07512f8bb653633a9c7f7043e data/c/tags/block/pipes/malignant_pewter.json
+37403c9899e5cde5728a90a527c0ec25b7263dc0 data/c/tags/block/pipes/manasteel.json
 8c1865f81f86e7809386182d9c25ed2bfb63d936 data/c/tags/block/pipes/manganese.json
 063a42db6972ccbc56bdbf789ba62d655a0677d4 data/c/tags/block/pipes/manganese_steel.json
 0bfedd92213c21200f5436f307159ec9d7e7081c data/c/tags/block/pipes/mercury.json
@@ -220,6 +235,7 @@ c23e4f1cef09284e1728a538151bd1224a4d9f4c data/c/tags/block/pipes/natural_rubber.
 8e217eafbe5c0d4b25144cac4f0dedf95d549447 data/c/tags/block/pipes/netherite_blend.json
 2e328fc1c93e46e85fc3c29b1fd4bcc31fe8e831 data/c/tags/block/pipes/nichrome.json
 96daf2f30988423020fcd63dd5a597730a178519 data/c/tags/block/pipes/nickel.json
+801c0327712676ba8d25d4619b9510191a038866 data/c/tags/block/pipes/pale_steel.json
 1430b078d07655f30723d3a8702e3a6b9c9b62e8 data/c/tags/block/pipes/palladium.json
 0db8295dfea38cb596419981003d98b40ab5b597 data/c/tags/block/pipes/pewter.json
 d4ae45a51f226680fa24ebaca5c282e56c96f0fa data/c/tags/block/pipes/platinum.json
@@ -238,12 +254,14 @@ e21b8bc884a6b450538b3593bbd6c4fcd5cad543 data/c/tags/block/pipes/silver.json
 fc961c8271c808bb2d2024eea61de2e7423c7e14 data/c/tags/block/pipes/solder_free.json
 8fd809adbb874ccecef961f85ec0390a562c5009 data/c/tags/block/pipes/solder_leaded.json
 ac78e81e9ea69ba65b7b7a737944a46d46c77b4f data/c/tags/block/pipes/soul_resin.json
+f504c15acf723fe5443b9bdf7e6e6e545ecb94ad data/c/tags/block/pipes/soul_stained_steel.json
 9dbaee9df8e601cf8f4a66bbef5311cf9850c1a6 data/c/tags/block/pipes/spent_fuel_rod.json
 d89e22d5448a5a2c68ef80a39de1596902b7100a data/c/tags/block/pipes/stainless_steel.json
 bc834461587fc6c8fb4cd001d5b7399acc2aeb69 data/c/tags/block/pipes/steel.json
 b49f10d314fe83ae299a7dd5436617b432427368 data/c/tags/block/pipes/stellite.json
 4b3e3a886651f4eddf076a6f89c14eae748dd837 data/c/tags/block/pipes/synthetic_rubber.json
 f3819a544727e6f91a38ac4277df5c6427321194 data/c/tags/block/pipes/tempered_steel.json
+751739f4e24e99aeec9a12f45f99c026f97cb4ed data/c/tags/block/pipes/terrasteel.json
 16de9c3f6e53798ad11fb5ea87fdc5bbac7867fd data/c/tags/block/pipes/thauminite.json
 db65465dc1ebc05cd65d9f69444d1a95239440ef data/c/tags/block/pipes/thaumium.json
 8c9cccdc6bdc091f63d60c0165334a2c7f0bc874 data/c/tags/block/pipes/thaumium_aer.json
@@ -306,7 +324,6 @@ ea479b6935828ece76c68316722b04918a70fe0b data/c/tags/block/storage_blocks/alumin
 55edd955ce0f4762d61b8754fc580aeb06c26ab1 data/c/tags/block/storage_blocks/aluminium_foam.json
 03abbbfbe6ecda9c2a578e40ba67feeb796f0484 data/c/tags/block/storage_blocks/aluminium_lead.json
 08160006b051e6d0b9c5378b9b0eeeb33fee80f3 data/c/tags/block/storage_blocks/amber.json
-205d1f7b0de7d264990b84ddb1b896e878244232 data/c/tags/block/storage_blocks/amethyst.json
 20f2ef141f382d38526fb661324b80e9d8bb6591 data/c/tags/block/storage_blocks/amethyst_bronze.json
 9322a9d4bc237c537c1a7ba46c49d37fa3bcefc2 data/c/tags/block/storage_blocks/ancient_debris.json
 74d21536eb1b9f9f11f60396abd3132f93d46a6e data/c/tags/block/storage_blocks/andesite.json
@@ -323,6 +340,7 @@ ac8aa34255d6f6c7cf9e6aabce035afb1c48da16 data/c/tags/block/storage_blocks/beryll
 8d043c2066f96c7fbc66a1d3d722b9143fbd6a00 data/c/tags/block/storage_blocks/beryllium_copper.json
 ff53135dfc3a70a6c30dc15067f5eb95ddb8c702 data/c/tags/block/storage_blocks/bismuth.json
 273ffbb6d795ccb8d52727d48bfec5717d98172d data/c/tags/block/storage_blocks/bitumen.json
+32b148984c60fbe30673ebb9cbe1ecf992806b86 data/c/tags/block/storage_blocks/black_iron.json
 158debae3e25b4d922c510ef652285003a8182fc data/c/tags/block/storage_blocks/black_sand.json
 add1469b06747ec108f322773df6652af80bd1bd data/c/tags/block/storage_blocks/blackstone.json
 442b8ba3406e99c846332799f8c5177d1cc4d447 data/c/tags/block/storage_blocks/bleached_soil.json
@@ -360,6 +378,7 @@ e2389de8e80e20b720fb96c734dc634a3ba9282a data/c/tags/block/storage_blocks/emeral
 746434ac419c2477fa4a64f52ab2d1b839c9eba8 data/c/tags/block/storage_blocks/end_stone.json
 c483162fdc621af6c26a16f72166dae7f83c159d data/c/tags/block/storage_blocks/feather_down.json
 1709b24c8186053c73e6d434adab70e0e771449a data/c/tags/block/storage_blocks/fibreglass.json
+0cd0b285c14a47f177cef81d117bd4d7284f1cb3 data/c/tags/block/storage_blocks/gaia.json
 8e0e3b7f4e9c418de8ec41de94622c6e18f1bdc9 data/c/tags/block/storage_blocks/galinstan.json
 3fd05fc9e3eab69e73dfff9d5afb509ef5fe1580 data/c/tags/block/storage_blocks/gallium.json
 d823d44707ef190045947ab0105cad1efe4643e3 data/c/tags/block/storage_blocks/glass.json
@@ -499,12 +518,12 @@ f0e6e7fd112e766051ef90ca812d1f29e8e55368 data/c/tags/block/storage_blocks/vanadi
 350c36a1d855833cea93ab644457a37e66f2641b data/c/tags/block/storage_blocks/woods_metal.json
 89fa0cca950999bcaf5dd691cce2a22c56fe2f51 data/c/tags/block/storage_blocks/wrought_iron.json
 5d3ada3fbceaf4e9e91cdb9532b2abd36bcabd9d data/c/tags/block/storage_blocks/zinc.json
-8feea73cabf2d6c4a2de577bb289852c9e9ecbc1 data/feedback/tags/block/mineable/wrench.json
+c016534bf9f686d2ba69af6073c4afd3873598ad data/feedback/tags/block/mineable/wrench.json
 8c6b63e6e4f6d43c8631cf64cc020c83b6a6f4f6 data/minecraft/tags/block/mineable/axe.json
 a45842e11a0f307ad8ba6b6b9af3cf1f17e5e45b data/minecraft/tags/block/mineable/hoe.json
-3c97498bef624ba13598f81f6eaacefe731a2cf8 data/minecraft/tags/block/mineable/pickaxe.json
+6912cf8260c340c033c661468833ca9cb7e6c9ae data/minecraft/tags/block/mineable/pickaxe.json
 4235450e5097f0c7782fed14e4bbf531f356af41 data/minecraft/tags/block/mineable/shovel.json
 ae9427d3f6cf27d8eb095f5fa284df1b89372e2b data/minecraft/tags/block/needs_iron_tool.json
 eb145d98287725b4a08c2a8cbf14033fa5e05bde data/minecraft/tags/block/needs_stone_tool.json
-41356b59010b6288e70418dffea896e53479cf06 data/thaumaturge/tags/block/portable_hole_blacklist.json
-41356b59010b6288e70418dffea896e53479cf06 data/thaumaturge/tags/block/taint_conversion_immune.json
+a17225ebd73d5184c9140fe980fb0e3d2b3a02f6 data/thaumaturge/tags/block/portable_hole_blacklist.json
+a17225ebd73d5184c9140fe980fb0e3d2b3a02f6 data/thaumaturge/tags/block/taint_conversion_immune.json
