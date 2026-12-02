@@ -11866,5 +11866,22 @@
   "botania.page.feedback_relic_blades1": "The Terra Blade sends its blow down the line of sight; the Starcaller calls stars; the Thundercaller arcs between foes. The first two spend mana from whatever you carry, so keep a $(item)Mana Tablet$(0) about you.",
   "botania.entry.feedback_engineered_armor": "Armor Made by Engineers",
   "botania.page.feedback_engineered_armor0": "Armor built at an engineer's table from $(item)Manasteel$(0), $(item)Elementium$(0), $(item)Terrasteel$(0) or $(item)Manaweave$(0) counts as the real thing. Wear four pieces of one set and its blessing is yours.",
-  "botania.page.feedback_engineered_armor1": "The helmet carries the mana discount, as ever. Elementium calls pixies piece by piece; terrasteel mends the hungry and hurt, at a small cost in mana; manaweave grants proficiency to your rods."
+  "botania.page.feedback_engineered_armor1": "The helmet carries the mana discount, as ever. Elementium calls pixies piece by piece; terrasteel mends the hungry and hurt, at a small cost in mana; manaweave grants proficiency to your rods.",
+  "gui.feedback.preferred.title": "Preferred settings",
+  "gui.feedback.preferred.intro": "Some mods in this pack have settings that suit Feedback better. Each change below can be switched off. This is asked once.",
+  "gui.feedback.preferred.apply": "Apply",
+  "gui.feedback.preferred.skip": "Skip",
+  "gui.feedback.preferred.done": "Done",
+  "gui.feedback.preferred.suggested": "Suggested: %s",
+  "gui.feedback.preferred.ok": "Changed: %s",
+  "gui.feedback.preferred.failed": "Could not change: %s (see the log)",
+  "gui.feedback.preferred.restart": "Restart the game for these to take effect.",
+  "feedback.preferred.ars_n_spells_mana.title": "Ars 'n Spells",
+  "feedback.preferred.ars_n_spells_mana.desc": "Mana mode set to Iron's Spells' mana as the single pool (iss_primary), for every new world.",
+  "feedback.preferred.ars_n_spells_missing.title": "Ars 'n Spells",
+  "feedback.preferred.ars_n_spells_missing.desc": "Ars Nouveau and Iron's Spells are both installed. Ars 'n Spells joins their mana into one pool. It cannot be installed from here.",
+  "feedback.preferred.apothic_knowledge.title": "Apothic Attributes",
+  "feedback.preferred.apothic_knowledge.desc": "The experience bonus of Ancient Knowledge per level is 2.0 instead of 4.0.",
+  "feedback.preferred.occultism_no_silver.title": "Occultism",
+  "feedback.preferred.occultism_no_silver.desc": "Occultism's silver ore stops generating in new chunks; silver comes from Feedback's own deposits."
 }

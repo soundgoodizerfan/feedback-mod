@@ -52,7 +52,41 @@ public final class ClientSettings {
             .comment("Size of the readings, needles, mode strips and link chips drawn by the crosshair.")
             .defineEnum("aimHudSize", AimSize.SMALL);
 
+    private static final ModConfigSpec.BooleanValue FIRST_LAUNCH = B
+            .comment("True until the first-launch screen (preferred settings of the other installed mods) has been answered. Either answer sets it false.")
+            .define("firstLaunch", true);
+
+    private static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> PREFERRED_PACKS = B
+            .comment("Built-in datapacks the first-launch screen turned on (written by its Apply). Each is always active in every world once listed; the game reads this at startup.")
+            .defineListAllowEmpty("preferredPacks", java.util.List.of(), () -> "", o -> o instanceof String);
+
     public static final ModConfigSpec SPEC = B.build();
+
+    /** True while the first-launch screen has not been answered. False before the config has loaded. */
+    public static boolean firstLaunch() {
+        return SPEC.isLoaded() && FIRST_LAUNCH.get();
+    }
+
+    /** Either answer of the first-launch screen: it is never asked again. Written to the file. */
+    public static void firstLaunchAnswered() {
+        if (!SPEC.isLoaded()) return;
+        FIRST_LAUNCH.set(false);
+        FIRST_LAUNCH.save();
+    }
+
+    /** Ids of the built-in datapacks the first-launch screen turned on. */
+    public static java.util.List<? extends String> preferredPacks() {
+        return SPEC.isLoaded() ? PREFERRED_PACKS.get() : java.util.List.of();
+    }
+
+    /** Adds a built-in datapack to the always-active list and writes the file. */
+    public static void addPreferredPack(String pack) {
+        if (!SPEC.isLoaded()) return;
+        java.util.List<String> now = new java.util.ArrayList<>(PREFERRED_PACKS.get());
+        if (!now.contains(pack)) now.add(pack);
+        PREFERRED_PACKS.set(now);
+        PREFERRED_PACKS.save();
+    }
 
     public static float aimScale() {
         return SPEC.isLoaded() ? AIM_SIZE.get().scale : 1f;
