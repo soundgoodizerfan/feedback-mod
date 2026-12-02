@@ -133,7 +133,8 @@ public class FCreativeTabs {
 
     /** Signals: a note, a redstone line, then sensors by what they sense. */
     private static final List<DeferredItem<?>> SIGNALS = of(FItems.REDSTONE_EMITTER, FItems.REDSTONE_RECEIVER,
-            FItems.ANALOG_ADAPTER, FItems.TEMPERATURE_SENSOR, FItems.CURRENT_SENSOR, FItems.DATA_SENSOR, FItems.RADIATION_SENSOR, FItems.AURA_SENSOR, FItems.MEMBRANE_SENSOR);
+            FItems.ANALOG_ADAPTER, FItems.TEMPERATURE_SENSOR, FItems.CURRENT_SENSOR, FItems.DATA_SENSOR, FItems.RADIATION_SENSOR, FItems.AURA_SENSOR, FItems.MEMBRANE_SENSOR,
+            FItems.SOURCE_GAUGE, FItems.SPELL_RECEIVER, FItems.WARD_GAUGE);
 
     /** Controllers: mechanical, electric, then computing; media and cards last. */
     private static final List<DeferredItem<?>> CONTROLLERS = of(FItems.TIMER, FItems.CONTROLLER, FItems.PROGRAMMER,
@@ -158,7 +159,7 @@ public class FCreativeTabs {
     /** Fire and furnaces (hand-fed to powered), crucibles, casting and moulds, then cold. */
     private static final List<DeferredItem<?>> HEAT = of(FItems.CAMPFIRE, FItems.SOUL_CAMPFIRE, FItems.FIREBOX,
             FItems.HEARTH, FItems.FURNACE, FItems.SMOKER, FItems.BLAST_FURNACE, FItems.IMPROVED_BLAST_FURNACE, FItems.IMPROVED_FURNACE,
-            FItems.KILN, FItems.ANNEALING_FURNACE, FItems.PUDDLING_FURNACE, FItems.ARC_HEARTH, FItems.ARC_HEAD, FItems.SMELTERY_BRICK, FItems.SMELTERY_BRICKS, FItems.SMELTERY_CONTROLLER, FItems.SMELTERY_DRAIN, FItems.SMELTERY_FAUCET, FItems.SLAG, FItems.STAR_BURNER, FItems.FUSION_CHAMBER, FItems.FISSION_DEVICE,
+            FItems.KILN, FItems.ANNEALING_FURNACE, FItems.PUDDLING_FURNACE, FItems.ARC_HEARTH, FItems.ARC_HEAD, FItems.SMELTERY_BRICK, FItems.SMELTERY_BRICKS, FItems.SMELTERY_CONTROLLER, FItems.SMELTERY_DRAIN, FItems.SMELTERY_FAUCET, FItems.SLAG, FItems.STAR_BURNER, FItems.SOURCE_HEARTH, FItems.FUSION_CHAMBER, FItems.FISSION_DEVICE,
             FItems.INDUCTION_STOVE, FItems.REFLOW_OVEN, FModular.BURNER, FModular.BOILER, FModular.HEAT_EXCHANGER,
             FModular.THERMAL_STORE, FModular.CRUCIBLE, FItems.CASTING_BASIN,
             FItems.CASTING_TABLE, FItems.CLAY_BLANK,

@@ -163,7 +163,8 @@
     }
   },
   "books": [
-    "minecraft:infinity"
+    "minecraft:infinity",
+    "ars_nouveau:mana_boost"
   ],
   "mirror": {},
   "offering": "specific_heat"

@@ -69,5 +69,19 @@
     "conductivity": 0.03,
     "drop": 1.67,
     "electrode_potential": 0
+  },
+  "accepts": {
+    "helmet": [
+      "irons_spellbooks:netherite_mage_helmet"
+    ],
+    "chestplate": [
+      "irons_spellbooks:netherite_mage_chestplate"
+    ],
+    "leggings": [
+      "irons_spellbooks:netherite_mage_leggings"
+    ],
+    "boots": [
+      "irons_spellbooks:netherite_mage_boots"
+    ]
   }
 }

@@ -20,6 +20,8 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 public final class Interop {
 
     public static final String THAUMATURGE = "thaumaturge";
+    public static final String ARS_NOUVEAU = "ars_nouveau";
+    public static final String IRONS_SPELLBOOKS = "irons_spellbooks";
 
     private static Boolean energyMod;
 
@@ -30,7 +32,15 @@ public final class Interop {
     public static boolean hidden(Item item) {
         if (item == FItems.ENERGY_FITTING.get())
             return !energyModPresent();
+        if (arsNouveau(item) && !ModList.get().isLoaded(ARS_NOUVEAU))
+            return true;
+        if (item == FItems.WARD_GAUGE.get() && !ModList.get().isLoaded(IRONS_SPELLBOOKS))
+            return true;
         return thaumaturge(item) && !ModList.get().isLoaded(THAUMATURGE);
+    }
+
+    private static boolean arsNouveau(Item item) {
+        return item == FItems.SOURCE_GAUGE.get() || item == FItems.SPELL_RECEIVER.get() || item == FItems.SOURCE_HEARTH.get();
     }
 
     private static boolean thaumaturge(Item item) {
