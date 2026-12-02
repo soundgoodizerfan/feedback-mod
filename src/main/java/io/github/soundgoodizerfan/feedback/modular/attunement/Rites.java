@@ -156,6 +156,11 @@ public final class Rites {
 
     // --- vanilla ----------------------------------------------------------------------------------
 
+    /** Whether an attunement names the vanilla enchantment {@code id} in its {@code books}: the other mods' enchanting stations ask this before they will write it. */
+    public static boolean named(ResourceLocation id) {
+        return effectOf(id).isPresent();
+    }
+
     /** The attunement a vanilla enchantment is named by, if one is. */
     private static Optional<Attunements.Effect> effectOf(ResourceLocation enchantment) {
         for (Attunements.Effect e : Attunements.known().values())
