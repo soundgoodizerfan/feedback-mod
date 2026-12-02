@@ -7,6 +7,10 @@
     {
       "id": "#c:is_magic",
       "required": false
+    },
+    {
+      "id": "#feedback:magic/goety",
+      "required": false
     }
   ]
 }

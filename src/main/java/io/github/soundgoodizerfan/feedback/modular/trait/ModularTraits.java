@@ -167,6 +167,8 @@ public final class ModularTraits {
         register("salvage", StancePerks.MARKER_SALVAGE);
         register("versatile", StancePerks.MARKER_VERSATILE);
         register("rapport", StancePerks.MARKER_RAPPORT);
+        register("soul_drink", new io.github.soundgoodizerfan.feedback.compat.goety.SoulDrink());
+        register("soul_discount", StancePerks.MARKER_SOUL_DISCOUNT);
     }
 
     /**

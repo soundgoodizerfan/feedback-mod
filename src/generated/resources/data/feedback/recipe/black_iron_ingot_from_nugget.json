@@ -1,0 +1,43 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "feedback:black_iron_nugget"
+    },
+    {
+      "item": "feedback:black_iron_nugget"
+    },
+    {
+      "item": "feedback:black_iron_nugget"
+    },
+    {
+      "item": "feedback:black_iron_nugget"
+    },
+    {
+      "item": "feedback:black_iron_nugget"
+    },
+    {
+      "item": "feedback:black_iron_nugget"
+    },
+    {
+      "item": "feedback:black_iron_nugget"
+    },
+    {
+      "item": "feedback:black_iron_nugget"
+    },
+    {
+      "item": "feedback:black_iron_nugget"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:black_iron_ingot"
+  }
+}

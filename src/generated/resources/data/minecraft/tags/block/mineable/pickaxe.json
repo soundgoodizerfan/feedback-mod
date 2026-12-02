@@ -52,6 +52,14 @@
     "feedback:bitumen_block",
     "feedback:bitumen_pipe",
     {
+      "id": "feedback:black_iron_block",
+      "required": false
+    },
+    {
+      "id": "feedback:black_iron_pipe",
+      "required": false
+    },
+    {
       "id": "feedback:black_steel_pipe",
       "required": false
     },
@@ -105,7 +113,15 @@
     "feedback:cupronickel_block",
     "feedback:cupronickel_pipe",
     {
+      "id": "feedback:cursed_metal_pipe",
+      "required": false
+    },
+    {
       "id": "feedback:cursium_pipe",
+      "required": false
+    },
+    {
+      "id": "feedback:dark_alloy_pipe",
       "required": false
     },
     {
@@ -219,6 +235,10 @@
     "feedback:osmiridium_deepslate_ore",
     "feedback:osmiridium_loose_rock",
     "feedback:osmiridium_ore",
+    {
+      "id": "feedback:pale_steel_pipe",
+      "required": false
+    },
     "feedback:palladium_block",
     "feedback:palladium_pipe",
     "feedback:pentlandite_deepslate_ore",
@@ -732,6 +752,14 @@
     "feedback:bismuth_pipe",
     "feedback:bitumen_block",
     "feedback:bitumen_pipe",
+    {
+      "id": "feedback:black_iron_block",
+      "required": false
+    },
+    {
+      "id": "feedback:black_iron_pipe",
+      "required": false
+    },
     "feedback:black_sand",
     {
       "id": "feedback:black_steel_pipe",
@@ -832,10 +860,18 @@
     "feedback:cupronickel_block",
     "feedback:cupronickel_pipe",
     {
+      "id": "feedback:cursed_metal_pipe",
+      "required": false
+    },
+    {
       "id": "feedback:cursium_pipe",
       "required": false
     },
     "feedback:damper",
+    {
+      "id": "feedback:dark_alloy_pipe",
+      "required": false
+    },
     "feedback:dark_cell",
     {
       "id": "feedback:dark_metal_pipe",
@@ -1083,6 +1119,10 @@
     "feedback:osmiridium_loose_rock",
     "feedback:osmiridium_ore",
     "feedback:overspeed_trip",
+    {
+      "id": "feedback:pale_steel_pipe",
+      "required": false
+    },
     "feedback:palladium_block",
     "feedback:palladium_pipe",
     "feedback:pallet_rack",
@@ -1214,6 +1254,8 @@
     "feedback:sooty_soil",
     "feedback:sorting_station",
     "feedback:soul_campfire",
+    "feedback:soul_coil",
+    "feedback:soul_gauge",
     "feedback:soul_resin_block",
     "feedback:soul_resin_pipe",
     "feedback:spent_fuel_pool",
