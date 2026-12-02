@@ -1,0 +1,74 @@
+{
+  "title": "Learning from the work",
+  "concepts": {
+    "work": {
+      "label": "Work",
+      "traits": [
+        "note",
+        "read"
+      ]
+    },
+    "mark": {
+      "label": "Mark",
+      "traits": [
+        "read",
+        "mind"
+      ]
+    },
+    "lesson": {
+      "label": "Lesson",
+      "traits": [
+        "mind",
+        "known"
+      ]
+    },
+    "memory": {
+      "label": "Memory",
+      "traits": [
+        "known",
+        "keep"
+      ]
+    },
+    "insight": {
+      "label": "Insight",
+      "traits": [
+        "keep",
+        "sense"
+      ]
+    },
+    "record": {
+      "label": "Record",
+      "traits": [
+        "sense",
+        "meaning"
+      ]
+    },
+    "reading": {
+      "label": "Reading",
+      "traits": [
+        "meaning",
+        "answer"
+      ]
+    },
+    "habit": {
+      "label": "Habit",
+      "traits": [
+        "answer",
+        "note"
+      ]
+    }
+  },
+  "start": "work",
+  "goal": "insight",
+  "replay": [
+    "You notice what each blow shows you and keep it. What the part does is remembered, and the remembering is worth something.",
+    "The part has learned from its work."
+  ],
+  "question": "What does a lore rite make the part do?",
+  "options": [
+    "Harden the edge",
+    "Turn what it breaks and kills into more experience",
+    "Hold more charge"
+  ],
+  "answer": 1
+}

@@ -1,0 +1,74 @@
+{
+  "title": "Paying for force",
+  "concepts": {
+    "anger": {
+      "label": "Anger",
+      "traits": [
+        "hot",
+        "hurt"
+      ]
+    },
+    "pulse": {
+      "label": "Pulse",
+      "traits": [
+        "hurt",
+        "blow"
+      ]
+    },
+    "strain": {
+      "label": "Strain",
+      "traits": [
+        "blow",
+        "strike"
+      ]
+    },
+    "blood": {
+      "label": "Blood",
+      "traits": [
+        "strike",
+        "push"
+      ]
+    },
+    "blow": {
+      "label": "Blow",
+      "traits": [
+        "push",
+        "risk"
+      ]
+    },
+    "weight": {
+      "label": "Weight",
+      "traits": [
+        "risk",
+        "strong"
+      ]
+    },
+    "lunge": {
+      "label": "Lunge",
+      "traits": [
+        "strong",
+        "force"
+      ]
+    },
+    "cost": {
+      "label": "Cost",
+      "traits": [
+        "force",
+        "hot"
+      ]
+    }
+  },
+  "start": "anger",
+  "goal": "blow",
+  "replay": [
+    "You let the part draw on the hand that holds it. The blow lands harder and the holder feels it afterwards.",
+    "The part has learned to be paid for in blood."
+  ],
+  "question": "What does a fury rite make the part do?",
+  "options": [
+    "Heal the holder on every blow",
+    "Hit harder at a cost of the holder's health",
+    "Make the holder immune to harm"
+  ],
+  "answer": 1
+}
