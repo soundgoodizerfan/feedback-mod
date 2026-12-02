@@ -27,6 +27,14 @@ public final class GoetyHooks {
 
     private static final String HALVED_TAG = "feedback_lich_halved";
 
+    private static Class<?> poiseType;
+    private static java.lang.invoke.MethodHandle getPoise, setPoise;
+
+    /** What Goety's poise grading gives a blow it cannot classify (any weapon outside its tags and classes). */
+    private static final int GOETY_DEFAULT_POISE = 10;
+    /** Poise a head as heavy as {@link ModularTuning#SMASH_REFERENCE_MU} adds over the default: a Goety hammer's 34 against 10. */
+    private static final int HEAVY_HEAD_EXTRA_POISE = 24;
+
     private GoetyHooks() {
     }
 
@@ -42,6 +50,15 @@ public final class GoetyHooks {
                 Feedback.LOGGER.warn("Goety is present but {} could not be hooked: {}", name, e.toString());
             }
         NeoForge.EVENT_BUS.addListener(GoetyHooks::lichTick);
+        try {
+            poiseType = Class.forName("com.Polarice3.Goety.api.entities.IPoise");
+            var l = java.lang.invoke.MethodHandles.publicLookup();
+            getPoise = l.findVirtual(poiseType, "getPoise", java.lang.invoke.MethodType.methodType(int.class));
+            setPoise = l.findVirtual(poiseType, "setPoise", java.lang.invoke.MethodType.methodType(void.class, int.class));
+            NeoForge.EVENT_BUS.addListener(GoetyHooks::poise);
+        } catch (ReflectiveOperationException e) {
+            Feedback.LOGGER.warn("Goety is present but its poise could not be hooked: {}", e.toString());
+        }
     }
 
     private static void staggered(LivingEvent event) {
@@ -62,5 +79,29 @@ public final class GoetyHooks {
         io.github.soundgoodizerfan.feedback.combat.cast.Stamina.clampToMax(player);
         data.putBoolean(HALVED_TAG, true);
         Feedback.LOGGER.info("goety: {} became a lich; stamina bar {} -> {}", player.getGameProfile().getName(), state.max(), half);
+    }
+
+    /**
+     * Goety grades poise by item tag and class, so a Feedback weapon (one id for every build) always lands the default. The graded
+     * amount comes from the head's mass instead: the default plus {@link #HEAVY_HEAD_EXTRA_POISE} scaled by the head against the
+     * reference heavy head, never above Goety's own hammer. Only a blow in person with a modular weapon in the main hand.
+     */
+    private static void poise(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post event) {
+        LivingEntity target = event.getEntity();
+        if (target.level().isClientSide || !poiseType.isInstance(target) || !(event.getSource().getEntity() instanceof LivingEntity attacker)
+                || event.getSource().getDirectEntity() != attacker)
+            return;
+        var figures = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.figures(attacker.getMainHandItem());
+        if (figures == null)
+            return;
+        float mass = figures.get(io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig.HEAD_MASS);
+        int extra = Math.round(HEAVY_HEAD_EXTRA_POISE * Math.min(1f, mass / io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.SMASH_REFERENCE_MU));
+        if (extra <= 0)
+            return;
+        try {
+            setPoise.invoke(target, (int) getPoise.invoke(target) + extra);
+        } catch (Throwable t) {
+            // a creature that will not take poise is left alone
+        }
     }
 }

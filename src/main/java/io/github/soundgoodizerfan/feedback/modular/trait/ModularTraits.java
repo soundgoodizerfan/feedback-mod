@@ -188,9 +188,9 @@ public final class ModularTraits {
     }
 
     /** A machine head made of a perk's material strikes {@code target}: the blow perks, then the traits that have no wielder. */
-    public static void machineHit(net.minecraft.server.level.ServerLevel level, ItemStack head, LivingEntity target) {
+    public static void machineHit(net.minecraft.server.level.ServerLevel level, net.minecraft.core.BlockPos at, ItemStack head, LivingEntity target) {
         io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks.affect(io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks.of(head), target);
-        actives(head).forEach(a -> a.trait().onMachineHit(level, target, a.params()));
+        actives(head).forEach(a -> a.trait().onMachineStrike(level, at, target, a.params()));
     }
 
     private static void register(String id, ModularTrait trait) {
