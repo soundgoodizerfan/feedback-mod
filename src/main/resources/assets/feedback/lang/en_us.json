@@ -11659,5 +11659,15 @@
   "tooltip.feedback.bed.working": "Seed bed: working",
   "tooltip.feedback.bed.worn": "Seed bed: worn",
   "tooltip.feedback.bed.spent": "Seed bed: spent",
-  "feedback.jei.info.gaia_spirit_seed": "A Gaia spirit set in a Reactor's bed is a seed: with terrasteel, a mana diamond and pixie dust in the hopper and the vessel above the terrasteel's melting point, it grows more spirit round itself. The seed is not used up but wears with each batch, and its tooltip says how worn it is. Held hot enough, a worn seed is reactivated by terrasteel melting over it (put terrasteel in the hopper). With no seed the reaction does not run: the first one is the guardian's."
+  "feedback.jei.info.gaia_spirit_seed": "A Gaia spirit set in a Reactor's bed is a seed: with terrasteel, a mana diamond and pixie dust in the hopper and the vessel above the terrasteel's melting point, it grows more spirit round itself. The seed is not used up but wears with each batch, and its tooltip says how worn it is. Held hot enough, a worn seed is reactivated by terrasteel melting over it (put terrasteel in the hopper). With no seed the reaction does not run: the first one is the guardian's.",
+  "material.feedback.terra_blade": "Terra Blade",
+  "material.feedback.thundercaller": "Thundercaller",
+  "material.feedback.starcaller": "Starcaller",
+  "material.feedback.livingwood": "Livingwood",
+  "material.feedback.dreamwood": "Dreamwood",
+  "material.feedback.livingrock": "Livingrock",
+  "material.feedback.mana_powder": "Mana Powder",
+  "material.feedback.pixie_dust": "Pixie Dust",
+  "material.feedback.mana_string": "Mana String",
+  "material.feedback.manaweave": "Manaweave"
 }
