@@ -6,6 +6,7 @@
   "mixins": [
     "IngredientMixin",
     "ars.EnchantApparatusMixin",
+    "ars.ApparatusResultMixin",
     "thaumaturge.AspectResolveMixin",
     "thaumaturge.BlueprintBlockMixin",
     "thaumaturge.BlueprintStateMixin",

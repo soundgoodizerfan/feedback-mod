@@ -42,6 +42,8 @@ public final class ArsApi {
         GlyphRegistry.registerSpell(GaugeGlyph.INSTANCE);
         modBus.addListener(ArsApi::capabilities);
         ArsArmor.init();
+        ArsRelics.init();
+        ArsPotions.init();
         if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient())
             ArsDocs.init();
     }

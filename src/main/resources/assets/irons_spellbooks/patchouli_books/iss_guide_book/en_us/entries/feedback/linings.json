@@ -1,0 +1,19 @@
+{
+  "name": "Linings",
+  "icon": "irons_spellbooks:mithril_ingot",
+  "category": "irons_spellbooks:root",
+  "sortnum": 10,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Linings",
+      "text": "Armor built from parts can be given a lining. Lace one with mithril and you will recover mana a little faster. Make it from arcane cloth and spells land softer. A lining adds to what the rest of your armor gives, and it never makes your mana pool larger."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Staggering",
+      "text": "A caster who is staggered by a blow loses the spell they were casting, and cannot start another until they recover. Casting costs no stamina."
+    }
+  ]
+}

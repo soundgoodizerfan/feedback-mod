@@ -47,4 +47,23 @@ public final class ApparatusBooks {
             return null;
         }
     }
+
+    /**
+     * {@code result} with a modular reagent's Feedback components removed: when the catalyst was a modular build and the result is not Feedback's own
+     * item, every {@code feedback:} component, the durability maximum and the attribute list the build set go, leaving the item as Ars made it.
+     */
+    public static ItemStack clean(Object input, ItemStack result) {
+        ItemStack catalystStack = catalystOf(input);
+        if (catalystStack == null || result.isEmpty() || io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(catalystStack) == null
+                || "feedback".equals(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(result.getItem()).getNamespace()))
+            return result;
+        ItemStack out = result.copy();
+        for (var type : out.getComponentsPatch().entrySet().stream().map(java.util.Map.Entry::getKey).toList())
+            if (type != null && net.minecraft.core.registries.BuiltInRegistries.DATA_COMPONENT_TYPE.getKey(type) != null
+                    && "feedback".equals(net.minecraft.core.registries.BuiltInRegistries.DATA_COMPONENT_TYPE.getKey(type).getNamespace()))
+                out.remove(type);
+        out.remove(net.minecraft.core.component.DataComponents.MAX_DAMAGE);
+        out.remove(net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS);
+        return out;
+    }
 }
