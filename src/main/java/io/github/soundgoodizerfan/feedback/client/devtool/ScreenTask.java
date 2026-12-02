@@ -163,6 +163,13 @@ final class ScreenTask implements DevTask {
                 throw new IllegalStateException("JEI has no category " + shot.get("jei"));
             return;
         }
+        if (!opened && "feedback:preferred_configs".equals(shot.get("task"))) {
+            // Not a block: the first-launch popup, with every entry of the data file whatever is installed.
+            opened = true;
+            mc.setScreen(new io.github.soundgoodizerfan.feedback.client.gui.PreferredConfigScreen(null,
+                    io.github.soundgoodizerfan.feedback.client.PreferredConfigs.all()));
+            return;
+        }
         if (!opened) {
             opened = true;
             var server = mc.getSingleplayerServer();
