@@ -224,7 +224,10 @@
   "starter": true,
   "books": [
     "minecraft:fortune",
-    "minecraft:looting"
+    "minecraft:looting",
+    "apothic_enchanting:boon_of_the_earth",
+    "apothic_enchanting:scavenger",
+    "apothic_enchanting:worker_exploitation"
   ],
   "offering": "yield"
 }
