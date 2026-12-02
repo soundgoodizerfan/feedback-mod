@@ -81,6 +81,11 @@ public class ViewCategory<V> implements IRecipeCategory<V> {
     }
 
     @Override
+    public java.util.List<Component> getTooltipStrings(V card, IRecipeSlotsView slots, double mouseX, double mouseY) {
+        return view.apply(card).tooltipAt((int) mouseX, (int) mouseY);
+    }
+
+    @Override
     public void draw(V card, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX, double mouseY) {
         view.apply(card).draw(graphics, (int) mouseX, (int) mouseY);
     }

@@ -65,7 +65,14 @@ public class RecipesTag extends BlockTagCompiler {
             return out;
         if (at >= 0) {
             Item item = BuiltInRegistries.ITEM.get(id);
-            for (CardView card : CardKinds.of(spec.substring(at + 1)))
+            String category = spec.substring(at + 1);
+            if (category.equals("minecraft:crafting")) {
+                for (RecipeHolder<CraftingRecipe> r : manager.getAllRecipesFor(RecipeType.CRAFTING))
+                    if (out.size() < MOST && r.value().getResultItem(Minecraft.getInstance().level.registryAccess()).is(item))
+                        out.add(new LytCraftingRecipe(r));
+                return out;
+            }
+            for (CardView card : CardKinds.of(category))
                 if (card.involves(item) && out.size() < MOST)
                     out.add(new LytCard(card));
             return out;
@@ -82,9 +89,13 @@ public class RecipesTag extends BlockTagCompiler {
         for (RecipeHolder<CraftingRecipe> r : manager.getAllRecipesFor(RecipeType.CRAFTING))
             if (out.size() < MOST && r.value().getResultItem(Minecraft.getInstance().level.registryAccess()).is(item))
                 out.add(new LytCraftingRecipe(r));
+        for (var eng : manager.getAllRecipesFor(io.github.soundgoodizerfan.feedback.registry.FEngineering.TYPE.get()))
+            if (out.size() < MOST && eng.value().getResultItem(Minecraft.getInstance().level.registryAccess()).is(item))
+                out.add(new LytCard(io.github.soundgoodizerfan.feedback.client.card.cards.EngineeringCard.of(eng.id(), eng.value())));
         if (out.isEmpty())
             for (String kind : CardKinds.ids())
-                for (CardView card : CardKinds.of(kind))
+                if (!kind.equals(io.github.soundgoodizerfan.feedback.client.card.cards.EngineeringCard.KIND))
+                  for (CardView card : CardKinds.of(kind))
                     if (card.makes(item) && out.size() < MOST)
                         out.add(new LytCard(card));
         return out;

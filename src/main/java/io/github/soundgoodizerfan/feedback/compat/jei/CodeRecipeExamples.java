@@ -341,7 +341,7 @@ final class CodeRecipeExamples {
             var counts = io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.counts(type, 0, java.util.Set.of());
             List<List<ItemStack>> in = new ArrayList<>();
             for (Map.Entry<String, Integer> r : counts.entrySet()) {
-                List<ItemStack> choices = PartBenchToolCategory.stacks(type.roles().get(r.getKey()), 1, materials);
+                List<ItemStack> choices = io.github.soundgoodizerfan.feedback.client.card.cards.PartBenchToolCard.stacks(type.roles().get(r.getKey()), 1, materials);
                 if (choices.isEmpty())
                     return;
                 for (int i = 0; i < r.getValue(); i++)
@@ -366,7 +366,7 @@ final class CodeRecipeExamples {
         var old = design == null ? null : design.part(type.wearRole());
         if (role == null || old == null || type.blueprint() || !type.school().isEmpty())
             return;
-        for (ItemStack choice : PartBenchToolCategory.stacks(role, old.count(), materials)) {
+        for (ItemStack choice : io.github.soundgoodizerfan.feedback.client.card.cards.PartBenchToolCard.stacks(role, old.count(), materials)) {
             var m = choice.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get());
             if (m != null ? m.material().equals(old.material()) : materials.get(old.material()) == null)
                 continue;
@@ -399,7 +399,7 @@ final class CodeRecipeExamples {
             return;
         ItemStack worn = made.copy();
         worn.setDamageValue(worn.getMaxDamage() / 2);
-        for (ItemStack choice : PartBenchToolCategory.stacks(role, old.count(), materials)) {
+        for (ItemStack choice : io.github.soundgoodizerfan.feedback.client.card.cards.PartBenchToolCard.stacks(role, old.count(), materials)) {
             var m = choice.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get());
             if (m != null ? !m.material().equals(old.material()) : materials.get(old.material()) == null)
                 continue;

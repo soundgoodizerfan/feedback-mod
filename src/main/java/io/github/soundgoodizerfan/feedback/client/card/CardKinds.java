@@ -6,9 +6,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import io.github.soundgoodizerfan.feedback.client.card.cards.EngineeringCard;
-import io.github.soundgoodizerfan.feedback.client.card.cards.FuelCard;
+import io.github.soundgoodizerfan.feedback.client.card.cards.*;
+import io.github.soundgoodizerfan.feedback.process.ClientDeformations;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
+import io.github.soundgoodizerfan.feedback.process.ClientRemovals;
+import io.github.soundgoodizerfan.feedback.process.ClientTable;
 
 /**
  * Every kind of card the in-game guide can show, by the category id the wiki's recipe blocks use ({@code item@feedback:fuel}). A kind's
@@ -16,9 +18,51 @@ import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
  */
 public final class CardKinds {
 
-    private static final Map<String, Supplier<List<? extends CardView>>> KINDS = Map.of(
-            FuelCard.KIND, () -> FuelCard.cards(ClientMaterials.get()),
-            EngineeringCard.KIND, CardKinds::engineering);
+    private static final Map<String, Supplier<List<? extends CardView>>> KINDS = Map.ofEntries(
+            Map.entry(FuelCard.KIND, () -> FuelCard.cards(ClientMaterials.get())),
+            Map.entry(EngineeringCard.KIND, CardKinds::engineering),
+            Map.entry("feedback:thermal_process", () -> wrap(CardSources.thermalCards(), ThermalProcessCard::new)),
+            Map.entry("feedback:material_removal", () -> wrap(CardSources.withCuts(ClientRemovals.get()), RemovalCard::new)),
+            Map.entry("feedback:mechanical_deformation", () -> wrap(ClientDeformations.get(), DeformationCard::new)),
+            Map.entry("feedback:soldering", () -> SolderingCard.cards(ClientMaterials.get())),
+            Map.entry("feedback:circuit_chain", () -> CircuitChainCard.cards(ClientMaterials.get())),
+            Map.entry("feedback:material_stats", () -> MaterialStatsCard.cards(ClientMaterials.get())),
+            Map.entry("feedback:brewing_ingredient", () -> BrewingIngredientCard.cards(ClientMaterials.get())),
+            Map.entry("feedback:separation", () -> SeparationCard.cards(ClientMaterials.get())),
+            Map.entry("feedback:mined", () -> MinedCard.cards(ClientMaterials.get())),
+            Map.entry("feedback:ore_processing", () -> OreProcessingCard.cards(ClientMaterials.get())),
+            Map.entry("feedback:potion_shape", () -> PotionShapeCard.cards(ClientMaterials.get())),
+            Map.entry("feedback:reloading_press", () -> CardSources.pressCards(ClientMaterials.get())),
+            Map.entry("feedback:mixture", () -> wrap(ClientTable.MIXTURES.get(), MixtureCard::new)),
+            Map.entry("feedback:goods", () -> wrap(ClientTable.GOODS.get(), GoodsCard::new)),
+            Map.entry("feedback:gun_option", () -> wrap(ClientTable.GUN_OPTIONS.get(), GunOptionCard::new)),
+            Map.entry("feedback:gun_blueprint_pool", () -> wrap(ClientTable.GUN_BLUEPRINTS.get(), GunBlueprintPoolCard::new)),
+            Map.entry("feedback:buys", () -> wrap(ClientTable.BUYS.get(), BuysCard::new)),
+            Map.entry("feedback:research", () -> ResearchCard.cards(ClientTable.RESEARCH.get(),
+                    io.github.soundgoodizerfan.feedback.modular.attunement.Attunements.get().effects())),
+            Map.entry("feedback:ore_vein", () -> wrap(ClientTable.ORE_VEINS.get(), OreVeinCard::new)),
+            Map.entry("feedback:basin", () -> wrap(ClientTable.BASINS.get(), BasinCard::new)),
+            Map.entry("feedback:tool_table_part", () -> wrap(io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping.options(
+                    io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known()), PartBenchPartCard::new)),
+            Map.entry("feedback:tool_table_tool", CardKinds::tools));
+
+    private static <T> List<CardView> wrap(List<T> data, java.util.function.Function<T, ? extends CardView> card) {
+        List<CardView> out = new java.util.ArrayList<>();
+        for (T t : data)
+            out.add(card.apply(t));
+        return out;
+    }
+
+    /** One tool card per pattern of each modular type. */
+    private static List<CardView> tools() {
+        List<CardView> out = new java.util.ArrayList<>();
+        io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known().forEach((id, type) -> {
+            if (!type.face())
+                for (int i = 0; i < type.baseForms().size(); i++)
+                    out.add(new PartBenchToolCard(id, i));
+        });
+        return out;
+    }
 
     /** Every engineering recipe the client holds, then a default build of each complex modular type. */
     private static List<EngineeringCard> engineering() {
@@ -37,8 +81,19 @@ public final class CardKinds {
     /** The cards of a kind, or empty for an id no kind answers to. */
     public static List<? extends CardView> of(String kind) {
         var supplier = KINDS.get(kind);
-        return supplier == null ? List.of() : supplier.get();
+        if (supplier == null)
+            return List.of();
+        var level = net.minecraft.client.Minecraft.getInstance().level;
+        if (level != cachedFor) {
+            cache.clear();
+            cachedFor = level;
+        }
+        return cache.computeIfAbsent(kind, k -> supplier.get());
     }
+
+    /** Cards are made once per world: a kind's cards depend on the tables the client holds, which change only on joining. */
+    private static final Map<String, List<? extends CardView>> cache = new java.util.HashMap<>();
+    private static Object cachedFor;
 
     public static boolean known(String kind) {
         return KINDS.containsKey(kind);

@@ -31,6 +31,8 @@ public class LytCard extends LytBlock implements InteractiveElement {
     private static final int PANEL = 0xFFC6C6C6, FRAME_DARK = 0xFF373737, FRAME_LIGHT = 0xFFFFFFFF, SLOT_FILL = 0xFF8B8B8B;
 
     private final CardView view;
+    /** The slots, read once when the card is first drawn: some cards scan every item to fill them. */
+    private List<CardSlot> slots;
 
     public LytCard(CardView view) {
         this.view = view;
@@ -47,6 +49,12 @@ public class LytCard extends LytBlock implements InteractiveElement {
 
     @Override
     public void renderBatch(RenderContext context, net.minecraft.client.renderer.MultiBufferSource buffers) {
+    }
+
+    private List<CardSlot> slots() {
+        if (slots == null)
+            slots = view.slots();
+        return slots;
     }
 
     private int originX() {
@@ -67,7 +75,7 @@ public class LytCard extends LytBlock implements InteractiveElement {
         graphics.pose().translate(originX(), originY(), 0);
         view.draw(graphics, 0, 0);
         graphics.pose().popPose();
-        for (CardSlot slot : view.slots()) {
+        for (CardSlot slot : slots()) {
             int sx = originX() + slot.x() - 1, sy = originY() + slot.y() - 1;
             graphics.fill(sx, sy, sx + SLOT, sy + SLOT, FRAME_DARK);
             graphics.fill(sx + 1, sy + 1, sx + SLOT, sy + SLOT, FRAME_LIGHT);
@@ -98,7 +106,7 @@ public class LytCard extends LytBlock implements InteractiveElement {
     @Override
     public Optional<GuideTooltip> getTooltip(float x, float y) {
         int mx = (int) x - originX(), my = (int) y - originY();
-        for (CardSlot slot : view.slots()) {
+        for (CardSlot slot : slots()) {
             if (mx < slot.x() - 1 || my < slot.y() - 1 || mx >= slot.x() - 1 + SLOT || my >= slot.y() - 1 + SLOT)
                 continue;
             ItemStack stack = shownStack(slot);
@@ -116,6 +124,7 @@ public class LytCard extends LytBlock implements InteractiveElement {
             lines.addAll(extra);
             return lines.isEmpty() ? Optional.empty() : Optional.of(new TextTooltip(lines));
         }
-        return Optional.empty();
+        var lines = view.tooltipAt(mx, my);
+        return lines.isEmpty() ? Optional.empty() : Optional.of(new TextTooltip(lines));
     }
 }
