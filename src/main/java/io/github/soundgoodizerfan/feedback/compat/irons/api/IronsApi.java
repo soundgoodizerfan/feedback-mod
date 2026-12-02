@@ -1,0 +1,60 @@
+// Copyright (C) 2026 soundgoodizerfan
+// SPDX-License-Identifier: GPL-3.0-or-later
+package io.github.soundgoodizerfan.feedback.compat.irons.api;
+
+import io.github.soundgoodizerfan.feedback.combat.state.CombatPhase;
+import io.github.soundgoodizerfan.feedback.combat.state.CombatState;
+
+import io.redspace.ironsspellbooks.api.events.SpellPreCastEvent;
+import io.redspace.ironsspellbooks.api.magic.MagicData;
+import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
+import io.redspace.ironsspellbooks.api.util.Utils;
+
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+
+/**
+ * Everything of Feedback's that names an Iron's Spells 'n Spellbooks type, loaded only through {@link #init} (called by reflection from
+ * {@code Feedback} when {@code irons_spellbooks} is loaded; this package is compile-only against a local copy of the Iron's jar).
+ * A staggered fighter cannot start a cast and loses the one they are in; and the ward gauge reads the mana pool through {@link #fill}.
+ * Casting costs no stamina and no stamina meter is read or written here.
+ *
+ * <p>Taken from Iron's Spells 'n Spellbooks (All Rights Reserved; addons and datapacks that use it as a dependency are permitted by its licence):
+ * the public events {@code SpellPreCastEvent} (cancellable), the player's {@code MagicData} (mana), {@code Utils.serverSideCancelCast} and the
+ * {@code MAX_MANA} attribute. Rejected: its code, assets, spell values and its mana economy (Feedback keeps stamina as the only combat meter and
+ * converts nothing between the two).
+ */
+public final class IronsApi {
+
+    private IronsApi() {
+    }
+
+    public static void init() {
+        NeoForge.EVENT_BUS.addListener(IronsApi::preCast);
+        NeoForge.EVENT_BUS.addListener(IronsApi::tick);
+    }
+
+    private static boolean staggered(Player player) {
+        return CombatState.of(player).phase() == CombatPhase.STAGGER;
+    }
+
+    /** A staggered fighter cannot begin a cast. */
+    private static void preCast(SpellPreCastEvent event) {
+        if (staggered(event.getEntity()))
+            event.setCanceled(true);
+    }
+
+    /** A cast already running is broken by the blow that staggers the caster. */
+    private static void tick(PlayerTickEvent.Post event) {
+        if (event.getEntity() instanceof ServerPlayer player && staggered(player) && MagicData.getPlayerMagicData(player).isCasting())
+            Utils.serverSideCancelCast(player);
+    }
+
+    /** The share of the player's Iron's mana pool that is full, 0 to 1. */
+    public static float fill(Player player) {
+        float max = (float) player.getAttributeValue(AttributeRegistry.MAX_MANA);
+        return max <= 0f ? 0f : Math.min(1f, MagicData.getPlayerMagicData(player).getMana() / max);
+    }
+}

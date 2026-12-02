@@ -214,6 +214,10 @@
     "feedback:membrane_sensor",
     "feedback:mercury_pipe",
     "feedback:micro_cell",
+    {
+      "id": "feedback:mithril_pipe",
+      "required": false
+    },
     "feedback:mixer",
     "feedback:molybdenum_pipe",
     "feedback:natural_rubber_pipe",
@@ -307,6 +311,9 @@
     "feedback:sorting_station",
     "feedback:soul_campfire",
     "feedback:soul_resin_pipe",
+    "feedback:source_gauge",
+    "feedback:source_hearth",
+    "feedback:spell_receiver",
     "feedback:spent_fuel_pool",
     "feedback:spent_fuel_rod_pipe",
     "feedback:stainless_steel_pipe",
@@ -515,6 +522,7 @@
     "feedback:vent_valve",
     "feedback:vice",
     "feedback:vis_tap",
+    "feedback:ward_gauge",
     "feedback:warehouse_dock",
     "feedback:water_wheel",
     "feedback:wellhead",

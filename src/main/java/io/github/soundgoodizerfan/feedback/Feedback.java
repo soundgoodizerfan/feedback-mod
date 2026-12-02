@@ -95,6 +95,19 @@ public class Feedback {
             }
         }
 
+        // Ars Nouveau's glyph, spell receiver capability and guide entries: reached by reflection, only when it is loaded (compat/ars/api is compile-only against its jar).
+        if (net.neoforged.fml.ModList.get().isLoaded("ars_nouveau")) {
+            try {
+                Class.forName("io.github.soundgoodizerfan.feedback.compat.ars.api.ArsApi").getMethod("init", IEventBus.class).invoke(null, modBus);
+            } catch (ReflectiveOperationException | LinkageError e) {
+                LOGGER.warn("Ars Nouveau is present but its compat could not be registered: {}", e.toString());
+            }
+        }
+
+        // Iron's Spells: stagger breaks casts, mana linings and the ward gauge's reading (compat/irons/api is compile-only against its jar).
+        if (net.neoforged.fml.ModList.get().isLoaded("irons_spellbooks"))
+            io.github.soundgoodizerfan.feedback.compat.irons.IronsCompat.init(modBus);
+
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER, io.github.soundgoodizerfan.feedback.robot.RobotConfig.SPEC);
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER, io.github.soundgoodizerfan.feedback.core.NuclearConfig.SPEC, "feedback-nuclear.toml");
         modBus.addListener(io.github.soundgoodizerfan.feedback.robot.RobotTickets::register);

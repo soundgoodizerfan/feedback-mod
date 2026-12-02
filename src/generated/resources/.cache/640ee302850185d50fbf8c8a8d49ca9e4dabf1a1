@@ -1,4 +1,4 @@
-// 1.21.1	2026-11-28T22:47:12.277225583	Block States: feedback
+// 1.21.1	2026-12-01T21:45:33.792895059	Block States: feedback
 0a87f2bb026369e040cdeed32dd5071ea4e35b44 assets/feedback/blockstates/alnico_block.json
 50ce162472eb5d1ced5989c7d098f6ea1a570ccf assets/feedback/blockstates/alnico_pipe.json
 4a4a4f3dba74d39a8a934c2874f25fc8932a02e5 assets/feedback/blockstates/alumina_deepslate_ore.json
@@ -175,6 +175,8 @@ d3685d52cc111cbc04093577230a85450943befd assets/feedback/blockstates/malachite_l
 cf9d936b6764c66b30904e7d74630126d01e6893 assets/feedback/blockstates/mercury_block.json
 50ce162472eb5d1ced5989c7d098f6ea1a570ccf assets/feedback/blockstates/mercury_pipe.json
 a3c302f915939bb4d46e2c277d483564cf3ef259 assets/feedback/blockstates/micarta_block.json
+153754f65732d67e29dc15b9db5807d0ca006934 assets/feedback/blockstates/mithril_block.json
+50ce162472eb5d1ced5989c7d098f6ea1a570ccf assets/feedback/blockstates/mithril_pipe.json
 a06e7325ce854c8fbba1d9dae674dbc4bb4f6344 assets/feedback/blockstates/molybdenite_deepslate_ore.json
 6c185f57fff5458b056693e4dab070114581ca96 assets/feedback/blockstates/molybdenite_loose_rock.json
 92e38a8cce3ae426e41f17b8889aef065acd669f assets/feedback/blockstates/molybdenite_ore.json
@@ -532,6 +534,7 @@ a25a6fdf9eae81c710624b79e3dd9f7d6181a9dd assets/feedback/models/block/manganese_
 a25a6fdf9eae81c710624b79e3dd9f7d6181a9dd assets/feedback/models/block/manganese_steel_block.json
 a25a6fdf9eae81c710624b79e3dd9f7d6181a9dd assets/feedback/models/block/mercury_block.json
 a25a6fdf9eae81c710624b79e3dd9f7d6181a9dd assets/feedback/models/block/micarta_block.json
+a25a6fdf9eae81c710624b79e3dd9f7d6181a9dd assets/feedback/models/block/mithril_block.json
 6974550804162d82149d67ef91a5e8c1d95cf0ec assets/feedback/models/block/molybdenite_deepslate_ore.json
 a7bc49b65068f3c835cd5ee5b0d3e704923b6ef3 assets/feedback/models/block/molybdenite_loose_rock.json
 619016b0c98f02dffadab254f1d903c879d932f5 assets/feedback/models/block/molybdenite_ore.json
@@ -856,6 +859,8 @@ df2b5a4fae862c93754bba07ff1ed74bfdd67a9c assets/feedback/models/item/malachite_d
 85edb3820274eaaf38920a669f12646ce3d20795 assets/feedback/models/item/mercury_block.json
 220c3a56bd41c563f0690f6c2070049e10f96e54 assets/feedback/models/item/mercury_pipe.json
 fae01caf54134a92e8ebe8ff294900b8750744e9 assets/feedback/models/item/micarta_block.json
+4ac400d76eb89d24c1a3b66358d675f691eac99c assets/feedback/models/item/mithril_block.json
+220c3a56bd41c563f0690f6c2070049e10f96e54 assets/feedback/models/item/mithril_pipe.json
 6ecba2feac6437523a55b3a16bab75c6a65b330c assets/feedback/models/item/molybdenite_deepslate_ore.json
 3474fdb9b2c4d2ac953dae7a2ea2dc6e45cf698d assets/feedback/models/item/molybdenite_loose_rock.json
 5ab68d6266d09c67f92220ce4040350450db4331 assets/feedback/models/item/molybdenite_ore.json

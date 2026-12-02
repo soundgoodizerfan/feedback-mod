@@ -48,6 +48,82 @@
     {
       "id": "aether:golden_swet",
       "required": false
+    },
+    {
+      "id": "ars_nouveau:starbuncle",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:whirlisprig",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:wixie",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:drygmy",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:bookwyrm",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:amethyst_golem",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:ally_vex",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:blazing_weald_walker",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:cascading_weald_walker",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:flourishing_weald_walker",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:vexing_weald_walker",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:summoned_vex",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:spectral_steed",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:summoned_sword",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:summoned_claymore",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:summoned_rapier",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:echoing_sword",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:frozen_humanoid",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:cursed_armor_stand",
+      "required": false
     }
   ]
 }
