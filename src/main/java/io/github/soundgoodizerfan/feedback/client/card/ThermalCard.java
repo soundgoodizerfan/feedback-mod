@@ -185,13 +185,14 @@ public final class ThermalCard {
         if (!p.agnostic() || !p.hasHold())
             return null;
         FormType.Shown best = null;
-        for (var slot : slots) {
+        for (int i = 0; i < slots.size(); i++) {
+            var slot = slots.get(i);
             if (slot.role() != CardSlot.Role.INPUT)
                 continue;
             long forms = slot.items().stream().map(s -> FormType.shown(s).form()).filter(f -> !f.isEmpty()).distinct().count();
             if (forms < 2)
                 continue;
-            var shown = java.util.Optional.of(slot.shownItem()).filter(s -> !s.isEmpty()).map(FormType::shown);
+            var shown = java.util.Optional.of(CardDisplay.shown(slots, i)).filter(s -> !s.isEmpty()).map(FormType::shown);
             if (shown.isPresent() && !shown.get().form().isEmpty() && (best == null || shown.get().grain() > best.grain()))
                 best = shown.get();
         }

@@ -54,6 +54,7 @@ public final class CardLayout {
         private final List<FluidStack> fluids = new ArrayList<>();
         private final List<Component> tooltip = new ArrayList<>();
         private String name;
+        private int fluidCapacity;
 
         private Slot(CardSlot.Role role, int x, int y) {
             this.role = role;
@@ -69,8 +70,9 @@ public final class CardLayout {
             return this;
         }
 
-        /** Kept for the cards that give a fluid a size to draw at; the viewer draws every fluid slot the same. */
+        /** The amount a fluid here is drawn against, so a small amount still fills the slot; the slot is always 16 by 16. */
         public Slot setFluidRenderer(long capacity, boolean showCapacity, int width, int height) {
+            this.fluidCapacity = (int) capacity;
             return this;
         }
 
@@ -111,7 +113,7 @@ public final class CardLayout {
         }
 
         private CardSlot build() {
-            return new CardSlot(x, y, role, List.copyOf(items), List.copyOf(fluids), List.copyOf(tooltip));
+            return new CardSlot(x, y, role, List.copyOf(items), List.copyOf(fluids), List.copyOf(tooltip), fluidCapacity);
         }
     }
 }

@@ -38,6 +38,21 @@ public class ViewCategory<V> implements IRecipeCategory<V> {
         this.height = height;
     }
 
+    /** A recipe's card and its slots, made once: the cards of some kinds scan every item to fill their slots. */
+    private record Shown(CardView view, java.util.List<CardSlot> slots) {
+    }
+
+    private final java.util.Map<V, Shown> shown = new java.util.IdentityHashMap<>();
+
+    private Shown shown(V card) {
+        if (shown.size() > 20000)
+            shown.clear();
+        return shown.computeIfAbsent(card, c -> {
+            CardView v = view.apply(c);
+            return new Shown(v, v.slots());
+        });
+    }
+
     @Override
     public RecipeType<V> getRecipeType() {
         return type;
@@ -65,7 +80,7 @@ public class ViewCategory<V> implements IRecipeCategory<V> {
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, V card, IFocusGroup focuses) {
-        for (CardSlot slot : view.apply(card).slots()) {
+        for (CardSlot slot : shown(card).slots) {
             IRecipeSlotBuilder b = switch (slot.role()) {
                 case INPUT -> builder.addInputSlot(slot.x(), slot.y()).setStandardSlotBackground();
                 case OUTPUT -> builder.addOutputSlot(slot.x(), slot.y()).setOutputSlotBackground();
@@ -75,6 +90,8 @@ public class ViewCategory<V> implements IRecipeCategory<V> {
                 b.addItemStacks(slot.items());
             for (var fluid : slot.fluids())
                 b.addFluidStack(fluid.getFluid(), fluid.getAmount());
+            if (slot.fluidCapacity() > 0)
+                b.setFluidRenderer(slot.fluidCapacity(), false, 16, 16);
             if (!slot.tooltip().isEmpty())
                 b.addRichTooltipCallback((view, tooltip) -> slot.tooltip().forEach(tooltip::add));
         }
@@ -82,11 +99,15 @@ public class ViewCategory<V> implements IRecipeCategory<V> {
 
     @Override
     public java.util.List<Component> getTooltipStrings(V card, IRecipeSlotsView slots, double mouseX, double mouseY) {
-        return view.apply(card).tooltipAt((int) mouseX, (int) mouseY);
+        return shown(card).view.tooltipAt((int) mouseX, (int) mouseY);
     }
 
     @Override
     public void draw(V card, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX, double mouseY) {
-        view.apply(card).draw(graphics, (int) mouseX, (int) mouseY);
+        Shown s = shown(card);
+        java.util.List<net.minecraft.world.item.ItemStack> displayed = new java.util.ArrayList<>();
+        for (var slotView : slots.getSlotViews())
+            displayed.add(slotView.getDisplayedItemStack().orElse(net.minecraft.world.item.ItemStack.EMPTY));
+        io.github.soundgoodizerfan.feedback.client.card.CardDisplay.with(s.slots, displayed, () -> s.view.draw(graphics, (int) mouseX, (int) mouseY));
     }
 }
