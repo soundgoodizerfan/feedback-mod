@@ -365,6 +365,15 @@ public final class FModular {
                             .noOcclusion().requiresCorrectToolForDrops()));
     public static final DeferredItem<net.minecraft.world.item.BlockItem> ENCHANTING_TABLE_ITEM = ITEMS.registerSimpleBlockItem(ENCHANTING_TABLE);
 
+    /** The Raven Enchanting Table: three dials instead of shelves for the room's stats; exists only with Apothic Enchanting (hidden by Interop otherwise). */
+    public static final net.neoforged.neoforge.registries.DeferredBlock<io.github.soundgoodizerfan.feedback.modular.enchant.RavenEnchantingTableBlock> RAVEN_ENCHANTING_TABLE =
+            BLOCKS.register("raven_enchanting_table", () -> new io.github.soundgoodizerfan.feedback.modular.enchant.RavenEnchantingTableBlock(
+                    net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+                            .mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLACK).strength(5.0f, 1200.0f)
+                            .sound(net.minecraft.world.level.block.SoundType.STONE).lightLevel(state -> 7)
+                            .noOcclusion().requiresCorrectToolForDrops()));
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> RAVEN_ENCHANTING_TABLE_ITEM = ITEMS.registerSimpleBlockItem(RAVEN_ENCHANTING_TABLE);
+
     public static final DeferredRegister<net.minecraft.world.level.block.entity.BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE, Feedback.MOD_ID);
     public static final DeferredHolder<net.minecraft.world.level.block.entity.BlockEntityType<?>,
@@ -398,7 +407,7 @@ public final class FModular {
     public static final DeferredHolder<net.minecraft.world.level.block.entity.BlockEntityType<?>,
             net.minecraft.world.level.block.entity.BlockEntityType<io.github.soundgoodizerfan.feedback.modular.enchant.EnchantingTableBlockEntity>> ENCHANTING_TABLE_ENTITY =
             BLOCK_ENTITIES.register("enchanting_table", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder
-                    .of(io.github.soundgoodizerfan.feedback.modular.enchant.EnchantingTableBlockEntity::new, ENCHANTING_TABLE.get()).build(null));
+                    .of(io.github.soundgoodizerfan.feedback.modular.enchant.EnchantingTableBlockEntity::new, ENCHANTING_TABLE.get(), RAVEN_ENCHANTING_TABLE.get()).build(null));
 
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.blueprint.ModularBlueprintItem> BLUEPRINT = ITEMS.register("modular_blueprint",
             () -> new io.github.soundgoodizerfan.feedback.modular.blueprint.ModularBlueprintItem(new Item.Properties().stacksTo(16)));

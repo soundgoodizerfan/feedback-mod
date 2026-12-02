@@ -96,9 +96,17 @@ public class EnchantMenu extends AbstractContainerMenu {
         return library;
     }
 
+    /** Sets the Raven Enchanting Table's dials (server side; a plain table ignores it). */
+    public void setDials(int eterna, int quanta, int arcana) {
+        access.execute((level, pos) -> {
+            if (level.getBlockState(pos).getBlock() instanceof RavenEnchantingTableBlock && level.getBlockEntity(pos) instanceof EnchantingTableBlockEntity table)
+                table.setDials(eterna, quanta, arcana);
+        });
+    }
+
     /** The room now, as the server reads it (a shelf may have been emptied since the screen opened); the opening copy on a client. */
     private Rites.Library room() {
-        return access.evaluate((level, pos) -> Rites.scan(level, pos)).orElse(library);
+        return access.evaluate((level, pos) -> Rites.scan(level, pos, player)).orElse(library);
     }
 
     /**
@@ -170,7 +178,7 @@ public class EnchantMenu extends AbstractContainerMenu {
     /** The level of {@code e} the part takes of {@code signed}: lowered until it fits, 0 when level 1 does not. */
     public int fit(Attunements.Effect e, int signed) {
         Material m = material();
-        return m == null ? 0 : AttunementField.fit(held(), e, signed, m, ClientMaterials.on(player.level()), ModularTuning.ATTUNE_WRITE_OVER);
+        return m == null ? 0 : AttunementField.fit(held(), e, signed, m, ClientMaterials.on(player.level()), room().writeHeadroom());
     }
 
     /** The Creative XP source beside the table that can pay a session, or null. */

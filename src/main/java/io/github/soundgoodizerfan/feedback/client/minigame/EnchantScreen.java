@@ -135,7 +135,25 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         flipBox = addRenderableWidget(GuiStyle.checkbox(skin, Component.translatable("gui.feedback.enchant.flip"), () -> flip,
                 b -> flip = !flip, leftPos + SCOPE_X + 3, topPos + SCOPE_Y + SCOPE_H - 14, 40));
         flipBox.visible = false;
+        // A Raven Enchanting Table: three dials for the room, left of the inventory, each sent to the server when moved.
+        if (menu.library().room().raven()) {
+            var room = menu.library().room();
+            dials[0] = room.eterna();
+            dials[1] = room.quanta();
+            dials[2] = room.arcana();
+            for (int i = 0; i < 3; i++) {
+                final int d = i;
+                addRenderableWidget(GuiStyle.slider(skin, leftPos + 8, topPos + 208 + i * 24, 58, 0, 100, 1,
+                        () -> dials[d], v -> {
+                            dials[d] = (int) v;
+                            net.neoforged.neoforge.network.PacketDistributor.sendToServer(
+                                    new io.github.soundgoodizerfan.feedback.net.RavenDialPayload(menu.containerId, dials[0], dials[1], dials[2]));
+                        }));
+            }
+        }
     }
+
+    private final int[] dials = new int[3];
 
     private Attunements.Effect effect() {
         return chosen < 0 || chosen >= effects.size() ? null : effects.get(chosen);
@@ -667,6 +685,10 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         skin.panel(g, leftPos, topPos, imageWidth, imageHeight);
         skin.slot(g, leftPos + EnchantMenu.PART_X, topPos + EnchantMenu.PART_Y);
         inventory(g, EnchantMenu.INV_X, EnchantMenu.INV_Y);
+        if (menu.library().room().raven())
+            for (int i = 0; i < 3; i++)
+                g.drawString(font, Component.translatable("gui.feedback.enchant.dial." + new String[] {"eterna", "quanta", "arcana"}[i]).getString() + " " + dials[i],
+                        leftPos + 8, topPos + 199 + i * 24, skin.ink(), false);
         float t = GuiStyle.time();
         Attunements.Effect e = effect();
         Material.Attuning p = attuning();

@@ -23,6 +23,19 @@ import net.minecraft.world.level.block.state.BlockState;
 public class EnchantingTableBlockEntity extends BlockEntity implements Container {
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(1, ItemStack.EMPTY);
+    /** The Raven Enchanting Table's three dials: Eterna, Quanta, Arcana, 0 to 100 each; unused by the plain table. */
+    private final int[] dials = new int[3];
+
+    public int dial(int i) {
+        return dials[i];
+    }
+
+    public void setDials(int eterna, int quanta, int arcana) {
+        dials[0] = Math.max(0, Math.min(100, eterna));
+        dials[1] = Math.max(0, Math.min(100, quanta));
+        dials[2] = Math.max(0, Math.min(100, arcana));
+        setChanged();
+    }
 
     public EnchantingTableBlockEntity(BlockPos pos, BlockState state) {
         super(FModular.ENCHANTING_TABLE_ENTITY.get(), pos, state);
@@ -75,6 +88,7 @@ public class EnchantingTableBlockEntity extends BlockEntity implements Container
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         ContainerHelper.saveAllItems(tag, items, registries);
+        tag.putIntArray("dials", dials);
     }
 
     @Override
@@ -82,5 +96,8 @@ public class EnchantingTableBlockEntity extends BlockEntity implements Container
         super.loadAdditional(tag, registries);
         items.clear();
         ContainerHelper.loadAllItems(tag, items, registries);
+        int[] read = tag.getIntArray("dials");
+        for (int i = 0; i < 3; i++)
+            dials[i] = i < read.length ? read[i] : 0;
     }
 }
