@@ -241,6 +241,9 @@ public final class ModularRework {
                 continue;
             var back = ToolDesigns.items(part, role, materials, count);
             io.github.soundgoodizerfan.feedback.weapon.GunHazard.leaveWith(tool, part.role(), type, back);
+            // Rarity, affixes, sockets and socketed gems ride the primary part and come back with it (Apotheosis; nothing without it).
+            if (part.role().equals(type.primary()))
+                back.forEach(b -> io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicCarry.leaveWith(tool, b));
             out.addAll(back);
         }
         return out;

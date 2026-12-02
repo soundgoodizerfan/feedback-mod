@@ -1,0 +1,41 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "malum"
+    }
+  ],
+  "parent": "_kind_wood",
+  "color": "#6a5a8a",
+  "hardness": 6.0,
+  "density": 0.78,
+  "thermal": {
+    "expansion": 5e-06,
+    "cooling_rate": 1.17,
+    "conductivity": 6.23e-05
+  },
+  "mechanical": {
+    "toughness": 5.0,
+    "yield_strength": 3.3,
+    "abrasiveness": 0.176
+  },
+  "combustion": {
+    "burn_ticks": 1000
+  },
+  "corrosion_resistance": 0.5,
+  "molten": {
+    "density": 0.9
+  },
+  "forms": {
+    "soulwood_log": "malum:soulwood_log",
+    "stripped_soulwood_log": "malum:stripped_soulwood_log",
+    "soulwood_wood": "malum:soulwood_wood",
+    "stripped_soulwood_wood": "malum:stripped_soulwood_wood",
+    "soulwood_planks": "malum:soulwood_planks"
+  },
+  "accepts": {
+    "soulwood_log": [
+      "#malum:soulwood_logs"
+    ]
+  }
+}

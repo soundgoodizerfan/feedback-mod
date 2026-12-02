@@ -817,7 +817,10 @@
     }
   },
   "books": [
-    "minecraft:mending"
+    "minecraft:mending",
+    "ars_nouveau:mana_regen",
+    "malum:replenishing",
+    "apothic_enchanting:life_mending"
   ],
   "offering": "toughness"
 }

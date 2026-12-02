@@ -41,7 +41,36 @@
     "grip",
     "paper_case"
   ],
-  "attuning_elements": {"ember": [20, 20], "brine": [20, 20], "loam": [20, 40], "zephyr": [30, 20], "fulgur": [20, 20], "anima": [50, 20], "umbra": [20, 20]},
+  "attuning_elements": {
+    "ember": [
+      20,
+      20
+    ],
+    "brine": [
+      20,
+      20
+    ],
+    "loam": [
+      20,
+      40
+    ],
+    "zephyr": [
+      30,
+      20
+    ],
+    "fulgur": [
+      20,
+      20
+    ],
+    "anima": [
+      50,
+      20
+    ],
+    "umbra": [
+      20,
+      20
+    ]
+  },
   "electrical": {
     "insulation": "lv"
   },
@@ -51,5 +80,19 @@
     "viscosity": 100,
     "density": 0.81,
     "shear_thickening": 0
+  },
+  "accepts": {
+    "helmet": [
+      "malum:soul_hunter_cloak"
+    ],
+    "chestplate": [
+      "malum:soul_hunter_robe"
+    ],
+    "leggings": [
+      "malum:soul_hunter_leggings"
+    ],
+    "boots": [
+      "malum:soul_hunter_boots"
+    ]
   }
 }

@@ -167,6 +167,11 @@ public final class ModularTraits {
         register("salvage", StancePerks.MARKER_SALVAGE);
         register("versatile", StancePerks.MARKER_VERSATILE);
         register("rapport", StancePerks.MARKER_RAPPORT);
+        register("soul_drink", new io.github.soundgoodizerfan.feedback.compat.goety.SoulDrink());
+        register("soul_discount", StancePerks.MARKER_SOUL_DISCOUNT);
+        register("soul_edge", new StrikePerk(io.github.soundgoodizerfan.feedback.compat.malum.MalumCompat::expose));
+        register("beam", new BotaniaPerks.Beam());
+        register("stars", new BotaniaPerks.Stars());
     }
 
     /**
@@ -185,9 +190,9 @@ public final class ModularTraits {
     }
 
     /** A machine head made of a perk's material strikes {@code target}: the blow perks, then the traits that have no wielder. */
-    public static void machineHit(net.minecraft.server.level.ServerLevel level, ItemStack head, LivingEntity target) {
+    public static void machineHit(net.minecraft.server.level.ServerLevel level, net.minecraft.core.BlockPos at, ItemStack head, LivingEntity target) {
         io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks.affect(io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks.of(head), target);
-        actives(head).forEach(a -> a.trait().onMachineHit(level, target, a.params()));
+        actives(head).forEach(a -> a.trait().onMachineStrike(level, at, target, a.params()));
     }
 
     private static void register(String id, ModularTrait trait) {

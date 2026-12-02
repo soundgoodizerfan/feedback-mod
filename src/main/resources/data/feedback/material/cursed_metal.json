@@ -1,0 +1,126 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    }
+  ],
+  "fastener": 3,
+  "color": "#4a3a5c",
+  "kind": "metal",
+  "traits": [
+    "alloy"
+  ],
+  "hardness": 30,
+  "density": 7.4,
+  "thermal": {
+    "expansion": 1.2e-05,
+    "melting_point": 1450,
+    "boiling_point": 3150,
+    "cooling_rate": 1.5,
+    "conductivity": 0.01,
+    "oxidation_temperature": 870,
+    "anneal_temperature": 652,
+    "service_temperature": 725,
+    "specific_heat": 0.42,
+    "latent_heat_fusion": 230,
+    "latent_heat_vaporisation": 5500
+  },
+  "mechanical": {
+    "toughness": 28,
+    "ductility": 3,
+    "work_hardening": 1,
+    "yield_strength": 24,
+    "friction": 0.6,
+    "abrasiveness": 0.48
+  },
+  "molten": {
+    "viscosity": 6,
+    "density": 6.66,
+    "shear_thickening": 0
+  },
+  "separation": {
+    "magnetism": 0,
+    "reflectivity": 0.15
+  },
+  "electrical": {
+    "conductivity": 0.08,
+    "drop": 0.625,
+    "electrode_potential": 0
+  },
+  "ampacity": 0.3,
+  "corrosion_resistance": 0.8,
+  "forms": {
+    "ingot": "goety:cursed_ingot",
+    "block": "goety:cursed_metal_block"
+  },
+  "attuning_elements": {
+    "ember": [
+      5,
+      5
+    ],
+    "brine": [
+      5,
+      5
+    ],
+    "loam": [
+      10,
+      5
+    ],
+    "zephyr": [
+      5,
+      5
+    ],
+    "fulgur": [
+      5,
+      5
+    ],
+    "anima": [
+      20,
+      40
+    ],
+    "umbra": [
+      45,
+      60
+    ]
+  },
+  "attuning": {
+    "temperature": 652,
+    "lock": 576,
+    "coercive": 0.35,
+    "loop_width": 0.2,
+    "lag": 9
+  },
+  "toxicity": 0,
+  "perks": {},
+  "accepts": {
+    "helmet": [
+      "goety:cursed_knight_helmet",
+      "goety:cursed_paladin_helmet"
+    ],
+    "chestplate": [
+      "goety:cursed_knight_chestplate",
+      "goety:cursed_paladin_chestplate"
+    ],
+    "leggings": [
+      "goety:cursed_knight_leggings",
+      "goety:cursed_paladin_leggings"
+    ],
+    "boots": [
+      "goety:cursed_knight_boots",
+      "goety:cursed_paladin_boots"
+    ],
+    "sword": [
+      "goety:fell_blade"
+    ],
+    "pickaxe": [
+      "goety:eerie_pickaxe"
+    ],
+    "axe": [
+      "goety:rampaging_axe"
+    ],
+    "shovel": [
+      "goety:graverobber_shovel"
+    ]
+  }
+}

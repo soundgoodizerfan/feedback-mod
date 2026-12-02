@@ -95,6 +95,31 @@ public class Feedback {
             }
         }
 
+        // Ars Nouveau's glyph, spell receiver capability and guide entries: reached by reflection, only when it is loaded (compat/ars/api is compile-only against its jar).
+        if (net.neoforged.fml.ModList.get().isLoaded("ars_nouveau")) {
+            try {
+                Class.forName("io.github.soundgoodizerfan.feedback.compat.ars.api.ArsApi").getMethod("init", IEventBus.class).invoke(null, modBus);
+            } catch (ReflectiveOperationException | LinkageError e) {
+                LOGGER.warn("Ars Nouveau is present but its compat could not be registered: {}", e.toString());
+            }
+        }
+
+        // Iron's Spells: stagger breaks casts, mana linings and the ward gauge's reading (compat/irons/api is compile-only against its jar).
+        if (net.neoforged.fml.ModList.get().isLoaded("irons_spellbooks"))
+            io.github.soundgoodizerfan.feedback.compat.irons.IronsCompat.init(modBus);
+
+        // Goety's events and soul interface: by class name and method handle, so nothing of it is linked (compat/goety).
+        io.github.soundgoodizerfan.feedback.compat.goety.GoetyRegistry.register(modBus);
+        io.github.soundgoodizerfan.feedback.compat.malum.MalumRegistry.register(modBus);
+        if (net.neoforged.fml.ModList.get().isLoaded("goety"))
+            io.github.soundgoodizerfan.feedback.compat.goety.GoetyHooks.init();
+
+        if (net.neoforged.fml.ModList.get().isLoaded("malum"))
+            io.github.soundgoodizerfan.feedback.compat.malum.MalumCompat.initCommon();
+        // Malum's codex entries (client only; the one class that names Malum is compat/malum/MalumCompat).
+        if (net.neoforged.fml.ModList.get().isLoaded("malum") && net.neoforged.fml.loading.FMLEnvironment.dist.isClient())
+            io.github.soundgoodizerfan.feedback.compat.malum.MalumCompat.initClient();
+
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER, io.github.soundgoodizerfan.feedback.robot.RobotConfig.SPEC);
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER, io.github.soundgoodizerfan.feedback.core.NuclearConfig.SPEC, "feedback-nuclear.toml");
         modBus.addListener(io.github.soundgoodizerfan.feedback.robot.RobotTickets::register);
@@ -257,6 +282,9 @@ public class Feedback {
                 .playToServer(io.github.soundgoodizerfan.feedback.net.EnchantBeginPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.EnchantBeginPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.EnchantBeginPayload::handle)
+                .playToServer(io.github.soundgoodizerfan.feedback.net.RavenDialPayload.TYPE,
+                        io.github.soundgoodizerfan.feedback.net.RavenDialPayload.STREAM_CODEC,
+                        io.github.soundgoodizerfan.feedback.net.RavenDialPayload::handle)
                 .playToServer(io.github.soundgoodizerfan.feedback.net.EnchantFinishPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.EnchantFinishPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.EnchantFinishPayload::handle)

@@ -1,0 +1,46 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "type": "feedback:engineering",
+  "key": {
+    "S": {
+      "item": "feedback:steel_plate"
+    },
+    "M": {
+      "item": "ars_nouveau:manipulation_essence"
+    },
+    "W": {
+      "item": "feedback:copper_fine_wire"
+    },
+    "B": {
+      "item": "ars_nouveau:source_gem_block"
+    }
+  },
+  "pattern": [
+    "SMS",
+    "WBW",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:spell_receiver"
+  },
+  "tool": [
+    {
+      "ability": "feedback:driver",
+      "wear": 1
+    }
+  ],
+  "fasteners": {
+    "count": 2,
+    "floor": 1,
+    "forms": [
+      "screw"
+    ]
+  },
+  "school": "electrical:2"
+}

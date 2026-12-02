@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "apothic_enchanting" }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": { "item": "apotheosis:gem_fused_slate" },
+    "G": { "item": "apotheosis:god_fused_pearl" },
+    "P": { "item": "feedback:enchanting_table" },
+    "O": { "tag": "c:obsidians" }
+  },
+  "pattern": [
+    " A ",
+    "GPG",
+    "OOO"
+  ],
+  "result": { "count": 1, "id": "feedback:raven_enchanting_table" }
+}

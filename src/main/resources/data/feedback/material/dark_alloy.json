@@ -1,0 +1,132 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    }
+  ],
+  "fastener": 3,
+  "color": "#2b2433",
+  "kind": "metal",
+  "traits": [
+    "alloy"
+  ],
+  "hardness": 40,
+  "density": 8.8,
+  "thermal": {
+    "expansion": 1.2e-05,
+    "melting_point": 1800,
+    "boiling_point": 3500,
+    "cooling_rate": 1.5,
+    "conductivity": 0.01,
+    "oxidation_temperature": 1080,
+    "anneal_temperature": 810,
+    "service_temperature": 900,
+    "specific_heat": 0.42,
+    "latent_heat_fusion": 230,
+    "latent_heat_vaporisation": 5500
+  },
+  "mechanical": {
+    "toughness": 25,
+    "ductility": 3,
+    "work_hardening": 1,
+    "yield_strength": 22,
+    "friction": 0.6,
+    "abrasiveness": 0.48
+  },
+  "molten": {
+    "viscosity": 6,
+    "density": 7.92,
+    "shear_thickening": 0
+  },
+  "separation": {
+    "magnetism": 0,
+    "reflectivity": 0.15
+  },
+  "electrical": {
+    "conductivity": 0.08,
+    "drop": 0.625,
+    "electrode_potential": 0
+  },
+  "ampacity": 0.3,
+  "corrosion_resistance": 0.8,
+  "forms": {
+    "ingot": "goety:dark_ingot",
+    "block": "goety:dark_metal_block"
+  },
+  "attuning_elements": {
+    "ember": [
+      5,
+      5
+    ],
+    "brine": [
+      5,
+      5
+    ],
+    "loam": [
+      20,
+      5
+    ],
+    "zephyr": [
+      5,
+      5
+    ],
+    "fulgur": [
+      5,
+      5
+    ],
+    "anima": [
+      10,
+      50
+    ],
+    "umbra": [
+      10,
+      70
+    ]
+  },
+  "attuning": {
+    "temperature": 810,
+    "lock": 576,
+    "coercive": 0.35,
+    "loop_width": 0.2,
+    "lag": 9
+  },
+  "toxicity": 0,
+  "perks": {
+    "soul_drink": 1,
+    "soul_discount": 5
+  },
+  "accepts": {
+    "sword": [
+      "goety:dark_sword",
+      "goety:hungry_dagger"
+    ],
+    "pickaxe": [
+      "goety:dark_pickaxe"
+    ],
+    "axe": [
+      "goety:dark_axe"
+    ],
+    "shovel": [
+      "goety:dark_shovel"
+    ],
+    "hoe": [
+      "goety:dark_hoe"
+    ],
+    "helmet": [
+      "goety:dark_helmet"
+    ],
+    "chestplate": [
+      "goety:dark_chestplate"
+    ],
+    "leggings": [
+      "goety:dark_leggings"
+    ],
+    "boots": [
+      "goety:dark_boots"
+    ],
+    "scythe": [
+      "goety:dark_metal_scythe"
+    ]
+  }
+}

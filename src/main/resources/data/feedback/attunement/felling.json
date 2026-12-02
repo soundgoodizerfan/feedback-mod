@@ -1,0 +1,29 @@
+{
+  "element": "zephyr",
+  "aspect": "air",
+  "stages": 2,
+  "target": 0.6,
+  "band": 0.08,
+  "roles": {
+    "head": {
+      "kind": "fell",
+      "flaw": 0
+    },
+    "cutter_head": {
+      "kind": "fell",
+      "flaw": 0
+    },
+    "wheel": {
+      "kind": "fell",
+      "flaw": 0
+    },
+    "bit": {
+      "kind": "fell",
+      "flaw": 0
+    }
+  },
+  "books": [
+    "apothic_enchanting:chainsaw"
+  ],
+  "offering": "density"
+}

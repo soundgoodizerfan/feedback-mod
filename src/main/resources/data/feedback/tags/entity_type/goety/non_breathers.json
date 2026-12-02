@@ -1,0 +1,57 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#goety:golem_servants",
+      "required": false
+    },
+    {
+      "id": "#goety:golems",
+      "required": false
+    },
+    {
+      "id": "goety:haunt",
+      "required": false
+    },
+    {
+      "id": "goety:haunted_armor",
+      "required": false
+    },
+    {
+      "id": "goety:haunted_armor_servant",
+      "required": false
+    },
+    {
+      "id": "goety:obsidian_monolith",
+      "required": false
+    },
+    {
+      "id": "goety:redstone_cube",
+      "required": false
+    },
+    {
+      "id": "goety:redstone_golem",
+      "required": false
+    },
+    {
+      "id": "goety:hostile_redstone_golem",
+      "required": false
+    },
+    {
+      "id": "goety:flame_construct",
+      "required": false
+    },
+    {
+      "id": "goety:ice_golem",
+      "required": false
+    },
+    {
+      "id": "goety:squall_golem",
+      "required": false
+    },
+    {
+      "id": "goety:grave_golem",
+      "required": false
+    }
+  ]
+}

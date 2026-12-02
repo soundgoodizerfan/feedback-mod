@@ -1,0 +1,83 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "malum"
+    }
+  ],
+  "exclude": [],
+  "xp_store": {
+    "top_level": 40,
+    "capacitance": 500,
+    "conductance": 6,
+    "leak": 0
+  },
+  "kind": "crystal",
+  "hardness": 78,
+  "density": 3,
+  "thermal": {
+    "expansion": 8e-06,
+    "cooling_rate": 2.04,
+    "conductivity": 0.000748,
+    "melting_point": 1500,
+    "specific_heat": 0.8,
+    "latent_heat_fusion": 300,
+    "boiling_point": 2800,
+    "latent_heat_vaporisation": 5000,
+    "oxidation_temperature": 1500,
+    "service_temperature": 900
+  },
+  "mechanical": {
+    "toughness": 2,
+    "friction": 0.4,
+    "abrasiveness": 0.593,
+    "yield_strength": 3
+  },
+  "separation": {
+    "reflectivity": 0.3
+  },
+  "forms": {
+    "gem": "malum:refined_brilliance",
+    "lump": "malum:raw_brilliance",
+    "crushed": "malum:crushed_brilliance",
+    "block": "malum:block_of_brilliance"
+  },
+  "corrosion_resistance": 1,
+  "toxicity": 0.2,
+  "molten": {
+    "viscosity": 100,
+    "density": 2.7,
+    "shear_thickening": 0
+  },
+  "attuning_elements": {
+    "ember": [
+      5,
+      5
+    ],
+    "brine": [
+      5,
+      5
+    ],
+    "loam": [
+      5,
+      5
+    ],
+    "zephyr": [
+      5,
+      5
+    ],
+    "fulgur": [
+      30,
+      10
+    ],
+    "anima": [
+      30,
+      20
+    ],
+    "umbra": [
+      5,
+      5
+    ]
+  },
+  "color": "#c8f0f0"
+}

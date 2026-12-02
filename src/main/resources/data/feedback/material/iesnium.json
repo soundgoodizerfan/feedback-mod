@@ -1,0 +1,97 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "occultism"
+    }
+  ],
+  "fastener": 3,
+  "color": "#9aa7c9",
+  "kind": "metal",
+  "traits": [],
+  "hardness": 20,
+  "density": 7.4,
+  "thermal": {
+    "expansion": 1.2e-05,
+    "melting_point": 1380,
+    "boiling_point": 2860,
+    "cooling_rate": 1.4,
+    "conductivity": 0.013,
+    "oxidation_temperature": 600,
+    "anneal_temperature": 700,
+    "service_temperature": 640,
+    "specific_heat": 0.49,
+    "latent_heat_fusion": 247,
+    "latent_heat_vaporisation": 6090
+  },
+  "mechanical": {
+    "toughness": 80,
+    "ductility": 5,
+    "work_hardening": 1,
+    "yield_strength": 18,
+    "friction": 0.6,
+    "abrasiveness": 0.36
+  },
+  "molten": {
+    "viscosity": 6,
+    "density": 7.11,
+    "shear_thickening": 0
+  },
+  "separation": {
+    "reflectivity": 0.7,
+    "diamagnetism": 0.05
+  },
+  "electrical": {
+    "conductivity": 0.1,
+    "drop": 0.5,
+    "electrode_potential": 0.1
+  },
+  "ampacity": 0.4,
+  "corrosion_resistance": 0.7,
+  "forms": {
+    "ingot": "occultism:iesnium_ingot",
+    "nugget": "occultism:iesnium_nugget",
+    "block": "occultism:iesnium_block",
+    "raw": "occultism:raw_iesnium",
+    "ore": "occultism:iesnium_ore",
+    "dust": "occultism:iesnium_dust"
+  },
+  "attuning_elements": {
+    "ember": [
+      5,
+      5
+    ],
+    "brine": [
+      5,
+      5
+    ],
+    "loam": [
+      10,
+      5
+    ],
+    "zephyr": [
+      10,
+      5
+    ],
+    "fulgur": [
+      10,
+      5
+    ],
+    "anima": [
+      80,
+      10
+    ],
+    "umbra": [
+      30,
+      5
+    ]
+  },
+  "attuning": {
+    "temperature": 700,
+    "lock": 490,
+    "coercive": 0.2,
+    "loop_width": 0.15,
+    "lag": 6
+  },
+  "toxicity": 0
+}

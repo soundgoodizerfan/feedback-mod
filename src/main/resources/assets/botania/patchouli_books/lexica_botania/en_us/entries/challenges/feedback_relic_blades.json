@@ -1,0 +1,16 @@
+{
+  "name": "botania.entry.feedback_relic_blades",
+  "category": "botania:challenges",
+  "icon": "botania:terra_blade",
+  "advancement": "botania:main/terrasteel_pickup_lexicon",
+  "pages": [
+    {
+      "type": "text",
+      "text": "botania.page.feedback_relic_blades0"
+    },
+    {
+      "type": "text",
+      "text": "botania.page.feedback_relic_blades1"
+    }
+  ]
+}

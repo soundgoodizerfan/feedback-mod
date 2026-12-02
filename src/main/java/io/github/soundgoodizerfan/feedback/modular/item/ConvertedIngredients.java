@@ -116,6 +116,9 @@ public final class ConvertedIngredients {
         for (Map.Entry<Item, Item> e : StandIns.items().entrySet())
             if (stack.is(e.getValue()) && wanted.test(new ItemStack(e.getKey())))
                 return true;
+        io.github.soundgoodizerfan.feedback.potion.PotionState brewed = stack.get(FDataComponents.POTION_STATE.get());
+        if (brewed != null)
+            return brewedAccepts(wanted, brewed);
         if (!stack.has(FDataComponents.MADE_OF.get()) && ModularStacks.design(stack) == null)
             return false;
         String key = key(stack);
@@ -127,6 +130,27 @@ public final class ConvertedIngredients {
         for (Item item : from)
             if (wanted.test(new ItemStack(item)))
                 return true;
+        return false;
+    }
+
+    /**
+     * A brewed bottle takes the place of a vanilla potion when the vanilla potion is one effect, the bottle's effect, at no more than the bottle's
+     * level and length (another mod's recipe asking for night vision, fatigue or a potion of its own). A dud draught is no potion.
+     */
+    private static boolean brewedAccepts(Predicate<ItemStack> wanted, io.github.soundgoodizerfan.feedback.potion.PotionState brewed) {
+        if (brewed.effect().isEmpty())
+            return false;
+        for (var holder : BuiltInRegistries.POTION.holders().toList()) {
+            var effects = holder.value().getEffects();
+            if (effects.size() != 1)
+                continue;
+            var one = effects.get(0);
+            if (!one.getEffect().unwrapKey().map(k -> k.location().equals(brewed.effect().get())).orElse(false))
+                continue;
+            if (brewed.amplifier() >= one.getAmplifier() && brewed.duration() >= one.getDuration()
+                    && wanted.test(net.minecraft.world.item.alchemy.PotionContents.createItemStack(net.minecraft.world.item.Items.POTION, holder)))
+                return true;
+        }
         return false;
     }
 

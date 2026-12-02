@@ -1,0 +1,16 @@
+{
+  "name": "botania.entry.feedback_engineered_armor",
+  "category": "botania:misc",
+  "icon": "botania:terrasteel_helmet",
+  "advancement": "botania:main/mana_pool_pickup_lexicon",
+  "pages": [
+    {
+      "type": "text",
+      "text": "botania.page.feedback_engineered_armor0"
+    },
+    {
+      "type": "text",
+      "text": "botania.page.feedback_engineered_armor1"
+    }
+  ]
+}

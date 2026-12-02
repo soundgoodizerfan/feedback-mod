@@ -1,0 +1,46 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "type": "feedback:engineering",
+  "key": {
+    "S": {
+      "item": "feedback:steel_plate"
+    },
+    "F": {
+      "item": "ars_nouveau:fire_essence"
+    },
+    "C": {
+      "item": "feedback:ceramic"
+    },
+    "G": {
+      "item": "ars_nouveau:source_gem"
+    }
+  },
+  "pattern": [
+    "SFS",
+    "CGC",
+    " C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:source_hearth"
+  },
+  "tool": [
+    {
+      "ability": "feedback:driver",
+      "wear": 1
+    }
+  ],
+  "fasteners": {
+    "count": 3,
+    "floor": 2,
+    "forms": [
+      "machine_bolt"
+    ]
+  },
+  "school": "chemical:1"
+}

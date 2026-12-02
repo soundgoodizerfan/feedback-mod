@@ -69,9 +69,9 @@ public class EnchantingTableBlock extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof EnchantingTableBlockEntity table)
         {
-            var library = io.github.soundgoodizerfan.feedback.modular.attunement.Rites.scan(level, pos);
+            var library = io.github.soundgoodizerfan.feedback.modular.attunement.Rites.scan(level, pos, player);
             player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new EnchantMenu(id, inventory, ContainerLevelAccess.create(level, pos), table, library),
-                    Component.translatable("block.feedback.enchanting_table")), buf -> io.github.soundgoodizerfan.feedback.modular.attunement.Rites.Library.STREAM_CODEC.encode(buf, library));
+                    state.getBlock().getName()), buf -> io.github.soundgoodizerfan.feedback.modular.attunement.Rites.Library.STREAM_CODEC.encode(buf, library));
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

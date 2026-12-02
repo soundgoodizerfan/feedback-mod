@@ -469,6 +469,11 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, FModular.CREATIVE_TOOL_TABLE_ITEM.get(), "creative_tool_table");
         info(registration, FModular.BLUEPRINT_TABLE_ITEM.get(), "blueprint_table");
         info(registration, FModular.ENCHANTING_TABLE_ITEM.get(), "enchanting_table");
+        info(registration, FModular.RAVEN_ENCHANTING_TABLE_ITEM.get(), "raven_enchanting_table");
+        // Apothic Enchanting's scrapping and extraction tomes work at the Anvil's Repair tab (AnvilTomes).
+        for (String tome : new String[] {"scrap_tome", "improved_scrap_tome", "extraction_tome"})
+            net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("apothic_enchanting", tome))
+                    .ifPresent(i -> registration.addIngredientInfo(i, Component.translatable("feedback.jei.info.tome_" + (tome.equals("extraction_tome") ? "extraction" : "scrapping"))));
         info(registration, FModular.BLUEPRINT.get(), "modular_blueprint");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FVehicles.ENGINE_ITEM.get(), "engine");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FVehicles.PROPELLER_ITEM.get(), "propeller");
@@ -659,6 +664,23 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.DATA_SENSOR.get().asItem(), "data_sensor");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.RADIATION_SENSOR.get().asItem(), "radiation_sensor");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.AURA_SENSOR.get().asItem(), "aura_sensor");
+        info(registration, FItems.SOURCE_GAUGE.get(), "source_gauge");
+        info(registration, FItems.SPELL_RECEIVER.get(), "spell_receiver");
+        info(registration, FItems.SOURCE_HEARTH.get(), "source_hearth");
+        info(registration, FItems.WARD_GAUGE.get(), "ward_gauge");
+        if (net.neoforged.fml.ModList.get().isLoaded("ars_nouveau"))
+            net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.ResourceLocation.parse("ars_nouveau:wixie_charm"))
+                    .ifPresent(charm -> registration.addIngredientInfo(charm, Component.translatable("feedback.jei.info.wixie_charm")));
+        info(registration, io.github.soundgoodizerfan.feedback.compat.goety.GoetyRegistry.SOUL_GAUGE_ITEM.get(), "soul_gauge");
+        info(registration, io.github.soundgoodizerfan.feedback.compat.goety.GoetyRegistry.SOUL_COIL_ITEM.get(), "soul_coil");
+        info(registration, io.github.soundgoodizerfan.feedback.compat.malum.MalumRegistry.SOUL_TRIGGER_ITEM.get(), "soul_trigger");
+        info(registration, io.github.soundgoodizerfan.feedback.compat.malum.MalumRegistry.SPIRIT_GAUGE.get(), "spirit_gauge");
+        info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.MATRIX_TALLY.get().asItem(), "matrix_tally");
+        info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.MANA_GAUGE.get().asItem(), "mana_gauge");
+        net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("botania", "gaia_spirit"))
+                .ifPresent(spirit -> registration.addIngredientInfo(spirit, Component.translatable("feedback.jei.info.gaia_spirit_seed")));
+        info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.AMPERELLIA.get().asItem(), "amperellia");
+        info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.AMPERELLIA_COLLECTOR.get().asItem(), "amperellia_collector");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.OPTICAL_TERMINAL.get().asItem(), "optical_terminal");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.LASER.get().asItem(), "laser");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.MEMBRANE_SENSOR.get().asItem(), "membrane_sensor");
@@ -691,6 +713,17 @@ public class FeedbackJeiPlugin implements IModPlugin {
      */
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
+        // Apothic Enchanting's infusion category: our two tables are where it is done now (theirs are hidden and swapped out).
+        if (io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicInfusion.available()) {
+            try {
+                @SuppressWarnings({"unchecked", "rawtypes"})
+                mezz.jei.api.recipe.RecipeType<?> infusion = mezz.jei.api.recipe.RecipeType.create("apothic_enchanting", "enchanting",
+                        (Class) Class.forName("dev.shadowsoffire.apothic_enchanting.table.infusion.InfusionRecipe"));
+                registration.addRecipeCatalysts(infusion, FModular.ENCHANTING_TABLE_ITEM.get(), FModular.RAVEN_ENCHANTING_TABLE_ITEM.get());
+            } catch (ReflectiveOperationException missing) {
+                Feedback.LOGGER.warn("infusion JEI category not found", missing);
+            }
+        }
         registration.addRecipeCatalysts(GunOptionCategory.TYPE, io.github.soundgoodizerfan.feedback.registry.FModular.ENGINEERING_TABLE_ITEM.get());
         registration.addRecipeCatalysts(ResearchCategory.TYPE, FModular.RESEARCH_TABLE_ITEM.get());
         registration.addRecipeCatalysts(DeformationCategory.TYPE,

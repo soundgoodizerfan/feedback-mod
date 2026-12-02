@@ -36,13 +36,22 @@ public final class PotionMap extends SimpleJsonResourceReloadListener {
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> json, ResourceManager resources, ProfilerFiller profiler) {
         Map<ResourceLocation, PotionFeature> loaded = new TreeMap<>();
-        json.forEach((id, element) -> PotionFeature.CODEC.parse(JsonOps.INSTANCE, element)
+        json.forEach((id, element) -> { if (conditionsMet(element)) PotionFeature.CODEC.parse(JsonOps.INSTANCE, element)
                 .resultOrPartial(error -> Feedback.LOGGER.error("Bad potion feature {}: {}", id, error))
                 .filter(f -> f.kind() != PotionFeature.Kind.EFFECT || f.effect().isPresent())
                 .filter(f -> f.kind() != PotionFeature.Kind.VORTEX || f.destination().isPresent())
-                .ifPresent(f -> loaded.put(id, f)));
+                .ifPresent(f -> loaded.put(id, f)); });
         features = Map.copyOf(loaded);
         Feedback.LOGGER.info("Loaded {} potion map features", features.size());
+    }
+
+    /** A row may carry {@code neoforge:conditions} (a node for another mod's effect exists only with that mod). */
+    private static boolean conditionsMet(JsonElement element) {
+        if (!element.isJsonObject() || !element.getAsJsonObject().has("neoforge:conditions"))
+            return true;
+        return net.neoforged.neoforge.common.conditions.ICondition.CODEC.listOf()
+                .parse(JsonOps.INSTANCE, element.getAsJsonObject().get("neoforge:conditions")).result()
+                .map(list -> list.stream().allMatch(c -> c.test(net.neoforged.neoforge.common.conditions.ICondition.IContext.EMPTY))).orElse(false);
     }
 
     /** Every feature on a base's map, in id order. */

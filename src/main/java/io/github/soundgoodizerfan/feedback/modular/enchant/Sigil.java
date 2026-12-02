@@ -27,6 +27,9 @@ public final class Sigil {
 
     /** The letters to write for an effect: its id's a-z, at most {@code ENCHANT_WORD_MAX}. */
     public static String word(Attunements.Effect e) {
+        // The infusion tab's word is the whole eight letters, longer than any effect's.
+        if (e.id().equals(io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicInfusion.ID))
+            return "infusion";
         String s = e.id().getPath().toLowerCase(Locale.ROOT).replaceAll("[^a-z]", "");
         return s.substring(0, Math.min(ModularTuning.ENCHANT_WORD_MAX, s.length()));
     }

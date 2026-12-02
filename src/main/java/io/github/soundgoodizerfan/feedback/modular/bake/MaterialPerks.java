@@ -97,7 +97,7 @@ public final class MaterialPerks {
                         io.github.soundgoodizerfan.feedback.machine.cutter.CutterHeadItem.ROLE, "working_face", m);
             return out;
         }
-        return attunements(ModularStacks.design(stack));
+        return io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicVirtual.addTo(stack, attunements(ModularStacks.design(stack)));
     }
 
     /** The same for a bare design: a placed machine keeps the design it was built from, not the stack. */

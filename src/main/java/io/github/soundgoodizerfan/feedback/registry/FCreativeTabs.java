@@ -133,7 +133,8 @@ public class FCreativeTabs {
 
     /** Signals: a note, a redstone line, then sensors by what they sense. */
     private static final List<DeferredItem<?>> SIGNALS = of(FItems.REDSTONE_EMITTER, FItems.REDSTONE_RECEIVER,
-            FItems.ANALOG_ADAPTER, FItems.TEMPERATURE_SENSOR, FItems.CURRENT_SENSOR, FItems.DATA_SENSOR, FItems.RADIATION_SENSOR, FItems.AURA_SENSOR, FItems.MEMBRANE_SENSOR);
+            FItems.ANALOG_ADAPTER, FItems.TEMPERATURE_SENSOR, FItems.CURRENT_SENSOR, FItems.DATA_SENSOR, FItems.RADIATION_SENSOR, FItems.AURA_SENSOR, FItems.MATRIX_TALLY, FItems.MANA_GAUGE, FItems.MEMBRANE_SENSOR,
+            FItems.SOURCE_GAUGE, FItems.SPELL_RECEIVER, FItems.WARD_GAUGE);
 
     /** Controllers: mechanical, electric, then computing; media and cards last. */
     private static final List<DeferredItem<?>> CONTROLLERS = of(FItems.TIMER, FItems.CONTROLLER, FItems.PROGRAMMER,
@@ -153,12 +154,12 @@ public class FCreativeTabs {
     /** Benches: where designs and parts are made, hand work first. */
     private static final List<DeferredItem<?>> STATIONS = of(FModular.BLUEPRINT_TABLE_ITEM, FModular.TREATISE_SHELF_ITEM,
             FModular.WOODWORKING_TABLE_ITEM, FModular.STONECUTTER_ITEM, FModular.SMITHING_TABLE_ITEM,
-            FModular.ANVIL_ITEM, FModular.ENGINEERING_TABLE_ITEM, FModular.RESEARCH_TABLE_ITEM, FModular.ENCHANTING_TABLE_ITEM, FItems.AUTO_ENGINEER);
+            FModular.ANVIL_ITEM, FModular.ENGINEERING_TABLE_ITEM, FModular.RESEARCH_TABLE_ITEM, FModular.ENCHANTING_TABLE_ITEM, FModular.RAVEN_ENCHANTING_TABLE_ITEM, FItems.AUTO_ENGINEER);
 
     /** Fire and furnaces (hand-fed to powered), crucibles, casting and moulds, then cold. */
     private static final List<DeferredItem<?>> HEAT = of(FItems.CAMPFIRE, FItems.SOUL_CAMPFIRE, FItems.FIREBOX,
             FItems.HEARTH, FItems.FURNACE, FItems.SMOKER, FItems.BLAST_FURNACE, FItems.IMPROVED_BLAST_FURNACE, FItems.IMPROVED_FURNACE,
-            FItems.KILN, FItems.ANNEALING_FURNACE, FItems.PUDDLING_FURNACE, FItems.ARC_HEARTH, FItems.ARC_HEAD, FItems.SMELTERY_BRICK, FItems.SMELTERY_BRICKS, FItems.SMELTERY_CONTROLLER, FItems.SMELTERY_DRAIN, FItems.SMELTERY_FAUCET, FItems.SLAG, FItems.STAR_BURNER, FItems.FUSION_CHAMBER, FItems.FISSION_DEVICE,
+            FItems.KILN, FItems.ANNEALING_FURNACE, FItems.PUDDLING_FURNACE, FItems.ARC_HEARTH, FItems.ARC_HEAD, FItems.SMELTERY_BRICK, FItems.SMELTERY_BRICKS, FItems.SMELTERY_CONTROLLER, FItems.SMELTERY_DRAIN, FItems.SMELTERY_FAUCET, FItems.SLAG, FItems.STAR_BURNER, FItems.SOURCE_HEARTH, FItems.FUSION_CHAMBER, FItems.FISSION_DEVICE,
             FItems.INDUCTION_STOVE, FItems.REFLOW_OVEN, FModular.BURNER, FModular.BOILER, FModular.HEAT_EXCHANGER,
             FModular.THERMAL_STORE, FModular.CRUCIBLE, FItems.CASTING_BASIN,
             FItems.CASTING_TABLE, FItems.CLAY_BLANK,
@@ -174,7 +175,7 @@ public class FCreativeTabs {
     private static final List<DeferredItem<?>> POWER = of(FModular.HAND_CRANK, FModular.WATER_WHEEL,
             FItems.STEAM_ENGINE, FItems.STEAM_TURBINE, FItems.GAS_TURBINE, FModular.DYNAMOTOR,
             FModular.GALVANIC_CELL, FItems.GALVANIC_CELL_PACK, FModular.THERMOELECTRIC_GENERATOR, FModular.THERMOCOUPLE_PROBE, FItems.ELECTROSTATIC_GENERATOR, FItems.RUB_GENERATOR, FModular.LEYDEN_JAR,
-            FModular.BATTERY, FItems.CHARGER, FItems.ENERGY_FITTING, FItems.VIS_TAP, FItems.ROBOT_DOCK, FItems.ROBOT_MAST, FItems.LOUDSPEAKER, FItems.ROBOT_BOARD, FItems.ROBOT_ARM, FItems.ROBOT_BEACON, FItems.ROBOT_REEL, FItems.ROBOT_TETHER, FItems.CHARGING_GANTRY, FItems.RECTIFIER, FItems.CONVERTER,
+            FModular.BATTERY, FItems.CHARGER, FItems.ENERGY_FITTING, FItems.VIS_TAP, FItems.AMPERELLIA_COLLECTOR, FItems.AMPERELLIA, FItems.ROBOT_DOCK, FItems.ROBOT_MAST, FItems.LOUDSPEAKER, FItems.ROBOT_BOARD, FItems.ROBOT_ARM, FItems.ROBOT_BEACON, FItems.ROBOT_REEL, FItems.ROBOT_TETHER, FItems.CHARGING_GANTRY, FItems.RECTIFIER, FItems.CONVERTER,
             FItems.CONVERTER_TAP, FModular.ELECTROMAGNET, FModular.LAMP, FItems.ELECTROLYTIC_CELL, FItems.ELECTROLYSER);
 
     /** Fluids and gases: move, hold, control, treat, then the oil field. */

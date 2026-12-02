@@ -638,6 +638,30 @@ public class FBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.glow.AuraSensorBlockEntity>> AURA_SENSOR =
             BLOCK_ENTITIES.register("aura_sensor", () -> BlockEntityType.Builder
                     .of(io.github.soundgoodizerfan.feedback.machine.glow.AuraSensorBlockEntity::new, FBlocks.AURA_SENSOR.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.ward.WardGaugeBlockEntity>> WARD_GAUGE =
+            BLOCK_ENTITIES.register("ward_gauge", () -> BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.machine.ward.WardGaugeBlockEntity::new, FBlocks.WARD_GAUGE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.source.SourceGaugeBlockEntity>> SOURCE_GAUGE =
+            BLOCK_ENTITIES.register("source_gauge", () -> BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.machine.source.SourceGaugeBlockEntity::new, FBlocks.SOURCE_GAUGE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.source.SpellReceiverBlockEntity>> SPELL_RECEIVER =
+            BLOCK_ENTITIES.register("spell_receiver", () -> BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.machine.source.SpellReceiverBlockEntity::new, FBlocks.SPELL_RECEIVER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.source.SourceHearthBlockEntity>> SOURCE_HEARTH =
+            BLOCK_ENTITIES.register("source_hearth", () -> BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.machine.source.SourceHearthBlockEntity::new, FBlocks.SOURCE_HEARTH.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.glow.MatrixTallyBlockEntity>> MATRIX_TALLY =
+            BLOCK_ENTITIES.register("matrix_tally", () -> BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.machine.glow.MatrixTallyBlockEntity::new, FBlocks.MATRIX_TALLY.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.mana.ManaGaugeBlockEntity>> MANA_GAUGE =
+            BLOCK_ENTITIES.register("mana_gauge", () -> BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.machine.mana.ManaGaugeBlockEntity::new, FBlocks.MANA_GAUGE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.mana.AmperelliaCollectorBlockEntity>> AMPERELLIA_COLLECTOR =
+            BLOCK_ENTITIES.register("amperellia_collector", () -> BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.machine.mana.AmperelliaCollectorBlockEntity::new, FBlocks.AMPERELLIA_COLLECTOR.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.mana.AmperelliaBlockEntity>> AMPERELLIA =
+            BLOCK_ENTITIES.register("amperellia", () -> BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.machine.mana.AmperelliaBlockEntity::new, FBlocks.AMPERELLIA.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.membrane.MembraneSensorBlockEntity>> MEMBRANE_SENSOR =
             BLOCK_ENTITIES.register("membrane_sensor", () -> BlockEntityType.Builder
                     .of(io.github.soundgoodizerfan.feedback.machine.membrane.MembraneSensorBlockEntity::new, FBlocks.MEMBRANE_SENSOR.get()).build(null));

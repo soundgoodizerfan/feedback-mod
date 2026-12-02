@@ -1,0 +1,97 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "malum"
+    }
+  ],
+  "fastener": 1,
+  "color": "#c9a14a",
+  "kind": "metal",
+  "abundance": 67,
+  "hardness": 5,
+  "density": 19.3,
+  "thermal": {
+    "expansion": 1.42e-05,
+    "melting_point": 1100,
+    "boiling_point": 2856,
+    "cooling_rate": 2.13,
+    "conductivity": 0.0791,
+    "anneal_temperature": 300,
+    "service_temperature": 200,
+    "specific_heat": 0.129,
+    "latent_heat_fusion": 64,
+    "latent_heat_vaporisation": 1650,
+    "oxidation_temperature": 1064
+  },
+  "mechanical": {
+    "toughness": 6,
+    "ductility": 0.3,
+    "work_hardening": 0.5,
+    "yield_strength": 1.5,
+    "friction": 0.5,
+    "abrasiveness": 0.0359
+  },
+  "molten": {
+    "viscosity": 5.4,
+    "density": 17.3,
+    "shear_thickening": 0
+  },
+  "separation": {
+    "reflectivity": 0.7,
+    "gangue": "feedback:quartz",
+    "diamagnetism": 0.2
+  },
+  "electrical": {
+    "conductivity": 0.7,
+    "drop": 0.0714,
+    "electrode_potential": 1.5,
+    "seebeck": 6.5
+  },
+  "ampacity": 0.76,
+  "corrosion_resistance": 1.0,
+  "forms": {
+    "ingot": "malum:cthonic_gold",
+    "nugget": "malum:cthonic_gold_fragment",
+    "block": "malum:block_of_cthonic_gold",
+    "ore": "malum:cthonic_gold_ore"
+  },
+  "attuning_elements": {
+    "ember": [
+      5,
+      5
+    ],
+    "brine": [
+      5,
+      5
+    ],
+    "loam": [
+      20,
+      5
+    ],
+    "zephyr": [
+      5,
+      5
+    ],
+    "fulgur": [
+      10,
+      5
+    ],
+    "anima": [
+      5,
+      5
+    ],
+    "umbra": [
+      30,
+      20
+    ]
+  },
+  "attuning": {
+    "temperature": 300,
+    "lock": 220,
+    "coercive": 0.12,
+    "loop_width": 0.15,
+    "lag": 4
+  },
+  "toxicity": 0
+}

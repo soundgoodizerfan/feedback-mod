@@ -1,0 +1,19 @@
+{
+  "name": "A Gauge for the Cage",
+  "icon": "feedback:soul_gauge",
+  "category": "goety:crafts",
+  "sortnum": 20,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "You tired of climbing down to peer into the Cage. Souls press on a Magic Emerald, faintly, and silver wire carries what the Emerald feels. Wrapped in Cursed Metal and joined to a circuit, the thing will tell your machines how full the Cage is. It takes nothing for itself."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/soul_gauge"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "feedback:soul_gauge": 0
+  }
+}

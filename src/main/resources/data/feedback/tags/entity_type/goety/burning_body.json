@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "goety:blaze_servant",
+      "required": false
+    },
+    {
+      "id": "goety:wildfire",
+      "required": false
+    },
+    {
+      "id": "goety:inferno",
+      "required": false
+    },
+    {
+      "id": "goety:hellhound",
+      "required": false
+    },
+    {
+      "id": "goety:magma_cube_servant",
+      "required": false
+    },
+    {
+      "id": "goety:flame_construct",
+      "required": false
+    },
+    {
+      "id": "goety:malghast",
+      "required": false
+    }
+  ]
+}

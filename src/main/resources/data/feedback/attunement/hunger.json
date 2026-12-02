@@ -266,5 +266,8 @@
       "kind": "drain"
     }
   },
-  "offering": "specific_heat"
+  "offering": "specific_heat",
+  "books": [
+    "goety:absorb"
+  ]
 }

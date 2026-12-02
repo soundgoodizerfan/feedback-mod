@@ -1,0 +1,16 @@
+{
+  "name": "botania.entry.feedback_enchanter_rites",
+  "category": "botania:mana",
+  "icon": "botania:enchanter",
+  "advancement": "botania:main/enchanter_make",
+  "pages": [
+    {
+      "type": "text",
+      "text": "botania.page.feedback_enchanter_rites0"
+    },
+    {
+      "type": "text",
+      "text": "botania.page.feedback_enchanter_rites1"
+    }
+  ]
+}

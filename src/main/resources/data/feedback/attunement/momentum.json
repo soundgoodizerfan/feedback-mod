@@ -233,7 +233,10 @@
   },
   "books": [
     "minecraft:sweeping_edge",
-    "minecraft:efficiency"
+    "minecraft:efficiency",
+    "goety:range",
+    "malum:weavers_haste",
+    "apothic_enchanting:miners_fervor"
   ],
   "offering": "density"
 }

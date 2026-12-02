@@ -5,13 +5,22 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "IngredientMixin",
+    "ars.EnchantApparatusMixin",
+    "ars.ApparatusResultMixin",
     "thaumaturge.AspectResolveMixin",
     "thaumaturge.BlueprintBlockMixin",
     "thaumaturge.BlueprintStateMixin",
     "thaumaturge.ItemMatchMixin",
     "thaumaturge.ResearchRequirementMixin",
     "thaumaturge.ScanGenericMixin",
-    "sorter.ItemStackComparatorMixin"
+    "sorter.ItemStackComparatorMixin",
+    "goety.RitualStructuresMixin",
+    "goety.SoulDiscountMixin",
+    "goety.CauldronFireMixin",
+    "goety.BrewCatalystMixin",
+    "goety.GravestoneAnvilMixin",
+    "malum.FurnaceRiteMixin",
+    "botania.ManaEnchanterMixin"
   ],
   "client": [
     "AdapterRenderMixin",

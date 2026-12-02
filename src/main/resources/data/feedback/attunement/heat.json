@@ -312,7 +312,11 @@
   },
   "books": [
     "minecraft:fire_aspect",
-    "minecraft:flame"
+    "minecraft:flame",
+    "goety:burning"
+  ],
+  "mirror_books": [
+    "apothic_enchanting:icy_thorns"
   ],
   "offering": "melting_point"
 }

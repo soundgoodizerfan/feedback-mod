@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "feedback:hot_contact",
+    "feedback:scald",
+    "feedback:chemical_burn",
+    "feedback:shock",
+    "#feedback:molten"
+  ]
+}

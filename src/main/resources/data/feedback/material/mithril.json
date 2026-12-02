@@ -1,0 +1,89 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "fastener": 5,
+  "color": "#8fd9e6",
+  "kind": "metal",
+  "hardness": 18,
+  "density": 3.2,
+  "thermal": {
+    "expansion": 8.6e-06,
+    "melting_point": 1668,
+    "boiling_point": 3287,
+    "cooling_rate": 2.23,
+    "conductivity": 0.00549,
+    "anneal_temperature": 800,
+    "service_temperature": 900,
+    "oxidation_temperature": 800,
+    "specific_heat": 0.523,
+    "latent_heat_fusion": 295,
+    "latent_heat_vaporisation": 9000
+  },
+  "mechanical": {
+    "toughness": 55,
+    "ductility": 8,
+    "work_hardening": 1,
+    "yield_strength": 20,
+    "friction": 0.5,
+    "abrasiveness": 0.324,
+    "hydrogen": {
+      "uptake": 400,
+      "release_temperature": 450
+    }
+  },
+  "molten": {
+    "viscosity": 5,
+    "density": 4.15,
+    "shear_thickening": 0
+  },
+  "separation": {
+    "reflectivity": 0.6
+  },
+  "electrical": {
+    "drop": 1.61,
+    "electrode_potential": -1.63,
+    "conductivity": 0.05
+  },
+  "ampacity": 0.219,
+  "corrosion_resistance": 1.0,
+  "toxicity": 0,
+  "conduit": 0.8,
+  "forms": {
+    "ingot": "irons_spellbooks:mithril_ingot",
+    "scrap": "irons_spellbooks:mithril_scrap"
+  },
+  "attuning_elements": {
+    "ember": [
+      10,
+      10
+    ],
+    "brine": [
+      10,
+      10
+    ],
+    "loam": [
+      10,
+      10
+    ],
+    "zephyr": [
+      25,
+      15
+    ],
+    "fulgur": [
+      40,
+      20
+    ],
+    "anima": [
+      55,
+      25
+    ],
+    "umbra": [
+      35,
+      15
+    ]
+  }
+}

@@ -260,5 +260,9 @@
       "kind": "lag_blow"
     }
   },
-  "offering": "toughness"
+  "offering": "toughness",
+  "books": [
+    "goety:radius",
+    "apothic_enchanting:crescendo_of_bolts"
+  ]
 }

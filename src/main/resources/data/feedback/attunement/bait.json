@@ -311,7 +311,8 @@
   },
   "books": [
     "minecraft:lure",
-    "minecraft:luck_of_the_sea"
+    "minecraft:luck_of_the_sea",
+    "apothic_enchanting:tempting"
   ],
   "offering": "density"
 }

@@ -3,7 +3,7 @@
   "hardness": 1,
   "density": 1.7,
   "thermal": {
-    "expansion": 6e-6,
+    "expansion": 6e-06,
     "melting_point": 1500,
     "cooling_rate": 2.91,
     "conductivity": 0.000324,
@@ -34,5 +34,10 @@
     "viscosity": 100,
     "density": 1.53,
     "shear_thickening": 0
+  },
+  "accepts": {
+    "lump": [
+      "malum:alchemical_calx"
+    ]
   }
 }

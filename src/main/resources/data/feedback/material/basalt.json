@@ -6,7 +6,7 @@
   "hardness": 59,
   "density": 3,
   "thermal": {
-    "expansion": 5.4e-6,
+    "expansion": 5.4e-06,
     "melting_point": 1250,
     "cooling_rate": 1.84,
     "conductivity": 0.000424,
@@ -37,5 +37,16 @@
     "polished": "minecraft:polished_basalt",
     "smooth": "minecraft:smooth_basalt"
   },
-  "toxicity": 0
+  "toxicity": 0,
+  "accepts": {
+    "block": [
+      "malum:twisted_rock"
+    ],
+    "polished": [
+      "malum:polished_twisted_rock"
+    ],
+    "smooth": [
+      "malum:smooth_twisted_rock"
+    ]
+  }
 }

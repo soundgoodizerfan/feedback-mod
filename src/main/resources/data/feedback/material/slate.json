@@ -1,0 +1,80 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hexcasting"
+    }
+  ],
+  "color": "#5e5b69",
+  "kind": "mineral",
+  "exclude": [
+    "ingot"
+  ],
+  "hardness": 54,
+  "density": 2.8,
+  "thermal": {
+    "expansion": 7e-06,
+    "melting_point": 1250,
+    "cooling_rate": 2.04,
+    "conductivity": 0.000499,
+    "service_temperature": 950,
+    "specific_heat": 0.8,
+    "latent_heat_fusion": 300,
+    "boiling_point": 2800,
+    "latent_heat_vaporisation": 5000,
+    "oxidation_temperature": 1250
+  },
+  "mechanical": {
+    "toughness": 1.5,
+    "yield_strength": 6.5,
+    "friction": 0.7,
+    "abrasiveness": 0.53
+  },
+  "molten": {
+    "viscosity": 100000,
+    "density": 2.7,
+    "shear_thickening": 0
+  },
+  "separation": {
+    "reflectivity": 0.08
+  },
+  "corrosion_resistance": 1,
+  "forms": {
+    "block": "hexcasting:slate_block",
+    "bricks": "hexcasting:slate_bricks",
+    "small_bricks": "hexcasting:slate_bricks_small",
+    "tiles": "hexcasting:slate_tiles",
+    "pillar": "hexcasting:slate_pillar"
+  },
+  "toxicity": 0,
+  "attuning_elements": {
+    "ember": [
+      10,
+      10
+    ],
+    "brine": [
+      10,
+      10
+    ],
+    "loam": [
+      30,
+      10
+    ],
+    "zephyr": [
+      10,
+      25
+    ],
+    "fulgur": [
+      10,
+      10
+    ],
+    "anima": [
+      30,
+      10
+    ],
+    "umbra": [
+      15,
+      10
+    ]
+  }
+}
