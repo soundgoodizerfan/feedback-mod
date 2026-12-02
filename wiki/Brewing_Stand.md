@@ -79,6 +79,7 @@ Each effect sits at a fixed place on the map, given as a direction from the cent
 
 | Potion | Direction | Effect |
 |---|---|---|
+| Absorption | south-south-east | Absorption up to level II for about a minute. |
 | Adrenaline | north-north-west | Halves the stamina every cast technique costs; the body does not heal while it lasts. |
 | Antivenom | south-west | Only two fifths of poison damage gets through; stamina refills at seven tenths of its rate. |
 | Assay | west | Every readout resolves at the exact figure for about a minute; stamina refills a fifth slower. |
@@ -95,6 +96,7 @@ Each effect sits at a fixed place on the map, given as a direction from the cent
 | Heat ward | south-south-east | Fire resistance; frost builds half again as fast in powder snow and freezing hurts half again as much. |
 | Invisibility | west-south-west | Invisibility for about three minutes. |
 | Levitation | east-north-east | Levitation for about ten seconds. |
+| Mining Fatigue | south-west | Mining Fatigue up to level II for about thirty seconds. |
 | Nausea | southwest | Nausea for about thirty seconds. |
 | Night vision | north | Night Vision for about five minutes. |
 | Poison | south-west | Poison up to level II, drunk or thrown; a tool soaked in it carries it into its blows. |

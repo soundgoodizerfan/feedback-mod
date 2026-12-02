@@ -144,6 +144,10 @@ Each effect does something different on a different **role** (the part's place i
 | **Bait** | draws passive animals toward you | **Spook**: animals and weak hostiles keep away |
 | **Wager** | flips a coin on each blow: double damage, or it heals the target; armor flips on each hit you take | none |
 | **Dowse** | a needle orbits the crosshair and points toward the nearest magnetic, dense, conductive or flammable block (four separate effects), in eighths relative to where you face; *"Right over it"* when you stand directly over or under it | **Shun**: it leans away |
+| **Lore** | head, blade or tip: what it kills and the ore it breaks drop more experience, up to double | none |
+| **Fury** | head, blade, tip, and a machine's cutter head, wheel or bit: each blow lands harder and costs the holder a little health, stopping at the last point; on a machine it cuts deeper and loads the machine more | none |
+| **Felling** | head, and a machine's cutter head, wheel or bit: a log it cuts brings down the logs joined to it, each costing a point of wear | none |
+| **Chromatic** | any part's name cycles through colors; nothing else changes | none |
 
 Some effects need the material to be right: **Heat** on a handle is only as hot as the material burns, **Lode** and the magnetic **Dowse** die when the part is heated past its Curie point, and **Impulse** on a crossbow's stock recoils the shooter. **Impulse** on a gun's grip locks it in the hand against hard recoil and throws the shooter back instead (see [Guns](Guns.md#handling)); every shot also throws the shooter away from where it is aimed, up and down as well as sideways, whether or not it hits, so firing straight down launches you up.
 
