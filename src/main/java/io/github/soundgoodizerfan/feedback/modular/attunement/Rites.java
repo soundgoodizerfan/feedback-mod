@@ -214,6 +214,8 @@ public final class Rites {
             if (!level.getBlockState(table.offset(offset.getX() / 2, offset.getY(), offset.getZ() / 2)).is(BlockTags.ENCHANTMENT_POWER_TRANSMITTER))
                 continue;
             power += Math.round(level.getBlockState(at).getEnchantPowerBonus(level, at));
+            // An Apothic library standing in the ring is a shelf of rites, one per enchantment it holds.
+            io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicRoom.libraryRites(level.getBlockEntity(at)).forEach((id, q) -> rites.merge(id, q, Math::max));
             if (level.getBlockEntity(at) instanceof ChiseledBookShelfBlockEntity shelf)
                 for (int slot = 0; slot < ChiseledBookShelfBlockEntity.MAX_BOOKS_IN_STORAGE; slot++) {
                     Rite rite = of(shelf.getItem(slot));
@@ -268,6 +270,17 @@ public final class Rites {
         float spread = best.max() <= 1 ? 1f : (best.level() - 1f) / (best.max() - 1f);
         float quality = Math.min(ModularTuning.RITE_BOOK_QUALITY_CAP, ModularTuning.RITE_FOUND_QUALITY + ModularTuning.RITE_BOOK_QUALITY_SPREAD * spread);
         return Optional.of(of(best.effect().id(), quality));
+    }
+
+    /**
+     * The rite a stored enchantment of {@code level} (out of {@code max}) stands for, as the effect and quality: the same middling quality an enchanted
+     * book of it gives ({@link #fromBook}), empty when no attunement names it. Used for shelves that hold enchantments as numbers (Apothic's library).
+     */
+    public static Optional<Map.Entry<ResourceLocation, Float>> riteOf(ResourceLocation enchantment, int level, int max) {
+        return effectOf(enchantment).map(e -> {
+            float spread = max <= 1 ? 1f : (level - 1f) / (max - 1f);
+            return Map.entry(e.id(), Math.min(ModularTuning.RITE_BOOK_QUALITY_CAP, ModularTuning.RITE_FOUND_QUALITY + ModularTuning.RITE_BOOK_QUALITY_SPREAD * spread));
+        });
     }
 
     /** Vanilla weights within this of the rarest count as equally rare. */

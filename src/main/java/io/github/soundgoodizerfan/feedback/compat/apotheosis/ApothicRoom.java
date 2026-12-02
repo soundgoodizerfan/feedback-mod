@@ -3,7 +3,9 @@
 package io.github.soundgoodizerfan.feedback.compat.apotheosis;
 
 import java.lang.reflect.Method;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
@@ -38,6 +40,28 @@ public final class ApothicRoom {
     /** Whether Apothic Enchanting's stats exist: the Eterna ceiling above 30 is lifted only then. */
     public static boolean loaded() {
         return ModList.get().isLoaded("apothic_enchanting");
+    }
+
+    /**
+     * The rites an Apothic library holds ({@code EnchLibraryTile.getLevelsMap}, enchantment to its highest stored level), by effect and quality; empty
+     * for any other block entity. Taken: the map accessor. Rejected: their points economy, extraction and book output.
+     */
+    public static Map<ResourceLocation, Float> libraryRites(net.minecraft.world.level.block.entity.BlockEntity be) {
+        if (be == null || !loaded() || !be.getClass().getSuperclass().getName().equals("dev.shadowsoffire.apothic_enchanting.library.EnchLibraryTile"))
+            return Map.of();
+        try {
+            Map<ResourceLocation, Float> out = new HashMap<>();
+            Map<?, ?> levels = (Map<?, ?>) be.getClass().getMethod("getLevelsMap").invoke(be);
+            for (Map.Entry<?, ?> e : levels.entrySet()) {
+                Holder<Enchantment> holder = (Holder<Enchantment>) e.getKey();
+                int level = ((Number) e.getValue()).intValue();
+                holder.unwrapKey().ifPresent(k -> Rites.riteOf(k.location(), level, holder.value().getMaxLevel()).ifPresent(r -> out.merge(r.getKey(), r.getValue(), Math::max)));
+            }
+            return out;
+        } catch (ReflectiveOperationException | RuntimeException broken) {
+            Feedback.LOGGER.warn("apothic library could not be read at {}", be.getBlockPos(), broken);
+            return Map.of();
+        }
     }
 
     /** Whether {@code state} is Apothic Enchanting's filtering shelf. */
