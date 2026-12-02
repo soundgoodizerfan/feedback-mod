@@ -696,6 +696,17 @@ public class FeedbackJeiPlugin implements IModPlugin {
      */
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
+        // Apothic Enchanting's infusion category: our two tables are where it is done now (theirs are hidden and swapped out).
+        if (io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicInfusion.available()) {
+            try {
+                @SuppressWarnings({"unchecked", "rawtypes"})
+                mezz.jei.api.recipe.RecipeType<?> infusion = mezz.jei.api.recipe.RecipeType.create("apothic_enchanting", "enchanting",
+                        (Class) Class.forName("dev.shadowsoffire.apothic_enchanting.table.infusion.InfusionRecipe"));
+                registration.addRecipeCatalysts(infusion, FModular.ENCHANTING_TABLE_ITEM.get(), FModular.RAVEN_ENCHANTING_TABLE_ITEM.get());
+            } catch (ReflectiveOperationException missing) {
+                Feedback.LOGGER.warn("infusion JEI category not found", missing);
+            }
+        }
         registration.addRecipeCatalysts(GunOptionCategory.TYPE, io.github.soundgoodizerfan.feedback.registry.FModular.ENGINEERING_TABLE_ITEM.get());
         registration.addRecipeCatalysts(ResearchCategory.TYPE, FModular.RESEARCH_TABLE_ITEM.get());
         registration.addRecipeCatalysts(DeformationCategory.TYPE,

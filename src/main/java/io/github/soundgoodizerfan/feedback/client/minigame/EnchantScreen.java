@@ -93,7 +93,7 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
     private int[][][] glyphs = new int[0][][];
     /** Lit stars of the current letter (display column + 5 * row), refreshed each tick; accuracy of each finished letter. */
     private final boolean[] lit = new boolean[SgaGlyphs.COLUMNS * SgaGlyphs.ROWS];
-    private final float[] accuracy = new float[ModularTuning.ENCHANT_WORD_MAX];
+    private final float[] accuracy = new float[Math.max(8, ModularTuning.ENCHANT_WORD_MAX)];
     private int markedTicks;
     /** What the last tick sounded for, so each change makes one sound and not one a tick. */
     private boolean wasMarking, wasInWindow, hadPart;
@@ -116,12 +116,36 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         titleLabelX = 10;
         titleLabelY = 10;
         inventoryLabelY = 10000; // the list column sits where the label would be
-        effects.sort(Comparator.comparing(e -> labelOf(e).getString()));
+        rebuildList();
+    }
+
+    /** Whether the list shows the infusion tab's one row (the screen follows {@code menu.infusing()} each tick). */
+    private boolean shownInfusing;
+
+    /** The list for the tab showing: every attunement by name, or the one word "infusion". */
+    private void rebuildList() {
+        effects.clear();
+        shownInfusing = menu.infusing();
+        if (shownInfusing)
+            effects.add(io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicInfusion.EFFECT);
+        else {
+            effects.addAll(Attunements.known().values());
+            effects.sort(Comparator.comparing(e -> labelOf(e).getString()));
+        }
         initials = new int[effects.size()][][];
         for (int i = 0; i < initials.length; i++) {
             String w = Sigil.word(effects.get(i));
             initials[i] = w.isEmpty() ? new int[0][] : SgaGlyphs.cells(w.charAt(0));
         }
+        chosen = shownInfusing ? 0 : -1;
+        word = chosen < 0 ? "" : Sigil.word(effects.get(chosen));
+        glyphs = new int[word.length()][][];
+        for (int k = 0; k < word.length(); k++)
+            glyphs[k] = SgaGlyphs.cells(word.charAt(k));
+        pen = null;
+        playing = false;
+        dragging = false;
+        result = "";
     }
 
     @Override
@@ -135,6 +159,14 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         flipBox = addRenderableWidget(GuiStyle.checkbox(skin, Component.translatable("gui.feedback.enchant.flip"), () -> flip,
                 b -> flip = !flip, leftPos + SCOPE_X + 3, topPos + SCOPE_Y + SCOPE_H - 14, 40));
         flipBox.visible = false;
+        // With Apothic Enchanting the table has a second tab, Infusion, with its own seat and the word of the same name.
+        if (io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicInfusion.available())
+            addRenderableWidget(GuiStyle.tabs(skin, leftPos + LIST_X, topPos + 177, LIST_W, 14,
+                    List.of(Component.translatable("gui.feedback.enchant.tab.attune"), Component.translatable("gui.feedback.enchant.tab.infusion")),
+                    () -> menu.infusing() ? 1 : 0, i -> {
+                        if (i != (menu.infusing() ? 1 : 0) && !playing)
+                            minecraft.gameMode.handleInventoryButtonClick(menu.containerId, i);
+                    }));
         // A Raven Enchanting Table: three dials for the room, left of the inventory, each sent to the server when moved.
         if (menu.library().room().raven()) {
             var room = menu.library().room();
@@ -321,8 +353,7 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
     }
 
     private Material.Attuning attuning() {
-        Material m = menu.material();
-        return m == null ? null : m.attuning();
+        return menu.attuning();
     }
 
     /** The part's heat now, or at this tick of the game being played. */
@@ -336,6 +367,8 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
 
     /** What a session would cost now: from the part's heat when it is seated, else the full price. */
     private int cost() {
+        if (menu.infusing())
+            return Math.max(1, menu.infusionCost());
         Material.Attuning p = attuning();
         int base = p == null ? ModularTuning.ENCHANT_XP_COST.value() : EnchantGame.cost(p, playing ? startTemperature : heat());
         return Math.max(1, Math.round(base * menu.library().costFactor()));
@@ -343,6 +376,14 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
 
     private String why() {
         Material.Attuning p = attuning();
+        if (menu.infusing()) {
+            return switch (menu.infusionState()) {
+                case EnchantMenu.INF_EMPTY -> "inf_put";
+                case EnchantMenu.INF_NONE -> "inf_none";
+                case EnchantMenu.INF_WEAK -> "inf_weak";
+                default -> "ready";
+            };
+        }
         if (effects.isEmpty())
             return "none";
         if (p == null)
@@ -371,6 +412,8 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         Attunements.Effect e = effect();
         boolean paid = minecraft.player != null && (minecraft.player.isCreative()
                 || io.github.soundgoodizerfan.feedback.modular.research.Researching.points(minecraft.player) >= cost());
+        if (menu.infusing())
+            return new int[] {menu.part().isEmpty() ? 0 : 1, 0, menu.infusionState() == EnchantMenu.INF_READY ? 1 : menu.part().isEmpty() ? 0 : 2, paid ? 1 : 0};
         return new int[] {
                 p != null ? 1 : 0,
                 p == null ? 0 : EnchantGame.held(p, playing ? startTemperature : heat()) ? 0 : 1,
@@ -489,6 +532,8 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
     @Override
     protected void containerTick() {
         super.containerTick();
+        if (menu.infusing() != shownInfusing)
+            rebuildList();
         specks.tick(0.03f);
         boolean has = !menu.part().isEmpty();
         if (has && !hadPart) {
@@ -646,7 +691,7 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
     /** Seven narrow columns in element order, each a + bar rising over a - bar falling: how much of the seated part's capacity is used. */
     private void columns(GuiGraphics g, Attunements.Effect picked) {
         Material m = menu.material();
-        if (m == null)
+        if (m == null || menu.infusing())
             return;
         var materials = ClientMaterials.on(minecraft.level);
         int[] load = AttunementField.single(menu.held(), m, materials).load();
@@ -685,6 +730,13 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         skin.panel(g, leftPos, topPos, imageWidth, imageHeight);
         skin.slot(g, leftPos + EnchantMenu.PART_X, topPos + EnchantMenu.PART_Y);
         inventory(g, EnchantMenu.INV_X, EnchantMenu.INV_Y);
+        if (menu.infusing()) {
+            skin.slot(g, leftPos + EnchantMenu.PART_X + 40, topPos + EnchantMenu.PART_Y);
+            int iy = topPos + 206;
+            g.drawString(font, Component.translatable("gui.feedback.enchant.infusion.needs", menu.infusionEterna()), leftPos + 244, iy, skin.ink(), false);
+            g.drawString(font, Component.translatable("gui.feedback.enchant.infusion.has", menu.library().room().eterna()), leftPos + 244, iy + 10, skin.dim(), false);
+            g.drawString(font, Component.translatable("gui.feedback.enchant.infusion.cost", menu.infusionCost()), leftPos + 244, iy + 20, skin.accent(), false);
+        }
         // The Apothic room, as a stack of lines in the free corner (a raven table shows its dials instead, and its Clues only).
         var room = menu.library().room();
         if (room.eterna() + room.quanta() + room.arcana() > 0 || room.clues() > 1 || room.raven()) {
@@ -882,7 +934,10 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         }
         // Idle or finished: the whole word, readable; coloured by accuracy once written.
         if (!word.isEmpty() && !blind()) {
-            int cell = word.length() * 25 - 5 <= iw - 8 ? 4 : 3, step = SgaGlyphs.COLUMNS * cell + 4;
+            int cell = 4;
+            while (cell > 2 && word.length() * (SgaGlyphs.COLUMNS * cell + 4) - 4 > iw - 8)
+                cell--;
+            int step = SgaGlyphs.COLUMNS * cell + 4;
             int wx = ix + (iw - (word.length() * step - 4)) / 2, wy = iy + 8;
             for (int i = 0; i < glyphs.length; i++) {
                 // A slow wave of light runs along the word while it idles.
@@ -981,7 +1036,7 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         super.renderLabels(g, mouseX, mouseY);
         // Beside the socket: the part, or the invitation.
         if (menu.part().isEmpty())
-            g.drawString(font, Component.translatable("gui.feedback.enchant.seat"), PIP_X, 32, skin.dim(), false);
+            g.drawString(font, Component.translatable(menu.infusing() ? "gui.feedback.enchant.seat_item" : "gui.feedback.enchant.seat"), PIP_X, 32, skin.dim(), false);
         else
             g.drawString(font, font.plainSubstrByWidth(menu.part().getHoverName().getString(), SHOW_X + SHOW_W - 200 - 4), PART_NAME_X, 13, skin.ink(), false);
         Attunements.Effect e = effect();
