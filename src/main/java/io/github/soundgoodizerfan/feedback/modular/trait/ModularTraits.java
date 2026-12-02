@@ -170,6 +170,8 @@ public final class ModularTraits {
         register("soul_drink", new io.github.soundgoodizerfan.feedback.compat.goety.SoulDrink());
         register("soul_discount", StancePerks.MARKER_SOUL_DISCOUNT);
         register("soul_edge", new StrikePerk(io.github.soundgoodizerfan.feedback.compat.malum.MalumCompat::expose));
+        register("beam", new BotaniaPerks.Beam());
+        register("stars", new BotaniaPerks.Stars());
     }
 
     /**

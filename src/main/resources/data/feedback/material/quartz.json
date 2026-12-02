@@ -45,7 +45,14 @@
       "#c:nuggets/quartz"
     ],
     "gem": [
-      "malum:natural_quartz"
+      "malum:natural_quartz",
+      "botania:smokey_quartz",
+      "botania:mana_quartz",
+      "botania:blaze_quartz",
+      "botania:lavender_quartz",
+      "botania:red_quartz",
+      "botania:elven_quartz",
+      "botania:sunny_quartz"
     ],
     "ore": [
       "malum:natural_quartz_ore",

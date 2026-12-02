@@ -304,7 +304,7 @@ public record ThermalProcess(List<Ingredient> inputs,
 
     public record Reaction(List<Amount> fluidInputs, List<Amount> fluidOutputs, Optional<Pu> minPu,
                            Optional<Pu> optimalPu, Optional<TagKey<Item>> catalyst, float activityFloor,
-                           List<Amount> overTu, Optional<Float> heat, List<Byproduct> byproducts) {
+                           List<Amount> overTu, Optional<Float> heat, List<Byproduct> byproducts, float bedWear) {
         public static final Codec<Reaction> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Amount.CODEC.listOf().optionalFieldOf("fluid_inputs", List.of()).forGetter(Reaction::fluidInputs),
                 Amount.CODEC.listOf().optionalFieldOf("fluid_outputs", List.of()).forGetter(Reaction::fluidOutputs),
@@ -314,7 +314,9 @@ public record ThermalProcess(List<Ingredient> inputs,
                 Codec.FLOAT.optionalFieldOf("activity_floor", 0f).forGetter(Reaction::activityFloor),
                 Amount.CODEC.listOf().optionalFieldOf("over_tu", List.of()).forGetter(Reaction::overTu),
                 Codec.FLOAT.optionalFieldOf("heat").forGetter(Reaction::heat),
-                Byproduct.CODEC.listOf().optionalFieldOf("byproducts", List.of()).forGetter(Reaction::byproducts)
+                Byproduct.CODEC.listOf().optionalFieldOf("byproducts", List.of()).forGetter(Reaction::byproducts),
+                // Activity the bed loses for every batch, whatever the feed: a bed that works wears (a seed, not a cracking catalyst).
+                Codec.FLOAT.optionalFieldOf("bed_wear", 0f).forGetter(Reaction::bedWear)
         ).apply(i, Reaction::new));
     }
 

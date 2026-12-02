@@ -21,6 +21,54 @@
     {
       "id": "irons_spellbooks:summoned_skeleton",
       "required": false
+    },
+    {
+      "id": "occultism:wild_zombie",
+      "required": false
+    },
+    {
+      "id": "occultism:wild_skeleton",
+      "required": false
+    },
+    {
+      "id": "occultism:wild_husk",
+      "required": false
+    },
+    {
+      "id": "occultism:wild_stray",
+      "required": false
+    },
+    {
+      "id": "occultism:wild_bogged",
+      "required": false
+    },
+    {
+      "id": "occultism:wild_horde_husk",
+      "required": false
+    },
+    {
+      "id": "occultism:wild_horde_drowned",
+      "required": false
+    },
+    {
+      "id": "occultism:wild_hunt_skeleton",
+      "required": false
+    },
+    {
+      "id": "occultism:wild_hunt_wither_skeleton",
+      "required": false
+    },
+    {
+      "id": "occultism:possessed_skeleton",
+      "required": false
+    },
+    {
+      "id": "occultism:possessed_phantom",
+      "required": false
+    },
+    {
+      "id": "occultism:possessed_zombie_piglin",
+      "required": false
     }
   ]
 }

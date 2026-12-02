@@ -21,6 +21,18 @@
     {
       "id": "#feedback:goety/burning_body",
       "required": false
+    },
+    {
+      "id": "occultism:afrit",
+      "required": false
+    },
+    {
+      "id": "occultism:afrit_wild",
+      "required": false
+    },
+    {
+      "id": "botania:pink_wither",
+      "required": false
     }
   ]
 }

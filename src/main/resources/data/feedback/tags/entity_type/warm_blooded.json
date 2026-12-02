@@ -133,6 +133,18 @@
     {
       "id": "#feedback:goety/warm_blooded",
       "required": false
+    },
+    {
+      "id": "occultism:possessed_hoglin",
+      "required": false
+    },
+    {
+      "id": "occultism:possessed_witch",
+      "required": false
+    },
+    {
+      "id": "occultism:wondering_trader",
+      "required": false
     }
   ]
 }

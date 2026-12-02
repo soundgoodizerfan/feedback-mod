@@ -22,6 +22,8 @@ public final class Interop {
     public static final String THAUMATURGE = "thaumaturge";
     public static final String ARS_NOUVEAU = "ars_nouveau";
     public static final String IRONS_SPELLBOOKS = "irons_spellbooks";
+    public static final String OCCULTISM = "occultism";
+    public static final String BOTANIA = "botania";
 
     private static Boolean energyMod;
 
@@ -40,6 +42,10 @@ public final class Interop {
             return true;
         if (io.github.soundgoodizerfan.feedback.compat.goety.GoetyRegistry.hidden(item))
             return true;
+        if (item == FItems.MATRIX_TALLY.get())
+            return !ModList.get().isLoaded(OCCULTISM);
+        if (item == FItems.MANA_GAUGE.get() || item == FItems.AMPERELLIA.get() || item == FItems.AMPERELLIA_COLLECTOR.get())
+            return !ModList.get().isLoaded(BOTANIA);
         return thaumaturge(item) && !ModList.get().isLoaded(THAUMATURGE);
     }
 

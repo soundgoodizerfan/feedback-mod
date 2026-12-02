@@ -1,0 +1,44 @@
+{
+  "load_condition": {
+    "type": "modonomicon:mod_loaded",
+    "mod_id": "occultism"
+  },
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "storage",
+  "condition": {
+    "type": "modonomicon:entry_read",
+    "entry_id": "storage/summon_manage_machine"
+  },
+  "description": "book.occultism.dictionary_of_spirits.storage.feedback_spirits_and_machinery.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "feedback:matrix_tally"
+  },
+  "name": "book.occultism.dictionary_of_spirits.storage.feedback_spirits_and_machinery.name",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.occultism.dictionary_of_spirits.storage.feedback_spirits_and_machinery.intro.text",
+      "title": "book.occultism.dictionary_of_spirits.storage.feedback_spirits_and_machinery.intro.title",
+      "use_markdown_in_title": false
+    }
+  ],
+  "parents": [
+    {
+      "draw_arrow": true,
+      "entry": "storage/summon_manage_machine",
+      "line_enabled": true,
+      "line_reversed": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 50,
+  "x": -2,
+  "y": 5
+}

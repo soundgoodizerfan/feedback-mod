@@ -39,6 +39,8 @@ public final class DowseKinds {
 
     /** Reach in blocks and ticks between readings. [OPEN] until played */
     private static final int RANGE = 12, INTERVAL_TICKS = 20;
+    /** Blocks of reach each level of the {@code dowse_reach} perk of the needle's part adds (a crystal that rings with the thing sought). [OPEN] until played */
+    private static final int REACH_PER_LEVEL = 6;
     /** Density (Mu/mB) above which a block is dense: over iron's, so the heavy seams, not the common metal. [OPEN] until played */
     private static final float DENSE_MIN = 8f;
     /** Prefix of the armour face of a needle kind: read only from a helmet or chestplate part, a worn instrument. */
@@ -108,7 +110,7 @@ public final class DowseKinds {
                 io.github.soundgoodizerfan.feedback.net.AimPayloads.bearing(player, false, 0, 0, Component.translatable("feedback.dowse.dead"), NEEDLE_TICKS);
                 return true;
             }
-            BlockPos near = nearest(player, property);
+            BlockPos near = nearest(player.level(), player.blockPosition(), property, RANGE + REACH_PER_LEVEL * a.material().perks().getOrDefault(Material.Perk.DOWSE_REACH, 0));
             if (near == null) {
                 io.github.soundgoodizerfan.feedback.net.AimPayloads.bearing(player, false, 0, 0, Component.translatable("feedback.dowse.none"), NEEDLE_TICKS);
                 return true;
@@ -127,17 +129,18 @@ public final class DowseKinds {
         return false;
     }
 
-    private static BlockPos nearest(Player player, String property) {
-        return nearest(player.level(), player.blockPosition(), property);
-    }
-
     /** The nearest block with {@code property} within reach of {@code centre}, or null. A machine's needle reads it the same way a held one does. */
     public static BlockPos nearest(Level level, BlockPos centre, String property) {
+        return nearest(level, centre, property, RANGE);
+    }
+
+    /** As {@link #nearest(Level, BlockPos, String)} with a reach of {@code range} blocks. */
+    public static BlockPos nearest(Level level, BlockPos centre, String property, int range) {
         BlockPos best = null;
         double bestDist = Double.MAX_VALUE;
-        for (BlockPos pos : BlockPos.betweenClosed(centre.offset(-RANGE, -RANGE, -RANGE), centre.offset(RANGE, RANGE, RANGE))) {
+        for (BlockPos pos : BlockPos.betweenClosed(centre.offset(-range, -range, -range), centre.offset(range, range, range))) {
             double d = pos.distSqr(centre);
-            if (d >= bestDist || d > (double) RANGE * RANGE || !level.isLoaded(pos))
+            if (d >= bestDist || d > (double) range * range || !level.isLoaded(pos))
                 continue;
             if (has(property, level.getBlockState(pos).getBlock())) {
                 best = pos.immutable();

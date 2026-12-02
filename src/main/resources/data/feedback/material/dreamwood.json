@@ -1,0 +1,41 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "parent": "_kind_wood",
+  "color": "#d9d6c8",
+  "hardness": 2.5,
+  "density": 0.62,
+  "thermal": {
+    "expansion": 5e-06,
+    "cooling_rate": 1.56,
+    "conductivity": 4.67e-05
+  },
+  "mechanical": {
+    "toughness": 3.8,
+    "yield_strength": 2.5,
+    "abrasiveness": 0.036
+  },
+  "combustion": {
+    "burn_ticks": 750
+  },
+  "corrosion_resistance": 0.45,
+  "molten": {
+    "density": 0.68
+  },
+  "forms": {
+    "dreamwood_log": "botania:dreamwood_log",
+    "stripped_dreamwood_log": "botania:stripped_dreamwood_log",
+    "dreamwood_wood": "botania:dreamwood",
+    "stripped_dreamwood_wood": "botania:stripped_dreamwood",
+    "dreamwood_planks": "botania:dreamwood_planks"
+  },
+  "accepts": {
+    "dreamwood_log": [
+      "#botania:dreamwood_logs"
+    ]
+  }
+}

@@ -247,6 +247,9 @@ public class ReactorBlockEntity extends io.github.soundgoodizerfan.feedback.mach
         if (temperature > sinterTu())
             addLoss(FDataComponents.BED_SINTER.get(), ReactorTuning.REACTOR_SINTER_PER_TICK
                     * (temperature - sinterTu()) / sinterTu());
+        // A seed worn down far enough to stall its row is bathed even with feed in the hopper: the metal it needs is that feed.
+        if (temperature >= regenTu() && activity() < ReactorTuning.REACTOR_BATH_BELOW)
+            bath();
         if (running != null || temperature < regenTu())
             return;
         for (HeatedTank tank : inputs) {
@@ -266,6 +269,27 @@ public class ReactorBlockEntity extends io.github.soundgoodizerfan.feedback.mach
                     && loss(FDataComponents.BED_POISON.get()) > 0f) {
                 tank.drain(used, IFluidHandler.FluidAction.EXECUTE);
                 addLoss(FDataComponents.BED_POISON.get(), -used * ReactorTuning.REACTOR_POISON_CLEAR_PER_MB);
+            }
+        }
+    }
+
+    /**
+     * A bed whose material names a {@code bath} is reactivated in the melt of that material: at the regeneration temperature, each piece
+     * of it in the hopper (found by its material, never its id) melts into the bath and clears fouling from the bed.
+     */
+    private void bath() {
+        var c = catalyst();
+        if (c == null || c.bath().isEmpty() || loss(FDataComponents.BED_COKE.get()) <= 0f)
+            return;
+        var materials = io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials();
+        for (ItemStack held : hopper) {
+            if (held.isEmpty() || loss(FDataComponents.BED_COKE.get()) <= 0f)
+                continue;
+            var found = io.github.soundgoodizerfan.feedback.process.Material.find(materials, held.getItem());
+            if (found.isPresent() && found.get().id().equals(c.bath().get())) {
+                held.shrink(1);
+                addLoss(FDataComponents.BED_COKE.get(), -ReactorTuning.REACTOR_BATH_CLEAR_PER_PIECE);
+                setChanged();
             }
         }
     }
@@ -454,7 +478,7 @@ public class ReactorBlockEntity extends io.github.soundgoodizerfan.feedback.mach
         if (r.catalyst().isPresent()) {
             addLoss(FDataComponents.BED_POISON.get(), sulfur[0] * ReactorTuning.REACTOR_SULFUR_FOUL_PER_MB
                     / (catalyst() == null ? 1f : Math.max(0.01f, catalyst().sulfurTolerance())));
-            addLoss(FDataComponents.BED_COKE.get(), over ? ReactorTuning.REACTOR_COKE_FOUL_PER_BATCH : 0f);
+            addLoss(FDataComponents.BED_COKE.get(), (over ? ReactorTuning.REACTOR_COKE_FOUL_PER_BATCH : 0f) + r.bedWear());
         }
         r.heat().ifPresent(w -> Heat.warm(this, w));
         progress = 0f;
