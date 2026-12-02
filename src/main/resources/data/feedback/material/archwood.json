@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "parent": "_kind_wood",
+  "color": "#8f6a9a",
+  "hardness": 3.2,
+  "density": 0.85,
+  "thermal": {
+    "expansion": 5e-06,
+    "cooling_rate": 1.5,
+    "conductivity": 5.2e-05
+  },
+  "mechanical": {
+    "toughness": 4.4,
+    "yield_strength": 3.2,
+    "abrasiveness": 0.058
+  },
+  "combustion": {
+    "burn_ticks": 900
+  },
+  "corrosion_resistance": 0.6,
+  "molten": {
+    "density": 0.78
+  },
+  "forms": {
+    "planks": "ars_nouveau:archwood_planks",
+    "red_log": "ars_nouveau:red_archwood_log",
+    "blue_log": "ars_nouveau:blue_archwood_log",
+    "green_log": "ars_nouveau:green_archwood_log",
+    "purple_log": "ars_nouveau:purple_archwood_log",
+    "stripped_red_log": "ars_nouveau:stripped_red_archwood_log",
+    "stripped_blue_log": "ars_nouveau:stripped_blue_archwood_log",
+    "stripped_green_log": "ars_nouveau:stripped_green_archwood_log",
+    "stripped_purple_log": "ars_nouveau:stripped_purple_archwood_log"
+  }
+}

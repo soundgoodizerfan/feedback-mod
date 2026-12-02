@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-01T20:37:36.740990672	Tags for minecraft:item mod id feedback
+// 1.21.1	2026-12-01T21:36:40.856979572	Tags for minecraft:item mod id feedback
 3073a61ba898ee96262dfccbc399f1d5818039eb data/c/tags/item/birdshots/alnico.json
 574ad0a0f2ff288ea1128b7267ecde3cdd2af387 data/c/tags/item/birdshots/aluminium.json
 3b858b2b1f82950d60df7edc28f511d16bcaa4d0 data/c/tags/item/birdshots/aluminium_foam.json
@@ -841,6 +841,7 @@ fdf1fed2274839d59f2d914d00f6bba5454de288 data/c/tags/item/crystal_plates/garnet.
 608966763b4385e6736852ff4b79463288d9a479 data/c/tags/item/crystal_plates/rheniite.json
 4baef0a83400a1a93bd595934f0dc15ef2436697 data/c/tags/item/crystal_plates/ruby.json
 f95f15e8c81dc573fd45b6001d02e04833f808ff data/c/tags/item/crystal_plates/soul_crystal.json
+18e2daeed2334209f61299d55cf262dec3141f53 data/c/tags/item/crystal_plates/source_gem.json
 2a6e02a88721f05fcfcffbea87b0ce36aa04e4dc data/c/tags/item/crystal_plates/spinel.json
 f12275caf94ea2eaaffef20d4b962fe77aaeab63 data/c/tags/item/crystal_plates/spodumene.json
 ceb89a77424271a9b04a39bb59b71cfbfc0b518d data/c/tags/item/crystal_plates/thorianite.json
@@ -1581,6 +1582,8 @@ c3a1ffe1ac2610aa9904a10deee895d3d084be52 data/c/tags/item/dusts/silicon_crude.js
 a30a92f1ee4cb021183206c8808667571b35880a data/c/tags/item/dusts/solder_leaded.json
 b2c383b6d5258237e6d7456763b31a41d7c82324 data/c/tags/item/dusts/soul_crystal.json
 5ec980b44c260aae4d914314bdf5e60bbd1bd981 data/c/tags/item/dusts/soul_sand.json
+1af470db9e9b2241d94a05b9740a98e65d376f50 data/c/tags/item/dusts/source_gem.json
+0154f4ba406760b5d12a12c667aace23596262c4 data/c/tags/item/dusts/sourcestone.json
 2daa19665a4a39d5260c5971c8438c006aba3eae data/c/tags/item/dusts/sperrylite.json
 97c2bf2eb1054b2145e32c536619c0cde803bf54 data/c/tags/item/dusts/sphalerite.json
 2dd9986c892c965e06b2e76a29acfc532bf30396 data/c/tags/item/dusts/spinel.json
@@ -2189,6 +2192,7 @@ e99538836b754e91f7f16b0ab0dfaf6ee15cb467 data/c/tags/item/gems/emerald.json
 ee37755de8ec9976b8dc77a07061a809a095ea74 data/c/tags/item/gems/quartz.json
 e45ac2f5e3b4bfc222d0b3db435fe023e367f708 data/c/tags/item/gems/ruby.json
 ffc6ee1480bdda5ed2aa45dde6eae2ef19e3e119 data/c/tags/item/gems/soul_crystal.json
+29a4b327c6f271d66b27b286b4324a462bb77aa0 data/c/tags/item/gems/source_gem.json
 8688bb42ca29029b495bed0c0c2ef9afb931116e data/c/tags/item/gems/tourmaline.json
 b3d5bd87cc20e4f6a39f331a575350af129f3bc7 data/c/tags/item/gems/zanite.json
 c8deab958359fb4552abbe3db4c6f3d2220543f5 data/c/tags/item/glues/collagen.json
@@ -2202,6 +2206,7 @@ ae08a12335ce6aaef8a1f9d2a9c9eba52b1343af data/c/tags/item/grips/alnico.json
 bf94acbff9e36f519f93aa61b1c16875d058dbbb data/c/tags/item/grips/ancient_metal.json
 40c1d0baf8d3c095b4bb19263cdd9b6ab023cddb data/c/tags/item/grips/antimony.json
 4845317613441a0f89198af742e59fb062d4e21a data/c/tags/item/grips/aramid.json
+de27d276d8411bc2d562205b0b2bfeb5d2252b41 data/c/tags/item/grips/archwood.json
 35f5c2c8e0bc5428b89db94937184dec5adea2f7 data/c/tags/item/grips/babbitt.json
 5cccd18ddaa6dcf96d9f8f0853522144cda43b0d data/c/tags/item/grips/bakelite.json
 dab986a01b3ba494844ecdfcede03d1e450a7842 data/c/tags/item/grips/bamboo.json
@@ -2334,6 +2339,8 @@ b4de429948b35541bd300af708fbaffd116b080a data/c/tags/item/grips/titanium_carbide
 b6ef20a7423e641e814c6929226957ba8c8d948d data/c/tags/item/grips/uranium_depleted.json
 da0dd2c8b004dec011dae4a9bdcdf828ff194faa data/c/tags/item/grips/uranium_enriched.json
 ed3501f34b9a4be84541525a4223df3166230443 data/c/tags/item/grips/vanadium.json
+6983f44b41745724f3a8eee7c265212367581183 data/c/tags/item/grips/wilden_horn.json
+980c01d91fadb40a2fd0dee146f4d9fad44e1304 data/c/tags/item/grips/wilden_spike.json
 4d5a0ac22153fd940eacefaf847a04a988dedb40 data/c/tags/item/grips/witherite.json
 52c1cd01a5e3297c34eb39f2d39d451a22d391b4 data/c/tags/item/grips/wood.json
 324a03ffb38f896181a9caff0df27448d24b7501 data/c/tags/item/grips/woods_metal.json
@@ -4857,6 +4864,7 @@ b20015cc23070ec72626cac2c6135b2e2d2aae73 data/c/tags/item/shards/echo_shard.json
 76a456ca796d85b47a81f0e1037f3214df969f87 data/c/tags/item/shards/prismarine.json
 c5a20bd9de3e87ea409d96d991b05f8d4733af88 data/c/tags/item/shards/terracotta.json
 d71af9cbad2db32be3a23b510a598eacb2999441 data/c/tags/item/shavings/acacia.json
+7f17d5d99cb0da2c9883a0a6c292dcb69e3fa3dd data/c/tags/item/shavings/archwood.json
 9f3875665339a0f4dd2a97a3c08bd9700425051d data/c/tags/item/shavings/birch.json
 313b790cf986e768e2f5dcd4103c83fcfef6a94c data/c/tags/item/shavings/cherry.json
 adba77a5c00dbb6e033751da5ce5c8c2b3978912 data/c/tags/item/shavings/dark_oak.json
@@ -5016,6 +5024,8 @@ a9d582264a2c43fa7e46bff6b6330dd464fba1f6 data/c/tags/item/storage_blocks/snow.js
 de80dec47757bf460e6ec82fb05177831338d25c data/c/tags/item/storage_blocks/sodium.json
 192f4eda298d3be7e6f8bfb012d4f5a92673eb83 data/c/tags/item/storage_blocks/soul_resin.json
 5abc2924f080b4124504b46f89470a00254b91b8 data/c/tags/item/storage_blocks/soul_sand.json
+ae4c75618a07b97ca06b6cd992d22ae3e836f9b6 data/c/tags/item/storage_blocks/source_gem.json
+03ff3390be22b441f8f75bb05d67233696f71de3 data/c/tags/item/storage_blocks/sourcestone.json
 c92e134372fc31a6a701e4dc6dbaace3095048d5 data/c/tags/item/storage_blocks/stainless_steel.json
 3d85f849a62886210bfdc829276f6a3c7649d17c data/c/tags/item/storage_blocks/steel.json
 02245b6ab44489872ba726fc7c43836a4d44b68b data/c/tags/item/storage_blocks/stellite.json
@@ -5087,6 +5097,7 @@ fbbf5e4d19510dacec2f88c78756c7a1f8d7d204 data/c/tags/item/strings/amber.json
 336a407b5932e2c209ba043099aaad6db9e8e16c data/c/tags/item/strings/aramid.json
 ed6f6afaaf1fad48449ca1bc3ee18e81ad93b885 data/c/tags/item/strings/bakelite.json
 d199743f08aa7232ef77bac34e36c499f69c0780 data/c/tags/item/strings/bitumen.json
+30f21ef97c6cf8efce09fce76cfb776d9373fa10 data/c/tags/item/strings/magebloom_fiber.json
 5bcfd5cbdbbb4869b30fe57be7f9755f0fa4aced data/c/tags/item/strings/natural_rubber.json
 36304ee057130d72b46556eacd055c00e29612d8 data/c/tags/item/strings/polyester.json
 8dee03b7a30127b036d68432595f2e0224c77fcf data/c/tags/item/strings/polyethylene.json
@@ -5123,6 +5134,7 @@ cbc58e24e374856ad14cd669a2f9bfef4a331cf9 data/c/tags/item/swage_blocks/aluminium
 1679ebad05e43a2a1e462013d118d3a7991d50cf data/c/tags/item/swage_blocks/amethyst_bronze.json
 7a007ea3010c410110c75742432b1f88307f395c data/c/tags/item/swage_blocks/ancient_metal.json
 b0d5293f142c99033a2cf9d208a06b7c47ec70bc data/c/tags/item/swage_blocks/antimony.json
+c6e7fc26352679ce56f69cd27a9e157e3b6e8e30 data/c/tags/item/swage_blocks/archwood.json
 6a82fb8718fa69b1a95373a16f5b3cfbb9eb5699 data/c/tags/item/swage_blocks/babbitt.json
 78001e5810184481d7d3a577a237c973db7473f5 data/c/tags/item/swage_blocks/bell_metal.json
 2b53f4a24be797e089f41c773918a99b80c53981 data/c/tags/item/swage_blocks/beryllium.json

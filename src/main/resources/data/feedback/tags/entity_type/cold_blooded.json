@@ -19,6 +19,10 @@
     "minecraft:creeper",
     "minecraft:guardian",
     "minecraft:elder_guardian",
-    "minecraft:tadpole"
+    "minecraft:tadpole",
+    {
+      "id": "ars_nouveau:alakarkinos",
+      "required": false
+    }
   ]
 }

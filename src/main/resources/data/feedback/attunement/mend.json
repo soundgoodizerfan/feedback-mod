@@ -817,7 +817,8 @@
     }
   },
   "books": [
-    "minecraft:mending"
+    "minecraft:mending",
+    "ars_nouveau:mana_regen"
   ],
   "offering": "toughness"
 }

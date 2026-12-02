@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-01T20:37:36.716576816	Item Models: feedback
+// 1.21.1	2026-12-01T21:36:40.827251324	Item Models: feedback
 65f5ba7f72e4fca87b13d4ce890377b47b0160dd assets/feedback/models/item/acacia_grip.json
 1cbe171cef7392663517643cbe471f06b808ce0b assets/feedback/models/item/acacia_shaving.json
 bdd6f37e08e6beb846846632564935982271d353 assets/feedback/models/item/acacia_swage_block.json
@@ -292,6 +292,9 @@ fb06b5aefa4539926d784d9bd25e20da947ae459 assets/feedback/models/item/aramid_poin
 9b5244acc274311ebf603b3f503ed81ec30cc79b assets/feedback/models/item/aramid_round_ball.json
 b39e2f19bb62a516f16192ae7d7767baa3f016a4 assets/feedback/models/item/aramid_string.json
 c632226876253e6a273241e31c34f1794f2f3767 assets/feedback/models/item/aramid_substrate.json
+65f5ba7f72e4fca87b13d4ce890377b47b0160dd assets/feedback/models/item/archwood_grip.json
+1cbe171cef7392663517643cbe471f06b808ce0b assets/feedback/models/item/archwood_shaving.json
+bdd6f37e08e6beb846846632564935982271d353 assets/feedback/models/item/archwood_swage_block.json
 33ed87063800ba653a5a68113520f6e8f1a1ac99 assets/feedback/models/item/argentite_calcine.json
 510fd73d2786927ef5d6754d07b577502f291dd5 assets/feedback/models/item/argentite_concentrate.json
 81225bf472e505bcf541f3821c502d4f0867aef4 assets/feedback/models/item/argentite_crushed.json
@@ -2914,6 +2917,9 @@ fb06b5aefa4539926d784d9bd25e20da947ae459 assets/feedback/models/item/soul_resin_
 b39e2f19bb62a516f16192ae7d7767baa3f016a4 assets/feedback/models/item/soul_resin_string.json
 c632226876253e6a273241e31c34f1794f2f3767 assets/feedback/models/item/soul_resin_substrate.json
 94405843f6403f879bec90012bcb581772bbbf76 assets/feedback/models/item/soul_sand_dust.json
+21846dfdaf5a3ea62826b14b823c76e6d9131271 assets/feedback/models/item/source_gem_crystal_plate.json
+94405843f6403f879bec90012bcb581772bbbf76 assets/feedback/models/item/source_gem_dust.json
+94405843f6403f879bec90012bcb581772bbbf76 assets/feedback/models/item/sourcestone_dust.json
 73e726da459876a2f12985c5cd3247f952c6eb88 assets/feedback/models/item/spent_fuel_rod_birdshot.json
 49daa5676c97ca3e81e097077fcde704793d52a1 assets/feedback/models/item/spent_fuel_rod_bullet.json
 ff79ab50270fe1b648f4bd4de325622d80debbc7 assets/feedback/models/item/spent_fuel_rod_case.json
@@ -5027,6 +5033,8 @@ ecea29d296fea14e23e84fd85988b769c9a17560 assets/feedback/models/item/void_metal_
 73b4f7f3cf725c01eb98bccf08e086450a2a19e4 assets/feedback/models/item/void_metal_screw.json
 bdd6f37e08e6beb846846632564935982271d353 assets/feedback/models/item/void_metal_swage_block.json
 8c6561c2f1587b8b174519f5b02c4f34cba746aa assets/feedback/models/item/void_metal_welding_rod.json
+65f5ba7f72e4fca87b13d4ce890377b47b0160dd assets/feedback/models/item/wilden_horn_grip.json
+65f5ba7f72e4fca87b13d4ce890377b47b0160dd assets/feedback/models/item/wilden_spike_grip.json
 73e726da459876a2f12985c5cd3247f952c6eb88 assets/feedback/models/item/witherite_birdshot.json
 49daa5676c97ca3e81e097077fcde704793d52a1 assets/feedback/models/item/witherite_bullet.json
 ff79ab50270fe1b648f4bd4de325622d80debbc7 assets/feedback/models/item/witherite_case.json
