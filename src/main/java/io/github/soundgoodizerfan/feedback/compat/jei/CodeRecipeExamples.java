@@ -58,6 +58,7 @@ final class CodeRecipeExamples {
         crafting.addExtension(io.github.soundgoodizerfan.feedback.process.FoodMergeRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
         crafting.addExtension(io.github.soundgoodizerfan.feedback.process.JarFillRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
         crafting.addExtension(io.github.soundgoodizerfan.feedback.modular.engineering.ModularCraftingRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
+        crafting.addExtension(io.github.soundgoodizerfan.feedback.compat.apotheosis.PotionCharmCraftingRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
         crafting.addExtension(io.github.soundgoodizerfan.feedback.modular.engineering.ModularSwapRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
     }
 
@@ -217,6 +218,18 @@ final class CodeRecipeExamples {
         }
         if (!strips.isEmpty())
             out.add(holder("bimetallic_strip", List.of(coppers, coppers, others, others), 2, 2, strips));
+
+        // Potion charm (Apotheosis): blaze powder over three bottles of one effect, a speed bottle as the example.
+        var charm = net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse("apotheosis:potion_charm"));
+        if (charm.isPresent()) {
+            ItemStack bottle = new ItemStack(FItems.POTION.get());
+            bottle.set(FDataComponents.POTION_STATE.get(), new io.github.soundgoodizerfan.feedback.potion.PotionState(java.util.Optional.of(ResourceLocation.parse("minecraft:speed")),
+                    0, 3600, 1f, "water", List.of(0f, 0f, 0f), 0L, 20f, -1));
+            ItemStack made = new ItemStack(charm.get());
+            made.set(net.minecraft.core.component.DataComponents.POTION_CONTENTS, new net.minecraft.world.item.alchemy.PotionContents(net.minecraft.world.item.alchemy.Potions.SWIFTNESS));
+            List<ItemStack> blaze = List.of(new ItemStack(net.minecraft.world.item.Items.BLAZE_POWDER));
+            out.add(holder("potion_charm", List.of(blaze, blaze, blaze, List.of(bottle), List.of(bottle), List.of(bottle), blaze, blaze, blaze), 3, 3, List.of(made)));
+        }
 
         // Levitation sleeve: a plate and a rod of one diamagnetic material.
         List<ItemStack> sleevePlates = new ArrayList<>(), sleeveRods = new ArrayList<>(), sleeves = new ArrayList<>();

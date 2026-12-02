@@ -123,6 +123,11 @@ public class FRecipes {
             BIMETALLIC_STRIP = SERIALIZERS.register("bimetallic_strip",
                     () -> new SimpleCraftingRecipeSerializer<>(io.github.soundgoodizerfan.feedback.control.bimetallic.BimetallicStripRecipe::new));
 
+    /** Apotheosis' potion charm from Feedback's bottles (compat/apotheosis); the recipe file carries the {@code mod_loaded} condition. */
+    public static final DeferredHolder<RecipeSerializer<?>, SimpleCraftingRecipeSerializer<io.github.soundgoodizerfan.feedback.compat.apotheosis.PotionCharmCraftingRecipe>>
+            POTION_CHARM = SERIALIZERS.register("potion_charm",
+                    () -> new SimpleCraftingRecipeSerializer<>(io.github.soundgoodizerfan.feedback.compat.apotheosis.PotionCharmCraftingRecipe::new));
+
     /** Three items of one XP-conducting material in a row -> XP wire in that material. */
     public static final DeferredHolder<RecipeSerializer<?>, SimpleCraftingRecipeSerializer<io.github.soundgoodizerfan.feedback.machine.xp.XpWireRecipe>>
             XP_WIRE = SERIALIZERS.register("xp_wire",
