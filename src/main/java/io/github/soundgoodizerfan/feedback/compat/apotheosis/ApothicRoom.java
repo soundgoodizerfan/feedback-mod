@@ -90,6 +90,11 @@ public final class ApothicRoom {
         return ok;
     }
 
+    /** The debug shelf's room: every Apothic stat at its top, nothing hidden; {@link Rites.Room#NONE} when Apothic Enchanting is absent. */
+    public static Rites.Room perfect() {
+        return loaded() ? new Rites.Room(100, 100, 100, 3, Set.of()) : Rites.Room.NONE;
+    }
+
     /** The room around the table at {@code table}; {@link Rites.Room#NONE} when Apothic Enchanting is absent. {@code player} limits Eterna by their attribute (null: the table's own). */
     public static Rites.Room read(Level level, BlockPos table, Player player) {
         if (!loaded() || !resolve())
