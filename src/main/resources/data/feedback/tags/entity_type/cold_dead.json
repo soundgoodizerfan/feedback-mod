@@ -1,6 +1,26 @@
 {
   "replace": false,
   "values": [
-    "#minecraft:undead"
+    "#minecraft:undead",
+    {
+      "id": "irons_spellbooks:dead_king",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:catacombs_zombie",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:catacombs_skeleton_horse",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:summoned_zombie",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:summoned_skeleton",
+      "required": false
+    }
   ]
 }

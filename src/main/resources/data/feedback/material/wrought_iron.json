@@ -83,5 +83,19 @@
     "loop_width": 0.25,
     "lag": 8
   },
-  "toxicity": 0
+  "toxicity": 0,
+  "accepts": {
+    "helmet": [
+      "irons_spellbooks:paladin_helmet"
+    ],
+    "chestplate": [
+      "irons_spellbooks:paladin_chestplate"
+    ],
+    "leggings": [
+      "irons_spellbooks:paladin_leggings"
+    ],
+    "boots": [
+      "irons_spellbooks:paladin_boots"
+    ]
+  }
 }
