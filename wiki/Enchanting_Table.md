@@ -111,45 +111,75 @@ A shaped part, a cutter head or attuned stock lists in its tooltip each element 
 
 ## Effects
 
-Each effect does something different on a different **role** (the part's place in the tool), and a role an effect has no entry for does nothing. The tooltip on a finished tool names what each effect does in its role. The **+** side is the first landing; the **mirror** is the same coupling reversed.
+An effect acts according to the **role** (the part's place in the thing) it sits in, and a role with no entry for it does nothing. The tooltip on a finished item names what each effect does in its role. A **mirror** is the same coupling reversed; Ward, Reservoir, Wager, Lore, Fury, Felling and Chromatic have none. Each column below is a kind of thing that can be attuned, and a dash means the effect does nothing there. In the armor column, a cell that names no part covers the plate, lining, studs and suit modules.
 
-| Effect | + side | Mirror |
-| --- | --- | --- |
-| **Heat** | head or blade: sets what it strikes alight. Handle: burns *you*, as hot as the material burns. Plate: sets whoever hits you alight | **Cold**: head or blade stacks freezing on the target; lining turns fire damage away |
-| **Edge** | head or blade: cuts deeper (brittle). On the head of a [Mechanical Hammer](Mechanical_Hammer.md) or [Mechanical Press](Mechanical_Press.md): a harder blow | **Spread**: head or blade turns damage into stagger; plate deflects projectiles |
-| **Ward** | plate resists fracture; elsewhere, and on hammer and press heads and the parts of a motor, dynamo, battery or engine, turns away some of each use's wear | none |
-| **Bane** | cuts deeper into undead and arthropods; on armor blunts their blows | **Kin**: undead struck lose interest, but hit harder; armor hides you from them |
-| **Hold** | handle clamps to the hand, so it can't be dropped | **Free**: lining makes crouching less slow; handle may slip but gives under force |
-| **Impulse** | head throws targets back; handle recoils on you; plate returns part of each blow | **Pull**: head draws targets in; plate soaks explosions and falls |
-| **Momentum** | hits harder the longer you ran first; legs run faster the longer you run | **Stance**: hits harder the longer you stood still; armor takes less damage |
-| **Pack** | hits harder, and armor turns away more, for each ally nearby | **Lone**: the same when no ally is near |
-| **Mark** | marks the target; the next blow from anyone does extra | **Decoy**: armor draws hostile mobs onto you (brittle) |
-| **Mend** | repairs itself, paid for in your experience | **Tithe**: pays out experience on kills, wearing a little per kill |
-| **Yield** | more from what it breaks or kills; armor adds to experience orbs | **Intact**: breaks blocks out whole |
-| **Hunger** | restores food on a kill, costs hunger per blow; armor cuts hunger burn | **Famine**: drains food from a player hit, weakens a mob |
-| **Echo** | repeats each blow a beat later at a share of damage | **Lag**: each swing lands a few seconds after it is struck; armor delays part of each hit |
-| **Charge** | blows build charge, released on a sneak-use blow; too much arcs through you unless the handle insulates | **Drain**: handle bleeds charge, so it does not arc through you |
-| **Grudge** | damage you take is stored as charge | **Calm**: it bleeds charge away |
-| **Reservoir** | holds experience points: 60 per level of the effect, at a level set by the part's material (sneak-use in the air moves up to 20 points from whoever stands at the higher level to whoever stands at the lower; a Creative XP source fills it up to the source's level; seated in a Crystal Holder it joins the [XP network](Experience.md)) | none |
-| **Bloom** | a swing at the ground grows crops and grass; boots do it as you walk | **Reap**: harvests and replants ripe crops |
-| **Tide** | head puts out fire and hurts blazes; boots cool lava to obsidian | **Slip**: lining seals out water; plate cuts wading drag; head works under water |
-| **Conduct** | head draws lightning in a storm and calls a bolt on what it hits | **Ground**: plate sheds lightning's damage and fire |
-| **Lode** | head sends a kill's drops flying to you; armor pulls loose items to you (dead above the Curie point) | **Scatter**: head flings a kill's drops away; armor turns aside metal-tipped arrows |
-| **Piezo** | strikes charge a Leyden jar by hand, up to a fifth of what it holds; plate arcs a hit onto the attacker, at a band that rises with the hit | **Gauge**: tells you how hard each blow landed; plate turns away tool wear |
-| **Spring** | limbs and prod store more draw energy; boots launch you on a jump | **Snap**: the string lets go sooner |
-| **Recall** | a magnetic head pulls the weapon back to the thrower; armor snaps you back a few seconds | **Anchor**: a thrown weapon plants the target |
-| **Cling** | a blow sticks to the target and slows it; boots stop a slide | **Glaze**: a blow knocks further; boots let you skate faster |
-| **Gleam** | carries a light that moves with you | **Murk**: distant hostile mobs don't target you in low light |
-| **Ring** | a blow rings, so sculk and hostile mobs notice it | **Hush**: no vibration for sculk to feel |
-| **Bait** | draws passive animals toward you | **Spook**: animals and weak hostiles keep away |
-| **Wager** | flips a coin on each blow: double damage, or it heals the target; armor flips on each hit you take | none |
-| **Dowse** | a needle orbits the crosshair and points toward the nearest magnetic, dense, conductive or flammable block (four separate effects), in eighths relative to where you face; *"Right over it"* when you stand directly over or under it | **Shun**: it leans away |
-| **Lore** | head, blade or tip: what it kills and the ore it breaks drop more experience, up to double | none |
-| **Fury** | head, blade, tip, and a machine's cutter head, wheel or bit: each blow lands harder and costs the holder a little health, stopping at the last point; on a machine it cuts deeper and loads the machine more | none |
-| **Felling** | head, and a machine's cutter head, wheel or bit: a log it cuts brings down the logs joined to it, each costing a point of wear | none |
-| **Chromatic** | any part's name cycles through colors; nothing else changes | none |
+| Effect | Tools and weapons | Armor and suit modules | Machines | Pack | Food container | Vial and charge casing | Gun | Bed |
+|---|---|---|---|---|---|---|---|---|
+| **Heat** | Head, blade, tip: sets what it strikes alight. Handle, grip: burns you, as hot as the material burns | Plate, suit modules: sets whoever hits you alight | Compressor Rotor, Core, Machine Winding: runs hotter and loses more of its power as heat. [Crucible](Crucible.md#wall-heat) Shell: heats the pot for experience | Sets whoever hits you alight | The food rots faster; held, it burns you | Burns the hand that holds it | Barrel: sets the target alight. Grip: burns you. Relief Vent, Barrel Shroud, Thermal Sleeve: each shot puts more heat into the barrel | Mattress: the bed keeps more heat in, for more warmth in cold country and frost that thaws sooner |
+| **Cold (Heat mirror)** | Head, blade, tip: stacks freezing on the target | Lining, suit module plating and wiring: turns fire damage away, better the poorer a conductor the material is | Compressor Rotor, Core, Machine Winding: runs colder and loses less as heat. Lagging, Housing: sheds less of its heat | Hard liner, strap, frame, hip belt, buckle: turns fire damage away | Insulates, so the food rots slower | – | Barrel: stacks freezing on the target. Relief Vent, Barrel Shroud, Thermal Sleeve: the barrel sheds heat faster between shots | Mattress: less warmth, but waking puts out fire on you and leaves you fire resistant a while |
+| **Edge** | Head, blade, tip: cuts deeper (brittle) | – | Pump Impeller, Compressor Rotor: moves more per turn and takes more to turn. Cutting Head: cuts faster. Hammer and press heads: hits 25% harder per level | – | Eaten: you hit harder for a while | – | Barrel: harder hits. Bayonet: the thrust cuts deeper | Frame: a placed bed cuts the hostile creatures beside it, and the sleeper has less comfort |
+| **Spread (Edge mirror)** | Head, blade, tip: turns damage into stagger | Plate, studs, suit modules: turns projectiles aside, the harder the better | The Edge parts, reversed: less per turn and less to turn, a slower cut, a gentler stroke | Turns projectiles aside | Eaten: a padding of absorption | – | Barrel: turns damage into stagger. Bayonet: the thrust does less damage | Mattress: softer, so a night's rest heals more |
+| **Ward** | Any part: turns away some of each use's wear | Plate, suit modules: resists fracture. Lining, studs, suit module plating: turns away some of each use's wear | Any part that wears from misuse: slows that wear | Shell: resists fracture. Other parts: turns away some wear from overload and scorching | – | – | Any part: turns away part of the gun's wear (each level leaves one share in levels + 1) | Mattress, frame: turns away some of the night's wear |
+| **Bane** | Head, blade, tip: cuts deeper into undead and arthropods | Blunts blows from undead and arthropods | Cutting Head, Flywheel Disc, Pistons, Wheel Rim: cuts undead and arthropods within a few blocks | Blunts blows from undead and arthropods | Keeps pests off, so the food rots slower | – | Barrel: cuts deeper into undead and arthropods | Mattress, frame: cuts undead and arthropods near a placed bed |
+| **Kin (Bane mirror)** | Head, blade, tip: undead struck lose interest for a while, but hit harder | Undead notice you from less far, but hit harder when they do | The Bane parts: undead within a few blocks lose interest | Undead notice you from less far, but hit harder when they do | Draws pests, so the food rots faster | – | Barrel: undead struck lose interest for a while, but hit harder | Mattress, frame: undead near a placed bed lose interest |
+| **Hold** | Handle, grip, binding: clamps to the hand, so the tool cannot be dropped | – | Flywheel Bearing: holds the rim to a higher speed. Frame: carries more torque | Strap, frame, hip belt, buckle: carries more weight before the pack slows you | The food rots slower | Charge casing: keeps the gas in longer, so the blast is stronger | Grip, stock, foregrip: the gun clamps to your hand and cannot be knocked away | Frame: holds you snug, so a night's rest heals more |
+| **Free (Hold mirror)** | Handle, grip, binding: may slip from your hand, but gives under force | Lining: crouching is less slow | Frame: carries less torque and turns some misuse wear into slipping | Strap, frame, hip belt, buckle: carries less; the strap wears slower | The food rots faster | – | Grip, stock, foregrip: the gun may slip from your hand when struck, and the part gives under force | Frame: lets you slide about, so a night's rest heals less |
+| **Impulse** | Head, blade, tip: throws targets back. Handle, grip: recoils on you. Crossbow stock: a shot throws you back along its line and the target the other way | Plate, studs, suit modules: returns part of each blow | Thruster Nozzle: more thrust. Wheel Rim: more push from the flow | Returns part of each blow | Eaten: hostile creatures near you are thrown back | Charge casing: the blast throws what it reaches away | Barrel: knocks the target back. Grip: the gun stays in your hand against hard recoil, and every shot, hit or miss, throws you away from where it is aimed | Frame: waking throws you up off the bed |
+| **Pull (Impulse mirror)** | Head, blade, tip: draws targets in. Crossbow stock: a shot pulls you after it and the target back toward you | Plate, lining, suit modules, a glove's metacarpal: soaks explosions and falls | Pump Impeller: lifts higher. Vessel Shell, Boiler Shell, Tank Shell, Reinforcing Bands: a burst blows less hard | Soaks explosions and falls | Eaten: hostile creatures near you are drawn in | Charge casing: the blast draws what it reaches in | Barrel: draws the target in | Frame: a placed bed draws in the hostile creatures beside it. Mattress: takes a share off the fall of whatever lands on it |
+| **Momentum** | Head, blade, tip: hits harder and knocks further the longer you ran straight first | Plate, lining, studs on legs or boots: you run faster the longer you run straight | Flywheel Disc, Crank Flywheel, Wheel Rim: carries more momentum | – | Eaten: you run faster for a while | – | Stock: shots fired on the run hit harder the longer you ran straight | Mattress: you wake quicker on your feet for a while |
+| **Stance (Momentum mirror)** | Head, blade, tip: hits harder the longer you stood still | Less damage taken the longer you stand still | Flywheel Disc: the rim holds to a higher speed before it lets go | Less damage taken the longer you stand still | Eaten: you take less from blows for a while | – | Stock: tighter spread after standing still a moment | Mattress: you wake with resistance to blows for a while |
+| **Pack** | Head, blade, tip: hits harder for each ally nearby | Turns away more of a hit for each ally nearby | Hammer and press heads: a stroke hits harder for each other attuned machine within a few blocks | Turns away more of a hit for each ally nearby | Eaten: players near you are fed too | – | Sight, lit reticle: hits harder for each ally nearby | Mattress: a night's rest heals more for each ally near the bed (team, tamed by you, or a village guardian) |
+| **Lone (Pack mirror)** | Head, blade, tip: hits harder when no ally is near | Turns away more of a hit when no ally is near | Hammer and press heads: a stroke hits harder when no other attuned machine stands near | Turns away more of a hit when no ally is near | Eaten with no other player near: fills more food points | – | Sight, lit reticle: hits harder when no ally is near | Mattress: heals more when no ally is near |
+| **Mark** | Head, blade, tip: marks the target; the next blow on it from anyone does extra | – | Cutting Head, Flywheel Disc, Pistons, Wheel Rim: marks hostile mobs within a few blocks | – | Eaten: hostile creatures near glow | – | Sight, lit reticle: marks the target | Mattress, frame: marks hostile mobs near a placed bed |
+| **Decoy (Mark mirror)** | – | Plate, lining, studs, suit modules: hostile mobs nearby turn on you (brittle) | – | Hostile mobs nearby turn on you (brittle) | Eaten: hostile creatures near turn on you | – | – | – |
+| **Mend** | Any part: repairs itself, paid in your experience | Any part: repairs itself, paid in your experience | Any part Ward takes: closes wear, paid from a [reservoir](#paying-for-attunements) | Any part: repairs itself, paid in your experience | Eaten: repairs the gear you wear | – | Any part: drinks experience to close the gun's wear | Mattress: what you wear is repaired while you sleep |
+| **Tithe (Mend mirror)** | Any part: pays experience on kills, wearing a little per kill | Any part: pays experience on kills, wearing a little per kill | Vessel Shell, Boiler Shell, Tank Shell, Reinforcing Bands: pays experience orbs for the wear the shell takes | Pays experience on kills, wearing a little per kill | Eaten: pays out experience | – | Any part: pays experience per kill and wears the gun | Mattress: waking drops experience for the wear the night took |
+| **Yield** | Head, blade, tip: more from what it breaks or kills | Adds a share to experience orbs picked up | [Pivot Mast](Pivot_Mast.md) head: doubles the loot of the blocks it breaks | Adds a share to experience orbs picked up | Eaten: sometimes fills more food points | – | Barrel: more from what it kills | Mattress: a night sometimes leaves the bed unworn |
+| **Intact (Yield mirror)** | Head, tip: breaks blocks out whole | – | Pivot Mast head: breaks blocks out whole | – | Eaten: the dish sometimes stays in your hand uneaten | – | Barrel: breaks out whole | – |
+| **Hunger** | Head, blade, tip: restores food on a kill, costs hunger per blow | Sprinting and fighting burn less hunger | Seated heads: a working machine feeds the saturation of players within a few blocks | Sprinting and fighting burn less hunger | Eaten: the meal fills more food points | – | Barrel: restores food on a kill, costs hunger per hit | Mattress: you wake with more food points |
+| **Famine (Hunger mirror)** | Head, blade, tip: drains food from a player hit, weakens a mob | Whoever hits you loses food if a player, or is weakened if a mob | Seated heads: a working machine takes strength from players within a few blocks and weakens hostile mobs there | Whoever hits you loses food if a player, or is weakened if a mob | Eaten: the meal fills fewer food points | – | Barrel: drains food from a player hit, weakens a mob | Mattress: you wake with fewer food points |
+| **Echo** | Head, blade, tip: repeats each blow a beat later at a share of damage | Plate, studs, suit modules: the part wears extra on every hit you take; damage is unchanged | Hammer and press heads: each stroke repeats a beat later at a share of its strength | The part wears extra on every hit you take; damage is unchanged | Eaten: the effects you have run longer | – | Barrel: repeats each hit a beat later at a share of damage | Mattress: a night's rest heals more |
+| **Lag (Echo mirror)** | Head, blade, tip: each swing lands a few seconds after it is struck | Plate, studs, suit modules: delays part of each hit over the next few seconds | Hammer and press heads: each stroke lands one stroke late; a stroke held too long is lost | Delays part of each hit over the next few seconds | Eaten: the effects you have run shorter | – | Barrel: each shot's blow lands late | Mattress: a night's rest heals in parts, a second apart |
+| **Charge** | Head, blade: blows build charge, released on a sneak-use blow; too much arcs through you unless the handle insulates | Plate, lining, suit modules: widens the charge bar of a Charge tool in hand | Plates, Case, Foil, Jar Glass, Outer Sleeve, Cell Anode: the battery, jar or galvanic cell holds more charge | Widens the charge bar of a Charge tool in hand | – | Vial: holds more experience. Charge casing: the blast shocks everything it reaches | Barrel: each hit fills the gun's charge bar; aiming while sneaking spends it. [Electric Gun](Electric_Gun.md) seat: holds a bigger pulse | Mattress: waking leaves static, and every Charge tool you carry takes some charge |
+| **Drain (Charge mirror)** | Handle, grip: bleeds charge each blow, so it does not arc through you | – | – | – | – | – | Grip: bleeds charge, so it does not arc through you | Mattress: waking earths you, and every Charge tool you carry bleeds some charge |
+| **Grudge** | Head, blade: damage you take is stored as charge | Plate, lining, suit modules: damage you take is stored in the charge bar of a Charge tool in hand | Housing, Case, Volute, Engine Block, the three shells, Gearbox Case, Outer Sleeve: takes a blast that would break it, with a chance per level, and gives the damage back to the nearest hostile creature within a few blocks | Damage you take is stored in the charge bar of a Charge tool in hand | Eaten: you dig faster for a while | – | Receiver, stock, bayonet: damage you take fills the gun's charge bar | Mattress, frame: a placed bed takes a blast as a machine housing does |
+| **Calm (Grudge mirror)** | Head, blade: damage you take bleeds stored charge | Plate, lining, suit modules: damage you take bleeds stored charge | The Grudge parts: the blast is taken and shed | Damage you take bleeds stored charge | Eaten: poison, nausea, weakness and hunger leave you | – | Receiver, stock, bayonet: damage you take drains the gun's charge bar | Mattress, frame: a placed bed takes a blast and sheds it |
+| **Reservoir** | Handle, grip, binding, pommel: [holds experience](#reservoir) | Plate, lining, suit modules: holds experience | Housing, Case, Volute, Engine Block, vessel, boiler and tank shells: holds experience; draws in orbs drifting near, Tithe fills it first, Mend draws on it before any player | Holds experience | Held: stores experience | Stores experience | Grip, stock: holds experience | Mattress: a placed bed holds experience |
+| **Bloom** | Head: a swing at the ground grows crops and grass | Boots (plate, lining): walking grows crops and grass | Pump Impeller, Wheel Rim: crops beside the machine take a bone-meal step | Shell, hard liner: walking spills seed and grows crops underfoot every few blocks | Eaten: you regenerate for a while | – | Barrel: a bullet landing on a growing crop bone-meals it | Mattress, frame: grows crops beside a placed bed |
+| **Reap (Bloom mirror)** | Head: a swing at the ground harvests and replants ripe crops | Boots (plate, lining): walking harvests and replants ripe crops | Pump Impeller, Wheel Rim: ripe crops beside the machine are harvested and replanted | Shell, hard liner: harvests and replants as you walk | Eaten: you grow hungry for a while | – | Barrel: a bullet landing on a ripe crop harvests it | Mattress, frame: harvests and replants beside a placed bed |
+| **Tide** | Head, blade: puts out fire and hurts blazes | Boots (plate): cools lava underfoot to obsidian | Compressor Rotor: runs cooler | Shell: puts out a burning wearer | Held: puts out fire | Held: puts out fire | Barrel: the bullet keeps its speed through water | Mattress: waking puts out fire on you and leaves you fire resistant a while |
+| **Slip (Tide mirror)** | Head, tip: works under water without slowing | Lining, suit modules: seals out water, so breath lasts longer. Boots (plate): less wading drag | Pump Impeller: drives through liquid with less load. Jar Glass, Outer Sleeve: the jar leaks less charge | Shell, hard liner: keeps the pack from soaking in rain or water, even when it is cloth | Seals the lid, so the food rots slower | Held: digs under water unslowed | Barrel: the bullet loses part of its damage on a target that is not in water | – |
+| **Conduct** | Head, blade: draws lightning in a storm and calls a bolt on what it hits | – | Machine Winding: loses less to resistance. Foil: the jar carries a harder discharge | – | Cures the food with a field, so it rots slower | – | Barrel: arcs a share of each hit to a nearby wet or heavily armored creature; calls lightning on a sky-exposed target in a thunderstorm | – |
+| **Ground (Conduct mirror)** | – | Plate, suit modules: sheds lightning's damage and fire | Housing, Case, Gearbox Case, Outer Sleeve, Yoke: lightning striking within a few blocks does no harm and starts no fire | Sheds lightning's damage and fire | – | – | Barrel: the target takes a share less damage | Frame: grounds lightning near a placed bed |
+| **Lode** | Head, tip: a kill's drops fly to you (dead above the Curie point) | Pulls loose items to you (dead above the Curie point) | Magnet Core: the electromagnet reaches further | Pulls loose items to you | Eaten: items lying near are drawn to you | – | Barrel: bends the bullet toward the nearest heavily armored creature ahead (dead above the Curie point) | Frame: items lying near are drawn to you as you wake |
+| **Scatter (Lode mirror)** | Head, tip: flings a kill's drops away | Turns aside arrows and tridents with metal in them | Magnet Core: throws the magnetic items it would draw, and reaches further | Turns aside arrows and tridents with metal in them | Eaten: items lying near are flung away | – | Barrel: bends the bullet away from heavily armored creatures ahead | Frame: items lying near are flung away as you wake |
+| **Piezo** | Head, blade: strikes charge a Leyden jar by hand, up to a fifth of what it holds | Plate, suit modules: arcs a hit onto the attacker, at a band that rises with the hit | Seated heads, Pistons: each stroke or knock beat charges a Leyden jar or battery beside the machine a little | Arcs a hit onto the attacker | Eaten: a battery or Leyden jar beside you is charged | – | Stock, bayonet: butt-striking a Leyden jar with the gun charges it a little | Frame: waking charges a battery or Leyden jar beside the bed |
+| **Gauge (Piezo mirror)** | Head, blade: tells you in words how hard each blow landed | Plate, suit modules: turns away wear from use | Seated heads, Pistons: tells whoever stands near, in words, how hard each stroke landed | Turns away wear from use | Eaten: tells you in words how heavy the meal was (light, fair or heavy) | – | Barrel: tells you in words how hard each hit landed. Bolt, slide: the same for each shot, with a figure if you carry an instrument | – |
+| **Spring** | Limbs, prod: store more draw energy | Legs or boots (plate, lining, suit modules): hold sneak, then jump to launch | Store Core: a thermal store's wall holds more heat. Housing, Case, Volute, Gearbox Case: whatever falls onto the machine takes no fall damage and is thrown back up, higher the further it fell | Hold sneak, then jump to launch | Eaten: you jump higher for a while | – | [Launcher](Launcher.md) seat: stores more energy for the same size | Mattress: whoever lands on the bed takes no fall damage and is thrown back up |
+| **Snap (Spring mirror)** | String: lets go sooner | – | Store Core: the wall gives its heat up sooner | – | Eaten: it throws you up | – | Launcher seat: a spring is cocked in less time | – |
+| **Recall** | Head, tip: a magnetic head pulls the weapon back to the thrower | Plate, lining, studs, suit modules: sneak-use snaps you back to where you stood a few seconds ago | Seated heads: the head goes to whoever breaks the machine, or the nearest player when it is blown up | Sneak-use snaps you back to where you stood a few seconds ago | – | – | Receiver: a magnetic receiver sometimes puts the spent round back in the magazine | Frame: a placed bed goes to your inventory when you break it |
+| **Anchor (Recall mirror)** | Head, tip: a thrown weapon plants the target | – | – | – | – | – | Receiver: a hit plants the target for a short time | Frame: a placed bed is slow to break |
+| **Cling** | Head, blade, tip: a blow sticks to the target and slows it | Boots (plate, lining): stops a slide | Cleat: the belt grips cargo harder | – | Eaten: more saturation | – | Barrel: a hit slows the target | Mattress, frame: a placed bed slows the hostile creatures beside it |
+| **Glaze (Cling mirror)** | Head, blade, tip: a blow knocks further | Boots (plate, lining): skate faster, stop poorly | Flywheel Disc: drags less in the air and on its bearings | – | Eaten: less saturation | – | Barrel: a hit knocks further | Mattress, frame: a placed bed throws off the hostile creatures beside it |
+| **Gleam** | Head, blade, tip: carries a light that moves with you | Carries a light that moves with you | Lamp Filament: gives its light on less current | Carries a light that moves with you | Light kills what grows, so the food rots slower; held, it carries a light | Held: carries a light | Barrel, sight, lit reticle, muzzle brake: held, carries a light | Mattress: you wake with night vision |
+| **Murk (Gleam mirror)** | Head, blade, tip: distant hostile mobs do not target you in low light | Distant hostile mobs do not target you in low light | Lamp Filament: runs cooler and burns out later | Distant hostile mobs do not target you in low light | Held: dims the light around you | Held: dims the light around you | Barrel, sight, lit reticle, muzzle brake: the same, held | Mattress: after waking, distant hostile mobs do not target you in low light for a while |
+| **Ring** | Head, blade, tip: a blow rings, so sculk and hostile mobs notice it | Your steps and the hits you take ring, so sculk and hostile mobs notice you | Flywheel Disc, Pistons, Pump Impeller, Compressor Rotor: a vibration every few seconds that sculk and wandering hostile mobs notice | Your steps and the hits you take ring | Eaten: rings out, and wandering hostiles come to see | – | Muzzle brake, suppressor: the shot is heard | Frame: a vibration every few seconds from a placed bed |
+| **Hush (Ring mirror)** | Head, blade, tip: no vibration for sculk to feel | Your steps and the hits you take make no vibration | The Ring parts: silences the vibrations made near the machine | Your steps and the hits you take make no vibration | – | – | Muzzle brake, suppressor: silences the shot's vibration | Frame: silences vibrations near a placed bed |
+| **Bait** | Handle, grip: draws passive animals toward you | Draws passive animals toward you | Frame, Bearing, Crankshaft, Flywheel Bearing, Crank Arm, Rim Ring: animals nearby walk toward the machine | Draws animals toward you | Held: draws animals toward you | Draws animals toward you | Grip: draws animals toward you | Mattress, frame: animals walk toward a placed bed |
+| **Spook (Bait mirror)** | Handle, grip: animals and weak hostiles keep away | Animals and weak hostiles keep away | The Bait parts: animals keep away from the machine | Animals and weak hostiles keep away | Held: keeps animals away | Keeps animals away | Grip: animals and weak hostiles keep away | Mattress, frame: animals keep away from a placed bed |
+| **Wager** | Head, blade, tip: flips a coin on each blow: double damage, or it heals the target | Plate, studs, suit modules: flips a coin on each hit you take: double damage, or none | Hammer and press heads: each stroke is double or does nothing | Flips a coin on each hit you take: double damage, or none | Eaten: fills more food points half the time | – | Trigger: each shot is double damage or heals the target | Mattress: a night's rest heals double or nothing |
+| **Dowse (four effects)** | Tip: a needle points toward the nearest magnetic, dense, conductive or flammable block | Plate, lining, suit modules: the same needle, when nothing held reads | Frame, Bearing, Crankshaft, Flywheel Bearing, Crank Arm, Rim Ring: the Jade tooltip carries the needle, in compass words | The needle, when nothing held reads | Held: the needle | – | Stock: a needle toward the block, one effect per kind | Frame: a needle, as on a machine frame |
+| **Shun (Dowse mirror)** | Tip: the needle leans away | The needle leans away | The needle leans away | The needle leans away | Held: the needle leans away | – | Stock: the needle leans away | Frame: the needle leans away |
+| **Lore** | Head, blade, tip: what it kills and the ore it breaks drop more experience, up to double | – | – | – | – | – | – | – |
+| **Fury** | Head, blade, tip: each blow lands harder and costs you a little health, stopping at the last point | – | Cutter head, wheel, bit: cuts deeper and loads the machine more | – | – | – | – | – |
+| **Felling** | Head: a log it cuts brings down the logs joined to it, each costing a point of wear | – | Cutter head, wheel, bit: the same | – | – | – | – | – |
+| **Chromatic** | Head, blade, tip, handle, grip: the part's name cycles through colors | Plate, lining, studs: the name cycles through colors | – | – | – | – | Barrel: the name cycles through colors | – |
 
-Some effects need the material to be right: **Heat** on a handle is only as hot as the material burns, **Lode** and the magnetic **Dowse** die when the part is heated past its Curie point, and **Impulse** on a crossbow's stock recoils the shooter. **Impulse** on a gun's grip locks it in the hand against hard recoil and throws the shooter back instead (see [Guns](Guns.md#handling)); every shot also throws the shooter away from where it is aimed, up and down as well as sideways, whether or not it hits, so firing straight down launches you up.
+Some effects need the material to be right: **Heat** on a handle is only as hot as the material burns, and **Lode** and the magnetic **Dowse** die when the part is heated past its Curie point.
+
+### Reservoir
+
+A **Reservoir** attunement holds experience points, 60 per level of the effect, at a level set by the part's material. Sneak-use in the air moves up to 20 points from whoever stands at the higher level to whoever stands at the lower, and a Creative XP source fills it up to the source's level. Seated in a Crystal Holder it joins the [XP network](Experience.md).
 
 ## Parts that take effects like another part
 
@@ -174,51 +204,14 @@ Every shaped part of every modular tool, weapon, machine, instrument and suit ta
 
 ## On a machine
 
-A machine's parts are attuned at the table like a tool's, and a built machine's tooltip lists them. Each part has a place in the machine: a **working face** (what does the work: a head, rotor, impeller, winding), a **housing** (shells, cases, linings) or a **mount** (frames, bearings, shafts). The table lists an effect on a part only where the machine does something with it.
+A machine's parts are attuned at the table like a tool's, and a built machine's tooltip lists them. Each part has a place in the machine: a **working face** (what does the work: a head, rotor, impeller, winding), a **housing** (shells, cases, linings) or a **mount** (frames, bearings, shafts). The effect list at the table offers an effect on a part only where the machine does something with it, and each of its rows shows which parts take it. Heads named in the machine column are the heads seated in a [Mechanical Hammer](Mechanical_Hammer.md), [Mechanical Press](Mechanical_Press.md), [Power Cutter](Power_Cutter.md) (a cutting head) or [Pivot Mast](Pivot_Mast.md).
 
 ### Wear and repair
 
-- **Ward** slows the wear that misuse causes, on every part named on the machine's page. About 1 in (levels + 1) of the wear gets through: one level halves it, two levels leave a third. It turns away the wear of a [Pressure Vessel](Pressure_Vessel.md), [Boiler](Boiler.md) or [Gas Tank](Gas_Tank.md) held past its danger line, of a [Pump](Pump.md) running dry or against a closed line, of a [Water Wheel](Water_Wheel.md) held still in flowing water, of a [Flywheel](Flywheel.md) past its rim speed, of a [Transmission](Transmission.md) shifted at speed, of a [Propeller](Propeller.md) past its blade-tip limit, of a [Conveyor Belt](Conveyor_Belt.md) carrying hot cargo, of a [Mechanical Hammer](Mechanical_Hammer.md) or [Mechanical Press](Mechanical_Press.md) stroke that achieves nothing, and the overload, knock, surge and thermal-shock wear of a [Dynamotor](Dynamotor.md), [Battery](Battery.md), [Engine](Engine.md), [Gas Compressor](Gas_Compressor.md), [Heat Exchanger](Heat_Exchanger.md), [Electromagnet](Electromagnet.md) and [Lamp](Lamp.md).
-- **Mend** closes a machine's wear on any part Ward takes. Each step costs 1 experience point, about every 2 seconds, paid from a reservoir (see [Paying for attunements](#paying-for-attunements)). With none, the machine stays worn.
-- **Tithe** (Mend's mirror) on a vessel, boiler or tank shell or its reinforcing bands pays out experience orbs for the wear the shell takes.
+- **Ward** slows the wear that misuse causes, on every part named on the machine's page. About 1 in (levels + 1) of the wear gets through: one level halves it, two levels leave a third. It turns away the wear of a [Pressure Vessel](Pressure_Vessel.md), [Boiler](Boiler.md) or [Gas Tank](Gas_Tank.md) held past its danger line, of a [Pump](Pump.md) running dry or against a closed line, of a [Water Wheel](Water_Wheel.md) held still in flowing water, of a [Flywheel](Flywheel.md) past its rim speed, of a [Transmission](Transmission.md) shifted at speed, of a [Propeller](Propeller.md) past its blade-tip limit, of a [Conveyor Belt](Conveyor_Belt.md) carrying hot cargo, of a Mechanical Hammer or Mechanical Press stroke that achieves nothing, and the overload, knock, surge and thermal-shock wear of a [Dynamotor](Dynamotor.md), [Battery](Battery.md), [Engine](Engine.md), [Gas Compressor](Gas_Compressor.md), [Heat Exchanger](Heat_Exchanger.md), [Electromagnet](Electromagnet.md) and [Lamp](Lamp.md).
+- On hammer and press heads and the parts of a motor, dynamo, battery or engine, **Ward** also turns away some of each use's wear.
+- Each step of **Mend** costs 1 experience point, about every 2 seconds, paid from a reservoir. With none, the machine stays worn.
 - A worn pressure vessel, boiler or gas tank shell bursts at a lower pressure: a shell worn to its floor lets go at 60% of its rated pressure. Shell wear only accrues above the danger line.
-- **Slip** (Hold's mirror) on a frame turns some misuse wear into slipping, at the price of torque.
-
-### Working parts
-
-| Effect | In a machine | Parts |
-| --- | --- | --- |
-| **Edge** | The face moves more per turn and takes more to turn; a saw or plasma head cuts faster; a hammer or press head hits 25% harder per level | Pump Impeller, Compressor Rotor, Cutting Head, hammer and press heads |
-| **Spread** | The same reversed: less per turn, less to turn, a gentler stroke, a slower cut | the same parts |
-| **Heat** | The face runs hotter and loses more of its power as heat; on a [Crucible](Crucible.md#wall-heat) wall it heats the pot for experience | Compressor Rotor, Core, Machine Winding, Crucible Shell |
-| **Cold** | The face runs colder and loses less as heat; a lagging or housing sheds less of its heat | the same, plus Lagging and Housing |
-| **Charge** | A battery, jar or galvanic cell holds more charge | Plates, Case, Foil, Jar Glass, Outer Sleeve, Cell Anode |
-| **Conduct** | A winding loses less to resistance; a jar's foil carries a harder discharge | Machine Winding, Foil |
-| **Impulse** | A nozzle or water wheel pushes harder: more thrust, more push from the flow | Thruster Nozzle, Wheel Rim |
-| **Pull** | A pump lifts higher; on a vessel, boiler or tank shell a burst blows less hard | Pump Impeller; Vessel Shell, Boiler Shell, Tank Shell, Reinforcing Bands |
-| **Momentum** | A flywheel or water wheel carries more momentum | Flywheel Disc, Crank Flywheel, Wheel Rim |
-| **Stance** | A flywheel's rim holds to a higher speed before it lets go | Flywheel Disc |
-| **Hold** | A flywheel bearing holds its rim to a higher speed; a frame carries more torque | Flywheel Bearing, Frame |
-| **Cling** | A belt's cleat grips cargo harder | Cleat |
-| **Glaze** | A flywheel drags less in the air and on its bearings | Flywheel Disc |
-| **Tide** | A compressor rotor runs cooler | Compressor Rotor |
-| **Slip** | A pump drives through liquid with less load; a jar leaks less charge | Pump Impeller; Jar Glass, Outer Sleeve |
-| **Gleam** | A lamp filament gives its light on less current | Lamp Filament |
-| **Murk** | The filament runs cooler and burns out later | Lamp Filament |
-| **Lode** | An electromagnet's core reaches further | Magnet Core |
-| **Scatter** | The core throws the magnetic items it would draw, and reaches further | Magnet Core |
-| **Spring** | A thermal store's wall holds more heat | Store Core |
-| **Snap** | The wall gives its heat up sooner | Store Core |
-| **Echo** | Each stroke of a hammer or press repeats a beat later at a share of its strength | hammer and press heads |
-| **Lag** | Each stroke lands one stroke late; a stroke held too long is lost | the same heads |
-| **Wager** | Each stroke is double or does nothing | the same heads |
-| **Pack** / **Lone** | A stroke hits harder for each other attuned machine within a few blocks (Pack) or when none stands near (Lone) | the same heads |
-| **Piezo** | Each stroke of a seated head, and each knock beat of an engine, charges a Leyden jar or battery beside the machine a little | the same heads, Pistons |
-| **Gauge** | Tells whoever stands near, in words, how hard each stroke landed | the same heads, Pistons |
-| **Yield** | With Yield, a pivot mast head doubles the loot of the blocks it breaks; with Intact, it breaks them out whole | [Pivot Mast](Pivot_Mast.md) head |
-| **Recall** | A seated head goes to whoever breaks the machine, or the nearest player when it is blown up | hammer, press and mast heads |
-| **Hunger** | A working machine feeds the saturation of players within a few blocks | seated heads |
-| **Famine** | A working machine takes strength from players within a few blocks and weakens hostile mobs there | seated heads |
 
 ### Paying for attunements
 
@@ -236,131 +229,35 @@ An attuned machine on a moving [vehicle](Vehicles.md) body (an engine, a propell
 
 ### Around the machine
 
-These act on the world near a running machine, every 2 seconds or so. A machine that wears acts only while it runs; Mend, Reservoir and Grudge work either way.
-
-| Effect | In a machine | Parts |
-| --- | --- | --- |
-| **Bait** / **Spook** | Animals nearby walk toward the machine (Bait) or keep away (Spook) | Frame, Bearing, Crankshaft, Flywheel Bearing, Crank Arm, Rim Ring |
-| **Bloom** / **Reap** | Crops beside the machine take a bone-meal step (Bloom), or ripe ones are harvested and replanted (Reap) | Pump Impeller, Wheel Rim |
-| **Bane** | Undead and arthropods within a few blocks are cut | Cutting Head, Flywheel Disc, Pistons, Wheel Rim |
-| **Kin** | Undead within a few blocks lose interest | the same parts |
-| **Mark** | Hostile mobs within a few blocks are marked | the same parts |
-| **Ring** | A vibration every few seconds that sculk and wandering hostile mobs notice | Flywheel Disc, Pistons, Pump Impeller, Compressor Rotor |
-| **Hush** | Silences the vibrations made near the machine | the same parts |
-| **Dowse** | The machine's Jade tooltip carries the needle, in compass words, toward (or away from, with Shun) the nearest magnetic, dense, conductive or flammable block | Frame, Bearing, Crankshaft, Flywheel Bearing, Crank Arm, Rim Ring |
-| **Ground** | A lightning strike within a few blocks of the machine is grounded: no harm, no fire | Housing, Case, Gearbox Case, Outer Sleeve, Yoke |
-| **Spring** | Whatever falls onto the machine takes no fall damage and is thrown back up, higher the further it fell | Housing, Case, Volute, Gearbox Case |
-| **Reservoir** | Holds experience points: orbs drifting near are drawn in, Tithe fills it first, and Mend draws on it before any player | Housing, Case, Volute, Engine Block, vessel, boiler and tank shells |
-| **Grudge** | A blast that would break the housing is taken, with a chance per level, and the damage kept, then given back to the nearest hostile creature within a few blocks | Housing, Case, Volute, Engine Block, the three shells, Gearbox Case, Outer Sleeve |
-| **Calm** | The same blast is taken and shed | the same parts |
-
-Heads named here are the heads seated in a Mechanical Hammer, Mechanical Press, [Power Cutter](Power_Cutter.md) (a cutting head) or Pivot Mast. Which effects a given part takes is shown on its row in the effect list at the table.
+Effects that act on the world near a machine do so every 2 seconds or so. A machine that wears acts only while it runs; Mend, Reservoir and Grudge work either way.
 
 ## On a pack
 
-A worn [Backpack](Backpack.md) reads attunements like armor. Its **shell** takes the plate effects, its **hard liner** the lining effects, and its **strap**, **frame**, **hip belt** and **quick-release buckle** the handle-style effects. Every effect that reads what you wear (Impulse, Bait, Dowse, Gleam and the rest) counts the pack too.
-
-- **Hold** on a mount: **Hold** carries more weight before the pack slows you; **Free** carries less, and the strap wears slower.
-- **Ward** on the mounts and liner turns away part of the wear from overload and scorching.
-- **Slip** on the shell or liner keeps the pack from soaking in rain or water, even when it is cloth.
-- **Tide** on the shell puts out a burning wearer.
-- **Bait** and **Spook** on the pack draw animals toward you or keep them away.
-- **Bloom** on the pack: walking spills seed and grows crops underfoot every few blocks; **Reap** harvests and replants as you walk.
+A worn [Backpack](Backpack.md) reads attunements like armor, on its **shell**, **hard liner**, **strap**, **frame**, **hip belt** and **quick-release buckle**. Every effect that reads what you wear counts the pack too.
 
 ## On a food container
 
 A dish, soup, pie, bread, skewer or wrap takes an attunement on its container. It acts on the food inside, and most effects act when the food is eaten.
 
-| Effect | + side | Mirror |
-| --- | --- | --- |
-| **Bane** | keeps pests off, so the food rots slower | **Kin**: draws pests, so it rots faster |
-| **Conduct** | cures the food with a field, so it rots slower | none |
-| **Gleam** | light kills what grows, so the food rots slower; held, it carries a light | **Murk**: held, dims the light around you |
-| **Heat** | a hot container makes the food rot faster; held, it burns you | **Cold**: insulates, so the food rots slower |
-| **Tide** | held, puts out fire | **Slip**: seals the lid, so the food rots slower |
-| **Hunger** | the meal fills more food points | **Famine**: it fills fewer |
-| **Mend** | eaten, repairs the gear you wear | **Tithe**: eaten, pays out experience |
-| **Bait** | held, draws animals toward you | **Spook**: held, keeps animals away |
-| **Reservoir** | held, stores experience | none |
-| **Bloom** | eaten, you regenerate for a while | **Reap**: eaten, you grow hungry for a while |
-| **Cling** | eaten, it clings: more saturation | **Glaze**: less saturation |
-| **Echo** | eaten, the effects you have run longer | **Lag**: they run shorter |
-| **Edge** | eaten, you hit harder for a while | **Spread**: eaten, you take on a padding of absorption |
-| **Grudge** | eaten, you dig faster for a while | **Calm**: poison, nausea, weakness and hunger leave you |
-| **Lode** | eaten, items lying near are drawn to you | **Scatter**: they are flung away |
-| **Mark** | eaten, hostile creatures near glow | **Decoy**: hostile creatures near turn on you |
-| **Momentum** | eaten, you run faster for a while | **Stance**: you take less from blows for a while |
-| **Pack** | eaten, players near you are fed too | **Lone**: eaten with no other player near, it fills more food points |
-| **Piezo** | eaten, a battery or Leyden jar beside you is charged | **Gauge**: eaten, it tells you in words how heavy the meal was (a light, fair or heavy meal) |
-| **Ring** | eaten, it rings out and wandering hostiles come to see | none |
-| **Spring** | eaten, you jump higher for a while | **Snap**: eaten, it throws you up |
-| **Wager** | eaten, it fills more food points half the time | none |
-| **Yield** | eaten, it sometimes fills more food points | **Intact**: eaten, the dish sometimes stays in your hand uneaten |
-| **Hold** | the food in it rots slower | **Free**: the food in it rots faster |
-| **Impulse** | eaten, hostile creatures near you are thrown back | **Pull**: eaten, hostile creatures near you are drawn in |
-
 ## On a vial or charge casing
 
-An [XP Container](Experience.md) vial and a Charge Casing take held effects: **Reservoir** stores experience, **Bait** and **Spook** draw animals or keep them away, **Gleam** and **Murk** carry or dim a light, **Tide** puts out fire, and **Heat** burns the hand that holds it.
-
-- **Charge** on a vial holds more experience, like a capacitor's plates around the same store.
-- On the casing round a [Demolition Charge](Demolition_Charge.md), **Charge** makes the blast give everything it reaches an electric shock, **Impulse** throws what the blast reaches away from it, **Pull** draws it in, and **Hold** keeps the gas in longer so the blast is stronger.
+The vial is an [XP Container](Experience.md) vial. The charge casing is the casing round a [Demolition Charge](Demolition_Charge.md).
 
 ## On a gun
 
-Every bullet that hits carries the attunements of the gun's parts, in the part's role:
-
-| Part | Effects |
-|---|---|
-| **Barrel**, second barrel | **Edge** (harder hits; mirror **Spread**), **Bane** (mirror **Kin**), **Heat** (sets the target alight; mirror **Cold**), **Impulse** (knocks the target back; mirror **Pull**), **Yield** (mirror **Intact**), **Hunger** (mirror **Famine**), **Cling** (mirror **Glaze**), **Echo** (mirror **Lag**), **Charge** (each hit that lands fills the gun's charge bar; aiming while sneaking spends it), **Gleam** (held, carries a light; mirror **Murk**), **Gauge** (the mirror of **Piezo**: tells you in words how hard each hit landed) |
-| **Sight**, lit reticle | **Mark** (the next hit on the target does more), **Pack** (mirror **Lone**), **Gleam** (held, carries a light; mirror **Murk**) |
-| **Trigger** | **Wager**: each shot is double damage or heals the target |
-| **Muzzle brake**, suppressor | **Ring** (the shot is heard; mirror **Hush**). The brake also takes **Gleam** (mirror **Murk**) |
-| **Receiver** | **Grudge**: damage you take fills the gun's charge bar; mirror **Calm**: it drains the bar |
-| **Grip**, stock | the handle effects above (**Impulse**, **Hold**, **Reservoir**, **Heat** burning you) |
-| **Stock** | **Grudge** and **Calm** as on the receiver. **Piezo**: butt-striking a Leyden jar with the gun charges it a little. **Dowse** (mirror **Shun**): a needle toward (or away from) the nearest magnetic, dense, conductive or flammable block, one effect per kind. **Hold**: the gun clamps to your hand and cannot be knocked away; mirror **Free**: the gun may slip from your hand when it is struck, and the stock gives under force |
-| **Foregrip** | **Hold** and **Free** as on the stock |
-| **Bayonet** | **Edge**: the thrust cuts deeper; mirror **Spread**: it does less damage. **Grudge** and **Calm** as on the receiver; **Piezo** as on the stock. **Ward**, **Mend** and **Tithe** as on any part |
-| **Seat** of a [Launcher](Launcher.md) | **Spring**: the seat stores more energy for the same size; mirror **Snap**: a spring is cocked in less time |
-| **Seat** of an [Electric Gun](Electric_Gun.md) | **Charge**: the seat holds a bigger pulse |
-| **Any part** | **Ward** turns away part of the gun's wear (each level leaves one share in levels + 1); **Mend** drinks experience to close the gun's wear; its mirror **Tithe** pays experience per kill and wears the gun |
+Every bullet that hits carries the attunements of the gun's parts, in the part's role. The second barrel acts as the barrel does. See [Guns](Guns.md#handling) for the strain an Impulse grip changes: it throws you up and down as well as sideways, so firing straight down launches you up.
 
 ## On a bed
 
-A [Bed](Bed.md) takes effects on its **mattress** and its **frame**. A placed bed and a bedroll both read them when you wake.
+A [Bed](Bed.md) takes effects on its **mattress** and its **frame**. A placed bed and a bedroll both read them when you wake. Some also act on the surroundings of a placed bed, as a machine's do (see [Around the machine](#around-the-machine)).
 
-| Effect | Mattress or frame | Mirror |
-| --- | --- | --- |
-| **Heat** | mattress: the bed keeps more heat in, for more warmth in cold country and frost that thaws sooner | **Cold**: less warmth, but waking puts out fire on you and leaves you fire resistant a while |
-| **Edge** | frame: a placed bed cuts the hostile creatures beside it, and the sleeper has less comfort | **Spread**: mattress is softer, so a night's rest heals more |
-| **Hold** | frame holds you snug, so a night's rest heals more | **Free**: the frame lets you slide about, so it heals less |
-| **Echo** | mattress: a night's rest heals more | **Lag**: mattress: a night's rest heals in parts, a second apart |
-| **Wager** | mattress: a night's rest heals double or nothing | none |
-| **Yield** | mattress: a night sometimes leaves the bed unworn | none |
-| **Hunger** | mattress: you wake with more food points | **Famine**: with fewer |
-| **Mend** | mattress: what you wear is repaired while you sleep | **Tithe**: waking drops experience for the wear the night took |
-| **Gleam** | mattress: you wake with night vision | **Murk**: mattress: after waking, distant hostile mobs do not target you in low light for a while |
-| **Momentum** | mattress: you wake quicker on your feet for a while | **Stance**: you wake with resistance to blows for a while |
-| **Tide** | mattress: waking puts out fire on you and leaves you fire resistant a while | none |
-| **Piezo** | frame: your weight charges a battery or Leyden jar beside the bed when you wake | none |
-| **Lode** | frame: items lying near are drawn to you as you wake | **Scatter**: they are flung away |
-| **Impulse** | frame: waking throws you up off the bed | **Pull**: frame: a placed bed draws the hostile creatures beside it in; mattress: it takes a share off the fall of whatever lands on it |
-| **Spring** | mattress: whoever lands on the bed takes no fall damage and is thrown back up | none |
-| **Ward** | turns away some of the night's wear | none |
-| **Charge** | mattress: waking leaves static in the bed, and every Charge tool you carry takes some charge | **Drain**: mattress: waking earths you, and every Charge tool you carry bleeds some charge |
-| **Cling** | mattress or frame: a placed bed slows the hostile creatures beside it | **Glaze**: a placed bed throws them off |
-| **Pack** | mattress: a night's rest heals more for each ally near the bed (team, tamed by you, or a village guardian) | **Lone**: it heals more when no ally is near |
-| **Recall** | frame: a placed bed goes to your inventory when you break it | **Anchor**: frame: a placed bed is slow to break |
+## On a suit module
 
-The frame also acts on its surroundings like a machine's frame: **Bait** and **Spook**, **Bane** and **Kin**, **Mark**, **Ring** and **Hush**, **Bloom** and **Reap**, **Grudge** and **Calm**, **Ground** and **Dowse** (see [Around the machine](#around-the-machine)). Bait, Bane, Mark, Bloom and Grudge also work from the mattress.
+A suit module's parts, its **casing**, **plating** and **wiring** among them, take the armor effects, read while the piece that carries the module is worn. The module's casing and the [Exosuit](Exosuit.md) it sits in count with your armor for every effect that reads what you wear.
 
 ## Worn Mend
 
 Mend on any worn piece is paid first by that piece's own Reservoir, then by a Reservoir attunement on any other piece you wear (a suit's XP reservoir, for one), then by your own experience.
-
-## On a suit module
-
-A suit module's **casing**, **plating** and **wiring** take the armor effects, read while the piece that carries the module is worn: Heat on the plating sets attackers alight, Bane blunts undead and arthropod blows, Pack and Lone turn blows away by allies near or absent, Hunger spares or drains your food, and the rest as listed for armor above. The module's casing and the [Exosuit](Exosuit.md) it sits in count with your armor for every effect that reads what you wear.
 
 ## Attunements on parts
 

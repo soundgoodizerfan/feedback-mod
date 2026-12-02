@@ -45,7 +45,7 @@ Goods that no bay takes stay in the intake. **Sneak and right-click the dock wit
 - What the heads read is **recorded with the goods** and kept in their bay. A later delivery of the same stack to that bay replaces the record for each property read. An item with no known material gets no record.
 - Heads have the [weaknesses they have on a belt](Belt_Modules.md#sorting) and can record the wrong band near a band edge. The weigher judges a single piece here, whatever the stack size. A second head on the same property lowers the chance of a mistake.
 - The Electromagnet, Optical Reader, Weigher and Heat Reader need an **LV** wire against the dock and draw **1 A** each. Without current they record nothing.
-- An Optical Reader or Screen fouls after **64** loads. A dirty optical reader reads everything duller; a fouled screen records nothing. **Right-click the head with an empty hand** to wipe it. [Jade](Mod_Compats.md#jade) shows when a head wants wiping.
+- An Optical Reader or Screen fouls after **64** loads. A dirty optical reader reads everything duller; a fouled screen records nothing. **Right-click the head with an empty hand** to wipe it. [Jade](Mod_Jade.md) shows when a head wants wiping.
 - **Sneak and right-click a head with both hands empty** to take it off.
 
 ## The screen
@@ -68,7 +68,7 @@ Retrievals go before storing. While the output is full, retrievals wait and stor
 | No bay takes the intake | Something waiting has nowhere to go. |
 | Output full: collect it | The next retrieval has no room in the output. |
 
-[Jade](Mod_Compats.md#jade) shows the same status when you look at the dock.
+[Jade](Mod_Jade.md) shows the same status when you look at the dock.
 
 ## Filter sheet
 

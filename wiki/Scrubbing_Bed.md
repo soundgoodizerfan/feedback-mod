@@ -1,6 +1,6 @@
 # Scrubbing Bed
 
-A packed bed that takes **flux** out of the chunk it stands in. It works only with [Thaumaturge](Mod_Compats.md#flux-scrubbing-and-rust) installed, which adds flux.
+A packed bed that takes **flux** out of the chunk it stands in. It works only with [Thaumaturge](Mod_Thaumaturge.md#flux-scrubbing-and-rust) installed, which adds flux.
 
 ## Crafting
 

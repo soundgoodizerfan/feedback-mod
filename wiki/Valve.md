@@ -47,4 +47,4 @@ feedback:thermal_valve
 - **Right-click with a [Coil Spring](Lathe.md#what-it-makes)** of any material to fit it.
 - **Right-click with an empty hand** to take the spring out. With no spring fitted, the valve stays shut and says so.
 
-The valve opens when the fluid behind its input face reaches the **transition** temperature of the spring's metal, and shuts again when it falls **10 Tu** below it. A metal that remembers a shape has a transition ([Materials](Materials.md#heat-and-other-figures)); void metal has one ([Mod Compats](Mod_Compats.md#thaumaturge-items-as-materials)). A spring of a metal with no transition leaves the valve shut, and a message says so when you fit it.
+The valve opens when the fluid behind its input face reaches the **transition** temperature of the spring's metal, and shuts again when it falls **10 Tu** below it. A metal that remembers a shape has a transition ([Materials](Materials.md#heat-and-other-figures)); void metal has one ([Thaumaturge](Mod_Thaumaturge.md#thaumaturge-items-as-materials)). A spring of a metal with no transition leaves the valve shut, and a message says so when you fit it.

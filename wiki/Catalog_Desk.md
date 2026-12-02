@@ -38,7 +38,7 @@ A dock goes by the name typed on [its screen](Warehouse_Dock.md). Docks with no 
 | No working circuit | The desk's circuit is missing or dead. |
 | No current | No power reaches the desk. |
 
-[Jade](Mod_Compats.md#jade) shows why a dark desk is dark.
+[Jade](Mod_Jade.md) shows why a dark desk is dark.
 
 ## Orders
 

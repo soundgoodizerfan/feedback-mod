@@ -1,6 +1,6 @@
 # Taint Glaze
 
-A pot of glaze brushed onto one placed block. A glazed machine does not corrode in a chunk flooded with Thaumaturge's flux (see [Mod Compats](Mod_Compats.md#flux-scrubbing-and-rust)).
+A pot of glaze brushed onto one placed block. A glazed machine does not corrode in a chunk flooded with Thaumaturge's flux (see [Thaumaturge](Mod_Thaumaturge.md#flux-scrubbing-and-rust)).
 
 ## Crafting
 

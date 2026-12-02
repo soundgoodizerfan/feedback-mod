@@ -12,7 +12,7 @@ Elytra drop only from End ships, and a firework rocket boosts a glide.
 minecraft:elytra
 ```
 
-Gliding works as in vanilla, but a firework rocket used while gliding does nothing and stays in your hand.
+Gliding works as in vanilla, but a firework rocket used while gliding does nothing and stays in your hand. Crossbows and dispensers fire rockets as vanilla does.
 
 A wing lifts by the air under it. In thin air, such as the End's, a glide sinks faster the thinner the air is, so a glide there is a steady descent.
 

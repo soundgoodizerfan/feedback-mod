@@ -32,6 +32,9 @@ public class RecipesTag extends BlockTagCompiler {
 
     /** Cards a single tag may add, so one common item does not fill a page. */
     private static final int MOST = 8;
+    /** A block slower than this to resolve is logged: it is felt as a stall when the page opens. */
+    private static final long SLOW_MS = 100;
+    private static final org.slf4j.Logger LOG = com.mojang.logging.LogUtils.getLogger();
 
     @Override
     public Set<String> getTagNames() {
@@ -50,7 +53,13 @@ public class RecipesTag extends BlockTagCompiler {
             parent.appendError(compiler, "recipes show only in a world: " + id, el);
             return;
         }
+        long start = System.nanoTime();
         List<LytBlock> blocks = resolve(id, level.getRecipeManager());
+        long millis = (System.nanoTime() - start) / 1_000_000;
+        if (millis >= SLOW_MS)
+            LOG.info("guide recipe block {} took {} ms ({} cards)", id, millis, blocks.size());
+        else
+            LOG.debug("guide recipe block {} took {} ms ({} cards)", id, millis, blocks.size());
         if (blocks.isEmpty())
             parent.appendError(compiler, "no recipe or card for " + id, el);
         blocks.forEach(parent::append);
@@ -73,7 +82,7 @@ public class RecipesTag extends BlockTagCompiler {
                 return out;
             }
             for (CardView card : CardKinds.of(category))
-                if (card.involves(item) && out.size() < MOST)
+                if (out.size() < MOST && card.involves(item))
                     out.add(new LytCard(card));
             return out;
         }

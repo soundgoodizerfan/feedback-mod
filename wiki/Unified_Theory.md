@@ -18,4 +18,4 @@ Right-click to open the guide at its home page. The pages are the wiki's pages, 
 
 Hold **G** over an item's tooltip to jump to that item's page. This works for items that have a page titled like the item.
 
-Recipes on the pages appear as live cards that show the ingredients and result. They show only while you are in a world. The [Mod Compats](Mod_Compats.md) sections of mods that are not installed are hidden.
+Recipes on the pages appear as live cards that show the ingredients and result. They show only while you are in a world. Pages about [mods](Mod_Compats.md) that are not installed are hidden.

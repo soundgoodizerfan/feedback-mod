@@ -1,6 +1,6 @@
 # Essentia Adapter
 
-A one-way fitting that turns essentia from a Thaumaturge essentia store into gas. Set beside a reservoir or jar, it fills its own tank with air, steam or hot air. It needs [Thaumaturge](Mod_Compats.md#flux-scrubbing-and-rust); without that mod it cannot be made.
+A one-way fitting that turns essentia from a Thaumaturge essentia store into gas. Set beside a reservoir or jar, it fills its own tank with air, steam or hot air. It needs [Thaumaturge](Mod_Thaumaturge.md#flux-scrubbing-and-rust); without that mod it cannot be made.
 
 ## Crafting
 
@@ -26,7 +26,7 @@ Every other aspect stays in the store.
 
 ## Misuse and hazards
 
-A tank that cannot hold what was drawn spills the rest into the chunk as flux, **0.1** for each essentia unit lost. A full tank on a store that keeps feeding it fouls the aura. Keep the gas drawn off, or let a [Scrubbing Bed](Scrubbing_Bed.md) take the flux back out; flooded chunks [rust bare machines](Mod_Compats.md#flux-scrubbing-and-rust).
+A tank that cannot hold what was drawn spills the rest into the chunk as flux, **0.1** for each essentia unit lost. A full tank on a store that keeps feeding it fouls the aura. Keep the gas drawn off, or let a [Scrubbing Bed](Scrubbing_Bed.md) take the flux back out; flooded chunks [rust bare machines](Mod_Thaumaturge.md#flux-scrubbing-and-rust).
 
 ## See also
 

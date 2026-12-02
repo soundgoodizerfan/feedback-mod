@@ -1,6 +1,6 @@
 # Aura Sensor
 
-A pickup coil in a block. It reads the aura of the chunk it stands in and gives a [Controller](Controller.md) that reading, so a program can react to vis or flux. It needs the Thaumaturge mod; see [Mod Compats](Mod_Compats.md#thaumaturge).
+A pickup coil in a block. It reads the aura of the chunk it stands in and gives a [Controller](Controller.md) that reading, so a program can react to vis or flux. It needs the Thaumaturge mod; see [Thaumaturge](Mod_Thaumaturge.md).
 
 ## Crafting
 

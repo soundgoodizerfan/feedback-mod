@@ -1,10 +1,10 @@
 # Energy Fitting
 
-A block that turns power from a Feedback [electrical](Electricity.md) line into Forge Energy (FE, the energy other mods use) for their machines, at a loss.
+A block that turns power from a Feedback [electrical](Electricity.md) line into Forge Energy (FE, the energy other mods use) for their machines, at a loss. It is the only Feedback block that exchanges FE.
 
 ## Crafting
 
-It is available when another installed mod has items that store FE ([Mod Compats](Mod_Compats.md#energy-fitting)).
+The Energy Fitting appears in JEI and the creative tabs, and can be made, only when another installed mod has items that store FE.
 
 It is an [Engineering Table](Engineering_Table.md) recipe in Electrical Treatise I: Cells and Static Charge ([Treatise](Treatise.md)), worked with a screwdriver and 2 screws. The grid takes 2 Copper Wire, 1 [Rectifier](Rectifier.md) and 3 Copper Plates.
 
@@ -17,5 +17,3 @@ It asks the line for **2 A** while its buffer has room. The buffer holds **20000
 ## How it works
 
 Each Eu taken from the line becomes 4 FE, and four fifths of that is kept; the rest is lost as heat. A full buffer stops it asking the line for current.
-
-See [Mod Compats](Mod_Compats.md#energy-fitting).

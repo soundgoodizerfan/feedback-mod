@@ -36,7 +36,7 @@ A rack has two bays across, two up and two deep. The front and back faces each r
 
 A bay takes one container fitting and one optional [treatment](#treatments), installed only while the bay is empty.
 
-The [Warehouse Dock](Warehouse_Dock.md) puts stock in and takes it out. [Jade](Mod_Compats.md#jade) shows how many bays are in use and whether the shelves are worn.
+The [Warehouse Dock](Warehouse_Dock.md) puts stock in and takes it out. [Jade](Mod_Jade.md) shows how many bays are in use and whether the shelves are worn.
 
 ## Fittings
 
@@ -101,7 +101,7 @@ A filtered rack takes only goods recorded in one band of one property by the doc
 - **Use a reader module on the rack** to filter by the property it reads. Each use steps to the next band of that property. The module stays in your hand.
 - **Sneak and use a reader module** to clear the filter.
 
-Any module that [fits a dock as a head](Warehouse_Dock.md#reader-heads) works, and needs no power for this. Goods with no record for the property are refused. Stock already on the shelves stays there. [Jade](Mod_Compats.md#jade) shows the band the rack takes.
+Any module that [fits a dock as a head](Warehouse_Dock.md#reader-heads) works, and needs no power for this. Goods with no record for the property are refused. Stock already on the shelves stays there. [Jade](Mod_Jade.md) shows the band the rack takes.
 
 ## Hot loads
 
