@@ -73,7 +73,7 @@ public class LytCard extends LytBlock implements InteractiveElement {
         graphics.fill(bounds.x(), bounds.y() + HEAD, bounds.right(), bounds.bottom(), PANEL);
         graphics.pose().pushPose();
         graphics.pose().translate(originX(), originY(), 0);
-        view.draw(graphics, 0, 0);
+        io.github.soundgoodizerfan.feedback.client.card.CardDisplay.with(slots(), null, () -> view.draw(graphics, 0, 0));
         graphics.pose().popPose();
         for (CardSlot slot : slots()) {
             int sx = originX() + slot.x() - 1, sy = originY() + slot.y() - 1;

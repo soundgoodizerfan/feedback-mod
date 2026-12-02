@@ -96,7 +96,7 @@ public record SolderingCard(ItemStack solder, List<Variant> variants, List<Wire>
 
     /** What slot {@code index} shows now. */
     private static Optional<ItemStack> shown(List<CardSlot> slots, int index) {
-        return index < slots.size() ? Optional.of(slots.get(index).shownItem()).filter(st -> !st.isEmpty()) : Optional.empty();
+        return Optional.of(io.github.soundgoodizerfan.feedback.client.card.CardDisplay.shown(slots, index)).filter(st -> !st.isEmpty());
     }
 
     @Override
@@ -143,12 +143,12 @@ public record SolderingCard(ItemStack solder, List<Variant> variants, List<Wire>
         row(graphics, font, 38, "feedback.jei.soldering.dwell", ProcessTuning.SOLDER_DWELL_TICKS + " t (" + ProcessTuning.SOLDER_DWELL_TICKS / 20 + " s)");
         // The limits belong to the substrate and wire the cycling slots show now (Soldering.limit, the one the joint is graded against).
         var materials = io.github.soundgoodizerfan.feedback.process.ClientMaterials.get();
-        Board shown = shown(slots(), 0)
+        Board shown = shown(io.github.soundgoodizerfan.feedback.client.card.CardDisplay.slots(this), 0)
                 .map(st -> st.get(FDataComponents.BOARD.get())).orElse(null);
         if (shown == null)
             return;
         row(graphics, font, 50, "feedback.jei.soldering.lift_printed", tu(Soldering.limit(shown, materials)));
-        Optional<ItemStack> wire = card.wires().isEmpty() ? Optional.empty() : shown(slots(), 2);
+        Optional<ItemStack> wire = card.wires().isEmpty() ? Optional.empty() : shown(io.github.soundgoodizerfan.feedback.client.card.CardDisplay.slots(this), 2);
         if (wire.isPresent()) {
             for (Wire w : card.wires())
                 if (ItemStack.isSameItemSameComponents(w.stack(), wire.get())) {

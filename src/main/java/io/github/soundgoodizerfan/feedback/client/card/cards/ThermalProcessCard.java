@@ -42,6 +42,6 @@ public record ThermalProcessCard(ThermalProcess recipe) implements CardView {
 
     @Override
     public void draw(GuiGraphics graphics, int mouseX, int mouseY) {
-        ThermalCard.draw(recipe, slots(), graphics);
+        ThermalCard.draw(recipe, io.github.soundgoodizerfan.feedback.client.card.CardDisplay.slots(this), graphics);
     }
 }
