@@ -98,7 +98,8 @@
   },
   "accepts": {
     "sword": [
-      "goety:dark_sword"
+      "goety:dark_sword",
+      "goety:hungry_dagger"
     ],
     "pickaxe": [
       "goety:dark_pickaxe"
