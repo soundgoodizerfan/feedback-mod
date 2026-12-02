@@ -30,6 +30,15 @@ The mods Feedback works with, and what each one gives you. Some are required and
 | [Thaumic Bases](#thaumic-bases) | Optional | Thauminite counts as a material |
 | [Deeper and Darker](#deeper-and-darker) | Optional | Resonarium and Soul Crystal count as materials |
 | [Aether](#aether) | Optional | Zanite, Ambrosium and Gravitite count as materials; four relic sword blades; the Aether's air and temperature |
+| [Ars Nouveau](#ars-nouveau) | Optional | Source Gauge, Spell Receiver and Source Hearth blocks, the Glyph of Gauge, rites from the Enchanting Apparatus, mage armor that counts as Ars's own |
+| [Iron's Spells 'n Spellbooks](#irons-spells-n-spellbooks) | Optional | Mana and spell-resistance armor linings, the Ward Gauge, staggered casters lose their cast, spell weapon blades, robes and armor sets that convert |
+| [Ars 'n Spells](#ars-n-spells) | Optional | One mana pool shared by Ars Nouveau and Iron's Spells, which the linings and the Ward Gauge follow |
+| [Goety](#goety) | Optional | Soul Gauge and Soul Coil, soul-fed heat, dark alloy and black iron, Goety's rituals on Feedback blocks, relic weapons |
+| [Malum](#malum) | Optional | Soul-stained steel and the Soul Edge perk, nine spirit crystals as process additives, Soul Trigger, Spirit Gauge, relic weapons |
+| [Botania](#botania) | Optional | Mana Gauge, mana turned to current, set armor from Feedback parts, a Gaia spirit route, relic swords |
+| [Occultism](#occultism) | Optional | Iesnium and spirit crystal materials, the Bound Resonator, Matrix Tally, dowsing reach |
+| [Apotheosis, Apothic Enchanting, Apothic Attributes and Apothic Spawners](#apotheosis-and-the-apothic-mods) | Optional | The enchanting table reads Apothic room stats, the Raven Enchanting Table, an Infusion tab, rites for the Apothic enchantments, gun affixes, spawner harvest |
+| [Hex Casting](#hex-casting) | Optional | Slate and Edified Wood count as materials, amethyst dust, a Directrix recipe that takes Feedback parts |
 | [Other mods](#other-mods) | Optional | Fluid tags, shared biome and stone tags, and Feedback blocks accepted in place of vanilla ones |
 
 ## Sable, Dimensional Sable and Sable Scaling
@@ -683,6 +692,262 @@ The [Energy Fitting](Energy_Fitting.md) is the only Feedback block that exchange
 - The Holy, Flaming, Lightning and Candy Cane swords convert to a modular sword with the matching [relic](Relics.md) blade.
 - The Aether slows tools that are not its own when they dig its blocks. A modular tool whose digging head is made of an Aether material (Zanite, Gravitite, Ambrosium or a relic blade material) digs them at full speed; heads of other materials, such as iron, are slowed.
 - The Aether has its own air and warmth: the air is thinner than the Overworld's and thins further with height, and the room temperature is cool at **8 Tu**.
+
+## Ars Nouveau
+
+**Optional.** With Ars Nouveau installed, three blocks, a glyph and some changes to its Enchanting Apparatus exist. The Ars guide book carries seven entries about them.
+
+### Source Gauge
+
+A [sensor](Sensors.md) set against a Source Jar or any other Source store. Channel 0 is how full the store is, in rough steps; channel 1 is 1 while the store gains, 0 while it loses and one half while it holds steady. It draws no Source.
+
+Made at the [Engineering Table](Engineering_Table.md) with a screwdriver and two screws, from two Sourcestone, a Source Gem, two Fine Copper Wire, a Photocell and a Brass Plate. Like every recipe in this section, it exists only with Ars Nouveau installed.
+
+### Spell Receiver
+
+A target that a spell resolves into. A [Controller](Controller.md) reads channel 0 as the strike, channel 1 as the number of glyphs in the spell, channel 2 as the number of Amplify augments and channel 3 as the reading a Glyph of Gauge wrote. The counts hold until the next spell strikes.
+
+Made at the Engineering Table with a screwdriver and two screws, from three Steel Plate, a Manipulation Essence, two Fine Copper Wire and a Source Gem Block.
+
+### Source Hearth
+
+A flame fed by Source. It draws Source from the jar or link touching it and heats the vessel on the face it points at, at **1000 Tu**: enough to melt the soft metals, short of steel. It draws only while that vessel is below the flame, **20 Source** for each burn of about 5 seconds, and goes out when the Source runs out. Source does not turn into rotation or electricity.
+
+Made at the Engineering Table with a screwdriver and three machine bolts, from two Steel Plate, a Fire Essence, four Ceramic and a Source Gem.
+
+### Glyph of Gauge
+
+A glyph for spells that reads what it strikes with the [instruments](Instruments.md) the caster carries. With a thermometer in the pack it shows a temperature to that instrument's step; without one it answers in words (cold, warm, hot, glowing). Cast onto a Spell Receiver, it writes the temperature of the block behind the struck face into channel 3, or 0 without an instrument. It reads temperature only.
+
+Scribed at an Ars Nouveau scribing table (27 experience) from a Manipulation Essence, a Brass Plate, a Fine Copper Wire, a glass block and a Source Gem.
+
+### Enchanting Apparatus
+
+The Enchanting Apparatus works on a book catalyst only. The enchanted book it makes turns into a [rite](Enchanting_Table.md#rites). Ars Nouveau's three enchantments are attunements: Mana Boost is **Reservoir**, Mana Regen is **Mend** and Reactive is **Grudge**.
+
+### Mage armor and other items
+
+- A Feedback armor piece with a part made of **Magebloom Fiber** counts as Ars's own armor. It gives the max mana and mana regeneration of its tier, and its perks work while worn. The sorcerer, arcanist and battlemage pieces convert to modular armor in Magebloom Fiber and keep their perks.
+- Right-clicking a Potion Jar with a Feedback bottle pours its one effect in as the matching vanilla potion and returns a glass bottle.
+- The **Enchanter's Sword** converts to a sword with the Enchanter's Sword [relic](Relics.md) blade. A blow from a modular sword that carries a spell resolves that spell on the target.
+- Source Gem, Sourcestone, Archwood, Magebloom Fiber and the Wilden Horn, Spike and Wing count as materials. Ars's spell damage counts as magic, so the [Deflector Bracer](Special_Loot.md#deflector-bracer) turns it.
+
+## Iron's Spells 'n Spellbooks
+
+**Optional.** With Iron's Spells 'n Spellbooks installed, armor linings carry mana, a sensor reads a caster's mana, and its gear converts.
+
+- **Linings.** The [Armor Lining](Armor.md#lining-and-studs) part made of **Mithril** adds mana regeneration to the worn piece. Made of **Arcane Cloth** it adds spell resistance. The effect grows with the lining's stock count. A lining adds no max mana.
+- **Ward Gauge.** A [sensor](Sensors.md) that reads the nearest player in reach: channel 0 is the fill of their mana pool in coarse steps, channel 1 is 1 while a player is in reach. It draws no mana.
+- **Stagger.** A caster in the stagger state of [combat](Combat.md) loses the cast they were making or starting. Casting costs no stamina.
+- **Converted gear.** The wizard, pyromancer, cryomancer, electromancer, archevoker, cultist, priest, shadowwalker, plagued, wandering magician and pumpkin sets convert to Arcane Cloth, the netherite mage set to Netherite and the paladin set to Wrought Iron. A converted piece keeps its mana and spell-power attributes.
+- **Weapons.** The Magehunter, Spellbreaker, Amethyst Rapier and Keeper's Flamberge convert to a modular sword with the matching [relic](Relics.md) blade. They keep their spell resistance and cooldown attributes.
+- Mithril, Arcane Essence and Arcane Cloth count as materials. The school damage types count as magic, so the [Deflector Bracer](Special_Loot.md#deflector-bracer) turns them, and the evocation damage is also parryable by a weapon.
+
+Made at the Engineering Table with a screwdriver and two screws, from two Brass Plate, an Arcane Essence and three Fine Silver Wire. The recipe exists only with Iron's Spells installed.
+
+## Ars 'n Spells
+
+**Optional.** Ars 'n Spells joins the mana of Ars Nouveau and Iron's Spells into one pool. With it installed, the mana lining writes Iron's attributes, and those count in the shared pool. Without it, a lining writes Iron's attribute and, when Ars Nouveau is installed, Ars's mana regeneration as well.
+
+The [Ward Gauge](#irons-spells-n-spellbooks) reads the pool that is real under the pack's unification mode. In the mode where Iron's owns the pool, a lining that adds regeneration multiplies with the pool's size, and a lining can look idle where Ars's maximum is already larger. Taking a lining off can drop mana above the new ceiling.
+
+## Goety
+
+**Optional.** With Goety installed, its rituals accept Feedback blocks, two blocks use souls, and two metals exist.
+
+### Rituals and the anvil
+
+Goety's forge, magic and geoturgy rituals count Feedback's [furnaces](Furnaces.md), [Anvil](Anvil.md), [Enchanting Table](Enchanting_Table.md) and [Smithing Table](Smithing_Table.md) as the vanilla blocks they replace. A Feedback Anvil also counts as a vanilla anvil for the gravestone and for brew catalysts.
+
+### Soul Gauge
+
+A [sensor](Sensors.md) beside a Cursed Cage. Channel 0 is the share of souls the cage's totem holds, channel 1 is on while the cage holds any, and channels 2 to 15 switch on as the share passes each fourteenth. It draws nothing. It is made in a Goety forge ritual.
+
+### Soul Coil
+
+A heating element that burns souls, made in a Goety forge ritual. Set it on a Cursed Cage with a vessel or a Witch's Cauldron on top. While the cage has souls, the coil draws **4 souls a second** and heats what sits on it to **850 Tu**; with no souls or no totem it cools. It makes no rotation or electricity.
+
+### Materials and perks
+
+| Material | Used for | Perks |
+|---|---|---|
+| Cursed Metal | Cursed knight and paladin armor, Eerie Pickaxe, Rampaging Axe, Graverobber Shovel | none |
+| Pale Steel | Pale steel gear, Fanged Dagger, Great Hammer | none |
+| Dark Alloy | Dark tools and armor, Hungry Dagger, Dark Metal Scythe | Soul Drink, Soul Discount |
+| Black Iron | Armor | Soul Discount |
+
+- **Soul Drink:** a kill by the wielder raises the souls Goety gives for it by half. A [machine head](Machine_Heads.md) with it banks a quarter of a killed victim's souls into the Cursed Cage directly below the machine.
+- **Soul Discount:** a worn piece lowers a spell's soul cost by a percent that grows with its stock. The percents of worn pieces add.
+- Goety's jade, its seven fabrics, marble, crypt stone, shade stone, highrock and its haunted, rotten, windswept and marsh woods count as the Feedback materials they match. Henbane and Nightshade are [potion](Brewing_Stand.md) herbs.
+
+### Combat
+
+- A caster in the stagger state loses the cast they were making or starting. A creature that becomes a lich keeps half of its stamina bar.
+- A blow from a modular heavy weapon grades with Goety's poise by the mass of its head, so a heavy head can stagger like a Goety hammer.
+- The Frozen Blade, Stormlander, Philosopher's Mace and Dark Scythe convert to [relic](Relics.md) parts. The Frozen Blade carries Chill, the Stormlander and the Dark Scythe Arc, the Philosopher's Mace Covet. Hammers and maces convert to hammer heads, and scythes to a sickle head on a long handle. Goety's spell damage counts as magic.
+- Goety's enchantments are attunements: Potency is **Charge**, Burning **Heat**, Velocity **Impulse**, Range **Momentum**, Radius **Echo**, Duration **Hold**, Absorb **Hunger**, Homing **Mark**, Magnet **Recall**, Soul Eater **Yield**, Hardy **Ward**, and Fealty, Royalty and Wanting **Pack**. A Goety enchanted book or enchant ritual makes a [rite](Enchanting_Table.md#rites).
+
+Both are made in a Goety forge ritual, and exist only with Goety installed. The **Soul Gauge** is activated with a Magic Emerald over two Cursed Metal Plate, a Fine Silver Wire and a circuit. The **Soul Coil** is activated with a Cursed Ingot over three Fine Cursed Metal Wire, a Firebrick and a Copper Plate.
+
+## Malum
+
+**Optional.** With Malum installed, a steel carries souls, nine spirit crystals feed Feedback processes, and two blocks sense souls.
+
+### Soul-stained steel
+
+**Soul-Stained Steel** carries the **Soul Edge** perk. A blow from a part made of it exposes the soul of the target, as a Malum weapon does, and a kill sheds spirits: held, worn against whoever strikes the wearer, or on a machine head. Malum's soul-stained tools and armor convert to modular gear in it. A [Wrought Iron](Guide_Making_Wrought_Iron.md) ingot also becomes the steel in Malum's spirit infusion, with three refined soulstone.
+
+### Spirit crystals
+
+| Crystal | What it does |
+|---|---|
+| Infernal Spirit | Fuel: burns at **1450 Tu** for about 10 seconds |
+| Aqueous Spirit | A piece in a quench bath lets stock up to **300 Tu** below its hardening window still harden |
+| Aerial Spirit | Burned in a [Firebox](Firebox.md)'s oxidiser slot, it blows **400 mB** of air through the hearth |
+| Earthen Spirit | A hard, abrasive grit for lapping |
+| Sacred Spirit | Held against a bloom in the other hand, it takes a grade of slag out |
+| Arcane Spirit | Lights a fire as an igniter |
+| Wicked, Umbral, Eldritch Spirit | Feed attunements |
+
+The nine crystals feed the [attunement elements](Enchanting_Table.md#elements-and-capacity) of the matching name.
+
+### Sensing souls
+
+- **Soul Trigger:** a [sensor](Sensors.md) that gives a [Controller](Controller.md) a pulse (channel 0, about half a second) when a soul shatters within 16 blocks.
+- **Spirit Gauge:** an [instrument](Instruments.md). Used on a creature it says in words whether the soul is whole, bare or spent; used in the air it says how much soul ward you hold.
+
+### Other changes
+
+- **Soul ward** absorbs hot contact, scalds, chemical burns, shocks and molten metal poorly. Other damage is Malum's.
+- An **infernal rite** on a burning Feedback furnace heats it faster, up to **1300 Tu**, once it is above **400 Tu**.
+- Malum's enchantments are attunements: Haunted is **Bane**, Spirit Plunder **Yield**, Rebound **Recall**, Ascension **Spring**, Animated **Charge**, Capacitor **Reservoir**, Replenishing **Mend**, Weaver's Haste **Momentum** and Weaver's Propagation **Pack**. A Malum enchanted book becomes a [rite](Enchanting_Table.md#rites).
+- Hallowed Gold, Malignant Pewter, Arcane Charcoal (burns twice as long as charcoal), Cthonic Gold, Hex Ash, Grim Talc, Null Slate, Soulstone, Brilliance, Blazing Quartz, Runewood and Soulwood count as materials. The soul hunter set converts to leather gear. Malum's spell and spirit damage counts as magic.
+- The **Sundering Anchor** and the soul-stained scythe convert to [relic](Relics.md) parts. The Sundering Anchor carries Ratchet and Soul Edge.
+- Malum's codex carries entries on Soul Edge, cast iron, the Spirit Gauge and the furnaces.
+
+Both are made at the Engineering Table with a screwdriver and two screws, and exist only with Malum installed. The **Soul Trigger** takes two Wrought Iron Plate, Soulwoven Silk, two Fine Copper Wire, a Refined Soulstone and three Runewood Planks. The **Spirit Gauge** takes five Brass Plate, a lens, a Fine Silver Wire, a Refined Soulstone and a Hallowed Gold Nugget.
+
+## Botania
+
+**Optional.** With Botania installed, a sensor reads mana pools, a flower turns mana into current, and its metals and armor exist.
+
+### Mana Gauge
+
+A [sensor](Sensors.md) set against a mana pool. Channel 0 is the share of the pool's capacity that is mana, channel 1 is on while the pool is full, and channels 2 to 15 switch on as the pool fills.
+
+Made at the Engineering Table with a screwdriver and two screws, from two Brass Plate, a Managlass, two Fine Silver Wire and a Manasteel Nugget. Like every recipe in this section, it exists only with Botania installed.
+
+### Amperellia and Spark Collector
+
+The **Amperellia** is a flower grown at a petal apothecary. Within 10 blocks of a mana pool it draws **40 mana** every second and throws it as a spark at a **Spark Collector** touching it. The collector offers the sparks as current at a low band. The mana is spent whether or not a collector catches the spark. A spark that arrives while the collector's buffer is full is lost and wears the collector, so it converts worse afterwards: keep a load on it.
+
+The Amperellia is grown at a petal apothecary from two yellow petals, two light blue petals and a Fine Silver Wire, with a seed as the reagent. The Spark Collector is made at the Engineering Table with a screwdriver and two screws, from two Manasteel Plate, a Livingrock and three Fine Copper Wire.
+
+### Materials and armor
+
+Manasteel, Elementium, Terrasteel, Gaia, Mana Diamond, Dragonstone, Livingwood, Dreamwood, Livingrock, Mana Powder, Pixie Dust, Mana String and Manaweave count as materials. Botania's quartz gems count as Quartz, and its managlass and alfglass as Glass. Its manasteel and elementium tools and armor, and the terrasteel armor, convert to modular gear.
+
+A modular armor piece with a manasteel, elementium or terrasteel plate belongs to that set, and four worn pieces of one set give its bonus:
+
+- **Mana discount** on the helmet: a tenth for manasteel and elementium, a fifth for terrasteel, with the full set.
+- **Elementium** pieces add to the chance of pixies.
+- A full **terrasteel** set heals the wearer while food is below 18 and they are hurt; the helmet draws mana for it.
+- A plate or lining of **Manaweave** counts as the manaweave set, with a mana discount of two fifths.
+
+### Mana Enchanter
+
+The Mana Enchanter works on a plain book only. The book it enchants turns into a [rite](Enchanting_Table.md#rites) of an attunement that names the enchantment. The mana cost is Botania's.
+
+### Gaia spirit
+
+A Gaia spirit set in a [Reactor](Reactor.md)'s bed is a seed catalyst. With terrasteel, a mana diamond and pixie dust in the hopper and the vessel at 1500 to 2000 Tu, it grows more spirit round itself. The seed wears with each batch; its tooltip says how worn it is. A worn seed is reactivated at heat by terrasteel melting over it, when terrasteel is in the hopper. With no seed the reaction does not run.
+
+### Relic swords
+
+The Terra Blade, Thundercaller and Starcaller convert to modular swords with a [relic](Relics.md) blade.
+
+- **Beam** (Terra Blade): a full-strength swing sends the blow down the line of sight at the first other creature within 15 blocks, for 70% of the wielder's attack damage. It costs 100 mana each swing.
+- **Stars** (Starcaller): a blow, or a swing at a block with a creature within 6 blocks of it, calls a star on the creature every 12 ticks for half the wielder's attack damage, double one time in four. It costs 20 mana each.
+- **Arc** (Thundercaller): a blow jumps to creatures beside the target.
+
+Beam and Stars take mana from the wielder's mana items; with none they do nothing. The weapon does not wear. Botania's relic damage counts as magic. The lexicon carries entries on the three blocks, the rites, the seed, the relic blades and the armor.
+
+## Occultism
+
+**Optional.** With Occultism installed, materials, one ritual item, one sensor and longer dowsing reach exist.
+
+- **Iesnium** and **Spirit-Attuned Crystal** count as materials. Iesnium is not magnetic. The crystal carries **Dowse reach**: a dowsing needle made of it reaches further. Datura and Demon's Dream are [potion](Brewing_Stand.md) herbs. Occultism's silver ingot, nugget and dust count as [Silver](Silver.md); its otherstone and otherworld wood count as materials.
+- A modular tool with a part made of an Occultism material, iesnium tools among them, uncovers otherworld blocks as Occultism's own tools do.
+- Netherite dust smelts to nothing: Occultism's smelting and blasting of netherite dust into ingots or scrap is disabled.
+- **Matrix Tally** is a [sensor](Sensors.md) beside a storage actuator or an accessor linked to a storage controller. Channel 0 is the share of item types used, channel 1 the share of total capacity used, and channels 2 to 15 switch on as the types fill. It counts and does not say what is stored.
+- The **Bound Resonator Crystal** is a [resonator](Resonator.md) crystal a little better than the best plain one, with the Dowse reach perk. A ritual makes it: a Foliot crafts it with a bound Foliot book, a Spirit-Attuned Crystal, an iesnium ingot and two silver fine wires. It is also made at the [Engineering Table](Engineering_Table.md) with a galvanometer in place of the spirit.
+- Occultism's spirits, familiars and golems count as the body types that suit them, as other mobs do. The Dictionary of Spirits carries entries on the Matrix Tally, the Bound Resonator, silver and iesnium, and machine deliveries.
+
+The Matrix Tally is made at the Engineering Table with a screwdriver and two screws, from two Otherstone, a Spirit-Attuned Gem, two Fine Silver Wire and a Galvanometer. The Bound Resonator Crystal is made at the Engineering Table with no screws, from a Spirit-Attuned Crystal, an iesnium ingot, two Fine Silver Wire and a Galvanometer. These recipes exist only with Occultism installed.
+
+## Apotheosis and the Apothic mods
+
+**Optional.** Apotheosis, Apothic Enchanting, Apothic Attributes and Apothic Spawners each add to the [Enchanting Table](Enchanting_Table.md), [Anvil](Anvil.md) and [Brewing Stand](Brewing_Stand.md) when installed.
+
+### The enchanting table
+
+With Apothic Enchanting installed, the Feedback Enchanting Table replaces Apothic's two tables. It reads the room's Apothic stats from the shelves:
+
+- **Eterna** gives power. Above 30 it raises the top level of an exact rite, so levels beyond 5 are possible.
+- **Quanta** widens the judging band of the pen.
+- **Arcana** raises how far a part can be written over its capacity. Overload still costs flaws.
+- A **filtering shelf** holding rites supplies no stats and hides those effects. A **library** in the table's ring holds, for each enchantment an attunement names, a rite of that effect at the quality a book of that level gives.
+
+The screen prints the room's Eterna, Quanta, Arcana and Clues in its lower right corner. With 2 Clues it also shows the aim of the chosen effect, with 3 the level it can reach in that room.
+
+The **Raven Enchanting Table** takes its room from three dials on its screen (Eterna, Quanta and Arcana) and takes rites from shelves as the table does.
+
+Crafted from an Enchanting Table, two Apotheosis God-Fused Pearls, an Apotheosis Gem-Fused Slate and three obsidian, with the slate on top, the pearls either side of the table and the obsidian in the bottom row. The recipe exists only with Apotheosis installed.
+
+### Infusion
+
+The table has a second tab, **Infusion**. Seat any item and write the word **infusion** with the pen; a clean word runs Apothic's infusion recipe on the item. The experience cost rises with the Eterna the recipe asks for, and no lapis is used. A faltering word, or a room that has weakened since, spends the experience and keeps the item.
+
+### Attunements
+
+Four attunements exist for Apothic enchantments:
+
+- **Lore** (Knowledge of the Ages): what the part kills and the ore it breaks drop more experience, up to double.
+- **Fury** (Berserker's Fury): each blow lands harder and costs the holder a little health, and stops at the last point. On a cutter head, wheel or bit it cuts deeper and loads the machine more.
+- **Felling** (Chainsaw): a log it cuts brings down the logs joined to it, each costing a point of wear. It also acts on a cutter head, wheel or bit.
+- **Chromatic**: the part's name cycles through colors.
+
+Other Apothic enchantments are attunements too: Crescendo of Bolts is **Echo**, Growth Serum and Nature's Blessing **Bloom**, Tempting **Bait**, Stable Footing **Cling**, Reflective Defenses **Grudge**, Rebounding and Shield Bash **Impulse**, Life Mending **Mend**, Miner's Fervor **Momentum**, Endless Quiver **Reservoir**, and Boon of the Earth, Scavenger and Worker Exploitation **Yield**. Icy Thorns is a mirror reading of **Heat**.
+
+**Virtual enchantment levels** granted by Apotheosis affixes and gems act on a modular item as attunements on the part where the effect does most good. They are not written.
+
+A **Rite offering** recipe takes a rite, an Apothic Warden Tendril or Infused Breath, and an amethyst shard, and returns the rite at a higher quality.
+
+### Anvil tomes
+
+In the [Anvil](Anvil.md)'s Repair tab, a **Scrap Tome** or **Improved Scrap Tome** in the material slot destroys an attuned part or tool and returns half its attunements, rounded up, as rites. An **Extraction Tome** returns all of them as rites and keeps the item stripped. Each rite comes at the lowest quality that holds the level, so a round trip does not gain.
+
+### Affixes, gems and salvage
+
+- Affixes, sockets and gems ride the item's primary part through take-apart and rebuild.
+- Apothic's smithing upgrades apply at Feedback's smithing bench, and its sized upgrade recipes that turn one tier into another are disabled.
+- Salvaging an affixed item returns rarity material only, and vanilla tools and armor have no salvage rows. A hammer blow on a gem gives gem dust at the Engineering Table.
+- Guns are a loot category, with three affixes (Nimble, Marksman's and Steady, giving movement speed, crit chance and knockback resistance on the holder) and one gem, the Gunsmith's, for crit chance. They change the holder, not the gun's figures.
+
+Crafted from a rite, a Warden Tendril or Infused Breath, and an amethyst shard. The recipe exists only with Apothic Enchanting installed.
+
+### Spawners and potions
+
+- A tool with an **Intact** reading lifts a spawner out whole. A kill by a tool with a **Mark** reading leaves the creature's spawn egg at a low chance per level. The spawner's redstone control rune takes a Redstone Emitter, so a [Controller](Controller.md) can drive a spawner from a sensor.
+- Seven nodes join the [potion map](Brewing_Stand.md#potion-effects): Absorption and Mining Fatigue from vanilla, and Sundering, Knowledge, Vitality, Grievous and Flying from Apothic Attributes. A bottle of one effect also stands in where another mod's recipe asks for the matching vanilla potion, and three bottles of one effect over blaze powder make an Apotheosis potion charm.
+
+## Hex Casting
+
+**Optional.** With Hex Casting installed:
+
+- **Slate** counts as a mineral, a little softer than deepslate, covering Hex's slate block, bricks, small bricks, tiles and pillar, and counts as stone. **Edified Wood** is purple wood, ordinary fuel; Hex's edified logs and planks count as it.
+- Hex's **amethyst dust** counts as Amethyst dust at **28 mB**, a fifth of a shard. A shard is **144 mB** and an amethyst block **576 mB**, the four shards it is packed from.
+- Hex's Directrix recipe takes a Fill Gauge where it asks for a comparator and a Feedback Observer where it asks for an observer, along with the vanilla items.
 
 ## Other mods
 
