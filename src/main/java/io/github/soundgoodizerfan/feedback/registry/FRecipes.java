@@ -128,6 +128,11 @@ public class FRecipes {
             POTION_CHARM = SERIALIZERS.register("potion_charm",
                     () -> new SimpleCraftingRecipeSerializer<>(io.github.soundgoodizerfan.feedback.compat.apotheosis.PotionCharmCraftingRecipe::new));
 
+    /** A rite refined by an Apothic offering and an amethyst shard (compat/apotheosis); the recipe file carries the {@code mod_loaded} condition. */
+    public static final DeferredHolder<RecipeSerializer<?>, SimpleCraftingRecipeSerializer<io.github.soundgoodizerfan.feedback.compat.apotheosis.RiteOfferingRecipe>>
+            RITE_OFFERING = SERIALIZERS.register("rite_offering",
+                    () -> new SimpleCraftingRecipeSerializer<>(io.github.soundgoodizerfan.feedback.compat.apotheosis.RiteOfferingRecipe::new));
+
     /** Three items of one XP-conducting material in a row -> XP wire in that material. */
     public static final DeferredHolder<RecipeSerializer<?>, SimpleCraftingRecipeSerializer<io.github.soundgoodizerfan.feedback.machine.xp.XpWireRecipe>>
             XP_WIRE = SERIALIZERS.register("xp_wire",

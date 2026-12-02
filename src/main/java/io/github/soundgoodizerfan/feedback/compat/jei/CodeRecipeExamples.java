@@ -59,6 +59,7 @@ final class CodeRecipeExamples {
         crafting.addExtension(io.github.soundgoodizerfan.feedback.process.JarFillRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
         crafting.addExtension(io.github.soundgoodizerfan.feedback.modular.engineering.ModularCraftingRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
         crafting.addExtension(io.github.soundgoodizerfan.feedback.compat.apotheosis.PotionCharmCraftingRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
+        crafting.addExtension(io.github.soundgoodizerfan.feedback.compat.apotheosis.RiteOfferingRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
         crafting.addExtension(io.github.soundgoodizerfan.feedback.modular.engineering.ModularSwapRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
     }
 
@@ -230,6 +231,14 @@ final class CodeRecipeExamples {
             List<ItemStack> blaze = List.of(new ItemStack(net.minecraft.world.item.Items.BLAZE_POWDER));
             out.add(holder("potion_charm", List.of(blaze, blaze, blaze, List.of(bottle), List.of(bottle), List.of(bottle), blaze, blaze, blaze), 3, 3, List.of(made)));
         }
+
+        // Rite offering (Apothic Enchanting): a rite, a warden tendril or infused breath, an amethyst shard.
+        var tendril = net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse("apothic_enchanting:warden_tendril"));
+        var breath = net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse("apothic_enchanting:infused_breath"));
+        if (tendril.isPresent() && breath.isPresent())
+            out.add(holder("rite_offering", List.of(List.of(io.github.soundgoodizerfan.feedback.modular.attunement.Rites.of(Feedback.id("edge"), 0.5f)),
+                    List.of(new ItemStack(tendril.get()), new ItemStack(breath.get())), List.of(new ItemStack(net.minecraft.world.item.Items.AMETHYST_SHARD))), 3, 1,
+                    List.of(io.github.soundgoodizerfan.feedback.modular.attunement.Rites.of(Feedback.id("edge"), 0.5f + io.github.soundgoodizerfan.feedback.compat.apotheosis.RiteOfferingRecipe.GAIN))));
 
         // Levitation sleeve: a plate and a rod of one diamagnetic material.
         List<ItemStack> sleevePlates = new ArrayList<>(), sleeveRods = new ArrayList<>(), sleeves = new ArrayList<>();
