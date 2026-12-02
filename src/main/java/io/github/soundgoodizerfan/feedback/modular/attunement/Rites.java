@@ -70,6 +70,11 @@ public final class Rites {
         return Math.min(ModularTuning.RITE_MAX_LEVEL, level);
     }
 
+    /** The lowest quality at which a rite lets {@code level} be written (the inverse of {@link #maxLevel}). */
+    public static float qualityFor(int level) {
+        return level <= 1 ? 0.1f : BANDS[Math.min(level - 2, BANDS.length - 1)];
+    }
+
     /** A rite of {@code effect} at {@code quality}. */
     public static ItemStack of(ResourceLocation effect, float quality) {
         ItemStack stack = new ItemStack(FModular.RITE.get());
@@ -85,9 +90,13 @@ public final class Rites {
     // --- the room ---------------------------------------------------------------------------------
 
     /** What stands around a table: its enchanting power and the best quality it holds of each effect. Read when the screen opens, never per tick. */
-    public record Library(int power, Map<ResourceLocation, Float> rites) {
+    public record Library(int power, Map<ResourceLocation, Float> rites, Room room) {
 
         public static final Library NONE = new Library(0, Map.of());
+
+        public Library(int power, Map<ResourceLocation, Float> rites) {
+            this(power, rites, Room.NONE);
+        }
 
         public static final StreamCodec<RegistryFriendlyByteBuf, Library> STREAM_CODEC = StreamCodec.of(
                 (buf, l) -> {
@@ -97,20 +106,33 @@ public final class Rites {
                         buf.writeResourceLocation(id);
                         buf.writeFloat(q);
                     });
+                    Room.STREAM_CODEC.encode(buf, l.room);
                 },
                 buf -> {
                     int power = buf.readVarInt(), n = buf.readVarInt();
                     Map<ResourceLocation, Float> rites = new HashMap<>();
                     for (int i = 0; i < n; i++)
                         rites.put(buf.readResourceLocation(), buf.readFloat());
-                    return new Library(power, rites);
+                    return new Library(power, rites, Room.STREAM_CODEC.decode(buf));
                 });
 
-        /** The highest level that can be written of {@code effect} here: a shelved rite's, at least 1 for a starter, else 0 (none: it cannot be attempted). */
+        /** The highest level that can be written of {@code effect} here: a shelved rite's, at least 1 for a starter, else 0 (none: it cannot be attempted, or a filtering shelf hides it). A room of high Eterna lets an exact rite go past the ordinary top. */
         public int top(Attunements.Effect effect) {
+            // The infusion tab's word is always attemptable; what it needs is the recipe's, shown by the screen.
+            if (effect.id().equals(io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicInfusion.ID))
+                return 1;
+            if (room.hidden().contains(effect.id()))
+                return 0;
             Float quality = rites.get(effect.id());
             int level = quality == null ? 0 : maxLevel(quality);
+            if (level >= ModularTuning.RITE_MAX_LEVEL)
+                level += room.extraLevels();
             return effect.starter() ? Math.max(1, level) : level;
+        }
+
+        /** What the room adds to the write ceiling over an element's capacity (Arcana). */
+        public int writeHeadroom() {
+            return ModularTuning.ATTUNE_WRITE_OVER + room.arcana() * ModularTuning.ROOM_ARCANA_OVER / 100;
         }
 
         /** The room's power as a share of a fully fitted one, 0 to 1. */
@@ -123,16 +145,72 @@ public final class Rites {
             return 1f - ModularTuning.RITE_POWER_COST_CUT * fitted();
         }
 
-        /** What an effect's band is scaled by: wider in a fitted room, so the word may miss by more. */
+        /** What an effect's band is scaled by: wider in a fitted room (and by Quanta), so the word may miss by more. */
         public float bandFactor() {
-            return 1f + ModularTuning.RITE_POWER_BAND_GAIN * fitted();
+            return 1f + ModularTuning.RITE_POWER_BAND_GAIN * fitted() + ModularTuning.ROOM_QUANTA_BAND * room.quanta() / 100f;
+        }
+    }
+
+    /**
+     * The room's Apothic Enchanting stats, all zero without that mod (see {@code ApothicRoom}): Eterna (0-100; the first 30 are power), Quanta
+     * (0-100, widens the judging band, no chance in it), Arcana (0-100, headroom over a part's capacity), Clues, and the effects a filtering shelf hides.
+     */
+    public record Room(int eterna, int quanta, int arcana, int clues, java.util.Set<ResourceLocation> hidden, boolean raven) {
+
+        public static final Room NONE = new Room(0, 0, 0, 0, java.util.Set.of(), false);
+
+        public Room(int eterna, int quanta, int arcana, int clues, java.util.Set<ResourceLocation> hidden) {
+            this(eterna, quanta, arcana, clues, hidden, false);
+        }
+
+        public static final StreamCodec<RegistryFriendlyByteBuf, Room> STREAM_CODEC = StreamCodec.of(
+                (buf, r) -> {
+                    buf.writeVarInt(r.eterna);
+                    buf.writeVarInt(r.quanta);
+                    buf.writeVarInt(r.arcana);
+                    buf.writeVarInt(r.clues);
+                    buf.writeVarInt(r.hidden.size());
+                    r.hidden.forEach(buf::writeResourceLocation);
+                    buf.writeBoolean(r.raven);
+                },
+                buf -> {
+                    int eterna = buf.readVarInt(), quanta = buf.readVarInt(), arcana = buf.readVarInt(), clues = buf.readVarInt(), n = buf.readVarInt();
+                    java.util.Set<ResourceLocation> hidden = new java.util.HashSet<>();
+                    for (int i = 0; i < n; i++)
+                        hidden.add(buf.readResourceLocation());
+                    return new Room(eterna, quanta, arcana, clues, hidden, buf.readBoolean());
+                });
+
+        /** This room with {@code more} effects hidden as well. */
+        public Room hiding(java.util.Set<ResourceLocation> more) {
+            if (more.isEmpty())
+                return this;
+            java.util.Set<ResourceLocation> all = new java.util.HashSet<>(hidden);
+            all.addAll(more);
+            return new Room(eterna, quanta, arcana, clues, all, raven);
+        }
+
+        /** Levels past the ordinary top an exact rite reaches: one for every {@link ModularTuning#ROOM_ETERNA_PER_LEVEL} of Eterna above 30. */
+        public int extraLevels() {
+            return Math.max(0, (eterna - 30) / ModularTuning.ROOM_ETERNA_PER_LEVEL);
+        }
+
+        /** The highest level a write can reach in this room. */
+        public int ceiling() {
+            return ModularTuning.RITE_MAX_LEVEL + extraLevels();
         }
     }
 
     /** Reads the shelves around the table at {@code table}: the vanilla ring of positions (a transmitter block between), power from the block tags, rites from chiseled bookshelves. */
     public static Library scan(Level level, BlockPos table) {
+        return scan(level, table, null);
+    }
+
+    /** As {@link #scan(Level, BlockPos)}, Eterna read for {@code player} (their attribute limits it); null reads the table's own. */
+    public static Library scan(Level level, BlockPos table, net.minecraft.world.entity.player.Player player) {
         int power = 0;
         Map<ResourceLocation, Float> rites = new HashMap<>();
+        java.util.Set<ResourceLocation> shelved = new java.util.HashSet<>();
         for (BlockPos offset : EnchantingTableBlock.BOOKSHELF_OFFSETS) {
             BlockPos at = table.offset(offset);
             if (level.getBlockState(at).is(io.github.soundgoodizerfan.feedback.registry.FBlocks.DEBUG_SHELF.get())) {
@@ -144,14 +222,26 @@ public final class Rites {
             if (!level.getBlockState(table.offset(offset.getX() / 2, offset.getY(), offset.getZ() / 2)).is(BlockTags.ENCHANTMENT_POWER_TRANSMITTER))
                 continue;
             power += Math.round(level.getBlockState(at).getEnchantPowerBonus(level, at));
+            // An Apothic library standing in the ring is a shelf of rites, one per enchantment it holds.
+            io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicRoom.libraryRites(level.getBlockEntity(at)).forEach((id, q) -> rites.merge(id, q, Math::max));
             if (level.getBlockEntity(at) instanceof ChiseledBookShelfBlockEntity shelf)
                 for (int slot = 0; slot < ChiseledBookShelfBlockEntity.MAX_BOOKS_IN_STORAGE; slot++) {
                     Rite rite = of(shelf.getItem(slot));
-                    if (rite != null)
+                    // A filtering shelf (Apothic Enchanting) hides what it holds: its rites name the effects that are not offered, and supply nothing.
+                    if (rite != null && io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicRoom.filtering(level.getBlockState(at)))
+                        shelved.add(rite.effect());
+                    else if (rite != null)
                         rites.merge(rite.effect(), rite.quality(), Math::max);
                 }
         }
-        return new Library(power, rites);
+        Room room = io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicRoom.read(level, table, player).hiding(shelved);
+        if (level.getBlockState(table).getBlock() instanceof io.github.soundgoodizerfan.feedback.modular.enchant.RavenEnchantingTableBlock
+                && level.getBlockEntity(table) instanceof io.github.soundgoodizerfan.feedback.modular.enchant.EnchantingTableBlockEntity raven)
+            // The raven table's dials stand in for the shelves' stats.
+            room = new Room(raven.dial(0), raven.dial(1), raven.dial(2), room.clues(), room.hidden(), true);
+        if (room.eterna() > 0)
+            power = Math.max(power, Math.min(ModularTuning.RITE_POWER_FULL, room.eterna() / 2));
+        return new Library(power, rites, room);
     }
 
     // --- vanilla ----------------------------------------------------------------------------------
@@ -162,9 +252,9 @@ public final class Rites {
     }
 
     /** The attunement a vanilla enchantment is named by, if one is. */
-    private static Optional<Attunements.Effect> effectOf(ResourceLocation enchantment) {
+    public static Optional<Attunements.Effect> effectOf(ResourceLocation enchantment) {
         for (Attunements.Effect e : Attunements.known().values())
-            if (e.books().contains(enchantment))
+            if (e.books().contains(enchantment) || e.mirrorBooks().contains(enchantment))
                 return Optional.of(e);
         return Optional.empty();
     }
@@ -193,6 +283,17 @@ public final class Rites {
         float spread = best.max() <= 1 ? 1f : (best.level() - 1f) / (best.max() - 1f);
         float quality = Math.min(ModularTuning.RITE_BOOK_QUALITY_CAP, ModularTuning.RITE_FOUND_QUALITY + ModularTuning.RITE_BOOK_QUALITY_SPREAD * spread);
         return Optional.of(of(best.effect().id(), quality));
+    }
+
+    /**
+     * The rite a stored enchantment of {@code level} (out of {@code max}) stands for, as the effect and quality: the same middling quality an enchanted
+     * book of it gives ({@link #fromBook}), empty when no attunement names it. Used for shelves that hold enchantments as numbers (Apothic's library).
+     */
+    public static Optional<Map.Entry<ResourceLocation, Float>> riteOf(ResourceLocation enchantment, int level, int max) {
+        return effectOf(enchantment).map(e -> {
+            float spread = max <= 1 ? 1f : (level - 1f) / (max - 1f);
+            return Map.entry(e.id(), Math.min(ModularTuning.RITE_BOOK_QUALITY_CAP, ModularTuning.RITE_FOUND_QUALITY + ModularTuning.RITE_BOOK_QUALITY_SPREAD * spread));
+        });
     }
 
     /** Vanilla weights within this of the rarest count as equally rare. */
@@ -235,6 +336,8 @@ public final class Rites {
             Attunements.Effect effect = id == null ? null : effectOf(id).orElse(null);
             if (effect == null)
                 continue;
+            // An enchantment the effect stands for on its mirror side is written reversed, on the parts the mirror acts on.
+            boolean mirrored = effect.mirrorBooks().contains(id) && !effect.books().contains(id);
             int best = -1, bestScore = Integer.MIN_VALUE;
             for (int i = 0; i < out.size(); i++) {
                 ModularDesign.Part p = out.get(i);
@@ -242,9 +345,9 @@ public final class Rites {
                 Material m = materials.get(p.material());
                 if (role == null || m == null)
                     continue;
-                Attunements.Behaviour b = effect.on(role.name(), role.cls(), false);
+                Attunements.Behaviour b = effect.on(role.name(), role.cls(), mirrored);
                 if (b == null || p.measures().attuned().containsKey(effect.key())
-                        || AttunementField.fit(p.measures().attuned(), effect, 1, m, materials, 0) == 0)
+                        || AttunementField.fit(p.measures().attuned(), effect, mirrored ? -1 : 1, m, materials, 0) == 0)
                     continue;
                 int score = -10 * b.flaw() + ("working_face".equals(role.cls()) ? 5 : 0);
                 if (score > bestScore) {
@@ -254,7 +357,7 @@ public final class Rites {
             }
             if (best >= 0) {
                 ModularDesign.Part p = out.get(best);
-                int level = AttunementField.fit(p.measures().attuned(), effect, entry.getIntValue(), materials.get(p.material()), materials, 0);
+                int level = AttunementField.fit(p.measures().attuned(), effect, mirrored ? -entry.getIntValue() : entry.getIntValue(), materials.get(p.material()), materials, 0);
                 out.set(best, p.withMeasures(p.measures().withAttuned(effect.key(), level)));
             }
         }

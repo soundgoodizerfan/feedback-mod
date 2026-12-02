@@ -35,9 +35,12 @@
   "separation": {
     "reflectivity": 0.1
   },
+  "accepts": {
+    "gem_dust": ["hexcasting:amethyst_dust"]
+  },
   "forms": {
-    "shard": "minecraft:amethyst_shard",
-    "block": "minecraft:amethyst_block",
+    "gem": "minecraft:amethyst_shard",
+    "gem_block": "minecraft:amethyst_block",
     "budding": "minecraft:budding_amethyst",
     "cluster": "minecraft:amethyst_cluster",
     "small_bud": "minecraft:small_amethyst_bud",

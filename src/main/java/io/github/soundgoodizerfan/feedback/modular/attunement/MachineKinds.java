@@ -43,6 +43,9 @@ public final class MachineKinds {
         // A cutting face that cuts deeper moves more per turn and takes more to turn; a padded one the reverse.
         shape("extra_damage", "MbPerRpm", 0.25f, "Load", 0.25f);
         shape("pad", "MbPerRpm", -0.15f, "Load", -0.2f);
+        // A face driven past its comfort (fury) and one that follows the whole grain (fell) both cut deeper per turn and load more.
+        shape("fury", "MbPerRpm", 0.25f, "Load", 0.3f);
+        shape("fell", "MbPerRpm", 0.2f, "Load", 0.2f);
         // A face coupled to fire makes more heat; coupled to cold, less (a chilled winding or rotor).
         shape("ignite_target", "Heat", 0.25f, "CoreLoss", 0.25f, "WindingDrop", 0.25f);
         shape("freeze", "Heat", -0.25f, "CoreLoss", -0.2f, "WindingDrop", -0.2f);

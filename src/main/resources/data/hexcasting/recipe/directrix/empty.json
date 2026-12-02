@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "hexcasting" }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "A": { "item": "hexcasting:charged_amethyst" },
+    "C": [ { "item": "minecraft:comparator" }, { "item": "feedback:fill_gauge" } ],
+    "O": [ { "item": "minecraft:observer" }, { "item": "feedback:observer" } ],
+    "S": { "item": "hexcasting:slate_block" }
+  },
+  "pattern": [
+    "CSS",
+    "OAO",
+    "SSC"
+  ],
+  "result": { "count": 1, "id": "hexcasting:directrix/empty" }
+}

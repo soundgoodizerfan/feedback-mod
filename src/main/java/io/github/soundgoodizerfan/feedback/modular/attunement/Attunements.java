@@ -60,6 +60,7 @@ public final class Attunements extends SimpleJsonResourceReloadListener {
      *               coupling reversed. Empty means no mirror, and a landing below zero is a miss.
      * @param starter needs no rite: it can be attuned to level 1 at any table ({@link Rites}).
      * @param books   the vanilla enchantments this effect stands for: an enchanted book of one is a rite of it, and a vanilla tool carrying one is converted to it.
+     * @param mirrorBooks the enchantments that stand for the mirror side of this effect (icy thorns for a freezing plate): a converted tool carrying one gets the effect written reversed.
      * @param offering the material property research of this effect is about (hardness, toughness, yield, density, melting_point, conductivity or
      *                 specific_heat): an offering must rank at least {@code target} of the way up that property among materials ({@code Researching}).
      * @param aspect  the element a rite of this effect refines to (fire, water, earth, air, light or dark): the grid the rite game is played on keeps cells of it
@@ -72,7 +73,7 @@ public final class Attunements extends SimpleJsonResourceReloadListener {
      *                (potions spec 12.4, 14.9).
      */
     public record Effect(ResourceLocation id, float target, float band, Map<String, Behaviour> roles, Map<String, Behaviour> mirror,
-            java.util.Optional<ResourceLocation> reagent, boolean starter, java.util.List<ResourceLocation> books, java.util.Optional<String> offering,
+            java.util.Optional<ResourceLocation> reagent, boolean starter, java.util.List<ResourceLocation> books, java.util.List<ResourceLocation> mirrorBooks, java.util.Optional<String> offering,
             String aspect, int stages, float drawLevel, AttunementElement element) {
         public static final Codec<Effect> CODEC = RecordCodecBuilder.create(i -> i.group(
                 ResourceLocation.CODEC.fieldOf("id").forGetter(Effect::id),
@@ -83,6 +84,7 @@ public final class Attunements extends SimpleJsonResourceReloadListener {
                 ResourceLocation.CODEC.optionalFieldOf("reagent").forGetter(Effect::reagent),
                 Codec.BOOL.optionalFieldOf("starter", false).forGetter(Effect::starter),
                 ResourceLocation.CODEC.listOf().optionalFieldOf("books", java.util.List.of()).forGetter(Effect::books),
+                ResourceLocation.CODEC.listOf().optionalFieldOf("mirror_books", java.util.List.of()).forGetter(Effect::mirrorBooks),
                 Codec.STRING.optionalFieldOf("offering").forGetter(Effect::offering),
                 Codec.STRING.validate(s -> java.util.Arrays.asList(io.github.soundgoodizerfan.feedback.modular.research.RitePurify.ELEMENT_NAMES).contains(s)
                         ? com.mojang.serialization.DataResult.success(s) : com.mojang.serialization.DataResult.error(() -> "not an element: " + s))

@@ -1,0 +1,74 @@
+{
+  "title": "A colour of its own",
+  "concepts": {
+    "light": {
+      "label": "Light",
+      "traits": [
+        "light",
+        "shine"
+      ]
+    },
+    "hue": {
+      "label": "Hue",
+      "traits": [
+        "shine",
+        "paint"
+      ]
+    },
+    "pigment": {
+      "label": "Pigment",
+      "traits": [
+        "paint",
+        "bright"
+      ]
+    },
+    "sheen": {
+      "label": "Sheen",
+      "traits": [
+        "bright",
+        "blue"
+      ]
+    },
+    "shift": {
+      "label": "Shift",
+      "traits": [
+        "blue",
+        "red"
+      ]
+    },
+    "dye": {
+      "label": "Dye",
+      "traits": [
+        "red",
+        "green"
+      ]
+    },
+    "prism": {
+      "label": "Prism",
+      "traits": [
+        "green",
+        "glow"
+      ]
+    },
+    "glint": {
+      "label": "Glint",
+      "traits": [
+        "glow",
+        "light"
+      ]
+    }
+  },
+  "start": "light",
+  "goal": "shift",
+  "replay": [
+    "You teach the part to give back light a little differently. It turns through colours as it is turned in the hand.",
+    "The part has learned a colour of its own."
+  ],
+  "question": "What does a chromatic rite make the part do?",
+  "options": [
+    "Cut deeper",
+    "Shift through colours without changing how it works",
+    "Glow in the dark"
+  ],
+  "answer": 1
+}

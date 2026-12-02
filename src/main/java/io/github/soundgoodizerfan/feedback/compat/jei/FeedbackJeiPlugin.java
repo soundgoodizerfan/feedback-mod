@@ -469,6 +469,11 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, FModular.CREATIVE_TOOL_TABLE_ITEM.get(), "creative_tool_table");
         info(registration, FModular.BLUEPRINT_TABLE_ITEM.get(), "blueprint_table");
         info(registration, FModular.ENCHANTING_TABLE_ITEM.get(), "enchanting_table");
+        info(registration, FModular.RAVEN_ENCHANTING_TABLE_ITEM.get(), "raven_enchanting_table");
+        // Apothic Enchanting's scrapping and extraction tomes work at the Anvil's Repair tab (AnvilTomes).
+        for (String tome : new String[] {"scrap_tome", "improved_scrap_tome", "extraction_tome"})
+            net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("apothic_enchanting", tome))
+                    .ifPresent(i -> registration.addIngredientInfo(i, Component.translatable("feedback.jei.info.tome_" + (tome.equals("extraction_tome") ? "extraction" : "scrapping"))));
         info(registration, FModular.BLUEPRINT.get(), "modular_blueprint");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FVehicles.ENGINE_ITEM.get(), "engine");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FVehicles.PROPELLER_ITEM.get(), "propeller");
@@ -708,6 +713,17 @@ public class FeedbackJeiPlugin implements IModPlugin {
      */
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
+        // Apothic Enchanting's infusion category: our two tables are where it is done now (theirs are hidden and swapped out).
+        if (io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicInfusion.available()) {
+            try {
+                @SuppressWarnings({"unchecked", "rawtypes"})
+                mezz.jei.api.recipe.RecipeType<?> infusion = mezz.jei.api.recipe.RecipeType.create("apothic_enchanting", "enchanting",
+                        (Class) Class.forName("dev.shadowsoffire.apothic_enchanting.table.infusion.InfusionRecipe"));
+                registration.addRecipeCatalysts(infusion, FModular.ENCHANTING_TABLE_ITEM.get(), FModular.RAVEN_ENCHANTING_TABLE_ITEM.get());
+            } catch (ReflectiveOperationException missing) {
+                Feedback.LOGGER.warn("infusion JEI category not found", missing);
+            }
+        }
         registration.addRecipeCatalysts(GunOptionCategory.TYPE, io.github.soundgoodizerfan.feedback.registry.FModular.ENGINEERING_TABLE_ITEM.get());
         registration.addRecipeCatalysts(ResearchCategory.TYPE, FModular.RESEARCH_TABLE_ITEM.get());
         registration.addRecipeCatalysts(DeformationCategory.TYPE,

@@ -1,0 +1,25 @@
+{
+  "element": "anima",
+  "aspect": "light",
+  "stages": 2,
+  "target": 0.7,
+  "band": 0.09,
+  "roles": {
+    "head": {
+      "kind": "lore",
+      "flaw": 0
+    },
+    "blade": {
+      "kind": "lore",
+      "flaw": 0
+    },
+    "tip": {
+      "kind": "lore",
+      "flaw": 0
+    }
+  },
+  "books": [
+    "apothic_enchanting:knowledge_of_the_ages"
+  ],
+  "offering": "toughness"
+}

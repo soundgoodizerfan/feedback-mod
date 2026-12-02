@@ -125,5 +125,8 @@
       "kind": "slick"
     }
   },
+  "books": [
+    "apothic_enchanting:stable_footing"
+  ],
   "offering": "yield"
 }

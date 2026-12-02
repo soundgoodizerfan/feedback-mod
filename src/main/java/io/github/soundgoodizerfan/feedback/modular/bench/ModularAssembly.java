@@ -221,11 +221,19 @@ public final class ModularAssembly {
                         && io.github.soundgoodizerfan.feedback.weapon.GunHazard.damage(merged.get(used.get(i))) > 0f)
                     hurt = merged.get(used.get(i));
             ItemStack barrel = hurt;
+            // The primary part brings the rarity, affixes, sockets and gems it was taken apart with (Apotheosis; nothing without it).
+            ItemStack primaryPart = ItemStack.EMPTY;
+            for (int i = 0; i < used.size(); i++)
+                if (best.roles[i].equals(type.primary()))
+                    primaryPart = merged.get(used.get(i));
+            final ItemStack primaryCarried = primaryPart;
             Optional<ItemStack> tool = ModularStacks.blank(e.getKey()).filter(stack -> {
                 if (carried != null)
                     stack.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PLATING.get(), carried);
                 if (!barrel.isEmpty())
                     io.github.soundgoodizerfan.feedback.weapon.GunHazard.takeFrom(stack, barrel);
+                if (!primaryCarried.isEmpty())
+                    io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicCarry.takeFrom(stack, primaryCarried);
                 stack.set(FModular.FIT.get(), fit);
                 return ModularStacks.assemble(stack, built, materials, types);
             });

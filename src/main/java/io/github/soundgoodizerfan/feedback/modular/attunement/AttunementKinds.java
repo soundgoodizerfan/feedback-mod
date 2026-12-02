@@ -106,5 +106,9 @@ public final class AttunementKinds {
         RingKinds.register();
         ClingKinds.register();
         GleamKinds.register();
+        LoreKinds.register();
+        FuryKinds.register();
+        FellKinds.register();
+        ChromaKinds.register();
     }
 }
