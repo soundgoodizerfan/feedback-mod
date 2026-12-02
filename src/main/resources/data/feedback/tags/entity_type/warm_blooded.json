@@ -73,6 +73,10 @@
     {
       "id": "aether:valkyrie_queen",
       "required": false
+    },
+    {
+      "id": "#feedback:goety/warm_blooded",
+      "required": false
     }
   ]
 }

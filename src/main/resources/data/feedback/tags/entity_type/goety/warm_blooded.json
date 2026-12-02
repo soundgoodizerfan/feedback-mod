@@ -1,0 +1,141 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "goety:apostle",
+      "required": false
+    },
+    {
+      "id": "goety:warlock",
+      "required": false
+    },
+    {
+      "id": "goety:heretic",
+      "required": false
+    },
+    {
+      "id": "goety:maverick",
+      "required": false
+    },
+    {
+      "id": "goety:reprobate",
+      "required": false
+    },
+    {
+      "id": "goety:crone",
+      "required": false
+    },
+    {
+      "id": "goety:heresiarch",
+      "required": false
+    },
+    {
+      "id": "goety:hostile_zombie_vindicator",
+      "required": false
+    },
+    {
+      "id": "goety:hostile_skeleton_pillager",
+      "required": false
+    },
+    {
+      "id": "goety:pillager_servant",
+      "required": false
+    },
+    {
+      "id": "goety:vindicator_servant",
+      "required": false
+    },
+    {
+      "id": "goety:evoker_servant",
+      "required": false
+    },
+    {
+      "id": "goety:witch_servant",
+      "required": false
+    },
+    {
+      "id": "goety:warlock_servant",
+      "required": false
+    },
+    {
+      "id": "goety:heretic_servant",
+      "required": false
+    },
+    {
+      "id": "goety:maverick_servant",
+      "required": false
+    },
+    {
+      "id": "goety:reprobate_servant",
+      "required": false
+    },
+    {
+      "id": "goety:illager_servant",
+      "required": false
+    },
+    {
+      "id": "goety:black_wolf",
+      "required": false
+    },
+    {
+      "id": "goety:winter_wolf",
+      "required": false
+    },
+    {
+      "id": "goety:stormhound",
+      "required": false
+    },
+    {
+      "id": "goety:hellhound",
+      "required": false
+    },
+    {
+      "id": "goety:hostile_black_wolf",
+      "required": false
+    },
+    {
+      "id": "goety:bear_servant",
+      "required": false
+    },
+    {
+      "id": "goety:polar_bear_servant",
+      "required": false
+    },
+    {
+      "id": "goety:hoglin_servant",
+      "required": false
+    },
+    {
+      "id": "goety:burning_hoglin",
+      "required": false
+    },
+    {
+      "id": "goety:twilight_goat",
+      "required": false
+    },
+    {
+      "id": "goety:ripper",
+      "required": false
+    },
+    {
+      "id": "goety:ripper_servant",
+      "required": false
+    },
+    {
+      "id": "goety:trampler",
+      "required": false
+    },
+    {
+      "id": "goety:trampler_servant",
+      "required": false
+    },
+    {
+      "id": "goety:crusher",
+      "required": false
+    },
+    {
+      "id": "goety:crusher_servant",
+      "required": false
+    }
+  ]
+}

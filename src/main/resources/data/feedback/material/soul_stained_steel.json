@@ -1,0 +1,128 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "malum"
+    }
+  ],
+  "fastener": 3,
+  "color": "#6f6a86",
+  "kind": "metal",
+  "traits": [
+    "alloy"
+  ],
+  "hardness": 18,
+  "density": 7.85,
+  "thermal": {
+    "expansion": 1.2e-05,
+    "melting_point": 1420,
+    "boiling_point": 3120,
+    "cooling_rate": 1.5,
+    "conductivity": 0.01,
+    "oxidation_temperature": 852,
+    "anneal_temperature": 639,
+    "service_temperature": 710,
+    "specific_heat": 0.42,
+    "latent_heat_fusion": 230,
+    "latent_heat_vaporisation": 5500
+  },
+  "mechanical": {
+    "toughness": 55,
+    "ductility": 3,
+    "work_hardening": 1,
+    "yield_strength": 15,
+    "friction": 0.6,
+    "abrasiveness": 0.48
+  },
+  "molten": {
+    "viscosity": 6,
+    "density": 7.06,
+    "shear_thickening": 0
+  },
+  "separation": {
+    "magnetism": 0.7,
+    "reflectivity": 0.15
+  },
+  "electrical": {
+    "conductivity": 0.08,
+    "drop": 0.625,
+    "electrode_potential": 0
+  },
+  "ampacity": 0.3,
+  "corrosion_resistance": 0.8,
+  "forms": {
+    "ingot": "malum:soul_stained_steel_ingot",
+    "nugget": "malum:soul_stained_steel_nugget",
+    "block": "malum:block_of_soul_stained_steel"
+  },
+  "attuning_elements": {
+    "ember": [
+      5,
+      5
+    ],
+    "brine": [
+      5,
+      5
+    ],
+    "loam": [
+      5,
+      5
+    ],
+    "zephyr": [
+      5,
+      5
+    ],
+    "fulgur": [
+      10,
+      10
+    ],
+    "anima": [
+      25,
+      40
+    ],
+    "umbra": [
+      25,
+      40
+    ]
+  },
+  "attuning": {
+    "temperature": 639,
+    "lock": 576,
+    "coercive": 0.35,
+    "loop_width": 0.2,
+    "lag": 9
+  },
+  "toxicity": 0,
+  "perks": {
+    "soul_edge": 1
+  },
+  "accepts": {
+    "sword": [
+      "malum:soul_stained_steel_sword"
+    ],
+    "pickaxe": [
+      "malum:soul_stained_steel_pickaxe"
+    ],
+    "axe": [
+      "malum:soul_stained_steel_axe"
+    ],
+    "shovel": [
+      "malum:soul_stained_steel_shovel"
+    ],
+    "hoe": [
+      "malum:soul_stained_steel_hoe"
+    ],
+    "helmet": [
+      "malum:soul_stained_steel_helmet"
+    ],
+    "chestplate": [
+      "malum:soul_stained_steel_chestplate"
+    ],
+    "leggings": [
+      "malum:soul_stained_steel_leggings"
+    ],
+    "boots": [
+      "malum:soul_stained_steel_boots"
+    ]
+  }
+}

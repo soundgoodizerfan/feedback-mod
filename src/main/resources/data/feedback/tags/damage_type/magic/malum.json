@@ -1,0 +1,81 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "malum:berserker_spirit_impact",
+      "required": false
+    },
+    {
+      "id": "malum:desperate_need_cut",
+      "required": false
+    },
+    {
+      "id": "malum:desperate_need_withdrawal",
+      "required": false
+    },
+    {
+      "id": "malum:hidden_blade_magic_counter",
+      "required": false
+    },
+    {
+      "id": "malum:inverted_heart_propagation",
+      "required": false
+    },
+    {
+      "id": "malum:inverted_heart_retaliation",
+      "required": false
+    },
+    {
+      "id": "malum:karmic",
+      "required": false
+    },
+    {
+      "id": "malum:nitrate",
+      "required": false
+    },
+    {
+      "id": "malum:nitrate_playerless",
+      "required": false
+    },
+    {
+      "id": "malum:rot",
+      "required": false
+    },
+    {
+      "id": "malum:scythe_ascension",
+      "required": false
+    },
+    {
+      "id": "malum:scythe_maelstrom",
+      "required": false
+    },
+    {
+      "id": "malum:scythe_rebound",
+      "required": false
+    },
+    {
+      "id": "malum:sundering_anchor_magic_combo",
+      "required": false
+    },
+    {
+      "id": "malum:unmakers_disdain_combo",
+      "required": false
+    },
+    {
+      "id": "malum:void",
+      "required": false
+    },
+    {
+      "id": "malum:voodoo",
+      "required": false
+    },
+    {
+      "id": "malum:voodoo_playerless",
+      "required": false
+    },
+    {
+      "id": "malum:warlock_spirit_impact",
+      "required": false
+    }
+  ]
+}

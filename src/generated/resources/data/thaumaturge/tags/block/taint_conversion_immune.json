@@ -175,6 +175,10 @@
       "required": false
     },
     "feedback:grinding_wheel",
+    {
+      "id": "feedback:hallowed_gold_pipe",
+      "required": false
+    },
     "feedback:hand_bellows",
     "feedback:hand_crank",
     "feedback:hardened_high_speed_steel_pipe",
@@ -218,6 +222,10 @@
     "feedback:loudspeaker",
     "feedback:magma_head",
     "feedback:magnesium_pipe",
+    {
+      "id": "feedback:malignant_pewter_pipe",
+      "required": false
+    },
     "feedback:manganese_pipe",
     "feedback:manganese_steel_pipe",
     "feedback:market_cross",
@@ -325,6 +333,10 @@
     "feedback:soul_coil",
     "feedback:soul_gauge",
     "feedback:soul_resin_pipe",
+    {
+      "id": "feedback:soul_stained_steel_pipe",
+      "required": false
+    },
     "feedback:spent_fuel_pool",
     "feedback:spent_fuel_rod_pipe",
     "feedback:stainless_steel_pipe",

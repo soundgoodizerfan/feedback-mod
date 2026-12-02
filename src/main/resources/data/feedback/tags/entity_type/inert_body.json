@@ -48,6 +48,10 @@
     {
       "id": "aether:golden_swet",
       "required": false
+    },
+    {
+      "id": "#feedback:goety/inert_body",
+      "required": false
     }
   ]
 }

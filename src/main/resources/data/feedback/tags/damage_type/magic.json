@@ -11,6 +11,10 @@
     {
       "id": "#feedback:magic/goety",
       "required": false
+    },
+    {
+      "id": "#feedback:magic/malum",
+      "required": false
     }
   ]
 }

@@ -13,6 +13,10 @@
     {
       "id": "aether:sun_spirit",
       "required": false
+    },
+    {
+      "id": "#feedback:goety/burning_body",
+      "required": false
     }
   ]
 }
