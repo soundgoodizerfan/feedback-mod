@@ -49,4 +49,4 @@ Heat protection comes from the body and lining. A broken glove does nothing.
 
 ## Granting techniques
 
-Some gear **grants** techniques while worn, the same as buying the node in the [skill tree](Skills.md#skills-from-gear). The [Feedbacker](Special_Loot.md#feedbacker), the [Knuckleblaster](Special_Loot.md#knuckleblaster) and the [Whiplash](Special_Loot.md#whiplash) do so.
+Some gear **grants** techniques while worn, the same as buying the node in the [skill tree](Skills.md#skills-from-gear). The [Feedbacker](Special_Loot.md#feedbacker), the [Knuckleblaster](Special_Loot.md#knuckleblaster) and the [Whiplash](Special_Loot.md#whiplash) do so, and so does the [Deflector Bracer](Special_Loot.md#deflector-bracer), which parries spells.

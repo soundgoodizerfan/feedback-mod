@@ -29,7 +29,7 @@ Each extra target takes the weapon's damage scaled by the swing's charge, as van
 
 Press **G** to open a short window in which a blow aimed at you is turned aside.
 
-**What can parry:** a blade or hammer that isn't broken, in the main hand or else the off hand. A **buckler** parries too (see [Shields](#shields)). A bow, a digging tool, a gun or any other shield does not parry a blow; with the [Return fire](Skills.md#anchor) skill any shield parries projectiles. With a [Feedbacker](Special_Loot.md#feedbacker) worn you can parry bare-handed, and so can a bare hand in a [fighting glove](Combat_Gear.md#glove) (melee blows only). The Feedbacker's window is a fixed **5 ticks** with **20 ticks** of recovery and a 75° cone, and it punches any projectile back at 2.5× its speed.
+**What can parry:** a blade or hammer that isn't broken, in the main hand or else the off hand. A **buckler** parries too (see [Shields](#shields)). A bow, a digging tool, a gun or any other shield does not parry a blow; with the [Return fire](Skills.md#anchor) skill any shield parries projectiles. With a [Feedbacker](Special_Loot.md#feedbacker) worn you can parry bare-handed, and so can a bare hand in a [fighting glove](Combat_Gear.md#glove) (melee blows only). The Feedbacker's window is a fixed **5 ticks** with **20 ticks** of recovery and a 75° cone, and it punches any projectile back at 2.5× its speed. Spells (damage of the magic kind) are parried by the [Deflector Bracer](Special_Loot.md#deflector-bracer) worn with nothing parrying in hand; a weapon parry turns only the solid spell projectiles that a mod marks parryable.
 
 A [tapered blade](Tools_and_Weapons.md#blade-shapes) bends past a parry or a raised shield, and part of its blow lands.
 
@@ -209,7 +209,7 @@ A lit beacon within 20 blocks feeds a Wither: Regeneration and Strength by the b
 
 ## See also
 
-[Skills](Skills.md) · [Combat Gear](Combat_Gear.md) · [Feedbacker](Special_Loot.md#feedbacker) · [Knuckleblaster](Special_Loot.md#knuckleblaster) · [Whiplash](Special_Loot.md#whiplash) · [Grapple](Grapple.md) · [Material Perks](Material_Perks.md) · [Tools and Weapons](Tools_and_Weapons.md) · [Guns](Guns.md) · [Jar Baton](Jar_Baton.md)
+[Skills](Skills.md) · [Combat Gear](Combat_Gear.md) · [Feedbacker](Special_Loot.md#feedbacker) · [Knuckleblaster](Special_Loot.md#knuckleblaster) · [Whiplash](Special_Loot.md#whiplash) · [Deflector Bracer](Special_Loot.md#deflector-bracer) · [Grapple](Grapple.md) · [Material Perks](Material_Perks.md) · [Tools and Weapons](Tools_and_Weapons.md) · [Guns](Guns.md) · [Jar Baton](Jar_Baton.md)
 
 
 ## Better Combat (required)

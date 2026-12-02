@@ -1,12 +1,12 @@
 # Special Loot
 
-Three bracer-slot [combat gear](Combat_Gear.md) pieces, crafted at the [Engineering Table](Engineering_Table.md); you wear one of the three. The Feedbacker and the Knuckleblaster are also found in chests.
+Four bracer-slot [combat gear](Combat_Gear.md) pieces, crafted at the [Engineering Table](Engineering_Table.md); you wear one of the four. The Feedbacker and the Knuckleblaster are also found in chests.
 
 ## Feedbacker
 
 A gauntlet that **punches any projectile back** at whoever sent it, faster than it came. The name comes from the [Feedbacker](https://ultrakill.fandom.com/wiki/Feedbacker) arm in ULTRAKILL.
 
-It is a bracer-slot [combat gear](Combat_Gear.md) piece, so it shares its slot with the [Knuckleblaster](#knuckleblaster) and the [Whiplash](#whiplash). It grants the technique without any skill.
+It is a bracer-slot [combat gear](Combat_Gear.md) piece, so it shares its slot with the [Knuckleblaster](#knuckleblaster), the [Whiplash](#whiplash) and the [Deflector Bracer](#deflector-bracer). It grants the technique without any skill.
 
 ### Where to find it and how to craft it
 
@@ -38,7 +38,7 @@ It has 400 durability. At its last point it stays in the slot and stops granting
 
 A gauntlet for **heavy punches and a shockwave**: one slow blow that hits hard and breaks glass, and a burst that shoves creatures and turns projectiles away from you.
 
-It is a bracer-slot [combat gear](Combat_Gear.md) piece, so it shares its slot with the [Feedbacker](#feedbacker) and the [Whiplash](#whiplash). It grants its techniques without any skill.
+It is a bracer-slot [combat gear](Combat_Gear.md) piece, so it shares its slot with the [Feedbacker](#feedbacker), the [Whiplash](#whiplash) and the [Deflector Bracer](#deflector-bracer). It grants its techniques without any skill.
 
 ### Where to find it and how to craft it
 
@@ -73,7 +73,7 @@ After a shockwave the arm is spent for about **1.9 seconds**.
 
 An arm that throws a **barbed spear on a lanyard** from your wrist, leaving both hands free for a sword or a gun. One press throws it, and the line reels at once.
 
-It is a bracer-slot [combat gear](Combat_Gear.md) piece, so it shares its slot with the [Feedbacker](#feedbacker) and the [Knuckleblaster](#knuckleblaster). It grants its technique without any skill.
+It is a bracer-slot [combat gear](Combat_Gear.md) piece, so it shares its slot with the [Feedbacker](#feedbacker), the [Knuckleblaster](#knuckleblaster) and the [Deflector Bracer](#deflector-bracer). It grants its technique without any skill.
 
 ### How to craft it
 
@@ -109,6 +109,35 @@ The line is the arm's strap, wrought iron, so its rating follows wrought iron's 
 Each throw takes **6 stamina**, wears the arm 1 point and has a short cooldown. At its last point the arm stops working.
 
 The left arm is drawn with a green skin, in first and third person, for you and anyone watching.
+
+## Deflector Bracer
+
+A bracer that **turns spells aside**: a solid spell projectile flies back at its caster, and a beam, aura or curse is negated.
+
+It is a bracer-slot [combat gear](Combat_Gear.md) piece, so it shares its slot with the [Feedbacker](#feedbacker), the [Knuckleblaster](#knuckleblaster) and the [Whiplash](#whiplash). It grants the technique without any skill.
+
+### How to craft it
+
+```recipe
+feedback:deflector_bracer
+```
+
+The bracer comes out with a lead shell and a leather strap.
+
+### Using it
+
+Wear it in the bracer slot and press **G** (parry) with **nothing in your hand that parries**. A window opens for up to 8 ticks in a 160° cone, followed by 24 ticks of recovery. It turns damage of the magic kind, from vanilla and from other mods' spells.
+
+- **A solid spell projectile** that reaches you in the window is sent back along your look at **1.5×** its speed.
+- **A beam, aura or curse** is negated, and its caster is staggered.
+
+### The shell sets the window
+
+How long the window stays open depends on how much magic can take hold in the shell's material, the total of its attunement capacity over all fourteen sides. A shell with none gives the full 8 ticks. The window shortens as the total rises, and a shell with a total of **280 or more** deflects nothing.
+
+### What it costs
+
+A clean deflection takes 1 wear, plus **3 for every point of damage** turned. A spell that cannot be turned, such as a beam, wears it more. At its last point it stays in the slot and stops granting the technique.
 
 ## See also
 
