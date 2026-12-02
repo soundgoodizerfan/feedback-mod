@@ -14,7 +14,9 @@
     "sorter.ItemStackComparatorMixin",
     "goety.RitualStructuresMixin",
     "goety.SoulDiscountMixin",
-    "goety.CauldronFireMixin"
+    "goety.CauldronFireMixin",
+    "goety.BrewCatalystMixin",
+    "goety.GravestoneAnvilMixin"
   ],
   "client": [
     "AdapterRenderMixin",
