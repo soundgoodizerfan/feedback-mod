@@ -177,5 +177,8 @@
       "kind": "meal_release"
     }
   },
-  "offering": "yield"
+  "offering": "yield",
+  "books": [
+    "malum:ascension"
+  ]
 }

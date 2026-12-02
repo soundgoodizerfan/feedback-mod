@@ -41,6 +41,11 @@ public final class StrikePerk implements ModularTrait {
     }
 
     @Override
+    public void onMachineStrike(ServerLevel level, net.minecraft.core.BlockPos at, LivingEntity target, Params params) {
+        onMachineHit(level, target, params);
+    }
+
+    @Override
     public void onMachineHit(ServerLevel level, LivingEntity target, Params params) {
         effect.hit(level, target, null);
     }

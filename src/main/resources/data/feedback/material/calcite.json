@@ -6,7 +6,7 @@
   "hardness": 15,
   "density": 2.71,
   "thermal": {
-    "expansion": 1.2e-5,
+    "expansion": 1.2e-05,
     "melting_point": 825,
     "cooling_rate": 2.24,
     "conductivity": 0.000898,
@@ -35,5 +35,11 @@
     "viscosity": 100,
     "density": 2.44,
     "shear_thickening": 0
+  },
+  "accepts": {
+    "block": [
+      "goety:marble",
+      "goety:cracked_marble"
+    ]
   }
 }

@@ -50,6 +50,11 @@ public interface ModularTrait {
     default void onMachineHit(net.minecraft.server.level.ServerLevel level, LivingEntity target, Params params) {
     }
 
+    /** As {@link #onMachineHit}, told where the machine stands ({@code at}): a trait that works on what is beside the machine overrides this. */
+    default void onMachineStrike(net.minecraft.server.level.ServerLevel level, net.minecraft.core.BlockPos at, LivingEntity target, Params params) {
+        onMachineHit(level, target, params);
+    }
+
     /** The wielder killed something with the item held. */
     default void onKill(LivingDeathEvent event, LivingEntity attacker, ItemStack weapon, Params params) {
     }

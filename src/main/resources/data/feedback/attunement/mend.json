@@ -818,7 +818,8 @@
   },
   "books": [
     "minecraft:mending",
-    "ars_nouveau:mana_regen"
+    "ars_nouveau:mana_regen",
+    "malum:replenishing"
   ],
   "offering": "toughness"
 }

@@ -129,6 +129,10 @@
     {
       "id": "irons_spellbooks:summoned_polar_bear",
       "required": false
+    },
+    {
+      "id": "#feedback:goety/warm_blooded",
+      "required": false
     }
   ]
 }

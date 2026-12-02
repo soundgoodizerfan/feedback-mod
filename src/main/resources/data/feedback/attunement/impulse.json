@@ -411,7 +411,8 @@
   },
   "books": [
     "minecraft:knockback",
-    "minecraft:punch"
+    "minecraft:punch",
+    "goety:velocity"
   ],
   "offering": "yield"
 }

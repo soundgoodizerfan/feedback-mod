@@ -36,6 +36,10 @@ public final class Interop {
             return true;
         if (item == FItems.WARD_GAUGE.get() && !ModList.get().isLoaded(IRONS_SPELLBOOKS))
             return true;
+        if (io.github.soundgoodizerfan.feedback.compat.malum.MalumRegistry.hidden(item))
+            return true;
+        if (io.github.soundgoodizerfan.feedback.compat.goety.GoetyRegistry.hidden(item))
+            return true;
         return thaumaturge(item) && !ModList.get().isLoaded(THAUMATURGE);
     }
 

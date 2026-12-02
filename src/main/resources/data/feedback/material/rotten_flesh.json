@@ -13,5 +13,12 @@
   },
   "hardness": 1,
   "parent": "_kind_animal",
-  "toxicity": 0.6
+  "toxicity": 0.6,
+  "accepts": {
+    "raw": [
+      "malum:rotting_essence",
+      "malum:living_flesh",
+      "malum:blighted_gunk"
+    ]
+  }
 }

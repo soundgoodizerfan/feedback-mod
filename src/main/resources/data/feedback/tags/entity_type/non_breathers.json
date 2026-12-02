@@ -78,6 +78,10 @@
     {
       "id": "irons_spellbooks:cursed_armor_stand",
       "required": false
+    },
+    {
+      "id": "#feedback:goety/non_breathers",
+      "required": false
     }
   ]
 }

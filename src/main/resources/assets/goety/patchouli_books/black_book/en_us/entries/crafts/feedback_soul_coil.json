@@ -1,0 +1,19 @@
+{
+  "name": "A Fire Fed on Souls",
+  "icon": "feedback:soul_coil",
+  "category": "goety:crafts",
+  "sortnum": 21,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "If Soul Energy can raise a corpse, you reasoned, it can surely warm a pot. It can, grudgingly. Cursed wire wound on a firebrick former glows while the Cage beneath it has souls to give; set a vessel or a Witch's Cauldron on top and it will cook. You have burned better fuels. Few of them come from your enemies."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/soul_coil"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "feedback:soul_coil": 0
+  }
+}

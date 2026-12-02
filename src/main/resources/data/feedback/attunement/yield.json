@@ -224,7 +224,9 @@
   "starter": true,
   "books": [
     "minecraft:fortune",
-    "minecraft:looting"
+    "minecraft:looting",
+    "goety:soul_eater",
+    "malum:spirit_plunder"
   ],
   "offering": "yield"
 }

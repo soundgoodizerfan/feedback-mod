@@ -124,6 +124,10 @@
     {
       "id": "irons_spellbooks:cursed_armor_stand",
       "required": false
+    },
+    {
+      "id": "#feedback:goety/inert_body",
+      "required": false
     }
   ]
 }

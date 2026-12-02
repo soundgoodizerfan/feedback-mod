@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    }
+  ],
+  "type": "goety:ritual",
+  "ritual_type": "goety:craft",
+  "craftType": "forge",
+  "activation_item": {
+    "item": "goety:magic_emerald"
+  },
+  "soulCost": 20,
+  "duration": 10,
+  "ingredients": [
+    { "item": "feedback:cursed_metal_plate" },
+    { "item": "feedback:cursed_metal_plate" },
+    { "item": "feedback:silver_fine_wire" },
+    { "tag": "feedback:circuits" }
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:soul_gauge"
+  }
+}
