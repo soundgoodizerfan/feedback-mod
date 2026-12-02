@@ -260,5 +260,8 @@
       "kind": "lag_blow"
     }
   },
-  "offering": "toughness"
+  "offering": "toughness",
+  "books": [
+    "goety:radius"
+  ]
 }

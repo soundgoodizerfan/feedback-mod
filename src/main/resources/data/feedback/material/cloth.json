@@ -8,7 +8,7 @@
   "hardness": 0.5,
   "density": 1.5,
   "thermal": {
-    "expansion": 5e-5,
+    "expansion": 5e-05,
     "cooling_rate": 0.526,
     "conductivity": 1.5e-05,
     "oxidation_temperature": 255,
@@ -29,7 +29,17 @@
     "reflectivity": 0.7
   },
   "accepts": {
-    "cloth": ["thaumaturge:fabric", "#c:cloth"]
+    "cloth": [
+      "thaumaturge:fabric",
+      "#c:cloth",
+      "goety:magic_fabric",
+      "goety:dark_fabric",
+      "goety:occult_fabric",
+      "goety:spirit_fabric",
+      "goety:gale_fabric",
+      "goety:chill_fabric",
+      "goety:unholy_fabric"
+    ]
   },
   "exclude": [
     "foregrip",

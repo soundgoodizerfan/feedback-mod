@@ -7,7 +7,7 @@
   "hardness": 59,
   "density": 2.9,
   "thermal": {
-    "expansion": 7e-6,
+    "expansion": 7e-06,
     "melting_point": 1250,
     "cooling_rate": 2.04,
     "conductivity": 0.000499,
@@ -41,5 +41,22 @@
     "tiles": "minecraft:deepslate_tiles",
     "chiseled": "minecraft:chiseled_deepslate"
   },
-  "toxicity": 0
+  "toxicity": 0,
+  "accepts": {
+    "block": [
+      "goety:crypt_stone"
+    ],
+    "polished": [
+      "goety:crypt_stone_polished"
+    ],
+    "bricks": [
+      "goety:crypt_bricks"
+    ],
+    "chiseled": [
+      "goety:crypt_stone_chiseled"
+    ],
+    "tiles": [
+      "goety:crypt_tiles"
+    ]
+  }
 }

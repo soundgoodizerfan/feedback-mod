@@ -204,5 +204,8 @@
       "flaw": 2
     }
   },
-  "offering": "melting_point"
+  "offering": "melting_point",
+  "books": [
+    "goety:homing"
+  ]
 }

@@ -109,6 +109,9 @@
     "boots": [
       "goety:cursed_knight_boots",
       "goety:cursed_paladin_boots"
+    ],
+    "sword": [
+      "goety:fell_blade"
     ]
   }
 }
