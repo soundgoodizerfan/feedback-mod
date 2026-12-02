@@ -411,7 +411,9 @@
   },
   "books": [
     "minecraft:knockback",
-    "minecraft:punch"
+    "minecraft:punch",
+    "apothic_enchanting:rebounding",
+    "apothic_enchanting:shield_bash"
   ],
   "offering": "yield"
 }

@@ -233,7 +233,8 @@
   },
   "books": [
     "minecraft:sweeping_edge",
-    "minecraft:efficiency"
+    "minecraft:efficiency",
+    "apothic_enchanting:miners_fervor"
   ],
   "offering": "density"
 }

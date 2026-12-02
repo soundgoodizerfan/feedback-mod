@@ -159,7 +159,7 @@ public final class Rites {
     /** The attunement a vanilla enchantment is named by, if one is. */
     private static Optional<Attunements.Effect> effectOf(ResourceLocation enchantment) {
         for (Attunements.Effect e : Attunements.known().values())
-            if (e.books().contains(enchantment))
+            if (e.books().contains(enchantment) || e.mirrorBooks().contains(enchantment))
                 return Optional.of(e);
         return Optional.empty();
     }
@@ -230,6 +230,8 @@ public final class Rites {
             Attunements.Effect effect = id == null ? null : effectOf(id).orElse(null);
             if (effect == null)
                 continue;
+            // An enchantment the effect stands for on its mirror side is written reversed, on the parts the mirror acts on.
+            boolean mirrored = effect.mirrorBooks().contains(id) && !effect.books().contains(id);
             int best = -1, bestScore = Integer.MIN_VALUE;
             for (int i = 0; i < out.size(); i++) {
                 ModularDesign.Part p = out.get(i);
@@ -237,9 +239,9 @@ public final class Rites {
                 Material m = materials.get(p.material());
                 if (role == null || m == null)
                     continue;
-                Attunements.Behaviour b = effect.on(role.name(), role.cls(), false);
+                Attunements.Behaviour b = effect.on(role.name(), role.cls(), mirrored);
                 if (b == null || p.measures().attuned().containsKey(effect.key())
-                        || AttunementField.fit(p.measures().attuned(), effect, 1, m, materials, 0) == 0)
+                        || AttunementField.fit(p.measures().attuned(), effect, mirrored ? -1 : 1, m, materials, 0) == 0)
                     continue;
                 int score = -10 * b.flaw() + ("working_face".equals(role.cls()) ? 5 : 0);
                 if (score > bestScore) {
@@ -249,7 +251,7 @@ public final class Rites {
             }
             if (best >= 0) {
                 ModularDesign.Part p = out.get(best);
-                int level = AttunementField.fit(p.measures().attuned(), effect, entry.getIntValue(), materials.get(p.material()), materials, 0);
+                int level = AttunementField.fit(p.measures().attuned(), effect, mirrored ? -entry.getIntValue() : entry.getIntValue(), materials.get(p.material()), materials, 0);
                 out.set(best, p.withMeasures(p.measures().withAttuned(effect.key(), level)));
             }
         }

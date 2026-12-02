@@ -817,7 +817,8 @@
     }
   },
   "books": [
-    "minecraft:mending"
+    "minecraft:mending",
+    "apothic_enchanting:life_mending"
   ],
   "offering": "toughness"
 }

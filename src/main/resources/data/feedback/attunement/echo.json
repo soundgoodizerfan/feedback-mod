@@ -260,5 +260,8 @@
       "kind": "lag_blow"
     }
   },
+  "books": [
+    "apothic_enchanting:crescendo_of_bolts"
+  ],
   "offering": "toughness"
 }

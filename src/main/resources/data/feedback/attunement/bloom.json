@@ -189,5 +189,9 @@
       "flaw": 1
     }
   },
+  "books": [
+    "apothic_enchanting:growth_serum",
+    "apothic_enchanting:natures_blessing"
+  ],
   "offering": "specific_heat"
 }
