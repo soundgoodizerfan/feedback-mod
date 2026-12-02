@@ -11635,5 +11635,20 @@
   "material.feedback.eldritch_spirit": "Eldritch Spirit",
   "material.feedback.henbane": "Henbane",
   "material.feedback.nightshade": "Nightshade",
-  "material.feedback.frozen_blade": "Frozen Blade"
+  "material.feedback.frozen_blade": "Frozen Blade",
+  "material.feedback.soulstone": "Soulstone",
+  "material.feedback.brilliance": "Brilliance",
+  "material.feedback.blazing_quartz": "Blazing Quartz",
+  "material.feedback.runewood": "Runewood",
+  "material.feedback.soulwood": "Soulwood",
+  "malum.gui.book.entry.feedback.soul_edge": "Metal That Remembers",
+  "malum.gui.book.entry.feedback.soul_edge.description": "The metal, not the blade",
+  "malum.gui.book.entry.page.headline.feedback.soul_edge": "Metal That Remembers",
+  "malum.gui.book.entry.page.text.feedback.soul_edge.1": "I had assumed the striking of souls belonged to the blade I shaped for it. It belongs to the metal. A drill bit, a saw tooth, even a slug of lead jacketed in soulstained steel will find the soul as readily as any scythe. I find this $ione/$ step past comfortable.",
+  "malum.gui.book.entry.page.text.feedback.soul_edge.2": "A machine has no intentions. It shatters all the same. The arcana fall where the victim stood, waiting for a hand or a hopper.",
+  "malum.gui.book.entry.feedback.cast_iron": "On Mundane Iron",
+  "malum.gui.book.entry.feedback.cast_iron.description": "The rougher kind",
+  "malum.gui.book.entry.page.headline.feedback.cast_iron": "On Mundane Iron",
+  "malum.gui.book.entry.page.text.feedback.cast_iron.1": "The common ingot of this land is brittle stuff, heavy with carbon. Soulstone is not particular, and attunes it without complaint. Those who forge say a softer, wrought iron serves for plate and haft; the altar, it seems, prefers the rougher kind.",
+  "malum.gui.book.entry.page.text.feedback.cast_iron.2": "A warning to myself. Offering the altar a suit of iron costs me the whole suit: every plate, every careful marking on it."
 }

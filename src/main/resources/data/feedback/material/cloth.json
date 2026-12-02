@@ -38,7 +38,8 @@
       "goety:spirit_fabric",
       "goety:gale_fabric",
       "goety:chill_fabric",
-      "goety:unholy_fabric"
+      "goety:unholy_fabric",
+      "malum:soulwoven_silk"
     ]
   },
   "exclude": [
