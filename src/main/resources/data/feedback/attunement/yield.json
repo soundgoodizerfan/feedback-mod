@@ -229,5 +229,8 @@
     "apothic_enchanting:scavenger",
     "apothic_enchanting:worker_exploitation"
   ],
+  "mirror_books": [
+    "minecraft:silk_touch"
+  ],
   "offering": "yield"
 }
