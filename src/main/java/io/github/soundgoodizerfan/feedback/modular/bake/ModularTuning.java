@@ -965,9 +965,17 @@ public final class ModularTuning {
     public static final float ATTUNE_CARRY_THERMAL = 0.1f, ATTUNE_CARRY_GLASS = 0.7f;
     /** Rites: the power count that is a fully fitted room (vanilla's best is 15), the share of the XP cost it takes off, how much wider it makes the word's band, and the quality a found or bought rite carries. */
     public static final int RITE_POWER_FULL = 15;
+    /** Apothic Enchanting rooms: Eterna above 30 per extra rite level, the Quanta share of band gain at 100, the Arcana headroom at 100 (placeholders). */
+    public static final int ROOM_ETERNA_PER_LEVEL = 14, ROOM_ARCANA_OVER = 10;
+    public static final float ROOM_QUANTA_BAND = 0.5f;
     public static final float RITE_POWER_COST_CUT = 0.4f, RITE_POWER_BAND_GAIN = 0.5f, RITE_FOUND_QUALITY = 0.5f, RITE_BOOK_QUALITY_SPREAD = 0.3f, RITE_BOOK_QUALITY_CAP = 0.8f;
     /** The most a rite's quality lifts a level to (five bands, as treatise notes read). */
     public static final int RITE_MAX_LEVEL = 5;
+
+    /** The highest level any write can hold: past {@link #RITE_MAX_LEVEL} only while Apotheosis' enchanting (Eterna above 30) is loaded. */
+    public static int riteCeiling() {
+        return io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicRoom.loaded() ? RITE_MAX_LEVEL + 5 : RITE_MAX_LEVEL;
+    }
     /** Flame a handle burns the wielder at when its material has no flame temperature of its own, Tu. */
     public static final float ENCHANT_BURN_FALLBACK_TU = 500f;
     /** Placeholder [OPEN]. The spread of an as-built axis around its aim, as a share of the axis's range: a clean forging, a hand-laid part, and a forging far off its work. */

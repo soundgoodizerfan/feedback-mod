@@ -1,0 +1,41 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#goety:spiders",
+      "required": false
+    },
+    {
+      "id": "#goety:spider_servants",
+      "required": false
+    },
+    {
+      "id": "goety:carrion_maggot",
+      "required": false
+    },
+    {
+      "id": "goety:carrion_fly",
+      "required": false
+    },
+    {
+      "id": "goety:web_spider",
+      "required": false
+    },
+    {
+      "id": "goety:icy_spider",
+      "required": false
+    },
+    {
+      "id": "goety:bone_spider",
+      "required": false
+    },
+    {
+      "id": "goety:brood_mother",
+      "required": false
+    },
+    {
+      "id": "goety:brood_mother_servant",
+      "required": false
+    }
+  ]
+}

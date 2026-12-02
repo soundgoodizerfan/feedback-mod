@@ -1,0 +1,41 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "parent": "_kind_wood",
+  "color": "#8a6a3a",
+  "hardness": 2.5,
+  "density": 0.7,
+  "thermal": {
+    "expansion": 5e-06,
+    "cooling_rate": 1.56,
+    "conductivity": 4.67e-05
+  },
+  "mechanical": {
+    "toughness": 3.8,
+    "yield_strength": 2.5,
+    "abrasiveness": 0.036
+  },
+  "combustion": {
+    "burn_ticks": 750
+  },
+  "corrosion_resistance": 0.45,
+  "molten": {
+    "density": 0.68
+  },
+  "forms": {
+    "livingwood_log": "botania:livingwood_log",
+    "stripped_livingwood_log": "botania:stripped_livingwood_log",
+    "livingwood_wood": "botania:livingwood",
+    "stripped_livingwood_wood": "botania:stripped_livingwood",
+    "livingwood_planks": "botania:livingwood_planks"
+  },
+  "accepts": {
+    "livingwood_log": [
+      "#botania:livingwood_logs"
+    ]
+  }
+}

@@ -4,6 +4,7 @@ package io.github.soundgoodizerfan.feedback.compat;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.registry.FItems;
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -20,6 +21,11 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 public final class Interop {
 
     public static final String THAUMATURGE = "thaumaturge";
+    public static final String ARS_NOUVEAU = "ars_nouveau";
+    public static final String IRONS_SPELLBOOKS = "irons_spellbooks";
+    public static final String OCCULTISM = "occultism";
+    public static final String BOTANIA = "botania";
+    public static final String APOTHIC_ENCHANTING = "apothic_enchanting";
 
     private static Boolean energyMod;
 
@@ -30,7 +36,25 @@ public final class Interop {
     public static boolean hidden(Item item) {
         if (item == FItems.ENERGY_FITTING.get())
             return !energyModPresent();
+        if (arsNouveau(item) && !ModList.get().isLoaded(ARS_NOUVEAU))
+            return true;
+        if (item == FItems.WARD_GAUGE.get() && !ModList.get().isLoaded(IRONS_SPELLBOOKS))
+            return true;
+        if (io.github.soundgoodizerfan.feedback.compat.malum.MalumRegistry.hidden(item))
+            return true;
+        if (io.github.soundgoodizerfan.feedback.compat.goety.GoetyRegistry.hidden(item))
+            return true;
+        if (item == FItems.MATRIX_TALLY.get())
+            return !ModList.get().isLoaded(OCCULTISM);
+        if (item == FItems.MANA_GAUGE.get() || item == FItems.AMPERELLIA.get() || item == FItems.AMPERELLIA_COLLECTOR.get())
+            return !ModList.get().isLoaded(BOTANIA);
+        if (item == FModular.RAVEN_ENCHANTING_TABLE_ITEM.get())
+            return !ModList.get().isLoaded(APOTHIC_ENCHANTING);
         return thaumaturge(item) && !ModList.get().isLoaded(THAUMATURGE);
+    }
+
+    private static boolean arsNouveau(Item item) {
+        return item == FItems.SOURCE_GAUGE.get() || item == FItems.SPELL_RECEIVER.get() || item == FItems.SOURCE_HEARTH.get();
     }
 
     private static boolean thaumaturge(Item item) {

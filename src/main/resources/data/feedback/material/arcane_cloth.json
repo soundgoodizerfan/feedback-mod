@@ -1,0 +1,144 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "color": "#7a4fb0",
+  "kind": "organic",
+  "traits": [
+    "flammable",
+    "fibrous"
+  ],
+  "hardness": 0.5,
+  "density": 1.31,
+  "thermal": {
+    "expansion": 5e-05,
+    "cooling_rate": 0.498,
+    "conductivity": 1e-05,
+    "oxidation_temperature": 570,
+    "melting_point": 250,
+    "specific_heat": 1.36,
+    "latent_heat_fusion": 100,
+    "boiling_point": 500,
+    "latent_heat_vaporisation": 800,
+    "service_temperature": 150
+  },
+  "mechanical": {
+    "yield_strength": 1,
+    "friction": 0.5,
+    "abrasiveness": 0,
+    "toughness": 5
+  },
+  "separation": {
+    "reflectivity": 0.6
+  },
+  "combustion": {
+    "flame_temperature": 650,
+    "burn_ticks": 150,
+    "spread": 0.15
+  },
+  "forms": {
+    "string": "irons_spellbooks:magic_cloth"
+  },
+  "exclude": [
+    "grip",
+    "paper_case"
+  ],
+  "attuning_elements": {
+    "ember": [
+      10,
+      10
+    ],
+    "brine": [
+      10,
+      10
+    ],
+    "loam": [
+      10,
+      10
+    ],
+    "zephyr": [
+      30,
+      15
+    ],
+    "fulgur": [
+      15,
+      10
+    ],
+    "anima": [
+      50,
+      15
+    ],
+    "umbra": [
+      40,
+      15
+    ]
+  },
+  "electrical": {
+    "insulation": "lv"
+  },
+  "corrosion_resistance": 0.4,
+  "toxicity": 0,
+  "molten": {
+    "viscosity": 100,
+    "density": 1.18,
+    "shear_thickening": 0
+  },
+  "conduit": -0.7,
+  "accepts": {
+    "helmet": [
+      "irons_spellbooks:archevoker_helmet",
+      "irons_spellbooks:cryomancer_helmet",
+      "irons_spellbooks:cultist_helmet",
+      "irons_spellbooks:electromancer_helmet",
+      "irons_spellbooks:plagued_helmet",
+      "irons_spellbooks:priest_helmet",
+      "irons_spellbooks:pyromancer_helmet",
+      "irons_spellbooks:shadowwalker_helmet",
+      "irons_spellbooks:wizard_helmet",
+      "irons_spellbooks:wandering_magician_helmet",
+      "irons_spellbooks:pumpkin_helmet"
+    ],
+    "chestplate": [
+      "irons_spellbooks:archevoker_chestplate",
+      "irons_spellbooks:cryomancer_chestplate",
+      "irons_spellbooks:cultist_chestplate",
+      "irons_spellbooks:electromancer_chestplate",
+      "irons_spellbooks:plagued_chestplate",
+      "irons_spellbooks:priest_chestplate",
+      "irons_spellbooks:pyromancer_chestplate",
+      "irons_spellbooks:shadowwalker_chestplate",
+      "irons_spellbooks:wizard_chestplate",
+      "irons_spellbooks:wandering_magician_chestplate",
+      "irons_spellbooks:pumpkin_chestplate"
+    ],
+    "leggings": [
+      "irons_spellbooks:archevoker_leggings",
+      "irons_spellbooks:cryomancer_leggings",
+      "irons_spellbooks:cultist_leggings",
+      "irons_spellbooks:electromancer_leggings",
+      "irons_spellbooks:plagued_leggings",
+      "irons_spellbooks:priest_leggings",
+      "irons_spellbooks:pyromancer_leggings",
+      "irons_spellbooks:shadowwalker_leggings",
+      "irons_spellbooks:wizard_leggings",
+      "irons_spellbooks:wandering_magician_leggings",
+      "irons_spellbooks:pumpkin_leggings"
+    ],
+    "boots": [
+      "irons_spellbooks:archevoker_boots",
+      "irons_spellbooks:cryomancer_boots",
+      "irons_spellbooks:cultist_boots",
+      "irons_spellbooks:electromancer_boots",
+      "irons_spellbooks:plagued_boots",
+      "irons_spellbooks:priest_boots",
+      "irons_spellbooks:pyromancer_boots",
+      "irons_spellbooks:shadowwalker_boots",
+      "irons_spellbooks:wizard_boots",
+      "irons_spellbooks:wandering_magician_boots",
+      "irons_spellbooks:pumpkin_boots"
+    ]
+  }
+}

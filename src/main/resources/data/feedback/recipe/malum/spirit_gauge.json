@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [ { "type": "neoforge:mod_loaded", "modid": "malum" } ],
+  "type": "feedback:engineering",
+  "key": {
+    "P": { "item": "feedback:brass_plate" },
+    "L": { "tag": "feedback:lenses" },
+    "W": { "item": "feedback:silver_fine_wire" },
+    "S": { "item": "malum:refined_soulstone" },
+    "G": { "item": "malum:hallowed_gold_nugget" }
+  },
+  "pattern": [ "PLP", "WSG", "PPP" ],
+  "result": { "count": 1, "id": "feedback:spirit_gauge" },
+  "tool": [ { "ability": "feedback:driver", "wear": 1 } ],
+  "fasteners": { "count": 2, "floor": 1, "forms": [ "screw" ] },
+  "school": "electrical:2"
+}

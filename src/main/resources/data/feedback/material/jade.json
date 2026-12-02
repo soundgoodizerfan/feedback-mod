@@ -2,11 +2,13 @@
   "color": "#5f8f6a",
   "kind": "mineral",
   "abundance": 3.6,
-  "traits": ["gemstone"],
+  "traits": [
+    "gemstone"
+  ],
   "hardness": 65,
   "density": 2.95,
   "thermal": {
-    "expansion": 1e-5,
+    "expansion": 1e-05,
     "melting_point": 1393,
     "cooling_rate": 2.25,
     "conductivity": 0.00125,
@@ -42,5 +44,13 @@
     "crushed",
     "concentrate",
     "tailings"
-  ]
+  ],
+  "accepts": {
+    "gem": [
+      "goety:jade"
+    ],
+    "block": [
+      "goety:jade_block"
+    ]
+  }
 }

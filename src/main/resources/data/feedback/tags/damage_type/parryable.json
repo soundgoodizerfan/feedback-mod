@@ -1,4 +1,13 @@
 {
   "replace": false,
-  "values": []
+  "values": [
+    {
+      "id": "irons_spellbooks:evocation_magic",
+      "required": false
+    },
+    {
+      "id": "#feedback:parryable/goety",
+      "required": false
+    }
+  ]
 }

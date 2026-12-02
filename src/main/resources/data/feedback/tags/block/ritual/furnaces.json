@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:furnace",
+    "minecraft:blast_furnace",
+    "feedback:furnace",
+    "feedback:blast_furnace",
+    "feedback:improved_furnace",
+    "feedback:improved_blast_furnace",
+    "feedback:puddling_furnace",
+    "feedback:annealing_furnace",
+    "feedback:kiln"
+  ]
+}

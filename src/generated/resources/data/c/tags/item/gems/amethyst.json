@@ -1,5 +1,8 @@
 {
   "values": [
-    "feedback:amethyst_gem"
+    {
+      "id": "minecraft:amethyst_shard",
+      "required": false
+    }
   ]
 }

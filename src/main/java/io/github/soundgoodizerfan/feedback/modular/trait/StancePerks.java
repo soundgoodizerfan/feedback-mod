@@ -33,6 +33,8 @@ public final class StancePerks {
     public static final ModularTrait MARKER_SALVAGE = new ModularTrait() { };
     public static final ModularTrait MARKER_VERSATILE = new ModularTrait() { };
     public static final ModularTrait MARKER_RAPPORT = new ModularTrait() { };
+    /** Read by {@code compat/goety/GoetyArmour} through Goety's soul-discount sum; the perk carries the figure. */
+    public static final ModularTrait MARKER_SOUL_DISCOUNT = new ModularTrait() { };
 
     /** Anchor: worn, the wearer is not knocked back. */
     public static final class Anchor implements ModularTrait {

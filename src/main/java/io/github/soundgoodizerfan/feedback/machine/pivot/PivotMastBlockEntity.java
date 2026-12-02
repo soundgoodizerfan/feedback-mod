@@ -391,7 +391,7 @@ public class PivotMastBlockEntity extends RotationNode implements Switchable, Da
             if (damage > 0f && e.hurt(sl.damageSources().generic(), damage)) {
                 wear(damage / ElectricMachineTuning.PIVOT_STRIKE_DAMAGE_PER_ST * 0.1f);
                 // What the head is made of acts as it does in a hand: its blow perks and traits that need no wielder.
-                io.github.soundgoodizerfan.feedback.modular.trait.ModularTraits.machineHit(sl, head.get(), (LivingEntity) e);
+                io.github.soundgoodizerfan.feedback.modular.trait.ModularTraits.machineHit(sl, getBlockPos(), head.get(), (LivingEntity) e);
             }
         }
     }

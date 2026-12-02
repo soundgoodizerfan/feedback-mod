@@ -1,0 +1,28 @@
+{
+  "type": "apotheosis:gem",
+  "weights": {
+    "quality": 0.1,
+    "weight": 60
+  },
+  "bonuses": [
+    {
+      "type": "apotheosis:attribute",
+      "attribute": "apothic_attributes:crit_chance",
+      "gem_class": {
+        "key": "guns",
+        "types": [
+          "feedback:gun"
+        ]
+      },
+      "operation": "add_value",
+      "values": {
+        "cracked": 0.02,
+        "chipped": 0.04,
+        "flawed": 0.06,
+        "normal": 0.08,
+        "flawless": 0.11,
+        "perfect": 0.15
+      }
+    }
+  ]
+}

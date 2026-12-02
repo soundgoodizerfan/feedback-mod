@@ -1,0 +1,12 @@
+{
+  "name": "Unfamiliar Benches",
+  "icon": "minecraft:anvil",
+  "category": "goety:crafts",
+  "sortnum": 22,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Your furnaces, tables and anvils are not those the old notes describe. The ritual does not care who built them, only that the heat, the writing and the iron are there."
+    }
+  ]
+}

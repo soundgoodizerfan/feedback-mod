@@ -224,7 +224,15 @@
   "starter": true,
   "books": [
     "minecraft:fortune",
-    "minecraft:looting"
+    "minecraft:looting",
+    "goety:soul_eater",
+    "malum:spirit_plunder",
+    "apothic_enchanting:boon_of_the_earth",
+    "apothic_enchanting:scavenger",
+    "apothic_enchanting:worker_exploitation"
   ],
-  "offering": "yield"
+  "offering": "yield",
+  "mirror_books": [
+    "minecraft:silk_touch"
+  ]
 }

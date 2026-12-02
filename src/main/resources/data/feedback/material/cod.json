@@ -20,5 +20,13 @@
     }
   },
   "hardness": 1,
-  "parent": "_kind_seafood"
+  "parent": "_kind_seafood",
+  "accepts": {
+    "raw": [
+      "goety:feet_of_frog"
+    ],
+    "cooked": [
+      "goety:cooked_feet_of_frog"
+    ]
+  }
 }

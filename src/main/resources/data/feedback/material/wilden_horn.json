@@ -1,0 +1,76 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "color": "#cfc0a0",
+  "kind": "organic",
+  "hardness": 9,
+  "density": 1.9,
+  "thermal": {
+    "expansion": 1.2e-05,
+    "cooling_rate": 1.32,
+    "conductivity": 9.98e-05,
+    "oxidation_temperature": 600,
+    "service_temperature": 200,
+    "melting_point": 800,
+    "specific_heat": 1.3,
+    "latent_heat_fusion": 200,
+    "boiling_point": 500,
+    "latent_heat_vaporisation": 800
+  },
+  "mechanical": {
+    "toughness": 5,
+    "yield_strength": 5,
+    "friction": 0.5,
+    "abrasiveness": 0.202
+  },
+  "separation": {
+    "reflectivity": 0.5
+  },
+  "forms": {
+    "horn": "ars_nouveau:wilden_horn"
+  },
+  "attuning_elements": {
+    "ember": [
+      10,
+      10
+    ],
+    "brine": [
+      10,
+      10
+    ],
+    "loam": [
+      30,
+      15
+    ],
+    "zephyr": [
+      10,
+      10
+    ],
+    "fulgur": [
+      10,
+      10
+    ],
+    "anima": [
+      40,
+      20
+    ],
+    "umbra": [
+      10,
+      10
+    ]
+  },
+  "exclude": [
+    "paper_case"
+  ],
+  "corrosion_resistance": 0.5,
+  "toxicity": 0,
+  "molten": {
+    "viscosity": 100,
+    "density": 1.71,
+    "shear_thickening": 0
+  }
+}

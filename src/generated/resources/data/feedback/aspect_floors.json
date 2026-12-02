@@ -932,6 +932,36 @@
         "aspect": "thaumaturge:praemunio"
       }
     ],
+    "feedback:black_iron_block": [
+      {
+        "amount": 46,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 90,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:black_iron_ingot": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:black_iron_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:blade": [
       {
         "amount": 3,
@@ -2000,6 +2030,20 @@
         "aspect": "thaumaturge:machina"
       }
     ],
+    "feedback:deflector_bracer": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
     "feedback:depot": [
       {
         "amount": 4,
@@ -2942,6 +2986,20 @@
       {
         "amount": 3,
         "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:hammer_head": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
       }
     ],
     "feedback:hearth": [
@@ -5262,6 +5320,20 @@
         "aspect": "thaumaturge:praemunio"
       }
     ],
+    "feedback:resonator_crystal": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:vitreus"
+      }
+    ],
     "feedback:ring_gear": [
       {
         "amount": 5,
@@ -5570,6 +5642,20 @@
       {
         "amount": 4,
         "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:sickle_head": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:fabrico"
       },
       {
         "amount": 1,

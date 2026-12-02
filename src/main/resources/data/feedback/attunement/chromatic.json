@@ -1,0 +1,49 @@
+{
+  "element": "umbra",
+  "aspect": "light",
+  "stages": 1,
+  "target": 0.5,
+  "band": 0.1,
+  "roles": {
+    "head": {
+      "kind": "tint",
+      "flaw": 0
+    },
+    "blade": {
+      "kind": "tint",
+      "flaw": 0
+    },
+    "tip": {
+      "kind": "tint",
+      "flaw": 0
+    },
+    "plate": {
+      "kind": "tint",
+      "flaw": 0
+    },
+    "lining": {
+      "kind": "tint",
+      "flaw": 0
+    },
+    "studs": {
+      "kind": "tint",
+      "flaw": 0
+    },
+    "handle": {
+      "kind": "tint",
+      "flaw": 0
+    },
+    "grip": {
+      "kind": "tint",
+      "flaw": 0
+    },
+    "barrel": {
+      "kind": "tint",
+      "flaw": 0
+    }
+  },
+  "books": [
+    "apothic_enchanting:chromatic"
+  ],
+  "offering": "specific_heat"
+}

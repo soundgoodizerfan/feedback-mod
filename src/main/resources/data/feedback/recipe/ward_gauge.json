@@ -1,0 +1,42 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "type": "feedback:engineering",
+  "key": {
+    "A": {
+      "item": "irons_spellbooks:arcane_essence"
+    },
+    "W": {
+      "item": "feedback:silver_fine_wire"
+    },
+    "B": {
+      "item": "feedback:brass_plate"
+    }
+  },
+  "pattern": [
+    "BAB",
+    "WWW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:ward_gauge"
+  },
+  "tool": [
+    {
+      "ability": "feedback:driver",
+      "wear": 1
+    }
+  ],
+  "fasteners": {
+    "count": 2,
+    "floor": 1,
+    "forms": [
+      "screw"
+    ]
+  },
+  "school": "electrical:2"
+}

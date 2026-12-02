@@ -40,8 +40,12 @@ final class AnvilRepair {
     }
 
     /** The result of the item and its material, and how many pieces of the material slot it spends; an empty result means nothing is offered. */
-    record Made(ItemStack out, int used) {
+    record Made(ItemStack out, int used, List<ItemStack> extra) {
         static final Made NONE = new Made(ItemStack.EMPTY, 0);
+
+        Made(ItemStack out, int used) {
+            this(out, used, List.of());
+        }
     }
 
     /** {@code name} is what the box holds, or null if the player has not typed (the item keeps its name). */
@@ -49,6 +53,10 @@ final class AnvilRepair {
                      Map<ResourceLocation, ModularType> types) {
         if (item.isEmpty())
             return Made.NONE;
+        // A tome from Apothic Enchanting takes attunements off the part back into rites (scrapping and extraction).
+        Made tome = AnvilTomes.make(item, material);
+        if (tome != null)
+            return tome;
         ItemStack out = item.copy();
         int used = 0;
         if (!material.isEmpty() && item.getCount() == 1) {

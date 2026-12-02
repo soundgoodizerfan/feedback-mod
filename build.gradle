@@ -90,6 +90,24 @@ if (thaumaturgeApi.exists()) {
     logger.warn('\n!!! libs/thaumaturge-api.jar MISSING: this build has NO Thaumaturge integration (wand parts, aspects). Run scripts/build_thaumaturge_api.sh <Thaumaturge source>.\n')
 }
 
+// Ars Nouveau and Iron's Spells 'n Spellbooks, for compat/ars/api and compat/irons/api only. Both are All Rights Reserved with no published API artifact,
+// so a local copy of the release jar sits in libs/ (git-ignored, compileOnly: never committed, never in our jar). Without a jar its package is left out of
+// the build and the rest compiles as before; Feedback reaches those packages only by reflection, when the mod is loaded.
+def arsJar = file('libs/ars_nouveau.jar')
+if (arsJar.exists()) {
+    dependencies { compileOnly files(arsJar) }
+} else {
+    sourceSets.main.java.exclude 'io/github/soundgoodizerfan/feedback/compat/ars/api/**'
+    logger.warn('\n!!! libs/ars_nouveau.jar MISSING: this build has NO Ars Nouveau integration (spell receiver, gauge glyph, guide entries).\n')
+}
+def issJar = file('libs/irons_spellbooks.jar')
+if (issJar.exists()) {
+    dependencies { compileOnly files(issJar) }
+} else {
+    sourceSets.main.java.exclude 'io/github/soundgoodizerfan/feedback/compat/irons/api/**'
+    logger.warn('\n!!! libs/irons_spellbooks.jar MISSING: this build has NO Iron\'s Spells integration (stagger cancels casts, ward gauge).\n')
+}
+
 // Mods we want present in the dev client but never in our jar and never in our
 // published dependencies. FML in a dev run does not scan the runtime classpath for
 // mods, so putting them on it does nothing -- they have to land in the run's mods

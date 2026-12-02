@@ -476,6 +476,16 @@ public class FItems {
     public static final DeferredItem<BlockItem> SCULK_RELAY = ITEMS.registerSimpleBlockItem(FBlocks.SCULK_RELAY);
     public static final DeferredItem<BlockItem> DATA_SENSOR = ITEMS.registerSimpleBlockItem(FBlocks.DATA_SENSOR);
     public static final DeferredItem<BlockItem> AURA_SENSOR = ITEMS.registerSimpleBlockItem(FBlocks.AURA_SENSOR);
+    public static final DeferredItem<BlockItem> WARD_GAUGE = ITEMS.registerSimpleBlockItem(FBlocks.WARD_GAUGE);
+    public static final DeferredItem<BlockItem> SOURCE_GAUGE = ITEMS.registerSimpleBlockItem(FBlocks.SOURCE_GAUGE);
+    public static final DeferredItem<BlockItem> SPELL_RECEIVER = ITEMS.registerSimpleBlockItem(FBlocks.SPELL_RECEIVER);
+    public static final DeferredItem<BlockItem> SOURCE_HEARTH = ITEMS.registerSimpleBlockItem(FBlocks.SOURCE_HEARTH);
+    /** Reads an Occultism storage actuator's fill; interop item, see {@code compat/Interop}. */
+    public static final DeferredItem<BlockItem> MATRIX_TALLY = ITEMS.registerSimpleBlockItem(FBlocks.MATRIX_TALLY);
+    /** Botania interop items; see {@code compat/Interop}. */
+    public static final DeferredItem<BlockItem> MANA_GAUGE = ITEMS.registerSimpleBlockItem(FBlocks.MANA_GAUGE);
+    public static final DeferredItem<BlockItem> AMPERELLIA = ITEMS.registerSimpleBlockItem(FBlocks.AMPERELLIA);
+    public static final DeferredItem<BlockItem> AMPERELLIA_COLLECTOR = ITEMS.registerSimpleBlockItem(FBlocks.AMPERELLIA_COLLECTOR);
     public static final DeferredItem<BlockItem> MEMBRANE_SENSOR = ITEMS.registerSimpleBlockItem(FBlocks.MEMBRANE_SENSOR);
     public static final DeferredItem<BlockItem> RADIATION_SENSOR = ITEMS.registerSimpleBlockItem(FBlocks.RADIATION_SENSOR);
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.machine.xp.XpWireItem> XP_WIRE = ITEMS.register("xp_wire",

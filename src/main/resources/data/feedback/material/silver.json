@@ -46,7 +46,10 @@
     "smite": 1
   },
   "accepts": {
-    "cluster": ["thaumaturge:cluster_silver"]
+    "cluster": ["thaumaturge:cluster_silver"],
+    "ingot": ["occultism:silver_ingot"],
+    "nugget": ["occultism:silver_nugget"],
+    "dust": ["occultism:silver_dust"]
   },
   "forms": {
     "ingot": "feedback:silver_ingot"

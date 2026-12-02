@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "goety:ice_spike",
+      "required": false
+    },
+    {
+      "id": "goety:sword",
+      "required": false
+    },
+    {
+      "id": "goety:spike",
+      "required": false
+    }
+  ]
+}

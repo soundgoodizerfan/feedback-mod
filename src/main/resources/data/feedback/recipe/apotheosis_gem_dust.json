@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "apotheosis" }
+  ],
+  "type": "feedback:engineering",
+  "key": { "G": { "item": "apotheosis:gem" } },
+  "pattern": [ "G" ],
+  "result": { "count": 1, "id": "apotheosis:gem_dust" },
+  "tool": [ { "ability": "feedback:hammer", "wear": 1 } ],
+  "fasteners": { "count": 0, "floor": 1 },
+  "school": "mechanical:1"
+}

@@ -1387,6 +1387,50 @@ public class FBlocks {
                     .mapColor(MapColor.COLOR_PURPLE)
                     .strength(1.5f)
                     .sound(SoundType.METAL)));
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.source.SourceGaugeBlock> SOURCE_GAUGE = BLOCKS.register("source_gauge",
+            () -> new io.github.soundgoodizerfan.feedback.machine.source.SourceGaugeBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .strength(1.5f)
+                    .sound(SoundType.METAL)));
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.source.SpellReceiverBlock> SPELL_RECEIVER = BLOCKS.register("spell_receiver",
+            () -> new io.github.soundgoodizerfan.feedback.machine.source.SpellReceiverBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .strength(1.5f)
+                    .sound(SoundType.METAL)));
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.source.SourceHearthBlock> SOURCE_HEARTH = BLOCKS.register("source_hearth",
+            () -> new io.github.soundgoodizerfan.feedback.machine.source.SourceHearthBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .strength(3.0f)
+                    .sound(SoundType.METAL)
+                    .lightLevel(s -> s.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT) ? 10 : 0)));
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.ward.WardGaugeBlock> WARD_GAUGE = BLOCKS.register("ward_gauge",
+            () -> new io.github.soundgoodizerfan.feedback.machine.ward.WardGaugeBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .strength(1.5f)
+                    .sound(SoundType.METAL)));
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.glow.MatrixTallyBlock> MATRIX_TALLY = BLOCKS.register("matrix_tally",
+            () -> new io.github.soundgoodizerfan.feedback.machine.glow.MatrixTallyBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .strength(1.5f)
+                    .sound(SoundType.METAL)));
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.mana.ManaGaugeBlock> MANA_GAUGE = BLOCKS.register("mana_gauge",
+            () -> new io.github.soundgoodizerfan.feedback.machine.mana.ManaGaugeBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_BLUE)
+                    .strength(1.5f)
+                    .sound(SoundType.METAL)));
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.mana.AmperelliaCollectorBlock> AMPERELLIA_COLLECTOR = BLOCKS.register("amperellia_collector",
+            () -> new io.github.soundgoodizerfan.feedback.machine.mana.AmperelliaCollectorBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_BLUE)
+                    .strength(1.5f)
+                    .sound(SoundType.COPPER)));
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.mana.AmperelliaBlock> AMPERELLIA = BLOCKS.register("amperellia",
+            () -> new io.github.soundgoodizerfan.feedback.machine.mana.AmperelliaBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .noCollission()
+                    .instabreak()
+                    .sound(SoundType.GRASS)
+                    .offsetType(net.minecraft.world.level.block.state.BlockBehaviour.OffsetType.XZ)
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.membrane.MembraneSensorBlock> MEMBRANE_SENSOR = BLOCKS.register("membrane_sensor",
             () -> new io.github.soundgoodizerfan.feedback.machine.membrane.MembraneSensorBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_GRAY)
