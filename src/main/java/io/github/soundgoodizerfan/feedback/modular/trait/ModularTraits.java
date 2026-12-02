@@ -167,6 +167,8 @@ public final class ModularTraits {
         register("salvage", StancePerks.MARKER_SALVAGE);
         register("versatile", StancePerks.MARKER_VERSATILE);
         register("rapport", StancePerks.MARKER_RAPPORT);
+        register("beam", new BotaniaPerks.Beam());
+        register("stars", new BotaniaPerks.Stars());
     }
 
     /**

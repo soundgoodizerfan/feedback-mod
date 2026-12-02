@@ -39,6 +39,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * {@code botania:mana_discount_armor}. The interface is Botania's, so it is answered with a {@link Proxy} over the class found by name; the
  * capability object is {@link ItemCapability#createVoid} on its id (NeoForge interns it, so it is the one Botania registered). Manasteel and
  * elementium give 0.1 with the set, terrasteel 0.2.</li>
+ * <li><b>Manaweave:</b> the cloth set (a plate or lining of manaweave) gives 0.4 and answers {@code botania:mana_proficiency_armor} with the full set.</li>
  * <li><b>Elementium pixies:</b> each worn elementium piece adds its chance (helmet 0.11, chestplate 0.17, leggings 0.15, boots 0.09, as
  * Botania's) to the attribute {@code botania:pixie_spawn_chance}, with or without the set.</li>
  * <li><b>Terrasteel mending:</b> with the full terrasteel set, a hungry (food under 18) and hurt wearer heals 1 every 80 ticks and the helmet
@@ -51,7 +52,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class BotaniaArmor {
 
-    private static final Map<String, Float> DISCOUNT = Map.of("manasteel", 0.1f, "elementium", 0.1f, "terrasteel", 0.2f);
+    private static final Map<String, Float> DISCOUNT = Map.of("manasteel", 0.1f, "elementium", 0.1f, "terrasteel", 0.2f, "manaweave", 0.4f);
     private static final Map<EquipmentSlot, Double> PIXIE = Map.of(EquipmentSlot.HEAD, 0.11, EquipmentSlot.CHEST, 0.17,
             EquipmentSlot.LEGS, 0.15, EquipmentSlot.FEET, 0.09);
     private static final Set<EquipmentSlot> SLOTS = Set.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET);
@@ -63,16 +64,19 @@ public final class BotaniaArmor {
         return ModList.get().isLoaded("botania");
     }
 
-    /** The set a piece belongs to ({@code manasteel}, {@code elementium}, {@code terrasteel}) from its plate's material, or null. */
+    /** The set a piece belongs to ({@code manasteel}, {@code elementium}, {@code terrasteel}, {@code manaweave}) from its plate's or lining's material, or null. */
     public static String setOf(ItemStack stack) {
         if (!(stack.getItem() instanceof ModularArmor))
             return null;
         ModularDesign design = ModularStacks.design(stack);
-        ModularDesign.Part plate = design == null ? null : design.part("plate");
-        if (plate == null || !HostMaterials.of(plate, "botania"))
+        if (design == null)
             return null;
-        String name = plate.material().getPath();
-        return DISCOUNT.containsKey(name) ? name : null;
+        for (String role : new String[]{"plate", "lining"}) {
+            ModularDesign.Part part = design.part(role);
+            if (part != null && HostMaterials.of(part, "botania") && DISCOUNT.containsKey(part.material().getPath()))
+                return part.material().getPath();
+        }
+        return null;
     }
 
     /** The set the wearer has all four pieces of, or null. */
@@ -141,6 +145,19 @@ public final class BotaniaArmor {
                 return set == null ? 0f : DISCOUNT.get(set);
             });
             event.registerItem(capability, (stack, ctx) -> setOf(stack) == null ? null : discount, FModular.HELMET.get());
+            Class<?> prof = Class.forName("org.violetmoon.botania.api.item.capability.ManaProficiencyArmor");
+            ItemCapability proficiency = ItemCapability.createVoid(ResourceLocation.fromNamespaceAndPath("botania", "mana_proficiency_armor"), (Class) prof);
+            Object give = Proxy.newProxyInstance(prof.getClassLoader(), new Class<?>[]{prof}, (proxy, method, args) -> {
+                if (!method.getName().equals("shouldGiveProficiency"))
+                    return switch (method.getName()) {
+                        case "hashCode" -> System.identityHashCode(proxy);
+                        case "equals" -> proxy == args[0];
+                        case "toString" -> "feedback botania proficiency";
+                        default -> null;
+                    };
+                return "manaweave".equals(fullSet((Player) args[2]));
+            });
+            event.registerItem(proficiency, (stack, ctx) -> "manaweave".equals(setOf(stack)) ? give : null, FModular.HELMET.get());
         } catch (ReflectiveOperationException | RuntimeException e) {
             Feedback.LOGGER.warn("botania: could not register the mana discount capability for Feedback helmets", e);
         }

@@ -435,7 +435,11 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         /** Worn: creatures notice the wearer less in the dark. */
         SHROUD,
         /** Held or worn: villagers sell at a lower price. */
-        RAPPORT;
+        RAPPORT,
+        /** A full-strength swing sends a beam of the wielder's blow down the line of sight, paid for in mana from the wielder's mana items (Botania). */
+        BEAM,
+        /** A blow, or a swing at a block beside a creature, calls a star down on it, paid for in mana (Botania). */
+        STARS;
 
         public static final Codec<Perk> CODEC = StringRepresentable.fromEnum(Perk::values);
 
