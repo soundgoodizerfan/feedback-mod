@@ -11662,5 +11662,18 @@
   "message.feedback.spirit_gauge.ward.unknown": "The needle will not settle.",
   "message.feedback.spirit_gauge.ward.none": "You hold no soul ward.",
   "message.feedback.spirit_gauge.ward.thin": "Your soul ward is thin.",
-  "message.feedback.spirit_gauge.ward.firm": "Your soul ward is firm."
+  "message.feedback.spirit_gauge.ward.firm": "Your soul ward is firm.",
+  "material.feedback.cthonic_gold": "Cthonic Gold",
+  "material.feedback.hex_ash": "Hex Ash",
+  "material.feedback.grim_talc": "Grim Talc",
+  "material.feedback.null_slate": "Null Slate",
+  "malum.gui.book.entry.feedback.spirit_gauge": "A Needle for the Unseen",
+  "malum.gui.book.entry.feedback.spirit_gauge.description": "Whole, bare or gone",
+  "malum.gui.book.entry.page.headline.feedback.spirit_gauge": "A Needle for the Unseen",
+  "malum.gui.book.entry.page.text.feedback.spirit_gauge.1": "Confirming that a soul exists requires the highest thaumaturgies, or so I wrote. A sliver of soulstone and a hallowed filament will do it with a needle and a brass case.",
+  "malum.gui.book.entry.page.text.feedback.spirit_gauge.2": "It reads whether a soul is whole, laid bare, or already gone. It does not tell me what to do about any of it. Turned on myself it tells me how thick my ward is, in words and no figures.",
+  "malum.gui.book.entry.feedback.furnaces": "A Quickened Fire",
+  "malum.gui.book.entry.feedback.furnaces.description": "Only what already burns",
+  "malum.gui.book.entry.page.headline.feedback.furnaces": "A Quickened Fire",
+  "malum.gui.book.entry.page.text.feedback.furnaces.1": "My rite of quickening finds nothing to grasp in an engineer's furnace that is cold. Their fire answers to air, fuel and mass. Once it burns, the rite lends it a little warmth, slowly and never past a certain heat. I shall still feed it like everyone else."
 }

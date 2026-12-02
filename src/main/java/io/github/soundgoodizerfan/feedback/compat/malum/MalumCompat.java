@@ -172,6 +172,8 @@ public final class MalumCompat {
     private static final Entry[] ENTRIES = {
             new Entry("feedback.soul_edge", 14, 6, "malum:soul_stained_steel_ingot", 2),
             new Entry("feedback.cast_iron", 14, 9, "minecraft:iron_ingot", 2),
+            new Entry("feedback.spirit_gauge", 17, 6, "feedback:spirit_gauge", 2),
+            new Entry("feedback.furnaces", 17, 9, "minecraft:furnace", 1),
     };
 
     /** Client only, when Malum is loaded: puts Feedback's entries on the Arcana codex screen. Called from {@code Feedback}. */

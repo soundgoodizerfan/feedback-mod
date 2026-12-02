@@ -9,7 +9,7 @@
     "dust"
   ],
   "kind": "crystal",
-  "hardness": 40,
+  "hardness": 70,
   "density": 3,
   "thermal": {
     "expansion": 8e-06,
@@ -26,7 +26,7 @@
   "mechanical": {
     "toughness": 2,
     "friction": 0.4,
-    "abrasiveness": 0.593,
+    "abrasiveness": 0.9,
     "yield_strength": 3
   },
   "separation": {

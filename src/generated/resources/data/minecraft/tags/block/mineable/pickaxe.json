@@ -111,6 +111,14 @@
     "feedback:cryolite_deepslate_ore",
     "feedback:cryolite_loose_rock",
     "feedback:cryolite_ore",
+    {
+      "id": "feedback:cthonic_gold_loose_rock",
+      "required": false
+    },
+    {
+      "id": "feedback:cthonic_gold_pipe",
+      "required": false
+    },
     "feedback:cuprite_deepslate_ore",
     "feedback:cuprite_loose_rock",
     "feedback:cuprite_ore",
@@ -877,6 +885,14 @@
     "feedback:crystal_bank",
     "feedback:crystal_holder",
     "feedback:crystal_rock",
+    {
+      "id": "feedback:cthonic_gold_loose_rock",
+      "required": false
+    },
+    {
+      "id": "feedback:cthonic_gold_pipe",
+      "required": false
+    },
     "feedback:culture_dish",
     "feedback:cuprite_deepslate_ore",
     "feedback:cuprite_loose_rock",
