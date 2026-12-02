@@ -1,4 +1,4 @@
-// 1.21.1	2026-11-29T12:57:35.697763599	Tags for minecraft:item mod id feedback
+// 1.21.1	2026-12-01T20:37:36.740990672	Tags for minecraft:item mod id feedback
 3073a61ba898ee96262dfccbc399f1d5818039eb data/c/tags/item/birdshots/alnico.json
 574ad0a0f2ff288ea1128b7267ecde3cdd2af387 data/c/tags/item/birdshots/aluminium.json
 3b858b2b1f82950d60df7edc28f511d16bcaa4d0 data/c/tags/item/birdshots/aluminium_foam.json
@@ -5115,6 +5115,7 @@ c593c32422e245367b92fec8f57828a0f42c9c3d data/c/tags/item/substrates/smeltery_br
 b919584cd95ab134b1482d084f4fa400f700271c data/c/tags/item/substrates/soul_resin.json
 59a1fab4dde6015772541bba4c4d6176783773ee data/c/tags/item/substrates/synthetic_rubber.json
 2edb5471b59b39a2e5a7e056903f6af4e9ba33db data/c/tags/item/substrates/terracotta.json
+cbd10b4a767cb081b0e7374c3e6adf32cbc0ea0e data/c/tags/item/swage_blocks/acacia.json
 27ffef0a052782390b3ea43c8d3e2485afbd3ebc data/c/tags/item/swage_blocks/alnico.json
 1bc18544f4414caead735afd5312be0ba9190616 data/c/tags/item/swage_blocks/aluminium.json
 99b8d603d0436f7b908d65e466afbc0786881978 data/c/tags/item/swage_blocks/aluminium_foam.json
@@ -5126,6 +5127,7 @@ b0d5293f142c99033a2cf9d208a06b7c47ec70bc data/c/tags/item/swage_blocks/antimony.
 78001e5810184481d7d3a577a237c973db7473f5 data/c/tags/item/swage_blocks/bell_metal.json
 2b53f4a24be797e089f41c773918a99b80c53981 data/c/tags/item/swage_blocks/beryllium.json
 b7abe95d7f05e6c5b9f211dbdf1c52930b78c902 data/c/tags/item/swage_blocks/beryllium_copper.json
+de1667906c1f61869646dfb7227a7b689d30802d data/c/tags/item/swage_blocks/birch.json
 6d263f4b8dd4a4153f40ac7f90c9a8ae33527524 data/c/tags/item/swage_blocks/bismuth.json
 61d902d64a37bf339b72b809c59f77cc144e1ff5 data/c/tags/item/swage_blocks/black_steel.json
 2b7c62769f1f268140271b1acf16b316df238e2a data/c/tags/item/swage_blocks/brass.json
@@ -5134,6 +5136,7 @@ ce7fa232a5a96489a767474cd1f3089081d0643b data/c/tags/item/swage_blocks/breeder_r
 f96ebc728d8fbe0e39dc9dfa048be0172fab9592 data/c/tags/item/swage_blocks/cadmium.json
 d3b79467b82da3296e6dce18bf2494abf6894ce0 data/c/tags/item/swage_blocks/cast_netherite.json
 b8f9fe712736cf7e044f8c416f2d78e0f4fc6077 data/c/tags/item/swage_blocks/cermet.json
+ff3038d043d7fa74c08691ce46cfe9012c717cb0 data/c/tags/item/swage_blocks/cherry.json
 a0a9ed437641da1268378029b3d69cd3b23c2c62 data/c/tags/item/swage_blocks/chromium.json
 ff8cf886b4a9021c125d7e0042fa8f7d573c8a0c data/c/tags/item/swage_blocks/cobalt.json
 619e3af1fbca298a5f3daf3475f69529e6bf9a25 data/c/tags/item/swage_blocks/constantan.json
@@ -5141,6 +5144,7 @@ ff8cf886b4a9021c125d7e0042fa8f7d573c8a0c data/c/tags/item/swage_blocks/cobalt.js
 93fef48f277a1ad16dacba33aed3d24c1e71cf65 data/c/tags/item/swage_blocks/cupronickel.json
 b012cc4e44eca4622359d1ca3c85097498f30221 data/c/tags/item/swage_blocks/cursium.json
 5fb7ac7387ec38dab4a0d95138305942cba4b2dc data/c/tags/item/swage_blocks/dark_metal.json
+3a655471dbfaa8b684a388c274b0408ccc591929 data/c/tags/item/swage_blocks/dark_oak.json
 cc223bf6ae909c988b2fcc5129208292227b6139 data/c/tags/item/swage_blocks/duralumin.json
 10fb6bcf1f6d86c6e6180ff5a97425c1c96f4c5d data/c/tags/item/swage_blocks/electrum.json
 82d491d117d8dadb9d050bcabf2ca3e6ea94d2f1 data/c/tags/item/swage_blocks/enriched_fuel_rod.json
@@ -5150,6 +5154,7 @@ e5cf3516638bd326e99b3c8d8c22d7e7f573d0df data/c/tags/item/swage_blocks/gallium.j
 9d1d835a86b99c8b2836cd0aea924d35c7c1d39c data/c/tags/item/swage_blocks/gold.json
 5420a3ea82fe00a57652159f039c54723f397b90 data/c/tags/item/swage_blocks/gold_amalgam.json
 3fb89f306b95a38b3f723f2811f77aef92e02bbe data/c/tags/item/swage_blocks/gravitite.json
+d6289d5453912945e62a1ab53ae306a1491d1d9f data/c/tags/item/swage_blocks/greatwood.json
 ee49f9349d511a7c0bc9d9fe02cca453ee80b3a6 data/c/tags/item/swage_blocks/hardened_high_speed_steel.json
 ba9aacf0f4dcd2e077ac944655e6a3b3d414d21c data/c/tags/item/swage_blocks/hardened_steel.json
 6e4c6c6591add216c980b326ac9d6eb1f1e3b303 data/c/tags/item/swage_blocks/high_speed_steel.json
@@ -5159,17 +5164,20 @@ a3790c68d95aa166b4f03e0954f8e18753d5667e data/c/tags/item/swage_blocks/invar.jso
 710fbf08176fc67841355651b783cfbb81905b1f data/c/tags/item/swage_blocks/iridium.json
 7b66da99fc9d77c8617709d83e9ee84913889907 data/c/tags/item/swage_blocks/iron.json
 216229da247366ed441ecaa6454bf6b442588c63 data/c/tags/item/swage_blocks/iron_bloom.json
+cdc819ec39410a3159ad3d16391b3a35b5d49bd4 data/c/tags/item/swage_blocks/jungle.json
 e0f5e61678340c8e1e2c1f212185c6abf14d0ebb data/c/tags/item/swage_blocks/lead.json
 525898ec95baaba4e72ba635bcb4bfbfe75a7f44 data/c/tags/item/swage_blocks/lithium.json
 db2eaac5abaf133ae7d06fe923225f114526ca16 data/c/tags/item/swage_blocks/magnesium.json
 3c5fcd374355dd2de3e1c9986e984a3173307faa data/c/tags/item/swage_blocks/manganese.json
 7634c6d7983f7eaa685b95ab5d0cde4723271e79 data/c/tags/item/swage_blocks/manganese_steel.json
+4b64f65f678914059ffd2c22fc46eca0dea2e495 data/c/tags/item/swage_blocks/mangrove.json
 a1942491e346521cf05aee7c3cde9832563155ce data/c/tags/item/swage_blocks/mercury.json
 ccc357143a62c3285cb6aa756fdec40c623ecbee data/c/tags/item/swage_blocks/molybdenum.json
 8d344e70cc86af1cf5a6cc86a454ec731314eb21 data/c/tags/item/swage_blocks/netherite.json
 a2c84fb0bb7b76fd5684e928a590de4db575ac09 data/c/tags/item/swage_blocks/netherite_blend.json
 338075cfaad6848cc56d57bf897a1113207556de data/c/tags/item/swage_blocks/nichrome.json
 90931b55ef4cbdc3d7c5b0be9d3d1f42ed366c65 data/c/tags/item/swage_blocks/nickel.json
+621a0d00926451287fc0f5d9977d1201397888e4 data/c/tags/item/swage_blocks/oak.json
 a17b79b5a053164f2ca2441b8d7a905cd7c25efc data/c/tags/item/swage_blocks/osmium.json
 83b8be2a830e034eb8bf79f930622d9366432de6 data/c/tags/item/swage_blocks/palladium.json
 17e9348556afc6e9bff5b79e4a8a324b3966ba9d data/c/tags/item/swage_blocks/pewter.json
@@ -5186,10 +5194,12 @@ e384ffbbf2046ff8cb7ad29b16ed9448cbbc49ab data/c/tags/item/swage_blocks/redstone_
 b93cd0e9b643a0a1c9a019b61a7dbed44c236b0e data/c/tags/item/swage_blocks/rhenium.json
 eab68ad89b4fb7d35d3b32e2f7ccaca093b69225 data/c/tags/item/swage_blocks/shakudo.json
 55527000cdfa06c04aeecffbf5ecda2e4c4814a8 data/c/tags/item/swage_blocks/silver.json
+acd5f205b9462538fbeea089c4f4dfc34ce82de0 data/c/tags/item/swage_blocks/silverwood.json
 5e8c84131f47797c8b47c8d6578cb64d07f46f7a data/c/tags/item/swage_blocks/sodium.json
 fd4cb8b82c2144e624807edd1471557b4cf631a2 data/c/tags/item/swage_blocks/solder_free.json
 35d7cd1a480aab253bdeaf1af7ba7b8e53be40cc data/c/tags/item/swage_blocks/solder_leaded.json
 28746853663d29d8e9e7d5ef51305972b7832bb3 data/c/tags/item/swage_blocks/spent_fuel_rod.json
+d71f96e4b7aca9f37e41c0129198b4981bc1654a data/c/tags/item/swage_blocks/spruce.json
 cad9e02b716ce3bcfe8e04b438516b454c243dbf data/c/tags/item/swage_blocks/stainless_steel.json
 f3235743ac34faad9993b0584e8858b794c60d42 data/c/tags/item/swage_blocks/steel.json
 b50bd7642cb74361f40dcd1ba4fde75aaf018334 data/c/tags/item/swage_blocks/stellite.json
@@ -5248,6 +5258,7 @@ fc4ffbb8437bcd7b113c5c732e4fdb8504ce0be4 data/c/tags/item/swage_blocks/uranium_d
 ca63259c3bbc6c573d00a542451d7321e116ff71 data/c/tags/item/swage_blocks/vanadium.json
 cc2cd190de9b17e7adeecd08fea0f2ce2551b965 data/c/tags/item/swage_blocks/void_metal.json
 12932922ce2685d5e18602e9c0403e895774f377 data/c/tags/item/swage_blocks/witherite.json
+6e9ac5decfdb5977950a3ff1a23e493fcb7fe7cb data/c/tags/item/swage_blocks/wood.json
 f61ac3b202d8e4938a220fff21c2e57a206ca6e8 data/c/tags/item/swage_blocks/woods_metal.json
 e1b27d65be69e6b5c4eb41fb5d5cef43839d1fa8 data/c/tags/item/swage_blocks/wrought_iron.json
 d2f3acd54afc70d6fdd5762b1cc4bd9b91fc5581 data/c/tags/item/swage_blocks/zinc.json

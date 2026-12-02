@@ -1,5 +1,15 @@
 {
   "values": {
+    "feedback:acacia_swage_block": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:herba"
+      }
+    ],
     "feedback:air_intake": [
       {
         "amount": 3,
@@ -874,6 +884,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:birch_swage_block": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:herba"
+      }
+    ],
     "feedback:bismuth_block": [
       {
         "amount": 53,
@@ -1412,6 +1432,16 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:cherry_swage_block": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:herba"
+      }
+    ],
     "feedback:chromium_block": [
       {
         "amount": 44,
@@ -1916,6 +1946,16 @@
       {
         "amount": 2,
         "aspect": "thaumaturge:vinculum"
+      }
+    ],
+    "feedback:dark_oak_swage_block": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:herba"
       }
     ],
     "feedback:data_connector": [
@@ -3264,6 +3304,16 @@
         "aspect": "thaumaturge:fabrico"
       }
     ],
+    "feedback:jungle_swage_block": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:herba"
+      }
+    ],
     "feedback:kiln": [
       {
         "amount": 6,
@@ -3654,6 +3704,16 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:mangrove_swage_block": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:herba"
       }
     ],
     "feedback:market_cross": [
@@ -4136,6 +4196,16 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:oak_swage_block": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:herba"
       }
     ],
     "feedback:optical_glass_block": [
@@ -5820,6 +5890,16 @@
       {
         "amount": 3,
         "aspect": "thaumaturge:praemunio"
+      }
+    ],
+    "feedback:spruce_swage_block": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:herba"
       }
     ],
     "feedback:stainless_steel_block": [

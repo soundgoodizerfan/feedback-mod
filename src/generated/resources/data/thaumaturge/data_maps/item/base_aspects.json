@@ -20678,6 +20678,16 @@
         "aspect": "thaumaturge:herba"
       }
     ],
+    "feedback:greatwood_swage_block": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:herba"
+      }
+    ],
     "feedback:ground_hardened_steel": [
       {
         "amount": 5,
@@ -40797,6 +40807,16 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:herba"
+      }
+    ],
+    "feedback:silverwood_swage_block": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:herba"
       }
     ],
@@ -73189,6 +73209,16 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:herba"
+      }
+    ],
+    "feedback:wood_swage_block": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:herba"
       }
     ],
