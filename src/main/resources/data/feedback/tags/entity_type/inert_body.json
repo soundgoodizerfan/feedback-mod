@@ -152,6 +152,14 @@
     {
       "id": "occultism:mercy_goat",
       "required": false
+    },
+    {
+      "id": "botania:gaia_guardian",
+      "required": false
+    },
+    {
+      "id": "botania:pixie",
+      "required": false
     }
   ]
 }

@@ -21,6 +21,10 @@
     {
       "id": "occultism:afrit_wild",
       "required": false
+    },
+    {
+      "id": "botania:pink_wither",
+      "required": false
     }
   ]
 }
