@@ -21,7 +21,8 @@
     "recipes": [
       "feedback:grapple",
       "feedback:combat_gear",
-      "feedback:whiplash"
+      "feedback:whiplash",
+      "feedback:deflector_bracer"
     ]
   }
 }

@@ -366,6 +366,8 @@ public class FCreativeTabs {
                 io.github.soundgoodizerfan.feedback.combat.punch.PunchTuning.HEAVY_PUNCH));
         out.accept(gear(FItems.WHIPLASH, "wrought_iron", "wrought_iron", 0f, 0f,
                 io.github.soundgoodizerfan.feedback.combat.whip.WhipTuning.WHIPLASH));
+        out.accept(gear(FItems.DEFLECTOR_BRACER, "lead", "leather", 0f, 0.2f,
+                io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning.MAGIC_DEFLECT));
         // Ammunition, simple to advanced: the empty magazine, a loaded one, a round, a shotgun shell.
         out.accept(new ItemStack(FWeapons.MAGAZINE_ITEM.get()));
         ItemStack loaded = new ItemStack(FWeapons.MAGAZINE_ITEM.get());

@@ -165,6 +165,16 @@ public class FItems {
                                     io.github.soundgoodizerfan.feedback.combat.whip.WhipTuning.WHIPLASH)),
                             io.github.soundgoodizerfan.feedback.combat.gear.GearKind.BRACER),
                     new Item.Properties()),
+            DEFLECTOR_BRACER = ITEMS.registerItem("deflector_bracer",
+                    props -> new io.github.soundgoodizerfan.feedback.combat.gear.GearItem(props.durability(400)
+                            // The shell decides whether it deflects (attunement capacity); a bare /give is a leather-strapped shell of tempered steel, which holds
+                            // magic and so turns none: the recipe's own stats name the shell that does.
+                            .component(FDataComponents.GEAR.get(), new io.github.soundgoodizerfan.feedback.combat.gear.GearStats(
+                                    Feedback.id("tempered_steel"), Feedback.id("leather"), 0f, 0.2f, 0f, 0f, 0f, 0f))
+                            .component(FDataComponents.GRANTS.get(), java.util.List.of(
+                                    io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning.MAGIC_DEFLECT)),
+                            io.github.soundgoodizerfan.feedback.combat.gear.GearKind.BRACER),
+                    new Item.Properties()),
             BACK_PIECE = ITEMS.registerItem("back_piece",
                     props -> new io.github.soundgoodizerfan.feedback.combat.gear.GearItem(props, io.github.soundgoodizerfan.feedback.combat.gear.GearKind.BACK),
                     new Item.Properties());

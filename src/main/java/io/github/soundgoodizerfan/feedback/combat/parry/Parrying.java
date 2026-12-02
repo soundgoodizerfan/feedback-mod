@@ -77,6 +77,10 @@ public final class Parrying {
             recovery = ParryTuning.FEEDBACKER_RECOVERY;
             hand = io.github.soundgoodizerfan.feedback.combat.punch.Punching.hand(player); // the left arm, where the gauntlet is worn
             io.github.soundgoodizerfan.feedback.weapon.HeatPellets.punch(player); // or the wielder's own slow heat pellets
+        } else if (!MagicDeflection.worn(player).isEmpty()) {
+            window = MagicDeflection.window(MagicDeflection.worn(player)) + CombatGear.of(player).windowTicks();
+            recovery = ParryTuning.DEFLECT_RECOVERY;
+            hand = io.github.soundgoodizerfan.feedback.combat.punch.Punching.hand(player);
         } else
             return;
         io.github.soundgoodizerfan.feedback.weapon.CoinShot.punch(player); // a parry sends the flipper's own coin back up
@@ -192,6 +196,9 @@ public final class Parrying {
                 || CombatState.of(defender).phase() != CombatPhase.PARRY_ACTIVE)
             return;
         DamageSource source = event.getSource();
+        // A deflector bracer turns any spell, whatever mod it comes from, in its own cone; it never reads a weapon.
+        if (magic(source) && deflect(event, defender, source))
+            return;
         // A bullet arrives as a plain attack by the shooter; read as melee it would stagger and shove the
         // shooter. Only the gauntlet turns a bullet (catchBullet); a weapon parry lets it through.
         if (GunShots.inBullet() || !parryable(source))
@@ -201,7 +208,7 @@ public final class Parrying {
         Vec3 from = direct != null ? direct.position() : source.getSourcePosition();
         if (stats.isEmpty() || from == null || !inCone(defender, from, stats.get().coneHalfDeg())
                 || stats.get().projectilesOnly() && !(direct instanceof Projectile)
-                || stats.get().bare() && (direct instanceof Projectile || source.is(DamageTypeTags.IS_PROJECTILE)))
+                || stats.get().bare() && (direct instanceof Projectile || source.is(DamageTypeTags.IS_PROJECTILE) || source.is(PARRYABLE)))
             return;
         event.setCanceled(true);
         // The window's last tick is the narrow one: Slip and Roll With It only pay there.
@@ -217,6 +224,40 @@ public final class Parrying {
                     .ifPresent(a -> defender.hurt(defender.damageSources().generic(),
                             blow * io.github.soundgoodizerfan.feedback.modular.trait.Flex.through(defender, attacker, weapon, a.params())));
         }
+    }
+
+    /**
+     * The deflector bracer's parry: {@code defender}, in the active window and wearing a bracer whose shell deflects, turns a spell
+     * ({@code #feedback:magic}) aside inside the bracer's cone. A solid body (a spell projectile) goes back along the look at the
+     * redirect speed; a beam, an aura or a curse has no body to turn, so it is negated and, when it was cast by a creature, that
+     * caster is staggered by the spell's own work. The bracer wears with the damage turned.
+     *
+     * @return whether the spell was turned (the event is cancelled)
+     */
+    private static boolean deflect(LivingIncomingDamageEvent event, LivingEntity defender, DamageSource source) {
+        ItemStack bracer = MagicDeflection.worn(defender);
+        if (bracer.isEmpty())
+            return false;
+        Entity direct = source.getDirectEntity();
+        Vec3 from = direct != null ? direct.position() : source.getSourcePosition();
+        if (from == null || !inCone(defender, from, ParryTuning.DEFLECT_CONE_DEG))
+            return false;
+        event.setCanceled(true);
+        CombatState.set(defender, new CombatState(CombatPhase.IDLE, 0, 0, CombatState.of(defender).iFrames()));
+        Rearms.on(defender, Rearm.PARRY);
+        float work = event.getAmount() * ParryTuning.WORK_PER_DAMAGE;
+        if (direct instanceof Projectile projectile)
+            turn(defender, projectile, Math.max(0.5f, (float) projectile.getDeltaMovement().length()) * ParryTuning.REDIRECT_SPEED);
+        else if (source.getEntity() instanceof LivingEntity caster && caster != defender)
+            CombatTicker.stagger(caster, ParryTuning.staggerTicks(new Work(work), ParryTuning.standInMass(caster)), ParryTuning.STAGGER_SLOW);
+        bracer.hurtAndBreak(ModularStacks.cap(bracer, ParryTuning.WEAR_CLEAN + Math.round(event.getAmount() * ParryTuning.DEFLECT_WEAR_PER_DAMAGE)),
+                defender, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
+        if (defender instanceof ServerPlayer player) {
+            CombatCues.everyone(player, FSounds.FEEDBACKER_PARRY.get(), 1f, 1.3f);
+            FeelTuning.LIGHT.fire(player, player.getEyePosition().add(player.getLookAngle()));
+            io.github.soundgoodizerfan.feedback.combat.skill.SkillEarning.parried(defender, source);
+        }
+        return true;
     }
 
     /** Game tick each fighter's Answer guard drops. Server only, same staleness rule as {@link #RIPOSTE_UNTIL}. */
@@ -263,8 +304,29 @@ public final class Parrying {
         CombatCues.everyone(player, FSounds.FEEL_LIGHT.get(), FeelTuning.LIGHT_VOLUME, 1.5f);
     }
 
-    /** Melee, projectile and thrown. Not fire, magic, explosion or a fall: those are not struck at the guard. */
+    /**
+     * Damage types another mod's spells land as a solid body (an ice spike, a flying sword, a bone shard): a weapon parry turns
+     * them like any projectile. Mods list theirs in {@code data/feedback/tags/damage_type/parryable.json} (compat data, optional ids).
+     */
+    public static final net.minecraft.tags.TagKey<net.minecraft.world.damagesource.DamageType> PARRYABLE =
+            net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE, Feedback.id("parryable"));
+
+    /**
+     * All damage that is magic whatever mod it comes from (vanilla magic, {@code #c:is_magic}, and each compat's spell types). A weapon
+     * parry does not turn a beam, an aura or a curse; only a magic deflector may.
+     */
+    public static final net.minecraft.tags.TagKey<net.minecraft.world.damagesource.DamageType> MAGIC =
+            net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE, Feedback.id("magic"));
+
+    /** Whether {@code source} is a spell of any installed mod ({@code #feedback:magic}), solid or not. */
+    public static boolean magic(DamageSource source) {
+        return source.is(MAGIC);
+    }
+
+    /** Melee, projectile and thrown, and a mod's solid spell projectiles ({@link #PARRYABLE}). Not fire, magic, explosion or a fall: those are not struck at the guard. */
     static boolean parryable(DamageSource source) {
+        if (source.is(PARRYABLE))
+            return true;
         if (source.is(DamageTypeTags.IS_FIRE) || source.is(DamageTypeTags.IS_EXPLOSION))
             return false;
         return source.is(DamageTypeTags.IS_PROJECTILE) || source.is(DamageTypes.PLAYER_ATTACK)
