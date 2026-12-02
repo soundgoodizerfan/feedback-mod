@@ -95,6 +95,11 @@ public class Feedback {
             }
         }
 
+        // Goety's events and soul interface: by class name and method handle, so nothing of it is linked (compat/goety).
+        io.github.soundgoodizerfan.feedback.compat.goety.GoetyRegistry.register(modBus);
+        if (net.neoforged.fml.ModList.get().isLoaded("goety"))
+            io.github.soundgoodizerfan.feedback.compat.goety.GoetyHooks.init();
+
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER, io.github.soundgoodizerfan.feedback.robot.RobotConfig.SPEC);
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER, io.github.soundgoodizerfan.feedback.core.NuclearConfig.SPEC, "feedback-nuclear.toml");
         modBus.addListener(io.github.soundgoodizerfan.feedback.robot.RobotTickets::register);

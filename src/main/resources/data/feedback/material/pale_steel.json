@@ -1,0 +1,97 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    }
+  ],
+  "fastener": 3,
+  "color": "#c9d2d8",
+  "kind": "metal",
+  "traits": [
+    "alloy"
+  ],
+  "hardness": 48,
+  "density": 7.8,
+  "thermal": {
+    "expansion": 1.2e-05,
+    "melting_point": 1500,
+    "boiling_point": 3200,
+    "cooling_rate": 1.5,
+    "conductivity": 0.01,
+    "oxidation_temperature": 900,
+    "anneal_temperature": 675,
+    "service_temperature": 750,
+    "specific_heat": 0.42,
+    "latent_heat_fusion": 230,
+    "latent_heat_vaporisation": 5500
+  },
+  "mechanical": {
+    "toughness": 30,
+    "ductility": 3,
+    "work_hardening": 1,
+    "yield_strength": 34,
+    "friction": 0.6,
+    "abrasiveness": 0.48
+  },
+  "molten": {
+    "viscosity": 6,
+    "density": 7.02,
+    "shear_thickening": 0
+  },
+  "separation": {
+    "magnetism": 0,
+    "reflectivity": 0.15
+  },
+  "electrical": {
+    "conductivity": 0.08,
+    "drop": 0.625,
+    "electrode_potential": 0
+  },
+  "ampacity": 0.3,
+  "corrosion_resistance": 0.8,
+  "forms": {
+    "ingot": "goety:pale_steel_ingot",
+    "block": "goety:pale_steel_block"
+  },
+  "attuning_elements": {
+    "ember": [
+      5,
+      5
+    ],
+    "brine": [
+      5,
+      5
+    ],
+    "loam": [
+      10,
+      5
+    ],
+    "zephyr": [
+      5,
+      5
+    ],
+    "fulgur": [
+      10,
+      5
+    ],
+    "anima": [
+      10,
+      20
+    ],
+    "umbra": [
+      20,
+      40
+    ]
+  },
+  "attuning": {
+    "temperature": 675,
+    "lock": 576,
+    "coercive": 0.35,
+    "loop_width": 0.2,
+    "lag": 9
+  },
+  "toxicity": 0,
+  "perks": {},
+  "accepts": {}
+}

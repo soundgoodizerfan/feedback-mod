@@ -431,7 +431,11 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         /** Worn: creatures notice the wearer less in the dark. */
         SHROUD,
         /** Held or worn: villagers sell at a lower price. */
-        RAPPORT;
+        RAPPORT,
+        /** A kill by the wielder yields more soul energy where Goety is present (nothing without it). */
+        SOUL_DRINK,
+        /** Worn: a share of the soul energy a Goety spell costs is not paid, per piece, the level in percent (nothing without Goety). */
+        SOUL_DISCOUNT;
 
         public static final Codec<Perk> CODEC = StringRepresentable.fromEnum(Perk::values);
 

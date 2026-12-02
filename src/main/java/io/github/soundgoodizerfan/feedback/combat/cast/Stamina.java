@@ -103,6 +103,13 @@ public final class Stamina {
         put(p, Math.min(max(p), get(p) + amount), l == null ? 0 : l.lastSpent());
     }
 
+    /** Brings the exact value down to the bar's size after the bar shrank (a lich keeps half its bar). */
+    public static void clampToMax(ServerPlayer p) {
+        Level l = LEVELS.get(p.getUUID());
+        if (get(p) > max(p))
+            put(p, max(p), l == null ? 0 : l.lastSpent());
+    }
+
     private static void put(ServerPlayer p, float value, long lastSpent) {
         LEVELS.put(p.getUUID(), new Level(value, lastSpent));
         int whole = Math.round(value);

@@ -35,6 +35,10 @@
     "feedback:bismuth_pipe",
     "feedback:bitumen_pipe",
     {
+      "id": "feedback:black_iron_pipe",
+      "required": false
+    },
+    {
       "id": "feedback:black_steel_pipe",
       "required": false
     },
@@ -89,10 +93,18 @@
     "feedback:culture_dish",
     "feedback:cupronickel_pipe",
     {
+      "id": "feedback:cursed_metal_pipe",
+      "required": false
+    },
+    {
       "id": "feedback:cursium_pipe",
       "required": false
     },
     "feedback:damper",
+    {
+      "id": "feedback:dark_alloy_pipe",
+      "required": false
+    },
     "feedback:dark_cell",
     {
       "id": "feedback:dark_metal_pipe",
@@ -228,6 +240,10 @@
     "feedback:ore_tap",
     "feedback:oscilloscope",
     "feedback:overspeed_trip",
+    {
+      "id": "feedback:pale_steel_pipe",
+      "required": false
+    },
     "feedback:palladium_pipe",
     "feedback:pallet_rack",
     "feedback:pewter_pipe",
@@ -306,6 +322,8 @@
     "feedback:solder_leaded_pipe",
     "feedback:sorting_station",
     "feedback:soul_campfire",
+    "feedback:soul_coil",
+    "feedback:soul_gauge",
     "feedback:soul_resin_pipe",
     "feedback:spent_fuel_pool",
     "feedback:spent_fuel_rod_pipe",
