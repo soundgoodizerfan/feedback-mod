@@ -1,0 +1,22 @@
+{
+  "name": "botania.entry.feedback_amperellia",
+  "category": "botania:functional_flowers",
+  "icon": "feedback:amperellia",
+  "advancement": "botania:main/mana_pool_pickup_lexicon",
+  "pages": [
+    {
+      "type": "text",
+      "text": "botania.page.feedback_amperellia0"
+    },
+    {
+      "type": "spotlight",
+      "item": "feedback:amperellia",
+      "text": "botania.page.feedback_amperellia1"
+    },
+    {
+      "type": "spotlight",
+      "item": "feedback:amperellia_collector",
+      "text": "botania.page.feedback_amperellia2"
+    }
+  ]
+}

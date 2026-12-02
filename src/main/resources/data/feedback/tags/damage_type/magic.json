@@ -5,6 +5,10 @@
     "minecraft:indirect_magic",
     "minecraft:sonic_boom",
     {
+      "id": "botania:relic_damage",
+      "required": false
+    },
+    {
       "id": "#c:is_magic",
       "required": false
     }

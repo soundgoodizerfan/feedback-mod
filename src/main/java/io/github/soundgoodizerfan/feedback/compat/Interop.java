@@ -21,6 +21,7 @@ public final class Interop {
 
     public static final String THAUMATURGE = "thaumaturge";
     public static final String OCCULTISM = "occultism";
+    public static final String BOTANIA = "botania";
 
     private static Boolean energyMod;
 
@@ -33,6 +34,8 @@ public final class Interop {
             return !energyModPresent();
         if (item == FItems.MATRIX_TALLY.get())
             return !ModList.get().isLoaded(OCCULTISM);
+        if (item == FItems.MANA_GAUGE.get() || item == FItems.AMPERELLIA.get() || item == FItems.AMPERELLIA_COLLECTOR.get())
+            return !ModList.get().isLoaded(BOTANIA);
         return thaumaturge(item) && !ModList.get().isLoaded(THAUMATURGE);
     }
 

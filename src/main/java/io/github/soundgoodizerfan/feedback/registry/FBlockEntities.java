@@ -641,6 +641,15 @@ public class FBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.glow.MatrixTallyBlockEntity>> MATRIX_TALLY =
             BLOCK_ENTITIES.register("matrix_tally", () -> BlockEntityType.Builder
                     .of(io.github.soundgoodizerfan.feedback.machine.glow.MatrixTallyBlockEntity::new, FBlocks.MATRIX_TALLY.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.mana.ManaGaugeBlockEntity>> MANA_GAUGE =
+            BLOCK_ENTITIES.register("mana_gauge", () -> BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.machine.mana.ManaGaugeBlockEntity::new, FBlocks.MANA_GAUGE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.mana.AmperelliaCollectorBlockEntity>> AMPERELLIA_COLLECTOR =
+            BLOCK_ENTITIES.register("amperellia_collector", () -> BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.machine.mana.AmperelliaCollectorBlockEntity::new, FBlocks.AMPERELLIA_COLLECTOR.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.mana.AmperelliaBlockEntity>> AMPERELLIA =
+            BLOCK_ENTITIES.register("amperellia", () -> BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.machine.mana.AmperelliaBlockEntity::new, FBlocks.AMPERELLIA.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.membrane.MembraneSensorBlockEntity>> MEMBRANE_SENSOR =
             BLOCK_ENTITIES.register("membrane_sensor", () -> BlockEntityType.Builder
                     .of(io.github.soundgoodizerfan.feedback.machine.membrane.MembraneSensorBlockEntity::new, FBlocks.MEMBRANE_SENSOR.get()).build(null));

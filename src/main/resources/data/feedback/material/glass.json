@@ -37,6 +37,9 @@
     "reflectivity": 0.08
   },
   "corrosion_resistance": 1,
+  "accepts": {
+    "block": ["botania:managlass", "botania:alfglass"]
+  },
   "forms": {
     "block": "minecraft:glass",
     "pane": "minecraft:glass_pane",

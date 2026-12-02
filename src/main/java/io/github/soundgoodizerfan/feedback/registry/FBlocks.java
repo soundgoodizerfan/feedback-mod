@@ -1392,6 +1392,24 @@ public class FBlocks {
                     .mapColor(MapColor.COLOR_PURPLE)
                     .strength(1.5f)
                     .sound(SoundType.METAL)));
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.mana.ManaGaugeBlock> MANA_GAUGE = BLOCKS.register("mana_gauge",
+            () -> new io.github.soundgoodizerfan.feedback.machine.mana.ManaGaugeBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_BLUE)
+                    .strength(1.5f)
+                    .sound(SoundType.METAL)));
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.mana.AmperelliaCollectorBlock> AMPERELLIA_COLLECTOR = BLOCKS.register("amperellia_collector",
+            () -> new io.github.soundgoodizerfan.feedback.machine.mana.AmperelliaCollectorBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_BLUE)
+                    .strength(1.5f)
+                    .sound(SoundType.COPPER)));
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.mana.AmperelliaBlock> AMPERELLIA = BLOCKS.register("amperellia",
+            () -> new io.github.soundgoodizerfan.feedback.machine.mana.AmperelliaBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .noCollission()
+                    .instabreak()
+                    .sound(SoundType.GRASS)
+                    .offsetType(net.minecraft.world.level.block.state.BlockBehaviour.OffsetType.XZ)
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.membrane.MembraneSensorBlock> MEMBRANE_SENSOR = BLOCKS.register("membrane_sensor",
             () -> new io.github.soundgoodizerfan.feedback.machine.membrane.MembraneSensorBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_GRAY)
