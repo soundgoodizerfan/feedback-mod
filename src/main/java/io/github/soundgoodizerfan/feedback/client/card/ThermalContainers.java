@@ -1,6 +1,6 @@
 // Copyright (C) 2026 soundgoodizerfan
 // SPDX-License-Identifier: GPL-3.0-or-later
-package io.github.soundgoodizerfan.feedback.compat.jei;
+package io.github.soundgoodizerfan.feedback.client.card;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,12 +26,12 @@ import net.neoforged.neoforge.fluids.FluidStack;
  * authored per row, so a new row gets its containers for free. A heating-rate limit rules nothing out, since a gently fired small vessel
  * holds one.
  */
-final class ThermalContainers {
+public final class ThermalContainers {
 
     private ThermalContainers() {
     }
 
-    static List<ItemLike> of(ThermalProcess p) {
+    public static List<ItemLike> of(ThermalProcess p) {
         List<ItemLike> out = new ArrayList<>();
         if (p.freeze().isPresent()) {
             out.add(FItems.CASTING_TABLE.get());

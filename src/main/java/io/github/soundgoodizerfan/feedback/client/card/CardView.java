@@ -27,6 +27,11 @@ public interface CardView {
     /** Everything but the slots and their frames, in card pixels with the origin at the card's top left. */
     void draw(GuiGraphics graphics, int mouseX, int mouseY);
 
+    /** Tooltip lines for a point of the card that is not a slot (card pixels), or none. */
+    default List<Component> tooltipAt(int mouseX, int mouseY) {
+        return List.of();
+    }
+
     /** The card's own name, for a heading above it (the category title). */
     Component heading();
 

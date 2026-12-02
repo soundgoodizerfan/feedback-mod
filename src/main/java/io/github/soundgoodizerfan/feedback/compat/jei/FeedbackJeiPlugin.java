@@ -2,6 +2,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.compat.jei;
 
+import io.github.soundgoodizerfan.feedback.client.card.cards.PartBenchToolCard;
+import io.github.soundgoodizerfan.feedback.client.card.cards.ResearchCard;
+import io.github.soundgoodizerfan.feedback.client.card.cards.BrewingIngredientCard;
+import io.github.soundgoodizerfan.feedback.client.card.cards.PotionShapeCard;
+import io.github.soundgoodizerfan.feedback.client.card.cards.CircuitChainCard;
+import io.github.soundgoodizerfan.feedback.client.card.cards.SeparationCard;
+import io.github.soundgoodizerfan.feedback.client.card.cards.OreProcessingCard;
+import io.github.soundgoodizerfan.feedback.client.card.cards.MinedCard;
+import io.github.soundgoodizerfan.feedback.client.card.cards.PressCard;
 import io.github.soundgoodizerfan.feedback.process.ProcessTuning;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -252,18 +261,18 @@ public class FeedbackJeiPlugin implements IModPlugin {
     private static void registerTables(IRecipeRegistration registration) {
         var materials = io.github.soundgoodizerfan.feedback.process.ClientMaterials.get();
         registration.addRecipes(DeformationCategory.TYPE, ClientDeformations.get());
-        registration.addRecipes(RemovalCategory.TYPE, withCuts(ClientRemovals.get()));
-        registration.addRecipes(ThermalProcessCategory.TYPE, thermalCards());
-        registration.addRecipes(SolderingCategory.TYPE, SolderingCategory.cards(materials));
-        registration.addRecipes(CircuitChainCategory.TYPE, CircuitChainCategory.cards(materials));
-        registration.addRecipes(MaterialStatsCategory.TYPE, MaterialStatsCategory.cards(materials));
-        registration.addRecipes(BrewingIngredientCategory.TYPE, BrewingIngredientCategory.cards(materials));
-        registration.addRecipes(SeparationCategory.TYPE, SeparationCategory.cards(materials));
-        registration.addRecipes(MinedCategory.TYPE, MinedCategory.cards(materials));
-        registration.addRecipes(OreProcessingCategory.TYPE, OreProcessingCategory.cards(materials));
+        registration.addRecipes(RemovalCategory.TYPE, io.github.soundgoodizerfan.feedback.client.card.CardSources.withCuts(ClientRemovals.get()));
+        registration.addRecipes(ThermalProcessCategory.TYPE, io.github.soundgoodizerfan.feedback.client.card.CardSources.thermalCards());
+        registration.addRecipes(SolderingCategory.TYPE, io.github.soundgoodizerfan.feedback.client.card.cards.SolderingCard.cards(materials));
+        registration.addRecipes(CircuitChainCategory.TYPE, CircuitChainCard.cards(materials));
+        registration.addRecipes(MaterialStatsCategory.TYPE, io.github.soundgoodizerfan.feedback.client.card.cards.MaterialStatsCard.cards(materials));
+        registration.addRecipes(BrewingIngredientCategory.TYPE, BrewingIngredientCard.cards(materials));
+        registration.addRecipes(SeparationCategory.TYPE, SeparationCard.cards(materials));
+        registration.addRecipes(MinedCategory.TYPE, MinedCard.cards(materials));
+        registration.addRecipes(OreProcessingCategory.TYPE, OreProcessingCard.cards(materials));
         registration.addRecipes(FuelCategory.TYPE, FuelCategory.cards(materials));
-        registration.addRecipes(PotionShapeCategory.TYPE, PotionShapeCategory.cards(materials));
-        registration.addRecipes(PressCategory.TYPE, pressCards(materials));
+        registration.addRecipes(PotionShapeCategory.TYPE, PotionShapeCard.cards(materials));
+        registration.addRecipes(PressCategory.TYPE, io.github.soundgoodizerfan.feedback.client.card.CardSources.pressCards(materials));
         var examples = new ArrayList<>(ElectronicsCrafting.examples(materials));
         examples.addAll(CodeRecipeExamples.examples(materials));
         registration.addRecipes(RecipeTypes.CRAFTING, examples);
@@ -273,7 +282,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         registration.addRecipes(GunOptionCategory.TYPE, ClientTable.GUN_OPTIONS.get());
         registration.addRecipes(GunBlueprintPoolCategory.TYPE, ClientTable.GUN_BLUEPRINTS.get());
         registration.addRecipes(BuysCategory.TYPE, ClientTable.BUYS.get());
-        registration.addRecipes(ResearchCategory.TYPE, ResearchCategory.cards(ClientTable.RESEARCH.get(),
+        registration.addRecipes(ResearchCategory.TYPE, ResearchCard.cards(ClientTable.RESEARCH.get(),
                 io.github.soundgoodizerfan.feedback.modular.attunement.Attunements.get().effects()));
         registration.addRecipes(OreVeinCategory.TYPE, ClientTable.ORE_VEINS.get());
         registration.addRecipes(BasinCategory.TYPE, ClientTable.BASINS.get());
@@ -863,100 +872,19 @@ public class FeedbackJeiPlugin implements IModPlugin {
         runtime = null;
     }
 
-    /**
-     * A {@code finer} step takes a plate one cut finer, so one entry is two cards: coarse to standard
-     * and standard to fine, each with its cut on the slots. The finest cut has no card.
-     */
-    private static List<Removal> withCuts(List<Removal> removals) {
-        List<Removal> out = new ArrayList<>();
-        for (Removal r : removals) {
-            ItemStack[] accepted = r.input().getItems();
-            if (!r.finer() || accepted.length == 0) {
-                out.add(r);
-                continue;
-            }
-            for (var cut : io.github.soundgoodizerfan.feedback.process.Cut.values()) {
-                if (cut == io.github.soundgoodizerfan.feedback.process.Cut.FINE)
-                    continue;
-                ItemStack result = r.result().copy();
-                result.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.CUT.get(), cut.finer());
-                out.add(new Removal(net.neoforged.neoforge.common.crafting.DataComponentIngredient.of(false,
-                        io.github.soundgoodizerfan.feedback.registry.FDataComponents.CUT.get(), cut, accepted[0].getItem()),
-                        r.work(), r.hardness(), result, r.operation(), r.swarf(), false));
-            }
-        }
-        return out;
-    }
-
-    /**
-     * One card per propellant. The case and bullet slots are every {@code case} and {@code bullet}
-     * form the material table has -- the press accepts any, so the card says any.
-     */
-    private static List<PressCategory.Card> pressCards(Map<ResourceLocation, io.github.soundgoodizerfan.feedback.process.Material> materials) {
-        List<Item> cases = new ArrayList<>(), bullets = new ArrayList<>();
-        materials.forEach((id, m) -> {
-            m.item(id, "case").ifPresent(cases::add);
-            m.item(id, "paper_case").ifPresent(cases::add);
-            for (var shape : io.github.soundgoodizerfan.feedback.weapon.BulletShape.values())
-                m.item(id, shape.form()).ifPresent(bullets::add);
-        });
-        List<PressCategory.Card> cards = new ArrayList<>();
-        materials.forEach((id, m) -> m.propellant().ifPresent(p -> {
-            List<Item> charge = new ArrayList<>(m.items(id).values());
-            if (!charge.isEmpty() && !cases.isEmpty() && !bullets.isEmpty())
-                cards.add(new PressCategory.Card(id, charge, cases, bullets, p.peakPressure().value(), p.burnRate()));
-        }));
-        return cards;
-    }
-
-    /** One tool card per pattern of each modular type and one part card per shape the Tool Table can make. */
+            /** One tool card per pattern of each modular type and one part card per shape the Tool Table can make. */
     private static void registerModular(IRecipeRegistration registration) {
         var types = io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known();
-        List<PartBenchToolCategory.Card> tools = new ArrayList<>();
+        List<PartBenchToolCard> tools = new ArrayList<>();
         types.forEach((id, type) -> {
             if (type.face())
                 return;
             for (int i = 0; i < type.baseForms().size(); i++)
-                tools.add(new PartBenchToolCategory.Card(id, i));
+                tools.add(new PartBenchToolCard(id, i));
         });
         registration.addRecipes(PartBenchToolCategory.TYPE, tools);
         registration.addRecipes(EngineeringCategory.TYPE, EngineeringCategory.generated(types));
         registration.addRecipes(PartBenchPartCategory.TYPE, io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping.options(types));
     }
 
-    /** The authored rows and the pooled cooking recipes, as one list. */
-    private static List<ThermalProcess> thermalCards() {
-        List<ThermalProcess> handAuthored = ClientThermalProcesses.get();
-        List<ThermalProcess> merged = new ArrayList<>(handAuthored);
-        merged.addAll(pooled(handAuthored));
-        return merged;
-    }
-
-    /**
-     * Every vanilla or modded cooking recipe not already claimed by an authored row, as the same one-input rows a vessel runs
-     * ({@link VanillaFallback#allRows}), one card per input item with the shortest hold when several recipes take it.
-     */
-    private static List<ThermalProcess> pooled(List<ThermalProcess> handAuthored) {
-        Minecraft client = Minecraft.getInstance();
-        if (client.level == null)
-            return List.of();
-        Map<Item, ThermalProcess> best = new LinkedHashMap<>();
-        for (ThermalProcess row : VanillaFallback.allRows(client.level)) {
-            ItemStack[] accepted = row.inputs().get(0).getItems();
-            if (accepted.length == 0 || claimed(row, handAuthored))
-                continue;
-            best.merge(accepted[0].getItem(), row, (a, b) -> b.requiredTpu() < a.requiredTpu() ? b : a);
-        }
-        return List.copyOf(best.values());
-    }
-
-    /** Whether some authored {@link ThermalProcess} already answers for this row's input. */
-    private static boolean claimed(ThermalProcess row, List<ThermalProcess> handAuthored) {
-        for (ThermalProcess process : handAuthored)
-            for (Ingredient input : process.inputs())
-                for (ItemStack stack : row.inputs().get(0).getItems())
-                    if (input.test(stack))
-                        return true;
-        return false;
-    }
-}
+            }
