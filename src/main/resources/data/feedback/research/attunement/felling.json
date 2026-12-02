@@ -1,0 +1,74 @@
+{
+  "title": "The long cut",
+  "concepts": {
+    "grain": {
+      "label": "Grain",
+      "traits": [
+        "wood",
+        "tall"
+      ]
+    },
+    "trunk": {
+      "label": "Trunk",
+      "traits": [
+        "tall",
+        "cut"
+      ]
+    },
+    "teeth": {
+      "label": "Teeth",
+      "traits": [
+        "cut",
+        "edge"
+      ]
+    },
+    "kerf": {
+      "label": "Kerf",
+      "traits": [
+        "edge",
+        "sharp"
+      ]
+    },
+    "fall": {
+      "label": "Fall",
+      "traits": [
+        "sharp",
+        "bite"
+      ]
+    },
+    "axe": {
+      "label": "Axe",
+      "traits": [
+        "bite",
+        "tool"
+      ]
+    },
+    "branch": {
+      "label": "Branch",
+      "traits": [
+        "tool",
+        "down"
+      ]
+    },
+    "stump": {
+      "label": "Stump",
+      "traits": [
+        "down",
+        "wood"
+      ]
+    }
+  },
+  "start": "grain",
+  "goal": "fall",
+  "replay": [
+    "You follow the grain up the trunk with a toothed edge. One cut starts it and the rest comes down with it.",
+    "The part has learned to fell what it cuts."
+  ],
+  "question": "What does a felling rite make the part do?",
+  "options": [
+    "Bring down a whole trunk with one cut",
+    "Plant saplings",
+    "Sharpen the teeth of a saw"
+  ],
+  "answer": 0
+}

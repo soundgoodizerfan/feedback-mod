@@ -1,0 +1,37 @@
+{
+  "element": "ember",
+  "aspect": "fire",
+  "stages": 2,
+  "target": 0.65,
+  "band": 0.08,
+  "roles": {
+    "head": {
+      "kind": "fury",
+      "flaw": 1
+    },
+    "blade": {
+      "kind": "fury",
+      "flaw": 1
+    },
+    "tip": {
+      "kind": "fury",
+      "flaw": 1
+    },
+    "cutter_head": {
+      "kind": "fury",
+      "flaw": 1
+    },
+    "wheel": {
+      "kind": "fury",
+      "flaw": 1
+    },
+    "bit": {
+      "kind": "fury",
+      "flaw": 1
+    }
+  },
+  "books": [
+    "apothic_enchanting:berserkers_fury"
+  ],
+  "offering": "hardness"
+}

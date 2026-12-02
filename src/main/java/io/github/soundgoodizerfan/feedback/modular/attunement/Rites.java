@@ -239,7 +239,7 @@ public final class Rites {
     // --- vanilla ----------------------------------------------------------------------------------
 
     /** The attunement a vanilla enchantment is named by, if one is. */
-    private static Optional<Attunements.Effect> effectOf(ResourceLocation enchantment) {
+    public static Optional<Attunements.Effect> effectOf(ResourceLocation enchantment) {
         for (Attunements.Effect e : Attunements.known().values())
             if (e.books().contains(enchantment) || e.mirrorBooks().contains(enchantment))
                 return Optional.of(e);
