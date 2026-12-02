@@ -72,5 +72,8 @@
       5
     ]
   },
-  "color": "#d7e8c8"
+  "color": "#d7e8c8",
+  "additive": {
+    "draft": 400
+  }
 }

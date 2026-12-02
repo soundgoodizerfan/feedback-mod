@@ -72,5 +72,8 @@
       5
     ]
   },
-  "color": "#f4eaa0"
+  "color": "#f4eaa0",
+  "additive": {
+    "purify": 1
+  }
 }

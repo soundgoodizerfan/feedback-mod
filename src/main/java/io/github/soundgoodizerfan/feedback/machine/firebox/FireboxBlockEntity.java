@@ -116,6 +116,13 @@ public class FireboxBlockEntity extends BlockEntity implements HeatSource, Blown
                 .flatMap(l -> l.material().combustion()).map(c -> c.oxygenBalance() > 0f).orElse(false);
     }
 
+    /** The air, in mB, one piece of {@code stack} gives the fire it is burned in (a material's {@code draft} additive), 0 for anything else. */
+    private static float drafting(ItemStack stack) {
+        return stack.isEmpty() ? 0f : io.github.soundgoodizerfan.feedback.process.Material.find(
+                io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials(), stack.getItem())
+                .map(l -> l.material().additiveOrNone().draft()).orElse(0f);
+    }
+
     // --- the merged hearth ------------------------------------------------------------------
 
     private java.util.List<FireboxBlockEntity> hearth = java.util.List.of();
@@ -171,7 +178,7 @@ public class FireboxBlockEntity extends BlockEntity implements HeatSource, Blown
     }
 
     private boolean insertOwn(ItemStack stack) {
-        if (oxidising(stack) && Fuel.find(stack).isEmpty()) {
+        if ((oxidising(stack) || drafting(stack) > 0f) && Fuel.find(stack).isEmpty()) {
             if (!oxidiser.isEmpty() && !ItemStack.isSameItemSameComponents(oxidiser, stack))
                 return false;
             if (oxidiser.getCount() >= oxidiser.getMaxStackSize())
@@ -403,13 +410,19 @@ public class FireboxBlockEntity extends BlockEntity implements HeatSource, Blown
         if (burning.poor()) {
             if (oxygen.getFluidAmount() >= VesselTuning.FIREBOX_OXYGEN_MB_PER_PIECE) {
                 oxygen.drain(VesselTuning.FIREBOX_OXYGEN_MB_PER_PIECE, net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
-            } else if (!oxidiser.isEmpty()) {
+            } else if (!oxidiser.isEmpty() && oxidising(oxidiser)) {
                 oxidiser.shrink(1);
                 burning = new Fuel(Math.max(1, Math.round(burning.duration() * VesselTuning.NITRE_BURST_DURATION)), burning.temperature(), burning.spread(), true);
             } else
                 burning = burning.smouldering();
         }
 
+        // A piece of a draft additive in the oxidiser slot is burned with the fuel: its air is blown through the hearth, so the fire runs hotter.
+        if (drafting(oxidiser) > 0f) {
+            float air = drafting(oxidiser);
+            oxidiser.shrink(1);
+            addAir(new Mb(air));
+        }
         burnTicks = burning.duration();
         // Rolled once, here, and held for the whole burn. See the class note on why per-tick
         // noise would be the same variance with nothing in it to learn.

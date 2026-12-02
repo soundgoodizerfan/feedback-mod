@@ -65,7 +65,9 @@ public class Quenching {
         float tu = ItemHeat.get(stack, level).value();
 
         Optional<ThermalProcess> maybe = ThermalProcessTable.get().findQuench(stack);
-        if (maybe.isPresent() && tu >= maybe.get().minTemperature().value()) {
+        // A piece of an additive that is in the bath too (an aqueous spirit crystal) lowers the window for this dunk and is spent.
+        float eased = maybe.isPresent() && tu < maybe.get().minTemperature().value() ? spendQuenchAdditive(level, item, maybe.get().minTemperature().value() - tu) : 0f;
+        if (maybe.isPresent() && tu + eased >= maybe.get().minTemperature().value()) {
             ItemStack hardened = maybe.get().result().copyWithCount(stack.getCount());
             item.setItem(hardened);
         } else {
@@ -80,6 +82,27 @@ public class Quenching {
         // A stamp that has long since cooled to the room makes no steam.
         if (tu > AmbientTable.at(level).value())
             hiss(level, item, tu);
+    }
+
+    /**
+     * Looks for an additive item (a material with a {@code quench} figure) floating in the same bath within a block of {@code workpiece}
+     * and spends one if its figure covers {@code shortfall} Tu. Returns the Tu it eased, or 0 when none was there or none was enough.
+     */
+    private static float spendQuenchAdditive(Level level, ItemEntity workpiece, float shortfall) {
+        for (ItemEntity near : level.getEntitiesOfClass(ItemEntity.class, workpiece.getBoundingBox().inflate(1.0), e -> e != workpiece && e.isInWater())) {
+            float ease = io.github.soundgoodizerfan.feedback.process.Material.find(MaterialTable.get().materials(), near.getItem().getItem())
+                    .map(l -> l.material().additiveOrNone().quench()).orElse(0f);
+            if (ease >= shortfall) {
+                ItemStack rest = near.getItem().copy();
+                rest.shrink(1);
+                if (rest.isEmpty())
+                    near.discard();
+                else
+                    near.setItem(rest);
+                return ease;
+            }
+        }
+        return 0f;
     }
 
     /**
