@@ -7,6 +7,7 @@
     "feedback:aluminium_pipe",
     "feedback:amber_pipe",
     "feedback:amethyst_bronze_pipe",
+    "feedback:amperellia_collector",
     {
       "id": "feedback:ancient_metal_pipe",
       "required": false
@@ -34,6 +35,10 @@
     "feedback:bimetallic_strip",
     "feedback:bismuth_pipe",
     "feedback:bitumen_pipe",
+    {
+      "id": "feedback:black_iron_pipe",
+      "required": false
+    },
     {
       "id": "feedback:black_steel_pipe",
       "required": false
@@ -86,13 +91,25 @@
     "feedback:cryocooler",
     "feedback:crystal_bank",
     "feedback:crystal_holder",
+    {
+      "id": "feedback:cthonic_gold_pipe",
+      "required": false
+    },
     "feedback:culture_dish",
     "feedback:cupronickel_pipe",
+    {
+      "id": "feedback:cursed_metal_pipe",
+      "required": false
+    },
     {
       "id": "feedback:cursium_pipe",
       "required": false
     },
     "feedback:damper",
+    {
+      "id": "feedback:dark_alloy_pipe",
+      "required": false
+    },
     "feedback:dark_cell",
     {
       "id": "feedback:dark_metal_pipe",
@@ -119,6 +136,10 @@
     "feedback:electromagnet",
     "feedback:electrostatic_generator",
     "feedback:electrum_pipe",
+    {
+      "id": "feedback:elementium_pipe",
+      "required": false
+    },
     "feedback:enchanting_table",
     "feedback:ender_port",
     "feedback:energy_fitting",
@@ -143,6 +164,10 @@
     "feedback:furnace",
     "feedback:fuse",
     "feedback:fusion_chamber",
+    {
+      "id": "feedback:gaia_pipe",
+      "required": false
+    },
     "feedback:galinstan_pipe",
     "feedback:gallium_pipe",
     "feedback:galvanic_cell",
@@ -163,6 +188,10 @@
       "required": false
     },
     "feedback:grinding_wheel",
+    {
+      "id": "feedback:hallowed_gold_pipe",
+      "required": false
+    },
     "feedback:hand_bellows",
     "feedback:hand_crank",
     "feedback:hardened_high_speed_steel_pipe",
@@ -173,6 +202,10 @@
     "feedback:high_speed_steel_pipe",
     "feedback:hydride_bed",
     "feedback:ice_box",
+    {
+      "id": "feedback:iesnium_pipe",
+      "required": false
+    },
     {
       "id": "feedback:ignitium_pipe",
       "required": false
@@ -206,9 +239,19 @@
     "feedback:loudspeaker",
     "feedback:magma_head",
     "feedback:magnesium_pipe",
+    {
+      "id": "feedback:malignant_pewter_pipe",
+      "required": false
+    },
+    "feedback:mana_gauge",
+    {
+      "id": "feedback:manasteel_pipe",
+      "required": false
+    },
     "feedback:manganese_pipe",
     "feedback:manganese_steel_pipe",
     "feedback:market_cross",
+    "feedback:matrix_tally",
     "feedback:mechanical_hammer",
     "feedback:mechanical_press",
     "feedback:membrane_sensor",
@@ -232,6 +275,10 @@
     "feedback:ore_tap",
     "feedback:oscilloscope",
     "feedback:overspeed_trip",
+    {
+      "id": "feedback:pale_steel_pipe",
+      "required": false
+    },
     "feedback:palladium_pipe",
     "feedback:pallet_rack",
     "feedback:pewter_pipe",
@@ -311,7 +358,14 @@
     "feedback:solder_leaded_pipe",
     "feedback:sorting_station",
     "feedback:soul_campfire",
+    "feedback:soul_coil",
+    "feedback:soul_gauge",
     "feedback:soul_resin_pipe",
+    {
+      "id": "feedback:soul_stained_steel_pipe",
+      "required": false
+    },
+    "feedback:soul_trigger",
     "feedback:source_gauge",
     "feedback:source_hearth",
     "feedback:spell_receiver",
@@ -330,6 +384,10 @@
     "feedback:synthetic_rubber_pipe",
     "feedback:tempered_steel_pipe",
     "feedback:tension_gauge",
+    {
+      "id": "feedback:terrasteel_pipe",
+      "required": false
+    },
     {
       "id": "feedback:thauminite_pipe",
       "required": false
