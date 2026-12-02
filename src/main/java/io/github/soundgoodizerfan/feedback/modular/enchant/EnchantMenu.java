@@ -317,7 +317,7 @@ public class EnchantMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        return stillValid(access, player, FModular.ENCHANTING_TABLE.get());
+        return stillValid(access, player, FModular.ENCHANTING_TABLE.get()) || stillValid(access, player, FModular.RAVEN_ENCHANTING_TABLE.get());
     }
 
     @Override

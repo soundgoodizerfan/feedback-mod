@@ -685,6 +685,26 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         skin.panel(g, leftPos, topPos, imageWidth, imageHeight);
         skin.slot(g, leftPos + EnchantMenu.PART_X, topPos + EnchantMenu.PART_Y);
         inventory(g, EnchantMenu.INV_X, EnchantMenu.INV_Y);
+        // The Apothic room, as a stack of lines in the free corner (a raven table shows its dials instead, and its Clues only).
+        var room = menu.library().room();
+        if (room.eterna() + room.quanta() + room.arcana() > 0 || room.clues() > 1 || room.raven()) {
+            int ry = topPos + 206;
+            if (!room.raven()) {
+                g.drawString(font, Component.translatable("gui.feedback.enchant.dial.eterna").getString() + " " + room.eterna(), leftPos + 244, ry, skin.ink(), false);
+                g.drawString(font, Component.translatable("gui.feedback.enchant.dial.quanta").getString() + " " + room.quanta(), leftPos + 244, ry + 10, skin.ink(), false);
+                g.drawString(font, Component.translatable("gui.feedback.enchant.dial.arcana").getString() + " " + room.arcana(), leftPos + 244, ry + 20, skin.ink(), false);
+                ry += 30;
+            }
+            g.drawString(font, Component.translatable("gui.feedback.enchant.clues", room.clues()), leftPos + 244, ry, skin.dim(), false);
+            // Each clue past the first shows one more thing about the chosen effect before Begin: its judging band, then the level it can reach here.
+            var chosenEffect = effect();
+            if (chosenEffect != null && !blind()) {
+                if (room.clues() >= 2)
+                    g.drawString(font, Component.translatable("gui.feedback.enchant.clue_band", Math.round(chosenEffect.target() * 100)), leftPos + 244, ry + 10, skin.accent(), false);
+                if (room.clues() >= 3)
+                    g.drawString(font, Component.translatable("gui.feedback.enchant.clue_level", menu.library().top(chosenEffect)), leftPos + 244, ry + 20, skin.accent(), false);
+            }
+        }
         if (menu.library().room().raven())
             for (int i = 0; i < 3; i++)
                 g.drawString(font, Component.translatable("gui.feedback.enchant.dial." + new String[] {"eterna", "quanta", "arcana"}[i]).getString() + " " + dials[i],
