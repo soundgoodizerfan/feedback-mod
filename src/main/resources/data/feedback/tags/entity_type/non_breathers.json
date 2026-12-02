@@ -46,6 +46,38 @@
     {
       "id": "ars_nouveau:vexing_weald_walker",
       "required": false
+    },
+    {
+      "id": "irons_spellbooks:summoned_vex",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:spectral_steed",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:summoned_sword",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:summoned_claymore",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:summoned_rapier",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:echoing_sword",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:frozen_humanoid",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:cursed_armor_stand",
+      "required": false
     }
   ]
 }
