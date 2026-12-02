@@ -54,6 +54,16 @@ public class EnchantMenu extends AbstractContainerMenu {
 
     private final Container part;
     private final ContainerLevelAccess access;
+    /** The infusion tab (Apothic Enchanting): its own seat for the item, a read-only slot showing what the recipe would make, and what the server found, synced as data. */
+    private final Container seat = new SimpleContainer(1), preview = new SimpleContainer(1);
+    private final net.minecraft.world.inventory.DataSlot tab = net.minecraft.world.inventory.DataSlot.standalone(),
+            infusion = net.minecraft.world.inventory.DataSlot.standalone(), eternaNeed = net.minecraft.world.inventory.DataSlot.standalone(),
+            infusionCost = net.minecraft.world.inventory.DataSlot.standalone();
+    /** Infusion states: nothing seated, no recipe takes the item, the room is too weak for it, ready. */
+    public static final int INF_EMPTY = 0, INF_NONE = 1, INF_WEAK = 2, INF_READY = 3;
+    /** Button ids: show the attunement tab, show the infusion tab. */
+    public static final int BTN_ATTUNE = 0, BTN_INFUSE = 1;
+    public static final int SEAT_SLOT = 37, PREVIEW_SLOT = 38;
     private final Player player;
     /** The room as it was when the screen opened: shelf power and the rites on the shelves. The server reads it again when it matters. */
     private final Rites.Library library;
@@ -72,7 +82,12 @@ public class EnchantMenu extends AbstractContainerMenu {
         addSlot(new Slot(part, 0, PART_X, PART_Y) {
             @Override
             public boolean mayPlace(ItemStack stack) {
-                return takes(stack);
+                return !infusing() && takes(stack);
+            }
+
+            @Override
+            public boolean isActive() {
+                return !infusing();
             }
 
             @Override
@@ -85,10 +100,91 @@ public class EnchantMenu extends AbstractContainerMenu {
                 addSlot(new Slot(inventory, column + row * 9 + 9, INV_X + column * 18, INV_Y + row * 18));
         for (int column = 0; column < 9; column++)
             addSlot(new Slot(inventory, column, INV_X + column * 18, INV_Y + 58));
+        // The infusion tab's seat and preview come last, so every earlier slot index is what it was.
+        addSlot(new Slot(seat, 0, PART_X, PART_Y) {
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return infusing();
+            }
+
+            @Override
+            public boolean isActive() {
+                return infusing();
+            }
+
+            @Override
+            public int getMaxStackSize() {
+                return 1;
+            }
+        });
+        addSlot(new Slot(preview, 0, PART_X + 40, PART_Y) {
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return false;
+            }
+
+            @Override
+            public boolean mayPickup(Player p) {
+                return false;
+            }
+
+            @Override
+            public boolean isActive() {
+                return infusing();
+            }
+        });
+        addDataSlot(tab);
+        addDataSlot(infusion);
+        addDataSlot(eternaNeed);
+        addDataSlot(infusionCost);
+    }
+
+    /** Whether the infusion tab is showing. */
+    public boolean infusing() {
+        return tab.get() == 1;
+    }
+
+    /** What the server found for the item on the infusion seat: one of the {@code INF_} states. */
+    public int infusionState() {
+        return infusion.get();
+    }
+
+    /** The Eterna the recipe for the seated item asks, and the experience a session costs. */
+    public int infusionEterna() {
+        return eternaNeed.get();
+    }
+
+    public int infusionCost() {
+        return infusionCost.get();
+    }
+
+    @Override
+    public boolean clickMenuButton(Player p, int id) {
+        if ((id != BTN_ATTUNE && id != BTN_INFUSE) || id == BTN_INFUSE && !io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicInfusion.available())
+            return false;
+        tab.set(id);
+        return true;
+    }
+
+    /** Server side, every sync: what the seated item would become here, and what it would cost. */
+    @Override
+    public void broadcastChanges() {
+        if (!player.level().isClientSide && infusing()) {
+            ItemStack in = seat.getItem(0);
+            var here = io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicInfusion.match(player.level(), in, room().room());
+            var any = here != null ? here : io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicInfusion.anyMatch(player.level(), in);
+            infusion.set(in.isEmpty() ? INF_EMPTY : any == null ? INF_NONE : here == null ? INF_WEAK : INF_READY);
+            eternaNeed.set(any == null ? 0 : any.eterna());
+            infusionCost.set(any == null ? 0 : Math.max(1, Math.round(io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicInfusion.cost(any.eterna()) * room().costFactor())));
+            ItemStack shown = any == null ? ItemStack.EMPTY : any.output();
+            if (!ItemStack.matches(preview.getItem(0), shown))
+                preview.setItem(0, shown);
+        }
+        super.broadcastChanges();
     }
 
     public ItemStack part() {
-        return part.getItem(0);
+        return infusing() ? seat.getItem(0) : part.getItem(0);
     }
 
     /** The room as the screen opened it: what it may attempt and how fitted it is. */
@@ -125,6 +221,12 @@ public class EnchantMenu extends AbstractContainerMenu {
     }
 
     private Material.Located located() {
+        // The infusion seat holds any item: the pen is judged against a fixed reference, so the medium is a gem of amethyst, the resonating crystal.
+        if (infusing()) {
+            var id = io.github.soundgoodizerfan.feedback.Feedback.id("amethyst");
+            Material m = ClientMaterials.on(player.level()).get(id);
+            return m == null ? null : new Material.Located(id, m, "gem");
+        }
         // A saw or plasma head is one item for every material, told by its stamp like a shaped part.
         if (part().getItem() instanceof io.github.soundgoodizerfan.feedback.machine.cutter.CutterHeadItem) {
             MadeOf made = part().get(FDataComponents.MADE_OF.get());
@@ -154,6 +256,14 @@ public class EnchantMenu extends AbstractContainerMenu {
     }
 
     /** The material of the part in the slot, as this side knows it, or null. */
+    /** The medium the pen writes in: the infusion reference while that tab shows, else the seated part's material. */
+    public Material.Attuning attuning() {
+        if (infusing())
+            return io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicInfusion.ATTUNING;
+        Material m = material();
+        return m == null ? null : m.attuning();
+    }
+
     public Material material() {
         Material.Located l = located();
         return l == null ? null : l.material();
@@ -177,6 +287,8 @@ public class EnchantMenu extends AbstractContainerMenu {
 
     /** The level of {@code e} the part takes of {@code signed}: lowered until it fits, 0 when level 1 does not. */
     public int fit(Attunements.Effect e, int signed) {
+        if (e.id().equals(io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicInfusion.ID))
+            return signed;
         Material m = material();
         return m == null ? 0 : AttunementField.fit(held(), e, signed, m, ClientMaterials.on(player.level()), room().writeHeadroom());
     }
@@ -234,6 +346,10 @@ public class EnchantMenu extends AbstractContainerMenu {
 
     /** The player pressed Begin: refuse an already-full or unaffordable part, else note when and how hot. */
     public void begin(ServerPlayer server, ResourceLocation effect) {
+        if (effect.equals(io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicInfusion.ID)) {
+            beginInfusion(server);
+            return;
+        }
         Material m = material();
         if (m == null || !Attunements.get().effects().containsKey(effect))
             return;
@@ -251,8 +367,75 @@ public class EnchantMenu extends AbstractContainerMenu {
             EnchantGame.begin(server.getUUID(), new EnchantGame.Session(effect, server.level().getGameTime(), temperature));
     }
 
+    /** Begin on the infusion tab: refuse an empty seat, an item no recipe takes, a room too weak, or a price the player cannot pay. */
+    private void beginInfusion(ServerPlayer server) {
+        if (!infusing() || !io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicInfusion.available())
+            return;
+        broadcastChanges();
+        int cost = infusionCost();
+        if (infusionState() == INF_EMPTY || infusionState() == INF_NONE) {
+            say(server, "inf_none");
+        } else if (infusionState() == INF_WEAK) {
+            say(server, "inf_weak");
+        } else if (!server.isCreative() && tap(cost) == null && run(cost) == null
+                && io.github.soundgoodizerfan.feedback.modular.research.Researching.points(server) < cost) {
+            say(server, "xp");
+        } else
+            EnchantGame.begin(server.getUUID(), new EnchantGame.Session(io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicInfusion.ID,
+                    server.level().getGameTime(), io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicInfusion.ATTUNING.temperature().value()));
+    }
+
+    /**
+     * The pen of an infusion, replayed and judged against the synthetic effect: a clean word runs the recipe the room matches now, by the mod's own assembly;
+     * a failed one, or a room that has since weakened, spends the experience and keeps the item. The price is paid either way.
+     */
+    private void finishInfusion(ServerPlayer server, List<Integer> samples) {
+        var inf = io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicInfusion.class;
+        EnchantGame.Session session = EnchantGame.end(server.getUUID());
+        if (session == null || !session.effect().equals(io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicInfusion.ID) || !infusing() || seat.getItem(0).isEmpty()
+                || samples.size() > server.level().getGameTime() - session.started() + ModularTuning.ENCHANT_TICK_SLACK) {
+            say(server, "lost");
+            return;
+        }
+        var effect = io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicInfusion.EFFECT;
+        Sigil.Result result = Sigil.run(io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicInfusion.ATTUNING, session.temperature(), Sigil.word(effect), EnchantGame.bounded(samples));
+        Rites.Library room = room();
+        EnchantGame.Verdict verdict = EnchantGame.judge(effect, 1, room.bandFactor(), result.accuracy(), false, result.reached());
+        var match = io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicInfusion.match(server.level(), seat.getItem(0), room.room());
+        int eterna = match != null ? match.eterna() : infusionEterna();
+        int cost = Math.max(1, Math.round(io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicInfusion.cost(eterna) * room.costFactor()));
+        pay(server, cost);
+        if (verdict.none() || match == null) {
+            say(server, "inf_failed");
+            return;
+        }
+        ItemStack made = io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicInfusion.assembleOf(match, seat.getItem(0), room.room());
+        if (made.isEmpty()) {
+            say(server, "inf_failed");
+            return;
+        }
+        seat.setItem(0, made);
+        broadcastChanges();
+        say(server, "inf_done");
+    }
+
+    /** Takes {@code cost} experience as a session does: from a Creative source or an XP run beside the table, else the player's own points. */
+    private void pay(ServerPlayer server, int cost) {
+        if (server.isCreative() || tap(cost) != null)
+            return;
+        var run = run(cost);
+        if (run != null)
+            run.draw(cost);
+        else
+            server.giveExperiencePoints(-cost);
+    }
+
     /** The pen the player held, tick by tick: replay it, judge it, and mark the part. Never trusts a client result. */
     public void finish(ServerPlayer server, ResourceLocation effect, float start, List<Integer> samples) {
+        if (effect.equals(io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicInfusion.ID)) {
+            finishInfusion(server, samples);
+            return;
+        }
         EnchantGame.Session session = EnchantGame.end(server.getUUID());
         Attunements.Effect e = Attunements.get().effects().get(effect);
         Material m = material();
@@ -313,6 +496,8 @@ public class EnchantMenu extends AbstractContainerMenu {
         EnchantGame.end(player.getUUID());
         if (part instanceof SimpleContainer)
             access.execute((level, pos) -> clearContainer(player, part));
+        // What sits on the infusion seat goes back to the player, never lost with the screen.
+        access.execute((level, pos) -> clearContainer(player, seat));
     }
 
     @Override
@@ -327,10 +512,15 @@ public class EnchantMenu extends AbstractContainerMenu {
             return ItemStack.EMPTY;
         ItemStack held = slot.getItem();
         ItemStack moved = held.copy();
-        if (index == 0) {
-            if (!moveItemStackTo(held, 1, slots.size(), true))
+        if (index == 0 || index == SEAT_SLOT) {
+            if (!moveItemStackTo(held, 1, SEAT_SLOT, true))
                 return ItemStack.EMPTY;
-        } else if (slots.get(0).mayPlace(held)) {
+        } else if (index == PREVIEW_SLOT) {
+            return ItemStack.EMPTY;
+        } else if (infusing() && slots.get(SEAT_SLOT).mayPlace(held)) {
+            if (!moveItemStackTo(held, SEAT_SLOT, SEAT_SLOT + 1, false))
+                return ItemStack.EMPTY;
+        } else if (!infusing() && slots.get(0).mayPlace(held)) {
             if (!moveItemStackTo(held, 0, 1, false))
                 return ItemStack.EMPTY;
         } else

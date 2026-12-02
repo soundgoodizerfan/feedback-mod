@@ -118,6 +118,9 @@ public final class Rites {
 
         /** The highest level that can be written of {@code effect} here: a shelved rite's, at least 1 for a starter, else 0 (none: it cannot be attempted, or a filtering shelf hides it). A room of high Eterna lets an exact rite go past the ordinary top. */
         public int top(Attunements.Effect effect) {
+            // The infusion tab's word is always attemptable; what it needs is the recipe's, shown by the screen.
+            if (effect.id().equals(io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicInfusion.ID))
+                return 1;
             if (room.hidden().contains(effect.id()))
                 return 0;
             Float quality = rites.get(effect.id());
