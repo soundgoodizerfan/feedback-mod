@@ -13,6 +13,14 @@
     {
       "id": "aether:sun_spirit",
       "required": false
+    },
+    {
+      "id": "occultism:afrit",
+      "required": false
+    },
+    {
+      "id": "occultism:afrit_wild",
+      "required": false
     }
   ]
 }

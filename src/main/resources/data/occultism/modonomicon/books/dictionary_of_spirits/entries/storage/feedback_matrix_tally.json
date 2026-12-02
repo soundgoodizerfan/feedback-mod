@@ -1,0 +1,44 @@
+{
+  "load_condition": {
+    "type": "modonomicon:mod_loaded",
+    "mod_id": "occultism"
+  },
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "category": "storage",
+  "condition": {
+    "type": "modonomicon:entry_read",
+    "entry_id": "storage/storage_controller"
+  },
+  "description": "book.occultism.dictionary_of_spirits.storage.feedback_matrix_tally.description",
+  "hide_while_locked": false,
+  "icon": {
+    "item": "feedback:matrix_tally"
+  },
+  "name": "book.occultism.dictionary_of_spirits.storage.feedback_matrix_tally.name",
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "anchor": "",
+      "condition": {
+        "type": "modonomicon:none"
+      },
+      "show_title_separator": true,
+      "text": "book.occultism.dictionary_of_spirits.storage.feedback_matrix_tally.intro.text",
+      "title": "book.occultism.dictionary_of_spirits.storage.feedback_matrix_tally.intro.title",
+      "use_markdown_in_title": false
+    }
+  ],
+  "parents": [
+    {
+      "draw_arrow": true,
+      "entry": "storage/storage_controller",
+      "line_enabled": true,
+      "line_reversed": false
+    }
+  ],
+  "show_when_any_parent_unlocked": false,
+  "sort_number": 50,
+  "x": -4,
+  "y": -3
+}

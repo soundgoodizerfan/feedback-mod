@@ -73,6 +73,18 @@
     {
       "id": "aether:valkyrie_queen",
       "required": false
+    },
+    {
+      "id": "occultism:possessed_hoglin",
+      "required": false
+    },
+    {
+      "id": "occultism:possessed_witch",
+      "required": false
+    },
+    {
+      "id": "occultism:wondering_trader",
+      "required": false
     }
   ]
 }

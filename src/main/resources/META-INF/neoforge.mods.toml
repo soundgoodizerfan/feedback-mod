@@ -33,6 +33,22 @@ versionRange = "[1.1.0,)"
 ordering = "AFTER"
 side = "BOTH"
 
+# Optional. After it, so Feedback's data overrides its recipes (netherite dust rows) and adds to its Dictionary of Spirits.
+[[dependencies.${mod_id}]]
+modId = "occultism"
+type = "optional"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+# Optional. After it, so Feedback's book entries load beside its own.
+[[dependencies.${mod_id}]]
+modId = "botania"
+type = "optional"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
 # Rendering only, so the dedicated server neither needs it nor loads it. Required rather than
 # optional on the client: without instancing a shaft run does not turn, and a factory that looks
 # identical running and stopped is the one thing philosophy 10 cannot survive.

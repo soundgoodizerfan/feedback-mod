@@ -1387,6 +1387,11 @@ public class FBlocks {
                     .mapColor(MapColor.COLOR_PURPLE)
                     .strength(1.5f)
                     .sound(SoundType.METAL)));
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.glow.MatrixTallyBlock> MATRIX_TALLY = BLOCKS.register("matrix_tally",
+            () -> new io.github.soundgoodizerfan.feedback.machine.glow.MatrixTallyBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .strength(1.5f)
+                    .sound(SoundType.METAL)));
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.membrane.MembraneSensorBlock> MEMBRANE_SENSOR = BLOCKS.register("membrane_sensor",
             () -> new io.github.soundgoodizerfan.feedback.machine.membrane.MembraneSensorBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_GRAY)
