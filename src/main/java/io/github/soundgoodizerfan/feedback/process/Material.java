@@ -435,7 +435,9 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         /** A kill by the wielder yields more soul energy where Goety is present (nothing without it). */
         SOUL_DRINK,
         /** Worn: a share of the soul energy a Goety spell costs is not paid, per piece, the level in percent (nothing without Goety). */
-        SOUL_DISCOUNT;
+        SOUL_DISCOUNT,
+        /** A blow with it exposes the target's soul where Malum is present (nothing without it): the soul shatters and drops spirits on a kill. */
+        SOUL_EDGE;
 
         public static final Codec<Perk> CODEC = StringRepresentable.fromEnum(Perk::values);
 

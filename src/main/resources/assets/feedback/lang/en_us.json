@@ -11618,5 +11618,19 @@
   "block.feedback.soul_gauge": "Soul Gauge",
   "block.feedback.soul_coil": "Soul Coil",
   "feedback.jei.info.soul_gauge": "Set against a Cursed Cage, it tells a controller how many souls the cage holds: channel 0 is the share of what its totem can hold, channel 1 is on while any soul is there, and channels 2 to 15 switch on as the share passes each fourteenth. It draws nothing. Made in a Goety forge ritual.",
-  "feedback.jei.info.soul_coil": "A heating element that burns souls. Set it on a Cursed Cage with a vessel or a Witch's Cauldron on top: while the cage has souls to give, the coil draws a few every second and heats what sits on it. When the cage runs dry, or its totem is taken out, it cools. It turns nothing and makes no current. Made in a Goety forge ritual."
+  "feedback.jei.info.soul_coil": "A heating element that burns souls. Set it on a Cursed Cage with a vessel or a Witch's Cauldron on top: while the cage has souls to give, the coil draws a few every second and heats what sits on it. When the cage runs dry, or its totem is taken out, it cools. It turns nothing and makes no current. Made in a Goety forge ritual.",
+  "material.feedback.soul_stained_steel": "Soul-Stained Steel",
+  "material.feedback.hallowed_gold": "Hallowed Gold",
+  "material.feedback.malignant_pewter": "Malignant Pewter",
+  "material.feedback.arcane_charcoal": "Arcane Charcoal",
+  "tooltip.feedback.modular.perk.soul_edge": "Soul Edge (a blow exposes the soul, where Malum is present; a kill sheds spirits)",
+  "material.feedback.infernal_spirit": "Infernal Spirit",
+  "material.feedback.aqueous_spirit": "Aqueous Spirit",
+  "material.feedback.earthen_spirit": "Earthen Spirit",
+  "material.feedback.aerial_spirit": "Aerial Spirit",
+  "material.feedback.arcane_spirit": "Arcane Spirit",
+  "material.feedback.sacred_spirit": "Sacred Spirit",
+  "material.feedback.wicked_spirit": "Wicked Spirit",
+  "material.feedback.umbral_spirit": "Umbral Spirit",
+  "material.feedback.eldritch_spirit": "Eldritch Spirit"
 }

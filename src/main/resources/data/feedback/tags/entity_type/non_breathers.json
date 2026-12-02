@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     "minecraft:blaze",
-    "minecraft:shulker"
+    "minecraft:shulker",
+    {
+      "id": "#feedback:goety/non_breathers",
+      "required": false
+    }
   ]
 }
