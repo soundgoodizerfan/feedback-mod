@@ -104,6 +104,10 @@ public class Feedback {
             }
         }
 
+        // Iron's Spells: stagger breaks casts, mana linings and the ward gauge's reading (compat/irons/api is compile-only against its jar).
+        if (net.neoforged.fml.ModList.get().isLoaded("irons_spellbooks"))
+            io.github.soundgoodizerfan.feedback.compat.irons.IronsCompat.init(modBus);
+
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER, io.github.soundgoodizerfan.feedback.robot.RobotConfig.SPEC);
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER, io.github.soundgoodizerfan.feedback.core.NuclearConfig.SPEC, "feedback-nuclear.toml");
         modBus.addListener(io.github.soundgoodizerfan.feedback.robot.RobotTickets::register);

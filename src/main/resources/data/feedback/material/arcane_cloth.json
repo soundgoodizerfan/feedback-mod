@@ -1,0 +1,90 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "color": "#7a4fb0",
+  "kind": "organic",
+  "traits": [
+    "flammable",
+    "fibrous"
+  ],
+  "hardness": 0.5,
+  "density": 1.31,
+  "thermal": {
+    "expansion": 5e-05,
+    "cooling_rate": 0.498,
+    "conductivity": 1e-05,
+    "oxidation_temperature": 570,
+    "melting_point": 250,
+    "specific_heat": 1.36,
+    "latent_heat_fusion": 100,
+    "boiling_point": 500,
+    "latent_heat_vaporisation": 800,
+    "service_temperature": 150
+  },
+  "mechanical": {
+    "yield_strength": 1,
+    "friction": 0.5,
+    "abrasiveness": 0,
+    "toughness": 5
+  },
+  "separation": {
+    "reflectivity": 0.6
+  },
+  "combustion": {
+    "flame_temperature": 650,
+    "burn_ticks": 150,
+    "spread": 0.15
+  },
+  "forms": {
+    "string": "irons_spellbooks:magic_cloth"
+  },
+  "exclude": [
+    "grip",
+    "paper_case"
+  ],
+  "attuning_elements": {
+    "ember": [
+      10,
+      10
+    ],
+    "brine": [
+      10,
+      10
+    ],
+    "loam": [
+      10,
+      10
+    ],
+    "zephyr": [
+      30,
+      15
+    ],
+    "fulgur": [
+      15,
+      10
+    ],
+    "anima": [
+      50,
+      15
+    ],
+    "umbra": [
+      40,
+      15
+    ]
+  },
+  "electrical": {
+    "insulation": "lv"
+  },
+  "corrosion_resistance": 0.4,
+  "toxicity": 0,
+  "molten": {
+    "viscosity": 100,
+    "density": 1.18,
+    "shear_thickening": 0
+  },
+  "conduit": -0.7
+}

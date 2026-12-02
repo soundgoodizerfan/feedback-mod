@@ -1,4 +1,4 @@
-// 1.21.1	2026-11-27T23:26:32.694037771	Loot Tables
+// 1.21.1	2026-12-01T21:45:33.839436016	Loot Tables
 3ec2d8235a145e9ecd4bc49404e31bff70407cfb data/feedback/loot_table/blocks/alnico_block.json
 7ceaa2b8bfe1b647eb0a2c985f24c7b8138994b8 data/feedback/loot_table/blocks/alnico_pipe.json
 3dbf826722fc8d036ed34e23303ae65d958687ca data/feedback/loot_table/blocks/alumina_deepslate_ore.json
@@ -175,6 +175,8 @@ e5ad45f7d6b4b0111f84af9845b9cf69fc0a59d1 data/feedback/loot_table/blocks/mangane
 ca96eb36f11b6461e6bb8e7fb8623cc15f752394 data/feedback/loot_table/blocks/mercury_block.json
 b40d7a6b921978ea3afeeb688761e92a602e1f9c data/feedback/loot_table/blocks/mercury_pipe.json
 122caf6dcd64336ad3b8dc139ca5811c3338f505 data/feedback/loot_table/blocks/micarta_block.json
+84c4bf051be4eac851663bb1db539b3137804f05 data/feedback/loot_table/blocks/mithril_block.json
+6ca117d861a9cfccfa813e14148944dfb9b69f4f data/feedback/loot_table/blocks/mithril_pipe.json
 d34894acbbe29967d83bcdabcfd149e64126af29 data/feedback/loot_table/blocks/molybdenite_deepslate_ore.json
 d850cdc8bec09f33500fec6681d387ee8fa9c79c data/feedback/loot_table/blocks/molybdenite_loose_rock.json
 e5bbfde4e93e3e210f6edf3d50d107f8510975bf data/feedback/loot_table/blocks/molybdenite_ore.json

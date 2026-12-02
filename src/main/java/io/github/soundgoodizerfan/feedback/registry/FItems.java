@@ -476,6 +476,7 @@ public class FItems {
     public static final DeferredItem<BlockItem> SCULK_RELAY = ITEMS.registerSimpleBlockItem(FBlocks.SCULK_RELAY);
     public static final DeferredItem<BlockItem> DATA_SENSOR = ITEMS.registerSimpleBlockItem(FBlocks.DATA_SENSOR);
     public static final DeferredItem<BlockItem> AURA_SENSOR = ITEMS.registerSimpleBlockItem(FBlocks.AURA_SENSOR);
+    public static final DeferredItem<BlockItem> WARD_GAUGE = ITEMS.registerSimpleBlockItem(FBlocks.WARD_GAUGE);
     public static final DeferredItem<BlockItem> SOURCE_GAUGE = ITEMS.registerSimpleBlockItem(FBlocks.SOURCE_GAUGE);
     public static final DeferredItem<BlockItem> SPELL_RECEIVER = ITEMS.registerSimpleBlockItem(FBlocks.SPELL_RECEIVER);
     public static final DeferredItem<BlockItem> SOURCE_HEARTH = ITEMS.registerSimpleBlockItem(FBlocks.SOURCE_HEARTH);

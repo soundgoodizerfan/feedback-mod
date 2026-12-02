@@ -214,6 +214,10 @@
     "feedback:membrane_sensor",
     "feedback:mercury_pipe",
     "feedback:micro_cell",
+    {
+      "id": "feedback:mithril_pipe",
+      "required": false
+    },
     "feedback:mixer",
     "feedback:molybdenum_pipe",
     "feedback:natural_rubber_pipe",
@@ -518,6 +522,7 @@
     "feedback:vent_valve",
     "feedback:vice",
     "feedback:vis_tap",
+    "feedback:ward_gauge",
     "feedback:warehouse_dock",
     "feedback:water_wheel",
     "feedback:wellhead",

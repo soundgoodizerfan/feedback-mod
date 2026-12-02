@@ -135,7 +135,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
                        Optional<Float> toxicity, Optional<Float> corrosivity, Optional<Float> abundance, Optional<Float> ph, Optional<Float> attenuation,
                        Optional<Float> transition, Optional<Float> refractiveIndex,
                        Map<String, List<String>> accepts, Optional<String> tag, Optional<String> relic,
-                       Optional<ResourceLocation> setIn) {
+                       Optional<ResourceLocation> setIn, Optional<Float> conduit) {
 
     /**
      * The name this material goes by in the common {@code c:<form>s/<name>} tags: its own {@code tag} when the file states one, else the end of its id.
@@ -851,12 +851,12 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
             Combustion.CODEC.optionalFieldOf("combustion").forGetter(Material::combustion),
             // Sixteen is RecordCodecBuilder's ceiling, so the last keys ride as one group. The
             // JSON is unchanged: they stay plain top-level keys.
-            Tail.CODEC.forGetter(m -> new Tail(m.electrical(), m.composition(), m.attuningElements(), m.color(), m.perks(), m.attunement(), m.food(), m.bears(), m.radioactivity(), m.catalyst(), m.potion(), m.xpStore(), m.neutron(), new Extras(m.luminance(), m.phosphor(), m.fastener(), m.toxicity(), m.corrosivity(), m.abundance(), m.ph(), m.attenuation(), m.transition(), m.refractiveIndex(), m.accepts(), m.tag(), m.relic(), m.setIn())))
+            Tail.CODEC.forGetter(m -> new Tail(m.electrical(), m.composition(), m.attuningElements(), m.color(), m.perks(), m.attunement(), m.food(), m.bears(), m.radioactivity(), m.catalyst(), m.potion(), m.xpStore(), m.neutron(), new Extras(m.luminance(), m.phosphor(), m.fastener(), m.toxicity(), m.corrosivity(), m.abundance(), m.ph(), m.attenuation(), m.transition(), m.refractiveIndex(), m.accepts(), m.tag(), m.relic(), m.setIn(), m.conduit())))
     ).apply(instance, (hardness, min, max, forms, exclude, density, kind, traits, thermal, mechanical,
                        molten, separation, ampacity, corrosion, combustion, tail) -> new Material(
             hardness, min, max, forms, exclude, density, kind, traits, thermal, mechanical, molten,
             separation, ampacity, corrosion, combustion, tail.electrical(), tail.composition(),
-            tail.attuningElements(), tail.color(), tail.perks(), tail.attunement(), tail.food().map(f -> f.heated(thermal.specificHeat())), tail.bears(), tail.radioactivity(), tail.catalyst(), tail.potion(), tail.xpStore(), tail.luminance(), tail.phosphor(), tail.neutron(), tail.fastener(), tail.toxicity(), tail.corrosivity(), tail.abundance(), tail.ph(), tail.attenuation(), tail.transition(), tail.refractiveIndex(), tail.accepts(), tail.tag(), tail.relic(), tail.setIn())));
+            tail.attuningElements(), tail.color(), tail.perks(), tail.attunement(), tail.food().map(f -> f.heated(thermal.specificHeat())), tail.bears(), tail.radioactivity(), tail.catalyst(), tail.potion(), tail.xpStore(), tail.luminance(), tail.phosphor(), tail.neutron(), tail.fastener(), tail.toxicity(), tail.corrosivity(), tail.abundance(), tail.ph(), tail.attenuation(), tail.transition(), tail.refractiveIndex(), tail.accepts(), tail.tag(), tail.relic(), tail.setIn(), tail.conduit())));
 
     /**
      * The keys that did not fit the codec's sixteen.
@@ -865,6 +865,9 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
      * @param phosphor  whether it glows under an electric current (an electroluminescent lamp panel can be made of it).
      * @param fastener coarse quality, 1 to 5, of a screw, bolt or rivet made of it (the Engineering Table's fasteners): strength, corrosion
      *                 and fit in one figure. Absent for a material that makes no fastener.
+     * @param conduit how well the stuff carries a caster's mana when it lines a worn piece: above 0 it raises the wearer's mana regeneration
+     *                (mithril), below 0 it soaks a spell and raises spell resistance (arcane cloth); absent for nearly everything. Read by the Iron's
+     *                Spells interop ({@code compat/irons}).
      * @param setIn the metal body a converted vanilla tool or armour of this crystal is made of, the crystal set in it ({@code ModularConvert});
      *              absent, {@link io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning#CRYSTAL_BODY}. Only read on a crystal-kind material.
      * @param attuningElements what a part of it holds of each element's attunements, + and - ({@code AttunementField.capacity});
@@ -889,6 +892,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         Optional<String> tag() { return extras.tag(); }
         Optional<String> relic() { return extras.relic(); }
         Optional<ResourceLocation> setIn() { return extras.setIn(); }
+        Optional<Float> conduit() { return extras.conduit(); }
 
         static final com.mojang.serialization.MapCodec<Tail> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
                 Electrical.CODEC.optionalFieldOf("electrical", Electrical.NONE).forGetter(Tail::electrical),
@@ -942,7 +946,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
                           Optional<Float> corrosivity, Optional<Float> abundance, Optional<Float> ph, Optional<Float> attenuation,
                           Optional<Float> transition, Optional<Float> refractiveIndex,
                           Map<String, List<String>> accepts, Optional<String> tag, Optional<String> relic,
-                          Optional<ResourceLocation> setIn) {
+                          Optional<ResourceLocation> setIn, Optional<Float> conduit) {
         static final com.mojang.serialization.MapCodec<Extras> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
                 Codec.intRange(0, 15).optionalFieldOf("luminance").forGetter(Extras::luminance),
                 Codec.BOOL.optionalFieldOf("phosphor", false).forGetter(Extras::phosphor),
@@ -957,7 +961,8 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
                 Codec.unboundedMap(Codec.STRING, Codec.STRING.listOf()).optionalFieldOf("accepts", Map.of()).forGetter(Extras::accepts),
                 Codec.STRING.optionalFieldOf("tag").forGetter(Extras::tag),
                 Codec.STRING.optionalFieldOf("relic").forGetter(Extras::relic),
-                ResourceLocation.CODEC.optionalFieldOf("set_in").forGetter(Extras::setIn)
+                ResourceLocation.CODEC.optionalFieldOf("set_in").forGetter(Extras::setIn),
+                Codec.floatRange(-1f, 1f).optionalFieldOf("conduit").forGetter(Extras::conduit)
         ).apply(instance, Extras::new));
     }
 

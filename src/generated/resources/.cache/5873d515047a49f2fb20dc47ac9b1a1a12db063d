@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-01T21:36:40.856979572	Tags for minecraft:item mod id feedback
+// 1.21.1	2026-12-01T21:45:33.843132848	Tags for minecraft:item mod id feedback
 3073a61ba898ee96262dfccbc399f1d5818039eb data/c/tags/item/birdshots/alnico.json
 574ad0a0f2ff288ea1128b7267ecde3cdd2af387 data/c/tags/item/birdshots/aluminium.json
 3b858b2b1f82950d60df7edc28f511d16bcaa4d0 data/c/tags/item/birdshots/aluminium_foam.json
@@ -52,6 +52,7 @@ a3b84b0b6d4d35d37fa23eaa271183415b50470c data/c/tags/item/birdshots/magnesium.js
 3f0675373ea974b73f2824e2a3cd10e47bef1d14 data/c/tags/item/birdshots/manganese.json
 faf16fbdc7671d4e155d432e805940f457442944 data/c/tags/item/birdshots/manganese_steel.json
 e61317fd52058e2385cec463a88cd838773d71c3 data/c/tags/item/birdshots/mercury.json
+bb04d3cb2f67de0a3be33d29d5cf5751d55d244a data/c/tags/item/birdshots/mithril.json
 9cbe581d429d4fdf99f537a55750bfe2c7899698 data/c/tags/item/birdshots/molybdenum.json
 e3b484df368a6e9945a6d574b360d4b363a42623 data/c/tags/item/birdshots/natural_rubber.json
 4ec07626aa48d2386772e541da8f1bda5e8c155c data/c/tags/item/birdshots/netherite.json
@@ -194,6 +195,7 @@ ad89c4bfcb3c9fcdd36342af612022b66614dfcd data/c/tags/item/bullets/lithium.json
 f34108db4366f15d926379adfc1736192e5fb079 data/c/tags/item/bullets/manganese.json
 a13b96b51d51e1ff2584f14c5041ad98f3520f16 data/c/tags/item/bullets/manganese_steel.json
 6000cf34b37e0c2e93f16ee1fad5825264308088 data/c/tags/item/bullets/mercury.json
+1bab00ae50e9de40c70955ff7d069d6374e056f8 data/c/tags/item/bullets/mithril.json
 0d9e145a72b0ae332b69c1b7c5a5643942855b92 data/c/tags/item/bullets/molybdenum.json
 25012617e6cc0eec71e1b86f887fd217525dd292 data/c/tags/item/bullets/natural_rubber.json
 cca35c1c4558f52d114e38103e86557258079fe9 data/c/tags/item/bullets/netherite.json
@@ -369,6 +371,7 @@ c7dfb42d21f3a0c400df6e3ddf9727da068df6db data/c/tags/item/cases/lithium.json
 bd1ea87734276ccbc1ffac4ffcfc1ba8a06cf58a data/c/tags/item/cases/manganese.json
 63ebf89d0640ebaaa03a4b32379c2b201531bf0c data/c/tags/item/cases/manganese_steel.json
 6d3c08e155853c228b90f0ca5543ecf9a70012f6 data/c/tags/item/cases/mercury.json
+df8695625e82813e599391183978ca5eac4b49a7 data/c/tags/item/cases/mithril.json
 852ae105705727010b20f110d7ff83cea9e09a78 data/c/tags/item/cases/molybdenum.json
 ebbe260ac32356b7df448e30f53955517b85fe66 data/c/tags/item/cases/netherite.json
 fc4fc6defb7cfcce2ce64443381451e5dcb6611d data/c/tags/item/cases/netherite_blend.json
@@ -495,6 +498,7 @@ aa6b2aaae163575e8f57af6d75eb9930af59d580 data/c/tags/item/coil_springs/magnesium
 c95e8a535bef5fc3cd7f1d26be6ec19aa45fcefa data/c/tags/item/coil_springs/manganese.json
 846d9a4557211d5157244a0acf4b3ac74fff6e13 data/c/tags/item/coil_springs/manganese_steel.json
 023fd83873f4d196498707dc9ecb4646237f50cb data/c/tags/item/coil_springs/mercury.json
+de2ea59b4fb49835707103f47f8f914fa2ab72a3 data/c/tags/item/coil_springs/mithril.json
 d33bf9af068ba2991b119f619b4bfdbaf681e415 data/c/tags/item/coil_springs/molybdenum.json
 51fcb27b999098290661334f627627a032ffa3ff data/c/tags/item/coil_springs/netherite.json
 03b47e3b7761b7d5d292f5377190ee3272cd5f0d data/c/tags/item/coil_springs/netherite_blend.json
@@ -627,6 +631,7 @@ ca0b47892ea1a8211335cca5dc54adc7af74fd11 data/c/tags/item/coins/magnesium.json
 ef958edb8a632f82cfb51049c7370a416d945ff7 data/c/tags/item/coins/manganese.json
 9d6f63680912eafa146b76c3c2d6da9e0a42e8c3 data/c/tags/item/coins/manganese_steel.json
 ea6a2837c590f709234f8419ce33aaa491f94ec9 data/c/tags/item/coins/mercury.json
+b9d77f864cab60642503ae90972efb821f02a066 data/c/tags/item/coins/mithril.json
 1b47574e97c56a9b2eea745293f938b634da61de data/c/tags/item/coins/molybdenum.json
 45575aa482bb3977f37b3d696588079901516cf1 data/c/tags/item/coins/netherite.json
 f35dd6057c4e3f4161dd6c4b974946cd611ee105 data/c/tags/item/coins/nichrome.json
@@ -789,6 +794,7 @@ b80a9acb48db275b5119282e0c3aff8c8d50a54e data/c/tags/item/crushed/wolframite.jso
 d54432e34f5908b486e6f4dc84e241fa784596df data/c/tags/item/crushed/zinc.json
 965e0d30408d14cba400a43d2ba2569ec1ba7643 data/c/tags/item/crystal_plates/ambrosium.json
 d0533cad0932f7611f14832adff23b135c0fd8d0 data/c/tags/item/crystal_plates/amethyst.json
+db5f713fb61178f00ea1a4fb2068b32d96e5e250 data/c/tags/item/crystal_plates/arcane_essence.json
 0c04a3e455707d80c1d4aa4b286e4aa51d54d32f data/c/tags/item/crystal_plates/beryl.json
 5e20097d753f0efc055e0055cd3d9916deecce65 data/c/tags/item/crystal_plates/certus_quartz.json
 6c6c8e47521f045b9c4533faf69224cc4f705cfa data/c/tags/item/crystal_plates/cuprite.json
@@ -898,6 +904,7 @@ ed160829296e9bb947e038e055a8c14646178946 data/c/tags/item/cut_machine_bolts/magn
 ec2df483f20fb12a99cd77b6b8ade031f222bcf1 data/c/tags/item/cut_machine_bolts/manganese.json
 dcbdd6c384cd37ee068d993d6e7301f9375661f6 data/c/tags/item/cut_machine_bolts/manganese_steel.json
 d74b890579697bbdc53cb86ba07ed87a5de64d3c data/c/tags/item/cut_machine_bolts/mercury.json
+ede5930e45af7e8d4144e346a3709adf02aeee3d data/c/tags/item/cut_machine_bolts/mithril.json
 f5b26b9470cff5cec820e272c6057231859af033 data/c/tags/item/cut_machine_bolts/molybdenum.json
 884d29f178f6a0cb9fccfb1835153f294ad73bf1 data/c/tags/item/cut_machine_bolts/netherite.json
 41cb9a13bd36de831ef16b230ab0da3cff155453 data/c/tags/item/cut_machine_bolts/netherite_blend.json
@@ -1034,6 +1041,7 @@ f92686c7f5aebd70be8649b7250f117df9ffe4db data/c/tags/item/cut_screws/iron_bloom.
 8447c55cb2e879b7649206c5426dfa3d7dd40479 data/c/tags/item/cut_screws/manganese.json
 f8da29177106977752bb47f46906bc1d8aa43c90 data/c/tags/item/cut_screws/manganese_steel.json
 d5cb312f21e36a5e8b249e3fa508716d485d338d data/c/tags/item/cut_screws/mercury.json
+fd079d9a8a61f74dc7fab30a1ce28300ad8dd955 data/c/tags/item/cut_screws/mithril.json
 d0da9bea88dda0572b5973172bc9eaf6f4d1c7b2 data/c/tags/item/cut_screws/molybdenum.json
 7fd18eb44255ce006ede5153e72d035095613a94 data/c/tags/item/cut_screws/netherite.json
 a833475fe80ff51f89ba7c8448bf6165e5dbe6a1 data/c/tags/item/cut_screws/netherite_blend.json
@@ -1170,6 +1178,7 @@ e58dafeed5a4cf7df1dcc9ef221e184401612fc1 data/c/tags/item/cut_thread_rods/lead.j
 33f3d96aaa1e5dc1d75110f26ddc8e5ca1c9a6d2 data/c/tags/item/cut_thread_rods/manganese.json
 c398a95bf1c5175b8964ca8c327a76f1164d70d4 data/c/tags/item/cut_thread_rods/manganese_steel.json
 8c7a18b4b00a2eb721dcb69f9038b6a7cae7d063 data/c/tags/item/cut_thread_rods/mercury.json
+5fea64d6c6e507395261036d43b2ffd0410df6cd data/c/tags/item/cut_thread_rods/mithril.json
 9197cc0bc9a3d48a5312f4408d97f67667de2d73 data/c/tags/item/cut_thread_rods/molybdenum.json
 17a7f8ed00d48b7548c4b58804870ad4b769fe6c data/c/tags/item/cut_thread_rods/netherite.json
 4379cb0b1e497c27119199d6ac7e4e98f5d061d5 data/c/tags/item/cut_thread_rods/netherite_blend.json
@@ -1346,6 +1355,7 @@ d47692a10961678db81a1d5e79d5276ec5012084 data/c/tags/item/drilled_plates/lithium
 bd00ead4e5465ab28f32205cf9094094aa8019d6 data/c/tags/item/drilled_plates/manganese.json
 5dc5785dd301a74fc37246d1a6f840e76495920e data/c/tags/item/drilled_plates/manganese_steel.json
 73bf631632bbf0f12267c7704b653c2942d9f9ec data/c/tags/item/drilled_plates/mercury.json
+6d5e01878e9a0a9dfbbb19ed59da78650ea61b6c data/c/tags/item/drilled_plates/mithril.json
 d6f116f2540540c936b94c9bf1ac265be69d4e0f data/c/tags/item/drilled_plates/molybdenum.json
 62ef383f5e5f302da40f57e03c0594250b2fc72a data/c/tags/item/drilled_plates/netherite.json
 9fa939b1c3b9df4d02223401a9e40d8c4700caff data/c/tags/item/drilled_plates/netherite_blend.json
@@ -1430,6 +1440,7 @@ e3107a7e522347a71f868b60ea702566024647c3 data/c/tags/item/dusts/amethyst_bronze.
 1a91926f1ed83508fa37edea2651abc0767a394d data/c/tags/item/dusts/ancient_metal.json
 e630178a0de1a9697e53aabc0c62acbac1a38fde data/c/tags/item/dusts/andesite.json
 f05947333c22284f025f41d69a68c09da3befbca data/c/tags/item/dusts/antimony.json
+afde4c5534ac9929a310df7a7a561e07182c9c0f data/c/tags/item/dusts/arcane_essence.json
 4407f3f073c4fcfef4db25ff80ce839b5eb155db data/c/tags/item/dusts/argentite.json
 e30ea261a7663a587f8356a8812210c2c0b1da80 data/c/tags/item/dusts/babbitt.json
 460744a0f7b5edaa0f2d815d8f04ae8dbc284a46 data/c/tags/item/dusts/basalt.json
@@ -1525,6 +1536,7 @@ b9d9274e1e7606ceed165374efd4d548ab8a6eb4 data/c/tags/item/dusts/magnetite.json
 95fdc13aa36e24df19e93afeb9567d1b1d4fcb83 data/c/tags/item/dusts/manganese.json
 af2248b3e04ab67e0bbcad7f9f03c687cae9049b data/c/tags/item/dusts/manganese_steel.json
 2c98602f7b7b4f9c1ffc5b3cf8006c92ec8be16c data/c/tags/item/dusts/mercury.json
+7ddd258f2ae114f24edcfb94edcd85878d49364f data/c/tags/item/dusts/mithril.json
 8dd8da588951f0f7bd35eac02a0047cd2f5caaf2 data/c/tags/item/dusts/molybdenite.json
 acf9117fb0cb319a3f06300f64981989df7605c4 data/c/tags/item/dusts/molybdenum.json
 45338b5938738839380e809e8ae74fef958f9d7c data/c/tags/item/dusts/monazite.json
@@ -1711,6 +1723,7 @@ dbed0b94e9dcf0e4c0b1946dc4fe67e2e5a403bc data/c/tags/item/fine_wires/invar.json
 ee0380891614110ecbb59159af418d890238bce2 data/c/tags/item/fine_wires/manganese.json
 690b64cf695058e85664d3c5c0b7c2541ccf48c0 data/c/tags/item/fine_wires/manganese_steel.json
 e5ca480c7e2825414aaa6e1c68113a195d7d5a63 data/c/tags/item/fine_wires/mercury.json
+96ad64e2b04ca57dcd1bc4f6bf764ed327dfcad4 data/c/tags/item/fine_wires/mithril.json
 b642e7fac8434ae8ec6c4caefa99e4bbb5cdd9cc data/c/tags/item/fine_wires/molybdenum.json
 a6dbd5d25ef101ddf3a4d19d9a03a354177a80d7 data/c/tags/item/fine_wires/netherite.json
 bf9e5b7eddfdcd282decbd7bdfd7a08c4bb5cda4 data/c/tags/item/fine_wires/nichrome.json
@@ -1834,6 +1847,7 @@ f1e6ec7405f0d69be200a16588100f870683b54b data/c/tags/item/flat_nose_bullets/iron
 568d411e42e9b045463fbf2c3a64c15b58b3f826 data/c/tags/item/flat_nose_bullets/manganese.json
 4f151c520e2731b80f401475f12cc188940fdd4b data/c/tags/item/flat_nose_bullets/manganese_steel.json
 47afdf6f295e583e13d2c442f3e75b2a9c669ccd data/c/tags/item/flat_nose_bullets/mercury.json
+f457f556824faccdeb2448d754e4cee6bee4b053 data/c/tags/item/flat_nose_bullets/mithril.json
 76c2e6c40f0ac9b8af0b2d3d06f15bd42c8b0ce5 data/c/tags/item/flat_nose_bullets/molybdenum.json
 813a2ea6708989742cdc7b3de16bfeeab116e5b5 data/c/tags/item/flat_nose_bullets/natural_rubber.json
 1243ba7ced9524afc07a787a51c0e67940154007 data/c/tags/item/flat_nose_bullets/netherite.json
@@ -1977,6 +1991,7 @@ ebc96822e401fca1404c367e5fa3b4feefd2403f data/c/tags/item/flechettes/lead.json
 ab6f3822fa59890a1805cacfdf5c59ecff23f622 data/c/tags/item/flechettes/manganese.json
 cfd7322d2e50e66f0286ad9ffa82a64544d181b6 data/c/tags/item/flechettes/manganese_steel.json
 7ec98bec16b3b7852385531c4be345da6b4195b6 data/c/tags/item/flechettes/mercury.json
+47a006db8eb89ea5777461bc99ce968b4f623804 data/c/tags/item/flechettes/mithril.json
 6bc1baf86ed6c084e53049b17fa1752170e01f9a data/c/tags/item/flechettes/molybdenum.json
 d80b9fe1aba47005dc3decce61463b47feceb159 data/c/tags/item/flechettes/natural_rubber.json
 1528d479cecb72c86fe670328897bcead76395e8 data/c/tags/item/flechettes/netherite.json
@@ -2113,6 +2128,7 @@ a0140e4eac495f3868d8fb5f55cf679588b12ce4 data/c/tags/item/foils/lithium.json
 b470e081e09f32f9caa0429092a54327e5de5a7e data/c/tags/item/foils/manganese.json
 29985a35f90dcca2192212c2c00841707aa7ca90 data/c/tags/item/foils/manganese_steel.json
 ad014b277fd42848b6875cf499bb6cbbf618c724 data/c/tags/item/foils/mercury.json
+3fc2377fc57993c2f74ecdda2fe391b44b54a179 data/c/tags/item/foils/mithril.json
 c8c5f4d3e535bfcc5ebfbff3cf84e08b52e39d54 data/c/tags/item/foils/molybdenum.json
 bfef7a5176b27b719ff53fec06f187b3ff032e98 data/c/tags/item/foils/netherite.json
 d46007dc2c8518d17287465ca80e0fb9ebdd2298 data/c/tags/item/foils/nichrome.json
@@ -2183,6 +2199,7 @@ dabf77dfe869a9971bd5e6e6b43411b104d05501 data/c/tags/item/foils/uranium_depleted
 5a480c29434c22f1a3a8b9854d3f3bc7ace43026 data/c/tags/item/foils/wrought_iron.json
 49230f661b9a81c520f0e7d2b73e7dddf6337a74 data/c/tags/item/foils/zinc.json
 bb78923976d3d8d0ddbd5c306d2ae32386586b28 data/c/tags/item/gems/amethyst.json
+499f0893a600e34ee0005bff0b46e1acc0686b08 data/c/tags/item/gems/arcane_essence.json
 82a7d56733b74a8dc36b4026d8bca59570a1f608 data/c/tags/item/gems/beryl.json
 89d7df11cfcd0b9991ca2454ec30fab295f83731 data/c/tags/item/gems/diamond.json
 e99538836b754e91f7f16b0ab0dfaf6ee15cb467 data/c/tags/item/gems/emerald.json
@@ -2257,6 +2274,7 @@ ee72c705e2cc5843aeb8bd2d695ec55ce0469cf7 data/c/tags/item/grips/indium.json
 c9b1421d83f725d4cf296a1bfa66b66e196361b7 data/c/tags/item/grips/manganese_steel.json
 cdb852a41d03c8ec21f8700a838c270ddb7da404 data/c/tags/item/grips/mangrove.json
 dbc52b15a701a46b0f6a1714e8cda90ec1955b75 data/c/tags/item/grips/mercury.json
+d930f10e25aedeea3630ee6c9e36d4429e84b963 data/c/tags/item/grips/mithril.json
 1bfb3af918f792cf7cb4da283a82d22b70925373 data/c/tags/item/grips/molybdenum.json
 1e54a57a4506300d566f11df8beeb849f6cb1a93 data/c/tags/item/grips/natural_rubber.json
 5da779ba9389e377e20151e5af4fa4843e67e6be data/c/tags/item/grips/netherite.json
@@ -2393,6 +2411,7 @@ aa0a56cd6949e81d6734e65984fbecabab179edd data/c/tags/item/ground_ingots/magnesiu
 80672462cca53ca3871db3e4065bfba1c43c65e5 data/c/tags/item/ground_ingots/manganese.json
 c2e16977a507cddb8d504e99b64f33cfe4c77c24 data/c/tags/item/ground_ingots/manganese_steel.json
 634a9697d83f23c6fd947db4dfd4e10b11fd39c2 data/c/tags/item/ground_ingots/mercury.json
+3e0d586c87344b22f2803ff59f57fb01ce49c7e1 data/c/tags/item/ground_ingots/mithril.json
 71e1b10cefc8cd8c426291673ab335b4a54119d6 data/c/tags/item/ground_ingots/molybdenum.json
 71140b400e9c93194014756c888f77ddf2a3b9fe data/c/tags/item/ground_ingots/netherite.json
 51f91f1e768d695cfe7aae3940c4a820b121203d data/c/tags/item/ground_ingots/netherite_blend.json
@@ -2523,6 +2542,7 @@ a58261c0f90a2202b5b008b68dc5fc95cd52e924 data/c/tags/item/hollow_point_bullets/i
 53c855c367c65c0e6da0e79631b1c5c26a52c40c data/c/tags/item/hollow_point_bullets/manganese.json
 a74be60d471734bd04c4e96e2473cb26c9128ac4 data/c/tags/item/hollow_point_bullets/manganese_steel.json
 a2cca1596580e2498768aa3c7819bbdd244c2ef0 data/c/tags/item/hollow_point_bullets/mercury.json
+600cfe3debcb091acf8bd7d18dd15f40621324b5 data/c/tags/item/hollow_point_bullets/mithril.json
 f0e03616dd1c058260139a773086c8f53c18bbd8 data/c/tags/item/hollow_point_bullets/molybdenum.json
 5c4106d3f4bc41f3efe23b3e637d84d45e9abbc0 data/c/tags/item/hollow_point_bullets/natural_rubber.json
 6efe53145e19978c648b939ed5563354b1487267 data/c/tags/item/hollow_point_bullets/netherite.json
@@ -2676,6 +2696,7 @@ bd5a35b71819307de7c749ed6ca53d5c2a16d18c data/c/tags/item/ingots/manganese.json
 fdae6d657b0b820f0b9c7cc4905b4ba34560880e data/c/tags/item/ingots/manganese_steel.json
 1583e7a1c625af89db5eefef3b14abc423e98286 data/c/tags/item/ingots/mercury.json
 645736e0766be21f5af509efdfe7fc45b09a1dc0 data/c/tags/item/ingots/micarta.json
+335dcfd5667b4cfabd01b063a4175870e933f44c data/c/tags/item/ingots/mithril.json
 1b223cdcdbe9146264ecf66ef22db8e68f6e03e2 data/c/tags/item/ingots/molybdenum.json
 4b9e684c2304901ed7308de99641899891e67d5b data/c/tags/item/ingots/nacre_laminate.json
 17941aa6b1e32107a4886a8e144348a70fd7c416 data/c/tags/item/ingots/natural_rubber.json
@@ -2843,6 +2864,7 @@ ef942bc5538c9b29dc86cd1d68d630f9d1b8eb25 data/c/tags/item/large_shots/iron.json
 f56d68a53ca0d9bb8a1ac9d0e4e3de33e5f1dfd6 data/c/tags/item/large_shots/manganese.json
 b29b8ada378772274c13874055c38fe97d229552 data/c/tags/item/large_shots/manganese_steel.json
 e543d2d750880b1b94842d537678b509db57286f data/c/tags/item/large_shots/mercury.json
+621e88569ec54b31025bce5113441f1e9dd86c54 data/c/tags/item/large_shots/mithril.json
 e7e35195aa8a2a63c95347e5b2b6500f83611044 data/c/tags/item/large_shots/molybdenum.json
 111e23f87a325a5e04318f837b85791cdfc4f510 data/c/tags/item/large_shots/natural_rubber.json
 2a41d1416c35d48fb815df901781be7c977f463f data/c/tags/item/large_shots/netherite.json
@@ -3090,6 +3112,7 @@ e48bbd93d188a0a872262b00286db9fc1f87c36e data/c/tags/item/machine_bolts/magnesiu
 83822a16f62a9d34e3df9af577c3099ce8091cd1 data/c/tags/item/machine_bolts/manganese.json
 dbdbd46ab3dc952e9dec6e9d0824c4d3aa5b9f5c data/c/tags/item/machine_bolts/manganese_steel.json
 cdd54e80d04f8ccc4b22b6b28f02b4161235eaee data/c/tags/item/machine_bolts/mercury.json
+19bcefb204e47fbb093ad3064720ee36e8aa2cbe data/c/tags/item/machine_bolts/mithril.json
 bba394398c874e1c7101efcc9d2df7e492fb98d3 data/c/tags/item/machine_bolts/molybdenum.json
 ac2bd5343c04a7cb6d4a456bb5f32fea5307af4e data/c/tags/item/machine_bolts/netherite.json
 fc377cb160a56f9191bfd93b4c6ac343b83293f4 data/c/tags/item/machine_bolts/netherite_blend.json
@@ -3226,6 +3249,7 @@ c5f4cf511751e7258bfc2c08d40ea79dbabd80d7 data/c/tags/item/nuggets/ignitium.json
 7f6c953e9c306290fe7e7c27375243ac6c5b1892 data/c/tags/item/nuggets/manganese.json
 830a332587d9a028e09f6476797699ef220cda10 data/c/tags/item/nuggets/manganese_steel.json
 2c6ff3441b6ef7cc3ba43a7c8a3008c48f23b84f data/c/tags/item/nuggets/mercury.json
+0fa4f66fc3d5ed303d66a30068ab118be5c1595e data/c/tags/item/nuggets/mithril.json
 0f2b4d79513fa7eb973cf7873d786b2df619ca1c data/c/tags/item/nuggets/molybdenum.json
 fd76efc7537db0aa1e2f9f6842e956529ca3c664 data/c/tags/item/nuggets/netherite.json
 2e8263fd5a0ef1e9d76eb292be4617299ac54e23 data/c/tags/item/nuggets/netherite_blend.json
@@ -3409,6 +3433,7 @@ c775d7e694280de612d9a55c46355f9061a95467 data/c/tags/item/pipes/magnesium.json
 8c1865f81f86e7809386182d9c25ed2bfb63d936 data/c/tags/item/pipes/manganese.json
 063a42db6972ccbc56bdbf789ba62d655a0677d4 data/c/tags/item/pipes/manganese_steel.json
 0bfedd92213c21200f5436f307159ec9d7e7081c data/c/tags/item/pipes/mercury.json
+157ab1cd7c18f7be7f435326d0d7d3ce37c97db8 data/c/tags/item/pipes/mithril.json
 216603a90994563b1a8b3591102a154c041596ae data/c/tags/item/pipes/molybdenum.json
 c23e4f1cef09284e1728a538151bd1224a4d9f4c data/c/tags/item/pipes/natural_rubber.json
 27b6521c4b0449db3eab7c0fa19629baa3dbf5cb data/c/tags/item/pipes/netherite.json
@@ -3545,6 +3570,7 @@ e39715b3eb2c3fd200d2929a1442f5850a15dc29 data/c/tags/item/plates/lithium.json
 821adf02787ca390a01df35dc44bb03e9a198110 data/c/tags/item/plates/manganese_steel.json
 7eb3ac1c01ecd91a67f241973dc3375087e5e78e data/c/tags/item/plates/mercury.json
 2980b98b2b40a27885e92725bdc875b3d5dc0f71 data/c/tags/item/plates/micarta.json
+00f8fdf5774c41ac77972a259773d402d2ab9e27 data/c/tags/item/plates/mithril.json
 c8176ad790ffd5d02399f4cfb8f818ce740a52b1 data/c/tags/item/plates/molybdenum.json
 d9b1b84656f29c2e676ea7fefa647e030342e35c data/c/tags/item/plates/nacre_laminate.json
 06c12954ab5830c2b09d7af6160ca8a287a56741 data/c/tags/item/plates/netherite.json
@@ -3683,6 +3709,7 @@ d788a8230e11994a371553985549b607624d9d73 data/c/tags/item/pointed_bullets/magnes
 362c46b201ac0dcb7bfa3ade2486ffd847666096 data/c/tags/item/pointed_bullets/manganese.json
 42cf9da34c22c48cdc2c54ddf1b57948be22f9c2 data/c/tags/item/pointed_bullets/manganese_steel.json
 22819b235ebfa7c6d6fbefcd88f34497d9f13183 data/c/tags/item/pointed_bullets/mercury.json
+f153267c19e5eee3a1bf5e79a09f39ab05eef7a0 data/c/tags/item/pointed_bullets/mithril.json
 7648ddef908d1466ce89d6061bfce3762783404e data/c/tags/item/pointed_bullets/molybdenum.json
 b5bc48fd960e9a1cd3fcbef00232969c272b5bb8 data/c/tags/item/pointed_bullets/natural_rubber.json
 57cef6f64e67977d6c6ad42b09644d1d1a16e542 data/c/tags/item/pointed_bullets/netherite.json
@@ -3822,6 +3849,7 @@ c3b6037bc49151020ef0cfb69752369cb306851a data/c/tags/item/rivets/iron_bloom.json
 66e6b44d3801e4e07e3f9bac559a06aa56810102 data/c/tags/item/rivets/manganese.json
 4514c031a366d153c87a4f74681a9be9be375e98 data/c/tags/item/rivets/manganese_steel.json
 b18b0a7bed3686335d452fd2a1fa4cac86e6217e data/c/tags/item/rivets/mercury.json
+8c7ffe3fa0f2d2cc7244b090a036b13827611b5f data/c/tags/item/rivets/mithril.json
 96e0aa90d826ff518d9d8f49c0267258741afba3 data/c/tags/item/rivets/molybdenum.json
 b3bb42ef9da0c63eab2035d4156a66bc5b9db572 data/c/tags/item/rivets/netherite.json
 bfc8bd6a1272907e6b96f76aa32a1423aa6cce55 data/c/tags/item/rivets/netherite_blend.json
@@ -3963,6 +3991,7 @@ e784daa29338f81f802e8bb81f929a982cd5575d data/c/tags/item/rods/lithium.json
 5bd77ab7f283d1eb208ec85b675c2b995d24a962 data/c/tags/item/rods/manganese_steel.json
 337f8de7d817133f8fe67c79338a0d938e84e5cf data/c/tags/item/rods/mercury.json
 3b134370d015e1f671068911f71b7727b0b07e3b data/c/tags/item/rods/micarta.json
+a78e292e35fb707096a1acea96f22c75cb7c3f8e data/c/tags/item/rods/mithril.json
 da9614e3f48f5debbd3f2d3fb688d9188303e79a data/c/tags/item/rods/molybdenum.json
 2db528c510cd97ba76c80b6910309e03a2cd35dd data/c/tags/item/rods/mutton.json
 afde75f9c85c56059e4951a5421532fcc464eefd data/c/tags/item/rods/nacre_laminate.json
@@ -4105,6 +4134,7 @@ b92326715c090c398dfe31da48cadf7d143333fa data/c/tags/item/rolled_machine_bolts/m
 0b68c2a61e2d1a78acc90e0fb2b05f3d175befa2 data/c/tags/item/rolled_machine_bolts/manganese.json
 3fe7500a6043104a330522c7883adf0d0fe3704c data/c/tags/item/rolled_machine_bolts/manganese_steel.json
 c35fdc1f8fbf28645e842549023874e0d9dad6a0 data/c/tags/item/rolled_machine_bolts/mercury.json
+76d24f76179457a6b4f184ee1e35ea96088a28b6 data/c/tags/item/rolled_machine_bolts/mithril.json
 65b4ac2ec682722ac5a8dfe5d3e6fb09c31a68ed data/c/tags/item/rolled_machine_bolts/molybdenum.json
 f449f6cb29c4b32cb94eda81b50a1ae21badb0a9 data/c/tags/item/rolled_machine_bolts/netherite.json
 d4a045e4308a63c79a3d52eb38760744acd9348b data/c/tags/item/rolled_machine_bolts/netherite_blend.json
@@ -4241,6 +4271,7 @@ ea1a1ab5d807a8e4ff25b07404d2bbdcd5b7d60a data/c/tags/item/rolled_screws/magnesiu
 5410eee2663e141f750ca4d3fba3ccf18c46f7e9 data/c/tags/item/rolled_screws/manganese.json
 b47d0d8782f76a2d18320916951841c4d92de75d data/c/tags/item/rolled_screws/manganese_steel.json
 fb1e472a320e80a749b6dc1e30f5d5671cc7713a data/c/tags/item/rolled_screws/mercury.json
+8629c2d15a72f43169b1a526a412118dddffcd89 data/c/tags/item/rolled_screws/mithril.json
 f2f38ac86a20745399c719ea5a1dfc76b46a6389 data/c/tags/item/rolled_screws/molybdenum.json
 3ccea45e02eae78a0e4c315ecb8b4b375bac64ce data/c/tags/item/rolled_screws/netherite.json
 5501fbb157a0bccba33d3d69aee834f062177c7d data/c/tags/item/rolled_screws/netherite_blend.json
@@ -4377,6 +4408,7 @@ e99884e047a4cdb90f9efda5ed201cba1b72bfbf data/c/tags/item/rolled_thread_rods/iro
 8e3a8e797ae315f869046c33ef22e6933656073a data/c/tags/item/rolled_thread_rods/manganese.json
 b03c07c6fa1ea94d51213495d1124f2d3a9d95ee data/c/tags/item/rolled_thread_rods/manganese_steel.json
 39187110336b3fdc45bce6cf4e2e7d4ce8216ed5 data/c/tags/item/rolled_thread_rods/mercury.json
+7b3c68ebfabbfaeea61e51596b026c22be3ae9a4 data/c/tags/item/rolled_thread_rods/mithril.json
 3062fa56f3b7e044c4a20b38ee1cdc5a66c8a484 data/c/tags/item/rolled_thread_rods/molybdenum.json
 bbdde8a6229f0f7af515efb3c826a8e9537cb904 data/c/tags/item/rolled_thread_rods/netherite.json
 87ef6c47a61cc5a071f2022d31df1f0859c7d8e1 data/c/tags/item/rolled_thread_rods/netherite_blend.json
@@ -4516,6 +4548,7 @@ c85d00fcf351b91f2aa0a73b3347f37648fbabec data/c/tags/item/round_balls/magnesium.
 9e5d602351c9b3accb5732dc4b4db6f8cd401d54 data/c/tags/item/round_balls/manganese.json
 779931bfce56baab743b8920dc19881ac4ccc257 data/c/tags/item/round_balls/manganese_steel.json
 cc5347d8d60a5dd7cb0e77ee14704f49b73d48fc data/c/tags/item/round_balls/mercury.json
+d573f892b1a1943048568e1f16439554b120da3d data/c/tags/item/round_balls/mithril.json
 ac22c468c8f80d2deae0b11d63b3955205d8b54f data/c/tags/item/round_balls/molybdenum.json
 62fb356c13fd114964932ebd43877551b2a69077 data/c/tags/item/round_balls/natural_rubber.json
 cea3b7064b787a0b60446de4d6f3119188409a3b data/c/tags/item/round_balls/netherite.json
@@ -4646,6 +4679,7 @@ ebfd6da342cd48d58cb5ca71fb4428719fd81d6b data/c/tags/item/scraps/magnesium.json
 baf4b8f3487565fe7e956cac68a5926432143f7a data/c/tags/item/scraps/manganese.json
 47dacd63ebf0d922a04a752df34d65caa64ea930 data/c/tags/item/scraps/manganese_steel.json
 954e67733e3a495fa6176e2f70d739632968c254 data/c/tags/item/scraps/mercury.json
+06a7e2509a165e4738de4dcf97778405925b033f data/c/tags/item/scraps/mithril.json
 52d14a46261f05d8d810062575637fe9a8bf04c3 data/c/tags/item/scraps/molybdenum.json
 247aee12a6e6b11bc828714f09f754e8d2fa6999 data/c/tags/item/scraps/netherite.json
 fd1536557fc9f00aa449d0240667ef368aea1bbf data/c/tags/item/scraps/netherite_blend.json
@@ -4767,6 +4801,7 @@ bd0cb4d7e3472d6d059381a3293dbe0bdc21787d data/c/tags/item/screws/magnesium.json
 63acb8136d7e65dcd0af1d2fbcc6ec5cac5c0b9e data/c/tags/item/screws/manganese.json
 40b21283e1c7a583d9fcbe127fd223cee9f9d9b4 data/c/tags/item/screws/manganese_steel.json
 efb842bb335f3b3d7726755636d8dc5dfe6e70db data/c/tags/item/screws/mercury.json
+468a1cfde5e4a77efd7da5785b12f0f0fc2f96ba data/c/tags/item/screws/mithril.json
 fe29ed3901b3587a8dda4b8eaace76af737555d2 data/c/tags/item/screws/molybdenum.json
 2bc9c7b2567d7e0361bec3482ba4e664d9a44e87 data/c/tags/item/screws/netherite.json
 57f64b05bd767aea4af62fbdf269446d46fe4e85 data/c/tags/item/screws/netherite_blend.json
@@ -4971,6 +5006,7 @@ edd97b27ef06c2c267961a9614b3da79159b5c05 data/c/tags/item/storage_blocks/lithium
 455f551aa6906f34929e28af104fc007d1fda334 data/c/tags/item/storage_blocks/manganese_steel.json
 f4eb4bb999e5c00947bffcd2458efc485e30d047 data/c/tags/item/storage_blocks/mercury.json
 3fd469e849377793bfa2cd98bcc5c3081b0547e8 data/c/tags/item/storage_blocks/micarta.json
+cafef1e5e82dcb9f459bb0ecfb62ca7fe814b25f data/c/tags/item/storage_blocks/mithril.json
 a6f70e723c0f8e77875edfa00913fe2f9756ebf8 data/c/tags/item/storage_blocks/molybdenum.json
 1cf61825d19cd15a23f3248224fbc48f41dfd03c data/c/tags/item/storage_blocks/mud.json
 0c218e0dc155de5adb7f1a27c496b710941577a4 data/c/tags/item/storage_blocks/mud_brick.json
@@ -5095,6 +5131,7 @@ e68b8115434c4fac38622b6b744b32254efabbc0 data/c/tags/item/storage_blocks/witheri
 5d3ada3fbceaf4e9e91cdb9532b2abd36bcabd9d data/c/tags/item/storage_blocks/zinc.json
 fbbf5e4d19510dacec2f88c78756c7a1f8d7d204 data/c/tags/item/strings/amber.json
 336a407b5932e2c209ba043099aaad6db9e8e16c data/c/tags/item/strings/aramid.json
+37b69944f6130aae5f734de7509ddfaba755304e data/c/tags/item/strings/arcane_cloth.json
 ed6f6afaaf1fad48449ca1bc3ee18e81ad93b885 data/c/tags/item/strings/bakelite.json
 d199743f08aa7232ef77bac34e36c499f69c0780 data/c/tags/item/strings/bitumen.json
 30f21ef97c6cf8efce09fce76cfb776d9373fa10 data/c/tags/item/strings/magebloom_fiber.json
@@ -5184,6 +5221,7 @@ db2eaac5abaf133ae7d06fe923225f114526ca16 data/c/tags/item/swage_blocks/magnesium
 7634c6d7983f7eaa685b95ab5d0cde4723271e79 data/c/tags/item/swage_blocks/manganese_steel.json
 4b64f65f678914059ffd2c22fc46eca0dea2e495 data/c/tags/item/swage_blocks/mangrove.json
 a1942491e346521cf05aee7c3cde9832563155ce data/c/tags/item/swage_blocks/mercury.json
+fe19ed21bacffd0bcfe6cfb5d467794ac8e11a2a data/c/tags/item/swage_blocks/mithril.json
 ccc357143a62c3285cb6aa756fdec40c623ecbee data/c/tags/item/swage_blocks/molybdenum.json
 8d344e70cc86af1cf5a6cc86a454ec731314eb21 data/c/tags/item/swage_blocks/netherite.json
 a2c84fb0bb7b76fd5684e928a590de4db575ac09 data/c/tags/item/swage_blocks/netherite_blend.json
@@ -5321,6 +5359,7 @@ ab35e3779d164a69bdeb11b4d56ea17161167f86 data/c/tags/item/swarfs/iron.json
 73d90246e895a29c83cc5848ff467727ec1f1a2d data/c/tags/item/swarfs/manganese.json
 bb83bd7e80a5d232a551e6f0903ecc8381cdc068 data/c/tags/item/swarfs/manganese_steel.json
 e53222d4db764d8d32dcbb2f91c8c92fccafb0eb data/c/tags/item/swarfs/mercury.json
+47c75077f0947d5dbdc4f1603f823ab4581fa76d data/c/tags/item/swarfs/mithril.json
 dc12d1e04df015df0b6fb00c6b17f90e9c28084b data/c/tags/item/swarfs/molybdenum.json
 60ac1a1706eea0cc9aa140dab39176c7bb6bc704 data/c/tags/item/swarfs/netherite.json
 0429c58290e8d9b785acac5aded0720aca1b3fa4 data/c/tags/item/swarfs/netherite_blend.json
@@ -5481,6 +5520,7 @@ b9c4e17cbce726abb581724c5dc58b4486af968d data/c/tags/item/turned_rods/magnesium.
 c89968a2d567c97613e44297eb6d384369a13aaa data/c/tags/item/turned_rods/manganese.json
 49e7ef2cfb69c6829c6d613f09f04ddb5be6b780 data/c/tags/item/turned_rods/manganese_steel.json
 c405d0ec5da6c1a1d7f8d1c5d4363d99ad003a5e data/c/tags/item/turned_rods/mercury.json
+65fa4ab98ac7ca865e09ef591c8f922ebcffbee8 data/c/tags/item/turned_rods/mithril.json
 b8b0c882d04d207ae587a7d3c594b9a7f00ac161 data/c/tags/item/turned_rods/molybdenum.json
 d6d185f7d6fba0ac7ccd527bcec4da2de1528771 data/c/tags/item/turned_rods/netherite.json
 4709d34cdb57991f6dbedd7ecdae734daf048efc data/c/tags/item/turned_rods/netherite_blend.json
@@ -5603,6 +5643,7 @@ e0bba68d802bd8a5c74a4556da422ec341491f3f data/c/tags/item/welding_rods/lead.json
 e484b8e7a8c02763427ebf0c761167dd473d67a0 data/c/tags/item/welding_rods/manganese.json
 2863a4fd920839d37dd4cb2cb5a25839fe1a182d data/c/tags/item/welding_rods/manganese_steel.json
 20df6f91837e6e5747bf8c308172ccb69cfb952a data/c/tags/item/welding_rods/mercury.json
+56699320d89245e3fd4a1426eafd3c195cf52d73 data/c/tags/item/welding_rods/mithril.json
 23f24e142ba6f46d33d9866954056d5836a0518e data/c/tags/item/welding_rods/molybdenum.json
 03dfc4db87c43b45f7ef37abdd35570754843ada data/c/tags/item/welding_rods/netherite.json
 09af0f2c3f74ed0cc26f53ecb802d230aa0fa92f data/c/tags/item/welding_rods/netherite_blend.json
@@ -5728,6 +5769,7 @@ eab240896861bb77268bdccf35dafbcb7b941abc data/c/tags/item/wires/gravitite.json
 1708793cff656de93bc8dbe3f64d54eb1f3d9567 data/c/tags/item/wires/manganese.json
 1bc9dd25a49d6dd5a3580cae2ca57347d4011633 data/c/tags/item/wires/manganese_steel.json
 85a5e623e644af850237af0e8deb7598593a5d63 data/c/tags/item/wires/mercury.json
+a20abe414794541fbd3980e3ff94b78f713d832c data/c/tags/item/wires/mithril.json
 32acc2a7020d3b89fecdca782fdd8ccfc24d5286 data/c/tags/item/wires/molybdenum.json
 3f96ec35198f50f0bed582bdd75be883eb303e7a data/c/tags/item/wires/netherite.json
 b630c28d107cde442b4dce85297c1693d9cf4d38 data/c/tags/item/wires/nichrome.json
