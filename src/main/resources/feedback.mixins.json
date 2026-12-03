@@ -25,6 +25,9 @@
     "goety.GravestoneAnvilMixin",
     "malum.FurnaceRiteMixin",
     "botania.ManaEnchanterMixin",
+    "botania.MoltenCoreRodMixin",
+    "goety.BurrowingHeatMixin",
+    "malum.SmeltingRiteMixin",
     "botania.ManatideBellowsMixin",
     "thaumaturge.ArcaneBellowsMixin"
   ],

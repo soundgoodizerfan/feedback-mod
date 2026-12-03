@@ -77,6 +77,32 @@ public final class LooseCooking {
         return null;
     }
 
+    /**
+     * What {@code stack} is the moment it is brought to {@code at}, for something that heats in one go: the loose row's product (or its
+     * ruin past the band), a food's cooked item, else the stack as it was. The result carries that temperature; {@code stack} is not changed.
+     */
+    public static ItemStack instant(Level level, ItemStack stack, Tu at) {
+        if (stack.isEmpty())
+            return stack;
+        ItemStack out = null;
+        var food = Cooking.findCookable(level, stack);
+        if (food.isPresent()) {
+            if (at.value() >= FTuning.FOOD_COOK_TU.value() && food.get().cooked().isPresent())
+                out = new ItemStack(food.get().cooked().get(), stack.getCount());
+        } else {
+            ThermalProcess row = row(level, stack, at);
+            if (row != null && (row.spoilsAt(at) || row.suitability(at) > 0f)) {
+                ItemStack made = row.spoilsAt(at) ? Failure.ruined(row, stack) : row.result().copy();
+                if (!made.isEmpty())
+                    out = made.copyWithCount(Math.min(made.getCount() * stack.getCount(), made.getMaxStackSize()));
+            }
+        }
+        if (out == null)
+            out = stack.copy();
+        ItemHeat.set(out, at, level);
+        return out;
+    }
+
     /** Counts what {@code stack} has cooked since its stamp, or since it was last counted, up to now. Server only; never changes the item. */
     public static void bank(ItemStack stack, Level level) {
         if (level.isClientSide || stack.isEmpty())
