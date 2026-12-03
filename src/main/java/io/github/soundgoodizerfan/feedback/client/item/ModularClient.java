@@ -49,7 +49,11 @@ public final class ModularClient {
     public static void registerExtensions(net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent event) {
         event.registerItem(new ChargeClient.Extension(), FModular.HAFTED_TOOL.get());
         event.registerItem(new ShieldRenderer.Extension(), FModular.SHIELD.get());
-        event.registerItem(new MoteRenderer.Extension(), io.github.soundgoodizerfan.feedback.registry.FItems.MOTE.get());
+        // The staff and its loose parts are drawn in boxes, in each piece's own material.
+        event.registerItem(new StaffRenderer.Extension(), java.util.stream.Stream.concat(java.util.stream.Stream.of(FModular.STAFF.get()),
+                FModular.PARTS.stream().filter(p -> p.getId().getPath().startsWith("staff_")).map(p -> (net.minecraft.world.item.Item) p.get()))
+                .toArray(net.minecraft.world.item.Item[]::new));
+        event.registerItem(new MoteRenderer.Extension(),io.github.soundgoodizerfan.feedback.registry.FItems.MOTE.get());
         event.registerItem(new GearModels.Extension(), FModular.HELMET.get(), FModular.CHESTPLATE.get(), FModular.LEGGINGS.get(), FModular.BOOTS.get());
         event.registerItem(new io.github.soundgoodizerfan.feedback.client.robot.RobotItemRenderer.Extension(), FModular.ROBOT.get());
         event.registerItem(new io.github.soundgoodizerfan.feedback.client.gun.GunRenderer.Extension(),
@@ -66,6 +70,9 @@ public final class ModularClient {
         event.enqueueWork(() -> {
             FModular.items().forEach(item -> net.minecraft.client.renderer.item.ItemProperties.register(
                     item, Feedback.id("variant"), (stack, level, entity, seed) -> variant(stack)));
+            // The same for the second layer's part (a spellbook's pages).
+            FModular.items().forEach(item -> net.minecraft.client.renderer.item.ItemProperties.register(
+                    item, Feedback.id("second_variant"), (stack, level, entity, seed) -> variant(stack, 1)));
             // 1 once the type's second role is fitted (the antenna's loading coil), so a model can draw that layer only then.
             FModular.items().forEach(item -> net.minecraft.client.renderer.item.ItemProperties.register(
                     item, Feedback.id("fitted"), (stack, level, entity, seed) -> {
@@ -143,12 +150,16 @@ public final class ModularClient {
     }
 
     private static float variant(ItemStack stack) {
+        return variant(stack, 0);
+    }
+
+    private static float variant(ItemStack stack, int layer) {
         ModularDesign design = stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.type.Modular
                 ? ModularStacks.design(stack) : null;
         ModularType type = design == null ? null : ModularTypes.known(design.type());
-        if (type == null)
+        if (type == null || layer >= type.order().size())
             return 0;
-        String role = type.order().get(0);
+        String role = type.order().get(layer);
         ModularDesign.Part part = design.part(role);
         if (part == null || part.variant().isEmpty())
             return 0;
@@ -169,6 +180,9 @@ public final class ModularClient {
         if (type == null)
             return 0xFFFFFFFF;
         List<String> order = type.order();
+        // An optional layer of a type that hides absent parts (a book with no clasp) is not seen at all.
+        if (type.hideAbsent() && layer < order.size() && design.part(order.get(layer)) == null)
+            return 0x00FFFFFF;
         // A role with no sprite layer (layer 9) is not drawn, so a layer past the drawn roles (a nocked arrow) stays untinted.
         // A hafted tool's model (HaftedModel) tints by the role's place in the order, and its binding, tip, edge guard and spring have no layer number, so they are tinted all the same.
         boolean drawn = type.family() == ModularType.Family.HAFTED || (layer < order.size() && type.roles().get(order.get(layer)).layer() < 9);

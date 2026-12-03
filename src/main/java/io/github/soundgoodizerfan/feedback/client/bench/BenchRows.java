@@ -30,7 +30,7 @@ final class BenchRows {
 
     /** Whether {@code id} is read as a word rather than a quantity. */
     static boolean text(String id) {
-        return TEXT.contains(id) || id.endsWith(".band");
+        return TEXT.contains(id) || id.endsWith(".band") || MagicUses.owns(id);
     }
 
     /** What a full bar is for a share that is a fraction of a whole (1 is all of it); NaN for every other id, which takes the first drawing's value times 2.5, grown as the figures' bars are. */
@@ -59,7 +59,10 @@ final class BenchRows {
 
     /** What a text row says: a band's name, yes or no, else the line's own number. */
     static String word(BenchUses.Use u) {
-        if (u.id().equals(ModularMeasures.BLOCK + "Divergent"))
+        // Read from the value, not the line: a hovered swatch's value is shown on the current build's line.
+        if (MagicUses.owns(u.id()))
+            return MagicUses.word(u.id(), u.value());
+        if(u.id().equals(ModularMeasures.BLOCK + "Divergent"))
             return I18n.get(u.value() > 0 ? "gui.feedback.blueprint_table.word.yes" : "gui.feedback.blueprint_table.word.no");
         // The words that are a line's own (a file's cut, a knife's slide) print as the line says them; a band prints as its name.
         if (text(u.id()) && (u.id().endsWith("band") || u.id().endsWith("Band"))) {

@@ -3,6 +3,21 @@
   "textures": {
     "layer0": "feedback:item/modular/spellbook_0",
     "layer1": "feedback:item/modular/spellbook_1",
-    "layer2": "feedback:item/modular/spellbook_2"
-  }
+    "layer2": "feedback:item/modular/spellbook_2",
+    "layer3": "minecraft:item/string",
+    "layer4": "minecraft:item/stick"
+  },
+  "overrides": [
+    {"predicate": {"feedback:second_variant": 4}, "model": "feedback:item/spellbook_concordance"},
+    {"predicate": {"feedback:second_variant": 5}, "model": "feedback:item/spellbook_breviary"},
+    {"predicate": {"feedback:second_variant": 6}, "model": "feedback:item/spellbook_plain"},
+    {"predicate": {"feedback:variant": 2}, "model": "feedback:item/spellbook_limp_wrap"},
+    {"predicate": {"feedback:variant": 2, "feedback:second_variant": 4}, "model": "feedback:item/spellbook_limp_wrap_concordance"},
+    {"predicate": {"feedback:variant": 2, "feedback:second_variant": 5}, "model": "feedback:item/spellbook_limp_wrap_breviary"},
+    {"predicate": {"feedback:variant": 2, "feedback:second_variant": 6}, "model": "feedback:item/spellbook_limp_wrap"},
+    {"predicate": {"feedback:variant": 3}, "model": "feedback:item/spellbook_box_case"},
+    {"predicate": {"feedback:variant": 3, "feedback:second_variant": 4}, "model": "feedback:item/spellbook_box_case_concordance"},
+    {"predicate": {"feedback:variant": 3, "feedback:second_variant": 5}, "model": "feedback:item/spellbook_box_case_breviary"},
+    {"predicate": {"feedback:variant": 3, "feedback:second_variant": 6}, "model": "feedback:item/spellbook_box_case"}
+  ]
 }

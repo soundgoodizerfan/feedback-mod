@@ -57,6 +57,8 @@ import net.minecraft.world.entity.EquipmentSlot;
  * @param roles       by the letter patterns use.
  * @param touches     pairs of role letters whose parts leak attunements into each other; when present it replaces what the patterns,
  *                    board joins and primary role say ({@code AttunementField}).
+ * @param hideAbsent  an item sprite layer of a part the build leaves off is drawn clear ({@code hide_absent}), for a type whose layers
+ *                    are each one optional piece (a spellbook's clasp).
  * @param patterns    rows of letters, a space for nothing; mirrored freely.
  * @param defaults    the material each other role takes in a converted vanilla item; a key {@code <vanilla form>:<role>} (e.g. {@code mace:S}) applies only when that vanilla form is converted.
  * @param vanilla     material form names that are this type in vanilla ({@code pickaxe},
@@ -103,7 +105,7 @@ public record ModularType(Family family, Slot slot, List<Mine> mines, float stri
                           List<Shaping> shapes, boolean bakes, Board board, String school,
                           io.github.soundgoodizerfan.feedback.modular.engineering.Fasteners.Need fasteners, List<String> tools,
                           String minigame, List<String> fitOrder, List<String> actions, boolean face, List<String> required, Measures measures,
-                          Optional<List<List<String>>> touches) {
+                          Optional<List<List<String>>> touches, boolean hideAbsent) {
 
     /**
      * Which figures matter for a type, in order: what the Blueprint Table's figure panel lists, what the material swatches can be
@@ -494,7 +496,18 @@ public record ModularType(Family family, Slot slot, List<Mine> mines, float stri
          */
         public Map<String, Axis> axesFor(ModularDesign.Part made) {
             Map<String, Axis> all = striker() ? ModularHeads.axesOf(ModularHeads.kindOf(made, this)) : axes;
-            return forVariant(all, variantOf(made).map(Variant::name).orElse(""));
+            return limited(forVariant(all, variantOf(made).map(Variant::name).orElse("")), made.material());
+        }
+
+        /** {@code all} with each axis whose most is read off the part's material ({@link Axis#maxBy}) ending there. */
+        private static Map<String, Axis> limited(Map<String, Axis> all, ResourceLocation material) {
+            for (Axis a : all.values())
+                if (!a.maxBy().isEmpty()) {
+                    Map<String, Axis> out = new java.util.LinkedHashMap<>(all);
+                    out.replaceAll((name, x) -> x.limit(material));
+                    return out;
+                }
+            return all;
         }
 
         /** The axes a part shaped in {@code variant} (empty for the standard shape) is measured by: this role's, less those that name other variants. */
@@ -638,20 +651,20 @@ public record ModularType(Family family, Slot slot, List<Mine> mines, float stri
     public ModularType with(Family family, List<Mine> mines, float strike, float wearLitres, Map<String, Role> roles, String trait,
                             Map<String, Float> traitParams) {
         return new ModularType(family, slot, mines, strike, wearLitres, wearRole, primary, roles, patterns, defaults, vanilla, armourMax,
-                blueprint, names, trait, traitParams, ranges, shapes, bakes, board, school, fasteners, tools, minigame, fitOrder, actions, face, required, measures, touches);
+                blueprint, names, trait, traitParams, ranges, shapes, bakes, board, school, fasteners, tools, minigame, fitOrder, actions, face, required, measures, touches, hideAbsent);
     }
 
     /** This type with {@code measures} in place of its own: the hafted plan's as its faces say ({@link ModularFaces#measuresOf}). */
     public ModularType withMeasures(Measures measures) {
         return new ModularType(family, slot, mines, strike, wearLitres, wearRole, primary, roles, patterns, defaults, vanilla, armourMax,
-                blueprint, names, trait, traitParams, ranges, shapes, bakes, board, school, fasteners, tools, minigame, fitOrder, actions, face, required, measures, touches);
+                blueprint, names, trait, traitParams, ranges, shapes, bakes, board, school, fasteners, tools, minigame, fitOrder, actions, face, required, measures, touches, hideAbsent);
     }
 
     /** This type with {@code school} as its gate and, if it has one, as a complex type: the plan as a build of gated faces sees it. */
     public ModularType withGate(String school) {
         return new ModularType(family, slot, mines, strike, wearLitres, wearRole, primary, roles, patterns, defaults, vanilla, armourMax,
                 blueprint || !school.isEmpty(), names, trait, traitParams, ranges, shapes, bakes, board, school, fasteners, tools, minigame,
-                fitOrder, actions, face, required, measures, touches);
+                fitOrder, actions, face, required, measures, touches, hideAbsent);
     }
 
     /** Whether the part of role {@code key} has a mount to sit on among the parts {@code held}: it needs none, or some held part offers its kind. */
@@ -702,11 +715,12 @@ public record ModularType(Family family, Slot slot, List<Mine> mines, float stri
                                             Codec.mapPair(Codec.STRING.listOf().optionalFieldOf("fit_order", List.of()),
                                                     Codec.mapPair(Codec.STRING.listOf().optionalFieldOf("actions", List.of()),
                                                             Codec.mapPair(Codec.BOOL.optionalFieldOf("face", false), Codec.mapPair(Measures.CODEC.optionalFieldOf("measures", Measures.NONE),
-                                                                    ROW.listOf().optionalFieldOf("touches")))))))))
+                                                                    Codec.mapPair(ROW.listOf().optionalFieldOf("touches"), Codec.BOOL.optionalFieldOf("hide_absent", false))))))))))
                     .forGetter(t -> com.mojang.datafixers.util.Pair.of(t.traitParams(), com.mojang.datafixers.util.Pair.of(t.shapes(),
                             com.mojang.datafixers.util.Pair.of(t.board(), com.mojang.datafixers.util.Pair.of(t.minigame(),
                                     com.mojang.datafixers.util.Pair.of(t.fitOrder(), com.mojang.datafixers.util.Pair.of(t.actions(),
-                                            com.mojang.datafixers.util.Pair.of(t.face(), com.mojang.datafixers.util.Pair.of(t.measures(), t.touches())))))))))
+                                            com.mojang.datafixers.util.Pair.of(t.face(), com.mojang.datafixers.util.Pair.of(t.measures(),
+                                                    com.mojang.datafixers.util.Pair.of(t.touches(), t.hideAbsent()))))))))))
     ).apply(instance, (family, slot, mines, strike, wearLitres, wearRole, primary, roles, patterns, defaults, vanilla, armourMax,
                        gate, namesNeeds, traitBakes, tail) -> new ModularType(family, slot, mines, strike, wearLitres, wearRole, primary,
             roles, patterns, defaults, vanilla, armourMax, gate.getFirst(), namesNeeds.getFirst(), traitBakes.getFirst(), tail.getFirst(), gate.getSecond(), tail.getSecond().getFirst(), traitBakes.getSecond().getFirst(), tail.getSecond().getSecond().getFirst(), traitBakes.getSecond().getSecond().getFirst(),
@@ -715,7 +729,8 @@ public record ModularType(Family family, Slot slot, List<Mine> mines, float stri
             tail.getSecond().getSecond().getSecond().getFirst(), tail.getSecond().getSecond().getSecond().getSecond().getFirst(),
             tail.getSecond().getSecond().getSecond().getSecond().getSecond().getFirst(), tail.getSecond().getSecond().getSecond().getSecond().getSecond().getSecond().getFirst(),
             traitBakes.getSecond().getSecond().getSecond(), tail.getSecond().getSecond().getSecond().getSecond().getSecond().getSecond().getSecond().getFirst(),
-            tail.getSecond().getSecond().getSecond().getSecond().getSecond().getSecond().getSecond().getSecond())));
+            tail.getSecond().getSecond().getSecond().getSecond().getSecond().getSecond().getSecond().getSecond().getFirst(),
+            tail.getSecond().getSecond().getSecond().getSecond().getSecond().getSecond().getSecond().getSecond().getSecond())));
 
     public static final StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, ModularType> STREAM_CODEC =
             ByteBufCodecs.fromCodecWithRegistries(CODEC);
@@ -746,9 +761,12 @@ public record ModularType(Family family, Slot slot, List<Mine> mines, float stri
      * @param bands  named ranges of the value, ascending by {@code max} (the last may leave it out to run to the axis's end). A band is a label
      *               for a range, never a switch the player picks: it feeds names and tooltips, and may carry a trait and params where physics
      *               has no model ({@link Band}).
+     * @param maxBy  for an axis whose most depends on the part's material: the name of that figure ({@code page_slots},
+     *               {@link io.github.soundgoodizerfan.feedback.modular.bake.MagicGear#axisMost}); {@code max} is then the most any material gives.
+     *               {@code default} stays the data's, so what {@code scales} multiplies does not move with the material. Empty for none.
      */
     public record Axis(float min, float max, String unit, float def, float step, String when, float atLeast, boolean scales, List<Band> bands,
-                       List<String> variants, boolean inverse, float reach, float centre) {
+                       List<String> variants, boolean inverse, float reach, float centre, String maxBy) {
         static final Codec<Axis> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 Codec.FLOAT.fieldOf("min").forGetter(Axis::min),
                 Codec.FLOAT.fieldOf("max").forGetter(Axis::max),
@@ -762,8 +780,21 @@ public record ModularType(Family family, Slot slot, List<Mine> mines, float stri
                 Codec.STRING.listOf().optionalFieldOf("variants", List.of()).forGetter(Axis::variants),
                 Codec.BOOL.optionalFieldOf("inverse", false).forGetter(Axis::inverse),
                 Codec.FLOAT.optionalFieldOf("reach", 0f).forGetter(Axis::reach),
-                Codec.FLOAT.optionalFieldOf("centre", 0f).forGetter(Axis::centre)
+                Codec.FLOAT.optionalFieldOf("centre", 0f).forGetter(Axis::centre),
+                Codec.STRING.optionalFieldOf("max_by", "").forGetter(Axis::maxBy)
         ).apply(instance, Axis::new));
+
+        /** This axis as a part of {@code material} has it: itself, unless its most is read off the material ({@link #maxBy}) and the material is known. */
+        public Axis limit(ResourceLocation material) {
+            if (maxBy.isEmpty() || material == null)
+                return this;
+            Map<ResourceLocation, Material> table = io.github.soundgoodizerfan.feedback.process.ClientMaterials.known();
+            Material m = table.get(material);
+            if (m == null)
+                return this;
+            float most = Math.max(min, Math.min(max, io.github.soundgoodizerfan.feedback.modular.bake.MagicGear.axisMost(maxBy, m, table)));
+            return new Axis(min, most, unit, def, step, when, atLeast, scales, bands, variants, inverse, reach, centre, maxBy);
+        }
 
         /** What a part's volume is multiplied by at {@code value}: {@code value / default}, or {@code default / value} for an inverse axis. */
         public float scaleAt(float value) {

@@ -1,91 +1,99 @@
 {
   "family": "staff",
   "slot": "mainhand",
+  "names": {
+    "designations": [
+      {"name": "wand", "is": {"length": "wand"}},
+      {"name": "greatstaff", "is": {"length": "greatstaff"}},
+      {"name": "staff", "is": {"length": "staff"}}
+    ]
+  },
   "measures": {
-    "show": [
-      "mass",
-      "durability"
-    ],
+    "show": ["mass", "durability", "magic.damage", "magic.swing", "magic.reach"],
     "roles": {
-      "R": [
-        "mass",
-        "durability"
-      ],
-      "F": [
-        "mass"
-      ],
-      "G": [
-        "mass"
-      ]
+      "R": ["axis.length", "mass", "durability", "magic.reach", "magic.cast", "magic.cooldown", "magic.damage", "magic.fire", "magic.ice", "magic.lightning", "magic.holy", "magic.ender", "magic.blood", "magic.evocation", "magic.nature", "magic.eldritch", "magic.nuclear"],
+      "F": ["mass", "magic.mana", "magic.regen", "magic.cast", "magic.damage", "magic.fire", "magic.ice", "magic.lightning", "magic.holy", "magic.ender", "magic.blood", "magic.evocation", "magic.nature", "magic.eldritch", "magic.nuclear"],
+      "G": ["mass", "magic.damage"],
+      "B": ["mass", "magic.damage", "magic.swing"]
+    },
+    "addons": {
+      "B": ["magic.damage", "magic.swing"]
+    },
+    "variants": {
+      "cage_head": ["magic.regen"],
+      "braced_head": ["magic.regen"],
+      "pronged_head": ["magic.damage", "magic.mana"],
+      "fin_head": ["magic.cast"],
+      "butt_weight": ["magic.swing"]
     }
   },
-  "required": [
-    "R",
-    "F",
-    "G"
-  ],
+  "required": ["R", "F", "G"],
   "wear_litres": 0.4,
   "wear_role": "R",
   "primary": "R",
   "roles": {
     "R": {
       "name": "rod",
-      "forms": [
-        "staff_rod"
-      ],
+      "forms": ["staff_rod"],
       "litres": 0.35,
       "layer": 0,
-      "part": {
-        "item": "feedback:staff_rod",
-        "cells": 3,
-        "stock": [
-          "ingot",
-          "rod",
-          "turned_rod"
-        ]
-      },
-      "class": "working_face"
+      "class": "working_face",
+      "part": {"item": "feedback:staff_rod", "cells": 3, "stock": ["ingot", "rod", "turned_rod"]},
+      "axes": {
+        "length": {
+          "min": 40, "max": 180, "unit": "cm", "default": 120, "step": 10, "scales": true,
+          "bands": [{"name": "wand", "max": 70}, {"name": "staff", "max": 140}, {"name": "greatstaff"}]
+        }
+      }
     },
     "F": {
       "name": "focus",
-      "forms": [
-        "staff_focus"
-      ],
+      "forms": ["staff_focus"],
       "litres": 0.1,
       "layer": 1,
       "part": {
         "item": "feedback:staff_focus",
         "cells": 2,
-        "stock": [
-          "@gem",
-          "block",
-          "ingot",
-          "lens"
+        "stock": ["@gem", "block", "ingot", "lens"],
+        "base": "block_head",
+        "variants": [
+          {"name": "block_head"},
+          {"name": "cage_head", "cells": 2, "params": {"mana_regen": 0.15, "school_scale": 0.75}},
+          {"name": "braced_head", "cells": 2.5, "params": {"school_scale": 1.25, "mana_regen": -0.1}},
+          {"name": "pronged_head", "cells": 2, "params": {"damage": 2, "mana": -30}},
+          {"name": "fin_head", "cells": 3.5, "params": {"cast_time": 0.12}}
         ]
       }
     },
     "G": {
       "name": "grip",
-      "forms": [
-        "stick",
-        "rod",
-        "bone"
-      ],
+      "forms": ["stick", "rod", "bone"],
       "litres": 0.2,
       "layer": 2
+    },
+    "B": {
+      "name": "butt",
+      "forms": ["staff_butt"],
+      "litres": 0.04,
+      "layer": 3,
+      "part": {
+        "item": "feedback:staff_butt",
+        "cells": 1,
+        "stock": ["ingot", "rod", "@gem"],
+        "base": "ferrule",
+        "variants": [
+          {"name": "ferrule", "params": {"damage": 1.5}},
+          {"name": "butt_weight", "cells": 3, "params": {"swing": 0.4}}
+        ]
+      }
     }
   },
-  "patterns": [
-    [
-      "F",
-      "R",
-      "G"
-    ]
-  ],
+  "patterns": [["F", "R", "G"]],
   "defaults": {
     "R": "feedback:cobalt",
     "F": "feedback:uranium_glass",
-    "G": "feedback:oak"
+    "G": "feedback:oak",
+    "B": "feedback:wrought_iron"
   },
   "vanilla": {}
 }

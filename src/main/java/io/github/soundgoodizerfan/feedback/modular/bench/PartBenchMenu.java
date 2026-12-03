@@ -729,7 +729,15 @@ public class PartBenchMenu extends AbstractContainerMenu {
 
     /** The aimed value of axis {@code i} of the picked shape's part ({@link PartBenchShaping#aimable} order). */
     public float aim(int i) {
-        return aim[i].get() / 10f;
+        float value = aim[i].get() / 10f;
+        return axisOnStock(i).map(a -> Math.min(value, a.max())).orElse(value);
+    }
+
+    /** Axis {@code i} of the picked shape's part where its most is read off the stock on the table ({@link ModularType.Axis#maxBy}), ending there. */
+    private Optional<ModularType.Axis> axisOnStock(int i) {
+        Level level = player.level();
+        return option(level).map(PartBenchShaping::aimable).filter(l -> i < l.size()).map(l -> l.get(i).getValue())
+                .filter(a -> !a.maxBy().isEmpty()).map(a -> a.limit(stuff(level).map(Material.Located::id).orElse(null)));
     }
 
     /** The aimed values of {@code option}'s part by axis name. */
@@ -784,7 +792,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
                 return;
             value = aim(a) + ((id - BTN_AXIS) % 2 == 1 ? 1 : -1) * axes.get(a).getValue().grain();
         }
-        aim[a].set(Math.round(axes.get(a).getValue().clamp(value) * 10f));
+        aim[a].set(Math.round(axisOnStock(a).orElse(axes.get(a).getValue()).clamp(value) * 10f));
     }
 
     /** The part with what its maker set its axes to written on it: a person who cut it to a length knows the length, never how the cut came out. */
