@@ -86,6 +86,10 @@ public class MicroCellRenderer implements BlockEntityRenderer<MicroCellBlockEnti
         Level level = cell.getLevel();
         if (level == null || cell.isEmpty())
             return;
+        for (var end : cell.springEnds().values()) {
+            end.tick();
+            SpringRenderer.draw(end, partialTick, poseStack, buffers, light, overlay);
+        }
         BlockColors colors = Minecraft.getInstance().getBlockColors();
         RandomSource random = RandomSource.create();
         float s = 1f / N;
@@ -189,6 +193,13 @@ public class MicroCellRenderer implements BlockEntityRenderer<MicroCellBlockEnti
                             case Z -> Axis.ZP;
                         }).rotationDegrees(rotor.angle(level.getGameTime(), partialTick)));
                         poseStack.translate(-0.5f, -0.5f, -0.5f);
+                    }
+                    if (state.getBlock() instanceof io.github.soundgoodizerfan.feedback.machine.bearing.RotaryBearingBlock) {
+                        BearingCaps.voxel(cell, cell.bearing(MicroCellBlockEntity.index(x, y, z)),
+                                state.getValue(io.github.soundgoodizerfan.feedback.machine.bearing.RotaryBearingBlock.FACING),
+                                partialTick, poseStack, buffers, light, overlay);
+                        poseStack.popPose();
+                        continue;
                     }
                     BakedModel model = blocks.getBlockModel(state);
                     // A wire voxel wears its conductor's colour: the cable's tint reads a block entity at a position, and a voxel has none there.
@@ -313,6 +324,6 @@ public class MicroCellRenderer implements BlockEntityRenderer<MicroCellBlockEnti
      */
     @Override
     public AABB getRenderBoundingBox(MicroCellBlockEntity cell) {
-        return new AABB(cell.getBlockPos()).inflate(1);
+        return new AABB(cell.getBlockPos()).inflate(cell.springEnds().isEmpty() ? 1 : 10);
     }
 }

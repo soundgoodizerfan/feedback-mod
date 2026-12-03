@@ -7,6 +7,7 @@
     "IngredientMixin",
     "ars.EnchantApparatusMixin",
     "ars.ApparatusResultMixin",
+    "SubLevelAssemblyMixin",
     "thaumaturge.AspectResolveMixin",
     "thaumaturge.BlueprintBlockMixin",
     "thaumaturge.BlueprintStateMixin",

@@ -1,0 +1,80 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "housing": "feedback:block/housing_stone",
+    "plate": "feedback:block/housing_stone",
+    "teeth": "feedback:block/bronze_sheet",
+    "particle": "feedback:block/housing_stone",
+    "baked": "feedback:block/rotary_bearing_faces"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        10,
+        1
+      ],
+      "to": [
+        15,
+        15.5,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plate",
+          "uv": [
+            1.0,
+            5.25,
+            15.0,
+            10.75
+          ]
+        },
+        "south": {
+          "texture": "#plate",
+          "uv": [
+            1.0,
+            5.25,
+            15.0,
+            10.75
+          ]
+        },
+        "west": {
+          "texture": "#plate",
+          "uv": [
+            1.0,
+            5.25,
+            15.0,
+            10.75
+          ]
+        },
+        "east": {
+          "texture": "#plate",
+          "uv": [
+            1.0,
+            5.25,
+            15.0,
+            10.75
+          ]
+        },
+        "up": {
+          "texture": "#baked",
+          "uv": [
+            9.75,
+            0.0,
+            11.5,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#baked",
+          "uv": [
+            11.625,
+            0.0,
+            13.375,
+            16.0
+          ]
+        }
+      }
+    }
+  ]
+}

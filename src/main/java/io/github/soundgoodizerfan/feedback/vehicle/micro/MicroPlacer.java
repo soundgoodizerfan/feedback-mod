@@ -211,7 +211,11 @@ public final class MicroPlacer {
         BlockState skin = cell.skin(i);
         MicroRotor rotor = cell.rotor(i);
         float wear = rotor == null ? 1f : rotor.condition();
+        int weld = cell.weld(i);
+        long order = cell.order(i);
         cell.set(i, turned);
+        cell.setWeld(i, weld);
+        cell.setOrder(i, order);
         if (skin != null)
             cell.setSkin(i, skin);
         if (cell.rotor(i) != null)

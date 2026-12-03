@@ -101,6 +101,10 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
     private final MicroRotor[] rotors = new MicroRotor[VOXELS];
     /** The block a wedge voxel is made of (its look, weight and what mining it gives back); null: the stock wedge. */
     private final BlockState[] skins = new BlockState[VOXELS];
+    /** Each voxel's stored weld id, read through {@code Welds}; 0 is none. */
+    private final int[] welds = new int[VOXELS];
+    /** Each bearing voxel's assembly stamp (see {@code AssemblyOrder}); 0 is never assembled. */
+    private final long[] orders = new long[VOXELS];
     /** Machines hosted in voxels (docs/specs/finespace_hosting_spec.md): the block entity of a modular machine, and the item it came from (its figures unscaled), by voxel index. */
     private final net.minecraft.world.level.block.entity.BlockEntity[] hosted = new net.minecraft.world.level.block.entity.BlockEntity[VOXELS];
     private final net.minecraft.world.item.ItemStack[] hostedItems = new net.minecraft.world.item.ItemStack[VOXELS];
@@ -166,6 +170,75 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
 
     /** Micro bearings among the voxels that have a body assembled, by voxel index. */
     private final Int2ObjectOpenHashMap<Joint> bearings = new Int2ObjectOpenHashMap<>();
+    /** The voxels that carry an end of a suspension spring, by voxel index. */
+    private final Int2ObjectOpenHashMap<io.github.soundgoodizerfan.feedback.vehicle.spring.SpringEnd> springEnds = new Int2ObjectOpenHashMap<>();
+
+    /** A voxel as the place a spring ends: its centre. */
+    private final class SpringHost implements io.github.soundgoodizerfan.feedback.vehicle.spring.SpringEnd.Host {
+        private final int index;
+
+        SpringHost(int index) {
+            this.index = index;
+        }
+
+        @Override
+        public net.minecraft.world.level.Level level() {
+            return level;
+        }
+
+        @Override
+        public BlockPos pos() {
+            return worldPosition;
+        }
+
+        @Override
+        public org.joml.Vector3d anchor() {
+            return new org.joml.Vector3d(worldPosition.getX() + ((index & 3) + 0.5) / 4, worldPosition.getY() + ((index >> 2 & 3) + 0.5) / 4,
+                    worldPosition.getZ() + ((index >> 4) + 0.5) / 4);
+        }
+
+        @Override
+        public boolean removed() {
+            return isRemoved();
+        }
+
+        @Override
+        public void sync() {
+            setChanged();
+            if (level != null && !level.isClientSide)
+                level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        }
+    }
+
+    /** The spring end in voxel {@code index}; made if there is none and {@code make}. */
+    @Nullable
+    public io.github.soundgoodizerfan.feedback.vehicle.spring.SpringEnd springEnd(int index, boolean make) {
+        var end = springEnds.get(index);
+        if (end == null && make)
+            springEnds.put(index, end = new io.github.soundgoodizerfan.feedback.vehicle.spring.SpringEnd(new SpringHost(index)));
+        return end;
+    }
+
+    /** What voxel {@code index}'s spring end holds, to be {@link #landSpring landed} where the voxel goes; null if it holds none. */
+    @Nullable
+    public CompoundTag springTag(int index) {
+        var end = springEnds.get(index);
+        if (end == null || end.free())
+            return null;
+        CompoundTag tag = new CompoundTag();
+        end.save(tag, level.registryAccess());
+        return tag;
+    }
+
+    /** Gives voxel {@code index} the spring end {@code tag} was taken from: same id, so the far end still finds it. */
+    public void landSpring(int index, CompoundTag tag) {
+        if (voxels[index] != null)
+            springEnd(index, true).load(tag, level.registryAccess());
+    }
+
+    public Int2ObjectOpenHashMap<io.github.soundgoodizerfan.feedback.vehicle.spring.SpringEnd> springEnds() {
+        return springEnds;
+    }
     /** Set by chunk unload, so setRemoved does not take an unload for the cell being broken. */
     private boolean unloaded;
     @Nullable
@@ -469,8 +542,15 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
                 Block.popResource(level, worldPosition, item);
         }
         BlockState was = voxels[index];
+        if (state == null && springEnds.containsKey(index) && level instanceof net.minecraft.server.level.ServerLevel) {
+            var spring = springEnds.remove(index).unfit();
+            if (!spring.isEmpty())
+                Block.popResource(level, worldPosition, spring);
+        }
         voxels[index] = state;
         skins[index] = null;
+        welds[index] = 0;
+        orders[index] = 0;
         filled = state == null ? filled & ~(1L << index) : filled | 1L << index;
         shape = null;
         if (rotors[index] != null)
@@ -548,6 +628,23 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
 
     /** The block voxel {@code index}, a wedge, is made of; null for the stock wedge or a voxel that is not one. */
     @Nullable
+    public int weld(int index) {
+        return welds[index];
+    }
+
+    /** Call {@link #commit} after. */
+    public long order(int index) {
+        return orders[index];
+    }
+
+    public void setOrder(int index, long stamp) {
+        orders[index] = voxels[index] != null ? stamp : 0;
+    }
+
+    public void setWeld(int index, int id) {
+        welds[index] = voxels[index] != null ? id : 0;
+    }
+
     public BlockState skin(int index) {
         return skins[index];
     }
@@ -708,6 +805,7 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
     public void onChunkUnloaded() {
         super.onChunkUnloaded();
         unloaded = true;
+        springEnds.values().forEach(io.github.soundgoodizerfan.feedback.vehicle.spring.SpringEnd::unload);
         // The machines hear it too, so a node among them treats the removal that follows as an unload, not a break.
         for (var be : hosted)
             if (be != null)
@@ -719,6 +817,14 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
     public void setRemoved() {
         for (Joint joint : bearings.values())
             joint.letGo();
+        boolean snapped = !unloaded && !io.github.soundgoodizerfan.feedback.machine.bearing.BlockMoves.active() && level instanceof net.minecraft.server.level.ServerLevel;
+        for (var end : springEnds.values()) {
+            // Broken: the spring falls. Unloaded or moved into a body (the new cell reads the same ends back): it stays.
+            var spring = snapped ? end.unfit() : net.minecraft.world.item.ItemStack.EMPTY;
+            end.unload();
+            if (!spring.isEmpty())
+                Block.popResource(level, worldPosition, spring);
+        }
         // Broken, not unloaded and not moved into a body (which makes the cell anew with its machines): the machines drop as items.
         boolean broken = !unloaded && !io.github.soundgoodizerfan.feedback.machine.bearing.BlockMoves.active() && level instanceof net.minecraft.server.level.ServerLevel;
         for (int i = 0; i < VOXELS; i++)
@@ -887,6 +993,9 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
             cell.applyCollider();
         if (cell.flywheels != 0 && !level.isClientSide)
             cell.strainFlywheels();
+        if (!cell.springEnds.isEmpty())
+            for (var end : cell.springEnds.values())
+                end.tick();
         if (cell.pulleys != 0 && !cell.belts.isEmpty() && !level.isClientSide)
             for (int i : cell.belts.keySet().toIntArray())
                 MicroBelts.step(level, cell, i);
@@ -1113,6 +1222,16 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
                 skinned.add(one);
             }
         tag.put("Skins", skinned);
+        tag.putIntArray("Welds", welds.clone());
+        tag.putLongArray("Order", orders.clone());
+        ListTag springs = new ListTag();
+        for (var e : springEnds.int2ObjectEntrySet()) {
+            CompoundTag one = new CompoundTag();
+            one.putByte("I", (byte) e.getIntKey());
+            e.getValue().save(one, registries);
+            springs.add(one);
+        }
+        tag.put("Springs", springs);
         ListTag machines = new ListTag();
         for (int i = 0; i < VOXELS; i++)
             if (hosted[i] != null && hostedItems[i] != null && !hostedItems[i].isEmpty()) {
@@ -1185,6 +1304,21 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
             BlockState skin = NbtUtils.readBlockState(registries.lookupOrThrow(Registries.BLOCK), skinned.getCompound(k).getCompound("S"));
             if (!skin.isAir())
                 setSkin(skinned.getCompound(k).getByte("I") & (VOXELS - 1), skin);
+        }
+        int[] welded = tag.getIntArray("Welds");
+        for (int i = 0; i < VOXELS; i++)
+            setWeld(i, i < welded.length ? welded[i] : 0);
+        long[] stamped = tag.getLongArray("Order");
+        for (int i = 0; i < VOXELS; i++)
+            setOrder(i, i < stamped.length ? stamped[i] : 0);
+        springEnds.values().forEach(io.github.soundgoodizerfan.feedback.vehicle.spring.SpringEnd::unload);
+        springEnds.clear();
+        ListTag springs = tag.getList("Springs", Tag.TAG_COMPOUND);
+        for (int k = 0; k < springs.size(); k++) {
+            CompoundTag one = springs.getCompound(k);
+            int i = one.getByte("I") & (VOXELS - 1);
+            if (voxels[i] != null)
+                springEnd(i, true).load(one, registries);
         }
         ListTag machines = tag.getList("Machines", Tag.TAG_COMPOUND);
         for (int k = 0; k < machines.size(); k++) {

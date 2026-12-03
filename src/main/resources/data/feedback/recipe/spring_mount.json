@@ -1,0 +1,30 @@
+{
+  "type": "feedback:engineering",
+  "key": {
+    "R": {
+      "item": "feedback:wrought_iron_rod"
+    }
+  },
+  "pattern": [
+    "RRR",
+    " R "
+  ],
+  "result": {
+    "count": 2,
+    "id": "feedback:spring_mount"
+  },
+  "tool": [
+    {
+      "ability": "feedback:driver",
+      "wear": 1
+    }
+  ],
+  "fasteners": {
+    "count": 2,
+    "floor": 1,
+    "forms": [
+      "screw"
+    ]
+  },
+  "school": "mechanical:1"
+}

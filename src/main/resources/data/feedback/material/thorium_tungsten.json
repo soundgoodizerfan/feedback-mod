@@ -23,7 +23,7 @@
     "toughness": 10,
     "ductility": 1,
     "work_hardening": 3,
-    "yield_strength": 35,
+    "elastic_modulus": 400, "loss_factor": 0.05, "yield_strength": 35,
     "friction": 0.5,
     "abrasiveness": 0.451
   },

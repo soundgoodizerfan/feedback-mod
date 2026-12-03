@@ -1,132 +1,132 @@
 {
   "variants": {
     "facing=up,role=0": {
-      "model": "feedback:block/rotary_bearing"
+      "model": "feedback:block/rotary_bearing_housing"
     },
     "facing=up,role=1": {
-      "model": "feedback:block/rotary_bearing"
+      "model": "feedback:block/rotary_bearing_housing"
     },
     "facing=up,role=2": {
-      "model": "feedback:block/rotary_bearing"
+      "model": "feedback:block/rotary_bearing_housing"
     },
     "facing=up,role=3": {
-      "model": "feedback:block/rotary_bearing"
+      "model": "feedback:block/rotary_bearing_housing"
     },
     "facing=up,role=4": {
-      "model": "feedback:block/rotary_bearing"
+      "model": "feedback:block/rotary_bearing_housing"
     },
     "facing=down,role=0": {
-      "model": "feedback:block/rotary_bearing",
+      "model": "feedback:block/rotary_bearing_housing",
       "x": 180
     },
     "facing=down,role=1": {
-      "model": "feedback:block/rotary_bearing",
+      "model": "feedback:block/rotary_bearing_housing",
       "x": 180
     },
     "facing=down,role=2": {
-      "model": "feedback:block/rotary_bearing",
+      "model": "feedback:block/rotary_bearing_housing",
       "x": 180
     },
     "facing=down,role=3": {
-      "model": "feedback:block/rotary_bearing",
+      "model": "feedback:block/rotary_bearing_housing",
       "x": 180
     },
     "facing=down,role=4": {
-      "model": "feedback:block/rotary_bearing",
+      "model": "feedback:block/rotary_bearing_housing",
       "x": 180
     },
     "facing=north,role=0": {
-      "model": "feedback:block/rotary_bearing",
+      "model": "feedback:block/rotary_bearing_housing",
       "x": 90
     },
     "facing=north,role=1": {
-      "model": "feedback:block/rotary_bearing",
+      "model": "feedback:block/rotary_bearing_housing",
       "x": 90
     },
     "facing=north,role=2": {
-      "model": "feedback:block/rotary_bearing",
+      "model": "feedback:block/rotary_bearing_housing",
       "x": 90
     },
     "facing=north,role=3": {
-      "model": "feedback:block/rotary_bearing",
+      "model": "feedback:block/rotary_bearing_housing",
       "x": 90
     },
     "facing=north,role=4": {
-      "model": "feedback:block/rotary_bearing",
+      "model": "feedback:block/rotary_bearing_housing",
       "x": 90
     },
     "facing=south,role=0": {
-      "model": "feedback:block/rotary_bearing",
+      "model": "feedback:block/rotary_bearing_housing",
       "x": 90,
       "y": 180
     },
     "facing=south,role=1": {
-      "model": "feedback:block/rotary_bearing",
+      "model": "feedback:block/rotary_bearing_housing",
       "x": 90,
       "y": 180
     },
     "facing=south,role=2": {
-      "model": "feedback:block/rotary_bearing",
+      "model": "feedback:block/rotary_bearing_housing",
       "x": 90,
       "y": 180
     },
     "facing=south,role=3": {
-      "model": "feedback:block/rotary_bearing",
+      "model": "feedback:block/rotary_bearing_housing",
       "x": 90,
       "y": 180
     },
     "facing=south,role=4": {
-      "model": "feedback:block/rotary_bearing",
+      "model": "feedback:block/rotary_bearing_housing",
       "x": 90,
       "y": 180
     },
     "facing=west,role=0": {
-      "model": "feedback:block/rotary_bearing",
+      "model": "feedback:block/rotary_bearing_housing",
       "x": 90,
       "y": 270
     },
     "facing=west,role=1": {
-      "model": "feedback:block/rotary_bearing",
+      "model": "feedback:block/rotary_bearing_housing",
       "x": 90,
       "y": 270
     },
     "facing=west,role=2": {
-      "model": "feedback:block/rotary_bearing",
+      "model": "feedback:block/rotary_bearing_housing",
       "x": 90,
       "y": 270
     },
     "facing=west,role=3": {
-      "model": "feedback:block/rotary_bearing",
+      "model": "feedback:block/rotary_bearing_housing",
       "x": 90,
       "y": 270
     },
     "facing=west,role=4": {
-      "model": "feedback:block/rotary_bearing",
+      "model": "feedback:block/rotary_bearing_housing",
       "x": 90,
       "y": 270
     },
     "facing=east,role=0": {
-      "model": "feedback:block/rotary_bearing",
+      "model": "feedback:block/rotary_bearing_housing",
       "x": 90,
       "y": 90
     },
     "facing=east,role=1": {
-      "model": "feedback:block/rotary_bearing",
+      "model": "feedback:block/rotary_bearing_housing",
       "x": 90,
       "y": 90
     },
     "facing=east,role=2": {
-      "model": "feedback:block/rotary_bearing",
+      "model": "feedback:block/rotary_bearing_housing",
       "x": 90,
       "y": 90
     },
     "facing=east,role=3": {
-      "model": "feedback:block/rotary_bearing",
+      "model": "feedback:block/rotary_bearing_housing",
       "x": 90,
       "y": 90
     },
     "facing=east,role=4": {
-      "model": "feedback:block/rotary_bearing",
+      "model": "feedback:block/rotary_bearing_housing",
       "x": 90,
       "y": 90
     }

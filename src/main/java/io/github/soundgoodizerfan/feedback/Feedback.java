@@ -260,6 +260,9 @@ public class Feedback {
                 .playToClient(io.github.soundgoodizerfan.feedback.net.BoardStatePayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.BoardStatePayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.BoardStatePayload::handle)
+                .playToServer(io.github.soundgoodizerfan.feedback.net.PhysicsWandPayload.TYPE,
+                        io.github.soundgoodizerfan.feedback.net.PhysicsWandPayload.STREAM_CODEC,
+                        io.github.soundgoodizerfan.feedback.net.PhysicsWandPayload::handle)
                 .playToServer(io.github.soundgoodizerfan.feedback.net.VillagerActionPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.VillagerActionPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.VillagerActionPayload::handle)
