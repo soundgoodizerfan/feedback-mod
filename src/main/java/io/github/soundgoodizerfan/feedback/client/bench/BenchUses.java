@@ -64,6 +64,7 @@ final class BenchUses {
         List<Use> out = new ArrayList<>(MachineUses.refine(d, t, ClientMaterials.get(), family(d, t)));
         out.addAll(WeaponUses.of(d, t)); // weapons, tools and hand types: its own class
         out.addAll(MiscUses.of(d, t));
+        out.addAll(MagicUses.of(d, t));
         out.addAll(axes(d, t));
         return out;
     }

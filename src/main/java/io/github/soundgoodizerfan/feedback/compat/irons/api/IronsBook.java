@@ -2,18 +2,20 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.compat.irons.api;
 
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.modular.bake.MagicGear;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTooltip;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.type.Modular;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
+import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
+import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 
 import io.redspace.ironsspellbooks.api.spells.ISpellContainer;
 import io.redspace.ironsspellbooks.item.SpellBook;
@@ -31,36 +33,28 @@ import net.minecraft.world.level.Level;
 import top.theillusivec4.curios.api.SlotContext;
 
 /**
- * Feedback's modular spellbook as an Iron's spellbook: bound from a cover, a block of pages and, if wanted, a clasp. The leaves set the
- * spell slots (a fat book casts a touch slower), the cover's capacity of each element its schools' power and the mana it holds, its
- * density the ward against radiation, and the clasp's conductivity the mana's return.
+ * Feedback's modular spellbook as an Iron's spellbook: bound from a cover and a block of pages, with an optional clasp, ribbon markers and
+ * spine inlay. What it is worth is {@link MagicGear#book}: the pages' axis binds the slots, and the general power of slots given up counts
+ * the slots the written book really holds.
  *
  * <p>Taken from Iron's Spells 'n Spellbooks (All Rights Reserved; addons that use it as a dependency are permitted by its licence): its
- * {@code SpellBook} class as the item's base, the spell container and the Curios attribute hook. Rejected: its books' figures and art.
+ * {@code SpellBook} class as the item's base, the spell container and the Curios attribute hook. Rejected: its books' figures.
  */
 public final class IronsBook extends SpellBook implements Modular {
 
-    private static final String LEAVES = "leaves";
-    private static final float DEFAULT_LEAVES = 100f;
-
-    private static final double MANA_BASE = 25, MANA_PER_POINT = 2, RESIST_PER_DENSITY = 0.01, CAST_PER_LEAF = 0.0005, REGEN_PER_CLASP = 0.12;
+    /** The slots of a book with nothing drawn on it: the pages axis's default. */
+    private static final int BLANK_SLOTS = 6;
 
     public IronsBook(Item.Properties properties) {
-        super(slots(DEFAULT_LEAVES), properties);
+        super(BLANK_SLOTS, properties);
     }
 
-    private static int slots(float leaves) {
-        return Math.max(4, Math.min(12, 4 + (int) ((leaves - 40) / 20)));
-    }
-
-    private static float leaves(ModularDesign design) {
-        var pages = IronsFigures.role(design, "pages");
-        return pages == null ? DEFAULT_LEAVES : pages.part().measures().axes().getOrDefault(LEAVES, DEFAULT_LEAVES);
-    }
-
-    /** Gives a written book the slots its leaves make. */
+    /** Gives a written book the slots its pages are bound with. */
     static void fit(ItemStack stack, ModularDesign design) {
-        int slots = slots(leaves(design));
+        ModularType type = ModularTypes.known(design.type());
+        if (type == null)
+            return;
+        int slots = MagicGear.slots(design, type, ClientMaterials.known());
         if (!ISpellContainer.isSpellContainer(stack)) {
             ISpellContainer.set(stack, ISpellContainer.create(slots, true, true));
             return;
@@ -88,29 +82,17 @@ public final class IronsBook extends SpellBook implements Modular {
     public Multimap<Holder<Attribute>, AttributeModifier> getAttributeModifiers(SlotContext context, ResourceLocation id, ItemStack stack) {
         ImmutableMultimap.Builder<Holder<Attribute>, AttributeModifier> out = ImmutableMultimap.builder();
         ModularDesign design = ModularStacks.design(stack);
-        if (design == null || !context.identifier().equals("spellbook") || ModularStacks.broken(stack))
+        ModularType type = design == null ? null : ModularTypes.known(design.type());
+        if (type == null || !context.identifier().equals("spellbook") || ModularStacks.broken(stack))
             return out.build();
-        Map<Holder<Attribute>, Double> shares = new LinkedHashMap<>();
-        Map<Holder<Attribute>, Double> flat = new LinkedHashMap<>();
-        var cover = IronsFigures.role(design, "cover");
-        if (cover != null) {
-            IronsFigures.schools(cover.material(), 1, shares);
-            var materials = io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials();
-            var side = io.github.soundgoodizerfan.feedback.weapon.spell.SchoolElements.of("irons_spellbooks:eldritch");
-            int arcane = io.github.soundgoodizerfan.feedback.modular.attunement.AttunementField.capacity(cover.material(), side.element(), side.mirror(), materials);
-            IronsFigures.add(flat, "irons_spellbooks", "max_mana", MANA_BASE + MANA_PER_POINT * arcane);
-            IronsFigures.add(shares, "feedback", "nuclear_magic_resist", cover.material().density().muPerMb() * RESIST_PER_DENSITY);
-        }
-        IronsFigures.add(shares, "irons_spellbooks", "cast_time_reduction", -(leaves(design) - DEFAULT_LEAVES) * CAST_PER_LEAF);
-        var clasp = IronsFigures.role(design, "clasp");
-        if (clasp != null)
-            IronsFigures.add(shares, "irons_spellbooks", "mana_regen",
-                    clasp.material().electrical().conductivity().orElse(0f) * REGEN_PER_CLASP);
-        String slot = id.getPath().replace('/', '_');
-        IronsFigures.each(shares, (attribute, amount) -> out.put(attribute, new AttributeModifier(Feedback.id("book_" + slot), amount,
-                AttributeModifier.Operation.ADD_MULTIPLIED_BASE)));
-        IronsFigures.each(flat, (attribute, amount) -> out.put(attribute, new AttributeModifier(Feedback.id("book_" + slot), amount,
-                AttributeModifier.Operation.ADD_VALUE)));
+        int held = ISpellContainer.isSpellContainer(stack) ? ISpellContainer.get(stack).getMaxSpellCount() : 0;
+        MagicGear.Stats stats = MagicGear.book(design, type, ClientMaterials.known(), held);
+        ResourceLocation modifier = Feedback.id("book_" + id.getPath().replace('/', '_'));
+        IronsFigures.each(stats.shares(), (attribute, amount) -> out.put(attribute,
+                new AttributeModifier(modifier, amount, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)));
+        if (stats.mana() != 0)
+            IronsFigures.attribute(MagicGear.MAX_MANA).ifPresent(attribute -> out.put(attribute,
+                    new AttributeModifier(modifier, stats.mana(), AttributeModifier.Operation.ADD_VALUE)));
         return out.build();
     }
 
