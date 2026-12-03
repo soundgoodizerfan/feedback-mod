@@ -17,6 +17,14 @@
 - Netherite dust smelts to nothing: Occultism's smelting and blasting of netherite dust into ingots or scrap is disabled.
 - Occultism's spirits, familiars and golems count as the body types that suit them, as other mobs do. The Dictionary of Spirits carries entries on the Binding Brazier, the Matrix Tally, the Bound Resonator, silver and iesnium, and machine deliveries.
 
+## Spirit Campfire
+
+Occultism's Spirit Campfire works as a [Campfire](Campfire.md) with the [flame temperature](Heat.md#fire-temperature) of a soul campfire, **1050 Tu**. It keeps its own look.
+
+- Food placed on it warms, cooks and chars by the campfire's rules, and is taken off with an empty hand.
+- A [Crucible](Crucible.md) or [Boiler](Boiler.md) placed straight over a lit one climbs toward its flame temperature.
+- Goety's [cooking servants](Mod_Goety.md#cooking-servants) can work at it.
+
 ## Smelter spirits
 
 A smelter spirit cooks food, and works a [process](Heat.md#processes) that turns one item into one item with heat as its only condition. Its rank sets the hottest process it can work, by the temperature the process starts at:
