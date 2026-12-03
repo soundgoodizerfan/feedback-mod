@@ -11,6 +11,8 @@ A vehicle is a build of [finespace](Finespace.md) and full-size blocks that a [L
 | **[Fine Gauge](Finespace.md#fine-gauge)** | Sets single, line, box, mirror or wedge placement of motes. |
 | **[Fine Wedge](Finespace.md#fine-wedge)** | A four-step ramp voxel. |
 | **[Joints](#joints)** | [Rotary Bearing](Rotary_Bearing.md), [Ring Gear](Ring_Gear.md), [Large Ring Gear](Ring_Gear.md#large-ring-gear), [Ball Joint](Joints.md#ball-joint), [Locked Joint](Joints.md#locked-joint), [Slider Joint](Joints.md#slider-joint) and [Piston Joint](Joints.md#piston-joint), each placed against a block or as a voxel of finespace. |
+| **[Weld Tool](Weld_Tool.md)** | Welds blocks into groups that joints and the lift move by, and joins two bodies. |
+| **[Spring Mount](Spring_Mount.md)** | Ends of a metal suspension spring. |
 | **[Engine](Engine.md)** | Power. Drawn at the Blueprint Table, built at the [Engineering Table](Engineering_Table.md). |
 | **[Transmission](Transmission.md)** | Gears and a clutch. Drawn at the Blueprint Table, built at the [Engineering Table](Engineering_Table.md). |
 | **[Clutch](Clutch.md)** | Can be a voxel of finespace that a card switches. |
@@ -31,19 +33,20 @@ feedback:lift
 
 It is a broad light-gray housing with a mounting block at each corner, a verdigris-teal cylinder, and a platform with brass brackets under its edges. A front console with a dark display of small blue and green indicator lights faces the player who placed it.
 
-1. Place a **Lift** and build on top of it. Everything that touches the lift, block to block, becomes the vehicle: finespace, bearings and other joints, adapters, thrusters, seats. **It mustn't touch the ground or anything else**, or the lift complains *"Too big -- is it touching something besides the lift?"*
+1. Place a **Lift** and build on top of it. Everything that touches the lift, block to block, becomes the vehicle, with the rest of any [weld group](Weld_Tool.md) among it: finespace, bearings and other joints, adapters, thrusters, seats. **It mustn't touch the ground or anything else**, or the lift complains *"Too big -- is it touching something besides the lift?"*
 2. **Right-click** the lift. Everything on it becomes one object, held still: *"Lifted."*
    The message also shows the vehicle's **total mass** in Mu and its **center of mass**, as an offset from the middle of the lift's top face; it shows again each time you raise or lower the lift. If thrusters with fuel are fitted, it also gives how many times its own weight their upward push would lift.
    A body that a [joint](#joints) has turned out (a wheel on a bearing, an arm on a ball joint) rides along with the lift and keeps its angle. If the joints form closed loops, the message adds *"N closed joint loops: they will be stiff and may jitter."* A vehicle with loops still lifts. Where the joints form a closed ring (every body in it holds another), putting the vehicle back as blocks, or taking it into a Lift item, lets a [Joint Link](Joints.md#joint-link) go to open the ring. A ring with no Joint Link in it is refused with *"Something is in the way of putting it back as blocks."*
+   Joints you assembled before the build was lowered are assembled again as it lifts, in the order you assembled them. A joint you put back by hand is left unassembled.
 3. **Right-click** again to raise it a step, and **sneak-right-click** to lower it. It goes up to 10 steps.
-4. **Sneak-right-click at the bottom** (step 0) to put the vehicle back into the world as ordinary blocks, where it stands: *"Back in the world as blocks."* Every hanging body is put back first, the outermost first, each at the nearest quarter turn, and then the finespace and blocks return. If anything is in the way you get *"Something is in the way..."* and nothing moves.
+4. **Sneak-right-click at the bottom** (step 0) to put the vehicle back into the world as ordinary blocks, where it stands: *"Back in the world as blocks."* Every hanging body is put back into the main body (the one no joint holds) first, the outermost first, each at the nearest quarter turn, and then the finespace and blocks return. If anything is in the way you get *"Something is in the way..."* and nothing moves.
 5. **Break the lift** to drop the vehicle into the world, where gravity takes over. A [Wrench](Wrench.md) takes a lift apart quickly.
 
 While the vehicle is raised, the platform and its brackets rise with the vehicle, joined to the cylinder by a bronze ram. A lift that is part of a vehicle itself cannot lift anything. A [Controller](Controller.md) card that targets a block of the vehicle follows that block when the vehicle is lifted or lowered.
 
 ### Carrying a creation
 
-Right-click any creation with a **Lift item** and the whole thing goes *into the item*, with every block and everything in every chest: *"Picked up (N blocks)."* Hanging bodies are put back first, as when lowering. Clicking any part of a vehicle, a swinging arm included, takes the whole vehicle. The tooltip shows how big it is. Right-click the ground to set it back down on a new lift, already held. If anything is in the way you get *"No room to put it down here,"* and nothing is placed.
+Right-click any creation with a **Lift item** and the whole thing goes *into the item*, with every block and everything in every chest: *"Picked up (N blocks)."* Hanging bodies are put back first, as when lowering. Clicking any part of a vehicle, a swinging arm included, takes the whole vehicle. The tooltip shows how big it is. Right-click the ground to set it back down on a new lift, already held, with its joints assembled again as above. If anything is in the way you get *"No room to put it down here,"* and nothing is placed.
 
 ## Building in finespace
 
@@ -55,7 +58,7 @@ A modular machine such as a thruster, dynamotor or gas tank can take one voxel o
 
 ## Joints
 
-A joint is a block you place against a block or in finespace, with its **front** toward the part that should move. Use it with an **empty hand** to assemble what is joined to its front face, block to block, into a second body; use it again to put that body back. Only the voxels joined to the front face move; the rest of the block stays. Putting back snaps a body to the nearest of the 24 ways a cube can be turned; a hinge's body lands at the nearest quarter turn.
+A joint is a block you place against a block or in finespace, with its **front** toward the part that should move. Use it with an **empty hand** to assemble what is joined to its front face, block to block, into a second body; use it again to put that body back. [Welds](Weld_Tool.md#what-a-weld-changes) change what a joint takes. Only the voxels joined to the front face move; the rest of the block stays. Putting back snaps a body to the nearest of the 24 ways a cube can be turned; a hinge's body lands at the nearest quarter turn.
 
 | Joint | The body |
 | --- | --- |
@@ -81,14 +84,22 @@ A [Levitation Plate](Levitation.md#levitation-plate) in a vehicle floats above a
 
 ## Wheels
 
-A [Rotary Bearing](Rotary_Bearing.md) with role 0 whose turned body holds a [Tire Hub](Tire.md#tire-hub) is a wheel. The hub is placed on the axle, as a block or as a voxel, and a [tire](Tire.md) is fitted to it. The tire has no collision box of its own; the wheel rides on the ground below its axle, and its rim is stopped by walls.
+There are two kinds of wheel, both a [Tire Hub](Tire.md#tire-hub) with a [tire](Tire.md) fitted:
+
+- A **full-size hub** on a body, driven by a shaft through its axle. See [Full-size hub](Tire.md#full-size-hub).
+- A **finespace hub** voxel on a body that a [Rotary Bearing](Rotary_Bearing.md) with role 0 turns. See [Finespace hub](Tire.md#finespace-hub).
+
+The tire has no collision box of its own; the wheel rides on the ground below its axle, and its rim is stopped by walls.
 
 - **Radius.** The hub's size sets the wheel's radius, from the axle to the tread.
-- **Springing.** The hub has no suspension, so the wheel is wherever it is mounted. Build a [Slider Joint](Joints.md#slider-joint) into the mount to make the ride smoother.
 - **Grip.** The tire pushes the vehicle as hard as the tire's friction against the ground's allows. A wheel pushed past its grip slips.
-- **Tire wear.** A tire wears by distance rolled on the ground, and faster while it skids past its grip. A softer tire material wears faster. Grip falls with the wear, to a floor of 30% of a new tire's. Sneak and right-click the wheel's hinge to read the tire's condition, with the joint and brake pad. Use a [tire](Tire.md) on the hinge to replace the tire, which resets the wear.
-- **Brake and rolling resistance.** A card brakes the wheel through the bearing's **Brake** channel. Rolling costs speed: a soft tire and loose or sinking ground roll harder, and ice wastes none.
+- **Rolling resistance.** Rolling costs speed: a soft tire and loose or sinking ground roll harder, and ice wastes none.
 - **Drive.** The road's torque on the wheel loads the shaft, or helps it turn when the vehicle rolls downhill. All driven wheels on one shaft run at the same speed; a [Differential](Differential.md) lets two wheels turn at different speeds.
+
+Finespace wheels also have these:
+
+- **Tire wear.** A tire wears by distance rolled on the ground, and faster while it skids past its grip. A softer tire material wears faster. Grip falls with the wear, to a floor of 30% of a new tire's. Sneak and right-click the wheel's hinge to read the tire's condition, with the joint and brake pad. Use a [tire](Tire.md) on the hinge to replace the tire, which resets the wear.
+- **Brake.** A card brakes the wheel through the bearing's **Brake** channel.
 
 ## Wear
 

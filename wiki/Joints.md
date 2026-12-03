@@ -2,6 +2,8 @@
 
 A joint is a block that lets a part of a build turn, swing or slide against the rest. The [Ball Joint](#ball-joint), [Locked Joint](#locked-joint), [Slider Joint](#slider-joint) and [Piston Joint](#piston-joint) are placed against a block or as a voxel of [finespace](Finespace.md), with their front toward the part that should move; the [Joint Link](#joint-link) closes chains of them into loops. Use a placed joint with an **empty hand** to assemble what is joined to its front face into a second body, and use it again to put the body back. The rules every joint shares, and the joints that turn ([Rotary Bearing](Rotary_Bearing.md), [Ring Gear](Ring_Gear.md)), are on [Vehicles](Vehicles.md#joints).
 
+If the block or voxel in front is [welded](Weld_Tool.md), a joint takes only the members of its weld group that touch it.
+
 A body put back lands at the nearest of the 24 ways a cube can be turned. Put back the outermost body first when joints are chained.
 
 ## Ball Joint
@@ -45,7 +47,7 @@ Link a Locked Joint to a Controller with a [Data Connector](Data_Connector.md) a
 
 ## Slider Joint
 
-Lets a body slide along its front axis against a spring. It serves as suspension: a wheel on a slider rides over bumps and rebounds. A [Tire Hub](Tire.md#tire-hub) has no suspension of its own.
+Lets a body slide along its front axis against a spring. It serves as suspension: a wheel on a slider rides over bumps and rebounds. A [Spring Mount](Spring_Mount.md) pair hangs a metal spring between two bodies.
 
 ```recipe
 feedback:slider_joint@feedback:engineering
