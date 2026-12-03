@@ -26,6 +26,14 @@ ordering = "NONE"
 side = "BOTH"
 
 # Optional. After it, so Feedback's data sits over its own where both name a key.
+# After Ars Nouveau when present: Feedback's lang rewrites its Smelt glyph's lines.
+[[dependencies.${mod_id}]]
+modId = "ars_nouveau"
+type = "optional"
+versionRange = "[5.13,)"
+ordering = "AFTER"
+side = "BOTH"
+
 [[dependencies.${mod_id}]]
 modId = "thaumaturge"
 type = "optional"
