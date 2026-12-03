@@ -10,6 +10,10 @@
 - **Weapons.** The Magehunter, Spellbreaker, Amethyst Rapier and Keeper's Flamberge convert to a modular sword with the matching [relic](Relics.md) blade. They keep their spell resistance and cooldown attributes.
 - Mithril, Arcane Essence and Arcane Cloth count as materials. The school damage types count as magic, so the [Deflector Bracer](Special_Loot.md#deflector-bracer) turns them, and the evocation damage is also parryable by a weapon.
 
+## Alchemist Cauldron
+
+The **Alchemist Cauldron** boils its liquid only while [heat](Heat.md#fire-temperature) that boils water (**100 Tu**) reaches it.
+
 ## Relic parts
 
 Seven [relic](Relics.md) parts carry the abilities of Iron's gear. Each is made at the [Engineering Table](Engineering_Table.md) with a hammer and a file in the hand tool slots and the Weapons [treatise](Treatise.md) held:

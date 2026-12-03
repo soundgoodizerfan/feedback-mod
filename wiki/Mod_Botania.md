@@ -12,6 +12,11 @@
 
 An **Exoflame** heats a [furnace](Furnaces.md), [Hearth](Hearth.md), [Crucible](Crucible.md) or [Skillet](Skillet.md) that holds something, as a mana flame of **900 Tu**. Each payment of the flower's mana burns for **200 ticks** (10 seconds). The block warms toward the flame's temperature as it does over any fire.
 
+## Manatide Bellows and Rod of the Molten Core
+
+- A **Manatide Bellows** facing a Feedback fire, such as a [Firebox](Firebox.md) or [furnace](Furnaces.md), blows [air](Powered_Bellows.md#what-air-does) into it as it squeezes, **10 mB** for a whole squeeze.
+- The **Rod of the Molten Core** puts **1100 Tu** on the block it points at. The block changes if its item becomes another block at that heat, either as a [process](Heat.md#processes) product or as a [ruined batch](Heat.md#failed-batches).
+
 ## Materials and armor
 
 Manasteel, Elementium, Terrasteel, Gaia, Mana Diamond, Dragonstone, Livingwood, Dreamwood, Livingrock, Mana Powder, Pixie Dust, Mana String and Manaweave count as materials. Botania's quartz gems count as Quartz, and its managlass and alfglass as Glass. Its manasteel and elementium tools and armor, and the terrasteel armor, convert to modular gear.

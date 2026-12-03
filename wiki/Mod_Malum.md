@@ -28,6 +28,7 @@ The nine crystals feed the [attunement elements](Enchanting_Table.md#elements-an
 ## Other changes
 
 - **Soul ward** absorbs hot contact, scalds, chemical burns, shocks and molten metal poorly. Other damage is Malum's.
+- The **Rite of Smelting** puts **1000 Tu** on blocks. A block changes if its item becomes another block at that heat, either as a [process](Heat.md#processes) product or as a [ruined batch](Heat.md#failed-batches).
 - An **infernal rite** on a burning Feedback furnace heats it faster, up to **1300 Tu**, once it is above **400 Tu**.
 - Malum's enchantments are attunements: Haunted is **Bane**, Spirit Plunder **Yield**, Rebound **Recall**, Ascension **Spring**, Animated **Charge**, Capacitor **Reservoir**, Replenishing **Mend**, Weaver's Haste **Momentum** and Weaver's Propagation **Pack**. A Malum enchanted book becomes a [rite](Enchanting_Table.md#rites).
 - **Runic Sap** and **Cursed Sap** count as materials. Both steer a [brew](Brewing_Stand.md#making-a-potion) as a resin.
