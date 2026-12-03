@@ -318,6 +318,11 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
         temperature = tu.value();
     }
 
+    /** How fast the body warmed over the last tick, in Tu a second; negative while it cools. */
+    public float warmingPerSecond() {
+        return lastDelta * 20f;
+    }
+
     public float getCurrentTpu() {
         return currentTpu;
     }
