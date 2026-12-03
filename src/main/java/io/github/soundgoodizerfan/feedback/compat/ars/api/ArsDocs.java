@@ -38,6 +38,7 @@ final class ArsDocs {
         item(DocumentationRegistry.SOURCE, FItems.SOURCE_GAUGE.get(), 900, BlockRegistry.SOURCE_JAR.asItem());
         item(DocumentationRegistry.SOURCE, FItems.SOURCE_HEARTH.get(), 910, BlockRegistry.SOURCE_JAR.asItem());
         item(DocumentationRegistry.CRAFTING, FItems.SPELL_RECEIVER.get(), 900, BlockRegistry.SPELL_SENSOR.asItem());
+        item(DocumentationRegistry.CRAFTING, io.github.soundgoodizerfan.feedback.registry.FWeapons.SOURCE_TUNER.get(), 910, BlockRegistry.SCRIBES_BLOCK.asItem());
         named(DocumentationRegistry.GETTING_STARTED, "machines_and_spells", FItems.SPELL_RECEIVER.get(), 900);
         named(DocumentationRegistry.FIELD_GUIDE, "magical_fibres", ItemsRegistry.MAGE_FIBER.asItem(), 900);
         named(DocumentationRegistry.ENCHANTING, "feedback_rites", BlockRegistry.ENCHANTING_APP_BLOCK.asItem(), 900);
