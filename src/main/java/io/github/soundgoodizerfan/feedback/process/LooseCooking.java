@@ -103,6 +103,29 @@ public final class LooseCooking {
         return out;
     }
 
+    /**
+     * What an attentive worker gets from one of {@code stack} with a fire no hotter than {@code limit}: the product of a plain item row
+     * whose temperature it can reach, or a food cooked. Nothing is spoiled, since the worker watches it. Empty when out of reach.
+     */
+    public static ItemStack minded(Level level, ItemStack stack, Tu limit) {
+        if (stack.isEmpty())
+            return ItemStack.EMPTY;
+        var food = Cooking.findCookable(level, stack);
+        if (food.isPresent())
+            return limit.value() >= FTuning.FOOD_COOK_TU.value() && food.get().cooked().isPresent() && !stack.is(food.get().cooked().get())
+                    ? new ItemStack(food.get().cooked().get()) : ItemStack.EMPTY;
+        for (List<ThermalProcess> rows : List.of(ThermalProcessTable.get().entries(), VanillaFallback.rowsFor(level, stack)))
+            for (ThermalProcess row : rows)
+                if (runsLoose(row) && row.inputs().get(0).test(stack) && row.minTemperature().value() <= limit.value())
+                    return row.result().copy();
+        return ItemStack.EMPTY;
+    }
+
+    /** Every input an authored plain item row takes, for a worker that picks things up. */
+    public static List<net.minecraft.world.item.crafting.Ingredient> looseInputs() {
+        return ThermalProcessTable.get().entries().stream().filter(LooseCooking::runsLoose).map(row -> row.inputs().get(0)).toList();
+    }
+
     /** Counts what {@code stack} has cooked since its stamp, or since it was last counted, up to now. Server only; never changes the item. */
     public static void bank(ItemStack stack, Level level) {
         if (level.isClientSide || stack.isEmpty())
