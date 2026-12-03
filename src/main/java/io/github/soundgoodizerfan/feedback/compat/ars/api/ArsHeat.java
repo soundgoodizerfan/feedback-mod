@@ -97,7 +97,7 @@ final class ArsHeat {
         if (state.isAir())
             return false;
         BlockEntity be = level.getBlockEntity(pos);
-        // A skillet or a campfire cooks what lies on it by its own count.
+        // A skillet, a stockpot and their like cook what lies in them by their own count.
         if (be != null && !(be instanceof ThermalBody) && state.is(FTags.NO_HEAT_PUSH))
             return false;
         if (be instanceof ThermalBody || be != null && level.getCapability(Capabilities.ItemHandler.BLOCK, pos, null) != null)

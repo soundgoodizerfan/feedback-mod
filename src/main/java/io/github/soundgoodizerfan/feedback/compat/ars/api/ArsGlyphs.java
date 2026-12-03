@@ -33,8 +33,8 @@ final class ArsGlyphs {
                 time = AugmentExtendTime.INSTANCE, fine = AugmentSensitive.INSTANCE, fast = AugmentAccelerate.INSTANCE,
                 random = AugmentRandomize.INSTANCE, invert = InvertAugment.INSTANCE;
         add("irradiate", "Irradiate", 60, SpellTier.TWO, SpellSchools.ELEMENTAL,
-                "Conjures a dose of radiation. Linings and heavy armour stop part of it.", ArsWorkings::irradiate,
-                amp, "A heavier dose.", damp, "A lighter dose.", aoe, "Catches those nearby.", pierce, "Beats linings.",
+                "Conjures a dose of radiation. Heavy armor and radiation wards stop part of it.", ArsWorkings::irradiate,
+                amp, "A heavier dose.", damp, "A lighter dose.", aoe, "Catches those nearby.", pierce, "Gets through armor.",
                 time, "Leaves the spot hot for a while.");
         add("siphon_heat", "Siphon Heat", 30, SpellTier.TWO, SpellSchools.MANIPULATION,
                 "Cast once to mark where heat comes from, and again to move it into what is struck.", ArsWorkings::siphon,

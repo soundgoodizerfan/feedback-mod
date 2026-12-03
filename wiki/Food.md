@@ -10,7 +10,7 @@ Raw meat and fish are cooked in a furnace, smoker or campfire into a fixed cooke
 
 With Legendary Survival Overhaul installed, food also hydrates and warms or chills the body ([Legendary Survival Overhaul](Mod_Legendary_Survival_Overhaul.md)).
 
-- **Cooking is heat on a food.** A [Furnace, Smoker or Crude Blast Furnace](Furnaces.md) heats whatever food is inside, and a [Campfire](Campfire.md) warms food like a pan. Raw meat first cooks through (the live organisms in it die), then becomes its cooked item.
+- **Cooking is heat on a food.** A [Furnace, Smoker or Crude Blast Furnace](Furnaces.md) heats whatever food is inside, and a [Campfire](Campfire.md) warms food like a pan. Raw meat first cooks through (the live organisms in it die), then becomes its cooked item. Hot food also [cooks outside a vessel](Heat.md#cooking-outside-a-vessel).
 - **Keep it on and it spoils.** Past done, the water boils off and the food is *dried out*: it keeps the same item but feeds you less. Hotter than it can take and it *chars*: it feeds you almost nothing and can make you sick. The Smoker's low ceiling keeps food in the good window; a hot furnace left unattended takes it past.
 - **Wet food heats slowly.** A wet food takes more heat to warm than a dry one, so it comes up to temperature more slowly in the same pan.
 - **Thick cuts cook slowly.** A big piece (raw beef, pork, mutton) takes longer to cook and to dry through than a small one, in a furnace, a campfire, a rack or a [Skillet](Skillet.md), where its core also lags the pan longer. Low and slow suits it; a hot fast pan chars the outside before the middle is done.

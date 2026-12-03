@@ -1,13 +1,61 @@
 # Ars Nouveau
 
-**Optional.** With Ars Nouveau installed, three blocks, a glyph and some changes to its Enchanting Apparatus exist. The Ars guide book carries seven entries about them.
+**Optional.** With Ars Nouveau installed, Feedback adds three blocks and a set of glyphs, and changes the Smelt glyph and the Enchanting Apparatus.
 
-## Blocks and glyph
+## Blocks
 
 - [Source Gauge](Source_Gauge.md): a sensor for Source stores.
 - [Spell Receiver](Spell_Receiver.md): a target that reports the spell that strikes it.
 - [Source Hearth](Source_Hearth.md): a flame fed by Source.
-- [Glyph of Gauge](Glyph_of_Gauge.md): a spell glyph that reads temperature, mass, pressure, fill, wear or rate of warming with the caster's instruments.
+
+The Ars guide book carries seven entries about Feedback.
+
+## Glyphs
+
+| Glyph | What it does |
+|---|---|
+| [Invert](Invert.md) | augment: the effect before it does the opposite |
+| [Carve](Glyph_of_Carve.md) | cuts a mote out of a block |
+| [Discharge](Glyph_of_Discharge.md) | shocks with an electric arc |
+| [Gauge](Glyph_of_Gauge.md) | reads a block with the instruments you carry |
+| [Irradiate](Glyph_of_Irradiate.md) | gives a radiation dose |
+| [Magnetize](Glyph_of_Magnetize.md) | drags or repels magnetic metal |
+| [Miasma](Glyph_of_Miasma.md) | takes up, releases or makes fume clouds |
+| [Pressurize](Glyph_of_Pressurize.md) | puts air into a tank |
+| [Shroud](Glyph_of_Shroud.md) | makes a ball with no air to breathe or burn |
+| [Siphon Heat](Glyph_of_Siphon_Heat.md) | moves heat between two targets |
+| [Strike](Glyph_of_Strike.md) | hammers at a distance |
+| [Threshold](Glyph_of_Threshold.md) | stops the spell unless the target is hot enough |
+| [Torque](Glyph_of_Torque.md) | speeds up or brakes a rotation network |
+| [Unstable Hop](Glyph_of_Unstable_Hop.md) | teleports the target a random way |
+| [Weather](Glyph_of_Weather.md) | ages copper and corrodes metal gear |
+| [Weld](Glyph_of_Weld.md) | welds two blocks |
+
+Where these spells harm or move another player, they follow the server's PvP and team settings.
+
+## Smelt
+
+Ars Nouveau's **Smelt** glyph delivers a dose of [heat](Heat.md) from a spell flame, shared among everything it strikes. Nothing is heated past the flame's temperature.
+
+| Struck | Effect |
+|---|---|
+| Block with a temperature, such as a vessel | warms |
+| Block holding items | the items warm and [cook](Heat.md#cooking-outside-a-vessel) |
+| Dropped items near the spot | warm and cook |
+| Creature | is burned |
+| Ice and snow | melt |
+| Flammable block | a fire is lit on the struck face, if the flame is hot enough |
+
+A [Skillet](Skillet.md), [Stockpot](Stockpot.md), [Brewing Stand](Brewing_Stand.md), [Drying Rack](Drying_Rack.md), [Pressure Vessel](Pressure_Vessel.md) or [Magma Head](Magma_Drill.md) struck by the spell is left alone.
+
+| Augment | Effect |
+|---|---|
+| Amplify | more heat from a hotter flame |
+| Dampen | less heat from a gentler flame |
+| AOE | a wider area, sharing the heat |
+| Pierce | reaches deeper, sharing the heat |
+| Sensitive | heats only dropped items |
+| [Invert](Invert.md) | takes heat out: blocks and items cool, to below room temperature for blocks with a temperature, water sources freeze, fire goes out, creatures are put out and chilled |
 
 ## Enchanting Apparatus
 

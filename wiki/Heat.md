@@ -44,7 +44,7 @@ A heat-accepting block touching the facing face gets the source's full heat. A b
 
 ### Heat pushed into what it points at
 
-A [Firebox](Firebox.md), [Fluid Burner](Fluid_Burner.md), [Heating Coil](Heating_Coil.md) and [Arc Head](Arc_Furnace.md#the-arc-head) also push their heat into the space they point at. Items inside any inventory block there (a chest, say) warm toward that spot's heat, and so do items lying on the ground. The heat also reaches the four blocks beside the one pointed at. A living thing standing in reached space is burned about once a second, harder the hotter the spot. Vessels are heated only as described above.
+A [Firebox](Firebox.md), [Fluid Burner](Fluid_Burner.md), [Heating Coil](Heating_Coil.md) and [Arc Head](Arc_Furnace.md#the-arc-head) also push their heat into the space they point at. Items inside any inventory block there (a chest, say) warm toward that spot's heat, and so do items lying on the ground; both [cook](#cooking-outside-a-vessel) as they get hot. The heat also reaches the four blocks beside the one pointed at. A living thing standing in reached space is burned about once a second, harder the hotter the spot. Vessels are heated only as described above.
 
 ## Heavy vs. light vessels
 
@@ -119,9 +119,29 @@ Hover over a charge in the screen of a [Crucible](Crucible.md), [Smeltery](Smelt
 
 ### Merging heated stacks
 
-Heat is part of what a stack is, so two ingots taken from a crucible a moment apart differ by a few Tu and do not stack. **Right-click** a held stack onto a stack of the same item in any inventory, chest or machine slot, and the two take the **average heat of both** (weighted by count) and merge, as many as the slot holds. It works on any item that differs only in heat. A left-click leaves the two stacks separate.
+Heat is part of what a stack is, so two ingots taken from a crucible a moment apart differ by a few Tu and do not stack. **Right-click** a held stack onto a stack of the same item in any inventory, chest or machine slot, and the two take the **average heat of both** (weighted by count) and merge, as many as the slot holds. It works on any item that differs only in heat. The merged stack takes the lesser [cooking progress](#cooking-outside-a-vessel) of the two, and loses it if the two were cooking into different things. A left-click leaves the two stacks separate.
 
 A drinker under the **Quench** potion (see [Brewing Stand](Brewing_Stand.md)) cools hot blocks within five blocks and hot pieces in their pack four times as fast; the heat goes to the room as an ordinary leak does, and a fire under a vessel still heats it.
+
+## Cooking outside a vessel
+
+A hot item goes on cooking as it cools, wherever it is: on the ground, in your inventory or in a container.
+
+- This covers food, and any [process](#processes) or furnace, smoker or campfire recipe that turns one item into an item. Melting, chemical reactions, and processes that need no air, a particular atmosphere or fire, stirring or cooling need a vessel.
+- Progress builds while the item is hot enough for the process. An unfinished hold slips back once it is too cool, and is lost when the item goes cold.
+- An item that got past the spoil temperature is [ruined](#failed-batches).
+- Food cooks, dries and chars by the heat it has, and gains no cooking method for its [name](Food.md#naming).
+
+A finished item turns into its product when it is next handled:
+
+| Where it is | When it changes |
+| --- | --- |
+| Dropped | within about half a second |
+| In your inventory | within about a second |
+| In a container | while you have it open, or when you take it out |
+| In a container that a heat source [pushes heat into](#heat-pushed-into-what-it-points-at) | while the heat is pushed |
+
+A chest left unopened keeps the finished item unchanged until then.
 
 ## Glowing
 
