@@ -35,6 +35,8 @@ The drawer sits **directly on a shaft line**. Connect it from any side; no [Cran
 
 The drawer needs a die to work. Copper wire drawn here becomes **fine wire**. See [Metalworking](Metalworking.md).
 
+A [Draw Plate](Draw_Plate.md) draws wire by hand at a Smithing Table or Anvil.
+
 Fiber is what the [Data Connector](Data_Connector.md#fiber) spends to join two [Optical Terminals](Optical_Terminal.md); the rod's glass sets how clear it is ([Materials](Materials.md#glass-fiber)). A welding rod and solder wire are [fasteners](Fasteners.md). Rods come from the [Rolling Mill](Rolling_Mill.md) or a [rod mold](Casting.md#molds). Copper wire goes into [cable](Copper_Cable.md), [electromagnets](Electromagnet.md), instruments. Cases are for [ammunition](Ammunition.md).
 
 ## Slow vs. fast

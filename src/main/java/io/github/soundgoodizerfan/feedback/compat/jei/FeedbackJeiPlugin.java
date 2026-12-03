@@ -306,6 +306,8 @@ public class FeedbackJeiPlugin implements IModPlugin {
                 registration.addIngredientInfo(form.item().get(), Component.translatable("feedback.jei.info.food_form"));
             if (io.github.soundgoodizerfan.feedback.modular.engineering.Fasteners.isFastenerForm(form.form()))
                 registration.addIngredientInfo(form.item().get(), Component.translatable("feedback.jei.info.fastener"));
+            if (form.form().equals("draw_plate"))
+                registration.addIngredientInfo(form.item().get(), Component.translatable("feedback.jei.info.draw_plate"));
         }
         registration.addIngredientInfo(FItems.HOPPER.get(), Component.translatable("feedback.jei.info.hopper"));
         registration.addIngredientInfo(FItems.FERTILISER.get(), Component.translatable("feedback.jei.info.fertiliser"));

@@ -172,6 +172,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:alnico_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:alnico_drilled_plate": [
       {
         "amount": 5,
@@ -810,6 +824,20 @@
         "aspect": "thaumaturge:lux"
       }
     ],
+    "feedback:aluminium_draw_plate": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:lux"
+      }
+    ],
     "feedback:aluminium_drilled_plate": [
       {
         "amount": 3,
@@ -927,6 +955,12 @@
       }
     ],
     "feedback:aluminium_foam_cut_thread_rod": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:aluminium_foam_draw_plate": [
       {
         "amount": 2,
         "aspect": "thaumaturge:metallum"
@@ -1295,6 +1329,24 @@
       }
     ],
     "feedback:aluminium_lead_cut_thread_rod": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:aluminium_lead_draw_plate": [
       {
         "amount": 3,
         "aspect": "thaumaturge:metallum"
@@ -2368,6 +2420,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:amethyst_bronze_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:amethyst_bronze_drilled_plate": [
       {
         "amount": 5,
@@ -2854,6 +2920,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:ancient_metal_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:ancient_metal_drilled_plate": [
       {
         "amount": 5,
@@ -3227,6 +3303,16 @@
       }
     ],
     "feedback:antimony_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:antimony_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -3931,6 +4017,16 @@
       }
     ],
     "feedback:babbitt_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:babbitt_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -4740,6 +4836,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:bell_metal_draw_plate": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:bell_metal_drilled_plate": [
       {
         "amount": 6,
@@ -5354,6 +5460,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:beryllium_copper_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:beryllium_copper_drilled_plate": [
       {
         "amount": 5,
@@ -5773,6 +5893,24 @@
       }
     ],
     "feedback:beryllium_cut_thread_rod": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:beryllium_draw_plate": [
       {
         "amount": 3,
         "aspect": "thaumaturge:metallum"
@@ -6376,6 +6514,12 @@
         "aspect": "thaumaturge:metallum"
       }
     ],
+    "feedback:bismuth_draw_plate": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
     "feedback:bismuth_drilled_plate": [
       {
         "amount": 6,
@@ -6743,6 +6887,16 @@
       }
     ],
     "feedback:black_iron_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:black_iron_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -7219,6 +7373,20 @@
       }
     ],
     "feedback:black_steel_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:black_steel_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -8252,6 +8420,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:brass_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:brass_drilled_plate": [
       {
         "amount": 5,
@@ -8756,6 +8938,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:breeder_rod_draw_plate": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 9,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:breeder_rod_flat_nose_bullet": [
       {
         "amount": 1,
@@ -9155,6 +9351,20 @@
       }
     ],
     "feedback:bronze_cut_thread_rod": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:bronze_draw_plate": [
       {
         "amount": 6,
         "aspect": "thaumaturge:metallum"
@@ -9731,6 +9941,20 @@
       }
     ],
     "feedback:cadmium_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:cadmium_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -10336,6 +10560,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:cast_iron_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:cast_iron_dust": [
       {
         "amount": 5,
@@ -10705,6 +10943,20 @@
       }
     ],
     "feedback:cast_netherite_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cast_netherite_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -11281,6 +11533,20 @@
       }
     ],
     "feedback:cermet_cut_thread_rod": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cermet_draw_plate": [
       {
         "amount": 4,
         "aspect": "thaumaturge:metallum"
@@ -12116,6 +12382,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:chromium_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:chromium_drilled_plate": [
       {
         "amount": 5,
@@ -12687,6 +12963,20 @@
       }
     ],
     "feedback:cobalt_cut_thread_rod": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cobalt_draw_plate": [
       {
         "amount": 6,
         "aspect": "thaumaturge:metallum"
@@ -13430,6 +13720,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:constantan_draw_plate": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:constantan_drilled_plate": [
       {
         "amount": 6,
@@ -13819,6 +14119,16 @@
       }
     ],
     "feedback:copper_cut_thread_rod": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:potentia"
+      }
+    ],
+    "feedback:copper_draw_plate": [
       {
         "amount": 6,
         "aspect": "thaumaturge:metallum"
@@ -14530,6 +14840,16 @@
         "aspect": "thaumaturge:potentia"
       }
     ],
+    "feedback:cthonic_gold_draw_plate": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:potentia"
+      }
+    ],
     "feedback:cthonic_gold_drilled_plate": [
       {
         "amount": 10,
@@ -15016,6 +15336,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:cupronickel_draw_plate": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:cupronickel_drilled_plate": [
       {
         "amount": 6,
@@ -15361,6 +15691,16 @@
       }
     ],
     "feedback:cursed_metal_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:cursed_metal_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -15725,6 +16065,16 @@
       }
     ],
     "feedback:cursium_cut_thread_rod": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:cursium_draw_plate": [
       {
         "amount": 3,
         "aspect": "thaumaturge:metallum"
@@ -16118,6 +16468,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:dark_alloy_draw_plate": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:dark_alloy_drilled_plate": [
       {
         "amount": 6,
@@ -16473,6 +16833,16 @@
       }
     ],
     "feedback:dark_metal_cut_thread_rod": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:dark_metal_draw_plate": [
       {
         "amount": 6,
         "aspect": "thaumaturge:metallum"
@@ -17396,6 +17766,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:duralumin_draw_plate": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:duralumin_drilled_plate": [
       {
         "amount": 3,
@@ -18038,6 +18422,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:electrum_draw_plate": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:electrum_drilled_plate": [
       {
         "amount": 8,
@@ -18491,6 +18889,16 @@
       }
     ],
     "feedback:elementium_cut_thread_rod": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:elementium_draw_plate": [
       {
         "amount": 4,
         "aspect": "thaumaturge:metallum"
@@ -19075,6 +19483,20 @@
       }
     ],
     "feedback:enriched_fuel_rod_cut_thread_rod": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 9,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:enriched_fuel_rod_draw_plate": [
       {
         "amount": 6,
         "aspect": "thaumaturge:metallum"
@@ -20154,6 +20576,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:fuel_rod_draw_plate": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 9,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:fuel_rod_flat_nose_bullet": [
       {
         "amount": 1,
@@ -20487,6 +20923,16 @@
       }
     ],
     "feedback:gaia_cut_thread_rod": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:gaia_draw_plate": [
       {
         "amount": 6,
         "aspect": "thaumaturge:metallum"
@@ -21040,6 +21486,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:galinstan_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:galinstan_drilled_plate": [
       {
         "amount": 5,
@@ -21493,6 +21953,16 @@
       }
     ],
     "feedback:gallium_cut_thread_rod": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:lux"
+      }
+    ],
+    "feedback:gallium_draw_plate": [
       {
         "amount": 4,
         "aspect": "thaumaturge:metallum"
@@ -22152,6 +22622,16 @@
         "aspect": "thaumaturge:mortuus"
       }
     ],
+    "feedback:gold_amalgam_draw_plate": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
     "feedback:gold_amalgam_rolled_machine_bolt": [
       {
         "amount": 2,
@@ -22287,6 +22767,16 @@
       }
     ],
     "feedback:gold_cut_thread_rod": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:potentia"
+      }
+    ],
+    "feedback:gold_draw_plate": [
       {
         "amount": 10,
         "aspect": "thaumaturge:metallum"
@@ -22796,6 +23286,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:gravitite_draw_plate": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:gravitite_drilled_plate": [
       {
         "amount": 4,
@@ -23274,6 +23774,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:hallowed_gold_draw_plate": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:hallowed_gold_drilled_plate": [
       {
         "amount": 10,
@@ -23674,6 +24184,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:hardened_high_speed_steel_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:hardened_high_speed_steel_dust": [
       {
         "amount": 5,
@@ -24029,6 +24553,20 @@
       }
     ],
     "feedback:hardened_steel_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:hardened_steel_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -24586,6 +25124,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:high_speed_steel_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:high_speed_steel_drilled_plate": [
       {
         "amount": 5,
@@ -25110,6 +25662,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:iesnium_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:iesnium_drilled_plate": [
       {
         "amount": 5,
@@ -25479,6 +26041,20 @@
       }
     ],
     "feedback:ignitium_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:ignitium_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -26070,6 +26646,12 @@
         "aspect": "thaumaturge:metallum"
       }
     ],
+    "feedback:indium_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
     "feedback:indium_drilled_plate": [
       {
         "amount": 5,
@@ -26391,6 +26973,24 @@
       }
     ],
     "feedback:invar_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:invar_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -26988,6 +27588,24 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:iridium_draw_plate": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:iridium_flat_nose_bullet": [
       {
         "amount": 1,
@@ -27354,6 +27972,16 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:iron_bloom_draw_plate": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:iron_bloom_flat_nose_bullet": [
       {
         "amount": 1,
@@ -27611,6 +28239,20 @@
       }
     ],
     "feedback:iron_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:iron_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -28518,6 +29160,16 @@
         "aspect": "thaumaturge:mortuus"
       }
     ],
+    "feedback:lead_draw_plate": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
     "feedback:lead_drilled_plate": [
       {
         "amount": 7,
@@ -29109,6 +29761,20 @@
       }
     ],
     "feedback:lithium_cut_thread_rod": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:lithium_draw_plate": [
       {
         "amount": 2,
         "aspect": "thaumaturge:metallum"
@@ -29767,6 +30433,24 @@
       }
     ],
     "feedback:magnesium_cut_thread_rod": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ignis"
+      }
+    ],
+    "feedback:magnesium_draw_plate": [
       {
         "amount": 3,
         "aspect": "thaumaturge:metallum"
@@ -30624,6 +31308,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:malignant_pewter_draw_plate": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 9,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:malignant_pewter_drilled_plate": [
       {
         "amount": 6,
@@ -31002,6 +31696,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:manasteel_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:manasteel_drilled_plate": [
       {
         "amount": 5,
@@ -31356,6 +32060,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:manganese_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:manganese_drilled_plate": [
       {
         "amount": 5,
@@ -31651,6 +32365,16 @@
       }
     ],
     "feedback:manganese_steel_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:manganese_steel_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -32133,6 +32857,20 @@
       }
     ],
     "feedback:mercury_cut_thread_rod": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:mercury_draw_plate": [
       {
         "amount": 7,
         "aspect": "thaumaturge:metallum"
@@ -32661,6 +33399,16 @@
       }
     ],
     "feedback:mithril_cut_thread_rod": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:mithril_draw_plate": [
       {
         "amount": 3,
         "aspect": "thaumaturge:metallum"
@@ -33329,6 +34077,24 @@
       }
     ],
     "feedback:molybdenum_cut_thread_rod": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:molybdenum_draw_plate": [
       {
         "amount": 6,
         "aspect": "thaumaturge:metallum"
@@ -34518,6 +35284,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:netherite_blend_draw_plate": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:netherite_blend_drilled_plate": [
       {
         "amount": 4,
@@ -34925,6 +35705,20 @@
       }
     ],
     "feedback:netherite_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:netherite_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -35436,6 +36230,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:nichrome_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:nichrome_drilled_plate": [
       {
         "amount": 5,
@@ -35837,6 +36641,24 @@
       }
     ],
     "feedback:nickel_cut_thread_rod": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:nickel_draw_plate": [
       {
         "amount": 6,
         "aspect": "thaumaturge:metallum"
@@ -36708,6 +37530,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:osmium_draw_plate": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:osmium_flat_nose_bullet": [
       {
         "amount": 1,
@@ -37061,6 +37897,16 @@
       }
     ],
     "feedback:pale_steel_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:pale_steel_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -37453,6 +38299,20 @@
       }
     ],
     "feedback:palladium_cut_thread_rod": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:palladium_draw_plate": [
       {
         "amount": 7,
         "aspect": "thaumaturge:metallum"
@@ -38154,6 +39014,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:pewter_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:pewter_drilled_plate": [
       {
         "amount": 5,
@@ -38558,6 +39428,12 @@
         "aspect": "thaumaturge:metallum"
       }
     ],
+    "feedback:platinum_draw_plate": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
     "feedback:platinum_drilled_plate": [
       {
         "amount": 10,
@@ -38836,6 +39712,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:plutonium_draw_plate": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 9,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:plutonium_drilled_plate": [
       {
         "amount": 10,
@@ -39023,6 +39913,20 @@
       }
     ],
     "feedback:plutonium_fuel_rod_cut_thread_rod": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 9,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:plutonium_fuel_rod_draw_plate": [
       {
         "amount": 6,
         "aspect": "thaumaturge:metallum"
@@ -41192,6 +42096,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:rare_earth_magnet_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:rare_earth_magnet_flat_nose_bullet": [
       {
         "amount": 1,
@@ -41681,6 +42599,24 @@
       }
     ],
     "feedback:redstone_chromium_cut_thread_rod": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 9,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:redstone_chromium_draw_plate": [
       {
         "amount": 4,
         "aspect": "thaumaturge:metallum"
@@ -42260,6 +43196,24 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:redstone_filament_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:redstone_filament_fine_wire": [
       {
         "amount": 1,
@@ -42574,6 +43528,24 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:redstone_superconductor_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:redstone_superconductor_fair_coil_spring": [
       {
         "amount": 1,
@@ -42629,6 +43601,24 @@
       }
     ],
     "feedback:redstone_superconductor_fair_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:redstone_superconductor_fair_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -42881,6 +43871,24 @@
       }
     ],
     "feedback:redstone_superconductor_poor_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:redstone_superconductor_poor_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -43449,6 +44457,16 @@
       }
     ],
     "feedback:rhenium_cut_thread_rod": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:rhenium_draw_plate": [
       {
         "amount": 10,
         "aspect": "thaumaturge:metallum"
@@ -44384,6 +45402,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:shakudo_draw_plate": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:shakudo_drilled_plate": [
       {
         "amount": 6,
@@ -45162,6 +46194,20 @@
         "aspect": "thaumaturge:lux"
       }
     ],
+    "feedback:silver_draw_plate": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:lux"
+      }
+    ],
     "feedback:silver_drilled_plate": [
       {
         "amount": 6,
@@ -45808,6 +46854,24 @@
         "aspect": "thaumaturge:mortuus"
       }
     ],
+    "feedback:sodium_draw_plate": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
     "feedback:sodium_drilled_plate": [
       {
         "amount": 2,
@@ -46382,6 +47446,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:solder_free_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:solder_free_dust": [
       {
         "amount": 5,
@@ -46709,6 +47787,20 @@
       }
     ],
     "feedback:solder_leaded_cut_thread_rod": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:solder_leaded_draw_plate": [
       {
         "amount": 6,
         "aspect": "thaumaturge:metallum"
@@ -47247,6 +48339,20 @@
       }
     ],
     "feedback:soul_stained_steel_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:soul_stained_steel_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -47943,6 +49049,20 @@
       }
     ],
     "feedback:spent_fuel_rod_cut_thread_rod": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 9,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:spent_fuel_rod_draw_plate": [
       {
         "amount": 6,
         "aspect": "thaumaturge:metallum"
@@ -48714,6 +49834,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:stainless_steel_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:stainless_steel_drilled_plate": [
       {
         "amount": 5,
@@ -49127,6 +50257,20 @@
       }
     ],
     "feedback:steel_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:steel_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -49593,6 +50737,16 @@
       }
     ],
     "feedback:stellite_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:stellite_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -50572,6 +51726,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:tempered_steel_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:tempered_steel_drilled_plate": [
       {
         "amount": 5,
@@ -50988,6 +52156,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:terrasteel_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:terrasteel_drilled_plate": [
       {
         "amount": 5,
@@ -51375,6 +52553,20 @@
       }
     ],
     "feedback:thauminite_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thauminite_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -51868,6 +53060,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_aer_draw_plate": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_aer_drilled_plate": [
       {
         "amount": 4,
@@ -52330,6 +53536,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:thaumium_alienis_draw_plate": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:thaumium_alienis_drilled_plate": [
       {
         "amount": 4,
@@ -52703,6 +53919,20 @@
       }
     ],
     "feedback:thaumium_alkimia_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_alkimia_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -53210,6 +54440,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_aqua_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_aqua_drilled_plate": [
       {
         "amount": 5,
@@ -53691,6 +54935,20 @@
       }
     ],
     "feedback:thaumium_auram_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_auram_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -54198,6 +55456,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_aversio_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_aversio_drilled_plate": [
       {
         "amount": 5,
@@ -54679,6 +55951,20 @@
       }
     ],
     "feedback:thaumium_bestia_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_bestia_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -55215,6 +56501,20 @@
       }
     ],
     "feedback:thaumium_cognitio_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_cognitio_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -55824,6 +57124,24 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_desiderium_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_desiderium_drilled_plate": [
       {
         "amount": 5,
@@ -56314,6 +57632,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_drilled_plate": [
       {
         "amount": 5,
@@ -56473,6 +57805,24 @@
       }
     ],
     "feedback:thaumium_exanimis_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_exanimis_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -57092,6 +58442,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_fabrico_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_fabrico_drilled_plate": [
       {
         "amount": 5,
@@ -57642,6 +59006,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_gelum_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_gelum_drilled_plate": [
       {
         "amount": 5,
@@ -58164,6 +59542,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_herba_draw_plate": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_herba_drilled_plate": [
       {
         "amount": 4,
@@ -58672,6 +60064,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_humanus_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_humanus_drilled_plate": [
       {
         "amount": 5,
@@ -59166,6 +60572,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_ignis_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_ignis_drilled_plate": [
       {
         "amount": 5,
@@ -59647,6 +61067,20 @@
       }
     ],
     "feedback:thaumium_instrumentum_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_instrumentum_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -60183,6 +61617,24 @@
       }
     ],
     "feedback:thaumium_lux_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_lux_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -60802,6 +62254,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_machina_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_machina_drilled_plate": [
       {
         "amount": 5,
@@ -61325,6 +62791,24 @@
       }
     ],
     "feedback:thaumium_metallum_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_metallum_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -61976,6 +63460,24 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_mortuus_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_mortuus_drilled_plate": [
       {
         "amount": 5,
@@ -62578,6 +64080,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_motus_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_motus_drilled_plate": [
       {
         "amount": 5,
@@ -63072,6 +64588,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_ordo_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_ordo_drilled_plate": [
       {
         "amount": 5,
@@ -63534,6 +65064,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:thaumium_perditio_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:thaumium_perditio_drilled_plate": [
       {
         "amount": 5,
@@ -63879,6 +65419,16 @@
       }
     ],
     "feedback:thaumium_permutatio_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:thaumium_permutatio_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -64317,6 +65867,24 @@
       }
     ],
     "feedback:thaumium_potentia_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_potentia_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -64936,6 +66504,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_praecantatio_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_praecantatio_drilled_plate": [
       {
         "amount": 5,
@@ -65417,6 +66999,20 @@
       }
     ],
     "feedback:thaumium_praemunio_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_praemunio_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -66004,6 +67600,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:thaumium_sensus_draw_plate": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:thaumium_sensus_drilled_plate": [
       {
         "amount": 4,
@@ -66377,6 +67983,20 @@
       }
     ],
     "feedback:thaumium_spiritus_cut_thread_rod": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_spiritus_draw_plate": [
       {
         "amount": 4,
         "aspect": "thaumaturge:metallum"
@@ -66912,6 +68532,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_tenebrae_draw_plate": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_tenebrae_drilled_plate": [
       {
         "amount": 4,
@@ -67393,6 +69027,20 @@
       }
     ],
     "feedback:thaumium_terra_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_terra_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -67914,6 +69562,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_vacuos_draw_plate": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_vacuos_drilled_plate": [
       {
         "amount": 4,
@@ -68408,6 +70070,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_victus_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_victus_drilled_plate": [
       {
         "amount": 5,
@@ -68889,6 +70565,20 @@
       }
     ],
     "feedback:thaumium_vinculum_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_vinculum_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -69411,6 +71101,24 @@
       }
     ],
     "feedback:thaumium_vitium_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_vitium_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -70062,6 +71770,24 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_vitreus_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_vitreus_drilled_plate": [
       {
         "amount": 5,
@@ -70651,6 +72377,20 @@
       }
     ],
     "feedback:thaumium_volatus_cut_thread_rod": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_volatus_draw_plate": [
       {
         "amount": 4,
         "aspect": "thaumaturge:metallum"
@@ -71296,6 +73036,16 @@
         "aspect": "thaumaturge:mortuus"
       }
     ],
+    "feedback:thorium_draw_plate": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
     "feedback:thorium_drilled_plate": [
       {
         "amount": 7,
@@ -71459,6 +73209,20 @@
       }
     ],
     "feedback:thorium_fuel_rod_cut_thread_rod": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 9,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:thorium_fuel_rod_draw_plate": [
       {
         "amount": 6,
         "aspect": "thaumaturge:metallum"
@@ -71984,6 +73748,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:thorium_tungsten_draw_plate": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:thorium_tungsten_drilled_plate": [
       {
         "amount": 10,
@@ -72424,6 +74198,16 @@
         "aspect": "thaumaturge:lux"
       }
     ],
+    "feedback:tin_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:lux"
+      }
+    ],
     "feedback:tin_drilled_plate": [
       {
         "amount": 5,
@@ -72818,6 +74602,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:titanium_6al_4v_draw_plate": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:titanium_6al_4v_drilled_plate": [
       {
         "amount": 4,
@@ -73182,6 +74976,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:titanium_carbide_draw_plate": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:titanium_carbide_drilled_plate": [
       {
         "amount": 4,
@@ -73477,6 +75281,16 @@
       }
     ],
     "feedback:titanium_cut_thread_rod": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_draw_plate": [
       {
         "amount": 4,
         "aspect": "thaumaturge:metallum"
@@ -74420,6 +76234,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:tungsten_carbide_draw_plate": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:tungsten_carbide_drilled_plate": [
       {
         "amount": 8,
@@ -74749,6 +76573,20 @@
       }
     ],
     "feedback:tungsten_cut_thread_rod": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_draw_plate": [
       {
         "amount": 10,
         "aspect": "thaumaturge:metallum"
@@ -75604,6 +77442,24 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:uranium_depleted_draw_plate": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:uranium_depleted_drilled_plate": [
       {
         "amount": 10,
@@ -76094,6 +77950,24 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:uranium_draw_plate": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:uranium_drilled_plate": [
       {
         "amount": 10,
@@ -76261,6 +78135,24 @@
       }
     ],
     "feedback:uranium_enriched_cut_thread_rod": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:uranium_enriched_draw_plate": [
       {
         "amount": 10,
         "aspect": "thaumaturge:metallum"
@@ -77474,6 +79366,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:vanadium_draw_plate": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:vanadium_drilled_plate": [
       {
         "amount": 4,
@@ -77829,6 +79731,20 @@
       }
     ],
     "feedback:void_metal_cut_thread_rod": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:void_metal_draw_plate": [
       {
         "amount": 6,
         "aspect": "thaumaturge:metallum"
@@ -78307,6 +80223,24 @@
       }
     ],
     "feedback:witherite_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:witherite_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"
@@ -79122,6 +81056,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:woods_metal_draw_plate": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:woods_metal_drilled_plate": [
       {
         "amount": 6,
@@ -79644,6 +81592,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:wrought_iron_draw_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:wrought_iron_drilled_plate": [
       {
         "amount": 5,
@@ -80143,6 +82105,12 @@
       }
     ],
     "feedback:zinc_cut_thread_rod": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:zinc_draw_plate": [
       {
         "amount": 5,
         "aspect": "thaumaturge:metallum"

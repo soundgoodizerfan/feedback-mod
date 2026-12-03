@@ -460,8 +460,12 @@ public class BenchScreen extends SkinnedScreen<PartBenchMenu> {
                     entry.map(d -> d.result().getItem()).orElse(null), menu.workRefusal(level), io.github.soundgoodizerfan.feedback.process.ClientDeformations.get().size());
             if (entry.isPresent() && !entry.get().result().isEmpty()) {
                 ItemStack made = entry.get().result().copy();
-                boolean swage = menu.workOperation(level) == io.github.soundgoodizerfan.feedback.process.Operation.SWAGE;
-                BenchFan.Node n = new BenchFan.Node(BenchFan.Kind.WORK, made, Component.translatable(swage ? "gui.feedback.bench.swage_out" : "gui.feedback.bench.hammer_out", made.getHoverName()), "", 0, 1, 0);
+                String verb = switch (menu.workOperation(level)) {
+                    case SWAGE -> "gui.feedback.bench.swage_out";
+                    case DRAW -> "gui.feedback.bench.draw_out";
+                    default -> "gui.feedback.bench.hammer_out";
+                };
+                BenchFan.Node n = new BenchFan.Node(BenchFan.Kind.WORK, made, Component.translatable(verb, made.getHoverName()), "", 0, 1, 0);
                 String why = menu.workRefusal(level);
                 n.faint = !why.isEmpty();
                 workWhy = why;
