@@ -1,4 +1,4 @@
-# Born in Chaos
+# Born in Chaos Compatibility
 
 **Optional.** With Born in Chaos installed, one metal exists:
 

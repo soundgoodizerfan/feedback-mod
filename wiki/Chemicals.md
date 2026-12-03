@@ -26,11 +26,11 @@ Salt water. Dissolve Salt in water in a [Reactor](Reactor.md). The [Electrolyser
 
 ## Lye
 
-A strong base. It is left in the Electrolyser's cell when brine is split; draw it off a side face. It dissolves bauxite in the Reactor ([Guide: Making Aluminum](Guide_Making_Aluminum.md)), turns chlorine into bleach, can serve as the electrolyte of an [Electrolytic Cell](Electrolytic_Cell.md), and split hot in the [Electrolyser](Electrolyser.md#what-it-splits) it gives [molten sodium](Materials.md#sodium). It bites vessels that are not lined for it ([Hazards](Hazards.md)).
+A strong base. It is left in the Electrolyser's cell when brine is split; draw it off a side face. It dissolves bauxite in the Reactor ([Guide: Making Aluminum](Guide_Making_Aluminum.md)), turns chlorine into bleach, can serve as the electrolyte of an [Electrolytic Cell](Electrolytic_Cell.md), and split hot in the [Electrolyser](Electrolyser.md#what-it-splits) it gives [molten sodium](Metals.md#sodium). It bites vessels that are not lined for it ([Hazards](Hazards.md)).
 
 ## Battery Electrolyte
 
-A flammable liquid: a lithium salt in an organic carbonate. Make it in a [Reactor](Reactor.md) from a lithium ingot with ethylene, carbon dioxide and hydrofluoric acid; it also gives off hydrogen. It fills the cells of a lithium-ion [Battery](Battery.md#the-electrolyte), which take a non-water electrolyte. Lithium comes from spodumene concentrate smelted with charcoal ([Materials](Materials.md#the-metals)).
+A flammable liquid: a lithium salt in an organic carbonate. Make it in a [Reactor](Reactor.md) from a lithium ingot with ethylene, carbon dioxide and hydrofluoric acid; it also gives off hydrogen. It fills the cells of a lithium-ion [Battery](Battery.md#the-electrolyte), which take a non-water electrolyte. Lithium comes from spodumene concentrate smelted with charcoal ([Metals](Metals.md#every-metal)).
 
 ## Chlorine
 
@@ -133,7 +133,7 @@ Thin, clear, flammable liquids ([Fuels](Fuels.md)). Ethanol flashes at 13 Tu and
 5. **PTFE Powder** from tetrafluoroethylene and water, under pressure.
 6. **PTFE Insulation** by sintering the powder in any vessel that holds the heat.
 
-PTFE does not flow when heated: it is sintered from powder, like cermet. Windows and amounts are in the [Reactor](Reactor.md#the-reactions) table; the finished polymer is on [Materials](Materials.md#polymers).
+PTFE does not flow when heated: it is sintered from powder, like cermet. Windows and amounts are in the [Reactor](Reactor.md#the-reactions) table; the finished polymer is on [Polymer Materials](Polymer_Materials.md).
 
 ## Ethylene
 
@@ -149,7 +149,7 @@ Polyester is a chain of [Reactor](Reactor.md#the-reactions) steps, none needing 
 4. **Ethylene Glycol** from ethylene oxide and water.
 5. **Polyester Melt** from terephthalic acid and ethylene glycol, with water as a byproduct. Held too hot it gives less melt and **Acetaldehyde**, which flashes at -39 Tu and boils at 20 Tu, so it is a gas in a warm reactor.
 
-Amounts and windows are in the Reactor table; the melt is poured as described under [Polymers](Materials.md#making-polymers). A flammable or toxic fluid loose in a hot line is a [hazard](Hazards.md).
+Amounts and windows are in the Reactor table; the melt is poured as described under [Polymers](Polymer_Materials.md#making-polymers). A flammable or toxic fluid loose in a hot line is a [hazard](Hazards.md).
 
 ## Cryolite bath
 

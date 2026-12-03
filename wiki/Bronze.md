@@ -1,4 +1,5 @@
 # Bronze
+<!-- material: feedback:bronze -->
 
 Bronze is copper hardened with tin: much harder and stronger than either metal alone. Shafts, bearings and machine plates are made from it. It belongs to the Bronze [age](Ages.md).
 

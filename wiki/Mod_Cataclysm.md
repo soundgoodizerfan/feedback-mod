@@ -1,4 +1,4 @@
-# Cataclysm
+# Cataclysm Compatibility
 
 **Optional.** With Cataclysm installed, five metals exist:
 

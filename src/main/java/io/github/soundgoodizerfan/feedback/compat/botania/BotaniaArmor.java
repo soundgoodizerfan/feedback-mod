@@ -131,7 +131,7 @@ public final class BotaniaArmor {
             return;
         try {
             Class<?> iface = Class.forName("org.violetmoon.botania.api.item.capability.ManaDiscountArmor");
-            ItemCapability capability = ItemCapability.createVoid(ResourceLocation.fromNamespaceAndPath("botania", "mana_discount_armor"), (Class) iface);
+            ItemCapability capability = ItemCapability.create(ResourceLocation.fromNamespaceAndPath("botania", "mana_discount_armor"), (Class) iface, Void.class);
             Object discount = Proxy.newProxyInstance(iface.getClassLoader(), new Class<?>[]{iface}, (proxy, method, args) -> {
                 if (!method.getName().equals("getDiscount"))
                     return switch (method.getName()) {
@@ -146,7 +146,7 @@ public final class BotaniaArmor {
             });
             event.registerItem(capability, (stack, ctx) -> setOf(stack) == null ? null : discount, FModular.HELMET.get());
             Class<?> prof = Class.forName("org.violetmoon.botania.api.item.capability.ManaProficiencyArmor");
-            ItemCapability proficiency = ItemCapability.createVoid(ResourceLocation.fromNamespaceAndPath("botania", "mana_proficiency_armor"), (Class) prof);
+            ItemCapability proficiency = ItemCapability.create(ResourceLocation.fromNamespaceAndPath("botania", "mana_proficiency_armor"), (Class) prof, Void.class);
             Object give = Proxy.newProxyInstance(prof.getClassLoader(), new Class<?>[]{prof}, (proxy, method, args) -> {
                 if (!method.getName().equals("shouldGiveProficiency"))
                     return switch (method.getName()) {

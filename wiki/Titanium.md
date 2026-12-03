@@ -1,4 +1,5 @@
 # Titanium
+<!-- material: feedback:titanium -->
 
 Titanium is a light, strong, corrosion-proof metal that stands a high heat. Its ore cannot be melted to metal, so it comes only from a chemical reduction. It belongs to the Alloy [age](Ages.md).
 
@@ -28,7 +29,7 @@ Titanium is as hard as steel and stronger, at little more than half the weight, 
 ## What it is used in
 
 - **Hydrogen storage.** A titanium ingot loads a [Hydride Bed](Hydride_Bed.md#how-it-works).
-- **Alloys.** Titanium 6Al-4V with aluminum and vanadium, aluminum foam with a little titanium, and titanium carbide, the grain of cermet ([Casting](Casting.md#alloys), [Materials](Materials.md#the-metals)).
+- **Alloys.** Titanium 6Al-4V with aluminum and vanadium, aluminum foam with a little titanium, and titanium carbide, the grain of cermet ([Casting](Casting.md#alloys), [Metals](Metals.md#every-metal)).
 - **Fasteners.** Quality 5, the best ([Fasteners](Fasteners.md)).
 
 See [Metals](Metals.md) for the other metals.

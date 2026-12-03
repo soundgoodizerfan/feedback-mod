@@ -6,7 +6,7 @@ A bare blade, with no handle, that saws logs and planks in your hands and goes i
 
 Cast a **Saw Blade** in a [mold pressed from a saw blade](Casting.md#molds) from any metal, or shape one from a metal plate, then put it together in a crafting grid as described in [Tools and Weapons](Tools_and_Weapons.md#putting-one-together). A sawblade also goes in a tool slot of the [Engineering Table](Engineering_Table.md) as its saw. The blade's material sets how long the sawblade lasts.
 
-The blade's **edge** takes a gem or a lump such as Diamond Grit, and its **tip** takes a nugget, a gem or a lump such as Diamond Grit. Diamond Grit is the lump form of diamond ([Materials](Materials.md#synthetic-diamond)).
+The blade's **edge** takes a gem or a lump such as Diamond Grit, and its **tip** takes a nugget, a gem or a lump such as Diamond Grit. Diamond Grit is the lump form of diamond ([Crystal Materials](Crystal_Materials.md#synthetic-diamond)).
 
 ## Sawing in the world
 
@@ -14,7 +14,7 @@ Hold the sawblade and look at a log or a plank block within reach, then **hold r
 
 A stroke takes off more the stronger your arm is and the thinner the blade is, and a harder wood takes more strokes. **The blade must be harder than the wood.** A softer blade cuts nothing.
 
-When the cut is done the block is gone and drops its sawn form: a log gives 4 planks of its species, and a plank block gives slabs. The kerf falls too, as that wood's shavings ([Materials](Materials.md#woods)). A thinner blade wastes less wood, so it drops fewer shavings.
+When the cut is done the block is gone and drops its sawn form: a log gives 4 planks of its species, and a plank block gives slabs. The kerf falls too, as that wood's shavings ([Organic Materials](Organic_Materials.md#woods)). A thinner blade wastes less wood, so it drops fewer shavings.
 
 ## Using it at a bench
 

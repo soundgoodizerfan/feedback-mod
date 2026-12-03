@@ -1,4 +1,4 @@
-# Ars Nouveau
+# Overview: Ars Nouveau Integration
 
 **Optional.** With Ars Nouveau installed, Feedback adds three blocks and a set of glyphs, and changes the Smelt glyph and the Enchanting Apparatus.
 
@@ -12,26 +12,29 @@ The Ars guide book carries seven entries about Feedback.
 
 ## Glyphs
 
-| Glyph | What it does |
-|---|---|
-| [Invert](Invert.md) | augment: the effect before it does the opposite |
-| [Carve](Glyph_of_Carve.md) | cuts a mote out of a block |
-| [Discharge](Glyph_of_Discharge.md) | shocks with an electric arc |
-| [Gauge](Glyph_of_Gauge.md) | reads a block with the instruments you carry |
-| [Irradiate](Glyph_of_Irradiate.md) | gives a radiation dose |
-| [Magnetize](Glyph_of_Magnetize.md) | drags or repels magnetic metal |
-| [Miasma](Glyph_of_Miasma.md) | takes up, releases or makes fume clouds |
-| [Pressurize](Glyph_of_Pressurize.md) | puts air into a tank |
-| [Shroud](Glyph_of_Shroud.md) | makes a ball with no air to breathe or burn |
-| [Siphon Heat](Glyph_of_Siphon_Heat.md) | moves heat between two targets |
-| [Strike](Glyph_of_Strike.md) | hammers at a distance |
-| [Threshold](Glyph_of_Threshold.md) | stops the spell unless the target is hot enough |
-| [Torque](Glyph_of_Torque.md) | speeds up or brakes a rotation network |
-| [Unstable Hop](Glyph_of_Unstable_Hop.md) | teleports the target a random way |
-| [Weather](Glyph_of_Weather.md) | ages copper and corrodes metal gear |
-| [Weld](Glyph_of_Weld.md) | welds two blocks |
+| Glyph | Mana | What it does |
+|---|---|---|
+| [Invert](Invert.md) | 15 | augment: the effect before it does the opposite |
+| [Carve](Glyph_of_Carve.md) | 5 | cuts a mote out of a block |
+| [Gauge](Glyph_of_Gauge.md) | 5 | reads a block with the instruments you carry |
+| [Irradiate](Glyph_of_Irradiate.md) | 30 | gives a radiation dose |
+| [Magnetize](Glyph_of_Magnetize.md) | 20 | drags or repels magnetic metal and pushes off diamagnetic matter |
+| [Miasma](Glyph_of_Miasma.md) | 25 | takes up, releases or makes fume clouds |
+| [Pressurize](Glyph_of_Pressurize.md) | 15 | puts air into a tank |
+| [Shroud](Glyph_of_Shroud.md) | 30 | makes a ball with no air to breathe or burn |
+| [Siphon Heat](Glyph_of_Siphon_Heat.md) | 15 | moves heat between two targets |
+| [Strike](Glyph_of_Strike.md) | 10 | hammers at a distance |
+| [Threshold](Glyph_of_Threshold.md) | 5 | stops the spell unless the target is hot enough |
+| [Torque](Glyph_of_Torque.md) | 10 | speeds up or brakes a rotation network, or spins a creature |
+| [Unstable Hop](Glyph_of_Unstable_Hop.md) | 25 | teleports the target a random way |
+| [Weather](Glyph_of_Weather.md) | 15 | ages copper and corrodes metal gear |
+| [Weld](Glyph_of_Weld.md) | 15 | welds two blocks |
 
 Where these spells harm or move another player, they follow the server's PvP and team settings.
+
+## Lightning
+
+Ars Nouveau's **Lightning** glyph deals more damage to a target with wet feet or metal armor. Cast at an electrical block other than a source, it also delivers a [power](Electricity.md) packet into it: LV, one band higher for each Amplify, up to EHV.
 
 ## Smelt
 

@@ -1,4 +1,4 @@
-# Inventory Sorter and Inventory Profiles Next
+# Inventory Sorter and Inventory Profiles Next Compatibility
 
 **Optional.** Almost every Feedback screen is a **role screen**: an input, a fuel, a result or a recipe-grid cell each sits in a place that matters. With Inventory Sorter or Inventory Profiles Next installed, a sort, a move-all or a scroll-move does nothing on a role screen. This covers the [Engineering Table](Engineering_Table.md), Reloading Press, Blueprint Table, Research Table, Material Probe, Enchanting screen, Casting Basin, Mixer, Brewing Stand, Thermal Vessel, Arc Hearth, Crucible, Station, Programmer, Prep Table, [Computer](Electric_Controller.md), villager and board screens, the counter and every other Feedback screen except storage. Worn packs and depots are storage and stay sortable. Your own inventory sorts as usual.
 

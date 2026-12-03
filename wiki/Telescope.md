@@ -16,7 +16,7 @@ feedback:telescope@feedback:tool_table_tool
 | Eyepiece Lens | focal length 10 to 60 mm | lens or gem stock |
 | Telescope Tube | length 110 to 660 mm | metal pipe or plate |
 
-The lenses must be of a material that bends light: glass, quartz, amber or a gem (the materials with a **refractive index** on [Materials](Materials.md)). See [What a Part Slot Takes](What_a_Part_Slot_Takes.md) for what each slot accepts.
+The lenses must be of a material that bends light: glass, quartz, amber or a gem (the materials with a **refractive index** on [Materials](Materials.md#heat-and-other-figures)). See [What a Part Slot Takes](What_a_Part_Slot_Takes.md) for what each slot accepts.
 
 ## Using it
 

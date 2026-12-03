@@ -10,7 +10,7 @@ feedback:thresher
 
 ## Using it
 
-It sits **directly on a shaft line**. Put wheat in the hopper on top, by hand or from a [Hopper](Hopper.md). Turn the shaft at 16 RPM or more and it threshes one plant a second at 32 RPM, faster at more RPM. Each plant gives 2 wheat seeds, 1 [Straw](Materials.md#straw-and-chaff) and 1 Chaff, each into its own tray: seed, straw and chaff. Take them out with an empty hand, or let a hopper below draw them.
+It sits **directly on a shaft line**. Put wheat in the hopper on top, by hand or from a [Hopper](Hopper.md). Turn the shaft at 16 RPM or more and it threshes one plant a second at 32 RPM, faster at more RPM. Each plant gives 2 wheat seeds, 1 [Straw](Organic_Materials.md#straw-and-chaff) and 1 Chaff, each into its own tray: seed, straw and chaff. Take them out with an empty hand, or let a hopper below draw them.
 
 It is a **40 Su** load.
 

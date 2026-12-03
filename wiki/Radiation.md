@@ -18,7 +18,7 @@ Creative players take nothing.
 
 ## Seeing it
 
-A [Block of Uranium Glass](Materials.md#uranium-glass-block) glows brighter as the dose around it rises, from nothing up to level 8.
+A [Block of Uranium Glass](Glass_Materials.md#uranium-glass-block) glows brighter as the dose around it rises, from nothing up to level 8.
 
 A [Radiation Sensor](Sensors.md) reads the rate where it stands and gives it to a [Controller](Controller.md), so a program can sound an alarm or shut a door.
 

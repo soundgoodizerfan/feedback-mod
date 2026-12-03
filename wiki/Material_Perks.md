@@ -79,7 +79,7 @@ A weapon with a blaze rod or blaze powder part burns a bare hand as any hot item
 
 ## Silver
 
-Silver gives **Smite**. Its material figures are in [Materials](Materials.md#the-metals).
+Silver gives **Smite**. Its material figures are in [Metals](Metals.md#every-metal).
 
 ## See also
 

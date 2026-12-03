@@ -1,4 +1,4 @@
-# Legendary Survival Overhaul
+# Legendary Survival Overhaul Compatibility
 
 **Optional.** Legendary Survival Overhaul (LSO) gives the player a body temperature, thirst and a temperature icon on the HUD. With both mods installed, Feedback's world drives them.
 

@@ -62,7 +62,7 @@ A **polymer** jacket round a core is a **sabot**: the carrier is light, so the r
 
 ### Rubber rounds
 
-A bullet of a [polymer](Materials.md#polymers), such as synthetic rubber, seats in the press as a projectile like a metal one. A round with a polymer projectile is a **rubber round**. Hardness and density come from the polymer, as for any bullet metal.
+A bullet of a [polymer](Polymer_Materials.md), such as synthetic rubber, seats in the press as a projectile like a metal one. A round with a polymer projectile is a **rubber round**. Hardness and density come from the polymer, as for any bullet metal.
 
 Two advancements belong to rubber rounds:
 

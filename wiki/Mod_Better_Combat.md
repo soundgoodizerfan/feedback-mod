@@ -1,4 +1,4 @@
-# Better Combat
+# Better Combat Compatibility
 
 **Required.** Weapon swings play Better Combat's attack animations and arcs, which [Combat](Combat.md) builds on. [Better Combat](https://modrinth.com/mod/better-combat) needs Cloth Config installed alongside it.
 

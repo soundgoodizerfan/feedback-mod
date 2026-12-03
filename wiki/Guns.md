@@ -224,7 +224,7 @@ This is **gun-fu**, and the moves are learned in the [Brute skill tree](Skills.m
 
 ### Hardness: glass, glancing, armor
 
-What the **bullet** is made of matters when it hits something hard. Hardness figures are on the [Materials](Materials.md) page: lead 0.5, copper 4, iron 8, steel 15.
+What the **bullet** is made of matters when it hits something hard. Hardness figures are on the [Metals](Metals.md#every-metal) page: lead 0.5, copper 4, iron 8, steel 15.
 
 - **Blocks that shatter** (glass, obsidian, stone, granite, deepslate) break if the bullet hits with enough momentum, and it carries on, a little slower. The stronger the block, the more momentum it takes: a pistol round breaks glass, a rifle round breaks stone, and granite and tougher blocks need heavier rounds. Blocks that give or bend (dirt, sand, gravel, snow, ice, brick, clay, wood and every metal) stay intact. Protected areas and adventure mode stop this.
 - A bullet **softer than the face it hits**, coming in at a shallow angle (more than about 70° from head-on), **glances off** with half its energy. It can glance twice.

@@ -30,20 +30,31 @@ Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progre
 
 - [Ages](Ages.md): the advancements that mark how far your materials have come
 - [Metalworking](Metalworking.md): work, hardness, overrun and wear
-- [Materials](Materials.md): every metal, gem, mineral, polymer, composite, glass and solder, and the forms they take
-- [Metals](Metals.md): [Copper](Copper.md), [Tin](Tin.md), [Bronze](Bronze.md), [Lead](Lead.md), [Zinc](Zinc.md), [Gold](Gold.md), [Silver](Silver.md), [Iron](Iron.md), [Steel](Steel.md), [Stainless Steel](Stainless_Steel.md), [Nickel](Nickel.md), [Chromium](Chromium.md), [Aluminum](Aluminum.md), [Titanium](Titanium.md) and [Tungsten](Tungsten.md): how to get each, what it is good for and what it is used in
 - [Units](Units.md): what Tu, Su, mB, Qu, Wu, Fu and the other figures measure
 - [Ore Deposits](Ore_Deposits.md): where ores and crystals grow
 - [Ores](Ores.md): every metal-bearing ore, its metal and its depths
 - [Ore Processing](Ore_Processing.md): from ore to metal
 - [Casting and Alloys](Casting.md): molds, pouring and mixing metals
-- [Netherite](Netherite.md): scrap, melting, soul quenching and synthesis
 - [Radiation](Radiation.md)
 - [Optics](Optics.md)
 - [Rotation](Rotation.md): shafts, power and gearing
 - [Heat](Heat.md): fires, vessels, processes
 - [Electricity](Electricity.md): bands, amps and overload
 - [Hazards](Hazards.md): heat, steam and shock
+
+## Materials
+
+- [Materials](Materials.md): the kinds of material and the rules that hold for all of them
+
+**Metals:** [Metals](Metals.md) · [Aluminum](Aluminum.md) · [Bronze](Bronze.md) · [Chromium](Chromium.md) · [Copper](Copper.md) · [Gold](Gold.md) · [Iron](Iron.md) · [Lead](Lead.md) · [Netherite](Netherite.md) · [Nickel](Nickel.md) · [Silver](Silver.md) · [Stainless Steel](Stainless_Steel.md) · [Steel](Steel.md) · [Tin](Tin.md) · [Titanium](Titanium.md) · [Tungsten](Tungsten.md) · [Zinc](Zinc.md)
+
+**Stone, glass and fluids:** [Ceramic](Ceramic_Materials.md) · [Crystal](Crystal_Materials.md) · [Fluid](Fluid_Materials.md) · [Glass](Glass_Materials.md) · [Granular](Granular_Materials.md) · [Metalloid](Metalloid_Materials.md) · [Mineral](Mineral_Materials.md)
+
+**Polymers, composites and adhesives:** [Adhesive](Adhesive_Materials.md) · [Composite](Composite_Materials.md) · [Polymer](Polymer_Materials.md)
+
+**Plant and animal matter:** [Animal](Animal_Materials.md) · [Organic](Organic_Materials.md)
+
+**Foodstuffs:** [Dairy](Dairy_Materials.md) · [Dish](Dish_Materials.md) · [Dough](Dough_Materials.md) · [Flower](Flower_Materials.md) · [Fruit](Fruit_Materials.md) · [Fungus](Fungus_Materials.md) · [Grain](Grain_Materials.md) · [Herb](Herb_Materials.md) · [Seafood](Seafood_Materials.md) · [Vegetable](Vegetable_Materials.md)
 
 ## Guides
 
@@ -121,23 +132,23 @@ Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progre
 
 ## Mod integrations
 
-**Ars Nouveau:** [Ars Nouveau](Mod_Ars_Nouveau.md) · [Source Gauge](Source_Gauge.md) · [Source Hearth](Source_Hearth.md) · [Spell Receiver](Spell_Receiver.md)
+**Ars Nouveau:** [Overview](Mod_Ars_Nouveau.md) · [Source Gauge](Source_Gauge.md) · [Source Hearth](Source_Hearth.md) · [Spell Receiver](Spell_Receiver.md)
 
-**Ars Nouveau / Glyphs:** [Glyph of Carve](Glyph_of_Carve.md) · [Glyph of Discharge](Glyph_of_Discharge.md) · [Glyph of Gauge](Glyph_of_Gauge.md) · [Glyph of Irradiate](Glyph_of_Irradiate.md) · [Glyph of Magnetize](Glyph_of_Magnetize.md) · [Glyph of Miasma](Glyph_of_Miasma.md) · [Glyph of Pressurize](Glyph_of_Pressurize.md) · [Glyph of Shroud](Glyph_of_Shroud.md) · [Glyph of Siphon Heat](Glyph_of_Siphon_Heat.md) · [Glyph of Strike](Glyph_of_Strike.md) · [Glyph of Threshold](Glyph_of_Threshold.md) · [Glyph of Torque](Glyph_of_Torque.md) · [Glyph of Unstable Hop](Glyph_of_Unstable_Hop.md) · [Glyph of Weather](Glyph_of_Weather.md) · [Glyph of Weld](Glyph_of_Weld.md) · [Invert](Invert.md)
+**Ars Nouveau / Glyphs:** [Glyph of Carve](Glyph_of_Carve.md) · [Glyph of Gauge](Glyph_of_Gauge.md) · [Glyph of Irradiate](Glyph_of_Irradiate.md) · [Glyph of Magnetize](Glyph_of_Magnetize.md) · [Glyph of Miasma](Glyph_of_Miasma.md) · [Glyph of Pressurize](Glyph_of_Pressurize.md) · [Glyph of Shroud](Glyph_of_Shroud.md) · [Glyph of Siphon Heat](Glyph_of_Siphon_Heat.md) · [Glyph of Strike](Glyph_of_Strike.md) · [Glyph of Threshold](Glyph_of_Threshold.md) · [Glyph of Torque](Glyph_of_Torque.md) · [Glyph of Unstable Hop](Glyph_of_Unstable_Hop.md) · [Glyph of Weather](Glyph_of_Weather.md) · [Glyph of Weld](Glyph_of_Weld.md) · [Invert](Invert.md)
 
-**Botania:** [Botania](Mod_Botania.md) · [Amperellia](Amperellia.md) · [Mana Gauge](Mana_Gauge.md) · [Spark Collector](Spark_Collector.md)
+**Botania:** [Overview](Mod_Botania.md) · [Amperellia](Amperellia.md) · [Mana Gauge](Mana_Gauge.md) · [Spark Collector](Spark_Collector.md)
 
 **Forge Energy:** [Energy Fitting](Energy_Fitting.md)
 
-**Goety:** [Goety](Mod_Goety.md) · [Soul Coil](Soul_Coil.md) · [Soul Gauge](Soul_Gauge.md)
+**Goety:** [Overview](Mod_Goety.md) · [Soul Coil](Soul_Coil.md) · [Soul Gauge](Soul_Gauge.md)
 
-**Iron's Spells:** [Iron's Spells 'n Spellbooks](Mod_Irons_Spells_n_Spellbooks.md) · [Ward Gauge](Ward_Gauge.md)
+**Iron's Spells:** [Overview](Mod_Irons_Spells_n_Spellbooks.md) · [Ward Gauge](Ward_Gauge.md)
 
-**Malum:** [Malum](Mod_Malum.md) · [Soul Trigger](Soul_Trigger.md) · [Spirit Gauge](Spirit_Gauge.md)
+**Malum:** [Overview](Mod_Malum.md) · [Soul Trigger](Soul_Trigger.md) · [Spirit Gauge](Spirit_Gauge.md)
 
-**Occultism:** [Occultism](Mod_Occultism.md) · [Binding Brazier](Binding_Brazier.md) · [Bound Resonator Crystal](Bound_Resonator_Crystal.md) · [Matrix Tally](Matrix_Tally.md)
+**Occultism:** [Overview](Mod_Occultism.md) · [Binding Brazier](Binding_Brazier.md) · [Bound Resonator Crystal](Bound_Resonator_Crystal.md) · [Matrix Tally](Matrix_Tally.md)
 
-**Thaumaturge:** [Thaumaturge](Mod_Thaumaturge.md) · [Aspect Alloys](Aspect_Alloys.md) · [Aura Sensor](Aura_Sensor.md) · [Essentia Adapter](Essentia_Adapter.md) · [Essentia Vent](Essentia_Vent.md) · [Scrubbing Bed](Scrubbing_Bed.md) · [Taint Glaze](Taint_Glaze.md) · [Vis Coil](Vis_Coil.md) · [Vis Tap](Vis_Tap.md) · [Wand Caps and Rods](Wand_Caps_and_Rods.md)
+**Thaumaturge:** [Overview](Mod_Thaumaturge.md) · [Aspect Alloys](Aspect_Alloys.md) · [Aura Sensor](Aura_Sensor.md) · [Essentia Adapter](Essentia_Adapter.md) · [Essentia Vent](Essentia_Vent.md) · [Scrubbing Bed](Scrubbing_Bed.md) · [Taint Glaze](Taint_Glaze.md) · [Vis Coil](Vis_Coil.md) · [Vis Tap](Vis_Tap.md) · [Wand Caps and Rods](Wand_Caps_and_Rods.md)
 
 ## Mod compats
 

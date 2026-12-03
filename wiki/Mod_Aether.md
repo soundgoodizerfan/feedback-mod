@@ -1,4 +1,4 @@
-# Aether
+# Aether Compatibility
 
 **Optional.** With the Aether installed, three materials exist:
 

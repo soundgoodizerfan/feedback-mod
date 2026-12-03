@@ -1,6 +1,6 @@
 # Glyph of Irradiate
 
-A glyph for [Ars Nouveau](Mod_Ars_Nouveau.md) spells that gives the creatures it strikes a dose of [radiation](Radiation.md).
+A Conjuration glyph for [Ars Nouveau](Mod_Ars_Nouveau.md) spells that gives the creatures it strikes a dose of [radiation](Radiation.md).
 
 ## Crafting
 

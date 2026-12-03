@@ -1,4 +1,5 @@
 # Lead
+<!-- material: feedback:lead -->
 
 Lead is a very soft, very dense, low-melting metal. It is the usual bullet metal, the shield against radiation, the plate of the lead-acid battery and a poison. It belongs to the Bronze [age](Ages.md).
 
@@ -31,7 +32,7 @@ Lead is **toxic**: a weapon part made of lead poisons its target for 3 seconds (
 - **Batteries.** Lead plates are the standard cell: about 85% of the charge returns, and half the capacity is lost at 0 Tu ([Battery](Battery.md)).
 - **Neutron absorber.** A bundle of lead in a control rod absorbs neutrons (0.15).
 - **Fuse wire.** Blows above about 1.9 A ([Fuse](Fuse.md)).
-- **Solder.** Leaded solder ([Materials](Materials.md#solders)).
+- **Solder.** Leaded solder ([Metals](Metals.md#solders)).
 - **Fasteners.** Quality 1 ([Fasteners](Fasteners.md)).
 
 See [Metals](Metals.md) for the other metals.

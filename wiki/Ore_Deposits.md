@@ -89,7 +89,7 @@ A vein near enough to the surface sends up a sign: up to three, scattered over i
 
 ## Gems
 
-Gems grow in veins of their own, each marked by a loose rock. Mined, the ore block drops the cut stone (*Jade*, *Garnet*, *Tourmaline*, *Ruby*, *Beryl*) ([Materials](Materials.md#gems)).
+Gems grow in veins of their own, each marked by a loose rock. Mined, the ore block drops the cut stone (*Jade*, *Garnet*, *Tourmaline*, *Ruby*, *Beryl*) ([Crystal Materials](Crystal_Materials.md#gems)).
 
 - **Jade** in the Overworld between y 32 and 160.
 - **Garnet** in the Overworld between y -32 and 48, the widest of the four veins. Garnet also grows on the crystal world.
@@ -126,4 +126,4 @@ JEI's **Ore Vein** page lists every vein: its dimension, depth, size and richnes
 
 Vanilla's two huge veins, the ones that hold raw iron and raw copper blocks, form in the ground with vanilla's ore blocks. Ancient debris is vanilla's block ([Ancient Debris](Vanilla_Changes.md#ancient-debris)), and so are the other Nether deposits (gravel, magma, soul sand, blackstone).
 
-See also [Ores](Ores.md), [Ore Processing](Ore_Processing.md), [Guide: Making Wrought Iron](Guide_Making_Wrought_Iron.md), [Graphite](Materials.md#graphite), [Materials](Materials.md) and [Heat](Heat.md).
+See also [Ores](Ores.md), [Ore Processing](Ore_Processing.md), [Guide: Making Wrought Iron](Guide_Making_Wrought_Iron.md), [Graphite](Mineral_Materials.md#graphite), [Materials](Materials.md) and [Heat](Heat.md).

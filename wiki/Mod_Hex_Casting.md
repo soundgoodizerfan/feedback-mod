@@ -1,4 +1,4 @@
-# Hex Casting
+# Hex Casting Compatibility
 
 **Optional.** With Hex Casting installed:
 

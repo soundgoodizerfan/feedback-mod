@@ -254,7 +254,8 @@ public class ThermalVesselBlockEntity extends ThermalVesselCore
             fuelTicksLeft--;
 
         // A Coil Fitting on a face is a second fire: the hotter of the two heats the chamber, fuel or none.
-        float element = adapters().elementTu();
+        // So is a flame lit on the vessel from outside.
+        float element = Math.max(adapters().elementTu(), io.github.soundgoodizerfan.feedback.core.thermal.GrantedFlame.tu(this));
         boolean electric = element > fireTu.value() && element > AmbientTable.at(level).value();
         Heat.tick(this, electric ? new Tu(element) : fireTu, AmbientTable.at(level), lit || electric);
         // A clamp, not a leak, on purpose: the smoker's low ceiling is the vessel's material limit

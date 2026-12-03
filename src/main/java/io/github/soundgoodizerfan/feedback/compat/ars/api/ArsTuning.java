@@ -7,6 +7,8 @@ import io.github.soundgoodizerfan.feedback.core.unit.Tu;
 /** Figures of Feedback's work on Ars Nouveau's spells; Amplify and Dampen count as the cast's net amplification. All invented. */
 final class ArsTuning {
 
+    /** Speed Magnetize gives a thing as diamagnetic as bismuth. */
+    static final float DIAMAGNET_PUSH = 0.35f;
     /** Work a heat Smelt delivers, shared among its targets; each net Amplify adds as much again, each Dampen divides it. */
     static final float HEAT_WORK = 3000f;
     /** The spell flame's temperature with no augment, and what each Amplify adds, up to the cap. Nothing is heated past its flame. */

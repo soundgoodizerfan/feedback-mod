@@ -28,7 +28,7 @@ Fireboxes touching side by side join into one **hearth** of up to **16** boxes, 
 
 ## Fuels
 
-An item burns according to what it's *made of*: logs, stripped logs, wood blocks and planks are all wood, and a plank is a quarter of a log. Each tree species burns for its own time ([Woods](Materials.md#woods)); the table gives the range. Nether stems and other mods' planks don't burn. Each one has its own **flame temperature** and burn time:
+An item burns according to what it's *made of*: logs, stripped logs, wood blocks and planks are all wood, and a plank is a quarter of a log. Each tree species burns for its own time ([Woods](Organic_Materials.md#woods)); the table gives the range. Nether stems and other mods' planks don't burn. Each one has its own **flame temperature** and burn time:
 
 | Fuel | Flame | Fully blown | Lasts | Varies by |
 | --- | --- | --- | --- | --- |

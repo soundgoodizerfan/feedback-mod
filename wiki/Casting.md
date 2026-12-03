@@ -60,7 +60,7 @@ A mold pressed from a dust pattern sets only when cold. Pour a melt into it in a
 
 A mold set on a [Casting Table](Casting_Table.md) or in a [Casting Basin](Casting.md#casting-basin) takes the pour without the hand work.
 
-You can pour copper, gold, iron, wrought iron, cast iron, tin, zinc, lead, silver, antimony, vanadium, indium, mercury, ruby, jade, garnet, tourmaline, bronze, brass, the other alloys below, glass, borosilicate glass, uranium glass and quartz glass. Plastic melts ([Polyethylene Melt, Soul Resin Melt, Polyester Melt](Materials.md#making-polymers)) pour the same way and set at 100, 150 and 255 Tu.
+You can pour copper, gold, iron, wrought iron, cast iron, tin, zinc, lead, silver, antimony, vanadium, indium, mercury, ruby, jade, garnet, tourmaline, bronze, brass, the other alloys below, glass, borosilicate glass, uranium glass and quartz glass. Plastic melts ([Polyethylene Melt, Soul Resin Melt, Polyester Melt](Polymer_Materials.md#making-polymers)) pour the same way and set at 100, 150 and 255 Tu.
 
 ## Casting Basin
 

@@ -6,7 +6,7 @@ Parts can also be shaped from stock at the bench for the stock's material (metal
 
 ## The parts
 
-Each part is made by one step on a machine, like any other [form](Materials.md#forms). A part is one item (a *Gun Barrel*, say) and the metal it's made of rides on it, shown on its tooltip:
+Each part is made by one step on a machine, like any other [form](Metals.md#forms). A part is one item (a *Gun Barrel*, say) and the metal it's made of rides on it, shown on its tooltip:
 
 | Part | Made from | By | Work (Wu) | Steel |
 | --- | --- | --- | --- | --- |

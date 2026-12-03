@@ -13,7 +13,7 @@ Take a [Steel Ingot](Guide_Making_Steel.md) out of the crucible while it's still
 
 Hardened steel is too hard to hammer. A [Drill Press](Drill_Press.md) or [Lathe](Lathe.md) cuts it only with a bit whose edge is harder than its 69. From a Hardened Steel ingot the Lathe turns a grip and the Drill Press drills a pipe or a receiver. The [Grinding Wheel](Grinding_Wheel.md) grinds the ingot into Ground Hardened Steel, which drills into a cylinder.
 
-[High-speed steel](Materials.md#high-speed-steel) quenches the same way, from 1220 Tu or more, into Hardened High-Speed Steel.
+[High-speed steel](Metals.md#high-speed-steel) quenches the same way, from 1220 Tu or more, into Hardened High-Speed Steel.
 
 ## Tempering
 
