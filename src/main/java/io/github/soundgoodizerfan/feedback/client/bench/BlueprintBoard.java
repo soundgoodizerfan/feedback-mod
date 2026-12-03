@@ -1854,7 +1854,8 @@ public final class BlueprintBoard {
                     dir -> change(() -> {
                         float now = axisValue(role, name, ToolDesigns.part(role, choice(role).orElseThrow(), shapeOf(role), 1));
                         float next = Math.round((now + dir * dim.grain()) / dim.grain()) * dim.grain();
-                        axisVals.put(role + ":" + name, dim.clamp(next));
+                        // An axis whose most is the material's ends where the picked one's does.
+                        axisVals.put(role + ":" + name, dim.limit(choice(role).map(Material.Located::id).orElse(null)).clamp(next));
                     }), false, null)));
             y2 += 15;
         }

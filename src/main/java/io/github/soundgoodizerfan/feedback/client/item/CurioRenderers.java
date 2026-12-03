@@ -94,6 +94,7 @@ public final class CurioRenderers {
             reg(io.github.soundgoodizerfan.feedback.registry.FModular.GLOVE.get(), Gloves::new);
             reg(io.github.soundgoodizerfan.feedback.registry.FModular.RESPIRATOR.get(), Mask::new);
             reg(io.github.soundgoodizerfan.feedback.registry.FModular.BACKPACK.get(), Packs::new);
+            reg(io.github.soundgoodizerfan.feedback.registry.FModular.SPELLBOOK.get(), WornBook::new);
         });
     }
 
@@ -410,6 +411,31 @@ public final class CurioRenderers {
         private static int shade(int rgb, float k) {
             int r = Math.min(255, (int) ((rgb >> 16 & 255) * k)), g = Math.min(255, (int) ((rgb >> 8 & 255) * k)), b = Math.min(255, (int) ((rgb & 255) * k));
             return r << 16 | g << 8 | b;
+        }
+    }
+
+    /**
+     * A worn spellbook: the stack's own icon, covers, clasp, ribbons and inlay and all, hung flat on the right hip, further out over a
+     * chestplate. Iron's registers its renderer only for its own books. The place on the hip is taken from Iron's Spells 'n Spellbooks'
+     * {@code SpellBookCurioRenderer} (All Rights Reserved; reworking allowed for Feedback's Iron's compat).
+     */
+    private static final class WornBook implements ICurioRenderer {
+        @Override
+        public <T extends LivingEntity, M extends EntityModel<T>> void render(ItemStack stack, SlotContext slot, PoseStack pose,
+                RenderLayerParent<T, M> parent, MultiBufferSource buffer, int light, float limbSwing, float limbSwingAmount,
+                float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
+            if (!(parent.getModel() instanceof HumanoidModel<?> m))
+                return;
+            boolean armoured = slot.entity() != null && !slot.entity().getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).isEmpty();
+            pose.pushPose();
+            m.body.translateAndRotate(pose);
+            pose.translate((armoured ? -5.5f : -4.5f) / 16f, 9f / 16f, 0f);
+            pose.mulPose(com.mojang.math.Axis.YP.rotation((float) Math.PI));
+            pose.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(175f));
+            pose.scale(0.625f, 0.625f, 0.625f);
+            Minecraft.getInstance().getItemRenderer().renderStatic(stack, net.minecraft.world.item.ItemDisplayContext.FIXED, light,
+                    OverlayTexture.NO_OVERLAY, pose, buffer, slot.entity() == null ? null : slot.entity().level(), 0);
+            pose.popPose();
         }
     }
 
