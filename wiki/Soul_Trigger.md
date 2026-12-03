@@ -8,4 +8,4 @@ Made at the [Engineering Table](Engineering_Table.md) with a screwdriver and two
 
 ## Using it
 
-It gives a [Controller](Controller.md) a pulse (channel 0, about half a second) when a soul shatters within 16 blocks.
+[Mount](Instruments.md#mounting-an-instrument) it on a [Machine Casing](Machine_Casing.md) or a controller. It gives a [Controller](Controller.md) a pulse (channel 0, about half a second) when a soul shatters within 16 blocks of the space in front of the face.

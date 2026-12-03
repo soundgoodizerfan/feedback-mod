@@ -50,7 +50,7 @@ A machine is *rated* for a band; feed it a higher band and it wears and warms, f
 | [Electroscope](Instruments.md#electroscope) | The band of a live line. |
 | [Galvanometer](Instruments.md#galvanometer) | Current. |
 | [Hydrometer](Instruments.md#hydrometer) | A battery's charge. |
-| [Current Sensor](Instruments.md#current-sensor) | A galvanometer you bolt onto a cable so a [Controller](Controller.md) can read it. |
+| [Multimeter](Instruments.md#multimeter) | Current and band, finely. |
 
 ## How a line behaves
 

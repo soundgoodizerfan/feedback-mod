@@ -222,7 +222,7 @@ Batch **progress** pauses while you're away. It picks up where it left off, at t
 | [Hand Bellows](Hand_Bellows.md) | Makes a fire hotter, worked by hand |
 | [Insulation](Insulation.md) / [Damper](Damper.md) | Keep heat in / let heat out |
 | [Bimetallic Strip](Bimetallic_Strip.md) | A built-in thermostat |
-| [Thermometer](Instruments.md#thermometer) / [Temperature Sensor](Instruments.md#temperature-sensor) | Measuring |
+| [Thermometer](Instruments.md#thermometer) / [Pyrometer](Optics.md#pyrometer) | Measuring |
 | [Heat Exchanger](Heat_Exchanger.md) | Moves heat between two blocks |
 | [Boiler](Boiler.md) / [Steam Engine](Steam_Engine.md) / [Condenser](Condenser.md) | Heat into rotation, and the water back |
 | [Reactor](Reactor.md) | A heated, pressurized vessel for oil and plastic chemistry |

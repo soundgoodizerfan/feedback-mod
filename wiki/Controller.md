@@ -37,8 +37,7 @@ The Controller does not heat a [tubed](Vacuum_Tube.md) circuit; see [Warming up]
 
 An Input card reads any node linked to the Controller that offers the signal it asks for:
 
-- [Temperature Sensor](Instruments.md#temperature-sensor) on a crucible, Improved Furnace or Improved Blast Furnace
-- [Current Sensor](Instruments.md#current-sensor) on a cable
+- a [mounted instrument](Instruments.md#mounting-an-instrument) or [sensor](Sensors.md); one mounted on the Controller itself needs no wire
 - a [Lathe](Lathe.md) (how much it has cut off its workpiece)
 - anything it can switch (below): **whether it's on**, as a yes/no. See [Holding a band](#holding-a-band).
 - a [Driver's Seat](Vehicles.md#the-drivers-seat): how far a key is pressed

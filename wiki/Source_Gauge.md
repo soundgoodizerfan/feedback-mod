@@ -8,4 +8,4 @@ Made at the [Engineering Table](Engineering_Table.md) with a screwdriver and two
 
 ## Using it
 
-Set it against a Source Jar or any other Source store. Channel 0 is how full the store is, in rough steps; channel 1 is 1 while the store gains, 0 while it loses and one half while it holds steady. It draws no Source.
+[Mount](Instruments.md#mounting-an-instrument) it on a Source Jar or any other Source store, or on a [Machine Casing](Machine_Casing.md) facing one. Channel 0 is how full the store is, in rough steps; channel 1 is 1 while the store gains, 0 while it loses and one half while it holds steady. It draws no Source.

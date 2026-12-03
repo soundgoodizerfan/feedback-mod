@@ -2,7 +2,7 @@
 
 **Optional.** With Botania installed, a sensor reads mana pools, a flower turns mana into current, and its metals and armor exist. Botania has no official release for Minecraft 1.21.1.
 
-## Blocks
+## Blocks and instruments
 
 - [Mana Gauge](Mana_Gauge.md): a sensor for a mana pool.
 - [Amperellia](Amperellia.md): a flower that throws mana as sparks.

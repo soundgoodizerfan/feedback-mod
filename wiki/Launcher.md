@@ -56,6 +56,10 @@ A finished, live [circuit](Basic_Electronic_Circuit.md) clipped onto the launche
 
 A launcher has no heater, so a [tube](Vacuum_Tube.md) in the circuit reads cold.
 
+## Spell parts
+
+A launcher takes a [spell part](Spell_Guns.md).
+
 ## Attunements
 
 The seat takes **Spring** (stores more energy for the same size) and its mirror **Snap** (a spring is cocked in less time); see [the gun table](Enchanting_Table.md#on-a-gun). **Ward**, **Mend** and **Tithe** work on the parts as on any gun.

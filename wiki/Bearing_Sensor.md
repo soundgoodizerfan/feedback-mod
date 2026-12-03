@@ -1,6 +1,6 @@
 # Bearing Sensor
 
-A block that reads which way the End lies from a craft in the [Gap](The_Gap.md#the-end-by-rocket), and how far, and hands the figure to a [Controller](Controller.md) so a program can steer toward it.
+An instrument that reads which way the End lies from a craft in the [Gap](The_Gap.md#the-end-by-rocket), and how far, and hands the figure to a [Controller](Controller.md) so a program can steer toward it.
 
 ## Crafting
 
@@ -8,11 +8,11 @@ A block that reads which way the End lies from a craft in the [Gap](The_Gap.md#t
 feedback:bearing_sensor
 ```
 
-The glass is the lens at the front. The four [Photocells](Sensors.md) sit one in each quadrant, and the copper wire joins them.
+The glass is the lens at the front. The four [Photocells](Light_Meter.md#photocell) sit one in each quadrant, and the copper wire joins them.
 
 ## Using it
 
-Place it on the craft with its front the way it faces. **Sneak-right-click** steps what it reads; a strip under the crosshair lists the readings with the current one lit:
+[Mount](Instruments.md#mounting-an-instrument) it on a [Machine Casing](Machine_Casing.md) or a controller aboard the craft; its front is the way you faced when mounting it. **Sneak-right-click** it with empty hands to step what it reads; a strip under the crosshair lists the readings with the current one lit:
 
 | Reading | What it is |
 | --- | --- |

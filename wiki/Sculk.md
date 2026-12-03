@@ -65,7 +65,7 @@ Either Relay Organ works, a warden's or a grown one. Every relay within 24 block
 feedback:data_sensor
 ```
 
-Brass plating frames a sculk window. Listens like one (8 blocks, the same vibration frequencies) and holds the last frequency for two seconds. Link it to a [Controller](Controller.md) with a Data Connector and read it with an Input card: channel 0 is the frequency over 15, channels 1 to 15 are on while that exact frequency was just heard. Like a sculk sensor, it does not hear someone sneaking, and a wool block on the straight line between the vibration and the sensor muffles it.
+Brass plating frames a sculk window. [Mount](Instruments.md#mounting-an-instrument) it on a [Machine Casing](Machine_Casing.md) or a controller. It listens like a sculk sensor (8 blocks from the space in front of the face, the same vibration frequencies) and holds the last frequency for two seconds. Link it to a [Controller](Controller.md) with a Data Connector and read it with an Input card: channel 0 is the frequency over 15, channels 1 to 15 are on while that exact frequency was just heard. Like a sculk sensor, it does not hear someone sneaking, and a wool block on the straight line between the vibration and the sensor muffles it.
 
 ## Echo crude
 

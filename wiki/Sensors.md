@@ -1,41 +1,47 @@
 # Sensors
 
-Nine blocks that report what they see to a [Controller](Controller.md); all but the Tension Gauge, the Radiation Sensor and the Aura Sensor look at the face they were placed against. Right-click any of them but the Radiation Sensor and the Aura Sensor with an empty hand to read it as a percentage.
+Instruments that send a [Controller](Controller.md) a share or a yes/no about a block or the space around it. Each is an item [mounted on a block face](Instruments.md#mounting-an-instrument). Instruments that send a figure with a unit are on [Instruments](Instruments.md).
 
-| Sensor | Reads | Reads in |
-| --- | --- | --- |
-| Ripeness Probe | how grown the crop in front is, from the crop's own age | quarters |
-| Photocell | the brighter of daylight and block light in front | fifths |
-| Presence Plate | whether a creature or a dropped item stands in front | on or off |
-| Fill Gauge | how full the inventory or tank in front is | eighths |
-| Observer | a change in the state of the block in front, for half a second after it | on or off |
-| Tension Gauge | how taut the [fixed line](Grapple.md#fixed-lines) is that passes through its own block: the load on it over the line's rating, full when over it | sixths |
-| Radiation Sensor | the [radiation](Radiation.md) rate where it stands, as a share of its full scale | 15 steps |
-| [Aura Sensor](Aura_Sensor.md) | the aura of the chunk it stands in: vis, and flux in 14 steps | share and steps |
-| [Thermocouple Probe](Thermocouple_Probe.md) | the temperature of the block in front, up to what its weaker wire stands | 2 to 16 bands, set by the two metals |
+| Sensor | Reads | Reads in | Mounts on |
+| --- | --- | --- | --- |
+| Ripeness Probe | how grown a crop is, from the crop's own age | quarters | the crop, or a casing facing it |
+| Presence Plate | whether a creature or a dropped item stands in front | on or off | casing or controller |
+| Fill Gauge | how full an inventory or tank is | eighths | the container, or a casing facing it |
+| Observer | a change in the state of the watched block, for half a second after it | on or off | the block, or a casing facing it |
+| Tension Gauge | how taut a [fixed line](Grapple.md#fixed-lines) is that runs through the space in front or through its block: the load over the line's rating, full when over it | sixths | any block |
+| [Thermocouple Probe](Thermocouple_Probe.md) | the temperature of a block, up to what its weaker wire stands | 2 to 16 bands, set by the two metals | any block but a sealed vessel |
+| [Data Sensor](Sculk.md#data-sensor) | vibrations | frequencies | casing or controller |
+| [Membrane Sensor](Membrane_Sensor.md) | sleeplessness of nearby players, loose toxic gas | shares | casing or controller |
+| [Aura Sensor](Aura_Sensor.md) | vis and flux of the chunk | share and steps | casing or controller |
+| [Source Gauge](Source_Gauge.md) | fill and trend of a Source store | eighths | the store, or a casing facing it |
+| [Mana Gauge](Mana_Gauge.md) | fill of a mana pool | share and steps | the pool, or a casing facing it |
+| [Ward Gauge](Ward_Gauge.md) | a caster's mana | tenths | casing or controller |
+| [Soul Gauge](Soul_Gauge.md) | souls in a Cursed Cage | share and steps | the cage, or a casing facing it |
+| [Soul Trigger](Soul_Trigger.md) | a soul shattering | on or off | casing or controller |
+| [Matrix Tally](Matrix_Tally.md) | fill of a storage matrix | share and steps | the actuator, or a casing facing it |
+
+The [Pyroelectric Plate](Pyroelectric_Plate.md), [Flight Sensor](Instruments.md#flight-sensor) and [Bearing Sensor](Bearing_Sensor.md) send figures and are mounted the same way.
 
 ## Using them
 
-Place a sensor with its face against what you want to watch, then link it to a Controller with the [Data Connector](Data_Connector.md), which costs fine wire by distance, and read it with an Input card. The reading is quantized, as the table lists: a probe reports a crop as unripe, a quarter, half, three quarters or ripe. A quiet circuit in a Fill Gauge or Ripeness Probe cuts the reading into up to about twice as many bands.
+Link the mounted sensor to a Controller with the [Data Connector](Data_Connector.md), which costs fine wire by distance, and read it with an *Input* card of signal *Control key*. Channel 0 is the reading unless the sensor's page lists other channels. The reading is cut into the steps the table lists: a Ripeness Probe reports a crop as unripe, a quarter, half, three quarters or ripe. Read [by hand](Instruments.md#mounting-an-instrument), it shows as a percentage.
 
-A Ripeness Probe reads any block that has an age, modded crops included. A Fill Gauge is the Feedback version of the vanilla comparator: a vanilla comparator found in the world turns into a Fill Gauge looking at the container it read. A Photocell reads its own lamp's light, so a lamp it switches can switch it back; keep the lamp out of its sight. An Observer reports a change a moment late. It is the Feedback version of the vanilla observer: a vanilla observer found in the world turns into an Observer. Where vanilla's observer pulses redstone, a controller card reads this one.
+A Ripeness Probe or Fill Gauge in hand reads a crop or container you right-click. A quiet circuit in a Fill Gauge, Ripeness Probe or Tension Gauge cuts the reading into up to about twice as many bands.
 
-A Radiation Sensor is a Geiger tube in a block. It reads the rate from radioactive blocks, containers and dropped items around it, and walls between it and the source cut what it sees. Read it with an Input card: channel 0 is the rate as a share of the sensor's full scale, full at the top and staying full above it, and channels 1 to 15 switch on as the rate passes each fifteenth of that scale.
+A Ripeness Probe reads any block that has an age, modded crops included. An Observer reports a change a moment late.
 
-A Ripeness Probe, Photocell, Presence Plate or Fill Gauge can also be seated in a [Pivot Mast](Pivot_Mast.md) as a sensing head, reading the cell under the arm tip.
+The Fill Gauge and the Observer stand in for the vanilla [comparator](Vanilla_Changes.md#comparator) and [observer](Vanilla_Changes.md#observer).
+
+A Ripeness Probe, Presence Plate or Fill Gauge can also be seated in a [Pivot Mast](Pivot_Mast.md) as a sensing head, reading the cell under the arm tip.
 
 ## Crafting
 
 ```recipe
-feedback:photocell
-feedback:fill_gauge
 feedback:ripeness_probe
 feedback:presence_plate
+feedback:fill_gauge
 feedback:observer
 feedback:tension_gauge
-feedback:radiation_sensor
 ```
 
-The Fill Gauge, Ripeness Probe and Tension Gauge keep the [circuit](Basic_Electronic_Circuit.md) they were crafted with.
-
-The [Data Sensor](Sculk.md#data-sensor) has its own recipe.
+The Fill Gauge, Ripeness Probe and Tension Gauge keep the [circuit](Basic_Electronic_Circuit.md) they were crafted with. The other sensors have their recipes on their own pages.

@@ -28,7 +28,7 @@ The valve holds nothing itself.
 
 ## Automating it
 
-A [Controller](Controller.md) can open and close a valve. Link it to the Controller with the [Data Connector](Data_Connector.md) and ask for it with a *Switch* card of kind *Valve or damper* in your [Programmer](Programming.md) program, the same way you would a [Clutch](Clutch.md). Pair that with a [Temperature Sensor](Instruments.md#temperature-sensor) and you have a thermostat that cuts the air to a fire when it gets too hot.
+A [Controller](Controller.md) can open and close a valve. Link it to the Controller with the [Data Connector](Data_Connector.md) and ask for it with a *Switch* card of kind *Valve or damper* in your [Programmer](Programming.md) program, the same way you would a [Clutch](Clutch.md). Pair that with a [mounted Thermometer](Instruments.md#thermostats) and you have a thermostat that cuts the air to a fire when it gets too hot.
 
 Closing a valve stops the supply. A fire or boiler carries on with what has already arrived until it runs down.
 

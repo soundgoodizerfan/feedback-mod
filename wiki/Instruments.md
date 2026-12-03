@@ -1,6 +1,6 @@
 # Instruments
 
-Instruments turn the words a machine or item gives you ("glowing orange", "nearly there", "battered") into numbers. Most work from anywhere in your inventory: carry one and tooltips and Jade turn the words into exact figures. Requirements show as exact figures in JEI and tooltips without one. Some are used with a right-click on the thing to measure, and a few are bolted onto a block so a [Controller](Controller.md) can read them.
+Instruments turn the words a machine or item gives you ("glowing orange", "nearly there", "battered") into numbers. Most work from anywhere in your inventory: carry one and tooltips and Jade turn the words into exact figures. Requirements show as exact figures in JEI and tooltips without one. Some are used with a right-click on the thing to measure, and most can be [mounted on a block face](#mounting-an-instrument) so a [Controller](Controller.md) can read them.
 
 Every reading has a limit, shown in the last column. Sorted by what they measure: tools and materials, heat and pressure, electricity, other. The [Reach Probe](Reach_Probe.md), which links a machine so recipe cards show its reach, has its own page.
 
@@ -9,7 +9,9 @@ Every reading has a limit, shown in the last column. Sorted by what they measure
 | [Calipers](#calipers) | Work done on a piece, machine wear, gun barrel size | Wear to 5%; barrel to 0.1 mm |
 | [Interferometer](Interferometer.md) | Length of a part | 0.001 mm |
 | [Balance Scale](#balance-scale) | Mass of a tool, weapon or armor piece | 0.1 Mu |
-| [Scratch File Set](#scratch-file-set) | Hardness of an edge or plate | One of eight rungs, not a number |
+| [Analytical Balance](#analytical-balance) | Mass, finer | 0.001 Mu |
+| [Scratch File Set](#scratch-file-set) | Hardness of an edge or plate | One of eight rungs |
+| [Indenter](#indenter) | Hardness as a figure | 0.1 |
 | [Spectrometer](#spectrometer) | Makeup of an alloy, metals an ore bears | Shares to the nearest 5% |
 | [Impact Pendulum](#impact-pendulum) | Toughness of a made tool's edge, or of a made armor piece | Nearest 5; nearest 1 when the piece is broken |
 | [Strike Post](#strike-post) | Work a blow carries and the damage it deals | Nearest 0.5 |
@@ -17,29 +19,82 @@ Every reading has a limit, shown in the last column. Sorted by what they measure
 | [Cook Probe](#cook-probe) | How far a food has cooked and charred, and its water | Nearest 0.1% |
 | [Thermometer](#thermometer) | Temperature of items and blocks | 25 Tu steps |
 | [Pyrometer](Optics.md#pyrometer) | Temperature of a vessel up to 24 blocks away | 10 Tu steps |
-| [Temperature Sensor](#temperature-sensor) | Temperature of a crucible, Improved Furnace or Improved Blast Furnace, to a program | 10 Tu steps |
 | [Pressure Gauge](#pressure-gauge) | Pressure in a boiler, vessel, pipe or tank | 0.5 Pu steps |
+| [Manometer](#manometer-and-bourdon-standard) | Pressure, coarsely | 2 Pu steps |
+| [Bourdon Standard](#manometer-and-bourdon-standard) | Pressure, finely | 0.1 Pu steps |
 | [Electroscope](#electroscope) | Band of a live line | Whole bands |
 | [Galvanometer](#galvanometer) | Current | 0.25 A steps |
+| [Multimeter](#multimeter) | Current and voltage band | 0.05 A steps; whole bands |
 | [Light Meter](Light_Meter.md) | Block and sky light at a face | 2 levels |
+| [Photocell](Light_Meter.md#photocell) | Light, coarsely | 3 levels |
+| [Photomultiplier](Light_Meter.md#photomultiplier) | Light, finely | 0.1 level |
 | [Hydrometer](#hydrometer) | Charge of a battery | 5% steps |
-| [Current Sensor](#current-sensor) | Current in a cable, to a program | 0.5 A steps |
 | [Oscilloscope](#oscilloscope) | Current in a cable over time, on a screen | 0.25 A steps, 10 samples a second, pegs above 4 A |
 | [Phosphor Screen](Phosphor_Screen.md) | Shows the Oscilloscope's signal | Four brightness levels |
 | [Component Tester](#component-tester) | Response and condition of a placed electronic part | 5% steps |
 | [Dosimeter](#dosimeter) | Radiation dose your body has taken | Nearest 10 Ru s |
 | [Flux Meter](#flux-meter) | Neutron flux of a reactor core | 5% steps |
 | [Geiger Counter](#geiger-counter) | Radiation at your position | 0.1 Ru from a five-second click count, jittery |
+| [Leaf Detector](#leaf-detector) | Strong radiation | 2 Ru steps |
+| [Scintillation Counter](#scintillation-counter) | Radiation, down to faint fields | 0.01 Ru steps |
+| [Fly-Ball Tachometer](#tachometers-and-torque-arm) | Speed of a shaft or machine | 8 RPM steps |
+| [Strobe Tachometer](#tachometers-and-torque-arm) | Speed of a shaft or machine | 0.1 RPM steps |
+| [Torque Arm](#tachometers-and-torque-arm) | Load on a shaft's network | 1 Su steps |
 | [XP Meter](#xp-meter) | Experience levels and points | Whole levels, points to the nearest 5 |
 | [Survey Meter](#survey-meter) | Ore and oil within 16 blocks | Counts rounded to 8, wobbling |
 | [Mass Probe](#mass-probe) | Metal the Electrolytic Cell plates onto it | Depends on the cut: 0.009 to 0.09 Qu |
 | [Flight Sensor](#flight-sensor) | Altitude, airspeed, pitch, roll, vertical speed and air density of a vehicle | Nearest block, 0.5 block/s, 2 degrees; forces 0.5 Fu, mass 10 Mu |
 
-The [Phosphor Screen](Phosphor_Screen.md) is a block with its own sealing and burn-in rules and has its own page. The [Instrument Bag](#instrument-bag) holds instruments in one slot.
+The [Phosphor Screen](Phosphor_Screen.md) is a block with its own sealing and burn-in rules and has its own page. The [Instrument Bag](#instrument-bag) holds instruments in one slot. Instruments that send a Controller a share or a yes/no are listed on [Sensors](Sensors.md).
+
+## Mounting an instrument
+
+**Sneak and right-click** a block face with an instrument in hand to leave it there. It shows on the face, and Jade names it as *Mounted:* when you look at that face. A [pry tool](Pry_Bar.md) used on the face takes it off. It also drops as an item if its block is broken or replaced. A face takes one instrument, and a face holding a [Coil Fitting](Coil_Fitting.md), [Motor Fitting](Motor_Fitting.md) or [Energy Fitting](Energy_Fitting.md) takes none.
+
+What a mounted instrument reads depends on the block under it:
+
+- On a block that has the figure, it reads **that block**.
+- On a [Machine Casing](Machine_Casing.md) or a controller ([Controller](Controller.md), [Electric Controller](Electric_Controller.md), [Computer](Electric_Controller.md#computer)), it reads the **block space in front of the face**.
+- Instruments that read only the world around them mount on a casing or a controller and nowhere else: the [Presence Plate](Sensors.md), [Data Sensor](Sculk.md#data-sensor), [Membrane Sensor](Membrane_Sensor.md), [Aura Sensor](Aura_Sensor.md), [Ward Gauge](Ward_Gauge.md), [Soul Trigger](Soul_Trigger.md), [Flight Sensor](#flight-sensor) and [Bearing Sensor](Bearing_Sensor.md). On any other block you get *"This reads the world around it: it mounts on a Machine Casing or a controller."*
+
+**Reading it by hand.** With both hands empty, **right-click** the face on a Machine Casing or controller, or **sneak and right-click** it on any block. On a Flight Sensor or Bearing Sensor the sneaking click steps what it reads.
+
+**Reading it from a program.** Link the face to a Controller with the [Data Connector](Data_Connector.md) and read it with an *Input* card on the [Programmer](Programming.md). The card's signal is what the instrument reads, such as *Temperature* or *Current*, and its kind is that of the block the instrument is on. An instrument mounted on the Controller itself needs no wire. The Controller gets the figure in the instrument's own steps. Where there is nothing to read, or the figure is too faint, the card gets no reading.
+
+| Instrument | What it sends when mounted |
+| --- | --- |
+| Thermometer | Temperature of a block with heat of its own; a crop's weather; otherwise the heat of the place |
+| Pyrometer | Temperature of the first hot block along a line out of the face, up to 24 blocks |
+| Pressure Gauge, Manometer, Bourdon Standard | Pressure of a boiler, vessel, pipe or tank |
+| Galvanometer, Multimeter | Current in an electrical block; the Multimeter also its voltage band |
+| Electroscope | Voltage band of a live electrical block |
+| Hydrometer | Charge of a battery |
+| Light Meter, Photocell, Photomultiplier | The brighter of block light and daylight in front of the face |
+| Geiger Counter, Leaf Detector, Scintillation Counter | The radiation field in front of the face |
+| Calipers | Work on the piece on a station; condition of a wearing machine |
+| Interferometer | Work on the piece on a station |
+| Balance Scale, Analytical Balance | Mass of the piece on a station |
+| Scratch File Set, Indenter | Hardness of the piece on a station |
+| Spectrometer | Share of each constituent of a station's piece, or of the block; the card's channel picks one, largest first |
+| Cook Probe | A skillet or campfire: the least cooked, the most charred and the driest of its pieces |
+| Component Tester | Response and condition of a placed part |
+| Flux Meter | Flux of a reactor core |
+| XP Meter | Level and points of an XP holder or wire |
+| Survey Meter | The number of ore blocks within 16 blocks, looked at about every 5 seconds |
+| Fly-Ball and Strobe Tachometer | Speed of a shaft or machine |
+| Torque Arm | Load of the shaft's network |
+
+A **station** is a block holding a workpiece, such as a [Mechanical Hammer](Mechanical_Hammer.md), [Mechanical Press](Mechanical_Press.md) or [Rolling Mill](Rolling_Mill.md). Work moves only on a stroke, so a program reads it between strokes. Mounted calipers read a machine's condition while it stands still and hold the last figure while it runs.
+
+A Thermometer or [Thermocouple Probe](Thermocouple_Probe.md) cannot be mounted to read a sealed vessel (*"It cannot be mounted here: no probe port."*). The sealed [furnaces](Furnaces.md) (Furnace, Smoker, Crude Blast Furnace, Kiln, Annealing Furnace) are such vessels.
+
+A [Pivot Mast](Pivot_Mast.md) can seat an instrument, such as a Ripeness Probe or Thermometer, as a sensing head that reads the cell under the arm tip. The Observer, Calipers, Survey Meter, Source Gauge and [Pyroelectric Plate](Pyroelectric_Plate.md) do not seat there.
+
+One of the instruments that reads only the world around it, used from the hand on nothing, reads the spot where you stand.
 
 ## The reading card
 
-An instrument you use with a right-click (Thermometer, Pyrometer, Calipers, Galvanometer, Electroscope, Pressure Gauge, Flux Meter, Hydrometer, XP Meter) takes one reading and shows it on a **card to the right of the crosshair**: the instrument's name, the figure, and a half-round dial with a needle. The dial picks its own scale (1, 2 or 5 times a power of ten) to fit the figure; a fraction reads 0 to 100%. A needle past full scale turns the warning color.
+An instrument you use with a right-click (Thermometer, Pyrometer, Calipers, Galvanometer, Multimeter, Electroscope, the pressure instruments, the light instruments, the tachometers, the Torque Arm, Flux Meter, Hydrometer, XP Meter) takes one reading and shows it on a **card to the right of the crosshair**: the instrument's name, the figure, and a half-round dial with a needle. The dial picks its own scale (1, 2 or 5 times a power of ten) to fit the figure; a fraction reads 0 to 100%. A needle past full scale turns the warning color.
 
 The card stays while you keep aiming at the block or creature you read, and fades when you look away. A reading is taken once: click again for a fresh one.
 
@@ -91,6 +146,14 @@ A spring balance with a hook. Held with a bow, a crossbow, a spring or a launche
 feedback:draw_gauge
 ```
 
+### Analytical Balance
+
+A finer balance. Carried, it puts a made item's mass on the tooltip to **0.001 Mu**, and it stamps a reading the same way. [Mounted](#mounting-an-instrument) on a station, it sends the piece's mass.
+
+```recipe
+feedback:analytical_balance
+```
+
 ## Scratch File Set
 
 Tells you how hard an edge or a plate is, by which file bites it.
@@ -104,6 +167,14 @@ The top row takes a soft metal (hardness 12 or less), the middle row a harder on
 Carry it anywhere in your inventory. A modular item's tooltip gains a line like *"Scratch files: scratched by file 5, not by file 4"*. The set has eight files, each harder than the last. A file scratches anything softer than itself, so the reading is a **rung**: your edge is harder than file 4 and softer than file 5.
 
 Hardness decides what a tool can dig (see [Tools and Weapons](Tools_and_Weapons.md#what-the-parts-do)) and how hard a plate is to pierce. The [material kind pages](Materials.md#kinds) list the numbers if you would rather look them up than measure.
+
+### Indenter
+
+The fine hardness instrument. Carried, it puts a made item's hardness on the tooltip as a figure, to **0.1**. [Mounted](#mounting-an-instrument) on a station, it sends the piece's hardness.
+
+```recipe
+feedback:indenter
+```
 
 ## Spectrometer
 
@@ -177,19 +248,11 @@ Carry it anywhere in your inventory; you do not need to hold it.
 - **Crucibles**, cable, the Improved Furnace, the Improved Blast Furnace and other open blocks show a figure in Jade.
 - **Right-click** any hot block, even a **sealed** furnace, to take one reading through the door. Sealed furnaces cannot be *watched* (Jade says *"Sealed - cannot be measured"*), but you can always check them by hand.
 
-It reads in steps of **25 Tu**. Steel's window is 60 Tu wide, about two steps. For finer readings, and readings a Controller can use, bolt on a [Temperature Sensor](#temperature-sensor); for distance, use the [Pyrometer](Optics.md#pyrometer). A circuit can narrow the step ([below](#fitting-a-circuit)).
+It reads in steps of **25 Tu**. Steel's window is 60 Tu wide, about two steps. For finer readings, and for distance, use the [Pyrometer](Optics.md#pyrometer). A circuit can narrow the step ([below](#fitting-a-circuit)).
 
-## Temperature Sensor
+### Thermostats
 
-A thermometer you bolt onto a vessel so it reads all the time, and so a [Controller](Controller.md) can use the reading.
-
-```recipe
-feedback:temperature_sensor
-```
-
-Right-click a face of a [Crucible](Crucible.md), an **Improved Furnace** or an **Improved Blast Furnace** with it. It attaches to that side; one sensor per face (a face holding a [Coil Fitting](Coil_Fitting.md) or [Motor Fitting](Motor_Fitting.md) takes none), and it shows on that face as a short probe on a collar. It does not attach to the sealed [furnaces](Furnaces.md) (Furnace, Smoker, Crude Blast Furnace, Kiln, Annealing Furnace): they have no opening for it.
-
-Link it to the Controller with a [Data Connector](Data_Connector.md) and read it with an *Input* card of signal *Temperature* on the [Programmer](Programming.md), then compare the reading with *Greater Than* / *Less Than*. It reads in steps of **10 Tu**, fine enough to hold steel's 60 Tu window.
+[Mount](#mounting-an-instrument) a Thermometer on a [Crucible](Crucible.md), an **Improved Furnace** or an **Improved Blast Furnace** and a program reads its temperature. A Pyrometer mounted so that its face points at the vessel reads in steps of **10 Tu**, and also reads the sealed furnaces.
 
 - **Bellows thermostat**: *Input → Less Than (window bottom) → Switch* on the bellows' shaft.
 - **Two-sided control**: one comparison runs the bellows, another opens a [Damper](Damper.md) when it is too hot.
@@ -203,6 +266,15 @@ feedback:pressure_gauge
 ```
 
 **Right-click** a Boiler, a Pressure Vessel, a [Pipe](Pipe.md) or a [Gas Tank](Gas_Tank.md) to read its pressure in Pu on the card. It reads in steps of **0.5 Pu**. A boiler's danger line is 5 Pu, its critical pressure 7, and it starts to seep at 3.5. A circuit can narrow the step ([below](#fitting-a-circuit)).
+
+### Manometer and Bourdon Standard
+
+Two more pressure instruments, used the same way as the Pressure Gauge. The **Manometer** is a water column that reads in wide steps of **2 Pu**. The **Bourdon Standard** reads in steps of **0.1 Pu**.
+
+```recipe
+feedback:manometer
+feedback:bourdon_standard
+```
 
 ## Electroscope
 
@@ -242,6 +314,21 @@ A trickle under **0.2 A** is **too faint to read** (the card says it needs a cir
 
 A circuit can narrow the step ([below](#fitting-a-circuit)).
 
+### Mounted on a cable
+
+A Galvanometer or Multimeter [mounted](#mounting-an-instrument) on a [Copper Cable](Copper_Cable.md) gives a program the current through it, as the *Current* signal. Each face of the cable takes one.
+
+- Watch a cable close to its 4 A limit, and open a [Breaker](Breaker.md) (or flip a [Clutch](Clutch.md) on whatever drives the load) when the current climbs too high.
+- Detect when a machine at the end of a line starts or stops drawing.
+
+## Multimeter
+
+The fine current meter: it reads current in steps of **0.05 A** and names a live line's voltage band in the same reading. It is used and carried like a [Galvanometer](#galvanometer). A current under **0.05 A** is too faint to read.
+
+```recipe
+feedback:multimeter
+```
+
 ## Hydrometer
 
 Samples the acid of a [Battery](Battery.md), whose density falls as the cells discharge, and so reads the charge.
@@ -252,21 +339,6 @@ feedback:hydrometer
 
 - **Right-click** a battery to read its charge on the card, in steps of **5%**.
 - **Carry it in your inventory** (or an [Instrument Bag](#instrument-bag)) and a battery's Jade tooltip gains a charge figure.
-
-## Current Sensor
-
-A small galvanometer that you bolt onto one face of a [Copper Cable](Copper_Cable.md). It reads the current through that cable all the time, so a [Controller](Controller.md) program can act on it.
-
-```recipe
-feedback:current_sensor
-```
-
-Right-click the face of a cable you want it on. You can put one on each of the six faces. Breaking the cable drops the sensor. It fits on cable only, not directly on sources or machines.
-
-To use it: link the sensor to the Controller with a [Data Connector](Data_Connector.md), read it on the [Programmer](Programming.md) with an *Input* card of signal *Current*, then compare it with *Greater Than* / *Less Than*. It reads in steps of **0.5 A**, coarser than the hand-held Galvanometer.
-
-- Watch a cable close to its 4 A limit, and open a [Breaker](Breaker.md) (or flip a [Clutch](Clutch.md) on whatever drives the load) when the current climbs too high.
-- Detect when a machine at the end of a line starts or stops drawing.
 
 ## Oscilloscope
 
@@ -325,6 +397,34 @@ feedback:geiger_counter
 A field under **0.3 Ru** is **too faint to read**: the counter gives no figure and says so.
 
 Carry one and instruments read radiation as a figure in Ru. Hold it and the same figure shows on your hand card. The figure comes from counting the clicks of the last five seconds, so it jitters, and a weak source can read as nothing for a moment.
+
+### Leaf Detector
+
+Two charged gold leaves that fall in a radiation field. It reads only fields of **1.5 Ru** and up, in steps of **2 Ru**, and makes no sound. Right-click to read the field.
+
+```recipe
+feedback:leaf_detector
+```
+
+### Scintillation Counter
+
+The fine radiation instrument: steps of **0.01 Ru**, down to a field of **0.02 Ru**. Held, it clicks like a Geiger counter.
+
+```recipe
+feedback:scintillation_counter
+```
+
+## Tachometers and Torque Arm
+
+A **Fly-Ball Tachometer** reads how fast a shaft or machine turns in steps of **8 RPM**; a **Strobe Tachometer** reads it in steps of **0.1 RPM**. A **Torque Arm** reads the load the shaft's network carries, in steps of **1 Su**. All three take nothing from the shaft.
+
+```recipe
+feedback:flyball_tachometer
+feedback:strobe_tachometer
+feedback:torque_arm
+```
+
+Right-click a shaft or machine with one for a reading, or [mount](#mounting-an-instrument) it there for a program (*Speed* or *Load*). With a tachometer carried, Jade shows exact [rotation](Rotation.md) figures.
 
 ## XP Meter
 
@@ -389,9 +489,9 @@ A thinner cut tells smaller differences apart and has a shorter range. A good co
 
 ## Flight Sensor
 
-A block that reads how its vehicle is flying and hands the figure to a [Controller](Controller.md), for an [autopilot](Vehicles.md#autopilot).
+An instrument that reads how its vehicle is flying and hands the figure to a [Controller](Controller.md), for an [autopilot](Vehicles.md#autopilot).
 
-Place it on the vehicle. Its front is the way it faces; pitch and roll are measured about that. **Sneak-right-click** steps what it reads; a strip under the crosshair lists the readings with the current one lit:
+[Mount](#mounting-an-instrument) it on a Machine Casing or a controller aboard the vehicle. Its front is the way you faced when mounting it; pitch and roll are measured about that. **Sneak-right-click** it with empty hands to step what it reads; a strip under the crosshair lists the readings with the current one lit:
 
 | Reading | What it is |
 | --- | --- |
@@ -405,13 +505,13 @@ Place it on the vehicle. Its front is the way it faces; pitch and roll are measu
 | **Position east** | Blocks east of the world's origin, in steps of 4 blocks. |
 | **Position south** | Blocks south of the world's origin, in steps of 4 blocks. |
 
-**Right-click** opens the [Contraption Diagram](#contraption-diagram).
+**Right-click** it with empty hands on a Machine Casing or controller to open the [Contraption Diagram](#contraption-diagram).
 
 To use it, link it to the Controller with a Data Connector and read it with an *Input* card on the [Programmer](Programming.md) whose signal is what the sensor reads, such as *Altitude* or *Airspeed*. The card carries that kind of reading, so the program cannot compare altitude with speed. Lifting the vehicle with the Lift keeps its wiring and link colors.
 
 ### Contraption Diagram
 
-A blueprint-style screen showing the vehicle the sensor is built into, drawn as its real blocks in ink line work. Arrow buttons turn the view to another angle. Off a vehicle the screen says the sensor must be on a vehicle.
+A blueprint-style screen showing the vehicle the sensor is on, drawn as its real blocks in ink line work. Arrow buttons turn the view to another angle. Off a vehicle the screen says the sensor must be on a vehicle.
 
 An arrow marks every force on the vehicle, starting where it acts and colored by cause: **gravity**, **drag**, **levitation**, **buoyancy**, **ballast**, **propulsion** and **wing lift**. Each force is the mean of what the physics applied over the last second. Hover an arrow for its figure in [Fu](Units.md#force-fu); the total mass shows in [Mu](Units.md#mass-mu). Figures are as fine as the sensor reads: forces to 0.5 Fu, mass to 10 Mu.
 

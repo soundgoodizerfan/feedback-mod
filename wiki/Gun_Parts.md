@@ -155,6 +155,10 @@ These four are shaped at a bench from raw stock, and the material decides what t
 | **Lit Reticle** | Something luminous, as dust, a block, a rod, an ingot or raw stock: glowstone, redstone | Glowing mineral in the sight, needing no power. A **Dot** shows at light level 7 or less and tightens the group by up to **20%**; a **Ring** shows in dim light (11 or less) and tightens it less; a **Cross** shows only in deep dark (4 or less) and tightens it most. In daylight it does nothing. |
 | **Magnetic Sear** | A magnetic metal: iron, steel, nickel | A magnet holds the sear: up to **15%** tighter group and a **10%** quicker cycle, scaled by the metal's [magnetism](Materials.md#magnetism). The pull fades as the barrel warms and is gone at the metal's Curie temperature. A non-magnetic metal does nothing. |
 
+### Spell parts
+
+A [Source Tuner, Mystic Field Manipulator or Ballistic Soul Channeler](Spell_Guns.md) is a fitting on the receiver that gives the gun's rounds a spell. A gun takes one of them.
+
 ### Changing a fitting
 
 Add a fitting to a finished gun on the [Fit tab](Engineering_Table.md#fit-tab) of the Engineering Table. A gun takes one fitting to a slot, so to swap a suppressor for a brake, take the gun apart or swap the part in place with another of its own kind on the Repair tab.

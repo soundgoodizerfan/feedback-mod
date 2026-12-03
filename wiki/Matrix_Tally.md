@@ -8,4 +8,4 @@ Made at the [Engineering Table](Engineering_Table.md) with a screwdriver and two
 
 ## Using it
 
-Place it beside a storage actuator or an accessor linked to a storage controller. Channel 0 is the share of item types used, channel 1 the share of total capacity used, and channels 2 to 15 switch on as the types fill. It counts and does not say what is stored.
+[Mount](Instruments.md#mounting-an-instrument) it on a storage actuator or an accessor linked to a storage controller, or on a [Machine Casing](Machine_Casing.md) facing one; it also finds one beside that block. Channel 0 is the share of item types used, channel 1 the share of total capacity used, and channels 2 to 15 switch on as the types fill. It counts and does not say what is stored.

@@ -102,7 +102,7 @@ Each app disk is researched at the [Research Table](Research_Table.md#apps): a b
 
 #### Built-in apps
 
-A Computer with power shows sensors linked straight to it (made with the [Data Connector](Data_Connector.md): Sensor fittings, Flight Sensors, channel sources such as a Driver's Seat) in the Monitor, Diagram and Scope apps with no program running. These reads travel the data wire like an Input card's: wire reach, a poor wire's rounding and circuit read noise all apply.
+A Computer with power shows sensors linked straight to it (made with the [Data Connector](Data_Connector.md): mounted instruments, channel sources such as a Driver's Seat) in the Monitor, Diagram and Scope apps with no program running. These reads travel the data wire like an Input card's: wire reach, a poor wire's rounding and circuit read noise all apply.
 
 - **Monitor**: the running program's variables and the last reading of each of its Input cards. A card whose request matches no linked sensor shows a dimmed *no match* in place of a reading. A **Linked sensors** section lists the sensors [linked](Data_Connector.md) straight to the Computer, up to 8, whether or not a program reads them.
 - **Links**: the blocks linked to the Computer, with their positions and link colors.

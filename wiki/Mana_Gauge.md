@@ -8,4 +8,4 @@ Made at the [Engineering Table](Engineering_Table.md) with a screwdriver and two
 
 ## Using it
 
-Set it against a mana pool. Channel 0 is the share of the pool's capacity that is mana, channel 1 is on while the pool is full, and channels 2 to 15 switch on as the pool fills.
+[Mount](Instruments.md#mounting-an-instrument) it on a mana pool, or on a [Machine Casing](Machine_Casing.md) facing one; it also finds a pool beside that block. Channel 0 is the share of the pool's capacity that is mana, channel 1 is on while the pool is full, and channels 2 to 15 switch on as the pool fills.

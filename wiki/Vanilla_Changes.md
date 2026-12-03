@@ -41,7 +41,7 @@ The mortar is kept. A spent rod heated anywhere between 700 Tu and 1100 Tu (any 
 
 **What vanilla does:** a comparator reads how full the container behind it is and puts out a redstone signal of that strength. It also compares or subtracts two signals and delays them.
 
-**What Feedback does:** it is replaced by the [Fill Gauge](Sensors.md), a sensor that reads how full the inventory or tank on the face it looks at is, in eighths, for a [Controller](Controller.md). The Comparator has no crafting recipe and is hidden from JEI. A Comparator already in a world, a structure or placed by a player turns into a Fill Gauge looking at the container behind where the Comparator sat. Subtract mode and the signal delay are not carried over.
+**What Feedback does:** it is replaced by the [Fill Gauge](Sensors.md), an instrument mounted on a container (or a [Machine Casing](Machine_Casing.md) facing it) that reads how full it is, in eighths, for a [Controller](Controller.md). The Comparator has no crafting recipe and is hidden from JEI. A Comparator already in a world, a structure or placed by a player turns into a Fill Gauge mounted on the block behind where the Comparator sat; with nothing there, or that face taken, the gauge drops as an item. Subtract mode and the signal delay are not carried over.
 
 ## End Stone
 
@@ -63,6 +63,12 @@ The mortar is kept. A spent rod heated anywhere between 700 Tu and 1100 Tu (any 
 **What vanilla does:** the Iron Ingot, Nugget and Block, and everything made of iron, are one plain iron.
 
 **What Feedback does:** the Iron Ingot, Nugget and Block are **cast iron**: hard and brittle, easy to smelt from ore, and the feed for [steel](Guide_Making_Steel.md). Iron tools, armor and horse armor, Iron Bars, Door and Trapdoor, chain, anvil, bucket, shears, cauldron, hopper, heavy weighted pressure plate and chainmail are **wrought iron**, the soft tough iron that has its own Wrought Iron Ingot, Nugget and Block ([Metals](Metals.md#every-metal)).
+
+## Observer
+
+**What vanilla does:** an observer puts out a redstone pulse when the block it faces changes.
+
+**What Feedback does:** it is replaced by the [Observer](Sensors.md) instrument, mounted on the watched block (or a [Machine Casing](Machine_Casing.md) facing it), which a [Controller](Controller.md) reads. A vanilla Observer already in a world, a structure or placed by a player turns into an Observer mounted on the block it watched; with nothing there, or that face taken, the instrument drops as an item.
 
 ## Redstone Lamp
 
