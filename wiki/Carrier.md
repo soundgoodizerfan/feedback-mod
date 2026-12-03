@@ -14,6 +14,8 @@ A [Tube Station](Tube_Station.md) fills carriers. Stock carriers in it: the stat
 
 The address is a dye color. Junctions route by the address alone, whatever the contents. A heavy load slows a carrier.
 
+Breaking a tube block with a carrier or pod in it drops the carrier or pod with no address, ready to stock in a station, and drops any load separately.
+
 ## Magnetic Carrier
 
 A carrier with a magnetic plate. A [Linear Motor Ring](Pneumatic_Tube.md#linear-motor-ring) drives it through a tube block at twice the speed; elsewhere it rides like a plain carrier.

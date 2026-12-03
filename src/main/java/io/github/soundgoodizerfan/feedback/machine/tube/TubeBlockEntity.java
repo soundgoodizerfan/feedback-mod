@@ -297,7 +297,7 @@ public class TubeBlockEntity extends BlockEntity implements PressureHolder {
         setChanged();
     }
 
-    /** Called when the block is broken: the capsule's load and carrier fall out, its rider steps out. */
+    /** Called when the block is broken: the capsule's load and carrier fall out, blank, and its rider steps out. */
     public void spill() {
         if (capsule == null || level == null || level.isClientSide)
             return;
@@ -313,6 +313,7 @@ public class TubeBlockEntity extends BlockEntity implements PressureHolder {
             if (!s.isEmpty())
                 level.addFreshEntity(new ItemEntity(level, worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5, s));
         CarrierItem.setContents(c.stack, List.of());
+        CarrierItem.setAddress(c.stack, java.util.Optional.empty());
         level.addFreshEntity(new ItemEntity(level, worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5, c.stack));
     }
 

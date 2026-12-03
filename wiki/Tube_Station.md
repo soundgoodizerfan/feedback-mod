@@ -14,7 +14,7 @@ The station is a wrought iron plate box with an open copper tube mouth on the si
 
 - **Feed it** with a [Hopper](Hopper.md), or with a [Belt Funnel (Output)](Belt_Modules.md#belt-funnel-output) aimed at it. It has four load slots. It packs a carrier when all four hold something, or after about a second with nothing added, if it has a carrier in stock and the tube at its mouth is empty.
 - **Weight.** The station packs a load whatever it weighs. A carrier too heavy for the [bore](Pneumatic_Tube.md#kinds) sticks in the tube.
-- **Stock it**: use carriers on the station. It holds up to **16** empty carriers of one kind with no address, and separately one pod. A carrier dropped by a broken tube keeps its address, and the station refuses it.
+- **Stock it**: use carriers on the station. It holds up to **16** empty carriers of one kind with no address, and separately one pod.
 - **Use a dye** to set the address, the color stamped on every carrier it sends. **Sneak with both hands empty** to clear it.
 - Arriving carriers empty into an output buffer that pushes into inventories on every side but the mouth. The empty carrier joins the stock and stays there.
 - A loaded carrier waits in the tube until the output is empty. A carrier or pod the stock cannot take, because it is full or holds the other kind of carrier, waits there too.
