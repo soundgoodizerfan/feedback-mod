@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-02T07:50:27.955272269	Block States: feedback
+// 1.21.1	2026-12-02T20:46:00.164912867	Block States: feedback
 0a87f2bb026369e040cdeed32dd5071ea4e35b44 assets/feedback/blockstates/alnico_block.json
 50ce162472eb5d1ced5989c7d098f6ea1a570ccf assets/feedback/blockstates/alnico_pipe.json
 4a4a4f3dba74d39a8a934c2874f25fc8932a02e5 assets/feedback/blockstates/alumina_deepslate_ore.json
@@ -242,6 +242,7 @@ c2b1a8cfeeb4c67bbaafca719f4c6c9ed33c5a48 assets/feedback/blockstates/pork_block.
 471b3652e4e5b76c2ab09df91ed2983bd2e59db7 assets/feedback/blockstates/pufferfish_block.json
 6d85beaeef5481d93e35b1363ddadcf10e09c5d5 assets/feedback/blockstates/pvc_block.json
 50ce162472eb5d1ced5989c7d098f6ea1a570ccf assets/feedback/blockstates/pvc_pipe.json
+7a6b2051d54292a024d9b1c8d75411e851469a70 assets/feedback/blockstates/pyrite_deepslate_ore.json
 8f1dca2601d3a3ce167dcefb0bee89db967265da assets/feedback/blockstates/pyrite_loose_rock.json
 33f2985e6350951c37b5c9a62bff16111ca724dc assets/feedback/blockstates/pyrolusite_deepslate_ore.json
 d8ad60989a7cf1dcd3552af28a32a602726d4e21 assets/feedback/blockstates/pyrolusite_loose_rock.json
@@ -592,6 +593,7 @@ a25a6fdf9eae81c710624b79e3dd9f7d6181a9dd assets/feedback/models/block/polytetraf
 d7ece9a985040c9fe719e102c7bfc82727d56298 assets/feedback/models/block/pork_block.json
 a25a6fdf9eae81c710624b79e3dd9f7d6181a9dd assets/feedback/models/block/pufferfish_block.json
 a25a6fdf9eae81c710624b79e3dd9f7d6181a9dd assets/feedback/models/block/pvc_block.json
+d4bcd2d3de9a37f283661c519bbd317960b60ac5 assets/feedback/models/block/pyrite_deepslate_ore.json
 5658b93c064de4b8d37ed011c74129e00346d38f assets/feedback/models/block/pyrite_loose_rock.json
 eeb2b7fdd623f92b323c9c3b84696a306aa13b50 assets/feedback/models/block/pyrolusite_deepslate_ore.json
 41c469807b9f8b416a624096624583d4b08f5c13 assets/feedback/models/block/pyrolusite_loose_rock.json
@@ -951,6 +953,7 @@ c93f056878c89e3ff335a1720dd16fd26252e308 assets/feedback/models/item/polypropyle
 50f5eadda995ee62be70719edbeef1ba9f09e486 assets/feedback/models/item/pufferfish_block.json
 78ad2b0efde1a8347bcb637354ea6680e8a28335 assets/feedback/models/item/pvc_block.json
 220c3a56bd41c563f0690f6c2070049e10f96e54 assets/feedback/models/item/pvc_pipe.json
+e1ad02a8562fd4f82c3b689e70bee39c079cfe3e assets/feedback/models/item/pyrite_deepslate_ore.json
 37cb771cf29441ed4b402203ebc51ea7b156b2eb assets/feedback/models/item/pyrite_loose_rock.json
 c782be0cc4ffa1a6fe2699981c999af1e4bd7713 assets/feedback/models/item/pyrolusite_deepslate_ore.json
 79e00c91bdc7695cf788a83310479f887c3a857b assets/feedback/models/item/pyrolusite_loose_rock.json

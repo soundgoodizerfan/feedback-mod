@@ -40736,6 +40736,30 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:pyrite_concentrate": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:vitreus"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:pyrite_crushed": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:vitreus"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 9,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
     "feedback:pyrite_crystal_plate": [
       {
         "amount": 3,
@@ -40743,6 +40767,16 @@
       },
       {
         "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:pyrite_deepslate_ore": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:vitreus"
+      },
+      {
+        "amount": 10,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -40771,6 +40805,16 @@
       }
     ],
     "feedback:pyrite_ore": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:vitreus"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:pyrite_tailings": [
       {
         "amount": 10,
         "aspect": "thaumaturge:vitreus"

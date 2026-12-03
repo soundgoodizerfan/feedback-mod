@@ -159,7 +159,7 @@ public final class FormData {
          * Silk touch keeps the rock. Otherwise it gives up what the ore holds, a couple of nuggets
          * of the metal it bears up to a whole piece of the raw ore: nuggets (two to four, or five to
          * eight, the likelier the fewer) or one raw. An ore with no metal in it (a gem, coal) gives
-         * its one piece about half the time.
+         * its one piece about half the time, as does a refractory ore.
          */
         private net.minecraft.world.level.storage.loot.LootTable.Builder looseRockDrops(Block block, ResourceLocation id) {
             Material material = FormItems.materials().get(id);
@@ -167,7 +167,9 @@ public final class FormData {
                     .flatMap(Optional::stream).findFirst();
             var metalId = material.bears().entrySet().stream()
                     .max(Map.Entry.comparingByValue()).map(Map.Entry::getKey).orElse(id);
-            var nugget = Optional.ofNullable(FormItems.materials().get(metalId)).flatMap(m -> m.item(metalId, "nugget"));
+            // A refractory ore's metal comes only from its reducing rows, so its loose rock gives no nugget of it.
+            var nugget = material.traits().contains(Material.Trait.REFRACTORY) ? Optional.<net.minecraft.world.item.Item>empty()
+                    : Optional.ofNullable(FormItems.materials().get(metalId)).flatMap(m -> m.item(metalId, "nugget"));
             var pool = net.minecraft.world.level.storage.loot.LootPool.lootPool().setRolls(
                     net.minecraft.world.level.storage.loot.providers.number.ConstantValue.exactly(1))
                     .when(hasSilkTouch().invert());

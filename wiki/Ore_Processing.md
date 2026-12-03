@@ -71,7 +71,9 @@ Chaining separators raises the share that gets sorted: a second pass over what t
 
 ## Roasting sulfides
 
-Sulfide ores (chalcopyrite, sphalerite, pentlandite, cobaltite, argentite) are **roasted** before they leach. Heat a concentrate to 500 to 900 Tu with a little [oxygen](Chemicals.md#oxygen) in the [Reactor](Reactor.md) and it turns to a Roasted concentrate (calcine); [sulfur dioxide](Chemicals.md#sulfur-dioxide) comes off and sulfur, and for some ores iron nuggets, drop beside it. [Pyrite](Materials.md#ore-minerals) roasts in any form to iron nuggets and sulfur dioxide without a concentrate step.
+Sulfide ores (chalcopyrite, sphalerite, pentlandite, cobaltite, argentite) are **roasted** before they leach. Heat a concentrate to 500 to 900 Tu with a little [oxygen](Chemicals.md#oxygen) in the [Reactor](Reactor.md) and it turns to a Roasted concentrate (calcine); [sulfur dioxide](Chemicals.md#sulfur-dioxide) comes off and sulfur, and for some ores iron nuggets, drop beside it.
+
+[Pyrite](Materials.md#ore-minerals) is refractory: a crucible or furnace cannot melt it to metal. Its iron comes from roasting in the Reactor in the same heat range, with no oxygen, which gives cast iron nuggets and sulfur dioxide. Pyrite and its ore block roast as mined, and so do its crushed ore, dust, concentrate and tailings; concentrate gives the most nuggets and tailings the fewest ([Reactor](Reactor.md#the-reactions)).
 
 Finer forms speed any reaction that accepts more than one form: roasting pyrite and carburizing cast iron to steel run quicker on dust than on a lump or an ingot. The hold JEI shows for such a reaction follows the form on display.
 

@@ -59,7 +59,10 @@ Some reactions give off heat, which warms the reactor.
 | **Dissolve salt** | one Salt, 250 mB water | 250 mB [brine](Chemicals.md#brine) | 20 to 100 Tu, best 60 |
 | **Bayer (bauxite)** | any bauxite item, 250 mB [lye](Chemicals.md#lye) | 2 [alumina](Guide_Making_Aluminum.md) and 200 mB lye back | 150 to 250 Tu, best 200 |
 | **Bayer (lapis)** | one Lapis Lazuli, 250 mB lye | 1 alumina, one Silicate Slag and 200 mB lye back; the lapis' stored experience is lost | 150 to 250 Tu, best 200 |
-| **Roast pyrite** | any pyrite item | 4 cast iron nuggets and 200 mB [sulfur dioxide](Chemicals.md#sulfur-dioxide) | 500 to 900 Tu, best 700 |
+| **Roast pyrite** | one Pyrite or Pyrite Ore | 4 cast iron nuggets and 200 mB [sulfur dioxide](Chemicals.md#sulfur-dioxide) | 500 to 900 Tu, best 700 |
+| **Roast crushed pyrite** | one crushed pyrite or pyrite dust | 5 cast iron nuggets and 200 mB sulfur dioxide | 500 to 900 Tu, best 700 |
+| **Roast pyrite concentrate** | one pyrite concentrate | 7 cast iron nuggets and 200 mB sulfur dioxide | 500 to 900 Tu, best 700 |
+| **Roast pyrite tailings** | one pyrite tailings | 1 cast iron nugget and 200 mB sulfur dioxide | 500 to 900 Tu, best 700 |
 | **Sulfuric acid** | 100 mB sulfur dioxide, 50 mB oxygen, 100 mB water, a catalyst bed, **1 Pu** at least (best from 2 Pu) | 100 mB [sulfuric acid](Chemicals.md#acids), and some heat | 400 to 550 Tu, best 450 |
 | **Hydrochloric acid** | 100 mB hydrogen, 100 mB chlorine | 100 mB [hydrochloric acid](Chemicals.md#acids), and some heat | 20 to 200 Tu, best 60 |
 | **Hydrofluoric acid** | one Cryolite Ore, 100 mB [sulfuric acid](Chemicals.md#acids) | 200 mB [hydrofluoric acid](Chemicals.md#fluorine-and-ptfe), and some heat | 100 to 250 Tu, best 150 |
