@@ -28,7 +28,8 @@
     "thaumaturge.EntryDetailIconMixin",
     "thaumaturge.InventoryScanMixin",
     "thaumaturge.LensReadoutMixin",
-    "thaumaturge.RequirementIconMixin"
+    "thaumaturge.RequirementIconMixin",
+    "guide.NavigationTreeMixin"
   ],
   "injectors": {
     "defaultRequire": 1
