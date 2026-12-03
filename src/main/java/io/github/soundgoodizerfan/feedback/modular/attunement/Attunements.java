@@ -220,6 +220,9 @@ public final class Attunements extends SimpleJsonResourceReloadListener {
         Map<ResourceLocation, Effect> loaded = new TreeMap<>();
         json.forEach((id, element) -> {
             var object = element.getAsJsonObject();
+            // An effect that belongs to another mod states it as a load condition.
+            if (!net.neoforged.neoforge.common.conditions.ICondition.conditionsMatched(makeConditionalOps(), object))
+                return;
             object.addProperty("id", id.toString());
             Effect.CODEC.parse(JsonOps.INSTANCE, object)
                     .resultOrPartial(error -> Feedback.LOGGER.error("Bad attunement effect {}: {}", id, error))

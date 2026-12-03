@@ -40,7 +40,7 @@ A tip works on whatever it crosses. A Cutting tip cuts green crop as readily as 
 
 ## Attunements
 
-A seated head takes **Yield**: **Fortune** doubles the loot of the blocks the arm breaks, **Intact** breaks them out whole. It also takes **Mend**, **Recall**, **Hunger** and **Famine** like a hammer head. See the [Enchanting Table](Enchanting_Table.md#on-a-machine) page.
+A seated head takes **Yield**: **Fortune** doubles the loot of the blocks the arm breaks, **Intact** breaks them out whole. It also takes **Mend**, **Recall**, **Hunger** and **Famine** like a hammer head. With [Occultism](Mod_Occultism.md), it takes **Fracture**: a creature the Striking tip kills may leave a Shattered Soul Shard. See the [Enchanting Table](Enchanting_Table.md#on-a-machine) page.
 
 ## See also
 

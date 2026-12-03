@@ -68,7 +68,7 @@ Every effect belongs to one of seven **elements**. The effect itself is the **wr
 | Loam | Edge, Hold, Ward |
 | Zephyr | Impulse, Momentum, Spring, Ring |
 | Fulgur | Charge, Grudge, Conduct, Piezo, Lode |
-| Anima | Mend, Bane, Hunger, Bloom, Bait, Yield, Reservoir |
+| Anima | Mend, Bane, Hunger, Bloom, Bait, Yield, Reservoir, Fracture (with [Occultism](Mod_Occultism.md)) |
 | Umbra | Echo, Recall, Mark, Pack, Wager, the four Dowse effects |
 
 A part's material holds a **capacity** for each element on each side ([capacities](Materials.md#attunement-capacity)). Each level of an effect puts a **load of 10** on its side. A part takes as many effects as its capacities carry. Attuning an effect the part already has, on either side, replaces it.
@@ -111,7 +111,7 @@ A shaped part, a cutter head or attuned stock lists in its tooltip each element 
 
 ## Effects
 
-An effect acts according to the **role** (the part's place in the thing) it sits in, and a role with no entry for it does nothing. The tooltip on a finished item names what each effect does in its role. A **mirror** is the same coupling reversed; Ward, Reservoir, Wager, Lore, Fury, Felling and Chromatic have none. Each column below is a kind of thing that can be attuned, and a dash means the effect does nothing there. In the armor column, a cell that names no part covers the plate, lining, studs and suit modules.
+An effect acts according to the **role** (the part's place in the thing) it sits in, and a role with no entry for it does nothing. The tooltip on a finished item names what each effect does in its role. A **mirror** is the same coupling reversed; Ward, Reservoir, Wager, Lore, Fury, Felling, Chromatic and Fracture have none. Each column below is a kind of thing that can be attuned, and a dash means the effect does nothing there. In the armor column, a cell that names no part covers the plate, lining, studs and suit modules.
 
 | Effect | Tools and weapons | Armor and suit modules | Machines | Pack | Food container | Vial and charge casing | Gun | Bed |
 |---|---|---|---|---|---|---|---|---|
@@ -171,6 +171,7 @@ An effect acts according to the **role** (the part's place in the thing) it sits
 | **Dowse (four effects)** | Tip: a needle points toward the nearest magnetic, dense, conductive or flammable block | Plate, lining, suit modules: the same needle, when nothing held reads | Frame, Bearing, Crankshaft, Flywheel Bearing, Crank Arm, Rim Ring: the Jade tooltip carries the needle, in compass words | The needle, when nothing held reads | Held: the needle | – | Stock: a needle toward the block, one effect per kind | Frame: a needle, as on a machine frame |
 | **Shun (Dowse mirror)** | Tip: the needle leans away | The needle leans away | The needle leans away | The needle leans away | Held: the needle leans away | – | Stock: the needle leans away | Frame: the needle leans away |
 | **Lore** | Head, blade, tip: what it kills and the ore it breaks drop more experience, up to double | – | – | – | – | – | – | – |
+| **Fracture** ([Occultism](Mod_Occultism.md)) | Head, blade, tip: what it kills may leave Occultism's Shattered Soul Shard, a 17% chance per level. Players, familiars and creatures Occultism bars from the shard leave none | – | [Pivot Mast](Pivot_Mast.md) head: the same for what it strikes dead | – | – | – | – | – |
 | **Fury** | Head, blade, tip: each blow lands harder and costs you a little health, stopping at the last point | – | Cutter head, wheel, bit: cuts deeper and loads the machine more | – | – | – | – | – |
 | **Felling** | Head: a log it cuts brings down the logs joined to it, each costing a point of wear | – | Cutter head, wheel, bit: the same | – | – | – | – | – |
 | **Chromatic** | Head, blade, tip, handle, grip: the part's name cycles through colors | Plate, lining, studs: the name cycles through colors | – | – | – | – | Barrel: the name cycles through colors | – |
@@ -308,5 +309,6 @@ Ways to get a rite:
 | Infinity | Reservoir |
 | Channeling | Conduct |
 | Silk Touch | Lode |
+| Fracture Soul ([Occultism](Mod_Occultism.md)) | Fracture |
 
 In Creative, the Knowledge tab holds an exact rite for every attunement.

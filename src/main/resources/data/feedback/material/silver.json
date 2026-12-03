@@ -52,6 +52,7 @@
     "smite": 1
   },
   "accepts": {
+    "raw": ["occultism:raw_silver"],
     "cluster": ["thaumaturge:cluster_silver"],
     "ingot": ["occultism:silver_ingot"],
     "nugget": ["occultism:silver_nugget"],
