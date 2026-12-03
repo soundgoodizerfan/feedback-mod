@@ -1,6 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "minecraft:item/rabbit_hide"
+    "layer0": "irons_spellbooks:item/magic_cloth",
+    "layer1": "feedback:item/radiation_lined_cloth"
   }
 }
