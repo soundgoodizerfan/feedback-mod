@@ -1,0 +1,13 @@
+{
+  "name": "Tomes",
+  "icon": "apothic_enchanting:other_tome",
+  "category": "apotheosis:enchanting/utility",
+  "flag": "apotheosis:enchanting",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The Feedback table writes on built parts, so it takes no tome to turn into a book.$(p)The tomes still worth your paper are the $(l:apotheosis:enchanting/utility/scrapping)scrapping tomes$()."
+    }
+  ]
+}

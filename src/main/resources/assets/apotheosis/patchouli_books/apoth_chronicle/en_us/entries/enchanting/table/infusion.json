@@ -1,0 +1,20 @@
+{
+  "name": "Infusion Enchanting",
+  "icon": "apothic_enchanting:infused_hellshelf",
+  "category": "apotheosis:enchanting/table",
+  "flag": "apotheosis:enchanting",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(9)Infusion$() has its own tab on the Feedback Enchanting Table.$(p)Seat any item there, then write the word $(9)infusion$() with your pen."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A clean word performs the infusion, if the room's stats meet the recipe. The cost in experience climbs with the $(eterna) it asks for. Keep your lapis."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Falter, or let the room weaken halfway, and the experience is gone. The item stays with you."
+    }
+  ]
+}

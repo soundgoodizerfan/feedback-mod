@@ -1,0 +1,18 @@
+{
+  "name": "Enchantment Types",
+  "icon": "minecraft:emerald",
+  "category": "apotheosis:enchanting/enchantments",
+  "flag": "apotheosis:enchanting",
+  "sortnum": -1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Enchantments of every color reach built gear as $(9)Attunements$(). A book of one is a $(9)rite$(), a recording your table can follow."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Some have a mirror side, reached by writing the other way. A mirror is the same force reversed, and may be a bargain rather than a gift.",
+      "title": "Mirrors"
+    }
+  ]
+}

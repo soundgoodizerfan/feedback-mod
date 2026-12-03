@@ -1,0 +1,20 @@
+{
+  "name": "Enchanting Power",
+  "icon": "minecraft:experience_bottle",
+  "category": "apotheosis:enchanting/table",
+  "flag": "apotheosis:enchanting",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Enchanting is a rite you draw with your own hand. You pick the effect, spend experience, and trace it.$(p)The room decides what your hand is allowed to do."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(eterna) gives the rite its power. Past 30, it raises the highest level an exact rite can reach, beyond what any other table allows.$(p)$(quanta) widens the band your pen must stay within. It never rolls dice."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(arcana) lets you write further past what a part can safely hold.$(p)Overload a part anyway, and it takes flaws. You have been warned."
+    }
+  ]
+}

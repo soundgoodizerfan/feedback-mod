@@ -1,0 +1,16 @@
+{
+  "name": "Item Enchantability",
+  "category": "apotheosis:enchanting/table",
+  "icon": "minecraft:golden_sword",
+  "flag": "apotheosis:enchanting",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "How much a part can hold is a matter of what it is made of. Each material has room for each of seven elements, and each part's shape and role decide what an effect does there."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Item enchantability adds nothing to it, and no rolled bonus level ever appears. Want more room? Find a better material, or push $(arcana) and accept the flaws."
+    }
+  ]
+}
