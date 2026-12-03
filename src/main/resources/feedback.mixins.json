@@ -24,7 +24,9 @@
     "goety.BrewCatalystMixin",
     "goety.GravestoneAnvilMixin",
     "malum.FurnaceRiteMixin",
-    "botania.ManaEnchanterMixin"
+    "botania.ManaEnchanterMixin",
+    "botania.ManatideBellowsMixin",
+    "thaumaturge.ArcaneBellowsMixin"
   ],
   "client": [
     "AdapterRenderMixin",
