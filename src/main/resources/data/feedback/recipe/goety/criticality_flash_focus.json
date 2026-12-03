@@ -1,0 +1,46 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    }
+  ],
+  "type": "goety:ritual",
+  "ritual_type": "goety:craft",
+  "craftType": "magic",
+  "activation_item": {
+    "item": "goety:empty_focus"
+  },
+  "soulCost": 120,
+  "duration": 20,
+  "ingredients": [
+    {
+      "item": "feedback:uraninite_dust"
+    },
+    {
+      "item": "feedback:uraninite_dust"
+    },
+    {
+      "item": "feedback:uraninite_dust"
+    },
+    {
+      "item": "feedback:uraninite_dust"
+    },
+    {
+      "item": "feedback:lead_plate"
+    },
+    {
+      "item": "feedback:uranium_glass_block"
+    },
+    {
+      "item": "feedback:uranium_glass_block"
+    },
+    {
+      "item": "goety:magic_emerald"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:criticality_flash_focus"
+  }
+}

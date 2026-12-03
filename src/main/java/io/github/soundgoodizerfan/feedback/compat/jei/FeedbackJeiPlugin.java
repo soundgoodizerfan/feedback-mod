@@ -631,6 +631,10 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, FItems.TAINT_GLAZE.get(), "taint_glaze");
         net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(io.github.soundgoodizerfan.feedback.Feedback.id("uranium_glass_block"))
                 .ifPresent(item -> info(registration, item, "uranium_glass_block"));
+        // The spell guns, Iron's nuclear gear and the Goety foci: those another mod's types make exist only with it, so they are looked up by id.
+        for (String id : java.util.List.of("source_tuner", "field_manipulator", "soul_channeler", "spellbook", "staff", "radiation_lined_cloth", "nuclear_rune", "nuclear_upgrade_orb", "alpha_dart_focus", "beta_spray_focus", "gamma_lance_focus", "neutron_bolt_focus", "criticality_flash_focus", "fallout_cloud_focus", "chain_reaction_focus", "meltdown_focus", "fission_bomb_focus", "decay_ward_focus", "half_life_focus", "irradiated_husk_focus", "cherenkov_step_focus", "dosimeter_focus", "gravedigger_focus", "hellforge_focus", "fang_hammer_focus", "quench_focus", "assay_focus", "bellows_focus", "dynamo_focus", "compost_focus", "siphon_focus", "relay_focus"))
+            net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(io.github.soundgoodizerfan.feedback.Feedback.id(id))
+                    .ifPresent(item -> info(registration, item, id));
         info(registration, FItems.LEVITATION_SLEEVE.get(), "levitation_sleeve");
         info(registration, FItems.COUPLING_SLEEVE.get(), "coupling_sleeve");
         info(registration, FModular.GAS_TANK.get(), "gas_tank");

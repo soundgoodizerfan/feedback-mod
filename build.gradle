@@ -120,6 +120,16 @@ if (issJar.exists()) {
     logger.warn('\n!!! libs/irons_spellbooks.jar MISSING: this build has NO Iron\'s Spells integration (stagger cancels casts, ward gauge).\n')
 }
 
+// Goety, for compat/goety/api (the spell gun's soul channeler and Feedback's foci). Compile-only against a local copy of the release jar in libs/
+// (git-ignored, never committed, never in our jar); the rest of compat/goety names its classes by string and needs no jar.
+def goetyJar = file('libs/goety.jar')
+if (goetyJar.exists()) {
+    dependencies { compileOnly files(goetyJar) }
+} else {
+    sourceSets.main.java.exclude 'io/github/soundgoodizerfan/feedback/compat/goety/api/**'
+    logger.warn('\n!!! libs/goety.jar MISSING: this build has NO Goety spells (foci, soul channeler casting).\n')
+}
+
 // Mods we want present in the dev client but never in our jar and never in our
 // published dependencies. FML in a dev run does not scan the runtime classpath for
 // mods, so putting them on it does nothing -- they have to land in the run's mods

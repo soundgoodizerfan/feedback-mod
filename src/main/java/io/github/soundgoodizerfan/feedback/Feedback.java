@@ -113,8 +113,15 @@ public class Feedback {
         // Goety's events and soul interface: by class name and method handle, so nothing of it is linked (compat/goety).
         io.github.soundgoodizerfan.feedback.compat.goety.GoetyRegistry.register(modBus);
         io.github.soundgoodizerfan.feedback.compat.malum.MalumRegistry.register(modBus);
-        if (net.neoforged.fml.ModList.get().isLoaded("goety"))
+        if (net.neoforged.fml.ModList.get().isLoaded("goety")) {
             io.github.soundgoodizerfan.feedback.compat.goety.GoetyHooks.init();
+            // The foci and the soul channeler need Goety's types: compile-only, so left out of a build made without its jar.
+            try {
+                Class.forName("io.github.soundgoodizerfan.feedback.compat.goety.api.GoetyApi").getMethod("init", IEventBus.class).invoke(null, modBus);
+            } catch (ReflectiveOperationException | LinkageError e) {
+                LOGGER.warn("Goety is present but its spells could not be registered: {}", e.toString());
+            }
+        }
 
         if (net.neoforged.fml.ModList.get().isLoaded("malum"))
             io.github.soundgoodizerfan.feedback.compat.malum.MalumCompat.initCommon();

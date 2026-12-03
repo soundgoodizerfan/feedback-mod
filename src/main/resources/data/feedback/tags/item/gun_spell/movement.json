@@ -1,0 +1,37 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "feedback:cherenkov_step_focus",
+      "required": false
+    },
+    {
+      "id": "goety:blink_focus",
+      "required": false
+    },
+    {
+      "id": "goety:end_walk_focus",
+      "required": false
+    },
+    {
+      "id": "goety:launch_focus",
+      "required": false
+    },
+    {
+      "id": "goety:leaping_focus",
+      "required": false
+    },
+    {
+      "id": "goety:grapple_focus",
+      "required": false
+    },
+    {
+      "id": "goety:recall_focus",
+      "required": false
+    },
+    {
+      "id": "goety:charge_focus",
+      "required": false
+    }
+  ]
+}
