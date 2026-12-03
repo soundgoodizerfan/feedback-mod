@@ -27,6 +27,7 @@ A **band** is a range an axis sits in. Armor and weapon parts have axes you aim 
 |  | Width | narrow up to 3 cm, normal up to 5.5 cm, wide over 5.5 cm |
 |  | Tines | single up to 1, forked up to 2, trident up to 3, pitchfork over 3 |
 |  | Barb | unbarbed up to 0, barbed up to 2, hooked over 2 |
+| Staff rod | Length | wand up to 70 cm, staff up to 140 cm, greatstaff over 140 cm |
 | Haft | Sticks | short one, long two, pole three or more |
 | Axe head | Edge length | short up to 7.5 cm, normal up to 12.5 cm, long over 12.5 cm |
 |  | Head size | small up to 10.5 cm, normal up to 17.5 cm, large over 17.5 cm |
