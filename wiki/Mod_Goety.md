@@ -16,6 +16,15 @@ Goety's forge, magic and geoturgy rituals count Feedback's [furnaces](Furnaces.m
 - A **Witch's Cauldron** works over any [heat](Heat.md#fire-temperature) that reaches it and boils water (**100 Tu**).
 - A **Burrowing** spell with Burning (the **Heat** attunement) puts **900 Tu** on what it digs, and the drops come out hot. A drop that cooks or smelts into an item at that heat comes out as the product, and one whose [process](Heat.md#processes) is ruined by that heat comes out [ruined](Heat.md#failed-batches). Other drops keep their form, including ores that smelt into a molten metal.
 
+## Cooking servants
+
+The Crusher Servant and the Vindicator Chef work at a [Campfire](Campfire.md), soul campfire, [Firebox](Firebox.md) or [Hearth](Hearth.md). Vanilla and Feedback furnaces are outside their work.
+
+- They cook food, and work a [process](Heat.md#processes) that turns one item into one item with heat as its only condition. Processes that melt an item into a fluid are outside their work.
+- The fire's [temperature](Heat.md#fire-temperature) has to reach the process. An item the fire cannot reach comes back unchanged.
+- Their work does not spoil items.
+- Lighting and fueling the fire is up to you.
+
 ## Materials and perks
 
 | Material | Used for | Perks |

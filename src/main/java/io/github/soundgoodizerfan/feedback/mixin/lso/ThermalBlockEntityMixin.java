@@ -17,6 +17,8 @@ import org.spongepowered.asm.mixin.injection.Coerce;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -36,6 +38,15 @@ public abstract class ThermalBlockEntityMixin implements HeatSource {
     @Inject(method = "serverTick", at = @At("TAIL"), require = 0)
     private static void feedback$radiate(Level level, BlockPos pos, BlockState state, @Coerce BlockEntity self, CallbackInfo ci) {
         ForeignHeat.radiate(self);
+    }
+
+    /** The way the block faces: the upper half of the block itself stands where an upward source would put its full heat. */
+    @Override
+    public Direction heatFacing() {
+        for (var property : ((BlockEntity) (Object) this).getBlockState().getProperties())
+            if (property instanceof DirectionProperty facing && property.getName().equals("facing"))
+                return ((BlockEntity) (Object) this).getBlockState().getValue(facing);
+        return Direction.UP;
     }
 
     @Override

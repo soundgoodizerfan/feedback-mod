@@ -17,3 +17,7 @@ Every recipe needs one [treatise](Treatise.md) volume held:
 | Experience III | Everlasting Beef, Warp Drive |
 
 Night Vision Goggles, the Universal Attractor, the Helium Flamingo and the Warp Drive each also take a [circuit](Basic_Electronic_Circuit.md). The Eternal Steak is built from an Everlasting Beef.
+
+## Pickaxe Heater
+
+The Pickaxe Heater puts **900 Tu** on the drops of a mined ore, and they come out hot. A drop that smelts into an item at that heat comes out as the product, and one whose [process](Heat.md#processes) is ruined by that heat comes out [ruined](Heat.md#failed-batches). Other drops keep their form, including most metal ores, which smelt into a molten metal.
