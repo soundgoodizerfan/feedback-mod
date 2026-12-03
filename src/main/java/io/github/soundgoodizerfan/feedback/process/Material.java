@@ -637,14 +637,18 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
      * @param density   liquid density -- slag floats off a heavier melt.
      * @param shearThickening how much its viscosity multiplies by at the reference flow ({@code FTuning.SHEAR_REFERENCE_MB_PER_TICK}):
      *                  0 is Newtonian (water), above 0 it stiffens the faster it is pushed (cornstarch in water; soul oil).
+     * @param immiscible materials this one will not dissolve in as a liquid; either side naming the other is enough. An off-ratio mix
+     *                  holding such a pair settles into layers ({@link AlloyMix#layers}).
      */
-    public record Molten(Optional<Float> viscosity, Optional<Density> density, Optional<Float> shearThickening) {
-        static final Molten NONE = new Molten(Optional.empty(), Optional.empty(), Optional.empty());
+    public record Molten(Optional<Float> viscosity, Optional<Density> density, Optional<Float> shearThickening,
+                         java.util.List<ResourceLocation> immiscible) {
+        static final Molten NONE = new Molten(Optional.empty(), Optional.empty(), Optional.empty(), java.util.List.of());
 
         static final Codec<Molten> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 Codec.FLOAT.optionalFieldOf("viscosity").forGetter(Molten::viscosity),
                 Units.codec(Density::new).optionalFieldOf("density").forGetter(Molten::density),
-                Codec.floatRange(0f, Float.MAX_VALUE).optionalFieldOf("shear_thickening").forGetter(Molten::shearThickening)
+                Codec.floatRange(0f, Float.MAX_VALUE).optionalFieldOf("shear_thickening").forGetter(Molten::shearThickening),
+                ResourceLocation.CODEC.listOf().optionalFieldOf("immiscible", java.util.List.of()).forGetter(Molten::immiscible)
         ).apply(instance, Molten::new));
     }
 

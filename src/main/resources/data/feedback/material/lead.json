@@ -30,6 +30,14 @@
     "abrasiveness": 0
   },
   "molten": {
+    "immiscible": [
+      "feedback:zinc",
+      "feedback:aluminium",
+      "feedback:iron",
+      "feedback:cast_iron",
+      "feedback:wrought_iron",
+      "feedback:steel"
+    ],
     "viscosity": 2.6,
     "density": 10.66,
     "shear_thickening": 0

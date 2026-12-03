@@ -141,7 +141,9 @@ public class SmelteryControllerBlockEntity extends ThermalVesselCore implements 
 
     /** Fraction of the melt tank filled, for the picture of it. */
     public float fill() {
-        return tank.getCapacity() <= 0 ? 0f : tank.getFluidAmount() / (float) tank.getCapacity();
+        // The tank shows only the top of a layered melt; the pit stands as high as everything in it.
+        int held = ledgerHeld() ? tank.getCapacity() - freeSpace() : tank.getFluidAmount();
+        return tank.getCapacity() <= 0 ? 0f : held / (float) tank.getCapacity();
     }
 
     private void rescan() {
@@ -394,6 +396,12 @@ public class SmelteryControllerBlockEntity extends ThermalVesselCore implements 
         if (temperature >= ThermalTuning.CONTACT_PAIN_TU.value() && fill() > 0f)
             for (LivingEntity inside : level.getEntitiesOfClass(LivingEntity.class, pit))
                 HotContact.burn(inside, new Tu(temperature));
+    }
+
+    /** How many mB of melt lie under the middle of the wall cell at world height {@code y}. */
+    int heightMb(int y) {
+        float share = (y + 0.5f - boxMin.getY()) / (boxMax.getY() - boxMin.getY() + 1);
+        return Math.max(0, (int) (share * tank.getCapacity()));
     }
 
     /** World height of the melt's surface, or the floor when the pit is dry. */

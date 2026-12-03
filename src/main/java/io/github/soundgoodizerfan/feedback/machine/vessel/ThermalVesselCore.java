@@ -346,8 +346,21 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
     /** Keeps the ledger in step with what a mold just took out of the tank. */
     @Override
     public void onDrained(FluidStack drained) {
-        alloy.remove(drained.getAmount());
+        alloy.remove(drained.getFluid(), drained.getAmount(), freeFall());
         refreshTank();
+    }
+
+    /** The settled layers of the melt, bottom first; empty unless it stands in two or more. A layer no row names is an empty fluid with an amount of 1 or more. */
+    public java.util.List<io.github.soundgoodizerfan.feedback.process.AlloyMix.Layer> meltLayers() {
+        var layers = alloy.layers(freeFall());
+        return layers.size() > 1 ? layers : java.util.List.of();
+    }
+
+    /** What an outlet {@code at} mB up the tank would take from a layered melt, up to {@code max}, at the melt's heat. */
+    public FluidStack meltAt(int at, int max) {
+        FluidStack layer = alloy.at(at, freeFall());
+        return layer.isEmpty() ? layer
+                : io.github.soundgoodizerfan.feedback.core.thermal.FluidHeat.stamp(layer.copyWithAmount(Math.min(max, layer.getAmount())), tank.temperature().value());
     }
 
     /** Millibuckets the ledger can still take. */
@@ -399,7 +412,7 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
     /** The tank shows what the ledger resolves to; a vessel whose ledger is empty leaves a foreign fluid in the tank alone. */
     protected void refreshTank() {
         if (alloy.amount() > 0) {
-            tank.setFluid(alloy.resolve(freeFall()));
+            tank.setFluid(alloy.top(freeFall()));
             ledgerOwned = true;
         } else if (ledgerOwned) {
             tank.setFluid(FluidStack.EMPTY);
@@ -711,7 +724,7 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
             // A metal dust melting in air above its oxidation point loses a share to oxide.
             FluidStack result = meltPour(process, first);
             int overflow = alloy.amount() + result.getAmount() - tank.getCapacity();
-            if (overflow > 0 && alloy.resolve(freeFall()).isEmpty())
+            if (overflow > 0 && alloy.top(freeFall()).isEmpty())
                 alloy.remove(Math.min(overflow, alloy.amount()));
             alloy.add(result.getFluid(), Math.min(result.getAmount(), tank.getCapacity() - alloy.amount()));
             // A melt with a hold has paid its latent heat tick by tick (advance); one with none owes it now, drawn over the next ticks.

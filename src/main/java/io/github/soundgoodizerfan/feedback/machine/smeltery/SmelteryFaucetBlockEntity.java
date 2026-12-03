@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.smeltery;
 
+import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.process.MeltReceiver;
 import io.github.soundgoodizerfan.feedback.registry.FBlockEntities;
 
@@ -38,7 +39,10 @@ public class SmelteryFaucetBlockEntity extends BlockEntity {
             return;
         SmelteryControllerBlockEntity smeltery = formed.get();
         var tank = smeltery.getTank();
-        FluidStack offered = tank.drain(SmelteryTuning.FAUCET_MB, IFluidHandler.FluidAction.SIMULATE);
+        // A melt that has settled in layers gives the drain whatever stands at its height in the wall.
+        boolean layered = !smeltery.meltLayers().isEmpty();
+        FluidStack offered = layered ? smeltery.meltAt(smeltery.heightMb(drain.getBlockPos().getY()), SmelteryTuning.FAUCET_MB)
+                : tank.drain(SmelteryTuning.FAUCET_MB, IFluidHandler.FluidAction.SIMULATE);
         if (offered.isEmpty())
             return;
         BlockPos target = worldPosition.below();
@@ -53,7 +57,12 @@ public class SmelteryFaucetBlockEntity extends BlockEntity {
             pouring = false;
             return;
         }
-        smeltery.onDrained(tank.drain(took, IFluidHandler.FluidAction.EXECUTE));
+        if (layered) {
+            smeltery.onDrained(offered.copyWithAmount(took));
+            Feedback.LOGGER.debug("Smeltery drain at y {} drew {} mB of {} from {} layers", drain.getBlockPos().getY(), took,
+                    offered.getFluid().getFluidType().getDescriptionId(), smeltery.meltLayers().size());
+        } else
+            smeltery.onDrained(tank.drain(took, IFluidHandler.FluidAction.EXECUTE));
         if (level instanceof ServerLevel server) {
             // A stream, not a drop: a falling line from the spout to the pool, a flash where it lands, and its sound.
             double x = worldPosition.getX() + 0.5 - out.getStepX() * 0.12, z = worldPosition.getZ() + 0.5 - out.getStepZ() * 0.12;

@@ -80,6 +80,10 @@ public final class MaterialDescription {
         m.molten().viscosity().ifPresent(v -> row(out, 3, "viscosity", num(v) + "x water"));
         m.molten().density().ifPresent(v -> row(out, 3, "melt_density", num(v.muPerMb()) + " Mu/mB"));
         m.molten().shearThickening().filter(v -> v > 0f).ifPresent(v -> row(out, 3, "shear_thickening", "x" + num(1f + v) + " at full flow"));
+        if (!m.molten().immiscible().isEmpty())
+            row(out, 3, "immiscible", m.molten().immiscible().stream()
+                    .map(other -> Component.translatable("material." + other.getNamespace() + "." + other.getPath()).getString())
+                    .collect(java.util.stream.Collectors.joining(", ")));
 
         Material.Separation s = m.separation();
         row(out, 4, "magnet", s.magnetic() ? Component.translatable("screen.feedback.probe.pulled").getString() + ", " + percent(s.magnetism()) + " of iron"

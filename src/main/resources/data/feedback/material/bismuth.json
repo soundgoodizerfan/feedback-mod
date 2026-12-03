@@ -26,6 +26,10 @@
     "abrasiveness": 0.0
   },
   "molten": {
+    "immiscible": [
+      "feedback:zinc",
+      "feedback:aluminium"
+    ],
     "viscosity": 1.6,
     "density": 10.05,
     "shear_thickening": 0

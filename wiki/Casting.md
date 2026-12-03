@@ -116,11 +116,32 @@ Melt two metals into the **same crucible or furnace** in the right proportions a
 | **Lead-aluminum alloy** | about 90% aluminum, 10% lead (86 to 94% aluminum; **only in free fall**, see below) |
 | **Redstone-chromium** | about 1 part chromium to 1 part molten redstone (each 40 to 60%) |
 
-The ratio has some leeway, but not much. If the mix is **off**, the tank looks **empty**. The metal stays in the tank, and nothing pours. **Add more of whichever metal is short** to bring it back into range.
+The ratio has some leeway, but not much. If the mix is **off**, the tank looks **empty**. The metal stays in the tank, and nothing pours. **Add more of whichever metal is short** to bring it back into range. An off mix holding metals that will not dissolve in each other settles into [layers](#layered-melts).
 
 JEI's *Mixing* card lists every alloy with the share of each metal it needs, and both crucibles are catalysts of that card.
 
 [Furnaces](Furnaces.md) share the tank, so copper and tin make bronze in a furnace as in a crucible.
+
+### Layered melts
+
+Some pairs of metals will not dissolve in each other:
+
+| Metal | Will not mix with |
+| --- | --- |
+| Lead | zinc, aluminum, pure iron, cast iron, wrought iron, steel |
+| Bismuth | zinc, aluminum |
+| Cadmium | aluminum |
+| Silver | pure iron, cast iron, wrought iron, steel |
+| Magnesium | pure iron, cast iron, wrought iron, steel |
+
+When a melt matches no alloy and holds such a pair, it settles into **layers**, the densest melt at the bottom ([melt density](Materials.md#heat-and-other-figures)). This happens in any heated vessel with a melt: a [Crucible](Crucible.md), a [furnace](Furnaces.md), a [Smeltery](Smeltery.md).
+
+- Metals that dissolve in each other share a layer. One that dissolves in either side of a pair joins the side with the larger share.
+- A layer of one metal pours as that metal. A layer of several pours as their alloy if the ratio matches one. Otherwise it is an **Unnamed mix** and pours nothing.
+- A pour, a mold or a bucket takes the **top layer**. Once that is gone, the one under it is on top. A [Smeltery Drain](Smeltery.md#drain) takes the layer at its own height.
+- Suspended [solids](#solids-stirred-into-a-melt) stay with the largest layer.
+
+A mix that matches an alloy stays whole. In free fall in the [Gap](The_Gap.md#living-in-it) nothing layers.
 
 ### Solids stirred into a melt
 
@@ -128,7 +149,7 @@ Some mixtures carry a **dispersed solid**: a part that stays solid at the pour. 
 
 ### Free-fall casting
 
-Lead-aluminum alloy resolves only in a vessel standing in the [Gap](The_Gap.md#living-in-it). On the ground the heavier lead sinks out of the aluminum and the melt resolves to nothing, as an off-ratio mix does; where nothing sinks the two stay mixed. JEI's *Mixing* card notes "Only in free fall".
+Lead-aluminum alloy resolves only in a vessel standing in the [Gap](The_Gap.md#living-in-it). On the ground the two settle into [layers](#layered-melts), aluminum on top of lead. JEI's *Mixing* card notes "Only in free fall".
 
 ### Liquid metals
 

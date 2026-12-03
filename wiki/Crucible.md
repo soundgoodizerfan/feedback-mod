@@ -43,7 +43,7 @@ A built crucible is drawn as a plain square box with straight vertical walls, a 
 - **Right-click with an empty hand** to open its screen. Its item slots are in rows of three, beside a heat gauge and a tank gauge. Inputs and finished products share the slots: a product lands in a free slot.
 - The **heat gauge** is banded in the same ten bands as the glow of a Thermal Vessel; hover it to read the temperature in Tu.
 - Each charge has [its own temperature](Heat.md#warming-in-a-vessel). Its tooltip also says [what it is doing](Heat.md#what-each-piece-is-doing). Slots holding glowing stock shine with a faint bloom in the glow color of that item's heat, and sparks lift off them, more of them the hotter the item. The chamber gives off a soft, flickering halo as it heats. Once the crucible is above 480 Tu, bubbles rise in the melt in the tank. With reduce motion on, the sparks and bubbles do not appear.
-- The **tank gauge** is filled in the melt's color, which shines toward the glow color as the crucible heats; hover it to see the fluid and its amount in ingots. Molds fill from the tank.
+- The **tank gauge** is filled in the melt's color, which shines toward the glow color as the crucible heats; hover it to see the fluid and its amount in ingots. A [layered melt](Casting.md#layered-melts) is drawn as up to four bands of color, and the tooltip lists the layers top first with the ingots in each. Molds fill from the tank, taking the top layer.
 - Items taken out of a slot come out **at the temperature they have reached** and start cooling at once. Ingots taken a click apart differ by a few Tu and do not stack on their own. **Right-click** one held on the cursor onto the other in any inventory or container to merge them at their [average heat](Heat.md#merging-heated-stacks).
 
 Whatever is inside warms toward the crucible's temperature, and items change according to the temperature they are held at (see JEI's *Thermal process* pages).
@@ -54,7 +54,7 @@ Put in the ingredients and hold the temperature inside the band. For example, an
 
 ### Melting
 
-Ores, raw metal and every form a metal comes in (nugget, ingot, plate, rod, foil, wire, block and the rest) melt into the crucible's **tank** once they're hot enough. Fill a [mold](Casting.md#molds) by right-clicking the crucible with it, or set the crucible above a [Casting Basin](Casting.md#casting-basin) to pour into molds there. Melt two metals in the right proportions and you get an alloy. See [Casting and Alloys](Casting.md).
+Ores, raw metal and every form a metal comes in (nugget, ingot, plate, rod, foil, wire, block and the rest) melt into the crucible's **tank** once they're hot enough. Fill a [mold](Casting.md#molds) by right-clicking the crucible with it, or set the crucible above a [Casting Basin](Casting.md#casting-basin) to pour into molds there. Melt two metals in the right proportions and you get an alloy. Some off-ratio mixes settle into [layers](Casting.md#layered-melts). See [Casting and Alloys](Casting.md).
 
 Each form pours back the volume it holds: a nugget 16 mB, an ingot 144 mB, a block 1296 mB, and plates, rods and the like by their own size. A bigger piece takes longer to melt through. Scrap, swarf, dust and a whole made part melt back too. Swarf pours nine tenths of its volume (a part of metal filed down at a bench sheds it, and so do the [Lathe](Lathe.md) and other cutting machines); a whole made part pours nineteen twentieths of the metal it holds, a filed part less.
 
