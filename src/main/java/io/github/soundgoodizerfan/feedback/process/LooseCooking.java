@@ -64,6 +64,19 @@ public final class LooseCooking {
         return best;
     }
 
+    private static String key(ThermalProcess row) {
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(row.result().getItem()).toString();
+    }
+
+    /** The row {@code stack} runs loose that makes {@code made}, or null. */
+    private static ThermalProcess making(Level level, ItemStack stack, String made) {
+        for (List<ThermalProcess> rows : List.of(ThermalProcessTable.get().entries(), VanillaFallback.rowsFor(level, stack)))
+            for (ThermalProcess row : rows)
+                if (runsLoose(row) && row.inputs().get(0).test(stack) && key(row).equals(made))
+                    return row;
+        return null;
+    }
+
     /** Counts what {@code stack} has cooked since its stamp, or since it was last counted, up to now. Server only; never changes the item. */
     public static void bank(ItemStack stack, Level level) {
         if (level.isClientSide || stack.isEmpty())
@@ -88,15 +101,28 @@ public final class LooseCooking {
                 float span = (float) hot / steps;
                 for (int i = 0; i < steps; i++)
                     Cooking.warm(stack, food.get(), Heat.cooled(start, from - heatedAt + span * (i + 0.5f), rate, ambient), span, level);
-                float done = Cooking.state(stack, food.get()).cook() >= 1f ? 1f : 0f;
-                stack.set(FDataComponents.LOOSE_COOK.get(), new LooseCook(done, stamped, now));
+                // A food keeps its progress in its own state, so the stamp moves up to now and no share is left to part it from its twins.
+                stack.set(FDataComponents.TEMPERATURE.get(), Heat.cooled(start, now - heatedAt, rate, ambient).value());
+                stack.set(FDataComponents.HEATED_AT.get(), now);
+                var cooked = food.get().cooked();
+                if (cooked.isPresent() && !stack.is(cooked.get()) && Cooking.state(stack, food.get()).cook() >= 1f)
+                    stack.set(FDataComponents.LOOSE_COOK.get(), new LooseCook(1f, stamped, now, ""));
             }
             return;
         }
         Tu peak = Heat.cooled(start, from - heatedAt, rate, ambient);
-        ThermalProcess row = row(level, stack, peak);
-        if (row == null || had != null && had.done() >= 1f)
+        if (had != null && had.done() >= 1f)
             return;
+        ThermalProcess row = row(level, stack, peak);
+        // Too cold to prefer any row: the one already being worked is the one that slips back.
+        if (had != null && (row == null || row.suitability(peak) <= 0f)) {
+            ThermalProcess worked = making(level, stack, had.made());
+            row = worked != null ? worked : row;
+        }
+        if (row == null)
+            return;
+        if (had != null && !had.made().equals(key(row)))
+            had = null;
         long hot = hotTicks(start, row.minTemperature(), rate, from - heatedAt, now - from);
         float done = had == null ? 0f : had.done();
         float best = had == null ? 0f : had.peak();
@@ -124,7 +150,7 @@ public final class LooseCooking {
         if (done <= 0f)
             stack.remove(FDataComponents.LOOSE_COOK.get());
         else
-            stack.set(FDataComponents.LOOSE_COOK.get(), new LooseCook(done, best, now));
+            stack.set(FDataComponents.LOOSE_COOK.get(), new LooseCook(done, best, now, key(row)));
     }
 
     /** Before two stacks merge: both take the lesser share cooked, as item history that stacks takes the worst. */
@@ -133,13 +159,13 @@ public final class LooseCooking {
         bank(b, level);
         LooseCook left = a.get(FDataComponents.LOOSE_COOK.get());
         LooseCook right = b.get(FDataComponents.LOOSE_COOK.get());
-        if (left == null || right == null) {
+        if (left == null || right == null || !left.made().equals(right.made())) {
             a.remove(FDataComponents.LOOSE_COOK.get());
             b.remove(FDataComponents.LOOSE_COOK.get());
             return;
         }
         LooseCook less = left.done() <= right.done() ? left : right;
-        LooseCook both = new LooseCook(less.done(), less.peak(), level.getGameTime());
+        LooseCook both = new LooseCook(less.done(), less.peak(), level.getGameTime(), less.made());
         a.set(FDataComponents.LOOSE_COOK.get(), both);
         b.set(FDataComponents.LOOSE_COOK.get(), both);
     }
@@ -170,8 +196,10 @@ public final class LooseCooking {
         if (food.isPresent()) {
             var cooked = food.get().cooked();
             var state = Cooking.state(stack, food.get());
-            if (state.cook() < 1f || cooked.isEmpty() || stack.is(cooked.get()))
+            if (state.cook() < 1f || cooked.isEmpty() || stack.is(cooked.get())) {
+                stack.remove(FDataComponents.LOOSE_COOK.get());
                 return same;
+            }
             ItemStack out = stack.transmuteCopy(cooked.get(), stack.getCount());
             out.remove(FDataComponents.LOOSE_COOK.get());
             Cooking.apply(out, food.get(), state);
@@ -179,8 +207,8 @@ public final class LooseCooking {
         }
         if (cook.done() < 1f)
             return same;
-        Tu peak = new Tu(cook.peak());
-        ThermalProcess row = row(level, stack, peak);
+        Tu peak = cook.peakTu();
+        ThermalProcess row = making(level, stack, cook.made());
         if (row == null) {
             stack.remove(FDataComponents.LOOSE_COOK.get());
             return same;

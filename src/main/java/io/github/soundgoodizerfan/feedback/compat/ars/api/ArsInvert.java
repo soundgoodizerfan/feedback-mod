@@ -41,6 +41,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
@@ -100,6 +102,13 @@ final class ArsInvert {
         }
     }
 
+    /** Whether a harmful working may touch {@code victim}: another player only where the server and teams allow it. */
+    static boolean fair(Level level, LivingEntity shooter, Entity victim) {
+        if (!(victim instanceof Player target) || victim == shooter || !(shooter instanceof Player caster))
+            return true;
+        return level.getServer().isPvpAllowed() && caster.canHarmPlayer(target);
+    }
+
     private static final Map<AbstractEffect, Reverse> TABLE = new IdentityHashMap<>();
     private static final ResourceLocation HEAVY = Feedback.id("inverted_slowfall");
 
@@ -134,7 +143,7 @@ final class ArsInvert {
         TABLE.put(EffectExplosion.INSTANCE, c -> {
             gather(c, 0.9 * c.power());
             for (Entity victim : around(c))
-                if (victim instanceof LivingEntity living && living != c.shooter())
+                if (victim instanceof LivingEntity living && living != c.shooter() && fair(c.level(), c.shooter(), living))
                     living.hurt(c.level().damageSources().explosion(null, c.shooter()), (float) (6 * c.power()));
         });
         TABLE.put(EffectWindburst.INSTANCE, c -> gather(c, 0.7 * c.power()));
@@ -215,7 +224,9 @@ final class ArsInvert {
         }
         for (BlockPos pos : c.blocks()) {
             BlockState state = c.level().getBlockState(pos);
+            // Only a block a piston could push whole: a door, bed or tall plant would come apart and drop twice.
             if (state.isAir() || !state.getFluidState().isEmpty() || state.hasBlockEntity() || state.getDestroySpeed(c.level(), pos) < 0
+                    || state.getPistonPushReaction() != PushReaction.NORMAL || state.hasProperty(BlockStateProperties.EXTENDED)
                     || !c.allowed(pos))
                 continue;
             FallingBlockEntity falling = FallingBlockEntity.fall(c.level(), pos, state);
@@ -260,7 +271,7 @@ final class ArsInvert {
             BlockState state = c.level().getBlockState(pos);
             if (state.is(BlockTags.ICE) && c.allowed(pos))
                 c.level().setBlockAndUpdate(pos, c.level().dimensionType().ultraWarm() ? Blocks.AIR.defaultBlockState() : Blocks.WATER.defaultBlockState());
-            else if (state.is(Blocks.OBSIDIAN) && c.stats().getAmpMultiplier() >= 2 && c.allowed(pos))
+            else if (state.is(Tags.Blocks.OBSIDIANS) && c.stats().getAmpMultiplier() >= 2 && c.allowed(pos))
                 c.level().setBlockAndUpdate(pos, Blocks.LAVA.defaultBlockState());
         }
     }
@@ -279,13 +290,14 @@ final class ArsInvert {
     /** Takes one effect off the target into a glass bottle from the caster's pack. */
     private static void draw(Cast c) {
         LivingEntity from = c.living();
-        if (from == null || !(c.shooter() instanceof Player player) || from.getActiveEffects().isEmpty())
+        if (from == null || !(c.shooter() instanceof Player player) || !fair(c.level(), player, from) || from.getActiveEffects().isEmpty())
             return;
         int slot = player.getInventory().findSlotMatchingItem(new ItemStack(Items.GLASS_BOTTLE));
         if (slot < 0)
             return;
         MobEffectInstance taken = new MobEffectInstance(from.getActiveEffects().iterator().next());
-        from.removeEffect(taken.getEffect());
+        if (!from.removeEffect(taken.getEffect()))
+            return;
         player.getInventory().getItem(slot).shrink(1);
         ItemStack bottle = new ItemStack(Items.POTION);
         bottle.set(DataComponents.POTION_CONTENTS,

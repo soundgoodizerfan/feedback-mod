@@ -74,8 +74,6 @@ final class ArsWorkings {
 
     private static final String SIPHON = "feedback_siphon";
     private static final String MIASMA = "feedback_miasma";
-    /** A body left over this by a siphon catches; under it, one that lost heat freezes. */
-    private static final float BURNS_TU = 60f;
 
     private ArsWorkings() {
     }
@@ -92,11 +90,8 @@ final class ArsWorkings {
         return (float) Math.max(0.25, 1 + c.stats().getDurationMultiplier());
     }
 
-    /** Whether a harmful working may touch {@code victim}: another player only where the server and teams allow it. */
     private static boolean fair(ArsInvert.Cast c, Entity victim) {
-        if (!(victim instanceof Player target) || victim == c.shooter() || !(c.shooter() instanceof Player caster))
-            return true;
-        return c.level().getServer().isPvpAllowed() && caster.canHarmPlayer(target);
+        return ArsInvert.fair(c.level(), c.shooter(), victim);
     }
 
     /** What the cast touches among the living: the struck one, and with AOE (or a struck block) those about it. */
@@ -149,9 +144,10 @@ final class ArsWorkings {
             here.put("pos", NbtUtils.writeBlockPos(struck(c)));
         else if (c.entity() != null)
             here.putUUID("entity", c.entity().getUUID());
+        here.putString("dim", c.level().dimension().location().toString());
         here.putLong("until", c.level().getGameTime() + 600);
         CompoundTag marked = memory.getCompound(SIPHON);
-        if (marked.isEmpty() || marked.getLong("until") < c.level().getGameTime()) {
+        if (marked.isEmpty() || marked.getLong("until") < c.level().getGameTime() || !marked.getString("dim").equals(here.getString("dim"))) {
             memory.put(SIPHON, here);
             say(c, "feedback.ars.siphon.marked");
             return;
@@ -185,7 +181,7 @@ final class ArsWorkings {
         if (pos != null) {
             if (c.level().getBlockEntity(pos) instanceof ThermalBody body)
                 return body.getTemperature().value();
-            return c.level().getFluidState(pos).is(net.minecraft.tags.FluidTags.LAVA) ? 1200f : null;
+            return c.level().getFluidState(pos).is(net.minecraft.tags.FluidTags.LAVA) ? ArsTuning.LAVA_TU.value() : null;
         }
         Entity entity = entityOf(c, tag);
         if (entity instanceof ItemEntity drop)
@@ -216,7 +212,7 @@ final class ArsWorkings {
             ItemHeat.set(stack, new Tu(tu), c.level());
             drop.setItem(stack);
         } else if (entity instanceof LivingEntity living) {
-            if (tu > BURNS_TU)
+            if (tu > ArsTuning.BURNS_TU.value())
                 living.igniteForSeconds(5);
             else {
                 living.clearFire();
@@ -294,8 +290,9 @@ final class ArsWorkings {
             return;
         float kick = scaled(c, 48f);
         boolean brake = InvertAugment.on(c.stats());
+        var kicked = new java.util.HashSet<>();
         for (BlockPos pos : c.blocks())
-            if (c.level().getBlockEntity(pos) instanceof RotationMember member && member.getNetwork() != null) {
+            if (c.level().getBlockEntity(pos) instanceof RotationMember member && member.getNetwork() != null && kicked.add(member.getNetwork())) {
                 float rpm = member.getNetwork().getCurrentRpm().value();
                 float way = rpm < 0 ? -1f : 1f;
                 float next = brake ? way * Math.max(0f, Math.abs(rpm) - kick) : rpm + way * kick;
@@ -508,7 +505,7 @@ final class ArsWorkings {
 
     static void shroud(ArsInvert.Cast c) {
         if (c.level() instanceof ServerLevel level)
-            Shroud.raise(level, c.at(), 2f + wide(c), Math.round(200 * duration(c)), InvertAugment.on(c.stats()));
+            Shroud.raise(level, c.at(), 2f + wide(c), Math.round(200 * duration(c)), InvertAugment.on(c.stats()), victim -> fair(c, victim));
     }
 
     static void carve(ArsInvert.Cast c) {
@@ -541,7 +538,8 @@ final class ArsWorkings {
         BlockPos cell = MicroPlacer.cellOf(v.getX(), v.getY(), v.getZ());
         BlockState whole = c.level().getBlockState(cell);
         if (!(c.level().getBlockEntity(cell) instanceof MicroCellBlockEntity)) {
-            if (whole.isAir() || !MoteItem.eligible(whole) || !c.allowed(cell))
+            // A part with figures of its own (a shaft, a hub) is not unmade into plain motes.
+            if (whole.isAir() || !MoteItem.eligible(whole) || whole.hasBlockEntity() || MoteItem.part(whole.getBlock()) || !c.allowed(cell))
                 return;
             c.level().setBlockAndUpdate(cell, Blocks.AIR.defaultBlockState());
             for (int x = 0; x < 4; x++)
@@ -549,17 +547,8 @@ final class ArsWorkings {
                     for (int z = 0; z < 4; z++)
                         MicroPlacer.put(c.level(), cell.getX() * 4 + x, cell.getY() * 4 + y, cell.getZ() * 4 + z, whole);
         }
-        if (!(c.level().getBlockEntity(cell) instanceof MicroCellBlockEntity be) || !c.allowed(cell))
-            return;
-        int index = MicroCellBlockEntity.index(Math.floorMod(v.getX(), 4), Math.floorMod(v.getY(), 4), Math.floorMod(v.getZ(), 4));
-        BlockState voxel = be.get(index);
-        if (voxel == null || !MoteItem.eligible(voxel))
-            return;
-        be.set(index, null);
-        be.commit();
-        if (be.isEmpty())
-            c.level().removeBlock(cell, false);
-        Block.popResource(c.level(), cell, MoteItem.of(voxel.getBlock(), 1));
+        if (c.allowed(cell) && c.shooter() instanceof Player player)
+            MicroPlacer.carve(player, v.getX(), v.getY(), v.getZ());
     }
 
     static void weld(ArsInvert.Cast c) {

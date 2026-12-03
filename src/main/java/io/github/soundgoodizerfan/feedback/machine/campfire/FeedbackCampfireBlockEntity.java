@@ -96,6 +96,7 @@ public class FeedbackCampfireBlockEntity extends CampfireBlockEntity implements 
                 continue;
             tu[i] = ItemHeat.get(held, level).value();
             tpu[i] = 0f;
+            ItemHeat.enter(held, level);
             placeFood(player, held, 0);
             return true;
         }

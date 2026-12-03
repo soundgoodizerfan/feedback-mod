@@ -445,6 +445,15 @@ public final class MicroPlacer {
     }
 
     private static boolean remove(Player player, int vx, int vy, int vz) {
+        return remove(player, vx, vy, vz, false);
+    }
+
+    /** Takes voxel ({@code vx}, {@code vy}, {@code vz}) out as mining does, with no tool asked for its drop (a spell's cut). */
+    public static boolean carve(Player player, int vx, int vy, int vz) {
+        return remove(player, vx, vy, vz, true);
+    }
+
+    private static boolean remove(Player player, int vx, int vy, int vz, boolean anyTool) {
         Level level = player.level();
         BlockPos at = cellOf(vx, vy, vz);
         if (!level.mayInteract(player, at))
@@ -470,7 +479,7 @@ public final class MicroPlacer {
         level.playSound(null, at, sound.getBreakSound(), SoundSource.BLOCKS, (sound.getVolume() + 1f) / 2f, sound.getPitch() * 0.8f);
         level.gameEvent(GameEvent.BLOCK_DESTROY, at, GameEvent.Context.of(player, was));
         // A voxel that wants a tool (stone wants a pickaxe) gives its block only to one; the rest is lost.
-        if (!player.isCreative() && (!was.requiresCorrectToolForDrops() || player.hasCorrectToolForDrops(was)) && MoteItem.eligible(was)) {
+        if (!player.isCreative() && (anyTool || !was.requiresCorrectToolForDrops() || player.hasCorrectToolForDrops(was)) && MoteItem.eligible(was)) {
             // A voxel comes back as the mote it was.
             ItemStack back = MoteItem.of(was.getBlock(), 1);
             if (!player.getInventory().add(back))
