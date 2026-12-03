@@ -23,7 +23,7 @@
     "ductility": 2,
     "friction": 0.7,
     "abrasiveness": 0.177,
-    "yield_strength": 4,
+    "elastic_modulus": 150, "loss_factor": 0.35, "yield_strength": 4,
     "work_hardening": 1
   },
   "molten": {

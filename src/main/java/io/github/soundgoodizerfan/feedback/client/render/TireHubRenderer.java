@@ -35,6 +35,13 @@ public class TireHubRenderer implements BlockEntityRenderer<TireHubBlockEntity> 
             return;
         pose.pushPose();
         pose.translate(0.5, 0.5, 0.5);
+        // Turns with the shaft: the stripes on the tread show it.
+        var about = switch (state.getValue(TireHubBlock.AXIS)) {
+            case X -> com.mojang.math.Axis.XP;
+            case Y -> com.mojang.math.Axis.YP;
+            default -> com.mojang.math.Axis.ZP;
+        };
+        pose.mulPose(about.rotationDegrees(hub.getVisualAngle(partialTick)));
         double radius = block.radius(false);
         TireMesh.draw(pose, buffers, state.getValue(TireHubBlock.AXIS), radius, Math.min(0.5, radius * 0.5), colour(tire), light);
         pose.popPose();

@@ -21,7 +21,7 @@
     "toughness": 15,
     "ductility": 6,
     "work_hardening": 1,
-    "yield_strength": 4.5,
+    "elastic_modulus": 45, "loss_factor": 0.3, "yield_strength": 4.5,
     "friction": 0.5,
     "abrasiveness": 0.13,
     "hydrogen": {

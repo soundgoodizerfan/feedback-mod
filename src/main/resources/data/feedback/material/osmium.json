@@ -22,7 +22,7 @@
   },
   "mechanical": {
     "toughness": 10,
-    "yield_strength": 30,
+    "elastic_modulus": 550, "loss_factor": 0.03, "yield_strength": 30,
     "friction": 0.6,
     "abrasiveness": 0.482,
     "ductility": 3,

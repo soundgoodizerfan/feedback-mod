@@ -125,8 +125,6 @@ public final class Joint {
     private volatile double carried;
     /** Brake level 0 to 1, from a card; the road's torque on the wheel summed over physics steps, kpg x block^2 / s. */
     private volatile float brake;
-    /** The arm's weight about the hinge's axis this tick, kpg x block^2 / s^2; read with the road's. */
-    private volatile double gravityTorque;
     private long scanEdits = -1;
     /** 1 as built, falling to the floor when the drive pushes against a held brake past the grace; it scales the brake's grip. */
     private volatile float pad = 1;
@@ -134,7 +132,7 @@ public final class Joint {
     private volatile float tread = 1;
     private final java.util.concurrent.atomic.DoubleAdder treadWorn = new java.util.concurrent.atomic.DoubleAdder();
     /** The last physics step's contact, from {@link MicroWheels#step}: load on the ground, slide speed. Physics thread only. */
-    private final double[] contact = new double[2];
+    private final double[] contact = new double[7];
     private final java.util.concurrent.atomic.AtomicInteger padWorn = new java.util.concurrent.atomic.AtomicInteger();
     /** Game ticks a ball, slider or piston has been forced against its stop; game thread only. */
     private int strainRun;
@@ -231,6 +229,29 @@ public final class Joint {
         if (parent == null)
             return new Vector3d(v);
         return point ? parent.logicalPose().transformPosition(new Vector3d(v)) : parent.logicalPose().transformNormal(new Vector3d(v));
+    }
+
+    /** A body other than {@code parent} with a block where {@code local}, a point in the parent's frame, is now; null if none. */
+    @Nullable
+    public static ServerSubLevel bodyAt(ServerLevel level, @Nullable ServerSubLevel parent, Vector3d local) {
+        Vector3d probe = toWorld(parent, local, true);
+        for (ServerSubLevel other : dev.ryanhcode.sable.api.sublevel.ServerSubLevelContainer.getContainer(level).getAllSubLevels()) {
+            if (other == parent || other.isRemoved())
+                continue;
+            Vector3d in = other.logicalPose().transformPositionInverse(new Vector3d(probe), new Vector3d());
+            BlockPos at = BlockPos.containing(in.x, in.y, in.z);
+            if (other.getPlot().getBoundingBox().contains(at.getX(), at.getY(), at.getZ()) && !level.getBlockState(at).isAir()
+                    && (!(level.getBlockEntity(at) instanceof io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity cell)
+                    || cell.get(io.github.soundgoodizerfan.feedback.vehicle.micro.MicroCellBlockEntity.index(
+                    (int) ((in.x - at.getX()) * 4), (int) ((in.y - at.getY()) * 4), (int) ((in.z - at.getZ()) * 4))) != null))
+                return other;
+        }
+        return null;
+    }
+
+    /** True if {@code to} is a bearing whose front is {@code from}: a gather never swallows a bearing through its face, which holds instead. */
+    public static boolean facesBack(net.minecraft.world.level.block.state.BlockState to, BlockPos toPos, BlockPos from) {
+        return to.getBlock() instanceof RotaryBearingBlock && toPos.relative(to.getValue(RotaryBearingBlock.FACING)).equals(from);
     }
 
     /** The body the block at {@code pos} is in, or null for the world. */
@@ -377,8 +398,6 @@ public final class Joint {
         float rpm = kind == Kind.HINGE && variant == 0 ? command : 0;
         angleLevel = kind == Kind.HINGE && variant > 0 ? Math.clamp(command, -1f, 1f) : 0;
         pistonLevel = kind == Kind.PISTON ? Math.clamp(command, -1f, 1f) : 0;
-        // Nothing pushes the run while this joint cannot say what its arm weighs (set again below).
-        gravityTorque = 0;
         int worn = padWorn.getAndSet(0);
         if (worn > 0)
             pad = Math.max(MachineTuning.JOINT_CONDITION_FLOOR, pad - worn * MachineTuning.BRAKE_PAD_WEAR_PER_STEP);
@@ -432,8 +451,6 @@ public final class Joint {
         servo(s, p, facing, localAnchor);
         if (kind == Kind.HINGE && ticks % 20 == 0 && editsMoved())
             scanWheel(level, s);
-        if (kind == Kind.HINGE && variant == 0)
-            gravityOn(s, p, facing);
         if (++ticks % LOG_EVERY == 0)
             diagnose(s, p, localAnchor, facing, rpm);
         return rebuild;
@@ -604,24 +621,6 @@ public final class Joint {
         return true;
     }
 
-    /**
-     * The arm's weight about the hinge, as a torque the run feels: an off-centre arm is load going up and a help coming down. Only while
-     * the arm is driven or turning: one held at rest by its servo pushes nothing.
-     */
-    private void gravityOn(ServerSubLevel s, @Nullable ServerSubLevel p, Direction facing) {
-        var mass = s.getMassTracker();
-        if (mass.getCenterOfMass() == null || targetRadPerS == 0 && Math.abs(relativeSpin(s, p, facing)) < MachineTuning.JOINT_HOLD_BELOW_RAD_PER_S) {
-            gravityTorque = 0;
-            return;
-        }
-        Vector3d com = s.logicalPose().transformPosition(new Vector3d(mass.getCenterOfMass()), new Vector3d());
-        Vector3d anchor = s.logicalPose().transformPosition(new Vector3d(plotAnchor), new Vector3d());
-        Vector3d axis = toWorld(p, localAxis, false).normalize();
-        Vector3d lever = com.sub(anchor);
-        // r x (m g down) . axis
-        gravityTorque = lever.cross(io.github.soundgoodizerfan.feedback.vehicle.Gravity.vector(s.getLevel()).mul(mass.getMass()), new Vector3d()).dot(axis);
-    }
-
     /** Sets the brake level, 0 to 1 (a card). */
     public void setBrake(float level) {
         brake = Math.clamp(level, 0f, 1f);
@@ -640,9 +639,11 @@ public final class Joint {
         }
         double seconds = Math.max(ticks / FTuning.TICKS_PER_SECOND, 1e-6);
         // Coupled: the shaft takes its speed from the body, so road and weight reach it through the body's own spin.
+        // shortcut: an uncoupled arm's weight does not load the shaft. Pushing it in unbounded spun a stuck arm's run to
+        // hundreds of thousands of RPM; bring it back only as a load the run's own solver bounds.
         if (coupling > 0f)
             return 0f;
-        return (float) (facingSign * (impulse / seconds + gravityTorque) * io.github.soundgoodizerfan.feedback.core.unit.Units.SU_PER_KPG_TORQUE);
+        return (float) (facingSign * (impulse / seconds) * io.github.soundgoodizerfan.feedback.core.unit.Units.SU_PER_KPG_TORQUE);
     }
 
     /** The body's spin about the facing relative to its parent's, rad/s (positive about the positive axis). */
@@ -694,13 +695,18 @@ public final class Joint {
         // The step toward the target speed, ramped: no faster than the bearing's angular acceleration.
         double step = (targetRadPerS - w) * (1 - Math.exp(-MachineTuning.ROTARY_BEARING_DRIVE_RATE * dt));
         double ramp = MachineTuning.ROTARY_BEARING_MAX_ACCEL * dt;
+        // A tire on the ground is limited by what it can grip, not by an arm's gentle start: that spin-up was less than the tire's rolling
+        // resistance, so the car never moved (playtest 2026-12-02).
+        if (wh != null && contact[0] > 0)
+            ramp = Math.max(ramp, wh.friction() * contact[0] * wh.radius() * dt / driveInertia);
         double impulse = driveInertia * Math.max(-ramp, Math.min(ramp, step));
         // Coupled, no servo: the run's own torque is the only drive, and the body's spin is the shaft's speed.
         if (coupling > 0f)
             impulse = shaftTorque * dt;
         // The reaction may spin the parent no faster than its own limit, so a light car is not thrown
         // over by its arm starting: the ground's friction and the car's weight hold a gentle twist.
-        if (p != null && parentInertia > 0) {
+        // A tire on the ground needs no such cap: the road holds the car, and the cap left a driven wheel crawling (playtest 2026-12-02).
+        if (p != null && parentInertia > 0 && contact[0] <= 0) {
             double parentCap = parentInertia * MachineTuning.ROTARY_BEARING_MAX_PARENT_ACCEL * dt;
             impulse = Math.max(-parentCap, Math.min(parentCap, impulse));
         }
@@ -759,16 +765,26 @@ public final class Joint {
             joint.getJointImpulses(lin, ang);
         LOG.info("[feedback] bearing at {} facing {} parent {}: rpm={} targetRadPerS={} measuredRelRadPerS={} parentRadPerS={} "
                         + "turnedDeg={} angVel={} driveImpulse={} impulseLin={} impulseAng={} mass={} inertiaAboutAxis={} "
-                        + "driveInertia={} contactsOff=true clearedCells={}",
+                        + "driveInertia={} contactsOff=true clearedCells={} wheelRadius={} groundLoad={} share={} cap={} rollForce={} carried={} carSpeed={}",
                 localAnchor, facing, p == null ? "world" : p.getUniqueId(), rpm, targetRadPerS, spin.dot(axis) - parentSpin, parentSpin,
                 turned(s, p, facing), spin.length(), lastDrive, lin.length(), ang.length(), s.getMassTracker().getMass(),
-                bodyInertia, driveInertia, cleared.size());
+                bodyInertia, driveInertia, cleared.size(), wheel == null ? "none" : wheel.radius(), contact[0], contact[2], contact[3], contact[4], contact[5],
+                p == null ? 0 : RigidBodyHandle.of(p).getLinearVelocity(new Vector3d()).length());
     }
 
     /** How far, degrees about the facing, the body has turned against its parent since it was made: put-back and the log. */
     public float turned(ServerSubLevel s, @Nullable ServerSubLevel parent, Direction facing) {
-        Vector3d n = toWorld(parent, normal(facing), false), u = toWorld(parent, across(facing), false),
-                now = s.logicalPose().transformNormal(new Vector3d(plotRef));
+        return turned(s.logicalPose(), parent == null ? null : parent.logicalPose(), facing);
+    }
+
+    /** As above from the poses alone, which the client has too (a render pose). */
+    public float turned(dev.ryanhcode.sable.companion.math.Pose3dc body, @Nullable dev.ryanhcode.sable.companion.math.Pose3dc parent,
+                        Direction facing) {
+        Vector3d n = normal(facing), u = across(facing), now = body.transformNormal(new Vector3d(plotRef));
+        if (parent != null) {
+            parent.transformNormal(n);
+            parent.transformNormal(u);
+        }
         return (float) Math.toDegrees(Math.atan2(n.dot(new Vector3d(u).cross(now)), u.dot(now)));
     }
 
