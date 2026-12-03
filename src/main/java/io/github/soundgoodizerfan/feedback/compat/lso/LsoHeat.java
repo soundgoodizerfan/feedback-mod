@@ -52,6 +52,9 @@ final class LsoHeat {
                     continue;
                 for (BlockEntity be : chunk.getBlockEntities().values()) {
                     Tu tu;
+                    // The mod's own heaters and coolers are Feedback sources too, but it already counts them on the body.
+                    if (be.getClass().getName().startsWith("sfiomn."))
+                        continue;
                     if (be instanceof HeatSource source)
                         tu = source.getFireTu();
                     else if (be instanceof ThermalBody body)

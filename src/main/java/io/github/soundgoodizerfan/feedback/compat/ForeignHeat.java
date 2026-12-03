@@ -20,6 +20,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 import java.util.Optional;
 
@@ -66,6 +67,17 @@ public final class ForeignHeat {
         SmeltingRecipe recipe = new SmeltingRecipe("", CookingBookCategory.MISC, Ingredient.of(in.getItem()),
                 LooseCooking.instant(level, in, at), 0f, 0);
         return Optional.of(new RecipeHolder<>(Feedback.id("heat_stand_in"), recipe));
+    }
+
+    /** The push a Feedback source does from its own tick, for a foreign block entity made a {@link HeatSource} by mixin. */
+    public static void radiate(BlockEntity self) {
+        if (self instanceof HeatSource)
+            push(self);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <T extends BlockEntity & HeatSource> void push(BlockEntity self) {
+        HeatSource.radiate((T) self);
     }
 
     /** Debug line for a hook's first use, so the log shows the mixin took. */
