@@ -121,7 +121,9 @@ Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progre
 
 ## Mod integrations
 
-**Ars Nouveau:** [Ars Nouveau](Mod_Ars_Nouveau.md) · [Glyph of Gauge](Glyph_of_Gauge.md) · [Source Gauge](Source_Gauge.md) · [Source Hearth](Source_Hearth.md) · [Spell Receiver](Spell_Receiver.md)
+**Ars Nouveau:** [Ars Nouveau](Mod_Ars_Nouveau.md) · [Source Gauge](Source_Gauge.md) · [Source Hearth](Source_Hearth.md) · [Spell Receiver](Spell_Receiver.md)
+
+**Ars Nouveau / Glyphs:** [Glyph of Carve](Glyph_of_Carve.md) · [Glyph of Discharge](Glyph_of_Discharge.md) · [Glyph of Gauge](Glyph_of_Gauge.md) · [Glyph of Irradiate](Glyph_of_Irradiate.md) · [Glyph of Magnetize](Glyph_of_Magnetize.md) · [Glyph of Miasma](Glyph_of_Miasma.md) · [Glyph of Pressurize](Glyph_of_Pressurize.md) · [Glyph of Shroud](Glyph_of_Shroud.md) · [Glyph of Siphon Heat](Glyph_of_Siphon_Heat.md) · [Glyph of Strike](Glyph_of_Strike.md) · [Glyph of Threshold](Glyph_of_Threshold.md) · [Glyph of Torque](Glyph_of_Torque.md) · [Glyph of Unstable Hop](Glyph_of_Unstable_Hop.md) · [Glyph of Weather](Glyph_of_Weather.md) · [Glyph of Weld](Glyph_of_Weld.md) · [Invert](Invert.md)
 
 **Botania:** [Botania](Mod_Botania.md) · [Amperellia](Amperellia.md) · [Mana Gauge](Mana_Gauge.md) · [Spark Collector](Spark_Collector.md)
 
