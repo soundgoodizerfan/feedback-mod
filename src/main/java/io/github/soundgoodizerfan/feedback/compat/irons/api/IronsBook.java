@@ -68,7 +68,11 @@ public final class IronsBook extends SpellBook implements Modular {
         ISpellContainer held = ISpellContainer.get(stack);
         if (held.getMaxSpellCount() != slots) {
             var changed = held.mutableCopy();
-            changed.setMaxSpellCount(Math.max(slots, held.getActiveSpellCount()));
+            // Iron's cuts the slot array at the new size: never below the highest slot that holds a spell.
+            int used = 0;
+            for (var slot : held.getActiveSpells())
+                used = Math.max(used, slot.index() + 1);
+            changed.setMaxSpellCount(Math.max(slots, used));
             ISpellContainer.set(stack, changed.toImmutable());
         }
     }

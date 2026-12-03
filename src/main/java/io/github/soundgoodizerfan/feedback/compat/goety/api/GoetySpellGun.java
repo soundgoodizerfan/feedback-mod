@@ -147,11 +147,10 @@ final class GoetySpellGun {
                     });
             } else
                 ImpactCast.run(player, impact, focus.is(MOVEMENT), () -> cast(impact.level(), player, staff, power));
-            // What the spell wrote on its focus goes back onto the weapon, if the weapon still holds it.
+            // What the spell wrote on its focus goes back onto the very weapon that fired, if it still holds that focus as it was.
             ItemStack written = SpellGuns.focus(staff);
-            ItemStack inHand = player.getMainHandItem();
-            if (!ItemStack.isSameItemSameComponents(written, focus) && SpellGuns.holds(inHand) && SpellGuns.focus(inHand).is(written.getItem()))
-                SpellGuns.setFocus(inHand, written);
+            if (!ItemStack.isSameItemSameComponents(written, focus) && ItemStack.isSameItemSameComponents(SpellGuns.focus(gun), focus))
+                SpellGuns.setFocus(gun, written);
         }
 
         private void cast(ServerLevel level, LivingEntity caster, ItemStack staff, float power) {
