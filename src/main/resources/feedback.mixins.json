@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "IngredientMixin",
+    "CampfireTakeoverMixin",
     "artifacts.PickaxeHeaterMixin",
     "ars.EnchantApparatusMixin",
     "ars.ApparatusResultMixin",

@@ -55,6 +55,12 @@ public class FeedbackCampfireBlock extends CampfireBlock {
     @Override
     @Nullable
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        return ticker(level, state, type);
+    }
+
+    /** The ticker of a block running Feedback's campfire entity: this block, or a foreign campfire taken over by tag. */
+    @Nullable
+    public static <T extends BlockEntity> BlockEntityTicker<T> ticker(Level level, BlockState state, BlockEntityType<T> type) {
         if (level.isClientSide)
             return state.getValue(LIT) ? createTickerHelper(type, io.github.soundgoodizerfan.feedback.registry.FBlockEntities.CAMPFIRE.get(), CampfireBlockEntity::particleTick) : null;
         return createTickerHelper(type, io.github.soundgoodizerfan.feedback.registry.FBlockEntities.CAMPFIRE.get(), (l, p, st, be) -> {
@@ -66,6 +72,10 @@ public class FeedbackCampfireBlock extends CampfireBlock {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos, Player player,
             InteractionHand hand, BlockHitResult hit) {
+        return use(held, level, pos, player, hand);
+    }
+
+    public static ItemInteractionResult use(ItemStack held, Level level, BlockPos pos, Player player, InteractionHand hand) {
         if (hand != InteractionHand.MAIN_HAND || !(level.getBlockEntity(pos) instanceof FeedbackCampfireBlockEntity fire))
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (Cooking.findCookable(level, held).isPresent() || FeedbackCampfireBlockEntity.airlessInput(held)) {
