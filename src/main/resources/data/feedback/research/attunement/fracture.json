@@ -1,0 +1,74 @@
+{
+  "title": "Breaking a soul off whole",
+  "concepts": {
+    "break": {
+      "label": "Break",
+      "traits": [
+        "struck",
+        "loose"
+      ]
+    },
+    "hold": {
+      "label": "Hold",
+      "traits": [
+        "loose",
+        "whole"
+      ]
+    },
+    "soul": {
+      "label": "Soul",
+      "traits": [
+        "whole",
+        "drawn"
+      ]
+    },
+    "shell": {
+      "label": "Shell",
+      "traits": [
+        "drawn",
+        "kept"
+      ]
+    },
+    "shard": {
+      "label": "Shard",
+      "traits": [
+        "kept",
+        "cold"
+      ]
+    },
+    "call": {
+      "label": "Call",
+      "traits": [
+        "cold",
+        "spirit"
+      ]
+    },
+    "rise": {
+      "label": "Rise",
+      "traits": [
+        "spirit",
+        "body"
+      ]
+    },
+    "blow": {
+      "label": "Blow",
+      "traits": [
+        "body",
+        "struck"
+      ]
+    }
+  },
+  "start": "blow",
+  "goal": "shard",
+  "replay": [
+    "The blow lands where the soul is hung, and it comes away in one piece, cold and kept.",
+    "A kill can leave something that may be called back."
+  ],
+  "question": "What does a fracture rite make the part do?",
+  "options": [
+    "Bind the victim to its killer",
+    "Sometimes leave a victim's soul behind as a shard",
+    "Make the dead rise again"
+  ],
+  "answer": 1
+}

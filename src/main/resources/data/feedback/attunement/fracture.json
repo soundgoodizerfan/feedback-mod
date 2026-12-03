@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "occultism"
+    }
+  ],
+  "element": "anima",
+  "aspect": "dark",
+  "stages": 2,
+  "target": 0.65,
+  "band": 0.09,
+  "roles": {
+    "head": {
+      "kind": "shatter",
+      "flaw": 0
+    },
+    "blade": {
+      "kind": "shatter",
+      "flaw": 0
+    },
+    "tip": {
+      "kind": "shatter",
+      "flaw": 0
+    }
+  },
+  "books": [
+    "occultism:fracture_soul"
+  ],
+  "offering": "toughness"
+}

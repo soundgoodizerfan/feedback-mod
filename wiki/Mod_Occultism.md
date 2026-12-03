@@ -1,6 +1,6 @@
 # Occultism
 
-**Optional.** With Occultism installed, materials, one ritual item, one sensor and longer dowsing reach exist.
+**Optional.** With Occultism installed, materials, one ritual item, one sensor, an attunement and longer dowsing reach exist.
 
 ## Block and item
 
@@ -9,7 +9,9 @@
 
 ## Materials and other changes
 
-- **Iesnium** and **Spirit-Attuned Crystal** count as materials. Iesnium is not magnetic. The crystal carries **Dowse reach**: a dowsing needle made of it reaches further. Datura and Demon's Dream are [potion](Brewing_Stand.md) herbs. Occultism's silver ingot, nugget and dust count as [Silver](Silver.md); its otherstone and otherworld wood count as materials.
-- A modular tool with a part made of an Occultism material, iesnium tools among them, uncovers otherworld blocks as Occultism's own tools do.
+- **Iesnium** and **Spirit-Attuned Crystal** count as materials. Iesnium is not magnetic. The crystal carries **Dowse reach**: a dowsing needle made of it reaches further. Datura and Demon's Dream are [potion](Brewing_Stand.md) herbs. Occultism's raw silver, silver ingot, nugget and dust count as [Silver](Silver.md); its otherstone and otherworld wood count as materials.
+- A modular digging tool with a part made of an Occultism material, iesnium tools among them, uncovers otherworld blocks as Occultism's own tools do, and takes covered ones, such as otherworld logs, whole as the iesnium pickaxe does.
+- A [Hand Knife](Hand_Tools.md) with a part made of an Occultism material drops a player's head when it kills that player.
+- **Fracture** is an [attunement](Enchanting_Table.md#effects) for a blade, head or tip, including a [Pivot Mast](Pivot_Mast.md#attunements) head. A kill with the part may drop Occultism's Shattered Soul Shard, which Occultism's resurrection ritual takes. Its rite is [researched](Research_Table.md#attunements) at the Research Table, or comes from a Fracture Soul enchanted book.
 - Netherite dust smelts to nothing: Occultism's smelting and blasting of netherite dust into ingots or scrap is disabled.
 - Occultism's spirits, familiars and golems count as the body types that suit them, as other mobs do. The Dictionary of Spirits carries entries on the Matrix Tally, the Bound Resonator, silver and iesnium, and machine deliveries.
