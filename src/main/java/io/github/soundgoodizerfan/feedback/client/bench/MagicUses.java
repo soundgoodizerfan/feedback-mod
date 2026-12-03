@@ -16,7 +16,7 @@ import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.process.Material;
 
-import net.minecraft.client.resources.language.I18n;
+import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
@@ -101,7 +101,7 @@ final class MagicUses {
             // The attack speed modifier on a bare hand's four swings a second.
             case "magic.swing" -> String.format(Locale.ROOT, "%.1f/s", 4 + v);
             case "magic.reach" -> String.format(Locale.ROOT, "%+.2f m", v);
-            case "magic.focus" -> I18n.get("gui.feedback.blueprint_table.magic.focus."
+            case "magic.focus" -> Language.getInstance().getOrDefault("gui.feedback.blueprint_table.magic.focus."
                     + path(MagicGear.SCHOOLS.get(Math.max(0, Math.min(MagicGear.SCHOOLS.size() - 1, Math.round(v))))));
             default -> String.format(Locale.ROOT, "%+d%%", Math.round(v * 100));
         };

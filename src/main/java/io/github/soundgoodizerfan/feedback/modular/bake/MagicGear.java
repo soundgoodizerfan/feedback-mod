@@ -59,7 +59,7 @@ public final class MagicGear {
     private static final double FOCUS_GAIN = 1.2, FOCUS_OTHERS = -0.5;
 
     private static final double COOLDOWN_PER_ABSORPTION = 0.25, COOLDOWN_MAX = 0.3, ROD_SCHOOL_SHARE = 0.5;
-    private static final double DAMAGE_BASE = 2, DAMAGE_PER_MU = 0.8, DAMAGE_MAX = 8, SWING = -3.0;
+    private static final double DAMAGE_BASE = 2, DAMAGE_PER_MU = 0.35, DAMAGE_MAX = 8, SWING = -3.0;
 
     /** The rod length, cm, that neither gains nor loses; and what a cm past it is worth in school power, casting time and blocks of reach. */
     private static final double LENGTH_NOMINAL = 120, POWER_PER_CM = 0.0025, CAST_PER_CM = 0.002, REACH_PER_CM = 0.006;
