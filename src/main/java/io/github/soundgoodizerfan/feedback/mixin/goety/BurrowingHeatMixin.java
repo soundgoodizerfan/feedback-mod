@@ -41,7 +41,7 @@ public abstract class BurrowingHeatMixin {
             target = "Lnet/minecraft/world/level/block/Block;getDrops(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/item/ItemStack;)Ljava/util/List;"),
             require = 0)
     private List<ItemStack> feedback$hotDrops(BlockState broken, ServerLevel level, BlockPos pos, BlockEntity be, Entity by, ItemStack tool,
-            BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, Player player, SoundType sound, int silk, int fortune,
+            ServerLevel serverLevel, BlockState blockState, BlockPos blockPos, Player player, SoundType sound, int silk, int fortune,
             int burning, int miningLevel) {
         List<ItemStack> drops = Block.getDrops(broken, level, pos, be, by, tool);
         if (burning <= 0)
