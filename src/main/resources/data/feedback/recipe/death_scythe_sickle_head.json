@@ -1,0 +1,53 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    }
+  ],
+  "type": "feedback:engineering",
+  "key": {
+    "C": {
+      "type": "feedback:material",
+      "form": "plate",
+      "material": "feedback:cursed_metal"
+    },
+    "G": {
+      "item": "goety:grave_dust"
+    },
+    "S": {
+      "item": "goety:shadow_essence"
+    }
+  },
+  "pattern": [
+    "CCC",
+    " GS",
+    "   "
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:sickle_head",
+    "components": {
+      "feedback:made_of": {
+        "material": "feedback:death_scythe",
+        "stock": "ingot",
+        "cells": 1
+      }
+    }
+  },
+  "tool": [
+    {
+      "ability": "feedback:hammer",
+      "wear": 1
+    },
+    {
+      "ability": "feedback:file",
+      "wear": 1
+    }
+  ],
+  "fasteners": {
+    "count": 0,
+    "floor": 1
+  },
+  "school": "weapons:1"
+}

@@ -172,6 +172,21 @@ public final class ModularTraits {
         register("soul_edge", new StrikePerk(io.github.soundgoodizerfan.feedback.compat.malum.MalumCompat::expose));
         register("beam", new BotaniaPerks.Beam());
         register("stars", new BotaniaPerks.Stars());
+        register("hellfire", StancePerks.MARKER_FOREIGN);
+        register("skullfire", StancePerks.MARKER_FOREIGN);
+        register("rime", StancePerks.MARKER_FOREIGN);
+        register("volt", StancePerks.MARKER_FOREIGN);
+        register("gale", new IronsPerks.Gale());
+        register("immolate", StancePerks.MARKER_FOREIGN);
+        register("mana_well", StancePerks.MARKER_FOREIGN);
+        register("mana_flow", StancePerks.MARKER_FOREIGN);
+        register("spell_force", StancePerks.MARKER_FOREIGN);
+        register("guard", StancePerks.MARKER_FOREIGN);
+        register("feeble", StancePerks.MARKER_FOREIGN);
+        register("ender", new GoetyPerks.Ender());
+        register("death_slash", new GoetyPerks.DeathSlash());
+        register("quake", new GoetyPerks.Quake(false));
+        register("pull", new GoetyPerks.Quake(true));
     }
 
     /**
@@ -187,6 +202,12 @@ public final class ModularTraits {
                 if (perk.isTrait() && out.stream().noneMatch(o -> o.id().equals(perk.getSerializedName())))
                     out.add(new Active(perk.getSerializedName(), REGISTRY.get(perk.getSerializedName()), new ModularTrait.Params(Map.of())));
         }
+    }
+
+    /** A player's main-hand swing has begun. */
+    public static void swung(net.minecraft.server.level.ServerPlayer player, int strikeTicks) {
+        ItemStack weapon = player.getMainHandItem();
+        actives(weapon).forEach(a -> a.trait().onSwing(player, weapon, strikeTicks, a.params()));
     }
 
     /** A machine head made of a perk's material strikes {@code target}: the blow perks, then the traits that have no wielder. */

@@ -465,7 +465,37 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         /** A full-strength swing sends a beam of the wielder's blow down the line of sight, paid for in mana from the wielder's mana items (Botania). */
         BEAM,
         /** A blow, or a swing at a block beside a creature, calls a star down on it, paid for in mana (Botania). */
-        STARS;
+        STARS,
+        /** The build holds Iron's raise hell spell (nothing without Iron's). */
+        HELLFIRE,
+        /** The build holds Iron's wither skull spell. */
+        SKULLFIRE,
+        /** The build holds Iron's frostbite spell. */
+        RIME,
+        /** The build holds Iron's volt strike spell. */
+        VOLT,
+        /** Held use, let go: Iron's thrown spear leaves the hand. */
+        GALE,
+        /** Worn: the wearer's Iron's fire magic stacks immolate on what it hurts. */
+        IMMOLATE,
+        /** Held or worn: more Iron's mana, 30 a level. */
+        MANA_WELL,
+        /** Held or worn: Iron's mana comes back faster, 5 percent a level. */
+        MANA_FLOW,
+        /** Held or worn: Iron's spells hit harder, 2 percent a level. */
+        SPELL_FORCE,
+        /** Held or worn: one point of armor a level. */
+        GUARD,
+        /** Held or worn: blows land 5 percent weaker a level. */
+        FEEBLE,
+        /** Use to hop back, or charge while sprinting; a full swing throws a void slash; blows mark the struck to take double (Goety's void slash and mark). */
+        ENDER,
+        /** A full swing throws a flying scythe slash; blows sap (Goety). */
+        DEATH_SLASH,
+        /** A full blow smashes everything beside the struck creature. */
+        QUAKE,
+        /** A full blow drags everything near the struck creature in toward it. */
+        PULL;
 
         public static final Codec<Perk> CODEC = StringRepresentable.fromEnum(Perk::values);
 

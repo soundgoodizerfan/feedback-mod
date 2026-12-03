@@ -1472,6 +1472,16 @@
         "aspect": "thaumaturge:herba"
       }
     ],
+    "feedback:chestplate_plate": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
     "feedback:chromium_block": [
       {
         "amount": 44,
@@ -3028,6 +3038,16 @@
       {
         "amount": 2,
         "aspect": "thaumaturge:permutatio"
+      }
+    ],
+    "feedback:helmet_plate": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:praemunio"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
       }
     ],
     "feedback:high_speed_steel_block": [

@@ -103,6 +103,10 @@
       "required": false
     },
     {
+      "id": "feedback:cursed_sap_pipe",
+      "required": false
+    },
+    {
       "id": "feedback:cursium_pipe",
       "required": false
     },
@@ -335,6 +339,10 @@
     "feedback:rotary_bearing",
     "feedback:rotation_adapter",
     "feedback:rub_generator",
+    {
+      "id": "feedback:runic_sap_pipe",
+      "required": false
+    },
     "feedback:scrubbing_bed",
     "feedback:sculk_grower",
     "feedback:sculk_relay",

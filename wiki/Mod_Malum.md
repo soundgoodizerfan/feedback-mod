@@ -30,6 +30,7 @@ The nine crystals feed the [attunement elements](Enchanting_Table.md#elements-an
 - **Soul ward** absorbs hot contact, scalds, chemical burns, shocks and molten metal poorly. Other damage is Malum's.
 - An **infernal rite** on a burning Feedback furnace heats it faster, up to **1300 Tu**, once it is above **400 Tu**.
 - Malum's enchantments are attunements: Haunted is **Bane**, Spirit Plunder **Yield**, Rebound **Recall**, Ascension **Spring**, Animated **Charge**, Capacitor **Reservoir**, Replenishing **Mend**, Weaver's Haste **Momentum** and Weaver's Propagation **Pack**. A Malum enchanted book becomes a [rite](Enchanting_Table.md#rites).
+- **Runic Sap** and **Cursed Sap** count as materials. Both steer a [brew](Brewing_Stand.md#making-a-potion) as a resin.
 - Hallowed Gold, Malignant Pewter, Arcane Charcoal (burns twice as long as charcoal), Cthonic Gold, Hex Ash, Grim Talc, Null Slate, Soulstone, Brilliance, Blazing Quartz, Runewood and Soulwood count as materials. The soul hunter set converts to leather gear. Malum's spell and spirit damage counts as magic.
 - The **Sundering Anchor** and the soul-stained scythe convert to [relic](Relics.md) parts. The Sundering Anchor carries Ratchet and Soul Edge.
 - Malum's codex carries entries on Soul Edge, cast iron, the Spirit Gauge and the furnaces.

@@ -45,5 +45,8 @@
     "viscosity": 100,
     "density": 2.07,
     "shear_thickening": 0
+  },
+  "accepts": {
+    "block": ["goety:siltstone"]
   }
 }

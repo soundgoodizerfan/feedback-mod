@@ -1,10 +1,10 @@
 # Relics
 
-A relic is a part with fixed properties and no choice of material. This page covers the four blades that come with the [Aether](Mod_Aether.md) and the Enchanter's Sword blade that comes with [Ars Nouveau](Mod_Ars_Nouveau.md).
+A relic is a part with fixed properties and no choice of material: a blade, a hammer head, a sickle head or an armor plate. This page covers what relics share, and the four blades that come with the [Aether](Mod_Aether.md) and the Enchanter's Sword blade that comes with [Ars Nouveau](Mod_Ars_Nouveau.md). Other mods' relics are on their own pages.
 
 ## Obtaining
 
-A relic blade is a **Blade** and needs no [blueprint](Blueprint_Table.md).
+A relic needs no [blueprint](Blueprint_Table.md).
 
 All five blades are made at the [Engineering Table](Engineering_Table.md). A hard plate below is any plate of hardness 10 or more.
 
@@ -44,7 +44,7 @@ What each blade holds of the seven [attunement elements](Enchanting_Table.md#ele
 
 ## Mending and scrap
 
-Mending repairs a relic blade. Scrapping one gives nothing back.
+Mending repairs a relic part. Scrapping one gives nothing back.
 
 ## See also
 

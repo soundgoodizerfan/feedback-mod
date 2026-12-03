@@ -1,0 +1,51 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "type": "feedback:engineering",
+  "key": {
+    "Y": {
+      "item": "irons_spellbooks:pyrium_ingot"
+    },
+    "W": {
+      "item": "irons_spellbooks:mithril_weave"
+    },
+    "D": {
+      "item": "irons_spellbooks:divine_soulshard"
+    }
+  },
+  "pattern": [
+    "Y Y",
+    "WDW",
+    "WWW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:chestplate_plate",
+    "components": {
+      "feedback:made_of": {
+        "material": "feedback:infernal_sorcerer",
+        "stock": "ingot",
+        "cells": 1
+      }
+    }
+  },
+  "tool": [
+    {
+      "ability": "feedback:hammer",
+      "wear": 1
+    },
+    {
+      "ability": "feedback:file",
+      "wear": 1
+    }
+  ],
+  "fasteners": {
+    "count": 0,
+    "floor": 1
+  },
+  "school": "weapons:1"
+}

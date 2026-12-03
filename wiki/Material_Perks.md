@@ -69,6 +69,10 @@ A worn plate also hits back at whoever strikes the wearer with Fire aspect, Chil
 | Hyalium | **Shard** | a kill bursts into glass that cuts creatures within 2.5 blocks for 25% of the victim's max health |
 | Pteron | **Glide** | worn: sneak in the air to fall at a slow drift |
 
+## Relic perks
+
+Some [relic](Relics.md) parts from other mods carry perks of their own, described on the pages for [Botania](Mod_Botania.md), [Goety](Mod_Goety.md#relic-parts) and [Iron's Spells 'n Spellbooks](Mod_Irons_Spells_n_Spellbooks.md#relic-parts).
+
 ## Fire aspect burns
 
 A weapon with a blaze rod or blaze powder part burns a bare hand as any hot item does ([Hazards](Hazards.md)). Rated [gloves or tongs](Hazards.md#protection) make it safe.

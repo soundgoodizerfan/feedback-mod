@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    }
+  ],
+  "type": "feedback:engineering",
+  "key": {
+    "P": {
+      "type": "feedback:material",
+      "form": "plate",
+      "material": "feedback:pale_steel"
+    },
+    "B": {
+      "item": "minecraft:iron_block"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "PBP",
+    "   "
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:hammer_head",
+    "components": {
+      "feedback:made_of": {
+        "material": "feedback:great_hammer",
+        "stock": "ingot",
+        "cells": 1
+      }
+    }
+  },
+  "tool": [
+    {
+      "ability": "feedback:hammer",
+      "wear": 1
+    },
+    {
+      "ability": "feedback:file",
+      "wear": 1
+    }
+  ],
+  "fasteners": {
+    "count": 0,
+    "floor": 1
+  },
+  "school": "weapons:1"
+}

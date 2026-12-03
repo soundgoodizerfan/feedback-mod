@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-02T20:46:00.204254817	Loot Tables
+// 1.21.1	2026-12-02T21:50:20.845674231	Loot Tables
 3ec2d8235a145e9ecd4bc49404e31bff70407cfb data/feedback/loot_table/blocks/alnico_block.json
 7ceaa2b8bfe1b647eb0a2c985f24c7b8138994b8 data/feedback/loot_table/blocks/alnico_pipe.json
 3dbf826722fc8d036ed34e23303ae65d958687ca data/feedback/loot_table/blocks/alumina_deepslate_ore.json
@@ -103,6 +103,7 @@ a4841ebd8ebdb9d64ba98ede6802628d4c692156 data/feedback/loot_table/blocks/cuprite
 2a4afc6002067314fb986b615bfd6dcc4831ca81 data/feedback/loot_table/blocks/cupronickel_block.json
 d0519bdcd0a87a162dcd9ff7259146cab46442e0 data/feedback/loot_table/blocks/cupronickel_pipe.json
 8e27f0850ed25a7d760c674b62df4c14d4b17bf8 data/feedback/loot_table/blocks/cursed_metal_pipe.json
+7d8057b8c0e562256b9c1f29f2ac89d1d1985b6b data/feedback/loot_table/blocks/cursed_sap_pipe.json
 71b08f03c3e29212606c76af657f9bd6341adce1 data/feedback/loot_table/blocks/cursium_pipe.json
 a6c43ac776914353055707b2b08c0162504ca4ef data/feedback/loot_table/blocks/dark_alloy_pipe.json
 3dc1507d5d6302ca0410f1bb6210af780097576d data/feedback/loot_table/blocks/dark_metal_pipe.json
@@ -262,6 +263,7 @@ a06ff79e8ab00c32c582affbb65c9ea69c8b6207 data/feedback/loot_table/blocks/rotten_
 988924cb254aba0b094802b713358b543f27b16a data/feedback/loot_table/blocks/ruby_deepslate_ore.json
 07a64f8a0994a94696da3d67b416a56c62f436c5 data/feedback/loot_table/blocks/ruby_loose_rock.json
 e2476e906b29dd9cdd5a7d3e50ceee12ad2a1825 data/feedback/loot_table/blocks/ruby_ore.json
+a7f45db69253a5e9187c9c97c36311de031d381f data/feedback/loot_table/blocks/runic_sap_pipe.json
 cb29df2bb7577b19f718394ac9caf9cf3bbb07b8 data/feedback/loot_table/blocks/salmon_block.json
 7d4ee8737c7711973465a12ac15889cb2bb5f260 data/feedback/loot_table/blocks/saltpetre_loose_rock.json
 15138b2dc85b4b2412d7ac94f248d53716a4a714 data/feedback/loot_table/blocks/shakudo_block.json

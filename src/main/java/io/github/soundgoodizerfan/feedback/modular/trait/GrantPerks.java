@@ -1,0 +1,82 @@
+// Copyright (C) 2026 soundgoodizerfan
+// SPDX-License-Identifier: GPL-3.0-or-later
+package io.github.soundgoodizerfan.feedback.modular.trait;
+
+import java.util.EnumMap;
+import java.util.Map;
+
+import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.modular.item.ModularArmor;
+import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
+import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.process.Material;
+import io.github.soundgoodizerfan.feedback.process.Material.Perk;
+import io.github.soundgoodizerfan.feedback.process.MaterialTable;
+import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
+
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
+
+/**
+ * Perks that are an attribute: a build with such a part grants it while held (a tool) or worn (armour). Several parts take the highest
+ * level, never a sum. An attribute of an absent mod is skipped.
+ */
+@EventBusSubscriber(modid = Feedback.MOD_ID)
+public final class GrantPerks {
+
+    private record Grant(ResourceLocation attribute, double perLevel, Operation operation) {
+    }
+
+    private static final Map<Perk, Grant> GRANTS = new EnumMap<>(Map.of(
+            Perk.MANA_WELL, new Grant(ResourceLocation.parse("irons_spellbooks:max_mana"), 30, Operation.ADD_VALUE),
+            Perk.MANA_FLOW, new Grant(ResourceLocation.parse("irons_spellbooks:mana_regen"), 0.05, Operation.ADD_MULTIPLIED_BASE),
+            Perk.SPELL_FORCE, new Grant(ResourceLocation.parse("irons_spellbooks:spell_power"), 0.02, Operation.ADD_MULTIPLIED_BASE),
+            Perk.GUARD, new Grant(ResourceLocation.parse("minecraft:generic.armor"), 1, Operation.ADD_VALUE),
+            Perk.FEEBLE, new Grant(ResourceLocation.parse("minecraft:generic.attack_damage"), -0.05, Operation.ADD_MULTIPLIED_BASE)));
+
+    private GrantPerks() {
+    }
+
+    /** The highest level of {@code perk} among the materials of {@code stack}'s parts, 0 for none. */
+    public static int level(ItemStack stack, Perk perk) {
+        ModularDesign design = ModularStacks.design(stack);
+        if (design == null)
+            return 0;
+        int out = 0;
+        for (ModularDesign.Part part : design.parts()) {
+            Material m = MaterialTable.get().materials().get(part.material());
+            if (m != null)
+                out = Math.max(out, m.perks().getOrDefault(perk, 0));
+        }
+        return out;
+    }
+
+    private static boolean carried(ItemStack stack, ResourceLocation attribute) {
+        var kept = stack.get(FDataComponents.CARRIED_ATTRIBUTES.get());
+        return kept != null && kept.modifiers().stream().anyMatch(e -> e.attribute().unwrapKey().map(k -> k.location().equals(attribute)).orElse(false));
+    }
+
+    @SubscribeEvent
+    public static void attributes(ItemAttributeModifierEvent event) {
+        ItemStack stack = event.getItemStack();
+        if (ModularStacks.design(stack) == null || ModularStacks.broken(stack))
+            return;
+        var slot = stack.getItem() instanceof ModularArmor armor ? EquipmentSlotGroup.bySlot(armor.getType().getSlot()) : EquipmentSlotGroup.MAINHAND;
+        String piece = stack.getItem() instanceof ModularArmor armor ? armor.getType().getName() : "held";
+        GRANTS.forEach((perk, grant) -> {
+            int level = level(stack, perk);
+            // A found piece converted into this build already carries that attribute from the mod's own item: never both.
+            if (level > 0 && !carried(stack, grant.attribute()))
+                BuiltInRegistries.ATTRIBUTE.getHolder(grant.attribute()).ifPresent(attribute -> event.addModifier(attribute,
+                        new AttributeModifier(Feedback.id("grant_" + perk.getSerializedName() + "_" + piece), level * grant.perLevel(),
+                                grant.operation()), slot));
+        });
+    }
+}
