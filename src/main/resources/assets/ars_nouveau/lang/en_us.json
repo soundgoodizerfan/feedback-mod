@@ -1,0 +1,8 @@
+{
+  "ars_nouveau.glyph_desc.glyph_smelt": "Delivers a dose of heat from a spell flame, shared among what it strikes. Machines, loose and stored items warm toward the flame and cook as hot things do; creatures burn, ice melts, what burns catches. Sensitive heats only dropped items.",
+  "ars_nouveau.augment_desc.glyph_smelt_glyph_amplify": "More heat from a hotter flame.",
+  "ars_nouveau.augment_desc.glyph_smelt_glyph_dampen": "Less heat from a gentler flame.",
+  "ars_nouveau.augment_desc.glyph_smelt_glyph_aoe": "Strikes a wider area, sharing the heat.",
+  "ars_nouveau.augment_desc.glyph_smelt_glyph_pierce": "Reaches deeper, sharing the heat.",
+  "ars_nouveau.augment_desc.glyph_smelt_glyph_sensitive": "Heats only dropped items."
+}
