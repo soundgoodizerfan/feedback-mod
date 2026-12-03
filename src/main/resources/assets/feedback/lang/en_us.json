@@ -12285,5 +12285,6 @@
   "feedback.jei.info.compost_focus": "Brings on the growth of the plants you aim at. Cast it from a wand or staff, or load it into a weapon with a Ballistic Soul Channeler.",
   "feedback.jei.info.siphon_focus": "Sneak-cast to mark a tank or pool, then cast at another to move a bucket of fluid across. Cast it from a wand or staff, or load it into a weapon with a Ballistic Soul Channeler.",
   "feedback.jei.info.relay_focus": "Sneak-cast to mark a container, then cast at loose items to send them there. Cast it from a wand or staff, or load it into a weapon with a Ballistic Soul Channeler.",
-  "feedback.jei.info.nuclear_upgrade_orb": "Eight Nuclear Runes round an upgrade orb. Work it into gear at an Arcane Anvil for nuclear spell power."
+  "feedback.jei.info.nuclear_upgrade_orb": "Eight Nuclear Runes round an upgrade orb. Work it into gear at an Arcane Anvil for nuclear spell power.",
+  "feedback.page1.source_tuner": "Some inventors would rather not aim a bow. Clip this tuner into a gun, flintlock or launcher at the Blueprint Table and the weapon takes a spell at the Scribe's Table as an enchanter's bow does: write no form, for the shot is the form. Each round carries the spell and works it where it strikes, drawn from your mana. The metal of the bullet decides how strong it comes out and how much it can be asked to carry; ask more and the weapon, your mana and your skin pay. It is made at an Engineering Table from a block of source gems, manipulation essence, brass and silver wire."
 }

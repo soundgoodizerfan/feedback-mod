@@ -1,0 +1,24 @@
+{
+  "name": "The Nuclear School",
+  "icon": "feedback:nuclear_rune",
+  "category": "irons_spellbooks:root",
+  "sortnum": 13,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Light That Burns",
+      "text": "Uranium glass is the focus of a school the old books omit. Lay it on the Scroll Forge with ink to scribe nuclear spells. They dose what they touch, and some dose you."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Gear",
+      "text": "A Nuclear Rune is uranium glass round a blank rune; eight runes round an upgrade orb make a Nuclear Upgrade Orb. Arcane cloth quilted over lead lines armour for nuclear power and shielding."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Books and Staves",
+      "text": "Feedback's spellbooks are bound from a cover, leaves and a clasp: lead wards, uranium glass strengthens nuclear spells. A staff is a focus, a rod and a grip, and a rod that drinks neutrons shortens cooldowns."
+    }
+  ]
+}

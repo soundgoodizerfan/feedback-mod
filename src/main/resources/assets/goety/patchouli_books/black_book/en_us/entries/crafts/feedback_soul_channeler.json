@@ -1,0 +1,19 @@
+{
+  "name": "Souls Down the Barrel",
+  "icon": "feedback:soul_channeler",
+  "category": "goety:crafts",
+  "sortnum": 23,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A wand is slow. A bullet is not. Wire the channeler into a gun and slip a focus into it as you would into a bundle; every round then carries the working and spends your souls where it strikes. A poor metal cannot bear a great working, and punishes you for asking."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/soul_channeler"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "feedback:soul_channeler": 0
+  }
+}
