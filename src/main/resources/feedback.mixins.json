@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "IngredientMixin",
+    "SubLevelAssemblyMixin",
     "thaumaturge.AspectResolveMixin",
     "thaumaturge.BlueprintBlockMixin",
     "thaumaturge.BlueprintStateMixin",

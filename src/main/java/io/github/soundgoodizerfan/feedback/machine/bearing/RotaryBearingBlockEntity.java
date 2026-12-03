@@ -36,6 +36,7 @@ import io.github.soundgoodizerfan.feedback.registry.FBlockEntities;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
 
+import io.github.soundgoodizerfan.feedback.vehicle.micro.Welds;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -168,21 +169,46 @@ public class RotaryBearingBlockEntity extends RotationNode implements io.github.
 
     /** Assembles, or puts back. Returns the message key. */
     public String toggle(ServerLevel level) {
-        return bearing == null ? assemble(level) : disassemble(level);
+        boolean was = bearing == null;
+        String result = was ? assemble(level) : disassemble(level);
+        if (was && result.equals("assembled"))
+            order = io.github.soundgoodizerfan.feedback.vehicle.AssemblyOrder.next();
+        else if (!was && result.equals("disassembled") && !io.github.soundgoodizerfan.feedback.vehicle.AssemblyOrder.keeping)
+            order = 0;
+        setChanged();
+        return result;
+    }
+
+    /** When this bearing was last assembled by hand or the Lift, for the Lift to repeat; 0 if never. */
+    private long order;
+
+    public long order() {
+        return order;
     }
 
     private String assemble(ServerLevel level) {
         Direction f = facing();
         BlockPos front = worldPosition.relative(f), host = worldPosition.relative(f.getOpposite());
         if (level.getBlockState(front).isAir())
-            return "empty";
-        var gathered = SubLevelAssemblyHelper.gatherConnectedBlocks(front, level, FTuning.ROTARY_BEARING_MAX_BLOCKS,
-                (a, aState, to, toState, direction) -> !to.equals(worldPosition) && !to.equals(host));
-        if (gathered.assemblyState() == SubLevelAssemblyHelper.GatherResult.State.NO_BLOCKS)
-            return "empty";
-        if (gathered.assemblyState() != SubLevelAssemblyHelper.GatherResult.State.SUCCESS || gathered.blocks() == null)
-            return "too_big";
-        List<BlockPos> blocks = new ArrayList<>(gathered.blocks());
+            return latch(level, f, front);
+        List<BlockPos> blocks;
+        // A welded front moves its weld group alone, glued blocks apart or not; an unwelded one takes everything touching.
+        var never = java.util.Set.of(worldPosition, host);
+        if (Welds.block(level, front) != 0) {
+            blocks = Welds.expand(level, List.of(front), never, FTuning.ROTARY_BEARING_MAX_BLOCKS);
+            if (blocks == null)
+                return "too_big";
+        } else {
+            var gathered = SubLevelAssemblyHelper.gatherConnectedBlocks(front, level, FTuning.ROTARY_BEARING_MAX_BLOCKS,
+                    (a, aState, to, toState, direction) -> !to.equals(worldPosition) && !to.equals(host) && !Joint.facesBack(toState, to, a));
+            if (gathered.assemblyState() == SubLevelAssemblyHelper.GatherResult.State.NO_BLOCKS)
+                return "empty";
+            if (gathered.assemblyState() != SubLevelAssemblyHelper.GatherResult.State.SUCCESS || gathered.blocks() == null)
+                return "too_big";
+            blocks = Welds.expand(level, gathered.blocks(), never, FTuning.ROTARY_BEARING_MAX_BLOCKS);
+            if (blocks == null)
+                return "too_big";
+        }
         // From a body too: Sable starts the new body at its parent's pose and speed, so nothing moves.
         ServerSubLevel parent = Joint.parentOf(level, worldPosition);
         BlockMoves.enter();
@@ -193,7 +219,24 @@ public class RotaryBearingBlockEntity extends RotationNode implements io.github.
             BlockMoves.leave();
         }
         bearing = Joint.of(made, worldAnchor(), f, front, parent);
-        setChanged();
+        sync();
+        return "assembled";
+    }
+
+    /**
+     * Nothing to assemble, but another body is in front -- one a bearing opposite already holds, say: hinge that body here as
+     * it stands, a second point of support. Nothing is made, so putting it back only lets go.
+     */
+    private String latch(ServerLevel level, Direction f, BlockPos front) {
+        ServerSubLevel parent = Joint.parentOf(level, worldPosition);
+        ServerSubLevel other = Joint.bodyAt(level, parent,
+                new org.joml.Vector3d(front.getX() + 0.5, front.getY() + 0.5, front.getZ() + 0.5));
+        if (other == null)
+            return "empty";
+        bearing = Joint.of(other, worldAnchor(), f, front, parent);
+        bearing.markLinked();
+        sync();
+        RotationPropagator.rebuildFrom(level, worldPosition);
         return "assembled";
     }
 
@@ -203,6 +246,10 @@ public class RotaryBearingBlockEntity extends RotationNode implements io.github.
 
     /** Puts the body back at the nearest quarter turn about {@code f}'s axis; its blocks and their states turn with it. */
     private String disassemble(ServerLevel level, Direction f) {
+        if (bearing.linked()) {
+            forget(level);
+            return "disassembled";
+        }
         ServerSubLevel s = bearing.held(level);
         if (s == null)
             return "not_loaded";
@@ -241,7 +288,7 @@ public class RotaryBearingBlockEntity extends RotationNode implements io.github.
         if (bearing != null)
             bearing.letGo();
         bearing = null;
-        setChanged();
+        sync();
         RotationPropagator.rebuildFrom(level, worldPosition);
     }
 
@@ -304,6 +351,7 @@ public class RotaryBearingBlockEntity extends RotationNode implements io.github.
         super.saveAdditional(tag, registries);
         if (bearing != null)
             tag.put("Bearing", bearing.save());
+        tag.putLong("Order", order);
         fittings.save(tag);
     }
 
@@ -311,6 +359,7 @@ public class RotaryBearingBlockEntity extends RotationNode implements io.github.
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         bearing = tag.contains("Bearing") ? Joint.load(tag.getCompound("Bearing")) : null;
+        order = tag.getLong("Order");
         fittings.load(tag, this);
     }
 }

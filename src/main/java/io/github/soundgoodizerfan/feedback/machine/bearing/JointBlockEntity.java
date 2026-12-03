@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.bearing;
 
+import io.github.soundgoodizerfan.feedback.vehicle.micro.Welds;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -77,13 +78,29 @@ public class JointBlockEntity extends BlockEntity implements Analog, DataNode {
 
     /** Assembles, or puts back. Returns the message key (under {@code message.feedback.rotary_bearing.}). */
     public String toggle(ServerLevel level) {
-        if (joint == null)
-            return assemble(level);
+        if (joint == null) {
+            String result = assemble(level);
+            if (result.equals("assembled"))
+                order = io.github.soundgoodizerfan.feedback.vehicle.AssemblyOrder.next();
+            setChanged();
+            return result;
+        }
         if (joint.docked()) {
             release(level);
             return "undocked";
         }
-        return disassemble(level, facing());
+        String result = disassemble(level, facing());
+        if (result.equals("disassembled") && !io.github.soundgoodizerfan.feedback.vehicle.AssemblyOrder.keeping)
+            order = 0;
+        setChanged();
+        return result;
+    }
+
+    /** When this joint was last assembled by hand or the Lift, for the Lift to repeat; 0 if never. */
+    private long order;
+
+    public long order() {
+        return order;
     }
 
     private Vector3d anchor() {
@@ -97,13 +114,21 @@ public class JointBlockEntity extends BlockEntity implements Analog, DataNode {
         BlockPos front = worldPosition.relative(f), host = worldPosition.relative(f.getOpposite());
         if (level.getBlockState(front).isAir())
             return dock(level, f);
-        var gathered = SubLevelAssemblyHelper.gatherConnectedBlocks(front, level, FTuning.ROTARY_BEARING_MAX_BLOCKS,
-                (a, aState, to, toState, direction) -> !to.equals(worldPosition) && !to.equals(host));
-        if (gathered.assemblyState() == SubLevelAssemblyHelper.GatherResult.State.NO_BLOCKS)
-            return "empty";
-        if (gathered.assemblyState() != SubLevelAssemblyHelper.GatherResult.State.SUCCESS || gathered.blocks() == null)
-            return "too_big";
-        List<BlockPos> blocks = new ArrayList<>(gathered.blocks());
+        List<BlockPos> blocks;
+        // A welded front moves its weld group alone; an unwelded one takes everything touching.
+        if (Welds.block(level, front) != 0) {
+            blocks = Welds.connected(level, front, worldPosition, host, FTuning.ROTARY_BEARING_MAX_BLOCKS);
+            if (blocks == null)
+                return "too_big";
+        } else {
+            var gathered = SubLevelAssemblyHelper.gatherConnectedBlocks(front, level, FTuning.ROTARY_BEARING_MAX_BLOCKS,
+                    (a, aState, to, toState, direction) -> !to.equals(worldPosition) && !to.equals(host));
+            if (gathered.assemblyState() == SubLevelAssemblyHelper.GatherResult.State.NO_BLOCKS)
+                return "empty";
+            if (gathered.assemblyState() != SubLevelAssemblyHelper.GatherResult.State.SUCCESS || gathered.blocks() == null)
+                return "too_big";
+            blocks = new ArrayList<>(gathered.blocks());
+        }
         // From a body too: Sable starts the new body at its parent's pose and speed, so nothing moves.
         ServerSubLevel parent = Joint.parentOf(level, worldPosition);
         BlockMoves.enter();
@@ -287,6 +312,7 @@ public class JointBlockEntity extends BlockEntity implements Analog, DataNode {
         if (joint != null)
             tag.put("Joint", joint.save());
         tag.putFloat("Level", pistonLevel);
+        tag.putLong("Order", order);
     }
 
     @Override
@@ -294,5 +320,6 @@ public class JointBlockEntity extends BlockEntity implements Analog, DataNode {
         super.loadAdditional(tag, registries);
         joint = tag.contains("Joint") ? Joint.load(tag.getCompound("Joint")) : null;
         pistonLevel = tag.getFloat("Level");
+        order = tag.getLong("Order");
     }
 }

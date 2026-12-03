@@ -257,6 +257,12 @@ public class MicroCellBlock extends BaseEntityBlock implements BlockSubLevelColl
                     return used;
             }
         }
+        if (io.github.soundgoodizerfan.feedback.vehicle.spring.SpringEnd.metalOf(stack) != null && level.getBlockEntity(pos) instanceof MicroCellBlockEntity sprung) {
+            int p = sprung.pick(hit.getLocation(), hit.getDirection());
+            if (p >= 0 && sprung.get(p) != null && !level.isClientSide)
+                MicroSprings.use(player, sprung, p, stack);
+            return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (stack.getItem() instanceof JointLinkItem && level.getBlockEntity(pos) instanceof MicroCellBlockEntity linked) {
             int p = linked.pick(hit.getLocation(), hit.getDirection());
             if (p >= 0 && !level.isClientSide)
