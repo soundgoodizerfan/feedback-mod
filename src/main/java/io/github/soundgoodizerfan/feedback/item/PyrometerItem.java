@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.item;
 
+import io.github.soundgoodizerfan.feedback.fitting.mount.Mount;
+import io.github.soundgoodizerfan.feedback.fitting.mount.Mountable;
+import net.minecraft.world.phys.Vec3;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalBody;
 import io.github.soundgoodizerfan.feedback.instrument.Instrument;
 import io.github.soundgoodizerfan.feedback.instrument.Instruments;
@@ -24,7 +27,7 @@ import net.minecraft.world.phys.HitResult;
  * {@link ThermalBody} it is aimed at, sealed or not, finer than the thermometer; the price is
  * that it needs a lens and a clear line of sight.
  */
-public class PyrometerItem extends Item implements Instrument {
+public class PyrometerItem extends Item implements Mountable {
 
     public PyrometerItem(Properties properties) {
         super(properties);
@@ -61,5 +64,19 @@ public class PyrometerItem extends Item implements Instrument {
             return InteractionResultHolder.success(stack);
         }
         return InteractionResultHolder.pass(stack);
+    }
+
+    // --- mounted --------------------------------------------------------------------------------
+
+    /** Mounted, it aims out of the face and reads the first hot thing along that line. */
+    @Override
+    public float truth(Mount mount, Quantity quantity, int channel) {
+        var face = mount.face();
+        Vec3 from = Vec3.atCenterOf(mount.pos()).add(Vec3.atLowerCornerOf(face.getNormal()).scale(0.51));
+        Vec3 to = from.add(Vec3.atLowerCornerOf(face.getNormal()).scale(ItemTuning.PYROMETER_RANGE_BLOCKS));
+        BlockHitResult hit = mount.level().clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE,
+                net.minecraft.world.phys.shapes.CollisionContext.empty()));
+        return hit.getType() == HitResult.Type.BLOCK && mount.level().getBlockEntity(hit.getBlockPos()) instanceof ThermalBody body
+                ? body.getTemperature().value() : Float.NaN;
     }
 }

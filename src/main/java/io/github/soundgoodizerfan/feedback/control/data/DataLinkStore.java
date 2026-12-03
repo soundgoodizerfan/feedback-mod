@@ -48,6 +48,11 @@ public final class DataLinkStore extends SavedData {
         return epoch;
     }
 
+    /** A node came or went without a link changing (a mounted instrument): bindings may be stale. */
+    public static void touch() {
+        epoch++;
+    }
+
     private static DataLinkStore of(ServerLevel level) {
         return level.getDataStorage().computeIfAbsent(new Factory<>(DataLinkStore::new, DataLinkStore::load), NAME);
     }

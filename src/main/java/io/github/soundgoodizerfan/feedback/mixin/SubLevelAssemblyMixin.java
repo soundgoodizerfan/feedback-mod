@@ -19,5 +19,10 @@ public abstract class SubLevelAssemblyMixin {
     private static void feedback$moveWelds(ServerLevel level, SubLevelAssemblyHelper.AssemblyTransform transform,
             Iterable<BlockPos> blocks, CallbackInfo callback) {
         Welds.moved(level, transform, blocks);
+        // Mounted instruments ride their blocks, turned as they are.
+        java.util.Map<BlockPos, BlockPos> moves = new java.util.HashMap<>();
+        for (BlockPos pos : blocks)
+            moves.put(pos.immutable(), transform.apply(pos));
+        io.github.soundgoodizerfan.feedback.fitting.mount.InstrumentStore.moved(level, transform.getLevel(), moves, transform.getRotation());
     }
 }

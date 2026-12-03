@@ -147,6 +147,11 @@ public class WhiskerBlockEntity extends SparkDetectorBlockEntity implements io.g
 
 
     @Override
+    public float figure(io.github.soundgoodizerfan.feedback.instrument.Quantity quantity) {
+        return quantity != io.github.soundgoodizerfan.feedback.instrument.Quantity.RESPONSE || crystal.isEmpty() || spotFused() ? Float.NaN : sensitivity();
+    }
+
+    @Override
     public void test(io.github.soundgoodizerfan.feedback.instrument.Instrument tester, java.util.function.Consumer<net.minecraft.network.chat.Component> out) {
         if (crystal.isEmpty())
             out.accept(net.minecraft.network.chat.Component.translatable("feedback.whisker.no_crystal"));

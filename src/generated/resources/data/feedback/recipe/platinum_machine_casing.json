@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/platinum"
+    },
+    "R": {
+      "tag": "c:rods/platinum"
+    }
+  },
+  "pattern": [
+    "RPR",
+    "P P",
+    "RPR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:platinum_machine_casing"
+  }
+}

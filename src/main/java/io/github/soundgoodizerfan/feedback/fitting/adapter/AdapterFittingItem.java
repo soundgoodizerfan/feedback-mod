@@ -6,7 +6,6 @@ import java.util.List;
 
 import io.github.soundgoodizerfan.feedback.core.electric.ElectricNode;
 import io.github.soundgoodizerfan.feedback.core.rotation.RotationNode;
-import io.github.soundgoodizerfan.feedback.fitting.Fittable;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTooltip;
 
 import net.minecraft.core.Direction;
@@ -43,7 +42,7 @@ public abstract class AdapterFittingItem extends Item {
         if (!(level.getBlockEntity(context.getClickedPos()) instanceof RotationNode host))
             return InteractionResult.PASS;
         Direction side = context.getClickedFace();
-        if (!host.adapters().at(side).isEmpty() || host instanceof Fittable fittable && fittable.hasSidedFitting(side) || !fits(level, host, side))
+        if (!io.github.soundgoodizerfan.feedback.fitting.mount.InstrumentEvents.faceFree(level, context.getClickedPos(), side) || !fits(level, host, side))
             return InteractionResult.PASS;
         if (!level.isClientSide) {
             host.adapters().mount(side, stack);

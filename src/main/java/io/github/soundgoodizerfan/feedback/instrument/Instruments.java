@@ -132,6 +132,12 @@ public final class Instruments {
         if (Boolean.TRUE.equals(stack.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.CALIBRATED.get())))
             return new Reference(item);
         Circuit circuit = level == null ? Circuit.of(stack) : Circuit.of(stack, level);
+        if (!circuit.live()) {
+            // An instrument built round a circuit carries it whole.
+            ItemStack built = stack.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.CIRCUIT_STACK.get());
+            if (built != null)
+                circuit = Circuit.of(built);
+        }
         return circuit.live() ? new Fitted(item, circuit.stepFactor()) : item;
     }
 

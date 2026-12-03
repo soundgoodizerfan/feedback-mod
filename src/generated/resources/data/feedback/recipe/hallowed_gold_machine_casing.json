@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "malum"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/hallowed_gold"
+    },
+    "R": {
+      "tag": "c:rods/hallowed_gold"
+    }
+  },
+  "pattern": [
+    "RPR",
+    "P P",
+    "RPR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:hallowed_gold_machine_casing"
+  }
+}

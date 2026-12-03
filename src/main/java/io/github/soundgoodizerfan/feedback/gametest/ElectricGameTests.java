@@ -19,8 +19,8 @@ import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
 import io.github.soundgoodizerfan.feedback.core.unit.VoltageBand;
 import io.github.soundgoodizerfan.feedback.control.data.DataNode;
 import io.github.soundgoodizerfan.feedback.control.data.DataNodeRef;
-import io.github.soundgoodizerfan.feedback.fitting.SensorFitting;
-import io.github.soundgoodizerfan.feedback.fitting.sensor.CurrentSensorFitting;
+import io.github.soundgoodizerfan.feedback.fitting.mount.InstrumentStore;
+import io.github.soundgoodizerfan.feedback.fitting.mount.Mount;
 import io.github.soundgoodizerfan.feedback.instrument.Quantity;
 import io.github.soundgoodizerfan.feedback.machine.cable.CableBlockEntity;
 import io.github.soundgoodizerfan.feedback.machine.capacitor.LeydenJarBlockEntity;
@@ -426,27 +426,25 @@ public class ElectricGameTests {
     // --- sensing ----------------------------------------------------------------------------
 
     /**
-     * A wire is a data node, the galvanometer fitting on it is a sided sensor reached through the
-     * same resolve every fitting uses, and its figure is the wire's own current quantised to the
-     * fitting's resolution -- never the true value.
+     * A wire is a data node, a galvanometer mounted on it is a sided node reached through the same resolve every link uses, and its
+     * figure is the wire's own current quantised to the instrument's step, never the true value.
      */
     @GameTest(template = "empty")
-    public static void currentSensorFittingReadsTheWiresCurrentAtItsResolution(GameTestHelper helper) {
+    public static void mountedGalvanometerReadsTheWiresCurrentAtItsResolution(GameTestHelper helper) {
         BlockPos at = new BlockPos(1, 2, 1);
         CableBlockEntity wire = placeCable(helper, at);
         helper.assertTrue(wire instanceof DataNode, "every wire is a data node");
 
-        CurrentSensorFitting sensor = new CurrentSensorFitting(wire, Direction.UP);
-        wire.setSidedFitting(Direction.UP, sensor);
+        Mount sensor = InstrumentStore.mount(helper.getLevel(), helper.absolutePos(at), Direction.UP,
+                new ItemStack(FItems.GALVANOMETER.get()), Direction.NORTH);
         DataNode found = DataNode.resolve(helper.getLevel(), new DataNodeRef(helper.absolutePos(at), Direction.UP))
                 .orElse(null);
-        helper.assertTrue(found == sensor, "the sided reference resolves to the fitting on the wire");
-        helper.assertTrue(((SensorFitting) found).canRead(Quantity.CURRENT)
-                && !((SensorFitting) found).canRead(Quantity.BAND), "it reads current and only current");
+        helper.assertTrue(found == sensor, "the sided reference resolves to the instrument on the wire");
+        helper.assertTrue(sensor.canRead(Quantity.CURRENT) && !sensor.canRead(Quantity.BAND), "it reads current and only current");
 
         wire.onResolved(VoltageBand.LV, 30f, 2.3f, 0f, false);
-        helper.assertTrue(Math.abs(sensor.readRaw() - 2.5f) < 1e-4f,
-                "2.3 A at 0.5 A resolution reads 2.5, got " + sensor.readRaw());
+        helper.assertTrue(Math.abs(sensor.readRaw() - 2.25f) < 1e-4f,
+                "2.3 A at 0.25 A resolution reads 2.25, got " + sensor.readRaw());
         helper.assertTrue(Math.abs(wire.getAmps() - 2.3f) < 1e-4f, "while the wire's own figure is untouched");
         helper.setBlock(at, Blocks.AIR.defaultBlockState());
         helper.succeed();

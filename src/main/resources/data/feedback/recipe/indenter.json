@@ -1,0 +1,39 @@
+{
+  "type": "feedback:engineering",
+  "key": {
+    "R": {
+      "item": "feedback:steel_rod"
+    },
+    "L": {
+      "item": "feedback:optical_glass_lens"
+    },
+    "P": {
+      "item": "feedback:steel_plate"
+    },
+    "D": {
+      "tag": "c:gems/diamond"
+    }
+  },
+  "pattern": [
+    " RL",
+    "PDP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:indenter"
+  },
+  "tool": [
+    {
+      "ability": "feedback:driver",
+      "wear": 1
+    }
+  ],
+  "fasteners": {
+    "count": 2,
+    "floor": 1,
+    "forms": [
+      "screw"
+    ]
+  },
+  "school": "materials:2"
+}

@@ -77,6 +77,7 @@ public class FeedbackJadePlugin implements IWailaPlugin {
         registration.registerBlockComponent(RotationComponent.INSTANCE, Block.class);
         registration.registerBlockComponent(HammerComponent.INSTANCE, MechanicalHammerBlock.class);
         registration.registerBlockComponent(WorkpieceComponent.INSTANCE, Block.class);
+        registration.registerBlockComponent(MountedInstrumentComponent.INSTANCE, Block.class);
         registration.registerBlockComponent(ThermalComponent.INSTANCE, Block.class);
         registration.registerBlockComponent(ElectricComponent.INSTANCE, Block.class);
         registration.registerBlockComponent(FoodComponent.INSTANCE, Block.class);

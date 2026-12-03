@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/thorium_tungsten"
+    },
+    "R": {
+      "tag": "c:rods/thorium_tungsten"
+    }
+  },
+  "pattern": [
+    "RPR",
+    "P P",
+    "RPR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:thorium_tungsten_machine_casing"
+  }
+}

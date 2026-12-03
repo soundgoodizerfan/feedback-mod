@@ -174,7 +174,10 @@ public final class Endernet {
         // a Data Port is a switch only as a robot's base: otherwise it moves nothing
         boolean switchable = node instanceof io.github.soundgoodizerfan.feedback.control.Switchable && (!(node instanceof End) || leashed);
         boolean engaged = node instanceof io.github.soundgoodizerfan.feedback.control.Switchable sw && sw.isEngaged();
-        return new Entry(ref, owner.getBlockState().getBlock().getDescriptionId(), kind, switchable, engaged);
+        // A mounted instrument is named for itself, whatever block it is on.
+        String name = node instanceof io.github.soundgoodizerfan.feedback.fitting.mount.Mount mount ? mount.stack().getDescriptionId()
+                : owner.getBlockState().getBlock().getDescriptionId();
+        return new Entry(ref, name, kind, switchable, engaged);
     }
 
     /**

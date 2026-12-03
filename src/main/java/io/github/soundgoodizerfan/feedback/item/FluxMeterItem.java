@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.item;
 
+import io.github.soundgoodizerfan.feedback.fitting.mount.Mount;
+import io.github.soundgoodizerfan.feedback.fitting.mount.Mountable;
 import io.github.soundgoodizerfan.feedback.instrument.Instrument;
 import io.github.soundgoodizerfan.feedback.instrument.Instruments;
 import io.github.soundgoodizerfan.feedback.instrument.Quantity;
@@ -17,7 +19,7 @@ import net.minecraft.world.item.context.UseOnContext;
  * Reads a reactor core's neutron flux, as a fraction of full power: the chain reaction itself, ahead of the heat it makes.
  * Use it on the core. Read-only, like every instrument.
  */
-public class FluxMeterItem extends Item implements Instrument {
+public class FluxMeterItem extends Item implements Mountable {
 
     public FluxMeterItem(Properties properties) {
         super(properties);
@@ -49,5 +51,18 @@ public class FluxMeterItem extends Item implements Instrument {
                     Instruments.quantise(core.power(), self.resolution(Quantity.FLUX)));
         }
         return InteractionResult.sidedSuccess(context.getLevel().isClientSide);
+    }
+
+    // --- mounted --------------------------------------------------------------------------------
+
+    @Override
+    public boolean reads(Mount mount, Quantity quantity) {
+        return mount.find(ReactorCoreBlockEntity.class) != null;
+    }
+
+    @Override
+    public float truth(Mount mount, Quantity quantity, int channel) {
+        ReactorCoreBlockEntity core = mount.find(ReactorCoreBlockEntity.class);
+        return core == null ? Float.NaN : core.power();
     }
 }

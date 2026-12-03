@@ -107,6 +107,9 @@ public final class DataNodeRenderer {
                                 nodes.add(node);
                 }
             }
+        for (var mount : io.github.soundgoodizerfan.feedback.fitting.mount.InstrumentStore.clientMounts(mc.level))
+            if (mount.pos().closerToCenterThan(mc.player.position(), RANGE))
+                nodes.add(mount);
     }
 
     private static void drawNode(DeferredDataRenderer renderer, DataNode node, double time) {

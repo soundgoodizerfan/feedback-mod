@@ -5,7 +5,6 @@ package io.github.soundgoodizerfan.feedback.registry;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.item.BeltItem;
 import io.github.soundgoodizerfan.feedback.item.CalipersItem;
-import io.github.soundgoodizerfan.feedback.item.CurrentSensorItem;
 import io.github.soundgoodizerfan.feedback.item.ElectroscopeItem;
 import io.github.soundgoodizerfan.feedback.item.GalvanometerItem;
 import io.github.soundgoodizerfan.feedback.item.DataConnectorItem;
@@ -14,7 +13,6 @@ import io.github.soundgoodizerfan.feedback.item.TongsItem;
 import io.github.soundgoodizerfan.feedback.item.MoldItem;
 import io.github.soundgoodizerfan.feedback.item.RefractoryLiningItem;
 import io.github.soundgoodizerfan.feedback.item.ReliefValveItem;
-import io.github.soundgoodizerfan.feedback.item.TemperatureSensorItem;
 import io.github.soundgoodizerfan.feedback.item.ThermometerItem;
 
 import net.minecraft.world.item.BlockItem;
@@ -63,9 +61,6 @@ public class FItems {
 
     public static final DeferredItem<BlockItem> DRILL_PRESS = ITEMS.registerSimpleBlockItem(FBlocks.DRILL_PRESS);
     public static final DeferredItem<BlockItem> GEAR_CUTTER = ITEMS.registerSimpleBlockItem(FBlocks.GEAR_CUTTER);
-
-
-
 
     public static final DeferredItem<BlockItem> LATHE = ITEMS.registerSimpleBlockItem(FBlocks.LATHE);
     public static final DeferredItem<BlockItem> VICE = ITEMS.registerSimpleBlockItem(FBlocks.VICE);
@@ -487,21 +482,32 @@ public class FItems {
     public static final DeferredItem<BlockItem> SMELTER_TAP = ITEMS.registerSimpleBlockItem(FBlocks.SMELTER_TAP);
     public static final DeferredItem<BlockItem> DISENCHANT_STONE = ITEMS.registerSimpleBlockItem(FBlocks.DISENCHANT_STONE);
     public static final DeferredItem<BlockItem> SCULK_RELAY = ITEMS.registerSimpleBlockItem(FBlocks.SCULK_RELAY);
-    public static final DeferredItem<BlockItem> DATA_SENSOR = ITEMS.registerSimpleBlockItem(FBlocks.DATA_SENSOR);
-    public static final DeferredItem<BlockItem> AURA_SENSOR = ITEMS.registerSimpleBlockItem(FBlocks.AURA_SENSOR);
-    public static final DeferredItem<BlockItem> WARD_GAUGE = ITEMS.registerSimpleBlockItem(FBlocks.WARD_GAUGE);
-    public static final DeferredItem<BlockItem> SOURCE_GAUGE = ITEMS.registerSimpleBlockItem(FBlocks.SOURCE_GAUGE);
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.machine.sculk.DataSensorItem> DATA_SENSOR =
+            ITEMS.register("data_sensor", () -> new io.github.soundgoodizerfan.feedback.machine.sculk.DataSensorItem(new Item.Properties().stacksTo(1)));
+
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.machine.glow.AuraSensorItem> AURA_SENSOR =
+            ITEMS.register("aura_sensor", () -> new io.github.soundgoodizerfan.feedback.machine.glow.AuraSensorItem(new Item.Properties().stacksTo(1)));
+
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.machine.ward.WardGaugeItem> WARD_GAUGE =
+            ITEMS.register("ward_gauge", () -> new io.github.soundgoodizerfan.feedback.machine.ward.WardGaugeItem(new Item.Properties().stacksTo(1)));
+
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.machine.source.SourceGaugeItem> SOURCE_GAUGE =
+            ITEMS.register("source_gauge", () -> new io.github.soundgoodizerfan.feedback.machine.source.SourceGaugeItem(new Item.Properties().stacksTo(1)));
+
     public static final DeferredItem<BlockItem> SPELL_RECEIVER = ITEMS.registerSimpleBlockItem(FBlocks.SPELL_RECEIVER);
     public static final DeferredItem<BlockItem> SOURCE_HEARTH = ITEMS.registerSimpleBlockItem(FBlocks.SOURCE_HEARTH);
     public static final DeferredItem<BlockItem> BINDING_BRAZIER = ITEMS.registerSimpleBlockItem(FBlocks.BINDING_BRAZIER);
-    /** Reads an Occultism storage actuator's fill; interop item, see {@code compat/Interop}. */
-    public static final DeferredItem<BlockItem> MATRIX_TALLY = ITEMS.registerSimpleBlockItem(FBlocks.MATRIX_TALLY);
-    /** Botania interop items; see {@code compat/Interop}. */
-    public static final DeferredItem<BlockItem> MANA_GAUGE = ITEMS.registerSimpleBlockItem(FBlocks.MANA_GAUGE);
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.machine.glow.MatrixTallyItem> MATRIX_TALLY =
+            ITEMS.register("matrix_tally", () -> new io.github.soundgoodizerfan.feedback.machine.glow.MatrixTallyItem(new Item.Properties().stacksTo(1)));
+
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.machine.mana.ManaGaugeItem> MANA_GAUGE =
+            ITEMS.register("mana_gauge", () -> new io.github.soundgoodizerfan.feedback.machine.mana.ManaGaugeItem(new Item.Properties().stacksTo(1)));
+
     public static final DeferredItem<BlockItem> AMPERELLIA = ITEMS.registerSimpleBlockItem(FBlocks.AMPERELLIA);
     public static final DeferredItem<BlockItem> AMPERELLIA_COLLECTOR = ITEMS.registerSimpleBlockItem(FBlocks.AMPERELLIA_COLLECTOR);
-    public static final DeferredItem<BlockItem> MEMBRANE_SENSOR = ITEMS.registerSimpleBlockItem(FBlocks.MEMBRANE_SENSOR);
-    public static final DeferredItem<BlockItem> RADIATION_SENSOR = ITEMS.registerSimpleBlockItem(FBlocks.RADIATION_SENSOR);
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.machine.membrane.MembraneSensorItem> MEMBRANE_SENSOR =
+            ITEMS.register("membrane_sensor", () -> new io.github.soundgoodizerfan.feedback.machine.membrane.MembraneSensorItem(new Item.Properties().stacksTo(1)));
+
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.machine.xp.XpWireItem> XP_WIRE = ITEMS.register("xp_wire",
             () -> new io.github.soundgoodizerfan.feedback.machine.xp.XpWireItem(FBlocks.XP_WIRE.get(), new Item.Properties()));
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.machine.levitation.LevitationPlateItem> LEVITATION_PLATE = ITEMS.register("levitation_plate",
@@ -510,8 +516,10 @@ public class FItems {
             () -> new io.github.soundgoodizerfan.feedback.machine.levitation.LevitationSleeveItem(new Item.Properties()));
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.machine.bearing.CouplingSleeveItem> COUPLING_SLEEVE = ITEMS.register("coupling_sleeve",
             () -> new io.github.soundgoodizerfan.feedback.machine.bearing.CouplingSleeveItem(new Item.Properties()));
-    public static final DeferredItem<io.github.soundgoodizerfan.feedback.machine.pyro.PyroPlateItem> PYRO_PLATE = ITEMS.register("pyro_plate",
-            () -> new io.github.soundgoodizerfan.feedback.machine.pyro.PyroPlateItem(FBlocks.PYRO_PLATE.get(), new Item.Properties()));
+    /** A pyroelectric plate in any crystal that has the coupling: the heating rate of what it is mounted on. */
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.machine.pyro.PyroPlateItem> PYRO_PLATE =
+            ITEMS.register("pyro_plate", () -> new io.github.soundgoodizerfan.feedback.machine.pyro.PyroPlateItem(new Item.Properties()));
+
     public static final DeferredItem<BlockItem> HYDRIDE_BED = ITEMS.registerSimpleBlockItem(FBlocks.HYDRIDE_BED);
     public static final DeferredItem<BlockItem> DERRICK_BASE = ITEMS.registerSimpleBlockItem(FBlocks.DERRICK_BASE);
     public static final DeferredItem<BlockItem> DERRICK_CASING = ITEMS.registerSimpleBlockItem(FBlocks.DERRICK_CASING);
@@ -825,9 +833,53 @@ public class FItems {
 
     // --- fitting / data link tech demo --------------------------------------------------------
 
-    /** The mod's first fitting. See {@code fitting.sensor.TemperatureSensorFitting}. */
-    public static final DeferredItem<Item> TEMPERATURE_SENSOR =
-            ITEMS.register("temperature_sensor", () -> new TemperatureSensorItem(new Item.Properties().stacksTo(1)));
+    /** The fine current meter, which also tells the band. */
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.item.GalvanometerItem> MULTIMETER =
+            ITEMS.register("multimeter", () -> new io.github.soundgoodizerfan.feedback.item.GalvanometerItem(new Item.Properties().stacksTo(1), io.github.soundgoodizerfan.feedback.item.ItemTuning.MULTIMETER_RESOLUTION_AMPS, io.github.soundgoodizerfan.feedback.item.ItemTuning.MULTIMETER_FLOOR_AMPS, true, "multimeter"));
+
+    /** The crude pressure instrument: a column of water in a bent glass tube. */
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.item.PressureGaugeItem> MANOMETER =
+            ITEMS.register("manometer", () -> new io.github.soundgoodizerfan.feedback.item.PressureGaugeItem(new Item.Properties().stacksTo(1), io.github.soundgoodizerfan.feedback.item.ItemTuning.MANOMETER_RESOLUTION_PU, "manometer"));
+
+    /** The fine pressure instrument. */
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.item.PressureGaugeItem> BOURDON_STANDARD =
+            ITEMS.register("bourdon_standard", () -> new io.github.soundgoodizerfan.feedback.item.PressureGaugeItem(new Item.Properties().stacksTo(1), io.github.soundgoodizerfan.feedback.item.ItemTuning.BOURDON_STANDARD_RESOLUTION_PU, "bourdon_standard"));
+
+    /** The crude light instrument, and a part of several optical recipes. */
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.item.LightMeterItem> PHOTOCELL =
+            ITEMS.register("photocell", () -> new io.github.soundgoodizerfan.feedback.item.LightMeterItem(new Item.Properties().stacksTo(64), io.github.soundgoodizerfan.feedback.item.ItemTuning.PHOTOCELL_RESOLUTION, 0f, "photocell"));
+
+    /** The fine light instrument. */
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.item.LightMeterItem> PHOTOMULTIPLIER =
+            ITEMS.register("photomultiplier", () -> new io.github.soundgoodizerfan.feedback.item.LightMeterItem(new Item.Properties().stacksTo(1), io.github.soundgoodizerfan.feedback.item.ItemTuning.PHOTOMULTIPLIER_RESOLUTION, io.github.soundgoodizerfan.feedback.item.ItemTuning.PHOTOMULTIPLIER_FLOOR, "photomultiplier"));
+
+    /** The crude radiation instrument. */
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.item.LeafDetectorItem> LEAF_DETECTOR =
+            ITEMS.register("leaf_detector", () -> new io.github.soundgoodizerfan.feedback.item.LeafDetectorItem(new Item.Properties().stacksTo(1)));
+
+    /** The fine radiation instrument. */
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.item.GeigerCounterItem> SCINTILLATION_COUNTER =
+            ITEMS.register("scintillation_counter", () -> new io.github.soundgoodizerfan.feedback.item.GeigerCounterItem(new Item.Properties().stacksTo(1), io.github.soundgoodizerfan.feedback.item.ItemTuning.SCINTILLATION_RESOLUTION, io.github.soundgoodizerfan.feedback.item.ItemTuning.SCINTILLATION_FLOOR_RU, "scintillation_counter"));
+
+    /** The fine mass instrument. */
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.item.BalanceScaleItem> ANALYTICAL_BALANCE =
+            ITEMS.register("analytical_balance", () -> new io.github.soundgoodizerfan.feedback.item.BalanceScaleItem(new Item.Properties().stacksTo(1), io.github.soundgoodizerfan.feedback.item.ItemTuning.ANALYTICAL_BALANCE_RESOLUTION, "analytical_balance"));
+
+    /** The fine hardness instrument: a figure where the files give a rung. */
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.item.ScratchFilesItem> INDENTER =
+            ITEMS.register("indenter", () -> new io.github.soundgoodizerfan.feedback.item.ScratchFilesItem(new Item.Properties().stacksTo(1), io.github.soundgoodizerfan.feedback.item.ItemTuning.INDENTER_RESOLUTION, "indenter"));
+
+    /** The crude speed instrument. */
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.item.ShaftInstrumentItem> FLYBALL_TACHOMETER =
+            ITEMS.register("flyball_tachometer", () -> new io.github.soundgoodizerfan.feedback.item.ShaftInstrumentItem(new Item.Properties().stacksTo(1), io.github.soundgoodizerfan.feedback.instrument.Quantity.SPEED, io.github.soundgoodizerfan.feedback.item.ItemTuning.FLYBALL_TACHOMETER_RESOLUTION_RPM));
+
+    /** The fine speed instrument. */
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.item.ShaftInstrumentItem> STROBE_TACHOMETER =
+            ITEMS.register("strobe_tachometer", () -> new io.github.soundgoodizerfan.feedback.item.ShaftInstrumentItem(new Item.Properties().stacksTo(1), io.github.soundgoodizerfan.feedback.instrument.Quantity.SPEED, io.github.soundgoodizerfan.feedback.item.ItemTuning.STROBE_TACHOMETER_RESOLUTION_RPM));
+
+    /** The load instrument. */
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.item.ShaftInstrumentItem> TORQUE_ARM =
+            ITEMS.register("torque_arm", () -> new io.github.soundgoodizerfan.feedback.item.ShaftInstrumentItem(new Item.Properties().stacksTo(1), io.github.soundgoodizerfan.feedback.instrument.Quantity.LOAD, io.github.soundgoodizerfan.feedback.item.ItemTuning.TORQUE_ARM_RESOLUTION_SU));
 
     /** Slice 4's instruments: carried, and a fitting on a wire. */
     public static final DeferredItem<Item> GALVANOMETER =
@@ -837,9 +889,6 @@ public class FItems {
             ITEMS.register("jar_baton", () -> new io.github.soundgoodizerfan.feedback.item.JarBatonItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> ELECTROSCOPE =
             ITEMS.register("electroscope", () -> new ElectroscopeItem(new Item.Properties().stacksTo(1)));
-    /** The galvanometer as a fitting. See {@code fitting.sensor.CurrentSensorFitting}. */
-    public static final DeferredItem<Item> CURRENT_SENSOR =
-            ITEMS.register("current_sensor", () -> new CurrentSensorItem(new Item.Properties().stacksTo(1)));
 
     /** The first {@code UpgradeFitting}. See {@code fitting.upgrade.RefractoryLiningFitting}. */
     public static final DeferredItem<Item> REFRACTORY_LINING =

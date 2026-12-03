@@ -216,6 +216,9 @@ public class Feedback {
                 .playToClient(io.github.soundgoodizerfan.feedback.net.DataSelectionPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.DataSelectionPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.DataSelectionPayload::handle)
+                .playToClient(io.github.soundgoodizerfan.feedback.net.InstrumentSyncPayload.TYPE,
+                        io.github.soundgoodizerfan.feedback.net.InstrumentSyncPayload.STREAM_CODEC,
+                        io.github.soundgoodizerfan.feedback.net.InstrumentSyncPayload::handle)
                 .playToClient(io.github.soundgoodizerfan.feedback.net.DataLinksPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.DataLinksPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.DataLinksPayload::handle)

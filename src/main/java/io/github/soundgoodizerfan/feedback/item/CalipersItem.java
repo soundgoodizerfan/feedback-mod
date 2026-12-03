@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.item;
 
+import io.github.soundgoodizerfan.feedback.fitting.mount.Mount;
+import io.github.soundgoodizerfan.feedback.fitting.mount.Mountable;
+import io.github.soundgoodizerfan.feedback.machine.WorkpieceHolder;
 import io.github.soundgoodizerfan.feedback.instrument.Instrument;
 import io.github.soundgoodizerfan.feedback.instrument.Instruments;
 import io.github.soundgoodizerfan.feedback.instrument.Quantity;
@@ -47,7 +50,7 @@ import net.minecraft.world.level.Level;
  * and it is the same measurement either way -- a mushroomed head is a piece of metal that has
  * deformed, which is what calipers were already for.
  */
-public class CalipersItem extends Item implements Instrument {
+public class CalipersItem extends Item implements Mountable {
 
     public CalipersItem(Properties properties) {
         super(properties);
@@ -124,5 +127,42 @@ public class CalipersItem extends Item implements Instrument {
     @Override
     public Component label() {
         return Component.translatable("feedback.instrument.calipers");
+    }
+
+    // --- mounted --------------------------------------------------------------------------------
+
+    @Override
+    public boolean reads(Mount mount, Quantity quantity) {
+        return quantity == Quantity.WORK ? mount.find(WorkpieceHolder.class) != null
+                : quantity == Quantity.CONDITION && mount.find(Wearing.class) != null;
+    }
+
+    /**
+     * On a station, the work beaten into the piece on it: it moves only on a stroke, so what is read is always the head at rest. A
+     * machine's condition is taken only while it stands still, and held while it runs.
+     */
+    @Override
+    public float truth(Mount mount, Quantity quantity, int channel) {
+        if (quantity == Quantity.WORK)
+            return Station.work(mount);
+        Wearing machine = mount.find(Wearing.class);
+        if (machine == null)
+            return Float.NaN;
+        if (!machine.isRunning())
+            return machine.getCondition();
+        Float last = mount.memory(Float.class);
+        return last == null ? Float.NaN : last;
+    }
+
+    @Override
+    public int samplePeriod() {
+        return ItemTuning.CALIPERS_MOUNTED_PERIOD_TICKS;
+    }
+
+    @Override
+    public void sample(Mount mount) {
+        Wearing machine = mount.find(Wearing.class);
+        if (machine != null && !machine.isRunning())
+            mount.remember(machine.getCondition());
     }
 }

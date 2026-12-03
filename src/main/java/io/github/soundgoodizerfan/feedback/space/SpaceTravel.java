@@ -159,9 +159,18 @@ public final class SpaceTravel {
             for (ServerSubLevel b : fromContainer.getAllSubLevels())
                 for (ServerPlayer p : seeing)
                     b.getTrackingPlayers().remove(p.getUUID());
+        // A body keeps its plot across dimensions; the instruments mounted in those plots are kept per dimension, so carry them.
+        var mounted = new java.util.HashMap<net.minecraft.core.BlockPos, net.minecraft.core.BlockPos>();
+        for (ServerSubLevel b : chain) {
+            var box = b.getPlot().getBoundingBox();
+            for (var p : io.github.soundgoodizerfan.feedback.fitting.mount.InstrumentStore.within(from, box.minX(), box.minY(), box.minZ(),
+                    box.maxX(), box.maxY(), box.maxZ()))
+                mounted.put(p, p);
+        }
         int n = SubLevelWarper.warpConnectedSubLevels(body, target, at);
         if (n <= 0)
             return n;
+        io.github.soundgoodizerfan.feedback.fitting.mount.InstrumentStore.moved(from, target, mounted, net.minecraft.world.level.block.Rotation.NONE);
         var container = dev.ryanhcode.sable.api.sublevel.ServerSubLevelContainer.getContainer(target);
         // The craft is scaled on the far side: lengths scale by k and time does not, so every speed scales by k with them.
         if (container.getSubLevel(body.getUniqueId()) instanceof ServerSubLevel moved) {

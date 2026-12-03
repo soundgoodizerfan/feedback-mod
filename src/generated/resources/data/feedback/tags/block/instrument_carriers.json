@@ -1,0 +1,315 @@
+{
+  "values": [
+    "feedback:alnico_machine_casing",
+    "feedback:aluminium_machine_casing",
+    "feedback:aluminium_foam_machine_casing",
+    "feedback:aluminium_lead_machine_casing",
+    "feedback:amethyst_bronze_machine_casing",
+    {
+      "id": "feedback:ancient_metal_machine_casing",
+      "required": false
+    },
+    "feedback:antimony_machine_casing",
+    "feedback:babbitt_machine_casing",
+    "feedback:bell_metal_machine_casing",
+    "feedback:beryllium_machine_casing",
+    "feedback:beryllium_copper_machine_casing",
+    "feedback:bismuth_machine_casing",
+    {
+      "id": "feedback:black_iron_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:black_steel_machine_casing",
+      "required": false
+    },
+    "feedback:brass_machine_casing",
+    "feedback:bronze_machine_casing",
+    "feedback:cadmium_machine_casing",
+    "feedback:cermet_machine_casing",
+    "feedback:chromium_machine_casing",
+    "feedback:cobalt_machine_casing",
+    "feedback:constantan_machine_casing",
+    "feedback:copper_machine_casing",
+    {
+      "id": "feedback:cthonic_gold_machine_casing",
+      "required": false
+    },
+    "feedback:cupronickel_machine_casing",
+    {
+      "id": "feedback:cursed_metal_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:cursium_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:dark_alloy_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:dark_metal_machine_casing",
+      "required": false
+    },
+    "feedback:duralumin_machine_casing",
+    "feedback:electrum_machine_casing",
+    {
+      "id": "feedback:elementium_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:gaia_machine_casing",
+      "required": false
+    },
+    "feedback:galinstan_machine_casing",
+    "feedback:gallium_machine_casing",
+    "feedback:gold_machine_casing",
+    {
+      "id": "feedback:gravitite_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:hallowed_gold_machine_casing",
+      "required": false
+    },
+    "feedback:high_speed_steel_machine_casing",
+    {
+      "id": "feedback:iesnium_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:ignitium_machine_casing",
+      "required": false
+    },
+    "feedback:indium_machine_casing",
+    "feedback:invar_machine_casing",
+    "feedback:iron_machine_casing",
+    "feedback:lead_machine_casing",
+    "feedback:lithium_machine_casing",
+    "feedback:magnesium_machine_casing",
+    {
+      "id": "feedback:malignant_pewter_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:manasteel_machine_casing",
+      "required": false
+    },
+    "feedback:manganese_machine_casing",
+    "feedback:manganese_steel_machine_casing",
+    "feedback:mercury_machine_casing",
+    {
+      "id": "feedback:mithril_machine_casing",
+      "required": false
+    },
+    "feedback:molybdenum_machine_casing",
+    "feedback:netherite_machine_casing",
+    "feedback:netherite_blend_machine_casing",
+    "feedback:nichrome_machine_casing",
+    "feedback:nickel_machine_casing",
+    {
+      "id": "feedback:pale_steel_machine_casing",
+      "required": false
+    },
+    "feedback:palladium_machine_casing",
+    "feedback:pewter_machine_casing",
+    "feedback:platinum_machine_casing",
+    "feedback:plutonium_machine_casing",
+    "feedback:redstone_chromium_machine_casing",
+    "feedback:shakudo_machine_casing",
+    "feedback:silver_machine_casing",
+    "feedback:sodium_machine_casing",
+    {
+      "id": "feedback:soul_stained_steel_machine_casing",
+      "required": false
+    },
+    "feedback:stainless_steel_machine_casing",
+    "feedback:steel_machine_casing",
+    "feedback:stellite_machine_casing",
+    "feedback:tempered_steel_machine_casing",
+    {
+      "id": "feedback:terrasteel_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thauminite_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_aer_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_alienis_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_alkimia_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_aqua_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_auram_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_aversio_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_bestia_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_cognitio_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_desiderium_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_exanimis_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_fabrico_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_gelum_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_herba_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_humanus_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_ignis_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_instrumentum_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_lux_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_machina_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_metallum_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_mortuus_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_motus_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_ordo_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_perditio_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_permutatio_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_potentia_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_praecantatio_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_praemunio_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_sensus_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_spiritus_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_tenebrae_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_terra_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_vacuos_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_victus_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_vinculum_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_vitium_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_vitreus_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:thaumium_volatus_machine_casing",
+      "required": false
+    },
+    "feedback:thorium_machine_casing",
+    "feedback:thorium_tungsten_machine_casing",
+    "feedback:tin_machine_casing",
+    "feedback:titanium_machine_casing",
+    "feedback:titanium_6al_4v_machine_casing",
+    "feedback:titanium_carbide_machine_casing",
+    "feedback:tungsten_machine_casing",
+    "feedback:tungsten_carbide_machine_casing",
+    "feedback:uranium_machine_casing",
+    "feedback:uranium_depleted_machine_casing",
+    "feedback:uranium_enriched_machine_casing",
+    "feedback:vanadium_machine_casing",
+    {
+      "id": "feedback:witherite_machine_casing",
+      "required": false
+    },
+    "feedback:woods_metal_machine_casing",
+    "feedback:wrought_iron_machine_casing",
+    "feedback:zinc_machine_casing",
+    "feedback:controller",
+    "feedback:electric_controller",
+    "feedback:computer",
+    "feedback:creative_controller"
+  ]
+}

@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.item;
 
+import io.github.soundgoodizerfan.feedback.fitting.mount.Mount;
+import io.github.soundgoodizerfan.feedback.fitting.mount.Mountable;
 import io.github.soundgoodizerfan.feedback.core.xp.XpNetwork;
 import io.github.soundgoodizerfan.feedback.core.xp.XpNode;
 import io.github.soundgoodizerfan.feedback.core.xp.XpStore;
@@ -28,7 +30,7 @@ import net.minecraft.world.level.Level;
  * in the other hand, else your own; on a player or villager for theirs. Read-only, like every instrument. A level is
  * read to whole levels and points to fives until a circuit narrows the step.
  */
-public class XpMeterItem extends Item implements Instrument {
+public class XpMeterItem extends Item implements Mountable {
 
     public XpMeterItem(Properties properties) {
         super(properties);
@@ -111,5 +113,24 @@ public class XpMeterItem extends Item implements Instrument {
             return InteractionResult.CONSUME;
         }
         return InteractionResult.PASS;
+    }
+
+    // --- mounted --------------------------------------------------------------------------------
+
+    @Override
+    public boolean reads(Mount mount, Quantity quantity) {
+        return mount.find(XpNode.class) != null;
+    }
+
+    @Override
+    public float truth(Mount mount, Quantity quantity, int channel) {
+        XpNode node = mount.find(XpNode.class);
+        if (node == null)
+            return Float.NaN;
+        XpStore store = node.xpStore();
+        if (store != null)
+            return quantity == Quantity.XP_LEVEL ? store.level() : store.points();
+        XpNetwork net = node.network();
+        return net == null ? Float.NaN : quantity == Quantity.XP_LEVEL ? net.level() : net.points();
     }
 }

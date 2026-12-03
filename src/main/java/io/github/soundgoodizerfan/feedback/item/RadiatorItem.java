@@ -28,7 +28,7 @@ public class RadiatorItem extends Item {
         if (!(be instanceof EngineBlockEntity engine))
             return InteractionResult.PASS;
         Direction side = context.getClickedFace();
-        if (engine.hasSidedFitting(side))
+        if (!io.github.soundgoodizerfan.feedback.fitting.mount.InstrumentEvents.faceFree(level, context.getClickedPos(), side))
             return InteractionResult.PASS;
         RadiatorFitting fitting = new RadiatorFitting();
         if (!engine.canMount(fitting, side))

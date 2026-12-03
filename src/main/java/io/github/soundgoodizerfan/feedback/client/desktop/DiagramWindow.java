@@ -11,7 +11,6 @@ import io.github.soundgoodizerfan.feedback.client.gui.GuiStyle;
 import io.github.soundgoodizerfan.feedback.control.program.ProgramNode;
 import io.github.soundgoodizerfan.feedback.control.program.SensorNode;
 import io.github.soundgoodizerfan.feedback.control.computer.ComputerBlockEntity;
-import io.github.soundgoodizerfan.feedback.vehicle.FlightSensorBlockEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -70,7 +69,8 @@ final class DiagramWindow extends DesktopWindow {
         ComputerBlockEntity computer = ctx.computer();
         if (computer != null)
             for (ComputerBlockEntity.Attached a : computer.attached())
-                if (level.getBlockEntity(a.ref().pos()) instanceof FlightSensorBlockEntity && !out.contains(a.ref().pos()))
+                if (a.ref().side() != null && io.github.soundgoodizerfan.feedback.fitting.mount.InstrumentStore.get(level, a.ref().pos(), a.ref().side()) instanceof io.github.soundgoodizerfan.feedback.fitting.mount.Mount mount
+                        && mount.instrument() instanceof io.github.soundgoodizerfan.feedback.vehicle.FlightSensorItem && !out.contains(a.ref().pos()))
                     out.add(a.ref().pos());
         return out;
     }

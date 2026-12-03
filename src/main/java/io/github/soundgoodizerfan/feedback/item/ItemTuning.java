@@ -131,6 +131,33 @@ public final class ItemTuning {
      */
     public static final float GALVANOMETER_RESOLUTION_AMPS = 0.25f;
 
+    /** Placeholder. A multimeter: its step and the faintest current it answers to, in amps. */
+    public static final float MULTIMETER_RESOLUTION_AMPS = 0.05f, MULTIMETER_FLOOR_AMPS = 0.05f;
+
+    /** Placeholder. A water manometer and a Bourdon standard: coarser and finer than the pressure gauge's step, in Pu. */
+    public static final float MANOMETER_RESOLUTION_PU = 2f, BOURDON_STANDARD_RESOLUTION_PU = 0.1f;
+
+    /** Placeholder. A bare photocell's step, in light levels: five bands of the scale. */
+    public static final float PHOTOCELL_RESOLUTION = 3f;
+
+    /** Placeholder. A photomultiplier's step in light levels, and the faintest light it answers to. */
+    public static final float PHOTOMULTIPLIER_RESOLUTION = 0.1f, PHOTOMULTIPLIER_FLOOR = 0.05f;
+
+    /** Placeholder. A leaf radiation detector and a scintillation counter: step and faintest field, in Ru. */
+    public static final float LEAF_DETECTOR_RESOLUTION = 2f, LEAF_DETECTOR_FLOOR_RU = 1.5f, SCINTILLATION_RESOLUTION = 0.01f, SCINTILLATION_FLOOR_RU = 0.02f;
+
+    /** Placeholder. An analytical balance's step, in Mu. */
+    public static final float ANALYTICAL_BALANCE_RESOLUTION = 0.001f;
+
+    /** Placeholder. An indenter's step in hardness; a hardness step this fine or finer is printed as a figure, not a file rung. */
+    public static final float INDENTER_RESOLUTION = 0.1f;
+
+    /** Placeholder. A fly-ball and a strobe tachometer's step, in RPM, and a torque arm's, in Su. */
+    public static final float FLYBALL_TACHOMETER_RESOLUTION_RPM = 8f, STROBE_TACHOMETER_RESOLUTION_RPM = 0.1f, TORQUE_ARM_RESOLUTION_SU = 1f;
+
+    /** How often a mounted calipers notes the condition of a machine standing still, and a mounted survey meter looks, ticks. */
+    public static final int CALIPERS_MOUNTED_PERIOD_TICKS = 10, SURVEY_MOUNTED_PERIOD_TICKS = 100;
+
     /** Placeholder. The faintest current a galvanometer reads with no circuit fitted, in amps, and the faintest radiation rate a Geiger counter reads, in Ru: fainter is no reading (a fitted circuit's gain lowers both). */
     public static final float GALVANOMETER_FLOOR_AMPS = 0.2f, GEIGER_FLOOR_RU = 0.3f;
 

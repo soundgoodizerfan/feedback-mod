@@ -1,0 +1,43 @@
+{
+  "type": "feedback:engineering",
+  "key": {
+    "P": {
+      "item": "feedback:steel_plate"
+    },
+    "X": {
+      "item": "feedback:photocell"
+    },
+    "D": {
+      "tag": "c:foils/copper"
+    },
+    "V": {
+      "item": "feedback:glass_tubing"
+    },
+    "W": {
+      "item": "feedback:copper_fine_wire"
+    }
+  },
+  "pattern": [
+    "PXP",
+    "DVD",
+    " W "
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:photomultiplier"
+  },
+  "tool": [
+    {
+      "ability": "feedback:driver",
+      "wear": 1
+    }
+  ],
+  "fasteners": {
+    "count": 2,
+    "floor": 1,
+    "forms": [
+      "screw"
+    ]
+  },
+  "school": "electrical:4"
+}

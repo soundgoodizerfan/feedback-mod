@@ -29,10 +29,10 @@ import org.joml.Vector3f;
  * Nothing here is simulation: a missing row only means a fitting is not drawn.
  *
  * <h2>{@code data/<ns>/fitting_model/<kind>.json}: what a kind of fitting looks like</h2>
- * The id is the fitting's kind ({@link FittingKinds}: {@code feedback:temperature_sensor} for {@code TemperatureSensorFitting}).
+ * The id is the fitting's kind ({@link FittingKinds}: {@code feedback:redstone_analog} for {@code RedstoneAnalogFitting}).
  * <pre>
- * { "model": "feedback:fitting/temperature_sensor", "placement": "anchor", "anchor": "top",
- *   "overlay": "feedback:fitting/temperature_sensor_active", "tint": false }
+ * { "model": "feedback:fitting/starter", "placement": "anchor", "anchor": "top",
+ *   "overlay": "feedback:fitting/starter_active", "tint": false }
  * </pre>
  * {@code model} is a plain element model under {@code assets/<ns>/models/fitting/}; every file there is loaded as a standalone model.
  * {@code placement} is {@link Placement}: {@code wrap} draws it at the holder's origin (a lining or sleeve around the holder), {@code anchor}

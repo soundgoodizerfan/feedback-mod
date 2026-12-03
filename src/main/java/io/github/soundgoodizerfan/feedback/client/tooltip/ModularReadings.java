@@ -101,7 +101,7 @@ public final class ModularReadings {
         }
         if (Readout.instrumented(Quantity.HARDNESS)) {
             float hardness = f.get(ModularFigures.Fig.HARDNESS);
-            out.add(caused(Readout.reading(Quantity.HARDNESS, "feedback.readout.hardness", Readout.exact(Quantity.HARDNESS)
+            out.add(caused(Readout.reading(Quantity.HARDNESS, "feedback.readout.hardness", Readout.exact(Quantity.HARDNESS) || fineHardness()
                     ? Component.literal(Readout.figure(Quantity.HARDNESS, hardness)) : ladder(hardness)),
                     stack, ModularFigures.Fig.HARDNESS));
             if (Screen.hasShiftDown())
@@ -195,6 +195,12 @@ public final class ModularReadings {
 
     private static Component gloss(String key, Object... args) {
         return Component.literal("  ").append(Component.translatable(key, args)).withStyle(ChatFormatting.DARK_GRAY);
+    }
+
+    /** Whether the carried hardness instrument prints figures (an indenter) and not file rungs. */
+    private static boolean fineHardness() {
+        Instrument best = Instruments.reading(net.minecraft.client.Minecraft.getInstance().player, Quantity.HARDNESS);
+        return best != null && best.resolution(Quantity.HARDNESS) <= io.github.soundgoodizerfan.feedback.item.ItemTuning.INDENTER_RESOLUTION;
     }
 
     private static String files() {

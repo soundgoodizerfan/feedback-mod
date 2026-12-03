@@ -15,8 +15,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 
 /**
  * Fits a {@link RefractoryLiningFitting} into whichever {@link Fittable} was clicked that says
- * it will honour one. Unsided -- the face is irrelevant, which is the whole difference between
- * this and {@link TemperatureSensorItem}. No identity check on the block; the holder decides.
+ * it will honour one. Unsided -- the face is irrelevant, which is the whole difference between this and
+ * the other attaching items. No identity check on the block; the holder decides.
  */
 public class RefractoryLiningItem extends Item {
 

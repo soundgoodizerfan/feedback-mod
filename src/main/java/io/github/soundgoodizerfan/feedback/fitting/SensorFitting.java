@@ -8,8 +8,8 @@ import io.github.soundgoodizerfan.feedback.instrument.Instrument;
 import net.minecraft.network.chat.Component;
 
 /**
- * An {@link Instrument} that watches instead of being carried -- the temperature sensor fitting,
- * the Lathe reading its own cut, and whatever eventually reads pressure or load the same way.
+ * An {@link Instrument} that watches instead of being carried -- a mounted instrument ({@code mount.Mount}),
+ * and the Lathe reading its own cut.
  * (The bimetallic strip is not one: it is its own block, wired straight to a switch, with no
  * reading for a controller to ask for.)
  *

@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.item;
 
+import io.github.soundgoodizerfan.feedback.fitting.mount.Mount;
+import io.github.soundgoodizerfan.feedback.fitting.mount.Mountable;
 import io.github.soundgoodizerfan.feedback.core.electric.ElectricNode;
 import io.github.soundgoodizerfan.feedback.instrument.Instrument;
 import io.github.soundgoodizerfan.feedback.instrument.Instruments;
@@ -30,7 +32,7 @@ import net.minecraft.world.level.Level;
  * the point of slice 4: a pulse from the electrostatic machine is visible on a leaf before
  * anything is wired to anything.
  */
-public class ElectroscopeItem extends Item implements Instrument {
+public class ElectroscopeItem extends Item implements Mountable {
 
     public ElectroscopeItem(Properties properties) {
         super(properties);
@@ -69,5 +71,18 @@ public class ElectroscopeItem extends Item implements Instrument {
                         Component.translatable("feedback.readout.band.none"));
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    // --- mounted --------------------------------------------------------------------------------
+
+    @Override
+    public boolean reads(Mount mount, Quantity quantity) {
+        return mount.find(ElectricNode.class) != null;
+    }
+
+    @Override
+    public float truth(Mount mount, Quantity quantity, int channel) {
+        ElectricNode node = mount.find(ElectricNode.class);
+        return node != null && node.isLive() ? node.getBand().ordinal() : Float.NaN;
     }
 }

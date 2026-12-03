@@ -683,6 +683,10 @@ public class ControllerCore implements Container, Fittable {
                 DataNodeRef ref = node.getNodeRef();
                 found.add(new DataRequest.Candidate(node, ref, colorOf(ref), node.dataSpec()));
             }
+            // An instrument mounted on the host itself is bound with no wire.
+            for (var mount : io.github.soundgoodizerfan.feedback.fitting.mount.InstrumentStore.on(level, self.getNodePos()))
+                if (found.stream().noneMatch(c -> c.ref().equals(mount.getNodeRef())))
+                    found.add(new DataRequest.Candidate(mount, mount.getNodeRef(), colorOf(mount.getNodeRef()), mount.dataSpec()));
             bound = found;
             matched.clear();
             boundEpoch = DataLinkStore.epoch();
@@ -726,15 +730,22 @@ public class ControllerCore implements Container, Fittable {
         if (!node.isNodeValid())
             return Float.NaN;
         float reading = node.readSignal(signal, channel);
+        // Nothing there to read (a gauge with no pressure to find, a figure too faint) is no reading, never a zero.
+        if (Float.isNaN(reading))
+            return Float.NaN;
         if (!Signals.isBoolean(signal))
             reading = jitter(reading);
-        if (host instanceof DataNode self) {
+        if (host instanceof DataNode self && !onHost(self, node)) {
             var wire = DataWires.reach(self, node);
             if (wire.isEmpty())
                 return Float.NaN;
             reading = DataWires.deliver(reading, wire.get());
         }
         return reading;
+    }
+
+    private static boolean onHost(DataNode self, DataNode node) {
+        return node instanceof io.github.soundgoodizerfan.feedback.fitting.mount.Mount && node.getNodePos().equals(self.getNodePos());
     }
 
     /** Drives every node the card's kind and color mean: a Boolean switches, a Float sets an analog channel. */

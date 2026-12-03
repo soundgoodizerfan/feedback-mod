@@ -27,12 +27,8 @@ public final class MalumRegistry {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Feedback.MOD_ID);
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Feedback.MOD_ID);
 
-    public static final DeferredBlock<SoulTriggerBlock> SOUL_TRIGGER = BLOCKS.register("soul_trigger",
-            () -> new SoulTriggerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(1.5f).sound(SoundType.METAL)));
-    public static final DeferredItem<BlockItem> SOUL_TRIGGER_ITEM = ITEMS.registerSimpleBlockItem(SOUL_TRIGGER);
+    public static final DeferredItem<SoulTriggerItem> SOUL_TRIGGER_ITEM = ITEMS.register("soul_trigger", () -> new SoulTriggerItem(new Item.Properties()));
     public static final DeferredItem<Item> SPIRIT_GAUGE = ITEMS.register("spirit_gauge", () -> new SpiritGaugeItem(new Item.Properties().stacksTo(1)));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SoulTriggerBlockEntity>> SOUL_TRIGGER_BE = BLOCK_ENTITIES.register("soul_trigger",
-            () -> BlockEntityType.Builder.of(SoulTriggerBlockEntity::new, SOUL_TRIGGER.get()).build(null));
 
     private MalumRegistry() {
     }

@@ -8,7 +8,7 @@
     {
       "type": "patchouli:text",
       "title": "Ward Gauge",
-      "text": "A ward gauge reads how full the mana of the nearest caster is and passes the reading along a data wire. It takes none of your mana. Expect an answer in rough steps. It is made at an Engineering Table from arcane essence, silver wire and brass plate."
+      "text": "A ward gauge, fitted to a machine casing or a controller, reads how full the mana of the nearest caster is and passes the reading along a data wire. It takes none of your mana. Expect an answer in rough steps. It is made at an Engineering Table from arcane essence, silver wire and brass plate."
     }
   ]
 }

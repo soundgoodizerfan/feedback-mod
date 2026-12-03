@@ -3,7 +3,6 @@
 package io.github.soundgoodizerfan.feedback.fitting;
 
 import io.github.soundgoodizerfan.feedback.core.unit.ThermalMass;
-import io.github.soundgoodizerfan.feedback.core.unit.Tu;
 import io.github.soundgoodizerfan.feedback.machine.MachineTuning;
 import io.github.soundgoodizerfan.feedback.machine.vessel.VesselTuning;
 
@@ -35,15 +34,4 @@ public final class FittingTuning {
      * large one, so it is the small crucible's way to buy steadiness without the large block.
      */
     public static final ThermalMass REFRACTORY_LINING_MASS = new ThermalMass(25f);
-
-    /**
-     * SLICE: a fitted temperature sensor resolves finer than the carried thermometer.
-     * <p>
-     * It is bolted to one vessel rather than carried everywhere, so the trade for that loss of
-     * flexibility is a number a purpose-built fixture can actually hold. Still not zero -- §8's
-     * noise floor applies here exactly as it does to every other instrument.
-     */
-    public static final Tu TEMPERATURE_SENSOR_RESOLUTION_TU = new Tu(10f);
-
-    public static final float CURRENT_SENSOR_RESOLUTION_AMPS = 0.5f;
 }

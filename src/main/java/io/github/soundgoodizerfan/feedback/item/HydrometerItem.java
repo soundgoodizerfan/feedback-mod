@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.item;
 
+import io.github.soundgoodizerfan.feedback.fitting.mount.Mount;
+import io.github.soundgoodizerfan.feedback.fitting.mount.Mountable;
 import io.github.soundgoodizerfan.feedback.instrument.Instrument;
 import io.github.soundgoodizerfan.feedback.instrument.Instruments;
 import io.github.soundgoodizerfan.feedback.instrument.Quantity;
@@ -20,7 +22,7 @@ import net.minecraft.world.level.Level;
  * ({@link Quantity#CHARGE}, a share of what the cells can hold). Use it on a battery. Read-only, to a step of
  * {@link ItemTuning#HYDROMETER_RESOLUTION} until a finer instrument narrows it.
  */
-public class HydrometerItem extends Item implements Instrument {
+public class HydrometerItem extends Item implements Mountable {
 
     public HydrometerItem(Properties properties) {
         super(properties);
@@ -57,5 +59,18 @@ public class HydrometerItem extends Item implements Instrument {
                 io.github.soundgoodizerfan.feedback.net.AimPayloads.read(player, context.getClickedPos(), self, Component.translatable("feedback.battery.dry"));
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    // --- mounted --------------------------------------------------------------------------------
+
+    @Override
+    public boolean reads(Mount mount, Quantity quantity) {
+        return mount.find(BatteryBlockEntity.class) != null;
+    }
+
+    @Override
+    public float truth(Mount mount, Quantity quantity, int channel) {
+        BatteryBlockEntity battery = mount.find(BatteryBlockEntity.class);
+        return battery != null && battery.ready() ? battery.stateOfCharge() : Float.NaN;
     }
 }

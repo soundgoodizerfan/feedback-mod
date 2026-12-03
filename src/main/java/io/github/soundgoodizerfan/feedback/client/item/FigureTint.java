@@ -57,8 +57,7 @@ public final class FigureTint {
                 Map.entry(FBlocks.HEATING_COIL.get(), new String[]{"S"}),      // 0 the coil element's metal
                 Map.entry(FBlocks.TRAY.get(), new String[]{"S"}),              // 0 the tray deck
                 Map.entry(FBlocks.LINEAR_MOTOR.get(), new String[]{"S"}),      // 0 the motor winding's metal
-                Map.entry(FBlocks.THERMOELECTRIC_GENERATOR.get(), THERMO_LEGS), // 0 the positive leg, 1 the negative leg
-                Map.entry(FBlocks.THERMOCOUPLE_PROBE.get(), THERMO_LEGS));     // 0 the positive wire, 1 the negative wire
+                Map.entry(FBlocks.THERMOELECTRIC_GENERATOR.get(), THERMO_LEGS)); // 0 the positive leg, 1 the negative leg
     }
 
     /** The piston's tint roles: index 0 the cylinder's metal, index 1 the rod's (also the head plate and the rod blocks). */
@@ -118,6 +117,9 @@ public final class FigureTint {
     @SubscribeEvent
     public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
         Map<Block, String[]> roles = roles();
+        // The thermocouple is no block: 0 the positive wire, 1 the negative wire.
+        event.register((stack, layer) -> colour(ModularStacks.design(stack), THERMO_LEGS, layer, false),
+                io.github.soundgoodizerfan.feedback.registry.FModular.THERMOCOUPLE_PROBE.get());
         for (Item item : BuiltInRegistries.ITEM)
             if (item instanceof BlockItem block && item instanceof Modular && roles.containsKey(block.getBlock())) {
                 String[] r = roles.get(block.getBlock());

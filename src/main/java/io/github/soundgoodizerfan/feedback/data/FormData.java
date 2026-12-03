@@ -85,6 +85,21 @@ public final class FormData {
                                 .condition(net.minecraft.world.level.block.state.properties.BooleanProperty.create(arms[i]), true);
                     itemModels().getBuilder(g.item().getId().getPath()).parent(models().getExistingFile(Feedback.id("block/pipe_inventory")));
                 }
+                else if (g.block() != null && g.form().equals("machine_casing"))
+                {
+                    // A frame of rods round plates set a pixel in, all one greyscale sprite tinted by the metal.
+                    ResourceLocation sprite = Feedback.id("block/form/block");
+                    var model = models().getBuilder(g.block().getId().getPath()).parent(models().getExistingFile(mcLoc("block/block")))
+                            .texture("particle", sprite).texture("all", sprite);
+                    model.element().from(1, 1, 1).to(15, 15, 15).allFaces((direction, face) -> face.texture("#all").tintindex(0));
+                    for (int a : new int[] {0, 14})
+                        for (int b : new int[] {0, 14}) {
+                            beam(model, 0, a, b, 16, a + 2, b + 2);
+                            beam(model, a, 0, b, a + 2, 16, b + 2);
+                            beam(model, a, b, 0, a + 2, b + 2, 16);
+                        }
+                    simpleBlockWithItem(g.block().get(), model);
+                }
                 else if (g.block() != null)
                 {
                     var rule = FormTexture.find(FormItems.materials().get(g.material()), g.form());
@@ -98,6 +113,10 @@ public final class FormData {
                     simpleBlockWithItem(g.block().get(), model);
                 }
         }
+    }
+
+    private static void beam(net.neoforged.neoforge.client.model.generators.BlockModelBuilder model, int x, int y, int z, int toX, int toY, int toZ) {
+        model.element().from(x, y, z).to(toX, toY, toZ).allFaces((direction, face) -> face.texture("#all").tintindex(0));
     }
 
     public static LootTableProvider loot(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup) {
@@ -271,6 +290,13 @@ public final class FormData {
                 boolean food = FormItems.materials().get(g.material()).food().isPresent();
                 put(tag(food ? BlockTags.MINEABLE_WITH_HOE : BlockTags.MINEABLE_WITH_PICKAXE), net.minecraft.core.registries.BuiltInRegistries.BLOCK, g.block().get());
             });
+            FormItems.all().stream().filter(g -> g.block() != null && g.form().equals("machine_casing")).forEach(g -> put(
+                    tag(io.github.soundgoodizerfan.feedback.registry.FTags.INSTRUMENT_CARRIERS), net.minecraft.core.registries.BuiltInRegistries.BLOCK, g.block().get()));
+            tag(io.github.soundgoodizerfan.feedback.registry.FTags.INSTRUMENT_CARRIERS)
+                    .add(io.github.soundgoodizerfan.feedback.registry.FBlocks.CONTROLLER.get())
+                    .add(io.github.soundgoodizerfan.feedback.registry.FBlocks.ELECTRIC_CONTROLLER.get())
+                    .add(io.github.soundgoodizerfan.feedback.registry.FBlocks.COMPUTER.get())
+                    .add(io.github.soundgoodizerfan.feedback.registry.FBlocks.CREATIVE_CONTROLLER.get());
             // Vanilla-replacing blocks: same tool tag as the vanilla block they stand in for.
             tag(BlockTags.MINEABLE_WITH_PICKAXE)
                     .add(io.github.soundgoodizerfan.feedback.registry.FBlocks.FURNACE.get())
@@ -438,6 +464,7 @@ public final class FormData {
                 RecipeOutput out = conditioned(output, FormItems.conditionsOf(e.getKey().getPath()));
                 compress(out, e.getKey(), e.getValue(), "nugget", "ingot");
                 compress(out, e.getKey(), e.getValue(), "ingot", "block");
+                casing(out, e.getKey(), e.getValue());
             }
         }
 
@@ -462,6 +489,22 @@ public final class FormData {
                     .requires(largeItem.get())
                     .unlockedBy("has_" + large, has(largeItem.get()))
                     .save(output, Feedback.id(path + "_" + small + "_from_" + large));
+        }
+
+        /** Rods at the corners and plates for the walls, round a hollow: one machine casing of that metal. */
+        private static void casing(RecipeOutput output, ResourceLocation id, Material material) {
+            if (!generated(id, "machine_casing"))
+                return;
+            var plate = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM,
+                    formTag(new Material.Located(id, material, "plate")));
+            var rod = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM,
+                    formTag(new Material.Located(id, material, "rod")));
+            Item made = material.item(id, "machine_casing").orElseThrow();
+            net.minecraft.data.recipes.ShapedRecipeBuilder.shaped(RecipeCategory.MISC, made)
+                    .define('R', rod).define('P', plate)
+                    .pattern("RPR").pattern("P P").pattern("RPR")
+                    .unlockedBy("has_plate", has(plate))
+                    .save(output, Feedback.id(id.getPath() + "_machine_casing"));
         }
 
         private static boolean generated(ResourceLocation id, String form) {

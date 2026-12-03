@@ -7,7 +7,6 @@ import org.jetbrains.annotations.Nullable;
 import io.github.soundgoodizerfan.feedback.core.electric.ElectricNode;
 import io.github.soundgoodizerfan.feedback.core.electric.ElectricPropagator;
 import io.github.soundgoodizerfan.feedback.core.hazard.Shock;
-import io.github.soundgoodizerfan.feedback.fitting.Fittable;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 
 import net.minecraft.core.BlockPos;
@@ -193,13 +192,6 @@ public class CableBlock extends Block implements EntityBlock {
         if (!player.getAbilities().instabuild)
             stack.shrink(1);
         return net.minecraft.world.ItemInteractionResult.CONSUME;
-    }
-
-    @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
-        if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof CableBlockEntity cable)
-            Fittable.dropAll(cable, level, pos);
-        super.onRemove(state, level, pos, newState, moved);
     }
 
     @Nullable

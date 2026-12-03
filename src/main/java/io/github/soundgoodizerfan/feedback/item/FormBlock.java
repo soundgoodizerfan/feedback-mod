@@ -61,6 +61,9 @@ public class FormBlock extends Block {
     private static BlockBehaviour.Properties properties(String form) {
         if (form.equals("loose_rock"))
             return BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(0.5f).sound(SoundType.STONE).noOcclusion();
+        if (form.equals("machine_casing"))
+            return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3f, 6f)
+                    .requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion();
         if (form.equals("pipe"))
             return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2f).sound(SoundType.METAL).noOcclusion();
         if (!form.endsWith("ore"))

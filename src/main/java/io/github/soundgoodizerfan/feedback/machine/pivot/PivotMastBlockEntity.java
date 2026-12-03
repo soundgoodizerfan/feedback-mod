@@ -14,8 +14,8 @@ import io.github.soundgoodizerfan.feedback.core.rotation.RotationNode;
 import io.github.soundgoodizerfan.feedback.core.unit.Su;
 import io.github.soundgoodizerfan.feedback.machine.HeadSlot;
 import io.github.soundgoodizerfan.feedback.machine.Headed;
-import io.github.soundgoodizerfan.feedback.machine.sensor.SensorBlock;
-import io.github.soundgoodizerfan.feedback.machine.sensor.SensorKind;
+import io.github.soundgoodizerfan.feedback.fitting.mount.Mount;
+import io.github.soundgoodizerfan.feedback.fitting.mount.Mountable;
 import io.github.soundgoodizerfan.feedback.registry.FAutomation;
 
 import net.minecraft.core.BlockPos;
@@ -63,7 +63,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * Slot 0 takes the item a planting or feeding tip uses; slots 1 to {@link #OUT} hold what a collecting tip sweeps up. A hopper or belt
  * can fill the first and empty the rest.
  */
-public class PivotMastBlockEntity extends RotationNode implements Switchable, DataNode, ChannelSource, Headed {
+public class PivotMastBlockEntity extends RotationNode implements io.github.soundgoodizerfan.feedback.fitting.mount.SensorSeat, Switchable, DataNode, ChannelSource, Headed {
 
     /** Output slots after the input slot. */
     public static final int OUT = 9;
@@ -134,7 +134,7 @@ public class PivotMastBlockEntity extends RotationNode implements Switchable, Da
 
     // --- interaction --------------------------------------------------------------------------
 
-    /** Seats an arm, a tip, a head or a sensor block item, or puts anything else in the input slot. Returns whether it took something. */
+    /** Seats an arm, a tip, a head or a sensing instrument, or puts anything else in the input slot. Returns whether it took something. */
     public boolean accept(ItemStack stack, Player player) {
         ItemStack one = stack.copyWithCount(1);
         ItemStack back = ItemStack.EMPTY;
@@ -151,7 +151,7 @@ public class PivotMastBlockEntity extends RotationNode implements Switchable, Da
                 stack.shrink(1);
             give(player, back);
             return true;
-        } else if (stack.getItem() instanceof BlockItem bi && bi.getBlock() instanceof SensorBlock sb && sb.kind() != SensorKind.OBSERVER) {
+        } else if (stack.getItem() instanceof Mountable instrument && instrument.samplePeriod() == 0) {
             back = sensor;
             sensor = one;
         } else {
@@ -433,10 +433,10 @@ public class PivotMastBlockEntity extends RotationNode implements Switchable, Da
     /** Channel 0: the seated sensor's reading at the cell under the arm tip. Zero with no sensor or no arm. */
     @Override
     public float read(int channel) {
-        if (level == null || sensor.isEmpty() || armLength() == 0 || !(((BlockItem) sensor.getItem()).getBlock() instanceof SensorBlock sb))
+        if (level == null || !(sensor.getItem() instanceof Mountable) || armLength() == 0)
             return 0f;
-        BlockPos at = cell(armAngle(), armLength());
-        return sb.kind().read(level, at.above(), Direction.DOWN, null);
+        float reading = Mount.at(level, cell(armAngle(), armLength()), sensor).readRaw();
+        return Float.isNaN(reading) ? 0f : reading;
     }
 
     // --- DataNode -----------------------------------------------------------------------------

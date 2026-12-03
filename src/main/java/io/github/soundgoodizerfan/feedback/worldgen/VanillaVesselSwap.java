@@ -10,6 +10,7 @@ import io.github.soundgoodizerfan.feedback.machine.vessel.ThermalVesselBlock;
 import io.github.soundgoodizerfan.feedback.registry.FBlocks;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
 
+import net.minecraft.world.item.Item;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
@@ -25,7 +26,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * vanilla blocks are uncraftable here. No structure or pool is touched, so a village, another
  * mod's structure, an old world and a block placed by command all end the same way: a chunk that
  * loads (or generates) with one in it, or a block placed, queues the position, and the next server
- * tick swaps it. A block put there by a command raises neither event and stays vanilla until its chunk reloads. Facing carries over; the old block's contents drop as items when it is replaced.
+ * tick swaps it. A block put there by a command raises neither event and stays vanilla until its chunk reloads. A vanilla observer or comparator is taken out and its instrument left mounted on what it watched. Facing carries over; the old block's contents drop as items when it is replaced.
  */
 public final class VanillaVesselSwap {
 
@@ -48,11 +49,43 @@ public final class VanillaVesselSwap {
             Map.entry(Blocks.NOTE_BLOCK, FBlocks.NOTE_BLOCK.get()),
             Map.entry(Blocks.DISPENSER, FBlocks.DISPENSER.get()),
             Map.entry(Blocks.PISTON, FBlocks.MODULAR_PISTON.get()),
-            Map.entry(Blocks.STICKY_PISTON, FBlocks.MODULAR_PISTON.get()),
-            Map.entry(Blocks.OBSERVER, io.github.soundgoodizerfan.feedback.registry.FAutomation.SENSORS.get(
-                    io.github.soundgoodizerfan.feedback.machine.sensor.SensorKind.OBSERVER).get()),
-            Map.entry(Blocks.COMPARATOR, io.github.soundgoodizerfan.feedback.registry.FAutomation.SENSORS.get(
-                    io.github.soundgoodizerfan.feedback.machine.sensor.SensorKind.FILL).get())));
+            Map.entry(Blocks.STICKY_PISTON, FBlocks.MODULAR_PISTON.get())));
+
+    /** A vanilla block that becomes an instrument mounted on the block it watched: {@code watched} is the way from it to that block. */
+    private record Fitted(java.util.function.Supplier<Item> instrument,
+                          net.minecraft.world.level.block.state.properties.DirectionProperty watched) {
+    }
+
+    private static final Map<Block, Fitted> FITTED = Map.of(
+            Blocks.OBSERVER, new Fitted(() -> io.github.soundgoodizerfan.feedback.registry.FAutomation.SENSOR_ITEMS.get(
+                    io.github.soundgoodizerfan.feedback.machine.sensor.SensorKind.OBSERVER).get(), BlockStateProperties.FACING),
+            Blocks.COMPARATOR, new Fitted(() -> io.github.soundgoodizerfan.feedback.registry.FAutomation.SENSOR_ITEMS.get(
+                    io.github.soundgoodizerfan.feedback.machine.sensor.SensorKind.FILL).get(), BlockStateProperties.HORIZONTAL_FACING));
+
+    /** The replaced blocks that become mounted instruments, and the instrument that stands for each. Only once the registries are filled. */
+    public static Map<Block, Item> fitted() {
+        Map<Block, Item> out = new java.util.LinkedHashMap<>();
+        FITTED.forEach((block, to) -> out.put(block, to.instrument().get()));
+        return out;
+    }
+
+    private static boolean replaced(net.minecraft.world.level.block.state.BlockState state) {
+        return SWAP.containsKey(state.getBlock()) || FITTED.containsKey(state.getBlock());
+    }
+
+    /** Takes the vanilla block out and leaves its instrument on the face of what it watched; with nothing there, the instrument drops. */
+    private static void swapFitted(ServerLevel level, BlockPos pos, net.minecraft.world.level.block.state.BlockState state, Fitted to) {
+        var way = state.getValue(to.watched());
+        level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        BlockPos watched = pos.relative(way);
+        var face = way.getOpposite();
+        var stack = new net.minecraft.world.item.ItemStack(to.instrument().get());
+        if (!level.getBlockState(watched).isAir() && io.github.soundgoodizerfan.feedback.fitting.mount.InstrumentEvents.faceFree(level, watched, face))
+            io.github.soundgoodizerfan.feedback.fitting.mount.InstrumentStore.mount(level, watched, face, stack,
+                    way.getAxis().isHorizontal() ? way : net.minecraft.core.Direction.NORTH);
+        else
+            Block.popResource(level, pos, stack);
+    }
 
     /** Every replaced block to the one that takes its place. Only once the registries are filled. */
     public static Map<Block, Block> swaps() {
@@ -110,19 +143,19 @@ public final class VanillaVesselSwap {
         var at = new BlockPos.MutableBlockPos();
         for (int i = 0; i < chunk.getSectionsCount(); i++) {
             var section = chunk.getSection(i);
-            if (section.hasOnlyAir() || !section.maybeHas(state -> SWAP.containsKey(state.getBlock())))
+            if (section.hasOnlyAir() || !section.maybeHas(VanillaVesselSwap::replaced))
                 continue;
             int y0 = net.minecraft.core.SectionPos.sectionToBlockCoord(chunk.getSectionYFromSectionIndex(i));
             for (int x = 0; x < 16; x++)
                 for (int y = 0; y < 16; y++)
                     for (int z = 0; z < 16; z++)
-                        if (SWAP.containsKey(section.getBlockState(x, y, z).getBlock()))
+                        if (replaced(section.getBlockState(x, y, z)))
                             QUEUE.add(new Pending(level, at.set(chunk.getPos().getMinBlockX() + x, y0 + y, chunk.getPos().getMinBlockZ() + z).immutable()));
         }
     }
 
     public static void onBlockPlaced(BlockEvent.EntityPlaceEvent event) {
-        if (event.getLevel() instanceof ServerLevel level && SWAP.containsKey(event.getPlacedBlock().getBlock()))
+        if (event.getLevel() instanceof ServerLevel level && replaced(event.getPlacedBlock()))
             QUEUE.add(new Pending(level, event.getPos().immutable()));
     }
 
@@ -160,6 +193,11 @@ public final class VanillaVesselSwap {
                 continue;
             }
             var state = p.level().getBlockState(p.pos());
+            Fitted fitted = FITTED.get(state.getBlock());
+            if (fitted != null) {
+                swapFitted(p.level(), p.pos(), state, fitted);
+                continue;
+            }
             Block ours = SWAP.get(state.getBlock());
             if (ours == null)
                 continue;
@@ -178,13 +216,9 @@ public final class VanillaVesselSwap {
             var swapped = ours.defaultBlockState();
             if (swapped.hasProperty(ThermalVesselBlock.FACING) && state.hasProperty(BlockStateProperties.HORIZONTAL_FACING))
                 swapped = swapped.setValue(ThermalVesselBlock.FACING, state.getValue(BlockStateProperties.HORIZONTAL_FACING));
-            // Every property the two blocks share carries over (a campfire's lit and waterlogged, an observer's or piston's facing).
+            // Every property the two blocks share carries over (a campfire's lit and waterlogged, a piston's facing).
             for (var prop : state.getProperties())
                 swapped = copy(swapped, state, prop);
-            // A comparator faces the player and reads the container behind it; the fill gauge faces the face it reads.
-            if (state.is(Blocks.COMPARATOR))
-                swapped = swapped.setValue(io.github.soundgoodizerfan.feedback.machine.sensor.SensorBlock.FACING,
-                        state.getValue(BlockStateProperties.HORIZONTAL_FACING).getOpposite());
             p.level().setBlock(p.pos(), swapped, Block.UPDATE_ALL);
         }
     }

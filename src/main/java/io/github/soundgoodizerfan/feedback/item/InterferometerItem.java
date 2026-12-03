@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.item;
 
+import io.github.soundgoodizerfan.feedback.fitting.mount.Mount;
+import io.github.soundgoodizerfan.feedback.fitting.mount.Mountable;
+import io.github.soundgoodizerfan.feedback.machine.WorkpieceHolder;
 import io.github.soundgoodizerfan.feedback.instrument.Instrument;
 import io.github.soundgoodizerfan.feedback.instrument.Quantity;
 
@@ -15,7 +18,7 @@ import net.minecraft.world.item.Item;
  * unlocks nothing; it buys significant figures (roadmap O5: a part cut to a tolerance the shop could not hold, because it can finally be
  * read).
  */
-public class InterferometerItem extends Item implements Instrument {
+public class InterferometerItem extends Item implements Mountable {
 
     public InterferometerItem(Properties properties) {
         super(properties);
@@ -23,7 +26,7 @@ public class InterferometerItem extends Item implements Instrument {
 
     @Override
     public boolean canRead(Quantity quantity) {
-        return quantity == Quantity.LENGTH;
+        return quantity == Quantity.LENGTH || quantity == Quantity.WORK;
     }
 
     @Override
@@ -34,5 +37,18 @@ public class InterferometerItem extends Item implements Instrument {
     @Override
     public Component label() {
         return Component.translatable("feedback.instrument.interferometer");
+    }
+
+    // --- mounted --------------------------------------------------------------------------------
+
+    @Override
+    public boolean reads(Mount mount, Quantity quantity) {
+        return quantity == Quantity.WORK && mount.find(WorkpieceHolder.class) != null;
+    }
+
+    /** On a station, the work beaten into the piece on it. */
+    @Override
+    public float truth(Mount mount, Quantity quantity, int channel) {
+        return Station.work(mount);
     }
 }

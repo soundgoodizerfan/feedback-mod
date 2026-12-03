@@ -65,6 +65,9 @@ public class DataConnectorItem extends Item {
             int i = cell.pick(context.getClickLocation(), context.getClickedFace());
             return i < 0 ? null : cell.nodeFor(i);
         }
+        var mounted = io.github.soundgoodizerfan.feedback.fitting.mount.InstrumentStore.get(level, context.getClickedPos(), context.getClickedFace());
+        if (mounted != null)
+            return mounted;
         if (be instanceof DataNode node)
             return node;
 

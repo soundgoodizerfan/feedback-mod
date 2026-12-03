@@ -31,16 +31,12 @@ public final class GoetyRegistry {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Feedback.MOD_ID);
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Feedback.MOD_ID);
 
-    public static final DeferredBlock<SoulGaugeBlock> SOUL_GAUGE = BLOCKS.register("soul_gauge",
-            () -> new SoulGaugeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(1.5f).sound(SoundType.METAL)));
     public static final DeferredBlock<SoulCoilBlock> SOUL_COIL = BLOCKS.register("soul_coil",
             () -> new SoulCoilBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(3.0f).sound(SoundType.METAL)));
 
-    public static final DeferredItem<BlockItem> SOUL_GAUGE_ITEM = ITEMS.registerSimpleBlockItem(SOUL_GAUGE);
+    public static final DeferredItem<SoulGaugeItem> SOUL_GAUGE_ITEM = ITEMS.register("soul_gauge", () -> new SoulGaugeItem(new Item.Properties()));
     public static final DeferredItem<BlockItem> SOUL_COIL_ITEM = ITEMS.registerSimpleBlockItem(SOUL_COIL);
 
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SoulGaugeBlockEntity>> SOUL_GAUGE_BE = BLOCK_ENTITIES.register("soul_gauge",
-            () -> BlockEntityType.Builder.of(SoulGaugeBlockEntity::new, SOUL_GAUGE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SoulCoilBlockEntity>> SOUL_COIL_BE = BLOCK_ENTITIES.register("soul_coil",
             () -> BlockEntityType.Builder.of(SoulCoilBlockEntity::new, SOUL_COIL.get()).build(null));
 

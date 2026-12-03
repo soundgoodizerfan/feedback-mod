@@ -40,8 +40,9 @@ public final class OccultismStorage {
     private static Object controller(Level level, BlockPos pos) {
         if (level == null || !ModList.get().isLoaded("occultism"))
             return null;
-        for (net.minecraft.core.Direction side : net.minecraft.core.Direction.values()) {
-            BlockEntity be = level.getBlockEntity(pos.relative(side));
+        // The block itself first (an instrument on the actuator), then its neighbours.
+        for (int i = -1; i < 6; i++) {
+            BlockEntity be = level.getBlockEntity(i < 0 ? pos : pos.relative(net.minecraft.core.Direction.from3DDataValue(i)));
             if (be == null)
                 continue;
             Object c = be;

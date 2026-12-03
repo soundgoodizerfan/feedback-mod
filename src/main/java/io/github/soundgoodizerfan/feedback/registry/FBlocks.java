@@ -859,15 +859,6 @@ public class FBlocks {
                     .strength(1.5f)
                     .sound(SoundType.COPPER), Feedback.id("zinc"), Feedback.id("copper"), MachineTuning.GALVANIC_PACK_CELLS));
 
-    /** Two wires of different metals joined at a tip on the face it looks at: a temperature reading with no power. See {@code ThermocoupleProbeBlockEntity}. */
-    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.thermoelectric.ThermocoupleProbeBlock> THERMOCOUPLE_PROBE =
-            BLOCKS.register("thermocouple_probe",
-                    () -> new io.github.soundgoodizerfan.feedback.machine.thermoelectric.ThermocoupleProbeBlock(BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.COLOR_ORANGE)
-                            .strength(0.5f)
-                            .sound(SoundType.COPPER)
-                            .noOcclusion()));
-
     /** Two legs of different metals between a hot side and a cold side: a trickle of LV from a temperature difference. See {@code ThermoelectricGeneratorBlockEntity}. */
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.thermoelectric.ThermoelectricGeneratorBlock> THERMOELECTRIC_GENERATOR =
             BLOCKS.register("thermoelectric_generator",
@@ -1386,16 +1377,6 @@ public class FBlocks {
                     .mapColor(MapColor.COLOR_CYAN)
                     .strength(2.0f)
                     .sound(SoundType.SCULK)));
-    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.glow.AuraSensorBlock> AURA_SENSOR = BLOCKS.register("aura_sensor",
-            () -> new io.github.soundgoodizerfan.feedback.machine.glow.AuraSensorBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_PURPLE)
-                    .strength(1.5f)
-                    .sound(SoundType.METAL)));
-    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.source.SourceGaugeBlock> SOURCE_GAUGE = BLOCKS.register("source_gauge",
-            () -> new io.github.soundgoodizerfan.feedback.machine.source.SourceGaugeBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_PURPLE)
-                    .strength(1.5f)
-                    .sound(SoundType.METAL)));
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.source.SpellReceiverBlock> SPELL_RECEIVER = BLOCKS.register("spell_receiver",
             () -> new io.github.soundgoodizerfan.feedback.machine.source.SpellReceiverBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_PURPLE)
@@ -1414,21 +1395,6 @@ public class FBlocks {
                     .requiresCorrectToolForDrops()
                     .sound(SoundType.METAL)
                     .lightLevel(s -> s.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT) ? 14 : 0)));
-    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.ward.WardGaugeBlock> WARD_GAUGE = BLOCKS.register("ward_gauge",
-            () -> new io.github.soundgoodizerfan.feedback.machine.ward.WardGaugeBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_PURPLE)
-                    .strength(1.5f)
-                    .sound(SoundType.METAL)));
-    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.glow.MatrixTallyBlock> MATRIX_TALLY = BLOCKS.register("matrix_tally",
-            () -> new io.github.soundgoodizerfan.feedback.machine.glow.MatrixTallyBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_PURPLE)
-                    .strength(1.5f)
-                    .sound(SoundType.METAL)));
-    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.mana.ManaGaugeBlock> MANA_GAUGE = BLOCKS.register("mana_gauge",
-            () -> new io.github.soundgoodizerfan.feedback.machine.mana.ManaGaugeBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_LIGHT_BLUE)
-                    .strength(1.5f)
-                    .sound(SoundType.METAL)));
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.mana.AmperelliaCollectorBlock> AMPERELLIA_COLLECTOR = BLOCKS.register("amperellia_collector",
             () -> new io.github.soundgoodizerfan.feedback.machine.mana.AmperelliaCollectorBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_LIGHT_BLUE)
@@ -1442,22 +1408,6 @@ public class FBlocks {
                     .sound(SoundType.GRASS)
                     .offsetType(net.minecraft.world.level.block.state.BlockBehaviour.OffsetType.XZ)
                     .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
-    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.membrane.MembraneSensorBlock> MEMBRANE_SENSOR = BLOCKS.register("membrane_sensor",
-            () -> new io.github.soundgoodizerfan.feedback.machine.membrane.MembraneSensorBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_GRAY)
-                    .strength(1.5f)
-                    .sound(SoundType.METAL)
-                    .noOcclusion()));
-    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.glow.RadiationSensorBlock> RADIATION_SENSOR = BLOCKS.register("radiation_sensor",
-            () -> new io.github.soundgoodizerfan.feedback.machine.glow.RadiationSensorBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_LIGHT_GREEN)
-                    .strength(1.5f)
-                    .sound(SoundType.METAL)));
-    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.sculk.DataSensorBlock> DATA_SENSOR = BLOCKS.register("data_sensor",
-            () -> new io.github.soundgoodizerfan.feedback.machine.sculk.DataSensorBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_CYAN)
-                    .strength(1.5f)
-                    .sound(SoundType.SCULK_SENSOR)));
     /** Carries XP between holders; the material rides on the item. */
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.xp.XpWireBlock> XP_WIRE = BLOCKS.register("xp_wire",
             () -> new io.github.soundgoodizerfan.feedback.machine.xp.XpWireBlock(BlockBehaviour.Properties.of()
@@ -1471,13 +1421,6 @@ public class FBlocks {
                     .mapColor(MapColor.METAL)
                     .strength(2.0f)
                     .sound(SoundType.METAL)
-                    .noOcclusion()));
-    /** A plate of a pyroelectric crystal that signals how fast the block it touches is warming or cooling; the material rides on the item. */
-    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.pyro.PyroPlateBlock> PYRO_PLATE = BLOCKS.register("pyro_plate",
-            () -> new io.github.soundgoodizerfan.feedback.machine.pyro.PyroPlateBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_GREEN)
-                    .strength(1.5f)
-                    .sound(SoundType.AMETHYST)
                     .noOcclusion()));
     /** A box of hydrogen-absorbing metal that soaks gas from a pipe and gives it back when heated. */
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.hydride.HydrideBedBlock> HYDRIDE_BED = BLOCKS.register("hydride_bed",

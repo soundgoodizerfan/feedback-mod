@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/amethyst_bronze"
+    },
+    "R": {
+      "tag": "c:rods/amethyst_bronze"
+    }
+  },
+  "pattern": [
+    "RPR",
+    "P P",
+    "RPR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:amethyst_bronze_machine_casing"
+  }
+}

@@ -149,11 +149,12 @@ public final class DataLinkManager {
     /** Sets the link color on whichever end is a Controller or Computer; false when neither is. */
     private static boolean colour(DataNode a, DataNode b, int color) {
         boolean any = false;
-        if (a.getNodeOwner() instanceof io.github.soundgoodizerfan.feedback.control.controller.ControllerHost host) {
+        // Unsided: an instrument mounted on a Controller is its own node, not the Controller.
+        if (a.getNodeSide() == null && a.getNodeOwner() instanceof io.github.soundgoodizerfan.feedback.control.controller.ControllerHost host) {
             host.core().setColor(b.getNodeRef(), color);
             any = true;
         }
-        if (b.getNodeOwner() instanceof io.github.soundgoodizerfan.feedback.control.controller.ControllerHost host) {
+        if (b.getNodeSide() == null && b.getNodeOwner() instanceof io.github.soundgoodizerfan.feedback.control.controller.ControllerHost host) {
             host.core().setColor(a.getNodeRef(), color);
             any = true;
         }
