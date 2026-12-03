@@ -233,6 +233,14 @@ public final class Welds {
         return count;
     }
 
+    /** Dissolves the group holding voxel {@code v}, or the full block it lies in; false when nothing there is welded. */
+    public static boolean cutAt(ServerLevel level, BlockPos v) {
+        BlockPos p = MicroPlacer.cellOf(v.getX(), v.getY(), v.getZ());
+        int group = level.getBlockEntity(p) instanceof MicroCellBlockEntity ? voxel(level, v) : block(level, p);
+        cut(level, group);
+        return group != 0;
+    }
+
     /** Dissolves a whole group. */
     public static void cut(ServerLevel level, int group) {
         if (group != 0)

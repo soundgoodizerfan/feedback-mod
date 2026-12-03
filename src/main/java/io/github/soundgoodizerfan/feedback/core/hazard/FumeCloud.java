@@ -69,6 +69,21 @@ public final class FumeCloud {
     }
 
     /** The strongest cloud within {@code reach} blocks of {@code from}, or null if none. Server side; the membrane sensor's gas reading. */
+    /** Removes the strongest cloud within {@code reach} of {@code from} and returns its strength, 0 when there is none. */
+    public static int take(ServerLevel level, Vec3 from, float reach) {
+        List<Cloud> clouds = CLOUDS.get(level);
+        if (clouds == null)
+            return 0;
+        Cloud best = null;
+        for (Cloud c : clouds)
+            if (c.until > level.getGameTime() && c.at.distanceToSqr(from) <= reach * reach && (best == null || c.level > best.level))
+                best = c;
+        if (best == null)
+            return 0;
+        clouds.remove(best);
+        return best.level;
+    }
+
     public static Reading strongest(ServerLevel level, Vec3 from, float reach) {
         List<Cloud> clouds = CLOUDS.get(level);
         if (clouds == null)

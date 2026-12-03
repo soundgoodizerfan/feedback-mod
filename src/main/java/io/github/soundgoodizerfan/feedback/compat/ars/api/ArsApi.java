@@ -41,7 +41,11 @@ public final class ArsApi {
     public static void init(IEventBus modBus) {
         GlyphRegistry.registerSpell(GaugeGlyph.INSTANCE);
         GlyphRegistry.registerSpell(InvertAugment.INSTANCE);
-        modBus.addListener((net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent event) -> event.enqueueWork(ArsInvert::init));
+        ArsGlyphs.register();
+        modBus.addListener((net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent event) -> event.enqueueWork(() -> {
+            ArsInvert.init();
+            ArsGlyphs.offerAugments();
+        }));
         ArsHooks.init();
         modBus.addListener(ArsApi::capabilities);
         ArsArmor.init();
