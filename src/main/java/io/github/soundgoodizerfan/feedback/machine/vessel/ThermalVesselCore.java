@@ -138,7 +138,8 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
 
     /** Whether the air where the vessel stands holds no oxygen (hard vacuum). */
     protected boolean noOxygenHere() {
-        return level != null && !io.github.soundgoodizerfan.feedback.vehicle.AirDensityTable.oxygen(level);
+        return level != null && (!io.github.soundgoodizerfan.feedback.vehicle.AirDensityTable.oxygen(level)
+                || io.github.soundgoodizerfan.feedback.core.hazard.Shroud.covers(level, worldPosition));
     }
 
     /** The tank's size, in mB. Read while the base is constructed, so it names a constant and no field. */
