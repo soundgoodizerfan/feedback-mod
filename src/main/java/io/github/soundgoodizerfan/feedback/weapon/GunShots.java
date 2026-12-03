@@ -88,6 +88,8 @@ public final class GunShots {
         boolean rubber;
         /** The gun it came from, so its traits hear where the round lands. */
         ItemStack gun = ItemStack.EMPTY;
+        /** The spell this round takes with it from a spell gun, shared by a shell's pellets, or null. */
+        io.github.soundgoodizerfan.feedback.weapon.spell.SpellGuns.Carried spell;
         /** What the round's shape and payload do to the flight and the hit. */
         Flight flight = Flight.PLAIN;
         /** A toxic payload lets its cloud go once, where it first lands. */
@@ -446,11 +448,13 @@ public final class GunShots {
             io.github.soundgoodizerfan.feedback.modular.attunement.PiezoKinds.fired(attuned, gun, figures);
         io.github.soundgoodizerfan.feedback.modular.attunement.RecallKinds.refund(gun, level, round);
         var projectile = materials.get(round.slugMaterial());
+        io.github.soundgoodizerfan.feedback.weapon.spell.SpellGuns.launching(shooter, gun, round);
         fire(level, shooter, figures.withSpread(GunStance.of(shooter, aimed) * round.shape().spread()
                         * io.github.soundgoodizerfan.feedback.modular.attunement.MomentumKinds.braceSpread(shooter, gun)), yaw, pitch,
                 round.tracer(materials), round.incendiary(materials), round.pellets(),
                 round.hardness(materials), gun,
                 round.blast(materials), RubberRounds.isRubber(projectile), Flight.of(round, materials));
+        io.github.soundgoodizerfan.feedback.weapon.spell.SpellGuns.launched();
         recoilCancel(level, shooter, round.payloadPerks(materials).get(io.github.soundgoodizerfan.feedback.process.Material.Perk.BOUNCE), yaw, pitch);
         GunFu.shotFired(level, shooter, gun, figures, heat);
         if (shooter instanceof net.minecraft.server.level.ServerPlayer server) {
@@ -887,6 +891,7 @@ public final class GunShots {
             shot.rubber = rubber;
             shot.hardness = exact ? hardness * 2f : hardness;
             shot.gun = gun.copyWithCount(1);
+            shot.spell = io.github.soundgoodizerfan.feedback.weapon.spell.SpellGuns.carried();
             shot.flight = flight;
             shot.burnLeft = flight.burn();
             shot.maxLife = GunTuning.GUN_MAX_LIFE_TICKS + flight.burn();
@@ -1088,6 +1093,13 @@ public final class GunShots {
     private static void landed(ServerLevel level, Shot s, Entity target, Vec3 at) {
         if (!s.gun.isEmpty() && s.shooter instanceof Player player)
             ModularTraits.gunRoundLanded(level, player, s.gun, at, target, s.energy());
+    }
+
+    /** The spell a spell gun's round took with it goes off where it came down; a shell's pellets share one, so it goes off once. */
+    private static void spellLands(ServerLevel level, Shot s, Vec3 at, Entity target, BlockPos block, net.minecraft.core.Direction face) {
+        if (s.spell != null)
+            io.github.soundgoodizerfan.feedback.weapon.spell.SpellGuns.land(s.spell, new io.github.soundgoodizerfan.feedback.weapon.spell.SpellImpact(
+                    level, at, target, block, face, s.velocity.normalize()));
     }
 
     /** A hit from {@code shooter}: a player's attack, or a mob's. */
@@ -1365,6 +1377,7 @@ public final class GunShots {
         Cartridge.Fuse fused = s.flight.fuse();
         if (fused != null && (fused.kind() == Cartridge.Kind.DELAY && s.age >= Math.max(fused.ticks(), GunTuning.DEMO_ROUND_ARM_TICKS)
                 || fused.kind() == Cartridge.Kind.PROXIMITY && s.age >= Math.max(fused.ticks(), GunTuning.DEMO_ROUND_ARM_TICKS) && near(level, s))) {
+            spellLands(level, s, s.pos, null, null, null);
             payloadHit(level, s, s.pos, null, null, null);
             detonate(level, s, s.pos);
             s.stopAt = s.pos;
@@ -1433,6 +1446,7 @@ public final class GunShots {
                 creeper.ignite();
             GunFu.bulletHit(level, s.shooter, target, s.impulse);
             landed(level, s, target, hit.getLocation());
+            spellLands(level, s, hit.getLocation(), target, null, null);
             s.stopAt = hit.getLocation();
             GunImpacts.body(level, s.shooter, target, hit.getLocation(), s.velocity, damage,
                     target instanceof LivingEntity dead && dead.isDeadOrDying());
@@ -1473,6 +1487,7 @@ public final class GunShots {
                 io.github.soundgoodizerfan.feedback.net.GunTracerPayload.send(level, s.id, false, s.pos, s.velocity, s.argb, s.dragMult);
                 return true;
             }
+            spellLands(level, s, p, null, at, block.getDirection());
             if (shatter(level, s, p, hardnessOf(hitBlock), normal)) {
                 GunImpacts.block(level, at, block.getDirection(), p, (float) Math.sqrt(Math.min(1f, s.energy() / s.muzzleEnergy)));
                 return false;

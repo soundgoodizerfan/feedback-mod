@@ -4,6 +4,8 @@
     "minecraft:magic",
     "minecraft:indirect_magic",
     "minecraft:sonic_boom",
+    "feedback:nuclear_magic",
+    "feedback:neutron",
     {
       "id": "botania:relic_damage",
       "required": false

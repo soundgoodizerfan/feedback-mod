@@ -362,6 +362,9 @@ public class FCreativeTabs {
         // A plain Gun: the core gives it the gun type's starter design (a 9 mm steel handgun) on first tick.
         all(out, RANGED);
         all(out, MELEE_AND_DEFENCE);
+        for (var core : List.of(FWeapons.SOURCE_TUNER, FWeapons.FIELD_MANIPULATOR, FWeapons.SOUL_CHANNELER))
+            if (!io.github.soundgoodizerfan.feedback.compat.Interop.hidden(core.get()))
+                out.accept(core.get());
         out.accept(gear(FItems.FEEDBACKER, "tempered_steel", "leather", 1.43f, 0.29f,
                 io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning.PUNCH_PROJECTILES));
         out.accept(gear(FItems.KNUCKLEBLASTER, "tempered_steel", "leather", 0f, 0.5f,

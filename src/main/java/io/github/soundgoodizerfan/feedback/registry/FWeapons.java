@@ -229,6 +229,19 @@ public class FWeapons {
     /** A flintlock: the gun type that needs no blueprint, made at the Tool Table from forged parts. */
     public static final DeferredItem<FirearmItem> FLINTLOCK = ITEMS.register("flintlock", () -> new FirearmItem(new Item.Properties()));
 
+    /** Spell gun parts, one core role to a weapon: Ars Nouveau's, Iron's Spells' and Goety's. Hidden without their mod ({@code compat/Interop}). */
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.weapon.spell.SpellCoreItem> SOURCE_TUNER =
+            spellCore("source_tuner", io.github.soundgoodizerfan.feedback.weapon.spell.SpellCoreItem.Kind.SOURCE);
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.weapon.spell.SpellCoreItem> FIELD_MANIPULATOR =
+            spellCore("field_manipulator", io.github.soundgoodizerfan.feedback.weapon.spell.SpellCoreItem.Kind.FIELD);
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.weapon.spell.SpellCoreItem> SOUL_CHANNELER =
+            spellCore("soul_channeler", io.github.soundgoodizerfan.feedback.weapon.spell.SpellCoreItem.Kind.SOUL);
+
+    private static DeferredItem<io.github.soundgoodizerfan.feedback.weapon.spell.SpellCoreItem> spellCore(String id,
+            io.github.soundgoodizerfan.feedback.weapon.spell.SpellCoreItem.Kind kind) {
+        return ITEMS.register(id, () -> new io.github.soundgoodizerfan.feedback.weapon.spell.SpellCoreItem(kind, new Item.Properties().stacksTo(16)));
+    }
+
     private FWeapons() {
     }
 

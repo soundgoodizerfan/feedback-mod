@@ -71,6 +71,7 @@ public class Feedback {
         io.github.soundgoodizerfan.feedback.registry.FWeapons.register(modBus);
         io.github.soundgoodizerfan.feedback.registry.FSounds.register(modBus);
         io.github.soundgoodizerfan.feedback.registry.FEffects.register(modBus);
+        io.github.soundgoodizerfan.feedback.compat.magic.MagicBlocks.register(modBus);
         FBlockEntities.register(modBus);
         FMenus.register(modBus);
         FCreativeTabs.register(modBus);
