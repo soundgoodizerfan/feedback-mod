@@ -17,7 +17,7 @@ public final class MagicBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Feedback.MOD_ID);
 
     public static final DeferredBlock<PhantomRungBlock> PHANTOM_RUNG = BLOCKS.register("phantom_rung", () -> new PhantomRungBlock(
-            BlockBehaviour.Properties.of().noLootTable().strength(0.2f).sound(SoundType.AMETHYST).noOcclusion().lightLevel(s -> 7)
+            BlockBehaviour.Properties.of().noLootTable().strength(0.6f).sound(SoundType.AMETHYST).noOcclusion().lightLevel(s -> 7)
                     .pushReaction(PushReaction.DESTROY)));
 
     private MagicBlocks() {
