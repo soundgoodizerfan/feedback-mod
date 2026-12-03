@@ -1,0 +1,79 @@
+{
+  "name": "The Invisible Fire",
+  "icon": "feedback:alpha_dart_focus",
+  "category": "goety:crafts",
+  "sortnum": 24,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Uraninite burns without flame, and the Void listens to it. Bound into foci it makes a school of its own that your void robes and crown will recognise."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/alpha_dart_focus"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/beta_spray_focus"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/gamma_lance_focus"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/neutron_bolt_focus"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/criticality_flash_focus"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/fallout_cloud_focus"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/chain_reaction_focus"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/meltdown_focus"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/fission_bomb_focus"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/decay_ward_focus"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/half_life_focus"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/irradiated_husk_focus"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/cherenkov_step_focus"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "feedback:alpha_dart_focus": 1,
+    "feedback:beta_spray_focus": 2,
+    "feedback:gamma_lance_focus": 3,
+    "feedback:neutron_bolt_focus": 4,
+    "feedback:criticality_flash_focus": 5,
+    "feedback:fallout_cloud_focus": 6,
+    "feedback:chain_reaction_focus": 7,
+    "feedback:meltdown_focus": 8,
+    "feedback:fission_bomb_focus": 9,
+    "feedback:decay_ward_focus": 10,
+    "feedback:half_life_focus": 11,
+    "feedback:irradiated_husk_focus": 12,
+    "feedback:cherenkov_step_focus": 13
+  }
+}

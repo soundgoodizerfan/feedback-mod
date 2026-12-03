@@ -37,8 +37,11 @@ public final class RadiationEvents {
         float dose = player.getData(FCombat.RADIATION_DOSE);
         float passes = Radiation.shield(player, materials)
                 * io.github.soundgoodizerfan.feedback.potion.Ward.passes(player, io.github.soundgoodizerfan.feedback.potion.Ward.Hazard.RADIATION);
-        float taken = Radiation.rate(player, materials) * passes * seconds;
-        float next = Math.max(0f, dose + taken - HazardTuning.RAD_CLEARANCE * io.github.soundgoodizerfan.feedback.combat.skill.Skills.radiationClearance(player) * seconds);
+        boolean warded = player.hasEffect(io.github.soundgoodizerfan.feedback.registry.FEffects.DECAY_WARD);
+        float taken = warded ? 0f : Radiation.rate(player, materials) * passes * seconds;
+        float clearance = HazardTuning.RAD_CLEARANCE * io.github.soundgoodizerfan.feedback.combat.skill.Skills.radiationClearance(player)
+                * (warded ? io.github.soundgoodizerfan.feedback.compat.magic.MagicTuning.WARD_CLEARANCE_MULT : 1f);
+        float next = Math.max(0f, dose + taken - clearance * seconds);
         if (next != dose)
             player.setData(FCombat.RADIATION_DOSE, next);
         int ticks = HazardTuning.RAD_INTERVAL_TICKS * 3;

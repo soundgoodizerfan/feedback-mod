@@ -136,7 +136,7 @@ public class FCreativeTabs {
     /** Signals: a note, a redstone line, then sensors by what they sense. */
     private static final List<DeferredItem<?>> SIGNALS = of(FItems.REDSTONE_EMITTER, FItems.REDSTONE_RECEIVER,
             FItems.ANALOG_ADAPTER, FItems.PHOTOCELL, FItems.DATA_SENSOR, FItems.AURA_SENSOR, FItems.MATRIX_TALLY, FItems.MANA_GAUGE, FItems.MEMBRANE_SENSOR,
-            FItems.SOURCE_GAUGE, FItems.SPELL_RECEIVER, FItems.WARD_GAUGE);
+            FItems.SOURCE_GAUGE, FItems.SPELL_RECEIVER, FItems.WARD_GAUGE, FItems.RADIATION_LINED_CLOTH);
 
     /** Controllers: mechanical, electric, then computing; media and cards last. */
     private static final List<DeferredItem<?>> CONTROLLERS = of(FItems.TIMER, FItems.CONTROLLER, FItems.PROGRAMMER,
@@ -364,6 +364,9 @@ public class FCreativeTabs {
         // A plain Gun: the core gives it the gun type's starter design (a 9 mm steel handgun) on first tick.
         all(out, RANGED);
         all(out, MELEE_AND_DEFENCE);
+        for (var core : List.of(FWeapons.SOURCE_TUNER, FWeapons.FIELD_MANIPULATOR, FWeapons.SOUL_CHANNELER))
+            if (!io.github.soundgoodizerfan.feedback.compat.Interop.hidden(core.get()))
+                out.accept(core.get());
         out.accept(gear(FItems.FEEDBACKER, "tempered_steel", "leather", 1.43f, 0.29f,
                 io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning.PUNCH_PROJECTILES));
         out.accept(gear(FItems.KNUCKLEBLASTER, "tempered_steel", "leather", 0f, 0.5f,

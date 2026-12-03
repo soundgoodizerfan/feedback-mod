@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "feedback:decay_ward_focus",
+      "required": false
+    },
+    {
+      "id": "goety:soul_heal_focus",
+      "required": false
+    },
+    {
+      "id": "goety:iron_hide_focus",
+      "required": false
+    },
+    {
+      "id": "goety:flying_focus",
+      "required": false
+    },
+    {
+      "id": "goety:cushion_focus",
+      "required": false
+    },
+    {
+      "id": "goety:bulwark_focus",
+      "required": false
+    },
+    {
+      "id": "goety:sprightly_focus",
+      "required": false
+    }
+  ]
+}

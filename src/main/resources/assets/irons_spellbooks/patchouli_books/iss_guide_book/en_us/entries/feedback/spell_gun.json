@@ -1,0 +1,24 @@
+{
+  "name": "Spells on a Bullet",
+  "icon": "feedback:field_manipulator",
+  "category": "irons_spellbooks:root",
+  "sortnum": 12,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Mystic Field Manipulator",
+      "text": "Clipped into a gun, flintlock or launcher, the manipulator gives the weapon one imbue slot. Fill it with a scroll at the Arcane Anvil. Your hand will not cast it: each bullet carries the spell and casts it where it lands, paid from your mana."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "What the Metal Takes",
+      "text": "The bullet's metal sets the spell's strength and the most mana it can bear, by how well it holds the school's element. Ask too much and the spell steps down while the weapon is damaged, your mana drains and you are hurt. After a spell shot the spell cools for its cooldown and cast time."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Where It Lands",
+      "text": "Projectiles and areas begin at the point of impact. Spells meant for oneself work on the body struck. Channelled spells burst briefly there. A spell that moves its caster moves you from where the bullet hit."
+    }
+  ]
+}

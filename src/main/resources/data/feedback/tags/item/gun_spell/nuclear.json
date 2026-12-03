@@ -1,0 +1,61 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "feedback:alpha_dart_focus",
+      "required": false
+    },
+    {
+      "id": "feedback:beta_spray_focus",
+      "required": false
+    },
+    {
+      "id": "feedback:gamma_lance_focus",
+      "required": false
+    },
+    {
+      "id": "feedback:neutron_bolt_focus",
+      "required": false
+    },
+    {
+      "id": "feedback:criticality_flash_focus",
+      "required": false
+    },
+    {
+      "id": "feedback:fallout_cloud_focus",
+      "required": false
+    },
+    {
+      "id": "feedback:chain_reaction_focus",
+      "required": false
+    },
+    {
+      "id": "feedback:meltdown_focus",
+      "required": false
+    },
+    {
+      "id": "feedback:fission_bomb_focus",
+      "required": false
+    },
+    {
+      "id": "feedback:decay_ward_focus",
+      "required": false
+    },
+    {
+      "id": "feedback:half_life_focus",
+      "required": false
+    },
+    {
+      "id": "feedback:irradiated_husk_focus",
+      "required": false
+    },
+    {
+      "id": "feedback:cherenkov_step_focus",
+      "required": false
+    },
+    {
+      "id": "feedback:dosimeter_focus",
+      "required": false
+    }
+  ]
+}

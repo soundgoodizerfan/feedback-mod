@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-03T11:00:05.788187246	Tags for minecraft:block mod id feedback
+// 1.21.1	2026-12-03T12:26:28.65395623	Tags for minecraft:block mod id feedback
 5299fba2cf8a4d2241cff1374fa635c78187d415 data/c/tags/block/cobbles/deepslate.json
 e46c61e630c70c05b43ebfc298ed188210359830 data/c/tags/block/cobbles/stone.json
 ff5f6a7fd186e4aca55ed7b60721a78c9241c219 data/c/tags/block/deepslate_ores/alumina.json
@@ -652,7 +652,7 @@ f0e6e7fd112e766051ef90ca812d1f29e8e55368 data/c/tags/block/storage_blocks/vanadi
 6c81cc5a5053ab8fc3b34f845c22b9a41d60d8bd data/feedback/tags/block/mineable/wrench.json
 8c6b63e6e4f6d43c8631cf64cc020c83b6a6f4f6 data/minecraft/tags/block/mineable/axe.json
 a45842e11a0f307ad8ba6b6b9af3cf1f17e5e45b data/minecraft/tags/block/mineable/hoe.json
-b71145949c379d6a405b8cbb65bd0d9429921805 data/minecraft/tags/block/mineable/pickaxe.json
+c33b95754223bbce14729afa86e62f394b923ffe data/minecraft/tags/block/mineable/pickaxe.json
 4235450e5097f0c7782fed14e4bbf531f356af41 data/minecraft/tags/block/mineable/shovel.json
 ae9427d3f6cf27d8eb095f5fa284df1b89372e2b data/minecraft/tags/block/needs_iron_tool.json
 a359b5f9f01dc39ccdf7fea3b2dd9113a12b64ac data/minecraft/tags/block/needs_stone_tool.json

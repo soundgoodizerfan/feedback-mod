@@ -113,6 +113,8 @@ public class ModularLauncher extends GunItem {
     public boolean overrideOtherStackedOnMe(ItemStack gun, ItemStack other, net.minecraft.world.inventory.Slot slot,
                                             net.minecraft.world.inventory.ClickAction action, net.minecraft.world.entity.player.Player player,
                                             net.minecraft.world.entity.SlotAccess access) {
+        if (io.github.soundgoodizerfan.feedback.weapon.spell.SpellGuns.focusOnto(gun, other, slot, action, player, access))
+            return true;
         if (action != net.minecraft.world.inventory.ClickAction.SECONDARY || !slot.allowModification(player)
                 || spec(gun).map(sp -> sp.seat() != LauncherSpec.Seat.SOLENOID).orElse(true))
             return false;

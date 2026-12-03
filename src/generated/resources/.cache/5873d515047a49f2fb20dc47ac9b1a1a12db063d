@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-03T11:00:05.795997952	Tags for minecraft:item mod id feedback
+// 1.21.1	2026-12-03T12:26:28.659677137	Tags for minecraft:item mod id feedback
 3073a61ba898ee96262dfccbc399f1d5818039eb data/c/tags/item/birdshots/alnico.json
 574ad0a0f2ff288ea1128b7267ecde3cdd2af387 data/c/tags/item/birdshots/aluminium.json
 3b858b2b1f82950d60df7edc28f511d16bcaa4d0 data/c/tags/item/birdshots/aluminium_foam.json
@@ -6096,6 +6096,7 @@ d199743f08aa7232ef77bac34e36c499f69c0780 data/c/tags/item/strings/bitumen.json
 26bfcd2ce67aabee958a77b7bd5ab2a8390f114f data/c/tags/item/strings/polypropylene.json
 15eaf838eae3a61dd68f776099e1e235946684a7 data/c/tags/item/strings/polytetrafluoroethylene.json
 7402ce07084b1740aa89d76b8642b8e165d903f2 data/c/tags/item/strings/pvc.json
+4056efd508c9f43de8b51ee619971ee9d549f638 data/c/tags/item/strings/radiation_lined_cloth.json
 779148105b832b62bcdf285ea283d026fe199f7e data/c/tags/item/strings/runic_sap.json
 77405edaae64a0065354baa5bf80b94edd2cb250 data/c/tags/item/strings/soul_resin.json
 69f1fac1ff1077fb50f04e91b7270564590c6c4b data/c/tags/item/strings/synthetic_rubber.json

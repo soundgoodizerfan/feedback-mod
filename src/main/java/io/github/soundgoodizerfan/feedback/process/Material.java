@@ -478,6 +478,8 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         GALE,
         /** Worn: the wearer's Iron's fire magic stacks immolate on what it hurts. */
         IMMOLATE,
+        /** As an armour lining: Iron's nuclear spell power, ward and mana, and the lining's own weight shields from radiation ({@code core/hazard/Radiation}). */
+        NUCLEAR_WEAVE,
         /** Held or worn: more Iron's mana, 30 a level. */
         MANA_WELL,
         /** Held or worn: Iron's mana comes back faster, 5 percent a level. */

@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "irons_spellbooks:magic_cloth"
+    },
+    "L": {
+      "item": "feedback:lead_plate"
+    }
+  },
+  "pattern": [
+    "CC",
+    "LL",
+    "CC"
+  ],
+  "result": {
+    "id": "feedback:radiation_lined_cloth",
+    "count": 4
+  }
+}
