@@ -28,8 +28,10 @@ public abstract class CampfireTakeoverMixin {
 
     @Inject(method = "newBlockEntity", at = @At("HEAD"), cancellable = true)
     private void feedback$entity(BlockPos pos, BlockState state, CallbackInfoReturnable<BlockEntity> cir) {
-        if (state.is(ForeignCampfires.TAG))
+        if (state.is(ForeignCampfires.TAG)) {
+            io.github.soundgoodizerfan.feedback.Feedback.LOGGER.info("Foreign campfire {} at {} runs as a Feedback campfire", state.getBlock(), pos);
             cir.setReturnValue(new FeedbackCampfireBlockEntity(pos, state));
+        }
     }
 
     @Inject(method = "getTicker", at = @At("HEAD"), cancellable = true)

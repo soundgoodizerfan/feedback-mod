@@ -650,10 +650,19 @@ public class FBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.mana.AmperelliaBlockEntity>> AMPERELLIA =
             BLOCK_ENTITIES.register("amperellia", () -> BlockEntityType.Builder
                     .of(io.github.soundgoodizerfan.feedback.machine.mana.AmperelliaBlockEntity::new, FBlocks.AMPERELLIA.get()).build(null));
-    /** The campfires' own type: vanilla's builds a plain CampfireBlockEntity when a saved chunk loads, which is no heat source. */
+    /**
+     * The campfires' own type: vanilla's builds a plain CampfireBlockEntity when a saved chunk loads, which is no heat source. It also takes
+     * foreign campfires by tag: {@code BlockEntityTypeAddBlocksEvent} refuses a block that is not a subclass of ours.
+     */
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.campfire.FeedbackCampfireBlockEntity>> CAMPFIRE =
-            BLOCK_ENTITIES.register("campfire", () -> BlockEntityType.Builder
-                    .of(io.github.soundgoodizerfan.feedback.machine.campfire.FeedbackCampfireBlockEntity::new, FBlocks.CAMPFIRE.get(), FBlocks.SOUL_CAMPFIRE.get()).build(null));
+            BLOCK_ENTITIES.register("campfire", () -> new BlockEntityType<>(
+                    io.github.soundgoodizerfan.feedback.machine.campfire.FeedbackCampfireBlockEntity::new,
+                    java.util.Set.of(FBlocks.CAMPFIRE.get(), FBlocks.SOUL_CAMPFIRE.get()), null) {
+                @Override
+                public boolean isValid(net.minecraft.world.level.block.state.BlockState state) {
+                    return super.isValid(state) || state.is(io.github.soundgoodizerfan.feedback.compat.ForeignCampfires.TAG);
+                }
+            });
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.skillet.SkilletBlockEntity>> SKILLET =
             BLOCK_ENTITIES.register("skillet", () -> BlockEntityType.Builder
                     .of(io.github.soundgoodizerfan.feedback.machine.skillet.SkilletBlockEntity::new, FBlocks.SKILLET.get()).build(null));
