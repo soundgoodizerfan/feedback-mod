@@ -108,6 +108,16 @@ public final class Superobject {
      */
     @Nullable
     public static String unwind(ServerLevel level, ServerSubLevel root) {
+        AssemblyOrder.keeping = true;
+        try {
+            return unwindAll(level, root);
+        } finally {
+            AssemblyOrder.keeping = false;
+        }
+    }
+
+    @Nullable
+    private static String unwindAll(ServerLevel level, ServerSubLevel root) {
         int last = Integer.MAX_VALUE;
         for (int guard = 0; guard < 4096; guard++) {
             // The joints below the root only (never up to a parent, never across a frame).

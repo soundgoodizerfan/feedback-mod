@@ -69,9 +69,8 @@ public final class MicroWheels {
         var box = body.getPlot().getBoundingBox();
         for (BlockPos p : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
             BlockState at = level.getBlockState(p);
-            if (at.getBlock() instanceof TireHubBlock hub)
-                tally(sum, n, hub.radius(false), TireHubBlock.tire(at));
-            else if (level.getBlockEntity(p) instanceof MicroCellBlockEntity cell)
+            // A coarse hub is its own wheel on the shaft (TireHubBlockEntity); only voxel hubs belong to the bearing.
+            if (level.getBlockEntity(p) instanceof MicroCellBlockEntity cell)
                 for (int i = 0; i < MicroCellBlockEntity.VOXELS; i++) {
                     BlockState v = cell.get(i);
                     if (v != null && v.getBlock() instanceof TireHubBlock hub)
@@ -79,6 +78,17 @@ public final class MicroWheels {
                 }
         }
         return n[0] == 0 ? null : new Shape(sum[0], sum[1] / n[0], sum[2] / n[0], sum[3] / n[0]);
+    }
+
+    /** The wheel one hub makes, a block's or a voxel's, with its tire; null if no tire is fitted. */
+    @Nullable
+    public static Shape shapeOf(BlockState hub, boolean fine) {
+        if (!(hub.getBlock() instanceof TireHubBlock block))
+            return null;
+        double[] sum = new double[4];
+        int[] n = {0};
+        tally(sum, n, block.radius(fine), TireHubBlock.tire(hub));
+        return n[0] == 0 ? null : new Shape(sum[0], sum[1], sum[2], sum[3]);
     }
 
     private static void tally(double[] sum, int[] n, double radius, @Nullable io.github.soundgoodizerfan.feedback.process.Material tire) {
@@ -129,17 +139,27 @@ public final class MicroWheels {
      */
     public static double step(ServerLevel level, ServerSubLevel wheel, Set<SubLevel> mine, Vector3d centre, Vector3d axis,
                               Shape shape, double carried, double brake, double tread, double[] out, double dt) {
-        out[0] = out[1] = 0;
+        return step(level, wheel, mine, centre, axis, shape, carried, brake, tread, 0, 0, out, dt);
+    }
+
+    /**
+     * As above for a tire that turns on the body, {@code spin} rad/s about {@code axis} against it (a hub on a shaft, no bearing body). The
+     * spring takes hold {@code slack} blocks before the tread touches, as Simulated's wheel mount does (its suspension reaches past the tire),
+     * so a car resting a little high on its frame is still carried and driven.
+     */
+    public static double step(ServerLevel level, ServerSubLevel wheel, Set<SubLevel> mine, Vector3d centre, Vector3d axis,
+                              Shape shape, double carried, double brake, double tread, double spin, double slack, double[] out, double dt) {
+        java.util.Arrays.fill(out, 0);
         Vector3d down = new Vector3d(0, -1, 0);
         down.fma(-down.dot(axis), axis);
         if (down.lengthSquared() < 0.01)
-            return 0; // an axle stood on end has no tread under it
+            { out[6] = -2; return 0; } // an axle stood on end has no tread under it
         down.normalize();
         double omegaN = 2 * Math.PI * FTuning.SUSPENSION_HZ[1];
         Vector3d along = axis.cross(down, new Vector3d());
         guard(level, wheel, mine, centre, axis, down, shape, carried, omegaN, dt);
 
-        double reach = shape.radius() + REACH, h = Double.MAX_VALUE;
+        double top = shape.radius() + slack, reach = top + REACH, h = Double.MAX_VALUE;
         BlockState ground = null;
         Vector3d normal = null;
         for (int k = -1; k <= 1; k++) {
@@ -166,9 +186,10 @@ public final class MicroWheels {
                 normal = n;
             }
         }
-        if (ground == null || h >= shape.radius())
+        out[6] = ground == null ? -1 : h;
+        if (ground == null || h >= top)
             return 0; // airborne: no force
-        double compression = shape.radius() - h;
+        double compression = top - h;
         Vector3d lever = new Vector3d(down).mul(h);
         Vector3d contact = new Vector3d(centre).add(lever);
         double bearing = -normal.dot(down);
@@ -178,7 +199,7 @@ public final class MicroWheels {
         Vector3d v = BodyPush.pointVelocity(wheel, contact);
         double share = BodyPush.effectiveMass(wheel, contact, normal);
         share = Math.min(share, carried);
-        double damping = Math.min(2 * FTuning.TIRE_DAMPING_RATIO * omegaN * dt, 1) * share * v.dot(normal) / dt;
+        double damping = Math.min(2 * FTuning.TIRE_DAMPING_RATIO * omegaN * dt, 1) * carried * v.dot(normal) / dt; // the spring bears the car's share, so the damper damps that mass: damping the wheel body alone left it bouncing
         double load = (carried * omegaN * omegaN * compression - damping) * bearing;
         if (load <= 0)
             return 0;
@@ -186,7 +207,9 @@ public final class MicroWheels {
         double grip = shape.friction() * fudge(PhysicsBlockPropertyHelper.getFriction(ground)) * Math.max(VehicleTuning.TIRE_CONDITION_FLOOR, tread);
 
         // The tread's own speed at the contact is the body's velocity there: spin and travel together.
-        Vector3d slip = new Vector3d(v);
+        // The tread's speed over the road: the body's there, and the tire turning on it.
+        Vector3d vt = new Vector3d(v).fma(spin, axis.cross(lever, new Vector3d()));
+        Vector3d slip = new Vector3d(vt);
         slip.fma(-slip.dot(normal), normal);
         Vector3d friction = new Vector3d(slip).mul(-share * VehicleTuning.TIRE_SLIP_RESPONSE);
         Vector3d roll = axis.cross(lever, new Vector3d());
@@ -195,7 +218,7 @@ public final class MicroWheels {
             roll.div(treadLength);
             roll.fma(-roll.dot(normal), normal);
             // A brake holds the wheel against the road's turning of it, never more than stops it this step.
-            double rolling = v.dot(roll);
+            double rolling = vt.dot(roll);
             if (brake > 0) {
                 double hold = Math.min(brake * VehicleTuning.BRAKE_CLAMP_SU.value() / io.github.soundgoodizerfan.feedback.core.unit.Units.SU_PER_KPG_TORQUE / h * dt, share * Math.abs(rolling));
                 friction.fma(-Math.signum(rolling) * hold, roll);
@@ -208,10 +231,14 @@ public final class MicroWheels {
         }
         // Rolling resistance: the tread flexing as it rolls, never more than stops it this step.
         if (treadLength > 1e-9) {
-            double rolling = v.dot(roll);
+            double rolling = vt.dot(roll);
             double resist = Math.min((shape.rolling() + groundRolling(ground)) * load * dt, share * Math.abs(rolling));
             friction.fma(-Math.signum(rolling) * resist, roll);
         }
+        out[2] = share;
+        out[3] = cap;
+        out[4] = treadLength > 1e-9 ? friction.dot(roll) / dt : 0;
+        out[5] = carried;
         Vector3d impulse = new Vector3d(normal).mul(load * dt).add(friction);
         BodyPush.impulseAt(wheel, contact, impulse);
         return axis.dot(lever.cross(friction, new Vector3d())) / dt;

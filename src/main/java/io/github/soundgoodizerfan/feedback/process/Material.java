@@ -550,7 +550,8 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
     public record Mechanical(Optional<St> toughness, Optional<Integer> ductility, Optional<St> workHardening,
                              Optional<St> yieldStrength, Optional<Float> friction, Optional<Float> abrasiveness,
                              boolean hardenable, Optional<Damping> damping, Optional<Float> permeability,
-                             Optional<Hydrogen> hydrogen, Optional<Float> crushEnergy) {
+                             Optional<Hydrogen> hydrogen, Optional<Float> crushEnergy,
+                             Optional<Float> elasticModulus, Optional<Float> lossFactor) {
         /**
          * How a metal soaks hydrogen: {@code uptake} is the volumes of gas (at the pressure a pipe holds, ambient) one volume of the metal takes at
          * saturation (real: palladium 900, magnesium about 1300, titanium about 400), {@code release} the Tu above which it gives the gas back (real
@@ -578,7 +579,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         }
 
         static final Mechanical NONE = new Mechanical(Optional.empty(), Optional.empty(), Optional.empty(),
-                Optional.empty(), Optional.empty(), Optional.empty(), false, Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty());
+                Optional.empty(), Optional.empty(), Optional.empty(), false, Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty());
 
         static final Codec<Mechanical> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 Units.codec(St::new).optionalFieldOf("toughness").forGetter(Mechanical::toughness),
@@ -591,7 +592,10 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
                 Damping.CODEC.optionalFieldOf("damping").forGetter(Mechanical::damping),
                 Codec.FLOAT.optionalFieldOf("permeability").forGetter(Mechanical::permeability),
                 Hydrogen.CODEC.optionalFieldOf("hydrogen").forGetter(Mechanical::hydrogen),
-                Codec.FLOAT.optionalFieldOf("crush_energy").forGetter(Mechanical::crushEnergy)
+                Codec.FLOAT.optionalFieldOf("crush_energy").forGetter(Mechanical::crushEnergy),
+                // A suspension spring's stiffness (GPa, real) and the damping ratio its bounce dies at.
+                Codec.FLOAT.optionalFieldOf("elastic_modulus").forGetter(Mechanical::elasticModulus),
+                Codec.FLOAT.optionalFieldOf("loss_factor").forGetter(Mechanical::lossFactor)
         ).apply(instance, Mechanical::new));
     }
 

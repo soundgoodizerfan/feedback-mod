@@ -19,6 +19,8 @@
  */
 package io.github.soundgoodizerfan.feedback.vehicle.micro;
 
+import io.github.soundgoodizerfan.feedback.vehicle.AssemblyOrder;
+
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.vehicle.VehicleTuning;
 import dev.ryanhcode.sable.api.SubLevelAssemblyHelper;
@@ -71,7 +73,14 @@ public final class MicroBearings {
         if (!(level.getBlockEntity(cellPos) instanceof MicroCellBlockEntity cell))
             return "empty";
         Joint joint = cell.bearing(index);
-        return joint == null ? assemble(level, cell, index) : putBack(level, cell, index, joint, cell.get(index).getValue(RotaryBearingBlock.FACING));
+        String result = joint == null ? assemble(level, cell, index) : putBack(level, cell, index, joint, cell.get(index).getValue(RotaryBearingBlock.FACING));
+        // The cell may have been made anew: stamp (or clear) the one that stands there now.
+        boolean stamp = joint == null && result.equals("assembled"), clear = joint != null && result.equals("disassembled") && !AssemblyOrder.keeping;
+        if ((stamp || clear) && level.getBlockEntity(cellPos) instanceof MicroCellBlockEntity home) {
+            home.setOrder(index, stamp ? AssemblyOrder.next() : 0);
+            home.commit();
+        }
+        return result;
     }
 
     private static BlockPos voxel(BlockPos cell, int index) {
@@ -98,17 +107,31 @@ public final class MicroBearings {
         int variant = kind == Joint.Kind.HINGE ? VoxelNode.role(cell.get(index))
                 : cell.get(index).hasProperty(JointBlock.VARIANT) ? cell.get(index).getValue(JointBlock.VARIANT) : 1;
         BlockPos b = voxel(cellPos, index), front = b.relative(f), host = b.relative(f.getOpposite());
-        if (at(level, front) == null)
-            return "empty";
+        if (at(level, front) == null) {
+            // Another body in front (one the bearing opposite holds, say): hinge it here too. Nothing is made; putting back lets go.
+            ServerSubLevel other = kind != Joint.Kind.HINGE ? null : Joint.bodyAt(level, parent,
+                    new org.joml.Vector3d((front.getX() + 0.5) / N, (front.getY() + 0.5) / N, (front.getZ() + 0.5) / N));
+            if (other == null)
+                return "empty";
+            Joint link = Joint.of(kind, variant, other, faceCentre(b, f), f, cellPos, parent);
+            link.markLinked();
+            cell.setBearing(index, link);
+            cell.commit();
+            return "assembled";
+        }
         // The moving voxels: connected through faces to the one in front, never the bearing nor its host.
         Set<BlockPos> moving = new HashSet<>();
         ArrayDeque<BlockPos> queue = new ArrayDeque<>(List.of(front));
         moving.add(front);
+        // A welded front moves its weld group alone.
+        int group = Welds.voxel(level, front);
         while (!queue.isEmpty()) {
             BlockPos v = queue.poll();
             for (Direction d : Direction.values()) {
                 BlockPos n = v.relative(d);
-                if (n.equals(b) || n.equals(host) || moving.contains(n) || at(level, n) == null)
+                if (n.equals(b) || n.equals(host) || moving.contains(n) || at(level, n) == null
+                        || group != 0 && Welds.voxel(level, n) != group
+                        || Joint.facesBack(at(level, n), n, v))
                     continue;
                 if (moving.size() >= VehicleTuning.ROTARY_BEARING_MAX_VOXELS)
                     return "too_big";
@@ -119,6 +142,8 @@ public final class MicroBearings {
         // By cell: what stays in each (put back into the world after the cell is assembled whole).
         Map<BlockPos, Map<Integer, BlockState>> staying = new LinkedHashMap<>();
         Map<BlockPos, BlockState> skins = new LinkedHashMap<>();
+        Map<BlockPos, Integer> welds = new java.util.HashMap<>();
+        Map<BlockPos, Long> orders = new java.util.HashMap<>();
         for (BlockPos v : moving)
             staying.computeIfAbsent(MicroPlacer.cellOf(v.getX(), v.getY(), v.getZ()), c -> new LinkedHashMap<>());
         for (var e : staying.entrySet())
@@ -126,6 +151,8 @@ public final class MicroBearings {
                 for (int i = 0; i < MicroCellBlockEntity.VOXELS; i++)
                     if (c.get(i) != null && !moving.contains(voxel(e.getKey(), i))) {
                         e.getValue().put(i, c.get(i));
+                        welds.put(voxel(e.getKey(), i), c.weld(i));
+                        orders.put(voxel(e.getKey(), i), c.order(i));
                         if (c.skin(i) != null)
                             skins.put(voxel(e.getKey(), i), c.skin(i));
                     }
@@ -142,11 +169,21 @@ public final class MicroBearings {
         List<BlockPos> cells = new ArrayList<>(staying.keySet());
         // Inside a body, the full-size blocks the arm touches (an engine, a chest) go with it. Not in the world: the ground would come too.
         if (parent != null) {
-            cells.addAll(fullBeside(level, moving, cellPos, MicroPlacer.cellOf(host.getX(), host.getY(), host.getZ())));
+            cells.addAll(fullBeside(level, moving, cellPos, MicroPlacer.cellOf(host.getX(), host.getY(), host.getZ())).stream()
+                    .filter(c -> group == 0 || Welds.block(level, c) == group).toList());
         }
         // What each world cell carries besides its voxels -- other bearings' holds, their clearances --
         // goes into the body with the whole cell, so it is taken now and given to the cell made anew.
         Map<BlockPos, Carried> carried = new LinkedHashMap<>();
+        Map<BlockPos, Map<Integer, net.minecraft.nbt.CompoundTag>> springs = new LinkedHashMap<>();
+        for (BlockPos c : cells)
+            if (level.getBlockEntity(c) instanceof MicroCellBlockEntity w) {
+                Map<Integer, net.minecraft.nbt.CompoundTag> held = new java.util.HashMap<>();
+                for (int i : w.springEnds().keySet())
+                    if (w.springTag(i) != null)
+                        held.put(i, w.springTag(i));
+                springs.put(c, held);
+            }
         for (BlockPos c : cells)
             if (level.getBlockEntity(c) instanceof MicroCellBlockEntity w)
                 carried.put(c, new Carried(new it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<>(w.bearings()), w.clear(), w.hinge()));
@@ -188,6 +225,10 @@ public final class MicroBearings {
                 inBody.bearings().keySet().removeAll(e.getValue().keySet());
                 for (int i : e.getValue().keySet()) {
                     inBody.releaseHosted(i);
+                    // The spring end of a voxel that stays is landed on the world's copy below, not dropped.
+                    var spring = inBody.springEnds().remove(i);
+                    if (spring != null)
+                        spring.unload();
                     inBody.set(i, null);
                 }
                 inBody.commit();
@@ -198,6 +239,11 @@ public final class MicroBearings {
                 MicroPlacer.put(level, w.getX(), w.getY(), w.getZ(), v.getValue());
                 if (skins.containsKey(w) && level.getBlockEntity(e.getKey()) instanceof MicroCellBlockEntity put) {
                     put.setSkin(v.getKey(), skins.get(w));
+                    put.commit();
+                }
+                if (level.getBlockEntity(e.getKey()) instanceof MicroCellBlockEntity put) {
+                    put.setWeld(v.getKey(), welds.getOrDefault(w, 0));
+                    put.setOrder(v.getKey(), orders.getOrDefault(w, 0L));
                     put.commit();
                 }
                 var machine = staysWith.get(w);
@@ -214,6 +260,7 @@ public final class MicroBearings {
                         w.setBearing(held.getIntKey(), held.getValue());
                 w.setClear(w.clear() | c.clear());
                 w.setHinge(c.hinge() & w.filled());
+                springs.getOrDefault(e.getKey(), Map.of()).forEach(w::landSpring);
             }
         Joint joint = Joint.of(kind, variant, made, faceCentre(b, f), f, cells.get(0), parent);
         for (var e : statorClear.entrySet())
@@ -230,9 +277,10 @@ public final class MicroBearings {
         if (level.getBlockEntity(frontPlot) instanceof MicroCellBlockEntity turned)
             turned.setHinge(turned.hinge() | 1L << indexOf(front));
         // The bearing's cell may have been made anew (it was assembled whole and put back): fetch it.
-        if (level.getBlockEntity(cellPos) instanceof MicroCellBlockEntity home)
+        if (level.getBlockEntity(cellPos) instanceof MicroCellBlockEntity home) {
             home.setBearing(index, joint);
-        else
+            home.commit();
+        } else
             joint.letGo();
         return "assembled";
     }
@@ -321,6 +369,9 @@ public final class MicroBearings {
         BlockPos offset = joint.homeTo().subtract(joint.homeFrom());
         Map<BlockPos, BlockState> moves = new LinkedHashMap<>();
         Map<BlockPos, BlockState> skinMoves = new LinkedHashMap<>();
+        Map<BlockPos, Integer> weldMoves = new java.util.HashMap<>();
+        Map<BlockPos, Long> orderMoves = new java.util.HashMap<>();
+        Map<BlockPos, net.minecraft.nbt.CompoundTag> springMoves = new java.util.HashMap<>();
         // The machines move as the voxels do: lifted from the body now (its cells go with it), landed in the voxel each one turns into.
         Map<BlockPos, MicroCellBlockEntity.Lifted> machineMoves = new LinkedHashMap<>();
         var box = s.getPlot().getBoundingBox();
@@ -330,6 +381,10 @@ public final class MicroBearings {
                     if (inBody.get(i) != null) {
                         BlockPos to = hinge ? turn(voxel(p.offset(offset), i), b, axis, k) : turn(voxel(p.offset(offset), i), b, snapped);
                         moves.put(to, hinge ? turn(inBody.get(i), axis, k) : turn(inBody.get(i), snapped));
+                        weldMoves.put(to, inBody.weld(i));
+                        orderMoves.put(to, inBody.order(i));
+                        if (inBody.springTag(i) != null)
+                            springMoves.put(to, inBody.springTag(i));
                         if (inBody.skin(i) != null)
                             skinMoves.put(to, inBody.skin(i));
                         var lifted = inBody.lift(i);
@@ -382,6 +437,14 @@ public final class MicroBearings {
             BlockState skin = skinMoves.get(m.getKey());
             if (skin != null && level.getBlockEntity(MicroPlacer.cellOf(m.getKey().getX(), m.getKey().getY(), m.getKey().getZ())) instanceof MicroCellBlockEntity put) {
                 put.setSkin(indexOf(m.getKey()), skin);
+                put.commit();
+            }
+            if (level.getBlockEntity(MicroPlacer.cellOf(m.getKey().getX(), m.getKey().getY(), m.getKey().getZ())) instanceof MicroCellBlockEntity put) {
+                put.setWeld(indexOf(m.getKey()), weldMoves.getOrDefault(m.getKey(), 0));
+                put.setOrder(indexOf(m.getKey()), orderMoves.getOrDefault(m.getKey(), 0L));
+                var spring = springMoves.get(m.getKey());
+                if (spring != null)
+                    put.landSpring(indexOf(m.getKey()), spring);
                 put.commit();
             }
             var machine = machineMoves.get(m.getKey());

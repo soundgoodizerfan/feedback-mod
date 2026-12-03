@@ -43,7 +43,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * <p>Three sizes ({@link #SIZES}) in each space, so six in all. The fitted tire is the {@link #TIRE} state, an index into the tire materials
  * in id order, so it travels with the voxel wherever the voxel is moved.
  */
-public class TireHubBlock extends Block implements EntityBlock {
+public class TireHubBlock extends Block implements EntityBlock, io.github.soundgoodizerfan.feedback.core.rotation.Rotatable {
 
     public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.AXIS;
     /** 0 no tire; n the (n-1)th tire material in id order. */
@@ -198,5 +198,23 @@ public class TireHubBlock extends Block implements EntityBlock {
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new TireHubBlockEntity(pos, state);
+    }
+
+    @Override
+    public Direction.Axis getRotationAxis(BlockState state) {
+        return state.getValue(AXIS);
+    }
+
+    /** A shaft runs through the hub along its axle: both ends take one. */
+    @Override
+    public boolean hasShaftTowards(net.minecraft.world.level.LevelAccessor level, BlockPos pos, BlockState state, Direction face) {
+        return face.getAxis() == state.getValue(AXIS);
+    }
+
+    @Nullable
+    @Override
+    public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level level, BlockState state,
+                                                                                                          net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+        return level.isClientSide ? (l, p, s, be) -> ((TireHubBlockEntity) be).tickClient() : (l, p, s, be) -> ((TireHubBlockEntity) be).tickServer();
     }
 }

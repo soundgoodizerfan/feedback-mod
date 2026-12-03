@@ -106,7 +106,10 @@ public class LiftBlockEntity extends BlockEntity {
             return "empty";
         if (gathered.assemblyState() != SubLevelAssemblyHelper.GatherResult.State.SUCCESS || gathered.blocks() == null)
             return "too_big";
-        List<BlockPos> blocks = new ArrayList<>(gathered.blocks());
+        List<BlockPos> blocks = io.github.soundgoodizerfan.feedback.vehicle.micro.Welds.expand(level, gathered.blocks(),
+                java.util.Set.of(worldPosition), MAX_BLOCKS);
+        if (blocks == null)
+            return "too_big";
         io.github.soundgoodizerfan.feedback.machine.bearing.BlockMoves.enter();
         ServerSubLevel made;
         try {
@@ -139,6 +142,8 @@ public class LiftBlockEntity extends BlockEntity {
         HOLDING.put(body, this);
         made.logicalPose().transformPositionInverse(top(), anchor);
         setChanged();
+        // Bearings assembled before (by hand, or before the vehicle was lowered) are assembled again, in the same order.
+        AssemblyOrder.reassemble(level, made);
         return "lifted";
     }
 
@@ -209,10 +214,14 @@ public class LiftBlockEntity extends BlockEntity {
         // The whole vehicle comes down, not only the body the lift holds: every frame joined to it
         // and every swinging part (Superobject). Each body lands where it stands, on its own grid.
         // Bodies hung on joints go back first, outermost first, each at the nearest quarter turn.
-        String unwound = Superobject.unwind(level, held);
+        // Bearings are directional (the back holds the front), so the main body is the one no joint holds. Everything
+        // goes back into that one, never from the body the lift happens to hold (a wheel, an arm).
+        List<ServerSubLevel> tops = Superobject.roots(level, Superobject.of(level, held));
+        ServerSubLevel main = tops.contains(held) || tops.isEmpty() ? held : tops.get(0);
+        String unwound = Superobject.unwind(level, main);
         if (unwound != null)
             return "blocked";
-        List<ServerSubLevel> roots = Superobject.roots(level, Superobject.of(level, held));
+        List<ServerSubLevel> roots = Superobject.roots(level, Superobject.of(level, main));
         List<Lowering> plans = new ArrayList<>();
         for (ServerSubLevel s : roots) {
             Lowering plan = plan(level, s);

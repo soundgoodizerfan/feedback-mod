@@ -38,11 +38,14 @@ public final class TireMesh {
     public static void draw(PoseStack pose, MultiBufferSource buffers, Direction.Axis axis, double radius, double width, int rgb, int light) {
         VertexConsumer vc = buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE));
         float outer = (float) radius, inner = (float) (radius * 0.55), half = (float) (width / 2);
-        int r = rgb >> 16 & 255, g = rgb >> 8 & 255, b = rgb & 255;
+        int r0 = rgb >> 16 & 255, g0 = rgb >> 8 & 255, b0 = rgb & 255;
         // the ring lies in the plane across the axle: axis X uses (y, z), Y uses (z, x), Z uses (x, y)
         for (int k = 0; k < SEGMENTS; k++) {
             float c0 = COS[k], s0 = SIN[k], c1 = COS[k + 1], s1 = SIN[k + 1];
             float cm = (c0 + c1) / 2, sm = (s0 + s1) / 2;
+            // Lugs: every other pair of segments a shade darker, so a turning tire reads as turning.
+            float shade = k / 2 % 2 == 0 ? 0.65f : 1f;
+            int r = (int) (r0 * shade), g = (int) (g0 * shade), b = (int) (b0 * shade);
             // outer tread, then inner wall, then the two sidewalls
             quad(pose, vc, axis, c0, s0, c1, s1, outer, outer, -half, half, cm, sm, 0, r, g, b, light);
             quad(pose, vc, axis, c1, s1, c0, s0, inner, inner, -half, half, -cm, -sm, 0, r, g, b, light);

@@ -87,6 +87,16 @@ public class FItems {
     public static final DeferredItem<Item> JOINT_LINK = ITEMS.register("joint_link",
             () -> new io.github.soundgoodizerfan.feedback.vehicle.micro.JointLinkItem(new Item.Properties().stacksTo(1)));
 
+    /** Welds a box of voxels and blocks into one piece a joint moves -- see {@code Welds}. */
+    public static final DeferredItem<Item> WELD_TOOL = ITEMS.register("weld_tool",
+            () -> new io.github.soundgoodizerfan.feedback.vehicle.micro.WeldToolItem(new Item.Properties().stacksTo(1)));
+
+    public static final DeferredItem<BlockItem> SPRING_MOUNT = ITEMS.registerSimpleBlockItem(FBlocks.SPRING_MOUNT);
+
+    /** Creative only: carries, turns and freezes physics bodies -- see {@code PhysicsWand}. */
+    public static final DeferredItem<Item> PHYSICS_WAND = ITEMS.register("physics_wand",
+            () -> new io.github.soundgoodizerfan.feedback.vehicle.PhysicsWand.WandItem(new Item.Properties().stacksTo(1)));
+
     public static final DeferredItem<BlockItem> CLUTCH = ITEMS.registerSimpleBlockItem(FBlocks.CLUTCH);
     public static final DeferredItem<BlockItem> OVERSPEED_TRIP = ITEMS.registerSimpleBlockItem(FBlocks.OVERSPEED_TRIP);
 
