@@ -7,6 +7,7 @@ import java.util.function.BiConsumer;
 
 import com.Polarice3.Goety.api.items.magic.IWand;
 import com.Polarice3.Goety.api.magic.SpellType;
+import com.Polarice3.Goety.common.items.handler.SoulUsingItemHandler;
 import com.Polarice3.Goety.common.magic.Spell;
 import com.Polarice3.Goety.common.magic.SpellStat;
 
@@ -96,6 +97,9 @@ class GoetyFocusSpell extends Spell {
         behaviour.cast(work, focus);
         if (gun)
             SpellGuns.setFocus(staff, focus);
+        else if (staff.getItem() instanceof IWand)
+            // A wand hands out a copy of its focus: put it back.
+            SoulUsingItemHandler.get(staff).setStackInSlot(0, focus);
     }
 
     /** A focus held down, acting every few ticks for as long as the souls last. */

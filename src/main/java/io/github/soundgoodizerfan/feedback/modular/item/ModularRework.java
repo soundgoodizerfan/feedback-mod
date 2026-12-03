@@ -246,6 +246,10 @@ public final class ModularRework {
                 back.forEach(b -> io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicCarry.leaveWith(tool, b));
             out.addAll(back);
         }
+        // A soul channeler's focus is the player's own item: it comes out with the parts.
+        ItemStack focus = io.github.soundgoodizerfan.feedback.weapon.spell.SpellGuns.focus(tool);
+        if (!focus.isEmpty())
+            out.add(focus);
         return out;
     }
 }

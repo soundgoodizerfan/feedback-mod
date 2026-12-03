@@ -12,7 +12,9 @@ import io.github.soundgoodizerfan.feedback.core.electric.ElectricRules;
 import io.github.soundgoodizerfan.feedback.core.hazard.FumeCloud;
 import io.github.soundgoodizerfan.feedback.core.hazard.Radiation;
 import io.github.soundgoodizerfan.feedback.core.unit.VoltageBand;
+import io.github.soundgoodizerfan.feedback.instrument.Instruments;
 import io.github.soundgoodizerfan.feedback.item.DosimeterItem;
+import io.github.soundgoodizerfan.feedback.item.ItemTuning;
 import io.github.soundgoodizerfan.feedback.process.Deforming;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
@@ -160,8 +162,9 @@ public final class UtilityWorks {
         if (read instanceof ServerPlayer player) {
             float dose = player.getData(FCombat.RADIATION_DOSE);
             line.append(", ").append(Component.translatable("spell.feedback.assay.dose." + (dose < 50 ? "none" : dose < 300 ? "some" : dose < 900 ? "much" : "grave")));
-            if (w.caster() instanceof ServerPlayer caster && caster.getInventory().hasAnyMatching(s -> s.getItem() instanceof DosimeterItem))
-                line.append(" (" + Math.round(dose) + " Ru s)");
+            if (w.caster() instanceof ServerPlayer caster
+                    && caster.getInventory().hasAnyMatching(s -> s.getItem() instanceof DosimeterItem))
+                line.append(" (" + Instruments.format(dose, ItemTuning.DOSIMETER_RESOLUTION) + " Ru s)");
         }
         tell(w, line);
         sound(w, read.position(), SoundEvents.HONEY_DRINK, 0.6f);
@@ -221,6 +224,8 @@ public final class UtilityWorks {
                 var blow = Deforming.strike(held, strength, w.level());
                 if (blow.landed() && items.isItemValid(slot, blow.result())) {
                     items.setStackInSlot(slot, blow.result());
+                    if (!blow.byproduct().isEmpty())
+                        net.minecraft.world.level.block.Block.popResource(w.level(), l.pos().above(), blow.byproduct());
                     struck = true;
                 }
             }
@@ -379,7 +384,9 @@ public final class UtilityWorks {
         else {
             var fluid = w.level().getFluidState(from.pos());
             var stack = new net.neoforged.neoforge.fluids.FluidStack(fluid.getType(), 1000);
-            if (fluid.isSource() && sink.fill(stack, IFluidHandler.FluidAction.SIMULATE) == 1000) {
+            // Only a bare fluid block: a waterlogged stair or chest is not the water in it.
+            if (w.level().getBlockState(from.pos()).getBlock() instanceof net.minecraft.world.level.block.LiquidBlock
+                    && fluid.isSource() && sink.fill(stack, IFluidHandler.FluidAction.SIMULATE) == 1000) {
                 sink.fill(stack, IFluidHandler.FluidAction.EXECUTE);
                 w.level().setBlockAndUpdate(from.pos(), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
             }

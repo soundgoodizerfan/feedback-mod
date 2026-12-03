@@ -65,8 +65,8 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
  * and every round resolves it with Ars's resolver where it hits, paid in Ars mana. Split sends extra spell-only bolts.
  *
  * <p>Taken from Ars Nouveau (All Rights Reserved; reading allowed by its owner for compatibility): {@code SpellBow}'s scribing methods,
- * called on Ars's own item; {@code SpellResolver}'s {@code canCast}, {@code getResolveCost}, {@code expendMana} and
- * {@code onResolveEffect}; {@code ScribesTableInteractEvent}, {@code SpellModifierEvent}, the caster registry, the mana capability. Rejected: its bow item class, arrow and projectile entities, models and its discount interface.
+ * called on Ars's own item; {@code SpellResolver}'s {@code getResolveCost}, {@code postEvent} and {@code onResolveEffect},
+ * the wrapped caster's {@code expendMana}; {@code ScribesTableInteractEvent}, {@code SpellModifierEvent}, the caster registry, the mana capability. Rejected: its bow item class, arrow and projectile entities, models and its discount interface.
  */
 final class ArsSpellGun {
 
