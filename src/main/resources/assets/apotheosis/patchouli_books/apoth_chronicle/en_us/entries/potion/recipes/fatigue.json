@@ -1,0 +1,18 @@
+{
+  "name": "Mining Fatigue",
+  "icon": "minecraft:textures/mob_effect/mining_fatigue.png",
+  "category": "apotheosis:potion/recipes",
+  "flag": "apotheosis:potion",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(c)Mining Fatigue$() is a negative effect that is normally only applied by Elder Guardians.$(p)While active, your mining speed is reduced to 30% at level I, and 9% at level II."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Potions are brewed by finding your way across the $(9)potion map$() at the Brewing Stand. Mining Fatigue has its own place on that map.$(p)No fixed ingredient list will take you there. Read what your ingredients do, and steer.",
+      "title": "Brewing"
+    }
+  ]
+}

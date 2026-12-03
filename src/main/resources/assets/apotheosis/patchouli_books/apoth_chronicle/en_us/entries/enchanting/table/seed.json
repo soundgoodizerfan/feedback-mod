@@ -1,0 +1,12 @@
+{
+  "name": "Enchanting Seed",
+  "icon": "minecraft:wheat_seeds",
+  "category": "apotheosis:enchanting/table",
+  "flag": "apotheosis:enchanting",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The Feedback table has no $(9)Enchanting Seed$(). You choose the effect, and the quality of your tracing decides how well it takes.$(p)There is nothing to reroll."
+    }
+  ]
+}

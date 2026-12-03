@@ -1,0 +1,33 @@
+{
+  "name": "Tome of Scrapping",
+  "icon": "apothic_enchanting:scrap_tome",
+  "category": "apotheosis:enchanting/utility",
+  "flag": "apotheosis:enchanting",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The scrapping tomes work at the $(9)Anvil$(), on its Repair tab. Put the attuned part or tool on the anvil and the tome where material would go."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "apothic_enchanting:scrap_tome",
+      "text": "The item is destroyed, and half its attunements, rounded up, come back to you as rites."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Superior Scrapping",
+      "item": "apothic_enchanting:improved_scrap_tome",
+      "text": "The $(9)Tome of Superior Scrapping$() gives back every attunement. The item is still destroyed."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "apothic_enchanting:extraction_tome",
+      "text": "The $(9)Tome of Extraction$() gives back every attunement and leaves you the item, stripped. Its flaws remain."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A rite returns at the lowest quality able to write that level again. No amount of taking apart will make it stronger."
+    }
+  ]
+}

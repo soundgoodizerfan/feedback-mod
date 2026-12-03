@@ -1,0 +1,18 @@
+{
+  "name": "Resistance",
+  "icon": "minecraft:textures/mob_effect/resistance.png",
+  "category": "apotheosis:potion/recipes",
+  "flag": "apotheosis:potion",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(9)Resistance$() is a fairly useful effect that has no recipe in vanilla.$(p)Each level gives +20% damage reduction against all sources.$(p)You'll also need it to craft $(l:apotheosis:potion/effects/sundering)Sundering$() potions."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Potions are brewed by finding your way across the $(9)potion map$() at the Brewing Stand. Resistance has its own place on that map.$(p)No fixed ingredient list will take you there. Read what your ingredients do, and steer.",
+      "title": "Brewing"
+    }
+  ]
+}

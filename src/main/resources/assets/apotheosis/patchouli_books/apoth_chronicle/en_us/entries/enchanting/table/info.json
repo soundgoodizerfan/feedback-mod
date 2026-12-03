@@ -1,0 +1,16 @@
+{
+  "name": "The Info Menu",
+  "icon": "apotheosis:textures/gui/book/question_mark.png",
+  "category": "apotheosis:enchanting/table",
+  "flag": "apotheosis:enchanting",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Your table now writes $(9)Attunements$() onto the parts of a built tool or piece of armor, one chosen effect at a time.$(p)Look to the lower right corner of its screen: it prints the room's $(eterna), $(quanta), $(arcana) and $(clues)."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "With two $(clues) it also shows you where the chosen effect wants your pen to land. With three, how high a level this room can reach.$(p)Nothing is hidden behind a question mark, and nothing is a lottery."
+    }
+  ]
+}

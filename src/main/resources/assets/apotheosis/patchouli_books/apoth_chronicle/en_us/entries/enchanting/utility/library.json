@@ -1,0 +1,28 @@
+{
+  "name": "Enchantment Library",
+  "icon": "apothic_enchanting:library",
+  "category": "apotheosis:enchanting/utility",
+  "flag": "apotheosis:enchanting",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "An $(9)Enchantment Library$() still stores the enchantments of the books you feed it."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Stand it in the ring of shelves around your table and it becomes a shelf of rites: for every stored enchantment that has an attunement, a rite as good as a book of that level."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "apothic_enchanting:library",
+      "text": "The standard $(9)Enchantment Library$() has a $(6)Level Capacity$() of sixteen (XVI)."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "apothic_enchanting:ender_library",
+      "link_recipe": true,
+      "text": "The $(9)Library of Alexandria$() holds far higher levels. It is made by $(l:apotheosis:enchanting/table/infusion)Infusion$()."
+    }
+  ]
+}

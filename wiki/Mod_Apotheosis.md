@@ -2,6 +2,8 @@
 
 **Optional.** Apotheosis, Apothic Enchanting, Apothic Attributes and Apothic Spawners each add to the [Enchanting Table](Enchanting_Table.md), [Anvil](Anvil.md) and [Brewing Stand](Brewing_Stand.md) when installed.
 
+Apotheosis's guide book, the *Chronicle of Shadows*, has pages on enchanting and potions as they work with Feedback, including one on the Raven Enchanting Table.
+
 ## The enchanting table
 
 With Apothic Enchanting installed, the Feedback Enchanting Table replaces Apothic's two tables. It reads the room's Apothic stats from the shelves:
