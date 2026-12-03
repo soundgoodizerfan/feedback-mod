@@ -8,6 +8,13 @@
 - **Machines.** A hot or cold Feedback machine within **5 blocks** warms or chills you, less with distance. Fires count by their flame temperature, and vessels and other thermal bodies by their temperature. One machine adds a limited amount and all machines together a limited amount, so a crowded forge room is hot but bounded.
 - **Armor.** Worn modular [armor](Armor.md) insulates by what its parts are made of: poor heat conductors (leather, cloth, wood) insulate and metal plate does not. The chest piece counts most, then legs, then head and feet. LSO treats the result as the armor's thermal resistance.
 
+## Boiler and Ice Box
+
+While running, LSO's own Boiler and Ice Box also act as [heat sources](Heat.md#heat-sources-have-a-facing) for Feedback blocks and items, facing the way the block faces.
+
+- **Boiler:** a weak **200 Tu** source. The block in front of it gets the full heat, and the blocks beside it get the side share, about **92 Tu** in a 20 Tu room. That is enough to cook food in a chest there.
+- **Ice Box:** a cold source **30 Tu** below [room temperature](Heat.md#room-temperature) in front of it, with the side share beside it. It chills a [Reactor](Reactor.md) that no heat reaches and serves as the cold side of a [Thermoelectric Generator](Thermoelectric_Generator.md).
+
 ## Food and drink
 
 Finishing a Feedback food or dish hydrates by its nutrition times its water share: a thin soup hydrates well and dry bread barely. A meal far from room temperature warms or chills you for a while, stronger and longer the further it is from room temperature. A wet meal counts as a drink for LSO's drink effects. See [Food](Food.md).
