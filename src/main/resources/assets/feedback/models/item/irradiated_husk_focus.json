@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "minecraft:item/glow_ink_sac"
+    "layer0": "feedback:item/irradiated_husk_focus"
   }
 }

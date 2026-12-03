@@ -87,7 +87,7 @@ final class GoetyFoci {
         focus("hellforge", false, () -> new GoetyFocusSpell.Charged(SpellType.NETHER, 3, 80, 0, (w, f) -> UtilityWorks.kilnHand(w)));
         utility("fang_hammer", SpellType.ILL, 6, 5, 30, (w, f) -> UtilityWorks.phantomSmith(w));
         utility("quench", SpellType.FROST, 8, 10, 80, (w, f) -> UtilityWorks.quench(w));
-        utility("assay", SpellType.GEOMANCY, 20, 30, 600, (w, f) -> UtilityWorks.dowse(w));
+        utility("avaricious_eye", SpellType.GEOMANCY, 20, 30, 600, (w, f) -> UtilityWorks.dowse(w));
         utility("bellows", SpellType.WIND, 6, 5, 20, (w, f) -> UtilityWorks.bellows(w));
         focus("dynamo", false, () -> new GoetyFocusSpell.Charged(SpellType.STORM, 5, 80, 0, (w, f) -> UtilityWorks.sparkCharge(w)));
         utility("compost", SpellType.WILD, 16, 20, 300, (w, f) -> UtilityWorks.quickening(w));

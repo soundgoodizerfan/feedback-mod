@@ -1,6 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "feedback:item/nuclear_rune"
+    "layer0": "irons_spellbooks:item/blank_rune",
+    "layer1": "feedback:item/nuclear_rune"
   }
 }
