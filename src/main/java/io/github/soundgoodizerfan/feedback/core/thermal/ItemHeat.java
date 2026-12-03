@@ -5,6 +5,7 @@ package io.github.soundgoodizerfan.feedback.core.thermal;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.core.unit.Tu;
 import io.github.soundgoodizerfan.feedback.core.unit.TuRate;
+import io.github.soundgoodizerfan.feedback.process.LooseCooking;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 
 import net.minecraft.world.inventory.ClickAction;
@@ -84,6 +85,8 @@ public final class ItemHeat {
         if (!level.isClientSide && stack.has(io.github.soundgoodizerfan.feedback.registry.FModular.DESIGN.get()))
             io.github.soundgoodizerfan.feedback.modular.item.BondStrain.heated(stack,
                     stack.has(FDataComponents.TEMPERATURE.get()) ? get(stack, level).value() : AmbientTable.at(level).value(), tu.value());
+        // What it cooked on its old stamp is counted before the stamp is overwritten.
+        io.github.soundgoodizerfan.feedback.process.LooseCooking.bank(stack, level);
         if (tu.value() <= ThermalTuning.WARM_TU.value()) {
             clear(stack);
             return;
@@ -97,6 +100,10 @@ public final class ItemHeat {
     public static void clear(ItemStack stack) {
         stack.remove(FDataComponents.TEMPERATURE.get());
         stack.remove(FDataComponents.HEATED_AT.get());
+        // A hold left part done slips away with the heat, and the stack stacks with its twins again; a finished one waits to be handled.
+        var cook = stack.get(FDataComponents.LOOSE_COOK.get());
+        if (cook != null && cook.done() < 1f)
+            stack.remove(FDataComponents.LOOSE_COOK.get());
     }
 
     /** What this stack is at right now, having cooled since it was stamped. */
@@ -171,8 +178,10 @@ public final class ItemHeat {
     public static void settle(ItemStack stack, Level level) {
         // A rod that stores heat keeps its stamp when it goes cold: the stamp is how a spent rod is told from one fresh from the world.
         if (stack.has(FDataComponents.TEMPERATURE.get()) && !stack.is(io.github.soundgoodizerfan.feedback.registry.FTags.CHARGED_RODS)
-                && get(stack, level).value() <= ThermalTuning.WARM_TU.value())
+                && get(stack, level).value() <= ThermalTuning.WARM_TU.value()) {
+            io.github.soundgoodizerfan.feedback.process.LooseCooking.bank(stack, level);
             clear(stack);
+        }
     }
 
     /**
@@ -186,9 +195,28 @@ public final class ItemHeat {
         var player = event.getEntity();
         if (player.level().isClientSide || (player.tickCount + player.getId()) % 20 != 0)
             return;
-        for (ItemStack stack : player.getInventory().items)
-            if (stack.has(FDataComponents.TEMPERATURE.get()))
+        var inventory = player.getInventory();
+        for (int i = 0; i < inventory.getContainerSize(); i++) {
+            ItemStack stack = inventory.getItem(i);
+            var cooked = io.github.soundgoodizerfan.feedback.process.LooseCooking.apply(stack, player.level());
+            if (cooked.get(0) != stack) {
+                inventory.setItem(i, cooked.get(0));
+                for (int extra = 1; extra < cooked.size(); extra++)
+                    if (!inventory.add(cooked.get(extra)))
+                        player.drop(cooked.get(extra), false);
+            } else if (stack.has(FDataComponents.TEMPERATURE.get()))
                 settle(stack, player.level());
+        }
+        // An open chest is being handled: what finished in it changes while the player looks.
+        for (var slot : player.containerMenu.slots) {
+            if (slot.container == inventory)
+                continue;
+            ItemStack stack = slot.getItem();
+            var cooked = io.github.soundgoodizerfan.feedback.process.LooseCooking.apply(stack, player.level());
+            if (cooked.size() == 1 && cooked.get(0) != stack && slot.mayPlace(cooked.get(0))
+                    && cooked.get(0).getCount() <= slot.getMaxStackSize(cooked.get(0)))
+                slot.set(cooked.get(0));
+        }
     }
 
     /**
@@ -211,6 +239,7 @@ public final class ItemHeat {
     public static void blend(ItemStack a, ItemStack b, Level level) {
         if (a.isEmpty() || b.isEmpty() || !ItemStack.isSameItem(a, b) || (!isHot(a, level) && !isHot(b, level)))
             return;
+        LooseCooking.level(a, b, level);
         float mean = (get(a, level).value() * a.getCount() + get(b, level).value() * b.getCount()) / (a.getCount() + b.getCount());
         set(a, new Tu(mean), level);
         set(b, new Tu(mean), level);
@@ -236,6 +265,8 @@ public final class ItemHeat {
         ItemStack b = onto.copy();
         clear(a);
         clear(b);
+        a.remove(FDataComponents.LOOSE_COOK.get());
+        b.remove(FDataComponents.LOOSE_COOK.get());
         if (!ItemStack.isSameItemSameComponents(a, b))
             return;
         var level = event.getPlayer().level();

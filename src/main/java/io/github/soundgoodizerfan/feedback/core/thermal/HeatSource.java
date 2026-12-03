@@ -260,8 +260,16 @@ public interface HeatSource {
             IItemHandler items = level.getCapability(Capabilities.ItemHandler.BLOCK, target, null);
             if (items != null) {
                 boolean changed = false;
-                for (int slot = 0; slot < items.getSlots(); slot++)
-                    changed |= warm(items.getStackInSlot(slot), tu, level);
+                for (int slot = 0; slot < items.getSlots(); slot++) {
+                    ItemStack stack = items.getStackInSlot(slot);
+                    changed |= warm(stack, tu, level);
+                    var cooked = io.github.soundgoodizerfan.feedback.process.LooseCooking.apply(stack, level);
+                    if (cooked.size() == 1 && cooked.get(0) != stack && items instanceof net.neoforged.neoforge.items.IItemHandlerModifiable open
+                            && open.isItemValid(slot, cooked.get(0)) && cooked.get(0).getCount() <= open.getSlotLimit(slot)) {
+                        open.setStackInSlot(slot, cooked.get(0));
+                        changed = true;
+                    }
+                }
                 if (changed)
                     be.setChanged();
             }

@@ -370,6 +370,41 @@ public final class Cooking {
         return out;
     }
 
+    /**
+     * {@code ticks} of {@code temperature} on a stack nothing holds ({@link LooseCooking}): the state moves as {@link #tick} moves it, with no
+     * smoke or method, and the item is left what it is.
+     */
+    static void warm(ItemStack stack, Entry entry, Tu temperature, float ticks, Level level) {
+        float t = temperature.value();
+        float ambient = AmbientTable.at(level).value();
+        FoodState before = current(stack, entry, level, ambient);
+        float cutHeat = cutHeat(stack, entry);
+        float cook = before.cook();
+        float pathogen = before.pathogen();
+        if (t > FTuning.FOOD_COOK_TU.value()) {
+            float speed = Math.min(1f, (t - FTuning.FOOD_COOK_TU.value())
+                    / (FTuning.FOOD_COOK_FULL_TU.value() - FTuning.FOOD_COOK_TU.value()));
+            if (cook < 1f)
+                cook = Math.min(1f, cook + speed * cutHeat * ticks / FTuning.FOOD_COOK_TICKS);
+            pathogen *= (float) Math.pow(1f - speed * ProcessTuning.FOOD_KILL_PER_TICK, ticks);
+            if (cutOf(stack).ragged())
+                pathogen = Math.max(pathogen, Math.min(entry.food().pathogen(), FTuning.CUT_RAGGED_PATHOGEN_FLOOR));
+        }
+        float moisture = before.moisture();
+        if (t > ProcessTuning.FOOD_EVAPORATION_TU.value())
+            moisture = Math.max(0f, moisture - (t - ProcessTuning.FOOD_EVAPORATION_TU.value()) * ProcessTuning.FOOD_DRYING_PER_TU_TICK * cutHeat * ticks);
+        float charred = before.charred();
+        if (t > entry.charTemperature().value())
+            charred = Math.min(1f, charred + (t - entry.charTemperature().value()) * FTuning.FOOD_CHAR_PER_TU_TICK * ticks);
+        FoodState after = new FoodState(cook, moisture, pathogen, before.toxin(), charred, before.rot(), FoodClock.now(level), ambient,
+                before.smoke(), before.salt());
+        stack.set(FDataComponents.FOOD_STATE.get(), after);
+        if (before.cook() < 1f && cook >= 1f && stack.has(FDataComponents.DISH_FIGURES.get()))
+            ModularStacks.bakeThrough(stack, after);
+        else
+            apply(stack, entry, after);
+    }
+
     /** Stamp the eating figures this state gives onto the stack, over its item's default. */
     public static void apply(ItemStack stack, Entry entry, FoodState state) {
         DishFigures dish = stack.get(FDataComponents.DISH_FIGURES.get());
