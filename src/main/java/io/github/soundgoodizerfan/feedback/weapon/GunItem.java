@@ -57,7 +57,15 @@ public abstract class GunItem extends ModularItem implements io.github.soundgood
     public boolean overrideOtherStackedOnMe(ItemStack gun, ItemStack other, net.minecraft.world.inventory.Slot slot,
                                             net.minecraft.world.inventory.ClickAction action, net.minecraft.world.entity.player.Player player,
                                             net.minecraft.world.entity.SlotAccess access) {
-        return SightCell.load(gun, other, slot, action, player, access);
+        return io.github.soundgoodizerfan.feedback.weapon.spell.SpellGuns.focusOnto(gun, other, slot, action, player, access)
+                || SightCell.load(gun, other, slot, action, player, access);
+    }
+
+    /** A gun on the cursor puts a soul channeler's focus into an empty slot ({@code SpellGuns}). */
+    @Override
+    public boolean overrideStackedOnOther(ItemStack gun, net.minecraft.world.inventory.Slot slot,
+                                          net.minecraft.world.inventory.ClickAction action, net.minecraft.world.entity.player.Player player) {
+        return io.github.soundgoodizerfan.feedback.weapon.spell.SpellGuns.focusOut(gun, slot, action, player);
     }
 
     /** Whether {@code stack} is a gun made to be fired one-handed: the {@code off_hand} trait (a handgun's receiver). */

@@ -1,0 +1,45 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "type": "feedback:engineering",
+  "key": {
+    "E": {
+      "item": "irons_spellbooks:arcane_essence"
+    },
+    "M": {
+      "item": "irons_spellbooks:arcane_ingot"
+    },
+    "S": {
+      "item": "feedback:steel_plate"
+    },
+    "W": {
+      "item": "feedback:gold_fine_wire"
+    }
+  },
+  "pattern": [
+    "WEW",
+    "SMS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:field_manipulator"
+  },
+  "tool": [
+    {
+      "ability": "feedback:driver",
+      "wear": 1
+    }
+  ],
+  "fasteners": {
+    "count": 2,
+    "floor": 1,
+    "forms": [
+      "screw"
+    ]
+  },
+  "school": "weapons:2"
+}

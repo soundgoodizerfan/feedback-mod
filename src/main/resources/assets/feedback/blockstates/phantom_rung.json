@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "feedback:block/phantom_rung" },
+    "facing=east": { "model": "feedback:block/phantom_rung", "y": 90 },
+    "facing=south": { "model": "feedback:block/phantom_rung", "y": 180 },
+    "facing=west": { "model": "feedback:block/phantom_rung", "y": 270 }
+  }
+}

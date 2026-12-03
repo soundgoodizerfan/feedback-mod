@@ -5848,6 +5848,12 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:radiation_lined_cloth": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ignis"
+      }
+    ],
     "feedback:radiation_source": [
       {
         "amount": 5,

@@ -12,6 +12,7 @@ import io.redspace.ironsspellbooks.api.util.Utils;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
@@ -31,7 +32,12 @@ public final class IronsApi {
     private IronsApi() {
     }
 
-    public static void init() {
+    public static void init(IEventBus modBus) {
+        IronsSchool.register(modBus);
+        IronsSpells.register(modBus);
+        IronsSpellGun.init();
+        IronsItems.register(modBus);
+        IronsStaff.init();
         NeoForge.EVENT_BUS.addListener(IronsApi::preCast);
         NeoForge.EVENT_BUS.addListener(IronsApi::tick);
         IronsRelics.init();

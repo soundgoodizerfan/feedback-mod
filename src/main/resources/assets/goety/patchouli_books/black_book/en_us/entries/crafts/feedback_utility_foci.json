@@ -1,0 +1,69 @@
+{
+  "name": "Working Foci",
+  "icon": "feedback:gravedigger_focus",
+  "category": "goety:crafts",
+  "sortnum": 25,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Not every working need kill. These foci fetch, quench, hammer, blow and carry."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/gravedigger_focus"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/hellforge_focus"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/fang_hammer_focus"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/quench_focus"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/assay_focus"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/bellows_focus"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/dynamo_focus"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/compost_focus"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/siphon_focus"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/relay_focus"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/dosimeter_focus"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "feedback:gravedigger_focus": 1,
+    "feedback:hellforge_focus": 2,
+    "feedback:fang_hammer_focus": 3,
+    "feedback:quench_focus": 4,
+    "feedback:assay_focus": 5,
+    "feedback:bellows_focus": 6,
+    "feedback:dynamo_focus": 7,
+    "feedback:compost_focus": 8,
+    "feedback:siphon_focus": 9,
+    "feedback:relay_focus": 10,
+    "feedback:dosimeter_focus": 11
+  }
+}

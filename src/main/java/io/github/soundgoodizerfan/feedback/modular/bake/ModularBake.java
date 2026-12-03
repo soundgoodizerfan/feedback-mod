@@ -1390,6 +1390,12 @@ public final class ModularBake {
                         total += mass(type.roles().get(p.role()), p, by.get(p.role()));
                 f.put(Fig.MASS, total);
             }
+            case SPELLBOOK, STAFF -> {
+                float total = 0;
+                for (Part p : design.parts())
+                    total += mass(type.roles().get(p.role()), p, by.get(p.role()));
+                f.put(Fig.MASS, total);
+            }
             case ELEMENT -> {
                 if (ElementDesign.of(design, type, materials).isEmpty())
                     return Optional.empty();

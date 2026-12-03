@@ -50,7 +50,8 @@ import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
  * {@code irons_spellbooks:mana_regen} and {@code spell_resist} with Feedback-namespaced ids, per underlayer part by its stock count and its
  * material's figure. Which attributes are written follows the mana unification in force: with Ars 'n Spells loaded only Iron's own (it counts them
  * as native gear and unifies the pool); with Ars Nouveau and Iron's but not Ars 'n Spells, Ars's own regeneration attribute as well; Iron's
- * alone, Iron's. Linings never change a pool's size (no max mana from a lining), so a tied pool has nothing to clamp. Ars 'n Spells, in
+ * alone, Iron's. A conduit lining never changes a pool's size, so a tied pool has nothing to clamp; the radiation weave
+ * (perk {@code nuclear_weave}) is a nuclear caster's set piece and does add mana, nuclear power and nuclear resistance. Ars 'n Spells, in
  * {@code iss_primary} mode (its default and Feedback's preferred), takes every Iron's mana modifier in full and they compound with its own.
  *
  * <p><b>Converted robes.</b> {@link #carry} stores the attribute modifiers of a converted Iron's piece in the {@code carried_attributes}
@@ -70,6 +71,8 @@ public final class IronsCompat {
 
     /** Per underlayer cell of a unit conduit: how much of a mana-regeneration or spell-resistance attribute point a lining gives. */
     private static final double PER_CELL = 0.02;
+    /** Per lining cell of radiation weave: the share of nuclear power and resistance, and the mana. */
+    private static final double WEAVE_POWER = 0.012, WEAVE_MANA = 7;
 
     private static final Pattern MODE = Pattern.compile("mana_unification_mode\\s*=\\s*\"?([a-z_]+)\"?");
 
@@ -84,7 +87,7 @@ public final class IronsCompat {
         NeoForge.EVENT_BUS.addListener(IronsCompat::attributes);
         modBus.addListener(IronsCompat::loaded);
         try {
-            Class.forName("io.github.soundgoodizerfan.feedback.compat.irons.api.IronsApi").getMethod("init").invoke(null);
+            Class.forName("io.github.soundgoodizerfan.feedback.compat.irons.api.IronsApi").getMethod("init", IEventBus.class).invoke(null, modBus);
             ironsFill = MethodHandles.publicLookup().findStatic(Class.forName("io.github.soundgoodizerfan.feedback.compat.irons.api.IronsApi"), "fill",
                     MethodType.methodType(float.class, Player.class));
             if (ModList.get().isLoaded(ARS))
@@ -149,9 +152,12 @@ public final class IronsCompat {
             return;
         double regen = 0;
         double resist = 0;
+        double weave = 0;
         for (ModularDesign.Part part : design.parts()) {
             ModularType.Role role = type.roles().get(part.role());
             Material m = MaterialTable.get().materials().get(part.material());
+            if (role != null && m != null && role.name().equals("underlayer"))
+                weave += m.perks().getOrDefault(Material.Perk.NUCLEAR_WEAVE, 0) * Math.max(1, part.count());
             if (role == null || m == null || !role.name().equals("underlayer") || m.conduit().isEmpty())
                 continue;
             double c = m.conduit().get() * Math.max(1, part.count());
@@ -169,6 +175,11 @@ public final class IronsCompat {
         }
         if (resist > 0)
             add(event, attribute(ISS, "spell_resist"), "lining_spell_resist_" + piece, resist * PER_CELL, group);
+        if (weave > 0) {
+            add(event, attribute(Feedback.MOD_ID, "nuclear_spell_power"), "lining_nuclear_power_" + piece, weave * WEAVE_POWER, group);
+            add(event, attribute(Feedback.MOD_ID, "nuclear_magic_resist"), "lining_nuclear_resist_" + piece, weave * WEAVE_POWER, group);
+            add(event, attribute(ISS, "max_mana"), "lining_weave_mana_" + piece, weave * WEAVE_MANA, group);
+        }
     }
 
     private static void add(ItemAttributeModifierEvent event, Holder<Attribute> attribute, String id, double amount, EquipmentSlotGroup group) {

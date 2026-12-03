@@ -40,6 +40,10 @@ public final class Interop {
             return true;
         if (item == FItems.WARD_GAUGE.get() && !ModList.get().isLoaded(IRONS_SPELLBOOKS))
             return true;
+        if (ironsGear(item))
+            return !ModList.get().isLoaded(IRONS_SPELLBOOKS);
+        if (item instanceof io.github.soundgoodizerfan.feedback.weapon.spell.SpellCoreItem core)
+            return !ModList.get().isLoaded(core.kind().mod);
         if (io.github.soundgoodizerfan.feedback.compat.malum.MalumRegistry.hidden(item))
             return true;
         if (io.github.soundgoodizerfan.feedback.compat.goety.GoetyRegistry.hidden(item))
@@ -51,6 +55,13 @@ public final class Interop {
         if (item == FModular.RAVEN_ENCHANTING_TABLE_ITEM.get())
             return !ModList.get().isLoaded(APOTHIC_ENCHANTING);
         return thaumaturge(item) && !ModList.get().isLoaded(THAUMATURGE);
+    }
+
+    private static boolean ironsGear(Item item) {
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
+        return id.getNamespace().equals(Feedback.MOD_ID)
+                && (id.getPath().equals("spellbook") || id.getPath().startsWith("spellbook_") || id.getPath().startsWith("staff")
+                        || item == FItems.RADIATION_LINED_CLOTH.get());
     }
 
     private static boolean arsNouveau(Item item) {
