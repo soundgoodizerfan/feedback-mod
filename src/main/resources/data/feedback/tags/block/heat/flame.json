@@ -1,5 +1,69 @@
 {
   "values": [
-    "#minecraft:fire"
+    "#minecraft:fire",
+    {
+      "id": "thaumaturge:nitor_white",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:nitor_orange",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:nitor_magenta",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:nitor_light_blue",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:nitor_yellow",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:nitor_lime",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:nitor_pink",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:nitor_gray",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:nitor_light_gray",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:nitor_cyan",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:nitor_purple",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:nitor_blue",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:nitor_brown",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:nitor_green",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:nitor_red",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:nitor_black",
+      "required": false
+    }
   ]
 }
