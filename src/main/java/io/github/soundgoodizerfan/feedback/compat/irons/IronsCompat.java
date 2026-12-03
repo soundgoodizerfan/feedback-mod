@@ -84,7 +84,7 @@ public final class IronsCompat {
         NeoForge.EVENT_BUS.addListener(IronsCompat::attributes);
         modBus.addListener(IronsCompat::loaded);
         try {
-            Class.forName("io.github.soundgoodizerfan.feedback.compat.irons.api.IronsApi").getMethod("init").invoke(null);
+            Class.forName("io.github.soundgoodizerfan.feedback.compat.irons.api.IronsApi").getMethod("init", IEventBus.class).invoke(null, modBus);
             ironsFill = MethodHandles.publicLookup().findStatic(Class.forName("io.github.soundgoodizerfan.feedback.compat.irons.api.IronsApi"), "fill",
                     MethodType.methodType(float.class, Player.class));
             if (ModList.get().isLoaded(ARS))

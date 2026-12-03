@@ -226,6 +226,7 @@ public final class SpellGuns {
         if (!fires)
             return null;
         load.startCooldown(shooter, level);
+        load.fired(shooter, level, power(capacity));
         return new Carried(shooter, load, level, power(capacity));
     }
 

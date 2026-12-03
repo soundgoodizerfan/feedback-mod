@@ -46,6 +46,10 @@ public interface SpellLoad {
         return true;
     }
 
+    /** The round has left the weapon with the spell aboard. */
+    default void fired(ServerPlayer shooter, int level, float power) {
+    }
+
     /** The spell goes off where the round came down. {@code power} multiplies its strength. */
     void land(ServerPlayer shooter, SpellImpact impact, int level, float power);
 }
