@@ -1,6 +1,6 @@
 # Shock Capsule
 
-A block of iron packed with graphite, made to be set off by a blast. A blast of the right size squeezes the graphite into Diamond Grit, the first step to a synthetic [Diamond](Materials.md#synthetic-diamond).
+A block of iron packed with graphite, made to be set off by a blast. A blast of the right size squeezes the graphite into Diamond Grit, the first step to a synthetic [Diamond](Crystal_Materials.md#synthetic-diamond).
 
 ## Crafting
 
@@ -20,4 +20,4 @@ Place it, step back and set off a blast beside it. The capsule is used up and it
 
 A [Demolition Charge](Demolition_Charge.md) of your own design works the same way: only its blast radius counts. Too strong a blast vaporizes the carbon, and it comes back as plain graphite.
 
-Eight Diamond Grit press into a Diamond Seed ([Materials](Materials.md#synthetic-diamond)).
+Eight Diamond Grit press into a Diamond Seed ([Crystal Materials](Crystal_Materials.md#synthetic-diamond)).

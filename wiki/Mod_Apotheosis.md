@@ -1,4 +1,4 @@
-# Apotheosis and the Apothic mods
+# Apotheosis and Apothic Mods Compatibility
 
 **Optional.** Apotheosis, Apothic Enchanting, Apothic Attributes and Apothic Spawners each add to the [Enchanting Table](Enchanting_Table.md), [Anvil](Anvil.md) and [Brewing Stand](Brewing_Stand.md) when installed.
 

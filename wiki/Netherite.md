@@ -1,4 +1,5 @@
 # Netherite
+<!-- material: feedback:netherite -->
 
 A very hard, magnetic metal, made from Nether scrap or synthesized from powders. Both routes end the same way: a **Cast Netherite Ingot**, soul-quenched into a netherite ingot.
 

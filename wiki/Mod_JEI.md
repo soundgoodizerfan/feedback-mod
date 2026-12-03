@@ -1,4 +1,4 @@
-# JEI
+# JEI Compatibility
 
 **Optional.** With Just Enough Items installed, the recipe browser covers Feedback's tables as well as its crafting recipes:
 

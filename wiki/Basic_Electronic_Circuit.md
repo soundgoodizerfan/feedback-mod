@@ -10,7 +10,7 @@ The Basic Electronic Circuit goes into recipes that call for a circuit: the [Rec
 - **Speed**: the fastest element. A rectifying crystal is fast (galena most), a relay's contacts slow, a coherer's grains slowest.
 - **Noise**: the elements' own, the traces' (printed is grainier than etched), and a cold joint's. A ringing quartz plate on the board steadies it. Parts that were held hot but not cooked (strained) add noise too. Every circuit has some noise.
 - **Resonator and lattice figures**: with a [Resonator](Resonator.md) on the board, **stability**, **channels** and **bandwidth**; with a [Lattice](Lattice.md), **memory**, **adaptation** and **retention**. Both elements add a little noise of their own.
-- **Joints**: good or cold, as graded by the [Solder](Materials.md#solders) rules.
+- **Joints**: good or cold, as graded by the [Solder](Metals.md#solders) rules.
 - **Gain** and a **heater**: only with a [Vacuum Tube](Vacuum_Tube.md) on the board. Gain is what the tubes add as amplifiers; the heater is the standing power they take to run.
 
 Read them with a [Component Tester](Instruments.md#component-tester): hold it with the circuit in the other hand. A circuit with a resonator or a lattice says so on its tooltip.
@@ -22,7 +22,7 @@ No wire machine:
 1. Grind a brick on a [Grinding Wheel](Grinding_Wheel.md): a Brick Substrate.
 2. Print redstone dust onto the substrate in a crafting grid: a printed [Trace Board](Trace_Board.md).
 3. Mount a [Redstone Coherer](Redstone_Coherer.md) on the board in a crafting grid.
-4. Paste the board with a Tin Ingot in a crafting grid (see [Solder](Materials.md#solders); leaded and lead-free solder are the more forgiving tiers).
+4. Paste the board with a Tin Ingot in a crafting grid (see [Solder](Metals.md#solders); leaded and lead-free solder are the more forgiving tiers).
 5. Heat a [Soldering Iron](Soldering_Iron.md) at a [Firebox](Firebox.md), hold the board in the other hand and drag the tip along the pads.
 
 The JEI page *Electronic circuit* shows these five steps on one card with each item clickable, and an advancement trail under *Electronics* hints at each next step. Hovering a substrate, a solder, a board or a circuit says what it is for.

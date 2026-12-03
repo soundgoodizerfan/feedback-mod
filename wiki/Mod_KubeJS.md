@@ -1,4 +1,4 @@
-# KubeJS
+# KubeJS Compatibility
 
 With KubeJS installed, a pack's server scripts can add [Engineering Table](Engineering_Table.md) recipes and materials.
 

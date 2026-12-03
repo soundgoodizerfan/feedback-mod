@@ -226,7 +226,7 @@ public class GaugeGlyph extends AbstractEffect {
 
     @Override
     public int getDefaultManaCost() {
-        return 10;
+        return 5;
     }
 
     @NotNull

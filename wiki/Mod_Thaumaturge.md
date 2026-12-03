@@ -1,4 +1,4 @@
-# Thaumaturge
+# Overview: Thaumaturge Integration
 
 **Optional.** With the **Thaumaturge** mod installed (a Thaumcraft port with aspects and a Thaumometer for scanning), nearly every Feedback item carries Thaumaturge aspects, so you can scan it with the Thaumometer. Amounts differ from item to item. [Modular items and parts](#scanning-modular-items-and-parts) are scanned build by build.
 
@@ -43,7 +43,7 @@ A Feedback form of a material (ingot, dust, block, plate, nugget and the rest) c
 | Fluids | Aqua (water) or Aer (air) |
 | Plants | Herba (plant) |
 | Animals | Bestia (beast) and Victus (life) |
-| Light animal fiber, such as [feather down](Materials.md#feather-down-and-rabbit-hide) | Volatus (flight) |
+| Light animal fiber, such as [feather down](Animal_Materials.md#feather-down-and-rabbit-hide) | Volatus (flight) |
 | Electrical conductivity | Potentia (energy) |
 | High reflectivity | Lux (light) |
 | Flammable or burning | Ignis (fire) |

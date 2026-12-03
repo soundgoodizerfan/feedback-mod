@@ -1,4 +1,5 @@
 # Copper
+<!-- material: feedback:copper -->
 
 Copper is a soft metal and a very good conductor of electricity, the base of wire, cable, tubing and bronze. It belongs to the Bronze [age](Ages.md).
 
@@ -8,7 +9,7 @@ Copper is a soft metal and a very good conductor of electricity, the base of wir
 - **Melting.** Put raw copper or crushed ore in a [Crucible](Crucible.md) or a [furnace](Furnaces.md) and it melts to molten copper at its melting point. The further the ore is processed, the more metal it gives ([Ore Processing](Ore_Processing.md)).
 - **Refining.** Pure copper plates out of brass or scrap in the [Electrolytic Cell](Electrolytic_Cell.md#which-metal-plates).
 
-Copper comes in the forms listed on [Materials](Materials.md#forms): plate, rod, wire, foil and the rest.
+Copper comes in the forms listed on [Metals](Metals.md#forms): plate, rod, wire, foil and the rest.
 
 ## Figures
 

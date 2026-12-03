@@ -8,7 +8,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
-/** The mod-bus half of {@link BotaniaArmor}: capability registration. */
+/** The mod-bus half of {@link BotaniaArmor} and {@link BotaniaExoflame}: capability registration. */
 @EventBusSubscriber(modid = Feedback.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
 public final class BotaniaArmorCaps {
 
@@ -18,5 +18,6 @@ public final class BotaniaArmorCaps {
     @SubscribeEvent
     public static void capabilities(RegisterCapabilitiesEvent event) {
         BotaniaArmor.register(event);
+        BotaniaExoflame.register(event);
     }
 }

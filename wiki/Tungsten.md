@@ -1,4 +1,5 @@
 # Tungsten
+<!-- material: feedback:tungsten -->
 
 Tungsten is the metal with the highest melting point: dense, very hard and strong, with low toughness. It is made by leaching wolframite and precipitating the metal. It belongs to the Alloy [age](Ages.md).
 

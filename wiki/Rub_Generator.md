@@ -16,6 +16,6 @@ feedback:rub_generator
 
 ## How it works
 
-An insulator holds a charge on its surface, and the better the rod's insulation band, the more each rub leaves ([Materials](Materials.md#polymer-insulation) lists the bands). The charge leaks away slowly on its own.
+An insulator holds a charge on its surface, and the better the rod's insulation band, the more each rub leaves ([Polymer Materials](Polymer_Materials.md#polymer-insulation) lists the bands). The charge leaks away slowly on its own.
 
 The generator is an LV source. It draws its charge off into the line it is wired to, up to 2 A, while the rod holds charge. The output is a short burst: it charges a Leyden jar, or runs something small while the rod's charge lasts. See [Electricity](Electricity.md).

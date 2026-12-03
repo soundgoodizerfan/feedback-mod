@@ -1,4 +1,4 @@
-# Relics
+# Relics Compatibility
 
 A relic is a part with fixed properties and no choice of material: a blade, a hammer head, a sickle head or an armor plate. This page covers what relics share, and the four blades that come with the [Aether](Mod_Aether.md) and the Enchanter's Sword blade that comes with [Ars Nouveau](Mod_Ars_Nouveau.md). Other mods' relics are on their own pages.
 

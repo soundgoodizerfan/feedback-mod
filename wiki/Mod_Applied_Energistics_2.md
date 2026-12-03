@@ -1,4 +1,4 @@
-# Applied Energistics 2
+# Applied Energistics 2 Compatibility
 
 **Optional.** With Applied Energistics 2 installed, two materials exist, and AE2's crystals and dusts are those materials in every recipe and process that reads a material by its properties:
 

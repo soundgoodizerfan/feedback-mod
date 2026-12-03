@@ -3,8 +3,13 @@
 package io.github.soundgoodizerfan.feedback.compat.ars.api;
 
 import com.hollingsworth.arsnouveau.api.event.EffectResolveEvent;
+import com.hollingsworth.arsnouveau.common.entity.LightningEntity;
+import com.hollingsworth.arsnouveau.common.spell.effect.EffectLightning;
 import com.hollingsworth.arsnouveau.common.spell.effect.EffectSmelt;
 import com.hollingsworth.arsnouveau.setup.registry.CapabilityRegistry;
+
+import io.github.soundgoodizerfan.feedback.core.hazard.Exposure;
+import net.neoforged.neoforge.event.entity.EntityStruckByLightningEvent;
 
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
@@ -23,6 +28,25 @@ final class ArsHooks {
 
     static void init() {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, EffectResolveEvent.Pre.class, ArsHooks::resolve);
+        NeoForge.EVENT_BUS.addListener(EffectResolveEvent.Post.class, ArsHooks::resolved);
+        NeoForge.EVENT_BUS.addListener(EntityStruckByLightningEvent.class, ArsHooks::struck);
+    }
+
+    private static void resolved(EffectResolveEvent.Post event) {
+        if (!event.world.isClientSide && event.resolveEffect == EffectLightning.INSTANCE)
+            ArsWorkings.surge(new ArsInvert.Cast(event.world, event.shooter, event.rayTraceResult, event.spellStats, event.context, event.resolver));
+    }
+
+    /**
+     * Ars's bolt takes wet feet and metal armor as a shock does. Ars sets the bolt's damage for each victim before posting this and puts
+     * it back after the hit, so a raise here reaches this victim alone.
+     */
+    private static void struck(EntityStruckByLightningEvent event) {
+        if (event.getLightning() instanceof LightningEntity bolt) {
+            float exposure = Exposure.of(event.getEntity());
+            if (exposure > 1f)
+                bolt.setDamage(bolt.getDamage() * exposure);
+        }
     }
 
     private static void resolve(EffectResolveEvent.Pre event) {

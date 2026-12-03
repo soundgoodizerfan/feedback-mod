@@ -1,6 +1,6 @@
 # Levitation
 
-Diamagnetic materials are pushed away by a powered [Electromagnet](Electromagnet.md). The **Levitation Plate** floats a vehicle or makes a slippery floor; the **Levitation Sleeve** cuts the drag of a turning part. How strongly a material answers is its diamagnetism ([Materials](Materials.md#the-metals)); bismuth is the strongest.
+Diamagnetic materials are pushed away by a powered [Electromagnet](Electromagnet.md). The **Levitation Plate** floats a vehicle or makes a slippery floor; the **Levitation Sleeve** cuts the drag of a turning part. How strongly a material answers is its diamagnetism ([Materials](Materials.md#diamagnetism)); bismuth is the strongest.
 
 ## Levitation Plate
 
@@ -12,7 +12,7 @@ A 4/16 slab of a diamagnetic material that a powered [Electromagnet](Electromagn
 feedback:levitation_plate
 ```
 
-Both plates are one diamagnetic material, and the Levitation Plate takes it. See [Materials](Materials.md#the-metals) for the diamagnetic materials.
+Both plates are one diamagnetic material, and the Levitation Plate takes it. See [Materials](Materials.md#diamagnetism) for the diamagnetic materials.
 
 ### Using it
 
@@ -34,7 +34,7 @@ A sleeve of diamagnetic material that cuts the drag of a [Shaft](Shaft.md), [Fly
 feedback:levitation_sleeve
 ```
 
-The plate and rod are one diamagnetic material, and the Levitation Sleeve takes it. See [Materials](Materials.md#the-metals) for the diamagnetic materials.
+The plate and rod are one diamagnetic material, and the Levitation Sleeve takes it. See [Materials](Materials.md#diamagnetism) for the diamagnetic materials.
 
 ### Using it
 

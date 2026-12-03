@@ -16,7 +16,7 @@ feedback:jei/cable_insulated
 
 Each gauge carries four times the current of the one before it, for four times the metal.
 
-The row under the conductors is optional. Without it the cables are **bare**. Put a row of an insulating material under them (all the same band, as wide as the conductors) and the cables come out **insulated** to that material's band. Leather, wool and paper insulate to LV; terracotta and brick to MV; glass to HV; quartz glass to UHV; quartz to EHV. [Polymers](Materials.md#polymer-insulation) do too: bitumen to LV, polypropylene, PVC and soul resin to MV, polyethylene and synthetic rubber to HV, PTFE to Trunk. Their *Insulation* form works as the coat, and so does any other item of the material.
+The row under the conductors is optional. Without it the cables are **bare**. Put a row of an insulating material under them (all the same band, as wide as the conductors) and the cables come out **insulated** to that material's band. Leather, wool and paper insulate to LV; terracotta and brick to MV; glass to HV; quartz glass to UHV; quartz to EHV. [Polymers](Polymer_Materials.md#polymer-insulation) do too: bitumen to LV, polypropylene, PVC and soul resin to MV, polyethylene and synthetic rubber to HV, PTFE to Trunk. Their *Insulation* form works as the coat, and so does any other item of the material.
 
 A bus bar is named *Copper Bus Bar* (or the metal's name); the other gauges are all *Copper Cable*. Hover a cable to read its gauge. [Electrified Fence](Electrified_Fence.md) posts made from a cable take its gauge, and look the same at every gauge.
 

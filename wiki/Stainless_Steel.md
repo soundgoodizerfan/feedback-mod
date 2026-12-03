@@ -1,4 +1,5 @@
 # Stainless Steel
+<!-- material: feedback:stainless_steel -->
 
 Stainless steel is steel with chromium and nickel: strong, hard and corrosion-proof, used in reactors and nuclear fuel rods. It belongs to the Alloy [age](Ages.md).
 

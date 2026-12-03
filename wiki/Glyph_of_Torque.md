@@ -1,6 +1,6 @@
 # Glyph of Torque
 
-A glyph for [Ars Nouveau](Mod_Ars_Nouveau.md) spells that kicks a turning part faster.
+A glyph for [Ars Nouveau](Mod_Ars_Nouveau.md) spells that kicks a turning part faster, or spins a creature around.
 
 ## Crafting
 
@@ -10,9 +10,11 @@ Scribed at an Ars Nouveau Scribe's Table (27 experience) from a Manipulation Ess
 
 Cast it at a part of a [rotation](Rotation.md) network. The network gains speed in the direction it turns. One cast kicks each network it reaches once.
 
+Cast it at a creature and the creature is turned about a third of a circle over half a second.
+
 | Augment | Effect |
 |---|---|
-| Amplify | a harder kick |
-| Dampen | a gentler kick |
-| AOE | reaches more parts |
-| [Invert](Invert.md) | brakes, down to a stop |
+| Amplify | a harder kick, or a wider turn |
+| Dampen | a gentler kick, or a smaller turn |
+| AOE | reaches more parts or creatures |
+| [Invert](Invert.md) | brakes a network, down to a stop; spins a creature the other way |

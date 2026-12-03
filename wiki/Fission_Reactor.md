@@ -16,7 +16,7 @@ The parts of the lattice have their own recipes: the [Fuel Channel](#fuel-channe
 
 The reactor is a hollow cube **7 blocks on a side**. The core sits in the **middle of the top face**.
 
-- **The shell.** The six faces of the cube must be made of dense material: a block whose material has a **density of 7 or more** (lead, steel and iron do; see the density column of [Materials](Materials.md)). The twelve edges of the cube can stay empty or hold anything.
+- **The shell.** The six faces of the cube must be made of dense material: a block whose material has a **density of 7 or more** (lead, steel and iron do; see the density column of [Metals](Metals.md#every-metal)). The twelve edges of the cube can stay empty or hold anything.
 - **Things that count as shell.** A [Heat Exchanger](Heat_Exchanger.md), a [Boiler](Boiler.md) or any other block with a temperature, and a [Scram Trip](#scram-trip), can stand in a face in place of a wall block. Put a heat exchanger in the lid beside the core, with a boiler on its far side.
 - **The lattice.** The **5 by 5 by 5 space** inside the cube under the core is where the fuel goes. Fill it with [Fuel Channels](#fuel-channel), [Control Rod Assemblies](Control_Rod.md) and [Graphite Moderators](#graphite-moderator), plus [Coolant Channels](#coolant-channels-and-the-coolant-port) and a [Star Seat](#star-seat) if wanted. Any other block of a moderating material counts as moderator; the rest have no effect.
 
@@ -82,7 +82,7 @@ feedback:coolant_channel
 
 ### Liquid-metal coolant
 
-A Coolant Port also takes **molten sodium** (see [Materials](Materials.md#sodium)) by pipe or bucket. The cold metal goes in and leaves the same port hot, for a pipe to carry to a [Heat Exchanger](Heat_Exchanger.md) or a [Boiler](Boiler.md). With metal in the port the core's coolant carries heat by the mass that passes, its specific heat and how far it warms, in place of boiling water; the core is cooled without making steam, and without the pressure of boiling.
+A Coolant Port also takes **molten sodium** (see [Metals](Metals.md#sodium)) by pipe or bucket. The cold metal goes in and leaves the same port hot, for a pipe to carry to a [Heat Exchanger](Heat_Exchanger.md) or a [Boiler](Boiler.md). With metal in the port the core's coolant carries heat by the mass that passes, its specific heat and how far it warms, in place of boiling water; the core is cooled without making steam, and without the pressure of boiling.
 
 **A water-reactive metal (sodium, lithium) sharing a port with water or steam blasts the port** and empties both its tanks. See [Misuse and hazards](#misuse-and-hazards).
 

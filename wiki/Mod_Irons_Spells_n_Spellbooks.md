@@ -1,4 +1,4 @@
-# Iron's Spells 'n Spellbooks
+# Overview: Iron's Spells 'n Spellbooks Integration
 
 **Optional.** With Iron's Spells 'n Spellbooks installed, armor linings carry mana, a sensor reads a caster's mana, its gear converts, and some of its gear exists as [relic](Relics.md) parts. The sensor is the [Ward Gauge](Ward_Gauge.md). With [Ars 'n Spells](Mod_Ars_n_Spells.md), mana is one pool.
 

@@ -1,4 +1,5 @@
 # Chromium
+<!-- material: feedback:chromium -->
 
 Chromium is a very hard, brittle, corrosion-proof metal. It is mostly used in alloys, and it makes steel stainless. It belongs to the Alloy [age](Ages.md).
 

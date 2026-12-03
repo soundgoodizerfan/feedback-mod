@@ -1,4 +1,5 @@
 # Heavy Water
+<!-- material: feedback:heavy_water -->
 
 A scarce fluid left over when enriched water is electrolyzed. A few mB of it damp [Unstable Spatial Solvent](Liquid_Teleportant.md#making-it) on the way to Liquid Teleportant.
 

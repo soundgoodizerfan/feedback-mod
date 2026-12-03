@@ -1,4 +1,5 @@
 # Nickel
+<!-- material: feedback:nickel -->
 
 Nickel is a magnetic, tough, corrosion-resistant metal. It is the cathode of the iron and nickel battery and a partner in stainless steel, nichrome and several magnetic alloys. It belongs to the Alloy [age](Ages.md).
 
@@ -26,7 +27,7 @@ Nickel is **magnetic** below 355 Tu, so an [Electromagnet](Electromagnet.md) pul
 
 - **Batteries.** Nickel is the cathode of the Edison cell with an iron anode, which keeps most of its charge in the cold ([Battery](Battery.md)).
 - **Stainless steel.** 6 to 10% of the melt ([Stainless Steel](Stainless_Steel.md)).
-- **Alloys.** Nichrome with chromium, constantan and cupronickel with copper, invar with iron, alnico, and the binder of cermet ([Casting](Casting.md#alloys), [Materials](Materials.md#the-metals)).
+- **Alloys.** Nichrome with chromium, constantan and cupronickel with copper, invar with iron, alnico, and the binder of cermet ([Casting](Casting.md#alloys), [Metals](Metals.md#every-metal)).
 - **Fasteners.** Quality 3 ([Fasteners](Fasteners.md)).
 
 See [Metals](Metals.md) for the other metals.

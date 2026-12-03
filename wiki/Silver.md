@@ -1,4 +1,5 @@
 # Silver
+<!-- material: feedback:silver -->
 
 Silver is a soft, bright metal that conducts electricity better than any other here. Weapons made of it hurt the undead. It belongs to the Bronze [age](Ages.md).
 
@@ -24,7 +25,7 @@ Silver is a better conductor of both current and heat than copper, and it is sof
 
 ## What it is used in
 
-- **Filaments.** A Silver Ingot sheathes the Sheathed Billet, which is rolled and drawn to filament wire ([Materials](Materials.md#superconductor)).
+- **Filaments.** A Silver Ingot sheathes the Sheathed Billet, which is rolled and drawn to filament wire ([Metals](Metals.md#superconductor)).
 - **Silvered rounds.** Smite on a bullet's metal hurts the undead ([Ammunition](Ammunition.md)).
 - **Alloys.** Electrum with gold ([Casting](Casting.md#alloys)).
 - **Fasteners.** Quality 1 ([Fasteners](Fasteners.md)).

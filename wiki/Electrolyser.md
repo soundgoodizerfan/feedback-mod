@@ -1,6 +1,6 @@
 # Electrolyser
 
-Runs electric current through a liquid and collects what comes apart at each electrode. It splits water into [hydrogen](Chemicals.md#hydrogen) and [oxygen](Chemicals.md#oxygen), [brine](Chemicals.md#brine) into hydrogen, [chlorine](Chemicals.md#chlorine) and [lye](Chemicals.md#lye), the [leach liquors](Chemicals.md#leach-liquors) of copper, zinc, nickel and cobalt into metal plated on the cathode and oxygen, and a molten [cryolite bath](Chemicals.md#cryolite-bath) into [aluminum](Guide_Making_Aluminum.md) and oxygen, and hot lye into [molten sodium](Materials.md#sodium) and oxygen. For dissolving and plating metal, see the [Electrolytic Cell](Electrolytic_Cell.md).
+Runs electric current through a liquid and collects what comes apart at each electrode. It splits water into [hydrogen](Chemicals.md#hydrogen) and [oxygen](Chemicals.md#oxygen), [brine](Chemicals.md#brine) into hydrogen, [chlorine](Chemicals.md#chlorine) and [lye](Chemicals.md#lye), the [leach liquors](Chemicals.md#leach-liquors) of copper, zinc, nickel and cobalt into metal plated on the cathode and oxygen, and a molten [cryolite bath](Chemicals.md#cryolite-bath) into [aluminum](Guide_Making_Aluminum.md) and oxygen, and hot lye into [molten sodium](Metals.md#sodium) and oxygen. For dissolving and plating metal, see the [Electrolytic Cell](Electrolytic_Cell.md).
 
 ## Crafting
 

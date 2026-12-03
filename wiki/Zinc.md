@@ -1,4 +1,5 @@
 # Zinc
+<!-- material: feedback:zinc -->
 
 Zinc is a soft metal with a low melting point that corrodes in place of the metal under it. It alloys with copper into brass, is the anode of the [Galvanic Cell](Galvanic_Cell.md) and serves as a protective coat. It belongs to the Bronze [age](Ages.md).
 

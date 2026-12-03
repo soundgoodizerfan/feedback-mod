@@ -1,4 +1,5 @@
 # Aluminum
+<!-- material: feedback:aluminium -->
 
 Aluminum is a light, soft metal that conducts well for its weight. It is made by dissolving bauxite in lye and splitting the alumina by electrolysis. It belongs to the Alloy [age](Ages.md).
 
@@ -27,7 +28,7 @@ Aluminum weighs about a third as much as iron and conducts current about six ten
 - **Heatsinks.** Aluminum Plates make the Heatsink of the [Solid-State Converter](Converter.md#heatsinks), and plates also go into the Converter and its tap.
 - **Gas cells.** Eight Aluminum Plates in a ring make two Gas Cell plates ([Gas Cell](Gas_Cell.md)), and a plate patches a hole in a cell.
 - **Reducing vanadinite.** Aluminum nuggets, scrap or swarf reduce vanadinite concentrate to vanadium ([Ore Processing](Ore_Processing.md#leaching-and-winning)).
-- **Alloys.** Duralumin, alnico, titanium 6Al-4V and aluminum foam ([Casting](Casting.md#alloys), [Materials](Materials.md#the-metals)).
+- **Alloys.** Duralumin, alnico, titanium 6Al-4V and aluminum foam ([Casting](Casting.md#alloys), [Metals](Metals.md#every-metal)).
 - **Fasteners.** Quality 2 ([Fasteners](Fasteners.md)).
 
 See [Metals](Metals.md) for the other metals.

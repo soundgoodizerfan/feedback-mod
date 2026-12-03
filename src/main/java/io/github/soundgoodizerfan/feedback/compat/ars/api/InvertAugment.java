@@ -22,7 +22,7 @@ public final class InvertAugment extends AbstractAugment {
 
     public static final InvertAugment INSTANCE = new InvertAugment();
 
-    private static final int MANA = 40;
+    private static final int MANA = 15;
 
     private InvertAugment() {
         super(Feedback.id("glyph_invert"), "Invert");

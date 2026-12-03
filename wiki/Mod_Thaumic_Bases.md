@@ -1,4 +1,4 @@
-# Thaumic Bases
+# Thaumic Bases Compatibility
 
 **Optional.** With Thaumic Bases installed, one metal exists:
 

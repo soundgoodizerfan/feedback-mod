@@ -15,7 +15,7 @@ Take the item out **at the right moment**. Instruments, gearing, timers and [con
 Three things decide what a blow does:
 
 - **Strength (St)**: how hard one blow lands. It's printed on every machine and depends on how you've geared it. A [Hammer](Hammer.md) swings 10 St (12 with Strength); a [Mechanical Hammer](Mechanical_Hammer.md) lands an eighth of its head's ceiling on a long throw and half on a short one.
-- **Hardness**: a property of the metal, counted in St: copper is 4, iron 8, steel 15, netherite 130. JEI shows it on every metalworking page, and so does [Materials](Materials.md).
+- **Hardness**: a property of the metal, counted in St: copper is 4, iron 8, steel 15, netherite 130. JEI shows it on every metalworking page, and so does [Metals](Metals.md#every-metal).
 - **Work (Wu)**: how much shaping the piece has taken so far. Each step (ingot → plate, plate → foil…) needs a set amount: a fixed figure plus a bit more per point of hardness. A copper plate is about 19 Wu, copper foil about 13 more; a steel plate is about 41.
 
 The rules:
@@ -87,4 +87,4 @@ JEI lists every step for every metal, with how much work it takes and how hard t
 
 ## See also
 
-- [Materials](Materials.md): which metals there are and what forms they come in
+- [Metals](Metals.md#every-metal): which metals there are and what forms they come in

@@ -14,11 +14,11 @@ The rods are radioactive from the moment they are made ([Radiation](Radiation.md
 
 ## Fuel Rod
 
-[Uranium](Materials.md#uranium) clad in stainless steel. At full power it burns for about **2 hours**, then turns into a Spent Fuel Rod.
+[Uranium](Metals.md#uranium) clad in stainless steel. At full power it burns for about **2 hours**, then turns into a Spent Fuel Rod.
 
 ## Thorium Fuel Rod
 
-[Thorium](Materials.md#thorium) and a little uranium. The thorium slowly turns into fissile fuel while the rod runs, so the rod starts weaker than a uranium rod and gets stronger as it burns. It lasts longer than a uranium rod for the same power.
+[Thorium](Metals.md#thorium) and a little uranium. The thorium slowly turns into fissile fuel while the rod runs, so the rod starts weaker than a uranium rod and gets stronger as it burns. It lasts longer than a uranium rod for the same power.
 
 ## Enriched Fuel Rod
 
@@ -30,7 +30,7 @@ feedback:enriched_fuel_rod
 
 ## Plutonium Fuel Rod
 
-[Plutonium](Materials.md#plutonium) clad in stainless steel. It is the strongest fuel rod, stronger than the Enriched Fuel Rod, and its plutonium comes from [reprocessed spent rods](#reprocessing). Plutonium is toxic as well as radioactive.
+[Plutonium](Metals.md#plutonium) clad in stainless steel. It is the strongest fuel rod, stronger than the Enriched Fuel Rod, and its plutonium comes from [reprocessed spent rods](#reprocessing). Plutonium is toxic as well as radioactive.
 
 ## Breeder Rod
 

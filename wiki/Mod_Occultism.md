@@ -1,4 +1,4 @@
-# Occultism
+# Overview: Occultism Integration
 
 **Optional.** With Occultism installed, materials, one ritual item, one sensor, one heat source, an attunement and longer dowsing reach exist.
 

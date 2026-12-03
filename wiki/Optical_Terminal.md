@@ -22,7 +22,7 @@ Jade shows the state of a terminal and how clean its fiber reads: exact, past it
 
 The two crystals set a **loss budget** of 20 dB, scaled by the weaker end's crystal: a crystal that rectifies better gives a larger share. A circuit with gain at either end lengthens the clean reach as at a [Data Port](Data_Port.md#circuit); the better end counts. A tube gives gain only while it is warm, and a terminal has no heater.
 
-The **clean reach** is the loss budget divided by the fiber's loss per meter, up to 512 blocks. Soda glass reaches about 20 blocks; silica glass and quartz glass reach the cap. Beyond the clean reach a reading rounds to two figures, then one, then the link is lost ([Data Connector](Data_Connector.md#fiber)). The fiber figures are in [Materials](Materials.md#glass-fiber).
+The **clean reach** is the loss budget divided by the fiber's loss per meter, up to 512 blocks. Soda glass reaches about 20 blocks; silica glass and quartz glass reach the cap. Beyond the clean reach a reading rounds to two figures, then one, then the link is lost ([Data Connector](Data_Connector.md#fiber)). The fiber figures are in [Glass Materials](Glass_Materials.md#glass-fiber).
 
 ## Circuit
 

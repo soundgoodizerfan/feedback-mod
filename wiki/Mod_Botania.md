@@ -1,12 +1,16 @@
-# Botania
+# Overview: Botania Integration
 
-**Optional.** With Botania installed, a sensor reads mana pools, a flower turns mana into current, and its metals and armor exist.
+**Optional.** With Botania installed, a sensor reads mana pools, a flower turns mana into current, and its metals and armor exist. Botania has no official release for Minecraft 1.21.1.
 
 ## Blocks
 
 - [Mana Gauge](Mana_Gauge.md): a sensor for a mana pool.
 - [Amperellia](Amperellia.md): a flower that throws mana as sparks.
 - [Spark Collector](Spark_Collector.md): offers the Amperellia's sparks as current.
+
+## Exoflame
+
+An **Exoflame** heats a [furnace](Furnaces.md), [Hearth](Hearth.md), [Crucible](Crucible.md) or [Skillet](Skillet.md) that holds something, as a mana flame of **900 Tu**. Each payment of the flower's mana burns for **200 ticks** (10 seconds). The block warms toward the flame's temperature as it does over any fire.
 
 ## Materials and armor
 

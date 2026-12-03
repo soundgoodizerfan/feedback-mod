@@ -1,4 +1,5 @@
 # Gold
+<!-- material: feedback:gold -->
 
 Gold is a very soft, very dense metal that does not corrode. It is the noblest metal in the [Electrolytic Cell](Electrolytic_Cell.md#which-metal-plates), and it holds a wide spread of [attunements](Enchanting_Table.md). It belongs to the Bronze [age](Ages.md).
 

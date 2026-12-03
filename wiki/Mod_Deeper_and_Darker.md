@@ -1,4 +1,4 @@
-# Deeper and Darker
+# Deeper and Darker Compatibility
 
 **Optional.** With Deeper and Darker installed, two materials exist:
 

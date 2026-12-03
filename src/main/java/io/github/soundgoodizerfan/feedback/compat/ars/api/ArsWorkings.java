@@ -13,7 +13,6 @@ import io.github.soundgoodizerfan.feedback.core.electric.ElectricMember;
 import io.github.soundgoodizerfan.feedback.core.electric.ElectricRules;
 import io.github.soundgoodizerfan.feedback.core.hazard.FumeCloud;
 import io.github.soundgoodizerfan.feedback.core.hazard.Radiation;
-import io.github.soundgoodizerfan.feedback.core.hazard.Shock;
 import io.github.soundgoodizerfan.feedback.core.hazard.Shroud;
 import io.github.soundgoodizerfan.feedback.core.rotation.RotationMember;
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
@@ -26,7 +25,9 @@ import io.github.soundgoodizerfan.feedback.core.unit.VoltageBand;
 import io.github.soundgoodizerfan.feedback.instrument.Instrument;
 import io.github.soundgoodizerfan.feedback.instrument.Instruments;
 import io.github.soundgoodizerfan.feedback.instrument.Quantity;
+import io.github.soundgoodizerfan.feedback.machine.electromagnet.Diamagnetism;
 import io.github.soundgoodizerfan.feedback.machine.electromagnet.ElectromagnetBlockEntity;
+import net.minecraft.world.entity.RelativeMovement;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.process.Deforming;
 import io.github.soundgoodizerfan.feedback.process.Material;
@@ -226,15 +227,14 @@ final class ArsWorkings {
             player.displayClientMessage(Component.translatable(key), true);
     }
 
-    static void discharge(ArsInvert.Cast c) {
-        VoltageBand band = VoltageBand.values()[(int) Math.max(0, Math.min(VoltageBand.EHV.ordinal(), Math.round(c.stats().getAmpMultiplier())))];
-        for (LivingEntity victim : victims(c))
-            Shock.apply(victim, band);
+    /** Ars's Lightning on wiring: the strike arrives as one packet, a band higher for each amplification. */
+    static void surge(ArsInvert.Cast c) {
         BlockPos pos = struck(c);
-        if (pos != null && c.level().getBlockEntity(pos) instanceof ElectricMember member && member.role() != ElectricMember.Role.SOURCE) {
-            float eu = ElectricRules.packetEu(band);
-            member.onResolved(band, eu, 1f, 1f, false);
-        }
+        if (pos == null || !c.allowed(pos))
+            return;
+        VoltageBand band = VoltageBand.values()[(int) Math.max(0, Math.min(VoltageBand.EHV.ordinal(), Math.round(c.stats().getAmpMultiplier())))];
+        if (c.level().getBlockEntity(pos) instanceof ElectricMember member && member.role() != ElectricMember.Role.SOURCE)
+            member.onResolved(band, ElectricRules.packetEu(band), 1f, 1f, false);
     }
 
     static void strike(ArsInvert.Cast c) {
@@ -285,9 +285,30 @@ final class ArsWorkings {
         return now;
     }
 
+    /** Turns a struck creature about its own axis over half a second. */
+    private static void spin(ArsInvert.Cast c) {
+        float turn = scaled(c, 120f) * (InvertAugment.on(c.stats()) ? -1f : 1f) / 10f;
+        for (LivingEntity victim : victims(c))
+            for (int i = 0; i < 10; i++)
+                Later.in(i + 1, () -> {
+                    if (!victim.isAlive())
+                        return;
+                    if (victim instanceof ServerPlayer player)
+                        // All relative: only the yaw changes, and the player's own motion and aim pitch are kept.
+                        player.connection.teleport(0, 0, 0, turn, 0, RelativeMovement.ALL);
+                    else {
+                        victim.setYRot(victim.getYRot() + turn);
+                        victim.setYBodyRot(victim.yBodyRot + turn);
+                        victim.setYHeadRot(victim.getYHeadRot() + turn);
+                    }
+                });
+    }
+
     static void torque(ArsInvert.Cast c) {
-        if (struck(c) == null)
+        if (struck(c) == null) {
+            spin(c);
             return;
+        }
         float kick = scaled(c, 48f);
         boolean brake = InvertAugment.on(c.stats());
         var kicked = new java.util.HashSet<>();
@@ -431,6 +452,23 @@ final class ArsWorkings {
         return count == 0 ? 0f : sum / count;
     }
 
+    /** 0 to 1 of bismuth: how strongly any field, whichever its pole, pushes this stack away. */
+    private static float diamagnetism(ItemStack stack) {
+        if (stack.isEmpty())
+            return 0f;
+        var design = ModularStacks.design(stack);
+        if (design == null)
+            return Diamagnetism.of(stack);
+        var materials = MaterialTable.get().materials();
+        float sum = 0f;
+        int count = 0;
+        for (var part : design.parts()) {
+            count += Math.max(1, part.count());
+            sum += Diamagnetism.of(materials.get(part.material())) * Math.max(1, part.count());
+        }
+        return count == 0 ? 0f : sum / count;
+    }
+
     private static boolean past(Material material, float tu) {
         return material.separation().curieTemperature().filter(curie -> tu > curie.value()).isPresent();
     }
@@ -439,6 +477,11 @@ final class ArsWorkings {
     private static float pull(ArsInvert.Cast c, LivingEntity body) {
         if (body instanceof IronGolem)
             return 1f;
+        return Math.min(1.2f, worn(body, stack -> magnetism(c, stack)));
+    }
+
+    /** A per-stack figure summed over what a body wears and holds, weighted by slot: 1 for a full suit of figure 1. */
+    private static float worn(LivingEntity body, java.util.function.ToDoubleFunction<ItemStack> figure) {
         float sum = 0f;
         for (EquipmentSlot slot : EquipmentSlot.values()) {
             float weight = switch (slot) {
@@ -448,9 +491,9 @@ final class ArsWorkings {
                 case FEET -> 4f;
                 default -> 2f;
             };
-            sum += weight * magnetism(c, body.getItemBySlot(slot));
+            sum += weight * (float) figure.applyAsDouble(body.getItemBySlot(slot));
         }
-        return Math.min(1.2f, sum / 24f);
+        return sum / 24f;
     }
 
     static void magnetize(ArsInvert.Cast c) {
@@ -470,22 +513,26 @@ final class ArsWorkings {
         float strength = scaled(c, repel ? 2.0f : 0.8f);
         double radius = 4 + 2.0 * wide(c);
         for (Entity entity : c.level().getEntities((Entity) null, new AABB(at, at).inflate(radius), Entity::isAlive)) {
-            float hold;
-            if (entity instanceof ItemEntity drop)
+            float hold, shove;
+            if (entity instanceof ItemEntity drop) {
                 hold = magnetism(c, drop.getItem());
-            else if (entity instanceof LivingEntity living && fair(c, living)) {
+                shove = diamagnetism(drop.getItem());
+            } else if (entity instanceof LivingEntity living && fair(c, living)) {
                 if (disarms && living != c.shooter())
                     disarm(c, living, at, repel);
                 hold = sensitive ? 0f : pull(c, living);
+                shove = sensitive ? 0f : worn(living, ArsWorkings::diamagnetism);
             } else
                 continue;
-            if (hold <= 0f)
+            if (hold <= 0f && shove <= 0f)
                 continue;
             Vec3 away = entity.getBoundingBox().getCenter().subtract(at);
             Vec3 way = away.lengthSqr() < 0.01 ? new Vec3(0, 1, 0) : away.normalize();
-            if (!repel)
-                way = way.scale(away.lengthSqr() < 0.5 ? 0 : -1);
-            ArsInvert.push(entity, way.scale(strength * hold));
+            double pulled = repel ? 1 : away.lengthSqr() < 0.5 ? 0 : -1;
+            // A diamagnet is pushed away by either pole, far more weakly than iron is taken.
+            double force = pulled * strength * hold + scaled(c, ArsTuning.DIAMAGNET_PUSH) * shove;
+            if (force != 0)
+                ArsInvert.push(entity, way.scale(force));
         }
     }
 

@@ -1,4 +1,5 @@
 # Rare-Earth Magnet
+<!-- material: feedback:rare_earth_magnet -->
 
 A strong permanent magnet, used as the core of a [Dynamotor](Dynamotor.md). As a core it wastes far less of the power through it as heat than iron does.
 

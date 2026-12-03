@@ -12,7 +12,7 @@ feedback:soldering_iron
 
 1. **Right-click a fire** (a [Firebox](Firebox.md), say) with the iron to heat it. It keeps its heat and cools slowly, so a [Thermometer](Instruments.md#thermometer) tells you where it is.
 2. Hold a pasted [Trace Board](Trace_Board.md) in the other hand and **right-click**. A soldering screen opens with a row of pads, one pair per mounted part (two on a plain board).
-3. **Hold the mouse button and drag the tip along the row**, first pad to last, then let go. Each pad is graded on how hot it got (see [Solder](Materials.md#solders)).
+3. **Hold the mouse button and drag the tip along the row**, first pad to last, then let go. Each pad is graded on how hot it got (see [Solder](Metals.md#solders)).
 
 A part whose pads run hotter than that kind of part can take is **cooked**. It stays on the board but switches nothing, and the [Component Tester](Instruments.md#component-tester) reports how many parts are cooked. A sealed tube gives first; a relay or a coherer stands the most. The board still works with one element fewer. A part held hot but just under that limit is **strained**: it still switches but adds noise, and the tester reports how many parts are strained. A lifted trace loses the whole board.
 

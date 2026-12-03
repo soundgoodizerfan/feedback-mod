@@ -1,4 +1,4 @@
-# Goety
+# Overview: Goety Integration
 
 **Optional.** With Goety installed, its rituals accept Feedback blocks, two blocks use souls, and two metals exist.
 

@@ -1,4 +1,4 @@
-# Artifacts
+# Artifacts Compatibility
 
 **Optional.** With Artifacts installed, each of its 48 items (everything but the Mimic Spawn Egg) has an [Engineering Table](Engineering_Table.md#engineering-recipes) recipe. The items also turn up as loot, as Artifacts places them. JEI shows each recipe with its hand tool, [fasteners](Fasteners.md) and treatise. A recipe that spends fasteners takes screws.
 

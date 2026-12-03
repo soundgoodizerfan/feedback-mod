@@ -45,6 +45,11 @@ BLOCK = re.compile(r"^```recipe[ \t]*\n(.*?)^```[ \t]*$", re.M | re.S)
 # Page titles that share an item's name but are about another item: Lead is the metal, and "Lead" in game is the leash.
 STANDS_FOR = {"lead": "lead ingot"}
 
+# A page about a material rather than one item carries this comment; its side box shows the material's forms.
+MATERIAL = re.compile(r"<!--\s*material:\s*([a-z0-9_.:-]+)\s*-->")
+# Forms a side box shows, the first present one large.
+FORMS = ["ingot", "gem", "crystal", "dust", "raw", "nugget", "plate", "rod", "wire", "block", "ore"]
+
 state = {}
 
 
@@ -76,8 +81,8 @@ def on_config(config):
 
 # Home.md's sections that make the sidebar, in its order. A section in GROUPED is split by its bold group names, and a group named
 # "Group / Subgroup" nests under its group.
-SECTIONS = ["Guides", "Systems", "Life, food and magic", "Blocks and items", "Mod integrations", "Mod compats"]
-GROUPED = ["Blocks and items", "Mod integrations", "Mod compats"]
+SECTIONS = ["Guides", "Systems", "Materials", "Life, food and magic", "Blocks and items", "Mod integrations", "Mod compats"]
+GROUPED = ["Materials", "Blocks and items", "Mod integrations", "Mod compats"]
 LINK = re.compile(r"\]\(([A-Za-z0-9_()%'-]+\.md)\)")
 
 
@@ -121,7 +126,7 @@ def navigation(docs):
 
     groups = {}
     # Mod pages, guides, living things and the item groups claim their pages first; "Systems" takes what is left.
-    for name in ("Mod integrations", "Mod compats", "Guides", "Life, food and magic", "Blocks and items", "Systems"):
+    for name in ("Mod integrations", "Mod compats", "Guides", "Materials", "Life, food and magic", "Blocks and items", "Systems"):
         groups[name] = grouped(name) if name in GROUPED else pages(sections.get(name, ""), name)
     nav = [{"Home": "index.md" if (docs / "index.md").exists() else "Home.md"}]
     nav += [{name: groups[name]} for name in SECTIONS if groups.get(name)]
@@ -184,7 +189,13 @@ def on_page_content(content, page, config, files):
     # Links to a whole page only; a link to a section keeps its plain words.
     content = re.sub(r'<a href="([^"#]+)">(.*?)</a>', decorate, content, flags=re.S)
     title = state["titles"].get(page.url)
-    index = icon_named(item_name(title)) if title else None
+    # A page about another mod is not about the item that happens to share its name.
+    if not title or page.file.src_uri.startswith("Mod_"):
+        return content
+    marked = MATERIAL.search(page.markdown or "")
+    material = marked.group(1) if marked else None
+    forms = material_icons(material) if material else []
+    index = forms[0] if forms else icon_named(item_name(title))
     if index is None:
         return content
     item = state["data"]["icons"][index]["id"]
@@ -192,14 +203,59 @@ def on_page_content(content, page, config, files):
     group = state["groups"].get(page.file.src_uri)
     if group:
         rows.append(f"<dt>Group</dt><dd>{html.escape(group)}</dd>")
-    rows.append(f"<dt>From</dt><dd>{'Feedback' if item.startswith('feedback:') else 'Minecraft'}</dd>")
+    rows.append(f"<dt>From</dt><dd>{'Feedback' if (material or item).startswith('feedback:') else 'Minecraft'}</dd>")
+    others = "".join(f'<span title="{html.escape(state["data"]["icons"][i]["name"])}">'
+                     f'{image(i, page, "mcr-ico", state["data"]["icons"][i]["name"])}</span>' for i in forms[1:])
+    if others:
+        others = f'<div class="mcr-forms">{others}</div>'
+    content, figures = lift_figures(content, page)
     jumps = [f'<a href="#{anchor}">{label}</a>' for anchor, label in
              (("crafting", "Crafting"), ("obtaining", "Obtaining"), ("recipes", "Recipes"), ("using-it", "Using it"))
              if f'id="{anchor}"' in content]
-    box = (f'<aside class="mcr-box"><strong>{html.escape(title)}</strong>{image(index, page, "mcr-big", title)}'
-           f'<dl>{"".join(rows)}</dl><nav>{"".join(jumps)}</nav></aside>')
+    box = (f'<aside class="mcr-box"><strong>{html.escape(title)}</strong>{image(index, page, "mcr-big", title)}{others}'
+           f'<dl>{"".join(rows)}</dl>{figures}<nav>{"".join(jumps)}</nav></aside>')
     content = re.sub(r"(</h1>)", lambda m: m.group(1) + box, content, count=1)
-    return screen(content, page, item, title)
+    return content if material else screen(content, page, item, title)
+
+
+def material_icons(material):
+    """The icon indexes of a material's forms, in FORMS order, from its file's own ids and the export's tinted items."""
+    namespace, _, name = material.partition(":")
+    file = RESOURCES / "data" / namespace / "material" / f"{name}.json"
+    if not file.exists():
+        log.warning("a page names the material %s, which has no file", material)
+        return []
+    listed = json.loads(file.read_text()).get("forms", {})
+    by_id, tinted = {}, {}
+    for index, icon in enumerate(state["data"]["icons"]):
+        by_id.setdefault(icon["id"], index)
+        if icon.get("material") == material and "form" in icon:
+            tinted.setdefault(icon["form"], index)
+    found = []
+    for form in FORMS:
+        own = listed.get(form)
+        index = by_id.get(own) if isinstance(own, str) else None
+        index = tinted.get(form) if index is None else index
+        if index is not None and index not in found:
+            found.append(index)
+    return found
+
+
+def lift_figures(content, page):
+    """The table under "Figures" moved into the side box, folded. A section left empty goes with it, and its contents entry."""
+    section = re.search(r'<h2 id="figures">.*?</h2>(.*?)(?=<h2 |\Z)', content, flags=re.S)
+    table = re.search(r"<table>.*?</table>", section.group(1), flags=re.S) if section else None
+    if not table:
+        return content, ""
+    rest = section.group(1).replace(table.group(0), "").strip()
+    if rest:
+        kept = section.group(0).replace(table.group(0), "")
+    else:
+        kept = ""
+        for top in page.toc:
+            top.children[:] = [child for child in top.children if child.id != "figures"]
+    content = content[:section.start()] + kept + content[section.end():]
+    return content, f'<details class="mcr-figures"><summary>Figures</summary>{table.group(0)}</details>'
 
 
 def screen(content, page, item, title):

@@ -1,4 +1,4 @@
-# Ars 'n Spells
+# Ars 'n Spells Compatibility
 
 **Optional.** Ars 'n Spells joins the mana of Ars Nouveau and Iron's Spells into one pool. With it installed, the mana lining writes Iron's attributes, and those count in the shared pool. Without it, a lining writes Iron's attribute and, when Ars Nouveau is installed, Ars's mana regeneration as well.
 

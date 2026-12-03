@@ -67,7 +67,7 @@ Two [Optical Terminals](Optical_Terminal.md) are joined by **fiber**. Link them 
 
 A fiber link costs one piece of fiber per block of distance, taken from your inventory (creative players pay nothing). Of the fibers you carry, the connector spends the poorest one that still reaches the whole distance cleanly, and the best one you carry when none does. The link is refused only when even that fiber would be lost; the bar says no fiber you carry reaches that far, or how much a link that long needs. It also refuses when an end has no crystal seated.
 
-Every fiber loses some light per meter, and a block is a meter. The terminals' crystals and circuits set a loss budget; the **clean reach** is that budget divided by the fiber's loss, up to 512 blocks. See the [Optical Terminal](Optical_Terminal.md#how-far-it-reaches) for the budget and [Materials](Materials.md#glass-fiber) for each glass's loss.
+Every fiber loses some light per meter, and a block is a meter. The terminals' crystals and circuits set a loss budget; the **clean reach** is that budget divided by the fiber's loss, up to 512 blocks. See the [Optical Terminal](Optical_Terminal.md#how-far-it-reaches) for the budget and [Glass Materials](Glass_Materials.md#glass-fiber) for each glass's loss.
 
 | Distance | Reading it carries |
 | --- | --- |

@@ -4,7 +4,7 @@ A ring of rubber that is fitted to a [Tire Hub](#tire-hub), the part that makes 
 
 ## Obtaining
 
-Hammer an ingot of a material with the **tire** trait into a tire: in your hand with a [Hammer](Hammer.md), or under a [Mechanical Hammer](Mechanical_Hammer.md) or [Mechanical Press](Mechanical_Press.md). The [Smithing Table](Smithing_Table.md) and [Anvil](Anvil.md) refuse rubber. Natural rubber and synthetic rubber have the trait ([Materials](Materials.md#polymers)).
+Hammer an ingot of a material with the **tire** trait into a tire: in your hand with a [Hammer](Hammer.md), or under a [Mechanical Hammer](Mechanical_Hammer.md) or [Mechanical Press](Mechanical_Press.md). The [Smithing Table](Smithing_Table.md) and [Anvil](Anvil.md) refuse rubber. Natural rubber and synthetic rubber have the trait ([Polymer Materials](Polymer_Materials.md)).
 
 ## Using it
 
@@ -57,7 +57,7 @@ A hub has no suspension joint built in. For a softer ride, build a [Slider Joint
 
 ## Tire Rubber
 
-A block of pressed [synthetic rubber](Materials.md#polymers): a soft, grippy building block. Wheels are made with a [Tire Hub](#tire-hub) fitted with a tire.
+A block of pressed [synthetic rubber](Polymer_Materials.md): a soft, grippy building block. Wheels are made with a [Tire Hub](#tire-hub) fitted with a tire.
 
 ```recipe
 feedback:tire_rubber

@@ -53,10 +53,10 @@ The drum also alloys molten metals on their own, as a [Crucible](Crucible.md) do
 
 Cermet and tungsten carbide start as powders in the drum. Pour in the parts with the fire out, then Draw with the drum at 600 Tu or under. Any form of the material counts as a part, ground ingots included.
 
-- **Cermet powder**: about 6 parts [titanium carbide](Materials.md#the-metals), 2 iron, 1 nickel and 1 cobalt. Draw gives one Cermet Powder for each part of the load.
+- **Cermet powder**: about 6 parts [titanium carbide](Metals.md#every-metal), 2 iron, 1 nickel and 1 cobalt. Draw gives one Cermet Powder for each part of the load.
 - **Tungsten carbide powder**: about 9 parts tungsten carbide to 1 cobalt. Draw gives one Tungsten Carbide Powder for each part.
 - **Osmium powder**: 7 parts [osmium](Heavy_Core.md#making-it) sponge to 1 nickel. Draw gives one Osmium Powder for each part.
-- **Iridium powder** and **rhenium powder**: 85 to 98% [iridium or rhenium sponge](Materials.md#iridium-and-rhenium), 2 to 15% nickel. Draw gives one powder for each part.
+- **Iridium powder** and **rhenium powder**: 85 to 98% [iridium or rhenium sponge](Metals.md#iridium-and-rhenium), 2 to 15% nickel. Draw gives one powder for each part.
 - **Netherite powder**: 55 to 65% cermet, 20 to 30% tungsten and 10 to 20% cobalt, drawn at 600 Tu or under. It is the start of [synthesized netherite](Netherite.md#synthesis).
 
 The ratio must be close. Without the cobalt or nickel, or with the wrong ratio, Draw gives a plain Mixture that nothing presses.
