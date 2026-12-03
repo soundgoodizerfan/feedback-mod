@@ -1,0 +1,55 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "type": "feedback:engineering",
+  "key": {
+    "G": {
+      "type": "feedback:material",
+      "form": "plate",
+      "material": "feedback:gold"
+    },
+    "A": {
+      "item": "irons_spellbooks:arcane_ingot"
+    },
+    "I": {
+      "type": "feedback:material",
+      "form": "plate",
+      "material": "feedback:wrought_iron"
+    }
+  },
+  "pattern": [
+    "GAG",
+    "I I",
+    "   "
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:helmet_plate",
+    "components": {
+      "feedback:made_of": {
+        "material": "feedback:tarnished_crown",
+        "stock": "ingot",
+        "cells": 1
+      }
+    }
+  },
+  "tool": [
+    {
+      "ability": "feedback:hammer",
+      "wear": 1
+    },
+    {
+      "ability": "feedback:file",
+      "wear": 1
+    }
+  ],
+  "fasteners": {
+    "count": 0,
+    "floor": 1
+  },
+  "school": "weapons:1"
+}

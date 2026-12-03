@@ -129,6 +129,10 @@
       "required": false
     },
     {
+      "id": "feedback:cursed_sap_pipe",
+      "required": false
+    },
+    {
       "id": "feedback:cursium_pipe",
       "required": false
     },
@@ -335,6 +339,10 @@
     "feedback:ruby_deepslate_ore",
     "feedback:ruby_loose_rock",
     "feedback:ruby_ore",
+    {
+      "id": "feedback:runic_sap_pipe",
+      "required": false
+    },
     "feedback:saltpetre_loose_rock",
     "feedback:shakudo_block",
     "feedback:shakudo_pipe",
@@ -944,6 +952,10 @@
       "required": false
     },
     {
+      "id": "feedback:cursed_sap_pipe",
+      "required": false
+    },
+    {
       "id": "feedback:cursium_pipe",
       "required": false
     },
@@ -1339,6 +1351,10 @@
     "feedback:ruby_deepslate_ore",
     "feedback:ruby_loose_rock",
     "feedback:ruby_ore",
+    {
+      "id": "feedback:runic_sap_pipe",
+      "required": false
+    },
     "feedback:rust_stained_rock",
     "feedback:rusty_soil",
     "feedback:salt_deposit",

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-02T20:48:09.618103225	Tags for minecraft:item mod id feedback
+// 1.21.1	2026-12-02T21:50:20.848190054	Tags for minecraft:item mod id feedback
 3073a61ba898ee96262dfccbc399f1d5818039eb data/c/tags/item/birdshots/alnico.json
 574ad0a0f2ff288ea1128b7267ecde3cdd2af387 data/c/tags/item/birdshots/aluminium.json
 3b858b2b1f82950d60df7edc28f511d16bcaa4d0 data/c/tags/item/birdshots/aluminium_foam.json
@@ -30,6 +30,7 @@ e7b5ec2b1b1a64616a14685e82b1992cbb8f36af data/c/tags/item/birdshots/cobalt.json
 21b32d337a122c055def8b1d639d3d504f0430d3 data/c/tags/item/birdshots/cthonic_gold.json
 e796ae0d8cd1332c318fcea9c51cba30772ed2a5 data/c/tags/item/birdshots/cupronickel.json
 00f007d2b4ffef6b25998ae046a5135e97f5a142 data/c/tags/item/birdshots/cursed_metal.json
+0b393ee68518b837243fa918ba0098daf245de90 data/c/tags/item/birdshots/cursed_sap.json
 997bee4955c998424db07db7deaa503415db0b5b data/c/tags/item/birdshots/cursium.json
 15ae639e41268ffbcd030a0e1708927120017904 data/c/tags/item/birdshots/dark_alloy.json
 f5f398c3d8182b5571825ef2b34402255025443c data/c/tags/item/birdshots/dark_metal.json
@@ -85,6 +86,7 @@ a0d11e1baef227a1dd7d3c370b220e7e606751f6 data/c/tags/item/birdshots/polyethylene
 2f4e5516a036199f4e5ed64065f01310d16381b1 data/c/tags/item/birdshots/rare_earth_magnet.json
 55ac325270c17d958c998c4ad1b0abe7ab35a30f data/c/tags/item/birdshots/redstone_chromium.json
 b945021f7b5dccd358579e775044723566c7168b data/c/tags/item/birdshots/rhenium.json
+dd6bbe17cc3ff0c84ec036dee9813cd633edfed9 data/c/tags/item/birdshots/runic_sap.json
 c3cfe655beff2f9bae4d3f20ad721975bd4e3416 data/c/tags/item/birdshots/shakudo.json
 6c12e3cea5bf30142de3a5101300c1259bf2c3ce data/c/tags/item/birdshots/silver.json
 f5792c77e121a3a30f650e8c29a8c91908ddd3dc data/c/tags/item/birdshots/sodium.json
@@ -188,6 +190,7 @@ cb5d47d197696c2be5f630158fe206a78dd3616e data/c/tags/item/bullets/copper.json
 3992a6ffd3de6f3fc3cf5f3738e842b6f49a3f58 data/c/tags/item/bullets/cthonic_gold.json
 13311697e79f3c07d7f79a7204b28087b362b156 data/c/tags/item/bullets/cupronickel.json
 30954467efeb35fac9b157a8676baf796053a11e data/c/tags/item/bullets/cursed_metal.json
+00bab85063cbf41e65e3067b5c35256bec4d534c data/c/tags/item/bullets/cursed_sap.json
 a04bf24f61769caefb6238a1c832c14e2f0426d0 data/c/tags/item/bullets/cursium.json
 216cbd62acd94da0153e074790d0569977609c5c data/c/tags/item/bullets/dark_alloy.json
 193124cd0fb04630a8d4d7eb0bb4cc8ff074e485 data/c/tags/item/bullets/dark_metal.json
@@ -238,6 +241,7 @@ db32bdf6168887f7dd37a506dad1dc1711448ddd data/c/tags/item/bullets/plutonium.json
 e2ee3a1c138dde7d83340e5391ead8e1f293392b data/c/tags/item/bullets/pure_iron.json
 f6f914e79e8b5dbe1181e18bb419e0822c3d0ef6 data/c/tags/item/bullets/pvc.json
 f564b25419d20878849a8ff42aedf8198a511d8e data/c/tags/item/bullets/redstone_chromium.json
+6187a9d853b6597d664b60a9afd54422607d0bba data/c/tags/item/bullets/runic_sap.json
 588d3abb3fef0e1f9af1ea3f3e0758b9da723a32 data/c/tags/item/bullets/shakudo.json
 827a0fc5916aff18bdea3380081b13cec4cd8461 data/c/tags/item/bullets/silver.json
 627f101c78f3d4d818dd56171e27d9acb3d261ed data/c/tags/item/bullets/sodium.json
@@ -2153,6 +2157,7 @@ aad5ad9b56795ccf070663197e17d728f351ba69 data/c/tags/item/flat_nose_bullets/chro
 74c199e5907cbe9a10f6b718d2c157c6911feb70 data/c/tags/item/flat_nose_bullets/cthonic_gold.json
 bda60bd225be924a7325ac8f32bd1e01682a5da2 data/c/tags/item/flat_nose_bullets/cupronickel.json
 343ea6196def7bbeb9108a27f73049144a916e7d data/c/tags/item/flat_nose_bullets/cursed_metal.json
+73bf1f098b5b61d0d76474b3e545ada30c4ddddf data/c/tags/item/flat_nose_bullets/cursed_sap.json
 15db01ef17218e9c056bb1a37bbeee4f80237794 data/c/tags/item/flat_nose_bullets/cursium.json
 4e27fe0de2d8c430a5a0428377d8afe05c19c342 data/c/tags/item/flat_nose_bullets/dark_alloy.json
 d722f3df0e815a80e07ca8062ff77a9ccfff9ab4 data/c/tags/item/flat_nose_bullets/dark_metal.json
@@ -2208,6 +2213,7 @@ f3c74d2d3bce6b38318fb254e8e69a196357e669 data/c/tags/item/flat_nose_bullets/pure
 7d2dba8492ad59c60ef7b5e5c82ecafe5f9ed0b5 data/c/tags/item/flat_nose_bullets/rare_earth_magnet.json
 a971a0805c52c45df455e70b2fffdf3cca30b0ff data/c/tags/item/flat_nose_bullets/redstone_chromium.json
 1d94c328c486b59731a9bce3532f3133bd7d3bbc data/c/tags/item/flat_nose_bullets/rhenium.json
+31b162bfaeb64c9423fb1eff465b4d3934dca797 data/c/tags/item/flat_nose_bullets/runic_sap.json
 cc0a58efcd4284b5e6fd7b115be8250cc6726430 data/c/tags/item/flat_nose_bullets/shakudo.json
 620161b9d3dcd2fedf97ed942ba649a94443d647 data/c/tags/item/flat_nose_bullets/silver.json
 a2cd98ec29e825462ca8c856b3966f4155674283 data/c/tags/item/flat_nose_bullets/sodium.json
@@ -2310,6 +2316,7 @@ d9a47720457f2d668e8d0e269780e6f2ec73d42a data/c/tags/item/flechettes/constantan.
 4cb0ea20a67434061349d7a1dae0092924a5a571 data/c/tags/item/flechettes/cthonic_gold.json
 342073af1c7c6dab900b471a6c436dac1ca8f397 data/c/tags/item/flechettes/cupronickel.json
 31f7a953851949e897257d69f4df0a2948d8d052 data/c/tags/item/flechettes/cursed_metal.json
+936164853aa1e8f94bf0ebb3a114b0d53f98f5e4 data/c/tags/item/flechettes/cursed_sap.json
 43d81c2adde009cfbe0b4a357f86c0856f4a8729 data/c/tags/item/flechettes/cursium.json
 ce5e89aecb665cec4753af422dcf822f303f5a6f data/c/tags/item/flechettes/dark_alloy.json
 1e5827d8b0d25d8ab717e30691965827c39550b6 data/c/tags/item/flechettes/dark_metal.json
@@ -2365,6 +2372,7 @@ d6e75699769b86a3c7547f7572555cb6f61c2fbf data/c/tags/item/flechettes/pvc.json
 4bdc3f272829ed5248576da9e5a2074e9cbb16fa data/c/tags/item/flechettes/rare_earth_magnet.json
 a4d0eacc3a97b5c22f50bf5a4599f18af19c0dfd data/c/tags/item/flechettes/redstone_chromium.json
 30136b4b172c19ebda7ca17115e13408ba17ba97 data/c/tags/item/flechettes/rhenium.json
+c13a4b4b5f4378cc7f31187e29724ab55bcfae23 data/c/tags/item/flechettes/runic_sap.json
 7c6137497cac485cef957fe54d6305da9f7cac88 data/c/tags/item/flechettes/shakudo.json
 d996f81757cc495c71a004b284bc1aa43a6dab4b data/c/tags/item/flechettes/silver.json
 4122991ea603c110ca17f53bf4ac830d964e183b data/c/tags/item/flechettes/sodium.json
@@ -2624,6 +2632,7 @@ dc06d7ef3630dbc480a48837277a72fc80b0be7f data/c/tags/item/grips/chromium.json
 72cbf20bdda7ec54888a6cbd5c7cd05022c1a4d3 data/c/tags/item/grips/cthonic_gold.json
 7175da51b2b641255e6d361b858228a4ff951ad8 data/c/tags/item/grips/cupronickel.json
 684a8f886604130aceaceacb96aead86f2f476db data/c/tags/item/grips/cursed_metal.json
+49ece3e4c3a7cd14c32915b3fbdbadbb22af1c34 data/c/tags/item/grips/cursed_sap.json
 7ef73f99d88abe997cfe34023081064e73361aea data/c/tags/item/grips/cursium.json
 cb1f0617e912f9d6991985185c0903942c33ef53 data/c/tags/item/grips/dark_alloy.json
 d58be8f559a9d98f0add5103294bfb7cf72e044e data/c/tags/item/grips/dark_metal.json
@@ -2684,6 +2693,7 @@ eb469a22f553466b424e6f24460cf0a7364c35d7 data/c/tags/item/grips/polytetrafluoroe
 bdb682d8ef20ea2f95d25caee0b8a11fb7b665e5 data/c/tags/item/grips/pvc.json
 d8aede25397c2419fd7bfd4202817b3fcbfd9ab6 data/c/tags/item/grips/redstone_chromium.json
 49e6788a9458d168c54e0f846e70e520cf011a44 data/c/tags/item/grips/runewood.json
+d487afe89c6199e47c5b064870c465f8137d0ff8 data/c/tags/item/grips/runic_sap.json
 978d3dc92ccd732138b070faa13d5e4bfa6cda69 data/c/tags/item/grips/shakudo.json
 2ba93cd55645d434f6aab41bbbf1aee94dcfe24c data/c/tags/item/grips/silver.json
 4e26f10bd0bee9de0e774d33d2c0f1678dfc19f6 data/c/tags/item/grips/silverwood.json
@@ -2926,6 +2936,7 @@ f768fc5cfd182db62953caec2efb598956a4f3d4 data/c/tags/item/hollow_point_bullets/c
 684c8711b0033055d96b059e5625d424d1098064 data/c/tags/item/hollow_point_bullets/cthonic_gold.json
 55b4db48100fba1d3d055b71984a03c868c0baa8 data/c/tags/item/hollow_point_bullets/cupronickel.json
 899f36ddadacb10295b93f9a69c991dc5af4d5fb data/c/tags/item/hollow_point_bullets/cursed_metal.json
+ff3300ee72856c7e378107e7451e81d954945ec4 data/c/tags/item/hollow_point_bullets/cursed_sap.json
 3e158b2414021d9b1f3425c65f6e4f9ad3257c84 data/c/tags/item/hollow_point_bullets/cursium.json
 49cc253ff99dc61660654467959f6472faf7473f data/c/tags/item/hollow_point_bullets/dark_alloy.json
 5688809e0dd71a74c297ac9e7b8323a88b53fb71 data/c/tags/item/hollow_point_bullets/dark_metal.json
@@ -2981,6 +2992,7 @@ b6f86116366112cec4085ec495f9df92dde666e0 data/c/tags/item/hollow_point_bullets/p
 7e1913f4e77dc9873cffb1a8630422e4233c7fa6 data/c/tags/item/hollow_point_bullets/rare_earth_magnet.json
 712ba26776f65cfa99c0bf241934ffc407155676 data/c/tags/item/hollow_point_bullets/redstone_chromium.json
 e04fc30696d10709e064edf820f88226df80af66 data/c/tags/item/hollow_point_bullets/rhenium.json
+7f235d96628042e18a172a7a4406d967ecb8cff9 data/c/tags/item/hollow_point_bullets/runic_sap.json
 a7c4bd916e52ee7b0e7c7d9caa6700c350fb6dc8 data/c/tags/item/hollow_point_bullets/shakudo.json
 2c612482441675a661cd705364caddb8cade843f data/c/tags/item/hollow_point_bullets/silver.json
 d59c06be85fbb3021e4be7b9cabcc20022fe44e7 data/c/tags/item/hollow_point_bullets/sodium.json
@@ -3236,12 +3248,14 @@ f48702364c0b173f2ea056e6697fe048857693f2 data/c/tags/item/insulations/amber.json
 282fa585c3dcc976b53dbd37d0e109345a11a6b4 data/c/tags/item/insulations/aramid.json
 aaa4bb6d484d696304b24a509a470f5a719cd808 data/c/tags/item/insulations/bakelite.json
 dd6ac7b7f046133d77c66fed10d84c55819abdf7 data/c/tags/item/insulations/bitumen.json
+4cc2b89075073de1e20f91711f2a6f6341852f6d data/c/tags/item/insulations/cursed_sap.json
 6f94c375801684ef77e8d1637c3400fec7caa18c data/c/tags/item/insulations/natural_rubber.json
 d2222a1ad36f96e944c74e2f5c748603df195b10 data/c/tags/item/insulations/polyester.json
 4c8d8b8e0097027395256a51cec3fcb5ab12c69a data/c/tags/item/insulations/polyethylene.json
 2e5917351bb7ffdac5ec925af46e2fb25ae884dc data/c/tags/item/insulations/polypropylene.json
 be8d5d79107375080950560792d7c5633bfb3775 data/c/tags/item/insulations/polytetrafluoroethylene.json
 145401f5bf1f304180cb7fbb0f7242b375138641 data/c/tags/item/insulations/pvc.json
+30166a9b1fd4ce8e1a4a205e35d6661820b29baa data/c/tags/item/insulations/runic_sap.json
 1fd113d4b81e1361a73190a215834b3f119a3074 data/c/tags/item/insulations/soul_resin.json
 09f2a9e07fab1e5436d40ce91d71692150473684 data/c/tags/item/insulations/synthetic_rubber.json
 bdbea23cb177524608115004b88822577429dc22 data/c/tags/item/large_shots/alnico.json
@@ -3275,6 +3289,7 @@ d439510d3a03e6379873c44bab29811038b8edb5 data/c/tags/item/large_shots/copper.jso
 92fe0ff5916aa336f5ba3eb6e20eef5331b2e4c8 data/c/tags/item/large_shots/cthonic_gold.json
 654f07a96180368efc55ff7d9f9161c4caeaf82a data/c/tags/item/large_shots/cupronickel.json
 02108c44954daf6cefca4e1eb771c3d8ab927df3 data/c/tags/item/large_shots/cursed_metal.json
+4b576984c89acdeb9a0cfb7f2148441ae6af1f00 data/c/tags/item/large_shots/cursed_sap.json
 83ce92aee70016385c120e2037ac508a55b03cb0 data/c/tags/item/large_shots/cursium.json
 478b7e8d3352f06c707d98d2090b36be1c0fa2e9 data/c/tags/item/large_shots/dark_alloy.json
 0bbad6764a029bd12c0f570c69222f662583a180 data/c/tags/item/large_shots/dark_metal.json
@@ -3330,6 +3345,7 @@ cfa3c76e41496433ad5911f4c889d1d0a32ef8fd data/c/tags/item/large_shots/pvc.json
 157aed1b4372bca0b08b7ebe7def51847bb0e2fe data/c/tags/item/large_shots/rare_earth_magnet.json
 a75a11f06e038a4085366c2ef0d4415fba6faa10 data/c/tags/item/large_shots/redstone_chromium.json
 adeb1f12025bb24f71d1040bcf2d0a425417bc5a data/c/tags/item/large_shots/rhenium.json
+df21c1a61434d64b5cdb3f0a095c7e0db14b0570 data/c/tags/item/large_shots/runic_sap.json
 e76bb3e95d69f541d472270290f9c67e0688fc3e data/c/tags/item/large_shots/shakudo.json
 1d4280b5798d94d896f0ad4cefb9ca08b66bd08d data/c/tags/item/large_shots/silver.json
 3e9359086497dda22adf67e81665b7a440ba9aa0 data/c/tags/item/large_shots/sodium.json
@@ -3897,6 +3913,7 @@ db38170e530cd31ab63ff1deb562afaee9f4af90 data/c/tags/item/pipes/copper.json
 08a8c5a37c1ef209f166a3d3fc0059a5cc145b62 data/c/tags/item/pipes/cthonic_gold.json
 849d1c42c3b8350d8afdf568f85729ecc0e8d5d0 data/c/tags/item/pipes/cupronickel.json
 2f14b87a15d03a6fe5ae977d43d0ea54d9c5ca7c data/c/tags/item/pipes/cursed_metal.json
+8c87c5805e8ff1c74b29edb48158cc582994a2a0 data/c/tags/item/pipes/cursed_sap.json
 8bb055db32dc2c988df9d2252c6861827f14b49d data/c/tags/item/pipes/cursium.json
 8dc6e95d3bb49351146965867f690463e398f3ae data/c/tags/item/pipes/dark_alloy.json
 a244be88f78300a5a36fe6ffce691cbf2d6a905a data/c/tags/item/pipes/dark_metal.json
@@ -3947,6 +3964,7 @@ ddc180dcaadd62eff0e6fc1d16947fb0d02d2494 data/c/tags/item/pipes/polyester.json
 d5c5d7bd4eaf27e0f91489aab42e4317647cc6d2 data/c/tags/item/pipes/pure_iron.json
 5692a9cd5f515c73d719404c08b9998f60f07c16 data/c/tags/item/pipes/pvc.json
 12693fe300a6a9ad2861ab17debfa00d19ee8ac9 data/c/tags/item/pipes/redstone_chromium.json
+fe755203f854d8233296d942aa6d139c63110322 data/c/tags/item/pipes/runic_sap.json
 f4084feffda0d2c576ec3d29d6b799fd47ea5035 data/c/tags/item/pipes/shakudo.json
 e21b8bc884a6b450538b3593bbd6c4fcd5cad543 data/c/tags/item/pipes/silver.json
 02eada2bf242169249ebd1113be58a29ded71524 data/c/tags/item/pipes/sodium.json
@@ -4197,6 +4215,7 @@ d51f24351129569f0ded8ddd790ecdff9681351e data/c/tags/item/pointed_bullets/copper
 c4f20831ef388fe62c077077990ebdd70b3a3195 data/c/tags/item/pointed_bullets/cthonic_gold.json
 23b08082768d7a2b8dd86ef58d8dbd8b8365a2cb data/c/tags/item/pointed_bullets/cupronickel.json
 68388944fbe8d9d407493efe6f5ac690090d37cb data/c/tags/item/pointed_bullets/cursed_metal.json
+a25e2bc70fed509b69d38478d54db2193ccc900d data/c/tags/item/pointed_bullets/cursed_sap.json
 7f811769a4bab201132377fc8c9d62cdb2d5eca7 data/c/tags/item/pointed_bullets/cursium.json
 a5b8c0689a71a358aa6d91984f25afbd5e475d68 data/c/tags/item/pointed_bullets/dark_alloy.json
 642065b379770390b175427a5afe8a6411fa0899 data/c/tags/item/pointed_bullets/dark_metal.json
@@ -4252,6 +4271,7 @@ b0feb265dcd1e3019f4410d79c2e7f8cf96203c0 data/c/tags/item/pointed_bullets/pvc.js
 4d9d49c4269f4608547c6bc68ae8f54020264542 data/c/tags/item/pointed_bullets/rare_earth_magnet.json
 c1d8d218785c7c1a3f047f6fe29aca581e056af1 data/c/tags/item/pointed_bullets/redstone_chromium.json
 e7434672c954b0caba2f65e834f1fe960bd9f111 data/c/tags/item/pointed_bullets/rhenium.json
+87eaf33da9a85f84d9c70ef39f0b9cead3af1a68 data/c/tags/item/pointed_bullets/runic_sap.json
 04f39b71c31971f778d0cfe20078ac9d8a8883ad data/c/tags/item/pointed_bullets/shakudo.json
 fb5bd045d4fbc71b34200b242a63bb1939df4014 data/c/tags/item/pointed_bullets/silver.json
 3aa673ef764d1f79faf676f37c9b9a92d3f7d09e data/c/tags/item/pointed_bullets/sodium.json
@@ -5114,6 +5134,7 @@ e562510b5f699fb2743c064a2e1400bfd58043c0 data/c/tags/item/round_balls/constantan
 307a0fb46832a9d8eb9794410805db3e1163c453 data/c/tags/item/round_balls/cthonic_gold.json
 1f32663dc6c4a7118085671c082256087f0bd04d data/c/tags/item/round_balls/cupronickel.json
 c42bfb818c37f36016fd57ddc0f007c3b154e40b data/c/tags/item/round_balls/cursed_metal.json
+ea7a26a1a0ea099f6532a8cd2e9f75c6f602818d data/c/tags/item/round_balls/cursed_sap.json
 9be680c0b4738b16299f31b0c162a7748723f25c data/c/tags/item/round_balls/cursium.json
 51d50e66e02f08c564cac9b1459133a8f3636dc7 data/c/tags/item/round_balls/dark_alloy.json
 8c4b21f5798f833263b299add71797df1dfca9b5 data/c/tags/item/round_balls/dark_metal.json
@@ -5169,6 +5190,7 @@ b34a53c629a63caa1da1127ff7715e3ee892a511 data/c/tags/item/round_balls/polytetraf
 5b750671a847f472863c0bc9fbfd88a202502db4 data/c/tags/item/round_balls/rare_earth_magnet.json
 f7067c856e0b1fa0d580d853b0e9ba38642e215a data/c/tags/item/round_balls/redstone_chromium.json
 502b8c762d18ee33f4c22a18f603d61690ff37b8 data/c/tags/item/round_balls/rhenium.json
+3a55f9ed16d324173722be77e2d2a721416fb517 data/c/tags/item/round_balls/runic_sap.json
 1246a93ebcd749f279bf7c26f1de9d19a17568a8 data/c/tags/item/round_balls/shakudo.json
 2bfecda1fe4d5208173ea9be795bef47b9c5ea7f data/c/tags/item/round_balls/silver.json
 ac7826dc2a3d5a13b05fafee5530ee593c2ea11c data/c/tags/item/round_balls/sodium.json
@@ -5799,6 +5821,7 @@ fbbf5e4d19510dacec2f88c78756c7a1f8d7d204 data/c/tags/item/strings/amber.json
 37b69944f6130aae5f734de7509ddfaba755304e data/c/tags/item/strings/arcane_cloth.json
 ed6f6afaaf1fad48449ca1bc3ee18e81ad93b885 data/c/tags/item/strings/bakelite.json
 d199743f08aa7232ef77bac34e36c499f69c0780 data/c/tags/item/strings/bitumen.json
+9691c279886d079ee9ffd8a9d039b3f6e867c00b data/c/tags/item/strings/cursed_sap.json
 30f21ef97c6cf8efce09fce76cfb776d9373fa10 data/c/tags/item/strings/magebloom_fiber.json
 324096b38cd4a8ba400e1afe3e66bd6e6a1e395c data/c/tags/item/strings/mana_string.json
 5bcfd5cbdbbb4869b30fe57be7f9755f0fa4aced data/c/tags/item/strings/natural_rubber.json
@@ -5807,6 +5830,7 @@ d199743f08aa7232ef77bac34e36c499f69c0780 data/c/tags/item/strings/bitumen.json
 26bfcd2ce67aabee958a77b7bd5ab2a8390f114f data/c/tags/item/strings/polypropylene.json
 15eaf838eae3a61dd68f776099e1e235946684a7 data/c/tags/item/strings/polytetrafluoroethylene.json
 7402ce07084b1740aa89d76b8642b8e165d903f2 data/c/tags/item/strings/pvc.json
+779148105b832b62bcdf285ea283d026fe199f7e data/c/tags/item/strings/runic_sap.json
 77405edaae64a0065354baa5bf80b94edd2cb250 data/c/tags/item/strings/soul_resin.json
 69f1fac1ff1077fb50f04e91b7270564590c6c4b data/c/tags/item/strings/synthetic_rubber.json
 2f8a10a84451eab4fed6699155664eb1614247b7 data/c/tags/item/strings/wool.json
@@ -5817,6 +5841,7 @@ b744e911b7ec359cef4e4317de371c9e67b14e49 data/c/tags/item/substrates/bakelite.js
 4df6e0a977a20ad59b742ff24cb220271bfa82e5 data/c/tags/item/substrates/bitumen.json
 67cc1d903bc1c2fb621e82dc930c4e823e58537e data/c/tags/item/substrates/brick.json
 93652515611eb2a35db4e8d2cd038e91129e2d41 data/c/tags/item/substrates/concrete.json
+b01984e9c27d49dffd23d6206e6e76e336f37040 data/c/tags/item/substrates/cursed_sap.json
 6f0f2d998eec8ce9a4f64919641d4a20a4a29249 data/c/tags/item/substrates/mud_brick.json
 bbcce1a447841ffebb1367dadabfc290815f55a3 data/c/tags/item/substrates/natural_rubber.json
 f6413023dae3744791297308ff93dcd96507ba27 data/c/tags/item/substrates/nether_brick.json
@@ -5825,6 +5850,7 @@ a0b27992ee8f61fd60a55ae745b4a659a1d99059 data/c/tags/item/substrates/polyethylen
 01388db89b61518569394f3ac502ea5631288a9b data/c/tags/item/substrates/polypropylene.json
 bc66b219b93eef093e3fa7acc30b4a1981a878f1 data/c/tags/item/substrates/polytetrafluoroethylene.json
 b624a09b0995aa2546891e8b5fb3fc241fc48201 data/c/tags/item/substrates/pvc.json
+84f7121ffcf182cbdc1a7fc184dc2691e16f151d data/c/tags/item/substrates/runic_sap.json
 c593c32422e245367b92fec8f57828a0f42c9c3d data/c/tags/item/substrates/smeltery_brick.json
 b919584cd95ab134b1482d084f4fa400f700271c data/c/tags/item/substrates/soul_resin.json
 59a1fab4dde6015772541bba4c4d6176783773ee data/c/tags/item/substrates/synthetic_rubber.json

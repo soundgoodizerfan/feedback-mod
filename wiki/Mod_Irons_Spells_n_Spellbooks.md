@@ -1,6 +1,6 @@
 # Iron's Spells 'n Spellbooks
 
-**Optional.** With Iron's Spells 'n Spellbooks installed, armor linings carry mana, a sensor reads a caster's mana, and its gear converts. The sensor is the [Ward Gauge](Ward_Gauge.md). With [Ars 'n Spells](Mod_Ars_n_Spells.md), mana is one pool.
+**Optional.** With Iron's Spells 'n Spellbooks installed, armor linings carry mana, a sensor reads a caster's mana, its gear converts, and some of its gear exists as [relic](Relics.md) parts. The sensor is the [Ward Gauge](Ward_Gauge.md). With [Ars 'n Spells](Mod_Ars_n_Spells.md), mana is one pool.
 
 ## Linings, casters and gear
 
@@ -9,3 +9,32 @@
 - **Converted gear.** The wizard, pyromancer, cryomancer, electromancer, archevoker, cultist, priest, shadowwalker, plagued, wandering magician and pumpkin sets convert to Arcane Cloth, the netherite mage set to Netherite and the paladin set to Wrought Iron. A converted piece keeps its mana and spell-power attributes.
 - **Weapons.** The Magehunter, Spellbreaker, Amethyst Rapier and Keeper's Flamberge convert to a modular sword with the matching [relic](Relics.md) blade. They keep their spell resistance and cooldown attributes.
 - Mithril, Arcane Essence and Arcane Cloth count as materials. The school damage types count as magic, so the [Deflector Bracer](Special_Loot.md#deflector-bracer) turns them, and the evocation damage is also parryable by a weapon.
+
+## Relic parts
+
+Seven [relic](Relics.md) parts carry the abilities of Iron's gear. Each is made at the [Engineering Table](Engineering_Table.md) with a hammer and a file in the hand tool slots and the Weapons [treatise](Treatise.md) held:
+
+- **Hellrazor** sickle head: two Pyrium Ingots and a steel plate across the top, with a Fire Rune under the middle one and a Pyrium Ingot to the rune's right.
+- **Misery** blade: a steel plate, an Arcane Ingot and a wither skeleton skull in a column from top to bottom.
+- **Boreal Blade** blade: blue ice at the top middle with an Ice Venom Vial under it, a Mithril Ingot on each side of both, and a Mithril Ingot at the bottom middle.
+- **Twilight Gale** blade: quartz at the top middle and middle right, a Bottle o' Lightning in the center, and Mithril Ingots in the top right and bottom left corners.
+- **Legionnaire Flamberge** blade: a Pyrium Ingot at the top and in the center, with a steel plate on each side and at the bottom.
+- **Tarnished Crown** helmet plate: a gold plate, an Arcane Ingot and a gold plate across the top, with a wrought iron plate under each gold plate.
+- **Infernal Sorcerer** chestplate plate: a Pyrium Ingot in both top corners, a Divine Soulshard in the center, and Mithril Weave on each side of it and across the bottom.
+
+A found Misery, Boreal Blade or Legionnaire Flamberge converts to a modular sword with the relic blade, a Twilight Gale to a trident, a Hellrazor to a scythe, a Tarnished Crown to a helmet and an Infernal Sorcerer Chestplate to a chestplate. Each relic part holds 50/20 Umbra and 5/5 of every other [attunement element](Enchanting_Table.md#elements-and-capacity), written side / mirror side.
+
+| Relic | Perks |
+|---|---|
+| Hellrazor | **Hellfire:** holds the Raise Hell spell at level 3 |
+| Misery | **Skullfire:** holds the Wither Skull spell at level 8 |
+| Boreal Blade | **Rime:** holds the Frostbite spell at level 3 |
+| Twilight Gale | **Volt:** holds the Volt Strike spell at level 5. **Gale:** a thrown spear |
+| Legionnaire Flamberge | **Guard:** +3 armor while held |
+| Tarnished Crown | Worn: +120 max mana, +25% mana regeneration, -15% attack damage |
+| Infernal Sorcerer | Worn: +120 max mana, +10% spell power, +1 armor, **Immolate** |
+
+- **Spells** are cast as Iron's own: they use your Iron's mana and Iron's cooldowns. A found weapon that already holds spells keeps them. The spells work in a wielder's hand only; a machine head casts nothing.
+- **Gale:** hold use for a moment and let go to throw Iron's spear, which hits with the weapon's attack damage. The weapon stays in your hand, takes 1 wear and rests 10 seconds before the next throw.
+- **Immolate:** while the chest piece is worn, your Iron's fire magic adds a stack of Iron's Immolation to what it hurts.
+- The mana of a worn Tarnished Crown and a worn Infernal Sorcerer chest piece adds up.

@@ -26,5 +26,8 @@
       "type": "line"
     }
   },
-  "parent": "_kind_fruit"
+  "parent": "_kind_fruit",
+  "accepts": {
+    "raw": ["goety:firethorn_berries"]
+  }
 }

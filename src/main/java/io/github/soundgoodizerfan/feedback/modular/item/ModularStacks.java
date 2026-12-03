@@ -415,6 +415,7 @@ public final class ModularStacks {
         else
             stack.set(DataComponents.TOOL, tool);
         io.github.soundgoodizerfan.feedback.compat.occultism.OccultismGear.apply(stack, design, tool != null);
+        io.github.soundgoodizerfan.feedback.compat.irons.IronsGear.apply(stack, design);
     }
 
     /** What it digs: the class gates its edge fails, then the tags it mines at its figure. */

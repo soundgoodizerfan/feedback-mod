@@ -71,13 +71,8 @@
   },
   "accepts": {
     "bone": [
-      "goety:savage_tooth"
-    ],
-    "mace": [
-      "goety:bonehead_hammer"
-    ],
-    "scythe": [
-      "goety:death_scythe"
+      "goety:savage_tooth",
+      "goety:venomous_fang"
     ]
   }
 }

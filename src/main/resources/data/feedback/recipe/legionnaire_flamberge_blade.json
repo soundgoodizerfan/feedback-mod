@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "type": "feedback:engineering",
+  "key": {
+    "Y": {
+      "item": "irons_spellbooks:pyrium_ingot"
+    },
+    "S": {
+      "type": "feedback:material",
+      "form": "plate",
+      "material": "feedback:steel"
+    }
+  },
+  "pattern": [
+    " Y ",
+    "SYS",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:blade",
+    "components": {
+      "feedback:made_of": {
+        "material": "feedback:legionnaire_flamberge",
+        "stock": "ingot",
+        "cells": 1
+      }
+    }
+  },
+  "tool": [
+    {
+      "ability": "feedback:hammer",
+      "wear": 1
+    },
+    {
+      "ability": "feedback:file",
+      "wear": 1
+    }
+  ],
+  "fasteners": {
+    "count": 0,
+    "floor": 1
+  },
+  "school": "weapons:1"
+}

@@ -34,6 +34,7 @@ public final class IronsApi {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(IronsApi::preCast);
         NeoForge.EVENT_BUS.addListener(IronsApi::tick);
+        IronsRelics.init();
     }
 
     private static boolean staggered(Player player) {

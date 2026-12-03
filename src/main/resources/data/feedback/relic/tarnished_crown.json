@@ -1,0 +1,102 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "relic": "helmet_plate",
+  "fastener": 3,
+  "color": "#8a7a3e",
+  "kind": "metal",
+  "traits": [
+    "alloy"
+  ],
+  "hardness": 12,
+  "density": 12.0,
+  "thermal": {
+    "expansion": 1.2e-05,
+    "melting_point": 1450,
+    "boiling_point": 3150,
+    "cooling_rate": 1.4,
+    "conductivity": 0.012,
+    "oxidation_temperature": 870,
+    "anneal_temperature": 652,
+    "service_temperature": 725,
+    "specific_heat": 0.46,
+    "latent_heat_fusion": 240,
+    "latent_heat_vaporisation": 6000
+  },
+  "mechanical": {
+    "toughness": 30,
+    "ductility": 6,
+    "work_hardening": 1,
+    "yield_strength": 24,
+    "friction": 0.5,
+    "abrasiveness": 0.3
+  },
+  "molten": {
+    "viscosity": 6,
+    "density": 10.8,
+    "shear_thickening": 0
+  },
+  "separation": {
+    "magnetic": false,
+    "reflectivity": 0.8
+  },
+  "electrical": {
+    "conductivity": 0.1,
+    "drop": 0.5,
+    "electrode_potential": 0.2
+  },
+  "ampacity": 0.3,
+  "corrosion_resistance": 0.9,
+  "attuning_elements": {
+    "ember": [
+      5,
+      5
+    ],
+    "brine": [
+      5,
+      5
+    ],
+    "loam": [
+      5,
+      5
+    ],
+    "zephyr": [
+      5,
+      5
+    ],
+    "fulgur": [
+      5,
+      5
+    ],
+    "anima": [
+      5,
+      5
+    ],
+    "umbra": [
+      50,
+      20
+    ]
+  },
+  "perks": {
+    "mana_well": 4,
+    "mana_flow": 5,
+    "feeble": 3
+  },
+  "attuning": {
+    "temperature": 700,
+    "lock": 520,
+    "coercive": 0.3,
+    "loop_width": 0.2,
+    "lag": 8
+  },
+  "toxicity": 0,
+  "accepts": {
+    "helmet": [
+      "irons_spellbooks:tarnished_helmet"
+    ]
+  }
+}

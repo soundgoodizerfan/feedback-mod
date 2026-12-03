@@ -16,13 +16,40 @@ Goety's forge, magic and geoturgy rituals count Feedback's [furnaces](Furnaces.m
 | Material | Used for | Perks |
 |---|---|---|
 | Cursed Metal | Cursed knight and paladin armor, Eerie Pickaxe, Rampaging Axe, Graverobber Shovel | none |
-| Pale Steel | Pale steel gear, Fanged Dagger, Great Hammer | none |
+| Pale Steel | Pale steel gear, Fanged Dagger | none |
 | Dark Alloy | Dark tools and armor, Hungry Dagger, Dark Metal Scythe | Soul Drink, Soul Discount |
 | Black Iron | Armor | Soul Discount |
 
 - **Soul Drink:** a kill by the wielder raises the souls Goety gives for it by half. A [machine head](Machine_Heads.md) with it banks a quarter of a killed victim's souls into the Cursed Cage directly below the machine.
 - **Soul Discount:** a worn piece lowers a spell's soul cost by a percent that grows with its stock. The percents of worn pieces add.
-- Goety's jade, its seven fabrics, marble, crypt stone, shade stone, highrock and its haunted, rotten, windswept and marsh woods count as the Feedback materials they match. Henbane and Nightshade are [potion](Brewing_Stand.md) herbs.
+- Goety's jade, its seven fabrics, marble, crypt stone, shade stone, highrock and its haunted, rotten, windswept and marsh woods count as the Feedback materials they match. A Venomous Fang counts as bone, Firethorn Berries as sweet berries and Siltstone as sandstone. Henbane and Nightshade are [potion](Brewing_Stand.md) herbs.
+
+## Relic parts
+
+Four [relic](Relics.md) parts carry the abilities of Goety weapons. Each is made at the [Engineering Table](Engineering_Table.md) with a hammer and a file in the hand tool slots and the Weapons [treatise](Treatise.md) held:
+
+- **Blade of Ender** blade: a dark alloy plate at the top and on each side of a Voided Eye in the middle row, and an ender pearl at the bottom.
+- **Death Scythe** sickle head: three cursed metal plates across the top, with Grave Dust below the middle one and Essence of Shadow to its right.
+- **Great Hammer** hammer head: a block of iron in the center, with pale steel plates on both sides of it and across the row above.
+- **Bonehead Hammer** hammer head: two rows of pale steel plates in the left and right columns, with a bone block above Grave Dust in the middle column.
+
+A found Blade of Ender converts to a modular sword with the relic blade, a Death Scythe to a scythe with the relic sickle head, and a Great Hammer or Bonehead Hammer to a weapon with the relic hammer head. Each relic part holds 50/20 Umbra and 5/5 of every other [attunement element](Enchanting_Table.md#elements-and-capacity), written side / mirror side.
+
+| Relic | Perks |
+|---|---|
+| Blade of Ender | **Ender** |
+| Death Scythe | **Death Slash** |
+| Great Hammer | **Quake** |
+| Bonehead Hammer | **Quake**, **Pull** |
+
+The damage of these perks in your hand follows the weapon's attack damage. A slash costs **14** [stamina](Combat.md), and you can throw one a second. Without the stamina, the swing throws none.
+
+- **Ender:** use hops you backward, then rests 1 second. Use while sprinting charges forward, hitting, knocking back and marking each creature you pass, then rests 5 seconds. A swing throws a short void slash. Your blows mark the target with Goety's Void Touched for 5 seconds, which doubles the next damage it takes.
+- **Death Slash:** a swing throws a flying scythe slash. Your blows give the target Goety's Sapped for 5 seconds, which raises the damage it takes by 20%.
+- **Quake:** a blow also hits the other creatures within about 1.75 blocks of the struck one for 70% of your attack damage and knocks them back.
+- **Pull:** a blow drags the other creatures within about 3.5 blocks of the struck one toward it.
+
+As the head of a [Pivot Mast](Pivot_Mast.md), the Death Scythe head saps what it strikes, the Great Hammer head smashes the creatures beside it for 4 damage each, and the Bonehead Hammer head smashes and pulls.
 
 ## Combat
 

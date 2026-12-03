@@ -20,6 +20,8 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 public record SwingStartPayload(String clip, int hand, float length, float upswing, String sound)
         implements CustomPacketPayload {
 
+    private static final float FULL_SWING = 0.9f;
+
     public static final Type<SwingStartPayload> TYPE = new Type<>(Feedback.id("swing_start"));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, SwingStartPayload> STREAM_CODEC = StreamCodec.composite(
@@ -40,6 +42,10 @@ public record SwingStartPayload(String clip, int hand, float length, float upswi
             if (!(context.player() instanceof ServerPlayer player) || !player.isAlive() || player.isSpectator())
                 return;
             io.github.soundgoodizerfan.feedback.combat.hit.MeleeSweep.swingBegan(player);
+            // Only a swing begun at full charge arms what a full swing does.
+            if (payload.hand() != 1 && player.getAttackStrengthScale(0.5f) >= FULL_SWING)
+                io.github.soundgoodizerfan.feedback.modular.trait.ModularTraits.swung(player,
+                        Math.round(Math.clamp(payload.length(), 1f, 100f) * Math.clamp(payload.upswing(), 0.05f, 0.95f)));
             PacketDistributor.sendToPlayersTrackingEntity(player, new SwingPlayPayload(player.getId(), payload.clip(),
                     payload.hand(), Math.clamp(payload.length(), 1f, 100f), Math.clamp(payload.upswing(), 0.05f, 0.95f),
                     payload.sound()));

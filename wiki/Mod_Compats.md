@@ -31,10 +31,10 @@ The mods Feedback works with, and what each one gives you. Each has its own page
 | [Deeper and Darker](Mod_Deeper_and_Darker.md) | Optional | Resonarium and Soul Crystal count as materials |
 | [Aether](Mod_Aether.md) | Optional | Zanite, Ambrosium and Gravitite count as materials; four relic sword blades; the Aether's air and temperature |
 | [Ars Nouveau](Mod_Ars_Nouveau.md) | Optional | Source Gauge, Spell Receiver and Source Hearth blocks, the Glyph of Gauge, rites from the Enchanting Apparatus, mage armor that counts as Ars's own |
-| [Iron's Spells 'n Spellbooks](Mod_Irons_Spells_n_Spellbooks.md) | Optional | Mana and spell-resistance armor linings, the Ward Gauge, staggered casters lose their cast, spell weapon blades, robes and armor sets that convert |
+| [Iron's Spells 'n Spellbooks](Mod_Irons_Spells_n_Spellbooks.md) | Optional | Mana and spell-resistance armor linings, the Ward Gauge, staggered casters lose their cast, spell weapon blades, relic weapon and armor parts, robes and armor sets that convert |
 | [Ars 'n Spells](Mod_Ars_n_Spells.md) | Optional | One mana pool shared by Ars Nouveau and Iron's Spells, which the linings and the Ward Gauge follow |
 | [Goety](Mod_Goety.md) | Optional | Soul Gauge and Soul Coil, soul-fed heat, dark alloy and black iron, Goety's rituals on Feedback blocks, relic weapons |
-| [Malum](Mod_Malum.md) | Optional | Soul-stained steel and the Soul Edge perk, nine spirit crystals as process additives, Soul Trigger, Spirit Gauge, relic weapons |
+| [Malum](Mod_Malum.md) | Optional | Soul-stained steel and the Soul Edge perk, nine spirit crystals as process additives, Soul Trigger, Spirit Gauge, two saps, relic weapons |
 | [Botania](Mod_Botania.md) | Optional | Mana Gauge, mana turned to current, set armor from Feedback parts, a Gaia spirit route, relic swords |
 | [Occultism](Mod_Occultism.md) | Optional | Iesnium and spirit crystal materials, the Bound Resonator, Binding Brazier, Matrix Tally, dowsing reach, the Fracture attunement |
 | [Apotheosis, Apothic Enchanting, Apothic Attributes and Apothic Spawners](Mod_Apotheosis.md) | Optional | The enchanting table reads Apothic room stats, the Raven Enchanting Table, an Infusion tab, rites for the Apothic enchantments, gun affixes, spawner harvest |

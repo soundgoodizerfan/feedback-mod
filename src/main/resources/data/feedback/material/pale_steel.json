@@ -96,9 +96,6 @@
   "accepts": {
     "sword": [
       "goety:fanged_dagger"
-    ],
-    "mace": [
-      "goety:great_hammer"
     ]
   }
 }

@@ -41,6 +41,10 @@ public interface ModularTrait {
     default void onAttack(LivingIncomingDamageEvent event, LivingEntity attacker, ItemStack weapon, Params params) {
     }
 
+    /** The wielder began a full swing with the item in the main hand (server); it lands {@code strikeTicks} from now, at something or at air. */
+    default void onSwing(net.minecraft.server.level.ServerPlayer player, ItemStack weapon, int strikeTicks, Params params) {
+    }
+
     /** The wielder swung at a block with the item held (server, fires as the swing starts and again while mining). */
     default void onGroundHit(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.LeftClickBlock event, Player player,
                              ItemStack weapon, Params params) {
