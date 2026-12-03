@@ -30,6 +30,12 @@
     }
   },
   "molten": {
+    "immiscible": [
+      "feedback:iron",
+      "feedback:cast_iron",
+      "feedback:wrought_iron",
+      "feedback:steel"
+    ],
     "viscosity": 1.25,
     "density": 1.58,
     "shear_thickening": 0

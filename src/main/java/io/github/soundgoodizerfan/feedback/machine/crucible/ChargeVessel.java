@@ -36,6 +36,9 @@ public interface ChargeVessel extends MoltenVessel {
 
     void sync();
 
+    /** The settled layers of a melt that stands in two or more, bottom first. */
+    java.util.List<io.github.soundgoodizerfan.feedback.process.AlloyMix.Layer> meltLayers();
+
     /** The block entity behind it, for reach checks and the level. */
     default BlockEntity entity() {
         return (BlockEntity) this;

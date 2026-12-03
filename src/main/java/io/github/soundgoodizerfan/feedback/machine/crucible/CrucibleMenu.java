@@ -43,6 +43,10 @@ public class CrucibleMenu extends AbstractContainerMenu {
     /** Charge slots on screen at once; more than this scroll. */
     public static final int VISIBLE_ROWS = 3, VISIBLE = VISIBLE_ROWS * 9;
 
+    /** Layers of a settled melt shown, bottom first; any above the last are not drawn. */
+    public static final int MAX_LAYERS = 4;
+    private static final int DATA = 3 + MAX_LAYERS * 2;
+
     private final Container container;
     private final ContainerData data;
     /** Each shown charge slot's temperature (see {@link LiveHeat}). */
@@ -73,7 +77,7 @@ public class CrucibleMenu extends AbstractContainerMenu {
 
     private static CrucibleMenu client(MenuType<?> type, int id, Inventory inventory, int total, int tankMb) {
         int shown = Math.min(total, VISIBLE);
-        return new CrucibleMenu(type, id, inventory, new SimpleContainer(shown), new SimpleContainerData(3),
+        return new CrucibleMenu(type, id, inventory, new SimpleContainer(shown), new SimpleContainerData(DATA),
                 new SimpleContainerData(shown), new SimpleContainerData(shown), DataSlot.standalone(), total, tankMb);
     }
 
@@ -85,6 +89,14 @@ public class CrucibleMenu extends AbstractContainerMenu {
         this(type, id, inventory, new View(crucible, row, Math.min(total, VISIBLE)), new ContainerData() {
             @Override
             public int get(int index) {
+                if (index >= 3) {
+                    var layers = crucible.meltLayers();
+                    int layer = (index - 3) / 2;
+                    if (layer >= layers.size())
+                        return 0;
+                    return (index - 3) % 2 == 0 ? layers.get(layer).amount()
+                            : BuiltInRegistries.FLUID.getId(layers.get(layer).fluid().getFluid());
+                }
                 return switch (index) {
                     case 0 -> Math.round(crucible.getTemperature().value());
                     case 1 -> crucible.getTank().getFluidAmount();
@@ -97,7 +109,7 @@ public class CrucibleMenu extends AbstractContainerMenu {
 
             @Override
             public int getCount() {
-                return 3;
+                return DATA;
             }
         }, perSlot(crucible, row, Math.min(total, VISIBLE), slot -> Math.round(crucible.slotTemperature(slot).value())),
                 perSlot(crucible, row, Math.min(total, VISIBLE), slot -> crucible.slotState(slot).ordinal()),
@@ -233,6 +245,16 @@ public class CrucibleMenu extends AbstractContainerMenu {
 
     public net.minecraft.world.level.material.Fluid tankFluid() {
         return BuiltInRegistries.FLUID.byId(data.get(2));
+    }
+
+    /** mB of settled layer {@code layer}, bottom first; 0 past the last, and for every one of a melt that is not layered. */
+    public int layerMb(int layer) {
+        return data.get(3 + layer * 2);
+    }
+
+    /** What settled layer {@code layer} pours as; the empty fluid for one no alloy names. */
+    public net.minecraft.world.level.material.Fluid layerFluid(int layer) {
+        return BuiltInRegistries.FLUID.byId(data.get(4 + layer * 2));
     }
 
     @Override

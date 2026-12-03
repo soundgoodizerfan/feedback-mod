@@ -131,6 +131,18 @@ public class CrucibleScreen extends SkinnedScreen<CrucibleMenu> {
         int colour = GlowColours.heated(IClientFluidTypeExtensions.of(fluid).getTintColor() & 0xFFFFFF, tu * HeatGlow.pulse()) | 0xFF000000;
         Gauge.of(() -> menu.tankMb() / (double) menu.tankCapacity()).liquid(menu::tankFluid).lead(() -> colour).vertical()
                 .render(graphics, skin, leftPos + CrucibleMenu.TANK_X, topPos + CrucibleMenu.gaugeY(menu.size()), CrucibleMenu.TANK_W, CrucibleMenu.GAUGE_H);
+        // A melt in layers: each drawn in its own colour, bottom first, over the gauge.
+        int floor = topPos + CrucibleMenu.gaugeY(menu.size()) + CrucibleMenu.GAUGE_H - 1, under = 0;
+        for (int layer = 0; layer < CrucibleMenu.MAX_LAYERS && menu.layerMb(layer) > 0; layer++) {
+            int from = Math.round((CrucibleMenu.GAUGE_H - 2) * under / (float) menu.tankCapacity());
+            under += menu.layerMb(layer);
+            int to = Math.min(CrucibleMenu.GAUGE_H - 2, Math.round((CrucibleMenu.GAUGE_H - 2) * under / (float) menu.tankCapacity()));
+            var metal = menu.layerFluid(layer);
+            int tint = metal == net.minecraft.world.level.material.Fluids.EMPTY ? 0x606060
+                    : IClientFluidTypeExtensions.of(metal).getTintColor() & 0xFFFFFF;
+            graphics.fill(leftPos + CrucibleMenu.TANK_X + 1, floor - to, leftPos + CrucibleMenu.TANK_X + CrucibleMenu.TANK_W - 1, floor - from,
+                    GlowColours.heated(tint, tu * HeatGlow.pulse()) | 0xFF000000);
+        }
         inventory(graphics, 8, CrucibleMenu.invY(menu.size()));
     }
 
@@ -148,7 +160,20 @@ public class CrucibleScreen extends SkinnedScreen<CrucibleMenu> {
             Component line = menu.tankMb() <= 0 ? Component.translatable("tooltip.feedback.crucible.empty")
                     : Component.translatable("tooltip.feedback.crucible.holds", new FluidStack(menu.tankFluid(), 1).getHoverName(),
                             String.format("%.1f", menu.tankMb() / 144f));
-            graphics.renderTooltip(font, List.of(line), Optional.empty(), mouseX, mouseY);
+            List<Component> lines = new java.util.ArrayList<>();
+            if (menu.layerMb(0) <= 0)
+                lines.add(line);
+            else {
+                lines.add(Component.translatable("tooltip.feedback.crucible.layers"));
+                for (int layer = CrucibleMenu.MAX_LAYERS - 1; layer >= 0; layer--)
+                    if (menu.layerMb(layer) > 0)
+                        lines.add(Component.translatable("tooltip.feedback.crucible.layer",
+                                menu.layerFluid(layer) == net.minecraft.world.level.material.Fluids.EMPTY
+                                        ? Component.translatable("tooltip.feedback.crucible.dross")
+                                        : new FluidStack(menu.layerFluid(layer), 1).getHoverName(),
+                                String.format("%.1f", menu.layerMb(layer) / 144f)));
+            }
+            graphics.renderComponentTooltip(font, lines, mouseX, mouseY);
         }
     }
 }

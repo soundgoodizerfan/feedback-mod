@@ -30,7 +30,11 @@ import net.neoforged.neoforge.fluids.FluidStack;
  * nothing can be poured out until the ratio is corrected. Correcting it is dilution (user ruling,
  * 2026-10-23): melt more of the missing metal in. A crucible already full of a bad mix spills its
  * own mix in proportion to make room, so the correcting metal is never turned away. There is still
- * no partial extraction of one metal.
+ * no partial extraction of one metal from a mix that dissolves in itself.
+ * <p>
+ * Metals that will not dissolve in each other ({@code molten.immiscible}) are the exception: a mix no
+ * row names that holds such a pair settles by density into layers ({@link #layers}), and a draw takes
+ * one layer.
  * <p>
  * Prior art: the "track several fluids by amount, resolve to one output fluid" shape is adapted
  * from TerraFirmaCraft's {@code FluidAlloy} (EUPL-1.2) -- see {@link Mixture.Range}'s doc for the
@@ -202,6 +206,112 @@ public final class AlloyMix {
             if (row.hasFluidResult() && (freeFall || !row.freeFall()) && row.matchesAmounts(byMaterial))
                 return new FluidStack(row.resultFluid().getFluid(), total);
         return FluidStack.EMPTY;
+    }
+
+    /** One settled layer: what it pours as (empty if no row names it), its volume, and what is in it. */
+    public record Layer(FluidStack fluid, AlloyMix part) {
+        public int amount() {
+            return part.amount();
+        }
+    }
+
+    /**
+     * The melt as it stands, bottom (densest) first. One layer unless no row names the whole, something can sink, and some pair in it is
+     * immiscible. Each metal, largest share first, joins the first layer holding nothing it refuses; suspended solids stay with the
+     * largest layer.
+     */
+    public List<Layer> layers(boolean freeFall) {
+        if (amount() <= 0)
+            return List.of();
+        FluidStack whole = resolve(freeFall);
+        if (freeFall || !whole.isEmpty() || content.size() < 2)
+            return List.of(new Layer(whole, this));
+        var materials = MaterialTable.get().materials();
+        List<Map.Entry<Fluid, Integer>> sorted = new ArrayList<>(content.entrySet());
+        sorted.sort(Comparator.comparingInt((Map.Entry<Fluid, Integer> e) -> -e.getValue()));
+        List<AlloyMix> parts = new ArrayList<>();
+        List<List<ResourceLocation>> held = new ArrayList<>();
+        for (var e : sorted) {
+            var id = Mixture.fluidMaterial(materials, e.getKey());
+            if (id.isEmpty())
+                return List.of(new Layer(whole, this));
+            int into = 0;
+            while (into < parts.size() && held.get(into).stream().anyMatch(other -> refuses(materials, id.get(), other)))
+                into++;
+            if (into == parts.size()) {
+                parts.add(new AlloyMix());
+                held.add(new ArrayList<>());
+            }
+            parts.get(into).add(e.getKey(), e.getValue());
+            held.get(into).add(id.get());
+        }
+        if (parts.size() < 2)
+            return List.of(new Layer(whole, this));
+        solids.forEach(parts.get(0)::addSolid);
+        parts.sort(Comparator.comparingDouble((AlloyMix p) -> -p.density(materials)));
+        return parts.stream().map(p -> new Layer(p.resolve(false), p)).toList();
+    }
+
+    private static boolean refuses(Map<ResourceLocation, Material> materials, ResourceLocation a, ResourceLocation b) {
+        Material first = materials.get(a), second = materials.get(b);
+        return first != null && first.molten().immiscible().contains(b) || second != null && second.molten().immiscible().contains(a);
+    }
+
+    private double density(Map<ResourceLocation, Material> materials) {
+        double mass = 0;
+        for (var e : content.entrySet()) {
+            Material m = Mixture.fluidMaterial(materials, e.getKey()).map(materials::get).orElse(null);
+            if (m != null)
+                mass += e.getValue() * (double) m.molten().density().orElse(m.density()).muPerMb();
+        }
+        return mass / Math.max(1, fluidAmount());
+    }
+
+    /** What an open pour takes: the top layer. */
+    public FluidStack top(boolean freeFall) {
+        List<Layer> layers = layers(freeFall);
+        if (layers.isEmpty())
+            return FluidStack.EMPTY;
+        Layer top = layers.get(layers.size() - 1);
+        return top.fluid().isEmpty() ? FluidStack.EMPTY : top.fluid().copyWithAmount(top.amount());
+    }
+
+    /** What an outlet {@code at} mB up from the floor takes: the layer standing there, the top one if the melt is lower than that. */
+    public FluidStack at(int at, boolean freeFall) {
+        int reached = 0;
+        for (Layer layer : layers(freeFall)) {
+            reached += layer.amount();
+            if (at < reached)
+                return layer.fluid().isEmpty() ? FluidStack.EMPTY : layer.fluid().copyWithAmount(layer.amount());
+        }
+        return top(freeFall);
+    }
+
+    /** Something drew {@code amount} of {@code drawn}: it leaves the layer that pours as that, or the whole melt if it is not layered. */
+    public void remove(Fluid drawn, int amount, boolean freeFall) {
+        List<Layer> layers = layers(freeFall);
+        if (layers.size() > 1)
+            for (Layer layer : layers)
+                if (layer.fluid().getFluid() == drawn) {
+                    AlloyMix part = layer.part();
+                    List<Fluid> metals = new ArrayList<>(part.content.keySet());
+                    List<ResourceLocation> grit = new ArrayList<>(part.solids.keySet());
+                    part.remove(amount);
+                    metals.forEach(f -> {
+                        if (part.content.containsKey(f))
+                            content.put(f, part.content.get(f));
+                        else
+                            content.remove(f);
+                    });
+                    grit.forEach(id -> {
+                        if (part.solids.containsKey(id))
+                            solids.put(id, part.solids.get(id));
+                        else
+                            solids.remove(id);
+                    });
+                    return;
+                }
+        remove(amount);
     }
 
     public void writeNbt(CompoundTag tag) {

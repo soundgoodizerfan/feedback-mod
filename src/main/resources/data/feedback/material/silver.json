@@ -26,6 +26,12 @@
     "abrasiveness": 0.0359
   },
   "molten": {
+    "immiscible": [
+      "feedback:iron",
+      "feedback:cast_iron",
+      "feedback:wrought_iron",
+      "feedback:steel"
+    ],
     "viscosity": 3.9,
     "density": 9.32,
     "shear_thickening": 0

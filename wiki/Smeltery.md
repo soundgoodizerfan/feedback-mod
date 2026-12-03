@@ -27,7 +27,7 @@ When the box is not whole, the controller does not run and Jade names what is mi
 
 ## Using it
 
-- **Right-click the controller with an empty hand** to open its screen, laid out like the [Crucible](Crucible.md#using-it): charge slots, a heat gauge and a tank gauge.
+- **Right-click the controller with an empty hand** to open its screen, laid out like the [Crucible](Crucible.md#using-it): charge slots, a heat gauge and a tank gauge. The tank gauge shows a [layered melt](Casting.md#layered-melts) the same way.
 - **Drop items into the open top** and they fall into free charge slots one at a time, then melt as they heat. Anything living that stands in the pit while it is hot and holds melt is burned.
 - Every interior cell holds **1296 mB** of melt (a block of metal), and every floor cell gives one charge slot.
 - The screen shows three rows of nine slots. With more slots than that, scroll the rows with the mouse wheel. Shift-clicking a stack fills free slots out of sight too.
@@ -58,6 +58,8 @@ Run hotter than that and the block wears and smokes. The weakest wall block glow
 ## Drain
 
 A **Smeltery Drain** is set into the wall like any wall block and offers the melt at its outer face. It counts as wall and does not limit the smeltery's temperature.
+
+From a [layered melt](Casting.md#layered-melts), a drain gives its faucet the layer standing level with the middle of the drain block. A drain above the surface gives the top layer. Set drains at different heights to tap different layers. An Unnamed mix at the drain's height pours nothing.
 
 ## Faucet
 
