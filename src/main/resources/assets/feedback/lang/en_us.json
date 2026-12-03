@@ -12112,5 +12112,7 @@
   "spell.feedback.anatomy.unknown": "%s tells you nothing",
   "spell.feedback.anatomy.of": "%s is %s",
   "spell.feedback.mark.set": "Marked",
-  "spell.feedback.mark.missing": "The mark leads nowhere"
+  "spell.feedback.mark.missing": "The mark leads nowhere",
+  "gun.feedback.spell.empty": "No spell inscribed",
+  "gun.feedback.spell.inscribed": "The inscribed spell"
 }
