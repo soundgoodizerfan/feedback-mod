@@ -148,7 +148,7 @@ final class BenchUses {
             out.add(pct("egun.lead", e.leadAmp()));
         out.add(pct("egun.loss", e.barrelLoss()));
         int ticks = e.chargeTicks();
-        out.add(num("egun.charge", ticks, ticks + " t (" + io.github.soundgoodizerfan.feedback.client.tooltip.Readout.number(ticks / FTuning.TICKS_PER_SECOND) + " s)"));
+        out.add(num("egun.charge", ticks, ticks + " t (" + BenchHost.get().number(ticks / FTuning.TICKS_PER_SECOND) + " s)"));
         out.add(round("egun.shots", e.shotsPerBattery()));
         if (e.coherence())
             out.add(round("egun.bounces", e.bouncesAgainst(ModularTuning.BLOCK_REFLECT_STONE)));
@@ -170,7 +170,7 @@ final class BenchUses {
                 float v = r.axis(p, name);
                 String unit = a.getValue().unit();
                 out.add(new Use(ModularMeasures.AXIS + name, Component.translatable("modular.feedback.axis." + name)
-                        .append(": " + PartPresenter.num(v) + (unit == null || unit.isEmpty() ? "" : " " + unit)), v));
+                        .append(": " + BenchHost.get().figure(v) + (unit == null || unit.isEmpty() ? "" : " " + unit)), v));
             }
         }
         return out;

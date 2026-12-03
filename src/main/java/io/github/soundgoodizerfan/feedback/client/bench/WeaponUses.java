@@ -9,7 +9,6 @@ import java.util.Map;
 import java.util.Optional;
 
 import io.github.soundgoodizerfan.feedback.client.bench.BenchUses.Use;
-import io.github.soundgoodizerfan.feedback.client.tooltip.Readout;
 import io.github.soundgoodizerfan.feedback.combat.parry.ParryStats;
 import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
@@ -45,7 +44,6 @@ import io.github.soundgoodizerfan.feedback.weapon.GunFigures;
 import io.github.soundgoodizerfan.feedback.weapon.GunSpec;
 import io.github.soundgoodizerfan.feedback.weapon.GunTuning;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
@@ -251,7 +249,7 @@ final class WeaponUses {
             out.add(new Use("charge.fuse", Component.translatable(ModularMeasures.langKey("charge.fuse"),
                     Component.translatable(ModularMeasures.langKey("charge.fuse") + ".impact")), 0f));
         else
-            out.add(num("charge.fuse", p.fuseTicks(), p.fuseTicks() + " t (" + Readout.number(p.fuseTicks() / FTuning.TICKS_PER_SECOND) + " s)"));
+            out.add(num("charge.fuse", p.fuseTicks(), p.fuseTicks() + " t (" + BenchHost.get().number(p.fuseTicks() / FTuning.TICKS_PER_SECOND) + " s)"));
         return out;
     }
 
@@ -270,13 +268,13 @@ final class WeaponUses {
         ModularDesign.Part facePart = d.part(t.primary());
         Material face = facePart == null ? null : mats.get(facePart.material());
         if (face != null) {
-            Level level = Minecraft.getInstance().level;
+            Level level = BenchHost.get().level();
             float ambient = AmbientTable.at(level).value();
             Optional<Float> stands = Grip.stands(face);
             // Capacity holds in full to SHIELD_SOFTEN_ONSET of the way from the room to the face's softening point (ShieldHeat.hold).
             if (stands.isPresent() && stands.get() > ambient)
                 out.add(num("shield.hot", ShieldHeat.holdsFullTo(ambient, stands.get(), sf.get(Fig.HARDNESS)),
-                        Readout.number(ShieldHeat.holdsFullTo(ambient, stands.get(), sf.get(Fig.HARDNESS)))));
+                        BenchHost.get().number(ShieldHeat.holdsFullTo(ambient, stands.get(), sf.get(Fig.HARDNESS)))));
             else
                 out.add(new Use("shield.hot", Component.translatable(ModularMeasures.langKey("shield.hot"),
                         Component.translatable(ModularMeasures.langKey("shield.hot") + ".never")), Float.MAX_VALUE));
@@ -340,10 +338,10 @@ final class WeaponUses {
         out.add(fixed("spoon.stir", bowlSize * ModularSpoon.shape(d, "stir"), "%.2f"));
         out.add(fixed("spoon.skim", bowlSize * ModularSpoon.shape(d, "scoop"), "%.2f"));
         ModularDesign.Part handle = d.part("S");
-        Level level = Minecraft.getInstance().level;
+        Level level = BenchHost.get().level();
         if (handle != null && level != null) {
             float hold = ModularSpoon.holdsTo(level, handle.material(), ModularSpoon.shape(d, "reach"));
-            out.add(num("spoon.hold", hold, Readout.number(hold)));
+            out.add(num("spoon.hold", hold, BenchHost.get().number(hold)));
         }
         return out;
     }
