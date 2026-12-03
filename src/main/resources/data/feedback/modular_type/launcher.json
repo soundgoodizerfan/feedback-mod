@@ -38,8 +38,7 @@
       "P": [
         "velocity",
         "mass"
-      ],
-      "x": {"name": "spell_core", "forms": ["spell_core"], "litres": 0.05, "layer": 5, "mount": "receiver"}
+      ]
     }
   },
   "required": [
@@ -203,7 +202,8 @@
       "litres": 0.02,
       "layer": 4,
       "mount": "receiver"
-    }
+    },
+    "x": {"name": "spell_core", "forms": ["spell_core"], "litres": 0.05, "layer": 5, "mount": "receiver"}
   },
   "patterns": [
     [

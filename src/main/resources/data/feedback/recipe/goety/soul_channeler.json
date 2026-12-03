@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    }
+  ],
+  "type": "goety:ritual",
+  "ritual_type": "goety:craft",
+  "craftType": "forge",
+  "activation_item": {
+    "item": "goety:empty_focus"
+  },
+  "soulCost": 40,
+  "duration": 20,
+  "ingredients": [
+    {
+      "item": "feedback:cursed_metal_plate"
+    },
+    {
+      "item": "feedback:cursed_metal_plate"
+    },
+    {
+      "item": "feedback:cursed_metal_fine_wire"
+    },
+    {
+      "item": "feedback:cursed_metal_fine_wire"
+    },
+    {
+      "item": "feedback:steel_plate"
+    },
+    {
+      "item": "goety:magic_emerald"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:soul_channeler"
+  }
+}
