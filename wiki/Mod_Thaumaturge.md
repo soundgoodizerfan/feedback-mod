@@ -84,6 +84,12 @@ Feedback's version of a [replaced vanilla block](Mod_Compats.md#vanilla-blocks-i
 - Research that asks for an enchanted book, such as one with Silk Touch, accepts a [Rite](Enchanting_Table.md#rites) of the matching attunement when its quality is high enough for the asked level. The research page shows that rite.
 - The golem press multiblock takes Feedback's [Anvil](Anvil.md) and a Feedback [Piston](Piston.md) facing up.
 
+## Heat and air
+
+- Thaumaturge's **Crucible** works over any [heat](Heat.md#fire-temperature) that reaches it and boils water (**100 Tu**). The **Thaumatorium** does the same with the heat that reaches its lower block.
+- **Nitor**, in any color, counts as an open fire under a [vessel](Heat.md#fire-temperature).
+- An **Arcane Bellows** facing a Feedback fire, such as a [Firebox](Firebox.md) or [furnace](Furnaces.md), blows about **10 mB** of [air](Powered_Bellows.md#what-air-does) a second into it.
+
 ## Essentia and thaumium
 
 With Thaumaturge installed, each of its 37 aspects is a separate crystal material named for the aspect, such as **Ignis Essentia**, with its own figures. Thaumaturge's essentia crystal of that aspect is its item. A compound aspect's figures sit between those of the two aspects that make it, with a few traits of its own.

@@ -11,6 +11,11 @@
 
 Goety's forge, magic and geoturgy rituals count Feedback's [furnaces](Furnaces.md), [Anvil](Anvil.md), [Enchanting Table](Enchanting_Table.md) and [Smithing Table](Smithing_Table.md) as the vanilla blocks they replace. A Feedback Anvil also counts as a vanilla anvil for the gravestone and for brew catalysts.
 
+## Heat
+
+- A **Witch's Cauldron** works over any [heat](Heat.md#fire-temperature) that reaches it and boils water (**100 Tu**).
+- A **Burrowing** spell with Burning (the **Heat** attunement) puts **900 Tu** on what it digs, and the drops come out hot. A drop that cooks or smelts into an item at that heat comes out as the product, and one whose [process](Heat.md#processes) is ruined by that heat comes out [ruined](Heat.md#failed-batches). Other drops keep their form, including ores that smelt into a molten metal.
+
 ## Materials and perks
 
 | Material | Used for | Perks |
