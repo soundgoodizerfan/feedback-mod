@@ -68,6 +68,7 @@ public class PressureVesselBlockEntity extends BlockEntity implements Blown, io.
     private static final String TEMPERATURE = "Temperature";
 
     private float amount;
+    private final io.github.soundgoodizerfan.feedback.machine.ShellFit hoop = new io.github.soundgoodizerfan.feedback.machine.ShellFit();
     /** What the shell was built to: the room inside (mB), and the pressures (Pu) it risks and gives way at. Baked by {@code ModularBake#tank}. */
     private float volume = PetrochemTuning.PRESSURE_VESSEL_VOLUME.value();
     private float danger = FluidTuning.PRESSURE_VESSEL_DANGER_PU.value();
@@ -100,7 +101,12 @@ public class PressureVesselBlockEntity extends BlockEntity implements Blown, io.
 
     @Override
     public Reach reach() {
-        return Reach.pressure(danger * io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.lines(condition));
+        return Reach.pressure(danger * lines());
+    }
+
+    /** What the lines are multiplied by now: the shell's condition, and any hoop on it. */
+    private float lines() {
+        return io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.lines(condition) * hoop.lines(design, temperature);
     }
 
     public void tickServer() {
@@ -120,7 +126,14 @@ public class PressureVesselBlockEntity extends BlockEntity implements Blown, io.
 
         canningTick();
 
-        float lines = io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.lines(condition);
+        if (level.getGameTime() % 20 == 0) {
+            float lost = hoop.work(design, temperature, getPressure().value() / (danger * lines()));
+            if (lost > 0f) {
+                condition = Math.max(io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.BOND_CONDITION_FLOOR, condition - lost);
+                setChanged();
+            }
+        }
+        float lines = lines();
         float before = condition;
         condition = io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.vessel(level, worldPosition, design, condition,
                 getPressure().value(), danger * lines, critical * lines);
@@ -269,6 +282,7 @@ public class PressureVesselBlockEntity extends BlockEntity implements Blown, io.
         if (state != null)
             readFigures(state);
         design = input.get(FModular.DESIGN.get());
+        hoop.set(input.get(FDataComponents.SHRINK_FIT.get()), input.get(FDataComponents.HEAT_CYCLE.get()));
         figures = input.get(FModular.FIGURES.get());
     }
 
@@ -276,6 +290,7 @@ public class PressureVesselBlockEntity extends BlockEntity implements Blown, io.
     protected void collectImplicitComponents(DataComponentMap.Builder components) {
         super.collectImplicitComponents(components);
         components.set(FDataComponents.PRESSURE_VESSEL.get(), writeFigures(new CompoundTag()));
+        hoop.collect(components);
         if (design != null)
             components.set(FModular.DESIGN.get(), design);
         if (figures != null)
@@ -287,6 +302,7 @@ public class PressureVesselBlockEntity extends BlockEntity implements Blown, io.
         super.saveAdditional(tag, registries);
         tag.putFloat(AMOUNT, amount);
         writeFigures(tag);
+        hoop.save(tag);
         RegistryOps<Tag> ops = registries.createSerializationContext(NbtOps.INSTANCE);
         if (design != null)
             ModularDesign.CODEC.encodeStart(ops, design).result().ifPresent(t -> tag.put("Design", t));
@@ -301,6 +317,7 @@ public class PressureVesselBlockEntity extends BlockEntity implements Blown, io.
         super.loadAdditional(tag, registries);
         amount = tag.getFloat(AMOUNT);
         readFigures(tag);
+        hoop.load(tag);
         RegistryOps<Tag> ops = registries.createSerializationContext(NbtOps.INSTANCE);
         design = tag.contains("Design") ? ModularDesign.CODEC.parse(ops, tag.get("Design")).result().orElse(null) : null;
         figures = tag.contains("Figures") ? ModularFigures.CODEC.parse(ops, tag.get("Figures")).result().orElse(null) : null;

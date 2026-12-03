@@ -96,6 +96,7 @@
     ]
   },
   "exclude": [
+    "hoop",
     "barrel_shroud",
     "bayonet",
     "bipod",

@@ -50,6 +50,7 @@
     "green_compact": "feedback:rare_earth_magnet_green_compact"
   },
   "exclude": [
+    "hoop",
     "block",
     "bullet",
     "case",

@@ -316,6 +316,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:alnico_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:alnico_large_shot": [
       {
         "amount": 1,
@@ -1024,6 +1038,12 @@
         "aspect": "thaumaturge:metallum"
       }
     ],
+    "feedback:aluminium_foam_hoop": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
     "feedback:aluminium_foam_large_shot": [
       {
         "amount": 1,
@@ -1185,6 +1205,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:lux"
+      }
+    ],
+    "feedback:aluminium_hoop": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 6,
         "aspect": "thaumaturge:lux"
       }
     ],
@@ -1527,6 +1561,24 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:aluminium_lead_hoop": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 3,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -2564,6 +2616,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:amethyst_bronze_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:amethyst_bronze_large_shot": [
       {
         "amount": 1,
@@ -3024,6 +3090,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:ancient_metal_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:ancient_metal_large_shot": [
       {
         "amount": 1,
@@ -3413,6 +3489,16 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:antimony_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:mortuus"
       }
     ],
@@ -4127,6 +4213,16 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:babbitt_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -4940,6 +5036,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:bell_metal_hoop": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:bell_metal_large_shot": [
       {
         "amount": 1,
@@ -5604,6 +5710,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:beryllium_copper_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:beryllium_copper_large_shot": [
       {
         "amount": 1,
@@ -6094,6 +6214,24 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:beryllium_hoop": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:beryllium_large_shot": [
       {
         "amount": 1,
@@ -6578,6 +6716,12 @@
         "aspect": "thaumaturge:metallum"
       }
     ],
+    "feedback:bismuth_hoop": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
     "feedback:bismuth_large_shot": [
       {
         "amount": 1,
@@ -6997,6 +7141,16 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:black_iron_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -7527,6 +7681,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:black_steel_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -8564,6 +8732,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:brass_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:brass_large_shot": [
       {
         "amount": 1,
@@ -9019,6 +9201,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:breeder_rod_hoop": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 9,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -9505,6 +9701,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:bronze_hoop": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -10098,6 +10308,20 @@
         "aspect": "thaumaturge:mortuus"
       }
     ],
+    "feedback:cadmium_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
     "feedback:cadmium_large_shot": [
       {
         "amount": 1,
@@ -10662,6 +10886,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:cast_iron_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:cast_iron_large_shot": [
       {
         "amount": 1,
@@ -11055,6 +11293,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cast_netherite_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -11655,6 +11907,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cermet_hoop": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -12476,6 +12742,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:chromium_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:chromium_large_shot": [
       {
         "amount": 1,
@@ -13107,6 +13383,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:cobalt_hoop": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -13814,6 +14104,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:constantan_hoop": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:constantan_large_shot": [
       {
         "amount": 1,
@@ -14233,6 +14533,16 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:potentia"
+      }
+    ],
+    "feedback:copper_hoop": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
         "aspect": "thaumaturge:potentia"
       }
     ],
@@ -14934,6 +15244,16 @@
         "aspect": "thaumaturge:potentia"
       }
     ],
+    "feedback:cthonic_gold_hoop": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:potentia"
+      }
+    ],
     "feedback:cthonic_gold_large_shot": [
       {
         "amount": 1,
@@ -15430,6 +15750,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:cupronickel_hoop": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:cupronickel_large_shot": [
       {
         "amount": 1,
@@ -15791,6 +16121,16 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:cursed_metal_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -16298,6 +16638,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:cursium_hoop": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:cursium_large_shot": [
       {
         "amount": 1,
@@ -16692,6 +17042,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:dark_alloy_hoop": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:dark_alloy_large_shot": [
       {
         "amount": 1,
@@ -17063,6 +17423,16 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:dark_metal_hoop": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -18030,6 +18400,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:duralumin_hoop": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:duralumin_large_shot": [
       {
         "amount": 1,
@@ -18686,6 +19070,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:electrum_hoop": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:electrum_large_shot": [
       {
         "amount": 1,
@@ -19119,6 +19517,16 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:elementium_hoop": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -19697,6 +20105,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:enriched_fuel_rod_hoop": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 9,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -20780,6 +21202,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:fuel_rod_hoop": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 9,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:fuel_rod_large_shot": [
       {
         "amount": 1,
@@ -21153,6 +21589,16 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:gaia_hoop": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -21750,6 +22196,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:galinstan_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:galinstan_large_shot": [
       {
         "amount": 1,
@@ -22183,6 +22643,16 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:lux"
+      }
+    ],
+    "feedback:gallium_hoop": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
         "aspect": "thaumaturge:lux"
       }
     ],
@@ -23000,6 +23470,16 @@
         "aspect": "thaumaturge:potentia"
       }
     ],
+    "feedback:gold_hoop": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:potentia"
+      }
+    ],
     "feedback:gold_large_shot": [
       {
         "amount": 1,
@@ -23510,6 +23990,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:gravitite_hoop": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:gravitite_large_shot": [
       {
         "amount": 1,
@@ -23998,6 +24488,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:hallowed_gold_hoop": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:hallowed_gold_large_shot": [
       {
         "amount": 1,
@@ -24392,6 +24892,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:hardened_high_speed_steel_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:hardened_high_speed_steel_large_shot": [
       {
         "amount": 1,
@@ -24771,6 +25285,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:hardened_steel_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -25378,6 +25906,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:high_speed_steel_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:high_speed_steel_large_shot": [
       {
         "amount": 1,
@@ -25862,6 +26404,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:iesnium_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:iesnium_large_shot": [
       {
         "amount": 1,
@@ -26305,6 +26857,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:ignitium_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ignis"
+      },
+      {
+        "amount": 10,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -26820,6 +27386,12 @@
         "aspect": "thaumaturge:metallum"
       }
     ],
+    "feedback:indium_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
     "feedback:indium_large_shot": [
       {
         "amount": 1,
@@ -27281,6 +27853,24 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:invar_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -28506,6 +29096,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:iron_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:iron_large_shot": [
       {
         "amount": 1,
@@ -29374,6 +29978,16 @@
         "aspect": "thaumaturge:mortuus"
       }
     ],
+    "feedback:lead_hoop": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
     "feedback:lead_large_shot": [
       {
         "amount": 1,
@@ -30025,6 +30639,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:lithium_hoop": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 5,
         "aspect": "thaumaturge:mortuus"
       }
     ],
@@ -30741,6 +31369,24 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ignis"
+      }
+    ],
+    "feedback:magnesium_hoop": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 10,
         "aspect": "thaumaturge:ignis"
       }
     ],
@@ -31522,6 +32168,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:malignant_pewter_hoop": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 9,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:malignant_pewter_large_shot": [
       {
         "amount": 1,
@@ -31910,6 +32566,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:manasteel_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:manasteel_large_shot": [
       {
         "amount": 1,
@@ -32274,6 +32940,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:manganese_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:manganese_large_shot": [
       {
         "amount": 1,
@@ -32585,6 +33261,16 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:manganese_steel_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 8,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -33124,6 +33810,20 @@
         "aspect": "thaumaturge:mortuus"
       }
     ],
+    "feedback:mercury_hoop": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
     "feedback:mercury_large_shot": [
       {
         "amount": 1,
@@ -33619,6 +34319,16 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:mithril_hoop": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -34385,6 +35095,24 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:molybdenum_hoop": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 6,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -35492,6 +36220,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:netherite_blend_hoop": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:netherite_blend_large_shot": [
       {
         "amount": 1,
@@ -35986,6 +36728,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:netherite_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:netherite_large_shot": [
       {
         "amount": 1,
@@ -36441,6 +37197,16 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:nichrome_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -36949,6 +37715,24 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:nickel_hoop": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -38120,6 +38904,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:pale_steel_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:pale_steel_large_shot": [
       {
         "amount": 1,
@@ -38563,6 +39357,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:palladium_hoop": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 3,
         "aspect": "thaumaturge:mortuus"
       }
     ],
@@ -39228,6 +40036,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:pewter_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:pewter_large_shot": [
       {
         "amount": 1,
@@ -39599,6 +40417,12 @@
     "feedback:platinum_hollow_point_bullet": [
       {
         "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:platinum_hoop": [
+      {
+        "amount": 10,
         "aspect": "thaumaturge:metallum"
       }
     ],
@@ -40120,6 +40944,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:plutonium_fuel_rod_hoop": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 9,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:plutonium_fuel_rod_large_shot": [
       {
         "amount": 1,
@@ -40341,6 +41179,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:plutonium_hoop": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 9,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -42907,6 +43759,24 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:redstone_chromium_hoop": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 9,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -45786,6 +46656,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:shakudo_hoop": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:shakudo_large_shot": [
       {
         "amount": 1,
@@ -46578,6 +47462,20 @@
         "aspect": "thaumaturge:lux"
       }
     ],
+    "feedback:silver_hoop": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:lux"
+      }
+    ],
     "feedback:silver_large_shot": [
       {
         "amount": 1,
@@ -47278,6 +48176,24 @@
         "aspect": "thaumaturge:mortuus"
       }
     ],
+    "feedback:sodium_hoop": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
     "feedback:sodium_large_shot": [
       {
         "amount": 1,
@@ -47760,6 +48676,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:solder_free_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:solder_free_ingot": [
       {
         "amount": 5,
@@ -48111,6 +49041,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:solder_leaded_hoop": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -48733,6 +49677,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:soul_stained_steel_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -49383,6 +50341,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:spent_fuel_rod_hoop": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 9,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -50178,6 +51150,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:stainless_steel_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:stainless_steel_large_shot": [
       {
         "amount": 1,
@@ -50654,6 +51636,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:steel_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:steel_large_shot": [
       {
         "amount": 1,
@@ -51087,6 +52083,16 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:stellite_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -52068,6 +53074,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:tempered_steel_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:tempered_steel_large_shot": [
       {
         "amount": 1,
@@ -52497,6 +53517,16 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:terrasteel_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -52947,6 +53977,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thauminite_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -53444,6 +54488,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_aer_hoop": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_aer_large_shot": [
       {
         "amount": 1,
@@ -53880,6 +54938,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:thaumium_alienis_hoop": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:thaumium_alienis_large_shot": [
       {
         "amount": 1,
@@ -54313,6 +55381,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_alkimia_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -54824,6 +55906,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_aqua_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_aqua_large_shot": [
       {
         "amount": 1,
@@ -55329,6 +56425,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_auram_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -55840,6 +56950,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_aversio_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_aversio_large_shot": [
       {
         "amount": 1,
@@ -56345,6 +57469,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_bestia_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -56895,6 +58033,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_cognitio_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -57545,6 +58697,24 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_desiderium_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -58246,6 +59416,24 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_exanimis_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_exanimis_large_shot": [
       {
         "amount": 1,
@@ -58826,6 +60014,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_fabrico_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_fabrico_large_shot": [
       {
         "amount": 1,
@@ -59390,6 +60592,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_gelum_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_gelum_large_shot": [
       {
         "amount": 1,
@@ -59926,6 +61142,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_herba_hoop": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_herba_large_shot": [
       {
         "amount": 1,
@@ -60192,6 +61422,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_humanus_birdshot": [
       {
         "amount": 1,
@@ -60445,6 +61689,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_humanus_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -60956,6 +62214,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_ignis_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_ignis_large_shot": [
       {
         "amount": 1,
@@ -61461,6 +62733,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_instrumentum_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -62058,6 +63344,24 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_lux_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_lux_large_shot": [
       {
         "amount": 1,
@@ -62635,6 +63939,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_machina_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -63229,6 +64547,24 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_metallum_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -63884,6 +65220,24 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_mortuus_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_mortuus_large_shot": [
       {
         "amount": 1,
@@ -64464,6 +65818,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_motus_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_motus_large_shot": [
       {
         "amount": 1,
@@ -64972,6 +66340,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_ordo_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_ordo_large_shot": [
       {
         "amount": 1,
@@ -65408,6 +66790,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:thaumium_perditio_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:thaumium_perditio_large_shot": [
       {
         "amount": 1,
@@ -65769,6 +67161,16 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:thaumium_permutatio_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -66305,6 +67707,24 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_potentia_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -66888,6 +68308,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_praecantatio_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_praecantatio_large_shot": [
       {
         "amount": 1,
@@ -67393,6 +68827,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_praemunio_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -67944,6 +69392,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:thaumium_sensus_hoop": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:thaumium_sensus_large_shot": [
       {
         "amount": 1,
@@ -68377,6 +69835,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_spiritus_hoop": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -68916,6 +70388,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_tenebrae_hoop": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_tenebrae_large_shot": [
       {
         "amount": 1,
@@ -69421,6 +70907,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_terra_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -69946,6 +71446,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_vacuos_hoop": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_vacuos_large_shot": [
       {
         "amount": 1,
@@ -70454,6 +71968,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_victus_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_victus_large_shot": [
       {
         "amount": 1,
@@ -70959,6 +72487,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_vinculum_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -71539,6 +73081,24 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_vitium_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -72194,6 +73754,24 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:thaumium_vitreus_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:lux"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:thaumium_vitreus_large_shot": [
       {
         "amount": 1,
@@ -72771,6 +74349,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:thaumium_volatus_hoop": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -73546,6 +75138,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:thorium_fuel_rod_hoop": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 9,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:thorium_fuel_rod_large_shot": [
       {
         "amount": 1,
@@ -73755,6 +75361,16 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:mortuus"
+      }
+    ],
+    "feedback:thorium_hoop": [
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:mortuus"
       }
     ],
@@ -74089,6 +75705,16 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:thorium_tungsten_hoop": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -74542,6 +76168,16 @@
         "aspect": "thaumaturge:lux"
       }
     ],
+    "feedback:tin_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:lux"
+      }
+    ],
     "feedback:tin_large_shot": [
       {
         "amount": 1,
@@ -74946,6 +76582,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:titanium_6al_4v_hoop": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:titanium_6al_4v_large_shot": [
       {
         "amount": 1,
@@ -75300,6 +76946,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:titanium_carbide_hoop": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:titanium_carbide_large_shot": [
       {
         "amount": 1,
@@ -75631,6 +77287,16 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:titanium_hoop": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 6,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -76558,6 +78224,16 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:tungsten_carbide_hoop": [
+      {
+        "amount": 8,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:tungsten_carbide_large_shot": [
       {
         "amount": 1,
@@ -76967,6 +78643,20 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:tungsten_hoop": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 10,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -77866,6 +79556,24 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:uranium_depleted_hoop": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:uranium_depleted_large_shot": [
       {
         "amount": 1,
@@ -78576,6 +80284,24 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:uranium_enriched_hoop": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:uranium_enriched_large_shot": [
       {
         "amount": 1,
@@ -79037,6 +80763,24 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
+    "feedback:uranium_hoop": [
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 2,
         "aspect": "thaumaturge:motus"
       }
     ],
@@ -79707,6 +81451,16 @@
       },
       {
         "amount": 1,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
+    "feedback:vanadium_hoop": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 4,
         "aspect": "thaumaturge:ordo"
       }
     ],
@@ -80664,6 +82418,24 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:witherite_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 7,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 10,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:witherite_large_shot": [
       {
         "amount": 1,
@@ -81440,6 +83212,20 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "feedback:woods_metal_hoop": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:mortuus"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:ordo"
+      }
+    ],
     "feedback:woods_metal_large_shot": [
       {
         "amount": 1,
@@ -81976,6 +83762,20 @@
         "aspect": "thaumaturge:motus"
       }
     ],
+    "feedback:wrought_iron_hoop": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:ordo"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:motus"
+      }
+    ],
     "feedback:wrought_iron_large_shot": [
       {
         "amount": 1,
@@ -82411,6 +84211,12 @@
     "feedback:zinc_hollow_point_bullet": [
       {
         "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:zinc_hoop": [
+      {
+        "amount": 5,
         "aspect": "thaumaturge:metallum"
       }
     ],

@@ -80,6 +80,10 @@ public final class ItemHeat {
 
     /** Stamp a stack as being at this temperature, now. */
     public static void set(ItemStack stack, Tu tu, Level level) {
+        // A two-metal join is worked by the swing, so it hears where the stack was before this stamp.
+        if (!level.isClientSide && stack.has(io.github.soundgoodizerfan.feedback.registry.FModular.DESIGN.get()))
+            io.github.soundgoodizerfan.feedback.modular.item.BondStrain.heated(stack,
+                    stack.has(FDataComponents.TEMPERATURE.get()) ? get(stack, level).value() : AmbientTable.at(level).value(), tu.value());
         if (tu.value() <= ThermalTuning.WARM_TU.value()) {
             clear(stack);
             return;

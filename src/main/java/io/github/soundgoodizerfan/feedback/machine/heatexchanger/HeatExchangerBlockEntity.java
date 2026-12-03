@@ -61,6 +61,8 @@ public class HeatExchangerBlockEntity extends BlockEntity implements io.github.s
     /** Tu between its two sides past which the wall takes thermal shock; condition lost per tick at one more such gap; the least it falls to. [OPEN] until played */
     private static final float SHOCK_TU = 600f, SHOCK_WEAR_PER_TICK = 0.0004f, CONDITION_FLOOR = 0.5f;
     private float condition = 1f;
+    /** The swing its core and fins are in. */
+    private final io.github.soundgoodizerfan.feedback.machine.ShellFit joint = new io.github.soundgoodizerfan.feedback.machine.ShellFit();
 
     @Override
     public float mendableCondition() {
@@ -77,18 +79,21 @@ public class HeatExchangerBlockEntity extends BlockEntity implements io.github.s
     protected void applyImplicitComponents(DataComponentInput input) {
         super.applyImplicitComponents(input);
         figures.set(input.get(FDataComponents.BLOCK_FIGURES.get()), input.get(FModular.DESIGN.get()), input.get(FModular.FIGURES.get()));
+        joint.set(null, input.get(FDataComponents.HEAT_CYCLE.get()));
     }
 
     @Override
     protected void collectImplicitComponents(net.minecraft.core.component.DataComponentMap.Builder components) {
         super.collectImplicitComponents(components);
         figures.collect(components);
+        joint.collect(components);
     }
 
     @Override
     protected void saveAdditional(net.minecraft.nbt.CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         figures.save(tag, registries);
+        joint.save(tag);
         tag.putFloat("Condition", condition);
     }
 
@@ -96,6 +101,7 @@ public class HeatExchangerBlockEntity extends BlockEntity implements io.github.s
     protected void loadAdditional(net.minecraft.nbt.CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         figures.load(tag, registries);
+        joint.load(tag);
         condition = tag.contains("Condition") ? tag.getFloat("Condition") : 1f;
     }
 
@@ -113,6 +119,14 @@ public class HeatExchangerBlockEntity extends BlockEntity implements io.github.s
             return;
         if (!(level.getBlockEntity(worldPosition.relative(axis.getOpposite())) instanceof ThermalBody b))
             return;
+
+        if (level.getGameTime() % 20 == 0 && condition > CONDITION_FLOOR) {
+            float lost = joint.work(figures.design(), (a.getTemperature().value() + b.getTemperature().value()) / 2f, 0f);
+            if (lost > 0f) {
+                condition = Math.max(CONDITION_FLOOR, condition - lost);
+                setChanged();
+            }
+        }
 
         // Thermal shock is misuse: a wall between two bodies further apart than it can take cracks a little each tick (never below the floor),
         // and a cracked wall passes less.

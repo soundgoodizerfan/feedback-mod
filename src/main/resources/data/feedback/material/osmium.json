@@ -42,6 +42,7 @@
     "mace": "minecraft:mace"
   },
   "exclude": [
+    "hoop",
     "barrel_shroud",
     "bayonet",
     "bipod",

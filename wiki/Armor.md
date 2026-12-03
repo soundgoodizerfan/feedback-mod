@@ -32,6 +32,8 @@ Shape the parts at a part bench like a plate: an **Armor Lining** (stuffing stoc
 
 The lining has a **thickness** axis (2 to 20 mm, aimed at 6): a thicker pad protects more, with less extra for each added millimeter, and weighs more. A soft foam such as aluminum foam pads by what it absorbs as it is crushed, so a lining of it protects about as well as a hard metal one. A lining of slime balls is soft under a slow push and stiffens against a fast blow, so it protects well for something so soft. Chestplates, helmets, leggings and boots take it.
 
+A rigid lining, such as a metal foam, whose expansion differs from the plate's [strains the joint](Heat.md#mismatched-joints) when the piece is heated.
+
 To take a lining or studs off, take the piece apart on the Repair tab and fit the rest again; a plain piece is worn as it is.
 
 ### Studs

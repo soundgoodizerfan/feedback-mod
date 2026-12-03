@@ -1,0 +1,7 @@
+{
+  "from": "pipe",
+  "to": "hoop",
+  "operation": "turn",
+  "base": 4,
+  "slope": 0.5
+}

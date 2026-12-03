@@ -122,6 +122,8 @@ public class EngineBlockEntity extends RotationNode implements Switchable, Analo
     private final FuelBlend fuel = new FuelBlend(this::setChanged);
     /** Fraction of as-built power left: knock wears it, to a floor. */
     private float condition = 1f;
+    /** The swing its block and head joint is in. */
+    private final io.github.soundgoodizerfan.feedback.machine.ShellFit joint = new io.github.soundgoodizerfan.feedback.machine.ShellFit();
     /** The plug's wear, 0 new to 1 spent; running in a vehicle wears it ({@link #wearPlug}). */
     private float plugWear;
     /** Ticks of a stumble left: a worn plug misses and gives no torque. */
@@ -281,6 +283,8 @@ public class EngineBlockEntity extends RotationNode implements Switchable, Analo
             meltTu = m.thermal().meltingPoint().map(t -> t.value()).orElse(Float.MAX_VALUE);
         }
         float service = serviceTu;
+        if (level.getGameTime() % 20 == 0)
+            condition = Math.max(VehicleTuning.ENGINE_CONDITION_FLOOR, condition - joint.work(build, temperature, 0f));
         if (seized && temperature < service) {
             seized = false;
             setChanged();
@@ -500,6 +504,7 @@ public class EngineBlockEntity extends RotationNode implements Switchable, Analo
         design = input.get(FVehicles.ENGINE_DESIGN.get());
         serviceTu = Float.NaN;
         build = input.get(io.github.soundgoodizerfan.feedback.registry.FModular.DESIGN.get());
+        joint.set(null, input.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.HEAT_CYCLE.get()));
         plugWear = input.getOrDefault(FVehicles.PLUG_WEAR.get(), 0f);
     }
 
@@ -510,6 +515,7 @@ public class EngineBlockEntity extends RotationNode implements Switchable, Analo
             components.set(FVehicles.ENGINE_DESIGN.get(), design);
         if (build != null)
             components.set(io.github.soundgoodizerfan.feedback.registry.FModular.DESIGN.get(), build);
+        joint.collect(components);
         if (plugWear > 0f)
             components.set(FVehicles.PLUG_WEAR.get(), plugWear);
     }
@@ -526,6 +532,7 @@ public class EngineBlockEntity extends RotationNode implements Switchable, Analo
         fittings.save(tag);
         tag.putFloat("Throttle", throttle);
         tag.putFloat("Condition", condition);
+        joint.save(tag);
         tag.putFloat("Temperature", temperature);
         tag.putBoolean("Seized", seized);
         tag.put("Coolant", coolant.writeToNBT(registries, new CompoundTag()));
@@ -545,6 +552,7 @@ public class EngineBlockEntity extends RotationNode implements Switchable, Analo
         running = tag.getBoolean("Running");
         fittings.load(tag, this);
         throttle = tag.contains("Throttle") ? tag.getFloat("Throttle") : 0;
+        joint.load(tag);
         condition = tag.contains("Condition") ? tag.getFloat("Condition") : 1f;
         temperature = tag.contains("Temperature") ? tag.getFloat("Temperature") : ThermalTuning.AMBIENT_TU.value();
         seized = tag.getBoolean("Seized");

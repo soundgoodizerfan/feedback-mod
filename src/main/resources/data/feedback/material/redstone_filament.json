@@ -6,6 +6,7 @@
     "textured"
   ],
   "exclude": [
+    "hoop",
     "string",
     "hollow_point_bullet",
     "sight",

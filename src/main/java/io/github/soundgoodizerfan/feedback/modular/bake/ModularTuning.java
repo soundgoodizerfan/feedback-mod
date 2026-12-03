@@ -1495,4 +1495,37 @@ public final class ModularTuning {
     public static final int RESPIRATOR_BASE_DURABILITY = 600;
     /** Placeholder. mB of air a tank mask draws each tick while the air outside is too thin. */
     public static final int RESPIRATOR_DRAW_MB_PER_TICK = 1;
+
+    // --- shrink fits and bonded joins ----------------------------------------------------------
+
+    /** Invented. The least interference strain at which a ring goes over a part: steel about 85 Tu above the room. */
+    public static final float SHRINK_MIN_STRAIN = 0.001f;
+    /** Invented. The interference at which a fit is as tight as it gets: steel about 500 Tu above the room. */
+    public static final float SHRINK_FULL_STRAIN = 0.006f;
+    /** Invented. A ring's yield strength at which its fit is halfway to what a very strong ring gives. */
+    public static final float SHRINK_HALF_YIELD = 8f;
+    /** Invented. Share a full hoop adds to a barrel's chamber rating. */
+    public static final float SHRINK_CHAMBER_GAIN = 0.4f;
+    /** Invented. Share a full hoop adds to a pressure shell's danger and critical lines. */
+    public static final float SHRINK_LINES_GAIN = 0.35f;
+    /** Invented. Litres of metal in a hoop, for what it adds to a gun's mass. */
+    public static final float SHRINK_RING_LITRES = 0.15f;
+    /** Invented. Share of a tool's wear a full collar turns away, and the share a wholly loose one adds. */
+    public static final float COLLAR_WEAR_SAVED = 0.4f, COLLAR_LOOSE_WEAR = 0.5f;
+    /** Invented. Tu over the haft's burning point per flaw a hot collar chars into it. */
+    public static final float COLLAR_CHAR_TU_PER_FLAW = 200f;
+    /** Invented. Share of a gun's condition a shot with a wholly loose hoop costs. */
+    public static final float SHRINK_LOOSE_SHOT_WEAR = 0.002f;
+    /** Invented. Share of the danger line above which a loose shell hoop works the shell, and the condition it costs a second there. */
+    public static final float SHRINK_LOOSE_LOAD = 0.5f, SHRINK_LOOSE_WEAR_PER_SECOND = 0.001f;
+    /** Invented. Strain a bonded join stands without harm: steel against aluminium about 200 Tu of swing. */
+    public static final float BOND_FREE_STRAIN = 0.0022f;
+    /** Invented. Share of condition lost per unit of strain past what a join stands: steel against aluminium over 600 Tu, about 3.5%. */
+    public static final float BOND_WEAR_PER_STRAIN = 8f;
+    /** Invented. How much faster a coat loses its share than a part its condition. */
+    public static final float BOND_COAT_SHARE = 3f;
+    /** Invented. Tu a join must fall from its peak before the next rise is a new swing. */
+    public static final float BOND_CYCLE_RESET_TU = 50f;
+    /** The condition a join's wear never takes an item under. */
+    public static final float BOND_CONDITION_FLOOR = 0.1f;
 }

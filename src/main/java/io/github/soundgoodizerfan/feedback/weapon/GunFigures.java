@@ -40,6 +40,14 @@ public record GunFigures(Pu peakPressure, Pu chamberRating, float muzzleSpeed, f
                          Mu projectileMass, Mu gunMass, float impulse, int cycleMs, float spreadDeg,
                          float kickDeg, float report, float heatFactor, float leakFactor) {
 
+    /** These figures with a hoop shrunk on the barrel: the chamber rating times {@code share}, {@code extraMass} kg more to carry. */
+    public GunFigures hooped(float share, float extraMass) {
+        if (share == 1f && extraMass == 0f)
+            return this;
+        return new GunFigures(peakPressure, new Pu(chamberRating.value() * share), muzzleSpeed, muzzleEnergy, projectileMass,
+                new Mu(gunMass.value() + extraMass), impulse, cycleMs, spreadDeg, kickDeg, report, heatFactor, leakFactor);
+    }
+
     /** The gun figures of a baked item, or null if it has none (a pick, or a gun not yet baked). A gun with no chamber (an electric gun) has a muzzle speed and no rating. */
     public static GunFigures of(ModularFigures f) {
         if (f == null || f.get(Fig.CHAMBER_RATING) <= 0 && f.get(Fig.MUZZLE_SPEED) <= 0)

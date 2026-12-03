@@ -35,6 +35,8 @@ The shell sets the pressure the boiler **risks letting go at** (its danger line)
 
 **Hoop bands** (rod) are an optional extra part. Bands round the shell raise the danger line.
 
+A [Hoop](Hoop.md) can be shrunk onto the boiler before it is placed. Bands whose expansion differs from the shell's [strain the joint](Heat.md#mismatched-joints) when it heats.
+
 ## Using it
 
 1. Put it on top of a [Firebox](Firebox.md), over lava, or on a [Heating Coil](Heating_Coil.md).

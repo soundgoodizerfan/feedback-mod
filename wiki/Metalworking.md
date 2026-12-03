@@ -75,7 +75,7 @@ The hammer is one of several. Each does a different action, and each makes a dif
 | [Draw Plate](Draw_Plate.md) in a Smithing Table or Anvil | drawing | rod → wire → fine wire; plate → case, by hand |
 | [Mold](Casting.md#molds) | casting | melt → rod, or any pressed form |
 | [Drill Press](Drill_Press.md) | drilling | plate → drilled plate → swarf; gun parts |
-| [Lathe](Lathe.md) | turning | rod → turned rod → swarf; thread rod → screw or machine bolt; plate → coin; grips; gun parts |
+| [Lathe](Lathe.md) | turning | rod → turned rod → swarf; thread rod → screw or machine bolt; plate → coin; pipe → [hoop](Hoop.md); grips; gun parts |
 | [Gear Cutter](Gear_Cutter.md) | cutting teeth | plate → cog; swarf |
 | [Grinding Wheel](Grinding_Wheel.md) | grinding | ingot → ground ingot → swarf; gun parts |
 
