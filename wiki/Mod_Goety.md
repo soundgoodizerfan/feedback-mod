@@ -18,7 +18,7 @@ Goety's forge, magic and geoturgy rituals count Feedback's [furnaces](Furnaces.m
 
 ## Cooking servants
 
-The Crusher Servant and the Vindicator Chef work at a [Campfire](Campfire.md), soul campfire, [Firebox](Firebox.md) or [Hearth](Hearth.md). Vanilla and Feedback furnaces are outside their work.
+The Crusher Servant and the Vindicator Chef work at a [Campfire](Campfire.md), soul campfire, Occultism's [Spirit Campfire](Mod_Occultism.md#spirit-campfire), [Firebox](Firebox.md) or [Hearth](Hearth.md). Vanilla and Feedback furnaces are outside their work.
 
 - They cook food, and work a [process](Heat.md#processes) that turns one item into one item with heat as its only condition. Processes that melt an item into a fluid are outside their work.
 - The fire's [temperature](Heat.md#fire-temperature) has to reach the process. An item the fire cannot reach comes back unchanged.
