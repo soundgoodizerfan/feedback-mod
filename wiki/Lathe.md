@@ -41,7 +41,7 @@ It keeps running after the rod is finished. Leave it and it cuts the rod away to
 It also turns [gun parts](Gun_Parts.md):
 
 - **Grips**: from an ingot of any gun metal, or from a **Stick** (wood), a **Bone** or **Bamboo**.
-- **Coil Springs**: wound from a wire (from the [Wire Drawer](Wire_Drawer.md)) of any metal. The metal sets the stiffness. [Clutches](Clutch.md), [Dampers](Damper.md), [Air Valves](Air_Valve.md), [Dispensers](Dropper_and_Dispenser.md) and [Magazines](Magazine.md) take one.
+- **Coil Springs**: wound from a wire (from the [Wire Drawer](Wire_Drawer.md)) of any metal. The metal sets the stiffness. [Clutches](Clutch.md), [Dampers](Damper.md), [Air Valves](Air_Valve.md), [Dispensers](Dropper_and_Dispenser.md), [Magazines](Magazine.md) and [suspension springs](Spring_Mount.md) take one.
 - **[Hoops](Hoop.md)**, from a metal pipe.
 - **Suppressors**, from a cylinder.
 - **Coins**, from a plate (the coin a [Coin flip](Skills.md) throws).
