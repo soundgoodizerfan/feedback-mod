@@ -1,6 +1,12 @@
 {
   "color": "#c9b04a",
   "kind": "crystal",
+  "exclude": [
+    "calcine"
+  ],
+  "traits": [
+    "refractory"
+  ],
   "abundance": 9,
   "hardness": 147,
   "density": 5.0,
@@ -31,6 +37,9 @@
   "forms": {
     "lump": "feedback:pyrite",
     "ore": "feedback:pyrite_ore"
+  },
+  "bears": {
+    "feedback:cast_iron": 0.4
   },
   "corrosion_resistance": 0.6,
   "toxicity": 0.2,

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-02T07:50:27.981790853	Loot Tables
+// 1.21.1	2026-12-02T20:46:00.204254817	Loot Tables
 3ec2d8235a145e9ecd4bc49404e31bff70407cfb data/feedback/loot_table/blocks/alnico_block.json
 7ceaa2b8bfe1b647eb0a2c985f24c7b8138994b8 data/feedback/loot_table/blocks/alnico_pipe.json
 3dbf826722fc8d036ed34e23303ae65d958687ca data/feedback/loot_table/blocks/alumina_deepslate_ore.json
@@ -35,7 +35,7 @@ d4a860e0cbdb10c6a8b7734599c5761412d8b3fa data/feedback/loot_table/blocks/beef_bl
 a71080f7f7ddbf455d182a0a7f7c513403b1aafe data/feedback/loot_table/blocks/bell_metal_block.json
 315f06412926837a5f8c82a00e59c909aa963cb4 data/feedback/loot_table/blocks/bell_metal_pipe.json
 debd5a09adb9fe038d000676b3a3e239747c3aa1 data/feedback/loot_table/blocks/beryl_deepslate_ore.json
-c4dbd2584ac79887760b6cea0cb022d61a232fde data/feedback/loot_table/blocks/beryl_loose_rock.json
+447692bf6d1663a814114d01f9409e93925615bb data/feedback/loot_table/blocks/beryl_loose_rock.json
 f9e6f14a6c893db85359330357678403d9fb2fad data/feedback/loot_table/blocks/beryl_ore.json
 90e31bb5ffd1fadcadd1bfbc8d0a0c408f07e715 data/feedback/loot_table/blocks/beryllium_block.json
 2b11cb4a5c18f760b56e29a567af28eddb9f0e58 data/feedback/loot_table/blocks/beryllium_copper_block.json
@@ -108,7 +108,7 @@ a6c43ac776914353055707b2b08c0162504ca4ef data/feedback/loot_table/blocks/dark_al
 3dc1507d5d6302ca0410f1bb6210af780097576d data/feedback/loot_table/blocks/dark_metal_pipe.json
 927dd2ccd3045d5d7b717efe14c7db66042c94cd data/feedback/loot_table/blocks/diamond_loose_rock.json
 728720119835dbe7b59d388abe8068aec3c4cb2e data/feedback/loot_table/blocks/dolomite_deepslate_ore.json
-dcf6ffe50d2e5277937e145281d689a3a5811732 data/feedback/loot_table/blocks/dolomite_loose_rock.json
+a348e8c7ad923e4cacac37156bb673a9a9c497f8 data/feedback/loot_table/blocks/dolomite_loose_rock.json
 a9ddf392b8569b19115df6e261fac1465a475380 data/feedback/loot_table/blocks/dolomite_ore.json
 9bd8c834ffed46693536ee825c5a5ba023a75fdd data/feedback/loot_table/blocks/duralumin_block.json
 1d99937ed3cc4b68443f988c53b70488eeaab25e data/feedback/loot_table/blocks/duralumin_pipe.json
@@ -151,7 +151,7 @@ bd2ee844e8c9e4ef5c8f2adf3e80584053bfaba6 data/feedback/loot_table/blocks/hardene
 9352893c40b04b43d94626023d7e55edbda131b9 data/feedback/loot_table/blocks/iesnium_pipe.json
 dfea9205448dab84f060506eca55ce9e2c4ac55a data/feedback/loot_table/blocks/ignitium_pipe.json
 e5d4740ee7613e5dd99d7b5b5da255e6e3015211 data/feedback/loot_table/blocks/ilmenite_deepslate_ore.json
-f0e5df7b9697c5e7e860d7204a15a613d1e7c1bc data/feedback/loot_table/blocks/ilmenite_loose_rock.json
+a96ecdc0169ebefc6a78db6f7138a6ff86f9322e data/feedback/loot_table/blocks/ilmenite_loose_rock.json
 02caf6ab108e0607360633277101895e6e4cf176 data/feedback/loot_table/blocks/ilmenite_ore.json
 e8c83f698d2f6e4e1d05c9768962d48daef94221 data/feedback/loot_table/blocks/indium_block.json
 80d5cdddaed1c4a7fb18ebf936ceeba17de6b3ae data/feedback/loot_table/blocks/indium_pipe.json
@@ -242,6 +242,7 @@ af4a60445fa5a265c8da36c979c528f0cb7a6ba0 data/feedback/loot_table/blocks/pork_bl
 3864399f6e9a73fc8b8a4888bdd6501cc922c940 data/feedback/loot_table/blocks/pufferfish_block.json
 60601035c1c949a68388862f5fa308c45e46ac39 data/feedback/loot_table/blocks/pvc_block.json
 c811d6513c9889ea6842897c314ca9bf6eb9930a data/feedback/loot_table/blocks/pvc_pipe.json
+d46ab5c787f4064680c8a910cf130f21b02bd4ba data/feedback/loot_table/blocks/pyrite_deepslate_ore.json
 a22a2d59cb7a7dfc15c61d5f8fd25a6f129b0b62 data/feedback/loot_table/blocks/pyrite_loose_rock.json
 7b32d7765586d6dcd818973cbe8e5adad5096dab data/feedback/loot_table/blocks/pyrolusite_deepslate_ore.json
 824cbf0fc4c61c773589cd5025f9ec4552e856d0 data/feedback/loot_table/blocks/pyrolusite_loose_rock.json

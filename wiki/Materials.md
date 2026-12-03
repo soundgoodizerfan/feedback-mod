@@ -580,11 +580,12 @@ Iridium is hard, brittle and gives off a toxic dust; rhenium is tough and more t
 
 ## Ore minerals
 
-Most ore minerals melt into the metal they carry the most of, and give more of it the further they are processed: crushed, separated into a concentrate, roasted and leached. **Ilmenite, dolomite and beryl are refractory**: they do not melt to metal, and their metal comes only from a reducing process ([Ore Processing](Ore_Processing.md#reducing-refractory-ores)). See [Ore Processing](Ore_Processing.md). Find them in [Ore Deposits](Ore_Deposits.md).
+Most ore minerals melt into the metal they carry the most of, and give more of it the further they are processed: crushed, separated into a concentrate, roasted and leached. **Ilmenite, dolomite, beryl and pyrite are refractory**: they do not melt to metal. Ilmenite, dolomite and beryl give metal by a [reducing process](Ore_Processing.md#reducing-refractory-ores), and pyrite by [roasting](Ore_Processing.md#roasting-sulfides). See [Ore Processing](Ore_Processing.md). Find them in [Ore Deposits](Ore_Deposits.md).
 
 | Mineral | Gives |
 | --- | --- |
 | Hematite, Limonite, Magnetite | Cast iron |
+| Pyrite | Cast iron (40%; roasted, not melted) |
 | Chalcopyrite, Malachite, Cuprite | Copper (chalcopyrite carries iron too) |
 | Sphalerite | Zinc |
 | Argentite | Silver |

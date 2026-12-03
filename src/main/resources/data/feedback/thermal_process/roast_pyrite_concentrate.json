@@ -1,0 +1,26 @@
+{
+  "inputs": [
+    {
+      "type": "feedback:material",
+      "material": "feedback:pyrite",
+      "forms": ["concentrate"]
+    }
+  ],
+  "min_temperature": 500,
+  "optimal_temperature": 700,
+  "max_temperature": 900,
+  "required_tpu": 200,
+  "result": {
+    "id": "minecraft:iron_nugget",
+    "count": 7
+  },
+  "reaction": {
+    "fluid_inputs": [],
+    "fluid_outputs": [
+      {
+        "fluid": "feedback:sulfur_dioxide",
+        "mb": 200
+      }
+    ]
+  }
+}

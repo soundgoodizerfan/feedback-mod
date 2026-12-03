@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-02T07:50:27.985942761	Tags for minecraft:item mod id feedback
+// 1.21.1	2026-12-02T20:46:00.210938649	Tags for minecraft:item mod id feedback
 3073a61ba898ee96262dfccbc399f1d5818039eb data/c/tags/item/birdshots/alnico.json
 574ad0a0f2ff288ea1128b7267ecde3cdd2af387 data/c/tags/item/birdshots/aluminium.json
 3b858b2b1f82950d60df7edc28f511d16bcaa4d0 data/c/tags/item/birdshots/aluminium_foam.json
@@ -801,6 +801,7 @@ c6c1db12f6ece4bd156ca844d3718f1c1dbcff53 data/c/tags/item/concentrates/lead.json
 a652cc35f80a2d13492f2683475ab16aab9fd57e data/c/tags/item/concentrates/molybdenite.json
 0ac3ff13b52aa90de431980f361b52c52939ad2c data/c/tags/item/concentrates/monazite.json
 2cea5c25b4ddce020d7162d85289a9eba92c3392 data/c/tags/item/concentrates/pentlandite.json
+d231b90bb63a5a8a8c2e0854cfd2122f37816c6e data/c/tags/item/concentrates/pyrite.json
 561690aea6331672e4ab3c124bca2813bd657be8 data/c/tags/item/concentrates/pyrolusite.json
 0d0bd88220031db7b52cb12c8d516a4c16a0054a data/c/tags/item/concentrates/rheniite.json
 41fec0144c98f28cab80577546c074c79fe1732b data/c/tags/item/concentrates/rusty_soil.json
@@ -844,6 +845,7 @@ a2491bfa8fbba293896b773798a15a4e3687774c data/c/tags/item/crushed/limonite.json
 2dfd4f35fc08ecedf229d1e246211d25e4f73196 data/c/tags/item/crushed/molybdenite.json
 09a3f8110f3920f353322520c674e474ce871efa data/c/tags/item/crushed/monazite.json
 e8cee02dd2e8863b1c1e7bec6e24980f96e0eb9b data/c/tags/item/crushed/pentlandite.json
+d5700a747b6fa4d7a8e4650226f615bb5534de18 data/c/tags/item/crushed/pyrite.json
 a78abf9e42290cee9317b3cc21ff870b0f38868f data/c/tags/item/crushed/pyrolusite.json
 4e3570da367c08090972da19420902a747ab7418 data/c/tags/item/crushed/rheniite.json
 2d3bf4fbdc2752887e5e95fbeff8371ddc69dc9d data/c/tags/item/crushed/rusty_soil.json
@@ -1420,6 +1422,7 @@ de3b7078535514eeabf8b9ad8d84a4a273cddcfc data/c/tags/item/deepslate_ores/lead.js
 5d50544cf491601614b73c8592b85730f3a3db1b data/c/tags/item/deepslate_ores/monazite.json
 87e596c8f4a07dabc7aac3a5387b78c0abcd80f2 data/c/tags/item/deepslate_ores/osmiridium.json
 5a1b1ac817681ebeb04c93c5c9efccc4861d201e data/c/tags/item/deepslate_ores/pentlandite.json
+a175833479e7c34b3657ea1f22da5b3c8c4801eb data/c/tags/item/deepslate_ores/pyrite.json
 ef8b405610ff0c6f5ae14a244f9ffa94f60a9a0d data/c/tags/item/deepslate_ores/pyrolusite.json
 e07078fe48a5544b13c1493d1ccb7690d56c2309 data/c/tags/item/deepslate_ores/redstone.json
 e16b05164f06c261c1a04fcbdecd20229c689203 data/c/tags/item/deepslate_ores/rheniite.json
@@ -6010,6 +6013,7 @@ a7e9c0d36f91443bdd782220b6d9ba8ef2c06101 data/c/tags/item/tailings/malachite.jso
 61c43ec7b8710a9c02482207fbb3824995940edc data/c/tags/item/tailings/molybdenite.json
 47b95898fa8203562a15f72d19b76f3351773793 data/c/tags/item/tailings/monazite.json
 f886ee59d536bef6eda4c6313069ed0bd2010053 data/c/tags/item/tailings/pentlandite.json
+9d4b4daff1bd500a26cc07d92d6fcc956e046e09 data/c/tags/item/tailings/pyrite.json
 44bb4787f8744cdde4f1f935ead1fdf2e10c6579 data/c/tags/item/tailings/pyrolusite.json
 2843896649a9e9035e12e6c5a22bb4fc250f97cd data/c/tags/item/tailings/rheniite.json
 42e9e39b8edce76bf4f60e08bd5724974b5cf2b6 data/c/tags/item/tailings/rusty_soil.json

@@ -3,7 +3,7 @@
     {
       "type": "feedback:material",
       "material": "feedback:pyrite",
-      "forms": ["lump", "ore", "deepslate_ore", "crushed", "dust", "concentrate"]
+      "forms": ["lump", "ore", "deepslate_ore"]
     }
   ],
   "min_temperature": 500,

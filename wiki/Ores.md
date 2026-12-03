@@ -1,6 +1,6 @@
 # Ores
 
-Every ore that bears a metal, the metal and share it carries, and where its veins lie. Sorted alphabetically by ore. Gems, coal, redstone, lapis, diamond and emerald are on [Ore Deposits](Ore_Deposits.md); the metal an ore gives depends on how far you process it ([Ore Processing](Ore_Processing.md)). Ilmenite, dolomite and beryl give metal by [reduction](Ore_Processing.md#reducing-refractory-ores) and cannot be melted to it.
+Every ore that bears a metal, the metal and share it carries, and where its veins lie. Sorted alphabetically by ore. Gems, coal, redstone, lapis, diamond and emerald are on [Ore Deposits](Ore_Deposits.md); the metal an ore gives depends on how far you process it ([Ore Processing](Ore_Processing.md)). Ilmenite, dolomite and beryl give metal by [reduction](Ore_Processing.md#reducing-refractory-ores) and pyrite by [roasting](Ore_Processing.md#roasting-sulfides); none of the four can be melted to it.
 
 The share is the part of the ore that is that metal. Depths are y levels. A province is a belt of the world where a group of ores lies together ([provinces](Ore_Deposits.md#rarity-provinces-and-companions)).
 
@@ -31,6 +31,7 @@ The share is the part of the ore that is that metal. Depths are y levels. A prov
 | Monazite | Thorium (50%) | Overworld, y -48 to 16, pegmatite field; the Nether, y 10 to 117, hot Nether belt; the End, y 0 to 80, in End stone |
 | Osmiridium | Osmium (50%), Iridium (50%) | Overworld: y 36 to 64, river placers; y -32 to 40, mafic complex; the acid-cloud world, y 20 to 90 ([The Gap](The_Gap.md#the-acid-cloud-world-by-rocket)) |
 | Pentlandite | Nickel (60%) | Overworld, y -32 to 40, mafic complex; the Nether, y 10 to 117, hot Nether belt |
+| Pyrite | Cast iron (40%), by roasting | Overworld, y -32 to 48, sulfide belt; the acid-cloud world, y 20 to 90 ([The Gap](The_Gap.md#the-acid-cloud-world-by-rocket)) |
 | Pyrolusite | Manganese (63%) | Overworld, y 0 to 64 |
 | Rheniite | Rhenium (57%) | The End, y 0 to 80, in End stone |
 | Sphalerite | Zinc (67%) | Overworld, y -32 to 48, sulfide belt |

@@ -4,7 +4,7 @@ Iron is the elemental metal, shown in the game as **Pure Iron**: magnetic, soft,
 
 ## Getting it
 
-- **Ore.** Iron Ore lies in the Overworld at y 80 to 384, y -24 to 56 and y -64 to 72. Hematite, limonite and magnetite are iron minerals ([Ores](Ores.md)).
+- **Ore.** Iron Ore lies in the Overworld at y 80 to 384, y -24 to 56 and y -64 to 72. Hematite, limonite and magnetite are iron minerals, and pyrite bears iron too ([Ores](Ores.md)).
 - **Smelting.** Raw iron, crushed ore, concentrate or dust with charcoal in a crucible between **1420 and 1650 Tu** gives an **Iron Ingot**, which is [cast iron](Materials.md#the-metals): hard and brittle. Held lower, the ore becomes a slag-filled bloom that is hammered into wrought iron ([Guide: Making Wrought Iron](Guide_Making_Wrought_Iron.md)). Roasting pyrite and sulfide concentrates leaves cast iron nuggets, the vanilla Iron Nugget ([Ore Processing](Ore_Processing.md)).
 - **Reducing ore.** Raw iron, crushed ore, concentrate or dust with **450 mB** of [hydrogen](Chemicals.md#hydrogen) in the [Reactor](Reactor.md), held between **500 and 1000 Tu** (best near 700), gives a **Pure Iron Ingot**. The ore stays solid.
 - **Decarburizing cast iron.** An Iron Ingot (cast iron) with **300 mB** of hydrogen between **800 and 1100 Tu** (best near 950) gives a Pure Iron Ingot. It is slow, and above **1150 Tu** the batch spoils into Burnt Iron.

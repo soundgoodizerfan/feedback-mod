@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-02T07:50:27.980196664	Tags for minecraft:block mod id feedback
+// 1.21.1	2026-12-02T20:46:00.202096006	Tags for minecraft:block mod id feedback
 5299fba2cf8a4d2241cff1374fa635c78187d415 data/c/tags/block/cobbles/deepslate.json
 e46c61e630c70c05b43ebfc298ed188210359830 data/c/tags/block/cobbles/stone.json
 ff5f6a7fd186e4aca55ed7b60721a78c9241c219 data/c/tags/block/deepslate_ores/alumina.json
@@ -35,6 +35,7 @@ de3b7078535514eeabf8b9ad8d84a4a273cddcfc data/c/tags/block/deepslate_ores/lead.j
 5d50544cf491601614b73c8592b85730f3a3db1b data/c/tags/block/deepslate_ores/monazite.json
 87e596c8f4a07dabc7aac3a5387b78c0abcd80f2 data/c/tags/block/deepslate_ores/osmiridium.json
 5a1b1ac817681ebeb04c93c5c9efccc4861d201e data/c/tags/block/deepslate_ores/pentlandite.json
+a175833479e7c34b3657ea1f22da5b3c8c4801eb data/c/tags/block/deepslate_ores/pyrite.json
 ef8b405610ff0c6f5ae14a244f9ffa94f60a9a0d data/c/tags/block/deepslate_ores/pyrolusite.json
 e07078fe48a5544b13c1493d1ccb7690d56c2309 data/c/tags/block/deepslate_ores/redstone.json
 e16b05164f06c261c1a04fcbdecd20229c689203 data/c/tags/block/deepslate_ores/rheniite.json
@@ -113,7 +114,7 @@ d181f4e2cccf9cef013cdb8aa9e684b6db05ebc1 data/c/tags/block/loose_rocks/vanadinit
 2a857f48a6e29385a571d1be31dffbd1b2b84381 data/c/tags/block/loose_rocks/wolframite.json
 4a5f46865d597c2969f3ae62f932a037bb38220a data/c/tags/block/loose_rocks/zanite.json
 32e28512c91d3d7ab91d7b6f219dbd5da63654ad data/c/tags/block/loose_rocks/zinc.json
-7c6c0e8d199b4cabb4696da9c32cf22182120c15 data/c/tags/block/ores.json
+4832925b635c7de1787f08f6b435f5d80c6ebfc6 data/c/tags/block/ores.json
 35b1bc8d435c581a85001ba42a2bd4d9d99daccc data/c/tags/block/ores/alumina.json
 eff38d86e41cb6a657da04d366a61091921cddd4 data/c/tags/block/ores/argentite.json
 853e8786b8c8563da9edc9aee62a91fb2ad75fa1 data/c/tags/block/ores/bauxite.json
@@ -521,9 +522,9 @@ f0e6e7fd112e766051ef90ca812d1f29e8e55368 data/c/tags/block/storage_blocks/vanadi
 c016534bf9f686d2ba69af6073c4afd3873598ad data/feedback/tags/block/mineable/wrench.json
 8c6b63e6e4f6d43c8631cf64cc020c83b6a6f4f6 data/minecraft/tags/block/mineable/axe.json
 a45842e11a0f307ad8ba6b6b9af3cf1f17e5e45b data/minecraft/tags/block/mineable/hoe.json
-6912cf8260c340c033c661468833ca9cb7e6c9ae data/minecraft/tags/block/mineable/pickaxe.json
+5e1d4e7dd1165b76c4e209fb2244010b948d772d data/minecraft/tags/block/mineable/pickaxe.json
 4235450e5097f0c7782fed14e4bbf531f356af41 data/minecraft/tags/block/mineable/shovel.json
 ae9427d3f6cf27d8eb095f5fa284df1b89372e2b data/minecraft/tags/block/needs_iron_tool.json
-eb145d98287725b4a08c2a8cbf14033fa5e05bde data/minecraft/tags/block/needs_stone_tool.json
+a359b5f9f01dc39ccdf7fea3b2dd9113a12b64ac data/minecraft/tags/block/needs_stone_tool.json
 a17225ebd73d5184c9140fe980fb0e3d2b3a02f6 data/thaumaturge/tags/block/portable_hole_blacklist.json
 a17225ebd73d5184c9140fe980fb0e3d2b3a02f6 data/thaumaturge/tags/block/taint_conversion_immune.json
