@@ -24,6 +24,7 @@
     "thaumaturge.ThaumatoriumHeatMixin",
     "goety.BrewCatalystMixin",
     "goety.GravestoneAnvilMixin",
+    "lso.ThermalBlockEntityMixin",
     "malum.FurnaceRiteMixin",
     "botania.ManaEnchanterMixin",
     "botania.MoltenCoreRodMixin",

@@ -34,4 +34,10 @@ public final class ForeignHeatTuning {
 
     /** Placeholder (invented). The heat the Artifacts Pickaxe Heater puts on a mined ore's drop. */
     public static final Tu PICKAXE_HEATER_TU = new Tu(900f);
+
+    /** Placeholder (invented). The temperature a running Legendary Survival Overhaul Heater holds: weak heat. */
+    public static final Tu LSO_HEATER_TU = new Tu(200f);
+
+    /** Placeholder (invented). How far below the room a running Legendary Survival Overhaul Cooler holds, in Tu. */
+    public static final float LSO_COOLER_DROP_TU = 30f;
 }
