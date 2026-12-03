@@ -36,6 +36,8 @@ public final class IronsApi {
         IronsSchool.register(modBus);
         IronsSpells.register(modBus);
         IronsSpellGun.init();
+        IronsItems.register(modBus);
+        IronsStaff.init();
         NeoForge.EVENT_BUS.addListener(IronsApi::preCast);
         NeoForge.EVENT_BUS.addListener(IronsApi::tick);
         IronsRelics.init();

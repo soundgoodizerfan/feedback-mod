@@ -223,6 +223,20 @@ public final class Radiation {
         return total + rateAt(level, player.blockPosition(), materials);
     }
 
+    /** The density a modular piece's radiation-weave linings add to its shielding. */
+    private static float linings(ItemStack worn, Map<ResourceLocation, Material> materials) {
+        var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(worn);
+        if (design == null)
+            return 0f;
+        float density = 0f;
+        for (var part : design.parts()) {
+            Material m = materials.get(part.material());
+            if (m != null && m.perks().containsKey(Material.Perk.NUCLEAR_WEAVE))
+                density += m.density().muPerMb();
+        }
+        return density;
+    }
+
     /** What the armour lets through, 0 to 1: dense worn material in the four slots. */
     public static float shield(LivingEntity wearer, Map<ResourceLocation, Material> materials) {
         float density = 0f;
@@ -231,7 +245,7 @@ public final class Radiation {
                 continue;
             ItemStack worn = wearer.getItemBySlot(slot);
             if (!worn.isEmpty())
-                density += Material.find(materials, worn).map(l -> l.material().density().muPerMb()).orElse(0f);
+                density += Material.find(materials, worn).map(l -> l.material().density().muPerMb()).orElse(0f) + linings(worn, materials);
         }
         return 1f / (1f + HazardTuning.RAD_SHIELD_GAIN * density / 4f / 10f);
     }

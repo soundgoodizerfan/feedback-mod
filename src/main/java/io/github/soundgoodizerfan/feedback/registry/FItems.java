@@ -215,6 +215,9 @@ public class FItems {
     /** A drum, crank and frame: the grapple's winch fitting (a faster reel). */
     public static final DeferredItem<Item> GRAPPLE_WINCH = ITEMS.registerSimpleItem("grapple_winch");
 
+    /** Arcane cloth quilted over lead foil: the nuclear caster's lining ({@code material/radiation_lined_cloth}). Hidden without Iron's. */
+    public static final DeferredItem<Item> RADIATION_LINED_CLOTH = ITEMS.registerSimpleItem("radiation_lined_cloth");
+
     /** Crystal plate on a metal backing, hung in the electrolytic cell to read the deposit. */
     public static final DeferredItem<Item> MASS_PROBE = ITEMS.register("mass_probe",
             () -> new io.github.soundgoodizerfan.feedback.item.MassProbeItem(new Item.Properties().stacksTo(1)));
