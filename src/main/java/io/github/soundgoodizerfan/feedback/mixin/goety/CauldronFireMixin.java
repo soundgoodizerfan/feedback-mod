@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.mixin.goety;
 
-import io.github.soundgoodizerfan.feedback.compat.goety.SoulCoilBlockEntity;
+import io.github.soundgoodizerfan.feedback.compat.ForeignHeat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -15,10 +15,10 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * The Witch's Cauldron tests the block below it for fire (a fire block, lava, magma or a lit campfire) by class. A lit Soul Coil there
- * counts as fire too, so the coil heats the cauldron as it heats a vessel.
+ * The Witch's Cauldron asks the block below it for fire by class. Here the temperature that reaches it answers instead: it works over
+ * anything that boils water.
  *
- * <p>Taken from Goety (MIT part): the private method name {@code checkFire} as an injection point. Rejected: its code.
+ * <p>Taken from Goety (MIT part): the private method name {@code checkFire} as an injection point. Rejected: its block class test.
  */
 @Pseudo
 @Mixin(targets = "com.Polarice3.Goety.common.blocks.entities.BrewCauldronBlockEntity", remap = false)
@@ -29,9 +29,11 @@ public abstract class CauldronFireMixin extends BlockEntity {
     }
 
     @Inject(method = "checkFire", at = @At("HEAD"), cancellable = true, require = 0)
-    private void feedback$soulCoil(CallbackInfoReturnable<Boolean> cir) {
+    private void feedback$boils(CallbackInfoReturnable<Boolean> cir) {
         Level level = getLevel();
-        if (level != null && level.getBlockEntity(getBlockPos().below()) instanceof SoulCoilBlockEntity coil && coil.lit())
-            cir.setReturnValue(true);
+        if (level != null) {
+            ForeignHeat.took("Goety Witch's Cauldron");
+            cir.setReturnValue(ForeignHeat.boils(level, getBlockPos()));
+        }
     }
 }
