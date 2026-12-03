@@ -1,6 +1,16 @@
 {
-  "parent": "item/handheld",
+  "parent": "builtin/entity",
+  "gui_light": "front",
   "textures": {
-    "layer0": "minecraft:item/blaze_rod"
+    "particle": "minecraft:block/oak_planks"
+  },
+  "display": {
+    "thirdperson_righthand": {"translation": [0, 3, 1.25]},
+    "thirdperson_lefthand": {"translation": [0, 3, 1.25]},
+    "firstperson_righthand": {"translation": [1.5, 0, -2.75]},
+    "firstperson_lefthand": {"translation": [1.5, 0, -2.75]},
+    "ground": {"translation": [0, 9.5, 0], "scale": [0.5, 0.5, 0.5]},
+    "gui": {"rotation": [-13, 128, 65], "scale": [0.75, 0.75, 0.75]},
+    "fixed": {"translation": [0, 1.75, -0.75], "scale": [0.55, 0.55, 0.55]}
   }
 }

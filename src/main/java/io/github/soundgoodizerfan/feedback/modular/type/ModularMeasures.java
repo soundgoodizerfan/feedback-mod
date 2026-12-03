@@ -51,7 +51,12 @@ public final class ModularMeasures {
             "suit.feeds", "suit.optic", "suit.spring", "suit.actuator", "suit.tread", "suit.filter", "suit.thermal", "suit.thruster", "suit.plate", "suit.coil", "suit.dispenser", "suit.cost", "suit.abilities",
             "robot.speed", "robot.dig", "robot.lift", "robot.step", "robot.drift", "robot.cards", "robot.sense", "robot.places", "robot.leash",
             "pack.free", "pack.fire", "resp.airtime", "resp.filtertime", "bed.heal", "bed.nights",
-            "dish.buffs", "dish.eat", "dish.seal", "dish.spill");
+            "dish.buffs", "dish.eat", "dish.seal", "dish.spill",
+            // spellbooks and staves (client/bench/MagicUses)
+            "magic.slots", "magic.most", "magic.mana", "magic.regen", "magic.cooldown", "magic.cast", "magic.walk",
+            "magic.power", "magic.resist", "magic.ward", "magic.summon", "magic.damage", "magic.swing", "magic.reach", "magic.focus",
+            "magic.fire", "magic.ice", "magic.lightning", "magic.holy", "magic.ender", "magic.blood",
+            "magic.evocation", "magic.nature", "magic.eldritch", "magic.nuclear");
 
     /** The numbers {@code client/bench/MachineUses} works out from a machine part's figures (derived: nothing is baked for them). */
     public static final Set<String> MACHINE_USES = Set.of(
