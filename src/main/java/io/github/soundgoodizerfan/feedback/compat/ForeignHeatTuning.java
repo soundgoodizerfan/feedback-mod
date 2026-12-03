@@ -25,4 +25,10 @@ public final class ForeignHeatTuning {
 
     /** Placeholder (invented). The heat Malum's Rite of Smelting puts on a block. */
     public static final Tu SMELTING_RITE_TU = new Tu(1000f);
+
+    /** Placeholder (invented). The hottest each rank of Occultism smelter spirit works: Foliot, Djinni, Afrit, Marid. */
+    public static final Tu FOLIOT_SMELT_TU = new Tu(700f);
+    public static final Tu DJINNI_SMELT_TU = new Tu(1100f);
+    public static final Tu AFRIT_SMELT_TU = new Tu(1500f);
+    public static final Tu MARID_SMELT_TU = new Tu(1900f);
 }

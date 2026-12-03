@@ -28,6 +28,7 @@
     "botania.MoltenCoreRodMixin",
     "goety.BurrowingHeatMixin",
     "malum.SmeltingRiteMixin",
+    "occultism.SmelterJobMixin",
     "botania.ManatideBellowsMixin",
     "thaumaturge.ArcaneBellowsMixin"
   ],
