@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/pure_iron"
+    },
+    "R": {
+      "tag": "c:rods/pure_iron"
+    }
+  },
+  "pattern": [
+    "RPR",
+    "P P",
+    "RPR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:iron_machine_casing"
+  }
+}

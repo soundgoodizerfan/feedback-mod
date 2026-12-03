@@ -151,6 +151,11 @@ public class CohererBlockEntity extends SparkDetectorBlockEntity implements Swit
 
 
     @Override
+    public float figure(io.github.soundgoodizerfan.feedback.instrument.Quantity quantity) {
+        return quantity == io.github.soundgoodizerfan.feedback.instrument.Quantity.CONDITION ? condition : Float.NaN;
+    }
+
+    @Override
     public void test(io.github.soundgoodizerfan.feedback.instrument.Instrument tester, java.util.function.Consumer<net.minecraft.network.chat.Component> out) {
         out.accept(net.minecraft.network.chat.Component.translatable(fused ? "feedback.test.fused" : welded ? "feedback.test.welded" : "feedback.test.open"));
         out.accept(io.github.soundgoodizerfan.feedback.instrument.Testable.condition(tester, condition));

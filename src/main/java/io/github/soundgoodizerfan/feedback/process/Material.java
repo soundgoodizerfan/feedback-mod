@@ -1183,7 +1183,8 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
     public Set<String> generated(Map<String, FormType> types) {
         Set<String> out = new TreeSet<>();
         types.forEach((form, type) -> {
-            if (type.appliesTo(this) && !forms.containsKey(form) && !exclude.contains(form))
+            if (type.appliesTo(this) && !forms.containsKey(form) && !exclude.contains(form)
+                    && type.needs().stream().allMatch(needed -> forms.containsKey(needed) || !exclude.contains(needed)))
                 out.add(form);
         });
         return out;

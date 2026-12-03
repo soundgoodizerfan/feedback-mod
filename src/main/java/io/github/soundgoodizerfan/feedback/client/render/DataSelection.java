@@ -65,7 +65,10 @@ public final class DataSelection {
             BlockEntity be = mc.level.getBlockEntity(hit.getBlockPos());
             Direction side = hit.getDirection();
             DataNodeRef aimed = null;
-            if (be instanceof DataNode node)
+            var mounted = io.github.soundgoodizerfan.feedback.fitting.mount.InstrumentStore.get(mc.level, hit.getBlockPos(), side);
+            if (mounted != null)
+                aimed = mounted.getNodeRef();
+            else if (be instanceof DataNode node)
                 aimed = node.getNodeRef();
             else if (be instanceof Fittable fittable && fittable.getSidedFitting(side) instanceof DataNode node)
                 aimed = node.getNodeRef();

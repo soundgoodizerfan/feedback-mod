@@ -1,0 +1,41 @@
+{
+  "type": "feedback:engineering",
+  "key": {
+    "P": {
+      "item": "feedback:steel_plate"
+    },
+    "L": {
+      "item": "feedback:optical_glass_lens"
+    },
+    "V": {
+      "item": "feedback:glass_tubing"
+    },
+    "C": {
+      "tag": "feedback:circuits"
+    }
+  },
+  "pattern": [
+    "PLP",
+    " V ",
+    " C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:strobe_tachometer"
+  },
+  "tool": [
+    {
+      "ability": "feedback:driver",
+      "wear": 1
+    }
+  ],
+  "fasteners": {
+    "count": 2,
+    "floor": 1,
+    "forms": [
+      "screw"
+    ]
+  },
+  "school": "electrical:4",
+  "carries_circuit": true
+}

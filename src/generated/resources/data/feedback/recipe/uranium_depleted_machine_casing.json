@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/uranium_depleted"
+    },
+    "R": {
+      "tag": "c:rods/uranium_depleted"
+    }
+  },
+  "pattern": [
+    "RPR",
+    "P P",
+    "RPR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:uranium_depleted_machine_casing"
+  }
+}

@@ -24,7 +24,6 @@ import io.github.soundgoodizerfan.feedback.fitting.Fittable;
 import io.github.soundgoodizerfan.feedback.fitting.SensorFitting;
 import io.github.soundgoodizerfan.feedback.fitting.SidedFitting;
 import io.github.soundgoodizerfan.feedback.fitting.UpgradeFitting;
-import io.github.soundgoodizerfan.feedback.fitting.sensor.TemperatureSensorFitting;
 import io.github.soundgoodizerfan.feedback.fitting.upgrade.RefractoryLiningFitting;
 import io.github.soundgoodizerfan.feedback.machine.damper.DamperBlockEntity;
 import io.github.soundgoodizerfan.feedback.process.AlloyMix;

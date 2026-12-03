@@ -24,7 +24,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * pair of contacts on its other faces. The magnet's field, not any wire, moves the armature --
  * the relay does not join the magnet's run ({@link #joins}), so a small coil current switches a
  * run the coil is not part of. That is the bridge: a coil run can be a detector's output, a
- * current sensor's run or a breaker a controller switches, and the contacts carry the run that
+ * galvanometer's run or a breaker a controller switches, and the contacts carry the run that
  * does the work.
  *
  * <h2>Switching</h2>
@@ -106,6 +106,11 @@ public class RelayBlockEntity extends ElectricNode implements Wearing, io.github
     public void corrode(float amount) {
         condition = Math.max(ElectricMachineTuning.RELAY_CONDITION_FLOOR, condition - amount);
         setChanged();
+    }
+
+    @Override
+    public float figure(io.github.soundgoodizerfan.feedback.instrument.Quantity quantity) {
+        return quantity == io.github.soundgoodizerfan.feedback.instrument.Quantity.CONDITION ? condition : Float.NaN;
     }
 
     @Override

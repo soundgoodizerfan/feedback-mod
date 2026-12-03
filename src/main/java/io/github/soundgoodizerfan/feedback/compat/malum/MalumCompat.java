@@ -145,7 +145,9 @@ public final class MalumCompat {
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, false,
                     net.neoforged.neoforge.event.entity.living.LivingDeathEvent.class, d -> {
                         if (!d.getEntity().level().isClientSide && soulState(d.getEntity()) == 1)
-                            SoulTriggerBlockEntity.pulse(d.getEntity().level(), d.getEntity().blockPosition());
+                            if (d.getEntity().level() instanceof net.minecraft.server.level.ServerLevel freed)
+                                io.github.soundgoodizerfan.feedback.fitting.mount.InstrumentStore.listening(freed,
+                                        (mount, listener) -> listener.soulFreed(mount, d.getEntity().position()));
                     });
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.NORMAL, false, event, e -> {
                 try {

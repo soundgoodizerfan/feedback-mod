@@ -1,0 +1,41 @@
+{
+  "type": "feedback:engineering",
+  "key": {
+    "Z": {
+      "tag": "c:dusts/sphalerite"
+    },
+    "M": {
+      "item": "feedback:photomultiplier"
+    },
+    "L": {
+      "item": "feedback:lead_plate"
+    },
+    "C": {
+      "tag": "feedback:circuits"
+    }
+  },
+  "pattern": [
+    " Z ",
+    "LML",
+    " C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:scintillation_counter"
+  },
+  "tool": [
+    {
+      "ability": "feedback:driver",
+      "wear": 1
+    }
+  ],
+  "fasteners": {
+    "count": 2,
+    "floor": 1,
+    "forms": [
+      "screw"
+    ]
+  },
+  "school": "electrical:4",
+  "carries_circuit": true
+}

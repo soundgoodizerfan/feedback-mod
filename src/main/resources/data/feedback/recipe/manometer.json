@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "T": {
+      "item": "feedback:glass_tubing"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    "TPT",
+    " T "
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:manometer"
+  }
+}

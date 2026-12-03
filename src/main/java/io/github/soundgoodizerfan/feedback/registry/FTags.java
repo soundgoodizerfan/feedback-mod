@@ -46,6 +46,8 @@ public final class FTags {
     public static final TagKey<Item> SPOON = TagKey.create(Registries.ITEM, Feedback.id("spoon"));
     /** Blocks whose item inventory a heat source never warms (they take heat through {@code HeatSource.at} themselves). */
     /** Landmarks that wipe a robot's dead-reckoning error, and the pads and reels that charge one. */
+    /** A bare carrier: an instrument mounted on it reads the cell in front, and world readers mount nowhere else. */
+    public static final TagKey<Block> INSTRUMENT_CARRIERS = TagKey.create(Registries.BLOCK, Feedback.id("instrument_carriers"));
     public static final TagKey<Block> ROBOT_BEACONS = TagKey.create(Registries.BLOCK, Feedback.id("robot_beacons"));
     public static final TagKey<Block> ROBOT_DOCKS = TagKey.create(Registries.BLOCK, Feedback.id("robot_docks"));
     /** Job boards a fleet shares over radio. */

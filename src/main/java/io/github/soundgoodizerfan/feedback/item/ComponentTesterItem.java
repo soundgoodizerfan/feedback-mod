@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.item;
 
+import io.github.soundgoodizerfan.feedback.fitting.mount.Mount;
+import io.github.soundgoodizerfan.feedback.fitting.mount.Mountable;
 import io.github.soundgoodizerfan.feedback.instrument.Instrument;
 import io.github.soundgoodizerfan.feedback.instrument.Instruments;
 import io.github.soundgoodizerfan.feedback.instrument.Quantity;
@@ -29,7 +31,7 @@ import net.minecraft.world.level.Level;
  * senses, and has no stop because it holds nothing to stop. It does not enter the joint grade or
  * any part's behaviour (philosophy 10).
  */
-public class ComponentTesterItem extends Item implements Instrument {
+public class ComponentTesterItem extends Item implements Mountable {
 
     public ComponentTesterItem(Properties properties) {
         super(properties);
@@ -77,5 +79,19 @@ public class ComponentTesterItem extends Item implements Instrument {
         if (!level.isClientSide)
             BoardItem.describe(board, line -> player.displayClientMessage(Instruments.signed(this, line), false));
         return InteractionResultHolder.sidedSuccess(held, level.isClientSide);
+    }
+
+    // --- mounted --------------------------------------------------------------------------------
+
+    @Override
+    public boolean reads(Mount mount, Quantity quantity) {
+        Testable part = mount.find(Testable.class);
+        return part != null && !Float.isNaN(part.figure(quantity));
+    }
+
+    @Override
+    public float truth(Mount mount, Quantity quantity, int channel) {
+        Testable part = mount.find(Testable.class);
+        return part == null ? Float.NaN : part.figure(quantity);
     }
 }

@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.item;
 
+import io.github.soundgoodizerfan.feedback.fitting.mount.Mount;
+import io.github.soundgoodizerfan.feedback.fitting.mount.Mountable;
 import io.github.soundgoodizerfan.feedback.instrument.Instrument;
 import io.github.soundgoodizerfan.feedback.instrument.Instruments;
 import io.github.soundgoodizerfan.feedback.instrument.Quantity;
@@ -31,7 +33,7 @@ import java.util.Map;
  * step reads as nothing some of the time, a fat one never reads the same twice. A finer meter would
  * only narrow both.
  */
-public class SurveyMeterItem extends Item implements Instrument {
+public class SurveyMeterItem extends Item implements Mountable {
 
     public SurveyMeterItem(Properties properties) {
         super(properties);
@@ -188,5 +190,37 @@ public class SurveyMeterItem extends Item implements Instrument {
             return horizontal;
         return Component.translatable("feedback.survey.vertical", horizontal,
                 Component.translatable(y > 0 ? "feedback.survey.above" : "feedback.survey.below"));
+    }
+
+    // --- mounted --------------------------------------------------------------------------------
+
+    /** A survey looks through tens of thousands of blocks, so a mounted one looks only this often. */
+    @Override
+    public int samplePeriod() {
+        return ItemTuning.SURVEY_MOUNTED_PERIOD_TICKS;
+    }
+
+    /** The ore blocks within reach of the mount, wobbling as the needle does. */
+    @Override
+    public void sample(Mount mount) {
+        var level = mount.level();
+        int r = ItemTuning.SURVEY_RADIUS;
+        BlockPos centre = mount.pos();
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        int found = 0;
+        for (int dx = -r; dx <= r; dx++)
+            for (int dy = -r; dy <= r; dy++)
+                for (int dz = -r; dz <= r; dz++) {
+                    pos.set(centre.getX() + dx, centre.getY() + dy, centre.getZ() + dz);
+                    if (level.isLoaded(pos) && level.getBlockState(pos).is(Tags.Blocks.ORES))
+                        found++;
+                }
+        mount.remember(Math.max(0f, found + (level.random.nextFloat() - 0.5f) * ItemTuning.SURVEY_RESOLUTION));
+    }
+
+    @Override
+    public float truth(Mount mount, Quantity quantity, int channel) {
+        Float found = mount.memory(Float.class);
+        return found == null ? Float.NaN : found;
     }
 }

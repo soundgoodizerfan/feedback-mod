@@ -2,59 +2,56 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.sensor;
 
+import io.github.soundgoodizerfan.feedback.combat.tether.FixedLines;
+import io.github.soundgoodizerfan.feedback.fitting.mount.Mount;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.level.LightLayer;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.capabilities.Capabilities;
 
 /**
- * What a sensor block looks at: the face it points at. Sensing only, nothing here controls anything; a controller card links the block
- * and reads {@link #read}. Every reading is a fraction from 0 to 1 and is quantised to a few bands, the cheap sensor's coarseness.
+ * What a banded sensor looks at. Every reading is a fraction from 0 to 1 cut into a few bands, the cheap sensor's coarseness.
  */
 public enum SensorKind {
 
     /** A crop's growth: the block's {@code age} state over its largest age. Reads by property, so any crop with an age works. */
     RIPENESS("ripeness_probe") {
         @Override
-        public float read(Level level, BlockPos pos, Direction face, SensorBlockEntity self) {
-            BlockState state = level.getBlockState(pos.relative(face));
-            for (var property : state.getProperties())
-                if (property instanceof IntegerProperty age && property.getName().equals("age")) {
-                    int max = age.getPossibleValues().stream().max(Integer::compare).orElse(1);
-                    return band(state.getValue(age) / (float) max, finer(4, self));
-                }
-            return 0f;
+        float read(Mount mount, SensorItem item) {
+            var state = mount.subjectState();
+            IntegerProperty age = age(mount);
+            if (age == null)
+                return 0f;
+            int max = age.getPossibleValues().stream().max(Integer::compare).orElse(1);
+            return band(state.getValue(age) / (float) max, item.bands(mount.stack(), 4));
         }
-    },
-    /** Light at the face: the brighter of block light and daylight. Reads its own lamp's light too, which is the trap. */
-    PHOTOCELL("photocell") {
+
         @Override
-        public float read(Level level, BlockPos pos, Direction face, SensorBlockEntity self) {
-            BlockPos at = pos.relative(face);
-            int sky = Math.max(0, level.getBrightness(LightLayer.SKY, at) - level.getSkyDarken());
-            int block = level.getBrightness(LightLayer.BLOCK, at);
-            return band(Math.max(sky, block) / 15f, finer(5, self));
+        boolean claims(Mount mount) {
+            return age(mount) != null;
         }
     },
-    /** A creature or a dropped item standing in the face's block. */
+    /** A creature or a dropped item standing in the cell in front. */
     PRESENCE("presence_plate") {
         @Override
-        public float read(Level level, BlockPos pos, Direction face, SensorBlockEntity self) {
-            AABB box = new AABB(pos.relative(face));
-            return level.getEntities((net.minecraft.world.entity.Entity) null, box,
-                    e -> e instanceof net.minecraft.world.entity.LivingEntity || e instanceof net.minecraft.world.entity.item.ItemEntity).isEmpty() ? 0f : 1f;
+        float read(Mount mount, SensorItem item) {
+            AABB box = new AABB(mount.ahead());
+            return mount.level().getEntities((Entity) null, box, e -> e instanceof LivingEntity || e instanceof ItemEntity).isEmpty() ? 0f : 1f;
         }
     },
-    /** How full the inventory or tank at the face is. */
+    /** How full the inventory or tank is. */
     FILL("fill_gauge") {
         @Override
-        public float read(Level level, BlockPos pos, Direction face, SensorBlockEntity self) {
-            BlockPos at = pos.relative(face);
-            var items = level.getCapability(Capabilities.ItemHandler.BLOCK, at, face.getOpposite());
+        float read(Mount mount, SensorItem item) {
+            var level = mount.level();
+            BlockPos at = mount.subject();
+            Direction side = side(mount);
+            var items = level.getCapability(Capabilities.ItemHandler.BLOCK, at, side);
             if (items != null && items.getSlots() > 0) {
                 float filled = 0f;
                 for (int i = 0; i < items.getSlots(); i++) {
@@ -62,37 +59,50 @@ public enum SensorKind {
                     if (!stack.isEmpty())
                         filled += stack.getCount() / (float) Math.min(items.getSlotLimit(i), stack.getMaxStackSize());
                 }
-                return band(filled / items.getSlots(), finer(8, self));
+                return band(filled / items.getSlots(), item.bands(mount.stack(), 8));
             }
-            var fluids = level.getCapability(Capabilities.FluidHandler.BLOCK, at, face.getOpposite());
+            var fluids = level.getCapability(Capabilities.FluidHandler.BLOCK, at, side);
             if (fluids != null && fluids.getTanks() > 0) {
                 float have = 0f, cap = 0f;
                 for (int i = 0; i < fluids.getTanks(); i++) {
                     have += fluids.getFluidInTank(i).getAmount();
                     cap += fluids.getTankCapacity(i);
                 }
-                return cap <= 0f ? 0f : band(have / cap, finer(8, self));
+                return cap <= 0f ? 0f : band(have / cap, item.bands(mount.stack(), 8));
             }
             return 0f;
         }
+
+        @Override
+        boolean claims(Mount mount) {
+            Direction side = side(mount);
+            return mount.level().getCapability(Capabilities.ItemHandler.BLOCK, mount.subject(), side) != null
+                    || mount.level().getCapability(Capabilities.FluidHandler.BLOCK, mount.subject(), side) != null;
+        }
     },
     /**
-     * How taut the fixed line is that runs through the sensor's own block: the load hanging on it over what its material is rated for, in
-     * bands, 0 for a slack line or none. A line that is over its rating reads full, and is already straining ({@code FixedLines}).
+     * How taut a fixed line is that runs through the cell in front or the block itself: the load hanging on it over what its material
+     * is rated for, in bands, 0 for a slack line or none. A line that is over its rating reads full, and is already straining
+     * ({@code FixedLines}).
      */
     TENSION("tension_gauge") {
         @Override
-        public float read(Level level, BlockPos pos, Direction face, SensorBlockEntity self) {
-            return band(io.github.soundgoodizerfan.feedback.combat.tether.FixedLines.tensionAt(level, pos), finer(6, self));
+        float read(Mount mount, SensorItem item) {
+            return band(Math.max(FixedLines.tensionAt(mount.level(), mount.ahead()), FixedLines.tensionAt(mount.level(), mount.pos())),
+                    item.bands(mount.stack(), 6));
         }
     },
-    /** A change in the face block's state: high for a short time after it, and a tick late. The observer's role. */
+    /** A change in the watched block's state: high for a short time after it, and a tick late. The observer's role. */
     OBSERVER("observer") {
         @Override
-        public float read(Level level, BlockPos pos, Direction face, SensorBlockEntity self) {
-            return self != null && self.pulse() > 0 ? 1f : 0f;
+        float read(Mount mount, SensorItem item) {
+            SensorItem.Seen seen = mount.memory(SensorItem.Seen.class);
+            return seen != null && seen.pulse > 0 ? 1f : 0f;
         }
     };
+
+    /** How long an observer's pulse stays high. */
+    public static final int PULSE_TICKS = 10;
 
     private final String id;
 
@@ -104,11 +114,23 @@ public enum SensorKind {
         return id;
     }
 
-    public abstract float read(Level level, BlockPos pos, Direction face, SensorBlockEntity self);
+    abstract float read(Mount mount, SensorItem item);
 
-    /** The bands a reading is cut into: {@code base}, or more when the sensor carries a quiet circuit ({@link SensorBlockEntity#stepFactor}). */
-    static int finer(int base, SensorBlockEntity self) {
-        return self == null ? base : Math.max(base, Math.round(base / self.stepFactor()));
+    /** Whether the clicked block has the figure, so a carried reading comes before the block's own use. */
+    boolean claims(Mount mount) {
+        return false;
+    }
+
+    private static IntegerProperty age(Mount mount) {
+        for (var property : mount.subjectState().getProperties())
+            if (property instanceof IntegerProperty age && property.getName().equals("age"))
+                return age;
+        return null;
+    }
+
+    /** The face of the read block the instrument looks in through. */
+    private static Direction side(Mount mount) {
+        return mount.subject().equals(mount.pos()) ? mount.face() : mount.face().getOpposite();
     }
 
     /** Rounds a 0-1 fraction to {@code steps} equal bands. */

@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.item;
 
+import io.github.soundgoodizerfan.feedback.fitting.mount.Mount;
+import io.github.soundgoodizerfan.feedback.fitting.mount.Mountable;
 import io.github.soundgoodizerfan.feedback.core.hazard.PressureHolder;
 import io.github.soundgoodizerfan.feedback.instrument.Instrument;
 import io.github.soundgoodizerfan.feedback.instrument.Instruments;
@@ -24,10 +26,20 @@ import net.minecraft.world.level.Level;
  * PressureHolder} the player clicks and shows one action-bar line. It cannot vent, and it
  * does not lock anything; it only turns "the safety is about to matter" into a number.
  */
-public class PressureGaugeItem extends Item implements Instrument {
+public class PressureGaugeItem extends Item implements Mountable {
+
+    private final float resolution;
+    private final String key;
 
     public PressureGaugeItem(Properties properties) {
+        this(properties, ItemTuning.PRESSURE_GAUGE_RESOLUTION_PU.value(), "pressure_gauge");
+    }
+
+    /** A pressure instrument of another make: its step and its name. */
+    public PressureGaugeItem(Properties properties, float resolution, String key) {
         super(properties);
+        this.resolution = resolution;
+        this.key = key;
     }
 
     @Override
@@ -37,12 +49,12 @@ public class PressureGaugeItem extends Item implements Instrument {
 
     @Override
     public float resolution(Quantity quantity) {
-        return ItemTuning.PRESSURE_GAUGE_RESOLUTION_PU.value();
+        return resolution;
     }
 
     @Override
     public Component label() {
-        return Component.translatable("feedback.instrument.pressure_gauge");
+        return Component.translatable("feedback.instrument." + key);
     }
 
     @Override
@@ -62,5 +74,18 @@ public class PressureGaugeItem extends Item implements Instrument {
                     Instruments.format(shown, self.resolution(Quantity.PRESSURE))), Quantity.PRESSURE, shown);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    // --- mounted --------------------------------------------------------------------------------
+
+    @Override
+    public boolean reads(Mount mount, Quantity quantity) {
+        return mount.find(PressureHolder.class) != null;
+    }
+
+    @Override
+    public float truth(Mount mount, Quantity quantity, int channel) {
+        PressureHolder holder = mount.find(PressureHolder.class);
+        return holder == null ? Float.NaN : holder.getPressure().value();
     }
 }

@@ -1,0 +1,11 @@
+{
+  "mb": 1152,
+  "kinds": [
+    "metal"
+  ],
+  "block": true,
+  "needs": [
+    "plate",
+    "rod"
+  ]
+}

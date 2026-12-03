@@ -91,7 +91,9 @@ public class FCreativeTabs {
             FItems.THERMOMETER, FItems.PYROMETER, FItems.PRESSURE_GAUGE, FItems.HYDROMETER, FItems.COOK_PROBE,
             FItems.LIGHT_METER, FItems.REACH_PROBE, FItems.XP_METER, FItems.FLUX_METER,
             FItems.ELECTROSCOPE, FItems.GALVANOMETER, FItems.COMPONENT_TESTER, FItems.OSCILLOSCOPE,
-            FModular.SURVEY_METER, FModular.GEIGER_COUNTER, FModular.DOSIMETER, FModular.TEST_STRIP);
+            FModular.SURVEY_METER, FModular.GEIGER_COUNTER, FModular.DOSIMETER, FModular.TEST_STRIP,
+            FItems.PHOTOMULTIPLIER, FItems.MANOMETER, FItems.BOURDON_STANDARD, FItems.MULTIMETER, FItems.LEAF_DETECTOR, FItems.SCINTILLATION_COUNTER,
+            FItems.ANALYTICAL_BALANCE, FItems.INDENTER, FItems.FLYBALL_TACHOMETER, FItems.STROBE_TACHOMETER, FItems.TORQUE_ARM);
 
     /** Worn, head to foot, then what the wearer carries. */
     private static final List<DeferredItem<?>> WORN = of(FModular.HELMET, FModular.CHESTPLATE, FModular.LEGGINGS,
@@ -133,7 +135,7 @@ public class FCreativeTabs {
 
     /** Signals: a note, a redstone line, then sensors by what they sense. */
     private static final List<DeferredItem<?>> SIGNALS = of(FItems.REDSTONE_EMITTER, FItems.REDSTONE_RECEIVER,
-            FItems.ANALOG_ADAPTER, FItems.TEMPERATURE_SENSOR, FItems.CURRENT_SENSOR, FItems.DATA_SENSOR, FItems.RADIATION_SENSOR, FItems.AURA_SENSOR, FItems.MATRIX_TALLY, FItems.MANA_GAUGE, FItems.MEMBRANE_SENSOR,
+            FItems.ANALOG_ADAPTER, FItems.PHOTOCELL, FItems.DATA_SENSOR, FItems.AURA_SENSOR, FItems.MATRIX_TALLY, FItems.MANA_GAUGE, FItems.MEMBRANE_SENSOR,
             FItems.SOURCE_GAUGE, FItems.SPELL_RECEIVER, FItems.WARD_GAUGE);
 
     /** Controllers: mechanical, electric, then computing; media and cards last. */

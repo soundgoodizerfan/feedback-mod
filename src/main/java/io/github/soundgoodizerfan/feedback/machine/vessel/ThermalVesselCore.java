@@ -18,10 +18,8 @@ import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalBody;
 import io.github.soundgoodizerfan.feedback.core.unit.Tu;
 import io.github.soundgoodizerfan.feedback.fitting.Fittable;
-import io.github.soundgoodizerfan.feedback.fitting.SensorFitting;
 import io.github.soundgoodizerfan.feedback.fitting.SidedFitting;
 import io.github.soundgoodizerfan.feedback.fitting.UpgradeFitting;
-import io.github.soundgoodizerfan.feedback.fitting.sensor.TemperatureSensorFitting;
 import io.github.soundgoodizerfan.feedback.fitting.upgrade.RefractoryLiningFitting;
 import io.github.soundgoodizerfan.feedback.process.AlloyMix;
 import io.github.soundgoodizerfan.feedback.process.Failure;
@@ -955,12 +953,6 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
         sync();
     }
 
-    /** A sensor needs a thermowell; whether this vessel has one is {@link ThermalBody#hasThermowell()}. */
-    @Override
-    public boolean canMount(SidedFitting fitting, Direction side) {
-        return !(fitting instanceof SensorFitting) || hasThermowell();
-    }
-
     /** A vessel folds an upgrade's added mass into its thermal mass, one of each kind. */
     @Override
     public boolean canAdd(UpgradeFitting upgrade) {
@@ -1015,7 +1007,7 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
 
     // --- persistence ----------------------------------------------------------------------------
 
-    /** Temperature, process progress, the ledger, the lining and the sensors: what every vessel keeps. */
+    /** Temperature, process progress, the ledger and the lining: what every vessel keeps. */
     protected void saveCore(CompoundTag tag) {
         tag.putFloat("Temperature", temperature);
         tag.putFloat("CurrentTpu", currentTpu);
@@ -1031,13 +1023,6 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
         alloy.writeNbt(tag);
         // One concrete UpgradeFitting, stateless: a flag is its whole persistence.
         tag.putBoolean("Lining", upgrades.stream().anyMatch(RefractoryLiningFitting.class::isInstance));
-        // Only one concrete SidedFitting exists yet, so this stays a direct check.
-        for (Direction side : Direction.values())
-            if (fittings[side.get3DDataValue()] instanceof TemperatureSensorFitting sensor) {
-                CompoundTag sensorTag = new CompoundTag();
-                sensor.writeNbt(sensorTag);
-                tag.put("Sensor" + side.get3DDataValue(), sensorTag);
-            }
     }
 
     protected void loadCore(CompoundTag tag) {
@@ -1062,19 +1047,6 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
         upgrades.clear();
         if (tag.getBoolean("Lining"))
             upgrades.add(new RefractoryLiningFitting());
-        for (Direction side : Direction.values()) {
-            String key = "Sensor" + side.get3DDataValue();
-            int i = side.get3DDataValue();
-            if (!tag.contains(key)) {
-                fittings[i] = null;   // removed since the last sync
-                continue;
-            }
-            // Reuse the fitting already there, so a sync does not replace it with a fresh object.
-            TemperatureSensorFitting sensor = fittings[i] instanceof TemperatureSensorFitting existing
-                    ? existing : new TemperatureSensorFitting(this, this, side);
-            sensor.readNbt(tag.getCompound(key));
-            fittings[i] = sensor;
-        }
     }
 
     @Override

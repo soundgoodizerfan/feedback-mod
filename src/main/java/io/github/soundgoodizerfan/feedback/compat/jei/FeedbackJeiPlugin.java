@@ -521,12 +521,25 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, FItems.REACH_PROBE.get(), "reach_probe");
         info(registration, FModular.GEIGER_COUNTER.get(), "geiger_counter");
         info(registration, FModular.DOSIMETER.get(), "dosimeter");
-        info(registration, FItems.TEMPERATURE_SENSOR.get(), "temperature_sensor");
+        info(registration, FItems.MULTIMETER.get(), "multimeter");
+        info(registration, FItems.MANOMETER.get(), "manometer");
+        info(registration, FItems.BOURDON_STANDARD.get(), "bourdon_standard");
+        info(registration, FItems.PHOTOCELL.get(), "photocell");
+        info(registration, FItems.PHOTOMULTIPLIER.get(), "photomultiplier");
+        info(registration, FItems.CALIPERS.get(), "calipers");
+        info(registration, io.github.soundgoodizerfan.feedback.registry.FModular.SCRATCH_FILES.get(), "scratch_files");
+        info(registration, io.github.soundgoodizerfan.feedback.registry.FModular.SPECTROMETER.get(), "spectrometer");
+        info(registration, FItems.LEAF_DETECTOR.get(), "leaf_detector");
+        info(registration, FItems.SCINTILLATION_COUNTER.get(), "scintillation_counter");
+        info(registration, FItems.ANALYTICAL_BALANCE.get(), "analytical_balance");
+        info(registration, FItems.INDENTER.get(), "indenter");
+        info(registration, FItems.FLYBALL_TACHOMETER.get(), "flyball_tachometer");
+        info(registration, FItems.STROBE_TACHOMETER.get(), "strobe_tachometer");
+        info(registration, FItems.TORQUE_ARM.get(), "torque_arm");
         info(registration, FItems.STARTER.get(), "starter");
         info(registration, FItems.RADIATOR.get(), "radiator");
         info(registration, FItems.ELECTROSCOPE.get(), "electroscope");
         info(registration, FItems.GALVANOMETER.get(), "galvanometer");
-        info(registration, FItems.CURRENT_SENSOR.get(), "current_sensor");
         info(registration, FModular.BALANCE_SCALE.get(), "balance_scale");
         info(registration, FModular.HAMMER_CAM.get(), "hammer_cam");
         info(registration, FItems.COHERER_CLAPPER.get(), "coherer_clapper");
@@ -596,6 +609,8 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, io.github.soundgoodizerfan.feedback.registry.FItems.REDSTONE_EMITTER.get(), "redstone_emitter");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FItems.REDSTONE_RECEIVER.get(), "redstone_receiver");
         io.github.soundgoodizerfan.feedback.registry.FAutomation.SENSOR_ITEMS.forEach((kind, item) -> info(registration, item.get(), kind.id()));
+        io.github.soundgoodizerfan.feedback.registry.FormItems.all().stream().filter(g -> g.form().equals("machine_casing"))
+                .forEach(g -> info(registration, g.item().get(), "machine_casing"));
         info(registration, io.github.soundgoodizerfan.feedback.registry.FAutomation.PIVOT_MAST_ITEM.get(), "pivot_mast");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FAutomation.STOKER_ITEM.get(), "stoker");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FAutomation.COUNTER_ITEM.get(), "counter");
@@ -677,9 +692,8 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, FModular.THERMOELECTRIC_GENERATOR.get(), "thermoelectric_generator");
         info(registration, FModular.THERMOCOUPLE_PROBE.get(), "thermocouple_probe");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.SCULK_RELAY.get().asItem(), "sculk_relay");
-        info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.DATA_SENSOR.get().asItem(), "data_sensor");
-        info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.RADIATION_SENSOR.get().asItem(), "radiation_sensor");
-        info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.AURA_SENSOR.get().asItem(), "aura_sensor");
+        info(registration, io.github.soundgoodizerfan.feedback.registry.FItems.DATA_SENSOR.get(), "data_sensor");
+        info(registration, io.github.soundgoodizerfan.feedback.registry.FItems.AURA_SENSOR.get(), "aura_sensor");
         info(registration, FItems.SOURCE_GAUGE.get(), "source_gauge");
         info(registration, FItems.SPELL_RECEIVER.get(), "spell_receiver");
         info(registration, FItems.SOURCE_HEARTH.get(), "source_hearth");
@@ -692,15 +706,15 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, io.github.soundgoodizerfan.feedback.compat.goety.GoetyRegistry.SOUL_COIL_ITEM.get(), "soul_coil");
         info(registration, io.github.soundgoodizerfan.feedback.compat.malum.MalumRegistry.SOUL_TRIGGER_ITEM.get(), "soul_trigger");
         info(registration, io.github.soundgoodizerfan.feedback.compat.malum.MalumRegistry.SPIRIT_GAUGE.get(), "spirit_gauge");
-        info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.MATRIX_TALLY.get().asItem(), "matrix_tally");
-        info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.MANA_GAUGE.get().asItem(), "mana_gauge");
+        info(registration, io.github.soundgoodizerfan.feedback.registry.FItems.MATRIX_TALLY.get(), "matrix_tally");
+        info(registration, io.github.soundgoodizerfan.feedback.registry.FItems.MANA_GAUGE.get(), "mana_gauge");
         net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("botania", "gaia_spirit"))
                 .ifPresent(spirit -> registration.addIngredientInfo(spirit, Component.translatable("feedback.jei.info.gaia_spirit_seed")));
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.AMPERELLIA.get().asItem(), "amperellia");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.AMPERELLIA_COLLECTOR.get().asItem(), "amperellia_collector");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.OPTICAL_TERMINAL.get().asItem(), "optical_terminal");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.LASER.get().asItem(), "laser");
-        info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.MEMBRANE_SENSOR.get().asItem(), "membrane_sensor");
+        info(registration, io.github.soundgoodizerfan.feedback.registry.FItems.MEMBRANE_SENSOR.get(), "membrane_sensor");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.REBOILER.get().asItem(), "reboiler");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.FLARE.get().asItem(), "flare");
         info(registration, io.github.soundgoodizerfan.feedback.registry.FBlocks.BLOCK_CAMERA.get().asItem(), "block_camera");

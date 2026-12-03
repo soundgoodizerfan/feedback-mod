@@ -8,8 +8,8 @@ import net.minecraft.resources.ResourceLocation;
 
 /**
  * What kind a fitting is, as an id the look tables ({@link FittingLooks}) key on. The kind is a property of the fitting's class: the
- * class's simple name without its {@code Fitting} suffix, in snake case ({@code TemperatureSensorFitting} is
- * {@code feedback:temperature_sensor}). Worked out once per class, so reading it every frame costs a lookup and allocates nothing. Never an
+ * class's simple name without its {@code Fitting} suffix, in snake case ({@code RedstoneAnalogFitting} is
+ * {@code feedback:redstone_analog}). Worked out once per class, so reading it every frame costs a lookup and allocates nothing. Never an
  * item id: the item a fitting drops as is not what it is.
  */
 public final class FittingKinds {

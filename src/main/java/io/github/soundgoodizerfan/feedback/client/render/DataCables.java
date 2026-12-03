@@ -118,6 +118,9 @@ public final class DataCables {
                                 nodes.add(node);
                 }
             }
+        for (var mount : io.github.soundgoodizerfan.feedback.fitting.mount.InstrumentStore.clientMounts(mc.level))
+            if (mount.pos().closerToCenterThan(mc.player.position(), RANGE))
+                nodes.add(mount);
         Set<DataNodeRef> scanned = new HashSet<>();
         for (DataNode node : nodes)
             scanned.add(node.getNodeRef());

@@ -412,7 +412,7 @@ public final class ProgramEditor {
     private static int nodeHeight(ProgramNode node) {
         // A seat's key and an analog part's input get a row of their own.
         int rows = node instanceof DelayNode ? 3
-                : node instanceof SensorNode s ? Signals.CONTROL.equals(s.signal()) ? 5 : 4
+                : node instanceof SensorNode s ? pickable(s.signal()) ? 5 : 4
                 : node instanceof ActuatorNode ? 3 : node.ports().size();
         return HEADER_H + Math.max(1, rows) * ROW_H + NODE_PAD;
     }
@@ -992,10 +992,15 @@ public final class ProgramEditor {
         };
     }
 
+    /** Whether a Sensor card of this signal picks a channel: a source with several readings, or a spectrometer's constituents. */
+    private static boolean pickable(@Nullable net.minecraft.resources.ResourceLocation signal) {
+        return Signals.CONTROL.equals(signal) || Signals.of(io.github.soundgoodizerfan.feedback.instrument.Quantity.COMPOSITION).equals(signal);
+    }
+
     /** The fifth row of a seat's Sensor card: which key it reads. */
     @Nullable
     private Runnable extraControl(ProgramNode node, int row) {
-        if (row == 4 && node instanceof SensorNode s && Signals.CONTROL.equals(s.signal()))
+        if (row == 4 && node instanceof SensorNode s && pickable(s.signal()))
             return readsKeys(s) ? () -> awaitingKey = s.id() : () -> replace(s.withChannel((s.channel() + 1) % CONTROL_CHANNELS));
         return null;
     }
@@ -1845,7 +1850,7 @@ public final class ProgramEditor {
                 renderRequestRows(graphics, n.kind(), n.color(), 1);
                 graphics.drawString(font, Component.translatable("feedback.programmer.reduction." + n.reduction().getSerializedName()),
                         8, rowTextY(3), COLOR_MUTED, false);
-                if (Signals.CONTROL.equals(n.signal()))
+                if (pickable(n.signal()))
                     graphics.drawString(font, !readsKeys(n) ? Component.translatable("feedback.programmer.input", n.channel() + 1)
                             : awaitingKey == n.id() ? Component.translatable("feedback.programmer.press_key")
                             : Component.translatable("feedback.programmer.key",

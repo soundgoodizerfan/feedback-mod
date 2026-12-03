@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.item;
 
+import io.github.soundgoodizerfan.feedback.fitting.mount.Mount;
+import io.github.soundgoodizerfan.feedback.fitting.mount.Mountable;
 import io.github.soundgoodizerfan.feedback.core.electric.ElectricMember;
 import io.github.soundgoodizerfan.feedback.core.electric.ElectricNode;
 import io.github.soundgoodizerfan.feedback.instrument.Instrument;
@@ -31,30 +33,43 @@ import net.minecraft.world.level.Level;
  * machine it costs nothing to take (a live wire does not stop for it), so there is no price to
  * charge.
  */
-public class GalvanometerItem extends Item implements Instrument {
+public class GalvanometerItem extends Item implements Mountable {
+
+    private final float resolution, floor;
+    private final boolean bands;
+    private final String key;
 
     public GalvanometerItem(Properties properties) {
+        this(properties, ItemTuning.GALVANOMETER_RESOLUTION_AMPS, ItemTuning.GALVANOMETER_FLOOR_AMPS, false, "galvanometer");
+    }
+
+    /** A current meter of another make: its step, the faintest it answers to, whether it also tells the band, and its name. */
+    public GalvanometerItem(Properties properties, float resolution, float floor, boolean bands, String key) {
         super(properties);
+        this.resolution = resolution;
+        this.floor = floor;
+        this.bands = bands;
+        this.key = key;
     }
 
     @Override
     public boolean canRead(Quantity quantity) {
-        return quantity == Quantity.CURRENT;
+        return quantity == Quantity.CURRENT || bands && quantity == Quantity.BAND;
     }
 
     @Override
     public float resolution(Quantity quantity) {
-        return ItemTuning.GALVANOMETER_RESOLUTION_AMPS;
+        return quantity == Quantity.BAND ? ItemTuning.ELECTROSCOPE_RESOLUTION_BANDS : resolution;
     }
 
     @Override
     public float floor(Quantity quantity) {
-        return ItemTuning.GALVANOMETER_FLOOR_AMPS;
+        return quantity == Quantity.BAND ? 0f : floor;
     }
 
     @Override
     public Component label() {
-        return Component.translatable("feedback.instrument.galvanometer");
+        return Component.translatable("feedback.instrument." + key);
     }
 
     @Override
@@ -81,6 +96,13 @@ public class GalvanometerItem extends Item implements Instrument {
     }
 
     private static Component read(Instrument self, ElectricNode node) {
+        Component amps = amps(self, node);
+        return self.canRead(Quantity.BAND) && node.isLive()
+                ? Component.empty().append(amps).append(", ").append(Component.translatable("feedback.readout.band", Component.translatable(node.getBand().key())))
+                : amps;
+    }
+
+    private static Component amps(Instrument self, ElectricNode node) {
         float delivered = self.shown(Quantity.CURRENT, node.getAmps());
         if (node.role() == ElectricMember.Role.SINK) {
             float wanted = self.shown(Quantity.CURRENT, node.getWantedAmps());
@@ -91,5 +113,22 @@ public class GalvanometerItem extends Item implements Instrument {
 
     private static String format(float amps) {
         return String.format(java.util.Locale.ROOT, "%.2f", amps);
+    }
+
+    // --- mounted --------------------------------------------------------------------------------
+
+    @Override
+    public boolean reads(Mount mount, Quantity quantity) {
+        return mount.find(ElectricNode.class) != null;
+    }
+
+    @Override
+    public float truth(Mount mount, Quantity quantity, int channel) {
+        ElectricNode node = mount.find(ElectricNode.class);
+        if (node == null)
+            return Float.NaN;
+        if (quantity == Quantity.BAND)
+            return node.isLive() ? node.getBand().ordinal() : Float.NaN;
+        return node.getAmps();
     }
 }

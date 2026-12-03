@@ -54,7 +54,7 @@ public final class FormTint {
     private static List<Block> machineBlocks() {
         return List.of(FBlocks.CHARGER.get(), FBlocks.ELECTROSTATIC_GENERATOR.get(),
                 FBlocks.CONDENSER.get(), FBlocks.PRESSURE_VESSEL.get(), FBlocks.VALVE.get(), FBlocks.STEAM_ENGINE.get(), FBlocks.STEAM_TURBINE.get(),
-                FBlocks.GALVANIC_CELL_PACK.get(), FBlocks.THERMOELECTRIC_GENERATOR.get(), FBlocks.THERMOCOUPLE_PROBE.get(), FBlocks.CLUTCH.get(),
+                FBlocks.GALVANIC_CELL_PACK.get(), FBlocks.THERMOELECTRIC_GENERATOR.get(), FBlocks.CLUTCH.get(),
                 FBlocks.OVERSPEED_TRIP.get(), FVehicles.LIFT.get());
     }
 
@@ -249,8 +249,5 @@ public final class FormTint {
         event.register((state, level, pos, tintIndex) -> level != null && pos != null
                 && level.getBlockEntity(pos) instanceof io.github.soundgoodizerfan.feedback.machine.levitation.LevitationPlateBlockEntity plate
                 && plate.material() != null ? 0xFF000000 | MaterialColors.of(plate.material()) : 0xFFFFFFFF, FBlocks.LEVITATION_PLATE.get());
-        event.register((state, level, pos, tintIndex) -> level != null && pos != null
-                && level.getBlockEntity(pos) instanceof io.github.soundgoodizerfan.feedback.machine.pyro.PyroPlateBlockEntity plate
-                && plate.material() != null ? 0xFF000000 | MaterialColors.of(plate.material()) : 0xFFFFFFFF, FBlocks.PYRO_PLATE.get());
     }
 }

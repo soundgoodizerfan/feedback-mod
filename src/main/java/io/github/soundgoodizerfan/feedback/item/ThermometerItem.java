@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.item;
 
+import io.github.soundgoodizerfan.feedback.fitting.mount.Mount;
+import io.github.soundgoodizerfan.feedback.fitting.mount.Mountable;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalBody;
 import io.github.soundgoodizerfan.feedback.instrument.Instrument;
 import io.github.soundgoodizerfan.feedback.instrument.Instruments;
@@ -54,7 +56,7 @@ import net.minecraft.world.level.Level;
  * watching it for free; it says nothing about whether the player standing in front of it right
  * now can dip a probe through the door.
  */
-public class ThermometerItem extends Item implements Instrument {
+public class ThermometerItem extends Item implements Mountable {
 
     public ThermometerItem(Properties properties) {
         super(properties);
@@ -107,6 +109,40 @@ public class ThermometerItem extends Item implements Instrument {
             float shown = self.shown(Quantity.TEMPERATURE, body.getTemperature().value());
             io.github.soundgoodizerfan.feedback.net.AimPayloads.dial(player, context.getClickedPos(), self, Component.translatable("feedback.readout.tu", Math.round(shown)),
                     Quantity.TEMPERATURE, shown);
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    // --- mounted --------------------------------------------------------------------------------
+
+    @Override
+    public boolean mountsOn(Mount mount) {
+        ThermalBody body = mount.find(ThermalBody.class);
+        return body == null || body.hasThermowell();
+    }
+
+    /** A block with heat of its own gives that; a crop its weather; anything else the heat of the place, which nothing is calculated for. */
+    @Override
+    public float truth(Mount mount, Quantity quantity, int channel) {
+        ThermalBody body = mount.find(ThermalBody.class);
+        if (body != null)
+            return body.getTemperature().value();
+        var level = mount.level();
+        if (io.github.soundgoodizerfan.feedback.process.CropClimate.covers(mount.subjectState()))
+            return io.github.soundgoodizerfan.feedback.process.CropClimate.weather(level, mount.subject());
+        return io.github.soundgoodizerfan.feedback.core.thermal.HeatSource.at(level, mount.ahead()).value();
+    }
+
+    /** Put to a block with no heat of its own, once that block has had the click: the heat of the place. */
+    @Override
+    public InteractionResult useOn(UseOnContext context) {
+        Level level = context.getLevel();
+        Player player = context.getPlayer();
+        if (player == null)
+            return InteractionResult.PASS;
+        if (!level.isClientSide) {
+            Mount here = Mount.probe(level, context.getClickedPos(), context.getClickedFace(), context.getItemInHand(), context.getHorizontalDirection());
+            io.github.soundgoodizerfan.feedback.net.AimPayloads.report(player, context.getClickedPos(), here.readValue());
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

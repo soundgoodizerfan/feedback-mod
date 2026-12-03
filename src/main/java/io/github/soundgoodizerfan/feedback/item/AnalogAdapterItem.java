@@ -29,7 +29,7 @@ public class AnalogAdapterItem extends Item {
         if (!(be instanceof Fittable fittable) || !(be instanceof Analog))
             return InteractionResult.PASS;
         Direction side = context.getClickedFace();
-        if (fittable.hasSidedFitting(side))
+        if (!io.github.soundgoodizerfan.feedback.fitting.mount.InstrumentEvents.faceFree(level, context.getClickedPos(), side))
             return InteractionResult.PASS;
         RedstoneAnalogFitting fitting = new RedstoneAnalogFitting(be, side);
         if (!fittable.canMount(fitting, side))

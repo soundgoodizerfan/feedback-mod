@@ -1,0 +1,40 @@
+{
+  "type": "feedback:engineering",
+  "key": {
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "C": {
+      "item": "feedback:small_cog"
+    },
+    "P": {
+      "item": "feedback:pressure_gauge"
+    },
+    "S": {
+      "item": "feedback:steel_plate"
+    }
+  },
+  "pattern": [
+    " G ",
+    "CPC",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:bourdon_standard"
+  },
+  "tool": [
+    {
+      "ability": "feedback:driver",
+      "wear": 1
+    }
+  ],
+  "fasteners": {
+    "count": 2,
+    "floor": 1,
+    "forms": [
+      "screw"
+    ]
+  },
+  "school": "mechanical:2"
+}

@@ -32,10 +32,12 @@ import io.github.soundgoodizerfan.feedback.registry.FormItems;
  *              was made. Absent means 1, behaving as before. Invented placeholders, retunable in the files.
  * @param roasted whether the form is a roasted ore (calcine): generated for a non-metal bearer that states an oxidation temperature, a sulfide that burns in air
  *              ({@code bearing} and {@code kinds} are then ignored).
+ * @param needs forms the material must have (listed, or generated and not excluded) for this one to be generated: a form whose
+ *             recipe takes them (a machine casing takes plate and rod).
  * @param part  whether the form is a shaped part ({@link io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem}):
  *              one shared item, the material on the stack ({@link MadeOf}), instead of an item per material.
  */
-public record FormType(List<Material.Kind> kinds, List<Material.Trait> traits, boolean block, boolean part, int mb, boolean bearing, boolean ored, boolean pressed, float grain, boolean roasted, int durability, java.util.Optional<Operation> die) {
+public record FormType(List<Material.Kind> kinds, List<Material.Trait> traits, boolean block, boolean part, int mb, boolean bearing, boolean ored, boolean pressed, float grain, boolean roasted, int durability, java.util.Optional<Operation> die, List<String> needs) {
 
     /** Volume of an item whose form names none: one ingot of stock, a cell of a shaped part. */
     public static final int DEFAULT_MB = 144;
@@ -52,7 +54,8 @@ public record FormType(List<Material.Kind> kinds, List<Material.Trait> traits, b
             Codec.floatRange(0.001f, 100f).optionalFieldOf("grain", 1f).forGetter(FormType::grain),
             Codec.BOOL.optionalFieldOf("roasted", false).forGetter(FormType::roasted),
             Codec.INT.optionalFieldOf("durability", 0).forGetter(FormType::durability),
-            Operation.CODEC.optionalFieldOf("die").forGetter(FormType::die)
+            Operation.CODEC.optionalFieldOf("die").forGetter(FormType::die),
+            Codec.STRING.listOf().optionalFieldOf("needs", List.of()).forGetter(FormType::needs)
     ).apply(instance, FormType::new));
 
     /** Share of its authored hold a form-agnostic row asks of a form of this {@code grain}: {@code clamp(grain^k, floor, 1)}, never above 1. */

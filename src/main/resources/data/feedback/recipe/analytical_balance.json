@@ -1,0 +1,40 @@
+{
+  "type": "feedback:engineering",
+  "key": {
+    "Q": {
+      "item": "minecraft:quartz"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "B": {
+      "item": "feedback:balance_scale"
+    },
+    "P": {
+      "item": "feedback:steel_plate"
+    }
+  },
+  "pattern": [
+    " Q ",
+    "GBG",
+    " P "
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:analytical_balance"
+  },
+  "tool": [
+    {
+      "ability": "feedback:driver",
+      "wear": 1
+    }
+  ],
+  "fasteners": {
+    "count": 2,
+    "floor": 1,
+    "forms": [
+      "screw"
+    ]
+  },
+  "school": "mechanical:2"
+}

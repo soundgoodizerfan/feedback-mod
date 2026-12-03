@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 
 /**
  * Bolts a {@link StarterFitting} onto the clicked face of an engine. Runs ahead of the engine's own click handling
- * ({@code onItemUseFirst}), as {@link TemperatureSensorItem} does, so fitting it is never taken for toggling the engine.
+ * ({@code onItemUseFirst}), as other attaching items do, so fitting it is never taken for toggling the engine.
  */
 public class StarterItem extends Item {
 
@@ -31,7 +31,7 @@ public class StarterItem extends Item {
         if (!(be instanceof EngineBlockEntity engine))
             return InteractionResult.PASS;
         Direction side = context.getClickedFace();
-        if (engine.hasSidedFitting(side))
+        if (!io.github.soundgoodizerfan.feedback.fitting.mount.InstrumentEvents.faceFree(level, context.getClickedPos(), side))
             return InteractionResult.PASS;
         StarterFitting fitting = new StarterFitting(be, side);
         if (!engine.canMount(fitting, side))

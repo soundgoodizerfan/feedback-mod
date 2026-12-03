@@ -17,6 +17,11 @@ public interface Testable {
     /** Say what the part does, in lines, at the resolution of {@code tester}. */
     void test(Instrument tester, Consumer<Component> out);
 
+    /** The one figure of {@code quantity} a mounted tester sends, or NaN for a part that has none. */
+    default float figure(Quantity quantity) {
+        return Float.NaN;
+    }
+
     /** A 0-1 response, as the tester resolves it. */
     static Component response(Instrument tester, float response) {
         return Component.translatable("feedback.test.response",

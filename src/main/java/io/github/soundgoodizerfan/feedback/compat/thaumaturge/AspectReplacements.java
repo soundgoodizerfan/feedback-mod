@@ -28,6 +28,7 @@ public final class AspectReplacements {
         // The placed bed has no item of its own: the bed a player holds is the modular one.
         out.put(FModular.BED.get(), Items.WHITE_BED);
         VanillaVesselSwap.swaps().forEach((vanilla, ours) -> out.putIfAbsent(ours.asItem(), vanilla.asItem()));
+        VanillaVesselSwap.fitted().forEach((vanilla, ours) -> out.putIfAbsent(ours, vanilla.asItem()));
         for (Item vanilla : new Item[] {Items.BOW, Items.CROSSBOW, Items.SHIELD, Items.SHEARS}) {
             var id = Feedback.id(BuiltInRegistries.ITEM.getKey(vanilla).getPath());
             if (BuiltInRegistries.ITEM.containsKey(id))

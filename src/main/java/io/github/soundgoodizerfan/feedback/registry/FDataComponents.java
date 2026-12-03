@@ -36,6 +36,13 @@ public class FDataComponents {
                     .networkSynchronized(ByteBufCodecs.VAR_INT)
                     .build());
 
+    /** Which of its readings a many-moded instrument (a flight or bearing sensor) sends. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> INSTRUMENT_MODE =
+            COMPONENTS.register("instrument_mode", () -> DataComponentType.<Integer>builder()
+                    .persistent(Codec.INT)
+                    .networkSynchronized(ByteBufCodecs.VAR_INT)
+                    .build());
+
     /** An instrument sold as a reference standard (the cartographer's standards stall): it reads at the truth tier. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> CALIBRATED =
             COMPONENTS.register("calibrated", () -> DataComponentType.<Boolean>builder()

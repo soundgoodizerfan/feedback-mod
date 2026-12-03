@@ -45,6 +45,7 @@ public interface DataNode {
 
     Level getNodeLevel();
 
+    /** The block entity that carries this node; null only for a mounted instrument on a block with none. */
     BlockEntity getNodeOwner();
 
     /** The other ends this node is linked to: held, saved and synced by {@link DataLinkStore}, never by the block. */
@@ -174,6 +175,12 @@ public interface DataNode {
         // Never load a chunk to answer: getBlockEntity on an unloaded position would.
         if (!level.isLoaded(ref.pos()))
             return null;
+        // A mounted instrument is the node of its face, whatever the block under it is.
+        if (ref.side() != null) {
+            var mounted = io.github.soundgoodizerfan.feedback.fitting.mount.InstrumentStore.get(level, ref.pos(), ref.side());
+            if (mounted != null)
+                return mounted;
+        }
         BlockEntity be = level.getBlockEntity(ref.pos());
         if (be == null)
             return null;

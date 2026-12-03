@@ -23,12 +23,6 @@ public class LevitationComponent implements IBlockComponentProvider {
         if (data.contains(LevitationServerData.PLATE))
             tooltip.add(Component.translatable(data.getFloat(LevitationServerData.PLATE) > 0.05f
                     ? "feedback.jade.levitation.plate.held" : "feedback.jade.levitation.plate.resting"));
-        if (data.contains(LevitationServerData.PYRO)) {
-            float r = data.getFloat(LevitationServerData.PYRO);
-            float fast = io.github.soundgoodizerfan.feedback.machine.pyro.PyroTuning.FAST_TU_PER_S;
-            tooltip.add(Component.translatable(r == 0f ? "feedback.jade.pyro.still" : r >= fast ? "feedback.jade.pyro.warming_fast"
-                    : r > 0f ? "feedback.jade.pyro.warming" : r <= -fast ? "feedback.jade.pyro.cooling_fast" : "feedback.jade.pyro.cooling"));
-        }
         if (data.contains(LevitationServerData.SLEEVE))
             tooltip.add(Component.translatable(data.getFloat(LevitationServerData.SLEEVE) > 0.05f
                     ? "feedback.jade.levitation.sleeve.cushioned" : "feedback.jade.levitation.sleeve.dry"));

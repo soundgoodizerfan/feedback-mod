@@ -15,7 +15,6 @@ import dev.ryanhcode.sable.companion.math.Pose3dc;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.core.unit.Units;
-import io.github.soundgoodizerfan.feedback.vehicle.FlightSensorBlockEntity;
 import io.github.soundgoodizerfan.feedback.vehicle.Gravity;
 import io.github.soundgoodizerfan.feedback.vehicle.ForceLedger;
 import io.github.soundgoodizerfan.feedback.vehicle.ForceLedger.Cause;
@@ -56,8 +55,16 @@ public final class DiagramService {
         return SableCompanion.INSTANCE.getContaining(level, pos) instanceof ServerSubLevel body && !body.isRemoved() ? body : null;
     }
 
+    /** A flight sensor mounted on {@code pos}, or null. */
+    private static io.github.soundgoodizerfan.feedback.fitting.mount.Mount flightSensor(ServerLevel level, BlockPos pos) {
+        for (var mount : io.github.soundgoodizerfan.feedback.fitting.mount.InstrumentStore.on(level, pos))
+            if (mount.instrument() instanceof io.github.soundgoodizerfan.feedback.vehicle.FlightSensorItem)
+                return mount;
+        return null;
+    }
+
     public static void respond(ServerPlayer player, BlockPos pos, boolean assembly) {
-        if (!(player.level() instanceof ServerLevel level) || !level.isLoaded(pos) || !(level.getBlockEntity(pos) instanceof FlightSensorBlockEntity))
+        if (!(player.level() instanceof ServerLevel level) || !level.isLoaded(pos) || flightSensor(level, pos) == null)
             return;
         ServerSubLevel root = bodyOf(level, pos);
         Vector3d where = new Vector3d(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5);
@@ -109,7 +116,7 @@ public final class DiagramService {
             com.div(mass);
         PacketDistributor.sendToPlayer(player, new DiagramDataPayload(pos, true, assembly, (float) (mass * Units.MU_PER_KPG),
                 (float) com.x, (float) com.y, (float) com.z, ids, samples,
-                ((FlightSensorBlockEntity) level.getBlockEntity(pos)).readings()));
+                io.github.soundgoodizerfan.feedback.vehicle.FlightSensorItem.readings(flightSensor(level, pos))));
     }
 
     private static Set<ServerSubLevel> assemblyOf(ServerLevel level, ServerSubLevel root) {

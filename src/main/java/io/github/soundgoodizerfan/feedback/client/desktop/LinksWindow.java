@@ -52,7 +52,8 @@ final class LinksWindow extends DesktopWindow {
             var node = level == null ? null : io.github.soundgoodizerfan.feedback.control.data.DataNode.resolveOrNull(level, ref);
             String kind = node != null && node.dataSpec().writes() ? "out" : "in";
             int color = io.github.soundgoodizerfan.feedback.control.data.DataLinkStore.colorOf(level, computer.getNodeRef(), ref);
-            String where = level == null ? "?" : level.getBlockState(ref.pos()).getBlock().getName().getString()
+            String where = level == null ? "?" : (node instanceof io.github.soundgoodizerfan.feedback.fitting.mount.Mount mount
+                    ? mount.stack().getHoverName().getString() + " / " : "") + level.getBlockState(ref.pos()).getBlock().getName().getString()
                     + " " + ref.pos().getX() + "," + ref.pos().getY() + "," + ref.pos().getZ()
                     + (color >= 0 ? " (" + net.minecraft.network.chat.Component.translatable("color.minecraft." + net.minecraft.world.item.DyeColor.byId(color).getName()).getString() + ")" : "");
             ui.text(4, y, kind, skin.dim());

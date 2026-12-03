@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.item;
 
+import io.github.soundgoodizerfan.feedback.fitting.mount.Mount;
+import io.github.soundgoodizerfan.feedback.fitting.mount.Mountable;
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
 import io.github.soundgoodizerfan.feedback.instrument.Instrument;
 import io.github.soundgoodizerfan.feedback.instrument.Instruments;
@@ -26,7 +28,7 @@ import java.util.List;
  * of {@link ItemTuning#COOK_PROBE_RESOLUTION}. Carried, it adds the same lines to a food's tooltip ({@code FoodTooltip.readings}); used on a
  * skillet or a campfire it reads every piece on it at once. Read-only.
  */
-public class CookProbeItem extends Item implements Instrument {
+public class CookProbeItem extends Item implements Mountable {
 
     public CookProbeItem(Properties properties) {
         super(properties);
@@ -88,6 +90,37 @@ public class CookProbeItem extends Item implements Instrument {
             if (i > 0)
                 out.append(Component.literal("; "));
             out.append(lines.get(i));
+        }
+        return out;
+    }
+
+    // --- mounted --------------------------------------------------------------------------------
+
+    @Override
+    public boolean reads(Mount mount, Quantity quantity) {
+        return mount.find(SkilletBlockEntity.class) != null || mount.find(FeedbackCampfireBlockEntity.class) != null;
+    }
+
+    /** Over every piece there: the least cooked, the most charred and the driest, so a stop on any of them is the safe one. */
+    @Override
+    public float truth(Mount mount, Quantity quantity, int channel) {
+        List<ItemStack> pieces = new ArrayList<>();
+        SkilletBlockEntity pan = mount.find(SkilletBlockEntity.class);
+        FeedbackCampfireBlockEntity fire = mount.find(FeedbackCampfireBlockEntity.class);
+        if (pan != null)
+            for (int i = 0; i < SkilletBlockEntity.SLOTS; i++)
+                pieces.add(pan.piece(i));
+        else if (fire != null)
+            pieces.addAll(fire.getItems());
+        float out = Float.NaN;
+        var level = mount.level();
+        for (ItemStack piece : pieces) {
+            var entry = piece.isEmpty() ? null : Cooking.findPerishable(level, piece).orElse(null);
+            if (entry == null)
+                continue;
+            var now = Cooking.current(piece, entry, level, AmbientTable.at(level).value());
+            float value = quantity == Quantity.COOK ? now.cook() : quantity == Quantity.CHAR ? now.charred() : now.moisture();
+            out = Float.isNaN(out) ? value : quantity == Quantity.CHAR ? Math.max(out, value) : Math.min(out, value);
         }
         return out;
     }

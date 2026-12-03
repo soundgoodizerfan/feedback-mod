@@ -124,8 +124,6 @@ public final class FModular {
             .map(id -> ITEMS.registerItem(id, io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem::new))
             .toList();
 
-
-
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.item.ModularShield> SHIELD = ITEMS.register("shield",
             () -> new io.github.soundgoodizerfan.feedback.modular.item.ModularShield(ModularStacks.properties()));
 
@@ -290,7 +288,6 @@ public final class FModular {
                             .mapColor(net.minecraft.world.level.material.MapColor.WOOD).strength(2f)
                             .sound(net.minecraft.world.level.block.SoundType.WOOD)));
     public static final DeferredItem<net.minecraft.world.item.BlockItem> TREATISE_SHELF_ITEM = ITEMS.registerSimpleBlockItem(TREATISE_SHELF);
-
 
     /** Where dishes are made: the Tool Table's code with the dish filter and a knife slot (dish spec 3). */
     public static final net.neoforged.neoforge.registries.DeferredBlock<io.github.soundgoodizerfan.feedback.modular.prep.PrepTableBlock> PREP_TABLE =
@@ -480,7 +477,6 @@ public final class FModular {
             () -> new io.github.soundgoodizerfan.feedback.modular.blueprint.BlueprintBookItem(new Item.Properties().stacksTo(1)
                     .component(net.minecraft.core.component.DataComponents.BUNDLE_CONTENTS, net.minecraft.world.item.component.BundleContents.EMPTY)));
 
-
     /** The crystal vial that holds experience (progression roadmap L2); its store is the {@code XP_STORE} component. */
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.part.XpContainerItem> XP_CONTAINER = ITEMS.register("xp_container",
             () -> new io.github.soundgoodizerfan.feedback.modular.part.XpContainerItem(new Item.Properties().stacksTo(1)));
@@ -535,8 +531,10 @@ public final class FModular {
 
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.part.ModularBlockItem> GALVANIC_CELL = ITEMS.register("galvanic_cell",
             () -> new io.github.soundgoodizerfan.feedback.modular.part.ModularBlockItem(FBlocks.GALVANIC_CELL.get(), new Item.Properties().stacksTo(1)));
-    public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.part.ModularBlockItem> THERMOCOUPLE_PROBE = ITEMS.register("thermocouple_probe",
-            () -> new io.github.soundgoodizerfan.feedback.modular.part.ModularBlockItem(FBlocks.THERMOCOUPLE_PROBE.get(), new Item.Properties().stacksTo(1)));
+    /** Two thermocouple wires joined at a tip, a modular instrument. See {@code ThermocoupleProbeItem}. */
+    public static final DeferredItem<io.github.soundgoodizerfan.feedback.machine.thermoelectric.ThermocoupleProbeItem> THERMOCOUPLE_PROBE =
+            ITEMS.register("thermocouple_probe", () -> new io.github.soundgoodizerfan.feedback.machine.thermoelectric.ThermocoupleProbeItem(new Item.Properties().stacksTo(1)));
+
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.part.ModularBlockItem> THERMOELECTRIC_GENERATOR = ITEMS.register("thermoelectric_generator",
             () -> new io.github.soundgoodizerfan.feedback.modular.part.ModularBlockItem(FBlocks.THERMOELECTRIC_GENERATOR.get(), new Item.Properties().stacksTo(1)));
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.part.ModularBlockItem> LAMP = ITEMS.register("lamp",

@@ -33,8 +33,7 @@ import io.github.soundgoodizerfan.feedback.machine.pivot.PivotMastBlock;
 import io.github.soundgoodizerfan.feedback.machine.pivot.PivotMastBlockEntity;
 import io.github.soundgoodizerfan.feedback.machine.pivot.PivotTip;
 import io.github.soundgoodizerfan.feedback.machine.pivot.PivotTipItem;
-import io.github.soundgoodizerfan.feedback.machine.sensor.SensorBlock;
-import io.github.soundgoodizerfan.feedback.machine.sensor.SensorBlockEntity;
+import io.github.soundgoodizerfan.feedback.machine.sensor.SensorItem;
 import io.github.soundgoodizerfan.feedback.machine.sensor.SensorKind;
 
 import net.minecraft.core.registries.Registries;
@@ -64,22 +63,13 @@ public final class FAutomation {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Feedback.MOD_ID);
 
-    /** One block per sensing kind, all sharing {@link #SENSOR_ENTITY}. */
-    public static final Map<SensorKind, DeferredBlock<SensorBlock>> SENSORS = new EnumMap<>(SensorKind.class);
-    public static final Map<SensorKind, DeferredItem<BlockItem>> SENSOR_ITEMS = new EnumMap<>(SensorKind.class);
+    /** The banded sensors, one item per sensing kind ({@code machine/sensor}): mounted on a face or held. */
+    public static final Map<SensorKind, DeferredItem<SensorItem>> SENSOR_ITEMS = new EnumMap<>(SensorKind.class);
 
     static {
-        for (SensorKind kind : SensorKind.values()) {
-            var block = BLOCKS.register(kind.id(), () -> new SensorBlock(kind,
-                    BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.0f).sound(SoundType.METAL).noOcclusion()));
-            SENSORS.put(kind, block);
-            SENSOR_ITEMS.put(kind, ITEMS.registerSimpleBlockItem(block));
-        }
+        for (SensorKind kind : SensorKind.values())
+            SENSOR_ITEMS.put(kind, ITEMS.register(kind.id(), () -> new SensorItem(kind, new Item.Properties())));
     }
-
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SensorBlockEntity>> SENSOR_ENTITY =
-            BLOCK_ENTITIES.register("sensor", () -> BlockEntityType.Builder.of(SensorBlockEntity::new,
-                    SENSORS.values().stream().map(DeferredBlock::get).toArray(Block[]::new)).build(null));
 
     /** The pivot mast: a shaft, an arm drawn by the renderer, and a tip. */
     public static final DeferredBlock<PivotMastBlock> PIVOT_MAST = BLOCKS.register("pivot_mast",

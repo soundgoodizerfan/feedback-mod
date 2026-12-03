@@ -40,6 +40,7 @@ public final class StandIns {
             if (from != Items.AIR && to != Items.AIR && BuiltInRegistries.ITEM.getKey(from).getNamespace().equals("minecraft"))
                 found.put(from, to);
         });
+        VanillaVesselSwap.fitted().forEach((theirs, ours) -> found.put(theirs.asItem(), ours));
         items = found;
         return found;
     }
