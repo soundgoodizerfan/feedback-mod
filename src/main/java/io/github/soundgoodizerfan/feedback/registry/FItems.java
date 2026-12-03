@@ -483,6 +483,7 @@ public class FItems {
     public static final DeferredItem<BlockItem> SOURCE_GAUGE = ITEMS.registerSimpleBlockItem(FBlocks.SOURCE_GAUGE);
     public static final DeferredItem<BlockItem> SPELL_RECEIVER = ITEMS.registerSimpleBlockItem(FBlocks.SPELL_RECEIVER);
     public static final DeferredItem<BlockItem> SOURCE_HEARTH = ITEMS.registerSimpleBlockItem(FBlocks.SOURCE_HEARTH);
+    public static final DeferredItem<BlockItem> BINDING_BRAZIER = ITEMS.registerSimpleBlockItem(FBlocks.BINDING_BRAZIER);
     /** Reads an Occultism storage actuator's fill; interop item, see {@code compat/Interop}. */
     public static final DeferredItem<BlockItem> MATRIX_TALLY = ITEMS.registerSimpleBlockItem(FBlocks.MATRIX_TALLY);
     /** Botania interop items; see {@code compat/Interop}. */

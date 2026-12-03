@@ -36,7 +36,7 @@ The mods Feedback works with, and what each one gives you. Each has its own page
 | [Goety](Mod_Goety.md) | Optional | Soul Gauge and Soul Coil, soul-fed heat, dark alloy and black iron, Goety's rituals on Feedback blocks, relic weapons |
 | [Malum](Mod_Malum.md) | Optional | Soul-stained steel and the Soul Edge perk, nine spirit crystals as process additives, Soul Trigger, Spirit Gauge, relic weapons |
 | [Botania](Mod_Botania.md) | Optional | Mana Gauge, mana turned to current, set armor from Feedback parts, a Gaia spirit route, relic swords |
-| [Occultism](Mod_Occultism.md) | Optional | Iesnium and spirit crystal materials, the Bound Resonator, Matrix Tally, dowsing reach, the Fracture attunement |
+| [Occultism](Mod_Occultism.md) | Optional | Iesnium and spirit crystal materials, the Bound Resonator, Binding Brazier, Matrix Tally, dowsing reach, the Fracture attunement |
 | [Apotheosis, Apothic Enchanting, Apothic Attributes and Apothic Spawners](Mod_Apotheosis.md) | Optional | The enchanting table reads Apothic room stats, the Raven Enchanting Table, an Infusion tab, rites for the Apothic enchantments, gun affixes, spawner harvest |
 | [Hex Casting](Mod_Hex_Casting.md) | Optional | Slate and Edified Wood count as materials, amethyst dust, a Directrix recipe that takes Feedback parts |
 | [Other mods](#other-mods) | Optional | Fluid tags, shared biome and stone tags, and Feedback blocks accepted in place of vanilla ones |

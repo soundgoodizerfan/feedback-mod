@@ -44,7 +44,7 @@ public final class Interop {
             return true;
         if (io.github.soundgoodizerfan.feedback.compat.goety.GoetyRegistry.hidden(item))
             return true;
-        if (item == FItems.MATRIX_TALLY.get())
+        if (item == FItems.MATRIX_TALLY.get() || item == FItems.BINDING_BRAZIER.get())
             return !ModList.get().isLoaded(OCCULTISM);
         if (item == FItems.MANA_GAUGE.get() || item == FItems.AMPERELLIA.get() || item == FItems.AMPERELLIA_COLLECTOR.get())
             return !ModList.get().isLoaded(BOTANIA);

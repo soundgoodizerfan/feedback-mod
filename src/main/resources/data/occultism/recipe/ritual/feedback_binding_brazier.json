@@ -1,0 +1,46 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "occultism"
+    }
+  ],
+  "type": "occultism:ritual",
+  "activation_item": {
+    "item": "occultism:book_of_binding_bound_afrit"
+  },
+  "duration": 90,
+  "ingredients": [
+    {
+      "item": "feedback:smeltery_brick"
+    },
+    {
+      "item": "feedback:smeltery_brick"
+    },
+    {
+      "item": "feedback:smeltery_brick"
+    },
+    {
+      "item": "feedback:smeltery_brick"
+    },
+    {
+      "tag": "c:ingots/iesnium"
+    },
+    {
+      "tag": "c:ingots/iesnium"
+    },
+    {
+      "item": "feedback:wrought_iron_plate"
+    }
+  ],
+  "pentacle_id": "occultism:craft_afrit",
+  "result": {
+    "count": 1,
+    "id": "feedback:binding_brazier"
+  },
+  "ritual_dummy": {
+    "count": 1,
+    "id": "occultism:ritual_dummy/custom_ritual_craft"
+  },
+  "ritual_type": "occultism:craft"
+}
