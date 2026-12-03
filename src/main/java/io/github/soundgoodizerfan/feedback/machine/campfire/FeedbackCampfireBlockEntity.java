@@ -58,9 +58,11 @@ public class FeedbackCampfireBlockEntity extends CampfireBlockEntity implements 
 
     @Override
     public Tu getFireTu() {
-        if (!lit() || !(getBlockState().getBlock() instanceof FeedbackCampfireBlock b))
+        if (!lit())
             return AmbientTable.at(level);
-        return buried && b.flame().value() > VesselTuning.FIRE_TU_BURIED_CAMPFIRE.value() ? VesselTuning.FIRE_TU_BURIED_CAMPFIRE : b.flame();
+        // A foreign campfire taken over by tag is a blue flame.
+        Tu flame = getBlockState().getBlock() instanceof FeedbackCampfireBlock b ? b.flame() : VesselTuning.FIRE_TU_SOUL_CAMPFIRE;
+        return buried && flame.value() > VesselTuning.FIRE_TU_BURIED_CAMPFIRE.value() ? VesselTuning.FIRE_TU_BURIED_CAMPFIRE : flame;
     }
 
     @Override
