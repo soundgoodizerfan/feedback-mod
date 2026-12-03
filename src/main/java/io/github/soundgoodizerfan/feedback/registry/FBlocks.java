@@ -1403,6 +1403,13 @@ public class FBlocks {
                     .strength(3.0f)
                     .sound(SoundType.METAL)
                     .lightLevel(s -> s.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT) ? 10 : 0)));
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.brazier.BindingBrazierBlock> BINDING_BRAZIER = BLOCKS.register("binding_brazier",
+            () -> new io.github.soundgoodizerfan.feedback.machine.brazier.BindingBrazierBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .strength(3.0f)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.METAL)
+                    .lightLevel(s -> s.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT) ? 14 : 0)));
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.ward.WardGaugeBlock> WARD_GAUGE = BLOCKS.register("ward_gauge",
             () -> new io.github.soundgoodizerfan.feedback.machine.ward.WardGaugeBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_PURPLE)

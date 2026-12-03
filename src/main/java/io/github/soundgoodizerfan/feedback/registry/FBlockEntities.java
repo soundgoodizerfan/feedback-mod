@@ -650,6 +650,9 @@ public class FBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.source.SourceHearthBlockEntity>> SOURCE_HEARTH =
             BLOCK_ENTITIES.register("source_hearth", () -> BlockEntityType.Builder
                     .of(io.github.soundgoodizerfan.feedback.machine.source.SourceHearthBlockEntity::new, FBlocks.SOURCE_HEARTH.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.brazier.BindingBrazierBlockEntity>> BINDING_BRAZIER =
+            BLOCK_ENTITIES.register("binding_brazier", () -> BlockEntityType.Builder
+                    .of(io.github.soundgoodizerfan.feedback.machine.brazier.BindingBrazierBlockEntity::new, FBlocks.BINDING_BRAZIER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<io.github.soundgoodizerfan.feedback.machine.glow.MatrixTallyBlockEntity>> MATRIX_TALLY =
             BLOCK_ENTITIES.register("matrix_tally", () -> BlockEntityType.Builder
                     .of(io.github.soundgoodizerfan.feedback.machine.glow.MatrixTallyBlockEntity::new, FBlocks.MATRIX_TALLY.get()).build(null));

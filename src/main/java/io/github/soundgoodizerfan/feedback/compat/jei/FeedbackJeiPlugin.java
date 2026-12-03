@@ -678,6 +678,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         info(registration, FItems.SOURCE_GAUGE.get(), "source_gauge");
         info(registration, FItems.SPELL_RECEIVER.get(), "spell_receiver");
         info(registration, FItems.SOURCE_HEARTH.get(), "source_hearth");
+        info(registration, FItems.BINDING_BRAZIER.get(), "binding_brazier");
         info(registration, FItems.WARD_GAUGE.get(), "ward_gauge");
         if (net.neoforged.fml.ModList.get().isLoaded("ars_nouveau"))
             net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.ResourceLocation.parse("ars_nouveau:wixie_charm"))
