@@ -1,6 +1,6 @@
 # Membrane Sensor
 
-A phantom membrane film in a block that reads how sleepless the nearest player is and what loose toxic gas hangs nearby, and gives the reading to a [Controller](Controller.md).
+A phantom membrane film instrument that reads how sleepless the nearest player is and what loose toxic gas hangs nearby, and gives the reading to a [Controller](Controller.md).
 
 ## Crafting
 
@@ -10,7 +10,7 @@ feedback:membrane_sensor
 
 ## Using it
 
-Link it to a Controller with the [Data Connector](Data_Connector.md#linking-nodes), as any sensor. It needs no power.
+[Mount](Instruments.md#mounting-an-instrument) it on a [Machine Casing](Machine_Casing.md) or a controller and link it to a Controller with the [Data Connector](Data_Connector.md#using-it), as any [sensor](Sensors.md). It needs no power. Its reach is measured from the space in front of the face.
 
 - **Channel 0** reads the sleeplessness of the most tired player within about eight blocks, from 0 up to 1 at the sleeplessness that calls phantoms, about an hour of play without sleep. Sleeping resets it.
 - **Channel 1** reads 1 when any player is within reach, else 0.

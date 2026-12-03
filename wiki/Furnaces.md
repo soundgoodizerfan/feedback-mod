@@ -53,8 +53,8 @@ The Annealing Furnace tops out at 380 Tu, so it can't overshoot; the Kiln needs 
 | **Furnace** | Light and quick. General purpose. Gets hot enough to burn food if you leave it. |
 | **Smoker** | **Can't get above 170 Tu**, so it can't burn food. Cooks food; too cool for metal. |
 | **Crude Blast Furnace** | Very heavy and very well sealed. Slow to heat, but gets hot and stays steady. Good for ore. |
-| **Improved Blast Furnace** | Heavier walls than the Crude Blast Furnace and less heat loss, so it heats slower and holds heat longer. Has an opening for a [Temperature Sensor](Instruments.md#temperature-sensor). |
-| **Improved Furnace** | Between the Furnace and the Crude Blast Furnace. Has an opening for a [Temperature Sensor](Instruments.md#temperature-sensor), so a controller can watch it. |
+| **Improved Blast Furnace** | Heavier walls than the Crude Blast Furnace and less heat loss, so it heats slower and holds heat longer. Takes a [mounted Thermometer](Instruments.md#thermostats). |
+| **Improved Furnace** | Between the Furnace and the Crude Blast Furnace. Takes a [mounted Thermometer](Instruments.md#thermostats), so a controller can watch it. |
 | **Kiln** | For ceramics and sintered carbides. Tops out at **1330 Tu**: enough for **Firebrick** (1200–1500), short of steel (1350). |
 | **Annealing Furnace** | Tops out at **380 Tu**, inside tempering's 300–400, so it **can't overheat** a tempering batch. Heavy, so it cools slowly. |
 | **[Puddling Furnace](Puddling_Furnace.md)** | A shaft into its back stirs the charge. Turns cast iron into a clean iron bloom. |

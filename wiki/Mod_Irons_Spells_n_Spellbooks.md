@@ -2,9 +2,19 @@
 
 **Optional.** With Iron's Spells 'n Spellbooks installed, armor linings carry mana, a sensor reads a caster's mana, its gear converts, and some of its gear exists as [relic](Relics.md) parts. The sensor is the [Ward Gauge](Ward_Gauge.md). With [Ars 'n Spells](Mod_Ars_n_Spells.md), mana is one pool.
 
+## Spells and equipment
+
+- [Mystic Field Manipulator](Mystic_Field_Manipulator.md): puts a spell on a gun's rounds ([Spell Guns](Spell_Guns.md)).
+- [Nuclear Magic](Nuclear_Magic.md): the Nuclear school.
+- [Utility Magic](Utility_Magic.md): spells that work on the world.
+- [Nuclear Gear](Nuclear_Gear.md): a rune, an upgrade orb and a radiation lining.
+- [Spellbook](Spellbook.md) and [Staff](Staff.md): modular casting gear.
+
+The Iron's guide book carries entries on the Nuclear school and spell guns.
+
 ## Linings, casters and gear
 
-- **Linings.** The [Armor Lining](Armor.md#lining-and-studs) part made of **Mithril** adds mana regeneration to the worn piece. Made of **Arcane Cloth** it adds spell resistance. The effect grows with the lining's stock count. A lining adds no max mana.
+- **Linings.** The [Armor Lining](Armor.md#lining-and-studs) part made of **Mithril** adds mana regeneration to the worn piece. Made of **Arcane Cloth** it adds spell resistance. The effect grows with the lining's stock count. The [Radiation-Lined Arcane Cloth](Nuclear_Gear.md#radiation-lined-arcane-cloth) lining also adds max mana.
 - **Stagger.** A caster in the stagger state of [combat](Combat.md) loses the cast they were making or starting. Casting costs no stamina.
 - **Converted gear.** The wizard, pyromancer, cryomancer, electromancer, archevoker, cultist, priest, shadowwalker, plagued, wandering magician and pumpkin sets convert to Arcane Cloth, the netherite mage set to Netherite and the paladin set to Wrought Iron. A converted piece keeps its mana and spell-power attributes.
 - **Weapons.** The Magehunter, Spellbreaker, Amethyst Rapier and Keeper's Flamberge convert to a modular sword with the matching [relic](Relics.md) blade. They keep their spell resistance and cooldown attributes.

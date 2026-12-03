@@ -10,7 +10,7 @@ feedback:coherer
 
 ## Using it
 
-Place it in a line like a [cable](Copper_Cable.md). Open, it splits the line in two; welded, it joins them. Whatever is on the far side (a [Relay](Relay.md)'s electromagnet, a load, a [Current Sensor](Instruments.md#current-sensor) linked to a [Controller](Controller.md)) is what the detection turns on.
+Place it in a line like a [cable](Copper_Cable.md). Open, it splits the line in two; welded, it joins them. Whatever is on the far side (a [Relay](Relay.md)'s electromagnet, a load, a [mounted Galvanometer](Instruments.md#mounted-on-a-cable) linked to a [Controller](Controller.md)) is what the detection turns on.
 
 - **Right-click with an empty hand** to tap it: *"Coherer tapped: grains loose, open"*.
 - **Right-click with a conducting dust** (redstone, say) to shake in fresh grains: one dust gives full [condition](#wear-and-fusing), and the coherer is loose and open again.

@@ -106,7 +106,7 @@ JEI's *Material Stats* page also shows these figures:
 
 ## Attunement capacity
 
-Every material holds a **capacity** for each of the seven [attunement elements](Enchanting_Table.md#elements-and-capacity), once for the written side and once for the mirror side. A part holds what its material holds. JEI's *Material Stats* shows the figures on a second card for each material, in seven rows marked *Element + / -*.
+Every material holds a **capacity** for each of the seven [attunement elements](Enchanting_Table.md#elements-and-capacity), once for the written side and once for the mirror side. A part holds what its material holds. A bullet's capacity also sets what a [spell gun](Spell_Guns.md#the-bullet) can cast. JEI's *Material Stats* shows the figures on a second card for each material, in seven rows marked *Element + / -*.
 
 The materials below have set figures, written side / mirror side:
 

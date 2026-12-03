@@ -1,6 +1,6 @@
 # Thermocouple Probe
 
-A [sensor](Sensors.md) that reads the temperature of the block it is placed against and needs no power. A [Controller](Controller.md) card reads it like any other sensor.
+A [sensor](Sensors.md) that reads the temperature of a block and needs no power. A [Controller](Controller.md) card reads it like any other sensor.
 
 ## Building it
 
@@ -8,9 +8,9 @@ Shape the **Thermo Wires** at a part bench from two different metals; they are t
 
 ## Using it
 
-Place it with its tip against the block you want to watch; it looks at the face it was placed against. Link it to a Controller with the [Data Connector](Data_Connector.md) and read it with an Input card. Right-click it with an empty hand to see the banded reading as a percentage.
+[Mount](Instruments.md#mounting-an-instrument) it on the block you want to watch, or on a [Machine Casing](Machine_Casing.md) facing that block. It cannot be mounted to read a sealed vessel. Link it to a Controller with the [Data Connector](Data_Connector.md) and read it with an Input card, or [read it by hand](Instruments.md#mounting-an-instrument) to see the banded reading as a percentage.
 
-It reads a hot vessel's own temperature, or else the heat reaching that block from a fire or other source nearby.
+It reads a hot vessel's own temperature, or else the heat reaching the space in front of its face from a fire or other source nearby.
 
 ## How it works
 

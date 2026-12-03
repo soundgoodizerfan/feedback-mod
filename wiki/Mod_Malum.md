@@ -1,6 +1,6 @@
 # Overview: Malum Integration
 
-**Optional.** With Malum installed, a steel carries souls, nine spirit crystals feed Feedback processes, and two blocks sense souls.
+**Optional.** With Malum installed, a steel carries souls, nine spirit crystals feed Feedback processes, and two instruments read souls.
 
 ## Soul sensing
 

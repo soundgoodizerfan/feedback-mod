@@ -1,6 +1,6 @@
 # Cat's Whisker Detector
 
-A detector that hears sparks without being wired to them. A **spark** is the flash made when a [Breaker](Breaker.md) or [Relay](Relay.md) opens with current flowing, or when an [Electrostatic Generator](Electrostatic_Generator.md) is turned (see [what a spark is](Redstone_Coherer.md#what-a-spark-is)). The whisker sits in a line like a cable and normally breaks it. When a spark goes off within earshot it closes the line for half a second, then opens again by itself. So it turns "something nearby just switched under load" into a short pulse on its own line, which can run an alarm, a relay or a [Current Sensor](Instruments.md#current-sensor).
+A detector that hears sparks without being wired to them. A **spark** is the flash made when a [Breaker](Breaker.md) or [Relay](Relay.md) opens with current flowing, or when an [Electrostatic Generator](Electrostatic_Generator.md) is turned (see [what a spark is](Redstone_Coherer.md#what-a-spark-is)). The whisker sits in a line like a cable and normally breaks it. When a spark goes off within earshot it closes the line for half a second, then opens again by itself. So it turns "something nearby just switched under load" into a short pulse on its own line, which can run an alarm, a relay or a [mounted Galvanometer](Instruments.md#mounted-on-a-cable).
 
 A [Redstone Coherer](Redstone_Coherer.md) stays closed until you tap it; the whisker opens by itself. It needs a crystal found in the ground, and the wire works only on some spots of the crystal. A better spot hears sparks from further away.
 

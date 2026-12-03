@@ -1,6 +1,6 @@
 # Pyroelectric Plate
 
-A thin crystal plate that responds to changes in temperature. Set against a hot or cold block, it gives a [Controller](Controller.md) reading for as long as that block warms or cools.
+A thin crystal plate instrument that responds to changes in temperature. Mounted on a hot or cold block, it gives a [Controller](Controller.md) a reading for as long as that block warms or cools.
 
 ## Crafting
 
@@ -12,13 +12,11 @@ The plate carries its crystal's name (a *Tourmaline Pyroelectric Plate*). [Tourm
 
 ## Using it
 
-Place it against any block that has a temperature: a [Crucible](Crucible.md), [Boiler](Boiler.md), [Heat Exchanger](Heat_Exchanger.md), a kiln or a furnace. It is a flat 4/16 plate and can sit against several such blocks at once.
+[Mount](Instruments.md#mounting-an-instrument) it on a block that has a temperature, such as a [Crucible](Crucible.md), [Boiler](Boiler.md), [Heat Exchanger](Heat_Exchanger.md), kiln or furnace, or on a [Machine Casing](Machine_Casing.md) facing one.
 
-About twice a second it compares each touching block's temperature with the last reading and keeps the fastest change, warming or cooling, in Tu per second. A block holding steady at any temperature gives nothing.
+About twice a second it compares the block's temperature with the last reading and keeps how fast it moved, warming or cooling, in Tu per second. A block holding steady at any temperature gives nothing. A plate held in the hand reads nothing.
 
-- **Controller**: a signed *heating rate* reading in Tu per second, in steps of **0.5 Tu/s** for tourmaline. Warming is positive, cooling negative. See [Sensors](Sensors.md) and [Programming](Programming.md).
-- **Sneak and right-click**: reads the rate to you as an [instrument](Instruments.md) would.
-- **Jade** names the state: Warming fast, Warming, Still, Cooling, Cooling fast.
+A [Controller](Controller.md) reads it as a signed *Heating rate* in Tu per second, in steps of **0.5 Tu/s** for tourmaline. Warming is positive, cooling negative. See [Programming](Programming.md).
 
 ## How it works
 

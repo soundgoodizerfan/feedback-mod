@@ -16,11 +16,15 @@ A [Radiation ward](Brewing_Stand.md) potion lets a little over half of each inte
 
 Creative players take nothing.
 
+## Magic
+
+[Nuclear magic](Nuclear_Magic.md#dose) from other mods' spells and foci gives a dose directly.
+
 ## Seeing it
 
 A [Block of Uranium Glass](Glass_Materials.md#uranium-glass-block) glows brighter as the dose around it rises, from nothing up to level 8.
 
-A [Radiation Sensor](Sensors.md) reads the rate where it stands and gives it to a [Controller](Controller.md), so a program can sound an alarm or shut a door.
+A [Geiger Counter](Instruments.md#geiger-counter), [Leaf Detector](Instruments.md#leaf-detector) or [Scintillation Counter](Instruments.md#scintillation-counter) [mounted](Instruments.md#mounting-an-instrument) on a face reads the field in front of it and gives it to a [Controller](Controller.md), so a program can sound an alarm or shut a door.
 
 ## The reactor
 

@@ -12,7 +12,7 @@ Draw a glass rod into **fiber**, a thread of glass.
 
 ## Pyrometer
 
-A [Thermometer](Instruments.md#thermometer) with a lens in it. Right-click a vessel up to 24 blocks away to read its temperature in steps of 10 Tu, including a sealed furnace's.
+A [Thermometer](Instruments.md#thermometer) with a lens in it. Right-click a vessel up to 24 blocks away to read its temperature in steps of 10 Tu, including a sealed furnace's. [Mounted](Instruments.md#mounting-an-instrument), it sends the temperature of the first hot block along a line out of its face, up to the same distance.
 
 ```recipe
 feedback:pyrometer

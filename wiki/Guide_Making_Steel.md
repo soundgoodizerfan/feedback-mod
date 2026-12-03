@@ -37,7 +37,7 @@ What that means in practice:
 - **Insulation** helps a heavy crucible sit steadily in the band.
 - Run the bellows through a [Clutch](Clutch.md) so you can stop the air without stopping your whole line.
 - A **[Bimetallic Strip](Bimetallic_Strip.md)** can switch the bellows for you, but a copper and wrought iron strip trips at about **1440 Tu**, above steel's band (top 1410). It holds a heavy crucible within about 20 Tu either side of 1440: progress stops and the batch survives. On a light crucible it swings past 1470 and burns the batch.
-- For proper automatic control, bolt a [Temperature Sensor](Instruments.md#temperature-sensor) on and use a [Controller](Controller.md).
+- For proper automatic control, [mount a Thermometer or Pyrometer](Instruments.md#thermostats) and use a [Controller](Controller.md).
 
 ## Other routes
 

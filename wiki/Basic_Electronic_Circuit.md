@@ -2,7 +2,7 @@
 
 A soldered board with parts on it. Its parts and traces give it **properties**, and a machine that takes it works better with a good one. A [Cat's Whisker Detector](Cats_Whisker_Detector.md) also works without one, with more noise. The circuit remembers the board it was made from, so a [Soldering Iron](Soldering_Iron.md#reworking-a-circuit) and a wick can lift its parts back out.
 
-The Basic Electronic Circuit goes into recipes that call for a circuit: the [Recipe Data Stick](Data_Stick.md), [USB Drive](Programming.md#media), [Electric Programmer](Electric_Controller.md#electric-programmer), [Programmed Junction](Pneumatic_Tube.md#tube-junction), [Analog Adapter](Redstone_Bridges.md#analog-adapter), [Dark Cell](Dark_Cell.md), the [Temperature Sensor, Current Sensor](Instruments.md) and [Fill Gauge and other sensors](Sensors.md#crafting), the Oscilloscope and the [Sorting Station](Tube_Station.md#sorting-station).
+The Basic Electronic Circuit goes into recipes that call for a circuit: the [Recipe Data Stick](Data_Stick.md), [USB Drive](Programming.md#media), [Electric Programmer](Electric_Controller.md#electric-programmer), [Programmed Junction](Pneumatic_Tube.md#tube-junction), [Analog Adapter](Redstone_Bridges.md#analog-adapter), [Dark Cell](Dark_Cell.md), the [Scintillation Counter](Instruments.md#scintillation-counter), the [Strobe Tachometer](Instruments.md#tachometers-and-torque-arm), the [Fill Gauge and other sensors](Sensors.md#crafting), the Oscilloscope and the [Sorting Station](Tube_Station.md#sorting-station).
 
 ## What it carries
 

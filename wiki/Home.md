@@ -84,7 +84,7 @@ Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progre
 
 **Control / Controllers and programs:** [Timer](Timer.md) · [Controller](Controller.md) · [Electric Controller](Electric_Controller.md) · [Programming](Programming.md) · [Data Connector](Data_Connector.md) · [Endernet Upgrade](Endernet_Upgrade.md)
 
-**Control / Sensors and signals:** [Sensors](Sensors.md) · [Membrane Sensor](Membrane_Sensor.md) · [Redstone Bridges](Redstone_Bridges.md) · [Bimetallic Strip](Bimetallic_Strip.md) · [Laser](Laser.md) · [Optical Terminal](Optical_Terminal.md)
+**Control / Sensors and signals:** [Sensors](Sensors.md) · [Machine Casing](Machine_Casing.md) · [Membrane Sensor](Membrane_Sensor.md) · [Redstone Bridges](Redstone_Bridges.md) · [Bimetallic Strip](Bimetallic_Strip.md) · [Laser](Laser.md) · [Optical Terminal](Optical_Terminal.md)
 
 **Control / Radio and robots:** [Radio Set](Radio_Set.md) · [Loudspeaker](Radio_Set.md#loudspeaker) · [Radio Mast](Radio_Mast.md) · [Antenna](Antenna.md) · [Robots](Robots.md) · [Tether Reel](Tether_Reel.md) · [Job Board](Job_Board.md)
 
@@ -132,7 +132,7 @@ Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progre
 
 ## Mod integrations
 
-**Ars Nouveau:** [Overview](Mod_Ars_Nouveau.md) · [Source Gauge](Source_Gauge.md) · [Source Hearth](Source_Hearth.md) · [Spell Receiver](Spell_Receiver.md)
+**Ars Nouveau:** [Overview](Mod_Ars_Nouveau.md) · [Source Gauge](Source_Gauge.md) · [Source Hearth](Source_Hearth.md) · [Spell Receiver](Spell_Receiver.md) · [Source Tuner](Source_Tuner.md)
 
 **Ars Nouveau / Glyphs:** [Glyph of Carve](Glyph_of_Carve.md) · [Glyph of Gauge](Glyph_of_Gauge.md) · [Glyph of Irradiate](Glyph_of_Irradiate.md) · [Glyph of Magnetize](Glyph_of_Magnetize.md) · [Glyph of Miasma](Glyph_of_Miasma.md) · [Glyph of Pressurize](Glyph_of_Pressurize.md) · [Glyph of Shroud](Glyph_of_Shroud.md) · [Glyph of Siphon Heat](Glyph_of_Siphon_Heat.md) · [Glyph of Strike](Glyph_of_Strike.md) · [Glyph of Threshold](Glyph_of_Threshold.md) · [Glyph of Torque](Glyph_of_Torque.md) · [Glyph of Unstable Hop](Glyph_of_Unstable_Hop.md) · [Glyph of Weather](Glyph_of_Weather.md) · [Glyph of Weld](Glyph_of_Weld.md) · [Invert](Invert.md)
 
@@ -140,9 +140,11 @@ Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progre
 
 **Forge Energy:** [Energy Fitting](Energy_Fitting.md)
 
-**Goety:** [Overview](Mod_Goety.md) · [Soul Coil](Soul_Coil.md) · [Soul Gauge](Soul_Gauge.md)
+**Goety:** [Overview](Mod_Goety.md) · [Ballistic Soul Channeler](Ballistic_Soul_Channeler.md) · [Soul Coil](Soul_Coil.md) · [Soul Gauge](Soul_Gauge.md)
 
-**Iron's Spells:** [Overview](Mod_Irons_Spells_n_Spellbooks.md) · [Ward Gauge](Ward_Gauge.md)
+**Iron's Spells:** [Overview](Mod_Irons_Spells_n_Spellbooks.md) · [Mystic Field Manipulator](Mystic_Field_Manipulator.md) · [Nuclear Gear](Nuclear_Gear.md) · [Spellbook](Spellbook.md) · [Staff](Staff.md) · [Ward Gauge](Ward_Gauge.md)
+
+**Several magic mods:** [Nuclear Magic](Nuclear_Magic.md) · [Spell Guns](Spell_Guns.md) · [Utility Magic](Utility_Magic.md)
 
 **Malum:** [Overview](Mod_Malum.md) · [Soul Trigger](Soul_Trigger.md) · [Spirit Gauge](Spirit_Gauge.md)
 

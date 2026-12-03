@@ -1,11 +1,19 @@
 # Overview: Goety Integration
 
-**Optional.** With Goety installed, its rituals accept Feedback blocks, two blocks use souls, and two metals exist.
+**Optional.** With Goety installed, its rituals accept Feedback blocks, a gauge and a block use souls, and two metals exist.
 
-## Blocks
+## Blocks and instruments
 
 - [Soul Gauge](Soul_Gauge.md): a sensor for a Cursed Cage.
 - [Soul Coil](Soul_Coil.md): a heating element that burns souls.
+
+## Magic
+
+- [Ballistic Soul Channeler](Ballistic_Soul_Channeler.md): puts a focus on a gun's rounds ([Spell Guns](Spell_Guns.md)).
+- [Nuclear Magic](Nuclear_Magic.md#goety-nuclear-foci): nuclear foci.
+- [Utility Magic](Utility_Magic.md#goety-foci): foci that work on the world.
+
+The Black Book carries entries on the channeler and the foci.
 
 ## Rituals and the anvil
 

@@ -1,14 +1,16 @@
 # Overview: Ars Nouveau Integration
 
-**Optional.** With Ars Nouveau installed, Feedback adds three blocks and a set of glyphs, and changes the Smelt glyph and the Enchanting Apparatus.
+**Optional.** With Ars Nouveau installed, Feedback adds a gauge, two blocks, a spell gun part and a set of glyphs, and changes the Smelt glyph and the Enchanting Apparatus.
 
-## Blocks
+## Blocks and instruments
 
 - [Source Gauge](Source_Gauge.md): a sensor for Source stores.
 - [Spell Receiver](Spell_Receiver.md): a target that reports the spell that strikes it.
 - [Source Hearth](Source_Hearth.md): a flame fed by Source.
 
-The Ars guide book carries seven entries about Feedback.
+The [Source Tuner](Source_Tuner.md) puts an inscribed spell on a gun's rounds ([Spell Guns](Spell_Guns.md)).
+
+The Ars guide book carries eight entries about Feedback.
 
 ## Glyphs
 

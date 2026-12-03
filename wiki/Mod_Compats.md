@@ -76,8 +76,8 @@ Other mods' recipes that ask for one of these vanilla blocks accept Feedback's b
 | Piston, Sticky Piston | Piston |
 | Hopper, Dropper, Dispenser | Hopper, Dropper, Dispenser |
 | Note Block | Note Block |
-| Observer | Observer |
-| Comparator | Fill Gauge |
+| Observer | Observer, mounted on the block it watched |
+| Comparator | Fill Gauge, mounted on the block behind it |
 | Redstone Lamp | Glowstone Lamp |
 
 Oil, evaporite and emerald deposits also generate in other mods' deserts, plains and mountains. Ore that generates in Nether stone also generates in other mods' netherrack-type stone.

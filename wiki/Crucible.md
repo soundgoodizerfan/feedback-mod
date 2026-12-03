@@ -70,7 +70,7 @@ The crucible notices what's built against it:
 - **[Insulation](Insulation.md)** blocks against its sides help it hold heat.
 - **[Dampers](Damper.md)** against its sides let you dump heat on demand.
 - A **[Bimetallic Strip](Bimetallic_Strip.md)** against it makes a simple thermostat.
-- A **[Temperature Sensor](Instruments.md#temperature-sensor)** on any face lets a [Controller](Controller.md) read it.
+- A **[Thermometer mounted](Instruments.md#thermostats)** on any face lets a [Controller](Controller.md) read it.
 - A **[Powered Bellows](Powered_Bellows.md)** goes against the **firebox**, not the crucible.
 - Fireboxes joined into a [merged hearth](Firebox.md#merged-hearths) heat it faster.
 

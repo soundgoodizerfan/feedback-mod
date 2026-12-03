@@ -24,7 +24,7 @@ A bus bar is named *Copper Bus Bar* (or the metal's name); the other gauges are 
 
 Cable is a thin core, not a full block, and you can walk straight through it. It connects to anything electrical touching any of its faces: other cable, sources, machines.
 
-You can bolt a [Current Sensor](Instruments.md#current-sensor) onto any face. If you break the cable, the sensor drops too.
+You can [mount a Galvanometer or Multimeter](Instruments.md#mounted-on-a-cable) on any face. If you break the cable, the meter drops too.
 
 ## Bare cable arcs
 
