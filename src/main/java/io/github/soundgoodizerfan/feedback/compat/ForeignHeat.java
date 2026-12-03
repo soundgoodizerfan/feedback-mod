@@ -9,8 +9,19 @@ import io.github.soundgoodizerfan.feedback.core.unit.Mb;
 import io.github.soundgoodizerfan.feedback.core.unit.Tu;
 import io.github.soundgoodizerfan.feedback.machine.bellows.Blown;
 
+import io.github.soundgoodizerfan.feedback.process.LooseCooking;
+
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.CookingBookCategory;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeInput;
+import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.Level;
+
+import java.util.Optional;
 
 /** Another mod's pot asking whether it boils: the temperature that reaches it answers, never which block is under it. */
 public final class ForeignHeat {
@@ -29,6 +40,20 @@ public final class ForeignHeat {
             took(hook);
             blown.addAir(air);
         }
+    }
+
+    /**
+     * For a mod that turns a world block by looking up a smelting recipe: the answer heat gives instead. A block holds no heat, so it turns
+     * only if at {@code at} its item becomes another block (a product, or the ruin past a row's band); else there is no recipe.
+     */
+    public static Optional<RecipeHolder<SmeltingRecipe>> blockAt(Level level, RecipeInput input, Tu at, String hook) {
+        took(hook);
+        ItemStack in = input.getItem(0).copyWithCount(1);
+        ItemStack out = LooseCooking.instant(level, in, at);
+        if (!(out.getItem() instanceof BlockItem) || out.is(in.getItem()))
+            return Optional.empty();
+        SmeltingRecipe recipe = new SmeltingRecipe("", CookingBookCategory.MISC, Ingredient.of(in.getItem()), new ItemStack(out.getItem()), 0f, 0);
+        return Optional.of(new RecipeHolder<>(Feedback.id("heat_stand_in"), recipe));
     }
 
     /** Debug line for a hook's first use, so the log shows the mixin took. */
