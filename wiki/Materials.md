@@ -623,13 +623,14 @@ Every metal comes in a family of **forms**, each made by a particular machine:
 | Scrap | hammering foil (too far) |
 | Rod | [Rolling Mill](Rolling_Mill.md) |
 | Pipe | [Drill Press](Drill_Press.md) (an ingot) or [Rolling Mill](Rolling_Mill.md) (a plate) |
-| Wire, Fine Wire | [Wire Drawer](Wire_Drawer.md) |
+| Wire, Fine Wire | [Wire Drawer](Wire_Drawer.md) or [Draw Plate](Draw_Plate.md) |
 | Welding Rod | [Wire Drawer](Wire_Drawer.md) (a rod, through a Welding Die) |
 | Solder Wire | [Wire Drawer](Wire_Drawer.md) (a solder ingot) |
 | Glue | adhesives only: see [Collagen](#collagen) |
 | Case | drawing a plate |
 | Bullet | hammering a nugget, or [casting](Casting.md) |
 | Drilled Plate | [Drill Press](Drill_Press.md) |
+| Draw Plate | hammering a drilled plate ([Draw Plate](Draw_Plate.md)) |
 | Turned Rod | [Lathe](Lathe.md) |
 | Thread Rolled (a rod) | [Rolling Mill](Rolling_Mill.md) (a rod) |
 | Thread Cut (a rod) | [Lathe](Lathe.md) (a turned rod) |

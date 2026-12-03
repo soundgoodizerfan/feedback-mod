@@ -31,4 +31,4 @@ With the die slot empty, **Hammer out** works on the flat anvil face as usual.
 - Each session wears the die by one point, shown on its durability bar. A worn-out die refuses with *The die is worn out*.
 - The metal's own rules for the hammer and for heat apply as at any other bench ([Smithing Table](Smithing_Table.md#what-feedback-does)).
 
-See also [Metalworking](Metalworking.md#the-other-shaping-machines) for the other routes to a rod.
+See also [Metalworking](Metalworking.md#the-other-shaping-machines) for the other routes to a rod, and the [Draw Plate](Draw_Plate.md), the die that draws a rod into wire.

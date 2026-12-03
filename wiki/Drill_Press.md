@@ -34,7 +34,7 @@ The press still needs its bit spinning from its own shaft. A fed press loads two
 
 **Plate → Drilled Plate → Swarf**
 
-Keep pushing after the holes are done and you drill the plate away into swarf. Bits of swarf also fly off the top of the press while you cut (15% of cuts).
+A Drilled Plate hammers into a [Draw Plate](Draw_Plate.md). Keep pushing after the holes are done and you drill the plate away into swarf. Bits of swarf also fly off the top of the press while you cut (15% of cuts).
 
 It also drills most [gun parts](Gun_Parts.md): a turned rod into a **Gun Barrel** (and wider), an ingot into a **Receiver**, a ground ingot into a **Cylinder**, a rod into a **Magazine Tube**, a magazine tube into a **Muzzle Brake**, a nugget into a **Relief Vent**.
 

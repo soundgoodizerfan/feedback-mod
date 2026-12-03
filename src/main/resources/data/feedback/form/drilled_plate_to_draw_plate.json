@@ -1,0 +1,7 @@
+{
+  "from": "drilled_plate",
+  "to": "draw_plate",
+  "operation": "blow",
+  "base": 8,
+  "slope": 1.0
+}
