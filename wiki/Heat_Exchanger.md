@@ -32,6 +32,8 @@ An addon is an optional extra part made from raw stock, added when you assemble 
 
 - **Fin stack** (plate of a second metal): its conductivity adds 60% of its value to the tubes', so the exchanger carries more heat.
 
+A fin stack or lining whose expansion differs from the core's [strains the joint](Heat.md#mismatched-joints) as the exchanger heats.
+
 ## Using it
 
 It connects along one axis: the two faces at either end of the direction you placed it. Put a hot thing on one end and a cooler thing on the other. Heat flows from the hotter to the cooler, faster the bigger the difference, until they're about level.

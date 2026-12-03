@@ -86,6 +86,8 @@ A tool wears with use, like any hand tool, but misuse costs extra and tells you 
 - **Wet use rusts.** In rain or in water, loosing a bow or crossbow, landing a blow with a hafted weapon or a punch in a glove, blocking with a shield, stirring or skimming a pot, flipping with a spatula and a stroke at the part bench each give up a point of durability every so often. How often depends on how little the metal and its coat resist water (the **Corrosion** figure). The loss is slow, and repair mends it.
 - **A bow's string is the limit.** Stiff limbs on a weak string shoot faster and draw slower, until the string is the weak point. Wire can be used as the string.
 
+A [Hoop](Hoop.md) shrunk onto a handled tool slows its wear. A tip that expands unlike its head [strains the joint](Heat.md#mismatched-joints) when heated.
+
 ## Edge
 
 A blade, axe, hoe, hammer, pickaxe, shovel or sickle head can carry a second material along its **edge slot**: a harder edge on a softer body (see [Composed Parts](Composed_Parts.md)). A tool also has an edge setting: **keen**, **standard** or **blunt**. Keen bites harder and chips sooner. Blunt is tougher.
@@ -110,7 +112,7 @@ With the Aether installed, its four named swords become modular swords with a fi
 
 ## Plating
 
-A tool or armor piece whose main part is metal can be plated three ways: hung in an [Electrolytic Cell](Electrolytic_Cell.md#electroplating), dipped in a molten zinc, tin or glass bath ([Casting](Casting.md#hot-dipping)), or made from a plate clad at the [Rolling Mill](Rolling_Mill.md). A good coat adds the coat metal's corrosion resistance (a tool used wet rusts by how little its metal resists water). On **armor** a harder coat also hardens the plate a little. On a **tool** the edge is ground bare, so a coat protects the flats and changes neither bite nor hardness. Re-forging the main part removes the coat. On a [Breaker](Breaker.md#plated-contacts) the coat changes the loss across its contacts.
+A tool or armor piece whose main part is metal can be plated three ways: hung in an [Electrolytic Cell](Electrolytic_Cell.md#electroplating), dipped in a molten zinc, tin or glass bath ([Casting](Casting.md#hot-dipping)), or made from a plate clad at the [Rolling Mill](Rolling_Mill.md). A good coat adds the coat metal's corrosion resistance (a tool used wet rusts by how little its metal resists water). On **armor** a harder coat also hardens the plate a little. On a **tool** the edge is ground bare, so a coat protects the flats and changes neither bite nor hardness. Re-forging the main part removes the coat. Heating can [craze a coat](Heat.md#mismatched-joints) that expands unlike the metal under it. On a [Breaker](Breaker.md#plated-contacts) the coat changes the loss across its contacts.
 
 ## Measuring
 

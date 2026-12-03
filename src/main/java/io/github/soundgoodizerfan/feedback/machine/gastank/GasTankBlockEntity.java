@@ -35,11 +35,13 @@ public class GasTankBlockEntity extends BlockEntity implements PressureHolder, i
 
 
     private final FigureStore figures = new FigureStore();
+    private final io.github.soundgoodizerfan.feedback.machine.ShellFit hoop = new io.github.soundgoodizerfan.feedback.machine.ShellFit();
 
     @Override
     protected void applyImplicitComponents(DataComponentInput input) {
         super.applyImplicitComponents(input);
         figures.set(input.get(FDataComponents.BLOCK_FIGURES.get()), input.get(FModular.DESIGN.get()), input.get(FModular.FIGURES.get()));
+        hoop.set(input.get(FDataComponents.SHRINK_FIT.get()), input.get(FDataComponents.HEAT_CYCLE.get()));
         onFigures();
     }
 
@@ -47,6 +49,7 @@ public class GasTankBlockEntity extends BlockEntity implements PressureHolder, i
     protected void collectImplicitComponents(net.minecraft.core.component.DataComponentMap.Builder components) {
         super.collectImplicitComponents(components);
         figures.collect(components);
+        hoop.collect(components);
     }
 
     @Override
@@ -79,12 +82,18 @@ public class GasTankBlockEntity extends BlockEntity implements PressureHolder, i
         return figures.get("Condition", 1f);
     }
 
+    /** The shell's temperature: the room, or a fire under it. */
+    private float shellTu() {
+        float ambient = io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning.AMBIENT_TU.value();
+        return level == null ? ambient : Math.max(ambient, io.github.soundgoodizerfan.feedback.core.thermal.HeatSource.at(level, worldPosition).value());
+    }
+
     private Pu danger() {
-        return new Pu(figures.get("Danger", FluidTuning.PRESSURE_VESSEL_DANGER_PU.value()) * io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.lines(shellCondition()));
+        return new Pu(figures.get("Danger", FluidTuning.PRESSURE_VESSEL_DANGER_PU.value()) * io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.lines(shellCondition()) * hoop.lines(figures.design(), shellTu()));
     }
 
     private Pu critical() {
-        return new Pu(figures.get("Critical", FluidTuning.PRESSURE_VESSEL_CRITICAL_PU.value()) * io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.lines(shellCondition()));
+        return new Pu(figures.get("Critical", FluidTuning.PRESSURE_VESSEL_CRITICAL_PU.value()) * io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.lines(shellCondition()) * hoop.lines(figures.design(), shellTu()));
     }
 
     public GasTankBlockEntity(BlockPos pos, BlockState state) {
@@ -161,6 +170,11 @@ public class GasTankBlockEntity extends BlockEntity implements PressureHolder, i
             return;
         }
         gas.relax(AmbientTable.at(level));
+        if (level.getGameTime() % 20 == 0) {
+            float lost = hoop.work(figures.design(), shellTu(), getPressure().value() / danger().value());
+            if (lost > 0f)
+                figures.put("Condition", Math.max(io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.BOND_CONDITION_FLOOR, shellCondition() - lost));
+        }
         float relief = figures.get("Relief", 0f);
         if (relief > 0 && getPressure().value() > danger().value() * PetrochemTuning.RELIEF_OPENS_AT)
             gas.drain(Math.round(relief), net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
@@ -178,6 +192,7 @@ public class GasTankBlockEntity extends BlockEntity implements PressureHolder, i
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         figures.save(tag, registries);
+        hoop.save(tag);
         tag.put("Gas", gas.writeToNBT(registries, new CompoundTag()));
     }
 
@@ -185,6 +200,7 @@ public class GasTankBlockEntity extends BlockEntity implements PressureHolder, i
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         figures.load(tag, registries);
+        hoop.load(tag);
         onFigures();
         if (tag.contains("Gas"))
             gas.readFromNBT(registries, tag.getCompound("Gas"));

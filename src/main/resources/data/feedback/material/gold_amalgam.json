@@ -48,6 +48,7 @@
     "dust": "feedback:gold_amalgam"
   },
   "exclude": [
+    "hoop",
     "barrel_shroud", "belt_feed", "birdshot", "block", "bolt", "box_feed", "bullet", "case", "coil_spring", "coin",
     "cylinder", "drilled_plate", "eddy_sleeve", "fine_wire", "flat_nose_bullet", "flechette", "foil", "foregrip", "grip",
     "ground_ingot", "gun_barrel", "gun_grip", "gun_stock", "hollow_point_bullet", "ingot", "large_shot", "lump",

@@ -84,6 +84,8 @@ A running engine warms its own body and sheds heat to the air. Above a comfortab
 
 A [radiator](#engine-radiator) sheds more heat than bare metal.
 
+A block and cylinder head of metals that expand differently [strain the joint](Heat.md#mismatched-joints) as the engine heats, which also costs condition.
+
 ## Fittings
 
 An engine takes one fitting on each face: an Engine Starter or an Engine Radiator. Right-click a face with the item to bolt it on.

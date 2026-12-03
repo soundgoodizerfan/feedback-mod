@@ -634,6 +634,7 @@ Every metal comes in a family of **forms**, each made by a particular machine:
 | Drilled Plate | [Drill Press](Drill_Press.md) |
 | Draw Plate | hammering a drilled plate ([Draw Plate](Draw_Plate.md)) |
 | Turned Rod | [Lathe](Lathe.md) |
+| [Hoop](Hoop.md) | [Lathe](Lathe.md) (a pipe) |
 | Thread Rolled (a rod) | [Rolling Mill](Rolling_Mill.md) (a rod) |
 | Thread Cut (a rod) | [Lathe](Lathe.md) (a turned rod) |
 | Rolled Screw, Rolled Machine Bolt, Cut Screw, Cut Machine Bolt | [Lathe](Lathe.md) (a thread rod); see [Fasteners](Fasteners.md#thread-forms) |

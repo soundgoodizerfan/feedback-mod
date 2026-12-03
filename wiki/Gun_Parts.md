@@ -197,4 +197,6 @@ Halving the bore doubles the rating; so does going from a 1.5 mm wall to 3 mm. T
 
 **The receiver.** On a bolt, lever, pump, break or self-loading gun (any gun without a slide), the receiver holds the breech shut, so it caps the rating at **half its metal's yield strength**, whatever the barrel could take. A stronger receiver metal lifts the cap; a polymer or soft-metal receiver (lead, tin, polyethylene) holds only weak loads, and the chamber figure turns red when a round is over it. A slide pistol is exempt: the slide carries the breech, and the receiver takes none of the pressure.
 
+A [Hoop](Hoop.md) shrunk onto the gun raises the rating.
+
 **A softening receiver.** Every receiver material has a service temperature, and the barrel's heat reaches the receiver. Polyethylene softens at **80 Tu**. Each shot fired with the barrel above the receiver's service temperature wears the gun faster, more the further over it runs, so a plastic frame wants a cool barrel.

@@ -11981,5 +11981,13 @@
   "feedback.preferred.apothic_knowledge.title": "Apothic Attributes",
   "feedback.preferred.apothic_knowledge.desc": "The experience bonus of Ancient Knowledge per level is 2.0 instead of 4.0.",
   "feedback.preferred.occultism_no_silver.title": "Occultism",
-  "feedback.preferred.occultism_no_silver.desc": "Occultism's silver ore stops generating in new chunks; silver comes from Feedback's own deposits."
+  "feedback.preferred.occultism_no_silver.desc": "Occultism's silver ore stops generating in new chunks; silver comes from Feedback's own deposits.",
+  "form.feedback.hoop": "%s Hoop",
+  "shrink_fit.feedback.tight": "Hooped: %s",
+  "shrink_fit.feedback.loose": "Hooped: %s, slack in the heat",
+  "feedback.gloss.shrink_fit": "A hoop shrunk on hot. Grip comes from how hot it went on, how much its metal grows and how strong it is. A hoop that grows more than the part under it slackens in the heat and tightens again as it cools.",
+  "message.feedback.shrink_fit.fitted": "The hoop goes over and draws tight",
+  "message.feedback.shrink_fit.too_cool": "The hoop will not go on: it needs more heat",
+  "message.feedback.shrink_fit.not_here": "Nothing here takes that as a hoop",
+  "feedback.jei.info.hoop": "Heat a hoop in tongs over a fire, clamp a gun, a pressure shell or a hafted tool in a vice, and use the tongs on it. The hoop cools tight. A gun's chamber takes more pressure, a shell holds more, a tool wears less. A hoop that grows more than what it is on slackens when hot, and working it slack wears it. A very hot hoop chars a wooden haft."
 }

@@ -77,6 +77,22 @@ A hot [Phosphor Screen](Phosphor_Screen.md#overrun) envelope crazes and shatters
 
 A brick, glass or ceramic [Crucible](Crucible.md#thermal-shock) wall takes the same shock from a molten metal poured into it.
 
+### Mismatched joints
+
+Two rigid materials (metal, ceramic, glass or crystal) bonded face to face strain each other when heated if their [thermal expansion](Materials.md#heat-and-other-figures) differs. This applies to:
+
+- A [coat](Tools_and_Weapons.md#plating) on the main wearing part of a modular item, such as a tool head or a gun barrel.
+- A tool's head and its tip.
+- The plate of a helmet, chestplate, leggings or boots and a rigid [lining](Armor.md#lining-and-studs).
+- An [Engine](Engine.md)'s block and cylinder head.
+- A [Pressure Vessel](Pressure_Vessel.md), [Boiler](Boiler.md) or [Gas Tank](Gas_Tank.md) shell and its hoop bands.
+- A [Heat Exchanger](Heat_Exchanger.md)'s core and fin stack.
+- The lining and the metal around it in a Pressure Vessel, Boiler, Gas Tank, Heat Exchanger, [Thermal Store](Thermal_Store.md), [Leyden Jar](Leyden_Jar.md), [Demolition Charge](Demolition_Charge.md) or [Transmission](Transmission.md).
+
+A small rise in temperature does no harm. Beyond that, the cost grows with the rise and with the difference in expansion: steel against aluminum stands about 200 Tu, and a 600 Tu rise costs about 3.5% of condition. Each fresh heating costs again. A coat crazes, losing its cover about three times as fast.
+
+It happens to an item that is heated, to a gun warmed by its own shots, and to a placed Pressure Vessel, Boiler, Gas Tank, Engine or Heat Exchanger. A placed Heat Exchanger is strained while there is something to exchange heat with at both ends. This wear alone does not break a tool, or take condition below a tenth on a pressure shell, a fifth on an Engine or half on a Heat Exchanger. [Fasteners](Fasteners.md) are unaffected.
+
 ### Warming in a vessel
 
 An item laid in a furnace, [Crucible](Crucible.md) or [Arc Hearth](Arc_Furnace.md#the-arc-hearth) starts at its own temperature and moves toward the vessel's over several seconds.

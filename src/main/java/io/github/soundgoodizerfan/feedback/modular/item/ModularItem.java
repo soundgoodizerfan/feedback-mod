@@ -59,6 +59,7 @@ public class ModularItem extends Item implements Modular {
 
     @Override
     public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, @Nullable T entity, Consumer<Item> onBroken) {
+        amount = ShrinkFits.toolWear(stack, amount, entity == null ? null : entity.level());
         return ModularStacks.cap(stack, amount);
     }
 

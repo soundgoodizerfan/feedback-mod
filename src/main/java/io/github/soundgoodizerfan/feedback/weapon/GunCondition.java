@@ -49,7 +49,9 @@ public final class GunCondition {
 
     /** {@code base} as this gun is now: worn and hot. */
     public static GunFigures effective(GunFigures base, ItemStack gun, Level level, float ignitionTu) {
-        return base.aged(condition(gun), heatFraction(gun, level, ignitionTu));
+        float grip = io.github.soundgoodizerfan.feedback.modular.item.ShrinkFits.grip(gun, level);
+        return base.hooped(1f + io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.SHRINK_CHAMBER_GAIN * grip,
+                io.github.soundgoodizerfan.feedback.modular.item.ShrinkFits.mass(gun)).aged(condition(gun), heatFraction(gun, level, ignitionTu));
     }
 
     /**
@@ -63,6 +65,7 @@ public final class GunCondition {
         float t = temperature(gun, level).value() + f.muzzleEnergy() * GunTuning.GUN_HEAT_PER_WORK * f.heatFactor()
                 * io.github.soundgoodizerfan.feedback.modular.attunement.HeatKinds.gunShotHeat(gun)
                 / f.thermalMass().workPerTu();
+        io.github.soundgoodizerfan.feedback.modular.item.BondStrain.heated(gun, temperature(gun, level).value(), t);
         gun.set(FDataComponents.TEMPERATURE.get(), t);
         gun.set(FDataComponents.HEATED_AT.get(), level.getGameTime());
         // A receiver the barrel's heat carries past its service temperature softens: each shot wears the gun by the excess.
@@ -84,6 +87,9 @@ public final class GunCondition {
             });
             soft += spec.get().fittingWear(mats, vented);
         }
+        // A hoop the heat has slackened hammers on the barrel with every shot.
+        soft += io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.SHRINK_LOOSE_SHOT_WEAR
+                * io.github.soundgoodizerfan.feedback.modular.item.ShrinkFits.looseness(gun, level);
         float worn = soft + boreWearPerShot(f.muzzleEnergy(), boreWear, boreMetal, heat);
         // An attuned Ward part turns wear away as it does on a tool: n levels leave 1/(n+1) of it.
         gun.set(FWeapons.GUN_WEAR.get(), wear(gun)

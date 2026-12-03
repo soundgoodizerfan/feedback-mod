@@ -403,6 +403,20 @@ public class FDataComponents {
                     .networkSynchronized(Plating.STREAM_CODEC)
                     .build());
 
+    /** A hoop shrunk onto a part ({@code modular/item/ShrinkFits}). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.process.ShrinkFit>> SHRINK_FIT =
+            COMPONENTS.register("shrink_fit", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.process.ShrinkFit>builder()
+                    .persistent(io.github.soundgoodizerfan.feedback.process.ShrinkFit.CODEC)
+                    .networkSynchronized(io.github.soundgoodizerfan.feedback.process.ShrinkFit.STREAM_CODEC)
+                    .build());
+
+    /** The temperature swing a two-metal join is in ({@code modular/item/BondStrain}). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.process.HeatCycle>> HEAT_CYCLE =
+            COMPONENTS.register("heat_cycle", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.process.HeatCycle>builder()
+                    .persistent(io.github.soundgoodizerfan.feedback.process.HeatCycle.CODEC)
+                    .networkSynchronized(io.github.soundgoodizerfan.feedback.process.HeatCycle.STREAM_CODEC)
+                    .build());
+
     /** A substrate with traces and joints. See {@code process/Board}. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.process.Board>> BOARD =
             COMPONENTS.register("board", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.process.Board>builder()

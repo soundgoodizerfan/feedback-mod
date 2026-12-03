@@ -14,7 +14,8 @@
               "include": [
                 "feedback:engine_design",
                 "feedback:modular_design",
-                "feedback:plug_wear"
+                "feedback:plug_wear",
+                "feedback:heat_cycle"
               ]
             }
           ]

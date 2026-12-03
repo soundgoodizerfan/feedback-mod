@@ -40,6 +40,7 @@
     "bloom": "feedback:iron_bloom"
   },
   "exclude": [
+    "hoop",
     "barrel_shroud",
     "belt_feed",
     "block",

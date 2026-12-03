@@ -36,6 +36,7 @@
     "green_compact": "feedback:rhenium_green_compact"
   },
   "exclude": [
+    "hoop",
     "barrel_shroud",
     "bayonet",
     "bipod",

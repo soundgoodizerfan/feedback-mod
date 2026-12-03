@@ -9,6 +9,13 @@ import io.github.soundgoodizerfan.feedback.machine.ThreadScrew;
 
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Locale;
+
+import io.github.soundgoodizerfan.feedback.modular.item.ShrinkFits;
+import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
+
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.Containers;
@@ -56,6 +63,14 @@ public class ViceBlock extends Block implements EntityBlock {
                                               Player player, InteractionHand hand, BlockHitResult hit) {
         if (stack.isEmpty() || !(level.getBlockEntity(pos) instanceof ViceBlockEntity vice))
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        // Tongs with a hot hoop in the jaws shrink it onto the clamped piece.
+        ItemStack held = stack.getItem() instanceof io.github.soundgoodizerfan.feedback.item.TongsItem
+                ? stack.get(FDataComponents.TONGS_HELD.get()) : null;
+        if (held != null && !held.isEmpty() && !vice.getWorkpiece().isEmpty()) {
+            if (!level.isClientSide)
+                shrinkOn(vice, stack, held, level, player);
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
         // A hand tool is for working the piece: the use of the tool itself does that, so the block does not act on it.
         if (stack.getItem() instanceof HandTool)
             return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
@@ -78,6 +93,22 @@ public class ViceBlock extends Block implements EntityBlock {
                 give(player, vice.removeScrew());
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    private static void shrinkOn(ViceBlockEntity vice, ItemStack tongs, ItemStack ring, Level level, Player player) {
+        ItemStack piece = vice.getWorkpiece().copy();
+        var result = ShrinkFits.fit(piece, ring, level);
+        if (result == ShrinkFits.Result.FITTED) {
+            ItemStack rest = ring.copy();
+            rest.shrink(1);
+            if (rest.isEmpty())
+                tongs.remove(FDataComponents.TONGS_HELD.get());
+            else
+                tongs.set(FDataComponents.TONGS_HELD.get(), rest);
+            vice.setWorkpiece(piece);
+            level.playSound(null, vice.getBlockPos(), SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.4f, 1.6f);
+        }
+        player.displayClientMessage(Component.translatable("message.feedback.shrink_fit." + result.name().toLowerCase(Locale.ROOT)), true);
     }
 
     private static void give(Player player, ItemStack stack) {

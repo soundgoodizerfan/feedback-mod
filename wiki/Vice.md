@@ -1,6 +1,6 @@
 # Vice
 
-A bench block that clamps a piece while you work it with a hand tool. Your other hand stays free, and a clamped piece takes each stroke better than one held in the hand, less the play in the jaw screw.
+A bench block that clamps a piece while you work it with a hand tool or [shrink a hoop](Hoop.md) onto it. Your other hand stays free, and a clamped piece takes each stroke better than one held in the hand, less the play in the jaw screw.
 
 ## Crafting
 
@@ -16,6 +16,10 @@ feedback:vice
 4. **Right-click with an empty hand** to take the piece out, then the screw.
 
 Working stops when you let go, when the jaws open or empty, or when you walk away.
+
+## Shrinking on a hoop
+
+With a gun, pressure shell or tool clamped, right-click the vice with [tongs](Hazards.md#tongs) holding a hot [Hoop](Hoop.md) to shrink it onto the piece.
 
 ## How the screw matters
 

@@ -73,11 +73,13 @@ public class BoilerBlockEntity extends io.github.soundgoodizerfan.feedback.machi
             stack -> stack.is(FTags.STEAM), this::setChanged);
 
     private final FigureStore figures = new FigureStore();
+    private final io.github.soundgoodizerfan.feedback.machine.ShellFit hoop = new io.github.soundgoodizerfan.feedback.machine.ShellFit();
 
     @Override
     protected void applyImplicitComponents(DataComponentInput input) {
         super.applyImplicitComponents(input);
         figures.set(input.get(FDataComponents.BLOCK_FIGURES.get()), input.get(FModular.DESIGN.get()), input.get(FModular.FIGURES.get()));
+        hoop.set(input.get(FDataComponents.SHRINK_FIT.get()), input.get(FDataComponents.HEAT_CYCLE.get()));
         resize();
     }
 
@@ -91,6 +93,7 @@ public class BoilerBlockEntity extends io.github.soundgoodizerfan.feedback.machi
     protected void collectImplicitComponents(net.minecraft.core.component.DataComponentMap.Builder components) {
         super.collectImplicitComponents(components);
         figures.collect(components);
+        hoop.collect(components);
     }
 
     @Override
@@ -109,11 +112,11 @@ public class BoilerBlockEntity extends io.github.soundgoodizerfan.feedback.machi
     }
 
     private float dangerPu() {
-        return figures.get("Danger", FluidTuning.PRESSURE_VESSEL_DANGER_PU.value()) * io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.lines(shellCondition());
+        return figures.get("Danger", FluidTuning.PRESSURE_VESSEL_DANGER_PU.value()) * io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.lines(shellCondition()) * hoop.lines(figures.design(), temperature);
     }
 
     private float criticalPu() {
-        return figures.get("Critical", FluidTuning.PRESSURE_VESSEL_CRITICAL_PU.value()) * io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.lines(shellCondition());
+        return figures.get("Critical", FluidTuning.PRESSURE_VESSEL_CRITICAL_PU.value()) * io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.lines(shellCondition()) * hoop.lines(figures.design(), temperature);
     }
 
     /** The shell's danger line over the fixed one: a stronger shell lifts the pressure its valve and seams are set at with it. */
@@ -272,6 +275,11 @@ public class BoilerBlockEntity extends io.github.soundgoodizerfan.feedback.machi
 
     private void holdPressure() {
         Pu pressure = getPressure();
+        if (level.getGameTime() % 20 == 0) {
+            float lost = hoop.work(figures.design(), temperature, pressure.value() / dangerPu());
+            if (lost > 0f)
+                figures.put("Condition", Math.max(io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.BOND_CONDITION_FLOOR, shellCondition() - lost));
+        }
         float relief = pressure.value() - FTuning.BOILER_RELIEF_PU.value() * shellScale();
         if (relief > 0f && hasReliefValve()) {
             // Venting un-traps a full tank, which drops the over-temperature term with it -- so
@@ -343,6 +351,7 @@ public class BoilerBlockEntity extends io.github.soundgoodizerfan.feedback.machi
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         figures.save(tag, registries);
+        hoop.save(tag);
         tag.putFloat("Temperature", temperature);
         tag.put("WaterTank", tank.writeToNBT(registries, new CompoundTag()));
         tag.put("SteamTank", steamTank.writeToNBT(registries, new CompoundTag()));
@@ -354,6 +363,7 @@ public class BoilerBlockEntity extends io.github.soundgoodizerfan.feedback.machi
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         figures.load(tag, registries);
+        hoop.load(tag);
         resize();
         temperature = tag.contains("Temperature") ? tag.getFloat("Temperature") : ThermalTuning.AMBIENT_TU.value();
         if (tag.contains("WaterTank"))
