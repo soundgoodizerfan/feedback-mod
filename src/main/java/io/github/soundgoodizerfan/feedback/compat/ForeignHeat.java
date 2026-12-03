@@ -56,6 +56,18 @@ public final class ForeignHeat {
         return Optional.of(new RecipeHolder<>(Feedback.id("heat_stand_in"), recipe));
     }
 
+    /**
+     * For a mod that swaps a drop by looking up a smelting recipe: the same drop brought to {@code at}, changed only if the thermal rows
+     * change it there, and hot either way.
+     */
+    public static Optional<RecipeHolder<SmeltingRecipe>> dropAt(Level level, RecipeInput input, Tu at, String hook) {
+        took(hook);
+        ItemStack in = input.getItem(0).copyWithCount(1);
+        SmeltingRecipe recipe = new SmeltingRecipe("", CookingBookCategory.MISC, Ingredient.of(in.getItem()),
+                LooseCooking.instant(level, in, at), 0f, 0);
+        return Optional.of(new RecipeHolder<>(Feedback.id("heat_stand_in"), recipe));
+    }
+
     /** Debug line for a hook's first use, so the log shows the mixin took. */
     public static void took(String hook) {
         if (SEEN.add(hook))

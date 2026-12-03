@@ -31,4 +31,7 @@ public final class ForeignHeatTuning {
     public static final Tu DJINNI_SMELT_TU = new Tu(1100f);
     public static final Tu AFRIT_SMELT_TU = new Tu(1500f);
     public static final Tu MARID_SMELT_TU = new Tu(1900f);
+
+    /** Placeholder (invented). The heat the Artifacts Pickaxe Heater puts on a mined ore's drop. */
+    public static final Tu PICKAXE_HEATER_TU = new Tu(900f);
 }
