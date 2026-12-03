@@ -26,7 +26,7 @@
     },
     {
       "type": "goety:ritual",
-      "recipe": "feedback:goety/assay_focus"
+      "recipe": "feedback:goety/avaricious_eye_focus"
     },
     {
       "type": "goety:ritual",
@@ -58,7 +58,7 @@
     "feedback:hellforge_focus": 2,
     "feedback:fang_hammer_focus": 3,
     "feedback:quench_focus": 4,
-    "feedback:assay_focus": 5,
+    "feedback:avaricious_eye_focus": 5,
     "feedback:bellows_focus": 6,
     "feedback:dynamo_focus": 7,
     "feedback:compost_focus": 8,
