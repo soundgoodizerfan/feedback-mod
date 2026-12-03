@@ -1,0 +1,103 @@
+{
+  "family": "spellbook",
+  "measures": {
+    "show": [
+      "mass"
+    ],
+    "roles": {
+      "C": [
+        "mass"
+      ],
+      "P": [
+        "mass"
+      ],
+      "K": [
+        "mass"
+      ]
+    }
+  },
+  "required": [
+    "C",
+    "P"
+  ],
+  "wear_litres": 0.3,
+  "wear_role": "C",
+  "primary": "C",
+  "roles": {
+    "C": {
+      "name": "cover",
+      "forms": [
+        "spellbook_cover"
+      ],
+      "litres": 0.2,
+      "layer": 0,
+      "part": {
+        "item": "feedback:spellbook_cover",
+        "cells": 3,
+        "stock": [
+          "plate",
+          "@sheet",
+          "@skin",
+          "block"
+        ]
+      },
+      "class": "housing"
+    },
+    "P": {
+      "name": "pages",
+      "forms": [
+        "spellbook_pages"
+      ],
+      "litres": 0.3,
+      "layer": 1,
+      "part": {
+        "item": "feedback:spellbook_pages",
+        "cells": 3,
+        "stock": [
+          "@sheet",
+          "@skin"
+        ]
+      },
+      "axes": {
+        "leaves": {
+          "min": 40,
+          "max": 200,
+          "default": 100,
+          "step": 20,
+          "scales": true
+        }
+      }
+    },
+    "K": {
+      "name": "clasp",
+      "forms": [
+        "spellbook_clasp"
+      ],
+      "litres": 0.02,
+      "layer": 2,
+      "part": {
+        "item": "feedback:spellbook_clasp",
+        "cells": 1,
+        "stock": [
+          "ingot",
+          "wire",
+          "@gem"
+        ]
+      }
+    }
+  },
+  "patterns": [
+    [
+      "CP"
+    ],
+    [
+      "CPK"
+    ]
+  ],
+  "defaults": {
+    "C": "feedback:lead",
+    "P": "feedback:paper",
+    "K": "feedback:gold"
+  },
+  "vanilla": {}
+}

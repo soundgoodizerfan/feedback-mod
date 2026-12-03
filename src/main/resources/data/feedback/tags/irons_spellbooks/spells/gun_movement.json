@@ -1,0 +1,46 @@
+{
+  "replace": false,
+  "values": [
+    "feedback:cherenkov_step",
+    {
+      "id": "irons_spellbooks:teleport",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:blood_step",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:burning_dash",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:frost_step",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:ascension",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:thunder_step",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:volt_strike",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:shadow_slash",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:recall",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:pocket_dimension",
+      "required": false
+    }
+  ]
+}

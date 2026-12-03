@@ -1,0 +1,91 @@
+{
+  "family": "staff",
+  "slot": "mainhand",
+  "measures": {
+    "show": [
+      "mass",
+      "durability"
+    ],
+    "roles": {
+      "R": [
+        "mass",
+        "durability"
+      ],
+      "F": [
+        "mass"
+      ],
+      "G": [
+        "mass"
+      ]
+    }
+  },
+  "required": [
+    "R",
+    "F",
+    "G"
+  ],
+  "wear_litres": 0.4,
+  "wear_role": "R",
+  "primary": "R",
+  "roles": {
+    "R": {
+      "name": "rod",
+      "forms": [
+        "staff_rod"
+      ],
+      "litres": 0.35,
+      "layer": 0,
+      "part": {
+        "item": "feedback:staff_rod",
+        "cells": 3,
+        "stock": [
+          "ingot",
+          "rod",
+          "turned_rod"
+        ]
+      },
+      "class": "working_face"
+    },
+    "F": {
+      "name": "focus",
+      "forms": [
+        "staff_focus"
+      ],
+      "litres": 0.1,
+      "layer": 1,
+      "part": {
+        "item": "feedback:staff_focus",
+        "cells": 2,
+        "stock": [
+          "@gem",
+          "block",
+          "ingot",
+          "lens"
+        ]
+      }
+    },
+    "G": {
+      "name": "grip",
+      "forms": [
+        "stick",
+        "rod",
+        "bone"
+      ],
+      "litres": 0.2,
+      "layer": 2
+    }
+  },
+  "patterns": [
+    [
+      "F",
+      "R",
+      "G"
+    ]
+  ],
+  "defaults": {
+    "R": "feedback:cobalt",
+    "F": "feedback:uranium_glass",
+    "G": "feedback:oak"
+  },
+  "vanilla": {}
+}

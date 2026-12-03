@@ -1,0 +1,75 @@
+{
+  "replace": false,
+  "values": [
+    "feedback:decay_ward",
+    "feedback:lustration",
+    {
+      "id": "irons_spellbooks:heal",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:greater_heal",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:fortify",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:haste",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:charge",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:evasion",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:oakskin",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:invisibility",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:spider_aspect",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:abyssal_shroud",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:planar_sight",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:frostbite",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:angel_wing",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:echoing_strikes",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:cleanse",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:gluttony",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:heartstop",
+      "required": false
+    }
+  ]
+}
