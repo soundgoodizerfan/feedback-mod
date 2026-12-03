@@ -28,7 +28,7 @@ Most other parts carry a slot whose material is fixed: the lining of a boiler, v
 
 ## Axes
 
-Counts and sizes are **axes**, set with a stepper on the Blueprint Table: engine cylinders and compression, propeller blades and pitch, transmission gears, dynamotor size and turns, vial volume, backpack capacity, binding wraps, pommel weight, tip thickness, hand crank arm length, fuse delay, flywheel rim mass, shield rim width, beam lens count, battery cell size and cell count, blade length, width, thickness, tines and barb, hammer head size and edge length, and the one setting of each suit module attachment (see [Exosuit](Exosuit.md#upgrade-modules)). See [Armor](Armor.md#axes-aiming-and-names) for how aiming works. The [Telescope](Telescope.md) is three parts put together in a crafting grid, each with its own axes.
+Counts and sizes are **axes**, set with a stepper on the Blueprint Table: engine cylinders and compression, propeller blades and pitch, transmission gears, dynamotor size and turns, vial volume, backpack capacity, binding wraps, pommel weight, tip thickness, hand crank arm length, fuse delay, flywheel rim mass, shield rim width, beam lens count, staff rod length, spellbook spell slots, battery cell size and cell count, blade length, width, thickness, tines and barb, hammer head size and edge length, and the one setting of each suit module attachment (see [Exosuit](Exosuit.md#upgrade-modules)). See [Armor](Armor.md#axes-aiming-and-names) for how aiming works. The [Telescope](Telescope.md) is three parts put together in a crafting grid, each with its own axes.
 
 ## How a part looks
 

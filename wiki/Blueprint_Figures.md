@@ -19,6 +19,7 @@ The figures the [Blueprint Table](Blueprint_Table.md#reading-the-figures) shows 
 | Bow or crossbow | Draw time, speed, damage, spread, pierce and the slow while drawing, with limb or prod length, recurve, rest, stabilizer and magazine counted in. |
 | Shield | Slow while raised, heat it holds full strength to (or "never softens"), **wear rate**, and **chip damage** (the blocked damage a face takes without chipping). |
 | Armor | Share of slash turned, and of blunt on mail or shock on a rigid breastplate. |
+| [Staff](Staff.md) | Melee damage, swing speed, melee reach, max mana, mana regeneration, cooldown and cast time reduction, and each school's spell power. |
 
 ## Guns and explosives
 
@@ -56,6 +57,7 @@ The figures the [Blueprint Table](Blueprint_Table.md#reading-the-figures) shows 
 
 | Drawing | Shows |
 | --- | --- |
+| [Spellbook](Spellbook.md) | Spell slots and the most the pages hold, max mana, mana regeneration, cooldown and cast time reduction, movement while casting, spell power, spell resistance, nuclear magic resistance, summon damage, the inlay's school and each school's spell power. |
 | [Backpack](Backpack.md) | Slots, carry rating, free carry, mounting points left, store slots, and the chance fire reaches the shell with a fire patch. |
 | [Bed](Bed.md) | Comfort, warmth, health healed a night (also in snow country) and nights it lasts. |
 | [Respirator](Respirator.md) | Filter life or cylinder air, as a time. |
