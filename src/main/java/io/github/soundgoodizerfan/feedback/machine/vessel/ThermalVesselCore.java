@@ -265,7 +265,7 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
         soakSized(slot + 1);
         soakFrom[slot] = ItemHeat.get(stack, level).value();
         soakAt[slot] = level.getGameTime();
-        ItemHeat.clear(stack);
+        ItemHeat.enter(stack, level);
     }
 
     /** What the item in a slot is at: the vessel's temperature, less the part of the gap it has not yet soaked up since it was laid in. */

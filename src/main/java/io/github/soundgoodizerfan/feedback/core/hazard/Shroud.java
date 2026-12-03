@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
+import java.util.function.Predicate;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.machine.darkcell.MobFacts;
@@ -21,6 +22,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.living.LivingBreatheEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 /**
@@ -30,21 +32,20 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class Shroud {
 
-    private record Ball(Vec3 at, float radius, long until, boolean vacuum) {
+    private record Ball(Vec3 at, float radius, long until, boolean vacuum, Predicate<LivingEntity> reaches) {
     }
 
     /** How often a ball acts, in ticks. */
     private static final int INTERVAL = 10;
-    /** Air a breather loses each action. */
-    private static final int AIR_PER_ACTION = 30;
 
     private static final Map<Level, List<Ball>> BALLS = new WeakHashMap<>();
 
     private Shroud() {
     }
 
-    public static void raise(ServerLevel level, Vec3 at, float radius, int ticks, boolean vacuum) {
-        BALLS.computeIfAbsent(level, l -> new ArrayList<>()).add(new Ball(at, radius, level.getGameTime() + ticks, vacuum));
+    /** @param reaches who the caster may do this to */
+    public static void raise(ServerLevel level, Vec3 at, float radius, int ticks, boolean vacuum, Predicate<LivingEntity> reaches) {
+        BALLS.computeIfAbsent(level, l -> new ArrayList<>()).add(new Ball(at, radius, level.getGameTime() + ticks, vacuum, reaches));
     }
 
     public static boolean covers(Level level, BlockPos pos) {
@@ -55,6 +56,27 @@ public final class Shroud {
             if (ball.until > level.getGameTime() && ball.at.distanceToSqr(Vec3.atCenterOf(pos)) <= ball.radius * ball.radius)
                 return true;
         return false;
+    }
+
+    /** Whether {@code who} has its head in a ball that may take its air. */
+    public static boolean chokes(LivingEntity who) {
+        List<Ball> balls = BALLS.get(who.level());
+        if (balls == null)
+            return false;
+        for (Ball ball : balls)
+            if (ball.until > who.level().getGameTime() && ball.at.distanceToSqr(who.getEyePosition()) <= ball.radius * ball.radius
+                    && ball.reaches.test(who))
+                return true;
+        return false;
+    }
+
+    /** Mobs here; a player's breath, with its gear and cabins, is {@code space/Breath}'s. */
+    @SubscribeEvent
+    public static void onBreathe(LivingBreatheEvent event) {
+        LivingEntity who = event.getEntity();
+        if (!(who instanceof Player) && !who.level().isClientSide && !who.getType().is(MobFacts.NON_BREATHERS) && !who.canBreatheUnderwater()
+                && chokes(who))
+            event.setCanBreathe(false);
     }
 
     @SubscribeEvent
@@ -73,20 +95,12 @@ public final class Shroud {
                 if (level.getBlockState(pos).is(BlockTags.FIRE) && covers(level, pos))
                     level.removeBlock(pos.immutable(), false);
             for (LivingEntity victim : level.getEntitiesOfClass(LivingEntity.class, new AABB(ball.at, ball.at).inflate(ball.radius))) {
-                if (victim.position().add(0, victim.getBbHeight() / 2, 0).distanceTo(ball.at) > ball.radius
+                if (victim.position().add(0, victim.getBbHeight() / 2, 0).distanceTo(ball.at) > ball.radius || !ball.reaches.test(victim)
                         || victim instanceof Player player && (player.isCreative() || player.isSpectator()))
                     continue;
                 victim.clearFire();
                 if (ball.vacuum)
                     victim.hurt(level.damageSources().drown(), 1f);
-                if (victim.getType().is(MobFacts.NON_BREATHERS) || victim.canBreatheUnderwater())
-                    continue;
-                // Vanilla gives a breather in air back 4 a tick, so what is taken here is on top of that.
-                victim.setAirSupply(Math.max(-20, victim.getAirSupply() - AIR_PER_ACTION - 4 * INTERVAL));
-                if (victim.getAirSupply() <= -20) {
-                    victim.setAirSupply(0);
-                    victim.hurt(level.damageSources().drown(), 2f);
-                }
             }
         }
     }

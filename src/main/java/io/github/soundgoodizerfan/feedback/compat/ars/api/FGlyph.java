@@ -42,6 +42,11 @@ final class FGlyph extends AbstractEffect {
         this.book = book;
         this.augments = augments;
         this.behaviour = behaviour;
+        // Ars files a part under its schools in the constructor above, before ours is set.
+        if (school != null) {
+            spellSchools.add(school);
+            school.addSpellPart(this);
+        }
     }
 
     /** Puts the augments on, once every glyph's own fields are set (Ars asks for them before then). */

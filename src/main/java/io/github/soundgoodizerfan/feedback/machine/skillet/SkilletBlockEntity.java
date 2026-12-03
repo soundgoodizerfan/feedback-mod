@@ -137,6 +137,7 @@ public class SkilletBlockEntity extends BlockEntity {
         int at = pieces[slot].isEmpty() ? slot : free();
         if (count() == 0)
             wake();
+        io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat.enter(piece, level);
         pieces[at] = piece;
         foodTu[at] = AmbientTable.at(level).value();
         otherChar[at] = 0f;

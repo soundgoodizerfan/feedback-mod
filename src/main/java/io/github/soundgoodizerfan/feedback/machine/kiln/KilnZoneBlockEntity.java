@@ -164,7 +164,7 @@ public class KilnZoneBlockEntity extends RotationNode implements Switchable, Dat
             return;
         }
         Tu here = new Tu(tu);
-        ItemHeat.set(s, here, level);
+        ItemHeat.setWorked(s, here, level);
         var food = Cooking.findCookable(level, s);
         if (food.isPresent()) {
             car[i] = Cooking.tick(s, food.get(), here, 0f, level, "baked");
@@ -195,7 +195,7 @@ public class KilnZoneBlockEntity extends RotationNode implements Switchable, Dat
         if (done && !row.result().isEmpty()) {
             ItemStack out = row.result().copy();
             out.setCount(Math.min(out.getMaxStackSize(), s.getCount() * out.getCount()));
-            ItemHeat.set(out, here, level);
+            ItemHeat.setWorked(out, here, level);
             car[i] = out;
             hold[i] = 0f;
         }

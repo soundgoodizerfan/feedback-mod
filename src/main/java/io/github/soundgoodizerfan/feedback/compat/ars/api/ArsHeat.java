@@ -16,6 +16,7 @@ import io.github.soundgoodizerfan.feedback.core.thermal.Heat;
 import io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalBody;
 import io.github.soundgoodizerfan.feedback.core.unit.Tu;
+import io.github.soundgoodizerfan.feedback.registry.FTags;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
@@ -50,9 +51,10 @@ final class ArsHeat {
         double amp = stats.getAmpMultiplier();
         int reach = (int) Math.round(stats.getAoeMultiplier()) + stats.getBuffCount(AugmentPierce.INSTANCE);
         float flame = chill
-                ? Math.max(0f, AmbientTable.at(level).value() - ArsTuning.scaled(amp, ArsTuning.CHILL_TU))
-                : Math.min(ArsTuning.HEAT_FLAME_MAX_TU, amp >= 0 ? ArsTuning.HEAT_FLAME_TU + ArsTuning.HEAT_FLAME_PER_AMP_TU * (float) amp
-                        : ArsTuning.scaled(amp, ArsTuning.HEAT_FLAME_TU));
+                ? Math.max(0f, AmbientTable.at(level).value() - ArsTuning.scaled(amp, ArsTuning.CHILL_TU.value()))
+                : Math.min(ArsTuning.HEAT_FLAME_MAX_TU.value(),
+                        amp >= 0 ? ArsTuning.HEAT_FLAME_TU.value() + ArsTuning.HEAT_FLAME_PER_AMP_TU.value() * (float) amp
+                                : ArsTuning.scaled(amp, ArsTuning.HEAT_FLAME_TU.value()));
         BlockPos at;
         List<BlockPos> blocks = new ArrayList<>();
         LivingEntity mob = null;
@@ -64,7 +66,7 @@ final class ArsHeat {
                         blocks.add(pos.immutable());
         } else if (hit instanceof EntityHitResult entity) {
             at = entity.getEntity().blockPosition();
-            if (!stats.isSensitive() && entity.getEntity() instanceof LivingEntity living)
+            if (!stats.isSensitive() && entity.getEntity() instanceof LivingEntity living && ArsInvert.fair(level, shooter, living))
                 mob = living;
         } else
             return;
@@ -95,11 +97,14 @@ final class ArsHeat {
         if (state.isAir())
             return false;
         BlockEntity be = level.getBlockEntity(pos);
+        // A skillet or a campfire cooks what lies on it by its own count.
+        if (be != null && !(be instanceof ThermalBody) && state.is(FTags.NO_HEAT_PUSH))
+            return false;
         if (be instanceof ThermalBody || be != null && level.getCapability(Capabilities.ItemHandler.BLOCK, pos, null) != null)
             return true;
         if (chill)
             return state.getFluidState().is(FluidTags.WATER) && state.getFluidState().isSource() || state.is(BlockTags.FIRE);
-        return state.is(BlockTags.ICE) || state.is(BlockTags.SNOW) || state.ignitedByLava() && flame >= ArsTuning.IGNITION_TU;
+        return state.is(BlockTags.ICE) || state.is(BlockTags.SNOW) || state.ignitedByLava() && flame >= ArsTuning.IGNITION_TU.value();
     }
 
     private static void block(Level level, LivingEntity shooter, BlockPos pos, BlockHitResult face, float flame, float work, boolean chill) {

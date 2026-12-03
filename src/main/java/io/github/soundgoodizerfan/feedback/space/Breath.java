@@ -31,7 +31,7 @@ public final class Breath {
     public static void onBreathe(LivingBreatheEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || p.isCreative() || p.isSpectator() || p.isEyeInFluid(FluidTags.WATER))
             return;
-        float lung = AirDensityTable.breathable(p.level(), p.getEyeY());
+        float lung = io.github.soundgoodizerfan.feedback.core.hazard.Shroud.chokes(p) ? 0f : AirDensityTable.breathable(p.level(), p.getEyeY());
         if (lung >= SpaceTuning.UNAIDED_BREATHABLE)
             return;
         if (Cabin.breathes(p, lung))

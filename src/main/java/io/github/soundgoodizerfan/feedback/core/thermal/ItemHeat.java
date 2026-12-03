@@ -81,12 +81,28 @@ public final class ItemHeat {
 
     /** Stamp a stack as being at this temperature, now. */
     public static void set(ItemStack stack, Tu tu, Level level) {
+        // What it cooked on its old stamp is counted before the stamp is overwritten.
+        LooseCooking.bank(stack, level);
+        stamp(stack, tu, level);
+    }
+
+    /** As {@link #set}, for a machine that runs the cooking itself while it holds the stack: nothing is counted loose over the same ticks. */
+    public static void setWorked(ItemStack stack, Tu tu, Level level) {
+        stack.remove(FDataComponents.LOOSE_COOK.get());
+        stamp(stack, tu, level);
+    }
+
+    /** A stack going into a machine that cooks it: what it cooked loose is counted, and the stamp dropped so those ticks end there. */
+    public static void enter(ItemStack stack, Level level) {
+        LooseCooking.bank(stack, level);
+        clear(stack);
+    }
+
+    private static void stamp(ItemStack stack, Tu tu, Level level) {
         // A two-metal join is worked by the swing, so it hears where the stack was before this stamp.
         if (!level.isClientSide && stack.has(io.github.soundgoodizerfan.feedback.registry.FModular.DESIGN.get()))
             io.github.soundgoodizerfan.feedback.modular.item.BondStrain.heated(stack,
                     stack.has(FDataComponents.TEMPERATURE.get()) ? get(stack, level).value() : AmbientTable.at(level).value(), tu.value());
-        // What it cooked on its old stamp is counted before the stamp is overwritten.
-        io.github.soundgoodizerfan.feedback.process.LooseCooking.bank(stack, level);
         if (tu.value() <= ThermalTuning.WARM_TU.value()) {
             clear(stack);
             return;
