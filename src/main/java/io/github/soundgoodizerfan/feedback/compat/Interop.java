@@ -40,6 +40,8 @@ public final class Interop {
             return true;
         if (item == FItems.WARD_GAUGE.get() && !ModList.get().isLoaded(IRONS_SPELLBOOKS))
             return true;
+        if (item instanceof io.github.soundgoodizerfan.feedback.weapon.spell.SpellCoreItem core)
+            return !ModList.get().isLoaded(core.kind().mod);
         if (io.github.soundgoodizerfan.feedback.compat.malum.MalumRegistry.hidden(item))
             return true;
         if (io.github.soundgoodizerfan.feedback.compat.goety.GoetyRegistry.hidden(item))

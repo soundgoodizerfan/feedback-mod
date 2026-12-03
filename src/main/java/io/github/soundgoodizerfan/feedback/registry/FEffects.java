@@ -46,6 +46,12 @@ public final class FEffects {
     /** Shock passes at a fraction; held metal warms ({@code potion/StaticGround}). */
     public static final DeferredHolder<MobEffect, MobEffect> STATIC_GROUND = effect("static_ground", MobEffectCategory.BENEFICIAL, 0x9AA6B8);
 
+    /** A spell's radiation on a body that keeps no dose: it glows and wastes ({@code compat/magic/Dose}). */
+    public static final DeferredHolder<MobEffect, MobEffect> IRRADIATED = EFFECTS.register("irradiated",
+            io.github.soundgoodizerfan.feedback.compat.magic.IrradiatedEffect::new);
+    /** The Decay Ward spell: no radiation a spell or the world gives gets in while it lasts, and held dose clears fast. */
+    public static final DeferredHolder<MobEffect, MobEffect> DECAY_WARD = effect("decay_ward", MobEffectCategory.BENEFICIAL, 0x4A8CFF);
+
     /** Radiation dose passes at a fraction; healing runs slower ({@code potion/RadiationWard}). */
     public static final DeferredHolder<MobEffect, MobEffect> RADIATION_WARD = effect("radiation_ward", MobEffectCategory.BENEFICIAL, 0x9A7A5A);
 

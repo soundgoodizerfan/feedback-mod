@@ -162,8 +162,10 @@ public final class LauncherMechanism implements GunMechanism {
             spend(p.spec(), gun, p, level);
         GunFigures figures = p.figures().withSpread(GunStance.of(shooter, aimed) * p.round().shape().spread()
                 * io.github.soundgoodizerfan.feedback.modular.attunement.MomentumKinds.braceSpread(shooter, gun));
+        io.github.soundgoodizerfan.feedback.weapon.spell.SpellGuns.launching(shooter, gun, p.round());
         GunShots.fire(level, shooter, figures, yaw, pitch, p.round().tracer(materials), p.round().incendiary(materials), p.round().fuse().isPresent() ? 1 : p.round().pellets(),
                 p.round().hardness(materials), gun, p.round().blast(materials), false, smartFlight(p.round(), materials, gun, level, shooter));
+        io.github.soundgoodizerfan.feedback.weapon.spell.SpellGuns.launched();
         GunShots.bookShot(level, shooter, gun, figures, 0f, hand, aimed);
         return true;
     }

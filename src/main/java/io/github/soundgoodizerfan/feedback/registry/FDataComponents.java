@@ -431,6 +431,20 @@ public class FDataComponents {
                     .networkSynchronized(io.github.soundgoodizerfan.feedback.process.Board.STREAM_CODEC)
                     .build());
 
+    /** The focus a spell gun's soul channeler holds ({@code weapon/spell/SpellGuns}). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.world.item.component.ItemContainerContents>> SPELL_FOCUS =
+            COMPONENTS.register("spell_focus", () -> DataComponentType.<net.minecraft.world.item.component.ItemContainerContents>builder()
+                    .persistent(net.minecraft.world.item.component.ItemContainerContents.CODEC)
+                    .networkSynchronized(net.minecraft.world.item.component.ItemContainerContents.STREAM_CODEC)
+                    .build());
+
+    /** The tank or container a spell focus was sneak-cast on ({@code compat/magic/UtilityWorks}). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.core.GlobalPos>> SPELL_MARK =
+            COMPONENTS.register("spell_mark", () -> DataComponentType.<net.minecraft.core.GlobalPos>builder()
+                    .persistent(net.minecraft.core.GlobalPos.CODEC)
+                    .networkSynchronized(net.minecraft.core.GlobalPos.STREAM_CODEC)
+                    .build());
+
     /** The properties of a soldered circuit. See {@code process/Circuit}. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.process.Circuit>> CIRCUIT =
             COMPONENTS.register("circuit", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.process.Circuit>builder()

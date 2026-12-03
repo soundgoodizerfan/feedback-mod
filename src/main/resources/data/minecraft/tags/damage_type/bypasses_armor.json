@@ -3,6 +3,7 @@
   "values": [
     "feedback:bullet_pierce",
     "feedback:gun_recoil",
-    "feedback:shock"
+    "feedback:shock",
+    "feedback:neutron"
   ]
 }

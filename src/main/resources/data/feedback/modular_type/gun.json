@@ -148,7 +148,8 @@
       "W": [
         "brace_kick",
         "brace_spread"
-      ]
+      ],
+      "x": {"name": "spell_core", "forms": ["spell_core"], "litres": 0.05, "layer": 13, "mount": "receiver"}
     },
     "addons": {
       "i": [
@@ -1576,6 +1577,7 @@
   },
   "board": {
     "layout": {
+      "x": [4, 1],
       "D": [
         1,
         -1
@@ -1658,6 +1660,7 @@
       ]
     },
     "joins": [
+      ["x", "R"],
       [
         "S",
         "R"
