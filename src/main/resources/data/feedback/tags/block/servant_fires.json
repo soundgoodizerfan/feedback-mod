@@ -1,0 +1,14 @@
+{
+  "values": [
+    "minecraft:campfire",
+    "minecraft:soul_campfire",
+    "feedback:campfire",
+    "feedback:soul_campfire",
+    "feedback:firebox",
+    "feedback:hearth",
+    {
+      "id": "occultism:spirit_campfire",
+      "required": false
+    }
+  ]
+}
