@@ -4,7 +4,7 @@
   "measures": {
     "show": ["mass", "magic.slots", "magic.mana"],
     "roles": {
-      "C": ["mass", "magic.mana", "magic.ward", "magic.resist", "magic.walk", "magic.fire", "magic.ice", "magic.lightning", "magic.holy", "magic.ender", "magic.blood", "magic.evocation", "magic.nature", "magic.eldritch", "magic.nuclear"],
+      "C": ["mass", "magic.mana", "magic.resist", "magic.walk", "magic.fire", "magic.ice", "magic.lightning", "magic.holy", "magic.ender", "magic.blood", "magic.evocation", "magic.nature", "magic.eldritch", "magic.nuclear"],
       "P": ["mass", "magic.slots", "magic.most", "magic.power", "magic.cast", "magic.cooldown", "magic.regen", "magic.mana", "magic.summon"],
       "K": ["mass", "magic.regen"],
       "M": ["mass", "magic.cooldown", "magic.mana"],

@@ -54,7 +54,7 @@
     "ingot": "cataclysm:ignitium_ingot",
     "block": "cataclysm:ignitium_block"
   },
-  "attuning_elements": {"ember": [70, 5], "brine": [5, 5], "loam": [40, 5], "zephyr": [5, 5], "fulgur": [20, 5], "anima": [5, 5], "umbra": [5, 5]},
+  "attuning_elements": {"ember": [70, 5], "brine": [5, 5], "loam": [40, 5], "zephyr": [5, 5], "fulgur": [20, 5], "anima": [5, 5], "moros": [5, 5]},
   "attuning": {
     "temperature": 1400,
     "lock": 1008,

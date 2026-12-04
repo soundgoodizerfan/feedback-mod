@@ -1,0 +1,91 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "fastener": 3,
+  "color": "#9fb8f0",
+  "kind": "metal",
+  "hardness": 6,
+  "density": 9.4,
+  "thermal": {
+    "expansion": 1.5e-05,
+    "melting_point": 1100,
+    "boiling_point": 2700,
+    "cooling_rate": 2.0,
+    "conductivity": 0.03,
+    "anneal_temperature": 450,
+    "service_temperature": 500,
+    "specific_heat": 0.32,
+    "latent_heat_fusion": 150,
+    "latent_heat_vaporisation": 4000,
+    "oxidation_temperature": 900
+  },
+  "mechanical": {
+    "toughness": 70,
+    "ductility": 14,
+    "work_hardening": 0.8,
+    "elastic_modulus": 110,
+    "loss_factor": 0.15,
+    "yield_strength": 8,
+    "friction": 0.5,
+    "abrasiveness": 0.2
+  },
+  "molten": {
+    "viscosity": 5,
+    "density": 8.4,
+    "shear_thickening": 0
+  },
+  "separation": {
+    "reflectivity": 0.65
+  },
+  "electrical": {
+    "conductivity": 0.15,
+    "drop": 0.33,
+    "electrode_potential": 0.2
+  },
+  "ampacity": 0.35,
+  "corrosion_resistance": 0.8,
+  "toxicity": 0,
+  "conduit": 0.6,
+  "mana_capacity": 40,
+  "mana_flow": 36,
+  "forms": {
+    "ingot": "irons_spellbooks:arcane_ingot"
+  },
+  "exclude": [
+    "lump"
+  ],
+  "attuning_elements": {
+    "ember": [
+      30,
+      25
+    ],
+    "brine": [
+      25,
+      25
+    ],
+    "loam": [
+      25,
+      25
+    ],
+    "zephyr": [
+      30,
+      20
+    ],
+    "fulgur": [
+      40,
+      20
+    ],
+    "anima": [
+      40,
+      20
+    ],
+    "moros": [
+      40,
+      25
+    ]
+  }
+}

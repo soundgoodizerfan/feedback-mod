@@ -55,7 +55,7 @@ public final class ModularMeasures {
             "dish.buffs", "dish.eat", "dish.seal", "dish.spill",
             // spellbooks and staves (client/bench/MagicUses)
             "magic.slots", "magic.most", "magic.mana", "magic.regen", "magic.cooldown", "magic.cast", "magic.walk",
-            "magic.power", "magic.resist", "magic.ward", "magic.summon", "magic.damage", "magic.swing", "magic.reach", "magic.focus",
+            "magic.power", "magic.resist", "magic.summon", "magic.damage", "magic.swing", "magic.reach", "magic.focus",
             "magic.fire", "magic.ice", "magic.lightning", "magic.holy", "magic.ender", "magic.blood",
             "magic.evocation", "magic.nature", "magic.eldritch", "magic.nuclear");
 

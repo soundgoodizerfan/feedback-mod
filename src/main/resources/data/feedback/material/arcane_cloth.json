@@ -5,6 +5,8 @@
       "modid": "irons_spellbooks"
     }
   ],
+  "mana_capacity": 30,
+  "mana_flow": 28,
   "color": "#7a4fb0",
   "kind": "organic",
   "traits": [
@@ -71,7 +73,7 @@
       50,
       15
     ],
-    "umbra": [
+    "moros": [
       40,
       15
     ]

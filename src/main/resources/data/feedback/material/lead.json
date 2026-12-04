@@ -69,7 +69,7 @@
     "ore": "feedback:lead_ore",
     "deepslate_ore": "feedback:deepslate_lead_ore"
   },
-  "attuning_elements": {"ember": [10, 10], "brine": [10, 10], "loam": [10, 10], "zephyr": [10, 45], "fulgur": [10, 10], "anima": [10, 35], "umbra": [10, 10]},
+  "attuning_elements": {"ember": [10, 10], "brine": [10, 10], "loam": [10, 10], "zephyr": [10, 45], "fulgur": [10, 10], "anima": [10, 35], "moros": [35, 5]},
   "perks": {
     "toxic": 1
   },

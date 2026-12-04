@@ -47,7 +47,7 @@
     "leggings": "minecraft:diamond_leggings",
     "boots": "minecraft:diamond_boots"
   },
-  "attuning_elements": {"ember": [10, 10], "brine": [10, 35], "loam": [50, 10], "zephyr": [10, 10], "fulgur": [10, 10], "anima": [10, 10], "umbra": [40, 10]},
+  "attuning_elements": {"ember": [10, 10], "brine": [10, 35], "loam": [50, 10], "zephyr": [10, 10], "fulgur": [10, 10], "anima": [10, 10], "moros": [40, 10]},
   "attuning": {
     "temperature": 300,
     "lock": 300,

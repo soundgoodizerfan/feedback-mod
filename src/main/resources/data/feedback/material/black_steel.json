@@ -56,7 +56,7 @@
     "nugget": "cataclysm:black_steel_nugget",
     "block": "cataclysm:black_steel_block"
   },
-  "attuning_elements": {"ember": [5, 5], "brine": [5, 5], "loam": [50, 5], "zephyr": [5, 5], "fulgur": [5, 30], "anima": [5, 5], "umbra": [5, 5]},
+  "attuning_elements": {"ember": [5, 5], "brine": [5, 5], "loam": [50, 5], "zephyr": [5, 5], "fulgur": [5, 30], "anima": [5, 5], "moros": [5, 5]},
   "attuning": {
     "temperature": 720,
     "lock": 518,

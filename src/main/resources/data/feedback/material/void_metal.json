@@ -134,7 +134,7 @@
     "turned_rod",
     "wire"
   ],
-  "attuning_elements": {"ember": [5, 5], "brine": [5, 5], "loam": [30, 5], "zephyr": [5, 5], "fulgur": [5, 5], "anima": [5, 5], "umbra": [40, 70]},
+  "attuning_elements": {"ember": [5, 5], "brine": [5, 5], "loam": [30, 5], "zephyr": [5, 5], "fulgur": [5, 5], "anima": [5, 5], "moros": [40, 70]},
   "attuning": {
     "temperature": 800,
     "lock": 200,
