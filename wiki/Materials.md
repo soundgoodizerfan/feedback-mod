@@ -112,63 +112,76 @@ The lean sets the **capacity** the material holds on each side of the pair. In t
 
 JEI's **Magic Figures** tab has a card for each material with a bar for each pair, split where the material leans. Hovering a bar reads the lean and what each side holds. Under the bars are the material's [mana capacity and flow](#mana-capacity-and-flow) and, with [Iron's Spells](Mod_Irons_Spells_n_Spellbooks.md) installed, the **best spell school**: the school its capacities favor, or *none* if no school's side holds more than 25.
 
-The materials below have set figures, written side / mirror side:
+Capacities of common materials, written side / mirror side:
 
 | Material | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Moros |
 |---|---|---|---|---|---|---|---|
-| Gold | 31/19 | 25/25 | 10/40 | 25/25 | 40/10 | 37/13 | 16/34 |
-| Silver | 25/25 | 25/25 | 25/25 | 25/25 | 43/10 | 34/16 | 34/16 |
-| Copper | 34/16 | 34/16 | 25/25 | 25/25 | 46/10 | 25/25 | 25/25 |
-| Pure Iron | 25/25 | 25/25 | 40/10 | 19/31 | 22/28 | 25/25 | 25/25 |
-| Cast Iron | 25/25 | 25/25 | 34/16 | 16/34 | 19/31 | 25/25 | 25/25 |
-| Wrought Iron | 25/25 | 25/25 | 40/10 | 16/34 | 19/31 | 25/25 | 25/25 |
-| Steel, tempered and hardened too | 25/25 | 25/25 | 46/10 | 13/37 | 34/16 | 25/25 | 25/25 |
-| Lead | 25/25 | 25/25 | 25/25 | null | 25/25 | 10/40 | 43/10 |
-| Bronze | 25/25 | 37/13 | 40/10 | 25/25 | 25/25 | 25/25 | 25/25 |
-| Brass | 25/25 | 34/16 | 25/25 | 34/16 | 37/13 | 25/25 | 25/25 |
-| Netherite and Cast Netherite | 46/10 | 25/25 | 46/10 | 10/40 | 25/25 | 19/31 | 25/25 |
-| Diamond | 25/25 | 10/40 | 49/10 | 10/43 | 25/25 | 25/25 | null |
-| Quartz | null | 25/25 | 25/25 | 25/25 | 37/13 | 25/25 | 16/34 |
-| Amethyst | 25/25 | 25/25 | 25/25 | 34/16 | 25/25 | 34/16 | 16/34 |
-| Emerald | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 43/10 | 37/13 |
-| Echo shard | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 10/40 | 10/48 |
-| Blaze rod | 55/10 | 25/25 | 25/25 | 37/13 | 25/25 | 25/25 | 25/25 |
-| Breeze rod | 25/25 | 25/25 | 25/25 | 46/10 | 25/25 | 25/25 | 25/25 |
-| Leather | 25/25 | 25/25 | 13/37 | 31/19 | 25/25 | 43/10 | 25/25 |
-| Wood and the species woods (oak, spruce, birch, jungle, acacia, dark oak, mangrove, cherry) | 25/25 | 34/16 | 25/25 | 31/19 | 25/25 | 40/10 | 25/25 |
-| Bamboo | 25/25 | 25/25 | 25/25 | 43/10 | 25/25 | 40/10 | 25/25 |
-| Wool | 25/25 | 25/25 | 25/25 | 40/10 | 25/25 | 40/10 | 25/25 |
-| Stone | 25/25 | 25/25 | 40/10 | 16/34 | 25/25 | null | 25/25 |
-| Bone | 25/25 | 25/25 | 34/16 | 25/25 | 25/25 | 10/46 | 25/25 |
-| Ender pearl | 25/25 | 25/25 | 25/25 | 10/40 | 25/25 | 25/25 | 55/10 |
-| Slime | 25/25 | 46/10 | 25/25 | 40/10 | 25/25 | 25/25 | 25/25 |
-| Honey | 25/25 | 49/10 | 25/25 | 25/25 | 25/25 | 37/13 | 25/25 |
-| Prismarine | 25/25 | 55/10 | 25/25 | 25/25 | 25/25 | 25/25 | 34/16 |
-| Ice | 10/52 | 10/40 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 |
-| Blue ice | 10/55 | 10/43 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 |
-| Glowstone | 46/10 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 13/37 |
-| Redstone | 25/25 | 25/25 | 25/25 | 25/25 | 43/10 | 25/25 | 25/25 |
-| Lapis lazuli | 25/25 | 25/25 | 25/25 | 25/25 | 31/19 | 34/16 | 16/34 |
-| Sculk | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 46/10 | 10/40 |
-| Water | 10/40 | 43/10 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 |
-| Crude, heavy and creeper oil | 25/25 | 10/43 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 |
-| Soul oil | 25/25 | 10/43 | 25/25 | 25/25 | 25/25 | 14/36 | 25/25 |
+| Gold | 33/18 | 25/25 | 10/55 | 33/18 | 40/10 | 40/10 | 18/33 |
+| Silver | 22/28 | 33/18 | 17/33 | 25/25 | 40/10 | 48/10 | 25/25 |
+| Copper | 33/18 | 33/18 | 10/48 | 25/25 | 55/10 | 33/18 | 33/18 |
+| Pure Iron | 33/18 | 25/25 | 40/10 | 18/33 | 18/33 | 25/25 | 40/10 |
+| Cast Iron | 33/18 | 25/25 | 40/10 | 18/33 | 18/33 | 25/25 | 33/18 |
+| Wrought Iron | 33/18 | 25/25 | 48/10 | 18/33 | 18/33 | 25/25 | 33/18 |
+| Steel, tempered and hardened too | 18/32 | 25/25 | 48/10 | 10/40 | 33/18 | 25/25 | 33/18 |
+| Lead | 10/40 | 25/25 | 10/48 | null | 10/40 | 18/33 | 48/10 |
+| Bronze | 32/18 | 32/18 | 40/10 | 25/25 | 52/10 | 33/18 | 32/18 |
+| Brass | 29/21 | 30/20 | 10/40 | 18/33 | 47/10 | 30/20 | 35/15 |
+| Netherite and Cast Netherite | 40/10 | 25/25 | 55/10 | 10/40 | 26/24 | 18/33 | 32/18 |
+| Diamond | 17/33 | 10/40 | 48/10 | 10/48 | 25/25 | 25/25 | null |
+| Quartz | null | 25/25 | 26/24 | 18/33 | 37/13 | 25/25 | 18/33 |
+| Amethyst | 18/33 | 18/33 | 26/24 | 10/40 | 18/33 | 33/18 | 10/40 |
+| Emerald | 16/34 | 33/18 | 27/23 | 10/45 | 10/45 | 40/10 | 18/33 |
+| Echo shard | 10/40 | 25/25 | 26/24 | 10/40 | 25/25 | 10/48 | 18/33 |
+| Blaze rod | 55/10 | 25/25 | 26/24 | 40/10 | 33/18 | 25/25 | 35/15 |
+| Breeze rod | 17/33 | 25/25 | 27/23 | 55/10 | 33/18 | 25/25 | 35/15 |
+| Leather | 18/33 | 14/36 | 10/40 | 31/19 | 18/33 | 33/18 | 35/15 |
+| Wood | 39/11 | 33/18 | 33/18 | 33/18 | 25/25 | 40/10 | 35/15 |
+| Oak | 39/11 | 33/18 | 40/10 | 33/18 | 33/18 | 40/10 | 35/15 |
+| Spruce | 18/33 | 33/18 | 33/18 | 33/18 | 25/25 | 40/10 | 36/14 |
+| Birch | 33/18 | 33/18 | 33/18 | 33/18 | 25/25 | 40/10 | 36/14 |
+| Jungle | 39/11 | 33/18 | 33/18 | 33/18 | 25/25 | 40/10 | 34/16 |
+| Acacia | 33/18 | 33/18 | 33/18 | 33/18 | 25/25 | 40/10 | 35/15 |
+| Dark oak | 39/11 | 33/18 | 40/10 | 33/18 | 25/25 | 40/10 | 35/15 |
+| Mangrove | 39/11 | 40/10 | 33/18 | 33/18 | 25/25 | 40/10 | 31/19 |
+| Cherry | 39/11 | 33/18 | 33/18 | 40/10 | 25/25 | 40/10 | 33/18 |
+| Bamboo | 38/12 | 15/35 | 10/40 | 43/10 | 25/25 | 48/10 | 36/14 |
+| Wool | 38/12 | 16/34 | 26/24 | 40/10 | 10/48 | 33/18 | 36/14 |
+| Stone | 16/34 | 25/25 | 40/10 | 16/34 | 25/25 | null | 25/25 |
+| Bone | 25/25 | 25/25 | 33/18 | 25/25 | 25/25 | 10/40 | 48/10 |
+| Wither Bone | 25/25 | 25/25 | 33/18 | 25/25 | 25/25 | 10/48 | 55/10 |
+| Ender pearl | 15/35 | 25/25 | 26/24 | 40/10 | 25/25 | 25/25 | 10/48 |
+| Nether Star | 33/18 | 25/25 | 26/24 | 10/40 | 25/25 | 18/33 | 10/55 |
+| Slime | 25/25 | 48/10 | 10/48 | 10/40 | 25/25 | 25/25 | 35/15 |
+| Honey | 10/40 | 40/10 | 25/25 | 10/48 | 25/25 | 40/10 | 34/16 |
+| Prismarine | 15/35 | 48/10 | 33/18 | 13/37 | 25/25 | 25/25 | 25/25 |
+| Ice | 10/48 | 10/40 | 25/25 | 33/18 | 25/25 | 25/25 | 31/19 |
+| Blue ice | 10/55 | 10/40 | 25/25 | 40/10 | 25/25 | 25/25 | 31/19 |
+| Glowstone | 40/10 | 25/25 | 25/25 | 25/25 | 33/18 | 25/25 | 18/33 |
+| Redstone | 18/32 | 25/25 | 25/25 | 25/25 | 48/10 | 25/25 | 38/12 |
+| Lapis lazuli | 18/33 | 25/25 | 26/24 | 18/33 | 31/19 | 34/16 | 10/40 |
+| Sculk | 25/25 | 25/25 | 25/25 | 18/33 | 33/18 | 46/10 | 10/40 |
+| Sculk Shrieker | 25/25 | 25/25 | 25/25 | 18/33 | 33/18 | 55/10 | 10/40 |
+| Water | 10/48 | 55/10 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 |
+| Crude oil | 40/10 | 10/55 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 |
+| Heavy oil | 33/18 | 10/48 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 |
+| Creeper oil | 40/10 | 10/48 | 25/25 | 25/25 | 25/25 | 25/25 | 33/18 |
+| Soul oil | 40/10 | 10/48 | 25/25 | 25/25 | 25/25 | 10/40 | 25/25 |
 
-Every other material takes its leans from its figures. What speaks for the written side is weighed against what speaks for the mirror side, and a material with neither, or with both in equal measure, sits in the middle.
+A pair a material has no set lean on takes one from its figures. Each side needs both of the figures named below, and a lean from figures stops at **75**. What speaks for the written side is weighed against what speaks for the mirror side.
 
 | Element | Leans to the written side with | Leans to the mirror side with |
 |---|---|---|
-| Ember | melting point | specific heat and melting heat |
-| Brine | corrosion resistance | low friction |
-| Loam | toughness, yield strength and hardness | ductility |
-| Zephyr | lightness | an ordered structure (crystals, the harder the more) or magnetism |
-| Fulgur | electrical conductivity | electrical insulation, more at a higher voltage rating; a poor conductor with no rating leans a little |
-| Anima | being living matter: woods, plants, foods and animal stuff | soul: soul sand, soulwood, soul oil and soul resin |
-| Moros | corroding easily, being loose (granular) or porous | being a crystal, or less so a glass |
+| Ember | a hot flame and easy ignition | high specific heat and melting heat; fuels and living matter take none |
+| Brine | being a runny fluid that does not burn | low friction and flammability |
+| Loam | toughness and yield strength | ductility and softness |
+| Zephyr | lightness and softness, in gases, porous materials and very light metals | an ordered structure (crystals) or magnetism, with hardness |
+| Fulgur | electrical and thermal conductivity | electrical insulation and poor heat conduction; metals take none |
+| Anima | moisture and nourishment, in woods, plants, foods and animal stuff | soul and corrosion resistance |
+| Moros | corroding easily or being corrosive, with density | a crystal's refraction with its hardness |
 
-A radioactive material's Moros pair leans to Thelema alone, halfway or more, rising with its dose rate to a full lean at uranium's.
+A radioactive material's Moros pair takes its lean from figures toward Thelema alone, rising with its dose rate and density.
 
-An alloy or mixture containing a material with set figures takes its constituents' leans in proportion, and any remainder from its own figures.
+An alloy or mixture takes its constituents' leans in proportion on a pair where it has no set lean and a constituent has one. Any remainder comes from its own figures.
 
 ### Null materials
 
@@ -176,13 +189,15 @@ A material that is **null** for an element holds 0 of both its sides, so every l
 
 | Element / mirror side | Null materials |
 |---|---|
-| Ember / Stasis | quartz |
-| Brine / Oleum | glass |
+| Ember / Stasis | quartz, certus quartz, fluix, inert blaze |
+| Brine / Oleum | glass, mirrored glass, Vitreus essentia |
 | Loam / Plastos | obsidian |
 | Zephyr / Desmos | lead |
 | Fulgur / Obex | argon |
 | Anima / Eidolon | stone |
-| Moros / Thelema | diamond, graphite, coal, charcoal |
+| Moros / Thelema | diamond, mana diamond, graphite, coal, charcoal, arcane charcoal, umbral spirit |
+
+Malignant pewter and null slate are null on all seven pairs.
 
 ## Mana capacity and flow
 
@@ -211,7 +226,7 @@ The walls of the reactor shell must be dense: density 7 or more.
 
 ## Dust
 
-Dust is the finest form: a material ground or shattered to grains. Nearly every material has one (not blaze rod, breeze rod, ice, blue ice, ancient debris, ghast tear, ender pearl, echo shard, sugar, pepper, fuel rods or purpur). Brittle stock (a mineral, crystal, ceramic, glass or gem) grinds to dust in the [Rolling Mill](Rolling_Mill.md#grinding-to-dust); a ductile metal's dust comes from an [Atomizing Mold](Casting.md#atomizing-mold).
+Dust is the finest form: a material ground or shattered to grains. Nearly every material has one (not blaze rod, breeze rod, ice, blue ice, ancient debris, ghast tear, ender pearl, echo shard, sugar, pepper, fuel rods, purpur or the nether star). Brittle stock (a mineral, crystal, ceramic, glass or gem) grinds to dust in the [Rolling Mill](Rolling_Mill.md#grinding-to-dust); a ductile metal's dust comes from an [Atomizing Mold](Casting.md#atomizing-mold).
 
 Dust reacts and melts faster than a lump or ingot of the same material. A finer form shortens the hold of any reaction that takes more than one form (roasting pyrite, carburizing cast iron to steel), and JEI's thermal card shows the hold for the form on display. It also has costs:
 

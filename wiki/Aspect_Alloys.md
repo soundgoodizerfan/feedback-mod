@@ -69,12 +69,12 @@ Each alloy has its own figures and makes the usual tinted form items. All are ma
 | Ferinium | 12 | 140 | Joint toughest |
 | Aegis | 14 | 140 | Joint toughest, high yield strength |
 | Rotium | 16 | 68 | Highest yield strength, low friction |
-| Goetium | 10 | 32 | Sits in the middle of every attunement pair |
+| Goetium | 10 | 32 | Largest attunement capacity is Thelema |
 | Kinesis | 11 | 38 | Lowest friction |
 | Halysis | 8 | 97 | Highest friction |
 | Dawnsteel | 8 | 25 | Brightest glow |
 | Rimeiron | 8 | 22 | Lowest melting point and service temperature |
-| Necrium | 8 | 79 | Holds Eidolon and Thelema best |
+| Necrium | 8 | 79 | Largest attunement capacity is Moros |
 | Miasma | 7 | 25 | Most toxic, corrodes fastest |
 | Halcyon | 8 | 27 | Narrowest hysteresis loop; an attunement locks in at a lower heat |
 | Daedalium | 16 | 111 | Easiest to work: workable from 600 Tu, hardens little under the hammer |
@@ -88,44 +88,44 @@ Each aspect alloy also gives a perk to parts made of it; see [Aspect alloy perks
 
 ## Attunement capacities
 
-What a part of each holds of the seven [attunement elements](Enchanting_Table.md#elements-and-capacity), written side / mirror side, in the order of [aspect alloy names](#aspect-alloy-names). An alloy and its essentia lean toward the same elements.
+What a part of each holds of the seven [attunement elements](Enchanting_Table.md#elements-and-capacity), written side / mirror side, in the order of [aspect alloy names](#aspect-alloy-names). An alloy's [leans](Materials.md#attunement-capacity) follow its essentia's, mostly 25 nearer the middle. A pair the essentia sits in the middle of can take a lean from the iron, as Loam does.
 
 | Metal | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Moros |
 |---|---|---|---|---|---|---|---|
-| Aerialite | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 |
-| Chthonium | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 |
-| Cindersteel | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 |
-| Thalassium | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 |
-| Eunomium | 25/25 | 25/25 | 25/25 | 25/25 | 52/10 | 25/25 | 25/25 |
-| Lysium | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 10/52 |
-| Xenium | 16/34 | 25/25 | 25/25 | 10/52 | 25/25 | 25/25 | 10/49 |
-| Azoth | 34/16 | 52/10 | 25/25 | 43/10 | 34/16 | 25/25 | 25/25 |
-| Halcyon | 31/19 | 25/25 | 25/25 | 52/10 | 31/19 | 25/25 | 25/25 |
-| Fangsteel | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 10/46 | 10/52 |
-| Ferinium | 25/25 | 25/25 | 25/25 | 43/10 | 43/10 | 52/10 | 25/25 |
-| Noetium | 10/52 | 25/25 | 25/25 | 25/25 | 25/25 | 10/49 | 16/34 |
-| Tantalus' Metal | 25/25 | 25/25 | 25/25 | 10/46 | 25/25 | 10/52 | 10/52 |
-| Wiedergang | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 |
-| Daedalium | 34/16 | 25/25 | 34/16 | 25/25 | 52/10 | 25/25 | 43/10 |
-| Rimeiron | 10/52 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 10/52 |
-| Briarsteel | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 |
-| Anthropium | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 10/52 | 19/31 |
-| Organon | 43/10 | 25/25 | 43/10 | 25/25 | 52/10 | 25/25 | 25/25 |
-| Dawnsteel | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 |
-| Rotium | 34/16 | 25/25 | 34/16 | 43/10 | 52/10 | 25/25 | 25/25 |
-| Adamantium | 25/25 | 25/25 | 52/10 | 25/25 | 52/10 | 25/25 | 25/25 |
-| Necrium | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 10/52 | 10/52 |
-| Kinesis | 25/25 | 25/25 | 25/25 | 52/10 | 52/10 | 25/25 | 25/25 |
-| Allagium | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 |
-| Stormsteel | 52/10 | 25/25 | 25/25 | 25/25 | 52/10 | 25/25 | 25/25 |
-| Goetium | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 |
-| Aegis | 25/25 | 25/25 | 10/52 | 25/25 | 25/25 | 10/49 | 16/34 |
-| Aesthium | 25/25 | 25/25 | 25/25 | 10/52 | 25/25 | 10/49 | 16/34 |
-| Eidolon | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 10/52 | 13/37 |
-| Skotium | 10/43 | 25/25 | 25/25 | 10/52 | 25/25 | 25/25 | 10/43 |
-| Kenium | 25/25 | 25/25 | 25/25 | 10/52 | 25/25 | 25/25 | 10/52 |
-| Quickblood | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 |
-| Halysis | 25/25 | 25/25 | 25/25 | 10/43 | 10/43 | 25/25 | 10/52 |
-| Miasma | 16/34 | 25/25 | 25/25 | 10/43 | 16/34 | 25/25 | 10/52 |
-| Hyalium | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 |
-| Pteron | 25/25 | 25/25 | 25/25 | 52/10 | 37/13 | 25/25 | 25/25 |
+| Aerialite | 32/18 | 25/25 | 33/18 | 48/10 | 18/32 | 25/25 | 18/33 |
+| Chthonium | 32/18 | 25/25 | 48/10 | 18/32 | 18/32 | 25/25 | 18/33 |
+| Cindersteel | 48/10 | 25/25 | 33/18 | 18/32 | 18/32 | 25/25 | 18/33 |
+| Thalassium | 32/18 | 48/10 | 33/18 | 18/32 | 18/32 | 25/25 | 18/33 |
+| Eunomium | 32/18 | 25/25 | 33/18 | 10/48 | 25/25 | 25/25 | 18/33 |
+| Lysium | 32/18 | 25/25 | 33/18 | 18/32 | 18/32 | 25/25 | 48/10 |
+| Xenium | 25/25 | 25/25 | 33/18 | 33/18 | 18/32 | 18/33 | 18/33 |
+| Azoth | 25/25 | 40/10 | 33/18 | 25/25 | 25/25 | 25/25 | 18/33 |
+| Halcyon | 25/25 | 25/25 | 33/18 | 33/18 | 25/25 | 25/25 | 10/40 |
+| Fangsteel | 33/18 | 25/25 | 33/18 | 18/32 | 18/33 | 18/33 | 33/18 |
+| Ferinium | 32/18 | 25/25 | 33/18 | 33/18 | 25/25 | 40/10 | 18/33 |
+| Noetium | 33/18 | 25/25 | 33/18 | 18/32 | 33/18 | 18/33 | 10/40 |
+| Tantalus' Metal | 32/18 | 25/25 | 33/18 | 10/40 | 18/32 | 18/33 | 10/40 |
+| Wiedergang | 32/18 | 25/25 | 33/18 | 33/18 | 18/32 | 10/48 | 33/18 |
+| Daedalium | 25/25 | 30/21 | 10/40 | 18/33 | 25/25 | 25/25 | 18/33 |
+| Rimeiron | 10/40 | 33/18 | 33/18 | 18/32 | 18/32 | 25/25 | 25/25 |
+| Briarsteel | 32/18 | 33/18 | 33/18 | 18/32 | 18/32 | 40/10 | 18/33 |
+| Anthropium | 32/18 | 25/25 | 33/18 | 18/32 | 18/32 | 33/18 | 10/40 |
+| Organon | 25/25 | 25/25 | 33/18 | 18/33 | 33/18 | 25/25 | 18/33 |
+| Dawnsteel | 40/10 | 25/25 | 33/18 | 33/18 | 33/18 | 25/25 | 18/33 |
+| Rotium | 25/25 | 25/25 | 33/18 | 18/33 | 33/18 | 25/25 | 21/30 |
+| Adamantium | 32/18 | 25/25 | 40/10 | 18/33 | 40/10 | 25/25 | 18/33 |
+| Necrium | 32/18 | 25/25 | 33/18 | 18/32 | 18/32 | 18/33 | 40/10 |
+| Kinesis | 32/18 | 25/25 | 33/18 | 40/10 | 33/18 | 25/25 | 18/33 |
+| Allagium | 32/18 | 40/10 | 33/18 | 18/33 | 33/18 | 25/25 | 39/11 |
+| Stormsteel | 40/10 | 25/25 | 33/18 | 18/33 | 48/10 | 25/25 | 18/33 |
+| Goetium | 30/21 | 25/25 | 33/18 | 18/32 | 18/32 | 25/25 | 10/48 |
+| Aegis | 32/18 | 25/25 | 40/10 | 18/32 | 10/40 | 25/25 | 25/25 |
+| Aesthium | 32/18 | 25/25 | 33/18 | 33/18 | 33/18 | 33/18 | 18/33 |
+| Eidolon | 32/18 | 25/25 | 33/18 | 18/32 | 18/32 | 10/40 | 18/33 |
+| Skotium | 25/25 | 25/25 | 33/18 | 25/25 | 18/33 | 18/33 | 33/18 |
+| Kenium | 32/18 | 25/25 | 33/18 | 33/18 | 18/32 | 25/25 | 40/10 |
+| Quickblood | 32/18 | 33/18 | 33/18 | 18/32 | 18/32 | 48/10 | 18/33 |
+| Halysis | 18/33 | 25/25 | 33/18 | 10/48 | 18/33 | 25/25 | 25/25 |
+| Miasma | 25/25 | 25/25 | 18/33 | 33/18 | 25/25 | 25/25 | 40/10 |
+| Hyalium | 32/18 | 25/25 | 33/18 | 18/33 | 18/32 | 25/25 | 18/33 |
+| Pteron | 32/18 | 25/25 | 33/18 | 40/10 | 25/25 | 25/25 | 18/33 |

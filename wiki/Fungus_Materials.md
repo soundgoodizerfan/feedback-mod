@@ -13,6 +13,7 @@ Sorted by name. **Carries** lists the compounds a food gives when eaten; amounts
 | Nether Wart | Bitter alkaloids, Minerals |  | Bitter alkaloids |
 | Red Mushroom |  |  | Toxins |
 | Sculk |  |  |  |
+| Sculk Shrieker |  |  |  |
 | Warped Fungus |  |  | Sedatives |
 
-[Sculk](Sculk.md) has its own page.
+[Sculk](Sculk.md) has its own page. The **Sculk Shrieker** is a material of its own, with its own [attunement capacities](Materials.md#attunement-capacity).

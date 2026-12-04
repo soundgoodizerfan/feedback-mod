@@ -24,6 +24,6 @@ What a part of each holds of the seven [attunement elements](Enchanting_Table.md
 
 | Material | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Moros |
 |---|---|---|---|---|---|---|---|
-| Zanite | 25/25 | 25/25 | 49/10 | 37/13 | 25/25 | 25/25 | 46/10 |
-| Ambrosium | 43/10 | 25/25 | 25/25 | 40/10 | 25/25 | 49/10 | 25/25 |
-| Gravitite | 25/25 | 25/25 | 25/25 | 19/31 | 40/10 | 25/25 | 25/25 |
+| Zanite | 15/35 | 25/25 | 48/10 | 33/18 | 25/25 | 25/25 | 18/33 |
+| Ambrosium | 40/10 | 25/25 | 26/24 | 33/18 | 25/25 | 48/10 | 18/33 |
+| Gravitite | 23/27 | 25/25 | 22/28 | 48/10 | 40/10 | 25/25 | 18/33 |

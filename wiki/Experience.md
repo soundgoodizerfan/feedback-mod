@@ -14,34 +14,31 @@ Hold a container and its tooltip says how high its level stands (low, moderate, 
 
 ## Materials that hold experience
 
-**Crystals**, paper, lapis, sculk and amethyst bronze hold experience if they lean toward **Thelema** on the Moros [pair](Materials.md#attunement-capacity). A material that leans to Moros, sits in the middle or is [null](Materials.md#null-materials) for the pair, such as diamond, holds none. The figures follow from the leans and capacities:
+**Crystals**, paper, lapis, sculk, the sculk shrieker and amethyst bronze hold experience if they lean toward **Thelema** on the Moros [pair](Materials.md#attunement-capacity). A material that leans to Moros, sits in the middle or is [null](Materials.md#null-materials) for the pair, such as diamond, holds none. The figures follow from the leans and capacities:
 
 - **Top level** is 40 at a full lean toward Thelema, and in proportion below that.
 - **Points in a vial** are 15 for each level of the top level.
 - **Wire conductance** is 0.2 for each point of Fulgur capacity.
-- **Wire leak** comes with a material that corrodes easily, is granular or is porous by more than its top level makes up for, up to 30%.
+- **Wire leak** comes with a material that corrodes easily or is porous by more than its top level makes up for, up to 30%.
 
 | Material | Top level | Points in a vial | Conductance | Leak |
 |---|---|---|---|---|
-| Pyrite | 1 | 15 | 5 | 15.6% |
-| Galena | 5 | 75 | 5 | 6.6% |
-| Cuprite | 8 | 120 | 5 | none |
-| Thorianite | 8 | 120 | 5 | none |
+| Spodumene | 9 | 135 | 5 | none |
+| Emerald | 10 | 150 | 2 | none |
 | Paper | 10 | 150 | 2 | 17.4% |
-| Amethyst Bronze | 12 | 180 | 3.8 | none |
-| Quartz | 12 | 180 | 7.4 | none |
-| Lapis lazuli | 12 | 180 | 6.2 | none |
-| Amethyst | 12 | 180 | 5 | none |
-| Rheniite | 12 | 180 | 5 | none |
-| Spodumene | 12 | 180 | 5 | none |
-| Vanadinite | 12 | 180 | 5 | none |
-| Beryl | 15 | 225 | 5 | none |
-| Garnet | 15 | 225 | 5 | none |
-| Ruby | 15 | 225 | 5 | none |
-| Spinel | 15 | 225 | 5 | none |
-| Tourmaline | 15 | 225 | 5 | none |
-| Sculk | 20 | 300 | 5 | none |
-| Echo shard | 30 | 450 | 5 | none |
+| Echo shard | 10 | 150 | 5 | none |
+| Quartz | 10 | 150 | 7.4 | none |
+| Ruby | 10 | 150 | 5 | none |
+| Amethyst Bronze | 12 | 180 | 5.6 | none |
+| Beryl | 19 | 285 | 5 | none |
+| Amethyst | 20 | 300 | 3.6 | none |
+| Lapis lazuli | 20 | 300 | 6.2 | none |
+| Sculk | 20 | 300 | 6.6 | none |
+| Sculk Shrieker | 20 | 300 | 6.6 | none |
+| Tourmaline | 20 | 300 | 6.6 | none |
+| Garnet | 21 | 315 | 5 | none |
+| Spinel | 21 | 315 | 5 | none |
+| Nether Star | 40 | 600 | 5 | none |
 
 ## Crystal Holder
 

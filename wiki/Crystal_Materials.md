@@ -16,6 +16,7 @@ Sorted by name. **Hardness** is in St, **density** is Mu per mB, and temperature
 | Emerald | 147 | 2.76 | 1650 Tu | 990 Tu |
 | Galena | 7.5 | 7.5 | 1115 Tu | 669 Tu |
 | Garnet | 120 | 4.1 | 1315 Tu | 789 Tu |
+| Nether Star | 90 | 3.4 | 3000 Tu | 2000 Tu |
 | Prismarine | 49 | 2.8 | 1600 Tu | 800 Tu |
 | Pyrite | 147 | 5 | 742 Tu | 445 Tu |
 | Quartz | 108 | 2.65 | 1710 Tu | 1000 Tu |

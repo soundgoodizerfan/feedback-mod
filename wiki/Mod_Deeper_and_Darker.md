@@ -10,7 +10,7 @@
 Both insulate to **HV**.
 
 - The Resonarium Plate is Resonarium's plate, and Feedback adds its ingot, rod and block. It has a piezo coupling of **1.4**. Resonarium tools and armor convert to modular items.
-- The Soul Crystal and Soul Dust items are Soul Crystal's gem and dust, and Feedback adds its crystal plate. It is an [Experience](Experience.md) material: an XP Container vial of it has a top level of **40**, and holds **600** points. Three of either item in a row make three [XP Wire](Experience.md#xp-wire), with a conductance of **5** and no leak.
+- The Soul Crystal and Soul Dust items are Soul Crystal's gem and dust, and Feedback adds its crystal plate. It is an [Experience](Experience.md) material: an XP Container vial of it has a top level of **20**, and holds **300** points. Three of either item in a row make three [XP Wire](Experience.md#xp-wire), with a conductance of **2** and no leak.
 
 The [rules for materials from other mods](Mod_Compats.md#materials-from-other-mods) apply.
 
@@ -20,5 +20,5 @@ What a part of each holds of the seven [attunement elements](Enchanting_Table.md
 
 | Material | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Moros |
 |---|---|---|---|---|---|---|---|
-| Resonarium | 25/25 | 25/25 | 25/25 | 46/10 | 46/10 | 25/25 | 52/10 |
-| Soul Crystal | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 10/43 | 10/55 |
+| Resonarium | 17/33 | 25/25 | 34/16 | 33/18 | 40/10 | 18/33 | 25/25 |
+| Soul Crystal | 16/34 | 25/25 | 26/24 | 25/25 | 10/45 | 10/55 | 10/40 |
