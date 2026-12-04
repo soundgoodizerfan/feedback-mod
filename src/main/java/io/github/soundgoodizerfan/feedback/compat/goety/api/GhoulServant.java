@@ -8,6 +8,7 @@ import com.Polarice3.Goety.common.entities.ally.undead.zombie.ZombieServant;
 import io.github.soundgoodizerfan.feedback.compat.magic.Dose;
 import io.github.soundgoodizerfan.feedback.compat.magic.MagicTuning;
 import io.github.soundgoodizerfan.feedback.compat.magic.Raised;
+import io.github.soundgoodizerfan.feedback.compat.magic.SpellLook;
 import io.github.soundgoodizerfan.feedback.core.hazard.Radiation;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 
@@ -62,6 +63,8 @@ class GhoulServant extends ZombieServant implements Raised {
         if (attack != null)
             attack.setBaseValue(Math.max(attack.getBaseValue(), damage));
         level.addFreshEntity(ghoul);
+        SpellLook.RISE.at(level, ghoul, ghoul.position(), 1);
+        SpellLook.cue(level, ghoul.position(), "ghoul_rise", 1f, 1f);
     }
 
     @Override

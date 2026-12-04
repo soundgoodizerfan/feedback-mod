@@ -250,6 +250,7 @@ public final class UtilityWorks {
 
     /** Marks the radioactive blocks and loose stacks nearby through the walls. */
     public static void geigerSight(Work w) {
+        SpellLook.SIGHT.at(w.level(), w.caster(), w.caster().getBoundingBox().getCenter(), 0);
         var materials = MaterialTable.get().materials();
         mark(w, MagicTuning.SIGHT_RADIUS, state -> !state.isAir() && Radiation.blockActivity(state.getBlock(), materials) > 0);
         for (ItemEntity drop : w.level().getEntitiesOfClass(ItemEntity.class, w.caster().getBoundingBox().inflate(MagicTuning.SIGHT_RADIUS)))

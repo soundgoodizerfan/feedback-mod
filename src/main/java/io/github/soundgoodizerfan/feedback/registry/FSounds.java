@@ -362,6 +362,13 @@ public class FSounds {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(Feedback.id(name)));
     }
 
+    /** The nuclear spells' and the super mutant's cues, by name: event {@code spell.<name>}. */
+    public static final java.util.Map<String, DeferredHolder<SoundEvent, SoundEvent>> SPELL = java.util.stream.Stream.of(
+            "alpha_dart", "beta_spray", "gamma_lance", "neutron_bolt", "criticality_flash", "fallout_cloud", "chain_reaction", "meltdown",
+            "fission_tick", "fission_blast", "decay_ward", "half_life", "transfusion", "vent", "cherenkov_step", "ghoul_rise",
+            "mutant_roar", "mutant_slam", "mutant_swing", "mutant_step", "mutant_fall")
+            .collect(java.util.stream.Collectors.toUnmodifiableMap(name -> name, name -> ui("spell." + name)));
+
     private FSounds() {
     }
 

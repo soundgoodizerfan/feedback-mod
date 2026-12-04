@@ -3,6 +3,7 @@
 package io.github.soundgoodizerfan.feedback.compat.irons.api;
 
 import io.github.soundgoodizerfan.feedback.compat.magic.MagicTuning;
+import io.github.soundgoodizerfan.feedback.compat.magic.SpellLook;
 import io.github.soundgoodizerfan.feedback.compat.magic.NuclearWorks;
 import io.github.soundgoodizerfan.feedback.compat.magic.Work;
 
@@ -16,8 +17,6 @@ import io.redspace.ironsspellbooks.capabilities.magic.SummonedEntitiesCastData;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -58,7 +57,7 @@ final class GhoulSpell extends FSpell {
                 if (ghoul != null)
                     SummonManager.initSummon(entity, ghoul, ticks, raised);
             }
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.HUSK_CONVERTED_TO_ZOMBIE, SoundSource.PLAYERS, 1f, 0.8f);
+            SpellLook.cue(level, at, "ghoul_rise", 1f, 1f);
             if (castSource != CastSource.SCROLL && entity instanceof ServerPlayer)
                 data.getPlayerRecasts().addRecast(new RecastInstance(getSpellId(), spellLevel, getRecastCount(spellLevel, entity), ticks,
                         castSource, raised), data);

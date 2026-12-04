@@ -7,6 +7,7 @@ import javax.annotation.Nullable;
 import io.github.soundgoodizerfan.feedback.compat.magic.Dose;
 import io.github.soundgoodizerfan.feedback.compat.magic.MagicTuning;
 import io.github.soundgoodizerfan.feedback.compat.magic.Raised;
+import io.github.soundgoodizerfan.feedback.compat.magic.SpellLook;
 
 import io.redspace.ironsspellbooks.capabilities.magic.SummonManager;
 import io.redspace.ironsspellbooks.entity.mobs.IMagicSummon;
@@ -53,6 +54,7 @@ final class IronsGhoul extends Zombie implements IMagicSummon, Raised {
         if (attack != null)
             attack.setBaseValue(Math.max(2, damage));
         level.addFreshEntity(ghoul);
+        SpellLook.RISE.at(level, ghoul, ghoul.position(), 1);
         ghoul.addEffect(new MobEffectInstance(MobEffects.GLOWING, MobEffectInstance.INFINITE_DURATION, 0, false, false));
         return ghoul;
     }

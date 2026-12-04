@@ -8,6 +8,35 @@ The spells deal damage and give a [radiation](Radiation.md) dose. Armor and a ra
 
 Doses and sizes in the tables are at ordinary strength; they grow with the caster's power and the spell's level or potency.
 
+## Sights and sounds
+
+Each nuclear spell and focus has its own visual effect, such as beams, rings, bursts or glowing motes, and its own sound with a subtitle.
+
+What stays in the world is marked:
+
+| Left behind | Marking |
+| --- | --- |
+| Fallout Cloud | Drifting green motes and a ring at its edge |
+| Tainted ground | A green ring at its edge and green motes |
+| Hot spot | A green glow on the ground, a ring at its edge and smoke |
+| Meltdown pool | An orange glow, flames and an arc from the caster |
+| Cherenkov Step trail | Blue glows and motes |
+| Fission Bomb orb or core | A green glow that pulses and ticks, with the ticks quickening in the last second; a core also has lines drawing in toward it |
+
+Some effects tint your screen or shake your view:
+
+| Cause | Screen tint | View shake |
+| --- | --- | --- |
+| Criticality Flash nearby, your own included | White | yes |
+| Fission explosion nearby | Pale green | yes |
+| A dose-storing ward let out nearby | Green | yes |
+| Another caster's dart, spray, beam, bolt, chain, Half-Life or Transfusion striking you | The color of the effect | yes |
+| Your own Gamma Lance | none | slight |
+| Standing in a cloud, tainted ground or a hot spot | Faint green | no |
+| Standing in a Cherenkov Step trail | Faint blue | no |
+
+The tint and shake from a flash, explosion or released ward weaken with distance. The **Reduce motion** client setting removes the shake and leaves only a weak tint.
+
 ## Ghouls
 
 Both mods raise ghouls. A ghoul gives a dose of 6 Ru s each second to its target when beside it, and drops nothing.
@@ -118,9 +147,21 @@ A Goety ghoul that has taken in **1500 Ru s** turns into a Super Mutant. You can
 
 It is hunched and heavy, with mottled yellow-green skin and scrap gear: a chest grille, a tire on one shoulder, bracers, a plated belt and boots.
 
-- It has 150 health and moves slowly.
-- Every 6 seconds or so it can slam the ground at a target within 12 blocks. The slam travels along the ground to the target, dealing 10 damage to what it meets and throwing it into the air. It breaks no blocks.
-- Struck down, it lies for 10 seconds, takes damage only from fire, and gets up with half its health.
+- It has 150 health and moves slowly. It charges hunched and strikes with hooks, alternating arms.
+- Its footsteps thud, kick up dust and shake the view of anyone close.
+- It takes about 2 seconds to grow out of a ghoul, standing still.
+- On taking a new target it may roar, standing still for about 1 second. It does this at most once every 20 seconds.
+
+#### Ground slam
+
+Every 6 seconds or so it can slam the ground at a target within 12 blocks. It raises its fists, and they land about 0.8 seconds later. A wave then runs along the ground in a straight line toward where the target stood when the fists began to rise, and can carry a little past that spot, so you can step out of its path. The wave deals 10 damage to what it meets and throws it into the air. It breaks no blocks, and the slam shakes nearby views.
+
+The Super Mutant stands still through the wind-up and its recovery. Striking it down during the wind-up cancels the slam.
+
+#### Being struck down
+
+- Struck down, it drops to its knees, topples onto its back and lies twitching for 10 seconds. While down it takes damage only from fire.
+- It then gets up with half its health, standing still for about 2.5 seconds.
 - It stays dead if the killing blow is fire, if it is burning when it falls or while it lies, or if you light it while it is down with a flint and steel or a fire charge.
 
 ### Contamination
