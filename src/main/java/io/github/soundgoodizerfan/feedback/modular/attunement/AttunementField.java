@@ -236,7 +236,7 @@ public final class AttunementField {
     public static int fit(Map<String, Float> attuned, Attunements.Effect effect, int signed, Material material,
                           Map<ResourceLocation, Material> materials, int headroom) {
         int sign = Integer.signum(signed);
-        if (sign < 0 && !effect.hasMirror())
+        if (sign != 0 && !effect.writes(sign < 0))
             return 0;
         int limit = capacity(material, effect.element(), sign < 0, materials) + headroom;
         Map<Attunements.Effect, Integer> held = written(attuned);

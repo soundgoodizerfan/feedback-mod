@@ -984,6 +984,9 @@ public final class ModularTuning {
     public static final float ATTUNE_EVOCATION_FROM_EMITTER = 0.5f;
     /** Worn protection: what one null-plated armour piece takes off a modded elemental spell, and the most the whole set does. */
     public static final float WARD_PER_PIECE = 0.075f, WARD_MOST = 0.3f;
+    /** Written damage ward: share taken off per level, the most all levels take, and the capacity an offering needs to research one. */
+    public static final float WRITTEN_WARD_PER_LEVEL = 0.05f, WRITTEN_WARD_MOST = 0.6f;
+    public static final int WARD_OFFER_MIN = 30;
     /** What carries a leak: thermal conductivity of full carry (copper's), and glass's carry of Moros against a crystal's 1. */
     public static final float ATTUNE_CARRY_THERMAL = 0.1f, ATTUNE_CARRY_GLASS = 0.7f;
     /** Rites: the power count that is a fully fitted room (vanilla's best is 15), the share of the XP cost it takes off, how much wider it makes the word's band, and the quality a found or bought rite carries. */

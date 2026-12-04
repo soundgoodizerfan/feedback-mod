@@ -217,8 +217,10 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         lines.add(labelOf(e).copy().withStyle(ChatFormatting.LIGHT_PURPLE));
         e.reagent().ifPresent(r -> lines.add(Component.translatable("gui.feedback.enchant.effect.reagent",
                 io.github.soundgoodizerfan.feedback.potion.PotionEffects.name(r)).withStyle(ChatFormatting.GRAY)));
-        lines.add(Component.translatable("gui.feedback.enchant.effect.element", e.element().label(false)).withStyle(ChatFormatting.GRAY));
-        roleLines(lines, e.roles(), menu.roles());
+        if (e.writes(false)) {
+            lines.add(Component.translatable("gui.feedback.enchant.effect.element", e.element().label(false)).withStyle(ChatFormatting.GRAY));
+            roleLines(lines, e.roles(), menu.roles());
+        }
         if (e.hasMirror()) {
             lines.add(Component.translatable("gui.feedback.enchant.effect.mirror",
                     Component.translatable("attunement.feedback." + e.id().getPath() + ".mirror")).withStyle(ChatFormatting.LIGHT_PURPLE));
@@ -336,7 +338,7 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
     /** What the effect does on this part, from the first role the part could fill that it acts on; null when nothing. */
     private Component behaviour(Attunements.Effect e) {
         for (var role : menu.roles().entrySet()) {
-            Attunements.Behaviour b = e.on(role.getKey(), role.getValue(), false);
+            Attunements.Behaviour b = e.on(role.getKey(), role.getValue(), !e.writes(false));
             if (b != null)
                 return Component.translatable(descKey(b.kind(), role.getKey()));
         }

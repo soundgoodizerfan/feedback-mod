@@ -4,6 +4,7 @@ package io.github.soundgoodizerfan.feedback.modular.research;
 
 import java.util.List;
 
+import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.control.computer.ComputerApps;
 import io.github.soundgoodizerfan.feedback.modular.attunement.Rites;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
@@ -180,6 +181,11 @@ public class ResearchTableMenu extends AbstractContainerMenu {
         return note.get();
     }
 
+    /** What lies in the offering slot, as the client also sees it. */
+    public ItemStack offering() {
+        return table.getItem(ResearchTableBlockEntity.OFFERING);
+    }
+
     private ContainerLevelAccess access() {
         return ContainerLevelAccess.create(player.level(), pos);
     }
@@ -300,6 +306,7 @@ public class ResearchTableMenu extends AbstractContainerMenu {
         }
         if (!server.getAbilities().instabuild)
             server.giveExperiencePoints(-ModularTuning.RESEARCH_XP);
+        ItemStack offered = table.getItem(ResearchTableBlockEntity.OFFERING).copy();
         if (mode.get() == 1) {
             table.getItem(ResearchTableBlockEntity.OFFERING).shrink(1);
             table.setItem(ResearchTableBlockEntity.REAGENT, ItemStack.EMPTY);
@@ -312,7 +319,8 @@ public class ResearchTableMenu extends AbstractContainerMenu {
             note.set(NOTE_WRITTEN);
         } else {
             List<io.github.soundgoodizerfan.feedback.modular.attunement.Attunements.Effect> list = Researching.effects();
-            var effect = list.get(Math.floorMod(sentIndex, list.size()));
+            var effect = Researching.variant(list.get(Math.floorMod(sentIndex, list.size())), offered);
+            Feedback.LOGGER.debug("research: offering {} writes {}", offered.getItem(), effect.id());
             table.setItem(ResearchTableBlockEntity.BLANK_RITE, Rites.of(effect.id(), quality));
             HudReadoutPayload.send(server, Component.translatable("message.feedback.research.learned", Component.translatable("attunement.feedback." + effect.id().getPath())), 60);
             note.set(NOTE_LEARNED);

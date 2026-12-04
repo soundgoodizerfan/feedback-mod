@@ -2,15 +2,24 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.attunement;
 
+import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 /**
  * The runtime kinds of the Ward effect. Registers its handlers with
  * {@link AttunementKinds} for the three shared moments, and subscribes to any other event itself, reading a part's
  * attunements through {@link MaterialPerks#attunements}.
  */
+@EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class WardKinds {
 
     private WardKinds() {
@@ -55,5 +64,44 @@ public final class WardKinds {
     }
 
     public static void register() {
+    }
+
+    /**
+     * The written damage ward: a damage type tagged {@code feedback:element/<element>} (or {@code <element>_mirror}) is cut by the
+     * levels of kind {@code ward_<tag>} on the worn armour and a raised shield, from the plain world and from spells alike.
+     */
+    @SubscribeEvent
+    public static void onIncoming(LivingIncomingDamageEvent event) {
+        LivingEntity wearer = event.getEntity();
+        if (wearer.level().isClientSide)
+            return;
+        for (AttunementElement element : AttunementElement.values())
+            for (boolean mirror : new boolean[] {false, true}) {
+                String side = element.getSerializedName() + (mirror ? "_mirror" : "");
+                if (!event.getSource().is(TagKey.create(Registries.DAMAGE_TYPE, Feedback.id("element/" + side))))
+                    continue;
+                String kind = "ward_" + side;
+                int levels = 0;
+                for (ItemStack worn : wearer.getArmorSlots())
+                    levels += level(worn, kind);
+                if (wearer.isBlocking())
+                    levels += level(wearer.getUseItem(), kind);
+                if (levels == 0)
+                    return;
+                float cut = Math.min(ModularTuning.WRITTEN_WARD_MOST, ModularTuning.WRITTEN_WARD_PER_LEVEL * levels);
+                Feedback.LOGGER.debug("written ward: {} level {} on {} takes {} off {}", kind, levels, wearer.getName().getString(), cut,
+                        event.getAmount());
+                event.setAmount(event.getAmount() * (1f - cut));
+                return;
+            }
+    }
+
+    private static int level(ItemStack stack, String kind) {
+        int n = 0;
+        if (!stack.isEmpty())
+            for (MaterialPerks.Attunement a : MaterialPerks.attunements(stack))
+                if (a.kind().equals(kind))
+                    n += a.level();
+        return n;
     }
 }

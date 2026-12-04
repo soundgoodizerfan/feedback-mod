@@ -1,0 +1,24 @@
+{
+  "aspect": "light",
+  "stages": 1,
+  "element": "ember",
+  "target": 0.45,
+  "band": 0.14,
+  "roles": {
+    "plate": {
+      "kind": "ward_ember_mirror"
+    },
+    "face": {
+      "kind": "ward_ember_mirror"
+    }
+  },
+  "mirror": {
+    "plate": {
+      "kind": "ward_ember"
+    },
+    "face": {
+      "kind": "ward_ember"
+    }
+  },
+  "variant_of": "feedback:ward"
+}

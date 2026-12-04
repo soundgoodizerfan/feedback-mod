@@ -121,7 +121,7 @@ public final class EnchantGame {
     public static Verdict judge(Attunements.Effect effect, int top, float bandScale, float accuracy, boolean negative, boolean reached) {
         float band = effect.band() * bandScale;
         float d = (1f - accuracy) * ModularTuning.ENCHANT_GRADE_SCALE;
-        if (!reached || accuracy <= 0f || (negative && !effect.hasMirror()) || d > 2f * band)
+        if (!reached || accuracy <= 0f || !effect.writes(negative) || d > 2f * band)
             return new Verdict(0, 0);
         int sign = negative ? -1 : 1;
         if (d <= band / 2f)
