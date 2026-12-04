@@ -59,7 +59,7 @@ public final class GearGeo {
             float[] s = innerShell ? inner : new float[3];
             float gx = (w - texels[0]) / 2, gy = (h - texels[1]) / 2, gz = (d - texels[2]) / 2;
             cubes.mirror(mirror).texOffs(u, v).addBox(x + s[0] + gx, y + s[1] + gy, z + s[2] + gz, texels[0], texels[1], texels[2],
-                    new CubeDeformation(gx, gy, gz), (float) SHEET_WIDTH / textureWidth, (float) SHEET_HEIGHT / textureHeight);
+                    new CubeDeformation(gx, gy, gz), (float) textureWidth / SHEET_WIDTH, (float) textureHeight / SHEET_HEIGHT);
         }
     }
 
@@ -173,6 +173,7 @@ public final class GearGeo {
         }
         outerRoot = layer(false).bakeRoot();
         innerRoot = layer(true).bakeRoot();
+        found.values().forEach(e -> Feedback.LOGGER.debug("Armour model {}: unwraps on a {}x{} sheet", e.name(), e.textureWidth(), e.textureHeight()));
         generation++;
     }
 
