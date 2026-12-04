@@ -36,6 +36,8 @@ public final class MagicTuning {
     /** The super mutant: its slam's reach, damage, spacing and throw, and how long it lies before getting up. */
     public static final float SLAM_RANGE = 12f, SLAM_DAMAGE = 10f, SLAM_LIFT = 0.8f;
     public static final int SLAM_COOLDOWN = 120, SLAM_STEP = 2, DOWNED_TICKS = 200;
+    /** Ticks from the mutant's wind-up to its fists meeting the ground, its recovery after, and the least time between its roars at new prey. */
+    public static final int SLAM_WINDUP = 16, SLAM_RECOVER = 14, ROAR_COOLDOWN = 400;
     /** The thrown orb and the planted core: ticks of fuse, the orb's speed, the core's pull a tick. */
     public static final int FUSE_TICKS = 60;
     public static final float ORB_SPEED = 0.9f, ORB_GRAVITY = 0.04f, CORE_PULL = 0.08f;

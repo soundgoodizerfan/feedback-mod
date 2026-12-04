@@ -442,6 +442,9 @@ public class Feedback {
                 .playToClient(io.github.soundgoodizerfan.feedback.net.GunImpactPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.GunImpactPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.GunImpactPayload::handle)
+                .playToClient(io.github.soundgoodizerfan.feedback.net.SpellFxPayload.TYPE,
+                        io.github.soundgoodizerfan.feedback.net.SpellFxPayload.STREAM_CODEC,
+                        io.github.soundgoodizerfan.feedback.net.SpellFxPayload::handle)
                 .playToClient(io.github.soundgoodizerfan.feedback.net.EnergyBeamPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.net.EnergyBeamPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.net.EnergyBeamPayload::handle)

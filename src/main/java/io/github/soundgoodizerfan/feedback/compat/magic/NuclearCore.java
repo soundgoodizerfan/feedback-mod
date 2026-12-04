@@ -7,14 +7,12 @@ import javax.annotation.Nullable;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.registry.FEntities;
 
-import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -27,7 +25,6 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
-import org.joml.Vector3f;
 
 /**
  * What a nuclear spell leaves standing in the world: a thrown fission orb counting down, an unstable core that pulls in before it blows,
@@ -116,7 +113,7 @@ public class NuclearCore extends Entity {
         if (fused) {
             int left = life - tickCount;
             if (left % (left > 20 ? 10 : 4) == 0)
-                playSound(SoundEvents.NOTE_BLOCK_HAT.value(), 1f, 1.9f - left / 100f);
+                SpellLook.cue(level, position(), "fission_tick", 1f, 1.5f - left / 150f);
             level.sendParticles(ParticleTypes.ELECTRIC_SPARK, getX(), getY(0.5), getZ(), 2, 0.3, 0.3, 0.3, 0.02);
             if (kind == Kind.CORE)
                 pull(level);
@@ -139,8 +136,7 @@ public class NuclearCore extends Entity {
     private void soakGround(ServerLevel level, Kind kind) {
         boolean hot = kind == Kind.HOT;
         double radius = (hot ? MagicTuning.HOT_RADIUS : MagicTuning.TAINT_RADIUS) * work.radius();
-        level.sendParticles(new DustParticleOptions(new Vector3f(0.45f, 1f, 0.3f), hot ? 1.4f : 0.9f), getX(), getY() + 0.15, getZ(),
-                (int) (radius * 8), radius * 0.5, 0.05, radius * 0.5, 0);
+        (hot ? SpellLook.HOT : SpellLook.TAINT).at(level, null, position(), radius);
         for (LivingEntity body : level.getEntitiesOfClass(LivingEntity.class, new AABB(position(), position()).inflate(radius),
                 e -> e.isAlive() && !e.isSpectator())) {
             if (hot)

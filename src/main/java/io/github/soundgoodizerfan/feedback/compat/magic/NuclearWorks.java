@@ -8,14 +8,10 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.Consumer;
 
-import javax.annotation.Nullable;
-
 import io.github.soundgoodizerfan.feedback.core.Later;
 import io.github.soundgoodizerfan.feedback.core.hazard.Hazards;
 import io.github.soundgoodizerfan.feedback.registry.FEffects;
 
-import net.minecraft.core.particles.DustParticleOptions;
-import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -36,7 +32,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Vector3f;
 
 /** What the nuclear spells do in the world, whichever magic mod casts them. */
 public final class NuclearWorks {
@@ -49,9 +44,6 @@ public final class NuclearWorks {
             ResourceLocation.fromNamespaceAndPath("feedback", "nuclear_magic"));
     public static final ResourceKey<DamageType> NEUTRON = ResourceKey.create(Registries.DAMAGE_TYPE,
             ResourceLocation.fromNamespaceAndPath("feedback", "neutron"));
-
-    private static final ParticleOptions GLOW = new DustParticleOptions(new Vector3f(0.45f, 1f, 0.3f), 1f);
-    private static final ParticleOptions CHERENKOV = new DustParticleOptions(new Vector3f(0.25f, 0.55f, 1f), 1.2f);
 
     static boolean own(Work w, LivingEntity body) {
         return body instanceof Raised raised && raised.raisedBy(w.caster());
@@ -66,6 +58,14 @@ public final class NuclearWorks {
         w.level().playSound(null, at.x, at.y, at.z, event, SoundSource.PLAYERS, 1f, pitch);
     }
 
+    private static void cue(Work w, Vec3 at, String name) {
+        SpellLook.cue(w.level(), at, name, 1f, 1f);
+    }
+
+    private static void show(Work w, SpellLook look, Vec3 from, Vec3 to, double size) {
+        look.show(w.level(), w.caster(), from, to, size);
+    }
+
     public static Vec3 end(Work w, double range) {
         HitResult hit = Aim.any(w.caster(), range * w.range());
         return hit.getLocation();
@@ -73,8 +73,8 @@ public final class NuclearWorks {
 
     public static void alphaDart(Work w) {
         LivingEntity hit = Aim.living(w.caster(), MagicTuning.DART_RANGE * w.range());
-        Aim.trail(w.level(), w.caster().getEyePosition(), end(w, MagicTuning.DART_RANGE), ParticleTypes.CRIT, 0.6);
-        sound(w, w.caster().position(), SoundEvents.CROSSBOW_SHOOT, 1.8f);
+        show(w, SpellLook.DART, w.caster().getEyePosition(), end(w, MagicTuning.DART_RANGE), 0);
+        cue(w, w.caster().position(), "alpha_dart");
         if (hit != null) {
             hurt(w, hit, w.damage());
             Dose.give(hit, MagicTuning.DART_DOSE * w.power());
@@ -83,11 +83,8 @@ public final class NuclearWorks {
 
     public static void betaSpray(Work w) {
         Vec3 eye = w.caster().getEyePosition(), look = w.caster().getLookAngle();
-        for (int i = 0; i < 40; i++) {
-            Vec3 d = look.add(w.level().random.nextGaussian() * 0.25, w.level().random.nextGaussian() * 0.25, w.level().random.nextGaussian() * 0.25);
-            w.level().sendParticles(ParticleTypes.ELECTRIC_SPARK, eye.x + d.x, eye.y + d.y - 0.2, eye.z + d.z, 0, d.x, d.y, d.z, 0.8);
-        }
-        sound(w, eye, SoundEvents.FIREWORK_ROCKET_BLAST, 2f);
+        show(w, SpellLook.SPRAY, eye, eye.add(look.scale(MagicTuning.CONE_RANGE)), MagicTuning.CONE_RANGE);
+        cue(w, eye, "beta_spray");
         for (LivingEntity hit : near(w, eye, MagicTuning.CONE_RANGE)) {
             Vec3 to = hit.getBoundingBox().getCenter().subtract(eye);
             if (to.normalize().dot(look) < MagicTuning.CONE_COS || !w.caster().hasLineOfSight(hit))
@@ -100,8 +97,8 @@ public final class NuclearWorks {
     /** A gamma beam from the caster's eye along {@code way}, through every body in its line. */
     public static void gammaLance(Work w, Vec3 way, float damage, float dose) {
         double range = MagicTuning.BEAM_RANGE * w.range();
-        Aim.trail(w.level(), w.caster().getEyePosition(), Aim.block(w.caster(), way, range, ClipContext.Fluid.NONE).getLocation(), GLOW, 0.25);
-        sound(w, w.caster().position(), SoundEvents.BEACON_DEACTIVATE, 2f);
+        show(w, SpellLook.LANCE, w.caster().getEyePosition(), Aim.block(w.caster(), way, range, ClipContext.Fluid.NONE).getLocation(), 0);
+        cue(w, w.caster().position(), "gamma_lance");
         for (LivingEntity hit : Aim.line(w.caster(), way, range, 0.2)) {
             hurt(w, hit, damage);
             Dose.give(hit, dose * w.power());
@@ -110,13 +107,14 @@ public final class NuclearWorks {
 
     /** The beam's glow alone. */
     static void beamTrail(Work w, Vec3 way) {
-        Aim.trail(w.level(), w.caster().getEyePosition(), Aim.block(w.caster(), way, MagicTuning.BEAM_RANGE * w.range(), ClipContext.Fluid.NONE).getLocation(), GLOW, 0.5);
+        show(w, SpellLook.BEAM, w.caster().getEyePosition(),
+                Aim.block(w.caster(), way, MagicTuning.BEAM_RANGE * w.range(), ClipContext.Fluid.NONE).getLocation(), 0);
     }
 
     public static void neutronBolt(Work w) {
         LivingEntity hit = Aim.living(w.caster(), MagicTuning.BOLT_RANGE * w.range());
-        Aim.trail(w.level(), w.caster().getEyePosition(), end(w, MagicTuning.BOLT_RANGE), ParticleTypes.END_ROD, 0.5);
-        sound(w, w.caster().position(), SoundEvents.TRIDENT_THROW.value(), 1.6f);
+        show(w, SpellLook.NEUTRON, w.caster().getEyePosition(), end(w, MagicTuning.BOLT_RANGE), 0);
+        cue(w, w.caster().position(), "neutron_bolt");
         if (hit == null)
             return;
         if (!own(w, hit))
@@ -129,9 +127,9 @@ public final class NuclearWorks {
 
     public static void criticalityFlash(Work w) {
         Vec3 at = w.caster().getBoundingBox().getCenter();
-        w.level().sendParticles(CHERENKOV, at.x, at.y, at.z, 300, 2.2, 1.2, 2.2, 0);
         w.level().sendParticles(ParticleTypes.FLASH, at.x, at.y, at.z, 1, 0, 0, 0, 0);
-        sound(w, at, SoundEvents.BEACON_ACTIVATE, 2f);
+        show(w, SpellLook.FLASH, at, at, MagicTuning.FLASH_RADIUS * w.radius());
+        cue(w, at, "criticality_flash");
         for (LivingEntity hit : near(w, at, MagicTuning.FLASH_RADIUS * w.radius())) {
             hurt(w, hit, w.damage());
             hit.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 40));
@@ -142,8 +140,8 @@ public final class NuclearWorks {
 
     public static void falloutCloud(Work w) {
         Vec3 at = end(w, MagicTuning.AIM_RANGE);
-        sound(w, at, SoundEvents.PUFFER_FISH_BLOW_OUT, 0.5f);
-        zone(w, at, MagicTuning.CLOUD_RADIUS * w.radius(), Math.round(MagicTuning.CLOUD_TICKS * w.duration()), GLOW, 60, hit -> {
+        cue(w, at, "fallout_cloud");
+        zone(w, at, MagicTuning.CLOUD_RADIUS * w.radius(), Math.round(MagicTuning.CLOUD_TICKS * w.duration()), SpellLook.CLOUD, hit -> {
             hurt(w, hit, w.damage() * 0.25f);
             Dose.give(hit, MagicTuning.CLOUD_DOSE * w.power());
         });
@@ -158,8 +156,8 @@ public final class NuclearWorks {
 
     private static void chain(Work w, Vec3 from, LivingEntity hit, float damage, Set<Integer> done, int jumps) {
         Vec3 at = hit.getBoundingBox().getCenter();
-        Aim.trail(w.level(), from, at, GLOW, 0.25);
-        sound(w, at, SoundEvents.FIREWORK_ROCKET_TWINKLE, 1.4f);
+        show(w, SpellLook.CHAIN, from, at, 0);
+        cue(w, at, "chain_reaction");
         done.add(hit.getId());
         hurt(w, hit, damage);
         Dose.give(hit, MagicTuning.BOLT_DOSE * w.power() * 0.4f);
@@ -173,7 +171,8 @@ public final class NuclearWorks {
     /** One beat of the channelled Meltdown: a pool of heat where the caster looks, run through the thermal model. */
     public static void meltdown(Work w) {
         Vec3 at = end(w, MagicTuning.AIM_RANGE * 0.6);
-        w.level().sendParticles(ParticleTypes.LAVA, at.x, at.y + 0.1, at.z, 8, 1, 0.1, 1, 0);
+        show(w, SpellLook.MELT, w.caster().getEyePosition(), at, MagicTuning.POOL_RADIUS * w.radius());
+        cue(w, at, "meltdown");
         for (LivingEntity hit : near(w, at, MagicTuning.POOL_RADIUS * w.radius())) {
             hurt(w, hit, w.damage());
             Dose.give(hit, MagicTuning.POOL_DOSE * w.power());
@@ -193,6 +192,8 @@ public final class NuclearWorks {
         w.level().explode(w.caster(), null, spares, at.x, at.y + 0.2, at.z, MagicTuning.BOMB_BLAST * (float) Math.sqrt(w.power()), false,
                 w.griefing() ? Level.ExplosionInteraction.TNT : Level.ExplosionInteraction.NONE);
         w.level().sendParticles(ParticleTypes.EXPLOSION_EMITTER, at.x, at.y + 1, at.z, 1, 0, 0, 0, 0);
+        show(w, SpellLook.BLAST, at, at, radius);
+        SpellLook.cue(w.level(), at, "fission_blast", 4f, 1f);
         for (LivingEntity hit : w.level().getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(radius))) {
             float near = 1f - (float) Math.min(1, Math.sqrt(hit.distanceToSqr(at)) / radius);
             hit.invulnerableTime = 0;
@@ -211,8 +212,8 @@ public final class NuclearWorks {
     public static void shelter(Work w, LivingEntity on) {
         on.addEffect(new MobEffectInstance(FEffects.DECAY_WARD, Math.round(MagicTuning.WARD_TICKS * w.power())));
         on.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, MagicTuning.WARD_TICKS, Math.max(0, Math.round(w.power()) - 1)));
-        w.level().sendParticles(CHERENKOV, on.getX(), on.getY(0.5), on.getZ(), 40, 0.4, 0.8, 0.4, 0);
-        sound(w, on.position(), SoundEvents.BEACON_POWER_SELECT, 1.4f);
+        show(w, SpellLook.WARD, on.position(), on.position(), 1);
+        cue(w, on.position(), "decay_ward");
     }
 
     /** The target's health decays by half of what it has, to a cap, and every effect on it has half its time left. */
@@ -220,8 +221,8 @@ public final class NuclearWorks {
         LivingEntity hit = Aim.living(w.caster(), MagicTuning.BOLT_RANGE * w.range());
         if (hit == null || own(w, hit))
             return;
-        Aim.trail(w.level(), w.caster().getEyePosition(), hit.getBoundingBox().getCenter(), GLOW, 0.5);
-        sound(w, hit.position(), SoundEvents.ILLUSIONER_CAST_SPELL, 0.7f);
+        show(w, SpellLook.HALF_LIFE, w.caster().getEyePosition(), hit.getBoundingBox().getCenter(), 0);
+        cue(w, hit.position(), "half_life");
         hit.hurt(Hazards.source(w.level(), NEUTRON, w.caster()), Math.min(hit.getHealth() / 2f, w.damage() * MagicTuning.HALF_LIFE_CAP_PER_DAMAGE));
         for (MobEffectInstance effect : new ArrayList<>(hit.getActiveEffects())) {
             if (effect.isInfiniteDuration())
@@ -242,8 +243,8 @@ public final class NuclearWorks {
         float moved = Dose.take(w.caster(), MagicTuning.TRANSFUSE_MAX * w.power());
         if (moved <= 0f)
             return;
-        Aim.trail(w.level(), hit.getBoundingBox().getCenter(), w.caster().getEyePosition(), GLOW, 0.3);
-        sound(w, hit.position(), SoundEvents.BREWING_STAND_BREW, 0.6f);
+        show(w, SpellLook.TRANSFUSE, w.caster().getEyePosition(), hit.getBoundingBox().getCenter(), 0);
+        cue(w, hit.position(), "transfusion");
         hurt(w, hit, moved / MagicTuning.TRANSFUSE_DOSE_PER_DAMAGE);
         Dose.give(hit, moved);
     }
@@ -252,8 +253,8 @@ public final class NuclearWorks {
     public static void vent(Work w, float stored) {
         Vec3 at = w.caster().getBoundingBox().getCenter();
         double radius = MagicTuning.VENT_RADIUS * w.radius();
-        w.level().sendParticles(GLOW, at.x, at.y, at.z, 200, radius * 0.5, 0.8, radius * 0.5, 0);
-        sound(w, at, SoundEvents.PUFFER_FISH_BLOW_UP, 0.5f);
+        show(w, SpellLook.VENT, at, at, radius);
+        cue(w, at, "vent");
         for (LivingEntity hit : near(w, at, radius)) {
             hurt(w, hit, stored / MagicTuning.VENT_DOSE_PER_DAMAGE);
             Dose.give(hit, stored);
@@ -272,13 +273,14 @@ public final class NuclearWorks {
                 break;
             to = next;
         }
-        sound(w, from, SoundEvents.ENDERMAN_TELEPORT, 1.8f);
+        cue(w, from, "cherenkov_step");
         Vec3 travelled = to.subtract(from);
         int marks = (int) Math.max(1, travelled.length() / 1.5);
         for (int i = 0; i <= marks; i++) {
             Vec3 mark = from.add(travelled.scale(i / (double) marks)).add(0, 0.2, 0);
-            zone(w, mark, MagicTuning.TRAIL_RADIUS, MagicTuning.TRAIL_TICKS, CHERENKOV, 6, hit -> Dose.give(hit, MagicTuning.TRAIL_DOSE * w.power()));
+            zone(w, mark, MagicTuning.TRAIL_RADIUS, MagicTuning.TRAIL_TICKS, SpellLook.TRAIL, hit -> Dose.give(hit, MagicTuning.TRAIL_DOSE * w.power()));
         }
+        show(w, SpellLook.STEP, from, to, 0);
         caster.teleportTo(to.x, to.y, to.z);
         caster.fallDistance = 0;
     }
@@ -289,19 +291,18 @@ public final class NuclearWorks {
     }
 
     /** A lingering patch: every beat it shows itself and acts on every body in it, the caster's too. */
-    private static void zone(Work w, Vec3 at, double radius, int ticks, @Nullable ParticleOptions particle, int motes, Consumer<LivingEntity> act) {
+    private static void zone(Work w, Vec3 at, double radius, int ticks, SpellLook look, Consumer<LivingEntity> act) {
         ServerLevel level = w.level();
         if (ticks <= 0)
             return;
-        if (particle != null)
-            level.sendParticles(particle, at.x, at.y + 0.3, at.z, motes, radius * 0.5, 0.35, radius * 0.5, 0);
+        show(w, look, at, at, radius);
         Later.in(MagicTuning.ZONE_STEP, () -> {
             if (level.getServer().getLevel(level.dimension()) != level || !level.isLoaded(net.minecraft.core.BlockPos.containing(at)))
                 return;
             for (LivingEntity body : level.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(radius),
                     e -> e.isAlive() && !e.isSpectator()))
                 act.accept(body);
-            zone(w, at, radius, ticks - MagicTuning.ZONE_STEP, particle, motes, act);
+            zone(w, at, radius, ticks - MagicTuning.ZONE_STEP, look, act);
         });
     }
 }

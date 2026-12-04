@@ -12,6 +12,7 @@ import io.github.soundgoodizerfan.feedback.Feedback;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
@@ -47,15 +48,20 @@ final class GoetyEntitiesClient {
 
         @Override
         protected void scale(SuperMutant mutant, PoseStack pose, float partialTick) {
-            pose.scale(1.1f, 1.1f, 1.1f);
+            // Newly grown, it swells to its size, shuddering.
+            float grown = Math.min(1f, mutant.born(partialTick) / (SuperMutant.BIRTH_TICKS - SuperMutant.ROAR_TICKS));
+            float size = 1.1f * (0.62f + 0.38f * grown);
+            float shudder = grown < 1f ? 1f + Mth.sin((mutant.tickCount + partialTick) * 2.4f) * 0.04f * (1 - grown) : 1f;
+            pose.scale(size * shudder, size / shudder, size * shudder);
         }
 
         @Override
         protected void setupRotations(SuperMutant mutant, PoseStack pose, float bob, float yBodyRot, float partialTick, float scale) {
             super.setupRotations(mutant, pose, bob, yBodyRot, partialTick, scale);
-            if (mutant.isDowned()) {
-                pose.translate(0, 0.55, 0);
-                pose.mulPose(Axis.XP.rotationDegrees(-90));
+            float flat = SuperMutantModel.topple(mutant.fallen(partialTick));
+            if (flat > 0) {
+                pose.translate(0, 0.55 * flat, 0);
+                pose.mulPose(Axis.XP.rotationDegrees(-90 * flat));
             }
         }
 

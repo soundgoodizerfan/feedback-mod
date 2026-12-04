@@ -1183,5 +1183,215 @@
         "attenuation_distance": 24
       }
     ]
+  },
+  "spell.alpha_dart": {
+    "subtitle": "feedback.subtitle.spell_alpha_dart",
+    "sounds": [
+      {
+        "name": "minecraft:item.crossbow.shoot",
+        "type": "event",
+        "pitch": 1.8
+      }
+    ]
+  },
+  "spell.beta_spray": {
+    "subtitle": "feedback.subtitle.spell_beta_spray",
+    "sounds": [
+      {
+        "name": "minecraft:entity.firework_rocket.blast",
+        "type": "event",
+        "pitch": 2.0
+      }
+    ]
+  },
+  "spell.gamma_lance": {
+    "subtitle": "feedback.subtitle.spell_gamma_lance",
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.deactivate",
+        "type": "event",
+        "pitch": 2.0
+      }
+    ]
+  },
+  "spell.neutron_bolt": {
+    "subtitle": "feedback.subtitle.spell_neutron_bolt",
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.throw",
+        "type": "event",
+        "pitch": 1.6
+      }
+    ]
+  },
+  "spell.criticality_flash": {
+    "subtitle": "feedback.subtitle.spell_criticality_flash",
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.activate",
+        "type": "event",
+        "pitch": 2.0
+      }
+    ]
+  },
+  "spell.fallout_cloud": {
+    "subtitle": "feedback.subtitle.spell_fallout_cloud",
+    "sounds": [
+      {
+        "name": "minecraft:entity.puffer_fish.blow_out",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ]
+  },
+  "spell.chain_reaction": {
+    "subtitle": "feedback.subtitle.spell_chain_reaction",
+    "sounds": [
+      {
+        "name": "minecraft:entity.firework_rocket.twinkle",
+        "type": "event",
+        "pitch": 1.4
+      }
+    ]
+  },
+  "spell.meltdown": {
+    "subtitle": "feedback.subtitle.spell_meltdown",
+    "sounds": [
+      {
+        "name": "minecraft:block.blastfurnace.fire_crackle",
+        "type": "event",
+        "pitch": 0.7
+      }
+    ]
+  },
+  "spell.fission_tick": {
+    "subtitle": "feedback.subtitle.spell_fission_tick",
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.hat",
+        "type": "event",
+        "pitch": 1.5
+      }
+    ]
+  },
+  "spell.fission_blast": {
+    "subtitle": "feedback.subtitle.spell_fission_blast",
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.sonic_boom",
+        "type": "event",
+        "pitch": 0.6
+      }
+    ]
+  },
+  "spell.decay_ward": {
+    "subtitle": "feedback.subtitle.spell_decay_ward",
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.power_select",
+        "type": "event",
+        "pitch": 1.4
+      }
+    ]
+  },
+  "spell.half_life": {
+    "subtitle": "feedback.subtitle.spell_half_life",
+    "sounds": [
+      {
+        "name": "minecraft:entity.illusioner.cast_spell",
+        "type": "event",
+        "pitch": 0.7
+      }
+    ]
+  },
+  "spell.transfusion": {
+    "subtitle": "feedback.subtitle.spell_transfusion",
+    "sounds": [
+      {
+        "name": "minecraft:block.brewing_stand.brew",
+        "type": "event",
+        "pitch": 0.6
+      }
+    ]
+  },
+  "spell.vent": {
+    "subtitle": "feedback.subtitle.spell_vent",
+    "sounds": [
+      {
+        "name": "minecraft:entity.puffer_fish.blow_up",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ]
+  },
+  "spell.cherenkov_step": {
+    "subtitle": "feedback.subtitle.spell_cherenkov_step",
+    "sounds": [
+      {
+        "name": "minecraft:entity.enderman.teleport",
+        "type": "event",
+        "pitch": 1.8
+      }
+    ]
+  },
+  "spell.ghoul_rise": {
+    "subtitle": "feedback.subtitle.spell_ghoul_rise",
+    "sounds": [
+      {
+        "name": "minecraft:entity.zombie.converted_to_drowned",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
+  },
+  "spell.mutant_roar": {
+    "subtitle": "feedback.subtitle.spell_mutant_roar",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.roar",
+        "type": "event",
+        "pitch": 0.65
+      }
+    ]
+  },
+  "spell.mutant_slam": {
+    "subtitle": "feedback.subtitle.spell_mutant_slam",
+    "sounds": [
+      {
+        "name": "minecraft:item.mace.smash_ground_heavy",
+        "type": "event",
+        "pitch": 0.7
+      }
+    ]
+  },
+  "spell.mutant_swing": {
+    "subtitle": "feedback.subtitle.spell_mutant_swing",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.attack",
+        "type": "event",
+        "pitch": 0.7
+      }
+    ]
+  },
+  "spell.mutant_step": {
+    "subtitle": "feedback.subtitle.spell_mutant_step",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.step",
+        "type": "event",
+        "pitch": 0.7
+      }
+    ]
+  },
+  "spell.mutant_fall": {
+    "subtitle": "feedback.subtitle.spell_mutant_fall",
+    "sounds": [
+      {
+        "name": "minecraft:entity.zombie_villager.death",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ]
   }
 }
