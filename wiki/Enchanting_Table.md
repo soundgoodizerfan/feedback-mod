@@ -53,7 +53,7 @@ The written word is graded on how well it matches the effect's name, letter by l
 
 Flaws make a part weaker, as with [forging](Hammer.md). Some effects also add a flaw per level, or take one away, as part of what they do. The level is then lowered if the part has no [room](#writing-past-capacity) for it.
 
-A word written **reversed** (Flip) that fits better than the normal one is judged as the mirror and gives the effect's **mirror**: the same coupling reversed (Bane's mirror is Kin, attraction to the undead). An effect with no mirror takes nothing there.
+A word written **reversed** (Flip) that fits better than the normal one is judged as the mirror and gives the effect's **mirror**: the same coupling reversed (Bane's mirror is Kin, attraction to the undead). An effect with no mirror takes nothing there. The Water, Nature, Wind and Lightning [wards](Armor.md#written-wards) work only as the mirror and take nothing written normally.
 
 A successful inscription flares the book with a warm flash, thumps the panel and rings a rising chime that climbs with the level taken.
 
@@ -63,13 +63,13 @@ Every effect belongs to one of seven **elements**. The effect itself is the **wr
 
 | Element | Mirror side | Effects |
 | --- | --- | --- |
-| Ember | Stasis | Heat, Gleam |
-| Brine | Oleum | Tide, Cling |
-| Loam | Plastos | Edge, Hold, Ward |
-| Zephyr | Desmos | Impulse, Momentum, Spring, Ring |
-| Fulgur | Obex | Charge, Grudge, Conduct, Piezo, Lode |
-| Anima | Eidolon | Mend, Bane, Hunger, Bloom, Bait, Yield, Reservoir, Fracture (with [Occultism](Mod_Occultism.md)) |
-| Moros | Thelema | Echo, Recall, Mark, Pack, Wager, the four Dowse effects |
+| Ember | Stasis | Heat, Gleam, Frost Ward (mirror: Fire Ward) |
+| Brine | Oleum | Tide, Cling, Water Ward (mirror only) |
+| Loam | Plastos | Edge, Hold, Ward, Nature Ward (mirror only) |
+| Zephyr | Desmos | Impulse, Momentum, Spring, Ring, Wind Ward (mirror only) |
+| Fulgur | Obex | Charge, Grudge, Conduct, Piezo, Lode, Lightning Ward (mirror only) |
+| Anima | Eidolon | Mend, Bane, Hunger, Bloom, Bait, Yield, Reservoir, Soul Ward (mirror: Life Ward), Fracture (with [Occultism](Mod_Occultism.md)) |
+| Moros | Thelema | Echo, Recall, Mark, Pack, Wager, the four Dowse effects, Arcane Ward (mirror: Decay Ward) |
 
 A part's material holds a **capacity** for each element on each side ([capacities](Materials.md#attunement-capacity)). Each level of an effect puts a **load of 10** on its side. A part takes as many effects as its capacities carry. Attuning an effect the part already has, on either side, replaces it.
 
@@ -120,6 +120,7 @@ An effect acts according to the **role** (the part's place in the thing) it sits
 | **Edge** | Head, blade, tip: cuts deeper (brittle) | – | Pump Impeller, Compressor Rotor: moves more per turn and takes more to turn. Cutting Head: cuts faster. Hammer and press heads: hits 25% harder per level | – | Eaten: you hit harder for a while | – | Barrel: harder hits. Bayonet: the thrust cuts deeper | Frame: a placed bed cuts the hostile creatures beside it, and the sleeper has less comfort |
 | **Spread (Edge mirror)** | Head, blade, tip: turns damage into stagger | Plate, studs, suit modules: turns projectiles aside, the harder the better | The Edge parts, reversed: less per turn and less to turn, a slower cut, a gentler stroke | Turns projectiles aside | Eaten: a padding of absorption | – | Barrel: turns damage into stagger. Bayonet: the thrust does less damage | Mattress: softer, so a night's rest heals more |
 | **Ward** | Any part: turns away some of each use's wear | Plate, suit modules: resists fracture. Lining, studs, suit module plating: turns away some of each use's wear | Any part that wears from misuse: slows that wear | Shell: resists fracture. Other parts: turns away some wear from overload and scorching | – | – | Any part: turns away part of the gun's wear (each level leaves one share in levels + 1) | Mattress, frame: turns away some of the night's wear |
+| **[Elemental wards](Armor.md#written-wards)** | Shield face: wards one element's damage while raised | Plate: wards one element's damage | – | – | – | – | – | – |
 | **Bane** | Head, blade, tip: cuts deeper into undead and arthropods | Blunts blows from undead and arthropods | Cutting Head, Flywheel Disc, Pistons, Wheel Rim: cuts undead and arthropods within a few blocks | Blunts blows from undead and arthropods | Keeps pests off, so the food rots slower | – | Barrel: cuts deeper into undead and arthropods | Mattress, frame: cuts undead and arthropods near a placed bed |
 | **Kin (Bane mirror)** | Head, blade, tip: undead struck lose interest for a while, but hit harder | Undead notice you from less far, but hit harder when they do | The Bane parts: undead within a few blocks lose interest | Undead notice you from less far, but hit harder when they do | Draws pests, so the food rots faster | – | Barrel: undead struck lose interest for a while, but hit harder | Mattress, frame: undead near a placed bed lose interest |
 | **Hold** | Handle, grip, binding: clamps to the hand, so the tool cannot be dropped | – | Flywheel Bearing: holds the rim to a higher speed. Frame: carries more torque | Strap, frame, hip belt, buckle: carries more weight before the pack slows you | The food rots slower | Charge casing: keeps the gas in longer, so the blast is stronger | Grip, stock, foregrip: the gun clamps to your hand and cannot be knocked away | Frame: holds you snug, so a night's rest heals more |
@@ -286,7 +287,7 @@ Any block that gives vanilla enchanting power around the table counts, as in van
 
 Ways to get a rite:
 
-- **Research it.** At the [Research Table](Research_Table.md#attunements), the Rites tab lists every effect, and it can be done again and again. Give it an offering, an optional reagent potion and a [Blank Rite](Research_Table.md#blank-rite); the grade of the purify game becomes the rite's quality.
+- **Research it.** At the [Research Table](Research_Table.md#attunements), the Rites tab lists the effects, and any can be researched again and again; the [elemental wards](Research_Table.md#elemental-wards) come from Ward's entry. Give it an offering, an optional reagent potion and a [Blank Rite](Research_Table.md#blank-rite); the grade of the purify game becomes the rite's quality.
 - **Buy one.** A cleric sells a rite a day (see [Villagers](Villagers.md#goods)).
 - **Find an enchanted book.** A vanilla enchanted book found anywhere converts to one rite, of the rarest effect by vanilla rarity (ties by highest level), at middling quality. Which enchantment gives which effect:
 

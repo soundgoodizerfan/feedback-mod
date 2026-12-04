@@ -108,22 +108,43 @@ A helmet with an open face opening shows no visor or brim. A pointed hat or hood
 
 ## Elemental protection
 
-A modular armor piece whose **plate** material is [null](Materials.md#null-materials) for an [attunement element](Enchanting_Table.md#elements-and-capacity) takes **7.5%** off modded magic damage of that element or its mirror side, and a full set at most **30%**. The table lists that damage by element. Vanilla damage, such as fire, lightning and potion magic, is not reduced by this protection.
+A modular armor piece whose **plate** material is [null](Materials.md#null-materials) for an [attunement element](Enchanting_Table.md#elements-and-capacity) takes **7.5%** off modded magic damage of that element or its mirror side, and a full set at most **30%**. The table lists damage by element. This protection works on the modded columns; vanilla damage is reduced by a [written ward](#written-wards).
 
-| Damage | [Iron's Spells](Mod_Irons_Spells_n_Spellbooks.md) | [Goety](Mod_Goety.md) | [Ars Nouveau](Mod_Ars_Nouveau.md) |
-|---|---|---|---|
-| Ember | fire | magic fire and fireballs, hellfire, fire breath | flare |
-| Stasis | ice | frost breath, ice spike, ice bouquet, freezing | frost |
-| Brine | – | drench, bubble stream | – |
-| Loam | nature | – | crush |
-| Zephyr | – | wind blast | windshear |
-| Fulgur | lightning | lightning, shock | – |
-| Anima | holy | venom, swarm | – |
-| Eidolon | blood | soul, soul leech, life leech | – |
-| Moros | ender, eldritch | void, rot, doom | – |
-| Thelema | evocation | – | – |
+| Damage | Vanilla | [Iron's Spells](Mod_Irons_Spells_n_Spellbooks.md) | [Goety](Mod_Goety.md) | [Ars Nouveau](Mod_Ars_Nouveau.md) |
+|---|---|---|---|---|
+| Ember | fire, burning, lava, hot floors, campfires, fireballs | fire | magic fire and fireballs, hellfire, fire breath | flare |
+| Stasis | freezing | ice | frost breath, ice spike, ice bouquet, freezing | frost |
+| Brine | – | – | drench, bubble stream | – |
+| Loam | – | nature | – | crush |
+| Zephyr | wind charges | – | wind blast | windshear |
+| Fulgur | lightning bolts | lightning | lightning, shock | – |
+| Anima | – | holy | venom, swarm | – |
+| Eidolon | – | blood | soul, soul leech, life leech | – |
+| Moros | wither effect, wither skulls, dragon breath | ender, eldritch | void, rot, doom | – |
+| Thelema | magic, such as harming potions | evocation | – | – |
 
 [Nuclear magic](Nuclear_Magic.md) is Thelema damage too. Thelema is the mirror side of Moros, so a plate null for Moros protects against it.
+
+### Written wards
+
+An elemental ward is an [attunement](Enchanting_Table.md#elements-and-capacity) written on an armor **plate** or a shield **face**. It loads one element side and wards the damage of the opposite side, vanilla and modded alike. Each level takes **5%** off that damage, counted over all worn armor and a shield while it is raised, at most **60%**. It adds to the protection of null plates.
+
+Its rite is [researched](Research_Table.md#elemental-wards) with a material as the offering. A ward written **Flip** is written with that box ticked on the [Enchanting Table](Enchanting_Table.md#the-screen).
+
+| Ward | Written | Loads | Damage warded (row above) |
+|---|---|---|---|
+| Frost Ward | normal | Ember | Stasis |
+| Fire Ward | Flip | Stasis | Ember |
+| Water Ward | Flip | Oleum | Brine |
+| Nature Ward | Flip | Plastos | Loam |
+| Wind Ward | Flip | Desmos | Zephyr |
+| Lightning Ward | Flip | Obex | Fulgur |
+| Soul Ward | normal | Anima | Eidolon |
+| Life Ward | Flip | Eidolon | Anima |
+| Arcane Ward | normal | Moros | Thelema |
+| Decay Ward | Flip | Thelema | Moros |
+
+Water, Nature, Wind and Lightning Ward have only the Flip side: written normally, they take nothing.
 
 ## Powered suit
 
