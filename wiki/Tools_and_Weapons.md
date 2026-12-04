@@ -46,7 +46,7 @@ The Crafting Table assembles the tools below except the crossbow. The Engineerin
 
 You can add:
 
-- A hafted tool needs a **binding** (leather, string or wire) where head meets haft: a head alone, or a head and a handle, does not assemble. The binding's **wraps** axis (1 to 3) sets how many turns, for a stronger joint. It may also add a **guard**, a **pommel**, a weight behind the hand (its **weight** axis, 1 to 3: the light knob up to the heavy counterweight). A heavier pommel behind the hand brings the head round faster. A **tip**'s **thickness** is an axis too. The wrap on each of these is a standard leather ([Composed Parts](Composed_Parts.md)).
+- A hafted tool needs a **binding** (leather, string or wire) where head meets haft: a head alone, or a head and a handle, does not assemble. The binding's **wraps** axis (1 to 3) sets how many turns: more wraps and a stronger binding give a stronger joint and a longer-lasting tool. It may also add a **guard**, a **pommel**, a weight behind the hand (its **weight** axis, 1 to 3: the light knob up to the heavy counterweight). A heavier pommel behind the hand brings the head round faster. A **tip**'s **thickness** is an axis too. The wrap on each of these is a standard leather ([Composed Parts](Composed_Parts.md)).
 - A **tip** part, below.
 - Armor and shields can take a **grip** or **lining**.
 
@@ -65,6 +65,8 @@ A whole diamond head can be made, but diamond is brittle: it keeps only a sixtee
 ### Crossbow
 
 The crossbow is the one tool with a mechanism. It is a complex type: it takes Weapons Treatise II ([Treatise](Treatise.md)), is assembled only at the [Engineering Table](Engineering_Table.md) and spends [fasteners](Fasteners.md). A [blueprint](Blueprint_Table.md) of a crossbow in the blueprint slot judges the fit of its parts; without one the parts are hand-fitted.
+
+The lock's metal and the prod's metal each set half of a crossbow's durability.
 
 The time you hold the use key to load a bolt comes from the prod and string, as a bow's draw does: a stiffer prod loads slower and shoots harder, a softer one loads faster and shoots lighter.
 ## What the parts do

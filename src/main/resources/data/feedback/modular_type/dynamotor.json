@@ -9,7 +9,8 @@
       "machine.loss",
       "machine.heat",
       "machine.shed",
-      "mass"
+      "mass",
+      "machine.winding"
     ]
   },
   "required": [

@@ -15,7 +15,7 @@ Both materials need a stated yield strength. Shape metal parts at the [Smithing 
 
 ## Bay strength
 
-The weaker of frame and shelf decides. A yield strength of 250 gives a bay strength of ×1, and the figure scales with the yield strength from ×0.25 to ×2.
+The weaker of frame and shelf decides. A yield strength of 12 (steel) gives a bay strength of ×1, and the figure scales with the yield strength from ×0.25 to ×2.
 
 | Bay | Holds | Limit at ×1 |
 | --- | --- | --- |

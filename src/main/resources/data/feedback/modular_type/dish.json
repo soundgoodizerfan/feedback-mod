@@ -12,8 +12,7 @@
       "litres",
       "dish.buffs",
       "dish.eat",
-      "dish.seal",
-      "dish.spill"
+      "dish.seal"
     ],
     "sort": [
       "hunger",
@@ -25,8 +24,7 @@
       "pathogen",
       "litres",
       "dish.eat",
-      "dish.seal",
-      "dish.spill"
+      "dish.seal"
     ],
     "roles": {
       "C": [
@@ -73,7 +71,7 @@
         ],
         "variants": [
           {
-            "name": "crock",
+            "name": "crock", "cells": 4,
             "adjective": true,
             "params": {
               "holds": 1.4,

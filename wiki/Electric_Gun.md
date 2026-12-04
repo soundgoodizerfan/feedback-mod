@@ -79,6 +79,8 @@ Besides its bars, a pulse gun's drawing on the [Blueprint Table](Blueprint_Table
 - **N shots from a full battery:** pulses from a full stock battery of the most cells the receiver takes, counting the line loss of a tether lead.
 - **Bounces off stone: N:** with a coherence lens. Stone reflects little, so a pulse survives at most one stone bounce.
 - The voltage band the receiver insulates to.
+- **Sight:** the kind of sight fitted.
+- **Forks the shot into an arc:** with an arc fork lens.
 
 The fittings add percentage bars for what they take from their metals, up to six of: spring hold, pump winding, zoom field, gauge resolution, governor heat sense, lens lining, heat sink capacity against copper, shock lead carry against copper, and barrel loss a shot.
 

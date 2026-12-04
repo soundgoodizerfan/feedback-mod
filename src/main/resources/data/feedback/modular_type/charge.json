@@ -10,7 +10,8 @@
       "charge.frag",
       "charge.fuse",
       "axis.scoring",
-      "axis.ticks"
+      "axis.ticks",
+      "charge.shaped"
     ],
     "sort": [
       "blast",
@@ -21,6 +22,7 @@
     ],
     "roles": {
       "C": [
+        "charge.shaped",
         "blast",
         "charge.frag",
         "mass"
@@ -37,7 +39,7 @@
         "charge.fuse"
       ],
       "R": [
-        "burned"
+        "blast"
       ],
       "P": [
         "charge.frag"

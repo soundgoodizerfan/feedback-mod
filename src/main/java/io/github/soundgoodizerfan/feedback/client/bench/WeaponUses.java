@@ -43,6 +43,12 @@ import io.github.soundgoodizerfan.feedback.weapon.Blast;
 import io.github.soundgoodizerfan.feedback.weapon.GunFigures;
 import io.github.soundgoodizerfan.feedback.weapon.GunSpec;
 import io.github.soundgoodizerfan.feedback.weapon.GunTuning;
+import io.github.soundgoodizerfan.feedback.weapon.HandlingPhysics;
+import io.github.soundgoodizerfan.feedback.weapon.FireMode;
+import io.github.soundgoodizerfan.feedback.modular.trait.GunThermalFit;
+import io.github.soundgoodizerfan.feedback.modular.trait.GunSear;
+import io.github.soundgoodizerfan.feedback.modular.trait.GunReticle;
+import io.github.soundgoodizerfan.feedback.modular.trait.GunObturator;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -233,7 +239,53 @@ final class WeaponUses {
         }
         int ms = spec.get().sight().raiseMs();
         out.add(num("gun.aim", ms, Integer.toString(ms)));
+        FireMode first = spec.get().layout().action().modes().get(0);
+        out.add(new Use("gun.fire", Component.translatable(ModularMeasures.langKey("gun.fire"),
+                Component.translatable(ModularMeasures.langKey("gun.fire") + "." + first.name().toLowerCase(Locale.ROOT))), first.ordinal()));
+        aimed(d, spec.get(), mats, out);
         return out;
+    }
+
+    /** What the add-ons that act only while aiming are worth on a cold gun, from the same material figures their traits read. */
+    private static void aimed(ModularDesign d, GunSpec spec, Map<ResourceLocation, Material> mats, List<Use> out) {
+        for (ModularTraits.Active a : spec.traits()) {
+            if (a.trait() instanceof GunObturator) {
+                Material m = fitted(d, mats, "obturator");
+                if (m == null)
+                    continue;
+                float seal = Math.max(0f, 1f - m.hardness().value() / a.params().get("soft_limit", 1f));
+                float kick = a.params().get("kick_cut", 0.25f) * seal, spread = a.params().get("spread_cut", 0.15f) * seal;
+                out.add(two("gun.seal", kick + spread, Math.round(kick * 100), Math.round(spread * 100)));
+            } else if (a.trait() instanceof GunSear) {
+                Material m = fitted(d, mats, "magnetic_sear");
+                if (m == null)
+                    continue;
+                float hold = m.separation().magnetic() ? m.separation().magnetism() : 0f;
+                float spread = a.params().get("spread_cut", 0.15f) * hold, cycle = a.params().get("cycle_cut", 0.1f) * hold;
+                out.add(two("gun.sear", spread + cycle, Math.round(spread * 100), Math.round(cycle * 100)));
+            } else if (a.trait() instanceof GunThermalFit) {
+                Material m = fitted(d, mats, "thermal_sleeve");
+                if (m != null)
+                    out.add(pct("gun.sleeve", HandlingPhysics.sleeveFollow(m)));
+            } else if (a.trait() instanceof GunReticle) {
+                Material m = fitted(d, mats, "lit_reticle");
+                if (m == null)
+                    continue;
+                float spread = a.params().get("spread_cut", 0.2f) * m.luminance().orElse(0) / 15f;
+                out.add(two("gun.reticle", spread, Math.round(a.params().get("dark_at", 7f)), Math.round(spread * 100)));
+            }
+        }
+    }
+
+    private static Use two(String id, float value, Object first, Object second) {
+        return new Use(id, Component.translatable(ModularMeasures.langKey(id), first, second), value);
+    }
+
+    private static Material fitted(ModularDesign d, Map<ResourceLocation, Material> mats, String kind) {
+        for (ModularDesign.Part p : d.parts())
+            if (p.kind().equals(kind))
+                return mats.get(p.material());
+        return null;
     }
 
     // --- charge: fragments, fuse --------------------------------------------------------------------------------

@@ -3,11 +3,13 @@
   "measures": {
     "show": [
       "durability",
-      "corrosion"
+      "corrosion",
+      "spatula.drain"
     ],
     "roles": {
       "B": [
-        "durability"
+        "durability",
+        "spatula.drain"
       ],
       "S": [
         "durability"

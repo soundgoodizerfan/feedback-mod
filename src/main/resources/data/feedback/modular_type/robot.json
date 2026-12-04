@@ -6,6 +6,7 @@
       "robot.dig",
       "robot.lift",
       "robot.step",
+      "robot.sensor",
       "robot.drift",
       "robot.cards",
       "robot.sense",
@@ -23,6 +24,7 @@
         "robot.dig"
       ],
       "S": [
+        "robot.sensor",
         "robot.drift"
       ],
       "K": [

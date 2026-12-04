@@ -122,7 +122,9 @@ public final class ToolDesigns {
         if (!shaped(role))
             return List.of();
         return PartBenchShaping.options(types).stream().filter(o -> role.striker()
-                ? role.forms().contains(o.shaping().item().getPath()) : role.part().get().item().equals(o.shaping().item())).toList();
+                ? role.forms().contains(o.shaping().item().getPath())
+                // a role may take a second shaped part beside its own (a dish's plate beside its bowl)
+                : role.part().get().item().equals(o.shaping().item()) || role.forms().contains(o.shaping().item().getPath())).toList();
     }
 
     /**
@@ -248,7 +250,8 @@ public final class ToolDesigns {
 
     private static PartBenchShaping.Option findStandard(ModularType.Role role, Map<ResourceLocation, ModularType> types) {
         return shapes(role, types).stream().filter(o -> o.variant().name().isEmpty())
-                .min(Comparator.comparingInt(o -> role.striker() && !o.shaping().item().getPath().equals(role.forms().get(0)) ? 1 : 0))
+                .min(Comparator.comparingInt(o -> (role.striker() ? o.shaping().item().getPath().equals(role.forms().get(0))
+                        : o.shaping().item().equals(role.part().orElseThrow().item())) ? 0 : 1))
                 .orElse(null);
     }
 

@@ -401,6 +401,9 @@ public final class GunTuning {
     /** Placeholder. A report at or above this is thunderous: sculk hears it from twice as far as a loud one. */
     public static final float GUN_THUNDEROUS_REPORT = 0.95f;
 
+    /** Metal in a resonance weight, in mB: it has no gun option to state it. */
+    public static final float GUN_RESONANCE_METAL_MB = 0.12f;
+
     /** Metal in a revolver's cylinder and in a tube magazine, in mB: the feed's own part, when it has one. */
     public static final float GUN_CYLINDER_METAL_MB = 0.06f, GUN_TUBE_METAL_MB = 0.04f, GUN_BELT_METAL_MB = 0.05f, GUN_BOX_METAL_MB = 0.04f;
 

@@ -22,7 +22,7 @@ The **Bed Frame** lifts the mattress off the cold ground. Its stock is planks, r
 - **Bedstead**: four cells, a tall frame that lifts the sleeper well off the ground.
 - **Cot**: three cells, a low light frame that lifts the sleeper a little.
 
-A frame adds comfort and warmth, and weight. A frame of a weak metal or wood sags under the sleeper and cuts some of the comfort. The [Blueprint Table](Blueprint_Table.md) shows the **comfort** and **warmth** of a drawing before you make it, with the share of your health a night heals (in snow country too) and how many nights the bed lasts.
+A frame adds comfort and warmth, and weight. A frame also makes the bed last more nights, more the stronger it is. A frame of a weak metal or wood sags under the sleeper and cuts some of the comfort. The [Blueprint Table](Blueprint_Table.md) shows the **comfort** and **warmth** of a drawing before you make it, with the share of your health a night heals (in snow country too) and how many nights the bed lasts.
 
 Taking a built bedroll from the Engineering Table or the crafting grid earns the **Roughing It** advancement; taking a built bed with a frame earns **Off the Floor**.
 

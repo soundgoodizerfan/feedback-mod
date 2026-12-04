@@ -967,6 +967,11 @@ public final class ModularBake {
                         ModularTuning.DRAW_MIN_TICKS, ModularTuning.DRAW_MAX_TICKS) * (1f + ModularTuning.MAGAZINE_DRAW_PER_FRICTION * drag));
                 // A binding that holds the limbs to the riser takes load off the joint; a strong one takes more.
                 f.put(Fig.JOINT, string > 0 ? drive / (ModularTuning.STRING_SHARE * string) * (1f - ModularTuning.BINDING_JOINT_RELIEF * bind) : 0f);
+                // A crossbow wears at its lock and at its prod: each metal's wear takes its share of the life.
+                for (Part p : design.parts())
+                    if (type.roles().get(p.role()).name().equals("prod"))
+                        f.put(Fig.DURABILITY, (float) Math.max(1, Math.round(net.minecraft.util.Mth.lerp(ModularTuning.PROD_DURABILITY_SHARE, f.get(Fig.DURABILITY),
+                                ModularTuning.DURABILITY_K * zone(by.get(p.role()), null, 1f, 1f).wear() * type.wearLitres()))));
             }
             case AIR_GUN -> {
                 Optional<LauncherSpec> spec = LauncherSpec.of(design, type, materials);
@@ -1172,6 +1177,13 @@ public final class ModularBake {
                     f.put(Fig.FIST, GearTuning.GLOVE_FIST * worn * strike * (hard + GearTuning.saturate(plate.density().muPerMb(), GearTuning.DENSITY_HALF)) / 2f);
                     f.put(Fig.ARMOUR, GearTuning.GLOVE_ARMOUR * worn * cover * hard);
                     f.put(Fig.SWING_DRAG, Math.min(GearTuning.GLOVE_DRAG_MAX, plateMass * GearTuning.GLOVE_DRAG_PER_MU));
+                    // The weather reaches the plate as well as the body: each resists for its share of the glove's volume.
+                    Part body = design.part(type.wearRole());
+                    if (body != null) {
+                        float shell = type.roles().get(body.role()).volume(body), set = plateRole.volume(plateMade);
+                        if (shell + set > 0)
+                            f.put(Fig.CORROSION, (f.getOrDefault(Fig.CORROSION, 0f) * shell + plate.corrosionResistance().orElse(0f) * set) / (shell + set));
+                    }
                 }
                 // A vambrace guards the forearm by its hardness; a lining pads the blow by its competence (as armour's underlayer does).
                 for (Part p : design.parts()) {
@@ -1312,6 +1324,10 @@ public final class ModularBake {
                 // A frame of low strength sags under the sleeper and takes some of the comfort.
                 float sag = frame == null || by.get(ModularBed.FRAME) == null ? 0f
                         : ModularTuning.BED_FRAME_SAG * (1f - GearTuning.saturate(strength(by.get(ModularBed.FRAME)), ModularTuning.FITTING_STRENGTH_HALF));
+                // A frame takes the sleeper's weight off the mattress: a strong one makes the bed last more nights.
+                if (frame != null && by.get(ModularBed.FRAME) != null)
+                    f.put(Fig.DURABILITY, (float) Math.max(1, Math.round(f.get(Fig.DURABILITY)
+                            * (1f + ModularTuning.BED_FRAME_LIFE * GearTuning.saturate(strength(by.get(ModularBed.FRAME)), ModularTuning.FITTING_STRENGTH_HALF)))));
                 f.put(Fig.COMFORT, worn * soft * comfort * (1f + ModularTuning.BED_LIFT_COMFORT * lift) * (1f - sag));
                 float pass = padding == null ? ModularTuning.BED_WARM_HALF_CONDUCTIVITY * 10f
                         : padding.thermal().conductivity().map(c -> c.workPerTickPerTu()).orElse(ModularTuning.BED_WARM_HALF_CONDUCTIVITY * 10f);
@@ -1672,7 +1688,24 @@ public final class ModularBake {
         f.put(Fig.ATTACK_SPEED, swing * worn);
         f.put(Fig.REACH, Math.max(0, reachLength - ModularTuning.REACH_REFERENCE) * ModularTuning.REACH_PER_METRE);
         f.put(Fig.JOINT, joint(design, type, by, struck, reachLength, rodLength, heads));
+        bound(design, type, by, f);
         fits(design, type, headMass, rodLength, heads, f);
+    }
+
+    /** A binding takes knocks the head would: the stronger it is as wrapped or pinned (its wraps counted), the longer every face lasts. */
+    private static void bound(ModularDesign design, ModularType type, Map<String, Material> by, Map<Fig, Float> f) {
+        float held = 0;
+        for (Part p : design.parts()) {
+            ModularType.Role r = type.roles().get(p.role());
+            if (r.name().equals("binding"))
+                held += jointStrength(r, p, by.get(p.role()));
+        }
+        if (held <= 0)
+            return;
+        float life = 1f + ModularTuning.BINDING_DURABILITY * GearTuning.saturate(held, ModularTuning.FITTING_STRENGTH_HALF);
+        for (Fig fig : new Fig[] {Fig.DURABILITY, Fig.DURABILITY_B, Fig.DURABILITY_C})
+            if (f.containsKey(fig))
+                f.put(fig, (float) Math.max(1, Math.round(f.get(fig) * life)));
     }
 
     /** The front head's mass, and for a pointed one (a blade, spear or knife face) how well it stabs and how well it swings. */
@@ -1737,7 +1770,7 @@ public final class ModularBake {
         return strength(m);
     }
 
-    /** The weakest part a swung head hangs on, and what the binding adds. */
+    /** The weakest part a swung head hangs on, and what the bindings and a guard add. */
     private record JointCapacity(float weakest, float binding) {
     }
 
@@ -1748,6 +1781,9 @@ public final class ModularBake {
             ModularType.Role r = type.roles().get(p.role());
             if (r.name().equals("binding") || r.name().equals("edge_guard"))
                 binding += jointStrength(r, p, by.get(p.role()));
+            else if (r.name().equals("guard"))
+                // a guard seated where head meets grip braces the joint with a share of its own strength
+                binding += ModularTuning.GUARD_JOINT_SHARE * strength(by.get(p.role()));
             else if (r.rod() || heads.contains(p.role()))
                 weakest = Math.min(weakest, strength(by.get(p.role())));
         }

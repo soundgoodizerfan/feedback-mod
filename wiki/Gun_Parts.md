@@ -136,6 +136,8 @@ A suppressor, a brake and an eddy sleeve all go on the muzzle, so a gun has one 
 
 A **bayonet** lands a blow that follows its blade's hardness; the Blueprint Table shows it.
 
+A counterweight, bayonet, bipod, selector switch and resonance weight each add their metal to the gun's mass, so a denser metal makes a heavier gun.
+
 Two fittings that add a trait also read their metal. A **thermal sleeve** takes up a share of the barrel's heat set by its metal's heat conductivity: a poor conductor takes up as little as half, so it closes on the barrel later and both its tightest group and its binding come at a hotter barrel. A **resonance weight** of a denser metal damps more, so a round may stray further from the tuned speed before the group opens; an iron weight is the reference. Both traits' descriptions show the share.
 
 The resonance weight is threaded on the barrel, and its **Position** is drawn from 20 to 90 percent of the barrel's length from the breech, in steps of 10. The further toward the muzzle it sits, the faster the round it tunes the barrel for: about 250 m/s at 20 percent, about 810 m/s at 90 percent. An electric gun's weight works the same way.
