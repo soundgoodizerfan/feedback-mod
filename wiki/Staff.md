@@ -58,7 +58,7 @@ A staff takes one butt, in one of two shapes. The Counterweight takes more stock
 With Iron's Spells 'n Spellbooks installed, every staff is a casting staff. Without a focus it casts more weakly, with the school power of its rod alone.
 
 - **Focus core and rod** lend spell power to each school whose [element](Spell_Guns.md#the-bullet) their material holds above 15 [attunement capacity](Materials.md#attunement-capacity): 0.4% per point for the core, half that for the rod.
-- **Rod material.** A material that absorbs neutrons, such as cobalt, shortens spell cooldowns, by up to 30%.
+- **Rod mana flow.** The rod material's [mana flow](Materials.md#mana-capacity-and-flow) shortens spell cooldowns by 0.5% per point, up to 30%.
 - **Rod length.** Each centimeter of rod over 120 cm does the following, and each centimeter under it does the reverse:
 
 | Per cm over 120 cm | Change |

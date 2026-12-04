@@ -30,18 +30,18 @@ The bullet's material sets the spell's **strength** and the most it can **carry*
 - **Strength** is 0.5 plus the capacity divided by 40, from 0.6 up to 2.25. A capacity of 20 casts the spell as written.
 - **Most a round carries:** the capacity times **4** for Iron's mana, **8** for Ars mana, **5** for souls.
 
-| School | Element |
+| School | Element or [mirror side](Enchanting_Table.md#elements-and-capacity) |
 | --- | --- |
 | Iron's Fire; Goety Nether; Ars Fire | Ember |
-| Iron's Ice; Goety Frost | Ember mirror |
+| Iron's Ice; Goety Frost | Stasis |
 | Iron's Lightning; Goety Storm | Fulgur |
 | Iron's Nature; Goety Geomancy; Ars Earth | Loam |
 | Iron's Evocation; Goety Wind; Ars Air | Zephyr |
 | Iron's Holy; Goety Wild | Anima |
-| Iron's Blood; Goety Necromancy | Anima mirror |
+| Iron's Blood; Goety Necromancy | Eidolon |
 | Goety Abyss; Ars Water | Brine |
-| Iron's Ender and Eldritch; Goety Void and Ill; other schools | Umbra |
-| [Nuclear](Nuclear_Magic.md), including the nuclear foci | Umbra mirror |
+| Iron's Ender and Eldritch; Goety Void and Ill; other schools | Moros |
+| [Nuclear](Nuclear_Magic.md), including the nuclear foci | Thelema |
 
 ## Asking too much
 

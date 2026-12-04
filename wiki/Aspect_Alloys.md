@@ -74,7 +74,7 @@ Each alloy has its own figures and makes the usual tinted form items. All are ma
 | Desmos | 8 | 97 | Highest friction |
 | Dawnsteel | 8 | 25 | Brightest glow |
 | Rimeiron | 8 | 22 | Lowest melting point and service temperature |
-| Necrium | 8 | 79 | Holds mirror Anima and mirror Umbra best |
+| Necrium | 8 | 79 | Holds Eidolon and Thelema best |
 | Miasma | 7 | 25 | Most toxic, corrodes fastest |
 | Halcyon | 8 | 27 | Narrowest hysteresis loop; an attunement locks in at a lower heat |
 | Daedalium | 16 | 111 | Easiest to work: workable from 600 Tu, hardens little under the hammer |
@@ -90,7 +90,7 @@ Each aspect alloy also gives a perk to parts made of it; see [Aspect alloy perks
 
 What a part of each holds of the seven [attunement elements](Enchanting_Table.md#elements-and-capacity), written side / mirror side, in the order of [aspect alloy names](#aspect-alloy-names). An alloy and its essentia lean toward the same elements.
 
-| Metal | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Umbra |
+| Metal | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Moros |
 |---|---|---|---|---|---|---|---|
 | Aerialite | 15/15 | 15/15 | 15/15 | 70/70 | 15/15 | 15/15 | 15/15 |
 | Chthonium | 15/15 | 15/15 | 70/70 | 15/15 | 15/15 | 15/15 | 15/15 |

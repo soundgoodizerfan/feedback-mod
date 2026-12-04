@@ -127,14 +127,14 @@ Molten essentia mixed into molten iron in a [Crucible](Crucible.md) makes thaumi
 
 What a part of each holds of the seven [attunement elements](Enchanting_Table.md#elements-and-capacity), written side / mirror side. Greatwood and silverwood hold what the common [woods](Materials.md#attunement-capacity) hold.
 
-| Metal | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Umbra |
+| Metal | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Moros |
 |---|---|---|---|---|---|---|---|
 | Thaumium | 35/35 | 35/35 | 35/35 | 35/35 | 35/35 | 35/35 | 35/35 |
 | Void Metal | 5/5 | 5/5 | 30/5 | 5/5 | 5/5 | 5/5 | 40/70 |
 
 Essentia crystals, in the same order. A side at 0 takes an attunement only [past capacity](Enchanting_Table.md#writing-past-capacity), at a flaw.
 
-| Essentia | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Umbra |
+| Essentia | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Moros |
 |---|---|---|---|---|---|---|---|
 | Aer Essentia | 0/0 | 0/0 | 0/0 | 60/60 | 0/0 | 0/0 | 0/0 |
 | Terra Essentia | 0/0 | 0/0 | 60/60 | 0/0 | 0/0 | 0/0 | 0/0 |

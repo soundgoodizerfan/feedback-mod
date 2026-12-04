@@ -34,7 +34,7 @@ A relic blade goes into a sword like any blade; the sword takes its perk from th
 
 What each blade holds of the seven [attunement elements](Enchanting_Table.md#elements-and-capacity), written side / mirror side.
 
-| Material | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Umbra |
+| Material | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Moros |
 |---|---|---|---|---|---|---|---|
 | Holy Sword blade | 25/5 | 5/5 | 5/5 | 5/5 | 5/5 | 60/5 | 5/5 |
 | Flaming Sword blade | 70/5 | 5/5 | 25/5 | 5/5 | 5/5 | 5/5 | 5/5 |

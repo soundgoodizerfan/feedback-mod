@@ -15,7 +15,7 @@ AE2's fluid cells hold Feedback's fluids and gases.
 
 What a part of each holds of the seven [attunement elements](Enchanting_Table.md#elements-and-capacity), written side / mirror side.
 
-| Material | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Umbra |
+| Material | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Moros |
 |---|---|---|---|---|---|---|---|
 | Certus Quartz | 5/5 | 5/5 | 5/5 | 5/5 | 50/5 | 5/5 | 45/5 |
 | Fluix | 5/5 | 5/5 | 5/5 | 5/5 | 45/30 | 5/5 | 40/5 |
