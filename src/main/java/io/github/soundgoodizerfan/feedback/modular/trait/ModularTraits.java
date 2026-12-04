@@ -424,6 +424,9 @@ public final class ModularTraits {
                 add(out, "jacket_damping", Map.of());
         }
         add(out, type.trait(), type.traitParams());
+        // An open bolt holds no round in the chamber, whatever the action fitted to it says.
+        if (out.containsKey("open_bolt"))
+            out.remove("closed_bolt");
         return List.copyOf(out.values());
     }
 
@@ -497,7 +500,7 @@ public final class ModularTraits {
 
     /** Whether a round left in the gun's hot chamber may cook off: a closed bolt has one there, an open bolt has none. */
     public static boolean cooksOff(ItemStack gun) {
-        return has(gun, "closed_bolt") && !has(gun, "open_bolt");
+        return has(gun, "closed_bolt");
     }
 
     /** Whether {@code stack} has the trait {@code id} (a gun's, usually). */

@@ -225,8 +225,13 @@ public record Cartridge(int boreMm, ResourceLocation caseMaterial, List<Charge> 
      */
     public static Cartridge reference(int boreMm) {
         return new Cartridge(boreMm, ResourceLocation.fromNamespaceAndPath("feedback", "brass"),
-                ResourceLocation.fromNamespaceAndPath("feedback", "gunpowder"), GunTuning.GUN_CHARGE_NOMINAL,
+                ResourceLocation.fromNamespaceAndPath("feedback", "gunpowder"), nominalCharge(boreMm),
                 ResourceLocation.fromNamespaceAndPath("feedback", "lead"));
+    }
+
+    /** The whole charge items that fill a case of this bore as full as the nominal charge fills the reference bore's, never over. */
+    public static int nominalCharge(int boreMm) {
+        return Math.max(1, Math.min(maxCharge(boreMm), (int) (GunTuning.GUN_CHARGE_NOMINAL * caseScale(boreMm) + 1e-3f)));
     }
 
     /**

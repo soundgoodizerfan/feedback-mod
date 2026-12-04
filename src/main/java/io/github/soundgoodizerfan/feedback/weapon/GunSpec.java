@@ -609,8 +609,10 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
         Material metal = materials.get(material);
         Material bullet = materials.get(Feedback.id("lead"));
         Optional<Frame> frame = frame(materials);
+        int bore = Math.round(boreMmReal());
         return metal == null || bullet == null || frame.isEmpty() ? Optional.empty()
-                : bake(metal, frame.get(), Cartridge.Slug.of(bullet), Load.REFERENCE, boreMmReal() - Math.round(boreMmReal()));
+                : bake(metal, frame.get(), Cartridge.Slug.of(bullet),
+                        Cartridge.reference(bore).load(materials).orElse(Load.REFERENCE), boreMmReal() - bore);
     }
 
     /**
