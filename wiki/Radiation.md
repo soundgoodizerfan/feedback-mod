@@ -18,7 +18,7 @@ Creative players take nothing.
 
 ## Magic
 
-[Nuclear magic](Nuclear_Magic.md#dose) from other mods' spells and foci gives a dose directly.
+[Nuclear magic](Nuclear_Magic.md#dose) from other mods' spells and foci gives a dose directly. Radiation also heals the [ghouls](Nuclear_Magic.md#ghouls) it raises.
 
 ## Seeing it
 

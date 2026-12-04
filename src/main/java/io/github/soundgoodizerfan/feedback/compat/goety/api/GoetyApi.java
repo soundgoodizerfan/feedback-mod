@@ -15,6 +15,7 @@ public final class GoetyApi {
     }
 
     public static void init(IEventBus modBus) {
+        GoetyEntities.register(modBus);
         GoetyFoci.register(modBus);
         GoetySpellGun.init();
     }

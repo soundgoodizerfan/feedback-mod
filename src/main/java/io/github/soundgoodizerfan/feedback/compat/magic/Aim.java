@@ -27,8 +27,12 @@ public final class Aim {
     }
 
     public static BlockHitResult block(LivingEntity caster, double range, ClipContext.Fluid fluids) {
+        return block(caster, caster.getLookAngle(), range, fluids);
+    }
+
+    public static BlockHitResult block(LivingEntity caster, Vec3 way, double range, ClipContext.Fluid fluids) {
         Vec3 from = caster.getEyePosition();
-        return caster.level().clip(new ClipContext(from, from.add(caster.getLookAngle().scale(range)), ClipContext.Block.OUTLINE, fluids, caster));
+        return caster.level().clip(new ClipContext(from, from.add(way.scale(range)), ClipContext.Block.OUTLINE, fluids, caster));
     }
 
     /** The first body or block along the look, a miss at {@code range} otherwise. */
@@ -46,11 +50,11 @@ public final class Aim {
         return any(caster, range) instanceof EntityHitResult e && e.getEntity() instanceof LivingEntity l ? l : null;
     }
 
-    /** Every body along the look as far as the first block, nearest first. */
-    public static List<LivingEntity> line(LivingEntity caster, double range, double width) {
+    /** Every body from the caster's eye along {@code way} as far as the first block, nearest first. */
+    public static List<LivingEntity> line(LivingEntity caster, Vec3 way, double range, double width) {
         Vec3 from = caster.getEyePosition();
-        BlockHitResult block = block(caster, range, ClipContext.Fluid.NONE);
-        Vec3 end = block.getType() == HitResult.Type.MISS ? from.add(caster.getLookAngle().scale(range)) : block.getLocation();
+        BlockHitResult block = block(caster, way, range, ClipContext.Fluid.NONE);
+        Vec3 end = block.getType() == HitResult.Type.MISS ? from.add(way.scale(range)) : block.getLocation();
         List<LivingEntity> hit = new ArrayList<>(caster.level().getEntitiesOfClass(LivingEntity.class, new AABB(from, end).inflate(width + 1),
                 e -> e != caster && e.isAlive() && !e.isSpectator() && e.getBoundingBox().inflate(width).clip(from, end).isPresent()));
         hit.sort(Comparator.comparingDouble((Entity e) -> e.distanceToSqr(from)));

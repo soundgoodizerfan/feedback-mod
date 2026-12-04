@@ -12,4 +12,4 @@ Made in a Goety forge ritual, activated with an Empty Focus, from two Cursed Met
 - With the weapon on the cursor, **right-click an empty slot** to take the focus out.
 - Taking the weapon apart returns the focus.
 
-Each round casts the focus where it hits, paid in your souls. A stronger [bullet](Spell_Guns.md#the-bullet) adds potency. A Siphon or Relay focus keeps its mark while loaded ([Utility Magic](Utility_Magic.md)).
+Each round casts the focus where it hits, paid in your souls. A stronger [bullet](Spell_Guns.md#the-bullet) adds potency. A Siphon or Relay focus keeps its mark while loaded ([Utility Magic](Utility_Magic.md)), and a [Decay Ward](Nuclear_Magic.md#dose-storing-ward) focus keeps its stored dose.

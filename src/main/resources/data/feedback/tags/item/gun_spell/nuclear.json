@@ -2,31 +2,11 @@
   "replace": false,
   "values": [
     {
-      "id": "feedback:alpha_dart_focus",
-      "required": false
-    },
-    {
-      "id": "feedback:beta_spray_focus",
-      "required": false
-    },
-    {
       "id": "feedback:gamma_lance_focus",
       "required": false
     },
     {
-      "id": "feedback:neutron_bolt_focus",
-      "required": false
-    },
-    {
-      "id": "feedback:criticality_flash_focus",
-      "required": false
-    },
-    {
       "id": "feedback:fallout_cloud_focus",
-      "required": false
-    },
-    {
-      "id": "feedback:chain_reaction_focus",
       "required": false
     },
     {
@@ -46,15 +26,19 @@
       "required": false
     },
     {
-      "id": "feedback:irradiated_husk_focus",
-      "required": false
-    },
-    {
-      "id": "feedback:cherenkov_step_focus",
+      "id": "feedback:irradiated_ghoul_focus",
       "required": false
     },
     {
       "id": "feedback:dosimeter_focus",
+      "required": false
+    },
+    {
+      "id": "feedback:contamination_focus",
+      "required": false
+    },
+    {
+      "id": "feedback:transfusion_focus",
       "required": false
     }
   ]

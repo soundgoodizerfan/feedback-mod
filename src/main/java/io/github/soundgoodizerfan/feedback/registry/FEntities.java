@@ -57,6 +57,12 @@ public final class FEntities {
                     io.github.soundgoodizerfan.feedback.robot.RobotEntity::new, MobCategory.MISC).sized(0.9f, 0.7f)
                     .clientTrackingRange(8).updateInterval(1).build("robot"));
 
+    /** What a nuclear spell leaves standing: see {@code compat/magic/NuclearCore}. */
+    public static final DeferredHolder<EntityType<?>, EntityType<io.github.soundgoodizerfan.feedback.compat.magic.NuclearCore>> NUCLEAR_CORE =
+            ENTITIES.register("nuclear_core", () -> EntityType.Builder.<io.github.soundgoodizerfan.feedback.compat.magic.NuclearCore>of(
+                    io.github.soundgoodizerfan.feedback.compat.magic.NuclearCore::new, MobCategory.MISC).sized(0.4f, 0.4f)
+                    .clientTrackingRange(8).updateInterval(2).noSave().build("nuclear_core"));
+
     private FEntities() {
     }
 

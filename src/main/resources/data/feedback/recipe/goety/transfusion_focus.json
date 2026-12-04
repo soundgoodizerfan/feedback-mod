@@ -11,7 +11,7 @@
   "activation_item": {
     "item": "goety:empty_focus"
   },
-  "soulCost": 70,
+  "soulCost": 60,
   "duration": 20,
   "ingredients": [
     {
@@ -24,17 +24,17 @@
       "item": "feedback:lead_plate"
     },
     {
-      "item": "minecraft:rotten_flesh"
+      "item": "minecraft:glass_bottle"
     },
     {
-      "item": "minecraft:sand"
+      "item": "minecraft:fermented_spider_eye"
     },
     {
-      "item": "goety:grave_dust"
+      "item": "goety:magic_emerald"
     }
   ],
   "result": {
     "count": 1,
-    "id": "feedback:irradiated_husk_focus"
+    "id": "feedback:transfusion_focus"
   }
 }

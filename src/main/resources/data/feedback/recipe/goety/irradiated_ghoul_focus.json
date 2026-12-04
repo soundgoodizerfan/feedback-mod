@@ -11,7 +11,7 @@
   "activation_item": {
     "item": "goety:empty_focus"
   },
-  "soulCost": 30,
+  "soulCost": 70,
   "duration": 20,
   "ingredients": [
     {
@@ -24,14 +24,17 @@
       "item": "feedback:lead_plate"
     },
     {
-      "item": "minecraft:copper_ingot"
+      "item": "minecraft:rotten_flesh"
     },
     {
-      "item": "minecraft:blaze_powder"
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "goety:grave_dust"
     }
   ],
   "result": {
     "count": 1,
-    "id": "feedback:beta_spray_focus"
+    "id": "feedback:irradiated_ghoul_focus"
   }
 }

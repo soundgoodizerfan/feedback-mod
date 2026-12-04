@@ -59,6 +59,13 @@ final class GoetySpellGun {
     /** Potency a round of full power adds. */
     private static final float POTENCY_PER_POWER = 4f;
 
+    private static boolean firing;
+
+    /** Whether the cast running now is a spell gun round's. Server thread only. */
+    static boolean firing() {
+        return firing;
+    }
+
     static void init() {
         SpellGuns.focuses(stack -> stack.getItem() instanceof IFocus focus && focus.getSpell() != null);
         SpellGuns.host(SpellCoreItem.Kind.SOUL, GoetySpellGun::read);
@@ -157,9 +164,14 @@ final class GoetySpellGun {
             SpellStat stat = WandUtil.getStats(caster, spell).increasePotency(Math.max(0, Math.round((power - 1) * POTENCY_PER_POWER)));
             if (!spell.conditionsMet(level, caster, stat))
                 return;
-            spell.startSpell(level, caster, staff, stat);
-            spell.SpellResult(level, caster, staff, stat);
-            spell.stopSpell(level, caster, staff, SpellGuns.focus(staff), 0, stat);
+            firing = true;
+            try {
+                spell.startSpell(level, caster, staff, stat);
+                spell.SpellResult(level, caster, staff, stat);
+                spell.stopSpell(level, caster, staff, SpellGuns.focus(staff), 0, stat);
+            } finally {
+                firing = false;
+            }
         }
     }
 }

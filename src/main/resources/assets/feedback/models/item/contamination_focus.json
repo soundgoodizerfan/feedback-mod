@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "feedback:item/cherenkov_step_focus"
+    "layer0": "feedback:item/contamination_focus"
   }
 }

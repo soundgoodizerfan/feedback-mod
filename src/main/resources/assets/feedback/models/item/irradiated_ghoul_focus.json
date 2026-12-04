@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "feedback:item/neutron_bolt_focus"
+    "layer0": "feedback:item/irradiated_ghoul_focus"
   }
 }
