@@ -43,7 +43,9 @@
     "density": 2.7,
     "shear_thickening": 0
   },
-  "attuning_elements": {"ember": 80, "brine": 0, "loam": 0, "zephyr": 0, "fulgur": 0, "anima": 0, "moros": 0},
+  "attuning_elements": {
+    "ember": 75
+  },
   "color": "#ff9a3c",
   "combustion": {
     "flame_temperature": 1400,

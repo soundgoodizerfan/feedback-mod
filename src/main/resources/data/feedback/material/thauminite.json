@@ -57,7 +57,6 @@
     "plate": "thaumicbases:thauminite_plate",
     "block": "thaumicbases:blockthauminite"
   },
-  "attuning_elements": {"ember": 0, "brine": 0, "loam": 0, "zephyr": 0, "fulgur": 0, "anima": 0, "moros": 0},
   "attuning": {
     "temperature": 700,
     "lock": 520,

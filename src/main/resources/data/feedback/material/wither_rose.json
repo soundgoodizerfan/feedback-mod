@@ -18,5 +18,9 @@
     }
   },
   "parent": "_kind_flower",
-  "toxicity": 0.6
+  "toxicity": 0.6,
+  "attuning_elements": {
+    "anima": -50,
+    "moros": 75
+  }
 }

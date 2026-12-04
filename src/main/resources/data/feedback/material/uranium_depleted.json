@@ -47,5 +47,9 @@
   "neutron": {
     "fertile": 1.0
   },
-  "toxicity": 1.7
+  "toxicity": 1.7,
+  "attuning_elements": {
+    "fulgur": -25,
+    "moros": -25
+  }
 }

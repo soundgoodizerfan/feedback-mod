@@ -61,7 +61,12 @@
   "forms": {
     "ingot": "feedback:silver_ingot"
   },
-  "attuning_elements": {"ember": 0, "brine": 0, "loam": 0, "zephyr": 0, "fulgur": 60, "anima": 30, "moros": 30},
+  "attuning_elements": {
+    "brine": 25,
+    "fulgur": 50,
+    "anima": 75,
+    "moros": 0
+  },
   "attuning": {
     "temperature": 300,
     "lock": 210,

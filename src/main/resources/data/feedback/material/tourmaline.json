@@ -48,5 +48,9 @@
   "electrical": {
     "piezo_coupling": 0.6,
     "pyro_coupling": 1.0
+  },
+  "attuning_elements": {
+    "zephyr": -25,
+    "fulgur": 25
   }
 }

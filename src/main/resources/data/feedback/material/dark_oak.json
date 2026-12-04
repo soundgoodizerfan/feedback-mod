@@ -33,5 +33,8 @@
     "dark_oak_wood": "minecraft:dark_oak_wood",
     "stripped_dark_oak_wood": "minecraft:stripped_dark_oak_wood",
     "dark_oak_planks": "minecraft:dark_oak_planks"
+  },
+  "attuning_elements": {
+    "loam": 50
   }
 }

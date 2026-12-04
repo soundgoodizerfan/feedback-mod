@@ -1,7 +1,9 @@
 {
   "fastener": 2,
   "color": "#b8864b",
-  "attuning_elements": {"ember": 0, "brine": 40, "loam": 50, "zephyr": 0, "fulgur": 0, "anima": 0, "moros": 0},
+  "attuning_elements": {
+    "loam": 50
+  },
   "kind": "metal",
   "traits": [
     "alloy"

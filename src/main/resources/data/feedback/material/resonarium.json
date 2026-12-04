@@ -44,7 +44,12 @@
     "piezo_coupling": 1.4
   },
   "corrosion_resistance": 0.85,
-  "attuning_elements": {"ember": 0, "brine": 0, "loam": 0, "zephyr": 70, "fulgur": 70, "anima": 0, "moros": 90},
+  "attuning_elements": {
+    "zephyr": 25,
+    "fulgur": 50,
+    "anima": -25,
+    "moros": 0
+  },
   "toxicity": 0,
   "perks": {
     "ring": 1

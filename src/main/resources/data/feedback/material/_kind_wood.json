@@ -35,7 +35,12 @@
     "spread": 0.12
   },
   "corrosion_resistance": 0.4,
-  "attuning_elements": {"ember": 0, "brine": 30, "loam": 0, "zephyr": 20, "fulgur": 0, "anima": 50, "moros": 0},
+  "attuning_elements": {
+    "brine": 25,
+    "loam": 25,
+    "zephyr": 25,
+    "anima": 50
+  },
   "exclude": [
     "paper_case"
   ],

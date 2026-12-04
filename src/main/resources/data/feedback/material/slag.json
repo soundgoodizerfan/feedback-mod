@@ -33,5 +33,8 @@
     "viscosity": 100,
     "density": 2.34,
     "shear_thickening": 0
+  },
+  "attuning_elements": {
+    "zephyr": 0
   }
 }

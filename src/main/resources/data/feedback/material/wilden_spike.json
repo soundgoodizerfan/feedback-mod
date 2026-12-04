@@ -33,7 +33,11 @@
   "forms": {
     "spike": "ars_nouveau:wilden_spike"
   },
-  "attuning_elements": {"ember": 0, "brine": 0, "loam": 30, "zephyr": 0, "fulgur": 0, "anima": -70, "moros": 0},
+  "attuning_elements": {
+    "ember": -25,
+    "loam": 50,
+    "anima": 25
+  },
   "exclude": [
     "paper_case"
   ],

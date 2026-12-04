@@ -58,5 +58,11 @@
     "ingot": "irons_spellbooks:mithril_ingot",
     "scrap": "irons_spellbooks:mithril_scrap"
   },
-  "attuning_elements": {"ember": 0, "brine": 0, "loam": 0, "zephyr": 20, "fulgur": 40, "anima": 60, "moros": 40}
+  "attuning_elements": {
+    "loam": 25,
+    "zephyr": 50,
+    "fulgur": 50,
+    "anima": 50,
+    "moros": -50
+  }
 }

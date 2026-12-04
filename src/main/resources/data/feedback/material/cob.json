@@ -33,5 +33,8 @@
   },
   "traits": [
     "porous"
-  ]
+  ],
+  "attuning_elements": {
+    "zephyr": -25
+  }
 }

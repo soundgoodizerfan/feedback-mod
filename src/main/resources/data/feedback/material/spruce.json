@@ -31,5 +31,8 @@
     "spruce_log": [
       "#goety:windswept_logs"
     ]
+  },
+  "attuning_elements": {
+    "ember": -25
   }
 }

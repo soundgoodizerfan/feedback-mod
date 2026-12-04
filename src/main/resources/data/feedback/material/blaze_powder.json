@@ -59,5 +59,10 @@
     "density": 1.08,
     "shear_thickening": 0
   },
-  "perks": {"fire_aspect": 1, "warming": 1}
+  "perks": {"fire_aspect": 1, "warming": 1},
+  "attuning_elements": {
+    "ember": 100,
+    "zephyr": 25,
+    "moros": 0
+  }
 }

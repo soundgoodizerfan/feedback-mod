@@ -46,5 +46,11 @@
   "toxicity": 1.3,
   "exclude": [
     "lump"
-  ]
+  ],
+  "attuning_elements": {
+    "ember": 25,
+    "loam": -75,
+    "zephyr": 75,
+    "moros": 25
+  }
 }

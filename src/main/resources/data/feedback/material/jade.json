@@ -52,5 +52,12 @@
     "block": [
       "goety:jade_block"
     ]
+  },
+  "attuning_elements": {
+    "ember": -50,
+    "brine": 0,
+    "loam": 75,
+    "zephyr": 50,
+    "anima": 50
   }
 }

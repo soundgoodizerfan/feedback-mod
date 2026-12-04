@@ -47,5 +47,8 @@
   "electrical": {
     "insulation": "hv"
   },
-  "toxicity": 0
+  "toxicity": 0,
+  "attuning_elements": {
+    "moros": 0
+  }
 }

@@ -57,5 +57,13 @@
     "foam",
     "mat",
     "fibre"
-  ]
+  ],
+  "attuning_elements": {
+    "ember": -75,
+    "brine": -50,
+    "loam": 0,
+    "zephyr": -50,
+    "fulgur": -75,
+    "anima": 25
+  }
 }

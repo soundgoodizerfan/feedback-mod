@@ -46,5 +46,11 @@
   ],
   "traits": [
     "water_reactive"
-  ]
+  ],
+  "attuning_elements": {
+    "ember": 50,
+    "loam": -75,
+    "zephyr": 50,
+    "moros": 25
+  }
 }

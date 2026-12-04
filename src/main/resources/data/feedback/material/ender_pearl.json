@@ -41,5 +41,8 @@
     "density": 1.35,
     "shear_thickening": 0
   },
-  "attuning_elements": {"ember": 0, "brine": 0, "loam": 0, "zephyr": -50, "fulgur": 0, "anima": 0, "moros": 100}
+  "attuning_elements": {
+    "zephyr": 50,
+    "moros": -75
+  }
 }

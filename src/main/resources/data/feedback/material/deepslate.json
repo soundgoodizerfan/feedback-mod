@@ -58,5 +58,10 @@
     "tiles": [
       "goety:crypt_tiles"
     ]
+  },
+  "attuning_elements": {
+    "ember": -25,
+    "loam": 50,
+    "zephyr": -50
   }
 }

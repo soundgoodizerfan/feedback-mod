@@ -41,5 +41,9 @@
     "mat",
     "fibre"
   ],
-  "perks": {"cling": 1}
+  "perks": {"cling": 1},
+  "attuning_elements": {
+    "brine": -25,
+    "zephyr": -50
+  }
 }

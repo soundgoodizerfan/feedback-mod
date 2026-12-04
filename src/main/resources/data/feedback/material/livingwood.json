@@ -37,5 +37,8 @@
     "livingwood_log": [
       "#botania:livingwood_logs"
     ]
+  },
+  "attuning_elements": {
+    "anima": 75
   }
 }

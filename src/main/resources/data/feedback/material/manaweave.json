@@ -58,5 +58,14 @@
   },
   "forms": {
     "cloth": "botania:manaweave_cloth"
+  },
+  "attuning_elements": {
+    "ember": 0,
+    "brine": 0,
+    "loam": 0,
+    "zephyr": 0,
+    "fulgur": 50,
+    "anima": 50,
+    "moros": -25
   }
 }

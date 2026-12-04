@@ -36,5 +36,10 @@
   },
   "corrosion_resistance": 0.8,
   "toxicity": 0,
-  "perks": {"chill": 1}
+  "perks": {"chill": 1},
+  "attuning_elements": {
+    "ember": -50,
+    "zephyr": 25,
+    "moros": 0
+  }
 }

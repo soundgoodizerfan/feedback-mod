@@ -16,5 +16,8 @@
       "bulge": -0.25
     }
   },
-  "parent": "_kind_flower"
+  "parent": "_kind_flower",
+  "attuning_elements": {
+    "ember": -25
+  }
 }

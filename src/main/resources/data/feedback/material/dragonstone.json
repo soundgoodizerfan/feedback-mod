@@ -38,7 +38,12 @@
     "gem": "botania:dragonstone",
     "block": "botania:dragonstone_block"
   },
-  "attuning_elements": {"ember": 0, "brine": 0, "loam": 0, "zephyr": 70, "fulgur": 30, "anima": 100, "moros": 30},
+  "attuning_elements": {
+    "zephyr": 25,
+    "fulgur": 0,
+    "anima": 50,
+    "moros": -50
+  },
   "electrical": {
     "piezo_coupling": 0.8
   },

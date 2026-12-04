@@ -22,5 +22,9 @@
   },
   "accepts": {
     "silverwood_log": ["#thaumaturge:silverwood_logs"]
+  },
+  "attuning_elements": {
+    "anima": 75,
+    "moros": -50
   }
 }

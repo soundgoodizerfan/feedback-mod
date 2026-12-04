@@ -48,6 +48,10 @@
   },
   "toxicity": 0,
   "radioactivity": 0.012,
-  "attuning_elements": {"ember": 0, "brine": 20, "loam": 0, "zephyr": 10, "fulgur": 0, "anima": 0, "moros": -100},
+  "attuning_elements": {
+    "brine": 20,
+    "zephyr": 10,
+    "moros": -50
+  },
   "perks": {"radiant": 1}
 }

@@ -28,5 +28,10 @@
   "ph": 0,
   "combustion": {
     "oxygen_balance": 3
+  },
+  "attuning_elements": {
+    "ember": 25,
+    "brine": -25,
+    "moros": 50
   }
 }

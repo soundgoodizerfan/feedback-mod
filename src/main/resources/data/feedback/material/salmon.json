@@ -19,5 +19,8 @@
     }
   },
   "hardness": 1,
-  "parent": "_kind_seafood"
+  "parent": "_kind_seafood",
+  "attuning_elements": {
+    "moros": -25
+  }
 }

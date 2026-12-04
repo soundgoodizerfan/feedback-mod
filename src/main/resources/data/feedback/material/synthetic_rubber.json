@@ -39,5 +39,10 @@
     "density": 0.99,
     "shear_thickening": 0
   },
-  "perks": {"bounce": 1}
+  "perks": {"bounce": 1},
+  "attuning_elements": {
+    "brine": -50,
+    "loam": -50,
+    "fulgur": -100
+  }
 }

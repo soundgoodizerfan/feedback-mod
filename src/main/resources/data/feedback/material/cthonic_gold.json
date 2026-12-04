@@ -56,7 +56,12 @@
     "block": "malum:block_of_cthonic_gold",
     "ore": "malum:cthonic_gold_ore"
   },
-  "attuning_elements": {"ember": 0, "brine": 0, "loam": 30, "zephyr": 0, "fulgur": 10, "anima": 0, "moros": 20},
+  "attuning_elements": {
+    "ember": 25,
+    "loam": 25,
+    "fulgur": 0,
+    "moros": 25
+  },
   "attuning": {
     "temperature": 300,
     "lock": 220,

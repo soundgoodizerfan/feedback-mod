@@ -55,7 +55,15 @@
     "nugget": "botania:elementium_nugget",
     "block": "botania:elementium_block"
   },
-  "attuning_elements": {"ember": 10, "brine": 10, "loam": 10, "zephyr": 70, "fulgur": 40, "anima": 100, "moros": 10},
+  "attuning_elements": {
+    "ember": 0,
+    "brine": 0,
+    "loam": 0,
+    "zephyr": 50,
+    "fulgur": 50,
+    "anima": 50,
+    "moros": -25
+  },
   "attuning": {
     "temperature": 750,
     "lock": 525,

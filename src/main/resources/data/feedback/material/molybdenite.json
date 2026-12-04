@@ -39,5 +39,8 @@
     "viscosity": 100,
     "density": 4.55,
     "shear_thickening": 0
+  },
+  "attuning_elements": {
+    "brine": -50
   }
 }

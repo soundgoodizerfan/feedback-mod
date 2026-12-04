@@ -37,12 +37,19 @@
     "gem": ["#c:gems/certus_quartz"],
     "dust": ["#c:dusts/certus_quartz"]
   },
-  "attuning_elements": {"ember": 0, "brine": 0, "loam": 0, "zephyr": 0, "fulgur": 90, "anima": 0, "moros": 80},
+  "attuning_elements": {
+    "zephyr": -25,
+    "fulgur": 75,
+    "moros": -25
+  },
   "electrical": {
     "insulation": "ehv",
     "piezo_coupling": 1.0,
     "rectifying": 0.3
   },
   "corrosion_resistance": 1,
-  "toxicity": 0
+  "toxicity": 0,
+  "null_elements": [
+    "ember"
+  ]
 }

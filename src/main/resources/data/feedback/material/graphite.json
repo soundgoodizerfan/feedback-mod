@@ -64,5 +64,11 @@
       "charge_floor_tu": 0
     }
   },
-  "ampacity": 0.489
+  "ampacity": 0.489,
+  "attuning_elements": {
+    "brine": -50,
+    "loam": -50,
+    "zephyr": 0,
+    "fulgur": 50
+  }
 }

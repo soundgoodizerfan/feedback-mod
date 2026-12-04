@@ -49,5 +49,8 @@
   "toxicity": 0.3,
   "exclude": [
     "lump"
-  ]
+  ],
+  "attuning_elements": {
+    "fulgur": 0
+  }
 }

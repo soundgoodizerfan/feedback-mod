@@ -47,5 +47,11 @@
     "pillar": "hexcasting:slate_pillar"
   },
   "toxicity": 0,
-  "attuning_elements": {"ember": 0, "brine": 0, "loam": 40, "zephyr": -30, "fulgur": 0, "anima": 40, "moros": 10}
+  "attuning_elements": {
+    "loam": 50,
+    "zephyr": -25,
+    "fulgur": 25,
+    "anima": 0,
+    "moros": -25
+  }
 }

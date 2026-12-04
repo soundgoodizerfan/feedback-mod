@@ -18,5 +18,8 @@
     }
   },
   "parent": "_kind_flower",
-  "toxicity": 0.3
+  "toxicity": 0.3,
+  "attuning_elements": {
+    "anima": -25
+  }
 }

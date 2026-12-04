@@ -32,5 +32,8 @@
     "otherworld_wood": "occultism:otherworld_wood",
     "stripped_otherworld_wood": "occultism:stripped_otherworld_wood",
     "otherworld_planks": "occultism:otherplanks"
+  },
+  "attuning_elements": {
+    "moros": -25
   }
 }

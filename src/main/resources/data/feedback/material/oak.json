@@ -32,5 +32,9 @@
     "oak_wood": "minecraft:oak_wood",
     "stripped_oak_wood": "minecraft:stripped_oak_wood",
     "oak_planks": "minecraft:oak_planks"
+  },
+  "attuning_elements": {
+    "loam": 50,
+    "fulgur": 25
   }
 }

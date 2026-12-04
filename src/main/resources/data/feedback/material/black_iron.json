@@ -51,7 +51,12 @@
   "ampacity": 0.3,
   "corrosion_resistance": 0.8,
   "forms": {},
-  "attuning_elements": {"ember": 0, "brine": 0, "loam": 40, "zephyr": 0, "fulgur": 0, "anima": -30, "moros": -20},
+  "attuning_elements": {
+    "loam": 50,
+    "fulgur": -50,
+    "anima": -25,
+    "moros": 0
+  },
   "attuning": {
     "temperature": 702,
     "lock": 576,

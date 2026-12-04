@@ -34,5 +34,12 @@
     "suspicious": "minecraft:suspicious_sand"
   },
   "corrosion_resistance": 1,
-  "toxicity": 0
+  "toxicity": 0,
+  "attuning_elements": {
+    "ember": 25,
+    "brine": 0,
+    "loam": 0,
+    "zephyr": 25,
+    "moros": 25
+  }
 }

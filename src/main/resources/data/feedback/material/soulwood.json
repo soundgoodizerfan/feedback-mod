@@ -38,5 +38,9 @@
     "soulwood_log": [
       "#malum:soulwood_logs"
     ]
+  },
+  "attuning_elements": {
+    "anima": -50,
+    "moros": 50
   }
 }

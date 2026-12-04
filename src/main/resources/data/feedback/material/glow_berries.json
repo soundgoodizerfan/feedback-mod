@@ -29,5 +29,8 @@
       "amp": 0.2
     }
   },
-  "parent": "_kind_fruit"
+  "parent": "_kind_fruit",
+  "attuning_elements": {
+    "ember": 25
+  }
 }

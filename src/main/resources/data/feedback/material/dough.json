@@ -19,5 +19,8 @@
       "mineral": 0.01
     }
   },
-  "parent": "_kind_dough"
+  "parent": "_kind_dough",
+  "attuning_elements": {
+    "loam": -75
+  }
 }

@@ -70,7 +70,13 @@
     "ore": "feedback:lead_ore",
     "deepslate_ore": "feedback:deepslate_lead_ore"
   },
-  "attuning_elements": {"ember": 0, "brine": 0, "loam": 0, "fulgur": 0, "anima": -50, "moros": 60},
+  "attuning_elements": {
+    "ember": -50,
+    "loam": -75,
+    "fulgur": -50,
+    "anima": -25,
+    "moros": 75
+  },
   "perks": {
     "toxic": 1
   },

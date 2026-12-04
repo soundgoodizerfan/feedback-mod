@@ -35,5 +35,8 @@
     "density": 1.2,
     "shear_thickening": 0
   },
-  "attenuation": 0.15
+  "attenuation": 0.15,
+  "attuning_elements": {
+    "brine": -25
+  }
 }

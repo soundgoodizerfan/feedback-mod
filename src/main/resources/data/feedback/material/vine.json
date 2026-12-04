@@ -18,5 +18,8 @@
       "side": -1
     }
   },
-  "parent": "_kind_herb"
+  "parent": "_kind_herb",
+  "attuning_elements": {
+    "zephyr": -50
+  }
 }

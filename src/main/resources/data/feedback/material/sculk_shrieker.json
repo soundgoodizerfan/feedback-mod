@@ -1,0 +1,15 @@
+{
+  "parent": "sculk",
+  "color": "#0e3a45",
+  "forms": {
+    "block": null,
+    "vein": null,
+    "sensor": null,
+    "catalyst": null,
+    "shrieker": "minecraft:sculk_shrieker"
+  },
+  "attuning_elements": {
+    "anima": 100,
+    "fulgur": 25
+  }
+}

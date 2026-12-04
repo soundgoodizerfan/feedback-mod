@@ -37,5 +37,8 @@
     "dreamwood_log": [
       "#botania:dreamwood_logs"
     ]
+  },
+  "attuning_elements": {
+    "fulgur": 50
   }
 }

@@ -43,5 +43,13 @@
     "density": 2.38,
     "shear_thickening": 0
   },
-  "color": "#c9c0d6"
+  "color": "#c9c0d6",
+  "attuning_elements": {
+    "ember": 0,
+    "brine": 0,
+    "loam": 50,
+    "zephyr": 0,
+    "fulgur": 25,
+    "moros": -25
+  }
 }

@@ -16,5 +16,9 @@
       "bulge": -0.2
     }
   },
-  "parent": "_kind_herb"
+  "parent": "_kind_herb",
+  "attuning_elements": {
+    "brine": 25,
+    "loam": -25
+  }
 }

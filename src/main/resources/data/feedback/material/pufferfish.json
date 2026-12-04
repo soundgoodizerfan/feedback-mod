@@ -16,5 +16,9 @@
   },
   "hardness": 1,
   "parent": "_kind_seafood",
-  "toxicity": 3.0
+  "toxicity": 3.0,
+  "attuning_elements": {
+    "brine": 75,
+    "moros": 25
+  }
 }

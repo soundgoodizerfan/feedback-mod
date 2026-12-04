@@ -61,7 +61,13 @@
     "drilled_plate",
     "turned_rod"
   ],
-  "attuning_elements": {"ember": 0, "brine": 0, "loam": 30, "zephyr": -30, "fulgur": -20, "anima": 0, "moros": 0},
+  "attuning_elements": {
+    "ember": 25,
+    "loam": 50,
+    "zephyr": -25,
+    "fulgur": -25,
+    "moros": 25
+  },
   "attuning": {
     "temperature": 800,
     "lock": 600,

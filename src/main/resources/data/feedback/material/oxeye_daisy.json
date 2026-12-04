@@ -15,5 +15,8 @@
       "type": "line"
     }
   },
-  "parent": "_kind_flower"
+  "parent": "_kind_flower",
+  "attuning_elements": {
+    "anima": 75
+  }
 }

@@ -91,5 +91,9 @@
   "electrical": {
     "insulation": "hv"
   },
-  "toxicity": 0
+  "toxicity": 0,
+  "attuning_elements": {
+    "zephyr": 0,
+    "moros": 0
+  }
 }

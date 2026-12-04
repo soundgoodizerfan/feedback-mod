@@ -34,5 +34,8 @@
   "electrical": {
     "conductivity": 0.001,
     "drop": 50
+  },
+  "attuning_elements": {
+    "fulgur": 0
   }
 }

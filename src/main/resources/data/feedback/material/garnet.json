@@ -44,5 +44,9 @@
     "crushed",
     "concentrate",
     "tailings"
-  ]
+  ],
+  "attuning_elements": {
+    "ember": 50,
+    "anima": 25
+  }
 }

@@ -55,5 +55,8 @@
     "regeneration_temperature": 600,
     "sinter_temperature": 1600
   },
-  "toxicity": 0.2
+  "toxicity": 0.2,
+  "attuning_elements": {
+    "zephyr": -50
+  }
 }

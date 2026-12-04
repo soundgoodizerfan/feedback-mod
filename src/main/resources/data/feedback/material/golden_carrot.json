@@ -19,5 +19,9 @@
       "night_sight": 0.08
     }
   },
-  "parent": "_kind_vegetable"
+  "parent": "_kind_vegetable",
+  "attuning_elements": {
+    "anima": 50,
+    "moros": -25
+  }
 }

@@ -42,7 +42,9 @@
     "density": 2.7,
     "shear_thickening": 0
   },
-  "attuning_elements": {"ember": 0, "brine": 0, "loam": 0, "zephyr": 100, "fulgur": 0, "anima": 0, "moros": 0},
+  "attuning_elements": {
+    "zephyr": 100
+  },
   "color": "#d7e8c8",
   "additive": {
     "draft": 400

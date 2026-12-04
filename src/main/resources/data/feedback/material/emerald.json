@@ -36,7 +36,11 @@
     "ore": "feedback:emerald_ore",
     "deepslate_ore": "feedback:deepslate_emerald_ore"
   },
-  "attuning_elements": {"ember": 0, "brine": 0, "loam": 0, "zephyr": 0, "fulgur": 0, "anima": 60, "moros": 40},
+  "attuning_elements": {
+    "brine": 25,
+    "anima": 50,
+    "moros": -25
+  },
   "corrosion_resistance": 1,
   "toxicity": 0.3,
   "molten": {

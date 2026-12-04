@@ -32,5 +32,8 @@
       "amp": 0.25
     }
   },
-  "parent": "_kind_vegetable"
+  "parent": "_kind_vegetable",
+  "attuning_elements": {
+    "brine": 50
+  }
 }

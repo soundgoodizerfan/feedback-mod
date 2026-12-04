@@ -40,5 +40,8 @@
     "viscosity": 100,
     "density": 3.24,
     "shear_thickening": 0
+  },
+  "attuning_elements": {
+    "moros": 50
   }
 }

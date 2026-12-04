@@ -24,5 +24,12 @@
     }
   },
   "parent": "_kind_herb",
-  "color": "#c9c27a"
+  "color": "#c9c27a",
+  "attuning_elements": {
+    "ember": -25,
+    "loam": 0,
+    "zephyr": 0,
+    "anima": -50,
+    "moros": 25
+  }
 }

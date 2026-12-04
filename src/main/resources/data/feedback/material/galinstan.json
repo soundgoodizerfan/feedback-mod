@@ -53,5 +53,9 @@
     "lump",
     "ore",
     "deepslate_ore"
-  ]
+  ],
+  "attuning_elements": {
+    "brine": 50,
+    "moros": 0
+  }
 }

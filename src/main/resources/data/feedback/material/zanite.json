@@ -41,7 +41,11 @@
     "block": "aether:zanite_block",
     "ore": "aether:zanite_ore"
   },
-  "attuning_elements": {"ember": 0, "brine": 0, "loam": 80, "zephyr": 40, "fulgur": 0, "anima": 0, "moros": 70},
+  "attuning_elements": {
+    "loam": 75,
+    "zephyr": 25,
+    "moros": -25
+  },
   "electrical": {
     "piezo_coupling": 0.8
   },

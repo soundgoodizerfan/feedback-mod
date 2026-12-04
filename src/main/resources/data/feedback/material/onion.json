@@ -29,5 +29,8 @@
       "r": 1.2
     }
   },
-  "parent": "_kind_vegetable"
+  "parent": "_kind_vegetable",
+  "attuning_elements": {
+    "ember": 25
+  }
 }

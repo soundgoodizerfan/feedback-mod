@@ -20,5 +20,9 @@
       "malum:living_flesh",
       "malum:blighted_gunk"
     ]
+  },
+  "attuning_elements": {
+    "anima": -50,
+    "moros": 50
   }
 }

@@ -65,5 +65,13 @@
   ],
   "forms": {
     "raw": "malum:runic_sap"
+  },
+  "attuning_elements": {
+    "ember": 0,
+    "brine": 0,
+    "loam": 0,
+    "zephyr": -50,
+    "fulgur": 0,
+    "anima": 50
   }
 }

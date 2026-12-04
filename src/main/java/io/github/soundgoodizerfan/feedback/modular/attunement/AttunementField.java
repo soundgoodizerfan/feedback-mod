@@ -315,60 +315,132 @@ public final class AttunementField {
         return Math.max(ModularTuning.ATTUNE_DERIVED_MIN, Math.min(ModularTuning.ATTUNE_DERIVED_MAX, held));
     }
 
-    /** The lean a material's own figures give: what speaks for the element less what speaks for the mirror. A missing figure says nothing. */
+    /**
+     * The lean a material's own figures give: its element side less its mirror side. Each side is the geometric mean of two figures
+     * ({@link #both}), so neither alone says much and no lean follows one figure in a line. A missing figure says nothing. Derived
+     * leans stop short of the full step, which only a stated figure reaches.
+     */
     private static float derived(Material m, AttunementElement element) {
         var thermal = m.thermal();
         var mech = m.mechanical();
         var conductivity = m.electrical().conductivity();
+        boolean metal = m.kind().orElse(null) == Material.Kind.METAL;
+        boolean fluid = m.kind().orElse(null) == Material.Kind.FLUID;
+        float fuel = fuel(m);
         float score = switch (element) {
-            case EMBER -> term(ModularTuning.ATTUNE_EMBER_PLUS, thermal.meltingPoint().map(Unit::raw).map(v -> v / ModularTuning.ATTUNE_EMBER_MELT))
-                    - term(ModularTuning.ATTUNE_STASIS_HEAT, thermal.specificHeat().map(Unit::raw).map(v -> v / ModularTuning.ATTUNE_STASIS_SPECIFIC_HEAT))
-                    - term(ModularTuning.ATTUNE_STASIS_LATENT, thermal.latentHeatFusion().map(Unit::raw).map(v -> v / ModularTuning.ATTUNE_STASIS_LATENT_HEAT));
-            case BRINE -> term(ModularTuning.ATTUNE_BRINE_PLUS, m.corrosionResistance())
-                    - term(ModularTuning.ATTUNE_BRINE_MINUS, mech.friction().map(v -> 1f - v));
-            case LOAM -> term(ModularTuning.ATTUNE_LOAM_PLUS_TOUGH, mech.toughness().map(Unit::raw).map(v -> v / ModularTuning.ATTUNE_LOAM_TOUGHNESS))
-                    + term(ModularTuning.ATTUNE_LOAM_PLUS_YIELD, mech.yieldStrength().map(Unit::raw).map(v -> v / ModularTuning.ATTUNE_LOAM_YIELD))
-                    + ModularTuning.ATTUNE_LOAM_PLUS_HARD * share(m.hardness().raw() / ModularTuning.ATTUNE_LOAM_HARDNESS)
-                    - term(ModularTuning.ATTUNE_LOAM_MINUS, mech.ductility().map(v -> v / ModularTuning.ATTUNE_LOAM_DUCTILITY));
-            case ZEPHYR -> (m.density().raw() <= 0f ? 0f : ModularTuning.ATTUNE_ZEPHYR_PLUS * share(1f - m.density().raw() / ModularTuning.ATTUNE_ZEPHYR_LIGHT))
-                    - desmos(m);
-            case FULGUR -> ModularTuning.ATTUNE_FULGUR_PLUS * share(conductivity.orElse(0f)) - obex(m);
-            case ANIMA -> (living(m) ? ModularTuning.ATTUNE_ANIMA_LIVING : 0f) - ModularTuning.ATTUNE_EIDOLON * m.soul().orElse(0f);
-            // An emitter's will is not argued with by how it weathers.
-            case MOROS -> (m.radioactivity().map(r -> r.raw() > 0f).orElse(false) ? 0f : decay(m)) - thelema(m);
+            case EMBER -> both(fuel, ease(m))
+                    - (fuel > 0f || living(m) ? 0f : both(
+                            ratio(thermal.specificHeat().map(Unit::raw), ModularTuning.ATTUNE_STASIS_SPECIFIC_HEAT),
+                            ratio(thermal.latentHeatFusion().map(Unit::raw), ModularTuning.ATTUNE_STASIS_LATENT_HEAT)));
+            case BRINE -> (fluid ? both(runniness(m), 1f - fuel) : 0f)
+                    - both(mech.friction().map(v -> share(1f - v)).orElse(fluid ? ModularTuning.ATTUNE_OLEUM_FLUID_SLIP : 0f), fuel);
+            case LOAM -> both(ratio(mech.toughness().map(Unit::raw), ModularTuning.ATTUNE_LOAM_TOUGHNESS),
+                            ratio(mech.yieldStrength().map(Unit::raw), ModularTuning.ATTUNE_LOAM_YIELD))
+                    - both(ratio(mech.ductility().map(v -> (float) v), ModularTuning.ATTUNE_LOAM_DUCTILITY), softness(m));
+            case ZEPHYR -> (airy(m) ? both(lightness(m), softness(m)) : 0f)
+                    - both(order(m), share(m.hardness().raw() / ModularTuning.ATTUNE_DESMOS_HARDNESS));
+            case FULGUR -> both(conductivity.map(AttunementField::share).orElse(0f),
+                            ratio(thermal.conductivity().map(Unit::raw), ModularTuning.ATTUNE_CARRY_THERMAL))
+                    - (metal ? 0f : both(insulates(m), 1f - ratio(thermal.conductivity().map(Unit::raw), ModularTuning.ATTUNE_CARRY_THERMAL)));
+            case ANIMA -> (living(m) ? ModularTuning.ATTUNE_PLAIN_LIFE * both(moisture(m), nourishment(m)) : 0f)
+                    - both(m.soul().orElse(0f), m.corrosionResistance().orElse(ModularTuning.ATTUNE_SOUL_KEPT));
+            case MOROS -> emits(m) ? -thelema(m)
+                    : both(Math.max(m.corrosionResistance().map(r -> 1f - r).orElse(0f),
+                                    ratio(m.corrosivity(), ModularTuning.ATTUNE_MOROS_CORROSIVE)),
+                            share(ModularTuning.ATTUNE_MOROS_WEIGHTLESS + m.density().raw() / ModularTuning.ATTUNE_MOROS_HEAVY))
+                    - thelema(m);
         };
-        return Math.max(-1f, Math.min(1f, score / ModularTuning.ATTUNE_SCORE_FULL));
+        return ModularTuning.ATTUNE_DERIVED_LEAN * Math.max(-1f, Math.min(1f, score));
     }
 
-    private static float desmos(Material m) {
+    /** The geometric mean of two figures, each 0 to 1: nothing unless both speak. */
+    private static float both(float a, float b) {
+        return (float) Math.sqrt(share(a) * share(b));
+    }
+
+    private static float ratio(java.util.Optional<Float> figure, float full) {
+        return figure.map(v -> share(v / full)).orElse(0f);
+    }
+
+    /** How much of a fuel it is: its flame's heat, else a flat figure for what is only marked flammable. */
+    private static float fuel(Material m) {
+        var flame = m.combustion().flatMap(c -> c.flameTemperature());
+        if (flame.isPresent())
+            return share(flame.get().raw() / ModularTuning.ATTUNE_EMBER_FLAME);
+        return m.traits().contains(Material.Trait.FLAMMABLE) ? ModularTuning.ATTUNE_EMBER_MARKED : 0f;
+    }
+
+    /** How readily it takes light: from its flash point where it has one, else from how fast its fire spreads. */
+    private static float ease(Material m) {
+        var burn = m.combustion();
+        var flash = burn.flatMap(c -> c.flashPoint());
+        if (flash.isPresent())
+            return share(1f - flash.get().raw() / ModularTuning.ATTUNE_EMBER_FLASH);
+        float spread = burn.map(c -> c.spread()).orElse(0f);
+        return share(ModularTuning.ATTUNE_EMBER_EASE + spread / ModularTuning.ATTUNE_EMBER_SPREAD);
+    }
+
+    private static float runniness(Material m) {
+        return m.molten().viscosity().map(v -> share(1f - (float) Math.log10(Math.max(1f, v)) / ModularTuning.ATTUNE_BRINE_THICK)).orElse(0f);
+    }
+
+    private static float softness(Material m) {
+        return share(1f - m.hardness().raw() / ModularTuning.ATTUNE_LOAM_HARDNESS);
+    }
+
+    /** Only gases, porous or plant stuff and very light metals can be airy at all: a rock at rest is not. */
+    private static boolean airy(Material m) {
+        Material.Kind kind = m.kind().orElse(null);
+        float density = m.density().raw();
+        return density > 0f && (density < ModularTuning.ATTUNE_ZEPHYR_GAS || m.traits().contains(Material.Trait.POROUS)
+                || kind == Material.Kind.METAL && density < ModularTuning.ATTUNE_ZEPHYR_LIGHT_METAL);
+    }
+
+    private static float lightness(Material m) {
+        return share(1f - m.density().raw() / ModularTuning.ATTUNE_ZEPHYR_LIGHT);
+    }
+
+    private static float order(Material m) {
         float order = m.structuralOrder().orElseGet(() -> m.kind().orElse(null) == Material.Kind.CRYSTAL
                 ? ModularTuning.ATTUNE_DESMOS_CRYSTAL + ModularTuning.ATTUNE_DESMOS_HARD * share(m.hardness().raw() / ModularTuning.ATTUNE_DESMOS_HARDNESS)
                 : 0f);
-        return ModularTuning.ATTUNE_DESMOS * Math.max(order, ModularTuning.ATTUNE_DESMOS_MAGNET * share(m.separation().magnetism()));
+        return Math.max(order, share(m.separation().magnetism()));
     }
 
-    private static float obex(Material m) {
+    private static float insulates(Material m) {
         return m.electrical().insulation()
-                .map(band -> ModularTuning.ATTUNE_OBEX * share(ModularTuning.ATTUNE_OBEX_LV + ModularTuning.ATTUNE_OBEX_PER_BAND * band.ordinal()))
+                .map(band -> share(ModularTuning.ATTUNE_OBEX_LV + ModularTuning.ATTUNE_OBEX_PER_BAND * band.ordinal()))
                 .orElseGet(() -> m.electrical().conductivity().map(c -> ModularTuning.ATTUNE_OBEX_UNRATED * (1f - share(c))).orElse(0f));
     }
 
-    /** How far a material's own make speaks for Moros: it corrodes, runs as grains, lets things in. Also what makes a store of experience leak. */
-    public static float decay(Material m) {
-        return term(ModularTuning.ATTUNE_MOROS_CORRODES, m.corrosionResistance().map(r -> 1f - r))
-                + (m.kind().orElse(null) == Material.Kind.GRANULAR ? ModularTuning.ATTUNE_MOROS_GRANULAR : 0f)
-                + (m.traits().contains(Material.Trait.POROUS) ? ModularTuning.ATTUNE_MOROS_POROUS : 0f);
+    private static float moisture(Material m) {
+        return m.food().map(food -> food.moisture()).orElse(m.traits().contains(Material.Trait.WOODY) ? ModularTuning.ATTUNE_ANIMA_SAP : 0f);
     }
 
-    /** Magic's own stuff: a crystal or, less so, a glass holds some; an emitter holds more by its dose rate. */
+    private static float nourishment(Material m) {
+        return m.food().map(food -> share(ModularTuning.ATTUNE_ANIMA_FOOD + food.fat() + food.fibre()))
+                .orElse(m.traits().contains(Material.Trait.WOODY) ? ModularTuning.ATTUNE_ANIMA_GRAIN : 0f);
+    }
+
+    private static boolean emits(Material m) {
+        return m.radioactivity().map(r -> r.raw() > 0f).orElse(false);
+    }
+
+    /** How far a material's own make weathers, on the experience level's scale: it corrodes and lets things in. What makes a store leak. */
+    public static float decay(Material m) {
+        return m.corrosionResistance().map(r -> ModularTuning.XP_DECAY_CORRODES * share(1f - r)).orElse(0f)
+                + (m.traits().contains(Material.Trait.POROUS) ? ModularTuning.XP_DECAY_POROUS : 0f);
+    }
+
+    /** Magic's own stuff, 0 to 1: a crystal by how it bends light and how hard it is, an emitter by its dose rate and weight. */
     private static float thelema(Material m) {
-        Material.Kind kind = m.kind().orElse(null);
-        float held = kind == Material.Kind.CRYSTAL ? ModularTuning.ATTUNE_THELEMA_CRYSTAL
-                : kind == Material.Kind.GLASS ? ModularTuning.ATTUNE_THELEMA_GLASS : 0f;
-        float emits = m.radioactivity().map(Unit::raw).filter(r -> r > 0f)
-                .map(r -> ModularTuning.ATTUNE_THELEMA_EMITS + ModularTuning.ATTUNE_THELEMA_DOSE_SHARE * share(r / ModularTuning.ATTUNE_THELEMA_DOSE))
-                .orElse(0f);
-        return Math.max(held, emits);
+        if (emits(m))
+            return both(ratio(m.radioactivity().map(Unit::raw), ModularTuning.ATTUNE_THELEMA_DOSE),
+                    share(ModularTuning.ATTUNE_THELEMA_WEIGHTLESS + m.density().raw() / ModularTuning.ATTUNE_THELEMA_HEAVY));
+        if (m.kind().orElse(null) != Material.Kind.CRYSTAL)
+            return 0f;
+        float refraction = m.refractiveIndex().orElse(ModularTuning.ATTUNE_THELEMA_CRYSTAL_INDEX);
+        return both(share((refraction - 1f) / ModularTuning.ATTUNE_THELEMA_INDEX_SPAN), share(m.hardness().raw() / ModularTuning.ATTUNE_DESMOS_HARDNESS));
     }
 
     /** How much mana a magic part of {@code m} holds: the file's figure, else the mean of every capacity of every element. */
@@ -393,9 +465,6 @@ public final class AttunementField {
         return Math.max(0f, Math.min(1f, ratio));
     }
 
-    private static float term(float scale, java.util.Optional<Float> ratio) {
-        return ratio.map(r -> scale * share(r)).orElse(0f);
-    }
 
     /** Whether it is, or was, alive: grown wood, or a foodstuff or plant kind. */
     private static boolean living(Material m) {

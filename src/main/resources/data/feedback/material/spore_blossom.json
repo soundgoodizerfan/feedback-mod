@@ -17,5 +17,9 @@
     }
   },
   "parent": "_kind_flower",
-  "toxicity": 0.2
+  "toxicity": 0.2,
+  "attuning_elements": {
+    "brine": 25,
+    "zephyr": 50
+  }
 }

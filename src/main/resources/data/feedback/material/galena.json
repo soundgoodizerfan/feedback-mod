@@ -43,5 +43,9 @@
     "density": 6.75,
     "shear_thickening": 0
   },
-  "perks": {"toxic": 1}
+  "perks": {"toxic": 1},
+  "attuning_elements": {
+    "fulgur": -25,
+    "moros": 50
+  }
 }

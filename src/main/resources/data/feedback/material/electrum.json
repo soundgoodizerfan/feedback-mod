@@ -52,5 +52,11 @@
     "lump",
     "ore",
     "deepslate_ore"
-  ]
+  ],
+  "attuning_elements": {
+    "ember": 25,
+    "loam": -75,
+    "fulgur": 50,
+    "anima": 25
+  }
 }

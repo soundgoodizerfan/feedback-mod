@@ -1,6 +1,11 @@
 {
   "stores_xp": true,
-  "attuning_elements": {"moros": -25},
+  "attuning_elements": {
+    "ember": 25,
+    "zephyr": 25,
+    "anima": 0,
+    "moros": -25
+  },
   "kind": "organic",
   "traits": [
     "flammable",

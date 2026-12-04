@@ -18,5 +18,8 @@
       "r": 1.5
     }
   },
-  "parent": "_kind_fungus"
+  "parent": "_kind_fungus",
+  "attuning_elements": {
+    "moros": -25
+  }
 }

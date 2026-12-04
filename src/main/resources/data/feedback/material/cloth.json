@@ -63,5 +63,11 @@
     "flame_temperature": 600,
     "burn_ticks": 100,
     "spread": 0.2
+  },
+  "attuning_elements": {
+    "zephyr": 25,
+    "fulgur": -50,
+    "anima": 25,
+    "moros": 0
   }
 }

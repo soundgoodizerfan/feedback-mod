@@ -33,5 +33,11 @@
       "turns": 1
     }
   },
-  "parent": "_kind_vegetable"
+  "parent": "_kind_vegetable",
+  "attuning_elements": {
+    "ember": 50,
+    "zephyr": 25,
+    "fulgur": -25,
+    "anima": 75
+  }
 }

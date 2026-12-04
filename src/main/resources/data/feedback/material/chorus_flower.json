@@ -18,5 +18,10 @@
     }
   },
   "parent": "_kind_flower",
-  "toxicity": 0.3
+  "toxicity": 0.3,
+  "attuning_elements": {
+    "zephyr": 25,
+    "anima": 50,
+    "moros": -25
+  }
 }

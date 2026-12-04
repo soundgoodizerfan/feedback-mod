@@ -27,5 +27,9 @@
       "bulge": 0.15
     }
   },
-  "parent": "_kind_fruit"
+  "parent": "_kind_fruit",
+  "attuning_elements": {
+    "ember": -25,
+    "brine": 50
+  }
 }

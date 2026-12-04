@@ -26,5 +26,9 @@
     "cherry_wood": "minecraft:cherry_wood",
     "stripped_cherry_wood": "minecraft:stripped_cherry_wood",
     "cherry_planks": "minecraft:cherry_planks"
+  },
+  "attuning_elements": {
+    "zephyr": 50,
+    "moros": 25
   }
 }

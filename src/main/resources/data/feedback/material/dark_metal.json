@@ -55,7 +55,12 @@
     "nugget": "born_in_chaos_v1:dark_metal_nugget",
     "block": "born_in_chaos_v1:dark_metal_block"
   },
-  "attuning_elements": {"ember": 0, "brine": 0, "loam": 50, "zephyr": 0, "fulgur": 0, "anima": -90, "moros": -60},
+  "attuning_elements": {
+    "ember": 25,
+    "loam": 50,
+    "anima": -75,
+    "moros": -50
+  },
   "attuning": {
     "temperature": 800,
     "lock": 576,

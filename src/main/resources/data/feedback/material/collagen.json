@@ -43,5 +43,10 @@
   "exclude": [
     "block"
   ],
-  "perks": {"cling": 1}
+  "perks": {"cling": 1},
+  "attuning_elements": {
+    "zephyr": -75,
+    "anima": 25,
+    "moros": 25
+  }
 }

@@ -23,5 +23,12 @@
       "amp": 0.2
     }
   },
-  "parent": "_kind_herb"
+  "parent": "_kind_herb",
+  "attuning_elements": {
+    "ember": 0,
+    "loam": 0,
+    "zephyr": 0,
+    "anima": -50,
+    "moros": -50
+  }
 }

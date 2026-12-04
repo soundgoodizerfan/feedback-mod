@@ -37,5 +37,8 @@
   "electrical": {
     "insulation": "lv"
   },
-  "parent": "_kind_animal"
+  "parent": "_kind_animal",
+  "attuning_elements": {
+    "anima": 25
+  }
 }
