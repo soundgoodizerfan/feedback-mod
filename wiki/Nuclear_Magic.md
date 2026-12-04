@@ -114,7 +114,9 @@ A Goety ghoul is a permanent servant, commanded and kept like Goety's other zomb
 
 ### Super Mutant
 
-A Goety ghoul that has taken in **1500 Ru s** turns into a Super Mutant. You can have one at a time.
+A Goety ghoul that has taken in **1500 Ru s** turns into a Super Mutant. You can have one at a time. It is **2.4 blocks wide and 3.2 tall**, and a ghoul in a space too tight for that stays a ghoul until it has room.
+
+It is hunched and heavy, with mottled yellow-green skin and scrap gear: a chest grille, a tire on one shoulder, bracers, a plated belt and boots.
 
 - It has 150 health and moves slowly.
 - Every 6 seconds or so it can slam the ground at a target within 12 blocks. The slam travels along the ground to the target, dealing 10 damage to what it meets and throwing it into the air. It breaks no blocks.

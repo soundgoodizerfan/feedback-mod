@@ -30,7 +30,7 @@ final class GoetyEntities {
             () -> EntityType.Builder.<GhoulServant>of(GhoulServant::new, MobCategory.MISC).sized(0.6f, 1.95f).clientTrackingRange(8)
                     .build("ghoul_servant"));
     static final DeferredHolder<EntityType<?>, EntityType<SuperMutant>> SUPER_MUTANT = ENTITIES.register("super_mutant",
-            () -> EntityType.Builder.<SuperMutant>of(SuperMutant::new, MobCategory.MISC).sized(1.4f, 3.2f).clientTrackingRange(10)
+            () -> EntityType.Builder.<SuperMutant>of(SuperMutant::new, MobCategory.MISC).sized(2.4f, 3.2f).clientTrackingRange(10)
                     .build("super_mutant"));
 
     static void register(IEventBus modBus) {

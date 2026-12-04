@@ -88,7 +88,9 @@ class GhoulServant extends ZombieServant implements Raised {
         if (target != null && distanceToSqr(target) < 9)
             Dose.give(target, MagicTuning.GHOUL_AURA_DOSE);
         LivingEntity owner = getTrueOwner();
-        if (soaked >= MagicTuning.MUTATION_DOSE && owner != null && SuperMutant.room(level, owner)) {
+        if (soaked >= MagicTuning.MUTATION_DOSE && owner != null && SuperMutant.room(level, owner)
+                // It is far wider than a ghoul: with no space it waits, so it never grows into a wall.
+                && level.noCollision(GoetyEntities.SUPER_MUTANT.get().getSpawnAABB(getX(), getY(), getZ()))) {
             SuperMutant.grow(level, owner, this);
             discard();
         }
