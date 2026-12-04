@@ -1,0 +1,19 @@
+{
+  "values": [
+    "minecraft:in_fire",
+    "minecraft:on_fire",
+    "minecraft:lava",
+    "minecraft:hot_floor",
+    "minecraft:campfire",
+    "minecraft:fireball",
+    "minecraft:unattributed_fireball",
+    "minecraft:freeze",
+    "minecraft:lightning_bolt",
+    "minecraft:wither",
+    "minecraft:wither_skull",
+    "minecraft:dragon_breath",
+    "minecraft:wind_charge",
+    "minecraft:magic",
+    "minecraft:indirect_magic"
+  ]
+}

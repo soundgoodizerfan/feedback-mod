@@ -23,8 +23,9 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 /**
- * Resistance as worn armour gives it: a damage type tagged {@code feedback:element/<element>} (or {@code <element>_mirror}) is taken down
- * by each modular armour piece whose plate material holds the opposing side, or is null to the element.
+ * What a null material does unwritten: a magic damage type tagged {@code feedback:element/<element>} (or {@code <element>_mirror}) is
+ * taken down by each modular armour piece whose plate material is null to the element. Types also tagged {@code feedback:element/mundane}
+ * (fire, frost, lightning and the like of the plain world) are left alone.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class ElementWard {
@@ -38,16 +39,18 @@ public final class ElementWard {
         return TagKey.create(Registries.DAMAGE_TYPE, Feedback.id("element/" + element.getSerializedName() + (mirror ? "_mirror" : "")));
     }
 
+    private static final TagKey<DamageType> MUNDANE = TagKey.create(Registries.DAMAGE_TYPE, Feedback.id("element/mundane"));
+
     @SubscribeEvent
     public static void onIncoming(LivingIncomingDamageEvent event) {
         LivingEntity wearer = event.getEntity();
-        if (wearer.level().isClientSide)
+        if (wearer.level().isClientSide || event.getSource().is(MUNDANE))
             return;
         for (AttunementElement element : AttunementElement.values())
             for (boolean mirror : new boolean[] {false, true}) {
                 if (!event.getSource().is(tag(element, mirror)))
                     continue;
-                float cut = cut(wearer, element, mirror);
+                float cut = cut(wearer, element);
                 if (cut > 0f) {
                     Feedback.LOGGER.debug("element ward: {} {} against {} takes {} off {}", element.getSerializedName(), mirror ? "mirror" : "written",
                             wearer.getName().getString(), cut, event.getAmount());
@@ -57,8 +60,8 @@ public final class ElementWard {
             }
     }
 
-    /** The share of a spell of that side the worn armour takes off. */
-    public static float cut(LivingEntity wearer, AttunementElement element, boolean mirror) {
+    /** The share of a spell of either side of {@code element} the worn armour takes off. */
+    public static float cut(LivingEntity wearer, AttunementElement element) {
         Map<ResourceLocation, Material> materials = MaterialIngredient.materialsNow();
         float total = 0f;
         for (EquipmentSlot slot : ARMOUR) {
@@ -66,17 +69,9 @@ public final class ElementWard {
             ModularDesign design = ModularStacks.design(stack);
             ModularDesign.Part plate = design == null ? null : design.part("P");
             Material material = plate == null ? null : materials.get(plate.material());
-            if (material != null)
-                total += ModularTuning.WARD_PER_PIECE * strength(material, element, mirror, materials);
+            if (material != null && material.nullElements().contains(element))
+                total += ModularTuning.WARD_PER_PIECE;
         }
         return Math.min(ModularTuning.WARD_MOST, total);
-    }
-
-    /** 0 to 1: a null material fully, else how far its opposing side stands above the least a material derives. */
-    private static float strength(Material material, AttunementElement element, boolean mirror, Map<ResourceLocation, Material> materials) {
-        if (material.nullElements().contains(element))
-            return 1f;
-        float over = AttunementField.capacity(material, element, !mirror, materials) - ModularTuning.ATTUNE_DERIVED_MIN;
-        return Math.max(0f, Math.min(1f, over / (ModularTuning.ATTUNE_DERIVED_MAX - ModularTuning.ATTUNE_DERIVED_MIN)));
     }
 }

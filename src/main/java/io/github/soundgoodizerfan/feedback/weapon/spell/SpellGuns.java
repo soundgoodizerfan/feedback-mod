@@ -12,7 +12,6 @@ import java.util.function.Predicate;
 import javax.annotation.Nullable;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
-import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementField;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.process.Material;
@@ -165,7 +164,7 @@ public final class SpellGuns {
             return 0f;
         float total = 0f;
         for (SpellSide side : sides)
-            total += AttunementField.capacity(material, side.element(), side.mirror(), materials);
+            total += side.capacity(material, materials);
         return total / sides.size();
     }
 

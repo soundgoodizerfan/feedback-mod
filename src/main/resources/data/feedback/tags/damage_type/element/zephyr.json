@@ -1,5 +1,6 @@
 {
   "values": [
+    "minecraft:wind_charge",
     {
       "id": "irons_spellbooks:evocation_magic",
       "required": false

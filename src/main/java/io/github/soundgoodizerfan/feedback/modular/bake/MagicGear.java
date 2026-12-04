@@ -14,7 +14,6 @@ import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.weapon.spell.SchoolElements;
-import io.github.soundgoodizerfan.feedback.weapon.spell.SpellSide;
 
 import net.minecraft.resources.ResourceLocation;
 
@@ -123,8 +122,7 @@ public final class MagicGear {
     }
 
     private static int capacity(Material material, String school, Map<ResourceLocation, Material> materials) {
-        SpellSide side = SchoolElements.of(school);
-        return AttunementField.capacity(material, side.element(), side.mirror(), materials);
+        return SchoolElements.of(school).capacity(material, materials);
     }
 
     /** The school power {@code material} lends at {@code share} of full, by the capacity of each school's element. */
