@@ -97,7 +97,7 @@ Lay the gun's parts in the grid of the [Engineering Table](Engineering_Table.md)
 | Slide **or** Bolt | the action; its variant says which: self-loading or automatic (slide); bolt, lever, pump, break, single action, double action, self-loading or automatic (bolt); a revolver takes a single action (cocked by thumb between shots, groups tighter) or a double action (cocked by the trigger, groups looser) |
 | Trigger Group, Gun Grip | always; a grip is wood unless you choose another material; its variant is straight, pistol grip, finger-groove or palm-swell |
 | Cylinder, Magazine Tube, Belt Feed or Box Feed | optional: the feed (none means a box magazine on a slide; a bolt or lever with none loads one round by hand, and a Box Feed gives it a box magazine; a break action holds its barrels) |
-| Sight | optional: a reflex sight (see-through glass, with a lit dot if illuminated), a scope (aimed, the zoom shows in a square lens window inside its eyepiece tube, with a reticle; the world round the tube shows at the normal field of view), a rangefinder (a reflex sight that reads the distance under the crosshair) or a laser sight (a reflex sight that throws a red beam to the aimed point); the last two run on a battery loaded into the gun (see [Guns](Guns.md#handling)) (none is iron sights). A sight is a frame and a **lens**: you choose the lens material in its own stock slot, and clearer glass loses less light. A lens takes a plate, pane, gem, shard or ingot. A scope also has a **zoom** axis from 1.5 to 6 times. A barrel is a **liner** and a **jacket**: a jacket of a damping material such as sculk steadies the spread, cold and hot. A grip's **wrap** sets the hold and shows on the grip as a sleeve in its own material. The gun has a socket for a thermal fitting, which takes a circuit. A scope with a thermal fitting on its mount shows the thermal view while you aim, and sees heat further the more the scope zooms. See [Composed Parts](Composed_Parts.md) |
+| Sight | optional: a reflex sight (see-through glass, with a lit dot if illuminated), a [scope](#scopes), a rangefinder (a reflex sight that reads the distance under the crosshair) or a laser sight (a reflex sight that throws a red beam to the aimed point); the last two run on a battery loaded into the gun (see [Guns](Guns.md#handling)) (none is iron sights). A sight is a frame and a **lens**: you choose the lens material in its own stock slot, and clearer glass loses less light. A lens takes a plate, pane, gem, shard or ingot. A barrel is a **liner** and a **jacket**: a jacket of a damping material such as sculk steadies the spread, cold and hot. A grip's **wrap** sets the hold and shows on the grip as a sleeve in its own material. The gun has a socket for a thermal fitting, which takes a circuit. A scope with a thermal fitting on its mount shows the thermal view while you aim, and sees heat further the more the scope zooms. See [Composed Parts](Composed_Parts.md) |
 | A fitting part | each fitting on the gun, one to a slot, added on the Engineering Table's [Fit tab](Engineering_Table.md#fit-tab) |
 
 **Each part's material is on the part.** A receiver can be a metal or a polymer (a plastic frame): it holds the action, and on a gun without a slide it also holds the breech, so it limits the chamber (see [The chamber](#the-chamber)). The barrel's metal and wall decide the chamber's strength. The rest add their own weight. A double's second barrel has its own metal and bore; two rounds in fires the first barrel, one round fires the second.
@@ -116,6 +116,18 @@ Your hand holds the grip, so the grip's material sets how much friction it gets.
 Kick scales with 0.6 ÷ friction, so a bronze grip kicks twice as hard as a steel one. The grip's shape multiplies the friction on top. A grip's wrap, where one is fitted, is the surface the hand holds, so its material sets the friction.
 
 The other parts read their metal too. A trigger group or receiver that flexes widens the spread, and a stiff metal keeps it tight. A heavier slide or bolt slows the cycle and a lighter one quickens it. A feed way's friction slows the cycle when it is high and frees it when it is low.
+
+## Scopes
+
+While you aim through a scope, the zoomed view shows in a square lens window inside its eyepiece tube, with a reticle. The world round the tube shows at the normal field of view. A scope on an [electric gun](Electric_Gun.md) works the same way. It has three axes:
+
+| Axis | Range | Default | Effect |
+| --- | --- | --- | --- |
+| **Zoom** | 1.5 to 6 times | 2.5 times | How far the lens window magnifies. |
+| **Tube diameter** | 20 to 46 mm | 32 mm | The size of the scope, on the gun and on screen. A wider tube has a bigger lens window with a wider view in it, takes more frame and lens stock, weighs more and is slower to raise. |
+| **Eye relief** | 70 to 140 mm | 80 mm | How far your eye sits behind the scope. A near eye gets a bigger lens window with a wider view in it and raises the scope more slowly. A far eye raises it quickly and sees less. |
+
+A narrow tube at a strong zoom gives a **dim lens picture** in poor light. The dimming follows the light where you stand and is mostly slight in daylight. A wider tube or a weaker zoom brightens the picture.
 
 ## Fittings
 

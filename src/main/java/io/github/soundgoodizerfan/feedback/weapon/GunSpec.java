@@ -78,9 +78,15 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
         public static final Sight IRON = new Sight("IRON", GunTuning.GUN_SIGHT_FOV_IRON, GunTuning.GUN_SIGHT_MS_IRON);
         public static final Sight REFLEX = new Sight("REFLEX", GunTuning.GUN_SIGHT_FOV_REFLEX, GunTuning.GUN_SIGHT_MS_REFLEX);
 
-        /** A scope at {@code zoom} times, its lens passing {@code transmission} (0 to 1) of the light. */
-        public static Sight scope(float zoom, float transmission) {
-            return new Sight("SCOPE", 1f / Math.max(1f, zoom * transmission), GunTuning.GUN_SIGHT_MS_SCOPE);
+        /**
+         * A scope at {@code zoom} times, its lens passing {@code transmission} (0 to 1) of the light, on a tube of {@code tubeMm}
+         * held {@code reliefMm} from the eye: a wide tube and a near eye are both slower to bring up.
+         */
+        public static Sight scope(float zoom, float transmission, float tubeMm, float reliefMm) {
+            float wide = (tubeMm - GunTuning.GUN_SCOPE_TUBE_NARROW_MM) / (GunTuning.GUN_SCOPE_TUBE_WIDE_MM - GunTuning.GUN_SCOPE_TUBE_NARROW_MM);
+            float tube = GunTuning.GUN_SCOPE_RAISE_NARROW + wide * (GunTuning.GUN_SCOPE_RAISE_WIDE - GunTuning.GUN_SCOPE_RAISE_NARROW);
+            float relief = (float) Math.pow(GunTuning.GUN_SCOPE_RELIEF_REF_MM / Math.max(1f, reliefMm), GunTuning.GUN_SCOPE_RAISE_RELIEF_POWER);
+            return new Sight("SCOPE", 1f / Math.max(1f, zoom * transmission), Math.round(GunTuning.GUN_SIGHT_MS_SCOPE * tube * relief));
         }
     }
 
@@ -314,7 +320,7 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
             return Sight.REFLEX;
         Material lens = io.github.soundgoodizerfan.feedback.modular.bake.ModularBake.slotMaterial(role, part, "lens", materials);
         float loss = lens == null ? 0f : lens.separation().reflectivity().orElse(io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.LENS_DEFAULT_LOSS);
-        return Sight.scope(role.axis(part, "zoom"), 1f - loss);
+        return Sight.scope(role.axis(part, "zoom"), 1f - loss, role.axis(part, "tube_diameter"), role.axis(part, "eye_relief"));
     }
 
     /**

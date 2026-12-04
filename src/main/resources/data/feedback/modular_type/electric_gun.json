@@ -366,6 +366,27 @@
           "variants": [
             "scope"
           ]
+        },
+        "tube_diameter": {
+          "min": 20,
+          "max": 46,
+          "unit": "mm",
+          "default": 32,
+          "step": 2,
+          "scales": true,
+          "variants": [
+            "scope"
+          ]
+        },
+        "eye_relief": {
+          "min": 70,
+          "max": 140,
+          "unit": "mm",
+          "default": 80,
+          "step": 5,
+          "variants": [
+            "scope"
+          ]
         }
       }
     },

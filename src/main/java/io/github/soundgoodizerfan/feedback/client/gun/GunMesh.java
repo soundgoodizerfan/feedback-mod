@@ -257,14 +257,14 @@ public final class GunMesh {
     }
 
     /** A square showing the scope's lens image ({@link GunLens}), facing the eye (+z), unlit. */
-    void lens(float x0, float y0, float x1, float y1, float z) {
+    void lens(float x0, float y0, float x1, float y1, float z, int argb) {
         out = buffers.apply(GunLens.TEXTURE);
         bound = GunLens.TEXTURE;
         anyBound = true;
         PoseStack.Pose p = pose.last();
         float[][] c = {{x0, y0, 0, 0}, {x1, y0, 1, 0}, {x1, y1, 1, 1}, {x0, y1, 0, 1}};
         for (float[] k : c)
-            vertex(p, k[0], k[1], z).setColor(0xFFFFFFFF).setUv(k[2], k[3]).setOverlay(overlay).setLight(0xF000F0).setNormal(p, 0, 0, 1);
+            vertex(p, k[0], k[1], z).setColor(argb).setUv(k[2], k[3]).setOverlay(overlay).setLight(0xF000F0).setNormal(p, 0, 0, 1);
     }
 
     /** A box that ignores the world's light: lamps and reticles. */
