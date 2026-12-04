@@ -96,14 +96,19 @@ public final class Readout {
                 : Instruments.format(value,instrument.resolution(quantity));
     }
 
+    /** Whether the key that asks a tooltip what its words mean is held. */
+    public static boolean glossing() {
+        return net.minecraft.client.gui.screens.Screen.hasControlDown();
+    }
+
     /**
-     * An adjective with what it means appended while Shift is held: {@code head-heavy -- balance
+     * An adjective with what it means appended while Ctrl is held ({@link #glossing}): {@code head-heavy -- balance
      * over 0.85}. The thresholds are passed in from the constants that decide them, so the gloss
      * cannot drift from the rule. Saying what a word means is not a reading: it hands over no
      * state, only the definition of a free sense's bands (philosophy 10).
      */
     public static Component gloss(Component word, String key, Object... args) {
-        if (!net.minecraft.client.gui.screens.Screen.hasShiftDown())
+        if (!glossing())
             return word;
         return word.copy().append(Component.literal(" - ").append(Component.translatable(key, args))
                 .withStyle(ChatFormatting.DARK_GRAY));

@@ -22,7 +22,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 
 /**
- * A modular design on paper, printed at the Blueprint Table: the design and the figures it bakes to, as drawn. A blueprint <i>predicts</i> -- it
+ * A modular design on paper, printed at the Blueprint Table: the design and the figures it bakes to, as drawn, read on the card a use
+ * opens. A blueprint <i>predicts</i> -- it
  * gives the figures every part would make if it came out exactly to drawing, for free, because it
  * is paper. What an item actually has is measured on the item, with an instrument.
  *
@@ -82,18 +83,13 @@ public class ModularBlueprintItem extends Item {
         if (credit != null)
             tooltip.add(credit.line());
         ModularType type = ModularTypes.known(design.type());
-        if (type != null)
-            tooltip.add(ModularTooltip.parts(design, type).withStyle(ChatFormatting.GRAY));
-        tooltip.add(Component.translatable("tooltip.feedback.modular.edge." + design.edge().getSerializedName())
-                .withStyle(ChatFormatting.GRAY));
         ModularFigures figures = ModularStacks.figures(stack);
         if (figures != null) {
             net.minecraft.network.chat.MutableComponent mods = ModularModifiers.line(ModularModifiers.of(design, type, figures));
             if (mods != null)
                 tooltip.add(mods);
         }
-        if (figures != null)
-            figures(figures, type, design, false).forEach(line -> tooltip.add(line.copy().withStyle(ChatFormatting.DARK_AQUA)));
+        tooltip.add(Component.translatable("tooltip.feedback.blueprint.open").withStyle(ChatFormatting.DARK_GRAY));
     }
 
     /** One line per figure the design has: a figure a type does not use bakes to zero and is left out. */

@@ -16,7 +16,7 @@ At the [Smithing Table](Smithing_Table.md), the Dynamotor takes four parts:
 | **Machine Housing** (plate) | one shape | How well it sheds heat to the air: the more heat-conducting its metal, the better. |
 | **Cooling** (optional, two plates) | plate or pipe | An addon fitted to the finished machine. A plate is fins, and sheds more heat to the air, more the better its metal conducts. A pipe is a water jacket. |
 
-A bigger frame or winding takes more cells of its stock. Every part takes the material it is made of, and the tooltip of the finished machine shows the **band it makes** and its **rated amps**.
+A bigger frame or winding takes more cells of its stock. Every part takes the material it is made of, and the tooltip of the finished machine shows the **band it makes**. [Calipers](Instruments.md#printing-a-reading) print its **rated amps** on it.
 
 ### Winding
 

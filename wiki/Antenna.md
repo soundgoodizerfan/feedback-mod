@@ -8,7 +8,7 @@ Cut the **Antenna Whip** at a part bench ([Smithing Table](Smithing_Table.md)) f
 
 A **loading coil** is wire (or fine wire) of a conducting metal put in with the whip. It adds length, so a short whip can hear a low band. A wire that conducts worse than copper adds less.
 
-The tooltip shows the whip's length, its conductivity and the loading.
+[Calipers](Instruments.md#printing-a-reading) print the whip's length, its conductivity and the loading on it.
 
 ## Using it
 

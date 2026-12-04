@@ -82,10 +82,11 @@ public abstract class GunItem extends ModularItem implements io.github.soundgood
         return player.getMainHandItem().getItem() instanceof GunItem && player.getOffhandItem().getItem() instanceof GunItem;
     }
 
-    /** Whether the off-hand gun fires on the use key: it is one-handed, and the main hand holds no gun or a one-handed one. */
+    /** Whether the off-hand gun fires on the use key: it is one-handed, and the main hand holds no gun, no instrument (which reads it) or a one-handed one. */
     public static boolean offHandFires(net.minecraft.world.entity.player.Player player) {
         ItemStack main = player.getMainHandItem();
-        return oneHanded(player.getOffhandItem()) && (!(main.getItem() instanceof GunItem) || oneHanded(main));
+        return oneHanded(player.getOffhandItem()) && !(main.getItem() instanceof io.github.soundgoodizerfan.feedback.instrument.Instrument)
+                && (!(main.getItem() instanceof GunItem) || oneHanded(main));
     }
 
     /** Whether the off hand holds a gun at all. */

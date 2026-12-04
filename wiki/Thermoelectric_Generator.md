@@ -17,7 +17,7 @@ Place it touching [Copper Cable](Copper_Cable.md) or a machine. It has no screen
 - **Hot side**: whatever heat source or hot vessel touches the block, such as a [Crucible](Crucible.md), a [Boiler](Boiler.md), a fire or a [Heating Coil](Heating_Coil.md).
 - **Cold side**: a [Cryocooler](Cryocooler.md)'s cold head touching it, else water or ice touching it, else the air.
 
-Its tooltip and Jade show the **Seebeck gap**, the **supply** in amps and the **max heat** the legs stand.
+Jade shows the **Seebeck gap**, the **supply** in amps and the **max heat** the legs stand. [Calipers](Instruments.md#printing-a-reading) print the item's figures on it.
 
 ## How it works
 

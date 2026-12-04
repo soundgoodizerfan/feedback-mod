@@ -45,9 +45,5 @@ public class ModularAntenna extends ModularItem {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, context, tooltip, flag);
-        CompoundTag figs = stack.get(FDataComponents.BLOCK_FIGURES.get());
-        if (figs != null)
-            for (String key : figs.getAllKeys())
-                tooltip.add(Component.translatable("figure.feedback.block." + key, String.format(Locale.ROOT, "%.3g", figs.getFloat(key))));
     }
 }

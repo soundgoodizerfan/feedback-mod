@@ -53,7 +53,7 @@ The deck comes in three variants:
 | Sieve | middling | middling | fastest |
 | Packed | the least | most | slowest |
 
-Two measures tune it. **Hole** (5 to 30 mm) is how fine the drilling is: a finer hole holds back more of the vapor and cokes faster. **Pitch** (20 to 80 mm) is the spacing of the holes. The **open area** (the hole against the pitch) sets how much the tray takes a tick: a wider hole or a tighter pitch flows more. The tray's tooltip and the [Blueprint Table](Blueprint_Table.md) figures show what it holds back and takes.
+Two measures tune it. **Hole** (5 to 30 mm) is how fine the drilling is: a finer hole holds back more of the vapor and cokes faster. **Pitch** (20 to 80 mm) is the spacing of the holes. The **open area** (the hole against the pitch) sets how much the tray takes a tick: a wider hole or a tighter pitch flows more. The [Blueprint Table](Blueprint_Table.md) figures show what it holds back and takes, and [Calipers](Instruments.md#printing-a-reading) print them on a built tray.
 
 The sharper the tray the less it flows. Vapor a tray cannot take rides up to the next one.
 

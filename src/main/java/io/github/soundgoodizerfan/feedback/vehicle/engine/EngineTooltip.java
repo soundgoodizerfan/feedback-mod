@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
 
-/** The design lines a Blueprint and an Engine both show, read off the material system. */
+/** An engine's sheet, read off the material system; on the item once calipers have gone over it ({@code modular/bench/Measured}). */
 final class EngineTooltip {
 
     private EngineTooltip() {
@@ -19,7 +19,7 @@ final class EngineTooltip {
 
     static void add(ItemStack stack, Item.TooltipContext context, List<Component> tooltip) {
         EngineDesign design = stack.get(FVehicles.ENGINE_DESIGN.get());
-        if (design == null)
+        if (design == null || !io.github.soundgoodizerfan.feedback.modular.bench.Measured.has(stack, io.github.soundgoodizerfan.feedback.modular.bench.Measured.SURVEY))
             return;
         var materials = context.level() == null ? java.util.Map.<net.minecraft.resources.ResourceLocation, io.github.soundgoodizerfan.feedback.process.Material>of()
                 : ClientMaterials.on(context.level());

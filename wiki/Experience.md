@@ -10,7 +10,7 @@ Use a container (right-click) with points in it to pour all of them into yoursel
 
 Sneak-use a container in the air to move up to 20 points between it and you: the lower level gives to the higher. A [Reservoir](Enchanting_Table.md) attunement on a tool is a container too.
 
-Hold a container and its tooltip says how high its level stands (low, moderate, high) and how full it is (empty, part full, nearly full, full); hold Shift for what the words mean. An [XP Meter](Instruments.md#xp-meter) in your inventory turns the words into figures.
+Hold a container and its tooltip says how high its level stands (low, moderate, high) and how full it is (empty, part full, nearly full, full); hold `Ctrl` for what the words mean. An [XP Meter](Instruments.md#xp-meter) in your inventory turns the words into figures.
 
 ## Crystal Holder
 

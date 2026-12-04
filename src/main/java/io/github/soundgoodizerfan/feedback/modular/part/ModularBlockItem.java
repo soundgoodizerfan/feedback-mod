@@ -57,16 +57,13 @@ public class ModularBlockItem extends BlockItem implements Modular {
         ModularTooltip.add(stack, tooltip);
         if (io.github.soundgoodizerfan.feedback.logistics.store.RackStock.mass(stack) > 0f)
             tooltip.add(Component.translatable("tooltip.feedback.rack_loaded").withStyle(net.minecraft.ChatFormatting.GOLD));
+        // Wear and band are state and a word; every other figure waits for calipers (modular/bench/Measured).
         CompoundTag figs = stack.get(FDataComponents.BLOCK_FIGURES.get());
-        if (figs != null)
-            for (String key : figs.getAllKeys())
-                if (!key.startsWith("_"))
-                tooltip.add(key.equals("Condition")
-                        ? Component.translatable("figure.feedback.block.Condition", Math.round(figs.getFloat(key) * 100f))
-                        : key.equals("Band")
-                        ? Component.translatable("figure.feedback.block.Band", Component.translatable(
-                                io.github.soundgoodizerfan.feedback.core.unit.VoltageBand.values()[(int) figs.getFloat(key)].key()))
-                        : Component.translatable("figure.feedback.block." + key, String.format(Locale.ROOT, "%.3g", figs.getFloat(key))));
+        if (figs != null && figs.contains("Condition"))
+            tooltip.add(Component.translatable("figure.feedback.block.Condition", Math.round(figs.getFloat("Condition") * 100f)));
+        if (figs != null && figs.contains("Band"))
+            tooltip.add(Component.translatable("figure.feedback.block.Band", Component.translatable(
+                    io.github.soundgoodizerfan.feedback.core.unit.VoltageBand.values()[(int) figs.getFloat("Band")].key())));
     }
 
     /** A loaded rack destroyed as an item leaves its stock behind, as a shulker box does. */

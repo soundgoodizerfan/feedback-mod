@@ -40,7 +40,7 @@ Every animal and seafood material (beef, pork, mutton, chicken, rabbit, cod, sal
 
 ## Reading what you made
 
-A tooltip shows how far a food is cooked through, dried out, smoked, salted or frozen, but not what has gone wrong in it; the bite and the Test Strip do that. A dish shows adjectives worked out from what is in it, and holding Shift says what each one means: *soggy* or *dry* (how much water the parts blend to), *rich* (fat), *dense* or *light* (hunger for the size of the container), *bright* (a strong compound in it) or *bland* (none), and *risky* (something live is in it).
+A tooltip shows how far a food is cooked through, dried out, smoked, salted or frozen, but not what has gone wrong in it; the bite and the Test Strip do that. A dish shows adjectives worked out from what is in it, and holding `Ctrl` says what each one means: *soggy* or *dry* (how much water the parts blend to), *rich* (fat), *dense* or *light* (hunger for the size of the container), *bright* (a strong compound in it) or *bland* (none), and *risky* (something live is in it).
 
 Figures cost an instrument, carried in your inventory. A [Test Strip](Instruments.md#test-strip) reads a food's toxin in four bands. A [Cook Probe](Instruments.md#cook-probe) adds *Cooked*, *Charred* and water lines to the tooltip, and reads every piece on a skillet or campfire at once. Live load has no instrument and only shows in the bite.
 
@@ -72,7 +72,7 @@ A sealed [Lidded Pot](Lidded_Pot.md) holds one dish and stops its spoilage while
 
 ## Food perks
 
-Some foods carry a **perk** besides their sugar, protein and vitamins. Ginger's *Settling* perk eases nausea and hunger. A perk works in proportion to how much of the meal is that food, so a pinch of a potent food goes a long way while a mild one needs most of the bowl. When the meal's effects arrive (fat and fiber slow them), settling takes a share off the time left on nausea and hunger, and clears them if the share is whole. It only eases the weak cases: nausea or hunger above level II, and anything else such as poison or wither, are left alone. The tooltip lists a food's perks beside what it carries, and Shift says what each does.
+Some foods carry a **perk** besides their sugar, protein and vitamins. Ginger's *Settling* perk eases nausea and hunger. A perk works in proportion to how much of the meal is that food, so a pinch of a potent food goes a long way while a mild one needs most of the bowl. When the meal's effects arrive (fat and fiber slow them), settling takes a share off the time left on nausea and hunger, and clears them if the share is whole. It only eases the weak cases: nausea or hunger above level II, and anything else such as poison or wither, are left alone. The tooltip lists a food's perks beside what it carries, and holding `Ctrl` says what each does.
 
 Perks come in a few kinds, and all of them scale with how much of the meal carries them:
 

@@ -36,7 +36,7 @@ public final class SightCellTooltip {
         String word = state == null ? "none" : BatteryStack.charge(state) <= 0f ? "flat" : level(BatteryStack.stateOfCharge(state));
         event.getToolTip().add(Component.translatable("tooltip.feedback.gun.sight_cell", Component.translatable("tooltip.feedback.gun.sight_cell." + word))
                 .withStyle(ChatFormatting.GRAY));
-        if (Screen.hasShiftDown())
+        if (Screen.hasControlDown())
             event.getToolTip().add(Component.translatable("tooltip.feedback.gun.sight_cell.gloss", Math.round(LOW * 100), Math.round(HALF * 100), Math.round(FULL * 100))
                     .withStyle(ChatFormatting.DARK_GRAY));
     }

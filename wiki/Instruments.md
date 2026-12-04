@@ -1,13 +1,14 @@
 # Instruments
 
-Instruments turn the words a machine or item gives you ("glowing orange", "nearly there", "battered") into numbers. Most work from anywhere in your inventory: carry one and tooltips and Jade turn the words into exact figures. Requirements show as exact figures in JEI and tooltips without one. Some are used with a right-click on the thing to measure, and most can be [mounted on a block face](#mounting-an-instrument) so a [Controller](Controller.md) can read them.
+Instruments turn the words a machine or item gives you ("glowing orange", "nearly there", "battered") into numbers. Most work from anywhere in your inventory: carry one and tooltips and Jade turn the words into exact figures. Requirements show as exact figures in JEI and tooltips without one. Figures of a made tool, weapon, armor piece or modular block are [printed on the item](#printing-a-reading). Some are used with a right-click on the thing to measure, and most can be [mounted on a block face](#mounting-an-instrument) so a [Controller](Controller.md) can read them.
 
 Every reading has a limit, shown in the last column. Sorted by what they measure: tools and materials, heat and pressure, electricity, other. The [Reach Probe](Reach_Probe.md), which links a machine so recipe cards show its reach, has its own page.
 
 | Name | What it detects | Quality |
 | --- | --- | --- |
-| [Calipers](#calipers) | Work done on a piece, machine wear, gun barrel size | Wear to 5%; barrel to 0.1 mm |
+| [Calipers](#calipers) | Work done on a piece, machine wear, dimensions of made things | Wear to 5%; barrel to 0.1 mm |
 | [Interferometer](Interferometer.md) | Length of a part | 0.001 mm |
+| [Draw Gauge](#draw-gauge) | Draw and launch figures of a bow, crossbow, spring or gun | Printed on the item |
 | [Balance Scale](#balance-scale) | Mass of a tool, weapon or armor piece | 0.1 Mu |
 | [Analytical Balance](#analytical-balance) | Mass, finer | 0.001 Mu |
 | [Scratch File Set](#scratch-file-set) | Hardness of an edge or plate | One of eight rungs |
@@ -108,6 +109,21 @@ A refusal or result inside an open screen (the Mixer, a part bench filing, the e
 
 The card takes the look of the tool in your hand (brass and wood, forge iron, lab enamel, console, mystic). The **aimHudSize** option in `feedback-client.toml` sets the size of the crosshair elements: small, medium or large.
 
+## Printing a reading
+
+Hold the instrument in your main hand and a made thing in your off hand, then use it. The figures are printed on that item's tooltip, as *"Measured ..."* lines, and a message says how many were stamped. If the instrument has nothing to read there, the message is *"Hold something made in the other hand."* While an instrument is in your main hand, a one-handed gun in the off hand does not fire.
+
+| Instrument | What it prints |
+| --- | --- |
+| [Balance Scale, Analytical Balance](#balance-scale) | Mass and balance; a gun's projectile mass; a hand tool's swing |
+| [Calipers](#calipers) | Part dimensions and fit; a gun's bore, barrel length and wall; a modular block's or antenna's figures; a [Pressure Vessel](Pressure_Vessel.md)'s room; a [Dynamotor](Dynamotor.md)'s rated current; an [Engine](Engine.md)'s or [Transmission](Transmission.md)'s sheet |
+| [Draw Gauge](#draw-gauge) | Draw time, launch speed and stored spring energy; a gun's muzzle speed, muzzle energy, cycle time and spread |
+| [Pressure Gauge, Manometer, Bourdon Standard](#pressure-gauge) | A gun's charge pressure and chamber rating; a pressure vessel's danger line |
+| [Scratch File Set](#scratch-file-set) | The two files an edge's hardness falls between |
+| [Indenter](#indenter) | Hardness as a figure |
+
+A printed figure is the reading as it was taken. It stays when the item wears; use the instrument again to refresh it. A tooltip shows three printed lines at a time, and in an inventory screen the mouse wheel scrolls the rest.
+
 ## Calipers
 
 Reads work done on a piece, machine wear, part dimensions and gun barrel size.
@@ -118,7 +134,7 @@ feedback:calipers
 
 **Work in progress.** Without calipers, a half-worked item tells you what it **needs** as a number (*"Needs 14 Wu"*) but only roughly how far it has got: *Barely marked*, *Taking shape*, *Visibly worked*, *Nearly there*. Carry calipers anywhere in your inventory and that changes to an exact figure, like *"Calipers: 9 / 14 Wu"*, on the item's tooltip and in Jade, on whatever is sitting in a hammer, press, mill, drawer, drill, lathe or grinder. The exact figure matters for a result that lasts only a blow or two, like copper foil.
 
-**Part dimensions.** A part shaped by hand shows what its maker aimed each measurement at (*"Length cut to 15 cm"*); calipers show where the cut actually landed. See the [Smithing Table](Smithing_Table.md#what-feedback-does).
+**Part dimensions.** A part shaped by hand shows what its maker aimed each measurement at (*"Length cut to 15 cm"*); calipers [print](#printing-a-reading) where the cut landed on the made item the part goes into. See the [Smithing Table](Smithing_Table.md#what-feedback-does).
 
 **Machine wear.** **Right-click a machine** with the calipers to measure its condition, e.g. *"Calipers: 85% condition"*, in steps of 5%. The machine has to be stopped; on a running machine you get *"Stop the machine before measuring it."* Without calipers, Jade still warns when a machine is worn (*Head is marked / battered / spent*), just not by how much. See [Metalworking](Metalworking.md) for what work, hardness and wear mean.
 
@@ -132,15 +148,11 @@ Tells you exactly how heavy a [tool, weapon or piece of armor](Tools_and_Weapons
 feedback:balance_scale
 ```
 
-Carry it anywhere in your inventory. Every modular item's tooltip gains a line like *"Balance scale: 3.4 Mu"*. Mass matters because a heavier head hits harder and swings slower, and because a head that is too heavy for its handle works the joint loose.
-
-### Stamping a reading
-
-The balance scale, the calipers and the [draw gauge](#draw-gauge) also stamp a reading on a made item: hold the instrument in one hand and the item in the other and use it. The balance scale stamps the item's mass and balance, the calipers each part's dimensions and the fit, the draw gauge a bow's draw and launch figures. A stamp is a past reading: it stays when the item wears. A stamped figure reads exact on the tooltip; a figure only a carried instrument reads (the mass, with the balance scale in your pocket) shows as a range as wide as the fit left it uncertain, narrower for an item built to a blueprint.
+[Print](#printing-a-reading) it on the item. Mass matters because a heavier head hits harder and swings slower, and because a head that is too heavy for its handle works the joint loose.
 
 ## Draw Gauge
 
-A spring balance with a hook. Held with a bow, a crossbow, a spring or a launcher in the other hand it stamps the weapon's draw time, launch speed and stored energy.
+A spring balance with a hook. It [prints](#printing-a-reading) the draw and launch figures of a bow, crossbow, spring or gun.
 
 ```recipe
 feedback:draw_gauge
@@ -148,7 +160,7 @@ feedback:draw_gauge
 
 ### Analytical Balance
 
-A finer balance. Carried, it puts a made item's mass on the tooltip to **0.001 Mu**, and it stamps a reading the same way. [Mounted](#mounting-an-instrument) on a station, it sends the piece's mass.
+A finer balance. It [prints](#printing-a-reading) the same figures as the Balance Scale. [Mounted](#mounting-an-instrument) on a station, it sends the piece's mass to **0.001 Mu**.
 
 ```recipe
 feedback:analytical_balance
@@ -164,13 +176,13 @@ feedback:scratch_files
 
 The top row takes a soft metal (hardness 12 or less), the middle row a harder one (14 to 60), and the gems have hardness 100 or more.
 
-Carry it anywhere in your inventory. A modular item's tooltip gains a line like *"Scratch files: scratched by file 5, not by file 4"*. The set has eight files, each harder than the last. A file scratches anything softer than itself, so the reading is a **rung**: your edge is harder than file 4 and softer than file 5.
+[Printed](#printing-a-reading) on an item, the reading is a line like *"Measured Hardness: scratched by file 5, not by file 4"*. The set has eight files, each harder than the last. A file scratches anything softer than itself, so the reading is a **rung**: your edge is harder than file 4 and softer than file 5.
 
 Hardness decides what a tool can dig (see [Tools and Weapons](Tools_and_Weapons.md#what-the-parts-do)) and how hard a plate is to pierce. The [material kind pages](Materials.md#kinds) list the numbers if you would rather look them up than measure.
 
 ### Indenter
 
-The fine hardness instrument. Carried, it puts a made item's hardness on the tooltip as a figure, to **0.1**. [Mounted](#mounting-an-instrument) on a station, it sends the piece's hardness.
+The fine hardness instrument. It [prints](#printing-a-reading) hardness as a figure, to **0.1**. [Mounted](#mounting-an-instrument) on a station, it sends the piece's hardness.
 
 ```recipe
 feedback:indenter
@@ -265,7 +277,7 @@ Reads gas and steam pressure.
 feedback:pressure_gauge
 ```
 
-**Right-click** a Boiler, a Pressure Vessel, a [Pipe](Pipe.md) or a [Gas Tank](Gas_Tank.md) to read its pressure in Pu on the card. It reads in steps of **0.5 Pu**. A boiler's danger line is 5 Pu, its critical pressure 7, and it starts to seep at 3.5. A circuit can narrow the step ([below](#fitting-a-circuit)).
+**Right-click** a Boiler, a Pressure Vessel, a [Pipe](Pipe.md) or a [Gas Tank](Gas_Tank.md) to read its pressure in Pu on the card. It reads in steps of **0.5 Pu**. It also [prints](#printing-a-reading) pressures on a gun or pressure vessel held in your off hand. A boiler's danger line is 5 Pu, its critical pressure 7, and it starts to seep at 3.5. A circuit can narrow the step ([below](#fitting-a-circuit)).
 
 ### Manometer and Bourdon Standard
 

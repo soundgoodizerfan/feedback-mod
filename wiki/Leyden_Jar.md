@@ -13,7 +13,7 @@ Draw it at the [Blueprint Table](Blueprint_Table.md) (pick *Leyden Jar* in the t
 | **Glass wall** | From 2 to 10 mm; the default is 4. Thinner glass stores more but leaks as the square: half the thickness leaks four times as fast. |
 | **Glass** | The material of the wall. It must insulate, and how well it insulates is the band the jar is rated. |
 
-Shape the glass from a glass ingot at the [Stonecutter](Stonecutter.md), then assemble it at the [Engineering Table](Engineering_Table.md) with two [fasteners](Fasteners.md); the Leyden Jar Blueprint in the blueprint slot judges the fit against your drawing. The Leyden Jar comes out with the design of the glass, and the blueprint is kept. Its tooltip shows the band it is rated, what it stores in Eu, how fast it leaks and the amps it bursts at. Breaking the block gives the same jar back.
+Shape the glass from a glass ingot at the [Stonecutter](Stonecutter.md), then assemble it at the [Engineering Table](Engineering_Table.md) with two [fasteners](Fasteners.md); the Leyden Jar Blueprint in the blueprint slot judges the fit against your drawing. The Leyden Jar comes out with the design of the glass, and the blueprint is kept. Its tooltip shows the band it is rated. [Calipers](Instruments.md#printing-a-reading) print what it stores in Eu, how fast it leaks and the amps it bursts at. Breaking the block gives the same jar back.
 
 ## How it works
 

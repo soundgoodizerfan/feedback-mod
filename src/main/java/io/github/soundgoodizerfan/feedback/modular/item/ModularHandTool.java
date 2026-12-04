@@ -164,8 +164,6 @@ public class ModularHandTool extends HandToolItem implements Modular {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         ModularTooltip.add(stack, tooltip);
-        if (blow(stack) > 0)
-            tooltip.add(Component.translatable("tooltip.feedback.hand_swing", Units.figure(getStrength(stack))).withStyle(ChatFormatting.GRAY));
     }
 
     /** The Engineering Table's tool abilities, by what the type is ({@link io.github.soundgoodizerfan.feedback.modular.engineering.ToolAbilities#of}). */

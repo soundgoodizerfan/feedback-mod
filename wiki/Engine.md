@@ -16,7 +16,7 @@ Draw the engine at the [Blueprint Table](Blueprint_Table.md) (pick *Engine* in t
 
 ### The spec sheet
 
-The blueprint and the finished engine show:
+The [Blueprint Table](Blueprint_Table.md) shows these for the drawing. A finished engine lists them on its tooltip once [Calipers](Instruments.md#printing-a-reading) have been used on it:
 
 - **Displacement**, in liters.
 - **Peak torque**, in Su (100 Su per liter: a 1.6 L engine makes about 160), and the RPM where it peaks (60% of redline).

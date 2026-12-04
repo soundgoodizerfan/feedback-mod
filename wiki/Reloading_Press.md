@@ -54,7 +54,7 @@ The sheet along the bottom names the bullet's shape, with its drag, pierce and h
 
 The cartridge's tooltip names the same load as light, standard, heavy (+P) or over the case's rating ([Ammunition](Ammunition.md)).
 
-That line rates the **case**. For the **gun**, compare it with the *Chamber* line on the gun's tooltip.
+That line rates the **case**. For the **gun**, compare it with the chamber rating a [Pressure Gauge](Instruments.md#printing-a-reading) prints on the gun, or the *Chamber* line on its blueprint's [card](Blueprint_Table.md#recipe-card).
 
 ## Messages
 

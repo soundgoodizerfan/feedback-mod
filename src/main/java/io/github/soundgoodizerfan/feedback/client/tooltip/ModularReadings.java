@@ -7,8 +7,6 @@ import java.util.List;
 import java.util.Locale;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
-import io.github.soundgoodizerfan.feedback.instrument.Instrument;
-import io.github.soundgoodizerfan.feedback.instrument.Instruments;
 import io.github.soundgoodizerfan.feedback.instrument.Quantity;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularCause;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
@@ -32,14 +30,13 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 /**
- * The figures behind a modular item's adjectives, for a player who carries the instrument that
- * reads them (spec 6): mass from a balance scale, an edge's hardness as a rung of a file set's
- * ladder. What was made is what costs an instrument; the blueprint's target is free paper.
+ * The figures an instrument has printed on a modular item ({@link io.github.soundgoodizerfan.feedback.modular.bench.Measured}). Nothing
+ * is read off an item just by carrying an instrument: each is held against the item and stamps it. A blueprint's card gives the drawn
+ * figures free.
  * <p>
  * At the truth tier (the debug helmet) every baked figure prints, exact, iterated off
- * {@link ModularFigures.Fig} so a figure added to the bake shows with no edit here. Holding Shift
- * says what each modifier means, in the figure and threshold that decide it, and which part's
- * material it is down to.
+ * {@link ModularFigures.Fig} so a figure added to the bake shows with no edit here. Holding Ctrl lists the parts and says what each
+ * modifier means, in the figure and threshold that decide it, and which part's material it is down to.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID, value = Dist.CLIENT)
 public final class ModularReadings {
@@ -62,7 +59,7 @@ public final class ModularReadings {
         window(readings(stack, f), tooltip);
     }
 
-    /** {@code line} with the parts it is down to while Shift is held: {@code Mass - from Iron head}. */
+    /** {@code line} with the parts it is down to while Ctrl is held: {@code Mass - from Iron head}. */
     private static Component caused(Component line, ItemStack stack, ModularFigures.Fig fig) {
         Component cause = cause(stack, fig);
         return cause == null ? line : Readout.gloss(line, "feedback.gloss.modular.cause", cause);
@@ -92,27 +89,21 @@ public final class ModularReadings {
             truthFigures(stack, f, out);
             return out;
         }
-        if (Readout.instrumented(Quantity.MASS)) {
-            // A figure no instrument stamped on the item is a range, as wide as the fit left it uncertain; a stamp is exact.
-            float mass = f.mass().value(), spread = io.github.soundgoodizerfan.feedback.modular.type.ModularFit.spread(stack);
-            String shown = io.github.soundgoodizerfan.feedback.modular.bench.Measured.has(stack, "mass") ? Readout.figure(Quantity.MASS, mass)
-                    : Readout.figure(Quantity.MASS, mass * (1f - spread)) + "\u2013" + Readout.figure(Quantity.MASS, mass * (1f + spread));
-            out.add(caused(Readout.reading(Quantity.MASS, "feedback.readout.mass", shown), stack, ModularFigures.Fig.MASS));
-        }
-        if (Readout.instrumented(Quantity.HARDNESS)) {
-            float hardness = f.get(ModularFigures.Fig.HARDNESS);
-            out.add(caused(Readout.reading(Quantity.HARDNESS, "feedback.readout.hardness", Readout.exact(Quantity.HARDNESS) || fineHardness()
-                    ? Component.literal(Readout.figure(Quantity.HARDNESS, hardness)) : ladder(hardness)),
-                    stack, ModularFigures.Fig.HARDNESS));
-            if (Screen.hasShiftDown())
-                out.add(gloss("feedback.gloss.scratch_files", files()));
-        }
         // What an instrument stamped on it, exact, as it was read.
         io.github.soundgoodizerfan.feedback.modular.bench.Measured.of(stack).entrySet().stream().sorted(java.util.Map.Entry.comparingByKey()).forEach(e -> {
             String key = e.getKey();
+            // A surveyed engine or gearbox prints its own sheet (its item's tooltip).
+            if (key.equals(io.github.soundgoodizerfan.feedback.modular.bench.Measured.SURVEY))
+                return;
+            if (key.startsWith(io.github.soundgoodizerfan.feedback.modular.bench.Measured.BLOCK)) {
+                out.add(Component.translatable("figure.feedback." + key, Readout.figure(Quantity.FIGURE, e.getValue())).withStyle(ChatFormatting.GRAY));
+                return;
+            }
             Component name = key.startsWith("axis.") ? Component.translatable("modular.feedback.axis." + key.substring(key.lastIndexOf('.') + 1))
                     : Component.translatableWithFallback("modular.feedback.fig." + key, key);
-            out.add(Component.translatable("feedback.readout.measured", name, Readout.figure(Quantity.FIGURE, e.getValue())).withStyle(ChatFormatting.GRAY));
+            Component value = key.equals(io.github.soundgoodizerfan.feedback.modular.bench.Measured.RUNG) ? ladder(e.getValue())
+                    : Component.literal(Readout.figure(Quantity.FIGURE, e.getValue()));
+            out.add(Component.translatable("feedback.readout.measured", name, value).withStyle(ChatFormatting.GRAY));
         });
         return out;
     }
@@ -167,15 +158,22 @@ public final class ModularReadings {
                 Readout.number(stands.get()), Readout.number(io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.SHIELD_SOFTEN_FLOOR * 100)));
     }
 
-    /** What each modifier on this item means; a hint to hold Shift when there are any. */
+    /** Behind Ctrl: the parts, what is fitted, and what each modifier on this item means. A hint to hold it otherwise. */
     private static void glossary(ItemStack stack, ModularFigures f, List<Component> tooltip) {
         List<ModularModifiers.Modifier> mods = ModularModifiers.of(stack);
         int step = ModularStacks.broken(stack) ? 0 : Math.min(f.step(), ModularTuning.WEAR_STEPS.length);
-        if (mods.isEmpty() && step == 0)
+        ModularDesign design = ModularStacks.design(stack);
+        ModularType type = design == null ? null : ModularTypes.known(design.type());
+        if (mods.isEmpty() && step == 0 && type == null)
             return;
-        if (!Screen.hasShiftDown()) {
+        if (!Readout.glossing()) {
             tooltip.add(Component.translatable("feedback.gloss.hint").withStyle(ChatFormatting.DARK_GRAY));
             return;
+        }
+        if (type != null) {
+            ModularTooltip.contents(design, type).forEach(c -> tooltip.add(c.withStyle(ChatFormatting.GRAY)));
+            io.github.soundgoodizerfan.feedback.weapon.GunSpec.of(stack)
+                    .flatMap(io.github.soundgoodizerfan.feedback.weapon.GunTooltip::fittings).ifPresent(tooltip::add);
         }
         for (ModularModifiers.Modifier m : mods) {
             Component line = Component.literal("  ").append(m.line());
@@ -189,28 +187,11 @@ public final class ModularReadings {
                     Readout.number(ModularTuning.WEAR_FACTOR[step] * 100)));
     }
 
-    private static String n(float value) {
-        return Instruments.format(value, Instrument.TRUTH);
-    }
-
     private static Component gloss(String key, Object... args) {
         return Component.literal("  ").append(Component.translatable(key, args)).withStyle(ChatFormatting.DARK_GRAY);
     }
 
-    /** Whether the carried hardness instrument prints figures (an indenter) and not file rungs. */
-    private static boolean fineHardness() {
-        Instrument best = Instruments.reading(net.minecraft.client.Minecraft.getInstance().player, Quantity.HARDNESS);
-        return best != null && best.resolution(Quantity.HARDNESS) <= io.github.soundgoodizerfan.feedback.item.ItemTuning.INDENTER_RESOLUTION;
-    }
-
-    private static String files() {
-        StringBuilder out = new StringBuilder();
-        for (int i = 0; i < ModularTuning.SCRATCH_FILES.length; i++)
-            out.append(i == 0 ? "" : ", ").append(i + 1).append(": ").append(n(ModularTuning.SCRATCH_FILES[i]));
-        return out.toString();
-    }
-
-    /** Which two files the edge falls between: the hardest it is not scratched by, and the softest that scratches it. */
+    /** A file set's print: which two files the edge falls between, the hardest it is not scratched by and the softest that scratches it. */
     private static Component ladder(float hardness) {
         float[] files = ModularTuning.SCRATCH_FILES;
         if (hardness < files[0])

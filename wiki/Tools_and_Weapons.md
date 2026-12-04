@@ -71,7 +71,7 @@ The lock's metal and the prod's metal each set half of a crossbow's durability.
 The time you hold the use key to load a bolt comes from the prod and string, as a bow's draw does: a stiffer prod loads slower and shoots harder, a softer one loads faster and shoots lighter.
 ## What the parts do
 
-Hold the tool and read the words on its tooltip: *head-heavy*, *light in the hand*, *heavy*, *keen*, *blunt*, *brittle*, *soft*, *loose-jointed*, *worn*. Below the words, the tooltip lists every part except the head (or blade) as a line such as "contains Leather Binding (1)", with the count at the end: a pickaxe's handle reads "(2)".
+Hold the tool and read the words on its tooltip: *head-heavy*, *light in the hand*, *heavy*, *keen*, *blunt*, *brittle*, *soft*, *loose-jointed*, *worn*. Hold `Ctrl` and the tooltip lists every part except the head (or blade) as a line such as "contains Leather Binding (1)", with the count at the end: a pickaxe's handle reads "(2)".
 
 - **A heavier head hits harder and swings slower.** Gold is nearly three times iron's weight; a gold pickaxe is slow and hits hard, but gold is soft.
 - **A longer handle reaches further** and puts more strain on the joint.
@@ -118,7 +118,7 @@ A tool or armor piece whose main part is metal can be plated three ways: hung in
 
 ## Measuring
 
-The tooltip gives words. To see a design's numbers *before* you make it, draw it at the [Blueprint Table](Blueprint_Table.md). For numbers on a finished piece, carry a [Balance Scale](Instruments.md#balance-scale) (mass) or a [Scratch File Set](Instruments.md#scratch-file-set) (hardness). The [Impact Pendulum](Instruments.md#impact-pendulum) reports edge toughness and the [Strike Post](Instruments.md#strike-post) reports the Work and damage of a blow.
+The tooltip gives words. To see a design's numbers *before* you make it, draw it at the [Blueprint Table](Blueprint_Table.md). For numbers on a finished piece, [print them on it](Instruments.md#printing-a-reading) with a [Balance Scale](Instruments.md#balance-scale) (mass) or a [Scratch File Set](Instruments.md#scratch-file-set) (hardness). The [Impact Pendulum](Instruments.md#impact-pendulum) reports edge toughness and the [Strike Post](Instruments.md#strike-post) reports the Work and damage of a blow.
 
 ### Forging variants by rhythm
 
@@ -199,7 +199,7 @@ Blades and hammers hit everything in their swept volume, can [parry](Combat.md#p
 
 ### Reading what sets a tool apart
 
-Every modular tool names what sets it apart on one line under its parts. They come from three sources. Words the hand can feel come from the figures: head-heavy, light in the hand, heavy, light, keen, blunt, brittle, soft, loose-jointed. The trait comes from the part's shape or the tool's type: Draw Cut, Flex, Belly, Hack, Cord Cutter, Pierce, Butcher, Line cut, Overhead, Quarry, Timber, Throw, Ice Axe, Piton, Ping!, Vein. The shape is the variant the main part was made in, such as tapered or war hammer. **Hold Shift to read each in full:** a word says which figure decides it, where the line is and which part it comes from; a trait says what it does and what it costs; a shape says how it differs from the standard part. The bench shows a part's trait when you hover it in the list, before you make it.
+Every modular tool names what sets it apart on one line of its tooltip. They come from three sources. Words the hand can feel come from the figures: head-heavy, light in the hand, heavy, light, keen, blunt, brittle, soft, loose-jointed. The trait comes from the part's shape or the tool's type: Draw Cut, Flex, Belly, Hack, Cord Cutter, Pierce, Butcher, Line cut, Overhead, Quarry, Timber, Throw, Ice Axe, Piton, Ping!, Vein. The shape is the variant the main part was made in, such as tapered or war hammer. **Hold `Ctrl` to read each in full:** a word says which figure decides it, where the line is and which part it comes from; a trait says what it does and what it costs; a shape says how it differs from the standard part. The bench shows a part's trait when you hover it in the list, before you make it.
 
 Messages such as a forged part's quality and a Blueprint Table's print status appear as small cards at the bottom right, above your ammo counter if you hold a gun. They fade after a few seconds, and at most three show at once.
 
@@ -212,7 +212,7 @@ Every gun, bow, crossbow, melee weapon (a [hafted tool](Hafted_Tool.md) included
 - **Precise**: a gun's tight cone, a bow's flat flight, or a light, long, hard-edged blade. Bare hands score low, claws higher.
 - **Quiet**: a gun's low report and light weight, a light blade with a dull edge, or a light plate.
 
-Hold Shift to read each word with its percentage.
+Hold `Ctrl` to read each word with its percentage.
 
 ### Shears
 
@@ -232,7 +232,7 @@ Shaped parts come in several shapes, each laid in its own layout or forged to it
 
 A shield is drawn as a vanilla-style shield sized by its face: a buckler is small, a kite shield tall, a tower shield large. The face and grip are tinted by their materials, and a frame in the rim's material runs round the face, thicker for a wider rim (the rim's **rim width** axis, 1 to 3). Raising it shows the vanilla guard pose.
 
-**Shields get hot.** Every blow a shield stops leaves heat in its face, more for a light face than a heavy one, and the heat stacks until the shield has rested (it cools by itself, even in a chest). Fire and lava warm the face towards their own temperature and no further. A hot face is felt: a shield too hot to hold hurts the hand, unless its grip or its face is wood, leather or another thing that does not carry heat, or you wear gloves. Near the temperature its material softens at, the shield holds less of each blow, and past it every blow wears it twice as hard. A metal face takes heat slowly and softens late; a wooden one warms fast but burns its holder less. Shift on the shield's tooltip says where the line is. A harder face takes less wear from each blocked blow and holds full strength closer to its softening heat. A brittle face (low edge toughness) chips under a heavy blow, losing extra points of durability; the Blueprint Table shows the blocked damage a face takes without chipping.
+**Shields get hot.** Every blow a shield stops leaves heat in its face, more for a light face than a heavy one, and the heat stacks until the shield has rested (it cools by itself, even in a chest). Fire and lava warm the face towards their own temperature and no further. A hot face is felt: a shield too hot to hold hurts the hand, unless its grip or its face is wood, leather or another thing that does not carry heat, or you wear gloves. Near the temperature its material softens at, the shield holds less of each blow, and past it every blow wears it twice as hard. A metal face takes heat slowly and softens late; a wooden one warms fast but burns its holder less. A harder face takes less wear from each blocked blow and holds full strength closer to its softening heat. A brittle face (low edge toughness) chips under a heavy blow, losing extra points of durability; the Blueprint Table shows the blocked damage a face takes without chipping.
 
 ## Fittings
 

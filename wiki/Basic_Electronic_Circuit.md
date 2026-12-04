@@ -43,7 +43,7 @@ A circuit with a tube starts **cold**. Cold, it is slow and noisy; as its bulb w
 - **Its tube is warming: still slow and noisy.**
 - **Its tube is cold: slow and noisy until a heater warms it.**
 
-Hold Shift on the tooltip to see what each word means in how far the bulb has come toward its working heat. A [Component Tester](Instruments.md#component-tester) on a tubed circuit also reads its **gain**. Gain brings faint readings within reach of a [Galvanometer](Instruments.md#galvanometer) and lengthens [data links](Data_Connector.md#linking-nodes) that end at a host holding the circuit; a cold tube gives none.
+Hold `Ctrl` on the tooltip to see what each word means in how far the bulb has come toward its working heat. A [Component Tester](Instruments.md#component-tester) on a tubed circuit also reads its **gain**. Gain brings faint readings within reach of a [Galvanometer](Instruments.md#galvanometer) and lengthens [data links](Data_Connector.md#linking-nodes) that end at a host holding the circuit; a cold tube gives none.
 
 A host that has power warms the circuit it holds with the tube's heater and pays for it: an [Electric Controller](Electric_Controller.md#circuit-slot), a [Computer](Electric_Controller.md#circuit-slot), a [Power Cutter](Power_Cutter.md#circuit) and an [Auto Engineer](Auto_Engineer.md#circuit) (circuits built in at the Engineering Table) each draw the heater's current from their line on top of their own. Heat from a fire warms the circuit too. A host with no power, such as the mechanical [Controller](Controller.md#circuit-slot) or a Cat's Whisker Detector, leaves the circuit as warm as its surroundings make it. A heater warms a board only as far as its traces stand, so a tube on a board with poor traces runs short of its best.
 

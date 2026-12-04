@@ -52,6 +52,13 @@ public class PressureGaugeItem extends Item implements Mountable {
         return resolution;
     }
 
+    /** Held against a made item in the other hand: prints a gun's charge pressure and chamber rating on it. */
+    @Override
+    public net.minecraft.world.InteractionResultHolder<net.minecraft.world.item.ItemStack> use(net.minecraft.world.level.Level level,
+            net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand) {
+        return io.github.soundgoodizerfan.feedback.modular.bench.Measured.apply(io.github.soundgoodizerfan.feedback.modular.bench.Measured.Kind.GAUGE, level, player, hand);
+    }
+
     @Override
     public Component label() {
         return Component.translatable("feedback.instrument." + key);

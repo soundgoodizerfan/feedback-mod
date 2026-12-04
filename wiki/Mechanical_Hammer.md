@@ -82,7 +82,7 @@ How hard the hammer hits depends on the seated head, the linkage's **throw** and
 | Short throw | 1/2 of the ceiling |
 | Ceiling (most it can land) | the head's St |
 
-The ceiling is the St on the seated head's tooltip. A heavier or harder head lifts all three; a light or soft one lowers them (see [Hammer](Hammer.md#in-machines)).
+The ceiling is the seated head's blow figure, in St. A heavier or harder head lifts all three; a light or soft one lowers them (see [Hammer](Hammer.md#in-machines)).
 
 - **Long throw**: gentle. Use it for soft metals like copper, where you want to stop at plate.
 - **Short throw**: four times harder. It overshoots soft metals, but you need it for harder ones: iron (8) and cast iron (20).
