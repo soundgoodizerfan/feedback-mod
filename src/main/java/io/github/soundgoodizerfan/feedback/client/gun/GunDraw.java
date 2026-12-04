@@ -1456,7 +1456,7 @@ final class GunDraw {
             tube(m, y, 0.875f, ze, ze + 1f, Tile.METAL);
             m.box(-0.25f, y + 0.375f, (zs + ze) / 2 - 0.25f, 0.25f, y + 0.75f, (zs + ze) / 2 + 0.25f, Tile.KNURL);
             if (m.sighted)
-                scopeView(m, v, y, ze, lamp);
+                scopeView(m, v, y, lamp);
             else // the objective's glass, seen from outside
                 m.pane(-0.75f, y - 0.75f, zs - 1f, 0.75f, y + 0.75f, zs - 0.9375f, 0x4096C8FF, false);
         } else if (v.variant("S").equals("rangefinder")) {
@@ -1483,20 +1483,18 @@ final class GunDraw {
     }
 
     /**
-     * Looking through a scope: a dark plate behind the eyepiece frames the lens window (the lens image,
-     * {@link GunLens}), with the reticle across it. Until the first lens frame is ready the window is dark.
+     * Looking through a scope: the lens window (the lens image, {@link GunLens}) fills the eyepiece tube,
+     * with the reticle across it; round the tube the world shows at the ordinary field of view. Until the
+     * first lens frame is ready the window is dark.
      */
-    private static void scopeView(GunMesh m, GunView v, float y, float ze, int lamp) {
-        float h = v.lensHalf(), zl = v.lensZ(), pz = ze + 1f, big = 4f;
-        m.colour(0xFF121212);
-        m.box(-big, y + h, pz, big, y + big, pz + 0.25f, Tile.METAL);
-        m.box(-big, y - big, pz, big, y - h, pz + 0.25f, Tile.METAL);
-        m.box(-big, y - h, pz, -h, y + h, pz + 0.25f, Tile.METAL);
-        m.box(h, y - h, pz, big, y + h, pz + 0.25f, Tile.METAL);
+    private static void scopeView(GunMesh m, GunView v, float y, int lamp) {
+        float h = v.lensHalf(), zl = v.lensZ();
         if (GunLens.ready())
             m.lens(-h, y - h, h, y + h, zl);
-        else
+        else {
+            m.colour(0xFF121212);
             m.box(-h, y - h, zl, h, y + h, zl + 0.0625f, Tile.METAL);
+        }
         // Fine hairlines on the lens, lit when the scope has an illuminated reticle.
         float zr = zl + 0.09375f, t = 0.015625f;
         if (v.has("e")) {

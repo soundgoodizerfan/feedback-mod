@@ -7,7 +7,6 @@ import com.mojang.blaze3d.pipeline.TextureTarget;
 import com.mojang.blaze3d.platform.GlStateManager;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.weapon.GunItem;
-import io.github.soundgoodizerfan.feedback.weapon.GunSpec;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.resources.ResourceLocation;
@@ -75,13 +74,13 @@ public final class GunLens {
         if (player == null || mc.level == null || pass || aim < ON || !mc.options.getCameraType().isFirstPerson())
             return;
         var held = player.getMainHandItem();
-        if (!hasScope(held))
-            return;
-        GunSpec spec = GunSpec.of(held).orElse(null);
-        if (spec == null)
+        if (!hasScope(held) || !(held.getItem() instanceof GunItem gun) || !gun.mechanism().built(held))
             return;
         GunView v = GunView.of(held);
-        passFov = Math.max(1.0, v.lensAngle() * spec.sight().fov());
+        passFov = Math.max(1.0, v.lensAngle() * gun.mechanism().sightZoom(held));
+        if (!fresh)
+            Feedback.LOGGER.debug("Scope lens up: window {} deg, pass fov {} deg, screen fov {}", v.lensAngle(), passFov,
+                    mc.options.fov().get());
         draw(mc, event);
     }
 
