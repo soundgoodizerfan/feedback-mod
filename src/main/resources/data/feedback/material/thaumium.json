@@ -99,7 +99,7 @@
       "thaumaturge:thaumium_boots"
     ]
   },
-  "attuning_elements": {"ember": [35, 35], "brine": [35, 35], "loam": [35, 35], "zephyr": [35, 35], "fulgur": [35, 35], "anima": [35, 35], "moros": [35, 35]},
+  "attuning_elements": {"ember": 0, "brine": 0, "loam": 0, "zephyr": 0, "fulgur": 0, "anima": 0, "moros": 0},
   "attuning": {
     "temperature": 700,
     "lock": 520,

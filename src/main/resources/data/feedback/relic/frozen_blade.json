@@ -51,36 +51,7 @@
   },
   "ampacity": 0.3,
   "corrosion_resistance": 0.9,
-  "attuning_elements": {
-    "ember": [
-      5,
-      5
-    ],
-    "brine": [
-      40,
-      10
-    ],
-    "loam": [
-      5,
-      5
-    ],
-    "zephyr": [
-      5,
-      5
-    ],
-    "fulgur": [
-      5,
-      5
-    ],
-    "anima": [
-      5,
-      5
-    ],
-    "moros": [
-      20,
-      20
-    ]
-  },
+  "attuning_elements": {"ember": 0, "brine": 60, "loam": 0, "zephyr": 0, "fulgur": 0, "anima": 0, "moros": 0},
   "perks": {
     "chill": 1
   },

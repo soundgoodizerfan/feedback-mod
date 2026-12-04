@@ -41,7 +41,7 @@
     "mosaic": "minecraft:bamboo_mosaic",
     "scaffolding": "minecraft:scaffolding"
   },
-  "attuning_elements": {"ember": [15, 15], "brine": [15, 15], "loam": [15, 15], "zephyr": [45, 15], "fulgur": [15, 15], "anima": [40, 15], "moros": [15, 15]},
+  "attuning_elements": {"ember": 0, "brine": 0, "loam": 0, "zephyr": 60, "fulgur": 0, "anima": 50, "moros": 0},
   "exclude": [
     "paper_case"
   ],

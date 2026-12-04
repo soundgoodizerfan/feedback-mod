@@ -262,13 +262,21 @@ public final class AttunementField {
      * remainder at this material's derived figure; else the figure derived from its properties.
      */
     public static int capacity(Material material, AttunementElement element, boolean mirror, Map<ResourceLocation, Material> materials) {
+        return material.nullElements().contains(element) ? 0 : side(lean(material, element, materials), mirror);
+    }
+
+    /**
+     * Where {@code material} stands on a pair, -1 (wholly the mirror) to 1 (wholly the element), 0 the middle that takes both alike:
+     * the file's figure if it states the element; else, if a constituent of its composition states it, the shares of the constituents'
+     * leans (stated or derived, one level deep) with the unlisted remainder at this material's derived one; else derived from its
+     * properties. A null element has no lean and reads 0.
+     */
+    public static float lean(Material material, AttunementElement element, Map<ResourceLocation, Material> materials) {
         if (material.nullElements().contains(element))
-            return 0;
-        Material.Held stated = material.attuningElements().get(element);
-        if (stated != null)
-            return stated.of(mirror);
+            return 0f;
         Map<ResourceLocation, Float> composition = material.composition();
-        if (composition.keySet().stream().map(materials::get).anyMatch(m -> m != null && m.attuningElements().containsKey(element))) {
+        if (!material.attuningElements().containsKey(element)
+                && composition.keySet().stream().map(materials::get).anyMatch(m -> m != null && m.attuningElements().containsKey(element))) {
             float total = 0f;
             for (float share : composition.values())
                 total += share;
@@ -280,49 +288,56 @@ public final class AttunementField {
                 if (part == null)
                     continue;
                 float share = e.getValue() * scale;
-                sum += share * own(part, element, mirror);
+                sum += share * ownLean(part, element);
                 listed += share;
             }
-            return Math.round(sum + Math.max(0f, 1f - listed) * derived(material, element, mirror));
+            return sum + Math.max(0f, 1f - listed) * derived(material, element);
         }
-        return derived(material, element, mirror);
+        return ownLean(material, element);
     }
 
-    /** What {@code m} holds by its own file alone, no composition: nothing of a null element, else the stated figure, else the derived one. */
-    public static int own(Material m, AttunementElement element, boolean mirror) {
+    /** {@link #lean} by the material's own file alone, no composition. */
+    public static float ownLean(Material m, AttunementElement element) {
         if (m.nullElements().contains(element))
-            return 0;
-        Material.Held held = m.attuningElements().get(element);
-        return held != null ? held.of(mirror) : derived(m, element, mirror);
+            return 0f;
+        Integer stated = m.attuningElements().get(element);
+        return stated != null ? stated / 100f : derived(m, element);
     }
 
-    /** The capacity a material's own figures give, within {@code ATTUNE_DERIVED_MIN..MAX}. A missing figure's term is nothing. */
-    private static int derived(Material m, AttunementElement element, boolean mirror) {
+    /** {@link #capacity} by the material's own file alone, no composition. */
+    public static int own(Material m, AttunementElement element, boolean mirror) {
+        return m.nullElements().contains(element) ? 0 : side(ownLean(m, element), mirror);
+    }
+
+    /** What a lean holds of one side: the middle's figure, raised toward its own side and lowered toward the other. */
+    private static int side(float lean, boolean mirror) {
+        int held = Math.round(ModularTuning.ATTUNE_CAP_MIDDLE + ModularTuning.ATTUNE_CAP_SPAN * (mirror ? -lean : lean));
+        return Math.max(ModularTuning.ATTUNE_DERIVED_MIN, Math.min(ModularTuning.ATTUNE_DERIVED_MAX, held));
+    }
+
+    /** The lean a material's own figures give: what speaks for the element less what speaks for the mirror. A missing figure says nothing. */
+    private static float derived(Material m, AttunementElement element) {
         var thermal = m.thermal();
         var mech = m.mechanical();
         var conductivity = m.electrical().conductivity();
-        float value = switch (element) {
-            case EMBER -> mirror
-                    ? term(ModularTuning.ATTUNE_STASIS_HEAT, thermal.specificHeat().map(Unit::raw).map(v -> v / ModularTuning.ATTUNE_STASIS_SPECIFIC_HEAT))
-                            + term(ModularTuning.ATTUNE_STASIS_LATENT, thermal.latentHeatFusion().map(Unit::raw).map(v -> v / ModularTuning.ATTUNE_STASIS_LATENT_HEAT))
-                    : term(ModularTuning.ATTUNE_EMBER_PLUS, thermal.meltingPoint().map(Unit::raw).map(v -> v / ModularTuning.ATTUNE_EMBER_MELT));
-            case BRINE -> mirror
-                    ? term(ModularTuning.ATTUNE_BRINE_MINUS, mech.friction().map(v -> 1f - v))
-                    : term(ModularTuning.ATTUNE_BRINE_PLUS, m.corrosionResistance());
-            case LOAM -> mirror
-                    ? term(ModularTuning.ATTUNE_LOAM_MINUS, mech.ductility().map(v -> v / ModularTuning.ATTUNE_LOAM_DUCTILITY))
-                    : term(ModularTuning.ATTUNE_LOAM_PLUS_TOUGH, mech.toughness().map(Unit::raw).map(v -> v / ModularTuning.ATTUNE_LOAM_TOUGHNESS))
-                            + term(ModularTuning.ATTUNE_LOAM_PLUS_YIELD, mech.yieldStrength().map(Unit::raw).map(v -> v / ModularTuning.ATTUNE_LOAM_YIELD))
-                            + ModularTuning.ATTUNE_LOAM_PLUS_HARD * share(m.hardness().raw() / ModularTuning.ATTUNE_LOAM_HARDNESS);
-            case ZEPHYR -> mirror ? desmos(m)
-                    : m.density().raw() <= 0f ? 0f : ModularTuning.ATTUNE_ZEPHYR_PLUS * share(1f - m.density().raw() / ModularTuning.ATTUNE_ZEPHYR_LIGHT);
-            case FULGUR -> mirror ? obex(m) : ModularTuning.ATTUNE_FULGUR_PLUS * share(conductivity.orElse(0f));
-            case ANIMA -> mirror
-                    ? ModularTuning.ATTUNE_EIDOLON * m.soul().orElse(0f)
-                    : living(m) ? ModularTuning.ATTUNE_ANIMA_LIVING : ModularTuning.ATTUNE_ANIMA_OTHER;
-            case MOROS -> mirror ? thelema(m) : moros(m);
+        float score = switch (element) {
+            case EMBER -> term(ModularTuning.ATTUNE_EMBER_PLUS, thermal.meltingPoint().map(Unit::raw).map(v -> v / ModularTuning.ATTUNE_EMBER_MELT))
+                    - term(ModularTuning.ATTUNE_STASIS_HEAT, thermal.specificHeat().map(Unit::raw).map(v -> v / ModularTuning.ATTUNE_STASIS_SPECIFIC_HEAT))
+                    - term(ModularTuning.ATTUNE_STASIS_LATENT, thermal.latentHeatFusion().map(Unit::raw).map(v -> v / ModularTuning.ATTUNE_STASIS_LATENT_HEAT));
+            case BRINE -> term(ModularTuning.ATTUNE_BRINE_PLUS, m.corrosionResistance())
+                    - term(ModularTuning.ATTUNE_BRINE_MINUS, mech.friction().map(v -> 1f - v));
+            case LOAM -> term(ModularTuning.ATTUNE_LOAM_PLUS_TOUGH, mech.toughness().map(Unit::raw).map(v -> v / ModularTuning.ATTUNE_LOAM_TOUGHNESS))
+                    + term(ModularTuning.ATTUNE_LOAM_PLUS_YIELD, mech.yieldStrength().map(Unit::raw).map(v -> v / ModularTuning.ATTUNE_LOAM_YIELD))
+                    + ModularTuning.ATTUNE_LOAM_PLUS_HARD * share(m.hardness().raw() / ModularTuning.ATTUNE_LOAM_HARDNESS)
+                    - term(ModularTuning.ATTUNE_LOAM_MINUS, mech.ductility().map(v -> v / ModularTuning.ATTUNE_LOAM_DUCTILITY));
+            case ZEPHYR -> (m.density().raw() <= 0f ? 0f : ModularTuning.ATTUNE_ZEPHYR_PLUS * share(1f - m.density().raw() / ModularTuning.ATTUNE_ZEPHYR_LIGHT))
+                    - desmos(m);
+            case FULGUR -> ModularTuning.ATTUNE_FULGUR_PLUS * share(conductivity.orElse(0f)) - obex(m);
+            case ANIMA -> (living(m) ? ModularTuning.ATTUNE_ANIMA_LIVING : 0f) - ModularTuning.ATTUNE_EIDOLON * m.soul().orElse(0f);
+            // An emitter's will is not argued with by how it weathers.
+            case MOROS -> (m.radioactivity().map(r -> r.raw() > 0f).orElse(false) ? 0f : decay(m)) - thelema(m);
         };
-        return Math.max(ModularTuning.ATTUNE_DERIVED_MIN, Math.min(ModularTuning.ATTUNE_DERIVED_MAX, Math.round(value)));
+        return Math.max(-1f, Math.min(1f, score / ModularTuning.ATTUNE_SCORE_FULL));
     }
 
     private static float desmos(Material m) {
@@ -338,7 +353,8 @@ public final class AttunementField {
                 .orElseGet(() -> m.electrical().conductivity().map(c -> ModularTuning.ATTUNE_OBEX_UNRATED * (1f - share(c))).orElse(0f));
     }
 
-    private static float moros(Material m) {
+    /** How far a material's own make speaks for Moros: it corrodes, runs as grains, lets things in. Also what makes a store of experience leak. */
+    public static float decay(Material m) {
         return term(ModularTuning.ATTUNE_MOROS_CORRODES, m.corrosionResistance().map(r -> 1f - r))
                 + (m.kind().orElse(null) == Material.Kind.GRANULAR ? ModularTuning.ATTUNE_MOROS_GRANULAR : 0f)
                 + (m.traits().contains(Material.Trait.POROUS) ? ModularTuning.ATTUNE_MOROS_POROUS : 0f);
@@ -365,12 +381,12 @@ public final class AttunementField {
         return m.manaFlow().orElseGet(() -> meanCapacity(m, materials));
     }
 
-    /** The mean capacity over both sides of every element. */
+    /** How strongly a material leans at all, on the mana figures' scale: from the mean distance from the middle over every pair, a null one counting as none. */
     public static float meanCapacity(Material m, Map<ResourceLocation, Material> materials) {
         float total = 0f;
         for (AttunementElement element : AttunementElement.values())
-            total += Math.abs(capacity(m, element, false, materials)) + Math.abs(capacity(m, element, true, materials));
-        return total / (2 * AttunementElement.values().length);
+            total += Math.abs(lean(m, element, materials));
+        return ModularTuning.MANA_DERIVED_BASE + ModularTuning.MANA_DERIVED_SPAN * total / AttunementElement.values().length;
     }
 
     private static float share(float ratio) {

@@ -44,7 +44,7 @@ public final class MagicGear {
 
     /** A school gains this much power per point of its element's capacity above the floor. */
     private static final double SCHOOL_PER_POINT = 0.004;
-    private static final int SCHOOL_FLOOR = 15;
+    private static final int SCHOOL_FLOOR = 25;
 
     /** The mean capacity of a page material over every side of every element that gives the fewest slots, and the one that gives the most. */
     private static final float PAGE_MEAN_LOW = 10f, PAGE_MEAN_HIGH = 30f;
@@ -132,6 +132,11 @@ public final class MagicGear {
             if (over > 0)
                 add(into, power(school), over * SCHOOL_PER_POINT * share);
         }
+    }
+
+    /** Whether {@code material} leans far enough toward {@code school}'s side to lend it any power. */
+    public static boolean lends(Material material, String school, Map<ResourceLocation, Material> materials) {
+        return capacity(material, school, materials) > SCHOOL_FLOOR;
     }
 
     /** The school {@code material} conducts best: the one whose element side it holds most of, the first listed on a tie. */

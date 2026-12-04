@@ -1,5 +1,5 @@
 {
-  "attuning_elements": {"ember": [10, 10], "brine": [10, 10], "loam": [10, 10], "zephyr": [10, 10], "fulgur": [10, 10], "anima": [45, 10], "moros": [10, 20]},
+  "attuning_elements": {"ember": 0, "brine": 0, "loam": 0, "zephyr": 0, "fulgur": 0, "anima": 70, "moros": -50},
   "stores_xp": true,
   "kind": "fungus",
   "traits": [

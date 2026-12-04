@@ -54,7 +54,7 @@
     "ingot": "cataclysm:witherite_ingot",
     "block": "cataclysm:witherite_block"
   },
-  "attuning_elements": {"ember": [5, 5], "brine": [5, 5], "loam": [35, 5], "zephyr": [5, 5], "fulgur": [45, 5], "anima": [5, 65], "moros": [5, 5]},
+  "attuning_elements": {"ember": 0, "brine": 0, "loam": 60, "zephyr": 0, "fulgur": 80, "anima": -100, "moros": 0},
   "attuning": {
     "temperature": 1100,
     "lock": 792,

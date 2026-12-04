@@ -129,7 +129,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
                        Molten molten, Separation separation, Optional<Float> ampacity,
                        Optional<Float> corrosionResistance, Optional<Combustion> combustion,
                        Electrical electrical, Map<ResourceLocation, Float> composition,
-                       Map<AttunementElement, Held> attuningElements, Optional<Integer> color,
+                       Map<AttunementElement, Integer> attuningElements, Optional<Integer> color,
                        Map<Perk, Integer> perks, Optional<Attuning> attunement, Optional<Food> food,
                        Map<ResourceLocation, Float> bears, Optional<Ru> radioactivity, Optional<Catalyst> catalyst,
                        Optional<Potion> potion, boolean storesXp,
@@ -214,13 +214,11 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
     public Optional<XpCapacity> xpStore() {
         if (!storesXp && kind.orElse(null) != Kind.CRYSTAL)
             return Optional.empty();
-        int thelema = AttunementField.own(this, AttunementElement.MOROS, true);
-        if (thelema <= 0)
+        int top = Math.round(ModularTuning.XP_TOP_AT_FULL * Math.max(0f, -AttunementField.ownLean(this, AttunementElement.MOROS)));
+        if (top <= 0)
             return Optional.empty();
-        float conductance = ModularTuning.XP_CONDUCTANCE_PER_FULGUR * AttunementField.own(this, AttunementElement.FULGUR, false);
-        float leak = Math.max(0f, Math.min(ModularTuning.XP_LEAK_MOST,
-                ModularTuning.XP_LEAK_PER_MOROS * (AttunementField.own(this, AttunementElement.MOROS, false) - thelema)));
-        return Optional.of(new XpCapacity(thelema, ModularTuning.XP_CAPACITANCE_PER_THELEMA * thelema, conductance, leak));
+        float leak = Math.max(0f, Math.min(ModularTuning.XP_LEAK_MOST, ModularTuning.XP_LEAK_PER_MOROS * (AttunementField.decay(this) - top)));
+        return Optional.of(new XpCapacity(top, ModularTuning.XP_CAPACITANCE_PER_THELEMA * top, ModularTuning.XP_CONDUCTANCE_PER_FULGUR * AttunementField.own(this, AttunementElement.FULGUR, false), leak));
     }
 
     /**
@@ -964,10 +962,10 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
      * @param manaCapacity how much mana a magic part of it holds (a spellbook cover), on the attunement capacities' scale; absent, the mean of
      *                     those capacities ({@code AttunementField.manaCapacity}).
      * @param manaFlow how fast it passes mana (a spellbook clasp, a staff rod), on the same scale; absent as {@code manaCapacity}.
-     * @param attuningElements what a part of it holds of each element's attunements, + and - ({@code AttunementField.capacity});
+     * @param attuningElements where it leans on each element's pair, -100 (wholly the mirror) to 100 ({@code AttunementField.lean});
      *                       an element not listed is derived from the other figures.
      */
-    private record Tail(Electrical electrical, Map<ResourceLocation, Float> composition, Map<AttunementElement, Held> attuningElements,
+    private record Tail(Electrical electrical, Map<ResourceLocation, Float> composition, Map<AttunementElement, Integer> attuningElements,
                         Magic magic, Optional<Integer> color,
                         Map<Perk, Integer> perks, Optional<Attuning> attunement, Optional<Food> food,
                         Map<ResourceLocation, Float> bears, Optional<Ru> radioactivity, Optional<Catalyst> catalyst, Optional<Potion> potion, boolean storesXp,
@@ -992,7 +990,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         static final com.mojang.serialization.MapCodec<Tail> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
                 Electrical.CODEC.optionalFieldOf("electrical", Electrical.NONE).forGetter(Tail::electrical),
                 Codec.unboundedMap(ResourceLocation.CODEC, Codec.FLOAT).optionalFieldOf("composition", Map.of()).forGetter(Tail::composition),
-                Codec.unboundedMap(AttunementElement.CODEC, Held.CODEC).optionalFieldOf("attuning_elements", Map.of()).forGetter(Tail::attuningElements),
+                Codec.unboundedMap(AttunementElement.CODEC, Codec.intRange(-100, 100)).optionalFieldOf("attuning_elements", Map.of()).forGetter(Tail::attuningElements),
                 Magic.CODEC.forGetter(Tail::magic),
                 HEX.optionalFieldOf("color").forGetter(Tail::color),
                 Codec.unboundedMap(Perk.CODEC, Codec.intRange(1, 5)).optionalFieldOf("perks", Map.of()).forGetter(Tail::perks),
@@ -1163,17 +1161,6 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
                 Codec.floatRange(1f, 40f).fieldOf("lag").forGetter(Attuning::lag),
                 Codec.BOOL.optionalFieldOf("cold", false).forGetter(Attuning::cold)
         ).apply(instance, Attuning::new));
-    }
-
-    /** The stated capacities of one element, written {@code [plus, minus]}. */
-    public record Held(int plus, int minus) {
-        static final Codec<Held> CODEC = Codec.intRange(0, Integer.MAX_VALUE).listOf().comapFlatMap(
-                l -> l.size() == 2 ? DataResult.success(new Held(l.get(0), l.get(1))) : DataResult.error(() -> "not [plus, minus]: " + l),
-                h -> List.of(h.plus(), h.minus()));
-
-        public int of(boolean mirror) {
-            return mirror ? minus : plus;
-        }
     }
 
     /**

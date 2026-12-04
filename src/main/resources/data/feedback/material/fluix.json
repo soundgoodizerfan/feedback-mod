@@ -37,7 +37,7 @@
     "gem": ["#c:gems/fluix"],
     "dust": ["#c:dusts/fluix"]
   },
-  "attuning_elements": {"ember": [5, 5], "brine": [5, 5], "loam": [5, 5], "zephyr": [5, 5], "fulgur": [45, 30], "anima": [5, 5], "moros": [40, 5]},
+  "attuning_elements": {"ember": 0, "brine": 0, "loam": 0, "zephyr": 0, "fulgur": 30, "anima": 0, "moros": 70},
   "electrical": {
     "insulation": "hv",
     "piezo_coupling": 0.7,

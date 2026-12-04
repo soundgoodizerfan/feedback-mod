@@ -55,36 +55,7 @@
     "nugget": "botania:manasteel_nugget",
     "block": "botania:manasteel_block"
   },
-  "attuning_elements": {
-    "ember": [
-      5,
-      5
-    ],
-    "brine": [
-      10,
-      5
-    ],
-    "loam": [
-      5,
-      5
-    ],
-    "zephyr": [
-      15,
-      5
-    ],
-    "fulgur": [
-      40,
-      10
-    ],
-    "anima": [
-      70,
-      10
-    ],
-    "moros": [
-      5,
-      5
-    ]
-  },
+  "attuning_elements": {"ember": 0, "brine": 10, "loam": 0, "zephyr": 20, "fulgur": 60, "anima": 100, "moros": 0},
   "attuning": {
     "temperature": 725,
     "lock": 507,

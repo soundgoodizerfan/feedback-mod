@@ -78,7 +78,7 @@
     "regeneration_temperature": 450,
     "sinter_temperature": 900
   },
-  "attuning_elements": {"ember": [15, 15], "brine": [15, 15], "loam": [40, 15], "zephyr": [15, 25], "fulgur": [30, 35], "anima": [15, 15], "moros": [15, 15]},
+  "attuning_elements": {"ember": 0, "brine": 0, "loam": 50, "zephyr": -20, "fulgur": -10, "anima": 0, "moros": 0},
   "attuning": {
     "temperature": 650,
     "lock": 450,

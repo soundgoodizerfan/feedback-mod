@@ -54,36 +54,7 @@
     "ingot": "goety:cursed_ingot",
     "block": "goety:cursed_metal_block"
   },
-  "attuning_elements": {
-    "ember": [
-      5,
-      5
-    ],
-    "brine": [
-      5,
-      5
-    ],
-    "loam": [
-      10,
-      5
-    ],
-    "zephyr": [
-      5,
-      5
-    ],
-    "fulgur": [
-      5,
-      5
-    ],
-    "anima": [
-      20,
-      40
-    ],
-    "moros": [
-      45,
-      60
-    ]
-  },
+  "attuning_elements": {"ember": 0, "brine": 0, "loam": 10, "zephyr": 0, "fulgur": 0, "anima": -40, "moros": -30},
   "attuning": {
     "temperature": 652,
     "lock": 576,

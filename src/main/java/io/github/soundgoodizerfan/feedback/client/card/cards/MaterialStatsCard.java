@@ -8,9 +8,6 @@ import io.github.soundgoodizerfan.feedback.client.card.CardView;
 import io.github.soundgoodizerfan.feedback.client.tooltip.Readout;
 import io.github.soundgoodizerfan.feedback.core.unit.Unit;
 import io.github.soundgoodizerfan.feedback.core.unit.Units;
-import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementElement;
-import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementField;
-import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.registry.FItems;
 import java.util.ArrayList;
@@ -29,14 +26,8 @@ import net.minecraft.world.item.ItemStack;
  * rolled up. The slot is every item made of it (a "uses" lookup on any of them lands here); a
  * stat the file leaves out is left off the card.
  */
-public record MaterialStatsCard(ResourceLocation id, Material material, boolean attuning) implements CardView {
+public record MaterialStatsCard(ResourceLocation id, Material material) implements CardView {
 
-
-
-    /**
-     * One material's card: its stats, or ({@code attuning}) the second card of what it holds of each element. Equality is the record's, so
-     * a republish of an unchanged table keeps its cards.
-     */
 
 
     private static final int WIDTH = 168, HEIGHT = 220, ROWS_TOP = 28, ROW_HEIGHT = 9, MAX_ROWS = 21;
@@ -46,26 +37,15 @@ public record MaterialStatsCard(ResourceLocation id, Material material, boolean 
     public static List<MaterialStatsCard> cards(Map<ResourceLocation, Material> materials) {
         List<MaterialStatsCard> out = new ArrayList<>();
         materials.forEach((id, m) -> {
-            if (!m.shownStacks(id).isEmpty()) {
-                out.add(new MaterialStatsCard(id, m, false));
-                out.add(new MaterialStatsCard(id, m, true));
-            }
+            if (!m.shownStacks(id).isEmpty())
+                out.add(new MaterialStatsCard(id, m));
         });
         return out;
     }
 
     /** The rows {@code card} shows. */
     private static List<String[]> shown(MaterialStatsCard card) {
-        if (!card.attuning())
-            return rows(card.material()).stream().limit(MAX_ROWS).toList();
-        var materials = ClientMaterials.get();
-        List<String[]> rows = new ArrayList<>();
-        for (AttunementElement element : AttunementElement.values())
-            rows.add(new String[] {"attuning_" + element.getSerializedName(), card.material().nullElements().contains(element)
-                    ? Component.translatable("feedback.jei.material.attuning_null").getString()
-                    : AttunementField.capacity(card.material(), element, false, materials)
-                            + " / " + AttunementField.capacity(card.material(), element, true, materials)});
-        return rows;
+        return rows(card.material()).stream().limit(MAX_ROWS).toList();
     }
 
     private static void add(List<String[]> rows, String key, Optional<? extends Unit> unit) {

@@ -27,6 +27,7 @@ public final class CardKinds {
             Map.entry("feedback:soldering", () -> SolderingCard.cards(ClientMaterials.get())),
             Map.entry("feedback:circuit_chain", () -> CircuitChainCard.cards(ClientMaterials.get())),
             Map.entry("feedback:material_stats", () -> MaterialStatsCard.cards(ClientMaterials.get())),
+            Map.entry("feedback:magic_stats", () -> MagicStatsCard.cards(ClientMaterials.get())),
             Map.entry("feedback:brewing_ingredient", () -> BrewingIngredientCard.cards(ClientMaterials.get())),
             Map.entry("feedback:separation", () -> SeparationCard.cards(ClientMaterials.get())),
             Map.entry("feedback:mined", () -> MinedCard.cards(ClientMaterials.get())),

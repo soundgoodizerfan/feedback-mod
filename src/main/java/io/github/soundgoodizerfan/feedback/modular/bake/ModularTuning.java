@@ -957,7 +957,15 @@ public final class ModularTuning {
     /** Share of a written level that crosses to a touching part when both carry the element perfectly. */
     public static final float ATTUNE_LEAK_SHARE = 0.5f;
     /** The band a derived capacity is held to, and the capacity a part tooltip lists without Shift. */
-    public static final int ATTUNE_DERIVED_MIN = 10, ATTUNE_DERIVED_MAX = 40, ATTUNE_LISTED = 30;
+    public static final int ATTUNE_DERIVED_MIN = 10, ATTUNE_DERIVED_MAX = 55, ATTUNE_LISTED = 35;
+    /** What a side holds at the middle of its pair, and what a full lean adds or takes. */
+    public static final float ATTUNE_CAP_MIDDLE = 25f, ATTUNE_CAP_SPAN = 30f;
+    /** The difference between a material's two derived scores that is a full lean. */
+    public static final float ATTUNE_SCORE_FULL = 40f;
+    /** Mana figures of a material that leans nowhere, and what leaning fully on every pair adds. */
+    public static final float MANA_DERIVED_BASE = 10f, MANA_DERIVED_SPAN = 40f;
+    /** The experience level a material wholly Thelema's stores to. */
+    public static final float XP_TOP_AT_FULL = 40f;
     /** Resolved designs kept before the cache is dropped. */
     public static final int ATTUNE_CACHE_MAX = 4096;
     /** Derived capacities: each scale times a figure over its reference (the ratio held to 0..1). */
@@ -972,7 +980,7 @@ public final class ModularTuning {
     /** Obex: full at a trunk insulation, each band below it less; a conductor with no insulation rating holds only this much at no conductivity. */
     public static final float ATTUNE_OBEX = 40f, ATTUNE_OBEX_LV = 0.6f, ATTUNE_OBEX_PER_BAND = 0.1f, ATTUNE_OBEX_UNRATED = 15f;
     public static final float ATTUNE_FULGUR_PLUS = 40f;
-    public static final float ATTUNE_ANIMA_LIVING = 40f, ATTUNE_ANIMA_OTHER = 5f, ATTUNE_EIDOLON = 40f;
+    public static final float ATTUNE_ANIMA_LIVING = 40f, ATTUNE_EIDOLON = 40f;
     /** Moros: what corrodes away, and loose or porous stuff that settles and breaks down. */
     public static final float ATTUNE_MOROS_CORRODES = 35f, ATTUNE_MOROS_GRANULAR = 30f, ATTUNE_MOROS_POROUS = 8f;
     /** Thelema of a radioactive material: this much for emitting at all, plus up to this much more at the full dose rate, Ru. */
@@ -986,7 +994,7 @@ public final class ModularTuning {
     public static final float WARD_PER_PIECE = 0.075f, WARD_MOST = 0.3f;
     /** Written damage ward: share taken off per level, the most all levels take, and the capacity an offering needs to research one. */
     public static final float WRITTEN_WARD_PER_LEVEL = 0.05f, WRITTEN_WARD_MOST = 0.6f;
-    public static final int WARD_OFFER_MIN = 30;
+    public static final int WARD_OFFER_MIN = 40;
     /** What carries a leak: thermal conductivity of full carry (copper's), and glass's carry of Moros against a crystal's 1. */
     public static final float ATTUNE_CARRY_THERMAL = 0.1f, ATTUNE_CARRY_GLASS = 0.7f;
     /** Rites: the power count that is a fully fitted room (vanilla's best is 15), the share of the XP cost it takes off, how much wider it makes the word's band, and the quality a found or bought rite carries. */
