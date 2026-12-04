@@ -102,16 +102,9 @@ public final class MagicGear {
         return figure.equals("page_slots") ? mostSlots(material, materials) : Float.MAX_VALUE;
     }
 
-    /** The most spell slots pages of {@code material} hold: by the mean of its attunement capacity over every side of every element. */
+    /** The most spell slots pages of {@code material} hold: by how strongly it leans over the element pairs ({@link AttunementField#meanCapacity}). */
     public static int mostSlots(Material material, Map<ResourceLocation, Material> materials) {
-        float total = 0;
-        int sides = 0;
-        for (AttunementElement element : AttunementElement.values())
-            for (boolean mirror : new boolean[]{false, true}) {
-                total += AttunementField.capacity(material, element, mirror, materials);
-                sides++;
-            }
-        float t = (total / sides - PAGE_MEAN_LOW) / (PAGE_MEAN_HIGH - PAGE_MEAN_LOW);
+        float t = (AttunementField.meanCapacity(material, materials) - PAGE_MEAN_LOW) / (PAGE_MEAN_HIGH - PAGE_MEAN_LOW);
         return Math.max(SLOTS_LOW, Math.min(SLOTS_HIGH, Math.round(SLOTS_LOW + t * (SLOTS_HIGH - SLOTS_LOW))));
     }
 
