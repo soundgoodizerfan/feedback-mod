@@ -264,6 +264,11 @@ public class ResearchTableScreen extends SkinnedScreen<ResearchTableMenu> {
             String grade = e.target() < 0.35f ? "modest" : e.target() < 0.65f ? "good" : e.target() < 0.85f ? "fine" : "exceptional";
             Component line = Component.translatable("gui.feedback.research_table.hint.offer", Component.translatable("gui.feedback.research_table.grade." + grade),
                     Component.translatable("gui.feedback.research_table.property." + e.offering().orElse("hardness")));
+            Attunements.Effect written = Researching.variant(e, menu.offering());
+            if (written != e)
+                return Component.translatable("gui.feedback.research_table.hint.variant", Component.translatable("attunement.feedback." + written.id().getPath()));
+            if (Attunements.known().values().stream().anyMatch(v -> v.variantOf().filter(e.id()::equals).isPresent()))
+                line = Component.empty().append(line).append(" ").append(Component.translatable("gui.feedback.research_table.hint.variants"));
             return e.reagent().isEmpty() ? line : Component.empty().append(line).append(" ").append(Component.translatable("gui.feedback.research_table.hint.reagent"));
         }
         int[] v = Researching.volume(menu.index());

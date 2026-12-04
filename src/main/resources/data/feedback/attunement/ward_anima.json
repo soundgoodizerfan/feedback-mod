@@ -1,0 +1,24 @@
+{
+  "aspect": "light",
+  "stages": 1,
+  "element": "anima",
+  "target": 0.45,
+  "band": 0.14,
+  "roles": {
+    "plate": {
+      "kind": "ward_anima_mirror"
+    },
+    "face": {
+      "kind": "ward_anima_mirror"
+    }
+  },
+  "mirror": {
+    "plate": {
+      "kind": "ward_anima"
+    },
+    "face": {
+      "kind": "ward_anima"
+    }
+  },
+  "variant_of": "feedback:ward"
+}

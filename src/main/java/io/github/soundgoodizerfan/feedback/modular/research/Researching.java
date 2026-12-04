@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.OptionalDouble;
 
 import io.github.soundgoodizerfan.feedback.control.computer.ComputerApps;
+import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementField;
 import io.github.soundgoodizerfan.feedback.modular.attunement.Attunements;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
@@ -50,6 +51,7 @@ public final class Researching {
     /** Every attunement, by id: any of them can be researched into a rite, again and again, for a better one. */
     public static List<Attunements.Effect> effects() {
         List<Attunements.Effect> out = new ArrayList<>(Attunements.known().values());
+        out.removeIf(e -> e.variantOf().isPresent());
         out.sort(Comparator.comparing(e -> e.id().toString()));
         return out;
     }
@@ -150,14 +152,58 @@ public final class Researching {
 
     private static final java.util.Map<java.util.Map<ResourceLocation, io.github.soundgoodizerfan.feedback.process.Material>, SolidFigures> SOLIDS = new java.util.IdentityHashMap<>();
 
+    /** What a run on {@code effect} writes with this offering: the effect itself, or the variant its offering picks, and how far over that bar it is, 0 to 1. */
+    private record Pick(Attunements.Effect effect, int ink, float over) {}
+
+    /**
+     * The effect an offering researches. One with variants takes the offering two ways: by the effect's own property, or as a material
+     * that holds a variant's writing side of its element at {@link ModularTuning#WARD_OFFER_MIN} or more. The stronger of the two wins,
+     * the property on a tie.
+     */
+    private static Pick pick(Attunements.Effect effect, ItemStack offering) {
+        float rank = offering.isEmpty() || effect.offering().isEmpty() ? -1f : rank(effect.offering().get(), offering);
+        Pick best = null;
+        if (rank >= effect.target()) {
+            float over = (rank - effect.target()) / Math.max(0.05f, 1f - effect.target());
+            best = new Pick(effect, Math.round(ModularTuning.RESEARCH_OFFER_INK * over), over);
+        }
+        float score = best == null ? -1f : rank;
+        var materials = io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials();
+        var found = offering.isEmpty() ? java.util.Optional.<io.github.soundgoodizerfan.feedback.process.Material.Located>empty()
+                : io.github.soundgoodizerfan.feedback.process.Material.find(materials, offering);
+        if (found.isEmpty())
+            return best;
+        for (Attunements.Effect v : Attunements.known().values()) {
+            if (!v.variantOf().filter(effect.id()::equals).isPresent())
+                continue;
+            for (boolean negative : new boolean[] {false, true}) {
+                if (!v.writes(negative))
+                    continue;
+                int held = AttunementField.capacity(found.get().material(), v.element(), negative, materials);
+                if (held < ModularTuning.WARD_OFFER_MIN)
+                    continue;
+                float span = ModularTuning.ATTUNE_DERIVED_MAX - ModularTuning.ATTUNE_DERIVED_MIN;
+                float mine = Math.min(1f, (held - ModularTuning.ATTUNE_DERIVED_MIN) / span);
+                if (mine > score) {
+                    float over = Math.min(1f, (held - ModularTuning.WARD_OFFER_MIN) / (float) (ModularTuning.ATTUNE_DERIVED_MAX - ModularTuning.WARD_OFFER_MIN));
+                    best = new Pick(v, Math.round(ModularTuning.RESEARCH_OFFER_INK * over), over);
+                    score = mine;
+                }
+            }
+        }
+        return best;
+    }
+
+    /** The attunement a run on {@code effect} with {@code offering} writes onto the rite. */
+    public static Attunements.Effect variant(Attunements.Effect effect, ItemStack offering) {
+        Pick p = pick(effect, offering);
+        return p == null ? effect : p.effect();
+    }
+
     /** The ink an offering earns for {@code effect}: -1 when it does not clear the bar, else 0 to {@link ModularTuning#RESEARCH_OFFER_INK} by how far over it is. */
     public static int offeringInk(Attunements.Effect effect, ItemStack offering) {
-        if (offering.isEmpty() || effect.offering().isEmpty())
-            return -1;
-        float rank = rank(effect.offering().get(), offering);
-        if (rank < 0f || rank < effect.target())
-            return -1;
-        return Math.round(ModularTuning.RESEARCH_OFFER_INK * (rank - effect.target()) / Math.max(0.05f, 1f - effect.target()));
+        Pick p = pick(effect, offering);
+        return p == null ? -1 : p.ink();
     }
 
     /** Whether {@code stack} is a brewed potion carrying the effect's reagent effect, still potent. */
@@ -185,12 +231,8 @@ public final class Researching {
      * the bar (an offering that is only just enough, or none, gives the thickest murk and the most awkward tray), and whether a reagent leans the tray.
      */
     public static RitePurify.Params riteParams(Attunements.Effect effect, ItemStack offering, ItemStack reagent, int ink, net.minecraft.world.level.Level level) {
-        float over = 0f;
-        if (!offering.isEmpty() && effect.offering().isPresent()) {
-            float rank = rank(effect.offering().get(), offering);
-            if (rank >= effect.target())
-                over = (rank - effect.target()) / Math.max(0.05f, 1f - effect.target());
-        }
+        Pick p = pick(effect, offering);
+        float over = p == null ? 0f : p.over();
         int aspect = java.util.Arrays.asList(RitePurify.ELEMENT_NAMES).indexOf(effect.aspect());
         return new RitePurify.Params(Math.max(0, aspect), effect.stages(), 1f - ModularTuning.RITE_OFFER_THIN * over, 1f - over,
                 reagentFits(effect, reagent, level), ink);

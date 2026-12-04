@@ -1,0 +1,17 @@
+{
+  "aspect": "light",
+  "stages": 1,
+  "element": "fulgur",
+  "target": 0.45,
+  "band": 0.14,
+  "roles": {},
+  "mirror": {
+    "plate": {
+      "kind": "ward_fulgur"
+    },
+    "face": {
+      "kind": "ward_fulgur"
+    }
+  },
+  "variant_of": "feedback:ward"
+}

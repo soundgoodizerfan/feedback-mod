@@ -1,0 +1,24 @@
+{
+  "aspect": "light",
+  "stages": 1,
+  "element": "moros",
+  "target": 0.45,
+  "band": 0.14,
+  "roles": {
+    "plate": {
+      "kind": "ward_moros_mirror"
+    },
+    "face": {
+      "kind": "ward_moros_mirror"
+    }
+  },
+  "mirror": {
+    "plate": {
+      "kind": "ward_moros"
+    },
+    "face": {
+      "kind": "ward_moros"
+    }
+  },
+  "variant_of": "feedback:ward"
+}

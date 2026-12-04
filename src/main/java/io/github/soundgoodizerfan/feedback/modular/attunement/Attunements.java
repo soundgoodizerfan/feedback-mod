@@ -68,13 +68,15 @@ public final class Attunements extends SimpleJsonResourceReloadListener {
      * @param stages  how many grids that game is, 1 to 3.
      * @param drawLevel the XP level a run must stand at for a placed machine's active kinds of this effect to draw from it (0: no minimum level, the draw still costs points);
      *                  below it the machine's attunement is quiet, not lost ({@link MachineKinds#draw}).
+     * @param variantOf the effect this one is an offering variant of: never researched by name, the offering picks it ({@code Researching.variant}).
      * @param element which element a level of it loads a part with: + on its own side, - on the mirror ({@link AttunementField}).
      * @param reagent optional potion effect id: a bottle of that potion in the player's inventory is burned for the session and lowers its experience cost
      *                (potions spec 12.4, 14.9).
      */
     public record Effect(ResourceLocation id, float target, float band, Map<String, Behaviour> roles, Map<String, Behaviour> mirror,
             java.util.Optional<ResourceLocation> reagent, boolean starter, java.util.List<ResourceLocation> books, java.util.List<ResourceLocation> mirrorBooks, java.util.Optional<String> offering,
-            String aspect, int stages, float drawLevel, AttunementElement element) {
+            String aspect, int stages, float drawLevel, AttunementElement element,
+            java.util.Optional<ResourceLocation> variantOf) {
         public static final Codec<Effect> CODEC = RecordCodecBuilder.create(i -> i.group(
                 ResourceLocation.CODEC.fieldOf("id").forGetter(Effect::id),
                 Codec.floatRange(0.05f, 1f).fieldOf("target").forGetter(Effect::target),
@@ -91,7 +93,8 @@ public final class Attunements extends SimpleJsonResourceReloadListener {
                         .fieldOf("aspect").forGetter(Effect::aspect),
                 Codec.intRange(1, 3).fieldOf("stages").forGetter(Effect::stages),
                 Codec.floatRange(0f, 60f).optionalFieldOf("draw_level", 0f).forGetter(Effect::drawLevel),
-                AttunementElement.CODEC.fieldOf("element").forGetter(Effect::element)
+                AttunementElement.CODEC.fieldOf("element").forGetter(Effect::element),
+                ResourceLocation.CODEC.optionalFieldOf("variant_of").forGetter(Effect::variantOf)
         ).apply(i, Effect::new));
 
         public String key() {
@@ -100,6 +103,11 @@ public final class Attunements extends SimpleJsonResourceReloadListener {
 
         public boolean hasMirror() {
             return !mirror.isEmpty();
+        }
+
+        /** Whether the side does anything anywhere: a ward variant may have a mirror and nothing on its own side. */
+        public boolean writes(boolean negative) {
+            return !(negative ? mirror : roles).isEmpty();
         }
 
         /** What the effect does on {@code role}, on the mirror side when {@code negative}; null when it does nothing there. */

@@ -1,0 +1,17 @@
+{
+  "aspect": "light",
+  "stages": 1,
+  "element": "zephyr",
+  "target": 0.45,
+  "band": 0.14,
+  "roles": {},
+  "mirror": {
+    "plate": {
+      "kind": "ward_zephyr"
+    },
+    "face": {
+      "kind": "ward_zephyr"
+    }
+  },
+  "variant_of": "feedback:ward"
+}
