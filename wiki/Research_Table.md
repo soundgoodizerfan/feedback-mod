@@ -18,9 +18,23 @@ Some volumes also need volumes of other schools held before they can be research
 
 ### Attunements
 
-The Rites tab lists every attunement, and any of them can be researched again and again. Each attunement is about one material property: hardness, toughness, strength, weight, heat resistance, conduction or heat capacity. Its power sets a bar. The **offering** is any stock of a material, and it must rank at least that far up the property among the solid materials (fluids are not counted); the screen calls the bar modest, good, fine or exceptional. The further the offering is over the bar, the more ink it gives, up to 4 extra. **Mend** is about toughness and asks for an offering in the top tenth of materials by toughness.
+The Rites tab lists the attunements, and any of them can be researched again and again. The [elemental wards](#elemental-wards) are reached through Ward's entry. Each attunement is about one material property: hardness, toughness, strength, weight, heat resistance, conduction or heat capacity. Its power sets a bar. The **offering** is any stock of a material, and it must rank at least that far up the property among the solid materials (fluids are not counted); the screen calls the bar modest, good, fine or exceptional. The further the offering is over the bar, the more ink it gives, up to 4 extra. **Mend** is about toughness and asks for an offering in the top tenth of materials by toughness.
 
 The **reagent** is an optional brewed potion.
+
+### Elemental wards
+
+Ward's entry takes two kinds of offering. One that meets its toughness bar writes **Ward**. A material that holds **30** or more [capacity](Materials.md#attunement-capacity) on a side in the table below writes an [elemental ward](Armor.md#written-wards) rite. When an offering qualifies in more than one way, the one it is strongest in wins. The screen reads *"This offering writes ..."* with the name of the rite. Capacity further over 30 gives more ink, up to 4 extra. A potion of resistance with no qualifying offering writes Ward.
+
+| Material holds 30 or more of | Rite | Wards it can write |
+|---|---|---|
+| Ember or Stasis | Frost Ward | Frost Ward, or Fire Ward with Flip |
+| Oleum | Water Ward | Water Ward, with Flip |
+| Plastos | Nature Ward | Nature Ward, with Flip |
+| Desmos | Wind Ward | Wind Ward, with Flip |
+| Obex | Lightning Ward | Lightning Ward, with Flip |
+| Anima or Eidolon | Soul Ward | Soul Ward, or Life Ward with Flip |
+| Moros or Thelema | Arcane Ward | Arcane Ward, or Decay Ward with Flip |
 
 ### Apps
 
