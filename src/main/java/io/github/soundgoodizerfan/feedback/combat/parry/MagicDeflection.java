@@ -16,7 +16,7 @@ import net.minecraft.world.item.ItemStack;
 /**
  * The deflector bracer's one question: how well does this shell turn a spell? A property, never an item id: the shell's attunement
  * capacity, summed over all fourteen sides of the seven elements ({@link AttunementField#capacity}), measures how much magic can form
- * in the material. A shell where none can ({@code attuning_elements} all 0) turns any {@code #feedback:magic} damage at the full window;
+ * in the material. A shell where none can (null on every pair) turns any {@code #feedback:magic} damage at the full window;
  * a shell that holds {@link ParryTuning#DEFLECT_CAPACITY_CEILING} or more lets the spell take hold and deflects nothing. Between, the
  * window falls off linearly. The strap is not read: it is the rune strap that carries the bracer.
  */
