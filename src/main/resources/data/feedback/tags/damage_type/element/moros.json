@@ -1,5 +1,8 @@
 {
   "values": [
+    "minecraft:wither",
+    "minecraft:wither_skull",
+    "minecraft:dragon_breath",
     {
       "id": "irons_spellbooks:ender_magic",
       "required": false

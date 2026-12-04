@@ -980,7 +980,9 @@ public final class ModularTuning {
     public static final float ATTUNE_THELEMA_CRYSTAL = 15f, ATTUNE_THELEMA_GLASS = 12f;
     /** Experience storage from the elements: capacitance per point of Thelema (the top level is Thelema itself), conductance per point of Fulgur, leak per point of Moros beyond Thelema and its most. */
     public static final float XP_CAPACITANCE_PER_THELEMA = 15f, XP_CONDUCTANCE_PER_FULGUR = 0.2f, XP_LEAK_PER_MOROS = 0.012f, XP_LEAK_MOST = 0.3f;
-    /** Worn protection: the most one armour piece and the whole set take off an elemental spell, and the capacity range of the opposing side that earns it. */
+    /** Share of an emitter's thelema above the floor that willed magic (evocation) can draw on. */
+    public static final float ATTUNE_EVOCATION_FROM_EMITTER = 0.5f;
+    /** Worn protection: what one null-plated armour piece takes off a modded elemental spell, and the most the whole set does. */
     public static final float WARD_PER_PIECE = 0.075f, WARD_MOST = 0.3f;
     /** What carries a leak: thermal conductivity of full carry (copper's), and glass's carry of Moros against a crystal's 1. */
     public static final float ATTUNE_CARRY_THERMAL = 0.1f, ATTUNE_CARRY_GLASS = 0.7f;

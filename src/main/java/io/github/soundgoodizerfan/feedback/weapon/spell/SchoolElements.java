@@ -16,8 +16,8 @@ import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementElement;
 
 /**
  * The one table of which side of which attunement element a school of magic answers to: a bullet's capacity of it sets the power of
- * the spell it carries and the most mana it can take. Keys are {@code <mod>:<school>}; a school not listed answers to moros. Cold is ember's mirror. Nuclear is
- * moros's mirror, thelema: nuclear work is deliberate, concentrated change.
+ * the spell it carries and the most mana it can take. Keys are {@code <mod>:<school>}; a school not listed answers to moros. Cold is ember's mirror. Evocation and nuclear are both moros's mirror,
+ * thelema, and part by {@link SpellSide.Source}: willed magic in general against deliberate nuclear work.
  */
 public final class SchoolElements {
 
@@ -31,12 +31,12 @@ public final class SchoolElements {
             Map.entry("irons_spellbooks:ice", mirror(EMBER)),
             Map.entry("irons_spellbooks:lightning", side(FULGUR)),
             Map.entry("irons_spellbooks:nature", side(LOAM)),
-            Map.entry("irons_spellbooks:evocation", side(ZEPHYR)),
+            Map.entry("irons_spellbooks:evocation", new SpellSide(MOROS, true, SpellSide.Source.WILLED)),
             Map.entry("irons_spellbooks:holy", side(ANIMA)),
             Map.entry("irons_spellbooks:blood", mirror(ANIMA)),
             Map.entry("irons_spellbooks:ender", side(MOROS)),
             Map.entry("irons_spellbooks:eldritch", side(MOROS)),
-            Map.entry("feedback:nuclear", mirror(MOROS)),
+            Map.entry("feedback:nuclear", new SpellSide(MOROS, true, SpellSide.Source.EMITTED)),
             Map.entry("goety:nether", side(EMBER)),
             Map.entry("goety:frost", mirror(EMBER)),
             Map.entry("goety:storm", side(FULGUR)),
@@ -53,11 +53,11 @@ public final class SchoolElements {
             Map.entry("ars_nouveau:air", side(ZEPHYR)));
 
     private static SpellSide side(AttunementElement element) {
-        return new SpellSide(element, false);
+        return new SpellSide(element, false, SpellSide.Source.ANY);
     }
 
     private static SpellSide mirror(AttunementElement element) {
-        return new SpellSide(element, true);
+        return new SpellSide(element, true, SpellSide.Source.ANY);
     }
 
     public static SpellSide of(String school) {
