@@ -1,5 +1,6 @@
 {
   "stores_xp": true,
+  "attuning_elements": {"moros": -25},
   "kind": "organic",
   "traits": [
     "flammable",

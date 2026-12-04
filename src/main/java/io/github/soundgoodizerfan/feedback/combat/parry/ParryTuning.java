@@ -93,7 +93,7 @@ public final class ParryTuning {
      * deflects nothing. Capacity is how much magic a material lets form in it ({@code AttunementField.capacity}); a shell where none can
      * form turns a spell, and the window falls off linearly with the capacity it does hold.
      */
-    public static final int DEFLECT_CAPACITY_CEILING = 280;
+    public static final int DEFLECT_CAPACITY_CEILING = 420;
     /** Wear per deflected spell: the blow's damage times this, on top of {@link #WEAR_CLEAN} (a spell that cannot be turned, a beam, wears more). */
     public static final int DEFLECT_WEAR_PER_DAMAGE = 3;
 

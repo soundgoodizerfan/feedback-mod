@@ -53,5 +53,6 @@
     "ore",
     "deepslate_ore"
   ],
-  "stores_xp": true
+  "stores_xp": true,
+  "attuning_elements": {"moros": -30}
 }
