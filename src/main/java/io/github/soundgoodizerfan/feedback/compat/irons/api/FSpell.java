@@ -31,11 +31,11 @@ import net.minecraft.world.level.Level;
  * <p>Taken from Iron's Spells 'n Spellbooks (All Rights Reserved; addons that use it as a dependency are permitted by its licence): the
  * {@code AbstractSpell} contract and its griefing setting. Rejected: every spell, effect, figure and asset of its own.
  */
-final class FSpell extends AbstractSpell {
+class FSpell extends AbstractSpell {
 
     /** One spell's figures. Powers are the damage of the main blow at level 1 and per level above; mana for a channelled spell is per beat. */
     static final class Spec {
-        private final String id;
+        final String id;
         private final ResourceLocation school;
         private final CastType type;
         private SpellRarity rarity = SpellRarity.COMMON;

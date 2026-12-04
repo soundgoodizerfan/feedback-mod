@@ -46,6 +46,16 @@ class GoetyFocusSpell extends Spell {
     private final int soulCost, castTicks, cooldown;
     private final float damage;
     private final Behaviour behaviour;
+    private List<ResourceKey<Enchantment>> enchantments = List.of();
+
+    /** How much of a cast's reach, width and lasting each step of Goety's Range, Radius and Duration adds. */
+    private static final float PER_RANGE = 0.15f, PER_RADIUS = 0.2f, PER_DURATION = 0.3f;
+
+    /** The focus enchantments this spell reads. */
+    GoetyFocusSpell accepting(List<ResourceKey<Enchantment>> accepted) {
+        enchantments = accepted;
+        return this;
+    }
 
     GoetyFocusSpell(SpellType type, int soulCost, int castTicks, int cooldown, float damage, Behaviour behaviour) {
         this.type = type;
@@ -83,14 +93,16 @@ class GoetyFocusSpell extends Spell {
 
     @Override
     public List<ResourceKey<Enchantment>> acceptedEnchantments() {
-        return List.of();
+        return enchantments;
     }
 
     @Override
     public void SpellResult(ServerLevel level, LivingEntity caster, ItemStack staff, SpellStat stat) {
         int potency = Math.max(0, stat.potency - defaultStats().potency);
         Work work = new Work(level, caster, damage + potency, 1 + POWER_PER_POTENCY * potency,
-                Hazards.source(level, NuclearWorks.MAGIC, caster), level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING));
+                Hazards.source(level, NuclearWorks.MAGIC, caster), level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING))
+                .scaled(scale(PER_RANGE, stat.range - defaultStats().range), scale(PER_RADIUS, stat.radius - defaultStats().radius),
+                        scale(PER_DURATION, stat.duration - defaultStats().duration));
         // The focus is in the wand, or on a spell gun; what the spell writes on it must stay there.
         boolean gun = SpellGuns.holds(staff);
         ItemStack focus = gun ? SpellGuns.focus(staff) : staff.getItem() instanceof IWand ? IWand.getFocus(staff) : staff;
@@ -100,6 +112,10 @@ class GoetyFocusSpell extends Spell {
         else if (staff.getItem() instanceof IWand)
             // A wand hands out a copy of its focus: put it back.
             SoulUsingItemHandler.get(staff).setStackInSlot(0, focus);
+    }
+
+    private static float scale(float each, double steps) {
+        return (float) Math.max(0.25, 1 + each * steps);
     }
 
     /** A focus held down, acting every few ticks for as long as the souls last. */

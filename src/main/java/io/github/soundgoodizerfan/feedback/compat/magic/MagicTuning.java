@@ -26,12 +26,26 @@ public final class MagicTuning {
     public static final int CHAIN_JUMPS = 4;
     public static final float CHAIN_GROWTH = 1.25f, CHAIN_REACH = 7f;
     public static final float BOMB_BLAST = 3.5f;
-    public static final int BOMB_DELAY = 30;
     /** Decay Ward: dose washed out at once, and how long the ward holds. */
     public static final float WARD_PURGE = 250f;
     public static final int WARD_TICKS = 600;
     public static final float HALF_LIFE_CAP_PER_DAMAGE = 4f;
-    public static final int HUSK_TICKS = 1200;
+    /** Ghouls: how long Iron's last, how many Goety keeps, their reach for radiation and what a soaked dose heals. */
+    public static final int GHOUL_TICKS = 1200, GHOUL_CAP = 4;
+    public static final float GHOUL_AURA_DOSE = 6f, DOSE_PER_HEAL = 20f, MUTATION_DOSE = 1500f;
+    /** The super mutant: its slam's reach, damage, spacing and throw, and how long it lies before getting up. */
+    public static final float SLAM_RANGE = 12f, SLAM_DAMAGE = 10f, SLAM_LIFT = 0.8f;
+    public static final int SLAM_COOLDOWN = 120, SLAM_STEP = 2, DOWNED_TICKS = 200;
+    /** The thrown orb and the planted core: ticks of fuse, the orb's speed, the core's pull a tick. */
+    public static final int FUSE_TICKS = 60;
+    public static final float ORB_SPEED = 0.9f, ORB_GRAVITY = 0.04f, CORE_PULL = 0.08f;
+    public static final int HOT_TICKS = 600, TAINT_TICKS = 1200;
+    public static final float HOT_DOSE = 10f, HOT_DAMAGE = 1f, TAINT_DOSE = 4f, TAINT_RADIUS = 4f, HOT_RADIUS = 3f;
+    /** Goety's held lance: dose to bodies and to the caster each beat, the self dose's growth a beat, and how far the beam drags a tick. */
+    public static final float HELD_BEAM_DOSE = 30f, HELD_SELF_DOSE = 5f, HELD_SELF_GROWTH = 0.25f, HELD_TURN = 0.06f;
+    /** Goety's Decay Ward store, and the burst it is vented as. */
+    public static final float WARD_STORE = 1000f, VENT_RADIUS = 5f, VENT_DOSE_PER_DAMAGE = 50f;
+    public static final float TRANSFUSE_MAX = 300f, TRANSFUSE_DOSE_PER_DAMAGE = 30f;
     public static final float DASH_BLOCKS = 8f;
 
     /** The Meltdown pool, and the hand-heat spells: the flame it tries to reach, and the work it has to give a second. */

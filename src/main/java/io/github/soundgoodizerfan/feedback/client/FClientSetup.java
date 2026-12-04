@@ -140,6 +140,8 @@ public class FClientSetup {
                 GrappleHookRenderer::new);
         event.registerEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FEntities.POTION_BOTTLE.get(),
                 net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
+        event.registerEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FEntities.NUCLEAR_CORE.get(),
+                io.github.soundgoodizerfan.feedback.client.render.NuclearCoreRenderer::new);
         event.registerEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FEntities.GRENADE.get(),
                 net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
 

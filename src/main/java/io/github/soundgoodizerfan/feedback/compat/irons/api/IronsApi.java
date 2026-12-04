@@ -35,6 +35,7 @@ public final class IronsApi {
     public static void init(IEventBus modBus) {
         IronsSchool.register(modBus);
         IronsSpells.register(modBus);
+        IronsEntities.register(modBus);
         IronsSpellGun.init();
         IronsItems.register(modBus);
         IronsStaff.init();

@@ -2,10 +2,6 @@
   "replace": false,
   "values": [
     {
-      "id": "feedback:cherenkov_step_focus",
-      "required": false
-    },
-    {
       "id": "goety:blink_focus",
       "required": false
     },

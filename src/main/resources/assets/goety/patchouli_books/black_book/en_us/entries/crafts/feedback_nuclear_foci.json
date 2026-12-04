@@ -1,6 +1,6 @@
 {
   "name": "The Invisible Fire",
-  "icon": "feedback:alpha_dart_focus",
+  "icon": "feedback:half_life_focus",
   "category": "goety:crafts",
   "sortnum": 24,
   "pages": [
@@ -9,12 +9,8 @@
       "text": "Uraninite burns without flame, and the Void listens to it. Bound into foci it makes a school of its own that your void robes and crown will recognise."
     },
     {
-      "type": "goety:ritual",
-      "recipe": "feedback:goety/alpha_dart_focus"
-    },
-    {
-      "type": "goety:ritual",
-      "recipe": "feedback:goety/beta_spray_focus"
+      "type": "patchouli:text",
+      "text": "A ghoul is a servant that radiation feeds, from ore, spills or my own foci. Feed one long enough and it becomes a super mutant. Struck down, the mutant rises again unless set alight."
     },
     {
       "type": "goety:ritual",
@@ -22,19 +18,7 @@
     },
     {
       "type": "goety:ritual",
-      "recipe": "feedback:goety/neutron_bolt_focus"
-    },
-    {
-      "type": "goety:ritual",
-      "recipe": "feedback:goety/criticality_flash_focus"
-    },
-    {
-      "type": "goety:ritual",
       "recipe": "feedback:goety/fallout_cloud_focus"
-    },
-    {
-      "type": "goety:ritual",
-      "recipe": "feedback:goety/chain_reaction_focus"
     },
     {
       "type": "goety:ritual",
@@ -54,26 +38,26 @@
     },
     {
       "type": "goety:ritual",
-      "recipe": "feedback:goety/irradiated_husk_focus"
+      "recipe": "feedback:goety/irradiated_ghoul_focus"
     },
     {
       "type": "goety:ritual",
-      "recipe": "feedback:goety/cherenkov_step_focus"
+      "recipe": "feedback:goety/contamination_focus"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "feedback:goety/transfusion_focus"
     }
   ],
   "extra_recipe_mappings": {
-    "feedback:alpha_dart_focus": 1,
-    "feedback:beta_spray_focus": 2,
-    "feedback:gamma_lance_focus": 3,
-    "feedback:neutron_bolt_focus": 4,
-    "feedback:criticality_flash_focus": 5,
-    "feedback:fallout_cloud_focus": 6,
-    "feedback:chain_reaction_focus": 7,
-    "feedback:meltdown_focus": 8,
-    "feedback:fission_bomb_focus": 9,
-    "feedback:decay_ward_focus": 10,
-    "feedback:half_life_focus": 11,
-    "feedback:irradiated_husk_focus": 12,
-    "feedback:cherenkov_step_focus": 13
+    "feedback:gamma_lance_focus": 2,
+    "feedback:fallout_cloud_focus": 3,
+    "feedback:meltdown_focus": 4,
+    "feedback:fission_bomb_focus": 5,
+    "feedback:decay_ward_focus": 6,
+    "feedback:half_life_focus": 7,
+    "feedback:irradiated_ghoul_focus": 8,
+    "feedback:contamination_focus": 9,
+    "feedback:transfusion_focus": 10
   }
 }

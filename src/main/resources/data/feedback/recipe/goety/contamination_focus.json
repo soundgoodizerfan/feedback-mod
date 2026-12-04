@@ -11,7 +11,7 @@
   "activation_item": {
     "item": "goety:empty_focus"
   },
-  "soulCost": 60,
+  "soulCost": 80,
   "duration": 20,
   "ingredients": [
     {
@@ -27,17 +27,14 @@
       "item": "feedback:lead_plate"
     },
     {
-      "item": "feedback:copper_fine_wire"
+      "item": "goety:grave_dust"
     },
     {
-      "item": "feedback:copper_fine_wire"
-    },
-    {
-      "item": "goety:magic_emerald"
+      "item": "minecraft:coarse_dirt"
     }
   ],
   "result": {
     "count": 1,
-    "id": "feedback:chain_reaction_focus"
+    "id": "feedback:contamination_focus"
   }
 }

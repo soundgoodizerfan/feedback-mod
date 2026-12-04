@@ -5,6 +5,8 @@ package io.github.soundgoodizerfan.feedback.compat.irons.api;
 import java.util.function.BiConsumer;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.compat.magic.Aim;
+import io.github.soundgoodizerfan.feedback.compat.magic.MagicTuning;
 import io.github.soundgoodizerfan.feedback.compat.magic.NuclearWorks;
 import io.github.soundgoodizerfan.feedback.compat.magic.UtilityWorks;
 import io.github.soundgoodizerfan.feedback.compat.magic.Work;
@@ -14,8 +16,12 @@ import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import io.redspace.ironsspellbooks.api.spells.CastType;
 import io.redspace.ironsspellbooks.api.spells.SpellRarity;
+import io.redspace.ironsspellbooks.entity.mobs.IMagicSummon;
 
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -31,7 +37,7 @@ final class IronsSpells {
         SPELLS.register(id, () -> new FSpell(spec, behaviour));
     }
 
-    private static FSpell.Spec spec(String id, ResourceLocation school, CastType type) {
+    static FSpell.Spec spec(String id, ResourceLocation school, CastType type) {
         return new FSpell.Spec(id, school, type);
     }
 
@@ -44,31 +50,37 @@ final class IronsSpells {
         add(figures.apply(spec(id, school, type)), id, behaviour);
     }
 
+    /** How much further each level above the first throws Gamma Lance. */
+    private static final float RANGE_PER_LEVEL = 0.1f;
+
+    /** Decay Ward's body: an ally looked at, else the caster. */
+    private static LivingEntity warded(Work w) {
+        LivingEntity seen = Aim.living(w.caster(), MagicTuning.BOLT_RANGE);
+        return seen != null && (seen instanceof Player || w.caster().isAlliedTo(seen)
+                || seen instanceof OwnableEntity pet && w.caster().getUUID().equals(pet.getOwnerUUID())
+                || seen instanceof IMagicSummon summon && summon.getSummoner() == w.caster()) ? seen : w.caster();
+    }
+
     static {
         nuclear("alpha_dart", CastType.INSTANT, s -> s.rarity(SpellRarity.COMMON, 10).mana(10, 2).damage(4, 1).cooldown(1),
                 (w, level) -> NuclearWorks.alphaDart(w));
         nuclear("beta_spray", CastType.INSTANT, s -> s.rarity(SpellRarity.UNCOMMON, 8).mana(22, 3).damage(4, 1).cooldown(4),
                 (w, level) -> NuclearWorks.betaSpray(w));
         nuclear("gamma_lance", CastType.LONG, s -> s.rarity(SpellRarity.RARE, 6).mana(55, 10).damage(10, 2).cooldown(12).castTime(20),
-                (w, level) -> NuclearWorks.gammaLance(w));
+                (w, level) -> NuclearWorks.gammaLance(w.scaled(1f + RANGE_PER_LEVEL * (level - 1), 1f, 1f), w.caster().getLookAngle(), w.damage(),
+                        MagicTuning.LANCE_DOSE));
         nuclear("neutron_bolt", CastType.INSTANT, s -> s.rarity(SpellRarity.UNCOMMON, 8).mana(30, 5).damage(9, 2).cooldown(8),
                 (w, level) -> NuclearWorks.neutronBolt(w));
         nuclear("criticality_flash", CastType.INSTANT, s -> s.rarity(SpellRarity.EPIC, 5).mana(80, 15).damage(10, 2).cooldown(30),
                 (w, level) -> NuclearWorks.criticalityFlash(w));
-        nuclear("fallout_cloud", CastType.LONG, s -> s.rarity(SpellRarity.RARE, 6).mana(50, 8).damage(6, 1).cooldown(20).castTime(20),
-                (w, level) -> NuclearWorks.falloutCloud(w));
         nuclear("chain_reaction", CastType.INSTANT, s -> s.rarity(SpellRarity.RARE, 8).mana(45, 8).damage(5, 1).cooldown(15),
                 (w, level) -> NuclearWorks.chainReaction(w));
-        nuclear("meltdown", CastType.CONTINUOUS, s -> s.rarity(SpellRarity.RARE, 8).mana(8, 1).damage(3, 1).cooldown(20).castTime(100),
-                (w, level) -> NuclearWorks.meltdown(w));
-        nuclear("fission_bomb", CastType.LONG, s -> s.rarity(SpellRarity.LEGENDARY, 4).mana(150, 25).damage(28, 6).cooldown(60).castTime(60),
-                (w, level) -> NuclearWorks.fissionBomb(w));
+        SPELLS.register("fission_bomb", () -> new FissionSpell(
+                spec("fission_bomb", IronsSchool.ID, CastType.LONG).rarity(SpellRarity.LEGENDARY, 4).mana(150, 25).damage(28, 6).cooldown(60).castTime(30)));
         nuclear("decay_ward", CastType.INSTANT, s -> s.rarity(SpellRarity.UNCOMMON, 5).mana(40, 8).cooldown(30),
-                (w, level) -> NuclearWorks.decayWard(w, w.caster()));
-        nuclear("half_life", CastType.INSTANT, s -> s.rarity(SpellRarity.EPIC, 5).mana(90, 12).damage(6, 2).cooldown(40),
-                (w, level) -> NuclearWorks.halfLife(w));
-        nuclear("irradiated_husk", CastType.LONG, s -> s.rarity(SpellRarity.RARE, 6).mana(60, 10).damage(4, 1).cooldown(90).castTime(30),
-                (w, level) -> NuclearWorks.irradiatedHusk(w, 1 + (level - 1) / 2));
+                (w, level) -> NuclearWorks.decayWard(w, warded(w)));
+        SPELLS.register("irradiated_ghoul", () -> new GhoulSpell(
+                spec("irradiated_ghoul", IronsSchool.ID, CastType.LONG).rarity(SpellRarity.RARE, 6).mana(60, 10).damage(4, 1).cooldown(90).castTime(30)));
         nuclear("cherenkov_step", CastType.INSTANT, s -> s.rarity(SpellRarity.COMMON, 5).mana(25, 4).cooldown(8),
                 (w, level) -> NuclearWorks.cherenkovStep(w));
         nuclear("geiger_sight", CastType.INSTANT, s -> s.rarity(SpellRarity.COMMON, 3).mana(25, 5).cooldown(20),
