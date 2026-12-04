@@ -17,8 +17,9 @@ When a part has a slot you choose, the part bench shows **one more stock slot** 
 | **Balls** | bearings (in the [Dynamotor](Dynamotor.md)) | The friction of the balls scales the bearing's drag. |
 | **Wrap** | gun grip | The wrap sets the hold. |
 | **Padding** | bed mattress | The padding sets the [comfort and warmth](Bed.md). |
+| **Frame and core** | [staff focus](Staff.md#focus-frame-and-core) | The frame is the main material and holds the head. The core decides the school power the focus lends. |
 
-Mass uses the main material across the whole part.
+Each slot's material adds mass by its share of the part.
 
 Each slot accepts stock by shape and by property; see [What a Part Slot Takes](What_a_Part_Slot_Takes.md).
 

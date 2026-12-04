@@ -415,8 +415,8 @@ public final class CurioRenderers {
     }
 
     /**
-     * A worn spellbook: the stack's own icon, covers, clasp, ribbons and inlay and all, hung flat on the right hip, further out over a
-     * chestplate. Iron's registers its renderer only for its own books. The place on the hip is taken from Iron's Spells 'n Spellbooks'
+     * A worn spellbook: the stack's own 3D book (the models of {@code art/spellbook_model.py}: covers, clasp, ribbons and inlay and all),
+     * hung flat on the right hip, further out over a chestplate. Iron's registers its renderer only for its own books. The place on the hip is taken from Iron's Spells 'n Spellbooks'
      * {@code SpellBookCurioRenderer} (All Rights Reserved; reworking allowed for Feedback's Iron's compat).
      */
     private static final class WornBook implements ICurioRenderer {

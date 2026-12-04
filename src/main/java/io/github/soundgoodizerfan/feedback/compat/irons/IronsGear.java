@@ -63,7 +63,7 @@ public final class IronsGear {
             } catch (ReflectiveOperationException | LinkageError e) {
                 Feedback.LOGGER.warn("irons: {} could not be made ({})", type, e.toString());
             }
-        return new ModularItem(properties);
+        return type.equals("IronsStaff") ? new io.github.soundgoodizerfan.feedback.modular.item.ModularStaff(properties) : new ModularItem(properties);
     }
 
     public static boolean throwSpear(ServerPlayer player, ItemStack weapon) {

@@ -68,9 +68,10 @@ A piece is named from its plate shape, the bands of its axes and the fittings on
 |  | **Jerkin** | width narrow, torso length short |
 |  | **Greatcoat** | torso length long, width normal or wide |
 |  | **Broad Cuirass** | width wide, torso length normal |
-| Helmet | **Cervelliere** | the round shape, face opening open, crown low, an underlayer fitted |
+| Helmet | **Wizard Hat** | the pointed hat shape |
+|  | **Hood** | the hood shape |
+|  | **Cervelliere** | the round shape, face opening open, crown low, an underlayer fitted |
 |  | **Chapel de Fer** | the round shape, face opening open, crown normal |
-|  | **Wizard Hat** | the conical shape, face opening open, crown tall |
 |  | **Crusader Helm** | face opening closed, crown tall |
 |  | **Frog-Mouth Helm** | face opening closed, crown low |
 |  | **Armet** | face opening closed, a collar fitted |

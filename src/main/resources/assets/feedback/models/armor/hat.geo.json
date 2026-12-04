@@ -1,0 +1,221 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.hat",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -7.5,
+        29.5,
+        -7.5
+       ],
+       "size": [
+        15,
+        1,
+        15
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "texels": [
+        12,
+        1,
+        12
+       ]
+      },
+      {
+       "origin": [
+        -5,
+        30.5,
+        -5
+       ],
+       "size": [
+        10,
+        1.5,
+        10
+       ],
+       "uv": [
+        0,
+        13
+       ],
+       "tone": 0.45,
+       "texels": [
+        8,
+        1,
+        8
+       ]
+      },
+      {
+       "origin": [
+        -4.5,
+        32,
+        -4.5
+       ],
+       "size": [
+        9,
+        3,
+        9
+       ],
+       "uv": [
+        32,
+        13
+       ],
+       "texels": [
+        7,
+        2,
+        7
+       ]
+      },
+      {
+       "origin": [
+        -1.25,
+        30.25,
+        -5.5
+       ],
+       "size": [
+        2.5,
+        2,
+        1
+       ],
+       "uv": [
+        40,
+        22
+       ],
+       "tone": 1.15,
+       "texels": [
+        2,
+        2,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "crown_middle",
+     "parent": "head",
+     "pivot": [
+      0,
+      35,
+      0
+     ],
+     "rotation": [
+      -12,
+      0,
+      4
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3,
+        34.5,
+        -3
+       ],
+       "size": [
+        6,
+        3.75,
+        6
+       ],
+       "uv": [
+        0,
+        22
+       ],
+       "texels": [
+        5,
+        3,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "name": "crown_top",
+     "parent": "crown_middle",
+     "pivot": [
+      0,
+      38,
+      0
+     ],
+     "rotation": [
+      -24,
+      0,
+      6
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -2,
+        37.5,
+        -2
+       ],
+       "size": [
+        4,
+        3.25,
+        4
+       ],
+       "uv": [
+        20,
+        22
+       ],
+       "texels": [
+        3,
+        3,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "name": "crown_tip",
+     "parent": "crown_top",
+     "pivot": [
+      0,
+      40.5,
+      0
+     ],
+     "rotation": [
+      -45,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1.25,
+        40,
+        -1.25
+       ],
+       "size": [
+        2.5,
+        3,
+        2.5
+       ],
+       "uv": [
+        32,
+        22
+       ],
+       "texels": [
+        2,
+        2,
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

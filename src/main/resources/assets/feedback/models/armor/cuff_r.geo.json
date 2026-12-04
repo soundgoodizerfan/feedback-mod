@@ -5,7 +5,7 @@
    "description": {
     "identifier": "geometry.feedback.cuff_r",
     "texture_width": 64,
-    "texture_height": 32
+    "texture_height": 64
    },
    "bones": [
     {
@@ -28,8 +28,13 @@
         6.5
        ],
        "uv": [
-        0,
-        16
+        12,
+        18
+       ],
+       "texels": [
+        5,
+        1,
+        5
        ]
       }
      ]

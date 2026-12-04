@@ -24,11 +24,24 @@ import net.minecraft.world.phys.Vec3;
  * sent from the server as ordinary particles so no client code is needed. Pure show: nothing here changes a figure.
  * Shapes and counts are {@code [OPEN]} stand-ins until played.
  */
-final class CastFx {
+public final class CastFx {
 
     static final int STEEL = 0xB8C4D6, EMBER = 0xFF6A1A, GOLD = 0xFFD24A, SHADOW = 0x4B1F7A, CRIMSON = 0xC01028, ICE = 0x9FE8FF;
 
     private CastFx() {
+    }
+
+    /**
+     * A parry landed by {@code who}: a ring facing along their look, a burst of shards and the guard's clang, in steel and
+     * gold for a blow and pale blue for a turned spell. The Feedbacker's punch has its own staging and does not call this.
+     */
+    public static void parry(net.minecraft.world.entity.LivingEntity who, boolean spell) {
+        if (!(who.level() instanceof ServerLevel l))
+            return;
+        Vec3 face = who.getEyePosition().add(who.getLookAngle().scale(0.9)).add(0, -0.35, 0);
+        pulse(l, face, who.getLookAngle(), spell ? ICE : STEEL, 0.9f, 6);
+        shards(l, face, spell ? ICE : GOLD, 0.8f, 5);
+        sound(l, face, io.github.soundgoodizerfan.feedback.registry.FSounds.CAST_GUARD.get(), 0.9f, 1.3f);
     }
 
     private static Vector3f rgb(int c) {

@@ -58,7 +58,7 @@ public record ParryStats(int window, int recovery, float coneHalfDeg, float mass
     /** Whether a build of {@code design} parries with a blow (a blade, mace or spear): the families that read {@link ParryTuning#profile}. */
     public static boolean melee(io.github.soundgoodizerfan.feedback.modular.type.ModularDesign design, ModularType type) {
         ModularType.Family family = io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.shape(design, type);
-        return family == ModularType.Family.BLADE || family == ModularType.Family.HAMMER;
+        return family == ModularType.Family.BLADE || family == ModularType.Family.HAMMER || family == ModularType.Family.STAFF;
     }
 
     /** A bare hand in a plated glove turns a melee blow aside and nothing else: no projectile, no bullet. */
@@ -112,7 +112,7 @@ public record ParryStats(int window, int recovery, float coneHalfDeg, float mass
             return Optional.empty();
         ModularType.Family family = io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.shape(design, type);
         if (family != ModularType.Family.BLADE && family != ModularType.Family.HAMMER
-                && family != ModularType.Family.SHIELD)
+                && family != ModularType.Family.SHIELD && family != ModularType.Family.STAFF)
             return Optional.empty();
         ModularTraits.Active trait = family == ModularType.Family.SHIELD
                 ? ModularTraits.actives(stack).stream().filter(a -> a.id().equals("parry")).findFirst().orElse(null) : null;
@@ -120,7 +120,9 @@ public record ParryStats(int window, int recovery, float coneHalfDeg, float mass
         if (family == ModularType.Family.SHIELD && !parries)
             return Optional.empty();
         float mass = figures.get(Fig.MASS);
-        ParryTuning.Profile profile = ParryTuning.profile(mass, figures.get(Fig.REACH), figures.get(Fig.BALANCE));
+        ParryTuning.Profile profile = family == ModularType.Family.STAFF
+                ? ParryTuning.profile(mass, staffReach(design, type), ParryTuning.STAFF_BALANCE)
+                : ParryTuning.profile(mass, figures.get(Fig.REACH), figures.get(Fig.BALANCE));
         float cone = family == ModularType.Family.SHIELD ? ParryTuning.CONE_SHIELD_DEG : profile.coneHalfDeg();
         int window = profile.window();
         float redirect = ParryTuning.REDIRECT_SPEED, knock = 0;
@@ -130,5 +132,15 @@ public record ParryStats(int window, int recovery, float coneHalfDeg, float mass
             knock = trait.params().get("knock", 0f);
         }
         return Optional.of(new ParryStats(window, profile.recovery(), cone, mass, hand, stack, false, redirect, knock));
+    }
+
+    /** A staff bakes no reach figure: its rod's length past the nominal one, in metres, is what makes it slow to bring round. */
+    private static float staffReach(io.github.soundgoodizerfan.feedback.modular.type.ModularDesign design, ModularType type) {
+        for (var role : type.roles().entrySet()) {
+            var part = design.part(role.getKey());
+            if (part != null && role.getValue().name().equals("rod"))
+                return Math.max(0f, (role.getValue().axis(part, "length") - ParryTuning.STAFF_NOMINAL_CM) / 100f);
+        }
+        return 0f;
     }
 }

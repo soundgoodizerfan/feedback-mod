@@ -1,108 +1,53 @@
 {
  "slots": {
   "head": {
-   "conical": [
-    "crest"
-   ],
-   "ridged": [
-    "crest"
-   ],
-   "pointed_face": [
-    "visor",
-    "brim"
-   ],
-   "tailed": [
-    "neck",
-    "brim"
-   ],
-   "default": [
-    "brow"
-   ]
+   "conical": ["crest"],
+   "ridged": ["crest"],
+   "pointed_face": ["visor", "brim"],
+   "tailed": ["neck", "brim"],
+   "pointed_hat": ["hat"],
+   "hood": ["hood"],
+   "default": ["brow"]
   },
   "chest": {
-   "brigandine": [
-    "collar"
-   ],
-   "breastplate": [
-    "ridge",
-    "pauldron_r",
-    "pauldron_l"
-   ],
-   "hauberk": [
-    "collar",
-    "skirt"
-   ],
-   "scale": [
-    "collar",
-    "skirt"
-   ],
-   "lamellar": [
-    "collar",
-    "skirt"
-   ],
-   "segmented": [
-    "ridge",
-    "pauldron_r",
-    "pauldron_l"
-   ],
-   "default": [
-    "collar"
-   ]
+   "breastplate": ["ridge"],
+   "hauberk": ["skirt"],
+   "scale": ["skirt"],
+   "lamellar": ["skirt"],
+   "segmented": ["ridge", "pauldron_r", "pauldron_l"],
+   "default": []
   },
   "legs": {
-   "articulated": [
-    "knee_r",
-    "knee_l"
-   ],
-   "mail_chausses": [
-    "thigh_r",
-    "thigh_l"
-   ],
+   "articulated": ["knee_r", "knee_l"],
+   "mail_chausses": ["thigh_r", "thigh_l"],
    "default": []
   },
   "feet": {
-   "sabatons": [
-    "toe_r",
-    "toe_l"
-   ],
+   "sabatons": ["toe_r", "toe_l"],
    "default": []
   }
  },
- "studs": {
-  "head": [
-   "studs_head"
-  ],
-  "chest": [
-   "studs_body",
-   "studs_body2"
-  ]
- },
- "fit": [
-  {
-   "slot": "head",
-   "axis": "face_opening",
-   "band": "closed",
-   "add": [
-    "visor"
-   ]
+ "roles": {
+  "head": {
+   "collar": ["gorget"]
   },
-  {
-   "slot": "head",
-   "axis": "face_opening",
-   "band": "open",
-   "remove": [
-    "visor",
-    "brim"
-   ]
+  "chest": {
+   "collar": ["collar"],
+   "pauldron": ["pauldron_r", "pauldron_l"]
   },
-  {
-   "slot": "feet",
-   "axis": "shaft",
-   "band_not": "ankle",
-   "add": [
-    "cuff_r",
-    "cuff_l"
-   ]
+  "legs": {
+   "poleyn": ["knee_r", "knee_l"]
+  },
+  "feet": {
+   "spurs": ["spur_r", "spur_l"],
+   "hobnails": ["nails_r", "nails_l"]
   }
+ },
+ "sheets": {"hat": "modular_cloth_hat", "hood": "modular_cloth_hood"},
+ "bare": {"head": ["pointed_hat", "hood"]},
+ "fit": [
+  {"slot": "head", "axis": "face_opening", "band": "closed", "add": ["visor"]},
+  {"slot": "head", "axis": "face_opening", "band": "open", "remove": ["visor", "brim"]},
+  {"slot": "feet", "axis": "shaft", "band_not": "ankle", "add": ["cuff_r", "cuff_l"]}
  ]
 }

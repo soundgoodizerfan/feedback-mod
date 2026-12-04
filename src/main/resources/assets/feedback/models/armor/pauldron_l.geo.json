@@ -5,7 +5,7 @@
    "description": {
     "identifier": "geometry.feedback.pauldron_l",
     "texture_width": 64,
-    "texture_height": 32
+    "texture_height": 64
    },
    "bones": [
     {
@@ -28,8 +28,13 @@
         7
        ],
        "uv": [
-        40,
-        16
+        0,
+        10
+       ],
+       "texels": [
+        5,
+        2,
+        6
        ]
       }
      ]

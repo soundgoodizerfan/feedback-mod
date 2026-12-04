@@ -43,6 +43,11 @@ final class CastTuning {
     static final double SPOOR_RANGE = 16;
     static final int SPOOR_TICKS = 1200;
 
+    /** Staff guard: stamina a held tick costs, what a stopped blow costs flat and per point of its damage, the share of walking speed lost, and ticks between the spin's whooshes. */
+    static final float GUARD_DRAIN = 0.35f, GUARD_BLOW = 4f, GUARD_PER_DAMAGE = 1.5f;
+    static final double GUARD_SLOW = 0.5;
+    static final int GUARD_WHOOSH_TICKS = 6;
+
     private CastTuning() {
     }
 }

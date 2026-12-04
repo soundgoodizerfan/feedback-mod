@@ -15,6 +15,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.modular.item.ModularArmor;
 
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -24,8 +25,10 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
+import net.minecraft.util.Mth;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -34,7 +37,7 @@ import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 /**
  * Worn armour's extra pieces as Blockbench geo files: {@code assets/feedback/models/armor/<extra>.geo.json} (Bedrock geometry; one
  * bone named for the vanilla part it rides, cubes in Bedrock's biped space) and the table {@code models/armor/gear.json} (which
- * extras each slot's plate variant wears, which of them are studs, and the fit rules). Read at every resource reload (F3+T), baked
+ * extras each slot's plate variant wears, which a fitted role such as a collar or spurs adds, and the fit rules). Read at every resource reload (F3+T), baked
  * into a vanilla humanoid mesh per shell; a file that fails to parse is logged and left out.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
@@ -46,17 +49,38 @@ public final class GearGeo {
             "right_arm", new float[]{-5, 22, 0}, "left_arm", new float[]{5, 22, 0},
             "right_leg", new float[]{-1.9f, 12, 0}, "left_leg", new float[]{1.9f, 12, 0});
 
-    /** One cube in the vanilla part's own pixel space (y down), its texture offset, and the shift on the thin leggings shell. */
-    record Cube(float x, float y, float z, float w, float h, float d, int u, int v, float[] inner) {
-        float[] box(boolean innerShell) {
+    /**
+     * One cube in its node's own pixel space (y down), its unwrap's offset and size in texels, and the shift on the thin
+     * leggings shell. The unwrap is smaller than the cube where a texel covers more than a model unit, as on the shell.
+     */
+    record Cube(float x, float y, float z, float w, float h, float d, int u, int v, float[] texels, float[] inner, boolean mirror) {
+        /** Adds the cube: an unwrap-sized box grown about its centre to the drawn size. */
+        void addTo(CubeListBuilder cubes, boolean innerShell, int textureWidth, int textureHeight) {
             float[] s = innerShell ? inner : new float[3];
-            return new float[]{x + s[0], y + s[1], z + s[2], w, h, d};
+            float gx = (w - texels[0]) / 2, gy = (h - texels[1]) / 2, gz = (d - texels[2]) / 2;
+            cubes.mirror(mirror).texOffs(u, v).addBox(x + s[0] + gx, y + s[1] + gy, z + s[2] + gz, texels[0], texels[1], texels[2],
+                    new CubeDeformation(gx, gy, gz), (float) SHEET_WIDTH / textureWidth, (float) SHEET_HEIGHT / textureHeight);
         }
     }
 
-    /** An extra: the vanilla part it rides and its cubes. */
-    record Extra(String name, String part, List<Cube> cubes) {
+    /** A bone, or one rotated cube: where it sits in its parent, its cubes and what hangs from it. */
+    record Node(String name, PartPose pose, List<Cube> cubes, List<Node> children) {
+        void addTo(PartDefinition parent, String as, boolean innerShell, Extra extra) {
+            CubeListBuilder built = CubeListBuilder.create();
+            for (Cube c : cubes)
+                c.addTo(built, innerShell, extra.textureWidth(), extra.textureHeight());
+            PartDefinition part = parent.addOrReplaceChild(as, built, pose);
+            for (Node child : children)
+                child.addTo(part, child.name(), innerShell, extra);
+        }
     }
+
+    /** An extra: the size of the sheet its unwraps are laid out on, and what it hangs from each vanilla part it rides. */
+    record Extra(String name, int textureWidth, int textureHeight, Map<String, Node> hosts) {
+    }
+
+    /** The armour layer's own sheet, which the shell's unwraps are laid out on. */
+    private static final int SHEET_WIDTH = 64, SHEET_HEIGHT = 32;
 
     /** A fit rule: when {@code slot}'s plate axis is (or is not) in {@code band}, add and remove extras. */
     record Rule(String slot, String axis, String band, boolean not, List<String> add, List<String> remove) {
@@ -64,8 +88,10 @@ public final class GearGeo {
 
     private static Map<String, Extra> extras = Map.of();
     private static Map<String, Map<String, List<String>>> slots = Map.of();
-    private static Map<String, List<String>> studs = Map.of();
+    private static Map<String, Map<String, List<String>>> roles = Map.of();
     private static List<Rule> rules = List.of();
+    private static Map<String, String> sheets = Map.of();
+    private static Map<String, List<String>> bare = Map.of();
     private static ModelPart outerRoot, innerRoot;
     private static int generation;
 
@@ -94,9 +120,20 @@ public final class GearGeo {
         return list != null ? list : table.getOrDefault("default", List.of());
     }
 
-    /** The extras of a slot drawn in the stud material's colour. */
-    static List<String> studs(String slot) {
-        return studs.getOrDefault(slot, List.of());
+    /** The extras a fitted role of this slot adds, drawn in that role's material colour; empty if the role draws nothing. */
+    static List<String> fitted(String slot, String role) {
+        return roles.getOrDefault(slot, Map.of()).getOrDefault(role, List.of());
+    }
+
+    /** The texture an extra is drawn from instead of the shared gear sheet, or null. */
+    static ResourceLocation sheet(String extra) {
+        String name = sheets.get(extra);
+        return name == null ? null : Feedback.id("textures/models/armor/" + name + ".png");
+    }
+
+    /** Whether a slot's plate variant is drawn by its extras alone, with no armour shell under them. */
+    static boolean bare(String slot, String variant) {
+        return bare.getOrDefault(slot, List.of()).contains(variant);
     }
 
     /** The baked humanoid mesh with the extras on it (vanilla's cubes at the armour layer's deformation), rebuilt each reload. */
@@ -107,6 +144,7 @@ public final class GearGeo {
     @SubscribeEvent
     public static void registerReload(RegisterClientReloadListenersEvent event) {
         event.registerReloadListener((ResourceManagerReloadListener) GearGeo::load);
+        ModularArmor.wornSheet = GearModels::sheet;
     }
 
     private static void load(ResourceManager rm) {
@@ -128,52 +166,120 @@ public final class GearGeo {
         } catch (Exception e) {
             Feedback.LOGGER.error("Armour table models/armor/gear.json did not load", e);
             slots = Map.of();
-            studs = Map.of();
+            roles = Map.of();
             rules = List.of();
+            sheets = Map.of();
+            bare = Map.of();
         }
         outerRoot = layer(false).bakeRoot();
         innerRoot = layer(true).bakeRoot();
         generation++;
     }
 
+    /**
+     * A geo file's bones: one named for a vanilla part sits on that part, and any other names its parent and may be turned
+     * about its pivot. A cube with a rotation of its own turns about its own pivot.
+     */
     private static Extra parse(String name, JsonObject file) {
         JsonObject geometry = file.getAsJsonArray("minecraft:geometry").get(0).getAsJsonObject();
-        JsonObject bone = geometry.getAsJsonArray("bones").get(0).getAsJsonObject();
-        String part = bone.get("name").getAsString();
-        float[] pivot = PIVOTS.get(part);
-        if (pivot == null)
-            throw new IllegalArgumentException("bone " + part + " is not a vanilla part");
-        List<Cube> cubes = new ArrayList<>();
-        for (JsonElement el : bone.getAsJsonArray("cubes")) {
-            JsonObject c = el.getAsJsonObject();
-            JsonArray o = c.getAsJsonArray("origin"), s = c.getAsJsonArray("size"), uv = c.getAsJsonArray("uv");
-            float ox = o.get(0).getAsFloat(), oy = o.get(1).getAsFloat(), oz = o.get(2).getAsFloat();
-            float w = s.get(0).getAsFloat(), h = s.get(1).getAsFloat(), d = s.get(2).getAsFloat();
-            float[] shift = new float[3];
-            if (c.has("inner_offset")) {
-                JsonArray i = c.getAsJsonArray("inner_offset");
-                for (int k = 0; k < 3; k++)
-                    shift[k] = i.get(k).getAsFloat();
-            }
-            // Bedrock's y runs up from the floor, the vanilla part's runs down from its pivot.
-            cubes.add(new Cube(ox - pivot[0], pivot[1] - oy - h, oz - pivot[2], w, h, d, uv.get(0).getAsInt(), uv.get(1).getAsInt(), shift));
+        Map<String, JsonObject> bones = new LinkedHashMap<>();
+        for (JsonElement el : geometry.getAsJsonArray("bones"))
+            bones.put(el.getAsJsonObject().get("name").getAsString(), el.getAsJsonObject());
+        Map<String, Node> hosts = new LinkedHashMap<>();
+        for (String bone : bones.keySet()) {
+            float[] pivot = PIVOTS.get(bone);
+            if (pivot != null)
+                hosts.put(bone, node(bone, bones, pivot, pivot, PartPose.ZERO));
+            else if (!bones.get(bone).has("parent"))
+                throw new IllegalArgumentException("bone " + bone + " is no vanilla part and has no parent");
         }
-        return new Extra(name, part, cubes);
+        if (hosts.isEmpty())
+            throw new IllegalArgumentException("no bone is a vanilla part");
+        JsonObject description = geometry.getAsJsonObject("description");
+        return new Extra(name, description.get("texture_width").getAsInt(), description.get("texture_height").getAsInt(), hosts);
+    }
+
+    private static Node node(String name, Map<String, JsonObject> bones, float[] host, float[] pivot, PartPose pose) {
+        List<Cube> cubes = new ArrayList<>();
+        List<Node> children = new ArrayList<>();
+        JsonObject bone = bones.get(name);
+        if (bone.has("cubes"))
+            for (JsonElement el : bone.getAsJsonArray("cubes")) {
+                JsonObject c = el.getAsJsonObject();
+                if (c.has("rotation")) {
+                    float[] about = floats(c, "pivot", pivot);
+                    children.add(new Node(name + "_cube" + children.size(), turned(host, about, pivot, c),
+                            List.of(cube(c, host, about)), List.of()));
+                } else {
+                    cubes.add(cube(c, host, pivot));
+                }
+            }
+        for (var e : bones.entrySet()) {
+            if (!e.getValue().has("parent") || !e.getValue().get("parent").getAsString().equals(name))
+                continue;
+            float[] about = floats(e.getValue(), "pivot", pivot);
+            children.add(node(e.getKey(), bones, host, about, turned(host, about, pivot, e.getValue())));
+        }
+        return new Node(name, pose, cubes, children);
+    }
+
+    /** Bedrock's y runs up from the floor, the vanilla part's runs down from its pivot. */
+    private static float[] local(float[] host, float[] point) {
+        return new float[]{point[0] - host[0], host[1] - point[1], point[2] - host[2]};
+    }
+
+    private static PartPose turned(float[] host, float[] pivot, float[] parentPivot, JsonObject owner) {
+        float[] here = local(host, pivot), parent = local(host, parentPivot);
+        float[] turn = floats(owner, "rotation", new float[3]);
+        return PartPose.offsetAndRotation(here[0] - parent[0], here[1] - parent[1], here[2] - parent[2],
+                turn[0] * Mth.DEG_TO_RAD, turn[1] * Mth.DEG_TO_RAD, turn[2] * Mth.DEG_TO_RAD);
+    }
+
+    private static Cube cube(JsonObject c, float[] host, float[] pivot) {
+        float[] origin = floats(c, "origin", null), size = floats(c, "size", null), uv = floats(c, "uv", null);
+        float[] corner = local(host, new float[]{origin[0], origin[1] + size[1], origin[2]});
+        float[] base = local(host, pivot);
+        return new Cube(corner[0] - base[0], corner[1] - base[1], corner[2] - base[2], size[0], size[1], size[2],
+                (int) uv[0], (int) uv[1], floats(c, "texels", size), floats(c, "inner_offset", new float[3]),
+                c.has("mirror") && c.get("mirror").getAsBoolean());
+    }
+
+    private static float[] floats(JsonObject owner, String key, float[] otherwise) {
+        if (!owner.has(key)) {
+            if (otherwise == null)
+                throw new IllegalArgumentException("missing " + key);
+            return otherwise;
+        }
+        JsonArray array = owner.getAsJsonArray(key);
+        float[] out = new float[array.size()];
+        for (int i = 0; i < out.length; i++)
+            out[i] = array.get(i).getAsFloat();
+        return out;
+    }
+
+    /** A slot table: slot to key to extra names. */
+    private static Map<String, Map<String, List<String>>> lists(JsonObject json) {
+        Map<String, Map<String, List<String>>> out = new HashMap<>();
+        for (var slot : json.entrySet()) {
+            Map<String, List<String>> keys = new HashMap<>();
+            for (var v : slot.getValue().getAsJsonObject().entrySet())
+                keys.put(v.getKey(), names(v.getValue()));
+            out.put(slot.getKey(), keys);
+        }
+        return out;
     }
 
     private static void table(JsonObject json) {
-        Map<String, Map<String, List<String>>> s = new HashMap<>();
-        for (var slot : json.getAsJsonObject("slots").entrySet()) {
-            Map<String, List<String>> variants = new HashMap<>();
-            for (var v : slot.getValue().getAsJsonObject().entrySet())
-                variants.put(v.getKey(), names(v.getValue()));
-            s.put(slot.getKey(), variants);
-        }
-        slots = s;
-        Map<String, List<String>> st = new HashMap<>();
-        for (var e : json.getAsJsonObject("studs").entrySet())
-            st.put(e.getKey(), names(e.getValue()));
-        studs = st;
+        slots = lists(json.getAsJsonObject("slots"));
+        roles = lists(json.getAsJsonObject("roles"));
+        Map<String, String> own = new HashMap<>();
+        for (var e : json.getAsJsonObject("sheets").entrySet())
+            own.put(e.getKey(), e.getValue().getAsString());
+        sheets = own;
+        Map<String, List<String>> shellless = new HashMap<>();
+        for (var e : json.getAsJsonObject("bare").entrySet())
+            shellless.put(e.getKey(), names(e.getValue()));
+        bare = shellless;
         List<Rule> r = new ArrayList<>();
         for (JsonElement el : json.getAsJsonArray("fit")) {
             JsonObject o = el.getAsJsonObject();
@@ -195,14 +301,8 @@ public final class GearGeo {
     private static LayerDefinition layer(boolean inner) {
         MeshDefinition mesh = HumanoidModel.createMesh(new CubeDeformation(inner ? 0.5f : 1.0f), 0f);
         PartDefinition root = mesh.getRoot();
-        for (Extra e : extras.values()) {
-            CubeListBuilder cubes = CubeListBuilder.create();
-            for (Cube c : e.cubes()) {
-                float[] b = c.box(inner);
-                cubes.texOffs(c.u(), c.v()).addBox(b[0], b[1], b[2], b[3], b[4], b[5]);
-            }
-            root.getChild(e.part()).addOrReplaceChild(e.name(), cubes, PartPose.ZERO);
-        }
-        return LayerDefinition.create(mesh, 64, 32);
+        for (Extra e : extras.values())
+            e.hosts().forEach((host, node) -> node.addTo(root.getChild(host), e.name(), inner, e));
+        return LayerDefinition.create(mesh, SHEET_WIDTH, SHEET_HEIGHT);
     }
 }

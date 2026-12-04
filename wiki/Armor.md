@@ -15,6 +15,8 @@ Shape the plate at the bench for its stock: the [Smithing Table](Smithing_Table.
 
 Four variant shapes cost a different amount: a tailed helmet 6, a brigandine 7, a breastplate 9 and sabatons 6.
 
+Two helmet plates are cloth-style head covers, the **Pointed Hat Form** (a [Wizard Hat](Designations.md#armor)) and the **Hood Form** (a Hood). Both cost 5 stock, and both are lighter and thinner than a round shell, the hood more so in weight.
+
 Stock is ingots, plates, leather, gems or chain, all the same material. A metal with a hot-working window (steel) has to be hot to shape, as under any hammer.
 
 Boots also [shape your kick](Combat.md#boots-and-your-foot) by their weight and hardness.
@@ -57,7 +59,7 @@ A finished piece takes fittings on the [Fit tab](Engineering_Table.md#fit-tab), 
 
 ## Axes, aiming and names
 
-Each plate has **axes**: continuous measures you aim at the bench before you make it. A chestplate has **width** and **torso length**, a helmet **face opening** and **crown height**, leggings **length** and **width**, boots **shaft height** and **sole thickness**. The axes also shape the piece you wear: a taller crown, a wider chest, longer legs stretch it, a closed face opening shows a visor, and a boot with a high shaft shows a cuff. Pick the plate's shape in the fan, then use the strip that appears (minus and plus, or drag the plate preview) to set each axis, and click the shape again to make it. More material means more cover and more weight, and more stock. How well the work goes sets how close the made part is to what you aimed at: a little over or under by chance, and a poor forging misses by more.
+Each plate has **axes**: continuous measures you aim at the bench before you make it. A chestplate has **width** and **torso length**, a helmet **face opening** and **crown height**, leggings **length** and **width**, boots **shaft height** and **sole thickness**. The axes also shape the piece you wear: crown height, chest width, torso length and leggings width and length change its size, a closed face opening shows a tall visor with an eye slit and a nose bar, and a boot shaft longer than the **ankle** band shows a cuff. Pick the plate's shape in the fan, then use the strip that appears (minus and plus, or drag the plate preview) to set each axis, and click the shape again to make it. More material means more cover and more weight, and more stock. How well the work goes sets how close the made part is to what you aimed at: a little over or under by chance, and a poor forging misses by more.
 
 A word for the range an axis sits in (narrow, wide, short, long, closed, open, thin, thick...) is a **band**. Some bands carry a trait: a long torso is cramped to crouch in, a tall crown is a lever for blows to the head, long leggings tire a sprint and drag in water, a high boot shaft keeps water and powder snow out, a thick sole cuts fall damage, a closed face is a closed visor and an open one sees well.
 
@@ -82,14 +84,27 @@ The piece is drawn on the vanilla armor shape, **tinted by the plate**. Each pla
 | Helmet | conical, ridged | crest |
 | Helmet | pointed-faced | visor and brim |
 | Helmet | tailed | neck guard and brim |
-| Chestplate | brigandine | collar |
-| Chestplate | breastplate, segmented | ridge and pauldrons |
-| Chestplate | hauberk, scale, lamellar | collar and skirt |
+| Helmet | pointed hat | wide brim, buckled band and bent pointed crown |
+| Helmet | hood | deep hood with lapels and a peak |
+| Chestplate | breastplate | ridge |
+| Chestplate | segmented | ridge and pauldrons |
+| Chestplate | hauberk, scale, lamellar | skirt |
 | Leggings | articulated | knee guards |
 | Leggings | mail chausses | thigh plates |
 | Boots | sabatons | toe caps |
 
-[Studs](#studs) on a helmet or chestplate show on the piece in the color of their own material.
+A helmet with an open face opening shows no visor or brim. A pointed hat or hood is drawn as its cloth shape alone, in the plate's color, without a helmet shell, visor or studs.
+
+[Fittings](#fittings) and [studs](#studs) show on the piece, each in the color of its own material:
+
+| Fitted | Shows as |
+| --- | --- |
+| Studs | a pattern of studs on the surface of a helmet, chestplate, leggings or boots |
+| Collar | a rim under the chin on a helmet, a standing collar on a chestplate |
+| Pauldron | shoulder caps |
+| Poleyn | knee plates |
+| Spurs | spurs on the boots |
+| Hobnails | nails on the boots |
 
 ## Powered suit
 

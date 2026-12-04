@@ -346,6 +346,9 @@ public class FSounds {
             CAST_SLAM = ui("cast.slam"), CAST_SURGE = ui("cast.surge"), CAST_LOCK = ui("cast.lock"),
             CAST_SLASH = ui("cast.slash"), CAST_VEIL = ui("cast.veil"), CAST_MEND = ui("cast.mend"), CAST_GUARD = ui("cast.guard"), CAST_SHATTER = ui("cast.shatter");
 
+    /** One turn of a staff spun in guard. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> STAFF_SPIN = ui("combat.staff_spin");
+
     /** One click of a Geiger counter; the counter draws how many a tick. */
     public static final DeferredHolder<SoundEvent, SoundEvent> GEIGER_CLICK = ui("geiger.click");
 

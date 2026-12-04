@@ -48,10 +48,11 @@ public final class SweptVolume {
         if (design == null || figures == null || ModularStacks.broken(weapon))
             return Optional.empty();
         ModularType.Family family = io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.combat(weapon);
-        if (family != ModularType.Family.BLADE && family != ModularType.Family.HAMMER)
+        if (family != ModularType.Family.BLADE && family != ModularType.Family.HAMMER && family != ModularType.Family.STAFF)
             return Optional.empty();
-        return Optional.of(ModularTuning.SWEEP_HALF_WIDTH_MIN
-                + ModularTuning.SWEEP_HALF_WIDTH_BALANCE * Math.max(0f, Math.min(1f, figures.get(Fig.BALANCE))));
+        // A staff bakes no balance figure and sweeps with either end: it takes the widest volume.
+        float balance = family == ModularType.Family.STAFF ? 1f : Math.max(0f, Math.min(1f, figures.get(Fig.BALANCE)));
+        return Optional.of(ModularTuning.SWEEP_HALF_WIDTH_MIN + ModularTuning.SWEEP_HALF_WIDTH_BALANCE * balance);
     }
 
     /** The living things the volume covers, nearest first, never the wielder, its mount or an ally. */

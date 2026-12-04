@@ -60,7 +60,7 @@ public final class Interop {
     private static boolean ironsGear(Item item) {
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
         return id.getNamespace().equals(Feedback.MOD_ID)
-                && (id.getPath().equals("spellbook") || id.getPath().startsWith("spellbook_") || id.getPath().startsWith("staff")
+                && (id.getPath().equals("spellbook") || id.getPath().startsWith("spellbook_") || id.getPath().equals("staff_focus")
                         || item == FItems.RADIATION_LINED_CLOTH.get());
     }
 

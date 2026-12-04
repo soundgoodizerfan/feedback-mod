@@ -220,7 +220,9 @@ public final class MagicGear {
         }
         Held focus = held(design, type, "focus", materials);
         if (focus != null) {
-            schools(focus.material(), focus.param("school_scale", 1), lent, materials);
+            // The core is what the school goes through; the frame only holds it.
+            Material core = ModularBake.slotMaterial(focus.role(), focus.part(), "core", materials);
+            schools(core != null ? core : focus.material(), focus.param("school_scale", 1), lent, materials);
             mana += trades(focus, shares);
             damage += focus.param("damage", 0);
         }

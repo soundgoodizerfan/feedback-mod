@@ -32,7 +32,7 @@ Many nodes unlock a **cast**: a technique you slot into one of five **cast slots
 - **Gun casts kick.** Every cast that fires a gun (Fan, Walking fire, Snap volley, Suppressing fire, Quick draw, Called shot, Point blank, Muzzle flash, Disarm shot, and the free shot from Chamber) kicks your view like a pulled trigger, on top of spending the round and heating the barrel. Mark and fire turns your camera to each mark itself and gives no view kick.
 - **Stamina** pays for casts. Each spends some (its cost is in its description), and spending it [trains a bigger bar](Combat.md#training-stamina). After about a second without spending it refills, and refilling costs a little hunger.
 - **Rearm.** A cast that fires is *spent* until its rearm happens: a timer, a landed blow, a landed parry or staggering something. Each node lists its own; a node with none shares the clock of the node it requires.
-- Some nodes sit in an **exclusive group**: you can own only one of them at a time (respec to swap). Some need a physical feature on what you hold (a blade, a hooked edge, a shield, a revolver) and do nothing without it; the skill screen reads "Needs a weapon or armor with" and names it. A **hooked edge** is a bearded axe, a war pick or a barbed blade. A **revolver** is any gun with a cylinder.
+- Some nodes sit in an **exclusive group**: you can own only one of them at a time (respec to swap). Some need a physical feature on what you hold (a blade, a hooked edge, a shield, a revolver, a staff) and do nothing without it; the skill screen reads "Needs a weapon or armor with" and names it. A **hooked edge** is a bearded axe, a war pick or a barbed blade. A **revolver** is any gun with a cylinder.
 
 ## The trees
 
@@ -202,7 +202,7 @@ Onslaught covers fist and kick chains, dual-wield tempo and running gunfire.
 
 ### Observation
 
-Observation covers reading a creature and using its openings, worn armor, terrain and state for extra damage, plus aimed shots, coins and weapon reach.
+Observation covers reading a creature and using its openings, worn armor, terrain and state for extra damage, plus aimed shots, coins, weapon reach and the staff guard.
 
 | Node | Cost | Needs | Does |
 | --- | --- | --- | --- |
@@ -241,6 +241,7 @@ Observation covers reading a creature and using its openings, worn armor, terrai
 | Pattern | 40 | Case file | After 10 kills of a type, size up lasts twice as long and shows what the creature hits for. |
 | Herd read | 40 | Case file | Size up also reads creatures of the same kind within 6 blocks. |
 | Read the draw | 40 | Size up | With a clear line of sight, a small spark flickers over a creature drawing a bow or crossbow, or a mob holding a gun with its eyes on someone, within 48 blocks, while it does. It needs no read. |
+| Staff guard | 60 | Read the draw | Held cast, with a [staff](Staff.md#staff-guard) in the main hand: spin it before you, and melee blows and projectiles from the front count as parried. A staff with a focus turns spells too. Costs 5 stamina to start, about 7 a second while held, and 4 plus 1.5 per point of damage for each blow it stops. |
 | Read the room | 45 | Herd read | Size up on a player also shows their gun in words: empty, one round left, barrel hot. |
 | Spoor | 50 | Case file | Cast: track by real signs. Footprints creatures set down, and blocks broken or placed, within 16 blocks over the last minute show as scuffs of the ground's own dust, for a minute. Only signs left while you were near enough to note them show. Costs 20 stamina. *(once used, rearms on a timer.)* |
 

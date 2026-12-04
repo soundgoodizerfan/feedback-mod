@@ -60,7 +60,7 @@ public final class Parrying {
     /** A press. Does nothing unless the fighter is free and holds something that parries (or wears a Feedbacker). */
     public static void begin(ServerPlayer player) {
         CombatState s = CombatState.of(player);
-        if (!s.ready() || player.isSpectator())
+        if (!s.ready() || player.isSpectator() || player.getData(io.github.soundgoodizerfan.feedback.registry.FCombat.STAFF_GUARD))
             return;
         // The ping pad lengthens the active window only, never the lockout, and is capped so a laggy
         // press is forgiven a little and a very laggy one is not forgiven a parry.
@@ -245,11 +245,8 @@ public final class Parrying {
         event.setCanceled(true);
         CombatState.set(defender, new CombatState(CombatPhase.IDLE, 0, 0, CombatState.of(defender).iFrames()));
         Rearms.on(defender, Rearm.PARRY);
-        float work = event.getAmount() * ParryTuning.WORK_PER_DAMAGE;
-        if (direct instanceof Projectile projectile)
-            turn(defender, projectile, Math.max(0.5f, (float) projectile.getDeltaMovement().length()) * ParryTuning.REDIRECT_SPEED);
-        else if (source.getEntity() instanceof LivingEntity caster && caster != defender)
-            CombatTicker.stagger(caster, ParryTuning.staggerTicks(new Work(work), ParryTuning.standInMass(caster)), ParryTuning.STAGGER_SLOW);
+        turnSpell(defender, source, event.getAmount());
+        io.github.soundgoodizerfan.feedback.combat.cast.CastFx.parry(defender, true);
         bracer.hurtAndBreak(ModularStacks.cap(bracer, ParryTuning.WEAR_CLEAN + Math.round(event.getAmount() * ParryTuning.DEFLECT_WEAR_PER_DAMAGE)),
                 defender, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
         if (defender instanceof ServerPlayer player) {
@@ -348,6 +345,7 @@ public final class Parrying {
      * nothing is worn and nothing is spent but the technique's own rearm.
      */
     public static void freeParry(LivingEntity defender, DamageSource source, float amount) {
+        io.github.soundgoodizerfan.feedback.combat.cast.CastFx.parry(defender, magic(source));
         Rearms.on(defender, Rearm.PARRY);
         if (defender instanceof ServerPlayer p && Skills.unlocked(p, "riposte"))
             RIPOSTE_UNTIL.put(p.getUUID(), p.level().getGameTime() + ParryTuning.RIPOSTE_TICKS);
@@ -379,10 +377,54 @@ public final class Parrying {
         return defender.teleportTo(level, to.x, to.y, to.z, java.util.Set.of(), foe.getYRot(), defender.getXRot());
     }
 
+    /**
+     * A blow met by a held guard ({@code combat/cast/StaffGuard}), which has no window: melee and projectiles inside the staff's
+     * own cone count as parried, and a staff carrying a focus turns spells too. {@code pay} takes the blow's price; a guard that
+     * cannot pay lets the blow through.
+     *
+     * @return whether the blow was stopped (the event is cancelled)
+     */
+    public static boolean guarded(LivingIncomingDamageEvent event, ServerPlayer defender, boolean turnsSpells,
+            java.util.function.Predicate<Float> pay) {
+        DamageSource source = event.getSource();
+        boolean spell = magic(source);
+        if (spell ? !turnsSpells : GunShots.inBullet() || !parryable(source))
+            return false;
+        Optional<ParryStats> stats = ParryStats.of(defender.getMainHandItem(), net.minecraft.world.InteractionHand.MAIN_HAND);
+        Entity direct = source.getDirectEntity();
+        Vec3 from = direct != null ? direct.position() : source.getSourcePosition();
+        if (stats.isEmpty() || from == null || !inCone(defender, from, stats.get().coneHalfDeg()) || !pay.test(event.getAmount()))
+            return false;
+        event.setCanceled(true);
+        if (!spell) {
+            result(defender, source, direct, event.getAmount(), stats.get(), false);
+            return true;
+        }
+        Rearms.on(defender, Rearm.PARRY);
+        io.github.soundgoodizerfan.feedback.combat.skill.SkillEarning.parried(defender, source);
+        turnSpell(defender, source, event.getAmount());
+        io.github.soundgoodizerfan.feedback.combat.cast.CastFx.parry(defender, true);
+        ItemStack staff = stats.get().stack();
+        staff.hurtAndBreak(ModularStacks.cap(staff, ParryTuning.WEAR_CLEAN + Math.round(event.getAmount() * ParryTuning.DEFLECT_WEAR_PER_DAMAGE)),
+                defender, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
+        FeelTuning.LIGHT.fire(defender, defender.getEyePosition().add(defender.getLookAngle()));
+        return true;
+    }
+
+    /** A turned spell: a solid body goes back along the look; anything else staggers the creature that cast it by the spell's own work. */
+    private static void turnSpell(LivingEntity defender, DamageSource source, float amount) {
+        if (source.getDirectEntity() instanceof Projectile projectile)
+            turn(defender, projectile, Math.max(0.5f, (float) projectile.getDeltaMovement().length()) * ParryTuning.REDIRECT_SPEED);
+        else if (source.getEntity() instanceof LivingEntity caster && caster != defender)
+            CombatTicker.stagger(caster, ParryTuning.staggerTicks(new Work(amount * ParryTuning.WORK_PER_DAMAGE),
+                    ParryTuning.standInMass(caster)), ParryTuning.STAGGER_SLOW);
+    }
+
     /** The parry's payout: the attacker staggered, the weapon worn by the excess, the feel, a projectile turned. */
     private static void result(LivingEntity defender, DamageSource source, Entity direct, float amount, ParryStats stats,
             boolean late) {
         Entity attacker = source.getEntity();
+        io.github.soundgoodizerfan.feedback.combat.cast.CastFx.parry(defender, false);
         io.github.soundgoodizerfan.feedback.combat.skill.SkillEarning.parried(defender, source);
         Rearms.on(defender, Rearm.PARRY);
         io.github.soundgoodizerfan.feedback.combat.cast.Casts.parried(defender, source, amount);

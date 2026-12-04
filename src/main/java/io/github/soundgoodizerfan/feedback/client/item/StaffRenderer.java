@@ -13,15 +13,18 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.client.item.StaffSurface.Tile;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.process.MadeOf;
+import io.github.soundgoodizerfan.feedback.process.Measures;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.ItemRenderer;
@@ -33,8 +36,9 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 
 /**
  * A modular staff, and its rod, focus and butt as loose parts, drawn as boxes in the world, the hand and the slot alike: a shaft as long as
- * the rod's axis, the focus's head shape on top, the grip's sleeve round the middle and the butt's piece below. Each piece takes its own
- * material's surface ({@link StaffSurface}), one texel to a model pixel.
+ * the rod's axis, the focus's head shape on top (its frame round its core), the grip's sleeve round the middle between bands, with a cord
+ * and charm hanging from it, and the butt's piece below. Each piece takes its own material's surface ({@link StaffSurface}), one texel to
+ * a model pixel.
  *
  * <p>Drawn through vanilla's {@code builtin/entity} path: {@code ItemRenderer.render} applies the item model's display transforms, moves
  * the origin by minus half a block and hands the stack to the item's renderer, so coordinates here are block model pixels, with the
@@ -70,8 +74,25 @@ public final class StaffRenderer extends BlockEntityWithoutLevelRenderer {
         }
     }
 
-    /** One piece to draw: what it is made of and the shape it is laid in. */
-    private record Piece(ResourceLocation material, String form, String variant, float length) {
+    /** The width of the lit and shaded rim on a face, and the light of the rim, the face and the shaded edge. */
+    private static final float RIM = 0.28f, LIT = 1f, FACE = 0.88f, SHADED = 0.62f;
+    /** How far the glow round a shining core stands off it, and how strong it is. */
+    private static final float HALO = 0.35f;
+    private static final int HALO_ALPHA = 0x38;
+    /** The cord: its size in texels, which is pixels, how far off the shaft's axis it hangs and the turn of its plane. */
+    private static final float CORD_WIDE = 3f, CORD_LONG = 8f, CORD_OFF = 0.45f, CORD_TURN = 35f;
+
+    /**
+     * One piece to draw: what it is made of and the shape it is laid in.
+     *
+     * @param core the material of a focus's core, set in the frame of {@code material}; the same for a piece of one material.
+     */
+    private record Piece(ResourceLocation material, String form, ResourceLocation core, String coreForm, String variant, float length) {
+
+        static Piece of(ResourceLocation material, String form, Measures measures, String variant, float length) {
+            Measures.Slot core = measures.slot("core").orElse(null);
+            return new Piece(material, form, core == null ? material : core.material(), core == null ? form : core.form(), variant, length);
+        }
     }
 
     /** Where the drawing goes: the vertices of one stack in one frame. */
@@ -80,6 +101,8 @@ public final class StaffRenderer extends BlockEntityWithoutLevelRenderer {
 
     @Override
     public void renderByItem(ItemStack stack, ItemDisplayContext context, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        if (io.github.soundgoodizerfan.feedback.client.combat.StaffSpin.hides(stack, context))
+            return;
         ResourceLocation item = BuiltInRegistries.ITEM.getKey(stack.getItem());
         Brush brush = new Brush(pose, buffers, light, overlay, stack.hasFoil());
         ModularDesign design = ModularStacks.design(stack);
@@ -107,13 +130,14 @@ public final class StaffRenderer extends BlockEntityWithoutLevelRenderer {
                 continue;
             if (design == null) {
                 ResourceLocation material = type.defaults().get(role.getKey());
-                return material == null || !type.required().contains(role.getKey()) ? null : new Piece(material, "", "", LENGTH_NOMINAL);
+                return material == null || !type.required().contains(role.getKey()) ? null
+                        : Piece.of(material, "", Measures.NONE, "", LENGTH_NOMINAL);
             }
             ModularDesign.Part part = design.part(role.getKey());
             if (part == null)
                 return null;
             float length = name.equals("rod") ? role.getValue().axis(part, "length") : LENGTH_NOMINAL;
-            return new Piece(part.material(), part.form(), part.variant(), length);
+            return Piece.of(part.material(), part.form(), part.measures(), part.variant(), length);
         }
         return null;
     }
@@ -134,14 +158,31 @@ public final class StaffRenderer extends BlockEntityWithoutLevelRenderer {
         shaft(b, rod, low, high);
         if (grip != null) {
             float from = Math.max(low + 1, -1), to = Math.min(high - 2, 9);
-            box(b, surface(grip), 7.2f, from, 7.2f, 8.8f, to, 8.8f);
+            box(b, surface(grip, Tile.GRIP), 7.2f, from, 7.2f, 8.8f, to, 8.8f);
+            // Bands at both ends of the grip and under the head, in the butt's metal, else the focus frame's.
+            Piece fitting = butt != null ? butt : focus != null ? focus : rod;
+            for (float y : new float[]{from - 0.6f, to, high - 1.2f})
+                box(b, surface(fitting, Tile.FITTING), 7.1f, y, 7.1f, 8.9f, y + 0.6f, 8.9f);
+            cord(b, grip, focus != null ? focus : grip, to);
         }
         if (focus != null)
             head(b, focus, high);
         if (butt != null)
             butt(b, butt, low);
         else
-            box(b, surface(rod), 7, low - 1, 7, 9, low, 9);
+            box(b, surface(rod, Tile.ROD), 7, low - 1, 7, 9, low, 9);
+        b.pose().popPose();
+    }
+
+    /** A cord hanging from the grip's top band at height {@code y}, with a charm of the focus's core on it: two flat cut-outs. */
+    private static void cord(Brush b, Piece grip, Piece charm, float y) {
+        around(b, 0, CORD_TURN);
+        float[] from = {CORD_OFF, y - CORD_LONG, 0}, to = {CORD_OFF + CORD_WIDE, y, 0};
+        for (StaffSurface.Surface s : new StaffSurface.Surface[]{surface(grip, Tile.CORD),
+                StaffSurface.of(charm.core(), charm.coreForm(), Tile.CHARM)}) {
+            VertexConsumer out = vertices(b, RenderType.entityCutoutNoCull(s.texture()));
+            quad(b, out, from, to, 2, 0, 1, 0f, 1, new float[]{0, 0}, 0xFFFFFFFF, b.light());
+        }
         b.pose().popPose();
     }
 
@@ -152,7 +193,8 @@ public final class StaffRenderer extends BlockEntityWithoutLevelRenderer {
         if (material == null)
             return;
         float length = made == null ? LENGTH_NOMINAL : made.measures().axes().getOrDefault("length", LENGTH_NOMINAL);
-        Piece piece = new Piece(material, made == null ? "" : made.stock(), made == null ? "" : made.variant(), length);
+        Piece piece = Piece.of(material, made == null ? "" : made.stock(), made == null ? Measures.NONE : made.measures(),
+                made == null ? "" : made.variant(), length);
         float from, to;
         switch (name) {
             case "rod" -> {
@@ -191,12 +233,12 @@ public final class StaffRenderer extends BlockEntityWithoutLevelRenderer {
         pose.translate(-0.5f, -(from + to) / 2 * PX, -0.5f);
     }
 
-    private static StaffSurface.Surface surface(Piece piece) {
-        return StaffSurface.of(piece.material(), piece.form());
+    private static StaffSurface.Surface surface(Piece piece, Tile tile) {
+        return StaffSurface.of(piece.material(), piece.form(), tile);
     }
 
     private static void shaft(Brush b, Piece rod, float low, float high) {
-        box(b, surface(rod), 7.5f, low, 7.5f, 8.5f, high, 8.5f);
+        box(b, surface(rod, Tile.ROD), 7.5f, low, 7.5f, 8.5f, high, 8.5f);
     }
 
     private static float headHeight(String variant) {
@@ -214,21 +256,21 @@ public final class StaffRenderer extends BlockEntityWithoutLevelRenderer {
         return butt.variant().equals("butt_weight") ? 3f : 4f;
     }
 
-    /** The focus's head, standing on the shaft tip at height {@code y}. */
+    /** The focus's head, standing on the shaft tip at height {@code y}: a frame, and the core it holds. */
     private static void head(Brush b, Piece focus, float y) {
-        StaffSurface.Surface s = surface(focus);
+        StaffSurface.Surface s = surface(focus, Tile.FITTING), core = StaffSurface.of(focus.core(), focus.coreForm(), Tile.FOCUS);
         switch (focus.variant()) {
             case "cage_head" -> {
                 box(b, s, 6.5f, y, 6.5f, 9.5f, y + 1, 9.5f);
                 for (float x : new float[]{6.5f, 9.1f})
                     for (float z : new float[]{6.5f, 9.1f})
                         box(b, s, x, y + 1, z, x + 0.4f, y + 5, z + 0.4f);
-                box(b, s, 7.25f, y + 2, 7.25f, 8.75f, y + 4, 8.75f);
+                core(b, core, 7.25f, y + 2, 7.25f, 8.75f, y + 4, 8.75f);
                 box(b, s, 6.5f, y + 5, 6.5f, 9.5f, y + 6, 9.5f);
             }
             case "braced_head" -> {
                 box(b, s, 7, y, 7, 9, y + 1, 9);
-                box(b, s, 7.2f, y + 1, 7.2f, 8.8f, y + 6, 8.8f);
+                core(b, core, 7.2f, y + 1, 7.2f, 8.8f, y + 6, 8.8f);
                 // Four braces set out from the collar and leaning in on the crystal.
                 for (int side = 0; side < 4; side++) {
                     around(b, y, side * 90);
@@ -240,7 +282,7 @@ public final class StaffRenderer extends BlockEntityWithoutLevelRenderer {
             }
             case "pronged_head" -> {
                 box(b, s, 7, y, 7, 9, y + 0.8f, 9);
-                box(b, s, 7.2f, y + 2, 7.2f, 8.8f, y + 3.6f, 8.8f);
+                core(b, core, 7.2f, y + 2, 7.2f, 8.8f, y + 3.6f, 8.8f);
                 // Four blades, each curving out and back up over the core in two lengths.
                 for (int side = 0; side < 4; side++) {
                     around(b, y + 0.5f, side * 90);
@@ -255,16 +297,21 @@ public final class StaffRenderer extends BlockEntityWithoutLevelRenderer {
             }
             case "fin_head" -> {
                 box(b, s, 6.75f, y, 6.75f, 9.25f, y + 1.5f, 9.25f);
-                box(b, s, 7.5f, y + 1.5f, 7.5f, 8.5f, y + 3, 8.5f);
+                core(b, core, 7.5f, y + 1.5f, 7.5f, 8.5f, y + 3, 8.5f);
                 for (int fin = 0; fin < 3; fin++) {
                     around(b, y, fin * 120);
-                    box(b, s, 0, 1, -0.2f, 2.8f, 5.5f, 0.2f);
+                    box(b, core, 0, 1, -0.2f, 2.8f, 5.5f, 0.2f, core.lit() ? LightTexture.FULL_BRIGHT : b.light());
                     b.pose().popPose();
                 }
             }
             default -> {
                 box(b, s, 7, y - 1, 7, 9, y, 9);
-                box(b, s, 6.5f, y, 6.5f, 9.5f, y + 3, 9.5f);
+                core(b, core, 6.5f, y, 6.5f, 9.5f, y + 3, 9.5f);
+                // Caps of the frame on the block's eight corners.
+                for (float x : new float[]{6.4f, 9f})
+                    for (float z : new float[]{6.4f, 9f})
+                        for (float low : new float[]{y - 0.05f, y + 2.45f})
+                            box(b, s, x, low, z, x + 0.6f, low + 0.6f, z + 0.6f);
             }
         }
     }
@@ -278,7 +325,7 @@ public final class StaffRenderer extends BlockEntityWithoutLevelRenderer {
 
     /** The butt's piece, hanging from the shaft's bottom end at height {@code y}. */
     private static void butt(Brush b, Piece butt, float y) {
-        StaffSurface.Surface s = surface(butt);
+        StaffSurface.Surface s = surface(butt, Tile.FITTING);
         if (butt.variant().equals("butt_weight")) {
             box(b, s, 6.25f, y - 3, 6.25f, 9.75f, y, 9.75f);
             return;
@@ -290,35 +337,96 @@ public final class StaffRenderer extends BlockEntityWithoutLevelRenderer {
 
     /** A box in model pixels, every face wrapped at a texel a pixel and cut where it runs past the texture. */
     private static void box(Brush b, StaffSurface.Surface s, float x0, float y0, float z0, float x1, float y1, float z1) {
-        RenderType kind = s.translucent() ? RenderType.entityTranslucent(s.texture()) : RenderType.entityCutoutNoCull(s.texture());
-        VertexConsumer out = ItemRenderer.getFoilBufferDirect(b.buffers(), kind, true, b.foil());
+        box(b, s, x0, y0, z0, x1, y1, z1, b.light());
+    }
+
+    /** A focus's core: where its stuff shines it is drawn at full light inside a faint glow. */
+    private static void core(Brush b, StaffSurface.Surface s, float x0, float y0, float z0, float x1, float y1, float z1) {
+        box(b, s, x0, y0, z0, x1, y1, z1, s.lit() ? LightTexture.FULL_BRIGHT : b.light());
+        if (!s.lit())
+            return;
+        VertexConsumer out = vertices(b, RenderType.entityTranslucentEmissive(s.texture()));
+        float[] from = {x0 - HALO, y0 - HALO, z0 - HALO}, to = {x1 + HALO, y1 + HALO, z1 + HALO};
+        for (int axis = 0; axis < 3; axis++) {
+            int u = axis == 0 ? 2 : 0, v = axis == 1 ? 2 : 1;
+            for (int sign : new int[]{-1, 1})
+                quad(b, out, from, to, axis, u, v, sign < 0 ? from[axis] : to[axis], sign, new float[]{0, 0},
+                        HALO_ALPHA << 24 | 0xFFFFFF, LightTexture.FULL_BRIGHT);
+        }
+    }
+
+    private static void box(Brush b, StaffSurface.Surface s, float x0, float y0, float z0, float x1, float y1, float z1, int light) {
+        VertexConsumer out = vertices(b,
+                s.translucent() ? RenderType.entityTranslucent(s.texture()) : RenderType.entityCutoutNoCull(s.texture()));
         float[] from = {x0, y0, z0}, to = {x1, y1, z1};
         for (int axis = 0; axis < 3; axis++) {
             // The two axes a face spans: upright faces run their texture up the y axis, so a grain follows the shaft.
             int u = axis == 0 ? 2 : 0, v = axis == 1 ? 2 : 1;
-            face(b, out, from, to, axis, u, v, from[axis], -1);
-            face(b, out, from, to, axis, u, v, to[axis], 1);
+            face(b, out, from, to, axis, u, v, from[axis], -1, light);
+            face(b, out, from, to, axis, u, v, to[axis], 1, light);
         }
     }
 
-    private static void face(Brush b, VertexConsumer out, float[] from, float[] to, int axis, int u, int v, float at, int sign) {
-        PoseStack.Pose pose = b.pose().last();
-        float nx = axis == 0 ? sign : 0, ny = axis == 1 ? sign : 0, nz = axis == 2 ? sign : 0;
+    private static VertexConsumer vertices(Brush b, RenderType kind) {
+        return ItemRenderer.getFoilBufferDirect(b.buffers(), kind, true, b.foil());
+    }
+
+    /** One face of a box: cut where it runs past the texture, and along a thin rim lit at the top and left, shaded at the bottom and right. */
+    private static void face(Brush b, VertexConsumer out, float[] from, float[] to, int axis, int u, int v, float at, int sign, int light) {
+        // Whether the low end of u is on the viewer's left, looking at this face from outside.
+        boolean lowLeft = axis == 2 ? sign > 0 : axis == 0 && sign < 0;
         for (float a = from[u]; a < to[u] - 1.0e-3f; a += 16) {
             float width = Math.min(16, to[u] - a);
             for (float c = from[v]; c < to[v] - 1.0e-3f; c += 16) {
                 float height = Math.min(16, to[v] - c);
                 float u0 = start(a, width), v0 = start(c, height);
-                for (int[] corner : new int[][]{{0, 0}, {0, 1}, {1, 1}, {1, 0}}) {
-                    float[] p = new float[3];
-                    p[axis] = at;
-                    p[u] = a + corner[0] * width;
-                    p[v] = c + corner[1] * height;
-                    out.addVertex(pose, p[0] * PX, p[1] * PX, p[2] * PX).setColor(0xFFFFFFFF)
-                            .setUv((u0 + corner[0] * width) * PX, (v0 + (1 - corner[1]) * height) * PX)
-                            .setOverlay(b.overlay()).setLight(b.light()).setNormal(pose, nx, ny, nz);
-                }
+                float[] us = cuts(a, a + width, from[u], to[u]), vs = cuts(c, c + height, from[v], to[v]);
+                for (int i = 0; i + 1 < us.length; i++)
+                    for (int j = 0; j + 1 < vs.length; j++) {
+                        float midU = (us[i] + us[i + 1]) / 2, midV = (vs[j] + vs[j + 1]) / 2;
+                        boolean rimU = to[u] - from[u] > 0.9f, rimV = to[v] - from[v] > 0.9f;
+                        boolean lowU = rimU && midU < from[u] + RIM, highU = rimU && midU > to[u] - RIM;
+                        boolean top = rimV && midV > to[v] - RIM, bottom = rimV && midV < from[v] + RIM;
+                        float shade = top || (lowLeft ? lowU : highU) ? LIT : bottom || lowU || highU ? SHADED : FACE;
+                        int grey = Math.round(255 * shade);
+                        float[] lo = new float[3], hi = new float[3];
+                        lo[u] = us[i];
+                        hi[u] = us[i + 1];
+                        lo[v] = vs[j];
+                        hi[v] = vs[j + 1];
+                        quad(b, out, lo, hi, axis, u, v, at, sign, new float[]{u0 + us[i] - a, v0 + c + height - vs[j + 1]},
+                                0xFF000000 | grey * 0x010101, light);
+                    }
             }
+        }
+    }
+
+    /** The stretch {@code a} to {@code z} of a face spanning {@code from} to {@code to}, split at the inner edges of the face's rim. */
+    private static float[] cuts(float a, float z, float from, float to) {
+        float[] out = new float[4];
+        int n = 0;
+        out[n++] = a;
+        if (to - from > 0.9f)
+            for (float cut : new float[]{from + RIM, to - RIM})
+                if (cut > a && cut < z)
+                    out[n++] = cut;
+        out[n++] = z;
+        return java.util.Arrays.copyOf(out, n);
+    }
+
+    /** A rectangle across axes {@code u} and {@code v} at {@code at} on {@code axis}; {@code uv} is the texel at its low-u, high-v corner. */
+    private static void quad(Brush b, VertexConsumer out, float[] lo, float[] hi, int axis, int u, int v, float at, int sign, float[] uv,
+                             int colour, int light) {
+        PoseStack.Pose pose = b.pose().last();
+        float nx = axis == 0 ? sign : 0, ny = axis == 1 ? sign : 0, nz = axis == 2 ? sign : 0;
+        for (int[] corner : new int[][]{{0, 0}, {0, 1}, {1, 1}, {1, 0}}) {
+            float[] p = new float[3];
+            p[axis] = at;
+            p[u] = corner[0] == 0 ? lo[u] : hi[u];
+            p[v] = corner[1] == 0 ? lo[v] : hi[v];
+            out.addVertex(pose, p[0] * PX, p[1] * PX, p[2] * PX).setColor(colour)
+                    .setUv((uv[0] + p[u] - lo[u]) * PX, (uv[1] + hi[v] - p[v]) * PX)
+                    .setOverlay(b.overlay()).setLight(light).setNormal(pose, nx, ny, nz);
         }
     }
 

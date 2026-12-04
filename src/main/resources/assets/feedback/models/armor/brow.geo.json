@@ -5,7 +5,7 @@
    "description": {
     "identifier": "geometry.feedback.brow",
     "texture_width": 64,
-    "texture_height": 32
+    "texture_height": 64
    },
    "bones": [
     {
@@ -28,8 +28,13 @@
         10.5
        ],
        "uv": [
-        16,
-        16
+        18,
+        0
+       ],
+       "texels": [
+        8,
+        1,
+        8
        ]
       }
      ]
