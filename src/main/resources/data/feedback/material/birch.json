@@ -26,5 +26,8 @@
     "birch_wood": "minecraft:birch_wood",
     "stripped_birch_wood": "minecraft:stripped_birch_wood",
     "birch_planks": "minecraft:birch_planks"
+  },
+  "attuning_elements": {
+    "ember": 25
   }
 }

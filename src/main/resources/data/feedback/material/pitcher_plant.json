@@ -18,5 +18,8 @@
     }
   },
   "parent": "_kind_flower",
-  "toxicity": 0.1
+  "toxicity": 0.1,
+  "attuning_elements": {
+    "brine": 25
+  }
 }

@@ -26,5 +26,8 @@
   "accepts": {
     "edified_log": ["#hexcasting:edified_logs"],
     "edified_planks": ["#hexcasting:edified_planks"]
+  },
+  "attuning_elements": {
+    "moros": -50
   }
 }

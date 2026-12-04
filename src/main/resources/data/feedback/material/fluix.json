@@ -37,12 +37,19 @@
     "gem": ["#c:gems/fluix"],
     "dust": ["#c:dusts/fluix"]
   },
-  "attuning_elements": {"ember": 0, "brine": 0, "loam": 0, "zephyr": 0, "fulgur": 30, "anima": 0, "moros": 70},
+  "attuning_elements": {
+    "zephyr": -50,
+    "fulgur": 75,
+    "moros": -50
+  },
   "electrical": {
     "insulation": "hv",
     "piezo_coupling": 0.7,
     "rectifying": 0.2
   },
   "corrosion_resistance": 1,
-  "toxicity": 0
+  "toxicity": 0,
+  "null_elements": [
+    "ember"
+  ]
 }

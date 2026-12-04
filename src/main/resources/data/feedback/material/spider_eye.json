@@ -16,5 +16,9 @@
   ],
   "hardness": 1,
   "parent": "_kind_animal",
-  "toxicity": 0.8
+  "toxicity": 0.8,
+  "attuning_elements": {
+    "anima": 0,
+    "moros": 50
+  }
 }

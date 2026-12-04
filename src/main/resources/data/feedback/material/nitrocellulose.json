@@ -40,5 +40,9 @@
     "density": 1.53,
     "shear_thickening": 0
   },
-  "color": "#f2efe4"
+  "color": "#f2efe4",
+  "attuning_elements": {
+    "ember": 75,
+    "moros": 25
+  }
 }

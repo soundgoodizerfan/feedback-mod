@@ -1,0 +1,25 @@
+{
+  "parent": "bone",
+  "color": "#3b3734",
+  "forms": {
+    "bone": null,
+    "meal": null,
+    "block": null,
+    "skull": "minecraft:wither_skeleton_skull"
+  },
+  "accepts": {
+    "bone": null
+  },
+  "exclude": [
+    "foregrip",
+    "paper_case",
+    "grip",
+    "gun_stock",
+    "gun_grip"
+  ],
+  "attuning_elements": {
+    "anima": -75,
+    "moros": 100
+  },
+  "toxicity": 0.3
+}

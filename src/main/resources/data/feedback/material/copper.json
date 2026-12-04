@@ -56,7 +56,14 @@
     "deepslate_ore": "feedback:deepslate_copper_ore",
     "tubing": "feedback:copper_tubing"
   },
-  "attuning_elements": {"ember": 30, "brine": 30, "loam": 0, "zephyr": 0, "fulgur": 70, "anima": 0, "moros": 0},
+  "attuning_elements": {
+    "ember": 25,
+    "brine": 25,
+    "loam": -75,
+    "fulgur": 100,
+    "anima": 25,
+    "moros": 25
+  },
   "attuning": {
     "temperature": 400,
     "lock": 280,

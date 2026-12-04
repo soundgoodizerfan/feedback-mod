@@ -39,5 +39,8 @@
     "density": 9.2,
     "shear_thickening": 0
   },
-  "perks": {}
+  "perks": {},
+  "attuning_elements": {
+    "ember": 25
+  }
 }

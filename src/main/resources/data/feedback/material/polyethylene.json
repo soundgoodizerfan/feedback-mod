@@ -34,5 +34,9 @@
     "viscosity": 10000.0,
     "density": 0.855,
     "shear_thickening": 0
+  },
+  "attuning_elements": {
+    "brine": -75,
+    "loam": -75
   }
 }

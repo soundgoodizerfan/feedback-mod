@@ -39,5 +39,8 @@
     "foam",
     "mat",
     "fibre"
-  ]
+  ],
+  "attuning_elements": {
+    "brine": -25
+  }
 }

@@ -40,5 +40,13 @@
   },
   "corrosion_resistance": 1,
   "toxicity": 0,
-  "color": "#d9d4c8"
+  "color": "#d9d4c8",
+  "attuning_elements": {
+    "ember": 0,
+    "brine": 0,
+    "loam": 0,
+    "zephyr": 0,
+    "anima": -25,
+    "moros": 50
+  }
 }

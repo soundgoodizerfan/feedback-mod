@@ -19,5 +19,9 @@
     "yield_strength": 5
   },
   "parent": "_kind_animal",
-  "perks": {"featherlight": 1}
+  "perks": {"featherlight": 1},
+  "attuning_elements": {
+    "zephyr": 75,
+    "anima": -50
+  }
 }

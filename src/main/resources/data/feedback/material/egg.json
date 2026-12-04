@@ -22,5 +22,9 @@
       "mineral": 0.01
     }
   },
-  "parent": "_kind_animal"
+  "parent": "_kind_animal",
+  "attuning_elements": {
+    "zephyr": 25,
+    "anima": 75
+  }
 }

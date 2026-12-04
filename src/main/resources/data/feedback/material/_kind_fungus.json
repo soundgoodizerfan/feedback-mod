@@ -10,5 +10,11 @@
     "latent_heat_vaporisation": 2000,
     "oxidation_temperature": 180,
     "cooling_rate": 0.949
+  },
+  "attuning_elements": {
+    "ember": 0,
+    "zephyr": 0,
+    "anima": 50,
+    "moros": 25
   }
 }

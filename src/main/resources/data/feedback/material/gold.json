@@ -68,7 +68,14 @@
     "leggings": "minecraft:golden_leggings",
     "boots": "minecraft:golden_boots"
   },
-  "attuning_elements": {"ember": 20, "brine": 0, "loam": -50, "zephyr": 0, "fulgur": 50, "anima": 40, "moros": -30},
+  "attuning_elements": {
+    "ember": 25,
+    "loam": -100,
+    "zephyr": 25,
+    "fulgur": 50,
+    "anima": 50,
+    "moros": -25
+  },
   "attuning": {
     "temperature": 300,
     "lock": 220,

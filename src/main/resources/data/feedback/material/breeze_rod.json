@@ -13,7 +13,10 @@
     "friction": 0.4,
     "abrasiveness": 0.147
   },
-  "attuning_elements": {"ember": 0, "brine": 0, "loam": 0, "zephyr": 70, "fulgur": 0, "anima": 0, "moros": 0},
+  "attuning_elements": {
+    "zephyr": 100,
+    "fulgur": 25
+  },
   "forms": {
     "rod": "minecraft:breeze_rod"
   },

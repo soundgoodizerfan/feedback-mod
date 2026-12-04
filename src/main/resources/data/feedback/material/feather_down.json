@@ -36,5 +36,10 @@
   "electrical": {
     "insulation": "lv"
   },
-  "parent": "_kind_animal"
+  "parent": "_kind_animal",
+  "attuning_elements": {
+    "brine": -50,
+    "zephyr": 75,
+    "anima": 25
+  }
 }

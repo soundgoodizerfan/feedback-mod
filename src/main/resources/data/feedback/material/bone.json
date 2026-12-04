@@ -29,7 +29,11 @@
     "meal": "minecraft:bone_meal",
     "block": "minecraft:bone_block"
   },
-  "attuning_elements": {"ember": 0, "brine": 0, "loam": 30, "zephyr": 0, "fulgur": 0, "anima": -70, "moros": 0},
+  "attuning_elements": {
+    "loam": 25,
+    "anima": -50,
+    "moros": 75
+  },
   "exclude": [
     "paper_case"
   ],

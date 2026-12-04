@@ -56,7 +56,12 @@
     "leggings": "minecraft:netherite_leggings",
     "boots": "minecraft:netherite_boots"
   },
-  "attuning_elements": {"ember": 70, "brine": 0, "loam": 70, "zephyr": -50, "fulgur": 0, "anima": -20, "moros": 0},
+  "attuning_elements": {
+    "ember": 50,
+    "loam": 100,
+    "zephyr": -50,
+    "anima": -25
+  },
   "attuning": {
     "temperature": 1200,
     "lock": 950,

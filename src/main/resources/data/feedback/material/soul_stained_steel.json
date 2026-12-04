@@ -55,7 +55,11 @@
     "nugget": "malum:soul_stained_steel_nugget",
     "block": "malum:block_of_soul_stained_steel"
   },
-  "attuning_elements": {"ember": 0, "brine": 0, "loam": 0, "zephyr": 0, "fulgur": 0, "anima": -60, "moros": -30},
+  "attuning_elements": {
+    "loam": 50,
+    "anima": -100,
+    "moros": -25
+  },
   "attuning": {
     "temperature": 639,
     "lock": 576,

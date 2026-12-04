@@ -31,7 +31,9 @@
     "toughness": 6,
     "ductility": 1,
     "work_hardening": 2,
-    "elastic_modulus": 280, "loss_factor": 0.08, "yield_strength": 14,
+    "elastic_modulus": 280,
+    "loss_factor": 0.08,
+    "yield_strength": 14,
     "friction": 0.6,
     "abrasiveness": 0.5
   },
@@ -134,7 +136,12 @@
     "turned_rod",
     "wire"
   ],
-  "attuning_elements": {"ember": 0, "brine": 0, "loam": 50, "zephyr": 0, "fulgur": 0, "anima": 0, "moros": -60},
+  "attuning_elements": {
+    "loam": -50,
+    "zephyr": -50,
+    "anima": -25,
+    "moros": 50
+  },
   "attuning": {
     "temperature": 800,
     "lock": 200,

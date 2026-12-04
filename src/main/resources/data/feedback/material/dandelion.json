@@ -16,5 +16,8 @@
       "bulge": 0.2
     }
   },
-  "parent": "_kind_flower"
+  "parent": "_kind_flower",
+  "attuning_elements": {
+    "zephyr": 50
+  }
 }

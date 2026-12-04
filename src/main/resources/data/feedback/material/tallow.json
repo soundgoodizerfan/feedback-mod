@@ -52,5 +52,13 @@
     "flame_temperature": 1000,
     "burn_ticks": 600,
     "spread": 0.1
+  },
+  "attuning_elements": {
+    "ember": 25,
+    "brine": -75,
+    "loam": -25,
+    "zephyr": 0,
+    "anima": 25,
+    "moros": 0
   }
 }

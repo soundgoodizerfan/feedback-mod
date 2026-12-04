@@ -41,5 +41,11 @@
   },
   "ampacity": 0.74,
   "corrosion_resistance": 0.8,
-  "toxicity": 0.2
+  "toxicity": 0.2,
+  "attuning_elements": {
+    "ember": 0,
+    "loam": -25,
+    "zephyr": 75,
+    "moros": 0
+  }
 }

@@ -25,5 +25,8 @@
     "reflectivity": 0.02
   },
   "corrosion_resistance": 0.5,
-  "ph": 2
+  "ph": 2,
+  "attuning_elements": {
+    "moros": 75
+  }
 }

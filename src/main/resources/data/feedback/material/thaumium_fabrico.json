@@ -32,7 +32,9 @@
     "toughness": 110.7,
     "ductility": 10,
     "work_hardening": 0.5,
-    "elastic_modulus": 216, "loss_factor": 0.08, "yield_strength": 10.78,
+    "elastic_modulus": 216,
+    "loss_factor": 0.08,
+    "yield_strength": 10.78,
     "friction": 0.6083,
     "abrasiveness": 0.3598
   },
@@ -58,7 +60,6 @@
     "feedback:iron": 0.94,
     "feedback:essentia_fabrico": 0.06
   },
-  "attuning_elements": {"ember": 30, "brine": 0, "loam": 30, "zephyr": 0, "fulgur": 90, "anima": 0, "moros": 60},
   "attuning": {
     "temperature": 700,
     "lock": 520,
@@ -67,6 +68,14 @@
     "lag": 7
   },
   "toxicity": 0.1,
+  "attuning_elements": {
+    "ember": 0,
+    "brine": 15,
+    "loam": -50,
+    "zephyr": -25,
+    "fulgur": 0,
+    "moros": -25
+  },
   "perks": {
     "salvage": 1
   }

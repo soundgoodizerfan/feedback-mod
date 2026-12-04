@@ -57,5 +57,8 @@
     "lump",
     "ore",
     "deepslate_ore"
-  ]
+  ],
+  "attuning_elements": {
+    "zephyr": -75
+  }
 }

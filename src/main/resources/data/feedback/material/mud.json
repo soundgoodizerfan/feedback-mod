@@ -36,5 +36,12 @@
     "viscosity": 100,
     "density": 1.62,
     "shear_thickening": 0
+  },
+  "attuning_elements": {
+    "brine": 50,
+    "loam": -50,
+    "zephyr": -25,
+    "anima": 50,
+    "moros": 25
   }
 }

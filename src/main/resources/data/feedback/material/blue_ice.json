@@ -40,5 +40,9 @@
   },
   "corrosion_resistance": 0.8,
   "toxicity": 0,
-  "attuning_elements": {"ember": -100, "brine": -60, "loam": 0, "zephyr": 0, "fulgur": 0, "anima": 0, "moros": 0}
+  "attuning_elements": {
+    "ember": -100,
+    "brine": -50,
+    "zephyr": 50
+  }
 }

@@ -26,5 +26,8 @@
     "mangrove_wood": "minecraft:mangrove_wood",
     "stripped_mangrove_wood": "minecraft:stripped_mangrove_wood",
     "mangrove_planks": "minecraft:mangrove_planks"
+  },
+  "attuning_elements": {
+    "brine": 50
   }
 }

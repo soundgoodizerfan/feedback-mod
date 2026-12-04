@@ -46,5 +46,8 @@
     "conductivity": 0.12,
     "drop": 0.417
   },
-  "ampacity": 0.55
+  "ampacity": 0.55,
+  "attuning_elements": {
+    "ember": 0
+  }
 }

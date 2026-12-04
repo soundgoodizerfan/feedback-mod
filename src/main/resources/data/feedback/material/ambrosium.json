@@ -39,7 +39,12 @@
     "block": "aether:ambrosium_block",
     "ore": "aether:ambrosium_ore"
   },
-  "attuning_elements": {"ember": 60, "brine": 0, "loam": 0, "zephyr": 50, "fulgur": 0, "anima": 80, "moros": 0},
+  "attuning_elements": {
+    "ember": 50,
+    "zephyr": 25,
+    "anima": 75,
+    "moros": -25
+  },
   "electrical": {
     "piezo_coupling": 0.8
   },

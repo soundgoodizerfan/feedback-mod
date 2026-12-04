@@ -44,5 +44,8 @@
   },
   "ampacity": 0.219,
   "corrosion_resistance": 1.0,
-  "toxicity": 0
+  "toxicity": 0,
+  "attuning_elements": {
+    "fulgur": 0
+  }
 }

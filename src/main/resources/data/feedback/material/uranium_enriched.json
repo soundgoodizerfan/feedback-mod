@@ -49,5 +49,8 @@
   "neutron": {
     "fissile": 1.6
   },
-  "toxicity": 1.7
+  "toxicity": 1.7,
+  "attuning_elements": {
+    "fulgur": 0
+  }
 }

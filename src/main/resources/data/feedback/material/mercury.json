@@ -58,5 +58,11 @@
   "exclude": [
     "lump"
   ],
-  "perks": {"toxic": 1}
+  "perks": {"toxic": 1},
+  "attuning_elements": {
+    "brine": 75,
+    "zephyr": 75,
+    "fulgur": 0,
+    "moros": -25
+  }
 }

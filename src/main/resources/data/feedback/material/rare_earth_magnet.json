@@ -72,5 +72,8 @@
     "turned_rod",
     "wire"
   ],
-  "toxicity": 0.4
+  "toxicity": 0.4,
+  "attuning_elements": {
+    "zephyr": -75
+  }
 }

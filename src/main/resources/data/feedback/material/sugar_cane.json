@@ -16,5 +16,9 @@
       "type": "line"
     }
   },
-  "parent": "_kind_herb"
+  "parent": "_kind_herb",
+  "attuning_elements": {
+    "brine": 25,
+    "zephyr": 25
+  }
 }

@@ -17,5 +17,9 @@
       "turns": 1
     }
   },
-  "parent": "_kind_fungus"
+  "parent": "_kind_fungus",
+  "attuning_elements": {
+    "fulgur": -25,
+    "moros": -25
+  }
 }

@@ -16,5 +16,9 @@
       "turns": 1
     }
   },
-  "parent": "_kind_flower"
+  "parent": "_kind_flower",
+  "attuning_elements": {
+    "ember": 25,
+    "zephyr": -50
+  }
 }

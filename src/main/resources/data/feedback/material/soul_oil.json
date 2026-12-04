@@ -1,5 +1,9 @@
 {
-  "attuning_elements": {"ember": 0, "brine": -60, "loam": 0, "zephyr": 0, "fulgur": 0, "anima": -36, "moros": 0},
+  "attuning_elements": {
+    "ember": 50,
+    "brine": -75,
+    "anima": -50
+  },
   "soul": 0.7,
   "kind": "fluid",
   "traits": [

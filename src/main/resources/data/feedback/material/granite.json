@@ -44,5 +44,9 @@
     "polished": [
       "goety:polished_highrock"
     ]
+  },
+  "attuning_elements": {
+    "loam": 50,
+    "zephyr": -25
   }
 }

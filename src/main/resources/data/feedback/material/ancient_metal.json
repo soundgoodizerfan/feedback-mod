@@ -55,7 +55,12 @@
     "nugget": "cataclysm:ancient_metal_nugget",
     "block": "cataclysm:ancient_metal_block"
   },
-  "attuning_elements": {"ember": 0, "brine": 40, "loam": 70, "zephyr": 0, "fulgur": 0, "anima": 0, "moros": 40},
+  "attuning_elements": {
+    "ember": -25,
+    "brine": 0,
+    "loam": 75,
+    "moros": 50
+  },
   "attuning": {
     "temperature": 600,
     "lock": 432,

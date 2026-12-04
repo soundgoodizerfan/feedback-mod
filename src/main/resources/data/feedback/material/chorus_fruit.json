@@ -29,5 +29,9 @@
     }
   },
   "parent": "_kind_fruit",
-  "toxicity": 0.3
+  "toxicity": 0.3,
+  "attuning_elements": {
+    "zephyr": 50,
+    "moros": -25
+  }
 }

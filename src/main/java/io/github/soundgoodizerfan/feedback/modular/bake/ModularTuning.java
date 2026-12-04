@@ -960,8 +960,6 @@ public final class ModularTuning {
     public static final int ATTUNE_DERIVED_MIN = 10, ATTUNE_DERIVED_MAX = 55, ATTUNE_LISTED = 35;
     /** What a side holds at the middle of its pair, and what a full lean adds or takes. */
     public static final float ATTUNE_CAP_MIDDLE = 25f, ATTUNE_CAP_SPAN = 30f;
-    /** The difference between a material's two derived scores that is a full lean. */
-    public static final float ATTUNE_SCORE_FULL = 40f;
     /** Mana figures of a material that leans nowhere, and what leaning fully on every pair adds. */
     public static final float MANA_DERIVED_BASE = 10f, MANA_DERIVED_SPAN = 40f;
     /** The experience level a material wholly Thelema's stores to. */
@@ -969,24 +967,22 @@ public final class ModularTuning {
     /** Resolved designs kept before the cache is dropped. */
     public static final int ATTUNE_CACHE_MAX = 4096;
     /** Derived capacities: each scale times a figure over its reference (the ratio held to 0..1). */
-    public static final float ATTUNE_EMBER_PLUS = 40f, ATTUNE_EMBER_MELT = 2000f;
-    public static final float ATTUNE_STASIS_HEAT = 20f, ATTUNE_STASIS_SPECIFIC_HEAT = 2f, ATTUNE_STASIS_LATENT = 20f, ATTUNE_STASIS_LATENT_HEAT = 340f;
-    public static final float ATTUNE_BRINE_PLUS = 20f, ATTUNE_BRINE_MINUS = 20f;
-    public static final float ATTUNE_LOAM_PLUS_TOUGH = 15f, ATTUNE_LOAM_TOUGHNESS = 100f, ATTUNE_LOAM_PLUS_YIELD = 15f, ATTUNE_LOAM_YIELD = 15f,
-            ATTUNE_LOAM_PLUS_HARD = 10f, ATTUNE_LOAM_HARDNESS = 40f, ATTUNE_LOAM_MINUS = 40f, ATTUNE_LOAM_DUCTILITY = 20f;
-    public static final float ATTUNE_ZEPHYR_PLUS = 40f, ATTUNE_ZEPHYR_LIGHT = 8f;
-    /** Desmos: full at a structural order of 1; a crystal without a stated order has the base plus up to the hardness share, and magnetism counts for this much of an order. */
-    public static final float ATTUNE_DESMOS = 40f, ATTUNE_DESMOS_CRYSTAL = 0.4f, ATTUNE_DESMOS_HARD = 0.4f, ATTUNE_DESMOS_HARDNESS = 100f, ATTUNE_DESMOS_MAGNET = 0.8f;
-    /** Obex: full at a trunk insulation, each band below it less; a conductor with no insulation rating holds only this much at no conductivity. */
-    public static final float ATTUNE_OBEX = 40f, ATTUNE_OBEX_LV = 0.6f, ATTUNE_OBEX_PER_BAND = 0.1f, ATTUNE_OBEX_UNRATED = 15f;
-    public static final float ATTUNE_FULGUR_PLUS = 40f;
-    public static final float ATTUNE_ANIMA_LIVING = 40f, ATTUNE_EIDOLON = 40f;
-    /** Moros: what corrodes away, and loose or porous stuff that settles and breaks down. */
-    public static final float ATTUNE_MOROS_CORRODES = 35f, ATTUNE_MOROS_GRANULAR = 30f, ATTUNE_MOROS_POROUS = 8f;
-    /** Thelema of a radioactive material: this much for emitting at all, plus up to this much more at the full dose rate, Ru. */
-    public static final float ATTUNE_THELEMA_EMITS = 20f, ATTUNE_THELEMA_DOSE_SHARE = 20f, ATTUNE_THELEMA_DOSE = 1f;
-    public static final float ATTUNE_THELEMA_CRYSTAL = 15f, ATTUNE_THELEMA_GLASS = 12f;
-    /** Experience storage from the elements: capacitance per point of Thelema (the top level is Thelema itself), conductance per point of Fulgur, leak per point of Moros beyond Thelema and its most. */
+    /** Derived leans: the share of a full lean they can reach. Each side is a pair of figures; these are the values that count as full. */
+    public static final float ATTUNE_DERIVED_LEAN = 0.75f;
+    public static final float ATTUNE_EMBER_FLAME = 2000f, ATTUNE_EMBER_MARKED = 0.6f, ATTUNE_EMBER_FLASH = 600f, ATTUNE_EMBER_EASE = 0.4f, ATTUNE_EMBER_SPREAD = 0.2f;
+    public static final float ATTUNE_STASIS_SPECIFIC_HEAT = 4.2f, ATTUNE_STASIS_LATENT_HEAT = 340f;
+    public static final float ATTUNE_BRINE_THICK = 4f, ATTUNE_OLEUM_FLUID_SLIP = 0.8f;
+    public static final float ATTUNE_LOAM_TOUGHNESS = 100f, ATTUNE_LOAM_YIELD = 15f, ATTUNE_LOAM_HARDNESS = 40f, ATTUNE_LOAM_DUCTILITY = 20f;
+    public static final float ATTUNE_ZEPHYR_LIGHT = 8f, ATTUNE_ZEPHYR_GAS = 0.1f, ATTUNE_ZEPHYR_LIGHT_METAL = 3f;
+    public static final float ATTUNE_DESMOS_CRYSTAL = 0.4f, ATTUNE_DESMOS_HARD = 0.4f, ATTUNE_DESMOS_HARDNESS = 100f;
+    public static final float ATTUNE_OBEX_LV = 0.6f, ATTUNE_OBEX_PER_BAND = 0.1f, ATTUNE_OBEX_UNRATED = 0.4f;
+    /** Plain life's share of a derived side; what stands in for wood's food figures. */
+    public static final float ATTUNE_PLAIN_LIFE = 0.67f, ATTUNE_ANIMA_FOOD = 0.6f, ATTUNE_ANIMA_SAP = 0.4f, ATTUNE_ANIMA_GRAIN = 0.6f, ATTUNE_SOUL_KEPT = 0.7f;
+    public static final float ATTUNE_MOROS_CORROSIVE = 7f, ATTUNE_MOROS_WEIGHTLESS = 0.3f, ATTUNE_MOROS_HEAVY = 10f;
+    public static final float ATTUNE_THELEMA_DOSE = 1f, ATTUNE_THELEMA_WEIGHTLESS = 0.5f, ATTUNE_THELEMA_HEAVY = 20f, ATTUNE_THELEMA_CRYSTAL_INDEX = 1.5f,
+            ATTUNE_THELEMA_INDEX_SPAN = 1.5f;
+    /** What corrosion and open pores add to a store's leak, in experience levels. */
+    public static final float XP_DECAY_CORRODES = 35f, XP_DECAY_POROUS = 8f;
     public static final float XP_CAPACITANCE_PER_THELEMA = 15f, XP_CONDUCTANCE_PER_FULGUR = 0.2f, XP_LEAK_PER_MOROS = 0.012f, XP_LEAK_MOST = 0.3f;
     /** Share of an emitter's thelema above the floor that willed magic (evocation) can draw on. */
     public static final float ATTUNE_EVOCATION_FROM_EMITTER = 0.5f;

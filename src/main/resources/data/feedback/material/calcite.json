@@ -41,5 +41,9 @@
       "goety:marble",
       "goety:cracked_marble"
     ]
+  },
+  "attuning_elements": {
+    "zephyr": -25,
+    "fulgur": -25
   }
 }

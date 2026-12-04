@@ -56,5 +56,10 @@
   ],
   "combustion": {
     "flame_temperature": 3100
+  },
+  "attuning_elements": {
+    "ember": 75,
+    "zephyr": 50,
+    "moros": 25
   }
 }

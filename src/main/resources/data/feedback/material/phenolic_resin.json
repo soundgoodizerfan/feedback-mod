@@ -27,5 +27,8 @@
   "separation": {
     "reflectivity": 0.1
   },
-  "corrosion_resistance": 1.0
+  "corrosion_resistance": 1.0,
+  "attuning_elements": {
+    "zephyr": -50
+  }
 }

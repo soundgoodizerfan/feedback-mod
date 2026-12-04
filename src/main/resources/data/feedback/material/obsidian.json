@@ -43,5 +43,13 @@
     "lens",
     "fibre"
   ],
-  "toxicity": 0
+  "toxicity": 0,
+  "attuning_elements": {
+    "ember": -50,
+    "brine": 0,
+    "zephyr": -75,
+    "fulgur": -25,
+    "anima": -25,
+    "moros": -25
+  }
 }

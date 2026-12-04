@@ -1,5 +1,10 @@
 {
-  "attuning_elements": {"ember": 0, "brine": 0, "loam": 0, "zephyr": 0, "fulgur": 0, "anima": 70, "moros": -50},
+  "attuning_elements": {
+    "zephyr": -25,
+    "fulgur": 25,
+    "anima": 70,
+    "moros": -50
+  },
   "stores_xp": true,
   "kind": "fungus",
   "traits": [
@@ -28,8 +33,7 @@
     "block": "minecraft:sculk",
     "vein": "minecraft:sculk_vein",
     "sensor": "minecraft:sculk_sensor",
-    "catalyst": "minecraft:sculk_catalyst",
-    "shrieker": "minecraft:sculk_shrieker"
+    "catalyst": "minecraft:sculk_catalyst"
   },
   "perks": {
     "siphon": 1

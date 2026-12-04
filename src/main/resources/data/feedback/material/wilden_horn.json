@@ -33,7 +33,11 @@
   "forms": {
     "horn": "ars_nouveau:wilden_horn"
   },
-  "attuning_elements": {"ember": 0, "brine": 0, "loam": 30, "zephyr": 0, "fulgur": 0, "anima": 40, "moros": 0},
+  "attuning_elements": {
+    "loam": 50,
+    "anima": 50,
+    "moros": -25
+  },
   "exclude": [
     "paper_case"
   ],

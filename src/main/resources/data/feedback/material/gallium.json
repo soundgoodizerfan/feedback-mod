@@ -43,5 +43,8 @@
   "toxicity": 0.4,
   "exclude": [
     "lump"
-  ]
+  ],
+  "attuning_elements": {
+    "brine": 50
+  }
 }

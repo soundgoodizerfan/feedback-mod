@@ -87,5 +87,8 @@
     "drop": 0.139,
     "electrode_potential": 1.16
   },
-  "ampacity": 0.65
+  "ampacity": 0.65,
+  "attuning_elements": {
+    "ember": -25
+  }
 }

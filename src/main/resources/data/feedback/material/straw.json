@@ -49,5 +49,10 @@
     "viscosity": 100,
     "density": 0.1,
     "shear_thickening": 0
+  },
+  "attuning_elements": {
+    "ember": 25,
+    "zephyr": 25,
+    "anima": 25
   }
 }

@@ -19,5 +19,12 @@
   },
   "accepts": {
     "cinderpearl": ["thaumaturge:cinderpearl"]
+  },
+  "attuning_elements": {
+    "ember": 75,
+    "loam": 0,
+    "zephyr": 0,
+    "anima": 50,
+    "moros": -25
   }
 }

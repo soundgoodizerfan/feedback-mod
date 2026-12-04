@@ -24,5 +24,8 @@
   "ph": 12,
   "traits": [
     "electrolyte"
-  ]
+  ],
+  "attuning_elements": {
+    "brine": 25
+  }
 }

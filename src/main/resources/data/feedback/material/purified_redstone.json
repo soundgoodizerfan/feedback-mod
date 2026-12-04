@@ -99,5 +99,9 @@
     "viscosity": 100,
     "density": 3.6,
     "shear_thickening": 0
+  },
+  "attuning_elements": {
+    "fulgur": 75,
+    "moros": 0
   }
 }

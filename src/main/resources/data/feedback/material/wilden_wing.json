@@ -27,5 +27,11 @@
   "parent": "_kind_animal",
   "perks": {
     "featherlight": 1
+  },
+  "attuning_elements": {
+    "ember": 0,
+    "loam": 0,
+    "zephyr": 75,
+    "anima": 50
   }
 }

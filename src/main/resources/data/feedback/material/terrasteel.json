@@ -55,7 +55,12 @@
     "nugget": "botania:terrasteel_nugget",
     "block": "botania:terrasteel_block"
   },
-  "attuning_elements": {"ember": 0, "brine": 0, "loam": 100, "zephyr": 10, "fulgur": 10, "anima": 100, "moros": 0},
+  "attuning_elements": {
+    "loam": 75,
+    "zephyr": 0,
+    "fulgur": 25,
+    "anima": 75
+  },
   "attuning": {
     "temperature": 850,
     "lock": 595,

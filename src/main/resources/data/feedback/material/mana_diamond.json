@@ -38,7 +38,13 @@
     "gem": "botania:mana_diamond",
     "block": "botania:mana_diamond_block"
   },
-  "attuning_elements": {"ember": 0, "brine": 0, "loam": 0, "zephyr": 10, "fulgur": 50, "anima": 100, "moros": 0},
+  "attuning_elements": {
+    "brine": 25,
+    "loam": 50,
+    "zephyr": -75,
+    "fulgur": 50,
+    "anima": 50
+  },
   "electrical": {
     "piezo_coupling": 0.8
   },
@@ -48,5 +54,8 @@
     "viscosity": 300,
     "density": 1.9,
     "shear_thickening": 0
-  }
+  },
+  "null_elements": [
+    "moros"
+  ]
 }

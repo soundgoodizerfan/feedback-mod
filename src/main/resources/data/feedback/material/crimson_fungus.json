@@ -17,5 +17,8 @@
       "turns": 2
     }
   },
-  "parent": "_kind_fungus"
+  "parent": "_kind_fungus",
+  "attuning_elements": {
+    "ember": 25
+  }
 }

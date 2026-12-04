@@ -54,7 +54,12 @@
     "ingot": "cataclysm:cursium_ingot",
     "block": "cataclysm:cursium_block"
   },
-  "attuning_elements": {"ember": -100, "brine": 0, "loam": 0, "zephyr": 90, "fulgur": 0, "anima": -60, "moros": 0},
+  "attuning_elements": {
+    "ember": -50,
+    "zephyr": 50,
+    "anima": -75,
+    "moros": 25
+  },
   "attuning": {
     "temperature": 900,
     "lock": 648,

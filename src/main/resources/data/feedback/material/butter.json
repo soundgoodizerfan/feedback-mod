@@ -21,5 +21,8 @@
       "mineral": 0.005
     }
   },
-  "parent": "_kind_dairy"
+  "parent": "_kind_dairy",
+  "attuning_elements": {
+    "brine": -50
+  }
 }

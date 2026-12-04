@@ -24,5 +24,10 @@
   "separation": {
     "reflectivity": 0.02
   },
-  "corrosion_resistance": 1.0
+  "corrosion_resistance": 1.0,
+  "attuning_elements": {
+    "ember": 50,
+    "zephyr": 50,
+    "anima": 50
+  }
 }

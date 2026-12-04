@@ -52,7 +52,12 @@
   "forms": {
     "ingot": "feedback:steel_ingot"
   },
-  "attuning_elements": {"ember": 0, "brine": 0, "loam": 70, "zephyr": -40, "fulgur": 30, "anima": 0, "moros": 0},
+  "attuning_elements": {
+    "loam": 75,
+    "zephyr": -50,
+    "fulgur": 25,
+    "moros": 25
+  },
   "attuning": {
     "temperature": 720,
     "lock": 500,

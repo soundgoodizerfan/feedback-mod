@@ -44,5 +44,8 @@
   },
   "ampacity": 2.15,
   "corrosion_resistance": 0.9,
-  "toxicity": 0.2
+  "toxicity": 0.2,
+  "attuning_elements": {
+    "ember": 25
+  }
 }

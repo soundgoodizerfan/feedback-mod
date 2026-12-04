@@ -30,5 +30,11 @@
   "separation": {
     "reflectivity": 0.02
   },
-  "corrosion_resistance": 1.0
+  "corrosion_resistance": 1.0,
+  "attuning_elements": {
+    "brine": -75,
+    "fulgur": 25,
+    "anima": 25,
+    "moros": -50
+  }
 }

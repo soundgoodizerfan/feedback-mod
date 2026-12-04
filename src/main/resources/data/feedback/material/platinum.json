@@ -50,5 +50,8 @@
     "sulfur_tolerance": 0.1,
     "regeneration_temperature": 500,
     "sinter_temperature": 1200
+  },
+  "attuning_elements": {
+    "ember": 25
   }
 }

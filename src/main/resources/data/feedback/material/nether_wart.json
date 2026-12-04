@@ -26,5 +26,9 @@
     }
   },
   "parent": "_kind_fungus",
-  "toxicity": 0.1
+  "toxicity": 0.1,
+  "attuning_elements": {
+    "anima": 25,
+    "moros": -25
+  }
 }

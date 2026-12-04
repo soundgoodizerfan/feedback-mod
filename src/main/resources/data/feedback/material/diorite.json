@@ -36,5 +36,9 @@
     "viscosity": 100,
     "density": 2.56,
     "shear_thickening": 0
+  },
+  "attuning_elements": {
+    "loam": 50,
+    "zephyr": -25
   }
 }

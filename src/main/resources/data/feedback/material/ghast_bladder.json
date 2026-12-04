@@ -26,5 +26,10 @@
     "block",
     "rod"
   ],
-  "parent": "_kind_animal"
+  "parent": "_kind_animal",
+  "attuning_elements": {
+    "ember": 25,
+    "zephyr": 75,
+    "anima": 25
+  }
 }

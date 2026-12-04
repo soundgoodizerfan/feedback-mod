@@ -26,5 +26,8 @@
     "acacia_wood": "minecraft:acacia_wood",
     "stripped_acacia_wood": "minecraft:stripped_acacia_wood",
     "acacia_planks": "minecraft:acacia_planks"
+  },
+  "attuning_elements": {
+    "ember": 25
   }
 }

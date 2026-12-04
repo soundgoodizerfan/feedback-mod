@@ -40,5 +40,8 @@
     "density": 8.01,
     "shear_thickening": 0
   },
-  "perks": {"radiant": 1}
+  "perks": {"radiant": 1},
+  "attuning_elements": {
+    "moros": -75
+  }
 }

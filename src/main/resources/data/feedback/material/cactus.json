@@ -19,5 +19,11 @@
     }
   },
   "parent": "_kind_herb",
-  "toxicity": 0.1
+  "toxicity": 0.1,
+  "attuning_elements": {
+    "brine": 25,
+    "loam": 25,
+    "fulgur": -25,
+    "moros": 25
+  }
 }

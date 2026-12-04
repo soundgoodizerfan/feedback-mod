@@ -64,7 +64,11 @@
     "smooth": "minecraft:smooth_quartz",
     "chiseled": "minecraft:chiseled_quartz_block"
   },
-  "attuning_elements": {"brine": 0, "loam": 0, "zephyr": 0, "fulgur": 40, "anima": 0, "moros": -30},
+  "attuning_elements": {
+    "zephyr": -25,
+    "fulgur": 40,
+    "moros": -25
+  },
   "attuning": {
     "temperature": 300,
     "lock": 300,

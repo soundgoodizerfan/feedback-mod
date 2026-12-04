@@ -1,0 +1,50 @@
+{
+  "exclude": [
+    "dust",
+    "crystal_plate"
+  ],
+  "kind": "crystal",
+  "hardness": 90,
+  "density": 3.4,
+  "thermal": {
+    "expansion": 8e-06,
+    "cooling_rate": 2.04,
+    "conductivity": 0.000748,
+    "melting_point": 3000,
+    "specific_heat": 0.8,
+    "latent_heat_fusion": 300,
+    "boiling_point": 4500,
+    "latent_heat_vaporisation": 5000,
+    "oxidation_temperature": 3000,
+    "service_temperature": 2000
+  },
+  "mechanical": {
+    "toughness": 2,
+    "friction": 0.4,
+    "abrasiveness": 0.593,
+    "yield_strength": 3
+  },
+  "separation": {
+    "reflectivity": 0.3
+  },
+  "forms": {
+    "star": "minecraft:nether_star"
+  },
+  "corrosion_resistance": 1,
+  "toxicity": 0,
+  "molten": {
+    "viscosity": 100,
+    "density": 3.1,
+    "shear_thickening": 0
+  },
+  "attuning_elements": {
+    "ember": 25,
+    "zephyr": -50,
+    "anima": -25,
+    "moros": -100
+  },
+  "color": "#e9e6d8",
+  "refractive_index": 2.4,
+  "luminance": 10,
+  "stores_xp": true
+}

@@ -26,5 +26,8 @@
     }
   },
   "parent": "_kind_vegetable",
-  "toxicity": 1.0
+  "toxicity": 1.0,
+  "attuning_elements": {
+    "moros": 50
+  }
 }

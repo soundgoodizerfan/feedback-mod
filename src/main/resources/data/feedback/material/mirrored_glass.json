@@ -49,5 +49,16 @@
     "insulation": "hv"
   },
   "corrosion_resistance": 1,
-  "toxicity": 0
+  "toxicity": 0,
+  "attuning_elements": {
+    "ember": 0,
+    "loam": 0,
+    "zephyr": 0,
+    "fulgur": -75,
+    "anima": -25,
+    "moros": -25
+  },
+  "null_elements": [
+    "brine"
+  ]
 }

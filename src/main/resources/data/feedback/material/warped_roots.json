@@ -18,5 +18,8 @@
       "amp": 0.15
     }
   },
-  "parent": "_kind_herb"
+  "parent": "_kind_herb",
+  "attuning_elements": {
+    "moros": -25
+  }
 }

@@ -36,5 +36,9 @@
     "stripped_blue_log": "ars_nouveau:stripped_blue_archwood_log",
     "stripped_green_log": "ars_nouveau:stripped_green_archwood_log",
     "stripped_purple_log": "ars_nouveau:stripped_purple_archwood_log"
+  },
+  "attuning_elements": {
+    "anima": 75,
+    "moros": -25
   }
 }

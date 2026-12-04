@@ -48,5 +48,9 @@
   },
   "accepts": {
     "block": ["goety:siltstone"]
+  },
+  "attuning_elements": {
+    "zephyr": 0,
+    "moros": 25
   }
 }

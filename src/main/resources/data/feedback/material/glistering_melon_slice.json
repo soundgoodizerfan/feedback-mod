@@ -14,5 +14,10 @@
       "mineral": 0.02
     }
   },
-  "parent": "_kind_fruit"
+  "parent": "_kind_fruit",
+  "attuning_elements": {
+    "ember": 25,
+    "loam": -25,
+    "anima": 75
+  }
 }

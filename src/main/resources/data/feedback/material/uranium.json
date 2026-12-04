@@ -46,5 +46,9 @@
   "perks": {
     "radiant": 1
   },
-  "toxicity": 1.7
+  "toxicity": 1.7,
+  "attuning_elements": {
+    "fulgur": 0,
+    "moros": -75
+  }
 }

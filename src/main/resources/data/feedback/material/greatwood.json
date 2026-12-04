@@ -22,5 +22,9 @@
   },
   "accepts": {
     "greatwood_log": ["#thaumaturge:greatwood_logs"]
+  },
+  "attuning_elements": {
+    "anima": 75,
+    "moros": -50
   }
 }
