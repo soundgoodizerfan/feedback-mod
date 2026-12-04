@@ -115,13 +115,14 @@ def navigation(docs):
             listed = pages(line, label)
             if not listed:
                 continue
-            if not sub:
-                found.append({group: listed})
-                continue
+            # One entry per group name: a bare "Group" line and its "Group / Subgroup" lines share it.
             if group not in parents:
                 parents[group] = []
                 found.append({group: parents[group]})
-            parents[group].append({sub: listed})
+            if sub:
+                parents[group].append({sub: listed})
+            else:
+                parents[group].extend(listed)
         return found
 
     groups = {}
