@@ -25,7 +25,7 @@ feedback:spellbook
 
 ## Spell slots
 
-Spell slots are a setting on the pages, from 1 up to the most their material holds. That most runs from 4 to 12 and rises with the material's [attunement capacity](Materials.md#attunement-capacity) across all elements: about 7 for cloth and paper, 10 for leather and 11 for gold.
+Spell slots are a setting on the pages, from 1 up to the most their material holds. That most runs from 4 to 12 and rises with the material's average [lean](Materials.md#attunement-capacity) across the seven element pairs: 6 for wool, 7 for leather, 8 for gold and 12 for cloth and paper.
 
 Each slot set below the most gives +3% general spell power. A book that already holds spells keeps at least enough slots to reach its highest filled one, and its spell power counts the slots it has.
 
@@ -44,7 +44,7 @@ The writing is chosen when the pages are shaped.
 
 ## Covers
 
-- The cover's material lends spell power to each school whose [element](Spell_Guns.md#the-bullet) it holds above 15 attunement capacity, 0.4% per point.
+- The cover's material lends spell power to each school whose [element](Spell_Guns.md#the-bullet) it holds above 25 attunement capacity, 0.4% per point.
 - It gives 25 max mana plus 2 per point of the material's [mana capacity](Materials.md#mana-capacity-and-flow).
 - A uranium glass cover lends nuclear power and is faintly [radioactive](Radiation.md) to carry.
 

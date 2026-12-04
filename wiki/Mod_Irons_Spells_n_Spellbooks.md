@@ -34,10 +34,10 @@ What a part of each holds of the seven [attunement elements](Enchanting_Table.md
 
 | Material | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Moros |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Arcane | 30/25 | 25/25 | 25/25 | 30/20 | 40/20 | 40/20 | 40/25 |
-| Mithril | 10/10 | 10/10 | 10/10 | 25/15 | 40/20 | 55/25 | 35/15 |
-| Arcane Cloth | 10/10 | 10/10 | 10/10 | 30/15 | 15/10 | 50/15 | 40/15 |
-| Bloody Vellum | 15/15 | 30/10 | 15/30 | 20/15 | 15/10 | 30/55 | 40/20 |
+| Arcane | 28/22 | 25/25 | 25/25 | 31/19 | 37/13 | 37/13 | 34/16 |
+| Mithril | 25/25 | 25/25 | 25/25 | 31/19 | 37/13 | 43/10 | 37/13 |
+| Arcane Cloth | 25/25 | 25/25 | 25/25 | 34/16 | 28/22 | 46/10 | 40/10 |
+| Bloody Vellum | 25/25 | 37/13 | 16/34 | 28/22 | 28/22 | 10/40 | 37/13 |
 
 Their [mana capacity and flow](Materials.md#mana-capacity-and-flow) are set figures.
 
@@ -57,7 +57,7 @@ Seven [relic](Relics.md) parts carry the abilities of Iron's gear. Each is made 
 - **Tarnished Crown** helmet plate: a gold plate, an Arcane Ingot and a gold plate across the top, with a wrought iron plate under each gold plate.
 - **Infernal Sorcerer** chestplate plate: a Pyrium Ingot in both top corners, a Divine Soulshard in the center, and Mithril Weave on each side of it and across the bottom.
 
-A found Misery, Boreal Blade or Legionnaire Flamberge converts to a modular sword with the relic blade, a Twilight Gale to a trident, a Hellrazor to a scythe, a Tarnished Crown to a helmet and an Infernal Sorcerer Chestplate to a chestplate. Each relic part holds 50/20 Moros and 5/5 of every other [attunement element](Enchanting_Table.md#elements-and-capacity), written side / mirror side.
+A found Misery, Boreal Blade or Legionnaire Flamberge converts to a modular sword with the relic blade, a Twilight Gale to a trident, a Hellrazor to a scythe, a Tarnished Crown to a helmet and an Infernal Sorcerer Chestplate to a chestplate. Each relic part holds 43/10 Moros and 25/25 of every other [attunement element](Enchanting_Table.md#elements-and-capacity), written side / mirror side.
 
 | Relic | Perks |
 |---|---|

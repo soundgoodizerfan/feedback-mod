@@ -107,7 +107,7 @@ Raw stock, a cutter head and a loose part have nothing to leak into.
 
 ### Reading capacities
 
-A shaped part, a cutter head or attuned stock lists in its tooltip each element side it holds **30** or more of, or has loaded, as in *Ember 70* and *Stasis 40*. Hold `Ctrl` for all fourteen. A finished item lists its written effects at the level they act at, then each leak as *Leaked from <part>: <effect> <level>*.
+A shaped part, a cutter head or attuned stock lists in its tooltip each element side it holds **35** or more of, or has loaded, as in *Ember 55* and *Oleum 40*. Hold `Ctrl` for all fourteen. A finished item lists its written effects at the level they act at, then each leak as *Leaked from <part>: <effect> <level>*.
 
 ## Effects
 

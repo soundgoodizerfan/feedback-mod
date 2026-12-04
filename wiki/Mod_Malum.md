@@ -33,5 +33,6 @@ The nine crystals feed the [attunement elements](Enchanting_Table.md#elements-an
 - Malum's enchantments are attunements: Haunted is **Bane**, Spirit Plunder **Yield**, Rebound **Recall**, Ascension **Spring**, Animated **Charge**, Capacitor **Reservoir**, Replenishing **Mend**, Weaver's Haste **Momentum** and Weaver's Propagation **Pack**. A Malum enchanted book becomes a [rite](Enchanting_Table.md#rites).
 - **Runic Sap** and **Cursed Sap** count as materials. Both steer a [brew](Brewing_Stand.md#making-a-potion) as a resin.
 - Hallowed Gold, Malignant Pewter, Arcane Charcoal (burns twice as long as charcoal), Cthonic Gold, Hex Ash, Grim Talc, Null Slate, Soulstone, Brilliance, Blazing Quartz, Runewood and Soulwood count as materials. The soul hunter set converts to leather gear. Malum's spell and spirit damage counts as magic.
+- **Soulstone** and **Brilliance** [hold experience](Experience.md#materials-that-hold-experience). A Soulstone vial has a top level of **15** and holds **225** points; a Brilliance vial, **40** and **600**.
 - The **Sundering Anchor** and the soul-stained scythe convert to [relic](Relics.md) parts. The Sundering Anchor carries Ratchet and Soul Edge.
 - Malum's codex carries entries on Soul Edge, cast iron, the Spirit Gauge and the furnaces.
