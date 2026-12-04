@@ -47,7 +47,7 @@ Each aspect has its own alloy. The six primals come first, then the compounds in
 | Tenebrae | Skotium |
 | Vacuos | Kenium |
 | Victus | Quickblood |
-| Vinculum | Desmos |
+| Vinculum | Halysis |
 | Vitium | Miasma |
 | Vitreus | Hyalium |
 | Volatus | Pteron |
@@ -71,7 +71,7 @@ Each alloy has its own figures and makes the usual tinted form items. All are ma
 | Rotium | 16 | 68 | Highest yield strength, low friction |
 | Goetium | 10 | 32 | Holds every element alike, at 50 |
 | Kinesis | 11 | 38 | Lowest friction |
-| Desmos | 8 | 97 | Highest friction |
+| Halysis | 8 | 97 | Highest friction |
 | Dawnsteel | 8 | 25 | Brightest glow |
 | Rimeiron | 8 | 22 | Lowest melting point and service temperature |
 | Necrium | 8 | 79 | Holds Eidolon and Thelema best |
@@ -125,7 +125,7 @@ What a part of each holds of the seven [attunement elements](Enchanting_Table.md
 | Skotium | 15/45 | 15/15 | 15/15 | 25/70 | 15/15 | 15/15 | 15/45 |
 | Kenium | 15/15 | 15/15 | 15/15 | 25/70 | 15/15 | 15/15 | 25/70 |
 | Quickblood | 15/15 | 15/15 | 15/15 | 15/15 | 15/15 | 70/70 | 15/15 |
-| Desmos | 15/15 | 15/15 | 15/15 | 15/45 | 15/45 | 15/15 | 25/70 |
+| Halysis | 15/15 | 15/15 | 15/15 | 15/45 | 15/45 | 15/15 | 25/70 |
 | Miasma | 15/30 | 15/15 | 15/15 | 15/45 | 15/30 | 15/15 | 25/70 |
 | Hyalium | 15/15 | 15/15 | 70/70 | 70/70 | 15/15 | 15/15 | 15/15 |
 | Pteron | 15/15 | 15/15 | 15/15 | 70/25 | 35/15 | 15/15 | 15/15 |

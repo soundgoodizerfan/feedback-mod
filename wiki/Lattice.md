@@ -6,7 +6,7 @@ A mesh in an insulating frame. Soldered to a [circuit](Basic_Electronic_Circuit.
 
 A Lattice is two parts ([Composed Parts](Composed_Parts.md)), each shaped at a part bench:
 
-- **Lattice Body** (the mesh): from a vein, a shard or a block. Its material must hold experience: **sculk** and **echo shard** do. Two axes: **cells** (1 to 8) and **mesh** (0 to 100%).
+- **Lattice Body** (the mesh): from a vein, a shard or a block. Its material must [hold experience](Experience.md#materials-that-hold-experience), as **sculk** and **echo shard** do. Two axes: **cells** (1 to 8) and **mesh** (0 to 100%).
 - **Lattice Frame**: from a plate or foil. Its material must insulate; a better insulator keeps what the mesh holds when power is lost.
 
 Drawing and assembling a lattice take Electrical Treatise III: Circuits ([Treatise](Treatise.md)).
@@ -31,7 +31,7 @@ More cells and a finer mesh hold more variables and learn less; a coarser mesh l
 
 ## Power loss
 
-A host that has lost power for a long while sets the extra variables a lattice gives back to zero or false when power returns, unless its lattice **holds**. The circuit's tooltip says which: *Its lattice holds what it remembers with no power*, or *Its lattice needs a standing supply to remember*. A sculk mesh in a glass frame needs a standing supply; an echo shard mesh holds.
+A host that has lost power for a long while sets the extra variables a lattice gives back to zero or false when power returns, unless its lattice **holds**. The circuit's tooltip says which: *Its lattice holds what it remembers with no power*, or *Its lattice needs a standing supply to remember*. A sculk or echo shard mesh holds; an emerald or prismarine mesh needs a standing supply.
 
 The variables a [Memory Drum](Controller.md#memory-and-upgrades) gives are kept either way.
 

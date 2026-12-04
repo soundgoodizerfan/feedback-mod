@@ -4,13 +4,35 @@ Experience is a stored, transferable quantity with two numbers: the **level** it
 
 ## Containers
 
-An **XP Container** is a vial of crystal, mineral or paper, made at the Stonecutter (crystal, mineral) or the Woodworking Table (paper). A vial is a solid crystal that glows when it holds XP. The **volume** axis (1 to 9) is the size: one, three and nine are a vial, a flask and a carboy, holding that many times the points of a vial. The **material** sets the top level and how many points a vial holds; the size sets only how many vials' worth. Paper tops out at a low level, quartz and amethyst in the middle, lapis a little higher, sculk higher still (a vein makes a vial), echo shard highest and roomiest. The bench offers a vial body in materials that can hold XP.
+An **XP Container** is a vial of crystal, mineral or paper, made at the Stonecutter (crystal, mineral) or the Woodworking Table (paper). A vial is a solid crystal that glows when it holds XP. The **volume** axis (1 to 9) is the size: one, three and nine are a vial, a flask and a carboy, holding that many times the points of a vial. The [material](#materials-that-hold-experience) sets the top level and how many points a vial holds; the size sets only how many vials' worth. A sculk vein makes a vial. The bench offers a vial body in materials that can hold XP.
 
 Use a container (right-click) with points in it to pour all of them into yourself and empty it; your levels follow the vanilla curve.
 
 Sneak-use a container in the air to move up to 20 points between it and you: the lower level gives to the higher. A [Reservoir](Enchanting_Table.md) attunement on a tool is a container too.
 
 Hold a container and its tooltip says how high its level stands (low, moderate, high) and how full it is (empty, part full, nearly full, full); hold `Ctrl` for what the words mean. An [XP Meter](Instruments.md#xp-meter) in your inventory turns the words into figures.
+
+## Materials that hold experience
+
+**Crystals**, paper, lapis, sculk and amethyst bronze hold experience if they have any **Thelema** [capacity](Materials.md#attunement-capacity); a material [null](Materials.md#null-materials) for Moros, such as diamond, holds none. The figures follow from the capacities:
+
+- **Top level** is the Thelema figure.
+- **Points in a vial** are 15 for each point of Thelema.
+- **Wire conductance** is 0.2 for each point of Fulgur. A material with no Fulgur makes no wire.
+- **Wire leak** is 1.2% for each point of Moros above Thelema, up to 30%.
+
+| Material | Top level | Points in a vial | Conductance | Leak |
+|---|---|---|---|---|
+| Paper | 10 | 150 | 2 | 18% |
+| Prismarine | 10 | 150 | 2 | 18% |
+| Amethyst Bronze | 10 | 150 | 2 | none |
+| Quartz | 12 | 180 | 7 | none |
+| Amethyst | 12 | 180 | 3 | none |
+| Lapis lazuli | 12 | 180 | 5 | none |
+| Emerald | 15 | 225 | 3 | 24% |
+| Ruby | 15 | 225 | 2 | none |
+| Sculk | 20 | 300 | 2 | none |
+| Echo shard | 30 | 450 | 2 | none |
 
 ## Crystal Holder
 
@@ -32,13 +54,13 @@ The run sees the bank as one node: the points of its containers add, and so do t
 
 ## XP wire
 
-Wire made of a material that conducts XP (paper, quartz, amethyst, lapis, sculk, echo shard). Holders and wires that touch form one network. Containers on it settle toward one shared level and the total points stay the same. How fast depends on the weakest wire: it moves its conductance in points a tick for every level of difference. A poor wire leaks part of what it carries as XP orbs at the wire; echo shard leaks none, sculk a little, paper the most. Two holders touching without wire settle at once.
+Wire made of a [material that holds experience](#materials-that-hold-experience) and conducts it. Holders and wires that touch form one network. Containers on it settle toward one shared level and the total points stay the same. How fast depends on the weakest wire: it moves its conductance in points a tick for every level of difference. A leaking wire loses part of what it carries as XP orbs at the wire. Two holders touching without wire settle at once.
 
 ```recipe
 feedback:xp_wire
 ```
 
-Any form (sheet, gem, vein and so on) of paper, quartz, amethyst, lapis, sculk or echo shard gives wire of that material. The wire is tinted the color of its material.
+Any form (sheet, gem, vein and so on) of such a material gives wire of that material. The wire is tinted the color of its material.
 
 The Creative XP Source (operator tab) on a network holds the whole run at the level it is set to.
 

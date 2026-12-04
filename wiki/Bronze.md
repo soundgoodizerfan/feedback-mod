@@ -37,6 +37,6 @@ Bronze is more than twice as hard as copper, with nearly three times its yield s
 - **Smeltery fittings.** Bronze rods and a Bronze Plate go into the [Smeltery](Smeltery.md#crafting) Controller, and a rod into its Faucet.
 - **Cartridge cases.** A bronze case holds 7.5 Pu ([Ammunition](Ammunition.md#cases)); a bronze barrel chamber rates like wrought iron ([Gun Parts](Gun_Parts.md#the-chamber)). A bronze grip is slippery, so a gun kicks harder in the hand ([Gun Parts](Gun_Parts.md#grip-friction)).
 - **Fasteners.** Quality 2 ([Fasteners](Fasteners.md)).
-- **Amethyst bronze.** Bronze with a little amethyst, the best conductor of experience ([Experience](Experience.md)).
+- **Amethyst bronze.** Bronze with a little amethyst. It holds and conducts [experience](Experience.md#materials-that-hold-experience).
 
 See [Metals](Metals.md) for the other metals.
