@@ -16,7 +16,7 @@ import net.minecraft.world.item.ItemStack;
 /**
  * The deflector bracer's one question: how well does this shell turn a spell? A property, never an item id: the shell's attunement
  * capacity, summed over all fourteen sides of the seven elements ({@link AttunementField#capacity}), measures how much magic can form
- * in the material. A shell where none can (null on every pair) turns any {@code #feedback:magic} damage at the full window;
+ * in the material. A shell holding {@link ParryTuning#DEFLECT_CAPACITY_FULL} or less turns any {@code #feedback:magic} damage at the full window;
  * a shell that holds {@link ParryTuning#DEFLECT_CAPACITY_CEILING} or more lets the spell take hold and deflects nothing. Between, the
  * window falls off linearly. The strap is not read: it is the rune strap that carries the bracer.
  */
@@ -25,7 +25,7 @@ public final class MagicDeflection {
     private MagicDeflection() {
     }
 
-    /** How much of the full window a shell of this material gives, 0 to 1: 1 when no capacity, 0 at the ceiling or over. */
+    /** How much of the full window a shell of this material gives, 0 to 1: 1 at the full figure or under, 0 at the ceiling or over. */
     public static float quality(Material shell) {
         if (shell == null)
             return 0f;
@@ -33,7 +33,8 @@ public final class MagicDeflection {
         int total = 0;
         for (AttunementElement e : AttunementElement.values())
             total += AttunementField.capacity(shell, e, false, materials) + AttunementField.capacity(shell, e, true, materials);
-        return Math.max(0f, 1f - total / (float) ParryTuning.DEFLECT_CAPACITY_CEILING);
+        return Math.max(0f, Math.min(1f, (ParryTuning.DEFLECT_CAPACITY_CEILING - total)
+                / (float) (ParryTuning.DEFLECT_CAPACITY_CEILING - ParryTuning.DEFLECT_CAPACITY_FULL)));
     }
 
     /** The shell quality of one deflector bracer stack, 0 when it has no baked shell. */
