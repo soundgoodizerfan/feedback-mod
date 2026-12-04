@@ -1,4 +1,5 @@
 {
+  "null_elements": ["moros"],
   "kind": "mineral",
   "abundance": 2200,
   "exclude": [

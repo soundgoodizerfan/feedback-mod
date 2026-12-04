@@ -28,7 +28,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 /**
  * The runtime kind of the Reservoir effect: {@code reserve}, a part that holds experience as an {@link XpStore},
  * summed over the parts of a tool. Its ceiling is {@link #POINTS_PER_LEVEL} points per attunement level; how many points
- * a level of charge is comes from the part material's {@code xp_store} top level, so a part of a high-level material holds more points per level
+ * a level of charge is comes from the part material's {@code Material.xpStore} top level, so a part of a high-level material holds more points per level
  * (progression roadmap L2). It stores and never makes. Charged by sneak-use in the air against the holder's level
  * (the lower level gives to the higher, {@link #TRANSFER} points a use) or sneak-use on a creative XP source (up to the
  * source's level); drawn on by Mend before the holder is, and filled by Tithe before orbs drop ({@link MendKinds}). Not
@@ -41,7 +41,7 @@ public final class ReservoirKinds {
 
     /** Ceiling in points per attunement level (today's capacity). [OPEN] until played */
     private static final int POINTS_PER_LEVEL = 60;
-    /** Top level for a part whose material has no {@code xp_store}: invented. */
+    /** Top level for a part whose material has no {@code Material.xpStore}: invented. */
     private static final float DEFAULT_TOP_LEVEL = 20f;
     /** Points one sneak-use in the air moves between the holder and the part. [OPEN] until played */
     private static final int TRANSFER = 20;
@@ -109,7 +109,7 @@ public final class ReservoirKinds {
 
     /**
      * The tool's container: ceiling from the summed attunement levels, top level the level-weighted mean of the
-     * reserve parts' {@code xp_store}. Null when the tool has no Reservoir. Held points are clamped to the ceiling.
+     * reserve parts' {@code Material.xpStore}. Null when the tool has no Reservoir. Held points are clamped to the ceiling.
      */
     public static XpStore store(ItemStack stack) {
         int levels = 0, bank = 0;

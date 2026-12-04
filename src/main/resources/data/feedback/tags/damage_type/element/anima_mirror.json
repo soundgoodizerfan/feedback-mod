@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "irons_spellbooks:blood_magic",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:blood_cauldron",
+      "required": false
+    },
+    {
+      "id": "goety:soul",
+      "required": false
+    },
+    {
+      "id": "goety:indirect_soul",
+      "required": false
+    },
+    {
+      "id": "goety:soul_leech",
+      "required": false
+    },
+    {
+      "id": "goety:life_leech",
+      "required": false
+    }
+  ]
+}

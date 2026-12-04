@@ -1,4 +1,5 @@
 {
+  "soul": 0.7,
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",

@@ -13,12 +13,7 @@
   "color": "#6ee7f0",
   "hardness": 70,
   "density": 2.8,
-  "xp_store": {
-    "top_level": 40,
-    "capacitance": 600,
-    "conductance": 8,
-    "leak": 0
-  },
+  "stores_xp": true,
   "thermal": {
     "expansion": 8e-06,
     "melting_point": 1500,
@@ -49,7 +44,7 @@
     "insulation": "hv"
   },
   "corrosion_resistance": 1,
-  "attuning_elements": {"ember": [5, 5], "brine": [5, 5], "loam": [5, 5], "zephyr": [5, 5], "fulgur": [5, 5], "anima": [70, 40], "moros": [50, 5]},
+  "attuning_elements": {"ember": [5, 5], "brine": [5, 5], "loam": [5, 5], "zephyr": [5, 5], "fulgur": [5, 5], "anima": [10, 40], "moros": [5, 40]},
   "toxicity": 0.2,
   "forms": {
     "gem": "deeperdarker:soul_crystal",

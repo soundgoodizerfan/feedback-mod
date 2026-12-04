@@ -201,9 +201,9 @@ public final class ModularBake {
     }
 
     /**
-     * The empty XP store a vessel design makes: its cells of stock times the material's {@code xp_store}
+     * The empty XP store a vessel design makes: its cells of stock times the material's {@code Material.xpStore}
      * capacitance is the ceiling, read at the material's top level. Points {@code held} (a rebake of a
-     * filled vessel) stay, clamped to the new ceiling. Empty if the material states no {@code xp_store}.
+     * filled vessel) stay, clamped to the new ceiling. Empty if the material states no {@code Material.xpStore}.
      */
     public static Optional<XpStore> xpStore(ModularDesign design, ModularType type, Map<ResourceLocation, Material> materials,
                                             XpStore held) {

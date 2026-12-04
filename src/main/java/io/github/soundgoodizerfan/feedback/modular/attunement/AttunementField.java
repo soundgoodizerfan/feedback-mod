@@ -262,6 +262,8 @@ public final class AttunementField {
      * remainder at this material's derived figure; else the figure derived from its properties.
      */
     public static int capacity(Material material, AttunementElement element, boolean mirror, Map<ResourceLocation, Material> materials) {
+        if (material.nullElements().contains(element))
+            return 0;
         Material.Held stated = material.attuningElements().get(element);
         if (stated != null)
             return stated.of(mirror);
@@ -277,14 +279,21 @@ public final class AttunementField {
                 Material part = materials.get(e.getKey());
                 if (part == null)
                     continue;
-                Material.Held held = part.attuningElements().get(element);
                 float share = e.getValue() * scale;
-                sum += share * (held != null ? held.of(mirror) : derived(part, element, mirror));
+                sum += share * own(part, element, mirror);
                 listed += share;
             }
             return Math.round(sum + Math.max(0f, 1f - listed) * derived(material, element, mirror));
         }
         return derived(material, element, mirror);
+    }
+
+    /** What {@code m} holds by its own file alone, no composition: nothing of a null element, else the stated figure, else the derived one. */
+    public static int own(Material m, AttunementElement element, boolean mirror) {
+        if (m.nullElements().contains(element))
+            return 0;
+        Material.Held held = m.attuningElements().get(element);
+        return held != null ? held.of(mirror) : derived(m, element, mirror);
     }
 
     /** The capacity a material's own figures give, within {@code ATTUNE_DERIVED_MIN..MAX}. A missing figure's term is nothing. */
@@ -294,7 +303,8 @@ public final class AttunementField {
         var conductivity = m.electrical().conductivity();
         float value = switch (element) {
             case EMBER -> mirror
-                    ? term(ModularTuning.ATTUNE_EMBER_MINUS, thermal.specificHeat().map(Unit::raw).map(v -> v / ModularTuning.ATTUNE_EMBER_HEAT))
+                    ? term(ModularTuning.ATTUNE_STASIS_HEAT, thermal.specificHeat().map(Unit::raw).map(v -> v / ModularTuning.ATTUNE_STASIS_SPECIFIC_HEAT))
+                            + term(ModularTuning.ATTUNE_STASIS_LATENT, thermal.latentHeatFusion().map(Unit::raw).map(v -> v / ModularTuning.ATTUNE_STASIS_LATENT_HEAT))
                     : term(ModularTuning.ATTUNE_EMBER_PLUS, thermal.meltingPoint().map(Unit::raw).map(v -> v / ModularTuning.ATTUNE_EMBER_MELT));
             case BRINE -> mirror
                     ? term(ModularTuning.ATTUNE_BRINE_MINUS, mech.friction().map(v -> 1f - v))
@@ -302,33 +312,47 @@ public final class AttunementField {
             case LOAM -> mirror
                     ? term(ModularTuning.ATTUNE_LOAM_MINUS, mech.ductility().map(v -> v / ModularTuning.ATTUNE_LOAM_DUCTILITY))
                     : term(ModularTuning.ATTUNE_LOAM_PLUS_TOUGH, mech.toughness().map(Unit::raw).map(v -> v / ModularTuning.ATTUNE_LOAM_TOUGHNESS))
-                            + term(ModularTuning.ATTUNE_LOAM_PLUS_YIELD, mech.yieldStrength().map(Unit::raw).map(v -> v / ModularTuning.ATTUNE_LOAM_YIELD));
-            case ZEPHYR -> m.density().raw() <= 0f ? 0f : mirror
-                    ? ModularTuning.ATTUNE_ZEPHYR_MINUS * share(m.density().raw() / ModularTuning.ATTUNE_ZEPHYR_HEAVY)
-                    : ModularTuning.ATTUNE_ZEPHYR_PLUS * share(1f - m.density().raw() / ModularTuning.ATTUNE_ZEPHYR_LIGHT);
-            case FULGUR -> mirror
-                    ? ModularTuning.ATTUNE_FULGUR_MINUS * share(1f - conductivity.orElse(0f))
-                    : ModularTuning.ATTUNE_FULGUR_PLUS * share(conductivity.orElse(0f));
+                            + term(ModularTuning.ATTUNE_LOAM_PLUS_YIELD, mech.yieldStrength().map(Unit::raw).map(v -> v / ModularTuning.ATTUNE_LOAM_YIELD))
+                            + ModularTuning.ATTUNE_LOAM_PLUS_HARD * share(m.hardness().raw() / ModularTuning.ATTUNE_LOAM_HARDNESS);
+            case ZEPHYR -> mirror ? desmos(m)
+                    : m.density().raw() <= 0f ? 0f : ModularTuning.ATTUNE_ZEPHYR_PLUS * share(1f - m.density().raw() / ModularTuning.ATTUNE_ZEPHYR_LIGHT);
+            case FULGUR -> mirror ? obex(m) : ModularTuning.ATTUNE_FULGUR_PLUS * share(conductivity.orElse(0f));
             case ANIMA -> mirror
-                    ? ModularTuning.ATTUNE_ANIMA_TOXIC * m.toxicity().orElse(0f)
+                    ? ModularTuning.ATTUNE_EIDOLON * m.soul().orElse(0f)
                     : living(m) ? ModularTuning.ATTUNE_ANIMA_LIVING : ModularTuning.ATTUNE_ANIMA_OTHER;
-            case MOROS -> mirror ? Math.max(moros(m), thelema(m)) : moros(m);
+            case MOROS -> mirror ? thelema(m) : moros(m);
         };
         return Math.max(ModularTuning.ATTUNE_DERIVED_MIN, Math.min(ModularTuning.ATTUNE_DERIVED_MAX, Math.round(value)));
     }
 
-    private static float moros(Material m) {
-        Material.Kind kind = m.kind().orElse(null);
-        return (kind == Material.Kind.CRYSTAL ? ModularTuning.ATTUNE_MOROS_CRYSTAL
-                : kind == Material.Kind.GLASS ? ModularTuning.ATTUNE_MOROS_GLASS : ModularTuning.ATTUNE_MOROS_OTHER)
-                + m.xpStore().map(x -> x.topLevel() / ModularTuning.ATTUNE_MOROS_XP).orElse(0f);
+    private static float desmos(Material m) {
+        float order = m.structuralOrder().orElseGet(() -> m.kind().orElse(null) == Material.Kind.CRYSTAL
+                ? ModularTuning.ATTUNE_DESMOS_CRYSTAL + ModularTuning.ATTUNE_DESMOS_HARD * share(m.hardness().raw() / ModularTuning.ATTUNE_DESMOS_HARDNESS)
+                : 0f);
+        return ModularTuning.ATTUNE_DESMOS * Math.max(order, ModularTuning.ATTUNE_DESMOS_MAGNET * share(m.separation().magnetism()));
     }
 
-    /** What an emitter holds of Thelema; nothing for a material that is not radioactive. */
+    private static float obex(Material m) {
+        return m.electrical().insulation()
+                .map(band -> ModularTuning.ATTUNE_OBEX * share(ModularTuning.ATTUNE_OBEX_LV + ModularTuning.ATTUNE_OBEX_PER_BAND * band.ordinal()))
+                .orElseGet(() -> m.electrical().conductivity().map(c -> ModularTuning.ATTUNE_OBEX_UNRATED * (1f - share(c))).orElse(0f));
+    }
+
+    private static float moros(Material m) {
+        return term(ModularTuning.ATTUNE_MOROS_CORRODES, m.corrosionResistance().map(r -> 1f - r))
+                + (m.kind().orElse(null) == Material.Kind.GRANULAR ? ModularTuning.ATTUNE_MOROS_GRANULAR : 0f)
+                + (m.traits().contains(Material.Trait.POROUS) ? ModularTuning.ATTUNE_MOROS_POROUS : 0f);
+    }
+
+    /** Magic's own stuff: a crystal or, less so, a glass holds some; an emitter holds more by its dose rate. */
     private static float thelema(Material m) {
-        return m.radioactivity().map(Unit::raw).filter(r -> r > 0f)
+        Material.Kind kind = m.kind().orElse(null);
+        float held = kind == Material.Kind.CRYSTAL ? ModularTuning.ATTUNE_THELEMA_CRYSTAL
+                : kind == Material.Kind.GLASS ? ModularTuning.ATTUNE_THELEMA_GLASS : 0f;
+        float emits = m.radioactivity().map(Unit::raw).filter(r -> r > 0f)
                 .map(r -> ModularTuning.ATTUNE_THELEMA_EMITS + ModularTuning.ATTUNE_THELEMA_DOSE_SHARE * share(r / ModularTuning.ATTUNE_THELEMA_DOSE))
                 .orElse(0f);
+        return Math.max(held, emits);
     }
 
     /** How much mana a magic part of {@code m} holds: the file's figure, else the mean of every capacity of every element. */

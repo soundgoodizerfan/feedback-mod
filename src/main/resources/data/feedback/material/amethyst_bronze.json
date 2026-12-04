@@ -53,10 +53,5 @@
     "ore",
     "deepslate_ore"
   ],
-  "xp_store": {
-    "top_level": 10,
-    "capacitance": 30,
-    "conductance": 4,
-    "leak": 0.05
-  }
+  "stores_xp": true
 }

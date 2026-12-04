@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "irons_spellbooks:ender_magic",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:eldritch_magic",
+      "required": false
+    },
+    {
+      "id": "goety:voided",
+      "required": false
+    },
+    {
+      "id": "goety:rot",
+      "required": false
+    },
+    {
+      "id": "goety:doom",
+      "required": false
+    }
+  ]
+}

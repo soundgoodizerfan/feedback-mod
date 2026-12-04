@@ -1,4 +1,6 @@
 {
+  "attuning_elements": {"ember": [10, 10], "brine": [10, 40], "loam": [10, 10], "zephyr": [10, 10], "fulgur": [10, 10], "anima": [10, 28], "moros": [10, 10]},
+  "soul": 0.7,
   "kind": "fluid",
   "traits": [
     "flammable"
