@@ -166,7 +166,7 @@ An alloy or mixture containing a material with set figures takes its constituent
 
 ### Null materials
 
-A material that is **null** for an element holds 0 of both its sides, so every level written there on a part of it is [load past capacity](Enchanting_Table.md#writing-past-capacity). As an armor plate it gives full [elemental protection](Armor.md#elemental-protection) against both sides. JEI's *Material Stats* shows *null* in that element's row.
+A material that is **null** for an element holds 0 of both its sides, so every level written there on a part of it is [load past capacity](Enchanting_Table.md#writing-past-capacity). As an armor plate it gives [elemental protection](Armor.md#elemental-protection) against modded magic damage of both sides. JEI's *Material Stats* shows *null* in that element's row.
 
 | Element / mirror side | Null materials |
 |---|---|

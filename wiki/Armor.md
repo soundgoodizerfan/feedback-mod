@@ -108,10 +108,7 @@ A helmet with an open face opening shows no visor or brim. A pointed hat or hood
 
 ## Elemental protection
 
-Each modular armor piece takes up to **7.5%** off magic damage of an [attunement element](Enchanting_Table.md#elements-and-capacity) or its mirror side, and a full set at most **30%**. The **plate** material decides how much:
-
-- A material [null](Materials.md#null-materials) for the element gives the full 7.5% against both of its sides.
-- Any other material goes by its [capacity](Materials.md#attunement-capacity) on the opposite side to the damage: nothing at **10** or less, rising to the full 7.5% at **40** or more. Against Ember damage the Stasis figure counts, and against Stasis damage the Ember figure.
+A modular armor piece whose **plate** material is [null](Materials.md#null-materials) for an [attunement element](Enchanting_Table.md#elements-and-capacity) takes **7.5%** off modded magic damage of that element or its mirror side, and a full set at most **30%**. The table lists that damage by element. Vanilla damage, such as fire, lightning and potion magic, is not reduced by this protection.
 
 | Damage | [Iron's Spells](Mod_Irons_Spells_n_Spellbooks.md) | [Goety](Mod_Goety.md) | [Ars Nouveau](Mod_Ars_Nouveau.md) |
 |---|---|---|---|
@@ -119,13 +116,14 @@ Each modular armor piece takes up to **7.5%** off magic damage of an [attunement
 | Stasis | ice | frost breath, ice spike, ice bouquet, freezing | frost |
 | Brine | – | drench, bubble stream | – |
 | Loam | nature | – | crush |
-| Zephyr | evocation | wind blast | windshear |
+| Zephyr | – | wind blast | windshear |
 | Fulgur | lightning | lightning, shock | – |
 | Anima | holy | venom, swarm | – |
 | Eidolon | blood | soul, soul leech, life leech | – |
 | Moros | ender, eldritch | void, rot, doom | – |
+| Thelema | evocation | – | – |
 
-[Nuclear magic](Nuclear_Magic.md) is Thelema damage, so a plate's Moros figure counts against it.
+[Nuclear magic](Nuclear_Magic.md) is Thelema damage too. Thelema is the mirror side of Moros, so a plate null for Moros protects against it.
 
 ## Powered suit
 
