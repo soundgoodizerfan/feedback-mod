@@ -106,6 +106,27 @@ A helmet with an open face opening shows no visor or brim. A pointed hat or hood
 | Spurs | spurs on the boots |
 | Hobnails | nails on the boots |
 
+## Elemental protection
+
+Each modular armor piece takes up to **7.5%** off magic damage of an [attunement element](Enchanting_Table.md#elements-and-capacity) or its mirror side, and a full set at most **30%**. The **plate** material decides how much:
+
+- A material [null](Materials.md#null-materials) for the element gives the full 7.5% against both of its sides.
+- Any other material goes by its [capacity](Materials.md#attunement-capacity) on the opposite side to the damage: nothing at **10** or less, rising to the full 7.5% at **40** or more. Against Ember damage the Stasis figure counts, and against Stasis damage the Ember figure.
+
+| Damage | [Iron's Spells](Mod_Irons_Spells_n_Spellbooks.md) | [Goety](Mod_Goety.md) | [Ars Nouveau](Mod_Ars_Nouveau.md) |
+|---|---|---|---|
+| Ember | fire | magic fire and fireballs, hellfire, fire breath | flare |
+| Stasis | ice | frost breath, ice spike, ice bouquet, freezing | frost |
+| Brine | – | drench, bubble stream | – |
+| Loam | nature | – | crush |
+| Zephyr | evocation | wind blast | windshear |
+| Fulgur | lightning | lightning, shock | – |
+| Anima | holy | venom, swarm | – |
+| Eidolon | blood | soul, soul leech, life leech | – |
+| Moros | ender, eldritch | void, rot, doom | – |
+
+[Nuclear magic](Nuclear_Magic.md) is Thelema damage, so a plate's Moros figure counts against it.
+
 ## Powered suit
 
 A set of armor with servos, a sensor head and a battery bay fitted is an [Exosuit](Exosuit.md).

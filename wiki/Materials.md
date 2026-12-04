@@ -112,29 +112,29 @@ The materials below have set figures, written side / mirror side:
 
 | Material | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Moros |
 |---|---|---|---|---|---|---|---|
-| Gold | 35/25 | 25/25 | 25/25 | 25/25 | 50/25 | 45/25 | 45/25 |
+| Gold | 35/25 | 25/25 | 15/40 | 25/25 | 50/25 | 45/25 | 10/25 |
 | Silver | 20/20 | 20/20 | 20/20 | 20/20 | 50/20 | 50/35 | 35/20 |
-| Copper | 25/10 | 25/10 | 10/10 | 10/10 | 45/30 | 10/10 | 10/10 |
+| Copper | 25/10 | 25/10 | 10/10 | 10/10 | 45/10 | 10/10 | 10/10 |
 | Pure Iron | 15/15 | 15/15 | 40/15 | 15/25 | 30/35 | 15/15 | 15/15 |
 | Cast Iron | 10/10 | 10/10 | 25/10 | 10/25 | 10/20 | 10/10 | 10/10 |
 | Wrought Iron | 15/15 | 15/15 | 40/15 | 15/30 | 30/40 | 15/15 | 15/15 |
 | Steel, tempered and hardened too | 10/10 | 10/10 | 45/10 | 10/30 | 25/10 | 10/10 | 10/10 |
-| Lead | 10/10 | 10/10 | 10/10 | 10/45 | 10/10 | 10/35 | 35/5 |
+| Lead | 10/10 | 10/10 | 10/10 | null | 10/10 | 10/35 | 35/5 |
 | Bronze | 10/10 | 30/10 | 35/10 | 10/10 | 10/10 | 10/10 | 10/10 |
 | Brass | 10/10 | 25/10 | 10/10 | 25/10 | 30/10 | 10/10 | 10/10 |
 | Netherite and Cast Netherite | 55/20 | 20/20 | 55/20 | 20/45 | 20/20 | 20/30 | 20/20 |
-| Diamond | 10/10 | 10/35 | 50/10 | 10/10 | 10/10 | 10/10 | 40/10 |
-| Quartz | 15/15 | 15/15 | 15/15 | 15/15 | 35/15 | 15/15 | 40/15 |
-| Amethyst | 15/15 | 15/15 | 15/15 | 30/15 | 15/15 | 30/15 | 55/15 |
+| Diamond | 10/10 | 10/35 | 50/10 | 10/40 | 10/10 | 10/10 | null |
+| Quartz | null | 15/15 | 15/15 | 15/15 | 35/15 | 15/15 | 10/12 |
+| Amethyst | 15/15 | 15/15 | 15/15 | 30/15 | 15/15 | 30/15 | 10/12 |
 | Emerald | 15/15 | 15/15 | 15/15 | 15/15 | 15/15 | 45/15 | 35/15 |
-| Echo shard | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 | 10/35 | 70/50 |
+| Echo shard | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 | 10/35 | 10/30 |
 | Blaze rod | 70/10 | 10/10 | 10/10 | 30/10 | 10/10 | 10/10 | 10/10 |
 | Breeze rod | 10/10 | 10/10 | 10/10 | 70/35 | 10/10 | 10/10 | 10/10 |
 | Leather | 20/20 | 20/20 | 20/40 | 30/20 | 20/20 | 50/20 | 20/20 |
 | Wood and the species woods (oak, spruce, birch, jungle, acacia, dark oak, mangrove, cherry) | 20/20 | 35/20 | 20/20 | 30/20 | 20/20 | 45/20 | 20/20 |
 | Bamboo | 15/15 | 15/15 | 15/15 | 45/15 | 15/15 | 40/15 | 15/15 |
 | Wool | 15/15 | 15/15 | 15/15 | 45/20 | 15/15 | 40/15 | 15/15 |
-| Stone | 10/10 | 10/10 | 35/10 | 10/25 | 10/10 | 10/10 | 10/10 |
+| Stone | 10/10 | 10/10 | 35/10 | 10/25 | 10/10 | null | 10/10 |
 | Bone | 15/15 | 15/15 | 30/15 | 15/15 | 15/15 | 15/50 | 15/15 |
 | Ender pearl | 10/10 | 10/10 | 10/10 | 10/35 | 10/10 | 10/10 | 60/10 |
 | Slime | 15/15 | 50/15 | 15/15 | 40/15 | 15/15 | 15/15 | 15/15 |
@@ -144,22 +144,39 @@ The materials below have set figures, written side / mirror side:
 | Blue ice | 10/70 | 10/40 | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 |
 | Glowstone | 45/10 | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 | 30/20 |
 | Redstone | 10/10 | 10/10 | 10/10 | 10/10 | 60/30 | 10/10 | 10/10 |
-| Lapis lazuli | 15/15 | 15/15 | 15/15 | 15/15 | 25/15 | 30/15 | 40/15 |
-| Sculk | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 | 10/45 | 10/60 |
+| Lapis lazuli | 15/15 | 15/15 | 15/15 | 15/15 | 25/15 | 30/15 | 10/12 |
+| Sculk | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 | 45/10 | 10/20 |
+| Water | 10/35 | 40/10 | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 |
+| Crude, heavy and creeper oil | 10/10 | 10/40 | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 |
+| Soul oil | 10/10 | 10/40 | 10/10 | 10/10 | 10/10 | 10/28 | 10/10 |
 
 Every other material takes its capacities from its figures, between **10** and **40** a side:
 
 | Element | Written side rises with | Mirror side rises with |
 |---|---|---|
-| Ember | melting point | specific heat |
+| Ember | melting point | specific heat and melting heat |
 | Brine | corrosion resistance | low friction |
-| Loam | toughness and yield strength | ductility |
-| Zephyr | lightness | density |
-| Fulgur | electrical conductivity | poor conduction; an insulator holds the most |
-| Anima | being living matter: woods, plants, foods and animal stuff | toxicity |
-| Moros | being a crystal, or less so a glass; holding experience adds to it | the same as the written side; a radioactive material holds at least **20** Thelema, rising with its dose rate to **40** at uranium's |
+| Loam | toughness, yield strength and hardness | ductility |
+| Zephyr | lightness | an ordered structure (crystals, the harder the more) or magnetism |
+| Fulgur | electrical conductivity | electrical insulation, more at a higher voltage rating; a poor conductor with no rating holds a little |
+| Anima | being living matter: woods, plants, foods and animal stuff | soul: soul sand, soulwood, soul oil and soul resin |
+| Moros | corroding easily, being loose (granular) or porous | being a crystal, or less so a glass; a radioactive material holds at least **20** Thelema, rising with its dose rate to **40** at uranium's |
 
 An alloy or mixture containing a material with set figures takes its constituents' capacities in proportion, and any remainder from its own figures.
+
+### Null materials
+
+A material that is **null** for an element holds 0 of both its sides, so every level written there on a part of it is [load past capacity](Enchanting_Table.md#writing-past-capacity). As an armor plate it gives full [elemental protection](Armor.md#elemental-protection) against both sides. JEI's *Material Stats* shows *null* in that element's row.
+
+| Element / mirror side | Null materials |
+|---|---|
+| Ember / Stasis | quartz |
+| Brine / Oleum | glass |
+| Loam / Plastos | obsidian |
+| Zephyr / Desmos | lead |
+| Fulgur / Obex | argon |
+| Anima / Eidolon | stone |
+| Moros / Thelema | diamond, graphite, coal, charcoal |
 
 ## Mana capacity and flow
 

@@ -25,7 +25,7 @@ feedback:spellbook
 
 ## Spell slots
 
-Spell slots are a setting on the pages, from 1 up to the most their material holds. That most runs from 4 to 12 and rises with the material's [attunement capacity](Materials.md#attunement-capacity) across all elements: about 6 for cloth, 7 for paper, 10 for leather and 12 for gold.
+Spell slots are a setting on the pages, from 1 up to the most their material holds. That most runs from 4 to 12 and rises with the material's [attunement capacity](Materials.md#attunement-capacity) across all elements: about 7 for cloth and paper, 10 for leather and 11 for gold.
 
 Each slot set below the most gives +3% general spell power. A book that already holds spells keeps at least enough slots to reach its highest filled one, and its spell power counts the slots it has.
 

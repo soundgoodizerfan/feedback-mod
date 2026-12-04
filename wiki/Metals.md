@@ -95,7 +95,7 @@ Alloy mixtures are on [Casting and Alloys](Casting.md#alloys), ores on [Ores](Or
 | Beryllium Copper | 36 | 8.25 | 50 | 980 Tu | Copper with 2% beryllium. Springy and strong, and still conducts well. |
 | Invar | 13.5 | 8.05 | 14 | 1427 Tu | **Magnetic** below **230 Tu**. Iron and nickel. |
 | Electrum | 5 | 15.9 | 3 | 1040 Tu | Gold and silver. Soft and dense; conducts well. |
-| Amethyst Bronze | 12.5 | 7.4 | 12 | 1000 Tu | A mixture of bronze with a little amethyst. The best conductor of XP, at a conductance of 4 ([Experience](Experience.md)). |
+| Amethyst Bronze | 12.5 | 7.4 | 12 | 1000 Tu | A mixture of bronze with a little amethyst. Holds and conducts XP ([Experience](Experience.md#materials-that-hold-experience)). |
 | Uranium | 20 | 19.1 | 10 | 1132 Tu | **Radioactive.** Nearly as dense as gold and tungsten. See [Uranium](#uranium). |
 | Plutonium | 26 | 19.8 | 12 | 640 Tu | **Radioactive** and toxic; made from spent fuel, no ore. See [Plutonium](#plutonium). |
 | [Osmium](Heavy_Core.md) | 39 | 22.59 | 30 | 3033 Tu | The densest metal. Its only forms are powder, sponge, compact and the [Heavy Core](Heavy_Core.md). |
