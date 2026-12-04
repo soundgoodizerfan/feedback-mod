@@ -36,7 +36,7 @@ public final class MagicGear {
     public static final String MAX_MANA = "irons_spellbooks:max_mana", MANA_REGEN = "irons_spellbooks:mana_regen",
             COOLDOWN = "irons_spellbooks:cooldown_reduction", CAST_TIME = "irons_spellbooks:cast_time_reduction",
             MOVESPEED = "irons_spellbooks:casting_movespeed", SPELL_POWER = "irons_spellbooks:spell_power",
-            RESIST = "irons_spellbooks:spell_resist", SUMMON = "irons_spellbooks:summon_damage", NUCLEAR_RESIST = "feedback:nuclear_magic_resist";
+            RESIST = "irons_spellbooks:spell_resist", SUMMON = "irons_spellbooks:summon_damage";
 
     /** The attribute a school's power is: {@code <mod>:<school>_spell_power}. */
     public static String power(String school) {
@@ -53,12 +53,12 @@ public final class MagicGear {
     /** General spell power for each slot a book is bound below what its pages could hold. */
     private static final double SLOT_POWER = 0.03;
 
-    private static final double MANA_BASE = 25, MANA_PER_POINT = 2, RESIST_PER_DENSITY = 0.01, REGEN_PER_CLASP = 0.12;
+    private static final double MANA_BASE = 25, MANA_PER_POINT = 2, REGEN_PER_FLOW = 0.003;
 
     /** A spine inlay takes the general pool, gives its school this many times it and every other school this many times it. */
     private static final double FOCUS_GAIN = 1.2, FOCUS_OTHERS = -0.5;
 
-    private static final double COOLDOWN_PER_ABSORPTION = 0.25, COOLDOWN_MAX = 0.3, ROD_SCHOOL_SHARE = 0.5;
+    private static final double COOLDOWN_PER_FLOW = 0.005, COOLDOWN_MAX = 0.3, ROD_SCHOOL_SHARE = 0.5;
     private static final double DAMAGE_BASE = 2, DAMAGE_PER_MU = 0.35, DAMAGE_MAX = 8, SWING = -3.0;
 
     /** The rod length, cm, that neither gains nor loses; and what a cm past it is worth in school power, casting time and blocks of reach. */
@@ -173,8 +173,7 @@ public final class MagicGear {
         Held cover = held(design, type, "cover", materials);
         if (cover != null) {
             schools(cover.material(), 1, shares, materials);
-            mana += MANA_BASE + MANA_PER_POINT * capacity(cover.material(), "irons_spellbooks:eldritch", materials);
-            add(shares, NUCLEAR_RESIST, cover.material().density().muPerMb() * RESIST_PER_DENSITY);
+            mana += MANA_BASE + MANA_PER_POINT * AttunementField.manaCapacity(cover.material(), materials);
             mana += trades(cover, shares);
         }
         Held pages = held(design, type, "pages", materials);
@@ -185,7 +184,7 @@ public final class MagicGear {
         }
         Held clasp = held(design, type, "clasp", materials);
         if (clasp != null) {
-            add(shares, MANA_REGEN, clasp.material().electrical().conductivity().orElse(0f) * REGEN_PER_CLASP);
+            add(shares, MANA_REGEN, AttunementField.manaFlow(clasp.material(), materials) * REGEN_PER_FLOW);
             mana += trades(clasp, shares);
         }
         Held ribbons = held(design, type, "ribbons", materials);
@@ -214,7 +213,7 @@ public final class MagicGear {
         Map<String, Double> lent = new LinkedHashMap<>();
         if (rod != null) {
             schools(rod.material(), ROD_SCHOOL_SHARE, lent, materials);
-            add(shares, COOLDOWN, Math.min(COOLDOWN_MAX, rod.material().neutron().map(n -> n.absorption()).orElse(0f) * COOLDOWN_PER_ABSORPTION));
+            add(shares, COOLDOWN, Math.min(COOLDOWN_MAX, AttunementField.manaFlow(rod.material(), materials) * COOLDOWN_PER_FLOW));
             add(shares, CAST_TIME, -over * CAST_PER_CM);
             reach = over * REACH_PER_CM;
         }

@@ -5,6 +5,8 @@
       "modid": "ars_nouveau"
     }
   ],
+  "mana_capacity": 45,
+  "mana_flow": 24,
   "color": "#b48cf2",
   "kind": "crystal",
   "refractive_index": 1.55,
@@ -66,7 +68,7 @@
       55,
       20
     ],
-    "umbra": [
+    "moros": [
       30,
       15
     ]

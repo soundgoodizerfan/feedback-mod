@@ -15,7 +15,7 @@ import net.minecraft.util.StringRepresentable;
  * ({@code element}). Not the rite game's {@code aspect}, which is a separate set of names.
  */
 public enum AttunementElement implements StringRepresentable {
-    EMBER(0xE0662A), BRINE(0x2F9FA8), LOAM(0x8A6A3C), ZEPHYR(0xBFE3D0), FULGUR(0xE8D44D), ANIMA(0x7FC46B), UMBRA(0x7A4FA8);
+    EMBER(0xE0662A), BRINE(0x2F9FA8), LOAM(0x8A6A3C), ZEPHYR(0xBFE3D0), FULGUR(0xE8D44D), ANIMA(0x7FC46B), MOROS(0x7A4FA8);
 
     public static final Codec<AttunementElement> CODEC = StringRepresentable.fromEnum(AttunementElement::values);
 
@@ -39,8 +39,8 @@ public enum AttunementElement implements StringRepresentable {
         return Component.translatable("attunement_element.feedback." + getSerializedName());
     }
 
-    /** The name of one side: "Ember", or "Ember (mirror)" for the - side. */
+    /** The name of one side: "Ember", or the - side's own name, "Stasis". */
     public Component label(boolean mirror) {
-        return mirror ? Component.translatable("attunement_element.feedback.mirror", label()) : label();
+        return mirror ? Component.translatable("attunement_element.feedback." + getSerializedName() + ".mirror") : label();
     }
 }

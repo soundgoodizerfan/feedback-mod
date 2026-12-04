@@ -6,6 +6,8 @@
     }
   ],
   "fastener": 5,
+  "mana_capacity": 38,
+  "mana_flow": 45,
   "color": "#8fd9e6",
   "kind": "metal",
   "hardness": 18,
@@ -81,7 +83,7 @@
       55,
       25
     ],
-    "umbra": [
+    "moros": [
       35,
       15
     ]

@@ -58,7 +58,7 @@
     "feedback:iron": 0.94,
     "feedback:essentia_humanus": 0.06
   },
-  "attuning_elements": {"ember": [15, 15], "brine": [15, 15], "loam": [15, 15], "zephyr": [15, 15], "fulgur": [15, 15], "anima": [25, 70], "umbra": [15, 25]},
+  "attuning_elements": {"ember": [15, 15], "brine": [15, 15], "loam": [15, 15], "zephyr": [15, 15], "fulgur": [15, 15], "anima": [25, 70], "moros": [15, 25]},
   "attuning": {
     "temperature": 700,
     "lock": 520,

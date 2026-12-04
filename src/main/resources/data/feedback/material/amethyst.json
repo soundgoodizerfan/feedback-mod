@@ -47,7 +47,7 @@
     "medium_bud": "minecraft:medium_amethyst_bud",
     "large_bud": "minecraft:large_amethyst_bud"
   },
-  "attuning_elements": {"ember": [15, 15], "brine": [15, 15], "loam": [15, 15], "zephyr": [30, 15], "fulgur": [15, 15], "anima": [30, 15], "umbra": [55, 15]},
+  "attuning_elements": {"ember": [15, 15], "brine": [15, 15], "loam": [15, 15], "zephyr": [30, 15], "fulgur": [15, 15], "anima": [30, 15], "moros": [55, 15]},
   "electrical": {
     "piezo_coupling": 0.8
   },

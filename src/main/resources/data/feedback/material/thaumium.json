@@ -6,6 +6,8 @@
     }
   ],
   "fastener": 3,
+  "mana_capacity": 35,
+  "mana_flow": 30,
   "color": "#7c6fa6",
   "kind": "metal",
   "traits": [
@@ -97,7 +99,7 @@
       "thaumaturge:thaumium_boots"
     ]
   },
-  "attuning_elements": {"ember": [35, 35], "brine": [35, 35], "loam": [35, 35], "zephyr": [35, 35], "fulgur": [35, 35], "anima": [35, 35], "umbra": [35, 35]},
+  "attuning_elements": {"ember": [35, 35], "brine": [35, 35], "loam": [35, 35], "zephyr": [35, 35], "fulgur": [35, 35], "anima": [35, 35], "moros": [35, 35]},
   "attuning": {
     "temperature": 700,
     "lock": 520,

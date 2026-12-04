@@ -43,7 +43,6 @@ final class MagicUses {
             share(out, "magic.power", s, MagicGear.SPELL_POWER);
             share(out, "magic.walk", s, MagicGear.MOVESPEED);
             share(out, "magic.resist", s, MagicGear.RESIST);
-            share(out, "magic.ward", s, MagicGear.NUCLEAR_RESIST);
             share(out, "magic.summon", s, MagicGear.SUMMON);
             if (s.focus() != null)
                 out.add(use("magic.focus", MagicGear.SCHOOLS.indexOf(s.focus())));

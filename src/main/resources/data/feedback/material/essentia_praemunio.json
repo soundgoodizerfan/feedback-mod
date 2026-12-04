@@ -38,7 +38,7 @@
   "exclude": [
     "dust"
   ],
-  "attuning_elements": {"ember": [0, 0], "brine": [0, 0], "loam": [0, 60], "zephyr": [0, 0], "fulgur": [0, 0], "anima": [0, 45], "umbra": [0, 15]},
+  "attuning_elements": {"ember": [0, 0], "brine": [0, 0], "loam": [0, 60], "zephyr": [0, 0], "fulgur": [0, 0], "anima": [0, 45], "moros": [0, 15]},
   "attuning": {
     "temperature": 400,
     "lock": 360,

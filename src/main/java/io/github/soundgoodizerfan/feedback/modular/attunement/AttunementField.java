@@ -312,11 +312,41 @@ public final class AttunementField {
             case ANIMA -> mirror
                     ? ModularTuning.ATTUNE_ANIMA_TOXIC * m.toxicity().orElse(0f)
                     : living(m) ? ModularTuning.ATTUNE_ANIMA_LIVING : ModularTuning.ATTUNE_ANIMA_OTHER;
-            case UMBRA -> (m.kind().orElse(null) == Material.Kind.CRYSTAL ? ModularTuning.ATTUNE_UMBRA_CRYSTAL
-                    : m.kind().orElse(null) == Material.Kind.GLASS ? ModularTuning.ATTUNE_UMBRA_GLASS : ModularTuning.ATTUNE_UMBRA_OTHER)
-                    + m.xpStore().map(x -> x.topLevel() / ModularTuning.ATTUNE_UMBRA_XP).orElse(0f);
+            case MOROS -> mirror ? Math.max(moros(m), thelema(m)) : moros(m);
         };
         return Math.max(ModularTuning.ATTUNE_DERIVED_MIN, Math.min(ModularTuning.ATTUNE_DERIVED_MAX, Math.round(value)));
+    }
+
+    private static float moros(Material m) {
+        Material.Kind kind = m.kind().orElse(null);
+        return (kind == Material.Kind.CRYSTAL ? ModularTuning.ATTUNE_MOROS_CRYSTAL
+                : kind == Material.Kind.GLASS ? ModularTuning.ATTUNE_MOROS_GLASS : ModularTuning.ATTUNE_MOROS_OTHER)
+                + m.xpStore().map(x -> x.topLevel() / ModularTuning.ATTUNE_MOROS_XP).orElse(0f);
+    }
+
+    /** What an emitter holds of Thelema; nothing for a material that is not radioactive. */
+    private static float thelema(Material m) {
+        return m.radioactivity().map(Unit::raw).filter(r -> r > 0f)
+                .map(r -> ModularTuning.ATTUNE_THELEMA_EMITS + ModularTuning.ATTUNE_THELEMA_DOSE_SHARE * share(r / ModularTuning.ATTUNE_THELEMA_DOSE))
+                .orElse(0f);
+    }
+
+    /** How much mana a magic part of {@code m} holds: the file's figure, else the mean of every capacity of every element. */
+    public static float manaCapacity(Material m, Map<ResourceLocation, Material> materials) {
+        return m.manaCapacity().orElseGet(() -> meanCapacity(m, materials));
+    }
+
+    /** How fast a magic part of {@code m} passes mana: the file's figure, else as {@link #manaCapacity}'s derivation. */
+    public static float manaFlow(Material m, Map<ResourceLocation, Material> materials) {
+        return m.manaFlow().orElseGet(() -> meanCapacity(m, materials));
+    }
+
+    /** The mean capacity over both sides of every element. */
+    public static float meanCapacity(Material m, Map<ResourceLocation, Material> materials) {
+        float total = 0f;
+        for (AttunementElement element : AttunementElement.values())
+            total += Math.abs(capacity(m, element, false, materials)) + Math.abs(capacity(m, element, true, materials));
+        return total / (2 * AttunementElement.values().length);
     }
 
     private static float share(float ratio) {
@@ -347,7 +377,7 @@ public final class AttunementField {
             case ZEPHYR -> m.density().raw() <= 0f ? 0f : share(1f - m.density().raw() / ModularTuning.ATTUNE_ZEPHYR_LIGHT);
             case FULGUR -> m.electrical().conductivity().map(AttunementField::share).orElse(0f);
             case ANIMA -> living(m) ? 1f : 0f;
-            case UMBRA -> m.kind().orElse(null) == Material.Kind.CRYSTAL ? 1f
+            case MOROS -> m.kind().orElse(null) == Material.Kind.CRYSTAL ? 1f
                     : m.kind().orElse(null) == Material.Kind.GLASS ? ModularTuning.ATTUNE_CARRY_GLASS : 0f;
         };
     }

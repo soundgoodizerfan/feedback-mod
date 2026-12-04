@@ -968,8 +968,10 @@ public final class ModularTuning {
     public static final float ATTUNE_ZEPHYR_PLUS = 40f, ATTUNE_ZEPHYR_LIGHT = 8f, ATTUNE_ZEPHYR_MINUS = 40f, ATTUNE_ZEPHYR_HEAVY = 20f;
     public static final float ATTUNE_FULGUR_PLUS = 40f, ATTUNE_FULGUR_MINUS = 30f;
     public static final float ATTUNE_ANIMA_LIVING = 40f, ATTUNE_ANIMA_OTHER = 5f, ATTUNE_ANIMA_TOXIC = 15f;
-    public static final float ATTUNE_UMBRA_CRYSTAL = 30f, ATTUNE_UMBRA_GLASS = 20f, ATTUNE_UMBRA_OTHER = 5f, ATTUNE_UMBRA_XP = 4f;
-    /** What carries a leak: thermal conductivity of full carry (copper's), and glass's carry of Umbra against a crystal's 1. */
+    public static final float ATTUNE_MOROS_CRYSTAL = 30f, ATTUNE_MOROS_GLASS = 20f, ATTUNE_MOROS_OTHER = 5f, ATTUNE_MOROS_XP = 4f;
+    /** Thelema (Moros -) of a radioactive material: this much for emitting at all, plus up to this much more at the full dose rate, Ru. */
+    public static final float ATTUNE_THELEMA_EMITS = 20f, ATTUNE_THELEMA_DOSE_SHARE = 20f, ATTUNE_THELEMA_DOSE = 1f;
+    /** What carries a leak: thermal conductivity of full carry (copper's), and glass's carry of Moros against a crystal's 1. */
     public static final float ATTUNE_CARRY_THERMAL = 0.1f, ATTUNE_CARRY_GLASS = 0.7f;
     /** Rites: the power count that is a fully fitted room (vanilla's best is 15), the share of the XP cost it takes off, how much wider it makes the word's band, and the quality a found or bought rite carries. */
     public static final int RITE_POWER_FULL = 15;
