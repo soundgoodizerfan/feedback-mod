@@ -5,7 +5,7 @@
    "description": {
     "identifier": "geometry.feedback.knee_l",
     "texture_width": 64,
-    "texture_height": 32
+    "texture_height": 64
    },
    "bones": [
     {
@@ -28,13 +28,18 @@
         1
        ],
        "uv": [
-        0,
-        16
+        50,
+        25
        ],
        "inner_offset": [
         0,
         0,
         0.5
+       ],
+       "texels": [
+        4,
+        2,
+        1
        ]
       }
      ]

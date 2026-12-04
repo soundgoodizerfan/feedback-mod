@@ -29,6 +29,7 @@
     {"id": "read_the_room", "cost": 45, "requires": ["herd_read"], "effect": {"unlock": "read_the_room"}},
     {"id": "spoor", "cost": 50, "requires": ["case_file"], "effect": {"unlock": "spoor"}, "rearm": "time"},
     {"id": "read_the_draw", "cost": 40, "requires": ["size_up"], "effect": {"unlock": "read_the_draw"}},
+    {"id": "staff_guard", "cost": 60, "requires": ["read_the_draw"], "effect": {"unlock": "staff_guard"}, "needs_feature": "staff"},
     {"id": "far_sight", "cost": 50, "requires": ["dead_eye"], "effect": {"unlock": "far_sight"}},
     {"id": "steady_walk", "cost": 35, "requires": ["dead_eye"], "effect": {"figure": "steady_walk", "amount": 0.5}, "branch": "pace"},
     {"id": "fine_eye", "cost": 40, "requires": ["case_file"], "effect": {"figure": "fine_eye", "amount": 1}, "branch": "fine"},

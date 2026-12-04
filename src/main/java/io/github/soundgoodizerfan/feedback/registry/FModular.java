@@ -219,15 +219,22 @@ public final class FModular {
     public static final DeferredRegister<net.minecraft.world.item.ArmorMaterial> ARMOUR_MATERIALS =
             DeferredRegister.create(Registries.ARMOR_MATERIAL, Feedback.MOD_ID);
 
+    /** The armour layer whose texture {@code ModularArmor} swaps for a worn variant's own sheet. */
+    public static final String ARMOUR_SHEET_LAYER = "modular_sheet";
+
     /**
      * The one armour material vanilla's armour class insists on. Everything it would say -- defence,
-     * toughness, how it enchants -- is on the stack, so this says nothing; its single dyeable layer
-     * is the sprite every piece is drawn in, coloured by its plate.
+     * toughness, how it enchants -- is on the stack, so this says nothing; its four dyeable layers
+     * are the sprite every piece is drawn in, the sheet its extra cubes are drawn in, the layer a variant
+     * with a sheet of its own swaps its texture into, and the stud overlay.
      */
     public static final DeferredHolder<net.minecraft.world.item.ArmorMaterial, net.minecraft.world.item.ArmorMaterial> ARMOUR_MATERIAL =
             ARMOUR_MATERIALS.register("modular", () -> new net.minecraft.world.item.ArmorMaterial(java.util.Map.of(), 1,
                     net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_IRON, () -> net.minecraft.world.item.crafting.Ingredient.EMPTY,
-                    java.util.List.of(new net.minecraft.world.item.ArmorMaterial.Layer(Feedback.id("modular"), "", true)), 0f, 0f));
+                    java.util.List.of(new net.minecraft.world.item.ArmorMaterial.Layer(Feedback.id("modular"), "", true),
+                            new net.minecraft.world.item.ArmorMaterial.Layer(Feedback.id("modular_gear"), "", true),
+                            new net.minecraft.world.item.ArmorMaterial.Layer(Feedback.id(ARMOUR_SHEET_LAYER), "", true),
+                            new net.minecraft.world.item.ArmorMaterial.Layer(Feedback.id("modular_studs"), "", true)), 0f, 0f));
 
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.item.ModularArmor> HELMET = ITEMS.register("helmet",
             () -> new io.github.soundgoodizerfan.feedback.modular.item.ModularArmor(net.minecraft.world.item.ArmorItem.Type.HELMET, ModularStacks.properties()));

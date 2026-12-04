@@ -26,6 +26,10 @@ public final class FCombat {
             ATTACHMENTS.register("tethers", () -> AttachmentType.builder(() -> io.github.soundgoodizerfan.feedback.combat.tether.Tethers.NONE)
                     .sync(io.github.soundgoodizerfan.feedback.combat.tether.Tethers.STREAM_CODEC).build());
 
+    /** Whether a held staff guard is up; synced to every watcher for the spin, transient. */
+    public static final Supplier<AttachmentType<Boolean>> STAFF_GUARD = ATTACHMENTS.register("staff_guard",
+            () -> AttachmentType.builder(() -> false).sync(net.minecraft.network.codec.ByteBufCodecs.BOOL).build());
+
     // --- skill pools (own block) ---
     /** Points per tree, bought nodes, recent awards: persisted, kept on death, synced to the owner only. */
     public static final Supplier<AttachmentType<io.github.soundgoodizerfan.feedback.combat.skill.SkillPools>> SKILLS =

@@ -144,7 +144,8 @@ public final class Casts {
             new Cast("passing_cut", 25, PassingCut::act),
             new Cast("fan_hammer", 20, Fan::act),
             new Cast("yank_guard", 20, YankGuard::act),
-            new Cast("shield_bash", 20, Bash::act));
+            new Cast("shield_bash", 20, Bash::act),
+            new Cast("staff_guard", 5, false, StaffGuard::act, StaffGuard.HOLD));
 
     private Casts() {
     }

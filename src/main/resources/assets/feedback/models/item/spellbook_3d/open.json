@@ -1,0 +1,527 @@
+{
+ "textures": {
+  "book": "feedback:item/spellbook/book",
+  "particle": "feedback:item/spellbook/book"
+ },
+ "elements": [
+  {
+   "from": [
+    6,
+    -5,
+    3
+   ],
+   "to": [
+    7,
+    2,
+    13
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      2.5,
+      2.25,
+      2.75,
+      4
+     ],
+     "texture": "#book",
+     "tintindex": 0
+    },
+    "east": {
+     "uv": [
+      5.25,
+      2.25,
+      2.75,
+      4
+     ],
+     "texture": "#book",
+     "tintindex": 0
+    },
+    "south": {
+     "uv": [
+      5.25,
+      2.25,
+      5.5,
+      4
+     ],
+     "texture": "#book",
+     "tintindex": 0
+    },
+    "west": {
+     "uv": [
+      0,
+      2.25,
+      2.5,
+      4
+     ],
+     "texture": "#book",
+     "tintindex": 0
+    },
+    "up": {
+     "uv": [
+      0.25,
+      6.5,
+      0,
+      4
+     ],
+     "texture": "#book",
+     "tintindex": 0
+    },
+    "down": {
+     "uv": [
+      0.5,
+      4,
+      0.25,
+      6.5
+     ],
+     "texture": "#book",
+     "tintindex": 0
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    2,
+    3
+   ],
+   "to": [
+    7,
+    9,
+    13
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      2.5,
+      2.25,
+      2.75,
+      4
+     ],
+     "texture": "#book",
+     "tintindex": 0
+    },
+    "east": {
+     "uv": [
+      2.75,
+      2.25,
+      5.25,
+      4
+     ],
+     "texture": "#book",
+     "tintindex": 0
+    },
+    "south": {
+     "uv": [
+      5.25,
+      2.25,
+      5.5,
+      4
+     ],
+     "texture": "#book",
+     "tintindex": 0
+    },
+    "west": {
+     "uv": [
+      2.5,
+      2.25,
+      0,
+      4
+     ],
+     "texture": "#book",
+     "tintindex": 0
+    },
+    "up": {
+     "uv": [
+      0.5,
+      4,
+      0.25,
+      6.5
+     ],
+     "texture": "#book",
+     "tintindex": 0
+    },
+    "down": {
+     "uv": [
+      0.25,
+      6.5,
+      0,
+      4
+     ],
+     "texture": "#book",
+     "tintindex": 0
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    -3,
+    4
+   ],
+   "to": [
+    8,
+    2,
+    12
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.75,
+      4,
+      8,
+      5.25
+     ],
+     "texture": "#book",
+     "tintindex": 1
+    },
+    "east": {
+     "uv": [
+      5.5,
+      4,
+      7.5,
+      5.25
+     ],
+     "texture": "#book",
+     "tintindex": 1
+    },
+    "south": {
+     "uv": [
+      5.25,
+      4,
+      5.5,
+      5.25
+     ],
+     "texture": "#book",
+     "tintindex": 1
+    },
+    "west": {
+     "uv": [
+      3,
+      4,
+      5,
+      5.25
+     ],
+     "texture": "#book",
+     "tintindex": 1
+    },
+    "up": {
+     "uv": [
+      5.25,
+      4,
+      5,
+      2
+     ],
+     "texture": "#book",
+     "tintindex": 1
+    },
+    "down": {
+     "uv": [
+      6,
+      2,
+      5.75,
+      4
+     ],
+     "texture": "#book",
+     "tintindex": 1
+    }
+   }
+  },
+  {
+   "from": [
+    8,
+    -3,
+    4
+   ],
+   "to": [
+    8,
+    2,
+    12
+   ],
+   "rotation": {
+    "angle": 22.5,
+    "axis": "z",
+    "origin": [
+     8,
+     2,
+     8
+    ]
+   },
+   "faces": {
+    "east": {
+     "uv": [
+      5.5,
+      4,
+      7.5,
+      5.25
+     ],
+     "texture": "#book",
+     "tintindex": 1
+    },
+    "west": {
+     "uv": [
+      3,
+      4,
+      5,
+      5.25
+     ],
+     "texture": "#book",
+     "tintindex": 1
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    2,
+    4
+   ],
+   "to": [
+    8,
+    7,
+    12
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.5,
+      4,
+      7.75,
+      5.25
+     ],
+     "texture": "#book",
+     "tintindex": 1
+    },
+    "east": {
+     "uv": [
+      3,
+      4,
+      5,
+      5.25
+     ],
+     "texture": "#book",
+     "tintindex": 1
+    },
+    "south": {
+     "uv": [
+      5,
+      4,
+      5.25,
+      5.25
+     ],
+     "texture": "#book",
+     "tintindex": 1
+    },
+    "west": {
+     "uv": [
+      5.5,
+      4,
+      7.5,
+      5.25
+     ],
+     "texture": "#book",
+     "tintindex": 1
+    },
+    "up": {
+     "uv": [
+      5.75,
+      2,
+      5.5,
+      4
+     ],
+     "texture": "#book",
+     "tintindex": 1
+    },
+    "down": {
+     "uv": [
+      5.25,
+      4,
+      5,
+      2
+     ],
+     "texture": "#book",
+     "tintindex": 1
+    }
+   }
+  },
+  {
+   "from": [
+    8,
+    2,
+    4
+   ],
+   "to": [
+    8,
+    7,
+    12
+   ],
+   "rotation": {
+    "angle": -22.5,
+    "axis": "z",
+    "origin": [
+     8,
+     2,
+     8
+    ]
+   },
+   "faces": {
+    "east": {
+     "uv": [
+      3,
+      4,
+      5,
+      5.25
+     ],
+     "texture": "#book",
+     "tintindex": 1
+    },
+    "west": {
+     "uv": [
+      5.5,
+      4,
+      7.5,
+      5.25
+     ],
+     "texture": "#book",
+     "tintindex": 1
+    }
+   }
+  },
+  {
+   "from": [
+    5.98,
+    -3,
+    5
+   ],
+   "to": [
+    5.98,
+    7,
+    6
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      4,
+      8,
+      4.25,
+      10.5
+     ],
+     "texture": "#book",
+     "tintindex": 4
+    }
+   }
+  },
+  {
+   "from": [
+    5.98,
+    -3,
+    10
+   ],
+   "to": [
+    5.98,
+    7,
+    11
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      4,
+      8,
+      4.25,
+      10.5
+     ],
+     "texture": "#book",
+     "tintindex": 4
+    }
+   }
+  }
+ ],
+ "display": {
+  "thirdperson_righthand": {
+   "rotation": [
+    90,
+    180,
+    0
+   ],
+   "translation": [
+    0,
+    -2,
+    2
+   ],
+   "scale": [
+    0.75,
+    0.75,
+    0.75
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    90,
+    180,
+    0
+   ],
+   "translation": [
+    0,
+    -2,
+    2
+   ],
+   "scale": [
+    0.75,
+    0.75,
+    0.75
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    -137,
+    10,
+    90
+   ],
+   "translation": [
+    -4.25,
+    2,
+    -3.75
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    -137,
+    10,
+    -90
+   ],
+   "translation": [
+    4.25,
+    2,
+    -3.25
+   ]
+  },
+  "ground": {
+   "rotation": [
+    -89,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    -4
+   ],
+   "scale": [
+    0.75,
+    0.75,
+    0.75
+   ]
+  },
+  "head": {
+   "rotation": [
+    0,
+    0,
+    -90
+   ],
+   "translation": [
+    4,
+    8.5,
+    0
+   ]
+  }
+ }
+}

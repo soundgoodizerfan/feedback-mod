@@ -76,6 +76,12 @@
       }
     ]
   },
+  "combat.staff_spin": {
+    "subtitle": "feedback.subtitle.combat_staff_spin",
+    "sounds": [
+      {"name": "bettercombat:staff_spin", "type": "event"}
+    ]
+  },
   "combat.parry_raise": {
     "subtitle": "feedback.subtitle.combat_parry_raise",
     "sounds": [

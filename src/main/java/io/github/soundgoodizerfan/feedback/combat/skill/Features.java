@@ -33,8 +33,24 @@ public final class Features {
             case "hook" -> hook(main);
             case "blade" -> ModularFaces.shape(main) == ModularType.Family.BLADE && !ModularStacks.broken(main);
             case "shield" -> shield(main) || shield(who.getOffhandItem());
+            case "staff" -> staff(main);
             default -> false;
         };
+    }
+
+    public static boolean staff(ItemStack stack) {
+        ModularDesign d = ModularStacks.design(stack);
+        ModularType type = d == null ? null : ModularTypes.known(d.type());
+        return type != null && type.family() == ModularType.Family.STAFF && !ModularStacks.broken(stack);
+    }
+
+    /** A staff with a focus head on it. */
+    public static boolean focused(ItemStack stack) {
+        if (!staff(stack))
+            return false;
+        ModularDesign d = ModularStacks.design(stack);
+        return ModularTypes.known(d.type()).roles().entrySet().stream()
+                .anyMatch(r -> r.getValue().name().equals("focus") && d.part(r.getKey()) != null);
     }
 
     /** A hammer and a cylinder: what can be fanned. */

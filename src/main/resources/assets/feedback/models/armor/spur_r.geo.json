@@ -5,7 +5,7 @@
    "description": {
     "identifier": "geometry.feedback.spur_r",
     "texture_width": 64,
-    "texture_height": 32
+    "texture_height": 64
    },
    "bones": [
     {
@@ -28,8 +28,13 @@
         1.5
        ],
        "uv": [
-        0,
-        16
+        18,
+        28
+       ],
+       "texels": [
+        1,
+        1,
+        1
        ]
       }
      ]

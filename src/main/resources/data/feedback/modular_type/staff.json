@@ -27,7 +27,7 @@
       "butt_weight": ["magic.swing"]
     }
   },
-  "required": ["R", "F", "G"],
+  "required": ["R", "G"],
   "wear_litres": 0.4,
   "wear_role": "R",
   "primary": "R",
@@ -55,6 +55,7 @@
         "item": "feedback:staff_focus",
         "cells": 2,
         "stock": ["@gem", "block", "ingot", "lens"],
+        "slots": [{"name": "frame", "share": 1}, {"name": "core", "share": 1}],
         "base": "block_head",
         "variants": [
           {"name": "block_head"},
@@ -88,7 +89,7 @@
       }
     }
   },
-  "patterns": [["F", "R", "G"]],
+  "patterns": [["R", "G"], ["F", "R", "G"]],
   "defaults": {
     "R": "feedback:cobalt",
     "F": "feedback:uranium_glass",

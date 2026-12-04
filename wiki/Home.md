@@ -122,7 +122,7 @@ Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progre
 
 **Tools and armor / Benches and design:** [Smithing Table](Smithing_Table.md) · [Anvil](Anvil.md) · [Swage Block](Swage_Block.md) · [Draw Plate](Draw_Plate.md) · [Woodworking Table](Woodworking_Table.md) · [Stonecutter](Stonecutter.md) · [Engineering Table](Engineering_Table.md) · [Blueprint Table](Blueprint_Table.md) · [Blueprint Figures](Blueprint_Figures.md) · [Research Table](Research_Table.md) · [Treatise](Treatise.md) · [Unified Theory](Unified_Theory.md) · [Recipe Data Stick](Data_Stick.md)
 
-**Tools and armor / Tools and parts:** [Tools and Weapons](Tools_and_Weapons.md) · [Hand Tools](Hand_Tools.md) · [Wrench](Wrench.md) · [Pry Bar](Pry_Bar.md) · [Sawblade](Sawblade.md) · [Arc Welder](Arc_Welder.md) · [Hafted Tool](Hafted_Tool.md) · [Composed Parts](Composed_Parts.md) · [What a Part Slot Takes](What_a_Part_Slot_Takes.md) · [Designations](Designations.md) · [Fasteners](Fasteners.md) · [Heavy Core](Heavy_Core.md) · [Hoop](Hoop.md) · [Telescope](Telescope.md) · [Camera](Camera.md)
+**Tools and armor / Tools and parts:** [Tools and Weapons](Tools_and_Weapons.md) · [Hand Tools](Hand_Tools.md) · [Wrench](Wrench.md) · [Pry Bar](Pry_Bar.md) · [Sawblade](Sawblade.md) · [Arc Welder](Arc_Welder.md) · [Hafted Tool](Hafted_Tool.md) · [Staff](Staff.md) · [Composed Parts](Composed_Parts.md) · [What a Part Slot Takes](What_a_Part_Slot_Takes.md) · [Designations](Designations.md) · [Fasteners](Fasteners.md) · [Heavy Core](Heavy_Core.md) · [Hoop](Hoop.md) · [Telescope](Telescope.md) · [Camera](Camera.md)
 
 **Tools and armor / Armor and protection:** [Armor](Armor.md) · [Exosuit](Exosuit.md) · [Backpack](Backpack.md) · [Respirator](Respirator.md) · [Leather Gloves](Hazards.md#gloves) · [Tongs](Hazards.md#tongs)
 
@@ -142,7 +142,7 @@ Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progre
 
 **Goety:** [Overview](Mod_Goety.md) · [Ballistic Soul Channeler](Ballistic_Soul_Channeler.md) · [Soul Coil](Soul_Coil.md) · [Soul Gauge](Soul_Gauge.md)
 
-**Iron's Spells:** [Overview](Mod_Irons_Spells_n_Spellbooks.md) · [Mystic Field Manipulator](Mystic_Field_Manipulator.md) · [Nuclear Gear](Nuclear_Gear.md) · [Spellbook](Spellbook.md) · [Staff](Staff.md) · [Ward Gauge](Ward_Gauge.md)
+**Iron's Spells:** [Overview](Mod_Irons_Spells_n_Spellbooks.md) · [Mystic Field Manipulator](Mystic_Field_Manipulator.md) · [Nuclear Gear](Nuclear_Gear.md) · [Spellbook](Spellbook.md) · [Ward Gauge](Ward_Gauge.md)
 
 **Several magic mods:** [Nuclear Magic](Nuclear_Magic.md) · [Spell Guns](Spell_Guns.md) · [Utility Magic](Utility_Magic.md)
 

@@ -338,6 +338,14 @@ public final class UpswingSwing {
                     : two
                     ? new Swing("bettercombat:two_handed_slam", hand, arm, delay, windup, "bettercombat:hammer_slam")
                     : new Swing("bettercombat:one_handed_slam", hand, arm, delay, windup, "bettercombat:mace_slash");
+            // A staff is swung in both hands whatever the grip: a sweep each way, then a slam. The order and clips are the
+            // ones Better Combat's own staff weapon attributes name; nothing is copied.
+            case STAFF -> off ? null : switch (next % 3) {
+                case 2 -> new Swing("bettercombat:two_handed_slam", AnimatedHand.TWO_HANDED, arm, delay,
+                        upswing(WINDUP_HEAVY, delay), "bettercombat:staff_slam");
+                default -> new Swing("bettercombat:two_handed_slash_horizontal_" + (next % 3 == 0 ? "right" : "left"),
+                        AnimatedHand.TWO_HANDED, arm, delay, windup, "bettercombat:staff_slash");
+            };
             default -> null;
         };
     }

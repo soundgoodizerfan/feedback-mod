@@ -25,7 +25,6 @@ import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -36,7 +35,8 @@ import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
 /**
  * Feedback's modular staff as an Iron's casting staff: a rod, a focus head on it, a grip and an optional butt. What it is worth is
  * {@link MagicGear#staff}: the rod's neutron absorption shortens cooldowns and its length trades casting speed for school power and reach,
- * rod and focus lend school power by their capacity for each element, and the whole weighs in a blow.
+ * rod and focus lend school power by their capacity for each element. The melee figures are
+ * {@link io.github.soundgoodizerfan.feedback.modular.item.ModularStaff}'s, which every staff takes.
  *
  * <p>Taken from Iron's Spells 'n Spellbooks (All Rights Reserved; addons that use it as a dependency are permitted by its licence): its
  * {@code StaffItem} class as the item's base. Rejected: its staves' figures.
@@ -65,10 +65,6 @@ public final class IronsStaff extends StaffItem implements Modular {
                 AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
         if (stats.mana() != 0)
             IronsFigures.attribute(MagicGear.MAX_MANA).ifPresent(a -> add(event, a, Feedback.id("staff"), stats.mana(), AttributeModifier.Operation.ADD_VALUE));
-        if (stats.reach() != 0)
-            add(event, Attributes.ENTITY_INTERACTION_RANGE, Feedback.id("staff_reach"), stats.reach(), AttributeModifier.Operation.ADD_VALUE);
-        add(event, Attributes.ATTACK_DAMAGE, Item.BASE_ATTACK_DAMAGE_ID, stats.damage(), AttributeModifier.Operation.ADD_VALUE);
-        add(event, Attributes.ATTACK_SPEED, Item.BASE_ATTACK_SPEED_ID, stats.swing(), AttributeModifier.Operation.ADD_VALUE);
     }
 
     private static void add(ItemAttributeModifierEvent event, Holder<Attribute> attribute, ResourceLocation id, double amount,

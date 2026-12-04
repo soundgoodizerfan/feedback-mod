@@ -1,0 +1,108 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.gorget",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.5,
+        23,
+        -5.75
+       ],
+       "size": [
+        11,
+        2,
+        0.75
+       ],
+       "uv": [
+        0,
+        25
+       ],
+       "texels": [
+        9,
+        2,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -5.5,
+        23,
+        5
+       ],
+       "size": [
+        11,
+        2,
+        0.75
+       ],
+       "uv": [
+        0,
+        25
+       ],
+       "texels": [
+        9,
+        2,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -5.75,
+        23,
+        -5
+       ],
+       "size": [
+        0.75,
+        2,
+        10
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "texels": [
+        1,
+        2,
+        8
+       ]
+      },
+      {
+       "origin": [
+        5,
+        23,
+        -5
+       ],
+       "size": [
+        0.75,
+        2,
+        10
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "texels": [
+        1,
+        2,
+        8
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

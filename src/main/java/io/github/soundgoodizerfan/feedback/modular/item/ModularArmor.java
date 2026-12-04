@@ -4,12 +4,16 @@ package io.github.soundgoodizerfan.feedback.modular.item;
 
 import java.util.List;
 import java.util.function.Consumer;
+import java.util.function.Function;
 
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -25,8 +29,18 @@ import net.minecraft.world.item.ArmorItem;
 /** A piece of armour; what it gives is on the stack, not in the material vanilla wants it constructed with. */
 public class ModularArmor extends net.minecraft.world.item.ArmorItem implements Modular {
 
+    /** The texture of a worn piece's own sheet, or null; the client's armour drawing sets it. */
+    public static Function<ItemStack, ResourceLocation> wornSheet = stack -> null;
+
     public ModularArmor(ArmorItem.Type type, Item.Properties properties) {
         super(FModular.ARMOUR_MATERIAL, type, properties);
+    }
+
+    @Override
+    @Nullable
+    public ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, ArmorMaterial.Layer layer,
+            boolean innerModel) {
+        return layer.texture(innerModel).getPath().contains(FModular.ARMOUR_SHEET_LAYER) ? wornSheet.apply(stack) : null;
     }
 
     @Override

@@ -5,7 +5,7 @@
    "description": {
     "identifier": "geometry.feedback.ridge",
     "texture_width": 64,
-    "texture_height": 32
+    "texture_height": 64
    },
    "bones": [
     {
@@ -28,8 +28,13 @@
         1
        ],
        "uv": [
-        16,
-        16
+        0,
+        18
+       ],
+       "texels": [
+        5,
+        6,
+        1
        ]
       }
      ]

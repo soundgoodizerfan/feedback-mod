@@ -113,7 +113,7 @@ Besides **Print** and **Copy**, blueprints come from [villagers](Villagers.md#bl
 
 ### Recipe card
 
-Right-click a held blueprint to open its card: the build steps in order, with each part's materials, shapes and measures. A step shows **[x]** when you carry a matching part and **[ ]** when you do not. Hover a long row to read all of it.
+Right-click a held blueprint to open its card: the build steps in order, with each part's materials, shapes and measures. A step shows **[x]** when you carry a matching part and **[ ]** when you do not. Point at a step for a tooltip saying whether you carry that part. The mouse wheel scrolls a card too tall for the window.
 
 Below the steps, **Nominal, as drawn** gives the edge, the design's words, its figures and the numbers the board lists for that type. A gun shows its bore, barrel, wall, sight, metal and fittings, then its [spec sheet](Guns.md#tooltip-and-spec-sheet).
 

@@ -116,6 +116,18 @@
             "rhythm": "h.t.t.h.t.t.",
             "mass": 1.05,
             "section": 1.15
+          },
+          {
+            "name": "pointed_hat",
+            "rhythm": "t...t...t.hh",
+            "mass": 0.8,
+            "section": 0.85
+          },
+          {
+            "name": "hood",
+            "rhythm": "t..t..t..t..",
+            "mass": 0.7,
+            "section": 0.85
           }
         ],
         "base": "round",
@@ -372,6 +384,18 @@
   "names": {
     "designations": [
       {
+        "name": "wizard_hat",
+        "is": {
+          "variant": "pointed_hat"
+        }
+      },
+      {
+        "name": "hood",
+        "is": {
+          "variant": "hood"
+        }
+      },
+      {
         "name": "cervelliere",
         "is": {
           "variant": "round",
@@ -386,14 +410,6 @@
           "variant": "round",
           "face_opening": "open",
           "crown": "normal"
-        }
-      },
-      {
-        "name": "wizard_hat",
-        "is": {
-          "variant": "conical",
-          "face_opening": "open",
-          "crown": "tall"
         }
       },
       {

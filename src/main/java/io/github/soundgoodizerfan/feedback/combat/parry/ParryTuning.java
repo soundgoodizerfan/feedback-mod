@@ -150,6 +150,9 @@ public final class ParryTuning {
         return new Profile(window(heaviness), recovery(heaviness), coneHalfDegrees(balance), rating(mass));
     }
 
+    /** A staff is held at its middle, so its cone is a well-balanced weapon's; its heaviness counts reach from this rod length. */
+    static final float STAFF_BALANCE = 0.25f, STAFF_NOMINAL_CM = 120f;
+
     /** The Work a parry takes clean from a weapon of {@code mass} Mu before it wears (the weapon's rating). */
     public static float rating(float mass) {
         return mass * RATING_PER_MU;

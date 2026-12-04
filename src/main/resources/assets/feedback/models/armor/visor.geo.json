@@ -5,7 +5,7 @@
    "description": {
     "identifier": "geometry.feedback.visor",
     "texture_width": 64,
-    "texture_height": 32
+    "texture_height": 64
    },
    "bones": [
     {
@@ -19,17 +19,64 @@
       {
        "origin": [
         -5.25,
-        24,
+        23.25,
         -5.75
        ],
        "size": [
         10.5,
-        5,
+        3.75,
         1
        ],
        "uv": [
-        16,
-        16
+        42,
+        18
+       ],
+       "texels": [
+        8,
+        3,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -5.25,
+        28,
+        -5.75
+       ],
+       "size": [
+        10.5,
+        2.5,
+        1
+       ],
+       "uv": [
+        20,
+        25
+       ],
+       "texels": [
+        8,
+        2,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -0.5,
+        27,
+        -5.75
+       ],
+       "size": [
+        1,
+        1,
+        1
+       ],
+       "uv": [
+        18,
+        28
+       ],
+       "texels": [
+        1,
+        1,
+        1
        ]
       }
      ]

@@ -1,10 +1,22 @@
 {
-  "parent": "item/generated",
-  "textures": {
+ "parent": "minecraft:item/handheld",
+ "loader": "neoforge:separate_transforms",
+ "base": {
+  "parent": "feedback:item/spellbook_3d/concordance"
+ },
+ "perspectives": {
+  "gui": {
+   "parent": "minecraft:item/generated",
+   "textures": {
     "layer0": "feedback:item/modular/spellbook_0",
-    "layer1": "feedback:item/modular/spellbook_1",
+    "layer1": "feedback:item/modular/spellbook_1_concordance",
     "layer2": "feedback:item/modular/spellbook_2",
-    "layer3": "minecraft:item/string",
-    "layer4": "minecraft:item/stick"
+    "layer3": "feedback:item/modular/spellbook_3",
+    "layer4": "feedback:item/modular/spellbook_4"
+   }
+  },
+  "head": {
+   "parent": "feedback:item/spellbook_3d/open"
   }
+ }
 }

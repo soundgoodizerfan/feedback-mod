@@ -8,7 +8,8 @@
 - [Nuclear Magic](Nuclear_Magic.md): the Nuclear school.
 - [Utility Magic](Utility_Magic.md): spells that work on the world.
 - [Nuclear Gear](Nuclear_Gear.md): a rune, an upgrade orb and a radiation lining.
-- [Spellbook](Spellbook.md) and [Staff](Staff.md): modular casting gear.
+- [Spellbook](Spellbook.md): modular casting gear.
+- [Staff](Staff.md#casting): a staff casts, and takes a [Staff Focus](Staff.md#focus-frame-and-core).
 
 The Iron's guide book carries entries on the Nuclear school and spell guns.
 
