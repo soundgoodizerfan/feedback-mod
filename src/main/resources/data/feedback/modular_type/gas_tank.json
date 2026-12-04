@@ -4,8 +4,7 @@
     "show": [
       "block.Capacity",
       "block.Danger",
-      "block.SafeFill",
-      "block.Eaten"
+      "block.SafeFill"
     ],
     "addons": {
       "V": [

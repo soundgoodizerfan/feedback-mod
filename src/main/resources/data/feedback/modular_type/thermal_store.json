@@ -4,8 +4,7 @@
     "show": [
       "block.Mass",
       "block.Leak",
-      "block.Hold",
-      "block.Eaten"
+      "block.Hold"
     ]
   },
   "required": [

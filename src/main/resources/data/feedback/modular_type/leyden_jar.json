@@ -6,8 +6,7 @@
       "block.Band",
       "block.BurstAmps",
       "block.Holds",
-      "block.Charge",
-      "block.Eaten"
+      "block.Charge"
     ]
   },
   "required": [

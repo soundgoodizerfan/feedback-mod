@@ -4,8 +4,7 @@
     "show": [
       "block.Steam",
       "block.Water",
-      "block.Danger",
-      "block.Eaten"
+      "block.Danger"
     ]
   },
   "required": [

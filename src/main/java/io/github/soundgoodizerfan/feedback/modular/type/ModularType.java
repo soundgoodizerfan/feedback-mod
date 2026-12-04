@@ -926,7 +926,7 @@ public record ModularType(Family family, Slot slot, List<Mine> mines, float stri
             // The base variant is the standard shape: it sets the standard's size, and is not listed again.
             float standard = variant(base).filter(v -> v.cells() > 0f).map(Variant::cells).orElse(cells);
             out.add(new Variant("", standard, 0f, 1f, "", 1f, 0f, 1f, "", Map.of(), false, "", List.of(), List.of(), Map.of()));
-            variants.stream().filter(v -> v.cells() > 0f && !v.name().equals(base)).forEach(out::add);
+            variants.stream().filter(v -> (v.cells() > 0f || v.rhythm().isEmpty()) && !v.name().equals(base)).forEach(out::add);
             return out;
         }
 

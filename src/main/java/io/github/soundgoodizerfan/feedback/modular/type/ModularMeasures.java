@@ -38,6 +38,7 @@ public final class ModularMeasures {
             "bed.comfort", "bed.warmth",
             "head.ceiling", "head.hardness",
             // weapons, tools and hand types (client/bench/WeaponUses)
+            "gun.fire", "gun.seal", "gun.sear", "gun.sleeve", "gun.reticle", "spatula.drain", "robot.sensor", "noise.voice", "egun.fork", "egun.sight", "charge.shaped", "machine.winding",
             "hammer.blow", "dig.class", "throw.speed", "gun.rounds", "gun.heat", "gun.cool", "gun.aim", "charge.frag", "charge.fuse",
             "shield.slow", "shield.hot", "spoon.stir", "spoon.skim", "spoon.hold", "spring.damage",
             "parry.window", "parry.recover", "parry.cone", "parry.rating", "chip.limit", "gun.wear", "shield.wear", "shield.chip",

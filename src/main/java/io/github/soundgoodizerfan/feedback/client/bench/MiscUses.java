@@ -45,6 +45,12 @@ final class MiscUses {
 
     static List<BenchUses.Use> of(ModularDesign d, ModularType t) {
         Map<ResourceLocation, Material> mats = ClientMaterials.get();
+        List<BenchUses.Use> out = new ArrayList<>(shaped(d, t));
+        out.addAll(family(d, t, mats));
+        return out;
+    }
+
+    private static List<BenchUses.Use> family(ModularDesign d, ModularType t, Map<ResourceLocation, Material> mats) {
         return switch (t.family()) {
             case SUIT_MODULE -> suit(d, t, mats);
             case ROBOT -> robot(d, t, mats);
@@ -54,6 +60,51 @@ final class MiscUses {
             case DISH -> dish(d, t, mats);
             default -> List.of();
         };
+    }
+
+    // --- what a part's shape alone decides ---------------------------------------------------------------------
+
+    /** The numbers and words a shape gives that no figure carries: a note block's voices, a slotted blade's drain. */
+    private static List<BenchUses.Use> shaped(ModularDesign d, ModularType t) {
+        List<BenchUses.Use> out = new ArrayList<>();
+        MutableComponent voices = null;
+        float rank = 0;
+        for (ModularDesign.Part p : d.parts()) {
+            ModularType.Role r = t.roles().get(p.role());
+            if (r == null || r.part().isEmpty())
+                continue;
+            if (r.name().endsWith("noisemaker")) {
+                String voice = p.variant().isEmpty() ? r.part().get().base() : p.variant();
+                Component name = Component.translatable("modular.feedback.variant." + voice);
+                voices = voices == null ? name.copy() : voices.append(", ").append(name);
+                rank = rank * 31 + r.paramOf(p, "instrument", 0f) + 1;
+            }
+        }
+        // a shape whose whole effect is what it is: say it
+        word(d, t, "charge_casing", "charge.shaped", out);
+        word(d, t, "machine_winding", "machine.winding", out);
+        if (t.family() == ModularType.Family.ELECTRIC_GUN)
+            word(d, t, "sight", "egun.sight", out);
+        if (voices != null)
+            out.add(line("noise.voice", rank, key("noise.voice", voices), List.of()));
+        ModularDesign.Part blade = d.part("B");
+        if (blade != null && blade.kind().equals("spatula_blade")) {
+            float drain = t.roles().get("B").paramOf(blade, "drain", 0f);
+            out.add(line("spatula.drain", drain, key("spatula.drain", pct(drain)), List.of()));
+        }
+        return out;
+    }
+
+    private static void word(ModularDesign d, ModularType t, String kind, String id, List<BenchUses.Use> out) {
+        for (ModularDesign.Part p : d.parts()) {
+            ModularType.Role r = t.roles().get(p.role());
+            if (r == null || r.part().isEmpty() || !p.kind().equals(kind))
+                continue;
+            String shape = p.variant().isEmpty() ? r.part().get().base() : p.variant();
+            Component name = shape.isEmpty() ? tip("shape.plain") : Component.translatable("modular.feedback.variant." + shape);
+            out.add(line(id, shape.hashCode(), key(id, name), List.of()));
+            return;
+        }
     }
 
     // --- helpers ------------------------------------------------------------------------------------------------
@@ -213,6 +264,8 @@ final class MiscUses {
         if (spec.sensor().equals(RobotSpec.INERTIAL))
             out.add(line("robot.drift", spec.drift(), key("robot.drift", pct(spec.drift())), List.of()));
         // the brain decides the rest: a small program with none, more for each element, and what its figures add
+        if (!spec.sensor().isEmpty())
+            out.add(line("robot.sensor", spec.sensor().hashCode(), key("robot.sensor", Component.translatable("modular.feedback.variant." + spec.sensor())), List.of()));
         out.add(line("robot.cards", spec.cards(), key("robot.cards", n(spec.cards())), List.of()));
         if (spec.brain().gain() > 0f)
             out.add(line("robot.sense", spec.senseReach(1), key("robot.sense", n(spec.senseReach(io.github.soundgoodizerfan.feedback.robot.RobotTuning.RANGE_MAX))), List.of()));

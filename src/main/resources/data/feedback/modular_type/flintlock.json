@@ -7,11 +7,9 @@
       "cycle",
       "spread",
       "kick",
-      "report",
       "overpressure",
       "chamber_rating",
       "mass",
-      "gun.rounds",
       "axis.bore",
       "axis.length"
     ],

@@ -18,6 +18,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -56,6 +57,8 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
     private static final String BARREL = "B", SECOND = "D", RECEIVER = "R", SLIDE = "A", BOLT = "K", TRIGGER = "T", GRIP = "G",
             CYLINDER = "F", TUBE = "E", BELT = "Y", BOX_FEED = "b", SIGHT = "S", STOCK = "i";
     private static final List<String> FITTED = List.of("M", "N", "Q", "V", "H");
+    /** Add-ons that are no fitting but still hang their metal on the gun: counterweight, bayonet, bipod, selector, resonance weight. */
+    private static final List<String> HUNG = List.of("C", "a", "I", "L", "P");
 
     /** Whether the gun has the trait {@code id}. */
     public boolean has(String id) {
@@ -105,12 +108,27 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
      *               every other shot is fired down it ({@link #firing}).
      * @param slid   whether the action is a slide that carries the breech (a slide pistol); otherwise the receiver holds it.
      * @param hold   the grip variant's multiplier on the friction the hand gets from the grip.
+     * @param hung   the add-ons that only weigh here (what they do is their trait's).
      */
     public record Parts(ResourceLocation slide, ResourceLocation trigger, ResourceLocation grip, ResourceLocation receiver,
-                        Optional<ResourceLocation> feed, Optional<Second> second, float hold, boolean slid) {
+                        Optional<ResourceLocation> feed, Optional<Second> second, float hold, boolean slid, List<Hung> hung) {
         Parts withSecond(Optional<Second> s) {
-            return new Parts(slide, trigger, grip, receiver, feed, s, hold, slid);
+            return new Parts(slide, trigger, grip, receiver, feed, s, hold, slid, hung);
         }
+    }
+
+    /** An add-on's metal and how much of it there is. */
+    public record Hung(ResourceLocation material, float metalMb) {
+    }
+
+    private static List<Hung> hung(ModularDesign design) {
+        List<Hung> out = new ArrayList<>();
+        for (String letter : HUNG) {
+            ModularDesign.Part p = design.part(letter);
+            if (p != null)
+                out.add(new Hung(p.material(), GunOptions.ofForm(p.kind()).map(GunOption::metalMb).orElse(GunTuning.GUN_RESONANCE_METAL_MB)));
+        }
+        return out;
     }
 
     /**
@@ -275,7 +293,7 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
         Parts parts = new Parts(action.material(), trigger.material(), grip.material(), receiver.material(),
                 Optional.ofNullable(feedPart).map(ModularDesign.Part::material), other,
                 type.roles().get(GRIP).variant(grip).map(v -> v.params().getOrDefault("friction_mult", 1f)).orElse(1f) * wrapGrip(type, grip, materials),
-                design.part(SLIDE) != null);
+                design.part(SLIDE) != null, hung(design));
         return Optional.of(new GunSpec(barrel.material(), geometry(type, BARREL, barrel), sight, parts,
                 new GunLayout(kind, act, feed), fittings, ModularTraits.allOf(design, type), hand(design, type, materials)));
     }
@@ -511,6 +529,12 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
                 + feedMb() * feed.density().muPerMb();
         if (doubled())
             mu += tubeMu(parts.second().get().built(), other);
+        for (Hung h : parts.hung()) {
+            Material hm = materials.get(h.material());
+            if (hm == null)
+                return Optional.empty();
+            mu += h.metalMb() * hm.density().muPerMb();
+        }
         float eddy = 0;
         java.util.List<FittingPhysics> fits = new java.util.ArrayList<>();
         for (var fitted : fittings.entrySet()) {

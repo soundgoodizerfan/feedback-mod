@@ -145,6 +145,8 @@ final class BenchUses {
             out.add(pct("egun.lining", e.lining()));
         if (e.sinkK() > 0)
             out.add(pct("egun.sink", e.sinkK()));
+        if (e.fork())
+            out.add(new Use("egun.fork", Component.translatable(ModularMeasures.langKey("egun.fork")), 1f));
         if (e.lead())
             out.add(pct("egun.lead", e.leadAmp()));
         out.add(pct("egun.loss", e.barrelLoss()));

@@ -3,8 +3,18 @@
   "measures": {
     "show": [
       "block.Pitch",
-      "block.Voices"
-    ]
+      "block.Voices",
+      "noise.voice"
+    ],
+    "roles": {
+      "N": [
+        "noise.voice"
+      ],
+      "O": [
+        "noise.voice",
+        "block.Voices"
+      ]
+    }
   },
   "required": [
     "S",

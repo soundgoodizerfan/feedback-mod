@@ -68,9 +68,9 @@ public final class PartBenchShaping {
             return variant.cells() <= 0f && !variant.rhythm().isEmpty();
         }
 
-        /** Its size in cells of stock at default axes: its own if made at its own size, the standard shape's if forged. */
+        /** Its size in cells of stock at default axes: its own if it states one, else the standard shape's (every forged one). */
         public float size() {
-            return forged() ? shaping.cells() : variant.cells();
+            return variant.cells() > 0f ? variant.cells() : shaping.cells();
         }
 
         /** Whole cells of stock it takes at default axes, rounded up: what a part item records and a tooltip counts. */

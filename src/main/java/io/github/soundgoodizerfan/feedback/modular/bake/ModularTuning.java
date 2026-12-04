@@ -151,6 +151,14 @@ public final class ModularTuning {
     public static final float SUIT_DRIVE_PER_MOTOR_GRADE = 88f, SUIT_LOSS_PER_GRADE_SHORT = 0.3f;
     /** What each wrap beyond the first adds to a binding's joint multiple (1.3 at two wraps, 1.6 at three). */
     public static final float BINDING_JOINT_PER_WRAP = 0.3f;
+    /** Share of its own strength a guard adds to a swung head's joint. */
+    public static final float GUARD_JOINT_SHARE = 0.3f;
+    /** Most life a binding adds to a hafted tool, approached as its holding strength grows. */
+    public static final float BINDING_DURABILITY = 0.2f;
+    /** Share of a crossbow's life its prod's metal decides; the lock's decides the rest. */
+    public static final float PROD_DURABILITY_SHARE = 0.5f;
+    /** Most life a frame adds to a bed, approached as its strength grows. */
+    public static final float BED_FRAME_LIFE = 0.5f;
     /** A pommel's weight axis moves the part's centre of mass this many metres per unit beyond the default (a ball -0.03, a counterweight -0.07 of old). */
     public static final float AXIS_WEIGHT_CENTRE_PER_UNIT = -0.035f;
     /** A pack shell's reference sizes in cells (pouch, standard, pack) and the store slots and mounting points each gives. */

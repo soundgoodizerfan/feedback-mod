@@ -27,8 +27,8 @@ public final class StoreTuning {
     public static final int DYNAMIC_REFRESH_TICKS = 200;
 
     /** The shelf yield strength and frame yield strength that give a bay exactly the reference cap, and the span the share may take. */
-    public static final float REF_SHELF_YIELD = 250f;
-    public static final float REF_FRAME_YIELD = 250f;
+    public static final float REF_SHELF_YIELD = 12f;
+    public static final float REF_FRAME_YIELD = 12f;
     public static final float RATING_MIN = 0.25f;
     public static final float RATING_MAX = 2f;
 
