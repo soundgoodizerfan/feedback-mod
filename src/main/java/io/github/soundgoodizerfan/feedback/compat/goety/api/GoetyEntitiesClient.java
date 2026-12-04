@@ -9,10 +9,8 @@ import com.mojang.math.Axis;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 
-import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
+import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
@@ -27,6 +25,8 @@ final class GoetyEntitiesClient {
             MUTANT = Feedback.id("textures/entity/super_mutant.png");
 
     static void register(IEventBus modBus) {
+        modBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) -> event.registerLayerDefinition(SuperMutantModel.LAYER,
+                SuperMutantModel::layer));
         modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
             event.registerEntityRenderer(GoetyEntities.GHOUL.get(), context -> new ZombieServantRenderer(context) {
                 @Override
@@ -38,23 +38,23 @@ final class GoetyEntitiesClient {
         });
     }
 
-    /** The zombie's shape, broadened and made tall; flat on its back while it is down. */
-    private static final class Mutant extends HumanoidMobRenderer<SuperMutant, HumanoidModel<SuperMutant>> {
+    /** Its own shape, flat on its back while it is down. */
+    private static final class Mutant extends MobRenderer<SuperMutant, SuperMutantModel> {
 
         Mutant(EntityRendererProvider.Context context) {
-            super(context, new HumanoidModel<>(context.bakeLayer(ModelLayers.ZOMBIE)), 1.2f);
+            super(context, new SuperMutantModel(context.bakeLayer(SuperMutantModel.LAYER)), 1.2f);
         }
 
         @Override
         protected void scale(SuperMutant mutant, PoseStack pose, float partialTick) {
-            pose.scale(2.1f, 1.65f, 2.1f);
+            pose.scale(1.1f, 1.1f, 1.1f);
         }
 
         @Override
         protected void setupRotations(SuperMutant mutant, PoseStack pose, float bob, float yBodyRot, float partialTick, float scale) {
             super.setupRotations(mutant, pose, bob, yBodyRot, partialTick, scale);
             if (mutant.isDowned()) {
-                pose.translate(0, 0.4, 0);
+                pose.translate(0, 0.55, 0);
                 pose.mulPose(Axis.XP.rotationDegrees(-90));
             }
         }
