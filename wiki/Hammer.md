@@ -24,7 +24,7 @@ feedback:jei/bootstrap_hammer
 
 ## Hammer heads
 
-Shape a **Hammer Head** (ingots, blocks, gems or planks) at a bench ([Smithing Table](Smithing_Table.md) for metal, [Stonecutter](Stonecutter.md) for stone, [Woodworking Table](Woodworking_Table.md) for wood), aiming it small, then put it with a haft (stick, rod or bone) in a crafting grid. A head's material sets two things. **How well it carries a swing:** a light or soft head (bone, copper) lands only a share of it, and the hammer's tooltip shows the St you get. **How long it lasts:** an iron head lasts longer than a stone one. Your arm sets the blow: a better head carries it fully and lasts longer, and steel is out of reach of a swing by hand.
+Shape a **Hammer Head** (ingots, blocks, gems or planks) at a bench ([Smithing Table](Smithing_Table.md) for metal, [Stonecutter](Stonecutter.md) for stone, [Woodworking Table](Woodworking_Table.md) for wood), aiming it small, then put it with a haft (stick, rod or bone) in a crafting grid. A head's material sets two things. **How well it carries a swing:** a light or soft head (bone, copper) lands only a share of it, and a [Balance Scale](Instruments.md#printing-a-reading) prints the St you get on the hammer, as its swing. **How long it lasts:** an iron head lasts longer than a stone one. Your arm sets the blow: a better head carries it fully and lasts longer, and steel is out of reach of a swing by hand.
 
 ## Using it
 
@@ -52,11 +52,11 @@ The [Engineering Table](Engineering_Table.md) takes a hammer in its tool row. It
 
 **Right-click** a [Mechanical Hammer](Mechanical_Hammer.md), a [Mechanical Press](Mechanical_Press.md), a [Pivot Mast](Pivot_Mast.md) (for its Cutting, Breaking and Striking tips) or the crush head of a [Dark Cell](Dark_Cell.md) with a loose **Hammer Head** to seat it as the machine's head; the one it replaces comes back to your hand. A hammer on a handle does not seat. **Sneak and right-click with an empty hand** to pull the head back out. A machine with no head seated does nothing, wears nothing, and says *No head seated*.
 
-The head sets two things in the machine. Its **blow figure**, the St on its tooltip, is the **ceiling** of the machine's blow; a heavier or harder head lifts it, a light or soft one lowers it. And it is the part that wears: it takes the force the machine cannot put into the work (cold or too-hard metal, scrap, gearing past the ceiling), loses condition, and bottoms out at half. In a machine it stays whole and keeps working. How fast it wears depends on its edge toughness, durability, mass and corrosion resistance, set against iron, as for any [machine head](Machine_Heads.md#wear); the [Blueprint Table](Blueprint_Table.md) shows it on the hammer face as **Wears X% per 1000 St of overload**. The condition stays on the head, so a worn one moved to another machine is still worn. [Calipers](Instruments.md#calipers) read a seated head's condition while the machine is stopped.
+The head sets two things in the machine. Its **blow figure**, in St, is the **ceiling** of the machine's blow; a heavier or harder head lifts it, a light or soft one lowers it. And it is the part that wears: it takes the force the machine cannot put into the work (cold or too-hard metal, scrap, gearing past the ceiling), loses condition, and bottoms out at half. In a machine it stays whole and keeps working. How fast it wears depends on its edge toughness, durability, mass and corrosion resistance, set against iron, as for any [machine head](Machine_Heads.md#wear); the [Blueprint Table](Blueprint_Table.md) shows it on the hammer face as **Wears X% per 1000 St of overload**. The condition stays on the head, so a worn one moved to another machine is still worn. [Calipers](Instruments.md#calipers) read a seated head's condition while the machine is stopped.
 
 ## The swing
 
-A hammer has **one swing**, **10 St** with a head that carries all of it, the most any head gives. The hammer's tooltip shows it as *Swing*: a light, soft or worn head shows less. The **Strength** effect raises the swing to **12 St**.
+A hammer has **one swing**, **10 St** with a head that carries all of it, the most any head gives. A [Balance Scale](Instruments.md#printing-a-reading) prints a hammer's own swing on it: a light, soft or worn head reads less. The **Strength** effect raises the swing to **12 St**.
 
 Every blow makes you a little hungrier.
 
@@ -66,7 +66,7 @@ At the [Smithing Table](Smithing_Table.md#work-sessions) a held click charges ea
 
 ## What it can work
 
-A swing only moves metal at least as soft as it is strong. The 10 St swing shapes **tin (1), lead (0.5), zinc (3.5), silver and gold (2.5), copper (4), brass (8), nickel (9) and bronze (10)**, and can hammer **nuggets into bullets** (see [Ammunition](Ammunition.md)). Iron (8) and wrought iron (10) are within its strength but need heat, so they are worked at a bench, not in the hand. A head that carries less than all of the swing (bone, copper) lands less, and the tooltip's St is the figure that counts.
+A swing only moves metal at least as soft as it is strong. The 10 St swing shapes **tin (1), lead (0.5), zinc (3.5), silver and gold (2.5), copper (4), brass (8), nickel (9) and bronze (10)**, and can hammer **nuggets into bullets** (see [Ammunition](Ammunition.md)). Iron (8) and wrought iron (10) are within its strength but need heat, so they are worked at a bench, not in the hand. A head that carries less than all of the swing (bone, copper) lands less.
 
 Steel (15), plain thaumium (14), cast iron (20) and anything harder are out of reach by hand; they need a [Mechanical Hammer](Mechanical_Hammer.md) with the right gearing, and steel only inside its working window of 900 to 1100 Tu ([Metalworking](Metalworking.md#hot-metal)).
 

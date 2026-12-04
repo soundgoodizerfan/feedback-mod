@@ -18,7 +18,7 @@ It sits **directly on a shaft line**; connect it from any side. It presses once 
 
 ## The stroke
 
-- Every stroke is the seated head's **full ceiling**, the St on its tooltip, with no throw setting. That means it **overshoots soft metals easily**: a heavy stroke on copper goes from ingot to foil in one.
+- Every stroke is the seated head's **full ceiling**, its blow figure in St, with no throw setting. That means it **overshoots soft metals easily**: a heavy stroke on copper goes from ingot to foil in one.
 - It doesn't stop when the plate is done. Plates become foil, foil becomes scrap. See [Metalworking](Metalworking.md).
 - Steel still has to be hot.
 - A stroke that carries the piece past its mark leaves it overworked; see [Worked past its mark](Metalworking.md#worked-past-its-mark).

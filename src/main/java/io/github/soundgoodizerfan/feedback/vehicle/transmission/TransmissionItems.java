@@ -22,7 +22,7 @@ public final class TransmissionItems {
 
     static void tooltip(ItemStack stack, Item.TooltipContext context, List<Component> tooltip) {
         TransmissionDesign design = stack.get(FVehicles.TRANSMISSION_DESIGN.get());
-        if (design == null)
+        if (design == null || !io.github.soundgoodizerfan.feedback.modular.bench.Measured.has(stack, io.github.soundgoodizerfan.feedback.modular.bench.Measured.SURVEY))
             return;
         var materials = context.level() == null ? java.util.Map.<net.minecraft.resources.ResourceLocation, io.github.soundgoodizerfan.feedback.process.Material>of()
                 : ClientMaterials.on(context.level());

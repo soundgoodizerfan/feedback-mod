@@ -48,7 +48,7 @@ public class AttunedStockTooltip {
         for (AttunementElement element : AttunementElement.values())
             for (boolean mirror : new boolean[] {false, true}) {
                 int held = AttunementField.capacity(material, element, mirror, materials);
-                if (Screen.hasShiftDown() || held >= ModularTuning.ATTUNE_LISTED || load[AttunementField.side(element, mirror)] > 0)
+                if (Screen.hasControlDown() || held >= ModularTuning.ATTUNE_LISTED || load[AttunementField.side(element, mirror)] > 0)
                     event.getToolTip().add(Component.translatable("tooltip.feedback.part.capacity", element.label(mirror), held)
                             .withStyle(ChatFormatting.DARK_AQUA));
             }

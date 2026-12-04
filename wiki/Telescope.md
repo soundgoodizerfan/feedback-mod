@@ -20,14 +20,14 @@ The lenses must be of a material that bends light: glass, quartz, amber or a gem
 
 ## Using it
 
-Hold right click to look through it. The view narrows by the **magnification** inside a round scope mask, and a pale haze over the view shows the **blur**. Release to lower it. The tooltip shows magnification, mass and the blur as built, for a tube at the Overworld's ambient temperature; the haze in the view also counts how far the tube's temperature is from that, so a steel tube is a little soft in a cold winter and much softer in the Nether or the Gap.
+Hold right click to look through it. The view narrows by the **magnification** inside a round scope mask, and a pale haze over the view shows the **blur**. Release to lower it. The blueprint's [card](Blueprint_Table.md#recipe-card) shows magnification, mass and the blur as drawn, for a tube at the Overworld's ambient temperature; the haze in the view also counts how far the tube's temperature is from that, so a steel tube is a little soft in a cold winter and much softer in the Nether or the Gap.
 
 ## How it works
 
 - **Magnification** is the objective's focal length divided by the eyepiece's, up to 20x. A long objective with a short eyepiece magnifies most.
 - **Blur** has three causes. A tube whose length is not the sum of the two focal lengths puts the lenses out of focus; the further off, the more haze. A wide objective of glass that bends light weakly blurs too: the weakness is the lens width over its focal length, over the refractive index less one. A longer focal length, a narrower lens or a material with a higher index lowers it. The third is heat: focus is set at the Overworld's ambient temperature, and a tube warmer or colder is the wrong length for its lenses. The blur added grows with the tube material's **thermal expansion** ([Materials](Materials.md#heat-and-other-figures)) and with how far the tube's temperature is from the Overworld's. The tube takes the telescope's own heat, or the ambient temperature of the dimension: the Nether is 40 Tu and the Gap 0 Tu. A steel tube turns soft in the Nether and the Gap, an aluminum tube much worse, an invar tube hardly at all.
 - The fourth cause is the objective's **polish**. A lens ground to shape is half polished and scatters light; a lapped lens (see below) scatters less, a scratched one more. Polish of the objective lowers the blur; the eyepiece's does not.
-- The tube's metal sets the mass. The tooltip lists its **Tube expansion** with the other figures.
+- The tube's metal sets the mass. The card lists its **Tube expansion** with the other figures.
 
 ## Lapping a lens
 

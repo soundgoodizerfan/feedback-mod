@@ -250,11 +250,6 @@ public final class ModularFit {
         return new Fit(Math.min(1f, Math.max(ModularTuning.FIT_MIN, fit)), Math.min(1f, Math.max(ModularTuning.HEAD_MIN, head)), result.off());
     }
 
-    /** The fit {@code stack} carries, else clean. */
-    public static float spread(ItemStack stack) {
-        return (BlueprintCredit.of(stack) != null ? ModularTuning.FIT_TOLERANCE_BLUEPRINT : ModularTuning.FIT_TOLERANCE_HAND) / 2f;
-    }
-
     /** The fit {@code stack} carries, or null if it has none. */
     public static Fit of(ItemStack stack) {
         return stack.getOrDefault(FModular.FIT.get(), Fit.CLEAN);

@@ -24,7 +24,7 @@ The shaft can't share the fluid's direction, so it goes in **across** it: from a
 
 ## How much it moves
 
-**0.5 mB per tick for every RPM** and a flat load of **8 Su**, however much it's moving, for a standard 30 cm impeller. The figures scale with the impeller: its tooltip shows them.
+**0.5 mB per tick for every RPM** and a flat load of **8 Su**, however much it's moving, for a standard 30 cm impeller. The figures scale with the impeller; [Calipers](Instruments.md#printing-a-reading) print them on the pump item.
 
 | Shaft | Moves |
 | --- | --- |

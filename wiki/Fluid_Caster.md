@@ -56,7 +56,7 @@ The blueprint and the tooltips show these figures:
 - **Tank service** (Tu): the hottest fluid the tank walls hold before they soften.
 - **Pump over walls**: what the pump would drive over what the walls hold. Past **0.8** the walls hold the pump down to 0.8.
 
-The caster's name takes an adjective for each fault, and Shift explains it:
+The caster's name takes an adjective for each fault, and holding `Ctrl` explains it:
 
 | Adjective | Meaning |
 | --- | --- |

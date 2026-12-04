@@ -6,7 +6,7 @@ A big pressure shell for gas, built from a blueprint. It stores the gas of a com
 
 Draw it at the [Blueprint Table](Blueprint_Table.md) (pick *Gas Tank* in the type row); drawing it takes Chemical Treatise I ([Treatise](Treatise.md)). It has one part, the **Tank Shell**, with the same three choices as the [Pressure Vessel](Pressure_Vessel.md#designing-and-building): shape (box, cylinder, capsule or sphere, with the same trade of strength against room as the [Pressure Vessel's shapes](Pressure_Vessel.md#shapes)), wall thickness from 1 to 20 cm, and the metal, which needs a yield strength figure. The shell is the vessel's, many times the size: it holds 16 cubes of gas at the pressure one such cube would, so the same wall carries the same line.
 
-Shape the shell from plate of the metal you chose at the [Smithing Table](Smithing_Table.md), then assemble it at the [Engineering Table](Engineering_Table.md): the shell in the grid, two [fasteners](Fasteners.md) in the fastener slots, and the Gas Tank Blueprint in the blueprint slot to judge the fit against your drawing. The Gas Tank comes out with the design of the shell, and the blueprint is kept. Its tooltip shows what it holds, the mB it takes for each Pu, the pressure it risks letting go over and the pressure it gives way at. Breaking the block gives the same tank back. The block and its item take the color of the shell metal you chose.
+Shape the shell from plate of the metal you chose at the [Smithing Table](Smithing_Table.md), then assemble it at the [Engineering Table](Engineering_Table.md): the shell in the grid, two [fasteners](Fasteners.md) in the fastener slots, and the Gas Tank Blueprint in the blueprint slot to judge the fit against your drawing. The Gas Tank comes out with the design of the shell, and the blueprint is kept. [Calipers](Instruments.md#printing-a-reading) print on it what it holds, the mB it takes for each Pu, the pressure it risks letting go over and the pressure it gives way at. Breaking the block gives the same tank back. The block and its item take the color of the shell metal you chose.
 
 ## Using it
 
@@ -28,7 +28,7 @@ A [Hoop](Hoop.md) can be shrunk onto the tank before it is placed. Bands whose e
 
 ## Bursting
 
-Over the danger line on its tooltip the tank can burst, the chance climbing as the pressure does. At the critical pressure it is certain. The gas is lost with it, in an explosion. A tank gets past that line when a compressor fills it faster than you draw off. Burning the gas off or using it keeps the pressure down.
+Over its danger line the tank can burst, the chance climbing as the pressure does. At the critical pressure it is certain. The gas is lost with it, in an explosion. A tank gets past that line when a compressor fills it faster than you draw off. Burning the gas off or using it keeps the pressure down.
 
 ## Attunements
 

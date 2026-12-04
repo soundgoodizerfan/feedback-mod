@@ -105,8 +105,6 @@ public class ModularHafted extends MaceItem implements Modular, HandTool {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         ModularTooltip.add(stack, tooltip);
-        if (ModularHandTool.blow(stack) > 0)
-            tooltip.add(Component.translatable("tooltip.feedback.hand_swing", Units.figure(getStrength(stack))).withStyle(ChatFormatting.GRAY));
     }
 
     @Override

@@ -15,8 +15,9 @@ import java.util.List;
 
 /**
  * What a gun adds to the modular tooltip ({@code ModularTooltip}: parts, modifiers, wear): its class
- * line (the real-world designation, {@link GunDesignation}), its build, what is fitted, what it holds, its
- * condition, and the spec sheet. The adjectives, traits and Shift glosses are the core's.
+ * line (the real-world designation, {@link GunDesignation}), what it holds and its condition. The build and the
+ * spec sheet are drawn figures, on the blueprint's card; a built gun's own are printed on it by instruments
+ * ({@code modular/bench/Measured}). The adjectives, traits and Ctrl glosses are the core's.
  */
 public final class GunTooltip {
 
@@ -29,8 +30,6 @@ public final class GunTooltip {
             return;
         GunDesignation.of(stack, spec).ifPresent(name ->
                 tooltip.add(0, Component.translatable("gun.feedback.designation." + name).withStyle(ChatFormatting.AQUA)));
-        tooltip.add(build(spec).withStyle(ChatFormatting.GRAY));
-        fittings(spec).ifPresent(tooltip::add);
         tooltip.add(Component.translatable("gun.feedback.rounds", GunAmmo.magazine(stack).rounds().size(),
                 stack.has(FWeapons.CHAMBER.get()) ? 1 : 0).withStyle(ChatFormatting.GRAY));
         // Damaged by overpressure is its own line, apart from wear (spec 6): evidence of a mistake.
@@ -43,13 +42,10 @@ public final class GunTooltip {
         else if (damage > 0)
             tooltip.add(Component.translatable("gun.feedback.overpressure_damage", Math.round(damage * 100))
                     .withStyle(ChatFormatting.RED));
-        GunFigures f = GunItem.figures(stack);
-        if (f != null)
-            figures(f).forEach(tooltip::add);
     }
 
     /** "9.0 mm, 0.20 m barrel, 3.0 mm wall, iron sights, steel": the build, free to read off the barrel in your hand. */
-    static net.minecraft.network.chat.MutableComponent build(GunSpec spec) {
+    public static net.minecraft.network.chat.MutableComponent build(GunSpec spec) {
         return Component.translatable("gun.feedback.build", String.format("%.1f", spec.barrel().boreMm()),
                 String.format("%.2f", spec.barrel().lengthM()), String.format("%.1f", spec.barrel().wallMm()),
                 Component.translatable("gun.feedback.sight." + spec.sight().name().toLowerCase(java.util.Locale.ROOT)),
@@ -74,7 +70,7 @@ public final class GunTooltip {
     }
 
     /**
-     * A gun's spec sheet -- philosophy 10 gives equipment specs away free and exact: what the metal
+     * A drawn gun's spec sheet, free because it is paper (philosophy 10): what the metal
      * holds and what the charge asks of it, in red when it asks too much.
      */
     public static List<Component> figures(GunFigures f) {

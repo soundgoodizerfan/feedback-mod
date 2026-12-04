@@ -19,11 +19,11 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * What the hand can tell about a modular item: modifiers, never figures (philosophy 10, spec 6).
- * "Head-heavy", "keen", "brittle", the trait and the shape, all from {@link ModularModifiers}. Exact mass and hardness need a balance
- * scale and a scratch file set, because what you have costs an instrument; what you made is on the
- * item for anyone to see. Silent Gear's tooltip shows each stat with the reason behind it; the
- * reasons here are the parts, and that is the first line.
+ * What the hand can tell about a modular item at a glance: modifiers and state, never figures (philosophy 10, spec 6).
+ * "Head-heavy", "keen", "brittle", the trait and the shape, all from {@link ModularModifiers}. A figure is on the item only once an
+ * instrument has printed it there ({@code modular/bench/Measured}); the drawn figures are on the blueprint's card. The parts and what
+ * each word means wait behind Ctrl ({@code client/ModularReadings}). Silent Gear's tooltip shows each stat with the reason behind it;
+ * the reasons here are the parts.
  */
 public final class ModularTooltip {
 
@@ -48,9 +48,6 @@ public final class ModularTooltip {
             return;
         }
         BlueprintCredit credit = BlueprintCredit.of(stack);
-        ModularType type = ModularTypes.known(design.type());
-        if (type != null)
-            contents(design, type).forEach(c -> tooltip.add(c.withStyle(ChatFormatting.GRAY)));
         if (credit != null)
             tooltip.add(credit.line());
         ModularFigures f = ModularStacks.figures(stack);

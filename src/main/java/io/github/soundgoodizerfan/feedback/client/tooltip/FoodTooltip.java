@@ -50,7 +50,7 @@ public class FoodTooltip {
                         .sorted().map(c -> c.startsWith("perk:") ? Component.translatable("perk.feedback." + c.substring(5)) : Component.translatable("compound.feedback." + c)).reduce((a, b) -> a.copy().append(", ").append(b)).orElse(Component.empty()))
                         .withStyle(ChatFormatting.DARK_AQUA));
             // Shift says what each perk does, a line apiece.
-            if (net.minecraft.client.gui.screens.Screen.hasShiftDown())
+            if (net.minecraft.client.gui.screens.Screen.hasControlDown())
                 entry.food().actives().keySet().stream().filter(c -> c.startsWith("perk:")).sorted().forEach(c ->
                         event.getToolTip().add(Readout.gloss(Component.translatable("perk.feedback." + c.substring(5)).withStyle(ChatFormatting.DARK_AQUA),
                                 "perk.feedback." + c.substring(5) + ".gloss")));

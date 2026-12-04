@@ -60,7 +60,7 @@ public class CartridgeItem extends Item {
             float share = load.get().peakPressure() / Math.max(0.001f, rating.get().value());
             String band = share > 1f ? "over" : share >= GunTuning.LOAD_HEAVY_SHARE ? "heavy" : share >= GunTuning.LOAD_LIGHT_SHARE ? "standard" : "light";
             tooltip.add(Component.translatable("cartridge.feedback.band." + band).withStyle(share > 1f ? ChatFormatting.RED : ChatFormatting.GRAY));
-            if (net.minecraft.client.gui.screens.Screen.hasShiftDown())
+            if (net.minecraft.client.gui.screens.Screen.hasControlDown())
                 tooltip.add(Component.translatable("cartridge.feedback.band.tip", Math.round(GunTuning.LOAD_LIGHT_SHARE * 100), Math.round(GunTuning.LOAD_HEAVY_SHARE * 100)).withStyle(ChatFormatting.DARK_GRAY));
         }
         round.seed().ifPresent(sd -> tooltip.add(Component.translatable("cartridge.feedback.seed",

@@ -18,7 +18,7 @@ feedback:smithing_table
 
 A made part with dimensions (a gun barrel's bore, a head's size) can be filed down at any part bench: put the part in the middle slot, carry a [file](Hand_Tools.md#file), and click a dimension. Each stroke takes one grain off that dimension (a bastard-cut [file](Hand_Tools.md#file) takes two, a smooth cut half a grain) and sheds the metal that came off as **swarf** of the same metal, into your inventory; the file wears a point every fifth stroke. Filing only removes metal and stops at the part's smallest size. To make a part larger, melt it down and shape it again. Swarf melts back in a vessel at nine tenths of its volume and a whole part at nineteen twentieths.
 
-A part shaped by hand at a part bench remembers what its maker set each measurement to. Its tooltip says so for every axis they set, for example *"Length cut to 15 cm"*, with no instrument. That line records the aim: the cut comes out within the bench's noise, and [calipers](Instruments.md#calipers) read the true size. A part made by a machine carries no such line until it is measured.
+A part shaped by hand at a part bench remembers what its maker set each measurement to. Its tooltip says so for every axis they set, for example *"Length cut to 15 cm"*, with no instrument. That line records the aim: the cut comes out within the bench's noise, and [calipers](Instruments.md#printing-a-reading) print the true size on the made item the part goes into. A part made by a machine carries no such line.
 
 ## What Feedback does
 

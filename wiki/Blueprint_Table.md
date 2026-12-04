@@ -63,7 +63,7 @@ A name beside the type's name appears when the drawing is a recognized build, su
 | **Pin** | Keeps the draft, up to three, each with its own colored mark on every row. Click a pinned draft to open it; `Shift`-click to drop it. |
 | **Rig** | Loops a demonstration of the drawing in use (pick-like tools, sword, bow, shield, battery). |
 
-Drawn figures leave out heat and forging flaws and need no instrument. Reading a finished piece takes one, such as a [Balance Scale](Instruments.md#balance-scale) or [Scratch Files](Instruments.md#scratch-file-set).
+Drawn figures leave out heat and forging flaws and need no instrument. A finished piece's figures are [printed on it](Instruments.md#printing-a-reading) with instruments.
 
 ## Round test
 
@@ -89,7 +89,7 @@ A round the gun cannot fire shows the reason in red: a shot charge in a rifled b
 - **Title.** Text in the title field prints on the blueprint with **Designed by** and your name. Copies keep both. An item made to the drawing takes the title as its name and carries the credit; an item that departs from the drawing carries no credit.
 - Closing the table returns the paper, source blueprint, samples and test round.
 
-Blueprints stack to sixteen, and their tooltips list the design's figures.
+Blueprints stack to sixteen. A blueprint's tooltip names the design, its title and credit and its words (such as *head-heavy*); the figures are on its [card](#recipe-card).
 
 ### Blueprints on shelves
 
@@ -110,6 +110,8 @@ Besides **Print** and **Copy**, blueprints come from [villagers](Villagers.md#bl
 ### Recipe card
 
 Right-click a held blueprint to open its card: the build steps in order, with each part's materials, shapes and measures. A step shows **[x]** when you carry a matching part and **[ ]** when you do not. Hover a long row to read all of it.
+
+Below the steps, **Nominal, as drawn** gives the edge, the design's words, its figures and the numbers the board lists for that type. A gun shows its bore, barrel, wall, sight, metal and fittings, then its [spec sheet](Guns.md#tooltip-and-spec-sheet).
 
 ### Fine blueprints
 

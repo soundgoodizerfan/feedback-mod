@@ -56,7 +56,7 @@ A **Flintlock** is a gun made from five parts: a **receiver** (handgun or long-g
 
 ### Traits
 
-A gun's **traits** are read from its parts, and it has as many as its parts show (hold Shift on the tooltip for what each does):
+A gun's **traits** are read from its parts, and it has as many as its parts show (hold `Ctrl` on the tooltip for what each does):
 
 | Trait | From | Does |
 | --- | --- | --- |
@@ -124,24 +124,26 @@ While you hold a gun, the bottom-right corner shows:
 - A flash in the pan, a cook-off or a chain fire blinks on the ammo card.
 - *RELOADING*, *EMPTY*, *NO MAGAZINE* or *SPENT* when one of those applies.
 
-## Reading the tooltip
+## Tooltip and spec sheet
 
-Every gun and blueprint shows its spec sheet:
+A built gun's tooltip shows its class name, maker's credit, words, perks, attunements, **Suits** line, loaded rounds and any wear or damage. On a gun with a powered sight it also shows the **sight cell**: how full the loaded battery is, as a word (none loaded, flat, low, about half, most of a charge or full). Holding `Ctrl` lists the parts and fittings, explains the words and gives the sight cell's limits: low is under 20% of the cell, half under 50%, full from 90%.
+
+A gun blueprint's [card](Blueprint_Table.md#recipe-card) shows the drawn spec sheet:
 
 - **Chamber**: the pressure a standard round makes, against what the chamber can hold. Red if the chamber is over its limit.
 - **Muzzle**: bullet speed and **energy**, in Work. Energy is what decides damage.
 - **Cycle**: the time between shots, and the spread in degrees.
 - **Mass**: the gun's weight, and the bullet's.
-- **Sight cell**: on a gun with a powered sight, how full the loaded battery is, as a word: none loaded, flat, low, about half, most of a charge or full. Shift shows the limits: low is under 20% of the cell, half under 50%, full from 90%.
-- The tooltip also lists the parts and what is fitted, part by part, and the Shift glossary.
+
+On a built gun, figures are [printed on it](Instruments.md#printing-a-reading): a Pressure Gauge prints the charge pressure and chamber rating, a Draw Gauge the muzzle speed, muzzle energy, cycle and spread, a Balance Scale the mass and projectile mass, and Calipers the bore, barrel length and wall.
 
 Those figures are for a standard round: the standard charge for the bore (four gunpowder at 9 mm) behind a lead bullet. Other loads raise or lower them. JEI's material pages list each metal's own figures (hardness, density, melting point) to read against them.
 
 ## Damage
 
-**Every 33 Work of energy a bullet still carries when it hits is 1 damage** (half a heart). The tooltip's muzzle energy is that figure at point-blank range.
+**Every 33 Work of energy a bullet still carries when it hits is 1 damage** (half a heart). A gun's muzzle energy is that figure at point-blank range.
 
-The tooltip lists a gun's muzzle energy, and the damage is that energy divided as above. A maximum charge in a steel case roughly doubles the energy of a standard one. A brass case is rated 4.5 Pu, and a maximum charge makes 6 Pu, so it is over the case's rating (see [Overpressure](#overpressure)).
+The damage is the muzzle energy divided as above. A maximum charge in a steel case roughly doubles the energy of a standard one. A brass case is rated 4.5 Pu, and a maximum charge makes 6 Pu, so it is over the case's rating (see [Overpressure](#overpressure)).
 
 Gunpowder burns slowly and a short barrel wastes most of it, which is why a short barrel is so much weaker. A longer barrel hits harder, up to a ceiling the powder charge sets; a wider bore holds more powder and raises the ceiling. See [Ammunition](Ammunition.md#gunpowder).
 
@@ -265,7 +267,7 @@ The damage stays on the **barrel**. A barrel taken off the gun keeps it and brin
 
 Go **more than 1.5×** over the limit, the chamber's or the cartridge case's, and the blast **hurts you** too: about 3 hearts for every rating past 1.5×, up to 8 hearts.
 
-A round that overpressures the gun shows red on the tooltip and the HUD. A [Relief Vent](Gun_Parts.md#fittings) keeps the chamber under its rating, at a price.
+A round that overpressures the gun turns the [HUD](#the-hud) round count orange-red. A [Relief Vent](Gun_Parts.md#fittings) keeps the chamber under its rating, at a price.
 
 To make a gun that holds more pressure: use a stronger metal, a thicker chamber wall, or a smaller bore. On a gun without a slide the receiver is a limit too (see [Gun Parts](Gun_Parts.md#the-chamber)).
 

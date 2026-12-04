@@ -11,7 +11,7 @@ Draw it at the [Blueprint Table](Blueprint_Table.md) (pick *Pallet Rack* in the 
 | **Rack Frame** (the uprights) | rod | Its yield strength limits what a bay bears. A frame of a material that burns makes a rack that burns. |
 | **Rack Shelf** (the decks) | plate | Its yield strength limits what a bay bears. Its service temperature, or failing that the temperature it fails at, sets how hot a load may be. |
 
-Both materials need a stated yield strength. Shape metal parts at the [Smithing Table](Smithing_Table.md), then assemble them at the [Engineering Table](Engineering_Table.md) with two [fasteners](Fasteners.md); a Pallet Rack blueprint in the blueprint slot judges the fit against your drawing. The tooltip shows the **Bay strength** and the heat the shelves stand.
+Both materials need a stated yield strength. Shape metal parts at the [Smithing Table](Smithing_Table.md), then assemble them at the [Engineering Table](Engineering_Table.md) with two [fasteners](Fasteners.md); a Pallet Rack blueprint in the blueprint slot judges the fit against your drawing. [Calipers](Instruments.md#printing-a-reading) print the **Bay strength** and the heat the shelves stand on the rack.
 
 ## Bay strength
 

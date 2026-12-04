@@ -10,7 +10,7 @@ A thruster is a modular build. Draw it at the [Blueprint Table](Blueprint_Table.
 - **Shape** trades push against fuel. A **Bell** is the baseline. A **Cone** pushes 30% harder and burns 50% more fuel. A **Throat** pushes 30% less and burns half the fuel. The block shows the shape: a bell has a narrow neck ending in a wide flared lip, a cone tapers smoothly in a straight line, a throat is a short narrow tube. All three share the chamber and a fuel inlet on top, and a regen jacket adds a band round the nozzle.
 - **Regen jacket** is an optional addon, a plate wrapped round the nozzle that the fuel runs through first. The fuel arrives warm, so less of it burns for the same push; the better the plate conducts heat, the less (copper saves the most).
 
-The blueprint sheet and the thruster's tooltip show how many times a reference thruster (20 mm bell) it pushes. Specimens to take apart for the treatise are covered under [Treatise](Treatise.md#specimens).
+The [Blueprint Table](Blueprint_Table.md) shows how many times a reference thruster (20 mm bell) it pushes, and [Calipers](Instruments.md#printing-a-reading) print it on the thruster item. Specimens to take apart for the treatise are covered under [Treatise](Treatise.md#specimens).
 
 It works once the [Lift](Vehicles.md#the-lift) has made the vehicle into a moving body.
 

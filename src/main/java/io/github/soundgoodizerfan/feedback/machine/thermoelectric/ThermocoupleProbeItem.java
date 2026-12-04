@@ -90,11 +90,6 @@ public class ThermocoupleProbeItem extends MountedInstrumentItem implements Modu
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         ModularTooltip.add(stack, tooltip);
-        CompoundTag figs = stack.get(FDataComponents.BLOCK_FIGURES.get());
-        if (figs != null)
-            for (String key : figs.getAllKeys())
-                if (!key.startsWith("_"))
-                    tooltip.add(Component.translatable("figure.feedback.block." + key, String.format(java.util.Locale.ROOT, "%.3g", figs.getFloat(key))));
     }
 
     @Override

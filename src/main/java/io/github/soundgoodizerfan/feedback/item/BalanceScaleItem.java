@@ -13,10 +13,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 
 /**
- * Puts a figure on how heavy a made thing is. Carried, like the calipers: owning it is enough to
- * read the mass of any modular item on its tooltip ({@code client/ModularReadings}). The tooltip
- * says "head-heavy" for free; how many kilograms of head needs the scale (spec 6). Calipers are
- * left to dimensions and condition.
+ * Puts a figure on how heavy a made thing is: held against a modular item it prints the mass on it
+ * ({@code modular/bench/Measured}). The tooltip says "head-heavy" for free; how many kilograms of
+ * head needs the scale (spec 6). Calipers are left to dimensions and condition.
  */
 public class BalanceScaleItem extends Item implements Mountable {
 

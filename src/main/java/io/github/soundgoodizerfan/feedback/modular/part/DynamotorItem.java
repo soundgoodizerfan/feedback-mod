@@ -37,7 +37,6 @@ public class DynamotorItem extends BlockItem implements Modular {
         if (state != null) {
             tooltip.add(Component.translatable("tooltip.feedback.dynamotor.band",
                     Component.translatable("feedback.unit.eu.band." + state.getString("Band"))));
-            tooltip.add(Component.translatable("tooltip.feedback.dynamotor.amps", Math.round(state.getFloat("RatedAmps"))));
             if (state.getBoolean("Jacketed"))
                 tooltip.add(Component.translatable("tooltip.feedback.dynamotor.jacket"));
         }
