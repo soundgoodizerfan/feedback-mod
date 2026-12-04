@@ -46604,6 +46604,12 @@
         "aspect": "thaumaturge:herba"
       }
     ],
+    "feedback:sculk_shrieker_plate": [
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:herba"
+      }
+    ],
     "feedback:second_noisemaker": [
       {
         "amount": 3,
