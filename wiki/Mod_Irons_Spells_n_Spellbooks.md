@@ -19,7 +19,27 @@ The Iron's guide book carries entries on the Nuclear school and spell guns.
 - **Stagger.** A caster in the stagger state of [combat](Combat.md) loses the cast they were making or starting. Casting costs no stamina.
 - **Converted gear.** The wizard, pyromancer, cryomancer, electromancer, archevoker, cultist, priest, shadowwalker, plagued, wandering magician and pumpkin sets convert to Arcane Cloth, the netherite mage set to Netherite and the paladin set to Wrought Iron. A converted piece keeps its mana and spell-power attributes.
 - **Weapons.** The Magehunter, Spellbreaker, Amethyst Rapier and Keeper's Flamberge convert to a modular sword with the matching [relic](Relics.md) blade. They keep their spell resistance and cooldown attributes.
-- Mithril, Arcane Essence and Arcane Cloth count as materials. The school damage types count as magic, so the [Deflector Bracer](Special_Loot.md#deflector-bracer) turns them, and the evocation damage is also parryable by a weapon.
+- Mithril, Arcane, Arcane Essence, Arcane Cloth and Bloody Vellum count as [materials](#materials). The school damage types count as magic, so the [Deflector Bracer](Special_Loot.md#deflector-bracer) turns them, and the evocation damage is also parryable by a weapon.
+
+## Materials
+
+| Material | Kind | Iron's item | Hardness | Toughness | Yield strength | Density | Melts at (Tu) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Arcane** | metal | Arcane Ingot | 6 | 70 | 8 | 9.4 | 1100 |
+| **Bloody Vellum** | organic, a leather | Bloody Vellum | 0.8 | 10 | 1 | 0.95 | 300 |
+
+Bloody Vellum is flammable and fibrous.
+
+What a part of each holds of the seven [attunement elements](Enchanting_Table.md#elements-and-capacity), written side / mirror side:
+
+| Material | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Moros |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Arcane | 30/25 | 25/25 | 25/25 | 30/20 | 40/20 | 40/20 | 40/25 |
+| Mithril | 10/10 | 10/10 | 10/10 | 25/15 | 40/20 | 55/25 | 35/15 |
+| Arcane Cloth | 10/10 | 10/10 | 10/10 | 30/15 | 15/10 | 50/15 | 40/15 |
+| Bloody Vellum | 15/15 | 30/10 | 15/30 | 20/15 | 15/10 | 30/55 | 40/20 |
+
+Their [mana capacity and flow](Materials.md#mana-capacity-and-flow) are set figures.
 
 ## Alchemist Cauldron
 
@@ -37,7 +57,7 @@ Seven [relic](Relics.md) parts carry the abilities of Iron's gear. Each is made 
 - **Tarnished Crown** helmet plate: a gold plate, an Arcane Ingot and a gold plate across the top, with a wrought iron plate under each gold plate.
 - **Infernal Sorcerer** chestplate plate: a Pyrium Ingot in both top corners, a Divine Soulshard in the center, and Mithril Weave on each side of it and across the bottom.
 
-A found Misery, Boreal Blade or Legionnaire Flamberge converts to a modular sword with the relic blade, a Twilight Gale to a trident, a Hellrazor to a scythe, a Tarnished Crown to a helmet and an Infernal Sorcerer Chestplate to a chestplate. Each relic part holds 50/20 Umbra and 5/5 of every other [attunement element](Enchanting_Table.md#elements-and-capacity), written side / mirror side.
+A found Misery, Boreal Blade or Legionnaire Flamberge converts to a modular sword with the relic blade, a Twilight Gale to a trident, a Hellrazor to a scythe, a Tarnished Crown to a helmet and an Infernal Sorcerer Chestplate to a chestplate. Each relic part holds 50/20 Moros and 5/5 of every other [attunement element](Enchanting_Table.md#elements-and-capacity), written side / mirror side.
 
 | Relic | Perks |
 |---|---|

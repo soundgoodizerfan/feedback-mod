@@ -106,11 +106,11 @@ JEI's *Material Stats* page also shows these figures:
 
 ## Attunement capacity
 
-Every material holds a **capacity** for each of the seven [attunement elements](Enchanting_Table.md#elements-and-capacity), once for the written side and once for the mirror side. A part holds what its material holds. A bullet's capacity also sets what a [spell gun](Spell_Guns.md#the-bullet) can cast. JEI's *Material Stats* shows the figures on a second card for each material, in seven rows marked *Element + / -*.
+Every material holds a **capacity** for each of the seven [attunement elements](Enchanting_Table.md#elements-and-capacity), once for the written side and once for the mirror side. A part holds what its material holds. A bullet's capacity also sets what a [spell gun](Spell_Guns.md#the-bullet) can cast. JEI's *Material Stats* shows the figures on a second card for each material, in seven rows named for both sides of an element, such as *Ember / Stasis*. The mirror side [names](Enchanting_Table.md#elements-and-capacity) are on the Enchanting Table page.
 
 The materials below have set figures, written side / mirror side:
 
-| Material | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Umbra |
+| Material | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Moros |
 |---|---|---|---|---|---|---|---|
 | Gold | 35/25 | 25/25 | 25/25 | 25/25 | 50/25 | 45/25 | 45/25 |
 | Silver | 20/20 | 20/20 | 20/20 | 20/20 | 50/20 | 50/35 | 35/20 |
@@ -119,7 +119,7 @@ The materials below have set figures, written side / mirror side:
 | Cast Iron | 10/10 | 10/10 | 25/10 | 10/25 | 10/20 | 10/10 | 10/10 |
 | Wrought Iron | 15/15 | 15/15 | 40/15 | 15/30 | 30/40 | 15/15 | 15/15 |
 | Steel, tempered and hardened too | 10/10 | 10/10 | 45/10 | 10/30 | 25/10 | 10/10 | 10/10 |
-| Lead | 10/10 | 10/10 | 10/10 | 10/45 | 10/10 | 10/35 | 10/10 |
+| Lead | 10/10 | 10/10 | 10/10 | 10/45 | 10/10 | 10/35 | 35/5 |
 | Bronze | 10/10 | 30/10 | 35/10 | 10/10 | 10/10 | 10/10 | 10/10 |
 | Brass | 10/10 | 25/10 | 10/10 | 25/10 | 30/10 | 10/10 | 10/10 |
 | Netherite and Cast Netherite | 55/20 | 20/20 | 55/20 | 20/45 | 20/20 | 20/30 | 20/20 |
@@ -142,7 +142,7 @@ The materials below have set figures, written side / mirror side:
 | Prismarine | 10/10 | 60/10 | 10/10 | 10/10 | 10/10 | 10/10 | 25/10 |
 | Ice | 10/55 | 10/35 | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 |
 | Blue ice | 10/70 | 10/40 | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 |
-| Glowstone | 45/10 | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 | 30/10 |
+| Glowstone | 45/10 | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 | 30/20 |
 | Redstone | 10/10 | 10/10 | 10/10 | 10/10 | 60/30 | 10/10 | 10/10 |
 | Lapis lazuli | 15/15 | 15/15 | 15/15 | 15/15 | 25/15 | 30/15 | 40/15 |
 | Sculk | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 | 10/45 | 10/60 |
@@ -157,9 +157,24 @@ Every other material takes its capacities from its figures, between **10** and *
 | Zephyr | lightness | density |
 | Fulgur | electrical conductivity | poor conduction; an insulator holds the most |
 | Anima | being living matter: woods, plants, foods and animal stuff | toxicity |
-| Umbra | being a crystal, or less so a glass; holding experience adds to it | the same as the written side |
+| Moros | being a crystal, or less so a glass; holding experience adds to it | the same as the written side; a radioactive material holds at least **20** Thelema, rising with its dose rate to **40** at uranium's |
 
 An alloy or mixture containing a material with set figures takes its constituents' capacities in proportion, and any remainder from its own figures.
+
+## Mana capacity and flow
+
+With [Iron's Spells](Mod_Irons_Spells_n_Spellbooks.md) gear, a material also has a **mana capacity** and a **mana flow**. Each is the average of all its [attunement capacities](#attunement-capacity), both sides of every element, except for these materials:
+
+| Material | From | Mana capacity | Mana flow |
+| --- | --- | --- | --- |
+| Source Gem | [Ars Nouveau](Mod_Ars_Nouveau.md) | 45 | 24 |
+| Arcane | [Iron's Spells](Mod_Irons_Spells_n_Spellbooks.md#materials) | 40 | 36 |
+| Mithril | Iron's Spells | 38 | 45 |
+| Bloody Vellum | Iron's Spells | 36 | 22 |
+| Thaumium | [Thaumaturge](Mod_Thaumaturge.md#thaumium) | 35 | 30 |
+| Arcane Cloth | Iron's Spells | 30 | 28 |
+
+Mana capacity sets the mana a [Spellbook](Spellbook.md#covers) cover stores. Mana flow sets what a [spellbook clasp](Spellbook.md#optional-parts) does for mana regeneration and a [staff rod](Staff.md#casting) for spell cooldowns.
 
 ## Neutrons
 

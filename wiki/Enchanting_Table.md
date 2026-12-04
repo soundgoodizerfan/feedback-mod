@@ -16,7 +16,7 @@ Put one part in the slot: a shaped part, or raw stock that some tool takes as a 
 
 Pick an effect from the list on the left; an effect with no rite shelved at the table shows as **???**, except the four starters (Edge, Ward, Yield and Hold), which work at level 1 without one. Each row shows what the effect does on the part's role in its tooltip; a dimmed row does nothing on this part or finds no room on it, and a gold pip marks an effect the part already has. Each row's tooltip also names the [element](#elements-and-capacity) it loads.
 
-Seven narrow **columns** show the seated part's [capacity](#elements-and-capacity), one per element, in the order Ember, Brine, Loam, Zephyr, Fulgur, Anima, Umbra. Each has a written-side bar over a mirror-side bar, filled by how much of the capacity is used and red when the load is past it. The picked effect's column is outlined. Hover a column to read *used* and *held* for both sides.
+Seven narrow **columns** show the seated part's [capacity](#elements-and-capacity), one per element, in the order Ember, Brine, Loam, Zephyr, Fulgur, Anima, Moros. Each has a written-side bar over a mirror-side bar, filled by how much of the capacity is used and red when the load is past it. The picked effect's column is outlined. Hover a column to read *used* and *held* for both sides.
 
 Then press **Begin**. Attuning costs **30 experience points** for a cold part (about three levels from the start), and down to 12 for a part at its attuning point or hotter, spent whatever the result. The room around the table (see [Rites](#rites)) takes up to 40% off. A Creative XP source touching the table pays instead, and Creative players pay nothing. The part stays on the table's pad when you close the screen, cooling on its own while it sits, and drops when the table is broken. Take it out of the slot to carry it away.
 
@@ -59,17 +59,17 @@ A successful inscription flares the book with a warm flash, thumps the panel and
 
 ## Elements and capacity
 
-Every effect belongs to one of seven **elements**. The effect itself is the **written side** of its element and its mirror is the **mirror side**.
+Every effect belongs to one of seven **elements**. The effect itself is the **written side** of its element and its mirror is the **mirror side**. The written side goes by the element's name and the mirror side has a name of its own.
 
-| Element | Effects |
-| --- | --- |
-| Ember | Heat, Gleam |
-| Brine | Tide, Cling |
-| Loam | Edge, Hold, Ward |
-| Zephyr | Impulse, Momentum, Spring, Ring |
-| Fulgur | Charge, Grudge, Conduct, Piezo, Lode |
-| Anima | Mend, Bane, Hunger, Bloom, Bait, Yield, Reservoir, Fracture (with [Occultism](Mod_Occultism.md)) |
-| Umbra | Echo, Recall, Mark, Pack, Wager, the four Dowse effects |
+| Element | Mirror side | Effects |
+| --- | --- | --- |
+| Ember | Stasis | Heat, Gleam |
+| Brine | Oleum | Tide, Cling |
+| Loam | Plastos | Edge, Hold, Ward |
+| Zephyr | Desmos | Impulse, Momentum, Spring, Ring |
+| Fulgur | Obex | Charge, Grudge, Conduct, Piezo, Lode |
+| Anima | Eidolon | Mend, Bane, Hunger, Bloom, Bait, Yield, Reservoir, Fracture (with [Occultism](Mod_Occultism.md)) |
+| Moros | Thelema | Echo, Recall, Mark, Pack, Wager, the four Dowse effects |
 
 A part's material holds a **capacity** for each element on each side ([capacities](Materials.md#attunement-capacity)). Each level of an effect puts a **load of 10** on its side. A part takes as many effects as its capacities carry. Attuning an effect the part already has, on either side, replaces it.
 
@@ -95,7 +95,7 @@ In an assembled thing, a written effect **leaks** into each touching part at up 
 | Zephyr | is light |
 | Fulgur | conducts electricity |
 | Anima | is living matter |
-| Umbra | is a crystal, or less well a glass |
+| Moros | is a crystal, or less well a glass |
 
 - A leak comes only from what is written on a part; leaked effects do not leak onward.
 - It counts only where the effect does something on the receiving part.
@@ -107,7 +107,7 @@ Raw stock, a cutter head and a loose part have nothing to leak into.
 
 ### Reading capacities
 
-A shaped part, a cutter head or attuned stock lists in its tooltip each element side it holds **30** or more of, or has loaded, as in *Ember 70* and *Ember (mirror) 40*. Hold `Ctrl` for all fourteen. A finished item lists its written effects at the level they act at, then each leak as *Leaked from <part>: <effect> <level>*.
+A shaped part, a cutter head or attuned stock lists in its tooltip each element side it holds **30** or more of, or has loaded, as in *Ember 70* and *Stasis 40*. Hold `Ctrl` for all fourteen. A finished item lists its written effects at the level they act at, then each leak as *Leaked from <part>: <effect> <level>*.
 
 ## Effects
 

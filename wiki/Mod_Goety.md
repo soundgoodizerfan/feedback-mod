@@ -55,7 +55,7 @@ Four [relic](Relics.md) parts carry the abilities of Goety weapons. Each is made
 - **Great Hammer** hammer head: a block of iron in the center, with pale steel plates on both sides of it and across the row above.
 - **Bonehead Hammer** hammer head: two rows of pale steel plates in the left and right columns, with a bone block above Grave Dust in the middle column.
 
-A found Blade of Ender converts to a modular sword with the relic blade, a Death Scythe to a scythe with the relic sickle head, and a Great Hammer or Bonehead Hammer to a weapon with the relic hammer head. Each relic part holds 50/20 Umbra and 5/5 of every other [attunement element](Enchanting_Table.md#elements-and-capacity), written side / mirror side.
+A found Blade of Ender converts to a modular sword with the relic blade, a Death Scythe to a scythe with the relic sickle head, and a Great Hammer or Bonehead Hammer to a weapon with the relic hammer head. Each relic part holds 50/20 Moros and 5/5 of every other [attunement element](Enchanting_Table.md#elements-and-capacity), written side / mirror side.
 
 | Relic | Perks |
 |---|---|

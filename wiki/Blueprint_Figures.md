@@ -59,7 +59,7 @@ The figures the [Blueprint Table](Blueprint_Table.md#reading-the-figures) shows 
 
 | Drawing | Shows |
 | --- | --- |
-| [Spellbook](Spellbook.md) | Spell slots and the most the pages hold, max mana, mana regeneration, cooldown and cast time reduction, movement while casting, spell power, spell resistance, nuclear magic resistance, summon damage, the inlay's school and each school's spell power. |
+| [Spellbook](Spellbook.md) | Spell slots and the most the pages hold, max mana, mana regeneration, cooldown and cast time reduction, movement while casting, spell power, spell resistance, summon damage, the inlay's school and each school's spell power. |
 | [Backpack](Backpack.md) | Slots, carry rating, free carry, mounting points left, store slots, and the chance fire reaches the shell with a fire patch. |
 | [Bed](Bed.md) | Comfort, warmth, health healed a night (also in snow country) and nights it lasts. |
 | [Respirator](Respirator.md) | Filter life or cylinder air, as a time. |
