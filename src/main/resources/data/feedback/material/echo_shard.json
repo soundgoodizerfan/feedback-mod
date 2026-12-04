@@ -2,12 +2,7 @@
   "exclude": [
     "dust"
   ],
-  "xp_store": {
-    "top_level": 30,
-    "capacitance": 400,
-    "conductance": 6,
-    "leak": 0
-  },
+  "stores_xp": true,
   "kind": "crystal",
   "hardness": 78,
   "density": 3,
@@ -45,5 +40,5 @@
     "density": 2.7,
     "shear_thickening": 0
   },
-  "attuning_elements": {"ember": [10, 10], "brine": [10, 10], "loam": [10, 10], "zephyr": [10, 10], "fulgur": [10, 10], "anima": [10, 35], "moros": [70, 50]}
+  "attuning_elements": {"ember": [10, 10], "brine": [10, 10], "loam": [10, 10], "zephyr": [10, 10], "fulgur": [10, 10], "anima": [10, 35], "moros": [10, 30]}
 }

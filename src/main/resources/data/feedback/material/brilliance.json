@@ -6,12 +6,7 @@
     }
   ],
   "exclude": [],
-  "xp_store": {
-    "top_level": 40,
-    "capacitance": 500,
-    "conductance": 6,
-    "leak": 0
-  },
+  "stores_xp": true,
   "kind": "crystal",
   "hardness": 78,
   "density": 3,
@@ -74,10 +69,7 @@
       30,
       20
     ],
-    "moros": [
-      5,
-      5
-    ]
+    "moros": [5, 40]
   },
   "color": "#c8f0f0"
 }

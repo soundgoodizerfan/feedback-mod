@@ -1,11 +1,7 @@
 {
+  "null_elements": ["ember"],
   "color": "#ede6dd",
-  "xp_store": {
-    "top_level": 10,
-    "capacitance": 100,
-    "conductance": 2,
-    "leak": 0.1
-  },
+  "stores_xp": true,
   "kind": "crystal",
   "refractive_index": 1.55,
   "abundance": 45,
@@ -93,10 +89,7 @@
       15,
       15
     ],
-    "moros": [
-      40,
-      15
-    ]
+    "moros": [10, 12]
   },
   "attuning": {
     "temperature": 300,

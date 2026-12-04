@@ -1,10 +1,5 @@
 {
-  "xp_store": {
-    "top_level": 12,
-    "capacitance": 100,
-    "conductance": 2,
-    "leak": 0.1
-  },
+  "stores_xp": true,
   "kind": "mineral",
   "abundance": 31,
   "exclude": [
@@ -46,5 +41,5 @@
     "density": 2.52,
     "shear_thickening": 0
   },
-  "attuning_elements": {"ember": [15, 15], "brine": [15, 15], "loam": [15, 15], "zephyr": [15, 15], "fulgur": [25, 15], "anima": [30, 15], "moros": [40, 15]}
+  "attuning_elements": {"ember": [15, 15], "brine": [15, 15], "loam": [15, 15], "zephyr": [15, 15], "fulgur": [25, 15], "anima": [30, 15], "moros": [10, 12]}
 }

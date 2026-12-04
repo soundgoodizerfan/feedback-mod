@@ -1,10 +1,5 @@
 {
-  "xp_store": {
-    "top_level": 5,
-    "capacitance": 100,
-    "conductance": 0.5,
-    "leak": 0.3
-  },
+  "stores_xp": true,
   "kind": "organic",
   "traits": [
     "flammable",

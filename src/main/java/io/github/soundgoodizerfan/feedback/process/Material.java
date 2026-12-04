@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.process;
 
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
+import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementField;
 import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementElement;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.core.hazard.HazardTuning;
@@ -130,13 +132,14 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
                        Map<AttunementElement, Held> attuningElements, Optional<Integer> color,
                        Map<Perk, Integer> perks, Optional<Attuning> attunement, Optional<Food> food,
                        Map<ResourceLocation, Float> bears, Optional<Ru> radioactivity, Optional<Catalyst> catalyst,
-                       Optional<Potion> potion, Optional<XpCapacity> xpStore,
+                       Optional<Potion> potion, boolean storesXp,
                        Optional<Integer> luminance, boolean phosphor, Optional<Neutron> neutron, Optional<Integer> fastener,
                        Optional<Float> toxicity, Optional<Float> corrosivity, Optional<Float> abundance, Optional<Float> ph, Optional<Float> attenuation,
                        Optional<Float> transition, Optional<Float> refractiveIndex,
                        Map<String, List<String>> accepts, Optional<String> tag, Optional<String> relic,
                        Optional<ResourceLocation> setIn, Optional<Float> conduit, Optional<Additive> additive,
-                       Optional<Float> manaCapacity, Optional<Float> manaFlow) {
+                       Optional<Float> manaCapacity, Optional<Float> manaFlow,
+                       Optional<Float> structuralOrder, Optional<Float> soul, List<AttunementElement> nullElements) {
 
     /**
      * What a piece of it does when it is added to a process (author 2026-12-02; every figure optional, absent meaning none): a
@@ -202,12 +205,22 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
      * The figures in the material files are invented and unplayed.
      */
     public record XpCapacity(float topLevel, float capacitance, float conductance, float leak) {
-        static final Codec<XpCapacity> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                Codec.floatRange(0.001f, Float.MAX_VALUE).fieldOf("top_level").forGetter(XpCapacity::topLevel),
-                Codec.floatRange(0.001f, Float.MAX_VALUE).fieldOf("capacitance").forGetter(XpCapacity::capacitance),
-                Codec.floatRange(0f, Float.MAX_VALUE).optionalFieldOf("conductance", 0f).forGetter(XpCapacity::conductance),
-                Codec.floatRange(0f, 1f).optionalFieldOf("leak", 0f).forGetter(XpCapacity::leak)
-        ).apply(instance, XpCapacity::new));
+    }
+
+    /**
+     * What it stores of experience, worked out from its elements: a crystal, or a material marked {@code stores_xp}, with any
+     * Thelema. Thelema sets the top level and capacitance, Fulgur the conductance, and Moros beyond Thelema the leak.
+     */
+    public Optional<XpCapacity> xpStore() {
+        if (!storesXp && kind.orElse(null) != Kind.CRYSTAL)
+            return Optional.empty();
+        int thelema = AttunementField.own(this, AttunementElement.MOROS, true);
+        if (thelema <= 0)
+            return Optional.empty();
+        float conductance = ModularTuning.XP_CONDUCTANCE_PER_FULGUR * AttunementField.own(this, AttunementElement.FULGUR, false);
+        float leak = Math.max(0f, Math.min(ModularTuning.XP_LEAK_MOST,
+                ModularTuning.XP_LEAK_PER_MOROS * (AttunementField.own(this, AttunementElement.MOROS, false) - thelema)));
+        return Optional.of(new XpCapacity(thelema, ModularTuning.XP_CAPACITANCE_PER_THELEMA * thelema, conductance, leak));
     }
 
     /**
@@ -926,12 +939,12 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
             Combustion.CODEC.optionalFieldOf("combustion").forGetter(Material::combustion),
             // Sixteen is RecordCodecBuilder's ceiling, so the last keys ride as one group. The
             // JSON is unchanged: they stay plain top-level keys.
-            Tail.CODEC.forGetter(m -> new Tail(m.electrical(), m.composition(), m.attuningElements(), m.manaCapacity(), m.manaFlow(), m.color(), m.perks(), m.attunement(), m.food(), m.bears(), m.radioactivity(), m.catalyst(), m.potion(), m.xpStore(), m.neutron(), new Extras(m.luminance(), m.phosphor(), m.fastener(), m.toxicity(), m.corrosivity(), m.abundance(), m.ph(), m.attenuation(), m.transition(), m.refractiveIndex(), m.accepts(), m.tag(), m.relic(), m.setIn(), m.conduit(), m.additive())))
+            Tail.CODEC.forGetter(m -> new Tail(m.electrical(), m.composition(), m.attuningElements(), new Magic(m.manaCapacity(), m.manaFlow(), m.structuralOrder(), m.soul(), m.nullElements()), m.color(), m.perks(), m.attunement(), m.food(), m.bears(), m.radioactivity(), m.catalyst(), m.potion(), m.storesXp(), m.neutron(), new Extras(m.luminance(), m.phosphor(), m.fastener(), m.toxicity(), m.corrosivity(), m.abundance(), m.ph(), m.attenuation(), m.transition(), m.refractiveIndex(), m.accepts(), m.tag(), m.relic(), m.setIn(), m.conduit(), m.additive())))
     ).apply(instance, (hardness, min, max, forms, exclude, density, kind, traits, thermal, mechanical,
                        molten, separation, ampacity, corrosion, combustion, tail) -> new Material(
             hardness, min, max, forms, exclude, density, kind, traits, thermal, mechanical, molten,
             separation, ampacity, corrosion, combustion, tail.electrical(), tail.composition(),
-            tail.attuningElements(), tail.color(), tail.perks(), tail.attunement(), tail.food().map(f -> f.heated(thermal.specificHeat())), tail.bears(), tail.radioactivity(), tail.catalyst(), tail.potion(), tail.xpStore(), tail.luminance(), tail.phosphor(), tail.neutron(), tail.fastener(), tail.toxicity(), tail.corrosivity(), tail.abundance(), tail.ph(), tail.attenuation(), tail.transition(), tail.refractiveIndex(), tail.accepts(), tail.tag(), tail.relic(), tail.setIn(), tail.conduit(), tail.additive(), tail.manaCapacity(), tail.manaFlow())));
+            tail.attuningElements(), tail.color(), tail.perks(), tail.attunement(), tail.food().map(f -> f.heated(thermal.specificHeat())), tail.bears(), tail.radioactivity(), tail.catalyst(), tail.potion(), tail.storesXp(), tail.luminance(), tail.phosphor(), tail.neutron(), tail.fastener(), tail.toxicity(), tail.corrosivity(), tail.abundance(), tail.ph(), tail.attenuation(), tail.transition(), tail.refractiveIndex(), tail.accepts(), tail.tag(), tail.relic(), tail.setIn(), tail.conduit(), tail.additive(), tail.magic().manaCapacity(), tail.magic().manaFlow(), tail.magic().structuralOrder(), tail.magic().soul(), tail.magic().nullElements())));
 
     /**
      * The keys that did not fit the codec's sixteen.
@@ -945,6 +958,9 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
      *                Spells interop ({@code compat/irons}).
      * @param setIn the metal body a converted vanilla tool or armour of this crystal is made of, the crystal set in it ({@code ModularConvert});
      *              absent, {@link io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning#CRYSTAL_BODY}. Only read on a crystal-kind material.
+     * @param structuralOrder how ordered and binding its structure is, 0 to 1, for Desmos; absent, read off a crystal's hardness.
+     * @param soul how much of a soul persists in it, 0 to 1, for Eidolon; absent, none.
+     * @param nullElements the elements it takes no part in: it holds neither side of them and resists both.
      * @param manaCapacity how much mana a magic part of it holds (a spellbook cover), on the attunement capacities' scale; absent, the mean of
      *                     those capacities ({@code AttunementField.manaCapacity}).
      * @param manaFlow how fast it passes mana (a spellbook clasp, a staff rod), on the same scale; absent as {@code manaCapacity}.
@@ -952,9 +968,9 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
      *                       an element not listed is derived from the other figures.
      */
     private record Tail(Electrical electrical, Map<ResourceLocation, Float> composition, Map<AttunementElement, Held> attuningElements,
-                        Optional<Float> manaCapacity, Optional<Float> manaFlow, Optional<Integer> color,
+                        Magic magic, Optional<Integer> color,
                         Map<Perk, Integer> perks, Optional<Attuning> attunement, Optional<Food> food,
-                        Map<ResourceLocation, Float> bears, Optional<Ru> radioactivity, Optional<Catalyst> catalyst, Optional<Potion> potion, Optional<XpCapacity> xpStore,
+                        Map<ResourceLocation, Float> bears, Optional<Ru> radioactivity, Optional<Catalyst> catalyst, Optional<Potion> potion, boolean storesXp,
                         Optional<Neutron> neutron, Extras extras) {
         Optional<Integer> luminance() { return extras.luminance(); }
         boolean phosphor() { return extras.phosphor(); }
@@ -977,8 +993,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
                 Electrical.CODEC.optionalFieldOf("electrical", Electrical.NONE).forGetter(Tail::electrical),
                 Codec.unboundedMap(ResourceLocation.CODEC, Codec.FLOAT).optionalFieldOf("composition", Map.of()).forGetter(Tail::composition),
                 Codec.unboundedMap(AttunementElement.CODEC, Held.CODEC).optionalFieldOf("attuning_elements", Map.of()).forGetter(Tail::attuningElements),
-                Codec.floatRange(0f, 100f).optionalFieldOf("mana_capacity").forGetter(Tail::manaCapacity),
-                Codec.floatRange(0f, 100f).optionalFieldOf("mana_flow").forGetter(Tail::manaFlow),
+                Magic.CODEC.forGetter(Tail::magic),
                 HEX.optionalFieldOf("color").forGetter(Tail::color),
                 Codec.unboundedMap(Perk.CODEC, Codec.intRange(1, 5)).optionalFieldOf("perks", Map.of()).forGetter(Tail::perks),
                 Attuning.CODEC.optionalFieldOf("attuning").forGetter(Tail::attunement),
@@ -987,10 +1002,22 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
                 Units.codec(Ru::new).optionalFieldOf("radioactivity").forGetter(Tail::radioactivity),
                 Catalyst.CODEC.optionalFieldOf("catalyst").forGetter(Tail::catalyst),
                 Potion.CODEC.optionalFieldOf("potion").forGetter(Tail::potion),
-                XpCapacity.CODEC.optionalFieldOf("xp_store").forGetter(Tail::xpStore),
+                Codec.BOOL.optionalFieldOf("stores_xp", false).forGetter(Tail::storesXp),
                 Neutron.CODEC.optionalFieldOf("neutron").forGetter(Tail::neutron),
                 Extras.CODEC.forGetter(Tail::extras)
         ).apply(instance, Tail::new));
+    }
+
+    /** The magic figures, grouped only because a record codec stops at sixteen; the JSON keeps them top level. */
+    private record Magic(Optional<Float> manaCapacity, Optional<Float> manaFlow, Optional<Float> structuralOrder, Optional<Float> soul,
+                         List<AttunementElement> nullElements) {
+        static final com.mojang.serialization.MapCodec<Magic> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+                Codec.floatRange(0f, 100f).optionalFieldOf("mana_capacity").forGetter(Magic::manaCapacity),
+                Codec.floatRange(0f, 100f).optionalFieldOf("mana_flow").forGetter(Magic::manaFlow),
+                Codec.floatRange(0f, 1f).optionalFieldOf("structural_order").forGetter(Magic::structuralOrder),
+                Codec.floatRange(0f, 1f).optionalFieldOf("soul").forGetter(Magic::soul),
+                AttunementElement.CODEC.listOf().optionalFieldOf("null_elements", List.of()).forGetter(Magic::nullElements)
+        ).apply(instance, Magic::new));
     }
 
     /**

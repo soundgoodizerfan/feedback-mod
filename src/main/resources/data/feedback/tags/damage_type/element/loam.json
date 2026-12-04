@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "irons_spellbooks:nature_magic",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:crush",
+      "required": false
+    }
+  ]
+}

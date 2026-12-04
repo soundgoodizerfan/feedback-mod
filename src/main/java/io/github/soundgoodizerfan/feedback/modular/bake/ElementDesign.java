@@ -31,7 +31,7 @@ import net.minecraft.resources.ResourceLocation;
  * The character is clock (few channels), filter (many) or band.
  *
  * <h2>Lattice</h2>
- * A living mesh in a frame. The body's material states what it can hold ({@code xp_store}: capacitance, conductance, leak: sculk, echo
+ * A living mesh in a frame. The body's material states what it can hold ({@code Material.xpStore}: capacitance, conductance, leak: sculk, echo
  * shard); its {@code cells} and {@code mesh} (per cent) are set when it is shaped: a fine mesh holds more and learns less.
  * <ul><li>{@code memory = round(cells x (LATTICE_MESH_FLOOR + (1 - LATTICE_MESH_FLOOR) x mesh) x capacitance / LATTICE_CAPACITANCE_REF)} extra variables, at most {@link ProcessTuning#CIRCUIT_MEMORY_MAX}</li>
  * <li>{@code adaptation = (1 - LATTICE_FINE x mesh) x min(1, conductance / LATTICE_CONDUCTANCE_REF)}</li>

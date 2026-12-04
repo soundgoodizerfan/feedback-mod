@@ -19,7 +19,7 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * Three items of one material in a row: three lengths of XP wire in that material. Any form counts (a sheet, a
- * gem, a vein) provided the material conducts XP ({@code xp_store.conductance} above zero), so no material is named
+ * gem, a vein) provided the material conducts XP ({@code Material.xpStore().conductance()} above zero), so no material is named
  * and a pack's new conductor is accepted the day it has one. Code, not JSON, because the result is made of whatever
  * went in.
  */

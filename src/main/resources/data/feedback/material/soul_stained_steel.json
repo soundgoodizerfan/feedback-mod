@@ -76,14 +76,8 @@
       10,
       10
     ],
-    "anima": [
-      25,
-      40
-    ],
-    "moros": [
-      25,
-      40
-    ]
+    "anima": [10, 40],
+    "moros": [10, 25]
   },
   "attuning": {
     "temperature": 639,

@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "goety:drench",
+      "required": false
+    },
+    {
+      "id": "goety:direct_drench",
+      "required": false
+    },
+    {
+      "id": "goety:indirect_drench",
+      "required": false
+    },
+    {
+      "id": "goety:bubble_stream",
+      "required": false
+    }
+  ]
+}

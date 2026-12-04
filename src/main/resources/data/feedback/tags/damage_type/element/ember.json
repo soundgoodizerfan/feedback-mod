@@ -1,0 +1,40 @@
+{
+  "values": [
+    {
+      "id": "irons_spellbooks:fire_magic",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:fire_field",
+      "required": false
+    },
+    {
+      "id": "goety:magic_fire",
+      "required": false
+    },
+    {
+      "id": "goety:magic_fireball",
+      "required": false
+    },
+    {
+      "id": "goety:no_owner_magic_fireball",
+      "required": false
+    },
+    {
+      "id": "goety:hellfire",
+      "required": false
+    },
+    {
+      "id": "goety:indirect_hellfire",
+      "required": false
+    },
+    {
+      "id": "goety:fire_breath",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:flare",
+      "required": false
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 {
+  "null_elements": ["fulgur"],
   "kind": "fluid",
   "hardness": 1,
   "density": 0.00166,

@@ -61,8 +61,10 @@ public record MaterialStatsCard(ResourceLocation id, Material material, boolean 
         var materials = ClientMaterials.get();
         List<String[]> rows = new ArrayList<>();
         for (AttunementElement element : AttunementElement.values())
-            rows.add(new String[] {"attuning_" + element.getSerializedName(), AttunementField.capacity(card.material(), element, false, materials)
-                    + " / " + AttunementField.capacity(card.material(), element, true, materials)});
+            rows.add(new String[] {"attuning_" + element.getSerializedName(), card.material().nullElements().contains(element)
+                    ? Component.translatable("feedback.jei.material.attuning_null").getString()
+                    : AttunementField.capacity(card.material(), element, false, materials)
+                            + " / " + AttunementField.capacity(card.material(), element, true, materials)});
         return rows;
     }
 
