@@ -40,36 +40,7 @@
   "forms": {
     "gem": "irons_spellbooks:arcane_essence"
   },
-  "attuning_elements": {
-    "ember": [
-      10,
-      10
-    ],
-    "brine": [
-      10,
-      10
-    ],
-    "loam": [
-      10,
-      10
-    ],
-    "zephyr": [
-      15,
-      15
-    ],
-    "fulgur": [
-      30,
-      15
-    ],
-    "anima": [
-      60,
-      25
-    ],
-    "moros": [
-      50,
-      20
-    ]
-  },
+  "attuning_elements": {"ember": 0, "brine": 0, "loam": 0, "zephyr": 0, "fulgur": 30, "anima": 70, "moros": 60},
   "attuning": {
     "temperature": 300,
     "lock": 300,

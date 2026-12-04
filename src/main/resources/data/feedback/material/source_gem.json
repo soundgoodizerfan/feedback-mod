@@ -43,36 +43,7 @@
     "gem": "ars_nouveau:source_gem",
     "block": "ars_nouveau:source_gem_block"
   },
-  "attuning_elements": {
-    "ember": [
-      10,
-      10
-    ],
-    "brine": [
-      10,
-      10
-    ],
-    "loam": [
-      10,
-      10
-    ],
-    "zephyr": [
-      20,
-      15
-    ],
-    "fulgur": [
-      30,
-      15
-    ],
-    "anima": [
-      55,
-      20
-    ],
-    "moros": [
-      30,
-      15
-    ]
-  },
+  "attuning_elements": {"ember": 0, "brine": 0, "loam": 0, "zephyr": 10, "fulgur": 30, "anima": 70, "moros": 30},
   "attuning": {
     "temperature": 300,
     "lock": 300,

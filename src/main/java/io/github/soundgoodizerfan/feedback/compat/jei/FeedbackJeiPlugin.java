@@ -245,6 +245,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
                 new GunOptionCategory(registration.getJeiHelpers().getGuiHelper()),
                 // Reference: what to read, never what to run.
                 new MaterialStatsCategory(registration.getJeiHelpers().getGuiHelper()),
+                new MagicStatsCategory(registration.getJeiHelpers().getGuiHelper()),
                 new OreVeinCategory(registration.getJeiHelpers().getGuiHelper()),
                 new GunBlueprintPoolCategory(registration.getJeiHelpers().getGuiHelper()),
                 new GoodsCategory(registration.getJeiHelpers().getGuiHelper()),
@@ -266,6 +267,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         registration.addRecipes(SolderingCategory.TYPE, io.github.soundgoodizerfan.feedback.client.card.cards.SolderingCard.cards(materials));
         registration.addRecipes(CircuitChainCategory.TYPE, CircuitChainCard.cards(materials));
         registration.addRecipes(MaterialStatsCategory.TYPE, io.github.soundgoodizerfan.feedback.client.card.cards.MaterialStatsCard.cards(materials));
+        registration.addRecipes(MagicStatsCategory.TYPE, io.github.soundgoodizerfan.feedback.client.card.cards.MagicStatsCard.cards(materials));
         registration.addRecipes(BrewingIngredientCategory.TYPE, BrewingIngredientCard.cards(materials));
         registration.addRecipes(SeparationCategory.TYPE, SeparationCard.cards(materials));
         registration.addRecipes(MinedCategory.TYPE, MinedCard.cards(materials));

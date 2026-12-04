@@ -55,36 +55,7 @@
     "nugget": "malum:hallowed_gold_nugget",
     "block": "malum:block_of_hallowed_gold"
   },
-  "attuning_elements": {
-    "ember": [
-      5,
-      5
-    ],
-    "brine": [
-      5,
-      5
-    ],
-    "loam": [
-      5,
-      5
-    ],
-    "zephyr": [
-      5,
-      5
-    ],
-    "fulgur": [
-      30,
-      10
-    ],
-    "anima": [
-      85,
-      20
-    ],
-    "moros": [
-      5,
-      5
-    ]
-  },
+  "attuning_elements": {"ember": 0, "brine": 0, "loam": 0, "zephyr": 0, "fulgur": 40, "anima": 100, "moros": 0},
   "attuning": {
     "temperature": 477,
     "lock": 576,

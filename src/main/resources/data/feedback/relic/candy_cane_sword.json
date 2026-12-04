@@ -31,7 +31,7 @@
   "separation": {
     "reflectivity": 0.4
   },
-  "attuning_elements": {"ember": [5, 30], "brine": [40, 5], "loam": [5, 5], "zephyr": [5, 5], "fulgur": [5, 5], "anima": [25, 5], "moros": [5, 5]},
+  "attuning_elements": {"ember": -50, "brine": 70, "loam": 0, "zephyr": 0, "fulgur": 0, "anima": 40, "moros": 0},
   "electrical": {
     "piezo_coupling": 0.8
   },

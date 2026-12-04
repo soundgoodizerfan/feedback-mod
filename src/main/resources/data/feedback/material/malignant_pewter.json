@@ -55,36 +55,7 @@
     "nugget": "malum:malignant_pewter_nugget",
     "block": "malum:block_of_malignant_pewter"
   },
-  "attuning_elements": {
-    "ember": [
-      0,
-      0
-    ],
-    "brine": [
-      0,
-      0
-    ],
-    "loam": [
-      0,
-      0
-    ],
-    "zephyr": [
-      0,
-      0
-    ],
-    "fulgur": [
-      0,
-      0
-    ],
-    "anima": [
-      0,
-      0
-    ],
-    "moros": [
-      0,
-      0
-    ]
-  },
+  "attuning_elements": {"ember": 0, "brine": 0, "loam": 0, "zephyr": 0, "fulgur": 0, "anima": 0, "moros": 0},
   "attuning": {
     "temperature": 405,
     "lock": 576,

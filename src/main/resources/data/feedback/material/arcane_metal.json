@@ -58,34 +58,5 @@
   "exclude": [
     "lump"
   ],
-  "attuning_elements": {
-    "ember": [
-      30,
-      25
-    ],
-    "brine": [
-      25,
-      25
-    ],
-    "loam": [
-      25,
-      25
-    ],
-    "zephyr": [
-      30,
-      20
-    ],
-    "fulgur": [
-      40,
-      20
-    ],
-    "anima": [
-      40,
-      20
-    ],
-    "moros": [
-      40,
-      25
-    ]
-  }
+  "attuning_elements": {"ember": 10, "brine": 0, "loam": 0, "zephyr": 20, "fulgur": 40, "anima": 40, "moros": 30}
 }

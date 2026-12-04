@@ -51,7 +51,7 @@
   },
   "ampacity": 0.3,
   "corrosion_resistance": 0.9,
-  "attuning_elements": {"ember": [25, 5], "brine": [5, 5], "loam": [5, 5], "zephyr": [5, 5], "fulgur": [5, 5], "anima": [60, 5], "moros": [5, 5]},
+  "attuning_elements": {"ember": 40, "brine": 0, "loam": 0, "zephyr": 0, "fulgur": 0, "anima": 100, "moros": 0},
   "perks": {
     "smite": 3
   },

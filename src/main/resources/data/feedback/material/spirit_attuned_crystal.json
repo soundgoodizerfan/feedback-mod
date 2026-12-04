@@ -38,36 +38,7 @@
     "gem": "occultism:spirit_attuned_gem",
     "crystal": "occultism:spirit_attuned_crystal"
   },
-  "attuning_elements": {
-    "ember": [
-      5,
-      5
-    ],
-    "brine": [
-      5,
-      5
-    ],
-    "loam": [
-      10,
-      5
-    ],
-    "zephyr": [
-      10,
-      5
-    ],
-    "fulgur": [
-      20,
-      5
-    ],
-    "anima": [
-      90,
-      10
-    ],
-    "moros": [
-      15,
-      5
-    ]
-  },
+  "attuning_elements": {"ember": 0, "brine": 0, "loam": 10, "zephyr": 10, "fulgur": 30, "anima": 100, "moros": 20},
   "electrical": {
     "piezo_coupling": 0.9
   },

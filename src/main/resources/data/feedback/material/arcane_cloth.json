@@ -48,36 +48,7 @@
     "grip",
     "paper_case"
   ],
-  "attuning_elements": {
-    "ember": [
-      10,
-      10
-    ],
-    "brine": [
-      10,
-      10
-    ],
-    "loam": [
-      10,
-      10
-    ],
-    "zephyr": [
-      30,
-      15
-    ],
-    "fulgur": [
-      15,
-      10
-    ],
-    "anima": [
-      50,
-      15
-    ],
-    "moros": [
-      40,
-      15
-    ]
-  },
+  "attuning_elements": {"ember": 0, "brine": 0, "loam": 0, "zephyr": 30, "fulgur": 10, "anima": 70, "moros": 50},
   "electrical": {
     "insulation": "lv"
   },

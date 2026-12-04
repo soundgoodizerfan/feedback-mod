@@ -40,35 +40,6 @@
     "lump": "malum:null_slate",
     "block": "malum:block_of_null_slate"
   },
-  "attuning_elements": {
-    "ember": [
-      0,
-      0
-    ],
-    "brine": [
-      0,
-      0
-    ],
-    "loam": [
-      0,
-      0
-    ],
-    "zephyr": [
-      0,
-      0
-    ],
-    "fulgur": [
-      0,
-      0
-    ],
-    "anima": [
-      0,
-      0
-    ],
-    "moros": [
-      0,
-      0
-    ]
-  },
+  "attuning_elements": {"ember": 0, "brine": 0, "loam": 0, "zephyr": 0, "fulgur": 0, "anima": 0, "moros": 0},
   "toxicity": 0
 }

@@ -54,36 +54,7 @@
     "ingot": "goety:pale_steel_ingot",
     "block": "goety:pale_steel_block"
   },
-  "attuning_elements": {
-    "ember": [
-      5,
-      5
-    ],
-    "brine": [
-      5,
-      5
-    ],
-    "loam": [
-      10,
-      5
-    ],
-    "zephyr": [
-      5,
-      5
-    ],
-    "fulgur": [
-      10,
-      5
-    ],
-    "anima": [
-      10,
-      20
-    ],
-    "moros": [
-      20,
-      40
-    ]
-  },
+  "attuning_elements": {"ember": 0, "brine": 0, "loam": 10, "zephyr": 0, "fulgur": 10, "anima": -20, "moros": -40},
   "attuning": {
     "temperature": 675,
     "lock": 576,

@@ -61,5 +61,5 @@
   },
   "corrosion_resistance": 0.6,
   "toxicity": 0,
-  "attuning_elements": {"ember": [15, 15], "brine": [55, 15], "loam": [15, 15], "zephyr": [15, 15], "fulgur": [15, 15], "anima": [35, 15], "moros": [15, 15]}
+  "attuning_elements": {"ember": 0, "brine": 80, "loam": 0, "zephyr": 0, "fulgur": 0, "anima": 40, "moros": 0}
 }

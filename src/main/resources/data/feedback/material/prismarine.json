@@ -33,7 +33,7 @@
     "lantern": "minecraft:sea_lantern",
     "trident": "minecraft:trident"
   },
-  "attuning_elements": {"ember": [10, 10], "brine": [60, 10], "loam": [10, 10], "zephyr": [10, 10], "fulgur": [10, 10], "anima": [10, 10], "moros": [25, 10]},
+  "attuning_elements": {"ember": 0, "brine": 100, "loam": 0, "zephyr": 0, "fulgur": 0, "anima": 0, "moros": 30},
   "perks": {
     "impaling": 1
   },

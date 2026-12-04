@@ -34,7 +34,7 @@ def find(data, query, used):
     exact = {i for i, x in enumerate(icons) if wanted in (x["id"].lower(), x["name"].lower())}
     hits = exact or {i for i, x in enumerate(icons) if wanted in x["id"].lower() or wanted in x["name"].lower()}
     found = [(rid, r) for rid, r in data["recipes"].items()
-             if r["category"] not in ("feedback:material_stats",)
+             if r["category"] not in ("feedback:material_stats", "feedback:magic_stats")
              and any(s["role"] == made and any(i in hits for i, _ in s["items"]) for s in r["slots"])]
     # Making recipes first.
     found.sort(key=lambda p: (p[1]["category"] not in ("minecraft:crafting", "feedback:engineering"), p[1]["category"], p[0]))
