@@ -106,67 +106,73 @@ JEI's *Material Stats* page also shows these figures:
 
 ## Attunement capacity
 
-Every material holds a **capacity** for each of the seven [attunement elements](Enchanting_Table.md#elements-and-capacity), once for the written side and once for the mirror side. A part holds what its material holds. A bullet's capacity also sets what a [spell gun](Spell_Guns.md#the-bullet) can cast. JEI's *Material Stats* shows the figures on a second card for each material, in seven rows named for both sides of an element, such as *Ember / Stasis*. The mirror side [names](Enchanting_Table.md#elements-and-capacity) are on the Enchanting Table page.
+Every material stands somewhere on each of the seven [attunement element](Enchanting_Table.md#elements-and-capacity) pairs: a written side and a mirror side, such as *Ember* and *Stasis*. Its **lean** on a pair runs from **100** toward the mirror side, through **0** in the middle, to **100** toward the written side. The mirror side [names](Enchanting_Table.md#elements-and-capacity) are on the Enchanting Table page.
+
+The lean sets the **capacity** the material holds on each side of the pair. In the middle both sides hold **25**. A lean adds up to **30** to the side it points to and takes as much from the other, within **10** and **55**. A part holds what its material holds. A bullet's capacity also sets what a [spell gun](Spell_Guns.md#the-bullet) can cast.
+
+JEI's **Magic Figures** tab has a card for each material with a bar for each pair, split where the material leans. Hovering a bar reads the lean and what each side holds. Under the bars are the material's [mana capacity and flow](#mana-capacity-and-flow) and, with [Iron's Spells](Mod_Irons_Spells_n_Spellbooks.md) installed, the **best spell school**: the school its capacities favor, or *none* if no school's side holds more than 25.
 
 The materials below have set figures, written side / mirror side:
 
 | Material | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Moros |
 |---|---|---|---|---|---|---|---|
-| Gold | 35/25 | 25/25 | 15/40 | 25/25 | 50/25 | 45/25 | 10/25 |
-| Silver | 20/20 | 20/20 | 20/20 | 20/20 | 50/20 | 50/35 | 35/20 |
-| Copper | 25/10 | 25/10 | 10/10 | 10/10 | 45/10 | 10/10 | 10/10 |
-| Pure Iron | 15/15 | 15/15 | 40/15 | 15/25 | 30/35 | 15/15 | 15/15 |
-| Cast Iron | 10/10 | 10/10 | 25/10 | 10/25 | 10/20 | 10/10 | 10/10 |
-| Wrought Iron | 15/15 | 15/15 | 40/15 | 15/30 | 30/40 | 15/15 | 15/15 |
-| Steel, tempered and hardened too | 10/10 | 10/10 | 45/10 | 10/30 | 25/10 | 10/10 | 10/10 |
-| Lead | 10/10 | 10/10 | 10/10 | null | 10/10 | 10/35 | 35/5 |
-| Bronze | 10/10 | 30/10 | 35/10 | 10/10 | 10/10 | 10/10 | 10/10 |
-| Brass | 10/10 | 25/10 | 10/10 | 25/10 | 30/10 | 10/10 | 10/10 |
-| Netherite and Cast Netherite | 55/20 | 20/20 | 55/20 | 20/45 | 20/20 | 20/30 | 20/20 |
-| Diamond | 10/10 | 10/35 | 50/10 | 10/40 | 10/10 | 10/10 | null |
-| Quartz | null | 15/15 | 15/15 | 15/15 | 35/15 | 15/15 | 10/12 |
-| Amethyst | 15/15 | 15/15 | 15/15 | 30/15 | 15/15 | 30/15 | 10/12 |
-| Emerald | 15/15 | 15/15 | 15/15 | 15/15 | 15/15 | 45/15 | 35/15 |
-| Echo shard | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 | 10/35 | 10/30 |
-| Blaze rod | 70/10 | 10/10 | 10/10 | 30/10 | 10/10 | 10/10 | 10/10 |
-| Breeze rod | 10/10 | 10/10 | 10/10 | 70/35 | 10/10 | 10/10 | 10/10 |
-| Leather | 20/20 | 20/20 | 20/40 | 30/20 | 20/20 | 50/20 | 20/20 |
-| Wood and the species woods (oak, spruce, birch, jungle, acacia, dark oak, mangrove, cherry) | 20/20 | 35/20 | 20/20 | 30/20 | 20/20 | 45/20 | 20/20 |
-| Bamboo | 15/15 | 15/15 | 15/15 | 45/15 | 15/15 | 40/15 | 15/15 |
-| Wool | 15/15 | 15/15 | 15/15 | 45/20 | 15/15 | 40/15 | 15/15 |
-| Stone | 10/10 | 10/10 | 35/10 | 10/25 | 10/10 | null | 10/10 |
-| Bone | 15/15 | 15/15 | 30/15 | 15/15 | 15/15 | 15/50 | 15/15 |
-| Ender pearl | 10/10 | 10/10 | 10/10 | 10/35 | 10/10 | 10/10 | 60/10 |
-| Slime | 15/15 | 50/15 | 15/15 | 40/15 | 15/15 | 15/15 | 15/15 |
-| Honey | 15/15 | 55/15 | 15/15 | 15/15 | 15/15 | 35/15 | 15/15 |
-| Prismarine | 10/10 | 60/10 | 10/10 | 10/10 | 10/10 | 10/10 | 25/10 |
-| Ice | 10/55 | 10/35 | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 |
-| Blue ice | 10/70 | 10/40 | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 |
-| Glowstone | 45/10 | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 | 30/20 |
-| Redstone | 10/10 | 10/10 | 10/10 | 10/10 | 60/30 | 10/10 | 10/10 |
-| Lapis lazuli | 15/15 | 15/15 | 15/15 | 15/15 | 25/15 | 30/15 | 10/12 |
-| Sculk | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 | 45/10 | 10/20 |
-| Water | 10/35 | 40/10 | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 |
-| Crude, heavy and creeper oil | 10/10 | 10/40 | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 |
-| Soul oil | 10/10 | 10/40 | 10/10 | 10/10 | 10/10 | 10/28 | 10/10 |
+| Gold | 31/19 | 25/25 | 10/40 | 25/25 | 40/10 | 37/13 | 16/34 |
+| Silver | 25/25 | 25/25 | 25/25 | 25/25 | 43/10 | 34/16 | 34/16 |
+| Copper | 34/16 | 34/16 | 25/25 | 25/25 | 46/10 | 25/25 | 25/25 |
+| Pure Iron | 25/25 | 25/25 | 40/10 | 19/31 | 22/28 | 25/25 | 25/25 |
+| Cast Iron | 25/25 | 25/25 | 34/16 | 16/34 | 19/31 | 25/25 | 25/25 |
+| Wrought Iron | 25/25 | 25/25 | 40/10 | 16/34 | 19/31 | 25/25 | 25/25 |
+| Steel, tempered and hardened too | 25/25 | 25/25 | 46/10 | 13/37 | 34/16 | 25/25 | 25/25 |
+| Lead | 25/25 | 25/25 | 25/25 | null | 25/25 | 10/40 | 43/10 |
+| Bronze | 25/25 | 37/13 | 40/10 | 25/25 | 25/25 | 25/25 | 25/25 |
+| Brass | 25/25 | 34/16 | 25/25 | 34/16 | 37/13 | 25/25 | 25/25 |
+| Netherite and Cast Netherite | 46/10 | 25/25 | 46/10 | 10/40 | 25/25 | 19/31 | 25/25 |
+| Diamond | 25/25 | 10/40 | 49/10 | 10/43 | 25/25 | 25/25 | null |
+| Quartz | null | 25/25 | 25/25 | 25/25 | 37/13 | 25/25 | 16/34 |
+| Amethyst | 25/25 | 25/25 | 25/25 | 34/16 | 25/25 | 34/16 | 16/34 |
+| Emerald | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 43/10 | 37/13 |
+| Echo shard | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 10/40 | 10/48 |
+| Blaze rod | 55/10 | 25/25 | 25/25 | 37/13 | 25/25 | 25/25 | 25/25 |
+| Breeze rod | 25/25 | 25/25 | 25/25 | 46/10 | 25/25 | 25/25 | 25/25 |
+| Leather | 25/25 | 25/25 | 13/37 | 31/19 | 25/25 | 43/10 | 25/25 |
+| Wood and the species woods (oak, spruce, birch, jungle, acacia, dark oak, mangrove, cherry) | 25/25 | 34/16 | 25/25 | 31/19 | 25/25 | 40/10 | 25/25 |
+| Bamboo | 25/25 | 25/25 | 25/25 | 43/10 | 25/25 | 40/10 | 25/25 |
+| Wool | 25/25 | 25/25 | 25/25 | 40/10 | 25/25 | 40/10 | 25/25 |
+| Stone | 25/25 | 25/25 | 40/10 | 16/34 | 25/25 | null | 25/25 |
+| Bone | 25/25 | 25/25 | 34/16 | 25/25 | 25/25 | 10/46 | 25/25 |
+| Ender pearl | 25/25 | 25/25 | 25/25 | 10/40 | 25/25 | 25/25 | 55/10 |
+| Slime | 25/25 | 46/10 | 25/25 | 40/10 | 25/25 | 25/25 | 25/25 |
+| Honey | 25/25 | 49/10 | 25/25 | 25/25 | 25/25 | 37/13 | 25/25 |
+| Prismarine | 25/25 | 55/10 | 25/25 | 25/25 | 25/25 | 25/25 | 34/16 |
+| Ice | 10/52 | 10/40 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 |
+| Blue ice | 10/55 | 10/43 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 |
+| Glowstone | 46/10 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 13/37 |
+| Redstone | 25/25 | 25/25 | 25/25 | 25/25 | 43/10 | 25/25 | 25/25 |
+| Lapis lazuli | 25/25 | 25/25 | 25/25 | 25/25 | 31/19 | 34/16 | 16/34 |
+| Sculk | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 46/10 | 10/40 |
+| Water | 10/40 | 43/10 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 |
+| Crude, heavy and creeper oil | 25/25 | 10/43 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 |
+| Soul oil | 25/25 | 10/43 | 25/25 | 25/25 | 25/25 | 14/36 | 25/25 |
 
-Every other material takes its capacities from its figures, between **10** and **40** a side:
+Every other material takes its leans from its figures. What speaks for the written side is weighed against what speaks for the mirror side, and a material with neither, or with both in equal measure, sits in the middle.
 
-| Element | Written side rises with | Mirror side rises with |
+| Element | Leans to the written side with | Leans to the mirror side with |
 |---|---|---|
 | Ember | melting point | specific heat and melting heat |
 | Brine | corrosion resistance | low friction |
 | Loam | toughness, yield strength and hardness | ductility |
 | Zephyr | lightness | an ordered structure (crystals, the harder the more) or magnetism |
-| Fulgur | electrical conductivity | electrical insulation, more at a higher voltage rating; a poor conductor with no rating holds a little |
+| Fulgur | electrical conductivity | electrical insulation, more at a higher voltage rating; a poor conductor with no rating leans a little |
 | Anima | being living matter: woods, plants, foods and animal stuff | soul: soul sand, soulwood, soul oil and soul resin |
-| Moros | corroding easily, being loose (granular) or porous | being a crystal, or less so a glass; a radioactive material holds at least **20** Thelema, rising with its dose rate to **40** at uranium's |
+| Moros | corroding easily, being loose (granular) or porous | being a crystal, or less so a glass |
 
-An alloy or mixture containing a material with set figures takes its constituents' capacities in proportion, and any remainder from its own figures.
+A radioactive material's Moros pair leans to Thelema alone, halfway or more, rising with its dose rate to a full lean at uranium's.
+
+An alloy or mixture containing a material with set figures takes its constituents' leans in proportion, and any remainder from its own figures.
 
 ### Null materials
 
-A material that is **null** for an element holds 0 of both its sides, so every level written there on a part of it is [load past capacity](Enchanting_Table.md#writing-past-capacity). As an armor plate it gives [elemental protection](Armor.md#elemental-protection) against modded magic damage of both sides. JEI's *Material Stats* shows *null* in that element's row.
+A material that is **null** for an element holds 0 of both its sides, so every level written there on a part of it is [load past capacity](Enchanting_Table.md#writing-past-capacity). As an armor plate it gives [elemental protection](Armor.md#elemental-protection) against modded magic damage of both sides. Its bar is crossed out on the **Magic Figures** card.
 
 | Element / mirror side | Null materials |
 |---|---|
@@ -180,7 +186,7 @@ A material that is **null** for an element holds 0 of both its sides, so every l
 
 ## Mana capacity and flow
 
-With [Iron's Spells](Mod_Irons_Spells_n_Spellbooks.md) gear, a material also has a **mana capacity** and a **mana flow**. Each is the average of all its [attunement capacities](#attunement-capacity), both sides of every element, except for these materials:
+With [Iron's Spells](Mod_Irons_Spells_n_Spellbooks.md) gear, a material also has a **mana capacity** and a **mana flow**. Both are **10** for a material in the middle of every pair and rise with its average [lean](#attunement-capacity) over the seven pairs, up to **50** for a full lean on all of them. A null pair counts as the middle. These materials have set figures:
 
 | Material | From | Mana capacity | Mana flow |
 | --- | --- | --- | --- |
@@ -215,7 +221,7 @@ Dust reacts and melts faster than a lump or ingot of the same material. A finer 
 
 ## Reading the figures
 
-JEI's **Material Stats** page shows every figure a material has (kind, XP top level, XP capacity, XP conductance, XP leak, oxygen share, hardness, density, heat (including specific, melting and boiling heat), toxicity, corrosivity, shear thickening, strength, electrical, and for foods moisture, fat, fiber, germs and toxin in Qu, with its compounds and perks). Figures that are zero are left out, and hovering a row says what it means. Hardness, density, melting point, service temperature, thermal conductivity, toughness, yield, friction and flame temperature carry a word beside the figure (low, middling or high, against the range across all materials); holding `Ctrl` while hovering gives the edges. A material that skins gas cells also shows its permeability.
+JEI's **Material Stats** page shows every figure a material has (kind, XP top level, XP capacity, XP conductance, XP leak, oxygen share, hardness, density, heat (including specific, melting and boiling heat), toxicity, corrosivity, shear thickening, strength, electrical, and for foods moisture, fat, fiber, germs and toxin in Qu, with its compounds and perks). Attunement and mana figures are on the separate [**Magic Figures** card](#attunement-capacity). Figures that are zero are left out, and hovering a row says what it means. Hardness, density, melting point, service temperature, thermal conductivity, toughness, yield, friction and flame temperature carry a word beside the figure (low, middling or high, against the range across all materials); holding `Ctrl` while hovering gives the edges. A material that skins gas cells also shows its permeability.
 
 Some materials also carry a **[perk](Material_Perks.md)**: what they do to whatever a weapon made of them hits.
 

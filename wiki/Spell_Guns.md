@@ -27,7 +27,7 @@ The cooldown of an Iron's spell or a Goety focus is its own cooldown plus its ca
 
 The bullet's material sets the spell's **strength** and the most it can **carry**, by the material's [attunement capacity](Materials.md#attunement-capacity) for the element of the spell's school. A bullet core counts for part of it. A spell of several schools takes the average.
 
-- **Strength** is 0.5 plus the capacity divided by 40, from 0.6 up to 2.25. A capacity of 20 casts the spell as written.
+- **Strength** is 0.5 plus the capacity divided by 40, and at least 0.6. A capacity of 20 casts the spell as written.
 - **Most a round carries:** the capacity times **4** for Iron's mana, **8** for Ars mana, **5** for souls.
 
 | School | Element or [mirror side](Enchanting_Table.md#elements-and-capacity) |

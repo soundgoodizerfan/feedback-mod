@@ -16,4 +16,4 @@ What a part of each holds of the seven [attunement elements](Enchanting_Table.md
 
 | Material | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Moros |
 |---|---|---|---|---|---|---|---|
-| Dark Metal | 5/5 | 5/5 | 30/5 | 5/5 | 5/5 | 5/50 | 5/35 |
+| Dark Metal | 25/25 | 25/25 | 40/10 | 25/25 | 25/25 | 10/52 | 10/43 |

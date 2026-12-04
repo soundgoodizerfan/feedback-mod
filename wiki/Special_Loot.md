@@ -126,14 +126,14 @@ The bracer comes out with a lead shell and a leather strap.
 
 ### Using it
 
-Wear it in the bracer slot and press **G** (parry) with **nothing in your hand that parries**. A window opens for up to 8 ticks in a 160° cone, followed by 24 ticks of recovery. It turns damage of the magic kind, from vanilla and from other mods' spells.
+Wear it in the bracer slot and press **G** (parry) with **nothing in your hand that parries**. A window opens in a 160° cone for as long as [the shell sets](#the-shell-sets-the-window), followed by 24 ticks of recovery. It turns damage of the magic kind, from vanilla and from other mods' spells.
 
 - **A solid spell projectile** that reaches you in the window is sent back along your look at **1.5×** its speed.
 - **A beam, aura or curse** is negated, and its caster is staggered.
 
 ### The shell sets the window
 
-How long the window stays open depends on how much magic can take hold in the shell's material, the total of its attunement capacity over all fourteen sides. A shell with none gives the full 8 ticks. The window shortens as the total rises, and a shell with a total of **280 or more** deflects nothing.
+How long the window stays open depends on how much magic can take hold in the shell's material, the total of its attunement capacity over all fourteen sides. A total of **250 or less** gives the full 8 ticks. The window shortens as the total rises, to nothing at **400 or more**. Shell materials give up to 5 ticks: 5 for lead, 3 for wrought iron, gold and leather, 2 for steel and copper. A material that is [null](Materials.md#null-materials) for an element gives 4 or 5.
 
 ### What it costs
 
