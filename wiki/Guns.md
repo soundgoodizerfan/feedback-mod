@@ -69,7 +69,7 @@ A gun's **traits** are read from its parts, and it has as many as its parts show
 | Blowback | a slide | only the bolt's mass holds the breech: a round above 3.6 Pu kicks harder and wears the bore faster |
 | Gas operated | a bolt-type self-loading or automatic action | a quicker cycle that pressure does not hurt, paid in heat and mass |
 | Tube chain-fire | a lever with a tube | rounds in the tube lie nose to primer, and the recoil of each shot drives a bullet onto the primer ahead of it: behind a **pointed** bullet, the round in front goes off inside the tube, hurting you and the gun. Round, flat-nosed and hollow-point bullets are safe |
-| Closed bolt | most actions | a round in the hot chamber can cook off |
+| Closed bolt | most actions, on a handgun or long gun frame | a round in the hot chamber can cook off |
 | Open bolt | a machine gun frame | nothing in the chamber to cook off; the first shot after a pause sprays wider |
 | Belt fed | a belt feed | a long reload |
 | Braced | a stock | crouched and still, less kick and tighter spread |
@@ -137,7 +137,7 @@ A gun blueprint's [card](Blueprint_Table.md#recipe-card) shows the drawn spec sh
 
 On a built gun, figures are [printed on it](Instruments.md#printing-a-reading): a Pressure Gauge prints the charge pressure and chamber rating, a Draw Gauge the muzzle speed, muzzle energy, cycle and spread, a Balance Scale the mass and projectile mass, and Calipers the bore, barrel length and wall.
 
-Those figures are for a standard round: the standard charge for the bore (four gunpowder at 9 mm) behind a lead bullet. Other loads raise or lower them. JEI's material pages list each metal's own figures (hardness, density, melting point) to read against them.
+Those figures are for a standard round: the standard [charge](Ammunition.md#charges) for the bore (four gunpowder at 9 mm) behind a lead bullet. Other loads raise or lower them. JEI's material pages list each metal's own figures (hardness, density, melting point) to read against them.
 
 ## Damage
 
@@ -242,7 +242,7 @@ As it heats up:
 
 - Spread opens up, to **2.5×** at the powder's ignition temperature.
 - The bore wears faster.
-- **Cook-off:** if the barrel gets hotter than the powder in the chambered round can stand, that round **fires by itself** in whatever direction you're facing. The blast hurts you (1 heart per four powder, up to 4 hearts), and the gun kicks your view and sounds like a shot you pulled. It keeps happening at the gun's firing rate until the gun is empty or you take the round out. **If the HUD says SMOKING, stop firing and press U.**
+- **Cook-off:** on a gun with a [closed bolt](#traits), if the barrel gets hotter than the powder in the chambered round can stand, that round **fires by itself** in whatever direction you're facing. The blast hurts you (1 heart per four powder, up to 4 hearts), and the gun kicks your view and sounds like a shot you pulled. It keeps happening at the gun's firing rate until the gun is empty or you take the round out. **If the HUD says SMOKING, stop firing and press U.**
 
 | Powder | Cooks off at |
 | --- | --- |

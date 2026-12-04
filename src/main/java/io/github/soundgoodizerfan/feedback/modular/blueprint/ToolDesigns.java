@@ -395,24 +395,38 @@ public final class ToolDesigns {
     /**
      * What the Engineering Table makes from {@code design}'s parts, if it makes {@code design}'s type from
      * them: the design is put on the table and read back. No blueprint is given: a sheet gates nothing, and the
-     * parts of a drawing fit it as drawn.
+     * parts of a drawing fit it as drawn. A design with more parts than the grid holds is made as a player makes it:
+     * its laid parts on the grid, its {@link ModularType#extras} fitted onto the result.
      */
     public static Optional<ModularAssembly.Match> make(ModularDesign design, Map<ResourceLocation, ModularType> types,
                                                          Map<ResourceLocation, Material> materials) {
         ModularType type = types.get(design.type());
         if (type == null)
             return Optional.empty();
-        ItemStack drawn = ItemStack.EMPTY;
         // a drawing has no components, so an upgrade that needs one is baked as if a middling one were fitted
         ModularBake.drawing(true);
         try {
-            return layout(stacks(design, type, materials), ModularAssembly.GRID_SLOTS)
-                    .flatMap(slots -> ModularAssembly.infer(slots, drawn, materials,
-                            ModularAssembly.ofKind(types, ModularAssembly.kindOf(type))))
-                    .filter(m -> m.type().equals(design.type()));
+            if (layout(stacks(design, type, materials)).isPresent())
+                return onGrid(design, type, types, materials);
+            List<String> extras = type.extras();
+            ModularDesign core = design.withParts(design.parts().stream().filter(p -> !extras.contains(p.role())).toList());
+            return onGrid(core, type, types, materials).filter(m -> {
+                ModularDesign read = ModularStacks.design(m.tool());
+                List<Part> parts = new ArrayList<>(read.parts());
+                design.parts().stream().filter(p -> extras.contains(p.role())).forEach(parts::add);
+                return ModularStacks.assemble(m.tool(), read.withParts(parts), materials, types);
+            });
         } finally {
             ModularBake.drawing(false);
         }
+    }
+
+    private static Optional<ModularAssembly.Match> onGrid(ModularDesign design, ModularType type,
+            Map<ResourceLocation, ModularType> types, Map<ResourceLocation, Material> materials) {
+        return layout(stacks(design, type, materials))
+                .flatMap(slots -> ModularAssembly.infer(slots, ItemStack.EMPTY, materials,
+                        ModularAssembly.ofKind(types, ModularAssembly.kindOf(type))))
+                .filter(m -> m.type().equals(design.type()));
     }
 
     /** The item {@code design} makes at the Tool Table, with the edge it was drawn with: what {@code /feedback build} hands out. */
