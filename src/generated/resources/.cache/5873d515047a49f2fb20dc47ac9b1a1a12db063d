@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-03T12:26:28.659677137	Tags for minecraft:item mod id feedback
+// 1.21.1	2026-12-04T09:43:54.701363628	Tags for minecraft:item mod id feedback
 3073a61ba898ee96262dfccbc399f1d5818039eb data/c/tags/item/birdshots/alnico.json
 574ad0a0f2ff288ea1128b7267ecde3cdd2af387 data/c/tags/item/birdshots/aluminium.json
 3b858b2b1f82950d60df7edc28f511d16bcaa4d0 data/c/tags/item/birdshots/aluminium_foam.json
@@ -8,6 +8,7 @@ f3555fb20b020241592681f6e9d7da84be513969 data/c/tags/item/birdshots/amethyst_bro
 1cdc1d7e7cfdc3d4b5b106e3bbab0fbc23d28526 data/c/tags/item/birdshots/ancient_metal.json
 31a0f9229927cc9a226e734452bf83482751aa91 data/c/tags/item/birdshots/antimony.json
 a71028957ea074c618bcc2849fc9acf4f990304c data/c/tags/item/birdshots/aramid.json
+6c5df2f519e97dca2b3b849f00b3ad9b374a1d29 data/c/tags/item/birdshots/arcane_metal.json
 ca5cab08f43aff0a37c1974f8a3d06b46d5dbb88 data/c/tags/item/birdshots/babbitt.json
 423da20b0b533e86f56261b6d19bd8a56ff08a36 data/c/tags/item/birdshots/bakelite.json
 b4fbee79536452d36bd25963efa0be3edc555371 data/c/tags/item/birdshots/bell_metal.json
@@ -168,6 +169,7 @@ fc1634ff358a7c8927fea0a6847354346d80a3d6 data/c/tags/item/bullets/amber.json
 b93b6035f30847bbddffb49fcbefe7bb4ffb4d1b data/c/tags/item/bullets/ancient_metal.json
 23919769323951aa7d476bdabc2b925a1292602b data/c/tags/item/bullets/antimony.json
 ed00b7d95af939f831111b7cd79c41b992c60eb4 data/c/tags/item/bullets/aramid.json
+9060dad4401c8ad8dc19560f8f9f23e800cf435f data/c/tags/item/bullets/arcane_metal.json
 d1bc7ae3ec2602b9ba30c771dfcd6605f22cf803 data/c/tags/item/bullets/babbitt.json
 c25b1d816a00efee965cfbeb350a309091d707cc data/c/tags/item/bullets/bakelite.json
 611b973502835a165e30021c23901b85149e1cfc data/c/tags/item/bullets/bell_metal.json
@@ -361,6 +363,7 @@ e08042f0a316da043be1b45e40b91bfda0858566 data/c/tags/item/cases/aluminium_foam.j
 af74e24ca43a234ae9b479922f7d0add43503db2 data/c/tags/item/cases/amethyst_bronze.json
 31e001d58f795451d0e05719b25d50346d69d717 data/c/tags/item/cases/ancient_metal.json
 69b5f59c6c6e3b39d7e81bb8ffbb9cc28b3e6bb4 data/c/tags/item/cases/antimony.json
+2a3e9aefc3d701c2acd30545b2a0cead4ac79ce9 data/c/tags/item/cases/arcane_metal.json
 0199f367750a7bd3abc7a8f892154a93596dc592 data/c/tags/item/cases/babbitt.json
 42f882328db73248a0a36f2ce833bc414fb2d940 data/c/tags/item/cases/bell_metal.json
 1b366cb9ebb21a223e2996279e898fbb176c3e48 data/c/tags/item/cases/beryllium.json
@@ -499,6 +502,7 @@ d8a9b6eac064102e03bd91ef66d69aa5f18ce553 data/c/tags/item/coil_springs/aluminium
 597c6778db5e223b35b8a7f0f667a0b990fcc470 data/c/tags/item/coil_springs/amethyst_bronze.json
 4777a611dd725884253902985c9f71a7ce16ff42 data/c/tags/item/coil_springs/ancient_metal.json
 4730d439bd3b4f2013206b1f33842af712cd6315 data/c/tags/item/coil_springs/antimony.json
+985d1a619c340786de7522460301d6fb30ffbe2a data/c/tags/item/coil_springs/arcane_metal.json
 ba96eb26a30f28ab14f183632732fb0f1cbb48c7 data/c/tags/item/coil_springs/babbitt.json
 3f1f2b7ddefce8d9aad2703769e279b3088df990 data/c/tags/item/coil_springs/bell_metal.json
 cb5476795143101fe38d6b10be43852992b21b9f data/c/tags/item/coil_springs/beryllium.json
@@ -648,6 +652,7 @@ fb6e826117de24f534c6941d2aef8832d10205d2 data/c/tags/item/coins/aluminium_foam.j
 71b5bb078cef1aa7178a95fcd364851b3808b62d data/c/tags/item/coins/amethyst_bronze.json
 6d252817b0b29f94236ff3f01f8dec767332d81d data/c/tags/item/coins/ancient_metal.json
 c9c766949d3970a902693b53ab0fe481e4020045 data/c/tags/item/coins/antimony.json
+a132d371c14c3119611b4c70028366df0c7adb51 data/c/tags/item/coins/arcane_metal.json
 7df7ac1e41f59aa161fda39e14a542dd562dd569 data/c/tags/item/coins/babbitt.json
 44f147d8543de5b00e2f91fadd4f4a89b0840c1c data/c/tags/item/coins/bell_metal.json
 7a44c23a8b9c85229c9745fbd498cae3a868122d data/c/tags/item/coins/beryllium.json
@@ -949,6 +954,7 @@ e907ee86794ebe55c52922278fa09b37f8d2ba94 data/c/tags/item/cut_machine_bolts/alum
 133a0eb03e4dc18584d3c9d6ffa36f5d953ab51e data/c/tags/item/cut_machine_bolts/amethyst_bronze.json
 b13c132b688e454696fbf226db3b0b1cad10ad13 data/c/tags/item/cut_machine_bolts/ancient_metal.json
 bf97306507289aa25ed42db344d8a0776088482c data/c/tags/item/cut_machine_bolts/antimony.json
+30ba3d101d5d17194430beed45a60076780ddb7a data/c/tags/item/cut_machine_bolts/arcane_metal.json
 156be7eef18d99d5f62f2dcd7aa1c3c47e4e257f data/c/tags/item/cut_machine_bolts/babbitt.json
 3abbe7843784ebd80412fc0b24889357d32dfd4e data/c/tags/item/cut_machine_bolts/bell_metal.json
 a511ab1ca2db1014d904969c9914b1e689e2de84 data/c/tags/item/cut_machine_bolts/beryllium.json
@@ -1099,6 +1105,7 @@ ba20a74c89337048b150de73e3832e2f39e5f816 data/c/tags/item/cut_screws/aluminium_l
 2d74bef0402cd0ca0eebbececcff0bbcff9e02bd data/c/tags/item/cut_screws/amethyst_bronze.json
 c9fe1b06177beaa8e1a1f4dbb54af542a428c45b data/c/tags/item/cut_screws/ancient_metal.json
 ca571ef04d24a1fd4de17216df45370321cc52f1 data/c/tags/item/cut_screws/antimony.json
+aa1403aae1d37a2e866f7aa7dcc5d088b059e732 data/c/tags/item/cut_screws/arcane_metal.json
 39c563153800d46c83c99410b922075b5121d359 data/c/tags/item/cut_screws/babbitt.json
 4364f1d4b9deb85ab9bec64fcfd58b4561288793 data/c/tags/item/cut_screws/bell_metal.json
 cb34da8d87cd183e9100e4af59457fab2ae4bf43 data/c/tags/item/cut_screws/beryllium.json
@@ -1249,6 +1256,7 @@ fb2d5c5aef2f0b6ae78fcc7947220183366ae55b data/c/tags/item/cut_thread_rods/alumin
 53d712e3a47a5ce69d84788af4d393b3eef0664e data/c/tags/item/cut_thread_rods/amethyst_bronze.json
 6c08bd63b67bd1c55a77dc77d9f1ab6438155dd4 data/c/tags/item/cut_thread_rods/ancient_metal.json
 62872b22a42eefd1996947f8a2fb9e694d232ad8 data/c/tags/item/cut_thread_rods/antimony.json
+6c20ca67562fe3094b5c1f6bead4f6c6fbbf990f data/c/tags/item/cut_thread_rods/arcane_metal.json
 bb18fc225b8c6c380fa547559397028b009dc7ab data/c/tags/item/cut_thread_rods/babbitt.json
 722a529c89841afbc7fdd849f8cfd56d80e9a206 data/c/tags/item/cut_thread_rods/bell_metal.json
 4a1197421a3a70b9b67a3e49ff19ac83bec829c9 data/c/tags/item/cut_thread_rods/beryllium.json
@@ -1451,6 +1459,7 @@ b850c550daa1399d734a819b497989fe74ee2d37 data/c/tags/item/draw_plates/aluminium_
 a42175d2e423f95eef4466c689aedc2a8992fe15 data/c/tags/item/draw_plates/amethyst_bronze.json
 b57117d4c5cfbb65069ec4670fb7d42f684df07c data/c/tags/item/draw_plates/ancient_metal.json
 56d7c932741353e6fde4ea742651b034c94cc7b8 data/c/tags/item/draw_plates/antimony.json
+75c5f618488f02d72b27f12b443092c4fa281cf0 data/c/tags/item/draw_plates/arcane_metal.json
 67c9263bc71ce0624d4154a02ea7f75da0e1621b data/c/tags/item/draw_plates/babbitt.json
 00c0c35a59694f1b6e296fb2d1a9ad6fb465a94c data/c/tags/item/draw_plates/bell_metal.json
 0492f6f8b0d5db38bb5b7b741182f20b356cf80d data/c/tags/item/draw_plates/beryllium.json
@@ -1601,6 +1610,7 @@ b07a4d5102539c8fc17d3e9dfe2de08697c5ca0d data/c/tags/item/drilled_plates/alumini
 7f6eae653e9a7899c6d57129f10db22f7ee65870 data/c/tags/item/drilled_plates/amethyst_bronze.json
 656bbcb0aee05c5abe44166befd74396ba9177f3 data/c/tags/item/drilled_plates/ancient_metal.json
 464b04d85803cf0d997a7f1dc6833a5c90444452 data/c/tags/item/drilled_plates/antimony.json
+fada969051c700b1fa913699a2fc3fcbdc0068e2 data/c/tags/item/drilled_plates/arcane_metal.json
 16286dc8e8da907dbb41da660abbf4c010d4c194 data/c/tags/item/drilled_plates/babbitt.json
 2cdf0486c7d7e830ea85e861e8f39b679782629d data/c/tags/item/drilled_plates/bell_metal.json
 72886ce4f673db61d67529a5a30ce3c1965454b6 data/c/tags/item/drilled_plates/beryllium.json
@@ -1733,6 +1743,7 @@ e3107a7e522347a71f868b60ea702566024647c3 data/c/tags/item/dusts/amethyst_bronze.
 e630178a0de1a9697e53aabc0c62acbac1a38fde data/c/tags/item/dusts/andesite.json
 f05947333c22284f025f41d69a68c09da3befbca data/c/tags/item/dusts/antimony.json
 afde4c5534ac9929a310df7a7a561e07182c9c0f data/c/tags/item/dusts/arcane_essence.json
+76277b5888e055de7379c1baea4d89c64e4d071b data/c/tags/item/dusts/arcane_metal.json
 4407f3f073c4fcfef4db25ff80ce839b5eb155db data/c/tags/item/dusts/argentite.json
 e30ea261a7663a587f8356a8812210c2c0b1da80 data/c/tags/item/dusts/babbitt.json
 460744a0f7b5edaa0f2d815d8f04ae8dbc284a46 data/c/tags/item/dusts/basalt.json
@@ -2010,6 +2021,7 @@ c8e8849a231fd83c67d6a9f6a7c0a5346c94148f data/c/tags/item/fine_wires/aluminium_f
 f08576a1a261dd0dca24b3ff6f7101c1f30f0c09 data/c/tags/item/fine_wires/amethyst_bronze.json
 82bf9252e92c17c0f3694a90264bd1bf69aea1eb data/c/tags/item/fine_wires/ancient_metal.json
 a58627e5671826088fb3f77769e2cd0593df4eae data/c/tags/item/fine_wires/antimony.json
+bf5a29e9bfc405c67214bc363f2bedd350bea320 data/c/tags/item/fine_wires/arcane_metal.json
 983903d83cd1833f4034e765dd4efaea17531820 data/c/tags/item/fine_wires/babbitt.json
 91e0ff04f14ff0133289b3fc8815b9181444bf36 data/c/tags/item/fine_wires/bell_metal.json
 472eb9e90957c801783a6788b61725ba6cb56973 data/c/tags/item/fine_wires/beryllium.json
@@ -2135,6 +2147,7 @@ c2e063713076224b35ab986010c9d342a73cb5d3 data/c/tags/item/flat_nose_bullets/ambe
 ec406bab7850224e83eaedccdb8d4a9380e8215b data/c/tags/item/flat_nose_bullets/ancient_metal.json
 bd391abbfba40514ed7f6dcfdb664c84247b2108 data/c/tags/item/flat_nose_bullets/antimony.json
 1402afb2a3378b7b1060f05f170b6f2caff64541 data/c/tags/item/flat_nose_bullets/aramid.json
+2eba0dbfd2c380d8c97390be2d468d2724a520ec data/c/tags/item/flat_nose_bullets/arcane_metal.json
 55d34858a81457d07470ed1b3028938a58870c0c data/c/tags/item/flat_nose_bullets/babbitt.json
 f812b05289e8830dc3891ae5a3712cb430b1bbd7 data/c/tags/item/flat_nose_bullets/bakelite.json
 2d9a711f48909e7260958bfa4c6953976008ee7a data/c/tags/item/flat_nose_bullets/bell_metal.json
@@ -2294,6 +2307,7 @@ a113f99ef2d7e6b11cf5aee9b9435ef0ac816ab3 data/c/tags/item/flechettes/amethyst_br
 57ed573913c9c5eb665fcd9a0230d2d2e9f01743 data/c/tags/item/flechettes/ancient_metal.json
 7213c9675c3f79af5f7fbc40949b48f277e21aee data/c/tags/item/flechettes/antimony.json
 ea776c60f79a7bb064b177f1307c21701a271862 data/c/tags/item/flechettes/aramid.json
+f54bc007220cc16b8e0078252b4171e515e671b7 data/c/tags/item/flechettes/arcane_metal.json
 15b1e8e98791d5f1e50024e113ad94f01248079e data/c/tags/item/flechettes/babbitt.json
 ede703f406af362fc9c1fa764ad5d7381d3ad7c5 data/c/tags/item/flechettes/bakelite.json
 b3343a7e3596022c2768e63ae6af06fd604bda18 data/c/tags/item/flechettes/bell_metal.json
@@ -2458,6 +2472,7 @@ fd091fb3295a36dfc392bee2e01ef6545a0f986a data/c/tags/item/foils/aluminium_lead.j
 ec932ab26696f79cc2c18d3abe27d29e0ad55c5f data/c/tags/item/foils/amethyst_bronze.json
 d44e3531583b51591a501ea5d28308585c4de98e data/c/tags/item/foils/ancient_metal.json
 9c8b0915d136a7cc9ef009b86b95bd138526b6c4 data/c/tags/item/foils/antimony.json
+da64a90cda7702e9bc9af5dd61bb2718462a2dc5 data/c/tags/item/foils/arcane_metal.json
 241a5b140d4be098fe6d707decea56cea22bea43 data/c/tags/item/foils/babbitt.json
 e3d80f7bed38b0555f022f51e28107d049c3075e data/c/tags/item/foils/bell_metal.json
 f340d5f2c3fe99440bd987de342e742ca8fb012b data/c/tags/item/foils/beryllium.json
@@ -2605,6 +2620,7 @@ ae08a12335ce6aaef8a1f9d2a9c9eba52b1343af data/c/tags/item/grips/alnico.json
 bf94acbff9e36f519f93aa61b1c16875d058dbbb data/c/tags/item/grips/ancient_metal.json
 40c1d0baf8d3c095b4bb19263cdd9b6ab023cddb data/c/tags/item/grips/antimony.json
 4845317613441a0f89198af742e59fb062d4e21a data/c/tags/item/grips/aramid.json
+4d52a8d3c87a331b98c91556c8125e20547de603 data/c/tags/item/grips/arcane_metal.json
 de27d276d8411bc2d562205b0b2bfeb5d2252b41 data/c/tags/item/grips/archwood.json
 35f5c2c8e0bc5428b89db94937184dec5adea2f7 data/c/tags/item/grips/babbitt.json
 5cccd18ddaa6dcf96d9f8f0853522144cda43b0d data/c/tags/item/grips/bakelite.json
@@ -2774,6 +2790,7 @@ eabf35567c93caa15765d54bd5fbbc5841e1cba1 data/c/tags/item/ground_ingots/aluminiu
 5bcc558b4c0243a06db9e1d20a84aed79b07c5fa data/c/tags/item/ground_ingots/amethyst_bronze.json
 08f2513146b215923f1b0cc0521ec5508d01a736 data/c/tags/item/ground_ingots/ancient_metal.json
 eb8e886b9454cb982a20eba6c3ed903959e77d66 data/c/tags/item/ground_ingots/antimony.json
+aeb6c0e1079703c0db62606059841c631c9b750a data/c/tags/item/ground_ingots/arcane_metal.json
 d15406e929299876958d265453a396cc45bd19a2 data/c/tags/item/ground_ingots/babbitt.json
 5287f5cb5521471fa872d9e2cdadac3e8875221d data/c/tags/item/ground_ingots/bell_metal.json
 74a016f43c2d5a6c8a978f10b88e25f981e669d2 data/c/tags/item/ground_ingots/beryllium.json
@@ -2914,6 +2931,7 @@ c20d41250f0faa01a2870aeb0722ac38e7a60ead data/c/tags/item/hollow_point_bullets/a
 a56539c3ef6cdce8ec2ba3cb40eae028bb0c79f1 data/c/tags/item/hollow_point_bullets/ancient_metal.json
 8c637c85d5ce5b3d2b221afa9722df191f30a8c0 data/c/tags/item/hollow_point_bullets/antimony.json
 13a0ca7ddcc3d64662c80cbe6eaf3187702f08ac data/c/tags/item/hollow_point_bullets/aramid.json
+adcfbd920b86f9c5eacb4a1e2b120ca7e337595f data/c/tags/item/hollow_point_bullets/arcane_metal.json
 94a9461fc6c5874ff4bbbfa0ecd52bf0544bd6d9 data/c/tags/item/hollow_point_bullets/babbitt.json
 7659f6e391bc5ed5d56d74089f2a7e08d0af3564 data/c/tags/item/hollow_point_bullets/bakelite.json
 e5cbd884ee0c2157fae976c17180f7ba3b13d8a5 data/c/tags/item/hollow_point_bullets/bell_metal.json
@@ -3071,6 +3089,7 @@ c237c9ac620da80ed1cc0a3cae78f44a246111ff data/c/tags/item/hoops/aluminium_lead.j
 550419731efad5f034c37ce0b11e7aa899877f2d data/c/tags/item/hoops/amethyst_bronze.json
 80f59e44ebb1d88e65750d900614396329d96639 data/c/tags/item/hoops/ancient_metal.json
 6d2ea4d4e663c8b04ccb744f3768d784a2977666 data/c/tags/item/hoops/antimony.json
+2dcc8d710a0d5353f4174e10af6c1802960bebc9 data/c/tags/item/hoops/arcane_metal.json
 11a921ce86a2761a410a5cbcaaf4f8c4cddb3a92 data/c/tags/item/hoops/babbitt.json
 bff56165002b53df7e68a33d3a3629ca0538cc28 data/c/tags/item/hoops/bell_metal.json
 3fee3b5fc2923246dcd1f4c45040b4bfa11f8814 data/c/tags/item/hoops/beryllium.json
@@ -3212,6 +3231,7 @@ bcfc6d23241be2c3102a70a63538bfd56d8c2edc data/c/tags/item/ingots/aluminium_foam.
 946c07975cc766e77e19a431852fe6607cd791d2 data/c/tags/item/ingots/ancient_metal.json
 aa8ab58050ddb8b0799ba9409f1d9bc3f1bc7a40 data/c/tags/item/ingots/antimony.json
 aaea80f49884746ad3381c06f47ce532e295f560 data/c/tags/item/ingots/aramid.json
+00b7e5be05657768aa0b7984a52ebe94fdd68f4f data/c/tags/item/ingots/arcane_metal.json
 e7b19dcedea5f4b15c9a87ac0e5d7103e4f33cea data/c/tags/item/ingots/babbitt.json
 d3110170ce5a29e761ecb8e6a99fa8d682246f53 data/c/tags/item/ingots/bakelite.json
 f4c0ba185324e340e8f8f855453886b114b615ae data/c/tags/item/ingots/basalt_fibre.json
@@ -3406,6 +3426,7 @@ a439f5097abe4be0661b765479367ced7ae38fe6 data/c/tags/item/large_shots/aluminium_
 becfdd51c270c6918c1c17b04cb73e8f7e75e600 data/c/tags/item/large_shots/ancient_metal.json
 81e2b06b0f1b4ac9d1d6b0c635bceae8cbf47d6c data/c/tags/item/large_shots/antimony.json
 d9d8862077560f99c674a1717bed0089c07c42ef data/c/tags/item/large_shots/aramid.json
+3ccb8d6210306c6f10f1e5e4cd9ee57ef47cbad2 data/c/tags/item/large_shots/arcane_metal.json
 77011bd4299614dee2b8db739fb28e279bbcb251 data/c/tags/item/large_shots/babbitt.json
 cb821b70c5f2de994f08629a942472bb346bc0e4 data/c/tags/item/large_shots/bakelite.json
 0f3d843c164d05a6d2a23c5aa6dc279555e2d7aa data/c/tags/item/large_shots/bell_metal.json
@@ -3679,6 +3700,7 @@ df3bfafce8751065d10fdebf6d1eaf33db847789 data/c/tags/item/lumps/vanadinite.json
 ebc3c7c70e8387811e8f2673e66e595175a4f9ee data/c/tags/item/machine_bolts/amethyst_bronze.json
 7ee2c866ee2bec02e967fc80f40e8eeb2e1fae48 data/c/tags/item/machine_bolts/ancient_metal.json
 2f9f004843221f39c53373caf328ba096f1d5f2d data/c/tags/item/machine_bolts/antimony.json
+8c1d145ca91967e833e42058e4fba5bcdaa0ae6e data/c/tags/item/machine_bolts/arcane_metal.json
 63771a0d8fa8b1219527d6cd4d78576ef0268a82 data/c/tags/item/machine_bolts/babbitt.json
 3df0dadd3877d8e20151f5b846e8662f7c4e9601 data/c/tags/item/machine_bolts/bell_metal.json
 9bf4f4b7a8ea129b6e71ede858ddfdfc1d19b86e data/c/tags/item/machine_bolts/beryllium.json
@@ -3828,6 +3850,7 @@ e70ee28a3c5e950d89869f80d90835ae61242ca5 data/c/tags/item/machine_casings/alumin
 182b8e0aa25b896f41a3d3b6eba0971990e15da1 data/c/tags/item/machine_casings/amethyst_bronze.json
 74fda0fa3abc7ab85404178676076657775d4d33 data/c/tags/item/machine_casings/ancient_metal.json
 8ff08af2292778ebffa0233b3feb02debad5fcaf data/c/tags/item/machine_casings/antimony.json
+f0b3359fe0f1ef2a4daa39b6bb5743096977e53d data/c/tags/item/machine_casings/arcane_metal.json
 0b57ba50e5d280752b62531885b70656e53d2241 data/c/tags/item/machine_casings/babbitt.json
 cf8629b8d0c16a8b11eeaec7b04cc8daee7bd3a5 data/c/tags/item/machine_casings/bell_metal.json
 cb5c54e16653946625dd3a149b828c0f0dba5fe2 data/c/tags/item/machine_casings/beryllium.json
@@ -3963,6 +3986,7 @@ ee084e88eaa3acbd6a0affd194b25cf4b1884ded data/c/tags/item/nuggets/aluminium_lead
 57526a6a5a559d53bc5e18028415ac06b47216a9 data/c/tags/item/nuggets/amethyst_bronze.json
 db28c9067934d43199b86252844634220419cf4b data/c/tags/item/nuggets/ancient_metal.json
 215e46f74ad86618cd3adbdafb0c90be7f1df199 data/c/tags/item/nuggets/antimony.json
+08d6bbaa9b02a7fe35158d9eb53b642d26f511ce data/c/tags/item/nuggets/arcane_metal.json
 2c59db408ab598982850b4f281be1df24ce890be data/c/tags/item/nuggets/babbitt.json
 57437117cf5e73c5a90d5b576b70a7a10a88ad71 data/c/tags/item/nuggets/bell_metal.json
 20b2adfec259df521472734d9d2bebcf2e3bf675 data/c/tags/item/nuggets/beryllium.json
@@ -4157,6 +4181,7 @@ a6c79558fbc7d3ab9f3236712889c5ccfa764aca data/c/tags/item/pipes/amber.json
 4bf49d1c84757c450fe0a85b40bb36f2bf07375f data/c/tags/item/pipes/ancient_metal.json
 c673b84edbfbbec8c403c933781949ef7fa70534 data/c/tags/item/pipes/antimony.json
 268e721aeea789fd465f6166bbcbc92f4d2f5bfe data/c/tags/item/pipes/aramid.json
+b5f85340f8e3ed6484e7e263bc4b2360ed9938f3 data/c/tags/item/pipes/arcane_metal.json
 96296946a8db897db950680e7b8dc6dc2c92cbee data/c/tags/item/pipes/babbitt.json
 94d132d246dee354e4cd6fef4e7f97332238576c data/c/tags/item/pipes/bakelite.json
 80d9c41e184a74664aea9a68c0069d88a41ba501 data/c/tags/item/pipes/bell_metal.json
@@ -4308,6 +4333,7 @@ a20579615d0ce9d62d61ef1d96ed1d38c9c6f602 data/c/tags/item/plates/aluminium_foam.
 a35121be89f967f9634acbffa93ec9b0d4a7d607 data/c/tags/item/plates/amethyst_bronze.json
 355b8a899e09166aa3e54c68114cbf31e9ecf3f9 data/c/tags/item/plates/ancient_metal.json
 89d292d6896ee4a8990be52b5d3540e72672058c data/c/tags/item/plates/antimony.json
+dafff8bbc95007244d1c96b62ad07288b7dbedad data/c/tags/item/plates/arcane_metal.json
 c7c4e8bbdc1ac6778fa7f7f7be0aa000b491aedf data/c/tags/item/plates/babbitt.json
 d2d0d517543d1763449b672b95671bf9c643ecb2 data/c/tags/item/plates/basalt_fibre.json
 15459117fcb67865bc9ed734f0fa6290abd472c1 data/c/tags/item/plates/bell_metal.json
@@ -4459,6 +4485,7 @@ fd83b957a00f04876a0724eddbf487db1510e67f data/c/tags/item/pointed_bullets/amber.
 64c1171df1294282b80c5b8e5376072b831d405a data/c/tags/item/pointed_bullets/ancient_metal.json
 554b11641f5da685a9865d674104dbb02fbd9428 data/c/tags/item/pointed_bullets/antimony.json
 e7bba6221965ff9dd5e8faf0a9b57508303ed757 data/c/tags/item/pointed_bullets/aramid.json
+4895a5672d50da219c67435bbb4ba2604465cf3c data/c/tags/item/pointed_bullets/arcane_metal.json
 3d71965c09a860d83236b6594d3e91fdd18f588a data/c/tags/item/pointed_bullets/babbitt.json
 4b9d1325df4e2e283609714cc9562c85125a46b1 data/c/tags/item/pointed_bullets/bakelite.json
 214a9c02e7cb1e863108cefad13491bcb038d6b4 data/c/tags/item/pointed_bullets/bell_metal.json
@@ -4616,6 +4643,7 @@ a52bd39d57d898d6970beeb95bcecfc46ec61ee8 data/c/tags/item/pointed_bullets/zinc.j
 18c252ffedb030dbd27049dbcf593ea74a84bca8 data/c/tags/item/rivets/amethyst_bronze.json
 60a6ccaaa661a42693ffa1ce369be925d00a23c5 data/c/tags/item/rivets/ancient_metal.json
 a57599d7f76d42bcef9074c71bd3ecd6d69fbadf data/c/tags/item/rivets/antimony.json
+421afd41f508a39be96b029f918fac77655be3ca data/c/tags/item/rivets/arcane_metal.json
 32cf300923a6d1260cc9b37cce52a99885688e9e data/c/tags/item/rivets/babbitt.json
 23761b4ba71fdae63e40778b29c370e5f9f3bb81 data/c/tags/item/rivets/bell_metal.json
 cd92e6d36ef33fbf27cd743bec39524199072327 data/c/tags/item/rivets/beryllium.json
@@ -4765,6 +4793,7 @@ d19639c5e425cfb60936c9c29f7b0e6220a9f6a1 data/c/tags/item/rods/aluminium_foam.js
 72cc0f931fda7c16bd9d75e0a1897cba6ca8c710 data/c/tags/item/rods/amethyst_bronze.json
 c66a1b12c43f1f11cd53352e203683e52575b833 data/c/tags/item/rods/ancient_metal.json
 fa3c9551d4ca4e49008994916afc9ee8703bb1ac data/c/tags/item/rods/antimony.json
+35c6e0db1a8ec69ab00f2262d1682be80b3e3898 data/c/tags/item/rods/arcane_metal.json
 72204ac959635a85af6cbd2d21f4b1cc267f500c data/c/tags/item/rods/babbitt.json
 277cbd52244d17c630b33e4f7120f44875ac60b2 data/c/tags/item/rods/basalt_fibre.json
 ccb472bbb1c2a63beaa6c545d6f58e0cdd45500d data/c/tags/item/rods/beef.json
@@ -4926,6 +4955,7 @@ a663801a376aba22074259f765bacdc7f5aabee6 data/c/tags/item/rolled_machine_bolts/a
 3f013309b9a78489c3ad61766aa6b12ef5c19091 data/c/tags/item/rolled_machine_bolts/amethyst_bronze.json
 463921add1f5e51d4f92d8029c882aa306960c0b data/c/tags/item/rolled_machine_bolts/ancient_metal.json
 c21f773fcb437c468f833f8af4542a41b19dec11 data/c/tags/item/rolled_machine_bolts/antimony.json
+23ff5aeac4a6a8cd40f1932233be6fb525bcc20b data/c/tags/item/rolled_machine_bolts/arcane_metal.json
 cfa004d746e062231acc75380519e3964b9f7f9b data/c/tags/item/rolled_machine_bolts/babbitt.json
 2ed769956f1b582f9ec36d3f2d8882e78e2781b7 data/c/tags/item/rolled_machine_bolts/bell_metal.json
 837c37072d7d68666955bf3f53980da196c1439a data/c/tags/item/rolled_machine_bolts/beryllium.json
@@ -5076,6 +5106,7 @@ e4577160003f754278a8042630c2b30f6c26940e data/c/tags/item/rolled_screws/alnico.j
 2c20a86e4564c4f10c07acd29fc53332ed4291ad data/c/tags/item/rolled_screws/amethyst_bronze.json
 f7ed0bf1d8434a9af4c4f2b9e5725dbeea6e172e data/c/tags/item/rolled_screws/ancient_metal.json
 894f0e28d86b70337fa0143edb4efcdb86f915f6 data/c/tags/item/rolled_screws/antimony.json
+ffed5d151009d5b3d7167b00792e7cb0fd017619 data/c/tags/item/rolled_screws/arcane_metal.json
 a62c500591ae4471adec387c356b627de1134644 data/c/tags/item/rolled_screws/babbitt.json
 08ceb8beca5fe30893102c9333249ac504cdfbd7 data/c/tags/item/rolled_screws/bell_metal.json
 1b55b21f7bb50d23b0c6e96083776dd2bd3329ca data/c/tags/item/rolled_screws/beryllium.json
@@ -5226,6 +5257,7 @@ e1832d29b8d475bb07b89936a5490e524be6bae7 data/c/tags/item/rolled_thread_rods/alu
 d3ed9a14c5d21f6a030b750054b29121cfd9d893 data/c/tags/item/rolled_thread_rods/amethyst_bronze.json
 a95552baeee88be4341af7cb2e4871c6c2e7b077 data/c/tags/item/rolled_thread_rods/ancient_metal.json
 4b1754c039b56c55370cafee49cb7437635c8459 data/c/tags/item/rolled_thread_rods/antimony.json
+a5e0b997df0343a05e7a4dfa1f1d4f9ae97db7d4 data/c/tags/item/rolled_thread_rods/arcane_metal.json
 82bff2a849a91e82e21116b00d0b212555b1b289 data/c/tags/item/rolled_thread_rods/babbitt.json
 904cb077dc81c5e0f4f91a44a4c9c9d4a1e3b77a data/c/tags/item/rolled_thread_rods/bell_metal.json
 3ef41f6be1100cbd2c001b8bbded9c9f886dab5b data/c/tags/item/rolled_thread_rods/beryllium.json
@@ -5378,6 +5410,7 @@ ca7229793c05e315a344eb2e4c8be344e39a6630 data/c/tags/item/round_balls/alnico.jso
 6ef08cc15429c6bdc0bba5776330354bd46f51ce data/c/tags/item/round_balls/ancient_metal.json
 16b09c1830a1e08cda2ef4928bf46eb0952d90f7 data/c/tags/item/round_balls/antimony.json
 7dd070c80031e48d84d7b0642eb0873007297f89 data/c/tags/item/round_balls/aramid.json
+86f621b05aa2b97305d6c5eef3fd6fa27ed5de6c data/c/tags/item/round_balls/arcane_metal.json
 a22b17a035ff0c5df563e31dc8fc6fc94531c2f2 data/c/tags/item/round_balls/babbitt.json
 ae685f087e55811394997c8794ea49418c99059e data/c/tags/item/round_balls/bakelite.json
 fb6fe10bfc691e2fc9552416971b0e93a2548324 data/c/tags/item/round_balls/bell_metal.json
@@ -5535,6 +5568,7 @@ d06750d99a37b3590b908c01fc0ccb58250d8707 data/c/tags/item/scraps/aluminium_foam.
 71454dc4a18af0b6a1147df23bd0a90900d166cf data/c/tags/item/scraps/amethyst_bronze.json
 cb0f9d87467ed30f78e37b5d6e79af05a674fa36 data/c/tags/item/scraps/ancient_metal.json
 93545cf05639813df63d9a374b5a6c68ea7144f4 data/c/tags/item/scraps/antimony.json
+1995ed477e9146d095d625fa76568233d16b7cb2 data/c/tags/item/scraps/arcane_metal.json
 e51243d8a6ecc3f49a73333f3790a3b91a471c25 data/c/tags/item/scraps/babbitt.json
 1e9a7d3e9887cba5179dd21f9859f77582180d0e data/c/tags/item/scraps/bell_metal.json
 f2e0462e8cac1beddd123860e57c72729ae73a88 data/c/tags/item/scraps/beryllium.json
@@ -5661,6 +5695,7 @@ dba5508f821d1b160f15a54d94b3903c38769ede data/c/tags/item/screws/alnico.json
 2dc4fa002c123ee73b2f5062cdb003268b4b189f data/c/tags/item/screws/amethyst_bronze.json
 c1c320059a51042df109eca51e570b8a92b9d812 data/c/tags/item/screws/ancient_metal.json
 0073de90344f0a28634d315191d283b2d7d63ede data/c/tags/item/screws/antimony.json
+81c9c7119ee3cde52410aac4d10610196de2fca3 data/c/tags/item/screws/arcane_metal.json
 51621293c39b5bf3c8533aaefb4499a16110c0bc data/c/tags/item/screws/babbitt.json
 1b4bdf6f47fa6ef287c98fc996363c9e8436dec7 data/c/tags/item/screws/bell_metal.json
 aa258f374d3f7f5d058191f9596426d93c76c896 data/c/tags/item/screws/beryllium.json
@@ -5859,6 +5894,7 @@ d76f26922e0e1d1d9b8ee14d2c377166563dd752 data/c/tags/item/storage_blocks/ancient
 74d21536eb1b9f9f11f60396abd3132f93d46a6e data/c/tags/item/storage_blocks/andesite.json
 3312887ce179e85ccf64439f8e87c9b2811910ec data/c/tags/item/storage_blocks/antimony.json
 4a5c07442ee1edd17d69b3af30a52fecfa80feb4 data/c/tags/item/storage_blocks/aramid.json
+6524ac0ce0de3ad56a9f91d1688cbd17be9460b3 data/c/tags/item/storage_blocks/arcane_metal.json
 2b54528151810c7d840e8e2217e9bef99235d14a data/c/tags/item/storage_blocks/babbitt.json
 c8a20e42cf75059a4222148fffd48487b970fc75 data/c/tags/item/storage_blocks/bakelite.json
 49c2d42c0fafa3570301c02035d293d81f43f0a0 data/c/tags/item/storage_blocks/bamboo.json
@@ -6130,6 +6166,7 @@ cbc58e24e374856ad14cd669a2f9bfef4a331cf9 data/c/tags/item/swage_blocks/aluminium
 1679ebad05e43a2a1e462013d118d3a7991d50cf data/c/tags/item/swage_blocks/amethyst_bronze.json
 7a007ea3010c410110c75742432b1f88307f395c data/c/tags/item/swage_blocks/ancient_metal.json
 b0d5293f142c99033a2cf9d208a06b7c47ec70bc data/c/tags/item/swage_blocks/antimony.json
+9dd0e8fabf346a846157663d79f386a915845352 data/c/tags/item/swage_blocks/arcane_metal.json
 c6e7fc26352679ce56f69cd27a9e157e3b6e8e30 data/c/tags/item/swage_blocks/archwood.json
 6a82fb8718fa69b1a95373a16f5b3cfbb9eb5699 data/c/tags/item/swage_blocks/babbitt.json
 78001e5810184481d7d3a577a237c973db7473f5 data/c/tags/item/swage_blocks/bell_metal.json
@@ -6297,6 +6334,7 @@ b47798bb534479d2919474e44f81b8af8d5f83e9 data/c/tags/item/swarfs/aluminium_foam.
 051a97b7f95b5b4c9823d134f2688be20f76f25f data/c/tags/item/swarfs/amethyst_bronze.json
 8a487ac197a4bd1a4eefd4243510225631d23b7f data/c/tags/item/swarfs/ancient_metal.json
 75c178ecdbea8576656eb28d52a8b40d21a704b6 data/c/tags/item/swarfs/antimony.json
+96984ea7f2a060c29b8c64df9fb744dadefb8db9 data/c/tags/item/swarfs/arcane_metal.json
 de2a5817d10442ef60727fa019d09eee8f18d903 data/c/tags/item/swarfs/babbitt.json
 c2237de4c64145795a689ea05a54ff5900643575 data/c/tags/item/swarfs/bell_metal.json
 bd3b718223d3464997efd201aa43855b9db5e15c data/c/tags/item/swarfs/beryllium.json
@@ -6479,6 +6517,7 @@ dfbad29f9d4760e5c705defab70041a9960b5262 data/c/tags/item/turned_rods/aluminium_
 6ba8b767c41e334bbef7b9fa1aba34bb3cdf79ec data/c/tags/item/turned_rods/amethyst_bronze.json
 456d363c0a3f5a018dd80fce82512bff25e63f15 data/c/tags/item/turned_rods/ancient_metal.json
 6651432d4dbe8a568ab0a6bb49bc661ebaed1ae6 data/c/tags/item/turned_rods/antimony.json
+e91e8d385c61fcaf547935a6dbdca97f8eeef265 data/c/tags/item/turned_rods/arcane_metal.json
 c57cef9ffc7eccfa935723bf1662449cef0412a7 data/c/tags/item/turned_rods/babbitt.json
 9caacf591300d62f27c661b42e09d4e2afaa7945 data/c/tags/item/turned_rods/bell_metal.json
 62ecd91f8917f17ef9447def1658ed33428f6e01 data/c/tags/item/turned_rods/beryllium.json
@@ -6606,6 +6645,7 @@ da63557125d74e3fae26fe3cdb589e3cebe5a633 data/c/tags/item/welding_rods/alnico.js
 374ce75195490c78aeedc6110efa16e5de30f91b data/c/tags/item/welding_rods/amethyst_bronze.json
 b30a45cceaec89187d380a1c0e41aeb13f7c8b07 data/c/tags/item/welding_rods/ancient_metal.json
 07d2bdf1e111e15cbf17b1feca7facbd3feee67f data/c/tags/item/welding_rods/antimony.json
+c507df06dff8642e37751a3d9d1b465ae6c0f2db data/c/tags/item/welding_rods/arcane_metal.json
 72430bb51232c8ebb1f52876817211a29b84a6bd data/c/tags/item/welding_rods/babbitt.json
 868916ece29d8e502f1353b8952657b1a3c37862 data/c/tags/item/welding_rods/bell_metal.json
 fe8592bdc7a44d7ac1293deab19044bf3ff7ee77 data/c/tags/item/welding_rods/beryllium.json
@@ -6755,6 +6795,7 @@ d4031c4f23ce07b78ef238886845ebb39ef173f9 data/c/tags/item/wires/aluminium_lead.j
 90f3f910f8a6f64248569310b215d6c590bd4ac6 data/c/tags/item/wires/amethyst_bronze.json
 9b969b7da93094bae57ee5becfcc76f29903ecf7 data/c/tags/item/wires/ancient_metal.json
 f426f0939f7f2e2c304bce927496dfa75fcd93bd data/c/tags/item/wires/antimony.json
+a07ab91067760097e9cbae57817d2708ec364fd2 data/c/tags/item/wires/arcane_metal.json
 33c2614a296d9e0750bf2fdf1853c82aa79666d5 data/c/tags/item/wires/babbitt.json
 9c35c4500f748fca752c5481ed98f694734966d4 data/c/tags/item/wires/bell_metal.json
 9eac57736bf04b716759acabfe4e9ea21641f50a data/c/tags/item/wires/beryllium.json

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-03T11:00:05.792060583	Recipes
+// 1.21.1	2026-12-04T09:43:54.697080109	Recipes
 4d4fb6e89055cd34069d8961c6973dcc52016e68 data/feedback/advancement/recipes/misc/alnico_block_from_ingot.json
 99ca1f5eb0717bd83dcab4d7d8ef2e80da342a07 data/feedback/advancement/recipes/misc/alnico_ingot_from_block.json
 d64bba0124555203037aac7ba3381853310705ae data/feedback/advancement/recipes/misc/alnico_ingot_from_nugget.json
@@ -34,6 +34,7 @@ a4a51e0ea4056d86942e68a40cf3c02633314fcf data/feedback/advancement/recipes/misc/
 6a26e0321449a38c5f87d53172640bf9b5319d88 data/feedback/advancement/recipes/misc/antimony_nugget_from_ingot.json
 43ae879facaccae194d0aa66b8b6ca4deb7af3b6 data/feedback/advancement/recipes/misc/aramid_block_from_ingot.json
 5c006e3603b2cef123e75054a9be4b159ebeb4d7 data/feedback/advancement/recipes/misc/aramid_ingot_from_block.json
+91dcee8a9ca60840824e15fb4c87dbc82a264ac7 data/feedback/advancement/recipes/misc/arcane_metal_machine_casing.json
 58b33d3531b4d546d560f5e47c3c4c08aa84651a data/feedback/advancement/recipes/misc/babbitt_block_from_ingot.json
 d2f72e2fbda388ebe14589ee205d4a9d6fb045e7 data/feedback/advancement/recipes/misc/babbitt_ingot_from_block.json
 3b53e098e5a1b7165e49e94f93c272bee135e98a data/feedback/advancement/recipes/misc/babbitt_ingot_from_nugget.json
@@ -641,6 +642,7 @@ a3dd6b6446d98225743a56a97c6ff7d5e317fd07 data/feedback/recipe/antimony_ingot_fro
 e43ca6b692677eda7fb6b241d4e9c3bbb6e76401 data/feedback/recipe/antimony_nugget_from_ingot.json
 847b72ebf3e8f6f1a56660c0d10a5ab9085f6431 data/feedback/recipe/aramid_block_from_ingot.json
 be0f1587d5c9729186d1f1be857b2c347d1a93c5 data/feedback/recipe/aramid_ingot_from_block.json
+61e344d557b4ed95bc4341ec574c16ef4e86ba70 data/feedback/recipe/arcane_metal_machine_casing.json
 d42dc2479660abdf1b5ae6042d613a8607c479a1 data/feedback/recipe/babbitt_block_from_ingot.json
 e78bed943974b24f8f2145fb667edd921820ad69 data/feedback/recipe/babbitt_ingot_from_block.json
 c7159258307103fd618e45706445258ccf6e09ea data/feedback/recipe/babbitt_ingot_from_nugget.json

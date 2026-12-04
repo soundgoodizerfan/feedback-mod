@@ -490,6 +490,12 @@
         "aspect": "thaumaturge:metallum"
       }
     ],
+    "feedback:arcane_metal_machine_casing": [
+      {
+        "amount": 46,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
     "feedback:aura_sensor": [
       {
         "amount": 5,

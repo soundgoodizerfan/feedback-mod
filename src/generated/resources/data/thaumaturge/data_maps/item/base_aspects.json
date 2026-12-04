@@ -3866,6 +3866,244 @@
         "aspect": "thaumaturge:perditio"
       }
     ],
+    "feedback:arcane_metal_birdshot": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_block": [
+      {
+        "amount": 52,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_bullet": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_case": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_coil_spring": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_coin": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_cut_machine_bolt": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_cut_screw": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_cut_thread_rod": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_draw_plate": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_drilled_plate": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_dust": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:arcane_metal_fine_wire": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_flat_nose_bullet": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_flechette": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_foil": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_grip": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_ground_ingot": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_hollow_point_bullet": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_hoop": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_large_shot": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_machine_bolt": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_nugget": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_pipe": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_plate": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_pointed_bullet": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_rivet": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_rod": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_rolled_machine_bolt": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_rolled_screw": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_rolled_thread_rod": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_round_ball": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_scrap": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_screw": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_swage_block": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_swarf": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_turned_rod": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_welding_rod": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
+    "feedback:arcane_metal_wire": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
+      }
+    ],
     "feedback:arcane_spirit_crystal_plate": [
       {
         "amount": 2,

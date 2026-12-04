@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-03T12:26:28.65395623	Tags for minecraft:block mod id feedback
+// 1.21.1	2026-12-04T09:43:54.6932838	Tags for minecraft:block mod id feedback
 5299fba2cf8a4d2241cff1374fa635c78187d415 data/c/tags/block/cobbles/deepslate.json
 e46c61e630c70c05b43ebfc298ed188210359830 data/c/tags/block/cobbles/stone.json
 ff5f6a7fd186e4aca55ed7b60721a78c9241c219 data/c/tags/block/deepslate_ores/alumina.json
@@ -121,6 +121,7 @@ e70ee28a3c5e950d89869f80d90835ae61242ca5 data/c/tags/block/machine_casings/alumi
 182b8e0aa25b896f41a3d3b6eba0971990e15da1 data/c/tags/block/machine_casings/amethyst_bronze.json
 74fda0fa3abc7ab85404178676076657775d4d33 data/c/tags/block/machine_casings/ancient_metal.json
 8ff08af2292778ebffa0233b3feb02debad5fcaf data/c/tags/block/machine_casings/antimony.json
+f0b3359fe0f1ef2a4daa39b6bb5743096977e53d data/c/tags/block/machine_casings/arcane_metal.json
 0b57ba50e5d280752b62531885b70656e53d2241 data/c/tags/block/machine_casings/babbitt.json
 cf8629b8d0c16a8b11eeaec7b04cc8daee7bd3a5 data/c/tags/block/machine_casings/bell_metal.json
 cb5c54e16653946625dd3a149b828c0f0dba5fe2 data/c/tags/block/machine_casings/beryllium.json
@@ -304,6 +305,7 @@ a6c79558fbc7d3ab9f3236712889c5ccfa764aca data/c/tags/block/pipes/amber.json
 4bf49d1c84757c450fe0a85b40bb36f2bf07375f data/c/tags/block/pipes/ancient_metal.json
 c673b84edbfbbec8c403c933781949ef7fa70534 data/c/tags/block/pipes/antimony.json
 268e721aeea789fd465f6166bbcbc92f4d2f5bfe data/c/tags/block/pipes/aramid.json
+b5f85340f8e3ed6484e7e263bc4b2360ed9938f3 data/c/tags/block/pipes/arcane_metal.json
 96296946a8db897db950680e7b8dc6dc2c92cbee data/c/tags/block/pipes/babbitt.json
 94d132d246dee354e4cd6fef4e7f97332238576c data/c/tags/block/pipes/bakelite.json
 80d9c41e184a74664aea9a68c0069d88a41ba501 data/c/tags/block/pipes/bell_metal.json
@@ -459,6 +461,7 @@ ea479b6935828ece76c68316722b04918a70fe0b data/c/tags/block/storage_blocks/alumin
 74d21536eb1b9f9f11f60396abd3132f93d46a6e data/c/tags/block/storage_blocks/andesite.json
 3312887ce179e85ccf64439f8e87c9b2811910ec data/c/tags/block/storage_blocks/antimony.json
 4a5c07442ee1edd17d69b3af30a52fecfa80feb4 data/c/tags/block/storage_blocks/aramid.json
+6524ac0ce0de3ad56a9f91d1688cbd17be9460b3 data/c/tags/block/storage_blocks/arcane_metal.json
 2b54528151810c7d840e8e2217e9bef99235d14a data/c/tags/block/storage_blocks/babbitt.json
 c8a20e42cf75059a4222148fffd48487b970fc75 data/c/tags/block/storage_blocks/bakelite.json
 49c2d42c0fafa3570301c02035d293d81f43f0a0 data/c/tags/block/storage_blocks/bamboo.json
@@ -648,13 +651,13 @@ f0e6e7fd112e766051ef90ca812d1f29e8e55368 data/c/tags/block/storage_blocks/vanadi
 350c36a1d855833cea93ab644457a37e66f2641b data/c/tags/block/storage_blocks/woods_metal.json
 89fa0cca950999bcaf5dd691cce2a22c56fe2f51 data/c/tags/block/storage_blocks/wrought_iron.json
 5d3ada3fbceaf4e9e91cdb9532b2abd36bcabd9d data/c/tags/block/storage_blocks/zinc.json
-144f3acc915296a958fe762ed1e0fd9e2c2ca0ef data/feedback/tags/block/instrument_carriers.json
-6c81cc5a5053ab8fc3b34f845c22b9a41d60d8bd data/feedback/tags/block/mineable/wrench.json
+68e0a80d29fb8f4c57b030b3b59b7eca6e29353a data/feedback/tags/block/instrument_carriers.json
+dc82c2958c3d88cbc92d438965a279cfdff91c3d data/feedback/tags/block/mineable/wrench.json
 8c6b63e6e4f6d43c8631cf64cc020c83b6a6f4f6 data/minecraft/tags/block/mineable/axe.json
 a45842e11a0f307ad8ba6b6b9af3cf1f17e5e45b data/minecraft/tags/block/mineable/hoe.json
-c33b95754223bbce14729afa86e62f394b923ffe data/minecraft/tags/block/mineable/pickaxe.json
+ae59909e9724dc288126ac5adeebaa6a079213cf data/minecraft/tags/block/mineable/pickaxe.json
 4235450e5097f0c7782fed14e4bbf531f356af41 data/minecraft/tags/block/mineable/shovel.json
 ae9427d3f6cf27d8eb095f5fa284df1b89372e2b data/minecraft/tags/block/needs_iron_tool.json
 a359b5f9f01dc39ccdf7fea3b2dd9113a12b64ac data/minecraft/tags/block/needs_stone_tool.json
-e815462b8fdc67d4f3ccfcbcee4495080904b637 data/thaumaturge/tags/block/portable_hole_blacklist.json
-e815462b8fdc67d4f3ccfcbcee4495080904b637 data/thaumaturge/tags/block/taint_conversion_immune.json
+bdfd802cd8667ab4adfc87adf0724c5e076bbb74 data/thaumaturge/tags/block/portable_hole_blacklist.json
+bdfd802cd8667ab4adfc87adf0724c5e076bbb74 data/thaumaturge/tags/block/taint_conversion_immune.json

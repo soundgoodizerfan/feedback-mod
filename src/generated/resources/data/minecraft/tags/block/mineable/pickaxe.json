@@ -37,6 +37,18 @@
     "feedback:antimony_pipe",
     "feedback:aramid_block",
     "feedback:aramid_pipe",
+    {
+      "id": "feedback:arcane_metal_block",
+      "required": false
+    },
+    {
+      "id": "feedback:arcane_metal_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:arcane_metal_pipe",
+      "required": false
+    },
     "feedback:argentite_deepslate_ore",
     "feedback:argentite_loose_rock",
     "feedback:argentite_ore",
@@ -1110,6 +1122,18 @@
     "feedback:aramid_pipe",
     "feedback:arc_head",
     "feedback:arc_hearth",
+    {
+      "id": "feedback:arcane_metal_block",
+      "required": false
+    },
+    {
+      "id": "feedback:arcane_metal_machine_casing",
+      "required": false
+    },
+    {
+      "id": "feedback:arcane_metal_pipe",
+      "required": false
+    },
     "feedback:argentite_deepslate_ore",
     "feedback:argentite_loose_rock",
     "feedback:argentite_ore",

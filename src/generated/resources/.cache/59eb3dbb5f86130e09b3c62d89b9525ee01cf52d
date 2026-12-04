@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-03T11:00:05.790493483	Loot Tables
+// 1.21.1	2026-12-04T09:43:54.695268693	Loot Tables
 3ec2d8235a145e9ecd4bc49404e31bff70407cfb data/feedback/loot_table/blocks/alnico_block.json
 c3147e5e6a14c6322e15c04660ca8dae1757d555 data/feedback/loot_table/blocks/alnico_machine_casing.json
 7ceaa2b8bfe1b647eb0a2c985f24c7b8138994b8 data/feedback/loot_table/blocks/alnico_pipe.json
@@ -27,6 +27,9 @@ dae291aabc398453cf98cc840594231ff9fc097d data/feedback/loot_table/blocks/antimon
 6726d989ac3933c4af08cc215f2a8859687de950 data/feedback/loot_table/blocks/antimony_pipe.json
 f360688d5ed0ff610f7c80dfafe39630cce24215 data/feedback/loot_table/blocks/aramid_block.json
 cf6e65909a3e124a8255b0c675dabe88b8aae930 data/feedback/loot_table/blocks/aramid_pipe.json
+cc8e5ab908a543caf3992e92a10e1764bcf223ca data/feedback/loot_table/blocks/arcane_metal_block.json
+cc34856b0233ada13ac14f15ee601aa51fc12448 data/feedback/loot_table/blocks/arcane_metal_machine_casing.json
+79e0c7310cb16c05b31a9d716b1d51284a21365e data/feedback/loot_table/blocks/arcane_metal_pipe.json
 8bb7354989c2b0fbbd5e045ca6bedf1ec19161cd data/feedback/loot_table/blocks/argentite_deepslate_ore.json
 d5fc1fcc3ff5956c2983e9d017f6ae4ce8df029e data/feedback/loot_table/blocks/argentite_loose_rock.json
 cca0683d98bf511ddddbdcf3172aa020b3a91fb2 data/feedback/loot_table/blocks/argentite_ore.json
