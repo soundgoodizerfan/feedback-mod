@@ -18,6 +18,10 @@
     "feedback:aramid_pipe",
     "feedback:arc_head",
     "feedback:arc_hearth",
+    {
+      "id": "feedback:arcane_metal_pipe",
+      "required": false
+    },
     "feedback:auto_engineer",
     "feedback:babbitt_pipe",
     "feedback:bakelite_pipe",
