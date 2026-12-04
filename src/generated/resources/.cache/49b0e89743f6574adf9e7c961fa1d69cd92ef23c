@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-04T09:43:54.668726424	Item Models: feedback
+// 1.21.1	2026-12-04T13:41:32.731487797	Item Models: feedback
 65f5ba7f72e4fca87b13d4ce890377b47b0160dd assets/feedback/models/item/acacia_grip.json
 1cbe171cef7392663517643cbe471f06b808ce0b assets/feedback/models/item/acacia_shaving.json
 bdd6f37e08e6beb846846632564935982271d353 assets/feedback/models/item/acacia_swage_block.json
@@ -3385,6 +3385,7 @@ cb609a2e9db394377824ac848138172c5bccbe29 assets/feedback/models/item/salmon_rod.
 94405843f6403f879bec90012bcb581772bbbf76 assets/feedback/models/item/sand_dust.json
 94405843f6403f879bec90012bcb581772bbbf76 assets/feedback/models/item/sandstone_dust.json
 261c86b92d63c259f06949eaf52e371f2deab1cf assets/feedback/models/item/sculk_plate.json
+261c86b92d63c259f06949eaf52e371f2deab1cf assets/feedback/models/item/sculk_shrieker_plate.json
 73e726da459876a2f12985c5cd3247f952c6eb88 assets/feedback/models/item/shakudo_birdshot.json
 49daa5676c97ca3e81e097077fcde704793d52a1 assets/feedback/models/item/shakudo_bullet.json
 ff79ab50270fe1b648f4bd4de325622d80debbc7 assets/feedback/models/item/shakudo_case.json
