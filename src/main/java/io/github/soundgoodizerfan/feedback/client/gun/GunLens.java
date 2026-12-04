@@ -7,10 +7,12 @@ import com.mojang.blaze3d.pipeline.TextureTarget;
 import com.mojang.blaze3d.platform.GlStateManager;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.weapon.GunItem;
+import io.github.soundgoodizerfan.feedback.weapon.GunTuning;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.util.Mth;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -42,6 +44,7 @@ public final class GunLens {
     private static TextureTarget target;
     private static boolean pass, fresh;
     private static double passFov;
+    private static int shade = 0xFFFFFFFF;
 
     private GunLens() {
     }
@@ -54,6 +57,16 @@ public final class GunLens {
     /** Whether the lens holds a frame of this aim. */
     static boolean ready() {
         return fresh && target != null;
+    }
+
+    /** The grey the lens image is multiplied by: full white while the scope passes enough light to fill the eye. */
+    static int shade() {
+        return shade;
+    }
+
+    private static float brightness(GunView v, int light) {
+        float pupil = Mth.lerp(light / 15f, GunTuning.GUN_SCOPE_PUPIL_DARK_MM, GunTuning.GUN_SCOPE_PUPIL_DAY_MM);
+        return Mth.clamp(v.optic().tubeMm() / v.optic().zoom() / pupil, GunTuning.GUN_SCOPE_DIM_FLOOR, 1f);
     }
 
     /** Whether the stack is a gun fitted with a scope. */
@@ -78,9 +91,12 @@ public final class GunLens {
             return;
         GunView v = GunView.of(held);
         passFov = Math.max(1.0, v.lensAngle() * gun.mechanism().sightZoom(held));
+        int light = mc.level.getMaxLocalRawBrightness(player.blockPosition());
+        int grey = Math.round(255 * brightness(v, light));
+        shade = 0xFF000000 | grey << 16 | grey << 8 | grey;
         if (!fresh)
-            Feedback.LOGGER.debug("Scope lens up: window {} deg, pass fov {} deg, screen fov {}", v.lensAngle(), passFov,
-                    mc.options.fov().get());
+            Feedback.LOGGER.debug("Scope lens up: window {} deg, pass fov {} deg, screen fov {}, tube {} mm, relief {} mm, light {}, shade {}",
+                    v.lensAngle(), passFov, mc.options.fov().get(), v.optic().tubeMm(), v.optic().reliefMm(), light, grey);
         draw(mc, event);
     }
 

@@ -21,6 +21,7 @@ import io.github.soundgoodizerfan.feedback.core.thermal.Incandescence;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.weapon.GunCondition;
+import io.github.soundgoodizerfan.feedback.weapon.GunTuning;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
@@ -51,9 +52,34 @@ import net.minecraft.world.item.ItemStack;
  */
 record GunView(GunLayout.Type type, String action, boolean slide, float len, float r, float bore, float len2, float r2,
                Map<String, Integer> colours, Map<String, String> variants, Map<String, Surface> surfaces, Map<String, ResourceLocation> woods, int glow,
-               MagazineSize mag, int rounds, boolean electric, Pulse pulse, float cell) {
+               MagazineSize mag, int rounds, boolean electric, Pulse pulse, float cell, Optic optic) {
 
     private static final int BARE = 0xFFB4B4B8;
+
+    /** A scope's measures: tube diameter and eye relief (mm), and its zoom. */
+    record Optic(float tubeMm, float reliefMm, float zoom) {
+        static final Optic REST = new Optic(32f, GunTuning.GUN_SCOPE_RELIEF_REF_MM, 2.5f);
+
+        static Optic of(ModularDesign design, ModularType type) {
+            ModularDesign.Part part = design.part("S");
+            ModularType.Role role = type.roles().get("S");
+            if (part == null || role == null || !role.variant(part).map(v -> v.name().equals("scope")).orElse(false))
+                return REST;
+            return new Optic(role.axis(part, "tube_diameter"), role.axis(part, "eye_relief"), role.axis(part, "zoom"));
+        }
+    }
+
+    /** A view with the scope at rest. */
+    GunView(GunLayout.Type type, String action, boolean slide, float len, float r, float bore, float len2, float r2,
+            Map<String, Integer> colours, Map<String, String> variants, Map<String, Surface> surfaces, Map<String, ResourceLocation> woods, int glow,
+            MagazineSize mag, int rounds, boolean electric, Pulse pulse, float cell) {
+        this(type, action, slide, len, r, bore, len2, r2, colours, variants, surfaces, woods, glow, mag, rounds, electric, pulse, cell, Optic.REST);
+    }
+
+    /** This view with a scope of these measures. */
+    GunView with(Optic o) {
+        return new GunView(type, action, slide, len, r, bore, len2, r2, colours, variants, surfaces, woods, glow, mag, rounds, electric, pulse, cell, o);
+    }
 
     /**
      * A pulse gun's seat as it looks now.
@@ -72,7 +98,7 @@ record GunView(GunLayout.Type type, String action, boolean slide, float len, flo
 
     /** This view with the seat shown as {@code p}: a preview animates the drum and the wheel this way. */
     GunView with(Pulse p) {
-        return new GunView(type, action, slide, len, r, bore, len2, r2, colours, variants, surfaces, woods, glow, mag, rounds, electric, p, cell);
+        return new GunView(type, action, slide, len, r, bore, len2, r2, colours, variants, surfaces, woods, glow, mag, rounds, electric, p, cell, optic);
     }
 
     /** What a part's material looks like on the surface, which picks its tile: grain only on wood, brushing only on metal. */
@@ -186,7 +212,7 @@ record GunView(GunLayout.Type type, String action, boolean slide, float len, flo
                         / (float) io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.EGUN_PUMP_MAX);
             Pulse pulse = new Pulse(angle % 360f, lit, io.github.soundgoodizerfan.feedback.modular.item.ModularElectricGun.heatFraction(stack, level),
                     design.colour(), charge, io.github.soundgoodizerfan.feedback.modular.item.ModularElectricGun.hot(stack));
-            return new GunView(kind, "none", false, eb[0], eb[1], eb[2], 0, 0, colours, variants, surfaces, woods, 0, null, 0, true, pulse, soc);
+            return new GunView(kind, "none", false, eb[0], eb[1], eb[2], 0, 0, colours, variants, surfaces, woods, 0, null, 0, true, pulse, soc).with(Optic.of(design, type));
         }
         if (tool != null) {
             // A launcher is drawn from its barrel; a caster from its tank (length: centimetres) and nozzle (bore: millimetres).
@@ -215,7 +241,8 @@ record GunView(GunLayout.Type type, String action, boolean slide, float len, flo
             b[2] = Math.min(b[2], b[1] - 0.125f);
         }
         float[] d = barrel(type, "D", design.part("D"));
-        return new GunView(kind, action, slide, b[0], b[1], b[2], d[0], d[1], colours, variants, surfaces, woods, glow, mag, rounds, false, null, -1f);
+        return new GunView(kind, action, slide, b[0], b[1], b[2], d[0], d[1], colours, variants, surfaces, woods, glow, mag, rounds, false, null, -1f)
+                .with(Optic.of(design, type));
     }
 
     /**
@@ -392,6 +419,16 @@ record GunView(GunLayout.Type type, String action, boolean slide, float len, flo
         return type == GunLayout.Type.HANDGUN ? 3f : 4.5f;
     }
 
+    /** The scope's size against its full-size drawing: what every width of it is multiplied by. */
+    float scopeSize() {
+        return optic.tubeMm() / GunTuning.GUN_SCOPE_TUBE_REF_MM;
+    }
+
+    /** The height of a scope's axis: its eyepiece clears the receiver by an eighth of a pixel. */
+    float scopeAxis() {
+        return top() + 0.125f + 0.875f * scopeSize();
+    }
+
     /** The scope lens's plane: inside the eyepiece, a half pixel from its front. */
     float lensZ() {
         return opticZ() - 0.5f + scopeLength() + 0.5f;
@@ -399,7 +436,7 @@ record GunView(GunLayout.Type type, String action, boolean slide, float len, flo
 
     /** Half the width of the lens window, pixels. */
     float lensHalf() {
-        return 0.75f;
+        return 0.75f * scopeSize();
     }
 
     /** The angle the lens window spans from the eye, degrees: the field of view a zoom of 1 would show in it. */
@@ -421,7 +458,7 @@ record GunView(GunLayout.Type type, String action, boolean slide, float len, flo
     float[] eye() {
         float z;
         if (has("S"))
-            z = variant("S").equals("scope") ? opticZ() - 0.5f + scopeLength() + 1f + 1.5f : opticZ() + 3.5f;
+            z = variant("S").equals("scope") ? lensZ() + 2f * optic.reliefMm() / GunTuning.GUN_SCOPE_RELIEF_REF_MM : opticZ() + 3.5f;
         else if (type == GunLayout.Type.HANDGUN)
             z = openFrame() ? 3.5f : 3.5f;
         else
@@ -432,7 +469,7 @@ record GunView(GunLayout.Type type, String action, boolean slide, float len, flo
     /** The height of the line of sight above the bore: what aiming lines up with the middle of the screen. */
     float sightLine() {
         if (has("S"))
-            return variant("S").equals("scope") ? top() + 1f : top() + 0.75f;
+            return variant("S").equals("scope") ? scopeAxis() : top() + 0.75f;
         if (type == GunLayout.Type.HANDGUN)
             return openFrame() ? top() + 0.0625f : top() + 0.1875f;
         return top() + 0.25f;

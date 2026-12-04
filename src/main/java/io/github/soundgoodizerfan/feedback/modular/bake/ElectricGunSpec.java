@@ -53,6 +53,7 @@ import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
  * @param gauge      whether a heat gauge is fitted.
  * @param sight      whether a sight is fitted.
  * @param sightFov   the field a scope closes the view to when aimed (its zoom axis through its lens); 1 for any other sight.
+ * @param scopeRaise what a scope's tube and eye relief multiply the time to bring the sight up by; 1 for any other sight.
  * @param bank       levels of charge attuned on the seat: a seat that holds more charge sends a bigger pulse.
  *  * @param limitTu    the barrel temperature (Tu) the governor holds the gun under (its heat reads 1): the lower of where a bare hand is burned and the barrel material's service temperature.
  * @param serviceTu  the barrel material's service temperature (a constant for one that states none): past it a shot wears the gun.
@@ -73,7 +74,7 @@ import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, float barrelLoss, float seatAmp, float seatDensity,
                               int dielectric, VoltageBand band, float barrelMass, int maxCells, float heatMult, float report,
                               float heatGain, float shed, float spreadMult, float darkAt, float darkCut, Governor governor,
-                              boolean holdCharge, boolean pump, int beams, boolean fork, boolean zoom, boolean gauge, boolean sight, float sightFov, int bank, float limitTu, float serviceTu,
+                              boolean holdCharge, boolean pump, int beams, boolean fork, boolean zoom, boolean gauge, boolean sight, float sightFov, float scopeRaise, int bank, float limitTu, float serviceTu,
                               float sense, float zoomGain, float pumpGain, float pumpLever, float holdGain, float gaugeRes,
                               boolean coherence, float lining, boolean malefic, float shuntTicks, boolean lead, float leadAmp, float leadLength,
                               float pileReturn, float sinkK, float gripFriction, float lensPass, float seatSize, float tetherLoss) {
@@ -144,7 +145,7 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
         float heatMult = 1f, report = 1f, heatGain = 1f, shed = 1f, spreadMult = 1f, darkAt = 0f, darkCut = 0f;
         Governor governor = Governor.NONE;
         boolean hold = false, pump = false, fork = false, zoom = false, gauge = false, sight = false;
-        float sightFov = 1f;
+        float sightFov = 1f, scopeRaise = 1f;
         int bank = 0;
         float sense = 1f, zoomGain = 1f, pumpGain = 1f, pumpLever = 1f, holdGain = 1f, gaugeRes = 1f;
         boolean coherence = false, malefic = false, lead = false;
@@ -308,7 +309,10 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
                     if ("scope".equals(role.variant(p).map(ModularType.Variant::name).orElse(""))) {
                         Material lens = ModularBake.slotMaterial(role, p, "lens", materials);
                         float lensLoss = lens == null ? 0f : lens.separation().reflectivity().orElse(ModularTuning.LENS_DEFAULT_LOSS);
-                        sightFov = io.github.soundgoodizerfan.feedback.weapon.GunSpec.Sight.scope(role.axis(p, "zoom"), 1f - lensLoss).fov();
+                        var scope = io.github.soundgoodizerfan.feedback.weapon.GunSpec.Sight.scope(role.axis(p, "zoom"), 1f - lensLoss,
+                                role.axis(p, "tube_diameter"), role.axis(p, "eye_relief"));
+                        sightFov = scope.fov();
+                        scopeRaise = scope.raiseMs() / (float) GunTuning.GUN_SIGHT_MS_SCOPE;
                     }
                     spreadMult *= role.variant(p).map(x -> x.params().getOrDefault("spread_mult", 1f)).orElse(1f);
                 }
@@ -335,7 +339,7 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
         if (!barrel || !receiver || !trigger || seat == null || bore <= 0 || length <= 0 || seatAmp <= 0)
             return Optional.empty();
         ElectricGunSpec spec = new ElectricGunSpec(seat, tier, bore, length, loss, seatAmp, seatDensity, dielectric, band, mass, maxCells,
-                heatMult, report, heatGain, shed, spreadMult, darkAt, darkCut, governor, hold, pump, beams, fork, zoom, gauge, sight, sightFov, bank, limitTu, serviceTu, sense, zoomGain, pumpGain, pumpLever, holdGain, gaugeRes,
+                heatMult, report, heatGain, shed, spreadMult, darkAt, darkCut, governor, hold, pump, beams, fork, zoom, gauge, sight, sightFov, scopeRaise, bank, limitTu, serviceTu, sense, zoomGain, pumpGain, pumpLever, holdGain, gaugeRes,
                 coherence, lining, malefic, shuntTicks, lead, leadAmp, leadLength,
                 seat == Seat.THERMOPILE ? Math.min(ModularTuning.EGUN_PILE_CAP * tier / 3f, pileGap * ModularTuning.EGUN_PILE_RETURN_PER_UV) : 0f, sinkK, gripFriction, lensPass, seatSize, tetherLoss);
         return fault(design, type) == null ? Optional.of(spec) : Optional.empty();

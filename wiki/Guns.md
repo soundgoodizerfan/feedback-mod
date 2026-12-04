@@ -165,7 +165,7 @@ Gunpowder burns slowly and a short barrel wastes most of it, which is why a shor
 | --- | --- | --- | --- |
 | Iron | 85% | 0.12 s | none |
 | Reflex | 80% | 0.15 s | 1 plate |
-| Scope | its zoom of 1.5 to 6 times, less through a less clear lens; in the lens window only | 0.3 s | 2 plates |
+| Scope | its [zoom](Gun_Parts.md#scopes), less through a less clear lens; in the lens window only | about 0.16 to 0.38 s, by tube diameter and eye relief (about 0.3 s at the defaults) | 2 plates |
 | Rangefinder | as a reflex | as a reflex | 1 plate |
 | Laser sight | as a reflex | as a reflex | 1 plate |
 

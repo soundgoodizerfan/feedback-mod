@@ -291,6 +291,20 @@ public final class GunTuning {
 
     public static final int GUN_SIGHT_MS_IRON = 120, GUN_SIGHT_MS_REFLEX = 150, GUN_SIGHT_MS_SCOPE = 300;
 
+    /**
+     * A scope's two measures (axes {@code tube_diameter} and {@code eye_relief}, mm). A tube of the reference diameter is drawn at
+     * full model size, and the reference relief holds the eye at the reference distance behind the lens. The time to bring a scope
+     * up runs from the narrow factor to the wide one across the two diameters, times {@code (reference relief / relief) ^ power}.
+     */
+    public static final float GUN_SCOPE_TUBE_REF_MM = 40f, GUN_SCOPE_TUBE_NARROW_MM = 20f, GUN_SCOPE_TUBE_WIDE_MM = 46f,
+            GUN_SCOPE_RAISE_NARROW = 0.8f, GUN_SCOPE_RAISE_WIDE = 1.15f, GUN_SCOPE_RELIEF_REF_MM = 80f, GUN_SCOPE_RAISE_RELIEF_POWER = 0.75f;
+
+    /**
+     * A scope's light: the beam reaching the eye is tube diameter over zoom (mm), and the lens image dims by the share of the eye's
+     * pupil it fails to fill, the pupil going from the day width to the dark one with the light round the wielder, never below the floor.
+     */
+    public static final float GUN_SCOPE_PUPIL_DAY_MM = 3f, GUN_SCOPE_PUPIL_DARK_MM = 7f, GUN_SCOPE_DIM_FLOOR = 0.25f;
+
 
     // --- Blends, payloads (spec 3.6). Placeholders. ---------------------------
 

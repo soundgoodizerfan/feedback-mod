@@ -15,7 +15,7 @@ Shaped and assembled like a [gun](Gun_Parts.md), out of the same receiver, trigg
 | **Trigger group** | as a gun's | Required. A flexible metal widens the spread. |
 | **Grip** | as a gun's | The same four shapes. Its friction (the wrap's, if one is fitted) scales the kick, as on a gun. |
 | **Stock** | as a gun's | Fixed, skeleton or folding: steadier aim, by its core and pad materials. |
-| **Sight** | as a gun's | A reflex sight or a scope (a frame and a lens you choose, with a zoom axis from 1.5 to 6), and a lit reticle (a speck of luminous mineral in a ring of iron) that cuts spread in the dark. |
+| **Sight** | as a gun's | A reflex sight or a [scope](Gun_Parts.md#scopes) (a frame and a lens you choose, with the same zoom, tube diameter and eye relief axes as on a gun), and a lit reticle (a speck of luminous mineral in a ring of iron) that cuts spread in the dark. |
 
 ### Power tier
 

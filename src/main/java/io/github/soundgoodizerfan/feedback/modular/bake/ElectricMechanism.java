@@ -349,7 +349,8 @@ public final class ElectricMechanism implements GunMechanism {
 
     @Override
     public int raiseMs(ItemStack gun) {
-        return 250;
+        ElectricGunSpec spec = ModularElectricGun.specOf(gun);
+        return Math.round(250 * (spec == null ? 1f : spec.scopeRaise()));
     }
 
     /** The fire mode the seat allows for the one set: the set one if the seat has it, else the seat's first. */
