@@ -191,7 +191,7 @@ public final class Measured {
         Map<String, Float> stamped = new HashMap<>(of(item));
         stamped.putAll(read);
         item.set(FModular.MEASURED.get(), stamped);
-        Feedback.LOGGER.debug("measure: {} printed {} on {}", kind, read, item);
+        Feedback.LOGGER.info("measure: {} printed {} on {}", kind, read, item);
         level.playSound(null, player.blockPosition(), net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK.value(),
                 net.minecraft.sounds.SoundSource.PLAYERS, 0.6f, 1.6f);
         if (player instanceof net.minecraft.server.level.ServerPlayer sp)
