@@ -3,6 +3,7 @@
 package io.github.soundgoodizerfan.feedback.client.bench;
 
 import io.github.soundgoodizerfan.feedback.core.unit.VoltageBand;
+import io.github.soundgoodizerfan.feedback.Feedback;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -46,6 +47,11 @@ import io.github.soundgoodizerfan.feedback.client.gui.SkinPopup;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -74,7 +80,7 @@ import net.minecraft.world.item.ItemStack;
  * <li><b>Figures</b> (bottom right): one bar per figure and per quantity a family gives (words as text rows) with a tick for the first drawing; the arrow says it
  * has moved. Shift prints the figure. Hovering a row lights the parts that changed it ({@link #traceFor}).
  * Hovering a swatch, a shape or a part with a material in hand shows the would-be figures as a ghost mark.
- * Pinned drafts (up to three, this session) add their own coloured tick to every bar.</li>
+ * Pinned drafts (up to three) add their own coloured tick to every bar.</li>
  * </ul>
  * Layout, icons and predictions are worked out when an edit is made ({@link #refresh}), never per frame.
  */
@@ -159,7 +165,7 @@ public final class BlueprintBoard {
     }
 
     /** Everything about an edit that can be put back: a pinned draft. */
-    private record Draft(int type, int form, Set<String> extras, Map<String, Integer> sizes, Map<String, Integer> shape,
+    private record Draft(ResourceLocation type, int form, Set<String> extras, Map<String, Integer> sizes, Map<String, Integer> shape,
                          Map<String, ResourceLocation> material, Edge edge, String selected, Map<String, Float> axes, boolean fine) {
     }
 
@@ -294,6 +300,11 @@ public final class BlueprintBoard {
     private final Map<String, Long> flashes = new HashMap<>();
     private long stampAt;
     private final List<Pin> pins = new ArrayList<>();
+    /** Where this board is kept between openings ({@link BlueprintDrafts}): this world's file, dishes apart from the rest. */
+    private final java.nio.file.Path draftFile = BlueprintDrafts.here();
+    private final String bucket;
+    /** A saved sheet whose type is not offered yet (the treatises held arrive after the screen opens); null once it is back or drawn over. */
+    private CompoundTag pendingSheet;
 
     // --- hover, set every frame in renderBg ------------------------------------------------------
     private int hoverLink = -1, hoverNode = -1, hoverSwatch = -1, hoverShape = -1, hoverKind = -1, hoverRow = -1, hoverChip = -1, hoverDrawer = -1, hoverFault = -1;
@@ -323,6 +334,8 @@ public final class BlueprintBoard {
         cutTypes();
         arrange();
         selectType(0);
+        bucket = host.foodOnly() ? "food" : "general";
+        recall();
         refresh();
     }
 
@@ -349,6 +362,11 @@ public final class BlueprintBoard {
             drawerScroll = Mth.clamp(drawerScroll, 0, Math.max(0, types.size() - drawerSlots));
         } else
             selectType(0);
+        if (pendingSheet != null && applySheet(pendingSheet)) {
+            pendingSheet = null;
+            refresh();
+            build();
+        }
     }
 
     /** Puts the board's top-left at (x, y) on the screen. */
@@ -1758,6 +1776,7 @@ public final class BlueprintBoard {
 
     /** Makes the board's controls (again after any edit that changes which are needed). */
     public void build() {
+        remember();
         widgets.clear();
         widgetAt.clear();
         searchBox = null;
@@ -1793,7 +1812,10 @@ public final class BlueprintBoard {
         // A pulse gun's beam colour: a swatch and a hex entry at the canvas's top right.
         if (t != null && t.family() == ModularType.Family.ELECTRIC_GUN)
             picker = widgetAdd(new ColourPicker(skin, font, ox + canvas.x() + canvas.w() - 82, oy + canvas.y() + 4, 78,
-                    Component.translatable("gui.feedback.blueprint_table.beam_colour"), () -> colour, v -> colour = v));
+                    Component.translatable("gui.feedback.blueprint_table.beam_colour"), () -> colour, v -> {
+                    colour = v;
+                    remember();
+                }));
         // A type a cell hosts may be drawn as a fine build: a quarter of the parts, placed only in finespace.
         if (t != null && finable())
             widgetAdd(GuiStyle.toggle(skin, Component.translatable("gui.feedback.blueprint_table.fine"), () -> fine, b -> change(() -> fine = !fine),
@@ -1902,29 +1924,153 @@ public final class BlueprintBoard {
     // --- drafts -----------------------------------------------------------------------------------
 
     private Draft capture() {
-        return new Draft(type, form, Set.copyOf(extras), Map.copyOf(sizes), Map.copyOf(shape), Map.copyOf(matId), edge, selected, Map.copyOf(axisVals), fine);
+        return new Draft(types.get(type), form, Set.copyOf(extras), Map.copyOf(sizes), Map.copyOf(shape), Map.copyOf(matId), edge, selected, Map.copyOf(axisVals), fine);
     }
 
     private void restore(Draft d) {
-        change(() -> {
-            selectType(d.type());
-            form = d.form();
-            extras.addAll(d.extras());
-            sizes.putAll(d.sizes());
-            shape.putAll(d.shape());
-            matId.putAll(d.material());
-            axisVals.putAll(d.axes());
-            edge = d.edge();
-            fine = d.fine();
-            selected = d.selected();
-            refit = true;
-        });
+        if (!types.contains(d.type())) {
+            skin.cue(GuiSkin.Cue.REJECT);
+            return;
+        }
+        change(() -> apply(d));
+    }
+
+    private void apply(Draft d) {
+        selectType(types.indexOf(d.type()));
+        form = d.form();
+        extras.addAll(d.extras());
+        sizes.putAll(d.sizes());
+        shape.putAll(d.shape());
+        matId.putAll(d.material());
+        axisVals.putAll(d.axes());
+        edge = d.edge();
+        fine = d.fine();
+        selected = d.selected();
+        refit = true;
+    }
+
+    // --- kept between openings --------------------------------------------------------------------
+
+    /** Notes the sheet, the pins and the paper last opened, for the next board opened in this world. */
+    private void remember() {
+        if (types.isEmpty())
+            return;
+        CompoundTag board = new CompoundTag();
+        if (pendingSheet != null)
+            board.put("sheet", pendingSheet);
+        else {
+            CompoundTag sheet = save(capture());
+            sheet.putInt("colour", colour);
+            board.put("sheet", sheet);
+        }
+        ListTag list = new ListTag();
+        for (Pin pin : pins)
+            ModularDesign.CODEC.encodeStart(ops(), pin.design()).resultOrPartial(Feedback.LOGGER::warn).ifPresent(design -> {
+                CompoundTag t = save(pin.draft());
+                t.put("design", design);
+                list.add(t);
+            });
+        board.put("pins", list);
+        if (!lastPaper.isEmpty())
+            board.put("paper", lastPaper.save(registries()));
+        BlueprintDrafts.put(draftFile, bucket, board);
+    }
+
+    private void recall() {
+        CompoundTag board = BlueprintDrafts.get(draftFile, bucket);
+        if (board.isEmpty())
+            return;
+        for (Tag tag : board.getList("pins", Tag.TAG_COMPOUND)) {
+            CompoundTag t = (CompoundTag) tag;
+            Draft draft = load(t);
+            if (draft == null || pins.size() >= MAX_PINS)
+                continue;
+            ModularDesign.CODEC.parse(ops(), t.get("design")).resultOrPartial(Feedback.LOGGER::warn)
+                    .ifPresent(design -> ToolDesigns.predict(design, ModularTypes.known(), ClientMaterials.get())
+                            .ifPresent(f -> pins.add(new Pin(draft, f, design))));
+        }
+        if (board.contains("paper"))
+            lastPaper = ItemStack.parseOptional(registries(), board.getCompound("paper"));
+        CompoundTag sheet = board.getCompound("sheet");
+        if (!sheet.isEmpty() && !applySheet(sheet))
+            pendingSheet = sheet;
+        Feedback.LOGGER.debug("Blueprint board '{}' recalled: {} pins, sheet {} {}", bucket, pins.size(), sheet.getString("type"),
+                pendingSheet == null ? "restored" : "waiting for its type");
+    }
+
+    /** Puts a saved sheet back; false while its type is not offered. */
+    private boolean applySheet(CompoundTag sheet) {
+        Draft d = load(sheet);
+        if (d == null || !types.contains(d.type()))
+            return false;
+        apply(d);
+        colour = sheet.getInt("colour");
+        dirty();
+        return true;
+    }
+
+    private static net.minecraft.core.HolderLookup.Provider registries() {
+        return net.minecraft.client.Minecraft.getInstance().level.registryAccess();
+    }
+
+    private static com.mojang.serialization.DynamicOps<Tag> ops() {
+        return registries().createSerializationContext(NbtOps.INSTANCE);
+    }
+
+    private static CompoundTag save(Draft d) {
+        CompoundTag t = new CompoundTag();
+        t.putString("type", d.type().toString());
+        t.putInt("form", d.form());
+        ListTag extra = new ListTag();
+        d.extras().stream().sorted().forEach(e -> extra.add(StringTag.valueOf(e)));
+        t.put("extras", extra);
+        t.put("sizes", saveMap(d.sizes(), (m, k, v) -> m.putInt(k, v)));
+        t.put("shape", saveMap(d.shape(), (m, k, v) -> m.putInt(k, v)));
+        t.put("material", saveMap(d.material(), (m, k, v) -> m.putString(k, v.toString())));
+        t.put("axes", saveMap(d.axes(), (m, k, v) -> m.putFloat(k, v)));
+        t.putString("edge", d.edge().getSerializedName());
+        if (d.selected() != null)
+            t.putString("selected", d.selected());
+        t.putBoolean("fine", d.fine());
+        return t;
+    }
+
+    private interface Put<V> {
+        void put(CompoundTag into, String key, V value);
+    }
+
+    private static <V> CompoundTag saveMap(Map<String, V> map, Put<V> put) {
+        CompoundTag t = new CompoundTag();
+        map.forEach((k, v) -> put.put(t, k, v));
+        return t;
+    }
+
+    private static <V> Map<String, V> loadMap(CompoundTag t, java.util.function.BiFunction<CompoundTag, String, V> get) {
+        Map<String, V> out = new HashMap<>();
+        for (String k : t.getAllKeys())
+            out.put(k, get.apply(t, k));
+        return out;
+    }
+
+    private static Draft load(CompoundTag t) {
+        ResourceLocation type = ResourceLocation.tryParse(t.getString("type"));
+        if (type == null || t.getString("type").isEmpty())
+            return null;
+        Set<String> extra = new LinkedHashSet<>();
+        t.getList("extras", Tag.TAG_STRING).forEach(e -> extra.add(e.getAsString()));
+        Map<String, ResourceLocation> material = loadMap(t.getCompound("material"), (m, k) -> ResourceLocation.parse(m.getString(k)));
+        Edge edge = java.util.Arrays.stream(Edge.values()).filter(e -> e.getSerializedName().equals(t.getString("edge")))
+                .findFirst().orElse(Edge.STANDARD);
+        return new Draft(type, t.getInt("form"), extra, loadMap(t.getCompound("sizes"), CompoundTag::getInt),
+                loadMap(t.getCompound("shape"), CompoundTag::getInt), material, edge,
+                t.contains("selected") ? t.getString("selected") : null, loadMap(t.getCompound("axes"), CompoundTag::getFloat), t.getBoolean("fine"));
     }
 
     /** Make an edit and rebuild the sheet; if it changed which part is selected, the sample meant another part, so it goes back to the player. */
     private void change(Runnable edit) {
         String before = String.valueOf(sel());
         int type0 = type;
+        pendingSheet = null;
         edit.run();
         dirty(); // the edit may have changed what sel() reads just below
         if (type != type0 || !before.equals(String.valueOf(sel()))) {
@@ -2209,6 +2355,7 @@ public final class BlueprintBoard {
         if (ItemStack.isSameItemSameComponents(paper, lastPaper))
             return;
         ModularDesign design = ModularStacks.design(paper);
+        lastPaper = paper.copy();
         if (design != null) {
             List<ModularDesign> variants = paper.getOrDefault(FModular.VARIANTS.get(), List.of());
             change(() -> {
@@ -2222,7 +2369,6 @@ public final class BlueprintBoard {
                 open(design);
             });
         }
-        lastPaper = paper.copy();
     }
 
     // --- steps: the Prep Table's recipe screen drives the board's model without drawing the board --------------
@@ -2983,7 +3129,7 @@ public final class BlueprintBoard {
                 g.fill(rx, ry, rx + 1, ry + 9, skin.ink());
             }
             for (int p = 0; p < pins.size(); p++)
-                if (pins.get(p).draft().type() == type) {
+                if (pins.get(p).draft().type().equals(types.get(type))) {
                     Float pv = row.fig() != null ? Float.valueOf(pins.get(p).figures().get(row.fig())) : pinUsesOf(pins.get(p)).get(id);
                     if (pv == null)
                         continue;

@@ -81,10 +81,14 @@ Put a cartridge in the **test round slot** (bottom row, between the sample slot 
 
 A round the gun cannot fire shows the reason in red: a shot charge in a rifled bore, a bore that does not chamber the round, or a round the gun cannot take.
 
+## Saved board
+
+The board keeps the drawing on the sheet (type, parts, materials, shapes and color) and its pinned drafts when you close it, including after restarting the game. Your own game saves them, separately for each world or server; the table block does not hold them. Every Blueprint Table and the Computer's [Blueprint app](#blueprint-app-disk) open the same saved board. The [Prep Table's Recipe tab](Prep_Table.md#recipe-tab) saves its own.
+
 ## Printing and copying
 
 - **Print** (bottom right) turns paper in the paper slot into a **Blueprint** with the design, its figures and the pinned drafts.
-- **Reopening.** Put a Blueprint back in the paper slot to draw on it again; its pins return.
+- **Reopening.** Put a Blueprint in the paper slot to draw on it again. It opens on the sheet, and its pinned drafts replace the ones on the board.
 - **Copy.** Put a blueprint in the **source slot** and blank paper in the paper slot, then press **Copy**. The paper becomes a copy and the original stays. Copying needs no treatise.
 - **Title.** Text in the title field prints on the blueprint with **Designed by** and your name. Copies keep both. An item made to the drawing takes the title as its name and carries the credit; an item that departs from the drawing carries no credit.
 - Closing the table returns the paper, source blueprint, samples and test round.
