@@ -2,10 +2,6 @@
   "values": [
     "minecraft:wind_charge",
     {
-      "id": "irons_spellbooks:evocation_magic",
-      "required": false
-    },
-    {
       "id": "goety:wind_blast",
       "required": false
     },
