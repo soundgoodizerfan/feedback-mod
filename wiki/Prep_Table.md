@@ -29,11 +29,11 @@ Cooked and raw foods both go in; a food goes in as it is, with whatever you have
 | Dish | Container | Made from | Holds | Eating time | Foods |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Bowl Dish** | Ceramic Bowl | 3 bricks or clay balls | 0.6 L (up to 12 hunger) | 2.4 s | base, main, side |
-| **Bowl Dish** with a Ceramic Plate (a plate dish) | Ceramic Plate | 2 bricks or clay balls | 0.9 L (up to 18 hunger) | 3.3 s | base, main, side |
+| **Bowl Dish** with a Ceramic Plate (a plate dish) | Ceramic Plate | 4 bricks or clay balls | 0.9 L (up to 18 hunger) | 3.3 s | base, main, side |
 | **Skewer** | Wooden Skewer | 1 stick | 0.2 L (up to 4 hunger) | 1.2 s | main, side (no base) |
 | **Wrap** | a baked Flatbread | [dough](Dough.md) | 0.5 L (up to 10 hunger) | 2.1 s | main, side (no base) |
 
-A **crock** is a deep lidded pot of clay: a bowl dish made in one holds 1.4 times as much and its lid keeps the soup in, so a stew stays moist and does not slop. A **shish skewer** is the ordinary long skewer. A **satay stick** is a short thin stick that holds half as much: a bite or two of meat, quick to cook.
+A **crock** is a deep lidded pot of clay that takes 4 bricks or clay balls: a bowl dish made in one holds 1.4 times as much and its lid keeps the soup in, so a stew stays moist and does not slop. A **shish skewer** is the ordinary long skewer. A **satay stick** is a short thin stick that holds half as much: a bite or two of meat, quick to cook.
 
 The table names the dish ("Making: ...") for the type you picked; a container of another type makes nothing. A wrap's container is a food, not a shaped part: put a baked **Flatbread** in a slot (it counts as food for the dish, so a raw flatbread dough feeds almost nothing). A plate is the big meal you cannot eat in a hurry; a skewer is a bite you can eat mid-fight. Every dish needs a main food. It is named from what is in it: *Beef and Potato Bowl with Honey*, *Beef and Carrot Plate*, *Beef Skewer*.
 
