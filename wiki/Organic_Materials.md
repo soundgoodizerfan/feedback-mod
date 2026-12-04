@@ -28,7 +28,10 @@ Sorted by name. **Hardness** is in St, **density** is Mu per mB, and temperature
 | Paper | 0.5 | 0.8 |
 | Slime | 0.5 | 1.1 |
 | Straw | 0.5 | 0.1 |
+| Wither Bone | 7 | 1.9 |
 | Wool | 0.5 | 1.31 |
+
+**Wither Bone** is the wither skeleton skull. It is toxic.
 
 ## Woods
 
