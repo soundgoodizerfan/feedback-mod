@@ -1,7 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "feedback:item/modular/grey/part_rail",
-    "layer1": "feedback:item/modular/grey/part_rail"
+    "layer0": "feedback:item/modular/curio/head_ornament_0",
+    "layer1": "feedback:item/modular/curio/head_ornament_1"
   }
 }

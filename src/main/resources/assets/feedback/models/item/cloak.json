@@ -1,9 +1,9 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "feedback:item/modular/grey/part_cheesecloth_bag",
-    "layer1": "feedback:item/modular/grey/part_metal_bolts",
-    "layer2": "feedback:item/modular/grey/part_metal_bolts",
-    "layer3": "feedback:item/modular/grey/part_metal_bolts"
+    "layer0": "feedback:item/modular/curio/cloak_0",
+    "layer1": "feedback:item/modular/curio/cloak_1",
+    "layer2": "feedback:item/modular/curio/cloak_2",
+    "layer3": "feedback:item/modular/curio/cloak_3"
   }
 }

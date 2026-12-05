@@ -1,9 +1,9 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "feedback:item/modular/grey/part_chainlinks",
-    "layer1": "feedback:item/modular/grey/xp_crystal",
-    "layer2": "feedback:item/modular/grey/xp_crystal",
-    "layer3": "feedback:item/modular/grey/xp_crystal"
+    "layer0": "feedback:item/modular/curio/pendant_0",
+    "layer1": "feedback:item/modular/curio/pendant_1",
+    "layer2": "feedback:item/modular/curio/pendant_2",
+    "layer3": "feedback:item/modular/curio/pendant_3"
   }
 }

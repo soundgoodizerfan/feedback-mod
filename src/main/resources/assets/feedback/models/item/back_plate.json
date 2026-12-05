@@ -1,8 +1,8 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "feedback:item/modular/grey/part_metal_plate_heavy_cladding",
-    "layer1": "feedback:item/modular/grey/part_rope",
-    "layer2": "feedback:item/modular/grey/part_rope"
+    "layer0": "feedback:item/modular/curio/back_plate_0",
+    "layer1": "feedback:item/modular/curio/back_plate_1",
+    "layer2": "feedback:item/modular/curio/back_plate_2"
   }
 }
