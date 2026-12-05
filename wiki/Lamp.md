@@ -28,4 +28,4 @@ See [Electricity](Electricity.md#under-and-over) for how machines take too much 
 
 ## Attunements
 
-**Gleam** on the filament gives its light on less current; **Murk** runs it cooler so it burns out later. **Ward** and **Mend** handle overvoltage wear. See the [Enchanting Table](Enchanting_Table.md#on-a-machine) page.
+**Gleam** on the filament gives its light on less current; **Shade** runs it cooler so it lasts longer. **Ward** and **Mend** handle overvoltage wear. See the [Enchanting Table](Enchanting_Table.md#on-a-machine) page.

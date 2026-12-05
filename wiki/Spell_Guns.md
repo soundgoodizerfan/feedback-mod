@@ -38,10 +38,10 @@ The bullet's material sets the spell's **strength** and the most it can **carry*
 | Iron's Nature; Goety Geomancy; Ars Earth | Loam |
 | Goety Wind; Ars Air | Zephyr |
 | Iron's Holy; Goety Wild | Anima |
-| Iron's Blood; Goety Necromancy | Eidolon |
+| Iron's Blood; Goety Necromancy; Ars Necromancy | Eidolon |
 | Goety Abyss; Ars Water | Brine |
-| Iron's Ender and Eldritch; Goety Void and Ill; other schools | Moros |
-| Iron's Evocation; [Nuclear](Nuclear_Magic.md), including the nuclear foci | Thelema |
+| Iron's Eldritch; Goety Void | Moros |
+| Iron's Evocation and Ender; Goety Ill; [Nuclear](Nuclear_Magic.md), including the nuclear foci; any other school and any spell with no school | Thelema |
 
 Evocation and Nuclear count a material's Thelema differently, in a bullet and in [staff](Staff.md#casting) and [spellbook](Spellbook.md#covers) school power:
 

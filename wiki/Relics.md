@@ -36,11 +36,11 @@ What each blade holds of the seven [attunement elements](Enchanting_Table.md#ele
 
 | Material | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Moros |
 |---|---|---|---|---|---|---|---|
-| Holy Sword blade | 37/13 | 25/25 | 25/25 | 25/25 | 25/25 | 55/10 | 25/25 |
-| Flaming Sword blade | 55/10 | 25/25 | 37/13 | 25/25 | 25/25 | 25/25 | 25/25 |
-| Lightning Sword blade | 25/25 | 25/25 | 25/25 | 37/13 | 55/10 | 25/25 | 25/25 |
-| Candy Cane Sword blade | 10/40 | 46/10 | 25/25 | 25/25 | 25/25 | 37/13 | 25/25 |
-| Enchanter's Sword blade | 37/13 | 25/25 | 25/25 | 25/25 | 25/25 | 55/10 | 25/25 |
+| Holy Sword blade | 37/15 | 25/25 | 25/25 | 25/25 | 25/25 | 55/0 | 25/25 |
+| Flaming Sword blade | 55/0 | 25/25 | 37/15 | 25/25 | 25/25 | 25/25 | 25/25 |
+| Lightning Sword blade | 25/25 | 25/25 | 25/25 | 37/15 | 55/0 | 25/25 | 25/25 |
+| Candy Cane Sword blade | 12/40 | 46/8 | 25/25 | 25/25 | 25/25 | 37/15 | 25/25 |
+| Enchanter's Sword blade | 37/15 | 25/25 | 25/25 | 25/25 | 25/25 | 55/0 | 25/25 |
 
 ## Mending and scrap
 

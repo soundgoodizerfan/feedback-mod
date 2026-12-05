@@ -35,4 +35,4 @@ The hammer is cheap, gentle and adjustable, and needs a linkage and attention. T
 
 ## Attunements
 
-A seated head takes **Mend**, **Echo**, **Lag**, **Wager**, **Pack**, **Lone**, **Piezo**, **Gauge**, **Hunger**, **Famine** and **Recall** as well, which change each stroke or act on the crew around the machine. See the [Enchanting Table](Enchanting_Table.md#on-a-machine) page.
+A seated head takes **Mend**, **Echo**, **Lag**, **Wager**, **Pack**, **Lone**, **Piezo**, **Motor**, **Gauge**, **Hedge**, **Hunger**, **Famine** and **Recall** as well, which change each stroke or act on the crew around the machine. See the [Enchanting Table](Enchanting_Table.md#on-a-machine) page.

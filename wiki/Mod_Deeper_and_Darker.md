@@ -20,5 +20,5 @@ What a part of each holds of the seven [attunement elements](Enchanting_Table.md
 
 | Material | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Moros |
 |---|---|---|---|---|---|---|---|
-| Resonarium | 17/33 | 25/25 | 34/16 | 33/18 | 40/10 | 18/33 | 25/25 |
-| Soul Crystal | 16/34 | 25/25 | 26/24 | 25/25 | 10/45 | 10/55 | 10/40 |
+| Resonarium | 18/33 | 25/25 | 34/18 | 33/18 | 40/12 | 18/33 | 25/25 |
+| Soul Crystal | 18/34 | 25/25 | 26/24 | 25/25 | 8/45 | 0/55 | 12/40 |

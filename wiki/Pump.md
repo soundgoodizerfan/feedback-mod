@@ -48,4 +48,4 @@ If there's nowhere for the fluid to go in front, it doesn't pump.
 
 ## Attunements
 
-**Ward** and **Mend** on the impeller or volute handle the wear a pump takes from running dry or against a closed line; a worn pump moves less. **Edge** makes the impeller move more per turn and take more to turn, **Spread** the reverse; **Pull** lifts higher, **Slip** drives through liquid with less load. **Bloom** or **Reap** on the impeller tends crops beside it, and **Ring** or **Hush** on it makes or silences vibrations. See the [Enchanting Table](Enchanting_Table.md#on-a-machine) page.
+**Ward** and **Mend** on the impeller or volute handle the wear a pump takes from running dry or against a closed line; a worn pump moves less. **Edge** makes the impeller move more per turn and take more to turn, **Blunt** the reverse; **Pull** lifts higher; **Tide** drives through liquid with less load and **Bead** with more. **Bloom** or **Reap** on the impeller tends crops beside it, and **Ring** or **Hush** on it makes or silences vibrations. See the [Enchanting Table](Enchanting_Table.md#on-a-machine) page.

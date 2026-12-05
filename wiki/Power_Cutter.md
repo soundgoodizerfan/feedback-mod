@@ -70,4 +70,4 @@ A worn head cuts slower and keeps cutting. See [Hazards](Hazards.md).
 
 ## Attunements
 
-A cutting head takes **Ward** and **Mend** against its misuse wear, **Edge** to cut faster and **Spread** to cut slower, and **Bane**, **Kin** or **Mark** on the creatures around the saw. See the [Enchanting Table](Enchanting_Table.md#on-a-machine) page.
+A cutting head takes **Ward** and **Mend** against its misuse wear, **Edge** to cut faster and **Blunt** to cut slower, **Fury** to cut deeper and load the saw more and **Temper** the reverse, **Felling** to bring down the logs joined to a cut log and **Prune** to take one, and **Bane**, **Kin** or **Mark** on the creatures around the saw. See the [Enchanting Table](Enchanting_Table.md#on-a-machine) page.

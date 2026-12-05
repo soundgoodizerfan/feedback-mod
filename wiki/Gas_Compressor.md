@@ -47,4 +47,4 @@ Read the line with a [Pressure Gauge](Instruments.md#pressure-gauge).
 
 ## Attunements
 
-**Edge** on the rotor moves more per turn and takes more to turn; **Spread** the reverse. **Heat** runs the rotor hotter, **Cold** and **Tide** cooler. **Ward** and **Mend** handle surge wear. See the [Enchanting Table](Enchanting_Table.md#on-a-machine) page.
+**Edge** on the rotor moves more per turn and takes more to turn; **Blunt** the reverse. **Heat** runs the rotor hotter, **Cold** and **Tide** cooler. **Ward** and **Mend** handle surge wear. See the [Enchanting Table](Enchanting_Table.md#on-a-machine) page.
