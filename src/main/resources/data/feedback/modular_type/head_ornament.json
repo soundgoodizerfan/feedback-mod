@@ -1,5 +1,6 @@
 {
   "family": "ornament",
+  "hide_absent": true,
   "measures": {
     "show": [
       "durability",
