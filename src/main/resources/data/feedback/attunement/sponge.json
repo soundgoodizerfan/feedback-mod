@@ -20,16 +20,16 @@
   },
   "mirror": {
     "head": {
-      "kind": "shed"
+      "kind": "fluid_shed"
     },
     "tip": {
-      "kind": "shed"
+      "kind": "fluid_shed"
     },
     "plate": {
-      "kind": "shed"
+      "kind": "fluid_shed"
     },
     "body": {
-      "kind": "shed"
+      "kind": "fluid_shed"
     }
   },
   "books": [],

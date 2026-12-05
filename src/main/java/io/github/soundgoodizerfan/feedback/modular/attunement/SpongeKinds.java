@@ -79,7 +79,7 @@ public final class SpongeKinds {
                 drink(level, BlockPos.containing(player.getEyePosition()));
         }
         if (player.tickCount % SWEEP_EVERY == 0) {
-            int shed = Math.min(SHED_MOST, level(player, "shed"));
+            int shed = Math.min(SHED_MOST, level(player, "fluid_shed"));
             if (shed > 0) {
                 BlockPos at = player.blockPosition();
                 for (int dx = -shed; dx <= shed; dx++)
@@ -109,7 +109,7 @@ public final class SpongeKinds {
         for (Iterator<Map.Entry<BlockPos, Held>> it = held.entrySet().iterator(); it.hasNext();) {
             Map.Entry<BlockPos, Held> e = it.next();
             Player owner = level.getPlayerByUUID(e.getValue().owner());
-            int shed = owner == null ? 0 : carrying.computeIfAbsent(owner.getUUID(), k -> Math.min(SHED_MOST, level(owner, "shed")));
+            int shed = owner == null ? 0 : carrying.computeIfAbsent(owner.getUUID(), k -> Math.min(SHED_MOST, level(owner, "fluid_shed")));
             double reach = shed + 2.0;
             if (shed > 0 && owner.distanceToSqr(e.getKey().getX() + 0.5, e.getKey().getY() + 0.5, e.getKey().getZ() + 0.5) <= reach * reach)
                 continue;
