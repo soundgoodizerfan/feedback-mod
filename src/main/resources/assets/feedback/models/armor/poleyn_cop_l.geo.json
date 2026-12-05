@@ -1,0 +1,130 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.poleyn_cop_l",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "left_leg",
+     "pivot": [
+      1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        0.5,
+        4.5,
+        -3.75
+       ],
+       "size": [
+        3.25,
+        3.5,
+        1.25
+       ],
+       "uv": [
+        8,
+        0
+       ],
+       "tone": 1.12,
+       "accent": "rim",
+       "surface": "plate",
+       "hand": "x_poleyn_cop_r_0",
+       "mirror": true,
+       "grow": 0.0,
+       "texels": [
+        3,
+        3,
+        1
+       ]
+      },
+      {
+       "origin": [
+        1.25,
+        5.25,
+        -4.5
+       ],
+       "size": [
+        1.75,
+        2,
+        0.75
+       ],
+       "uv": [
+        24,
+        0
+       ],
+       "tone": 1.2,
+       "accent": "all",
+       "surface": "plate",
+       "hand": "x_poleyn_cop_r_1",
+       "mirror": true,
+       "grow": 0.0,
+       "texels": [
+        1,
+        2,
+        1
+       ]
+      },
+      {
+       "origin": [
+        4.23,
+        4.98,
+        -2.52
+       ],
+       "size": [
+        1.04,
+        2.54,
+        3.54
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "tone": 0.95,
+       "surface": "plate",
+       "hand": "x_poleyn_cop_r_2",
+       "mirror": true,
+       "grow": 0.02,
+       "texels": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "origin": [
+        0.5,
+        9,
+        -3.25
+       ],
+       "size": [
+        4.25,
+        2.5,
+        0.75
+       ],
+       "uv": [
+        16,
+        0
+       ],
+       "accent": "hem",
+       "surface": "banded",
+       "hand": "x_poleyn_cop_r_3",
+       "mirror": true,
+       "grow": 0.0,
+       "texels": [
+        3,
+        2,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

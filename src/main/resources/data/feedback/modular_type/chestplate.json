@@ -37,6 +37,9 @@
         "armour",
         "mass"
       ],
+      "A": [
+        "mass"
+      ],
       "T": [
         "armour",
         "durability"
@@ -147,6 +150,24 @@
             "params": {
               "pierce": 1.1
             }
+          },
+          {
+            "name": "robe",
+            "rhythm": "t..t..tt..t.",
+            "mass": 0.8,
+            "section": 0.75
+          },
+          {
+            "name": "mantle",
+            "rhythm": "t.t...t.t.hh",
+            "mass": 0.75,
+            "section": 0.85
+          },
+          {
+            "name": "tabard",
+            "rhythm": "tt...tt...t.",
+            "mass": 0.65,
+            "section": 0.75
           }
         ],
         "traits": []
@@ -375,6 +396,18 @@
       "traits": [
         "strength>=strong"
       ]
+    },
+    "A": {
+      "name": "accent",
+      "forms": [
+        "@cord",
+        "@skin",
+        "nugget",
+        "ingot"
+      ],
+      "litres": 0.008,
+      "layer": 3,
+      "traits": []
     }
   },
   "patterns": [

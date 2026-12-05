@@ -1,0 +1,76 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.fold_foot_l",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "left_leg",
+     "pivot": [
+      1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        0.1999999999999993,
+        -0.25,
+        -4.25
+       ],
+       "size": [
+        4.9,
+        1.25,
+        7.5
+       ],
+       "uv": [
+        20,
+        0
+       ],
+       "tone": 0.5,
+       "surface": "hidebound",
+       "hand": "x_fold_foot_r_0",
+       "mirror": true,
+       "grow": 0.0,
+       "texels": [
+        4,
+        1,
+        6
+       ]
+      },
+      {
+       "origin": [
+        0.75,
+        1,
+        -4
+       ],
+       "size": [
+        3.75,
+        1.75,
+        1
+       ],
+       "uv": [
+        40,
+        0
+       ],
+       "tone": 0.95,
+       "surface": "hidebound",
+       "hand": "x_fold_foot_r_1",
+       "mirror": true,
+       "grow": 0.0,
+       "texels": [
+        3,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -3,8 +3,8 @@
 package io.github.soundgoodizerfan.feedback.modular.item;
 
 import java.util.List;
+import java.util.function.BiFunction;
 import java.util.function.Consumer;
-import java.util.function.Function;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -29,8 +29,8 @@ import net.minecraft.world.item.ArmorItem;
 /** A piece of armour; what it gives is on the stack, not in the material vanilla wants it constructed with. */
 public class ModularArmor extends net.minecraft.world.item.ArmorItem implements Modular {
 
-    /** The texture of a worn piece's own sheet, or null; the client's armour drawing sets it. */
-    public static Function<ItemStack, ResourceLocation> wornSheet = stack -> null;
+    /** The texture a worn piece draws a layer from, or null for the layer's own; the client's armour drawing sets it. */
+    public static BiFunction<ItemStack, String, ResourceLocation> wornTexture = (stack, layer) -> null;
 
     public ModularArmor(ArmorItem.Type type, Item.Properties properties) {
         super(FModular.ARMOUR_MATERIAL, type, properties);
@@ -40,7 +40,7 @@ public class ModularArmor extends net.minecraft.world.item.ArmorItem implements 
     @Nullable
     public ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, ArmorMaterial.Layer layer,
             boolean innerModel) {
-        return layer.texture(innerModel).getPath().contains(FModular.ARMOUR_SHEET_LAYER) ? wornSheet.apply(stack) : null;
+        return wornTexture.apply(stack, layer.texture(innerModel).getPath());
     }
 
     @Override

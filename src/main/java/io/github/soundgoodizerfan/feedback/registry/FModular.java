@@ -219,22 +219,25 @@ public final class FModular {
     public static final DeferredRegister<net.minecraft.world.item.ArmorMaterial> ARMOUR_MATERIALS =
             DeferredRegister.create(Registries.ARMOR_MATERIAL, Feedback.MOD_ID);
 
-    /** The armour layer whose texture {@code ModularArmor} swaps for a worn variant's own sheet. */
-    public static final String ARMOUR_SHEET_LAYER = "modular_sheet";
+    /** The armour layers whose textures a worn variant swaps for its own: shell, extras' sheet and the accent overlay of each. */
+    public static final String ARMOUR_SHELL_LAYER = "modular", ARMOUR_SHEET_LAYER = "modular_sheet",
+            ARMOUR_ACCENT_LAYER = "modular_accent", ARMOUR_ACCENT_SHEET_LAYER = "modular_accent_sheet";
 
     /**
      * The one armour material vanilla's armour class insists on. Everything it would say -- defence,
-     * toughness, how it enchants -- is on the stack, so this says nothing; its four dyeable layers
-     * are the sprite every piece is drawn in, the sheet its extra cubes are drawn in, the layer a variant
-     * with a sheet of its own swaps its texture into, and the stud overlay.
+     * toughness, how it enchants -- is on the stack, so this says nothing; its six dyeable layers
+     * are the variant's shell sheet, the sheet fitted extras are drawn in, the variant's own extras' sheet,
+     * the stud overlay, and the accent overlays of the shell and of the variant's extras.
      */
     public static final DeferredHolder<net.minecraft.world.item.ArmorMaterial, net.minecraft.world.item.ArmorMaterial> ARMOUR_MATERIAL =
             ARMOUR_MATERIALS.register("modular", () -> new net.minecraft.world.item.ArmorMaterial(java.util.Map.of(), 1,
                     net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_IRON, () -> net.minecraft.world.item.crafting.Ingredient.EMPTY,
-                    java.util.List.of(new net.minecraft.world.item.ArmorMaterial.Layer(Feedback.id("modular"), "", true),
+                    java.util.List.of(new net.minecraft.world.item.ArmorMaterial.Layer(Feedback.id(ARMOUR_SHELL_LAYER), "", true),
                             new net.minecraft.world.item.ArmorMaterial.Layer(Feedback.id("modular_gear"), "", true),
                             new net.minecraft.world.item.ArmorMaterial.Layer(Feedback.id(ARMOUR_SHEET_LAYER), "", true),
-                            new net.minecraft.world.item.ArmorMaterial.Layer(Feedback.id("modular_studs"), "", true)), 0f, 0f));
+                            new net.minecraft.world.item.ArmorMaterial.Layer(Feedback.id("modular_studs"), "", true),
+                            new net.minecraft.world.item.ArmorMaterial.Layer(Feedback.id(ARMOUR_ACCENT_LAYER), "", true),
+                            new net.minecraft.world.item.ArmorMaterial.Layer(Feedback.id(ARMOUR_ACCENT_SHEET_LAYER), "", true)), 0f, 0f));
 
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.modular.item.ModularArmor> HELMET = ITEMS.register("helmet",
             () -> new io.github.soundgoodizerfan.feedback.modular.item.ModularArmor(net.minecraft.world.item.ArmorItem.Type.HELMET, ModularStacks.properties()));

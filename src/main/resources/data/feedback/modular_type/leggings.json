@@ -36,6 +36,9 @@
         "armour",
         "mass"
       ],
+      "A": [
+        "mass"
+      ],
       "T": [
         "armour",
         "durability"
@@ -120,6 +123,18 @@
             "rhythm": "t.t.t.tt.t.t",
             "mass": 0.8,
             "section": 0.8
+          },
+          {
+            "name": "sash_trousers",
+            "rhythm": "t..t.t..t..t",
+            "mass": 0.65,
+            "section": 0.75
+          },
+          {
+            "name": "long_skirt",
+            "rhythm": "t...tt...tt.",
+            "mass": 0.85,
+            "section": 0.75
           }
         ],
         "base": "plain_leggings",
@@ -316,6 +331,18 @@
       "traits": [
         "strength>=strong"
       ]
+    },
+    "A": {
+      "name": "accent",
+      "forms": [
+        "@cord",
+        "@skin",
+        "nugget",
+        "ingot"
+      ],
+      "litres": 0.008,
+      "layer": 3,
+      "traits": []
     }
   },
   "patterns": [

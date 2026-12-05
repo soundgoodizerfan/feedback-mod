@@ -1,0 +1,50 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.round_brim",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -7,
+        27.75,
+        -7
+       ],
+       "size": [
+        14,
+        1,
+        14
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "tone": 0.92,
+       "accent": "rim",
+       "surface": "plate",
+       "hand": "x_round_brim_0",
+       "grow": 0.0,
+       "texels": [
+        11,
+        1,
+        11
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

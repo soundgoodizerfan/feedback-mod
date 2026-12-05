@@ -92,6 +92,7 @@ public final class GearGeo {
     private static List<Rule> rules = List.of();
     private static Map<String, String> sheets = Map.of();
     private static Map<String, List<String>> bare = Map.of();
+    private static Map<String, List<String>> shells = Map.of();
     private static ModelPart outerRoot, innerRoot;
     private static int generation;
 
@@ -131,6 +132,17 @@ public final class GearGeo {
         return name == null ? null : Feedback.id("textures/models/armor/" + name + ".png");
     }
 
+    /** The sheet vanilla's cubes wear on a slot's plate variant, or null for the plain plate sprite. */
+    static ResourceLocation shell(String slot, String variant) {
+        return shells.getOrDefault(slot, List.of()).contains(variant)
+                ? Feedback.id("textures/models/armor/modular_shell_" + variant + ".png") : null;
+    }
+
+    /** A variant sheet's accent overlay, or null for no sheet. */
+    static ResourceLocation accent(ResourceLocation sheet) {
+        return sheet == null ? null : sheet.withPath(path -> path.replace(".png", "_accent.png"));
+    }
+
     /** Whether a slot's plate variant is drawn by its extras alone, with no armour shell under them. */
     static boolean bare(String slot, String variant) {
         return bare.getOrDefault(slot, List.of()).contains(variant);
@@ -144,7 +156,7 @@ public final class GearGeo {
     @SubscribeEvent
     public static void registerReload(RegisterClientReloadListenersEvent event) {
         event.registerReloadListener((ResourceManagerReloadListener) GearGeo::load);
-        ModularArmor.wornSheet = GearModels::sheet;
+        ModularArmor.wornTexture = GearModels::texture;
     }
 
     private static void load(ResourceManager rm) {
@@ -170,6 +182,7 @@ public final class GearGeo {
             rules = List.of();
             sheets = Map.of();
             bare = Map.of();
+            shells = Map.of();
         }
         outerRoot = layer(false).bakeRoot();
         innerRoot = layer(true).bakeRoot();
@@ -281,6 +294,10 @@ public final class GearGeo {
         for (var e : json.getAsJsonObject("bare").entrySet())
             shellless.put(e.getKey(), names(e.getValue()));
         bare = shellless;
+        Map<String, List<String>> sheeted = new HashMap<>();
+        for (var e : json.getAsJsonObject("shells").entrySet())
+            sheeted.put(e.getKey(), names(e.getValue()));
+        shells = sheeted;
         List<Rule> r = new ArrayList<>();
         for (JsonElement el : json.getAsJsonArray("fit")) {
             JsonObject o = el.getAsJsonObject();

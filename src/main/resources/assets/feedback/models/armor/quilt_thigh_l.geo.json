@@ -1,0 +1,51 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.quilt_thigh_l",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "left_leg",
+     "pivot": [
+      1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        0.34999999999999964,
+        8,
+        -3.25
+       ],
+       "size": [
+        4.9,
+        4.25,
+        6.5
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "tone": 1.03,
+       "accent": "hem",
+       "surface": "quilt",
+       "hand": "x_quilt_thigh_r_0",
+       "mirror": true,
+       "grow": 0.0,
+       "texels": [
+        4,
+        3,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

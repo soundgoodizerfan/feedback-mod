@@ -1,0 +1,85 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.sabaton_ankle_r",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "right_leg",
+     "pivot": [
+      -1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.33,
+        4.42,
+        -3.33
+       ],
+       "size": [
+        5.16,
+        1.41,
+        6.66
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "accent": "rim",
+       "surface": "plate",
+       "hand": "x_sabaton_ankle_r_0",
+       "grow": 0.08,
+       "texels": [
+        4,
+        1,
+        5
+       ]
+      },
+      {
+       "origin": [
+        -5.75,
+        4.5,
+        -2.25
+       ],
+       "size": [
+        0.75,
+        2,
+        4.5
+       ],
+       "uv": [
+        18,
+        0
+       ],
+       "tone": 1.08,
+       "accent": "rim",
+       "surface": "plate",
+       "hand": "x_sabaton_ankle_r_1",
+       "pivot": [
+        -5.25,
+        4.5,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        -9
+       ],
+       "grow": 0.0,
+       "texels": [
+        1,
+        2,
+        4
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

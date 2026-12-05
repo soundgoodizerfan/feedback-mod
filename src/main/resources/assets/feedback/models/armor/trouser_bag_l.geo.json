@@ -1,0 +1,77 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.trouser_bag_l",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "left_leg",
+     "pivot": [
+      1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        0.20000000000000018,
+        4,
+        -3.25
+       ],
+       "size": [
+        5.3,
+        5.25,
+        6.5
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "tone": 1.02,
+       "surface": "cloth",
+       "hand": "x_trouser_bag_r_0",
+       "mirror": true,
+       "grow": 0.0,
+       "texels": [
+        4,
+        4,
+        5
+       ]
+      },
+      {
+       "origin": [
+        0.48,
+        2.73,
+        -2.77
+       ],
+       "size": [
+        4.44,
+        1.29,
+        5.54
+       ],
+       "uv": [
+        0,
+        9
+       ],
+       "tone": 0.75,
+       "accent": "all",
+       "surface": "cloth",
+       "hand": "x_trouser_bag_r_1",
+       "mirror": true,
+       "grow": 0.02,
+       "texels": [
+        4,
+        1,
+        4
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

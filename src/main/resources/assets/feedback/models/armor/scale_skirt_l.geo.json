@@ -1,0 +1,77 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.scale_skirt_l",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "left_leg",
+     "pivot": [
+      1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        0.06,
+        9.46,
+        -3.54
+       ],
+       "size": [
+        5.23,
+        2.83,
+        7.08
+       ],
+       "uv": [
+        22,
+        0
+       ],
+       "accent": "hem",
+       "surface": "scale",
+       "hand": "x_scale_skirt_r_0",
+       "mirror": true,
+       "grow": 0.04,
+       "texels": [
+        4,
+        2,
+        6
+       ]
+      },
+      {
+       "origin": [
+        -0.0,
+        7.4,
+        -3.35
+       ],
+       "size": [
+        5.1,
+        2.45,
+        6.7
+       ],
+       "uv": [
+        42,
+        0
+       ],
+       "tone": 0.9,
+       "accent": "hem",
+       "surface": "scale",
+       "hand": "x_scale_skirt_r_1",
+       "mirror": true,
+       "grow": 0.1,
+       "texels": [
+        4,
+        2,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

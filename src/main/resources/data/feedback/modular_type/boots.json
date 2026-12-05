@@ -34,6 +34,9 @@
         "armour",
         "mass"
       ],
+      "A": [
+        "mass"
+      ],
       "T": [
         "armour",
         "durability"
@@ -111,6 +114,18 @@
             "rhythm": "t.t..t.t..tt",
             "mass": 0.7,
             "section": 0.7
+          },
+          {
+            "name": "folded_boot",
+            "rhythm": "t.t.t..t..hh",
+            "mass": 0.8,
+            "section": 0.8
+          },
+          {
+            "name": "sandals",
+            "rhythm": "t....t....t.",
+            "mass": 0.45,
+            "section": 0.6
           }
         ],
         "base": "plain_boots",
@@ -325,6 +340,18 @@
       "traits": [
         "strength>=strong"
       ]
+    },
+    "A": {
+      "name": "accent",
+      "forms": [
+        "@cord",
+        "@skin",
+        "nugget",
+        "ingot"
+      ],
+      "litres": 0.006,
+      "layer": 3,
+      "traits": []
     }
   },
   "patterns": [

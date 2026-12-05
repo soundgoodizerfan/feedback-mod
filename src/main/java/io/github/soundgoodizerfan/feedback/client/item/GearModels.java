@@ -21,6 +21,7 @@ import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.Model;
@@ -39,20 +40,23 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
  * Worn modular armour on vanilla's own armour cubes (the same humanoid mesh, so it moves, sneaks and swings as vanilla's
  * does) with extra cubes for the plate's variant and for each fitted role. The extras are Blockbench geo files and the table a
  * JSON beside them ({@link GearGeo}); every extra rides vanilla parts, so nothing here animates by itself. The armour material
- * has four layers: vanilla's cubes in the plate sprite; the extras in the shared gear sheet, the variant's in the plate's
- * colour and each role's in its own material's colour; the variant's extras that have a sheet of their own, in that sheet;
- * and vanilla's cubes again in the stud overlay on a piece with studs. A bare variant has no shell, only its extras.
+ * has six layers: vanilla's cubes in the variant's shell sheet; the extras drawn from the shared gear sheet, the variant's in
+ * the plate's colour and each role's in its own material's colour; the variant's extras in the variant's sheet; vanilla's cubes
+ * again in the stud overlay on a piece with studs; and, on a piece with an accent, the shell's and then the variant sheet's
+ * accent overlay in the accent's colour. A bare variant has no shell, only its extras. An extra may ride a part the slot does
+ * not armour (a coat's skirt on the legs): that part is shown for its extra alone.
  */
 public final class GearModels {
 
     private GearModels() {
     }
 
-    /** The four armour layers, and every later pass (trim, glint), which covers cubes and extras alike. */
-    private static final int PLATE_LAYER = 0, GEAR_LAYER = 1, SHEET_LAYER = 2, STUD_LAYER = 3, EVERY_CUBE = -1;
+    /** The six armour layers, and every later pass (trim, glint), which covers cubes and extras alike. */
+    private static final int PLATE_LAYER = 0, GEAR_LAYER = 1, SHEET_LAYER = 2, STUD_LAYER = 3, ACCENT_LAYER = 4, ACCENT_SHEET_LAYER = 5,
+            EVERY_CUBE = -1;
 
-    /** The role whose material colours the stud overlay. */
-    private static final String STUDS = "studs";
+    /** The roles whose material colours an overlay. */
+    private static final String STUDS = "studs", ACCENT = "accent";
 
     /** Looks already written to the log, so each is said once. */
     private static final Set<String> logged = new HashSet<>();
@@ -71,6 +75,10 @@ public final class GearModels {
         int pass = EVERY_CUBE;
         /** The stud material's colour, or 0 on a piece without studs. */
         int studs;
+        /** The accent material's colour, or 0 on a piece without one. */
+        int accent;
+        /** The shell sheet of the plate's variant, or null. */
+        private ResourceLocation shell;
 
         final int generation = GearGeo.generation();
 
@@ -106,6 +114,8 @@ public final class GearModels {
             fitted.clear();
             pass = EVERY_CUBE;
             studs = 0;
+            accent = 0;
+            shell = plate == null ? null : GearGeo.shell(slotName, plate.variant());
             bare = plate != null && GearGeo.bare(slotName, plate.variant());
             if (plate == null || type == null)
                 return;
@@ -117,11 +127,13 @@ public final class GearModels {
                 int colour = 0xFF000000 | MaterialColors.of(part.material());
                 if (role.name().equals(STUDS) && !bare)
                     studs = colour;
+                if (role.name().equals(ACCENT))
+                    accent = colour;
                 for (String name : GearGeo.fitted(slotName, role.name()))
                     fitted.put(name, colour);
             }
             String look = slotName + " variant=" + plate.variant() + " plate=" + on + " fitted=" + fitted.keySet()
-                    + " studs=" + Integer.toHexString(studs)
+                    + " studs=" + Integer.toHexString(studs) + " accent=" + Integer.toHexString(accent) + " shell=" + shell
                     + " scales=" + scales.values().stream().map(java.util.Arrays::toString).toList();
             if (logged.size() < 200 && logged.add(look))
                 Feedback.LOGGER.info("Worn armour: {}", look);
@@ -206,39 +218,50 @@ public final class GearModels {
 
         /**
          * Extras are vanilla cubes in the armour layer's UV space, so every pass draws them with its own buffer: no second
-         * buffer, nothing flushed mid-render. The plate and stud layers draw vanilla's cubes alone; the gear and sheet layers
-         * skip them and draw extras. Trim and glint follow the layers and cover everything.
+         * buffer, nothing flushed mid-render. The plate, stud and accent layers draw vanilla's cubes alone; the others skip
+         * them and draw extras. Trim and glint follow the layers and cover everything.
          */
         @Override
         public void renderToBuffer(PoseStack pose, VertexConsumer buffer, int light, int overlay, int color) {
-            if (pass == PLATE_LAYER || pass == STUD_LAYER) {
+            if (pass == PLATE_LAYER || pass == STUD_LAYER || pass == ACCENT_LAYER) {
                 show(List.of());
                 super.renderToBuffer(pose, buffer, light, overlay, color);
-                if (pass == STUD_LAYER)
-                    pass = EVERY_CUBE;
                 return;
             }
-            ModelPart[] hosts = {head, hat, body, rightArm, leftArm, rightLeg, leftLeg};
-            for (ModelPart p : hosts)
-                p.skipDraw = pass != EVERY_CUBE || bare;
             if (pass == EVERY_CUBE) {
                 Set<String> all = new HashSet<>(on);
                 all.addAll(fitted.keySet());
-                show(all);
-                super.renderToBuffer(pose, buffer, light, overlay, color);
-            } else {
-                boolean own = pass == SHEET_LAYER;
-                List<String> plain = on.stream().filter(n -> !fitted.containsKey(n) && (GearGeo.sheet(n) != null) == own).toList();
-                if (!plain.isEmpty()) {
-                    show(plain);
-                    super.renderToBuffer(pose, buffer, light, overlay, color);
-                }
-                if (!own)
-                    for (int tint : new HashSet<>(fitted.values())) {
-                        show(fitted.keySet().stream().filter(n -> fitted.get(n) == tint).toList());
-                        super.renderToBuffer(pose, buffer, light, overlay, tint);
-                    }
+                draw(all, bare, pose, buffer, light, overlay, color);
+                return;
             }
+            boolean own = pass != GEAR_LAYER;
+            List<String> plain = on.stream().filter(n -> !fitted.containsKey(n) && (GearGeo.sheet(n) != null) == own).toList();
+            if (!plain.isEmpty())
+                draw(plain, true, pose, buffer, light, overlay, color);
+            if (!own)
+                for (int tint : new HashSet<>(fitted.values()))
+                    draw(fitted.keySet().stream().filter(n -> fitted.get(n) == tint).toList(), true, pose, buffer, light, overlay, tint);
+            // The last layer: the passes after it cover everything.
+            if (pass == ACCENT_SHEET_LAYER)
+                pass = EVERY_CUBE;
+        }
+
+        /** Draws the named extras, with or without vanilla's own cubes on the parts the slot shows. */
+        private void draw(Collection<String> names, boolean extrasOnly, PoseStack pose, VertexConsumer buffer, int light,
+                int overlay, int color) {
+            show(names);
+            ModelPart[] hosts = {head, hat, body, rightArm, leftArm, rightLeg, leftLeg};
+            Set<ModelPart> ridden = new HashSet<>();
+            for (String name : names)
+                for (ModelPart part : extra.getOrDefault(name, List.of()))
+                    for (ModelPart host : hosts)
+                        if (!host.visible && host.hasChild(name) && host.getChild(name) == part)
+                            ridden.add(host);
+            for (ModelPart p : hosts)
+                p.skipDraw = extrasOnly || ridden.contains(p);
+            ridden.forEach(p -> p.visible = true);
+            super.renderToBuffer(pose, buffer, light, overlay, color);
+            ridden.forEach(p -> p.visible = false);
             for (ModelPart p : hosts)
                 p.skipDraw = false;
         }
@@ -250,10 +273,22 @@ public final class GearModels {
 
     private static Gear outer, inner;
 
-    /** The sheet the sheet layer draws a worn stack from: the model was set up for that stack just before. */
-    static ResourceLocation sheet(ItemStack stack) {
-        Gear gear = stack.getItem() instanceof ArmorItem armour && armour.getEquipmentSlot() == EquipmentSlot.LEGS ? inner : outer;
-        return gear == null ? null : gear.sheet();
+    /** The texture a worn stack's layer is drawn from, or null for the layer's own: the model was set up for that stack just before. */
+    static ResourceLocation texture(ItemStack stack, String layer) {
+        Gear gear = of(stack);
+        if (gear == null)
+            return null;
+        if (layer.contains("/" + FModular.ARMOUR_ACCENT_SHEET_LAYER + "_"))
+            return GearGeo.accent(gear.sheet());
+        if (layer.contains("/" + FModular.ARMOUR_ACCENT_LAYER + "_"))
+            return GearGeo.accent(gear.shell);
+        if (layer.contains("/" + FModular.ARMOUR_SHEET_LAYER + "_"))
+            return gear.sheet();
+        return layer.contains("/" + FModular.ARMOUR_SHELL_LAYER + "_layer_") ? gear.shell : null;
+    }
+
+    private static Gear of(ItemStack stack) {
+        return stack.getItem() instanceof ArmorItem armour && armour.getEquipmentSlot() == EquipmentSlot.LEGS ? inner : outer;
     }
 
     /** Lets a modular armour piece draw as vanilla armour plus its extras. */
@@ -268,19 +303,21 @@ public final class GearModels {
         /** Vanilla asks this just before it draws each layer, which is how the model learns which cubes the pass wants. */
         @Override
         public int getArmorLayerTintColor(ItemStack stack, LivingEntity entity, ArmorMaterial.Layer layer, int layerIdx, int fallbackColor) {
-            Gear gear = stack.getItem() instanceof ArmorItem armour && armour.getEquipmentSlot() == EquipmentSlot.LEGS ? inner : outer;
+            Gear gear = of(stack);
             int tint = IClientItemExtensions.super.getArmorLayerTintColor(stack, entity, layer, layerIdx, fallbackColor);
             if (gear == null)
-                return layerIdx == STUD_LAYER ? 0 : tint;
-            if (layerIdx == STUD_LAYER) {
-                // A tint of 0 skips the layer, so the passes after it start from here.
-                gear.pass = gear.studs == 0 ? EVERY_CUBE : STUD_LAYER;
-                return gear.studs;
-            }
-            gear.pass = layerIdx;
-            if (layerIdx == PLATE_LAYER && gear.bare || layerIdx == SHEET_LAYER && gear.sheet() == null)
-                return 0;
-            return tint;
+                return layerIdx >= STUD_LAYER ? 0 : tint;
+            int colour = switch (layerIdx) {
+                case PLATE_LAYER -> gear.bare ? 0 : tint;
+                case SHEET_LAYER -> gear.sheet() == null ? 0 : tint;
+                case STUD_LAYER -> gear.studs;
+                case ACCENT_LAYER -> gear.shell == null || gear.bare ? 0 : gear.accent;
+                case ACCENT_SHEET_LAYER -> gear.sheet() == null ? 0 : gear.accent;
+                default -> tint;
+            };
+            // A tint of 0 skips the layer, so the passes after a skipped last layer cover everything.
+            gear.pass = colour == 0 ? EVERY_CUBE : layerIdx;
+            return colour;
         }
 
         @Override

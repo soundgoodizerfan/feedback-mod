@@ -1,0 +1,51 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.sandal_sole_l",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "left_leg",
+     "pivot": [
+      1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        0.18,
+        -0.52,
+        -3.77
+       ],
+       "size": [
+        4.94,
+        1.29,
+        7.29
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "tone": 0.6,
+       "accent": "hem",
+       "surface": "hidebound",
+       "hand": "x_sandal_sole_r_0",
+       "mirror": true,
+       "grow": 0.02,
+       "texels": [
+        4,
+        1,
+        6
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
