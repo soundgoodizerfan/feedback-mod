@@ -10,7 +10,7 @@ feedback:blueprint_table
 
 ## Drawing
 
-Right-click the table to open the board. The item is drawn as a **diagram**: each part is a box placed where it sits in the finished piece. Drag to pan and use the wheel to zoom.
+Right-click the table to open the board. The item is drawn as a **diagram**: each part is a box placed where it sits in the finished piece. Drag to pan and use the wheel to zoom. The tab on the board's left edge opens a turning preview of the item, which, like the picture in a blueprint's tooltip, shows armor and worn [accessories](Accessories.md) (including the [glove](Accessories.md#glove), [Respirator](Respirator.md), [Backpack](Backpack.md) and [Spellbook](Spellbook.md)) on a figure with your skin; for an accessory the view is framed on the part of the body that wears it.
 
 ### Choosing a type
 
