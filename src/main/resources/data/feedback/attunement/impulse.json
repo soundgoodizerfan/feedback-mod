@@ -198,32 +198,56 @@
     "die": {
       "kind": "shove",
       "flaw": 0
+    },
+    "lining": {
+      "kind": "reflect"
+    },
+    "pump_impeller": {
+      "kind": "shove"
+    },
+    "vessel_shell": {
+      "kind": "blow_out"
+    },
+    "boiler_shell": {
+      "kind": "blow_out"
+    },
+    "tank_shell": {
+      "kind": "blow_out"
+    },
+    "reinforcing_bands": {
+      "kind": "blow_out"
+    },
+    "mattress": {
+      "kind": "bed_launch"
+    },
+    "tank": {
+      "kind": "blow_out"
+    },
+    "crucible_shell": {
+      "kind": "blow_out"
+    },
+    "metacarpal": {
+      "kind": "reflect"
     }
   },
   "mirror": {
     "plate": {
-      "kind": "damp",
-      "flaw": 0
+      "kind": "draw_in"
     },
     "lining": {
-      "kind": "damp",
-      "flaw": 0
+      "kind": "draw_in"
     },
     "head": {
-      "kind": "pull",
-      "flaw": 0
+      "kind": "pull"
     },
     "blade": {
-      "kind": "pull",
-      "flaw": 0
+      "kind": "pull"
     },
     "tip": {
-      "kind": "pull",
-      "flaw": 0
+      "kind": "pull"
     },
     "stock": {
-      "kind": "drag",
-      "flaw": 0
+      "kind": "drag"
     },
     "barrel": {
       "kind": "pull"
@@ -247,43 +271,34 @@
       "kind": "damp"
     },
     "shell": {
-      "kind": "damp",
-      "flaw": 0
+      "kind": "draw_in"
     },
     "hard_liner": {
-      "kind": "damp",
-      "flaw": 0
+      "kind": "draw_in"
     },
     "strap": {
-      "kind": "damp",
-      "flaw": 0
+      "kind": "draw_in"
     },
     "pack_frame": {
-      "kind": "damp",
-      "flaw": 0
+      "kind": "draw_in"
     },
     "hip_belt": {
-      "kind": "damp",
-      "flaw": 0
+      "kind": "draw_in"
     },
     "buckle": {
-      "kind": "damp",
-      "flaw": 0
+      "kind": "draw_in"
     },
     "casing": {
       "kind": "blast_pull"
     },
     "module_casing": {
-      "kind": "damp",
-      "flaw": 0
+      "kind": "draw_in"
     },
     "module_plating": {
-      "kind": "damp",
-      "flaw": 0
+      "kind": "draw_in"
     },
     "wiring": {
-      "kind": "damp",
-      "flaw": 0
+      "kind": "draw_in"
     },
     "mattress": {
       "kind": "bed_damp"
@@ -295,8 +310,7 @@
       "kind": "meal_pull"
     },
     "wheel": {
-      "kind": "pull",
-      "flaw": 0
+      "kind": "pull"
     },
     "burner_nozzle": {
       "kind": "blast_pull"
@@ -308,105 +322,97 @@
       "kind": "damp"
     },
     "bit": {
-      "kind": "pull",
-      "flaw": 0
+      "kind": "pull"
     },
     "body": {
-      "kind": "damp",
-      "flaw": 0
+      "kind": "draw_in"
     },
     "metacarpal": {
-      "kind": "damp"
+      "kind": "draw_in"
     },
     "coil_element": {
-      "kind": "damp",
-      "flaw": 0
+      "kind": "draw_in"
     },
     "whip": {
-      "kind": "damp",
-      "flaw": 0
+      "kind": "draw_in"
     },
     "jet_nozzle": {
       "kind": "blast_pull"
     },
     "noisemaker": {
-      "kind": "pull",
-      "flaw": 0
+      "kind": "pull"
     },
     "second_noisemaker": {
-      "kind": "pull",
-      "flaw": 0
+      "kind": "pull"
     },
     "resonator_electrode": {
-      "kind": "damp",
-      "flaw": 0
+      "kind": "draw_in"
     },
     "face_piece": {
-      "kind": "damp",
-      "flaw": 0
+      "kind": "draw_in"
     },
     "robot_head": {
       "kind": "blast_pull"
     },
     "robot_radio": {
-      "kind": "damp",
-      "flaw": 0
+      "kind": "draw_in"
     },
     "roll": {
-      "kind": "pull",
-      "flaw": 0
+      "kind": "pull"
     },
     "bowl": {
-      "kind": "pull",
-      "flaw": 0
+      "kind": "pull"
     },
     "module_optic": {
-      "kind": "damp",
-      "flaw": 0
+      "kind": "draw_in"
     },
     "module_filter": {
-      "kind": "damp",
-      "flaw": 0
+      "kind": "draw_in"
     },
     "module_thermal": {
-      "kind": "damp",
-      "flaw": 0
+      "kind": "draw_in"
     },
     "module_actuator": {
-      "kind": "damp",
-      "flaw": 0
+      "kind": "draw_in"
     },
     "module_thruster": {
-      "kind": "damp",
-      "flaw": 0
+      "kind": "draw_in"
     },
     "module_coil": {
-      "kind": "damp",
-      "flaw": 0
+      "kind": "draw_in"
     },
     "module_spring": {
-      "kind": "damp",
-      "flaw": 0
+      "kind": "draw_in"
     },
     "module_tread": {
-      "kind": "damp",
-      "flaw": 0
+      "kind": "draw_in"
     },
     "module_dispenser": {
-      "kind": "damp",
-      "flaw": 0
+      "kind": "draw_in"
     },
     "thermo_wire": {
-      "kind": "damp",
-      "flaw": 0
+      "kind": "draw_in"
     },
     "thermo_leg": {
-      "kind": "damp",
-      "flaw": 0
+      "kind": "draw_in"
     },
     "die": {
-      "kind": "pull",
-      "flaw": 0
+      "kind": "pull"
+    },
+    "handle": {
+      "kind": "lunge"
+    },
+    "grip": {
+      "kind": "lunge"
+    },
+    "studs": {
+      "kind": "draw_in"
+    },
+    "thruster_nozzle": {
+      "kind": "pull"
+    },
+    "wheel_rim": {
+      "kind": "pull"
     }
   },
   "books": [

@@ -1,293 +1,293 @@
 {
-  "element": "moros",
+  "element": "zephyr",
   "aspect": "light",
   "stages": 2,
   "target": 0.8,
   "band": 0.05,
   "roles": {
     "tip": {
-      "kind": "point_conductive"
+      "kind": "away_conductive"
     },
     "plate": {
-      "kind": "worn_point_conductive"
+      "kind": "worn_away_conductive"
     },
     "lining": {
-      "kind": "worn_point_conductive"
+      "kind": "worn_away_conductive"
     },
     "frame": {
-      "kind": "point_conductive"
+      "kind": "away_conductive"
     },
     "bearing": {
-      "kind": "point_conductive"
+      "kind": "away_conductive"
     },
     "crankshaft": {
-      "kind": "point_conductive"
+      "kind": "away_conductive"
     },
     "flywheel_bearing": {
-      "kind": "point_conductive"
+      "kind": "away_conductive"
     },
     "crank_arm": {
-      "kind": "point_conductive"
+      "kind": "away_conductive"
     },
     "rim_ring": {
-      "kind": "point_conductive"
+      "kind": "away_conductive"
     },
     "shell": {
-      "kind": "worn_point_conductive"
+      "kind": "worn_away_conductive"
     },
     "hard_liner": {
-      "kind": "worn_point_conductive"
+      "kind": "worn_away_conductive"
     },
     "strap": {
-      "kind": "worn_point_conductive"
+      "kind": "worn_away_conductive"
     },
     "pack_frame": {
-      "kind": "worn_point_conductive"
+      "kind": "worn_away_conductive"
     },
     "hip_belt": {
-      "kind": "worn_point_conductive"
+      "kind": "worn_away_conductive"
     },
     "buckle": {
-      "kind": "worn_point_conductive"
+      "kind": "worn_away_conductive"
     },
     "bed_frame": {
-      "kind": "point_conductive"
+      "kind": "away_conductive"
     },
     "container": {
-      "kind": "point_conductive"
+      "kind": "away_conductive"
     },
     "module_casing": {
-      "kind": "worn_point_conductive"
+      "kind": "worn_away_conductive"
     },
     "module_plating": {
-      "kind": "worn_point_conductive"
+      "kind": "worn_away_conductive"
     },
     "wiring": {
-      "kind": "worn_point_conductive"
+      "kind": "worn_away_conductive"
     },
     "stock": {
-      "kind": "point_conductive"
+      "kind": "away_conductive"
     },
     "drive": {
-      "kind": "point_conductive"
+      "kind": "away_conductive"
     },
     "bit": {
-      "kind": "point_conductive"
+      "kind": "away_conductive"
     },
     "body": {
-      "kind": "worn_point_conductive"
+      "kind": "worn_away_conductive"
     },
     "coil_element": {
-      "kind": "worn_point_conductive"
+      "kind": "worn_away_conductive"
     },
     "whip": {
-      "kind": "worn_point_conductive"
+      "kind": "worn_away_conductive"
     },
     "lattice_frame": {
-      "kind": "point_conductive"
+      "kind": "away_conductive"
     },
     "noisemaker": {
-      "kind": "point_conductive"
+      "kind": "away_conductive"
     },
     "second_noisemaker": {
-      "kind": "point_conductive"
+      "kind": "away_conductive"
     },
     "piston_rod": {
-      "kind": "point_conductive"
+      "kind": "away_conductive"
     },
     "resonator_electrode": {
-      "kind": "worn_point_conductive"
+      "kind": "worn_away_conductive"
     },
     "face_piece": {
-      "kind": "worn_point_conductive"
+      "kind": "worn_away_conductive"
     },
     "robot_chassis": {
-      "kind": "point_conductive"
+      "kind": "away_conductive"
     },
     "robot_radio": {
-      "kind": "worn_point_conductive"
+      "kind": "worn_away_conductive"
     },
     "bowl": {
-      "kind": "point_conductive"
+      "kind": "away_conductive"
     },
     "module_optic": {
-      "kind": "worn_point_conductive"
+      "kind": "worn_away_conductive"
     },
     "module_filter": {
-      "kind": "worn_point_conductive"
+      "kind": "worn_away_conductive"
     },
     "module_thermal": {
-      "kind": "worn_point_conductive"
+      "kind": "worn_away_conductive"
     },
     "module_actuator": {
-      "kind": "worn_point_conductive"
+      "kind": "worn_away_conductive"
     },
     "module_thruster": {
-      "kind": "worn_point_conductive"
+      "kind": "worn_away_conductive"
     },
     "module_coil": {
-      "kind": "worn_point_conductive"
+      "kind": "worn_away_conductive"
     },
     "module_spring": {
-      "kind": "worn_point_conductive"
+      "kind": "worn_away_conductive"
     },
     "module_tread": {
-      "kind": "worn_point_conductive"
+      "kind": "worn_away_conductive"
     },
     "module_dispenser": {
-      "kind": "worn_point_conductive"
+      "kind": "worn_away_conductive"
     },
     "thermo_wire": {
-      "kind": "worn_point_conductive"
+      "kind": "worn_away_conductive"
     },
     "thermo_leg": {
-      "kind": "worn_point_conductive"
+      "kind": "worn_away_conductive"
     },
     "tray_deck": {
-      "kind": "point_conductive"
+      "kind": "away_conductive"
     }
   },
   "mirror": {
     "tip": {
-      "kind": "away_conductive"
+      "kind": "point_conductive"
     },
     "plate": {
-      "kind": "worn_away_conductive"
+      "kind": "worn_point_conductive"
     },
     "lining": {
-      "kind": "worn_away_conductive"
+      "kind": "worn_point_conductive"
     },
     "frame": {
-      "kind": "away_conductive"
+      "kind": "point_conductive"
     },
     "bearing": {
-      "kind": "away_conductive"
+      "kind": "point_conductive"
     },
     "crankshaft": {
-      "kind": "away_conductive"
+      "kind": "point_conductive"
     },
     "flywheel_bearing": {
-      "kind": "away_conductive"
+      "kind": "point_conductive"
     },
     "crank_arm": {
-      "kind": "away_conductive"
+      "kind": "point_conductive"
     },
     "rim_ring": {
-      "kind": "away_conductive"
+      "kind": "point_conductive"
     },
     "shell": {
-      "kind": "worn_away_conductive"
+      "kind": "worn_point_conductive"
     },
     "hard_liner": {
-      "kind": "worn_away_conductive"
+      "kind": "worn_point_conductive"
     },
     "strap": {
-      "kind": "worn_away_conductive"
+      "kind": "worn_point_conductive"
     },
     "pack_frame": {
-      "kind": "worn_away_conductive"
+      "kind": "worn_point_conductive"
     },
     "hip_belt": {
-      "kind": "worn_away_conductive"
+      "kind": "worn_point_conductive"
     },
     "buckle": {
-      "kind": "worn_away_conductive"
+      "kind": "worn_point_conductive"
     },
     "bed_frame": {
-      "kind": "away_conductive"
+      "kind": "point_conductive"
     },
     "container": {
-      "kind": "away_conductive"
+      "kind": "point_conductive"
     },
     "module_casing": {
-      "kind": "worn_away_conductive"
+      "kind": "worn_point_conductive"
     },
     "module_plating": {
-      "kind": "worn_away_conductive"
+      "kind": "worn_point_conductive"
     },
     "wiring": {
-      "kind": "worn_away_conductive"
+      "kind": "worn_point_conductive"
     },
     "stock": {
-      "kind": "away_conductive"
+      "kind": "point_conductive"
     },
     "drive": {
-      "kind": "away_conductive"
+      "kind": "point_conductive"
     },
     "bit": {
-      "kind": "away_conductive"
+      "kind": "point_conductive"
     },
     "body": {
-      "kind": "worn_away_conductive"
+      "kind": "worn_point_conductive"
     },
     "coil_element": {
-      "kind": "worn_away_conductive"
+      "kind": "worn_point_conductive"
     },
     "whip": {
-      "kind": "worn_away_conductive"
+      "kind": "worn_point_conductive"
     },
     "lattice_frame": {
-      "kind": "away_conductive"
+      "kind": "point_conductive"
     },
     "noisemaker": {
-      "kind": "away_conductive"
+      "kind": "point_conductive"
     },
     "second_noisemaker": {
-      "kind": "away_conductive"
+      "kind": "point_conductive"
     },
     "piston_rod": {
-      "kind": "away_conductive"
+      "kind": "point_conductive"
     },
     "resonator_electrode": {
-      "kind": "worn_away_conductive"
+      "kind": "worn_point_conductive"
     },
     "face_piece": {
-      "kind": "worn_away_conductive"
+      "kind": "worn_point_conductive"
     },
     "robot_chassis": {
-      "kind": "away_conductive"
+      "kind": "point_conductive"
     },
     "robot_radio": {
-      "kind": "worn_away_conductive"
+      "kind": "worn_point_conductive"
     },
     "bowl": {
-      "kind": "away_conductive"
+      "kind": "point_conductive"
     },
     "module_optic": {
-      "kind": "worn_away_conductive"
+      "kind": "worn_point_conductive"
     },
     "module_filter": {
-      "kind": "worn_away_conductive"
+      "kind": "worn_point_conductive"
     },
     "module_thermal": {
-      "kind": "worn_away_conductive"
+      "kind": "worn_point_conductive"
     },
     "module_actuator": {
-      "kind": "worn_away_conductive"
+      "kind": "worn_point_conductive"
     },
     "module_thruster": {
-      "kind": "worn_away_conductive"
+      "kind": "worn_point_conductive"
     },
     "module_coil": {
-      "kind": "worn_away_conductive"
+      "kind": "worn_point_conductive"
     },
     "module_spring": {
-      "kind": "worn_away_conductive"
+      "kind": "worn_point_conductive"
     },
     "module_tread": {
-      "kind": "worn_away_conductive"
+      "kind": "worn_point_conductive"
     },
     "module_dispenser": {
-      "kind": "worn_away_conductive"
+      "kind": "worn_point_conductive"
     },
     "thermo_wire": {
-      "kind": "worn_away_conductive"
+      "kind": "worn_point_conductive"
     },
     "thermo_leg": {
-      "kind": "worn_away_conductive"
+      "kind": "worn_point_conductive"
     },
     "tray_deck": {
-      "kind": "away_conductive"
+      "kind": "point_conductive"
     }
   },
   "offering": "conductivity"
