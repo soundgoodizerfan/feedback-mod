@@ -1,8 +1,8 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "feedback:item/modular/grey/part_metal_alloy_tube",
-    "layer1": "feedback:item/modular/grey/part_cheesecloth_bag",
-    "layer2": "feedback:item/modular/grey/part_cheesecloth_bag"
+    "layer0": "feedback:item/modular/curio/back_ornament_0",
+    "layer1": "feedback:item/modular/curio/back_ornament_1",
+    "layer2": "feedback:item/modular/curio/back_ornament_2"
   }
 }

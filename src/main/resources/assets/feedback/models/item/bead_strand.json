@@ -1,12 +1,12 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "feedback:item/modular/grey/part_chainlinks",
-    "layer1": "feedback:item/modular/grey/part_chainlinks",
-    "layer2": "feedback:item/modular/grey/part_chainlinks",
-    "layer3": "feedback:item/modular/grey/part_chainlinks",
-    "layer4": "feedback:item/modular/grey/part_chainlinks",
-    "layer5": "feedback:item/modular/grey/part_chainlinks",
-    "layer6": "feedback:item/modular/grey/part_chainlinks"
+    "layer0": "feedback:item/modular/curio/bead_strand_0",
+    "layer1": "feedback:item/modular/curio/bead_strand_1",
+    "layer2": "feedback:item/modular/curio/bead_strand_2",
+    "layer3": "feedback:item/modular/curio/bead_strand_3",
+    "layer4": "feedback:item/modular/curio/bead_strand_4",
+    "layer5": "feedback:item/modular/curio/bead_strand_5",
+    "layer6": "feedback:item/modular/curio/bead_strand_6"
   }
 }
