@@ -33,7 +33,7 @@ Right-click a hot block (a crucible, a furnace, a hot cable, anything with a tem
 
 ## Gloves
 
-A [glove](Combat_Gear.md#glove) has a leather or cloth body (wool carpet, shaped at the [Woodworking Table](Woodworking_Table.md)); a metacarpal plate on it adds punch and armor but protects from neither heat nor shock.
+A [glove](Accessories.md#glove) has a leather or cloth body (wool carpet, shaped at the [Woodworking Table](Woodworking_Table.md)); a metacarpal plate on it adds punch and armor but protects from neither heat nor shock.
 
 ```recipe
 feedback:glove
@@ -141,7 +141,7 @@ When a gas denser than air, such as chlorine or sulfur dioxide, is vented from a
 
 A [Fluid Caster](Fluid_Caster.md#gases) throwing a toxic fluid hotter than its boiling point leaves the same kind of cloud, and one that burns leaves a vapor a flame sets off.
 
-Staying inside builds up exposure, and leaving lets it drain, twice as fast. First the eyes sting and the head swims (nausea); then the sight goes (blindness); then the lungs burn and you take slow damage. The damage stops with **one heart** left. A [Respirator](Respirator.md) worn in the Face slot cuts the poison from any fume to a fifth. A sealed vessel with room in its tank keeps its gas in.
+Staying inside builds up exposure, and leaving lets it drain, twice as fast. First the eyes sting and the head swims (nausea); then the sight goes (blindness); then the lungs burn and you take slow damage. The damage stops with **one heart** left. A [Respirator](Respirator.md) worn in the Face slot cuts the poison from any fume to a fifth. A [scarf](Accessories.md#scarf) cuts a smaller share. A sealed vessel with room in its tank keeps its gas in.
 
 ### Leaking vessels
 

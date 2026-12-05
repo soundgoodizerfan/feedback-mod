@@ -59,7 +59,7 @@ A hook in a [vehicle](Vehicles.md) body tows it as you swing: a taut line pulls 
 
 A [Tether](Combat.md#tethers) holds the body on the line, and a creature held that way takes extra damage as with a barbed spear.
 
-The [Whiplash](Special_Loot.md#whiplash) arm throws a barbed spear on a lanyard of this kind from the wrist.
+The [Whiplash](Special_Loot.md#whiplash) bracer throws a barbed spear on a lanyard of this kind from the wrist.
 
 ## Fixed lines
 

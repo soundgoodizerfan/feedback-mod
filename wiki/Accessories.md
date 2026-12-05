@@ -1,0 +1,303 @@
+# Accessories and Jewelry
+
+Modular pieces worn in [Curios](Mod_Curios.md) slots: belts, bracers, cloaks, quivers, instruments, jewelry and ornaments. What a piece looks like, and for many of them what it does, comes from its parts, shapes and materials. The [glove](#glove) is covered here too.
+
+## Slots
+
+| Slot | Count | Takes |
+| --- | --- | --- |
+| Head | 1 | [circlet](#circlet), [head ornament](#head-ornament) |
+| Face | 1 | [spectacles](#spectacles), [mask](#mask), [Respirator](Respirator.md) |
+| Necklace | 1 | [scarf](#scarf), [pendant](#pendant) |
+| Body | 1 | [cloak](#cloak) |
+| Back | 1 | [back plate](#back-plate), [quiver](#quiver), [back ornament](#back-ornament), [Backpack](Backpack.md) |
+| Belt | 1 | [waist belt](#waist-belt) |
+| Bracer | 1 | [bracer](#bracer), [Deflector Bracer](Special_Loot.md#deflector-bracer) |
+| Bracelet | 2 | [bangle](#bangle), [bead strand](#bead-strand), [instrument](#instrument) |
+| Hands | 1 | [glove](#glove) |
+| Ring | 2 | [ring](#ring) |
+| Charm | 2 | [charm](#charm), [instrument](#instrument), [XP Container](Experience.md#containers) |
+| Spellbook | 1 | [Spellbook](Spellbook.md) |
+
+## Making a piece
+
+Each piece is put together like a [modular tool](Tools_and_Weapons.md#putting-one-together). Shape its shaped parts at the [bench for their stock](Tools_and_Weapons.md#making-the-parts), then lay them with the other parts in a crafting grid. A [Blueprint Table](Blueprint_Table.md) drawing sets shapes and measures. [What a Part Slot Takes](What_a_Part_Slot_Takes.md) explains the stock names below.
+
+Every piece except the instrument and the bead strand also takes an optional **accent** of cord, hide, nugget, ingot or gem.
+
+## Using a piece
+
+Put it in its slot. It is drawn on your body, tinted by the materials of its parts. In a pair of slots, the piece in the first one is drawn on the left.
+
+For the figures below, a better material gives more, and each effect has a cap. A piece loses wear when what it gives is used, such as a parry, a roll, a fall or a burn. At its last point it gives nothing. See [mending](Tools_and_Weapons.md#when-it-breaks-mending-and-swapping-parts).
+
+## Waist belt
+
+A belt that changes your [roll](Combat.md).
+
+```recipe
+feedback:waist_belt
+```
+
+- **Waist band** (hide, mat or cord): Plain Band, Wide Band, Double Band or Knotted Sash. Measures: **width** (3 to 15 cm) and **tail** (0 to 40 cm).
+- **Belt buckle** (ingot, plate, gem or board): Frame Buckle, Plate Buckle, Ring Buckle or Toggle. A Knotted Sash needs none.
+
+| Effect | Maximum | What raises it |
+| --- | --- | --- |
+| Longer roll | +20% | a light buckle, a narrow band |
+| Shorter roll recovery | 4 ticks | a tough band, a wide band, a long tail |
+| Longer roll invulnerability | 1 tick | a light, hard buckle |
+
+A long tail slows sneaking, by up to 20%. A Wide Band shortens recovery further. A Double Band adds to both distance and recovery. A Knotted Sash rolls farther and recovers less quickly; without a buckle it adds no invulnerability, and its own weight counts in place of the buckle's.
+
+## Bracer
+
+A shell on the forearm for [parrying](Combat.md#parry).
+
+```recipe
+feedback:bracer
+```
+
+- **Bracer shell** (ingot, plate, sheet, hide or board): Cuff, Vambrace or Splinted. Measures: **length** (8 to 28 cm) and **flare** (0 to 4 cm).
+- **Strap** (hide or cord).
+
+A harder shell **widens your parry window** (up to +2 ticks). A tougher or harder shell takes a share of each blow off your weapon's joint (up to half), so the weapon parries heavier hits before it takes extra wear.
+
+| Shell | What differs |
+| --- | --- |
+| Cuff | the widest parry window; no armor |
+| Vambrace | half the window; the most armor; the vambrace guard below |
+| Splinted | a narrower window than the cuff; the most taken off the joint; a little armor |
+
+A longer shell takes more off the joint and gives more armor, and slows your swing by up to 5%. A wider flare takes more off the joint and lengthens your roll recovery.
+
+**Vambrace guard:** with your main hand empty, or against a melee blow of 4 damage or less, you take 40% less damage and half the shove. A disarming shot cannot pull away what you hold.
+
+The three [relic bracers](Special_Loot.md#relic-bracers) are bracers with a relic shell.
+
+## Back plate
+
+A slab on the back that adds **carried mass** (up to 40 Mu). A heavier body staggers for a shorter time.
+
+```recipe
+feedback:back_plate
+```
+
+- **Back slab** (ingot, plate or board): Round Slab, Kite Slab, Segmented Slab or Spine Guard. Measures: **thickness** (2 to 30 mm) and **span** (20 to 45 cm).
+- **Harness** (hide or cord).
+
+Denser, thicker and wider slabs carry more. The Segmented Slab is heavier than the Round Slab; the Kite Slab and Spine Guard are lighter. A back plate wears when a creature strikes you.
+
+## Cloak
+
+Cloth hung from the shoulders, over any armor. It cuts **fire and freezing damage** and softens falls, and it slows your walk.
+
+```recipe
+feedback:cloak
+```
+
+- **Cloak cloth** (hide, mat or cord): Cape, Full Cloak, Half Cape, Split Cape or Ragged Cape. Measures: **length** (40 to 130 cm) and **flare** (30 to 120 cm).
+- **Clasp** (ingot, nugget, gem, board or cord).
+- **Lining** (optional; loose fill, cord, mat or hide).
+
+| Effect | Maximum | What raises it |
+| --- | --- | --- |
+| Less fire and freezing damage | 40% | cloth and lining that conduct heat poorly, length, a fuller cut |
+| Less fall damage | 20% | a wide flare, a long cloth |
+| Slower walk | 10% | length, weight |
+
+The Full Cloak covers the most and the Half Cape the least, with the Split Cape and Ragged Cape between a Half Cape and a Cape.
+
+All worn pieces together cut at most half of fire and freezing damage.
+
+## Scarf
+
+A scarf worn at the neck. It cuts a little fire and freezing damage and some of the poison from [fumes](Hazards.md#fume-clouds).
+
+```recipe
+feedback:scarf
+```
+
+- **Scarf cloth** (hide, mat or cord): Wrapped Scarf, Long Scarf, Neckerchief or Fringed Scarf. Measures: **length** (40 to 240 cm) and **weave** (1 to 10).
+
+A longer scarf of a poor heat conductor keeps more heat and cold off. A closer weave cuts more of a fume, up to 30%. A weave above 3 costs breath and slows your walk, by up to 4%.
+
+The fume cut does not add to a [Respirator](Respirator.md) with a working filter: the filter's cut applies alone.
+
+## Mask
+
+A mask for the face. It cuts a little fire and freezing damage and gives no air.
+
+```recipe
+feedback:mask
+```
+
+- **Mask shell** (board, sheet or hide): Half Mask, Full Mask, Beaked Mask, Horned Mask or Blank Face. Measure: **coverage** (40 to 100%).
+- **Tie** (hide or cord).
+- **Paint** (optional; lump or loose fill).
+
+More coverage and a poorer heat conductor keep more off. More coverage also slows your walk, by up to 3%.
+
+## Spectacles
+
+Lenses that bring the distance closer while you crouch in first person. It does not apply while you look through a spyglass.
+
+```recipe
+feedback:spectacles
+```
+
+- **Spectacle frame** (ingot, cord or board): Pair, Monocle, Pince-nez or Visor Band.
+- **Lens** (a [lens](Optics.md) or gem). Measures: **focal length** (10 to 60 cm) and **tint** (0 to 10).
+
+A longer focal length and a material that bends light more strongly magnify more. The Monocle and Visor Band magnify a little less.
+
+A tint dims your view in first person, and **shortens blindness and darkness**, by up to 80% at the darkest.
+
+## Quiver
+
+A case for arrows and cartridges, worn on the back.
+
+```recipe
+feedback:quiver
+```
+
+- **Quiver case** (hide, board or sheet): Back Tube, Hip Bag or Bolt Box. Measure: **capacity** (2 to 9).
+- **Strap** (hide or cord).
+
+Hold the quiver and right-click to open it. It has up to 9 slots, set by the capacity; a Hip Bag holds fewer and a Bolt Box more. A bow or crossbow draws arrows from the worn quiver first. A bigger case slows your walk, by up to 4%.
+
+## Instrument
+
+A small dial worn on the wrist or hung as a charm. Its reading shows in the top left of the screen while worn.
+
+```recipe
+feedback:instrument
+```
+
+- **Instrument case** (ingot, plate or gem): Round Case, Square Case or Hanging Case.
+- **Instrument dial** (ingot or plate): sets what is read.
+- **Band** (hide or cord).
+
+| Dial | Reads | Step with a soft dial |
+| --- | --- | --- |
+| Clock Movement | time of day | about an hour |
+| Compass Needle | your heading in degrees (0 is north, clockwise) | about 45° |
+| Pressure Capsule | your height, and fair, rain or storm | about 16 blocks of height |
+
+A harder dial metal reads in finer steps. Several worn instruments each show a line.
+
+## Pendant
+
+A stone in a setting, worn at the neck for its look.
+
+```recipe
+feedback:pendant
+```
+
+- **Pendant setting** (ingot, nugget or board): Drop, Medallion, Torc or Cage.
+- **Chain** (cord or hide), with a chain length.
+- **Stone** (gem, lump or nugget), with a stone size.
+
+## Circlet
+
+A band round the head, worn for its look, with or without a helmet.
+
+```recipe
+feedback:circlet
+```
+
+- **Circlet band** (ingot, cord or board): Plain Circlet, Tiara, Pointed Crown, Laurel or Halo. Measures: height and number of points.
+- **Stone** (optional; gem), with a stone size.
+
+## Ring
+
+A ring, worn for its look. Two can be worn.
+
+```recipe
+feedback:ring
+```
+
+- **Ring band** (ingot, nugget or board): Plain Band, Signet, Solitaire, Twisted Band or Coil. Measure: width.
+- **Stone** (optional; gem or lump), with a stone size.
+
+## Bangle
+
+A rigid band for the wrist, worn for its look.
+
+```recipe
+feedback:bangle
+```
+
+- **Bangle band** (ingot, plate or board): Smooth Bangle, Twisted Bangle, Hinged Cuff or Open Bangle. Measure: thickness.
+- **Inlay** (optional; gem, nugget or cord), with a stone size.
+
+## Bead strand
+
+Beads strung for the wrist, worn for their look.
+
+```recipe
+feedback:bead_strand
+```
+
+- **Strand clasp** (ingot, nugget or board).
+- **Cord** (cord or hide).
+- **Beads**, one to five (gem, board or nugget), each its own material.
+
+## Charm
+
+A token hung from your gear, worn for its look. Two can be worn.
+
+```recipe
+feedback:charm
+```
+
+- **Charm body** (gem, board or lump): Talisman, Foot, Fang or Knot. Measure: stone size.
+- **Charm cord** (hide or cord).
+
+## Head ornament
+
+Something worn on the head for its look.
+
+```recipe
+feedback:head_ornament
+```
+
+- **Crest** (board, hide, mat, ingot or gem): Horns, Antlers, Ears, Feather Crest, Ribbon or Pin. Measures: length, spread and curl.
+
+## Back ornament
+
+Something carried on the back for its look.
+
+```recipe
+feedback:back_ornament
+```
+
+- **Ornament frame** (board, ingot or long piece): Banner, Wing Frame, Tail or Back Ring. Measures: span and length.
+- **Cover** (optional; mat, hide or cord).
+
+## Glove
+
+Made at the [Woodworking Table](Woodworking_Table.md): shape a body from leather or carpet stock.
+
+```recipe
+feedback:glove
+```
+
+Worn in the hands slot, the body keeps warm work and weak shocks off the hand, as far as the material stands it. Add an insulating lining (wool, say) against the hand and it cuts the heat that reaches it, by how poorly its material conducts heat: wool is the middle case, a better insulator than wool lets you hold a hotter piece, and a poorer one (leather, say) a less hot piece. The lining adds a little armor by its material.
+
+A **metacarpal plate** (shaped from ingot or plate stock, laid over the back of the hand) turns the glove into a fighting glove. By its hardness and density it:
+
+- adds damage to **barehanded swings only** (weapons get nothing, and the fist moves scale with it);
+- adds **armor** while worn, by hardness;
+- lets a bare hand **parry** a melee blow (the same tight window as the [Feedbacker](Special_Loot.md#feedbacker); projectiles are not parried), wearing the glove as it does;
+- **slows your swing** in proportion to its weight: a heavy plate costs attack speed.
+
+The plate comes in three shapes. The **knuckle plate** (a bar of four ingots) punches much harder but covers little of the hand, so it adds little armor. The **claw plate** (three prongs from six ingots, ground light) weighs little so it slows the swing least and adds almost no armor. Its blow lands a little softer than a plain plate's, but a barehanded hit opens a bleed (1 damage a second for 5 seconds, not stacking) that counts as your damage, kills included. The [Veil](Skills.md#veil) nodes Clawhold and Opening cut and the [Chaos](Skills.md#chaos) nodes Gouge and Tear straps build on claws.
+
+The plate's metal also counts in the glove's **Corrosion** figure, mixed with the body's by the size of each.
+
+Heat protection comes from the body and lining. A broken glove does nothing.
+
+## Granting techniques
+
+Some gear **grants** techniques while worn, the same as buying the node in the [skill tree](Skills.md#skills-from-gear). The [relic bracers](Special_Loot.md#relic-bracers) do so, and so does the [Deflector Bracer](Special_Loot.md#deflector-bracer), which parries spells.

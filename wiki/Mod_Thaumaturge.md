@@ -210,7 +210,7 @@ Machines, devices and carried hardware carry aspects that match their function:
 - Tools and workshop machines: Instrumentum (tool) and Fabrico (craft). Tool heads and hand tools carry the same pair.
 - [Instruments](Instruments.md): Sensus (senses) and Instrumentum.
 - [Guns](Guns.md): Aversio (conflict).
-- [Armor](Armor.md) and [Combat Gear](Combat_Gear.md): Praemunio (ward).
+- [Armor](Armor.md) and [gloves](Accessories.md#glove): Praemunio (ward).
 - Heat machines: Ignis. Cold machines: Gelum (ice). See [Heat](Heat.md).
 - Electrical parts: Potentia, and with electronics Cognitio (mind). See [Electricity](Electricity.md).
 - Flight hardware: Volatus (flight). This covers [thrusters](Thruster.md) with their nozzle and the suit thruster module of the [Exosuit](Exosuit.md), [jets](Jet.md) with their nozzle and compressor, [propellers](Propeller.md), the Levitation Plate and the Levitation Sleeve (see [Levitation](Levitation.md)). Light things that lift, such as feather down, carry it too. The gas cells of an [Airship](Airship.md) carry Aer (air) and Volatus.

@@ -126,7 +126,7 @@ Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progre
 
 **Tools and armor / Armor and protection:** [Armor](Armor.md) · [Exosuit](Exosuit.md) · [Backpack](Backpack.md) · [Respirator](Respirator.md) · [Leather Gloves](Hazards.md#gloves) · [Tongs](Hazards.md#tongs)
 
-**Combat:** [Combat](Combat.md) · [Skills](Skills.md) · [Material Perks](Material_Perks.md) · [Combat Gear](Combat_Gear.md) · [Special Loot](Special_Loot.md) · [Grapple](Grapple.md) · [Piton](Piton.md) · [Demolition Charge](Demolition_Charge.md)
+**Combat:** [Combat](Combat.md) · [Skills](Skills.md) · [Material Perks](Material_Perks.md) · [Accessories and Jewelry](Accessories.md) · [Special Loot](Special_Loot.md) · [Grapple](Grapple.md) · [Piton](Piton.md) · [Demolition Charge](Demolition_Charge.md)
 
 **Vanilla changes:** [Vanilla Changes](Vanilla_Changes.md) · [Crafting Table](Crafting_Table.md) · [Furnaces](Furnaces.md) · [Grindstone](Grindstone.md) · [Hopper](Hopper.md) · [Dropper and Dispenser](Dropper_and_Dispenser.md) · [Piston](Piston.md) · [Note Block](Note_Block.md) · [Lava](Lava.md) · [Campfire](Campfire.md) · [Bed](Bed.md) · [Elytra](Elytra.md)
 

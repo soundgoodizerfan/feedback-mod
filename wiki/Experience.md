@@ -4,7 +4,7 @@ Experience is a stored, transferable quantity with two numbers: the **level** it
 
 ## Containers
 
-An **XP Container** is a vial of crystal, mineral or paper, made at the Stonecutter (crystal, mineral) or the Woodworking Table (paper). A vial is a solid crystal that glows when it holds XP. The **volume** axis (1 to 9) is the size: one, three and nine are a vial, a flask and a carboy, holding that many times the points of a vial. The [material](#materials-that-hold-experience) sets the top level and how many points a vial holds; the size sets only how many vials' worth. A sculk vein makes a vial. The bench offers a vial body in materials that can hold XP.
+An **XP Container** is a vial of crystal, mineral or paper, made at the Stonecutter (crystal, mineral) or the Woodworking Table (paper). A vial is a solid crystal that glows when it holds XP. The **volume** axis (1 to 9) is the size: one, three and nine are a vial, a flask and a carboy, holding that many times the points of a vial. The [material](#materials-that-hold-experience) sets the top level and how many points a vial holds; the size sets only how many vials' worth. A sculk vein makes a vial. The bench offers a vial body in materials that can hold XP. A container can be worn in a [charm slot](Accessories.md#slots).
 
 Use a container (right-click) with points in it to pour all of them into yourself and empty it; your levels follow the vanilla curve.
 

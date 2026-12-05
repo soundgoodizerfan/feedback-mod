@@ -20,7 +20,7 @@ Wear it in the Face slot. It acts by itself against [thin air](Hazards.md#thin-a
 ### Filter
 
 - **Thin air.** The filter works down to a floor of thin air. A deeper bed reaches thinner air and lasts longer. Below the floor it gives nothing.
-- **Fumes.** Any fume dose, whether from a cloud, a boiling melt, an anode effect or molten leaded solder, gives a fifth of the poison it would. It stacks with the [Fume ward](Skills.md) skill: both cuts apply together.
+- **Fumes.** Any fume dose, whether from a cloud, a boiling melt, an anode effect or molten leaded solder, gives a fifth of the poison it would. It stacks with the [Fume ward](Skills.md) skill: both cuts apply together. A [scarf](Accessories.md#scarf)'s fume cut does not add to the filter's.
 - **Wear.** It wears about a point a second while it supplies air, and breaks when worn out.
 - **Breathing.** A deeper bed makes breathing harder: it slows your sprint more.
 

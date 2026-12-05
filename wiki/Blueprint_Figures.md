@@ -59,6 +59,14 @@ The figures the [Blueprint Table](Blueprint_Table.md#reading-the-figures) shows 
 
 | Drawing | Shows |
 | --- | --- |
+| [Waist belt](Accessories.md#waist-belt) | Roll distance, roll recovery, roll invulnerability, durability and mass. |
+| [Bracer](Accessories.md#bracer) | Parry window, share taken off the weapon's joint, armor, durability and mass. |
+| [Back plate](Accessories.md#back-plate) | Carried mass, durability and mass. |
+| [Cloak](Accessories.md#cloak) | Heat kept off, fall softening, slowness, durability and mass. |
+| [Scarf](Accessories.md#scarf) | Heat kept off, fume cut, breath cost, durability and mass. |
+| [Spectacles](Accessories.md#spectacles) | Magnification, durability and mass. |
+| [Quiver](Accessories.md#quiver) | Slots, slowness, durability and mass. |
+| Other [accessories and jewelry](Accessories.md) | Durability and mass. |
 | [Spellbook](Spellbook.md) | Spell slots and the most the pages hold, max mana, mana regeneration, cooldown and cast time reduction, movement while casting, spell power, spell resistance, summon damage, the inlay's school and each school's spell power. |
 | [Backpack](Backpack.md) | Slots, carry rating, free carry, mounting points left, store slots, and the chance fire reaches the shell with a fire patch. |
 | [Bed](Bed.md) | Comfort, warmth, health healed a night (also in snow country) and nights it lasts. |
