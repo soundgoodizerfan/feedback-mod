@@ -167,6 +167,9 @@ public final class MachineAura {
         int wall = levels.getOrDefault("wall_heat", 0);
         if (wall > 0 && be instanceof io.github.soundgoodizerfan.feedback.machine.crucible.CrucibleBlockEntity c)
             c.wallHeat(wall, c.holdsAnything() && MachineKinds.draw(level, pos, "wall_heat", HEAT_XP_PER_LEVEL * wall), level.getGameTime());
+        int cold = levels.getOrDefault("wall_cold", 0);
+        if (cold > 0 && be instanceof io.github.soundgoodizerfan.feedback.machine.crucible.CrucibleBlockEntity c)
+            c.wallCold(cold, c.holdsAnything() && MachineKinds.draw(level, pos, "wall_cold", HEAT_XP_PER_LEVEL * cold), level.getGameTime());
         ReservoirKinds.absorb(level, be);
         GrudgeKinds.aura(level, be, levels.getOrDefault("grudge", 0));
         if (!running(be))

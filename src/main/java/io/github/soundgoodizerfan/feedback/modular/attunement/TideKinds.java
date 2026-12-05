@@ -137,14 +137,14 @@ public final class TideKinds {
             player.clearFire();
     }
 
-    /** Walker on boots: lava source under the wearer's feet cools to obsidian, which runs again soon after. */
+    /** Cold on boots (chill_attacker on the plate or body of a boot): lava source under the wearer's feet cools to obsidian, which runs again soon after. */
     @SubscribeEvent
     public static void onWalk(PlayerTickEvent.Post event) {
         Player player = event.getEntity();
         ItemStack boots = player.getItemBySlot(EquipmentSlot.FEET);
         if (!(player.level() instanceof ServerLevel level) || player.tickCount % 2 != 0 || boots.isEmpty() || player.isShiftKeyDown())
             return;
-        int walker = level(boots, "walker");
+        int walker = level(boots, "chill_attacker");
         if (walker <= 0)
             return;
         int r = WALKER_RADIUS_BASE + walker;

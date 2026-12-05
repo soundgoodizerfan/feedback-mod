@@ -11,10 +11,6 @@
     "blade": {
       "kind": "douse"
     },
-    "plate": {
-      "kind": "walker",
-      "flaw": 1
-    },
     "barrel": {
       "kind": "wet_round"
     },
@@ -47,10 +43,6 @@
     },
     "burner_nozzle": {
       "kind": "douse"
-    },
-    "body": {
-      "kind": "walker",
-      "flaw": 1
     },
     "jet_compressor": {
       "kind": "douse"

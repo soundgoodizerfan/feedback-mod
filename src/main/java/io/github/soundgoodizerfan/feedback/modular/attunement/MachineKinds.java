@@ -45,12 +45,16 @@ public final class MachineKinds {
         shape("pad", "MbPerRpm", -0.15f, "Load", -0.2f);
         // A face driven past its comfort (fury) and one that follows the whole grain (fell) both cut deeper per turn and load more.
         shape("fury", "MbPerRpm", 0.25f, "Load", 0.3f);
+        shape("temper", "MbPerRpm", -0.25f, "Load", -0.3f);
         shape("fell", "MbPerRpm", 0.2f, "Load", 0.2f);
         // A face coupled to fire makes more heat; coupled to cold, less (a chilled winding or rotor).
         shape("ignite_target", "Heat", 0.25f, "CoreLoss", 0.25f, "WindingDrop", 0.25f);
         shape("freeze", "Heat", -0.25f, "CoreLoss", -0.2f, "WindingDrop", -0.2f);
         // A lagging or housing that insulates sheds less of its heat; a sealed jar leaks less of its charge.
         shape("insulate", "Leak", -0.25f, "Seep", -0.25f);
+        // A casing coupled to fire runs hot and sheds more of its heat; one coupled to cold sheds less (what lagging did).
+        shape("ignite_attacker", "Leak", 0.25f, "Seep", 0.25f);
+        shape("chill_attacker", "Leak", -0.25f, "Seep", -0.25f);
         shape("seal", "Leak", -0.2f, "Seep", -0.2f);
         // Throwing back what it strikes is thrust and push; drawing it in is suction.
         shape("shove", "Force", 0.2f, "Power", 0.2f);
