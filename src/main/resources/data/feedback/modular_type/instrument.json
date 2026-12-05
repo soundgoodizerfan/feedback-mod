@@ -1,5 +1,6 @@
 {
   "family": "accessory",
+  "hide_absent": true,
   "measures": {
     "show": [
       "durability",
