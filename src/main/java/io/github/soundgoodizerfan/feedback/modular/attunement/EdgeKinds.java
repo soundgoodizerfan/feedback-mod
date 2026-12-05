@@ -31,6 +31,9 @@ public final class EdgeKinds {
     /** Most of a projectile the whole worn set can turn aside. [OPEN] until played. */
     private static final float DEFLECT_CAP = 0.7f;
 
+    /** Catch, the flip of deflect: share of a projectile one level of a part takes the sting from, the most the set can, and the wear it costs the part per point caught. [OPEN] until played. */
+    private static final float CATCH_PER_LEVEL = 0.15f, CATCH_CAP = 0.6f, CATCH_WEAR_PER_POINT = 0.5f;
+
     /** Share of a blow one level of pad turns into stagger instead of damage, and the most that can be. [OPEN] until played. */
     private static final float PAD_CUT_PER_LEVEL = 0.25f, PAD_CUT_CAP = 0.75f;
     /** Ticks of slowness and weakness a padded blow leaves, per level. [OPEN] until played. */
@@ -80,5 +83,42 @@ public final class EdgeKinds {
                     share += a.level() * a.material().hardness().value() * DEFLECT_PER_HARDNESS;
         if (share > 0f)
             event.setAmount(event.getAmount() * (1f - Math.min(DEFLECT_CAP, share)));
+    }
+
+    /**
+     * Soft against hard, the flip: a catching plate lets the projectile bury in it. The wearer takes less of it, the plate wears for it, and
+     * the arrow is pulled out and handed to the wearer (a creature that cannot take it drops it).
+     */
+    @SubscribeEvent
+    public static void onCatch(LivingIncomingDamageEvent event) {
+        if (!event.getSource().is(DamageTypeTags.IS_PROJECTILE) || event.getEntity().level().isClientSide)
+            return;
+        LivingEntity wearer = event.getEntity();
+        int total = 0;
+        java.util.Map<ItemStack, Integer> catching = new java.util.LinkedHashMap<>();
+        for (ItemStack worn : GearKinds.worn(wearer)) {
+            int n = TideKinds.level(worn, "catch");
+            if (n > 0) {
+                catching.put(worn, n);
+                total += n;
+            }
+        }
+        if (total == 0)
+            return;
+        float share = Math.min(CATCH_CAP, total * CATCH_PER_LEVEL);
+        float caught = event.getAmount() * share;
+        event.setAmount(event.getAmount() - caught);
+        for (var e : catching.entrySet()) {
+            ItemStack piece = e.getKey();
+            int wear = Math.max(1, Math.round(caught * CATCH_WEAR_PER_POINT * e.getValue() / total));
+            piece.setDamageValue(Math.max(piece.getDamageValue(), Math.min(piece.getMaxDamage() - 1, piece.getDamageValue() + wear)));
+        }
+        if (event.getSource().getDirectEntity() instanceof net.minecraft.world.entity.projectile.AbstractArrow arrow
+                && arrow.pickup == net.minecraft.world.entity.projectile.AbstractArrow.Pickup.ALLOWED) {
+            ItemStack back = arrow.getPickupItemStackOrigin().copy();
+            if (!back.isEmpty() && !(wearer instanceof net.minecraft.world.entity.player.Player p && p.getInventory().add(back)))
+                wearer.spawnAtLocation(back);
+            arrow.pickup = net.minecraft.world.entity.projectile.AbstractArrow.Pickup.DISALLOWED;
+        }
     }
 }

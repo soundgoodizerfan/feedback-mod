@@ -1,0 +1,84 @@
+{
+  "element": "brine",
+  "stages": 2,
+  "target": 0.4,
+  "band": 0.1,
+  "roles": {
+    "head": {
+      "kind": "blend"
+    },
+    "blade": {
+      "kind": "blend"
+    },
+    "tip": {
+      "kind": "blend"
+    },
+    "plate": {
+      "kind": "worn_blend"
+    },
+    "lining": {
+      "kind": "worn_blend"
+    },
+    "studs": {
+      "kind": "worn_blend"
+    },
+    "shell": {
+      "kind": "worn_blend"
+    },
+    "hard_liner": {
+      "kind": "worn_blend"
+    },
+    "strap": {
+      "kind": "worn_blend"
+    },
+    "pack_frame": {
+      "kind": "worn_blend"
+    },
+    "hip_belt": {
+      "kind": "worn_blend"
+    },
+    "buckle": {
+      "kind": "worn_blend"
+    }
+  },
+  "mirror": {
+    "head": {
+      "kind": "sift"
+    },
+    "blade": {
+      "kind": "sift"
+    },
+    "tip": {
+      "kind": "sift"
+    },
+    "plate": {
+      "kind": "worn_sift"
+    },
+    "lining": {
+      "kind": "worn_sift"
+    },
+    "studs": {
+      "kind": "worn_sift"
+    },
+    "shell": {
+      "kind": "worn_sift"
+    },
+    "hard_liner": {
+      "kind": "worn_sift"
+    },
+    "strap": {
+      "kind": "worn_sift"
+    },
+    "pack_frame": {
+      "kind": "worn_sift"
+    },
+    "hip_belt": {
+      "kind": "worn_sift"
+    },
+    "buckle": {
+      "kind": "worn_sift"
+    }
+  },
+  "books": [],
+  "offering": "specific_heat"
+}

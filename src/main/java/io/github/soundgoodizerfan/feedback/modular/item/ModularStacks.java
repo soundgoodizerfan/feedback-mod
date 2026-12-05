@@ -100,7 +100,23 @@ public final class ModularStacks {
         ModularDesign d = design(stack);
         if (d != null && ModularFaces.hafted(d))
             return ModularFaces.allSpent(d);
+        // A pliant part bends instead: it stays at its last point, heavily worn, and goes on working until repaired.
+        return spent(stack) && bend(stack) >= 0;
+    }
+
+    private static boolean spent(ItemStack stack) {
         return stack.isDamageableItem() && stack.getDamageValue() >= stack.getMaxDamage() - 1;
+    }
+
+    /** Written levels of Rigid across the parts (positive: wear never weakens it before it is spent) against Pliant (negative: it weakens early and bends rather than breaks). */
+    public static int bend(ItemStack stack) {
+        ModularDesign d = design(stack);
+        if (d == null)
+            return 0;
+        float n = 0f;
+        for (ModularDesign.Part part : d.parts())
+            n += part.measures().attuned().getOrDefault("attuned.rigid", 0f);
+        return n > 0f ? 1 : n < 0f ? -1 : 0;
     }
 
     /** What a hit of {@code amount} points costs after any ward soaks part of it. */
@@ -115,6 +131,11 @@ public final class ModularStacks {
 
     /** The wear step it should be baked at: the ladder, then one past it for broken. */
     public static int stepOf(ItemStack stack) {
+        int bend = bend(stack);
+        if (bend < 0)
+            return spent(stack) ? ModularTuning.WEAR_STEPS.length : ModularBake.wearStep(Math.min(1f, worn(stack) * ModularTuning.PLIANT_WEAR_SCALE));
+        if (bend > 0 && !broken(stack))
+            return 0;
         return broken(stack) ? ModularTuning.WEAR_STEPS.length + 1 : ModularBake.wearStep(worn(stack));
     }
 

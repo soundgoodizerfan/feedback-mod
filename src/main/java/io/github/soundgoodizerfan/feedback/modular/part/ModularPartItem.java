@@ -114,9 +114,15 @@ public class ModularPartItem extends Item {
     /** The attunement lines of a lone part (shaped, a cutter head, or raw stock the enchanting table stamped), at their acting levels. */
     public static void attuned(MadeOf made, java.util.List<Component> tooltip) {
         var materials = io.github.soundgoodizerfan.feedback.process.MaterialIngredient.materialsNow();
-        AttunementField.single(made.measures().attuned(), materials.get(made.material()), materials).acting().forEach((effect, level) ->
-                tooltip.add(Component.translatable("tooltip.feedback.part.attuned",
-                        Component.translatable("attunement.feedback." + effect.id().getPath() + (level < 0 ? ".mirror" : "")), Math.abs(level))
-                        .withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE)));
+        var resolved = AttunementField.single(made.measures().attuned(), materials.get(made.material()), materials);
+        resolved.acting().forEach((effect, level) -> {
+            var line = Component.translatable("tooltip.feedback.part.attuned",
+                    Component.translatable("attunement.feedback." + effect.id().getPath() + (level < 0 ? ".mirror" : "")), Math.abs(level))
+                    .withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE);
+            int way = resolved.grain().getOrDefault(effect, 0);
+            if (way != 0)
+                line.append(Component.translatable("tooltip.feedback.attuned.grain." + (way > 0 ? "with" : "against")));
+            tooltip.add(line);
+        });
     }
 }

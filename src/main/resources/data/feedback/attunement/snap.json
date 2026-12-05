@@ -1,10 +1,169 @@
 {
   "element": "zephyr",
-  "aspect": "water",
   "stages": 2,
   "target": 0.65,
   "band": 0.1,
   "roles": {
+    "string": {
+      "kind": "release",
+      "flaw": 1
+    },
+    "store_core": {
+      "kind": "release"
+    },
+    "launcher_seat": {
+      "kind": "release"
+    },
+    "container": {
+      "kind": "meal_release"
+    },
+    "limbs": {
+      "kind": "release"
+    },
+    "prod": {
+      "kind": "release"
+    },
+    "plate": {
+      "kind": "hop",
+      "flaw": 1
+    },
+    "lining": {
+      "kind": "hop",
+      "flaw": 1
+    },
+    "housing": {
+      "kind": "deaden"
+    },
+    "case": {
+      "kind": "deaden"
+    },
+    "volute": {
+      "kind": "deaden"
+    },
+    "gearbox_case": {
+      "kind": "deaden"
+    },
+    "shell": {
+      "kind": "hop",
+      "flaw": 1
+    },
+    "hard_liner": {
+      "kind": "hop",
+      "flaw": 1
+    },
+    "strap": {
+      "kind": "hop",
+      "flaw": 1
+    },
+    "pack_frame": {
+      "kind": "hop",
+      "flaw": 1
+    },
+    "hip_belt": {
+      "kind": "hop",
+      "flaw": 1
+    },
+    "buckle": {
+      "kind": "hop",
+      "flaw": 1
+    },
+    "mattress": {
+      "kind": "deaden"
+    },
+    "module_casing": {
+      "kind": "hop",
+      "flaw": 1
+    },
+    "module_plating": {
+      "kind": "hop",
+      "flaw": 1
+    },
+    "wiring": {
+      "kind": "hop",
+      "flaw": 1
+    },
+    "body": {
+      "kind": "hop",
+      "flaw": 1
+    },
+    "coil_element": {
+      "kind": "hop",
+      "flaw": 1
+    },
+    "whip": {
+      "kind": "hop",
+      "flaw": 1
+    },
+    "note_body": {
+      "kind": "deaden"
+    },
+    "resonator_electrode": {
+      "kind": "hop",
+      "flaw": 1
+    },
+    "face_piece": {
+      "kind": "hop",
+      "flaw": 1
+    },
+    "robot_drive": {
+      "kind": "deaden"
+    },
+    "robot_loader": {
+      "kind": "deaden"
+    },
+    "robot_radio": {
+      "kind": "hop",
+      "flaw": 1
+    },
+    "module_optic": {
+      "kind": "hop",
+      "flaw": 1
+    },
+    "module_filter": {
+      "kind": "hop",
+      "flaw": 1
+    },
+    "module_thermal": {
+      "kind": "hop",
+      "flaw": 1
+    },
+    "module_actuator": {
+      "kind": "hop",
+      "flaw": 1
+    },
+    "module_thruster": {
+      "kind": "hop",
+      "flaw": 1
+    },
+    "module_coil": {
+      "kind": "hop",
+      "flaw": 1
+    },
+    "module_spring": {
+      "kind": "hop",
+      "flaw": 1
+    },
+    "module_tread": {
+      "kind": "hop",
+      "flaw": 1
+    },
+    "module_dispenser": {
+      "kind": "hop",
+      "flaw": 1
+    },
+    "thermo_wire": {
+      "kind": "hop",
+      "flaw": 1
+    },
+    "thermo_leg": {
+      "kind": "hop",
+      "flaw": 1
+    },
+    "tube_plate": {
+      "kind": "deaden"
+    }
+  },
+  "mirror": {
     "limbs": {
       "kind": "store",
       "flaw": 1
@@ -160,24 +319,12 @@
     },
     "tube_plate": {
       "kind": "coil"
-    }
-  },
-  "mirror": {
+    },
     "string": {
-      "kind": "release",
-      "flaw": 1
-    },
-    "store_core": {
-      "kind": "release"
-    },
-    "launcher_seat": {
-      "kind": "release"
-    },
-    "container": {
-      "kind": "meal_release"
+      "kind": "store"
     }
   },
-  "offering": "yield",
+  "offering": "lightness",
   "books": [
     "malum:ascension"
   ]

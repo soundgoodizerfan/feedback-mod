@@ -1,6 +1,5 @@
 {
   "element": "zephyr",
-  "aspect": "air",
   "stages": 3,
   "target": 0.4,
   "band": 0.1,
@@ -81,6 +80,81 @@
     "die": {
       "kind": "momentum",
       "flaw": 1
+    },
+    "shell": {
+      "kind": "worn_sprint"
+    },
+    "hard_liner": {
+      "kind": "worn_sprint"
+    },
+    "strap": {
+      "kind": "worn_sprint"
+    },
+    "pack_frame": {
+      "kind": "worn_sprint"
+    },
+    "hip_belt": {
+      "kind": "worn_sprint"
+    },
+    "buckle": {
+      "kind": "worn_sprint"
+    },
+    "module_casing": {
+      "kind": "worn_sprint"
+    },
+    "module_plating": {
+      "kind": "worn_sprint"
+    },
+    "wiring": {
+      "kind": "worn_sprint"
+    },
+    "coil_element": {
+      "kind": "worn_sprint"
+    },
+    "whip": {
+      "kind": "worn_sprint"
+    },
+    "resonator_electrode": {
+      "kind": "worn_sprint"
+    },
+    "face_piece": {
+      "kind": "worn_sprint"
+    },
+    "robot_radio": {
+      "kind": "worn_sprint"
+    },
+    "module_optic": {
+      "kind": "worn_sprint"
+    },
+    "module_filter": {
+      "kind": "worn_sprint"
+    },
+    "module_thermal": {
+      "kind": "worn_sprint"
+    },
+    "module_actuator": {
+      "kind": "worn_sprint"
+    },
+    "module_thruster": {
+      "kind": "worn_sprint"
+    },
+    "module_coil": {
+      "kind": "worn_sprint"
+    },
+    "module_spring": {
+      "kind": "worn_sprint"
+    },
+    "module_tread": {
+      "kind": "worn_sprint"
+    },
+    "module_dispenser": {
+      "kind": "worn_sprint"
+    },
+    "thermo_wire": {
+      "kind": "worn_sprint"
+    },
+    "thermo_leg": {
+      "kind": "worn_sprint"
     }
   },
   "mirror": {
@@ -229,6 +303,12 @@
     "die": {
       "kind": "brace",
       "flaw": 0
+    },
+    "crank_flywheel": {
+      "kind": "brace"
+    },
+    "wheel_rim": {
+      "kind": "brace"
     }
   },
   "books": [
@@ -238,5 +318,5 @@
     "malum:weavers_haste",
     "apothic_enchanting:miners_fervor"
   ],
-  "offering": "density"
+  "offering": "lightness"
 }

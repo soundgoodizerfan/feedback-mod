@@ -161,7 +161,8 @@ public final class MomentumKinds {
      */
     private static void wornSpeed(ServerPlayer p, Track t) {
         if (p.tickCount % WORN_RECHECK == 0)
-            t.wornSprint = BaitKinds.wornAt(p, EquipmentSlot.LEGS, "worn_sprint") + BaitKinds.wornAt(p, EquipmentSlot.FEET, "worn_sprint");
+            t.wornSprint = BaitKinds.wornAt(p, EquipmentSlot.LEGS, "worn_sprint") + BaitKinds.wornAt(p, EquipmentSlot.FEET, "worn_sprint")
+                    + GearKinds.packLevel(p, "worn_sprint");
         if (p.tickCount % SPEED_PERIOD != 0)
             return;
         AttributeInstance speed = p.getAttribute(Attributes.MOVEMENT_SPEED);

@@ -83,10 +83,16 @@ public final class ModularTooltip {
             ModularType.Role role = type.roles().get(part.role());
             if (role == null)
                 continue;
-            field.part(i).acting().forEach((effect, level) -> {
+            AttunementField.Resolved resolved = field.part(i);
+            resolved.acting().forEach((effect, level) -> {
                 Attunements.Behaviour b = effect.on(role.name(), role.cls(), level < 0);
-                if (part.measures().attuned().containsKey(effect.key()) && b != null && !b.kind().isEmpty())
-                    tooltip.add(Component.translatable("tooltip.feedback.attuned." + b.kind(), Math.abs(level)).withStyle(ChatFormatting.LIGHT_PURPLE));
+                if (part.measures().attuned().containsKey(effect.key()) && b != null && !b.kind().isEmpty()) {
+                    MutableComponent line = Component.translatable("tooltip.feedback.attuned." + b.kind(), Math.abs(level)).withStyle(ChatFormatting.LIGHT_PURPLE);
+                    int way = resolved.grain().getOrDefault(effect, 0);
+                    if (way != 0)
+                        line.append(Component.translatable("tooltip.feedback.attuned.grain." + (way > 0 ? "with" : "against")));
+                    tooltip.add(line);
+                }
             });
         }
         // One line per source, effect and level, however many parts receive it.

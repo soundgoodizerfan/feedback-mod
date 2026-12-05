@@ -81,7 +81,7 @@ public record MagicStatsCard(ResourceLocation id, Material material) implements 
             graphics.drawString(font, element.label(false), 1, y, INK, false);
             Component mirror = element.label(true);
             graphics.drawString(font, mirror, WIDTH_PX - 1 - font.width(mirror), y, INK, false);
-            bar(graphics, y + BAR_DROP, element, material.nullElements().contains(element), AttunementField.lean(material, element, materials));
+            bar(graphics, y + BAR_DROP, element, AttunementField.isNull(material, element, materials), AttunementField.lean(material, element, materials));
             y += ROW;
         }
         int line = FOOT_TOP;
@@ -133,7 +133,7 @@ public record MagicStatsCard(ResourceLocation id, Material material) implements 
         AttunementElement element = AttunementElement.values()[row];
         Component tip = Component.translatable("feedback.jei.material.attuning_" + element.getSerializedName() + ".tip")
                 .withStyle(ChatFormatting.GRAY);
-        if (material.nullElements().contains(element))
+        if (AttunementField.isNull(material, element, ClientMaterials.get()))
             return List.of(Component.translatable("feedback.jei.magic_stats.null"), tip);
         var materials = ClientMaterials.get();
         int value = Math.round(100f * AttunementField.lean(material, element, materials));

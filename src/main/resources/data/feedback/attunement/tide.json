@@ -1,6 +1,5 @@
 {
   "element": "brine",
-  "aspect": "water",
   "stages": 3,
   "target": 0.55,
   "band": 0.12,
@@ -10,10 +9,6 @@
     },
     "blade": {
       "kind": "douse"
-    },
-    "plate": {
-      "kind": "walker",
-      "flaw": 1
     },
     "barrel": {
       "kind": "wet_round"
@@ -47,10 +42,6 @@
     },
     "burner_nozzle": {
       "kind": "douse"
-    },
-    "body": {
-      "kind": "walker",
-      "flaw": 1
     },
     "jet_compressor": {
       "kind": "douse"
@@ -96,24 +87,58 @@
     },
     "die": {
       "kind": "douse"
-    }
-  },
-  "mirror": {
+    },
     "lining": {
-      "kind": "seal",
-      "flaw": 1
+      "kind": "douse"
     },
     "plate": {
       "kind": "stride",
       "flaw": 1
     },
-    "head": {
-      "kind": "affinity",
+    "tip": {
+      "kind": "affinity"
+    },
+    "pump_impeller": {
+      "kind": "affinity"
+    },
+    "jar_glass": {
+      "kind": "weep"
+    },
+    "outer_sleeve": {
+      "kind": "weep"
+    },
+    "hard_liner": {
+      "kind": "douse"
+    },
+    "module_plating": {
+      "kind": "douse"
+    },
+    "bit": {
+      "kind": "affinity"
+    },
+    "body": {
+      "kind": "stride",
       "flaw": 1
     },
-    "tip": {
-      "kind": "affinity",
-      "flaw": 1
+    "noisemaker": {
+      "kind": "affinity"
+    },
+    "second_noisemaker": {
+      "kind": "affinity"
+    },
+    "bowl": {
+      "kind": "affinity"
+    },
+    "tube_envelope": {
+      "kind": "weep"
+    }
+  },
+  "mirror": {
+    "head": {
+      "kind": "dry_blow"
+    },
+    "blade": {
+      "kind": "dry_blow"
     },
     "barrel": {
       "kind": "dry_round"
@@ -121,20 +146,10 @@
     "second_barrel": {
       "kind": "dry_round"
     },
-    "pump_impeller": {
-      "kind": "affinity"
-    },
-    "jar_glass": {
-      "kind": "seal"
-    },
-    "outer_sleeve": {
-      "kind": "seal"
+    "compressor_rotor": {
+      "kind": "dry_blow"
     },
     "shell": {
-      "kind": "seal",
-      "flaw": 1
-    },
-    "hard_liner": {
       "kind": "seal",
       "flaw": 1
     },
@@ -143,64 +158,39 @@
       "flaw": 1
     },
     "vial": {
-      "kind": "affinity",
-      "flaw": 1
+      "kind": "dry_blow"
     },
     "casing": {
-      "kind": "affinity",
-      "flaw": 1
+      "kind": "dry_blow"
+    },
+    "mattress": {
+      "kind": "bed_dry"
     },
     "module_casing": {
       "kind": "seal",
       "flaw": 1
     },
-    "module_plating": {
-      "kind": "seal",
-      "flaw": 1
-    },
     "wheel": {
-      "kind": "affinity",
-      "flaw": 1
+      "kind": "dry_blow"
     },
     "burner_nozzle": {
-      "kind": "affinity",
-      "flaw": 1
+      "kind": "dry_blow"
     },
-    "bit": {
-      "kind": "affinity",
-      "flaw": 1
-    },
-    "body": {
-      "kind": "stride",
-      "flaw": 1
+    "jet_compressor": {
+      "kind": "dry_blow"
     },
     "jet_nozzle": {
-      "kind": "affinity",
-      "flaw": 1
-    },
-    "noisemaker": {
-      "kind": "affinity",
-      "flaw": 1
-    },
-    "second_noisemaker": {
-      "kind": "affinity",
-      "flaw": 1
+      "kind": "dry_blow"
     },
     "face_piece": {
       "kind": "seal",
       "flaw": 1
     },
     "robot_head": {
-      "kind": "affinity",
-      "flaw": 1
+      "kind": "dry_blow"
     },
     "roll": {
-      "kind": "affinity",
-      "flaw": 1
-    },
-    "bowl": {
-      "kind": "affinity",
-      "flaw": 1
+      "kind": "dry_blow"
     },
     "module_optic": {
       "kind": "seal",
@@ -238,12 +228,55 @@
       "kind": "seal",
       "flaw": 1
     },
-    "tube_envelope": {
+    "die": {
+      "kind": "dry_blow"
+    },
+    "lining": {
+      "kind": "seal",
+      "flaw": 1
+    },
+    "plate": {
+      "kind": "wade_drag",
+      "flaw": 1
+    },
+    "tip": {
+      "kind": "balk"
+    },
+    "pump_impeller": {
+      "kind": "balk"
+    },
+    "jar_glass": {
       "kind": "seal"
     },
-    "die": {
-      "kind": "affinity",
+    "outer_sleeve": {
+      "kind": "seal"
+    },
+    "hard_liner": {
+      "kind": "seal",
       "flaw": 1
+    },
+    "module_plating": {
+      "kind": "seal",
+      "flaw": 1
+    },
+    "bit": {
+      "kind": "balk"
+    },
+    "body": {
+      "kind": "wade_drag",
+      "flaw": 1
+    },
+    "noisemaker": {
+      "kind": "balk"
+    },
+    "second_noisemaker": {
+      "kind": "balk"
+    },
+    "bowl": {
+      "kind": "balk"
+    },
+    "tube_envelope": {
+      "kind": "seal"
     }
   },
   "books": [

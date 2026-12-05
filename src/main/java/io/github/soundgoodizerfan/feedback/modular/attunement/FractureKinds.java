@@ -26,6 +26,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 /**
  * {@code shatter} (Fracture Soul, Occultism's one enchantment): a kill made with the part may break the victim's soul off whole as
  * Occultism's shattered soul shard, which its resurrection ritual takes. A pivot mast's head does the same for what it strikes dead.
+ * {@code liberate} (the + side, Anima) frees the soul instead: what the part kills heals the wielder a little.
  *
  * <p>Taken from Occultism (klikli-dev, MIT; read in its loot handler): the shard item, the entity data it carries (the victim saved at
  * full health, calm), the deny tag, that players and familiars are spared, and the chance per level (its shipped config figure).
@@ -50,10 +51,39 @@ public final class FractureKinds {
         int level = head.isEmpty() ? 0 : TideKinds.level(head, "shatter");
         if (level > 0)
             target.getPersistentData().putInt(MACHINE, level);
+        int free = head.isEmpty() ? 0 : TideKinds.level(head, "liberate");
+        if (free > 0)
+            target.getPersistentData().putInt(MACHINE_FREE, free);
     }
 
     public static void machineStruck(LivingEntity target) {
         target.getPersistentData().remove(MACHINE);
+        target.getPersistentData().remove(MACHINE_FREE);
+    }
+
+    /** Health a freed soul gives, per level, and the reach within which a machine's kill heals the players near it. [OPEN] until played */
+    private static final float FREED_HEAL_PER_LEVEL = 1.5f;
+    private static final double FREED_REACH = 6;
+    /** Entity data: the level of a freeing machine head mid-strike. */
+    private static final String MACHINE_FREE = "feedback:liberate";
+
+    /** {@code liberate}, the + side: what the part kills gives its soul up to the wielder, who is healed a little. A machine head heals the players near the kill. */
+    @SubscribeEvent
+    public static void onKill(net.neoforged.neoforge.event.entity.living.LivingDeathEvent event) {
+        LivingEntity killed = event.getEntity();
+        if (killed.level().isClientSide)
+            return;
+        int machine = killed.getPersistentData().getInt(MACHINE_FREE);
+        if (machine > 0) {
+            for (Player p : killed.level().getEntitiesOfClass(Player.class, killed.getBoundingBox().inflate(FREED_REACH)))
+                p.heal(FREED_HEAL_PER_LEVEL * machine);
+            return;
+        }
+        if (event.getSource().getEntity() instanceof LivingEntity killer && !killer.getWeaponItem().isEmpty()) {
+            int level = TideKinds.level(killer.getWeaponItem(), "liberate");
+            if (level > 0)
+                killer.heal(FREED_HEAL_PER_LEVEL * level);
+        }
     }
 
     @SubscribeEvent

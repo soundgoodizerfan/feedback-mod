@@ -115,6 +115,37 @@ public final class RecallKinds {
         }
     }
 
+    /** Whether something the entity wears is unmoved: nothing moves it through space. */
+    private static boolean unmoved(net.minecraft.world.entity.Entity entity) {
+        if (!(entity instanceof LivingEntity living))
+            return false;
+        for (ItemStack worn : GearKinds.worn(living))
+            if (!worn.isEmpty() && TideKinds.level(worn, "unmoved") > 0)
+                return true;
+        return false;
+    }
+
+    /**
+     * Unmoved, the + side worn (the flip of rewind): an ender pearl the wearer throws, a chorus fruit, any teleport of the wearer's own fails
+     * (the console's teleport and spread commands are the one exception). Knockback is Stand and Roll's, and is not touched here.
+     */
+    @SubscribeEvent
+    public static void onTeleport(net.neoforged.neoforge.event.entity.EntityTeleportEvent event) {
+        if (event instanceof net.neoforged.neoforge.event.entity.EntityTeleportEvent.TeleportCommand
+                || event instanceof net.neoforged.neoforge.event.entity.EntityTeleportEvent.SpreadPlayersCommand)
+            return;
+        if (unmoved(event.getEntity()))
+            event.setCanceled(true);
+    }
+
+    /** A fishing hook that strikes an unmoved wearer does not catch on them, so it cannot reel them in. */
+    @SubscribeEvent
+    public static void onHook(net.neoforged.neoforge.event.entity.ProjectileImpactEvent event) {
+        if (event.getProjectile() instanceof net.minecraft.world.entity.projectile.FishingHook
+                && event.getRayTraceResult() instanceof net.minecraft.world.phys.EntityHitResult hit && unmoved(hit.getEntity()))
+            event.setCanceled(true);
+    }
+
     public static void register() {
         // A planted round holds the target: the same slowness a thrown anchor gives.
         io.github.soundgoodizerfan.feedback.modular.attunement.AttunementKinds.onStrike("anchor_round", (event, a) ->

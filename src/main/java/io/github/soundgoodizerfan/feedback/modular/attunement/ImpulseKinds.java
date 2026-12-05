@@ -69,6 +69,15 @@ public final class ImpulseKinds {
             target.knockback(a.level() * KNOCKBACK_PER_LEVEL * scale,
                     target.getX() - attacker.getX(), target.getZ() - attacker.getZ());
         });
+        // Impulse- on a grip: the blow draws the wielder in after it, as recoil throws them back.
+        onStrike("lunge", (event, a) -> {
+            if (event.getSource().getEntity() instanceof LivingEntity attacker
+                    && GunSpec.of(StrikeSource.weapon(attacker, event.getSource())).isEmpty()) {
+                attacker.knockback(a.level() * RECOIL_PER_LEVEL,
+                        attacker.getX() - event.getEntity().getX(), attacker.getZ() - event.getEntity().getZ());
+                attacker.hurtMarked = true;
+            }
+        });
         onStrike("recoil", (event, a) -> {
             // A gun kicks its shooter at the shot, hit or not: see fired.
             if (event.getSource().getEntity() instanceof LivingEntity attacker
@@ -143,6 +152,23 @@ public final class ImpulseKinds {
                     share += a.level() * REFLECT_PER_LEVEL;
         if (share > 0f)
             attacker.hurt(wearer.damageSources().thorns(wearer), event.getAmount() * share);
+    }
+
+    /** Impulse- worn: whoever strikes the wearer is drawn in toward them, as reflect throws the blow back. */
+    @SubscribeEvent
+    public static void onDrawIn(LivingIncomingDamageEvent event) {
+        if (event.getEntity().level().isClientSide || !(event.getSource().getEntity() instanceof LivingEntity attacker)
+                || event.getSource().getDirectEntity() != attacker)
+            return;
+        LivingEntity wearer = event.getEntity();
+        int n = 0;
+        for (ItemStack worn : GearKinds.worn(wearer))
+            n += TideKinds.level(worn, "draw_in");
+        if (n <= 0)
+            return;
+        float scale = Math.min(1f, REFERENCE_MASS / Math.max(1f, BodyMass.of(attacker)));
+        attacker.knockback(n * KNOCKBACK_PER_LEVEL * scale, attacker.getX() - wearer.getX(), attacker.getZ() - wearer.getZ());
+        attacker.hurtMarked = true;
     }
 
     @SubscribeEvent

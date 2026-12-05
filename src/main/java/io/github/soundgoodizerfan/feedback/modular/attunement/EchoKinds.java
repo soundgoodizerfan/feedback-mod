@@ -17,12 +17,12 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
  * The runtime kinds of the Echo effect. Echo+ : {@code echo_blow} on a
- * head, blade or tip repeats a landed blow on the same target a beat later at a share of its damage; {@code echo_wear}
- * on a plate or studs makes the plate take extra durability damage on every hit the wearer takes (the damage itself is
- * unchanged). Echo- (Lag): {@code lag_blow} on a head, blade or tip makes the swing land only after a delay;
- * {@code lag_hit} on a plate or studs spreads a share of each hit the wearer takes over the next few seconds.
- * Delayed work lives in a small tick queue here. Nothing in it wears a part: wear comes only from the hit taken
- * ({@code echo_wear}), capped one short of breaking, and a delayed swing or delayed damage costs nothing of its own.
+ * head, blade or tip repeats a landed blow on the same target a beat later at a share of its damage; {@code echo_hit}
+ * on worn plate makes a hit the wearer takes come again a beat later at a share (a bad side). Echo- (Lag):
+ * {@code lag_blow} on a head, blade or tip makes the swing land only after a delay;
+ * {@code lag_hit} on worn plate spreads a share of each hit the wearer takes over the next few seconds.
+ * Delayed work lives in a small tick queue here. Nothing in it wears a part: a delayed swing, an echoed hit or delayed
+ * damage costs nothing of its own.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class EchoKinds {
@@ -31,8 +31,6 @@ public final class EchoKinds {
     private static final float ECHO_SHARE_PER_LEVEL = 0.4f, ECHO_SHARE_CAP = 1f;
     /** Ticks before the echo lands; over the target's 10-tick hurt immunity, or it would be swallowed. [OPEN] until played. */
     private static final int ECHO_DELAY = 12;
-    /** Extra durability an echoing plate loses per level on each hit its wearer takes. [OPEN] until played. */
-    private static final int ECHO_WEAR_PER_LEVEL = 1;
     /** Ticks a lagging swing waits before it lands. [OPEN] until played. */
     private static final int LAG_SWING_DELAY = 60;
     /** Share of a hit one level of lag puts off, and the most that can be. [OPEN] until played. */
@@ -125,15 +123,11 @@ public final class EchoKinds {
         LivingEntity wearer = event.getEntity();
         if (replaying || wearer.level().isClientSide || event.getAmount() <= 0f)
             return;
-        for (ItemStack stack : GearKinds.worn(wearer)) {
-            if (stack.isEmpty())
-                continue;
-            int level = 0;
-            for (MaterialPerks.Attunement a : MaterialPerks.attunements(stack))
-                if (a.kind().equals("echo_wear"))
-                    level += a.level();
-            if (level > 0)
-                stack.setDamageValue(Math.min(stack.getMaxDamage() - 1, stack.getDamageValue() + level * ECHO_WEAR_PER_LEVEL));
+        int again = worn(wearer, "echo_hit");
+        if (again > 0) {
+            var source = event.getSource();
+            float amount = event.getAmount() * Math.min(ECHO_SHARE_CAP, again * ECHO_SHARE_PER_LEVEL);
+            later(wearer, ECHO_DELAY, () -> deliver(wearer, source, amount));
         }
         int lag = worn(wearer, "lag_hit");
         if (lag == 0)

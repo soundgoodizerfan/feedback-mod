@@ -1,6 +1,5 @@
 {
   "element": "fulgur",
-  "aspect": "air",
   "stages": 3,
   "target": 0.7,
   "band": 0.06,
@@ -72,9 +71,6 @@
     },
     "casing": {
       "kind": "blast_arc"
-    },
-    "vial": {
-      "kind": "xp_bank"
     },
     "module_casing": {
       "kind": "capacitor",
@@ -190,6 +186,14 @@
     "die": {
       "kind": "build",
       "flaw": 1
+    },
+    "handle": {
+      "kind": "build",
+      "flaw": 1
+    },
+    "grip": {
+      "kind": "build",
+      "flaw": 1
     }
   },
   "mirror": {
@@ -201,6 +205,150 @@
     },
     "mattress": {
       "kind": "bed_ground"
+    },
+    "head": {
+      "kind": "bleed"
+    },
+    "second_head": {
+      "kind": "bleed"
+    },
+    "blade": {
+      "kind": "bleed"
+    },
+    "plate": {
+      "kind": "shunt"
+    },
+    "lining": {
+      "kind": "shunt"
+    },
+    "foil": {
+      "kind": "bleed"
+    },
+    "plates": {
+      "kind": "bleed"
+    },
+    "cell_anode": {
+      "kind": "bleed"
+    },
+    "jar_glass": {
+      "kind": "shunt"
+    },
+    "outer_sleeve": {
+      "kind": "shunt"
+    },
+    "case": {
+      "kind": "shunt"
+    },
+    "shell": {
+      "kind": "shunt"
+    },
+    "hard_liner": {
+      "kind": "shunt"
+    },
+    "strap": {
+      "kind": "shunt"
+    },
+    "pack_frame": {
+      "kind": "shunt"
+    },
+    "hip_belt": {
+      "kind": "shunt"
+    },
+    "buckle": {
+      "kind": "shunt"
+    },
+    "seat": {
+      "kind": "pulse_drain"
+    },
+    "casing": {
+      "kind": "blast_dry"
+    },
+    "module_casing": {
+      "kind": "shunt"
+    },
+    "module_plating": {
+      "kind": "shunt"
+    },
+    "wiring": {
+      "kind": "shunt"
+    },
+    "barrel": {
+      "kind": "bleed"
+    },
+    "second_barrel": {
+      "kind": "bleed"
+    },
+    "wheel": {
+      "kind": "bleed"
+    },
+    "burner_nozzle": {
+      "kind": "blast_dry"
+    },
+    "body": {
+      "kind": "shunt"
+    },
+    "coil_element": {
+      "kind": "shunt"
+    },
+    "whip": {
+      "kind": "shunt"
+    },
+    "jet_nozzle": {
+      "kind": "blast_dry"
+    },
+    "resonator_electrode": {
+      "kind": "shunt"
+    },
+    "face_piece": {
+      "kind": "shunt"
+    },
+    "robot_head": {
+      "kind": "blast_dry"
+    },
+    "robot_radio": {
+      "kind": "shunt"
+    },
+    "roll": {
+      "kind": "bleed"
+    },
+    "module_optic": {
+      "kind": "shunt"
+    },
+    "module_filter": {
+      "kind": "shunt"
+    },
+    "module_thermal": {
+      "kind": "shunt"
+    },
+    "module_actuator": {
+      "kind": "shunt"
+    },
+    "module_thruster": {
+      "kind": "shunt"
+    },
+    "module_coil": {
+      "kind": "shunt"
+    },
+    "module_spring": {
+      "kind": "shunt"
+    },
+    "module_tread": {
+      "kind": "shunt"
+    },
+    "module_dispenser": {
+      "kind": "shunt"
+    },
+    "thermo_wire": {
+      "kind": "shunt"
+    },
+    "thermo_leg": {
+      "kind": "shunt"
+    },
+    "tube_envelope": {
+      "kind": "shunt"
+    },
+    "die": {
+      "kind": "bleed"
     }
   },
   "books": [

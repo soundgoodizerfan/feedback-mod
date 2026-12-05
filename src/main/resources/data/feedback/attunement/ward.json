@@ -1,6 +1,5 @@
 {
   "element": "loam",
-  "aspect": "light",
   "stages": 1,
   "reagent": "minecraft:resistance",
   "target": 0.45,
@@ -507,6 +506,498 @@
     "minecraft:feather_falling",
     "goety:hardy"
   ],
-  "mirror": {},
+  "mirror": {
+    "plate": {
+      "kind": "give",
+      "flaw": 1
+    },
+    "head": {
+      "kind": "give"
+    },
+    "second_head": {
+      "kind": "give"
+    },
+    "blade": {
+      "kind": "give"
+    },
+    "handle": {
+      "kind": "give"
+    },
+    "binding": {
+      "kind": "give"
+    },
+    "tip": {
+      "kind": "give"
+    },
+    "grip": {
+      "kind": "give"
+    },
+    "guard": {
+      "kind": "give"
+    },
+    "pommel": {
+      "kind": "give"
+    },
+    "pivot": {
+      "kind": "give"
+    },
+    "face": {
+      "kind": "give"
+    },
+    "rim": {
+      "kind": "give"
+    },
+    "limbs": {
+      "kind": "give"
+    },
+    "string": {
+      "kind": "give"
+    },
+    "prod": {
+      "kind": "give"
+    },
+    "stock": {
+      "kind": "give"
+    },
+    "lock": {
+      "kind": "give"
+    },
+    "lining": {
+      "kind": "give"
+    },
+    "studs": {
+      "kind": "give"
+    },
+    "receiver": {
+      "kind": "give"
+    },
+    "barrel": {
+      "kind": "give"
+    },
+    "second_barrel": {
+      "kind": "give"
+    },
+    "slide": {
+      "kind": "give"
+    },
+    "bolt": {
+      "kind": "give"
+    },
+    "trigger": {
+      "kind": "give"
+    },
+    "cylinder": {
+      "kind": "give"
+    },
+    "tube": {
+      "kind": "give"
+    },
+    "belt": {
+      "kind": "give"
+    },
+    "box_feed": {
+      "kind": "give"
+    },
+    "sight": {
+      "kind": "give"
+    },
+    "suppressor": {
+      "kind": "give"
+    },
+    "muzzle_brake": {
+      "kind": "give"
+    },
+    "eddy_sleeve": {
+      "kind": "give"
+    },
+    "thermal_sleeve": {
+      "kind": "give"
+    },
+    "counterweight": {
+      "kind": "give"
+    },
+    "bipod": {
+      "kind": "give"
+    },
+    "bayonet": {
+      "kind": "give"
+    },
+    "selector": {
+      "kind": "give"
+    },
+    "sculk_jacket": {
+      "kind": "give"
+    },
+    "resonance": {
+      "kind": "give"
+    },
+    "vent": {
+      "kind": "give"
+    },
+    "shroud": {
+      "kind": "give"
+    },
+    "obturator": {
+      "kind": "give"
+    },
+    "hydraulic_buffer": {
+      "kind": "give"
+    },
+    "lit_reticle": {
+      "kind": "give"
+    },
+    "magnetic_sear": {
+      "kind": "give"
+    },
+    "frame": {
+      "kind": "give"
+    },
+    "machine_winding": {
+      "kind": "give"
+    },
+    "core": {
+      "kind": "give"
+    },
+    "housing": {
+      "kind": "give"
+    },
+    "bearing": {
+      "kind": "give"
+    },
+    "plates": {
+      "kind": "give"
+    },
+    "case": {
+      "kind": "give"
+    },
+    "engine_block": {
+      "kind": "give"
+    },
+    "pistons": {
+      "kind": "give"
+    },
+    "crankshaft": {
+      "kind": "give"
+    },
+    "cylinder_head": {
+      "kind": "give"
+    },
+    "vessel_shell": {
+      "kind": "give"
+    },
+    "boiler_shell": {
+      "kind": "give"
+    },
+    "tank_shell": {
+      "kind": "give"
+    },
+    "reinforcing_bands": {
+      "kind": "give"
+    },
+    "pump_impeller": {
+      "kind": "give"
+    },
+    "volute": {
+      "kind": "give"
+    },
+    "wheel_rim": {
+      "kind": "give"
+    },
+    "rim_ring": {
+      "kind": "give"
+    },
+    "flywheel_disc": {
+      "kind": "give"
+    },
+    "rim_band": {
+      "kind": "give"
+    },
+    "flywheel_bearing": {
+      "kind": "give"
+    },
+    "cutter_head": {
+      "kind": "give"
+    },
+    "compressor_rotor": {
+      "kind": "give"
+    },
+    "exchanger_core": {
+      "kind": "give"
+    },
+    "fin_stack": {
+      "kind": "give"
+    },
+    "magnet_core": {
+      "kind": "give"
+    },
+    "yoke": {
+      "kind": "give"
+    },
+    "lamp_filament": {
+      "kind": "give"
+    },
+    "gear_set": {
+      "kind": "give"
+    },
+    "synchro": {
+      "kind": "give"
+    },
+    "gearbox_case": {
+      "kind": "give"
+    },
+    "prop_hub": {
+      "kind": "give"
+    },
+    "prop_blades": {
+      "kind": "give"
+    },
+    "band": {
+      "kind": "give"
+    },
+    "cleat": {
+      "kind": "give"
+    },
+    "shell": {
+      "kind": "give",
+      "flaw": 1
+    },
+    "hard_liner": {
+      "kind": "give"
+    },
+    "strap": {
+      "kind": "give"
+    },
+    "pack_frame": {
+      "kind": "give"
+    },
+    "hip_belt": {
+      "kind": "give"
+    },
+    "buckle": {
+      "kind": "give"
+    },
+    "mattress": {
+      "kind": "give"
+    },
+    "bed_frame": {
+      "kind": "give"
+    },
+    "module_casing": {
+      "kind": "give",
+      "flaw": 1
+    },
+    "module_plating": {
+      "kind": "give"
+    },
+    "wiring": {
+      "kind": "give"
+    },
+    "beam_lens": {
+      "kind": "give"
+    },
+    "foregrip": {
+      "kind": "give"
+    },
+    "heat_gauge": {
+      "kind": "give"
+    },
+    "heat_governor": {
+      "kind": "give"
+    },
+    "hold_charge": {
+      "kind": "give"
+    },
+    "launcher_seat": {
+      "kind": "give"
+    },
+    "piston": {
+      "kind": "give"
+    },
+    "pump_charge": {
+      "kind": "give"
+    },
+    "seat": {
+      "kind": "give"
+    },
+    "thermal_fitting": {
+      "kind": "give"
+    },
+    "zoom_charge": {
+      "kind": "give"
+    },
+    "shock_lead": {
+      "kind": "give"
+    },
+    "tether_lead": {
+      "kind": "give"
+    },
+    "heat_sink": {
+      "kind": "give"
+    },
+    "wheel": {
+      "kind": "give"
+    },
+    "tank": {
+      "kind": "give"
+    },
+    "nozzle": {
+      "kind": "give"
+    },
+    "valve": {
+      "kind": "give"
+    },
+    "drive": {
+      "kind": "give"
+    },
+    "pilot": {
+      "kind": "give"
+    },
+    "crucible_shell": {
+      "kind": "give"
+    },
+    "bit": {
+      "kind": "give"
+    },
+    "centrifuge_rotor": {
+      "kind": "give"
+    },
+    "body": {
+      "kind": "give",
+      "flaw": 1
+    },
+    "metacarpal": {
+      "kind": "give"
+    },
+    "coil_element": {
+      "kind": "give"
+    },
+    "whip": {
+      "kind": "give"
+    },
+    "motor_winding": {
+      "kind": "give"
+    },
+    "jet_compressor": {
+      "kind": "give"
+    },
+    "lattice_body": {
+      "kind": "give"
+    },
+    "lattice_frame": {
+      "kind": "give"
+    },
+    "note_body": {
+      "kind": "give"
+    },
+    "noisemaker": {
+      "kind": "give"
+    },
+    "second_noisemaker": {
+      "kind": "give"
+    },
+    "piston_cylinder": {
+      "kind": "give"
+    },
+    "piston_rod": {
+      "kind": "give"
+    },
+    "resonator_crystal": {
+      "kind": "give"
+    },
+    "resonator_electrode": {
+      "kind": "give"
+    },
+    "face_piece": {
+      "kind": "give",
+      "flaw": 1
+    },
+    "robot_chassis": {
+      "kind": "give"
+    },
+    "robot_drive": {
+      "kind": "give"
+    },
+    "robot_sensor": {
+      "kind": "give"
+    },
+    "robot_loader": {
+      "kind": "give"
+    },
+    "robot_radio": {
+      "kind": "give"
+    },
+    "roll": {
+      "kind": "give"
+    },
+    "bowl": {
+      "kind": "give"
+    },
+    "module_optic": {
+      "kind": "give",
+      "flaw": 1
+    },
+    "module_filter": {
+      "kind": "give",
+      "flaw": 1
+    },
+    "module_thermal": {
+      "kind": "give",
+      "flaw": 1
+    },
+    "module_actuator": {
+      "kind": "give",
+      "flaw": 1
+    },
+    "module_thruster": {
+      "kind": "give",
+      "flaw": 1
+    },
+    "module_coil": {
+      "kind": "give",
+      "flaw": 1
+    },
+    "module_spring": {
+      "kind": "give",
+      "flaw": 1
+    },
+    "module_tread": {
+      "kind": "give",
+      "flaw": 1
+    },
+    "module_dispenser": {
+      "kind": "give",
+      "flaw": 1
+    },
+    "objective_lens": {
+      "kind": "give"
+    },
+    "eyepiece_lens": {
+      "kind": "give"
+    },
+    "body_tube": {
+      "kind": "give"
+    },
+    "thermo_wire": {
+      "kind": "give"
+    },
+    "thermo_leg": {
+      "kind": "give"
+    },
+    "tray_deck": {
+      "kind": "give"
+    },
+    "tube_cathode": {
+      "kind": "give"
+    },
+    "tube_grid": {
+      "kind": "give"
+    },
+    "tube_plate": {
+      "kind": "give"
+    },
+    "die": {
+      "kind": "give"
+    }
+  },
   "offering": "toughness"
 }

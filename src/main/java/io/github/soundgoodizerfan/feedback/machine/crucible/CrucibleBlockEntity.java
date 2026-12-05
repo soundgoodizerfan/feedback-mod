@@ -215,6 +215,18 @@ public class CrucibleBlockEntity extends io.github.soundgoodizerfan.feedback.mac
         }
     }
 
+    /** Game time until which the attuned wall's experience-fed cold holds, and the Tu it draws the heat source down by. Not saved: a read renews it. */
+    private long wallColdUntil;
+    private float wallColdTu;
+
+    /** One aura read of the wall's cold attunement: when {@code fed} the heat source is drawn down until the next read. */
+    public void wallCold(int level, boolean fed, long now) {
+        if (fed) {
+            wallColdUntil = now + 45;
+            wallColdTu = level * VesselTuning.WALL_COLD_TU_PER_LEVEL;
+        }
+    }
+
     public boolean isArcHearth() {
         return getBlockState().is(io.github.soundgoodizerfan.feedback.registry.FBlocks.ARC_HEARTH.get());
     }
@@ -345,6 +357,9 @@ public class CrucibleBlockEntity extends io.github.soundgoodizerfan.feedback.mac
         // An attuned wall fed experience is a small heat source of its own, never above what the wall's level lifts it to.
         if (level.getGameTime() < wallHeatUntil)
             fireTu = new Tu(Math.max(fireTu.value(), ambient.value() + wallHeatTu));
+        // A cold wall draws the heat source down, never below ambient.
+        if (level.getGameTime() < wallColdUntil)
+            fireTu = new Tu(Math.max(ambient.value(), fireTu.value() - wallColdTu));
         long away = offline.take(level);
         if (away > 0L)
             Catchup.settle(this, HeatSource.spanAt(level, this, away), ambient, away);
