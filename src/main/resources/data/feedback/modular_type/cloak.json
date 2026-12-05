@@ -18,20 +18,15 @@
       ],
       "K": [
         "mass",
-        "heat_kept",
-        "fall_soften",
         "slow"
       ],
       "L": [
         "mass",
         "heat_kept",
-        "fall_soften",
         "slow"
       ],
       "A": [
         "mass",
-        "heat_kept",
-        "fall_soften",
         "slow"
       ]
     }

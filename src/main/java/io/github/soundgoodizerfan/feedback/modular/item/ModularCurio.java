@@ -8,12 +8,17 @@ import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.gear.CombatGear;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
+import io.github.soundgoodizerfan.feedback.modular.part.Quiver;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.level.Level;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -52,6 +57,17 @@ public class ModularCurio extends ModularItem {
             for (ResourceLocation id : grants)
                 tooltip.add(Component.translatable("item.feedback.gear.grants", Component.translatable("technique." + id.getNamespace() + "." + id.getPath()))
                         .withStyle(ChatFormatting.GOLD));
+    }
+
+    /** A quiver opens from the hand; nothing else has a use. */
+    @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (!Quiver.is(stack))
+            return super.use(level, player, hand);
+        if (player instanceof ServerPlayer sp)
+            Quiver.open(sp, stack);
+        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }
 
     /** Armour, the speed a heavy or hanging piece takes, and the fall a cloak softens, while worn. */

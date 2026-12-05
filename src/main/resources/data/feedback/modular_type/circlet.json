@@ -59,7 +59,8 @@
           },
           {
             "name": "floating_halo",
-            "cells": 3
+            "cells": 3,
+            "mass": 0.8
           }
         ]
       },

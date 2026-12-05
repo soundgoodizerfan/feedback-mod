@@ -15,14 +15,10 @@
         "mass"
       ],
       "T": [
-        "mass",
-        "quiver_slots",
-        "slow"
+        "mass"
       ],
       "A": [
-        "mass",
-        "quiver_slots",
-        "slow"
+        "mass"
       ]
     }
   },
