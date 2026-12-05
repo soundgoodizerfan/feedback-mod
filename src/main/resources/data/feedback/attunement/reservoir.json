@@ -1,6 +1,5 @@
 {
   "element": "moros",
-  "aspect": "water",
   "stages": 3,
   "target": 0.5,
   "band": 0.06,
@@ -372,7 +371,7 @@
       "kind": "reserve"
     }
   },
-  "offering": "specific_heat",
+  "offering": "hardness",
   "mirror_books": [
     "minecraft:infinity",
     "ars_nouveau:mana_boost",

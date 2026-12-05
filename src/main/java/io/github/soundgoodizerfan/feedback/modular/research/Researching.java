@@ -85,6 +85,8 @@ public final class Researching {
             case "toughness" -> m.mechanical().toughness().map(x -> OptionalDouble.of(x.value())).orElse(OptionalDouble.empty());
             case "yield" -> m.mechanical().yieldStrength().map(x -> OptionalDouble.of(x.value())).orElse(OptionalDouble.empty());
             case "density" -> OptionalDouble.of(m.density().muPerMb());
+            // Zephyr's own measure: how little a thing weighs for its volume.
+            case "lightness" -> m.density().muPerMb() > 0 ? OptionalDouble.of(1.0 / m.density().muPerMb()) : OptionalDouble.empty();
             case "melting_point" -> m.thermal().meltingPoint().map(x -> OptionalDouble.of(x.value())).orElse(OptionalDouble.empty());
             case "conductivity" -> m.electrical().conductivity().map(x -> OptionalDouble.of(x)).orElse(OptionalDouble.empty());
             case "specific_heat" -> m.thermal().specificHeat().map(x -> OptionalDouble.of(x.workPerMuPerTu())).orElse(OptionalDouble.empty());
@@ -233,9 +235,56 @@ public final class Researching {
     public static RitePurify.Params riteParams(Attunements.Effect effect, ItemStack offering, ItemStack reagent, int ink, net.minecraft.world.level.Level level) {
         Pick p = pick(effect, offering);
         float over = p == null ? 0f : p.over();
-        int aspect = java.util.Arrays.asList(RitePurify.ELEMENT_NAMES).indexOf(effect.aspect());
-        return new RitePurify.Params(Math.max(0, aspect), effect.stages(), 1f - ModularTuning.RITE_OFFER_THIN * over, 1f - over,
-                reagentFits(effect, reagent, level), ink);
+        // The anchor is the side the rite writes: the element's own, or the mirror for an effect that only has a mirror.
+        int aspect = effect.roles().isEmpty() && !effect.mirror().isEmpty() ? 1 : 0;
+        boolean potion = reagentFits(effect, reagent, level);
+        int[] others = otherPairs(effect, offering, potion ? reagent : ItemStack.EMPTY);
+        return new RitePurify.Params(aspect, effect.stages(), 1f - ModularTuning.RITE_OFFER_THIN * over, 1f - over, potion, ink,
+                RitePurify.Params.pack(effect.element().ordinal(), others[0], others[1]));
+    }
+
+    /**
+     * The two pairs a run plays besides the effect's own, from the offering and the reagent: the offering's two strongest elements (the greater
+     * of a material's two capacities, ties to the lower ordinal), the second replaced by the reagent's when a potion is burned (its effect id hashed to a pair).
+     * With no offering to read they come from the effect's id, so the same run always gets the same pairs.
+     */
+    private static int[] otherPairs(Attunements.Effect effect, ItemStack offering, ItemStack reagent) {
+        int own = effect.element().ordinal(), n = RitePurify.PAIRS;
+        int[] pick = {-1, -1};
+        var materials = io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials();
+        var found = offering.isEmpty() ? java.util.Optional.<io.github.soundgoodizerfan.feedback.process.Material.Located>empty()
+                : io.github.soundgoodizerfan.feedback.process.Material.find(materials, offering);
+        if (found.isPresent()) {
+            int[] score = {-1, -1};
+            for (io.github.soundgoodizerfan.feedback.modular.attunement.AttunementElement e : io.github.soundgoodizerfan.feedback.modular.attunement.AttunementElement.values()) {
+                if (e.ordinal() == own)
+                    continue;
+                int s = Math.max(AttunementField.capacity(found.get().material(), e, false, materials),
+                        AttunementField.capacity(found.get().material(), e, true, materials));
+                if (s > score[0]) {
+                    score[1] = score[0];
+                    pick[1] = pick[0];
+                    score[0] = s;
+                    pick[0] = e.ordinal();
+                } else if (s > score[1]) {
+                    score[1] = s;
+                    pick[1] = e.ordinal();
+                }
+            }
+        }
+        if (!reagent.isEmpty()) {
+            var state = reagent.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.POTION_STATE.get());
+            int h = state == null || state.effect().isEmpty() ? 0 : state.effect().get().hashCode();
+            pick[1] = Math.floorMod(h, n);
+        }
+        // Fill what is missing, or repeated, from the effect's id: the next element round, skipping the effect's own and the other pick.
+        int seed = Math.floorMod(effect.id().hashCode(), n);
+        for (int i = 0; i < 2; i++)
+            while (pick[i] < 0 || pick[i] == own || (i == 1 && pick[1] == pick[0])) {
+                pick[i] = pick[i] < 0 ? seed : (pick[i] + 1) % n;
+                seed = (seed + 1) % n;
+            }
+        return pick;
     }
 
     /**

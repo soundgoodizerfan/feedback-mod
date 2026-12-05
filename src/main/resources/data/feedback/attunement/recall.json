@@ -1,6 +1,5 @@
 {
   "element": "moros",
-  "aspect": "water",
   "stages": 3,
   "target": 0.55,
   "band": 0.12,
@@ -297,7 +296,7 @@
       "flaw": 1
     }
   },
-  "offering": "conductivity",
+  "offering": "density",
   "mirror_books": [
     "minecraft:loyalty",
     "goety:magnet",

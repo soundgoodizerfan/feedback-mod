@@ -1,6 +1,5 @@
 {
   "element": "moros",
-  "aspect": "air",
   "stages": 2,
   "target": 0.6,
   "band": 0.08,

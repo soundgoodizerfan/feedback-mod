@@ -1,6 +1,5 @@
 {
   "element": "loam",
-  "aspect": "light",
   "stages": 1,
   "reagent": "minecraft:resistance",
   "target": 0.45,

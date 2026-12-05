@@ -1,6 +1,5 @@
 {
   "element": "zephyr",
-  "aspect": "air",
   "stages": 2,
   "target": 0.45,
   "band": 0.12,
@@ -422,5 +421,5 @@
     "apothic_enchanting:rebounding",
     "apothic_enchanting:shield_bash"
   ],
-  "offering": "yield"
+  "offering": "lightness"
 }

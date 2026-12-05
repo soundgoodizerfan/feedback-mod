@@ -1,6 +1,5 @@
 {
   "element": "brine",
-  "aspect": "water",
   "stages": 2,
   "target": 0.45,
   "band": 0.1,
@@ -33,5 +32,5 @@
     }
   },
   "books": [],
-  "offering": "density"
+  "offering": "specific_heat"
 }

@@ -1,6 +1,5 @@
 {
   "element": "fulgur",
-  "aspect": "air",
   "stages": 2,
   "draw_level": 10,
   "target": 0.5,
@@ -309,5 +308,5 @@
       "kind": "meal_hush"
     }
   },
-  "offering": "toughness"
+  "offering": "conductivity"
 }

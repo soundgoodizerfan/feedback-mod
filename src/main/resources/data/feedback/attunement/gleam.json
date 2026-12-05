@@ -1,6 +1,5 @@
 {
   "element": "ember",
-  "aspect": "light",
   "stages": 2,
   "target": 0.8,
   "band": 0.07,

@@ -1,6 +1,5 @@
 {
   "element": "zephyr",
-  "aspect": "earth",
   "stages": 1,
   "target": 0.65,
   "band": 0.1,
@@ -154,7 +153,7 @@
     }
   },
   "starter": true,
-  "offering": "yield",
+  "offering": "lightness",
   "books": [],
   "mirror_books": [
     "minecraft:unbreaking",

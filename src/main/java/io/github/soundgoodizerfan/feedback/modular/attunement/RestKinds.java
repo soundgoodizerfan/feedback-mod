@@ -83,7 +83,8 @@ public final class RestKinds {
 
     /** Whether the night leaves the bed unworn (a fortune's roll). */
     public static boolean unworn(ItemStack bed, ServerPlayer player) {
-        return player.getRandom().nextFloat() < FORTUNE_PER_LEVEL * lv(bed, "bed_fortune");
+        // Intact, fortune's flip, is a sure thing: a night in it never wears the bed.
+        return lv(bed, "bed_intact") > 0 || player.getRandom().nextFloat() < FORTUNE_PER_LEVEL * lv(bed, "bed_fortune");
     }
 
     /** What the sleeper gets on waking. */

@@ -17,9 +17,10 @@ import java.util.Random;
  * the player's own pieces and leaves the murk. A stage is done when no murk is left; a rite is {@code stages} of them; a re-draw deals pieces that fit, and a tray nothing fits with no ink left forces the residue, each grid thicker.
  * No clock: the tray can be re-drawn for one ink, and the player can take the residue at any time, which grades what was cleansed.
  *
- * <p>Elements are three opposing pairs: fire and water, earth and air, light and dark ({@link #opposite}). The figures that vary a run are in
- * {@link Params}: the aspect and stage count (the effect's), how thick the murk is and how awkward the pieces are (the offering's), and an element
- * the tray leans toward (the reagent's). Everything random comes from one {@link Random} seeded once and consumed in play order, so a replay of the
+ * <p>The six cell elements are three attunement pairs, each an element and its mirror (Ember and Stasis, Brine and Oleum...): slot {@code 2k} is the
+ * element of pair {@code k} and slot {@code 2k + 1} its mirror, so a cell's opposite is its own pair's other side ({@link #opposite}). The figures
+ * that vary a run are in {@link Params}: the anchor slot, the three pairs (the effect's own first, then two the offering and reagent pick) and stage count,
+ * how thick the murk is and how awkward the pieces are (the offering's), and an element the tray leans toward (the reagent's). Everything random comes from one {@link Random} seeded once and consumed in play order, so a replay of the
  * same moves over the same params and seed reaches the same grid.
  */
 public final class RitePurify {
@@ -27,7 +28,8 @@ public final class RitePurify {
     public static final int SIZE = 5, TRAY = 3, ELEMENTS = 6, MAX_STAGES = 3;
     /** The most moves a run is replayed for; a longer list is cut. */
     public static final int MAX_MOVES = 160;
-    public static final String[] ELEMENT_NAMES = {"fire", "water", "earth", "air", "light", "dark"};
+    /** The attunement elements there are; a pair of the game is one of them with its mirror. */
+    public static final int PAIRS = 7;
 
     /** What a cell holds. */
     public static final byte EMPTY = 0, PIECE = 1, MURK = 2, ANCHOR = 3;
@@ -51,14 +53,16 @@ public final class RitePurify {
     public static final int TIDY = 8;
 
     /**
-     * The figures of one run. {@code aspect} is the element the rite refines to and {@code stages} how many grids; {@code thick} 0 to 1 how much murk a
+     * The figures of one run. {@code aspect} is the slot the rite refines to, 0 (its element's own side) or 1 (the mirror), of pair 0; {@code pairs} packs
+     * the attunement element ordinals of the three pairs, pair 0 (the effect's own) first, as {@code a * 49 + b * 7 + c}; {@code stages} how many grids; {@code thick} 0 to 1 how much murk a
      * grid starts with and {@code awkward} 0 to 1 how often the tray deals the awkward shapes; {@code reagent} whether a reagent leans the tray toward the element
      * that cleanses the thickest murk; {@code ink} what re-draws are paid from.
      */
-    public record Params(int aspect, int stages, float thick, float awkward, boolean reagent, int ink) {
+    public record Params(int aspect, int stages, float thick, float awkward, boolean reagent, int ink, int pairs) {
 
         public Params {
-            aspect = Math.floorMod(aspect, ELEMENTS);
+            aspect = Math.floorMod(aspect, 2);
+            pairs = Math.floorMod(pairs, PAIRS * PAIRS * PAIRS);
             stages = Math.max(1, Math.min(MAX_STAGES, stages));
             // held to the hundredth, which is all the wire form carries, so the server's figures and the client's decoded ones are the same floats
             thick = Math.round(Math.max(0f, Math.min(1f, thick)) * 100f) / 100f;
@@ -66,9 +70,29 @@ public final class RitePurify {
             ink = Math.max(0, ink);
         }
 
+        /** Packs the ordinals of three attunement elements, the effect's own first, as {@link #pairs}. */
+        public static int pack(int own, int second, int third) {
+            return (own * PAIRS + second) * PAIRS + third;
+        }
+
+        /** The attunement element ordinal of pair {@code k} (0 to 2). */
+        public int pairElement(int k) {
+            return k == 0 ? pairs / (PAIRS * PAIRS) : k == 1 ? pairs / PAIRS % PAIRS : pairs % PAIRS;
+        }
+
+        /** The attunement element ordinal a cell element (slot 0 to 5) belongs to. */
+        public int elementOf(int slot) {
+            return pairElement(slot / 2);
+        }
+
+        /** Whether a cell element (slot 0 to 5) is its pair's mirror side. */
+        public static boolean mirrorOf(int slot) {
+            return (slot & 1) == 1;
+        }
+
         /** The wire form, one token string the open payload carries. */
         public String encode() {
-            return "rite;" + aspect + ";" + stages + ";" + Math.round(thick * 100f) + ";" + Math.round(awkward * 100f) + ";" + (reagent ? 1 : 0) + ";" + ink;
+            return "rite;" + aspect + ";" + stages + ";" + Math.round(thick * 100f) + ";" + Math.round(awkward * 100f) + ";" + (reagent ? 1 : 0) + ";" + ink + ";" + pairs;
         }
 
         /** Whether {@code s} is an encoded run (a plan's json never begins so). */
@@ -79,7 +103,7 @@ public final class RitePurify {
         public static Params decode(String s) {
             String[] t = s.split(";");
             return new Params(Integer.parseInt(t[1]), Integer.parseInt(t[2]), Integer.parseInt(t[3]) / 100f, Integer.parseInt(t[4]) / 100f,
-                    Integer.parseInt(t[5]) != 0, Integer.parseInt(t[6]));
+                    Integer.parseInt(t[5]) != 0, Integer.parseInt(t[6]), Integer.parseInt(t[7]));
         }
     }
 
