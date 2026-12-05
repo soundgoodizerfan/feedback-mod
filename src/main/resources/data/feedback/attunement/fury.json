@@ -33,5 +33,31 @@
   "books": [
     "apothic_enchanting:berserkers_fury"
   ],
-  "offering": "hardness"
+  "offering": "hardness",
+  "mirror": {
+    "head": {
+      "kind": "temper",
+      "flaw": -1
+    },
+    "blade": {
+      "kind": "temper",
+      "flaw": -1
+    },
+    "tip": {
+      "kind": "temper",
+      "flaw": -1
+    },
+    "cutter_head": {
+      "kind": "temper",
+      "flaw": -1
+    },
+    "wheel": {
+      "kind": "temper",
+      "flaw": -1
+    },
+    "bit": {
+      "kind": "temper",
+      "flaw": -1
+    }
+  }
 }

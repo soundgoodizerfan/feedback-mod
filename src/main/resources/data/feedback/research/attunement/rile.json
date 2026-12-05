@@ -1,0 +1,88 @@
+{
+  "title": "Stirring it up",
+  "concepts": {
+    "calm": {
+      "label": "Calm",
+      "traits": [
+        "calm",
+        "hot"
+      ]
+    },
+    "ember": {
+      "label": "Ember",
+      "traits": [
+        "hot",
+        "spark"
+      ]
+    },
+    "spark": {
+      "label": "Spark",
+      "traits": [
+        "spark",
+        "sudden"
+      ]
+    },
+    "flare": {
+      "label": "Flare",
+      "traits": [
+        "sudden",
+        "fast"
+      ]
+    },
+    "sprint": {
+      "label": "Sprint",
+      "traits": [
+        "fast",
+        "quick"
+      ]
+    },
+    "rush": {
+      "label": "Rush",
+      "traits": [
+        "quick",
+        "drive"
+      ]
+    },
+    "stone": {
+      "label": "Stone",
+      "traits": [
+        "strike",
+        "calm"
+      ]
+    },
+    "whip": {
+      "label": "Whip",
+      "traits": [
+        "sudden",
+        "strike"
+      ]
+    },
+    "slack": {
+      "label": "Slack",
+      "traits": [
+        "spark",
+        "calm"
+      ]
+    },
+    "goad": {
+      "label": "Goad",
+      "traits": [
+        "strike",
+        "drive"
+      ]
+    }
+  },
+  "start": "calm",
+  "goal": "rush",
+  "replay": [
+    "A banked ember wakes at a breath: a spark, a flare, and the whole body quickens.",
+    "The part rouses what it touches."
+  ],
+  "question": "What does a rile rite do to what it touches?",
+  "options": [
+    "Rouses it to move faster",
+    "Puts it to sleep",
+    "Turns it to stone"
+  ],
+  "answer": 0
+}

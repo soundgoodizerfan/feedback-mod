@@ -26,7 +26,7 @@ import static io.github.soundgoodizerfan.feedback.modular.attunement.AttunementK
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class HeatKinds {
 
-    /** Fire damage a level of Heat- lining turns away at best, before the lining's conductivity weighs in. [OPEN] until played */
+    /** Fire damage a level of insulate turns away at best, before the lining's conductivity weighs in. [OPEN] until played */
     private static final float INSULATE_PER_LEVEL = 0.2f;
     /** The most fire damage the whole outfit can turn away. [OPEN] until played */
     private static final float INSULATE_MAX = 0.8f;
@@ -44,6 +44,9 @@ public final class HeatKinds {
     private static final float VENT_COLD_PER_LEVEL = 0.3f, VENT_COLD_MAX = 3f;
     /** Gun barrel heat: share of extra heat per shot per level of {@code vent_hot}, and its ceiling. [OPEN] until played */
     private static final float VENT_HOT_PER_LEVEL = 0.25f, VENT_HOT_MAX = 2.5f;
+
+    /** Share of fire damage a level of {@code burn_wielder} on worn gear adds (the flip of insulate), and the most the outfit can add. [OPEN] */
+    private static final float SCORCH_PER_LEVEL = 0.2f, SCORCH_MAX = 1f;
 
     private HeatKinds() {
     }
@@ -92,38 +95,51 @@ public final class HeatKinds {
                 event.getEntity().igniteForSeconds(a.level() * ModularTuning.PERK_IGNITE_SECONDS_PER_LEVEL));
         onStruck("ignite_attacker", (attacker, a) ->
                 attacker.igniteForSeconds(a.level() * ModularTuning.PERK_IGNITE_SECONDS_PER_LEVEL));
+        // Cold on a plate: whoever strikes the wearer is chilled, as an edge chills what it strikes.
+        onStruck("chill_attacker", (attacker, a) -> {
+            if (attacker.canFreeze())
+                attacker.setTicksFrozen(Math.min(attacker.getTicksFrozen() + a.level() * FREEZE_TICKS_PER_LEVEL,
+                        attacker.getTicksRequiredToFreeze() + FREEZE_OVERSTACK));
+        });
         // A part that burns the wielder (fire aspect on a handle) burns at its flame temperature, else a fixed heat.
         onFlame("burn_wielder", a -> a.material().combustion().flatMap(Material.Combustion::flameTemperature)
                 .orElse(new Tu(ModularTuning.ENCHANT_BURN_FALLBACK_TU)));
     }
 
-    /** Fire on a wearer of Heat- lining: each lining turns away a share, weighted by how poor a conductor its material is. */
+    /**
+     * Fire on a wearer or holder of Cold (insulate) parts: each turns away a share, weighted by how poor a conductor its material is; worn
+     * Heat (burn_wielder) gear adds a share instead.
+     */
     @SubscribeEvent
     public static void onFire(LivingIncomingDamageEvent event) {
         if (!event.getSource().is(DamageTypeTags.IS_FIRE))
             return;
-        float kept = 1f;
+        float kept = 1f, scorch = 0f;
         for (EquipmentSlot slot : EquipmentSlot.values()) {
-            if (slot.getType() != EquipmentSlot.Type.HUMANOID_ARMOR)
-                continue;
-            ItemStack worn = event.getEntity().getItemBySlot(slot);
-            kept *= insulateKept(worn);
+            ItemStack stack = event.getEntity().getItemBySlot(slot);
+            if (slot.getType() == EquipmentSlot.Type.HUMANOID_ARMOR) {
+                kept *= insulateKept(stack);
+                scorch += TideKinds.level(stack, "burn_wielder");
+            } else if (slot.getType() == EquipmentSlot.Type.HAND)
+                kept *= insulateKept(stack);
         }
-        if (event.getEntity() instanceof net.minecraft.world.entity.player.Player p)
-            kept *= insulateKept(io.github.soundgoodizerfan.feedback.modular.part.ModularBackpack.wornStack(p));
-        event.setAmount(event.getAmount() * Math.max(kept, 1f - INSULATE_MAX));
+        if (event.getEntity() instanceof net.minecraft.world.entity.player.Player p) {
+            ItemStack pack = io.github.soundgoodizerfan.feedback.modular.part.ModularBackpack.wornStack(p);
+            kept *= insulateKept(pack);
+            scorch += TideKinds.level(pack, "burn_wielder");
+        }
+        float factor = Math.max(kept, 1f - INSULATE_MAX) * (1f + Math.min(SCORCH_MAX, scorch * SCORCH_PER_LEVEL));
+        event.setAmount(event.getAmount() * factor);
     }
 
     private static float insulateKept(ItemStack worn) {
         float kept = 1f;
-        {
-            for (MaterialPerks.Attunement a : MaterialPerks.attunements(worn)) {
-                if (!a.kind().equals("insulate"))
-                    continue;
-                float k = a.material().thermal().conductivity().map(c -> c.workPerTickPerTu())
-                        .orElse(INSULATE_FALLBACK_CONDUCTIVITY);
-                kept *= 1f - INSULATE_PER_LEVEL * a.level() * INSULATE_HALF_CONDUCTIVITY / (INSULATE_HALF_CONDUCTIVITY + k);
-            }
+        for (MaterialPerks.Attunement a : MaterialPerks.attunements(worn)) {
+            if (!a.kind().equals("insulate"))
+                continue;
+            float k = a.material().thermal().conductivity().map(c -> c.workPerTickPerTu())
+                    .orElse(INSULATE_FALLBACK_CONDUCTIVITY);
+            kept *= 1f - INSULATE_PER_LEVEL * a.level() * INSULATE_HALF_CONDUCTIVITY / (INSULATE_HALF_CONDUCTIVITY + k);
         }
         return kept;
     }
