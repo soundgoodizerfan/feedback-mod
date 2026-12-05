@@ -10,6 +10,7 @@ import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiStyle;
 import io.github.soundgoodizerfan.feedback.client.gui.Opening;
 import io.github.soundgoodizerfan.feedback.client.gui.Specks;
+import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementElement;
 import io.github.soundgoodizerfan.feedback.modular.research.RitePurify;
 import io.github.soundgoodizerfan.feedback.net.ResearchOpenPayload;
 import io.github.soundgoodizerfan.feedback.net.ResearchResultPayload;
@@ -41,7 +42,8 @@ final class RitePurifyScreen extends Screen {
     private static final ResourceLocation TILES = ResourceLocation.fromNamespaceAndPath("feedback", "textures/gui/rite_tiles.png");
     private static final int TW = 78, TH = 47, TILE = 13;
     private static final int VEIL = 0xF0140A26;
-    private static final int[] COLOUR = {0xFFE8542A, 0xFF3C8CE8, 0xFF9A7240, 0xFFCFE6EE, 0xFFFFE070, 0xFF6B44A8};
+    /** The colour of each of the six cell elements: the attunement element's own colour, its mirror's for the mirror side. */
+    private final int[] tints = new int[RitePurify.ELEMENTS];
 
     private final Opening opening = new Opening(SKIN);
     private final Screen parent;
@@ -73,8 +75,9 @@ final class RitePurifyScreen extends Screen {
         this.containerId = session.container();
         this.game = new RitePurify(RitePurify.Params.decode(session.plan()), session.seed());
         for (int e = 0; e < RitePurify.ELEMENTS; e++) {
-            String name = Component.translatable("gui.feedback.research.rite.element." + RitePurify.ELEMENT_NAMES[e]).getString();
+            String name = side(e).getString();
             initial[e] = name.isEmpty() ? "?" : name.substring(0, 1).toUpperCase(java.util.Locale.ROOT);
+            tints[e] = 0xFF000000 | AttunementElement.values()[game.params.elementOf(e)].colour(RitePurify.Params.mirrorOf(e));
         }
         stuck = !game.canPlay();
         java.util.Arrays.fill(placedAt, Float.NEGATIVE_INFINITY);
@@ -212,7 +215,7 @@ final class RitePurifyScreen extends Screen {
         int stageBefore = game.stage;
         int[] face = new int[before.length];
         for (int c = 0; c < face.length; c++)
-            face[c] = COLOUR[game.element[c]];
+            face[c] = tints[game.element[c]];
         var piece = game.tray[selected];
         var out = game.place(selected, x, y);
         if (!out.placed())
@@ -315,7 +318,7 @@ final class RitePurifyScreen extends Screen {
         opening.render(g, width, height, px, py, W, H, () -> {
             SKIN.panel(g, px, py, W, H);
             g.drawString(font, Component.translatable("gui.feedback.research.rite.header",
-                    Component.translatable("gui.feedback.research.rite.element." + RitePurify.ELEMENT_NAMES[game.params.aspect()])), px + 14, py + 10, SKIN.ink(), false);
+                    side(game.params.aspect())), px + 14, py + 10, SKIN.ink(), false);
             drawStatus(g);
             g.pose().pushPose();
             g.pose().translate(dx, dy, 0);
@@ -335,6 +338,11 @@ final class RitePurifyScreen extends Screen {
             if (!game.over())
                 tutorial.draw(g, font, px + 20, py + 28, W - 40, VEIL, SKIN.accent(), SKIN.accent(), SKIN.ink(), SKIN.dim());
         });
+    }
+
+    /** The name of cell element {@code slot}: its attunement element's own name, or the mirror's ("Ember", "Stasis"). */
+    private Component side(int slot) {
+        return AttunementElement.values()[game.params.elementOf(slot)].label(RitePurify.Params.mirrorOf(slot));
     }
 
     private void drawStatus(GuiGraphics g) {
@@ -379,7 +387,7 @@ final class RitePurifyScreen extends Screen {
                 int pop = (int) (4 * (1 - GuiStyle.easeOut(settle)));
                 g.fill(x + 1 - pop, y + 1 - pop, x + CELL - 1 + pop, y + CELL - 1 + pop, 0x66FFFFFF);
             }
-            int e = game.element[c], colour = COLOUR[e];
+            int e = game.element[c], colour = tints[e];
             if (kind == RitePurify.MURK) {
                 tile(g, 1, e, x, y);
                 g.drawString(font, initial[e], x + (CELL - font.width(initial[e])) / 2, y + 9, shade(colour, 1f), false);
@@ -401,7 +409,7 @@ final class RitePurifyScreen extends Screen {
             boolean ok = game.fits(dragSlot, hx, hy);
             var piece = game.tray[dragSlot];
             int[][] shape = RitePurify.SHAPES[piece.shape()];
-            int colour = ok ? withAlpha(COLOUR[piece.element()], 0.55f) : 0x66FF4040;
+            int colour = ok ? withAlpha(tints[piece.element()], 0.55f) : 0x66FF4040;
             float beat = still ? 0.8f : 0.55f + 0.35f * (float) Math.sin(time / 140.0);
             if (ok) {
                 boolean[] full = new boolean[n * n];
@@ -490,7 +498,7 @@ final class RitePurifyScreen extends Screen {
                 int cx = x + 6 + o[0] * MINI, cy = y + 3 + o[1] * MINI;
                 g.blit(TILES, cx, cy, MINI, MINI, piece.element() * MINI, 3 * TILE, MINI, MINI, TW, TH);
             }
-            g.drawString(font, Component.translatable("gui.feedback.research.rite.element." + RitePurify.ELEMENT_NAMES[piece.element()]), x + 6 + 4 * MINI + 4, y + 15, SKIN.dim(), false);
+            g.drawString(font, side(piece.element()), x + 6 + 4 * MINI + 4, y + 15, SKIN.dim(), false);
         }
     }
 

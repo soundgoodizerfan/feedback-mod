@@ -1,6 +1,5 @@
 {
   "element": "loam",
-  "aspect": "earth",
   "stages": 2,
   "target": 0.55,
   "band": 0.1,
@@ -21,5 +20,5 @@
     }
   },
   "books": [],
-  "offering": "hardness"
+  "offering": "toughness"
 }

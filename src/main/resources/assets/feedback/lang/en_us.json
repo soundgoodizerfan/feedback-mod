@@ -5482,16 +5482,10 @@
   "gui.feedback.research.rite.stuck": "Nothing fits.",
   "gui.feedback.research.rite.tutorial.title": "Of the Purging of Murk, and the Weaving Thereof",
   "gui.feedback.research.rite.tutorial.1": "Hearken, seeker! The grid spread before thee lies clouded with murk, the raw and unwoven essence of the working. Take up a shard from the tray beneath the veil, drag it over the grid and loose it where thy heart bids; no shard may be turned, for the fates permit no turning.",
-  "gui.feedback.research.rite.tutorial.2": "When a row or a column stands wholly filled, it shall blaze forth and be spent, and thine own shards within it fade to naught. Yet mark this well: murk is cleansed only where its opposite dwells in the selfsame line. Fire yearns for water, earth for air, light for dark. The anchors, steadfast stones of the working's own aspect, never fall, and count as filled.",
+  "gui.feedback.research.rite.tutorial.2": "When a row or a column stands wholly filled, it shall blaze forth and be spent, and thine own shards within it fade to naught. Yet mark this well: murk is cleansed only where its opposite dwells in the selfsame line. Each virtue hath its mirror, and the mirror is its opposite: Ember yearns for Stasis, Brine for Oleum, and so for every pair; three pairs, six faces, appear upon the grid. The anchors, steadfast stones of the working's own face, never fall, and count as filled.",
   "gui.feedback.research.rite.tutorial.3": "Should the shards betray thee, spend a measure of ink to draw the tray anew, or gather up the residue and close the rite in poverty. And when no murk remains, the grid is pure, and the next awaits thee.",
   "gui.feedback.research.rite.tutorial.close": "(Touch the veil to pass beyond.)",
-  "gui.feedback.research.rite.help": "Set pieces so a full row or column holds the element opposite a murk cell: it cleanses that murk. Any other full line only clears your pieces.",
-  "gui.feedback.research.rite.element.fire": "Fire",
-  "gui.feedback.research.rite.element.water": "Water",
-  "gui.feedback.research.rite.element.earth": "Earth",
-  "gui.feedback.research.rite.element.air": "Air",
-  "gui.feedback.research.rite.element.light": "Light",
-  "gui.feedback.research.rite.element.dark": "Dark",
+  "gui.feedback.research.rite.help": "Set pieces so a full row or column holds the opposite of a murk cell (its element's mirror, or the element of a mirror): it cleanses that murk. Any other full line only clears your pieces.",
   "gui.feedback.research.found": "The link holds. The notes are written up.",
   "gui.feedback.research.lost": "The ink ran out. The notes are a scrawl.",
   "gui.feedback.research.tally": "Joined %s, fizzled %s, ink left %s",
@@ -12783,5 +12777,7 @@
   "tooltip.feedback.attuned.desc.forget": "what it kills and the ore it breaks drop less experience, and worn, every orb picked up is worth less. A bad side.",
   "tooltip.feedback.attuned.spill": "Holds no experience, orbs come worth more (%s)",
   "tooltip.feedback.attuned.desc.spill": "holds none of the experience a reserving part would, and orbs picked up while it is worn or held are worth more.",
-  "tooltip.feedback.attuned.desc.spill.machine": "holds none, and the orbs that drift near it are worth a little more."
+  "tooltip.feedback.attuned.desc.spill.machine": "holds none, and the orbs that drift near it are worth a little more.",
+  "tooltip.feedback.attuned.bed_intact": "Bed comes through whole (%s)",
+  "tooltip.feedback.attuned.desc.bed_intact": "a night in the bed never wears it."
 }

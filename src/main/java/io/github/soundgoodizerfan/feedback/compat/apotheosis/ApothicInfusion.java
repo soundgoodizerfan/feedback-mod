@@ -36,7 +36,7 @@ public final class ApothicInfusion {
 
     /** The synthetic effect the pen is judged against: never in {@code Attunements.known()}, no roles, no mirror. */
     public static final Attunements.Effect EFFECT = new Attunements.Effect(ID, 0.6f, 0.1f, Map.of(), Map.of(), Optional.empty(), false,
-            List.of(), List.of(), Optional.empty(), "light", 1, 0f, AttunementElement.ANIMA, Optional.empty());
+            List.of(), List.of(), Optional.empty(), 1, 0f, AttunementElement.ANIMA, Optional.empty());
 
     /** The steady, cold medium the word is written in (placeholder figures, invented): no heat window, a firm hand. */
     public static final Material.Attuning ATTUNING = new Material.Attuning(new Tu(20f), new Tu(20f), 0.35f, 0.5f, 8f, true);

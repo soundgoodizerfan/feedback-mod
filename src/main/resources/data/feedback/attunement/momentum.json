@@ -1,6 +1,5 @@
 {
   "element": "zephyr",
-  "aspect": "air",
   "stages": 3,
   "target": 0.4,
   "band": 0.1,
@@ -319,5 +318,5 @@
     "malum:weavers_haste",
     "apothic_enchanting:miners_fervor"
   ],
-  "offering": "density"
+  "offering": "lightness"
 }
