@@ -1,25 +1,239 @@
 {
-  "element": "anima",
+  "element": "moros",
   "aspect": "light",
   "stages": 2,
   "target": 0.7,
   "band": 0.09,
   "roles": {
     "head": {
-      "kind": "lore",
-      "flaw": 0
+      "kind": "forget",
+      "flaw": 1
     },
     "blade": {
-      "kind": "lore",
-      "flaw": 0
+      "kind": "forget",
+      "flaw": 1
     },
     "tip": {
-      "kind": "lore",
-      "flaw": 0
+      "kind": "forget",
+      "flaw": 1
+    },
+    "plate": {
+      "kind": "forget",
+      "flaw": 1
+    },
+    "lining": {
+      "kind": "forget",
+      "flaw": 1
+    },
+    "studs": {
+      "kind": "forget",
+      "flaw": 1
+    },
+    "shell": {
+      "kind": "forget",
+      "flaw": 1
+    },
+    "hard_liner": {
+      "kind": "forget",
+      "flaw": 1
+    },
+    "strap": {
+      "kind": "forget",
+      "flaw": 1
+    },
+    "pack_frame": {
+      "kind": "forget",
+      "flaw": 1
+    },
+    "hip_belt": {
+      "kind": "forget",
+      "flaw": 1
+    },
+    "buckle": {
+      "kind": "forget",
+      "flaw": 1
+    },
+    "module_casing": {
+      "kind": "forget",
+      "flaw": 1
+    },
+    "module_plating": {
+      "kind": "forget",
+      "flaw": 1
+    },
+    "wiring": {
+      "kind": "forget",
+      "flaw": 1
+    },
+    "body": {
+      "kind": "forget",
+      "flaw": 1
+    },
+    "coil_element": {
+      "kind": "forget",
+      "flaw": 1
+    },
+    "whip": {
+      "kind": "forget",
+      "flaw": 1
+    },
+    "resonator_electrode": {
+      "kind": "forget",
+      "flaw": 1
+    },
+    "face_piece": {
+      "kind": "forget",
+      "flaw": 1
+    },
+    "robot_radio": {
+      "kind": "forget",
+      "flaw": 1
+    },
+    "module_optic": {
+      "kind": "forget",
+      "flaw": 1
+    },
+    "module_filter": {
+      "kind": "forget",
+      "flaw": 1
+    },
+    "module_thermal": {
+      "kind": "forget",
+      "flaw": 1
+    },
+    "module_actuator": {
+      "kind": "forget",
+      "flaw": 1
+    },
+    "module_thruster": {
+      "kind": "forget",
+      "flaw": 1
+    },
+    "module_coil": {
+      "kind": "forget",
+      "flaw": 1
+    },
+    "module_spring": {
+      "kind": "forget",
+      "flaw": 1
+    },
+    "module_tread": {
+      "kind": "forget",
+      "flaw": 1
+    },
+    "module_dispenser": {
+      "kind": "forget",
+      "flaw": 1
+    },
+    "thermo_wire": {
+      "kind": "forget",
+      "flaw": 1
+    },
+    "thermo_leg": {
+      "kind": "forget",
+      "flaw": 1
     }
   },
-  "books": [
+  "offering": "toughness",
+  "mirror": {
+    "head": {
+      "kind": "lore"
+    },
+    "blade": {
+      "kind": "lore"
+    },
+    "tip": {
+      "kind": "lore"
+    },
+    "plate": {
+      "kind": "scavenge"
+    },
+    "lining": {
+      "kind": "scavenge"
+    },
+    "studs": {
+      "kind": "scavenge"
+    },
+    "shell": {
+      "kind": "scavenge"
+    },
+    "hard_liner": {
+      "kind": "scavenge"
+    },
+    "strap": {
+      "kind": "scavenge"
+    },
+    "pack_frame": {
+      "kind": "scavenge"
+    },
+    "hip_belt": {
+      "kind": "scavenge"
+    },
+    "buckle": {
+      "kind": "scavenge"
+    },
+    "module_casing": {
+      "kind": "scavenge"
+    },
+    "module_plating": {
+      "kind": "scavenge"
+    },
+    "wiring": {
+      "kind": "scavenge"
+    },
+    "body": {
+      "kind": "scavenge"
+    },
+    "coil_element": {
+      "kind": "scavenge"
+    },
+    "whip": {
+      "kind": "scavenge"
+    },
+    "resonator_electrode": {
+      "kind": "scavenge"
+    },
+    "face_piece": {
+      "kind": "scavenge"
+    },
+    "robot_radio": {
+      "kind": "scavenge"
+    },
+    "module_optic": {
+      "kind": "scavenge"
+    },
+    "module_filter": {
+      "kind": "scavenge"
+    },
+    "module_thermal": {
+      "kind": "scavenge"
+    },
+    "module_actuator": {
+      "kind": "scavenge"
+    },
+    "module_thruster": {
+      "kind": "scavenge"
+    },
+    "module_coil": {
+      "kind": "scavenge"
+    },
+    "module_spring": {
+      "kind": "scavenge"
+    },
+    "module_tread": {
+      "kind": "scavenge"
+    },
+    "module_dispenser": {
+      "kind": "scavenge"
+    },
+    "thermo_wire": {
+      "kind": "scavenge"
+    },
+    "thermo_leg": {
+      "kind": "scavenge"
+    }
+  },
+  "mirror_books": [
     "apothic_enchanting:knowledge_of_the_ages"
-  ],
-  "offering": "toughness"
+  ]
 }
