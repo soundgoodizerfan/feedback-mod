@@ -109,8 +109,7 @@ public class FCreativeTabs {
     private static final List<DeferredItem<?>> RANGED = of(FModular.BOW, FModular.CROSSBOW, FModular.LAUNCHER,
             FWeapons.GUN, FModular.ELECTRIC_GUN, FModular.CASTER);
 
-    private static final List<DeferredItem<?>> MELEE_AND_DEFENCE = of(FModular.SHIELD, FItems.WHIPLASH,
-            FItems.FEEDBACKER, FItems.KNUCKLEBLASTER, FItems.GRAPPLE, FItems.GRAPPLE_WINCH);
+    private static final List<DeferredItem<?>> MELEE_AND_DEFENCE = of(FModular.SHIELD, FItems.GRAPPLE, FItems.GRAPPLE_WINCH);
 
     /** Ammunition making: the mixing and loading stations, then charges. */
     private static final List<DeferredItem<?>> AMMUNITION_MAKING = of(
@@ -367,14 +366,9 @@ public class FCreativeTabs {
         for (var core : List.of(FWeapons.SOURCE_TUNER, FWeapons.FIELD_MANIPULATOR, FWeapons.SOUL_CHANNELER))
             if (!io.github.soundgoodizerfan.feedback.compat.Interop.hidden(core.get()))
                 out.accept(core.get());
-        out.accept(gear(FItems.FEEDBACKER, "tempered_steel", "leather", 1.43f, 0.29f,
-                io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning.PUNCH_PROJECTILES));
-        out.accept(gear(FItems.KNUCKLEBLASTER, "tempered_steel", "leather", 0f, 0.5f,
-                io.github.soundgoodizerfan.feedback.combat.punch.PunchTuning.HEAVY_PUNCH));
-        out.accept(gear(FItems.WHIPLASH, "wrought_iron", "wrought_iron", 0f, 0f,
-                io.github.soundgoodizerfan.feedback.combat.whip.WhipTuning.WHIPLASH));
-        out.accept(gear(FItems.DEFLECTOR_BRACER, "lead", "leather", 0f, 0.2f,
-                io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning.MAGIC_DEFLECT));
+        ItemStack deflector = new ItemStack(FItems.DEFLECTOR_BRACER.get());
+        deflector.set(FDataComponents.GEAR.get(), new GearStats(Feedback.id("lead"), Feedback.id("leather"), 0f, 0.2f));
+        out.accept(deflector);
         // Ammunition, simple to advanced: the empty magazine, a loaded one, a round, a shotgun shell.
         out.accept(new ItemStack(FWeapons.MAGAZINE_ITEM.get()));
         ItemStack loaded = new ItemStack(FWeapons.MAGAZINE_ITEM.get());
@@ -388,15 +382,6 @@ public class FCreativeTabs {
         shell.set(FWeapons.CARTRIDGE.get(), Cartridge.referenceShot(18));
         out.accept(shell);
         all(out, AMMUNITION_MAKING);
-    }
-
-    /** The three Feedback gear items in the menu: a worked example of each, with the technique it grants. */
-    private static ItemStack gear(DeferredItem<?> item, String head, String grip, float a, float b,
-                                  net.minecraft.resources.ResourceLocation grant) {
-        ItemStack stack = new ItemStack(item.get());
-        stack.set(FDataComponents.GEAR.get(), new GearStats(Feedback.id(head), Feedback.id(grip), a, b, 0f, 0f, 0f, 0f));
-        stack.set(FDataComponents.GRANTS.get(), List.of(grant));
-        return stack;
     }
 
     private static void fillMachines(CreativeModeTab.Output out) {
@@ -440,8 +425,8 @@ public class FCreativeTabs {
                 }
         });
         // One of each relic part: a part that is its own thing, in no stock form, so no per-material loop above reaches it.
-        io.github.soundgoodizerfan.feedback.process.ClientMaterials.known().forEach((id, m) -> m.relic().ifPresent(form ->
-                FModular.PARTS.stream().filter(p -> p.getId().getPath().equals(form)).findFirst()
+        io.github.soundgoodizerfan.feedback.process.ClientMaterials.known().forEach((id, m) -> m.relic().ifPresent(relic ->
+                FModular.PARTS.stream().filter(p -> p.getId().getPath().equals(relic.form())).findFirst()
                         .ifPresent(item -> out.accept(madeOf(item, id, "ingot")))));
         // One saw head per material hard enough to be one, then a plasma head for those that carry current.
         forMaterials((id, m) -> {

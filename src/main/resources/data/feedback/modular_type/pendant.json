@@ -1,0 +1,138 @@
+{
+  "family": "jewel",
+  "measures": {
+    "show": [
+      "durability",
+      "mass"
+    ],
+    "roles": {
+      "S": [
+        "durability",
+        "mass"
+      ],
+      "C": [
+        "mass"
+      ],
+      "G": [
+        "mass"
+      ],
+      "A": [
+        "mass"
+      ]
+    }
+  },
+  "required": [
+    "S",
+    "C",
+    "G"
+  ],
+  "wear_litres": 0.2,
+  "wear_role": "S",
+  "primary": "S",
+  "roles": {
+    "S": {
+      "name": "pendant_setting",
+      "forms": [
+        "pendant_setting"
+      ],
+      "litres": 0.015,
+      "layer": 0,
+      "part": {
+        "item": "feedback:pendant_setting",
+        "cells": 2,
+        "stock": [
+          "ingot",
+          "nugget",
+          "@board"
+        ],
+        "base": "drop_setting",
+        "variants": [
+          {
+            "name": "drop_setting"
+          },
+          {
+            "name": "medallion",
+            "cells": 3
+          },
+          {
+            "name": "torc",
+            "cells": 4
+          },
+          {
+            "name": "cage_setting"
+          }
+        ]
+      }
+    },
+    "C": {
+      "name": "pendant_chain",
+      "forms": [
+        "@cord",
+        "@skin"
+      ],
+      "litres": 0.012,
+      "layer": 1,
+      "axes": {
+        "chain_length": {
+          "min": 30,
+          "max": 90,
+          "unit": "cm",
+          "default": 50,
+          "step": 5,
+          "scales": true
+        }
+      }
+    },
+    "G": {
+      "name": "pendant_stone",
+      "forms": [
+        "@gem",
+        "@lump",
+        "nugget"
+      ],
+      "litres": 0.01,
+      "layer": 2,
+      "axes": {
+        "stone_size": {
+          "min": 2,
+          "max": 20,
+          "unit": "mm",
+          "default": 8,
+          "step": 1,
+          "scales": true
+        }
+      }
+    },
+    "A": {
+      "name": "pendant_accent",
+      "forms": [
+        "@cord",
+        "@skin",
+        "nugget",
+        "ingot",
+        "@gem"
+      ],
+      "litres": 0.006,
+      "layer": 3
+    }
+  },
+  "patterns": [
+    [
+      "S",
+      "C",
+      "G"
+    ],
+    [
+      "S",
+      "C",
+      "G",
+      "A"
+    ]
+  ],
+  "defaults": {
+    "S": "feedback:gold",
+    "C": "feedback:leather",
+    "G": "feedback:amethyst"
+  },
+  "vanilla": {}
+}

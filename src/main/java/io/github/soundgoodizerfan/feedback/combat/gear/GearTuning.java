@@ -18,9 +18,9 @@ public final class GearTuning {
 
     /** Bracer: ticks of parry window a perfect shell adds, and the share of a blow it takes off the weapon's joint. */
     public static final float BRACER_WINDOW = 2f, BRACER_JOINT = 0.5f;
-    /** Sash: share of the roll's speed a perfectly light buckle adds, ticks a perfect strap shaves off the recovery, ticks of i-frame a perfect buckle adds. */
+    /** Belt: share of the roll's speed a perfectly light buckle adds, ticks a perfect strap shaves off the recovery, ticks of i-frame a perfect buckle adds. */
     public static final float SASH_DISTANCE = 0.2f, SASH_RECOVERY = 4f, SASH_I_FRAMES = 1f;
-    /** Back piece: Mu of carried mass per unit of plate density, per plate. */
+    /** Back plate: Mu of carried mass per unit of plate density, per plate. */
     public static final float BACK_MU_PER_DENSITY = 1f;
 
     /** Metacarpal plate: damage a perfectly hard, perfectly dense plate adds to a barehanded swing (a bare fist deals 1). */

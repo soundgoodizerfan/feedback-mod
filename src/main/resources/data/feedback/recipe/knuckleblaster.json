@@ -21,21 +21,13 @@
   ],
   "result": {
     "count": 1,
-    "id": "feedback:knuckleblaster",
+    "id": "feedback:bracer_shell",
     "components": {
-      "feedback:gear": {
-        "shell": "feedback:tempered_steel",
-        "strap": "feedback:leather",
-        "window": 0,
-        "joint": 0.5,
-        "roll_distance": 0,
-        "recovery_shave": 0,
-        "i_frames": 0,
-        "mass": 0
-      },
-      "feedback:grants": [
-        "feedback:heavy_punch"
-      ]
+      "feedback:made_of": {
+        "material": "feedback:knuckleblaster",
+        "stock": "ingot",
+        "cells": 3
+      }
     }
   },
   "tool": [

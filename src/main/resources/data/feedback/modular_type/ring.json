@@ -1,0 +1,130 @@
+{
+  "family": "jewel",
+  "measures": {
+    "show": [
+      "durability",
+      "mass"
+    ],
+    "roles": {
+      "B": [
+        "durability",
+        "mass"
+      ],
+      "G": [
+        "mass"
+      ],
+      "A": [
+        "mass"
+      ]
+    }
+  },
+  "required": [
+    "B"
+  ],
+  "wear_litres": 0.2,
+  "wear_role": "B",
+  "primary": "B",
+  "roles": {
+    "B": {
+      "name": "ring_band",
+      "forms": [
+        "ring_band"
+      ],
+      "litres": 0.008,
+      "layer": 0,
+      "part": {
+        "item": "feedback:ring_band",
+        "cells": 1,
+        "stock": [
+          "ingot",
+          "nugget",
+          "@board"
+        ],
+        "base": "plain_ring",
+        "variants": [
+          {
+            "name": "plain_ring"
+          },
+          {
+            "name": "signet",
+            "cells": 2
+          },
+          {
+            "name": "solitaire"
+          },
+          {
+            "name": "twisted_ring",
+            "cells": 2
+          },
+          {
+            "name": "coil_ring",
+            "cells": 3
+          }
+        ]
+      },
+      "axes": {
+        "ring_width": {
+          "min": 1,
+          "max": 8,
+          "unit": "mm",
+          "default": 3,
+          "step": 0.5,
+          "scales": true
+        }
+      }
+    },
+    "G": {
+      "name": "ring_stone",
+      "forms": [
+        "@gem",
+        "@lump"
+      ],
+      "litres": 0.003,
+      "layer": 1,
+      "axes": {
+        "stone_size": {
+          "min": 2,
+          "max": 20,
+          "unit": "mm",
+          "default": 6,
+          "step": 1,
+          "scales": true
+        }
+      }
+    },
+    "A": {
+      "name": "ring_accent",
+      "forms": [
+        "@cord",
+        "@skin",
+        "nugget",
+        "ingot",
+        "@gem"
+      ],
+      "litres": 0.006,
+      "layer": 2
+    }
+  },
+  "patterns": [
+    [
+      "B"
+    ],
+    [
+      "B",
+      "G"
+    ],
+    [
+      "B",
+      "A"
+    ],
+    [
+      "B",
+      "G",
+      "A"
+    ]
+  ],
+  "defaults": {
+    "B": "feedback:gold"
+  },
+  "vanilla": {}
+}

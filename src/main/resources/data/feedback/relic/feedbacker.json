@@ -1,0 +1,13 @@
+{
+  "parent": "feedback:tempered_steel",
+  "relic": {
+    "form": "bracer_shell",
+    "grants": [
+      "feedback:punch_projectiles"
+    ]
+  },
+  "forms": null,
+  "exclude": null,
+  "accepts": null,
+  "tag": null
+}

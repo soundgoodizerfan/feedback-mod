@@ -24,10 +24,6 @@
       "L": [
         "armour",
         "mass"
-      ],
-      "V": [
-        "armour",
-        "mass"
       ]
     }
   },
@@ -113,25 +109,6 @@
           }
         ]
       }
-    },
-    "V": {
-      "name": "vambrace",
-      "class": "housing",
-      "forms": [
-        "ingot",
-        "@sheet",
-        "@skin"
-      ],
-      "litres": 0.05,
-      "bulk": 2,
-      "trait": "vambrace",
-      "params": {
-        "parry_mult": 0.6,
-        "stagger_mult": 0.5,
-        "light_damage": 4
-      },
-      "mount": "wrist",
-      "traits": []
     }
   },
   "patterns": [

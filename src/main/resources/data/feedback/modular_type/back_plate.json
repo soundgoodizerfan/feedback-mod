@@ -1,0 +1,130 @@
+{
+  "family": "accessory",
+  "measures": {
+    "show": [
+      "carried_mass",
+      "durability",
+      "mass"
+    ],
+    "roles": {
+      "P": [
+        "carried_mass",
+        "durability",
+        "mass"
+      ],
+      "H": [
+        "mass",
+        "carried_mass"
+      ],
+      "A": [
+        "mass",
+        "carried_mass"
+      ]
+    }
+  },
+  "required": [
+    "P",
+    "H"
+  ],
+  "wear_litres": 0.2,
+  "wear_role": "P",
+  "primary": "P",
+  "roles": {
+    "P": {
+      "name": "backplate_slab",
+      "forms": [
+        "backplate_slab"
+      ],
+      "litres": 0.4,
+      "layer": 0,
+      "part": {
+        "item": "feedback:backplate_slab",
+        "cells": 6,
+        "stock": [
+          "ingot",
+          "plate",
+          "@board"
+        ],
+        "base": "round_slab",
+        "variants": [
+          {
+            "name": "round_slab"
+          },
+          {
+            "name": "kite_slab",
+            "cells": 5,
+            "mass": 0.85
+          },
+          {
+            "name": "segmented_slab",
+            "cells": 7,
+            "mass": 1.15
+          },
+          {
+            "name": "spine_slab",
+            "cells": 3,
+            "mass": 0.5
+          }
+        ]
+      },
+      "axes": {
+        "thickness": {
+          "min": 2,
+          "max": 30,
+          "unit": "mm",
+          "default": 8,
+          "step": 1,
+          "scales": true
+        },
+        "span": {
+          "min": 20,
+          "max": 45,
+          "unit": "cm",
+          "default": 32,
+          "step": 1,
+          "scales": true
+        }
+      }
+    },
+    "H": {
+      "name": "backplate_harness",
+      "forms": [
+        "@skin",
+        "@cord"
+      ],
+      "litres": 0.03,
+      "layer": 1,
+      "traits": [
+        "cordage"
+      ]
+    },
+    "A": {
+      "name": "back_plate_accent",
+      "forms": [
+        "@cord",
+        "@skin",
+        "nugget",
+        "ingot",
+        "@gem"
+      ],
+      "litres": 0.006,
+      "layer": 2
+    }
+  },
+  "patterns": [
+    [
+      "P",
+      "H"
+    ],
+    [
+      "P",
+      "H",
+      "A"
+    ]
+  ],
+  "defaults": {
+    "P": "feedback:wrought_iron",
+    "H": "feedback:leather"
+  },
+  "vanilla": {}
+}

@@ -1,0 +1,139 @@
+{
+  "family": "jewel",
+  "measures": {
+    "show": [
+      "durability",
+      "mass"
+    ],
+    "roles": {
+      "M": [
+        "durability",
+        "mass"
+      ],
+      "T": [
+        "mass"
+      ],
+      "P": [
+        "mass"
+      ],
+      "A": [
+        "mass"
+      ]
+    }
+  },
+  "required": [
+    "M",
+    "T"
+  ],
+  "wear_litres": 0.2,
+  "wear_role": "M",
+  "primary": "M",
+  "roles": {
+    "M": {
+      "name": "mask_shell",
+      "forms": [
+        "mask_shell"
+      ],
+      "litres": 0.06,
+      "layer": 0,
+      "part": {
+        "item": "feedback:mask_shell",
+        "cells": 3,
+        "stock": [
+          "@board",
+          "@sheet",
+          "@skin"
+        ],
+        "base": "half_mask",
+        "variants": [
+          {
+            "name": "half_mask"
+          },
+          {
+            "name": "full_mask",
+            "cells": 5
+          },
+          {
+            "name": "beaked_mask",
+            "cells": 5
+          },
+          {
+            "name": "horned_mask",
+            "cells": 5
+          },
+          {
+            "name": "blank_mask",
+            "cells": 4
+          }
+        ]
+      },
+      "axes": {
+        "coverage": {
+          "min": 40,
+          "max": 100,
+          "unit": "%",
+          "default": 60,
+          "step": 5,
+          "scales": true
+        }
+      }
+    },
+    "T": {
+      "name": "mask_tie",
+      "forms": [
+        "@skin",
+        "@cord"
+      ],
+      "litres": 0.01,
+      "layer": 1
+    },
+    "P": {
+      "name": "mask_paint",
+      "forms": [
+        "@lump",
+        "@loose"
+      ],
+      "litres": 0.004,
+      "layer": 2
+    },
+    "A": {
+      "name": "mask_accent",
+      "forms": [
+        "@cord",
+        "@skin",
+        "nugget",
+        "ingot",
+        "@gem"
+      ],
+      "litres": 0.006,
+      "layer": 3
+    }
+  },
+  "patterns": [
+    [
+      "M",
+      "T"
+    ],
+    [
+      "M",
+      "T",
+      "P"
+    ],
+    [
+      "M",
+      "T",
+      "A"
+    ],
+    [
+      "M",
+      "T",
+      "P",
+      "A"
+    ]
+  ],
+  "defaults": {
+    "M": "feedback:leather",
+    "T": "feedback:leather"
+  },
+  "vanilla": {}
+}

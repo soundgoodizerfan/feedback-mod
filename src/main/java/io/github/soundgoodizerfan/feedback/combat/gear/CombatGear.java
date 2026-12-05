@@ -7,11 +7,16 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
+import io.github.soundgoodizerfan.feedback.modular.bake.CurioTuning;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
+import io.github.soundgoodizerfan.feedback.modular.item.ModularCurio;
+import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularGlove;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
@@ -19,24 +24,25 @@ import top.theillusivec4.curios.api.CuriosApi;
 
 /**
  * The one place the combat mechanics ask what an entity wears (implementation plan 2.8): the summed,
- * capped figures of its gear curios, and the techniques its gear grants. The parry, the roll and the
- * stagger call this; none of them reads Curios.
+ * capped figures of its worn, whole modular curios, and the techniques they grant. The parry, the roll,
+ * the stagger and the curio hazards call this; none of them reads Curios.
  *
  * <p>Read per use, never per tick: a parry press, a roll start, a stagger. The inventory walk is
  * a handful of slots.
  */
 public final class CombatGear {
 
-    /** What worn gear adds, already capped by {@link GearTuning}. */
-    public record Figures(float window, float joint, float rollDistance, float recoveryShave, float iFrames, float mass, float fist) {
-        public static final Figures NONE = new Figures(0, 0, 0, 0, 0, 0, 0);
+    /** What worn gear adds, already capped by {@link GearTuning} and {@code CurioTuning}. */
+    public record Figures(float window, float joint, float rollDistance, float recoveryShave, float iFrames, float mass, float fist,
+                          float heatKept, float fumeCut, float glareCut) {
+        public static final Figures NONE = new Figures(0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 
         /** Whole ticks added to the parry window. */
         public int windowTicks() {
             return Math.round(window);
         }
 
-        /** Whole ticks off the roll's recovery. */
+        /** Whole ticks off the roll's recovery; below nothing when gear snags. */
         public int recoveryTicks() {
             return Math.round(recoveryShave);
         }
@@ -50,27 +56,53 @@ public final class CombatGear {
     private CombatGear() {
     }
 
-    /** Sum of every gear curio {@code who} wears, each figure capped. */
+    /** Sum of every gear curio {@code who} wears, each figure capped. A broken piece gives nothing. */
     public static Figures of(LivingEntity who) {
-        float window = 0, joint = 0, distance = 0, shave = 0, frames = 0, mass = 0, fist = 0;
+        float window = 0, joint = 0, distance = 0, shave = 0, frames = 0, mass = 0, fist = 0, heat = 0, fume = 0, glare = 0;
         for (ItemStack stack : worn(who)) {
             fist += ModularGlove.fist(stack);
+            ModularFigures f = stack.getItem() instanceof ModularCurio && !ModularStacks.broken(stack) ? ModularStacks.figures(stack) : null;
+            if (f != null) {
+                window += f.get(Fig.PARRY_WINDOW);
+                joint += f.get(Fig.WEAPON_JOINT);
+                distance += f.get(Fig.ROLL_DISTANCE);
+                shave += f.get(Fig.ROLL_RECOVERY);
+                frames += f.get(Fig.ROLL_DODGE);
+                mass += f.get(Fig.CARRIED_MASS);
+                heat += f.get(Fig.HEAT_KEPT);
+                // two scarves are no filter: the better one counts
+                fume = Math.max(fume, f.get(Fig.FUME_CUT));
+                glare = Math.max(glare, f.get(Fig.GLARE_CUT));
+            }
             GearStats g = stack.get(FDataComponents.GEAR.get());
             if (g == null)
                 continue;
             window += g.window();
             joint += g.joint();
-            distance += g.rollDistance();
-            shave += g.recoveryShave();
-            frames += g.iFrames();
-            mass += g.mass();
         }
         return new Figures(Math.min(window, GearTuning.MAX_WINDOW), Math.min(joint, GearTuning.MAX_JOINT),
-                Math.min(distance, GearTuning.MAX_ROLL_DISTANCE), Math.min(shave, GearTuning.MAX_RECOVERY_SHAVE),
-                Math.min(frames, GearTuning.MAX_I_FRAMES), Math.min(mass, GearTuning.MAX_MASS), Math.min(fist, GearTuning.MAX_FIST));
+                Math.min(distance, GearTuning.MAX_ROLL_DISTANCE),
+                Math.max(-CurioTuning.MAX_RECOVERY_ADDED, Math.min(shave, GearTuning.MAX_RECOVERY_SHAVE)),
+                Math.min(frames, GearTuning.MAX_I_FRAMES), Math.min(mass, GearTuning.MAX_MASS), Math.min(fist, GearTuning.MAX_FIST),
+                Math.min(heat, CurioTuning.MAX_HEAT_KEPT), Math.min(fume, CurioTuning.MAX_FUME_CUT), Math.min(glare, 1f));
     }
 
-    /** Every technique id any worn curio grants (its {@code feedback:grants} component). Only the skill system to come reads it. */
+    /** A use of what {@code fig} gives: the first worn whole curio that gives it takes a point of wear. */
+    public static void wear(LivingEntity who, Fig fig) {
+        if (who.level().isClientSide)
+            return;
+        for (ItemStack stack : worn(who)) {
+            if (!(stack.getItem() instanceof ModularCurio) || ModularStacks.broken(stack))
+                continue;
+            ModularFigures f = ModularStacks.figures(stack);
+            if (f != null && f.get(fig) > 0f) {
+                stack.hurtAndBreak(ModularStacks.cap(stack, 1), (ServerLevel) who.level(), who, item -> { });
+                return;
+            }
+        }
+    }
+
+    /** Every technique id any worn curio grants (its {@code feedback:grants} component). */
     public static Set<ResourceLocation> grants(LivingEntity who) {
         Set<ResourceLocation> out = new HashSet<>();
         for (ItemStack stack : worn(who)) {
@@ -110,7 +142,8 @@ public final class CombatGear {
     private static List<ItemStack> worn(LivingEntity who) {
         List<ItemStack> out = new ArrayList<>(4);
         CuriosApi.getCuriosInventory(who).ifPresent(inv ->
-                inv.findCurios(s -> s.has(FDataComponents.GEAR.get()) || s.has(FDataComponents.GRANTS.get()) || s.getItem() instanceof ModularGlove)
+                inv.findCurios(s -> s.has(FDataComponents.GEAR.get()) || s.has(FDataComponents.GRANTS.get()) || s.getItem() instanceof ModularGlove
+                        || s.getItem() instanceof ModularCurio)
                         .forEach(r -> out.add(r.stack())));
         return out;
     }

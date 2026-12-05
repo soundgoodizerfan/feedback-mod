@@ -1,0 +1,125 @@
+{
+  "family": "accessory",
+  "measures": {
+    "show": [
+      "quiver_slots",
+      "slow",
+      "durability",
+      "mass"
+    ],
+    "roles": {
+      "C": [
+        "quiver_slots",
+        "slow",
+        "durability",
+        "mass"
+      ],
+      "T": [
+        "mass",
+        "quiver_slots",
+        "slow"
+      ],
+      "A": [
+        "mass",
+        "quiver_slots",
+        "slow"
+      ]
+    }
+  },
+  "required": [
+    "C",
+    "T"
+  ],
+  "wear_litres": 0.2,
+  "wear_role": "C",
+  "primary": "C",
+  "roles": {
+    "C": {
+      "name": "quiver_case",
+      "forms": [
+        "quiver_case"
+      ],
+      "litres": 0.25,
+      "layer": 0,
+      "part": {
+        "item": "feedback:quiver_case",
+        "cells": 4,
+        "stock": [
+          "@skin",
+          "@board",
+          "@sheet"
+        ],
+        "base": "back_tube",
+        "variants": [
+          {
+            "name": "back_tube"
+          },
+          {
+            "name": "hip_bag",
+            "cells": 3,
+            "params": {
+              "room": 0.75
+            }
+          },
+          {
+            "name": "bolt_box",
+            "cells": 5,
+            "params": {
+              "room": 1.25
+            }
+          }
+        ]
+      },
+      "axes": {
+        "quiver_capacity": {
+          "min": 2,
+          "max": 9,
+          "unit": "",
+          "default": 4,
+          "step": 1,
+          "scales": true
+        }
+      }
+    },
+    "T": {
+      "name": "quiver_strap",
+      "forms": [
+        "@skin",
+        "@cord"
+      ],
+      "litres": 0.02,
+      "layer": 1,
+      "traits": [
+        "cordage"
+      ]
+    },
+    "A": {
+      "name": "quiver_accent",
+      "forms": [
+        "@cord",
+        "@skin",
+        "nugget",
+        "ingot",
+        "@gem"
+      ],
+      "litres": 0.006,
+      "layer": 2
+    }
+  },
+  "patterns": [
+    [
+      "C",
+      "T"
+    ],
+    [
+      "C",
+      "T",
+      "A"
+    ]
+  ],
+  "defaults": {
+    "C": "feedback:leather",
+    "T": "feedback:leather"
+  },
+  "vanilla": {}
+}

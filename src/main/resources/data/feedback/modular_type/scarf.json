@@ -1,0 +1,115 @@
+{
+  "family": "accessory",
+  "measures": {
+    "show": [
+      "heat_kept",
+      "fume_cut",
+      "breath_drag",
+      "durability",
+      "mass"
+    ],
+    "roles": {
+      "C": [
+        "heat_kept",
+        "fume_cut",
+        "breath_drag",
+        "durability",
+        "mass"
+      ],
+      "A": [
+        "mass",
+        "heat_kept",
+        "fume_cut",
+        "breath_drag"
+      ]
+    }
+  },
+  "required": [
+    "C"
+  ],
+  "wear_litres": 0.2,
+  "wear_role": "C",
+  "primary": "C",
+  "roles": {
+    "C": {
+      "name": "scarf_cloth",
+      "forms": [
+        "scarf_cloth"
+      ],
+      "litres": 0.08,
+      "layer": 0,
+      "part": {
+        "item": "feedback:scarf_cloth",
+        "cells": 3,
+        "stock": [
+          "@skin",
+          "@mat",
+          "@cord"
+        ],
+        "base": "wrapped_scarf",
+        "variants": [
+          {
+            "name": "wrapped_scarf"
+          },
+          {
+            "name": "long_scarf",
+            "cells": 5,
+            "mass": 1.4
+          },
+          {
+            "name": "neckerchief",
+            "cells": 2,
+            "mass": 0.6
+          },
+          {
+            "name": "fringed_scarf",
+            "cells": 4
+          }
+        ]
+      },
+      "axes": {
+        "scarf_length": {
+          "min": 40,
+          "max": 240,
+          "unit": "cm",
+          "default": 120,
+          "step": 10,
+          "scales": true
+        },
+        "weave": {
+          "min": 1,
+          "max": 10,
+          "unit": "",
+          "default": 5,
+          "step": 1,
+          "scales": false
+        }
+      }
+    },
+    "A": {
+      "name": "scarf_accent",
+      "forms": [
+        "@cord",
+        "@skin",
+        "nugget",
+        "ingot",
+        "@gem"
+      ],
+      "litres": 0.006,
+      "layer": 1
+    }
+  },
+  "patterns": [
+    [
+      "C"
+    ],
+    [
+      "C",
+      "A"
+    ]
+  ],
+  "defaults": {
+    "C": "feedback:leather"
+  },
+  "vanilla": {}
+}

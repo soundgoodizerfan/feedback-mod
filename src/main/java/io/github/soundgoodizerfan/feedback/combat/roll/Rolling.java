@@ -51,6 +51,7 @@ public final class Rolling {
         if (server) {
             int iFrames = RollTuning.I_FRAMES + gear.iFrameTicks() + io.github.soundgoodizerfan.feedback.combat.skill.Skills.rollIFrames(player);
             CombatState.set(player, new CombatState(CombatPhase.ROLL, iFrames, Math.max(0, RollTuning.RECOVERY - gear.recoveryTicks()), iFrames));
+            CombatGear.wear(player, io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig.ROLL_DISTANCE);
             if (player instanceof ServerPlayer sp)
                 CombatCues.everyone(sp, FSounds.ROLL_WHOOSH.get(), FeelTuning.ROLL_VOLUME, FeelTuning.ROLL_PITCH);
         }

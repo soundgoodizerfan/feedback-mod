@@ -10,12 +10,10 @@ import java.util.UUID;
 import io.github.soundgoodizerfan.feedback.combat.cast.Stamina;
 import io.github.soundgoodizerfan.feedback.combat.feel.FeelTuning;
 import io.github.soundgoodizerfan.feedback.combat.gear.CombatGear;
-import io.github.soundgoodizerfan.feedback.combat.gear.GearStats;
 import io.github.soundgoodizerfan.feedback.combat.grab.Grabbing;
 import io.github.soundgoodizerfan.feedback.combat.punch.Punching;
 import io.github.soundgoodizerfan.feedback.combat.tether.GrappleHook;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
-import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
 
 import net.minecraft.server.level.ServerLevel;
@@ -74,11 +72,13 @@ public final class Whipping {
             return;
         }
         LAST.put(player.getUUID(), now);
-        GearStats gear = arm.get(FDataComponents.GEAR.get());
+        var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(arm);
+        var strap = design == null ? null : design.part(WhipTuning.LINE_ROLE);
         GrappleHook hook = new GrappleHook(level, player);
         hook.setFittings(GrappleHook.WHIP | GrappleHook.BARB | GrappleHook.WINCH);
-        if (gear != null)
-            hook.setLine(gear.strap());
+        // The whip's line is its bracer's strap.
+        if (strap != null)
+            hook.setLine(strap.material());
         hook.shootFromRotation(player, player.getXRot(), player.getYRot(), 0f, ModularTuning.GRAPPLE_SPEED, 0f);
         level.addFreshEntity(hook);
         player.swing(Punching.hand(player), true);

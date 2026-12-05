@@ -409,6 +409,8 @@ public final class ModularStacks {
             default -> { }
         }
         stack.set(DataComponents.ATTRIBUTE_MODIFIERS, attrs.build());
+        if (type.family() == ModularType.Family.ACCESSORY || type.family() == ModularType.Family.JEWEL || type.family() == ModularType.Family.ORNAMENT)
+            grants(stack, design);
         Tool tool = broken ? null : tool(design, type, f);
         if (tool == null)
             stack.remove(DataComponents.TOOL);
@@ -416,6 +418,16 @@ public final class ModularStacks {
             stack.set(DataComponents.TOOL, tool);
         io.github.soundgoodizerfan.feedback.compat.occultism.OccultismGear.apply(stack, design, tool != null);
         io.github.soundgoodizerfan.feedback.compat.irons.IronsGear.apply(stack, design);
+    }
+
+    /** The techniques the relic parts in a curio grant. */
+    private static void grants(ItemStack stack, ModularDesign design) {
+        List<ResourceLocation> out = design.parts().stream().map(p -> MaterialTable.get().materials().get(p.material()))
+                .filter(java.util.Objects::nonNull).flatMap(m -> m.relic().stream()).flatMap(r -> r.grants().stream()).distinct().toList();
+        if (out.isEmpty())
+            stack.remove(FDataComponents.GRANTS.get());
+        else
+            stack.set(FDataComponents.GRANTS.get(), out);
     }
 
     /** What it digs: the class gates its edge fails, then the tags it mines at its figure. */

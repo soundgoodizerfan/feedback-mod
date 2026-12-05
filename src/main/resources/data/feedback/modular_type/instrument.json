@@ -1,0 +1,110 @@
+{
+  "family": "accessory",
+  "measures": {
+    "show": [
+      "durability",
+      "mass"
+    ],
+    "roles": {
+      "C": [
+        "durability",
+        "mass"
+      ],
+      "D": [
+        "mass"
+      ],
+      "B": [
+        "mass"
+      ]
+    }
+  },
+  "required": [
+    "C",
+    "D",
+    "B"
+  ],
+  "wear_litres": 0.2,
+  "wear_role": "C",
+  "primary": "C",
+  "roles": {
+    "C": {
+      "name": "instrument_case",
+      "forms": [
+        "instrument_case"
+      ],
+      "litres": 0.02,
+      "layer": 0,
+      "part": {
+        "item": "feedback:instrument_case",
+        "cells": 2,
+        "stock": [
+          "ingot",
+          "plate",
+          "@gem"
+        ],
+        "base": "round_case",
+        "variants": [
+          {
+            "name": "round_case"
+          },
+          {
+            "name": "square_case"
+          },
+          {
+            "name": "hanging_case"
+          }
+        ]
+      }
+    },
+    "D": {
+      "name": "instrument_dial",
+      "forms": [
+        "instrument_dial"
+      ],
+      "litres": 0.008,
+      "layer": 1,
+      "part": {
+        "item": "feedback:instrument_dial",
+        "cells": 1,
+        "stock": [
+          "ingot",
+          "plate"
+        ],
+        "base": "clock_dial",
+        "variants": [
+          {
+            "name": "clock_dial"
+          },
+          {
+            "name": "compass_dial"
+          },
+          {
+            "name": "pressure_dial"
+          }
+        ]
+      }
+    },
+    "B": {
+      "name": "instrument_band",
+      "forms": [
+        "@skin",
+        "@cord"
+      ],
+      "litres": 0.01,
+      "layer": 2
+    }
+  },
+  "patterns": [
+    [
+      "C",
+      "D",
+      "B"
+    ]
+  ],
+  "defaults": {
+    "C": "feedback:copper",
+    "D": "feedback:copper",
+    "B": "feedback:leather"
+  },
+  "vanilla": {}
+}

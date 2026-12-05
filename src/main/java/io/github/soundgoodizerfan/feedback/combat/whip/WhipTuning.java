@@ -12,6 +12,8 @@ public final class WhipTuning {
 
     /** Technique id the Whiplash grants: throw a barbed spear on its own key; the line reels at once, a second press retrieves it. */
     public static final net.minecraft.resources.ResourceLocation WHIPLASH = Feedback.id("whiplash");
+    /** The bracer's strap role: the whip's line is made of it. */
+    public static final String LINE_ROLE = "T";
 
     /** Ticks before the next throw, and the stamina a throw spends. */
     public static final int COOLDOWN = 10;
