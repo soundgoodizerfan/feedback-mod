@@ -1,0 +1,74 @@
+{
+  "title": "Hard against soft",
+  "concepts": {
+    "drill": {
+      "label": "Drill",
+      "traits": [
+        "hard",
+        "spin"
+      ]
+    },
+    "bit": {
+      "label": "Bit",
+      "traits": [
+        "spin",
+        "cut"
+      ]
+    },
+    "chisel": {
+      "label": "Chisel",
+      "traits": [
+        "cut",
+        "strike"
+      ]
+    },
+    "rock": {
+      "label": "Rock",
+      "traits": [
+        "strike",
+        "hard"
+      ]
+    },
+    "ore": {
+      "label": "Ore",
+      "traits": [
+        "hard",
+        "dense"
+      ]
+    },
+    "clay": {
+      "label": "Clay",
+      "traits": [
+        "soft",
+        "dense"
+      ]
+    },
+    "sand": {
+      "label": "Sand",
+      "traits": [
+        "soft",
+        "loose"
+      ]
+    },
+    "dust": {
+      "label": "Dust",
+      "traits": [
+        "loose",
+        "spin"
+      ]
+    }
+  },
+  "start": "drill",
+  "goal": "ore",
+  "replay": [
+    "A hard bit chews through hard rock and skates over clay. What it is good at, it is good at.",
+    "The part digs hard blocks faster."
+  ],
+  "question": "What does a bore rite make a part good at?",
+  "options": [
+    "Digging hard blocks",
+    "Digging soft blocks",
+    "Digging nothing"
+  ],
+  "answer": 0
+}
