@@ -4022,7 +4022,7 @@
   "gui.feedback.research_table.hint.variant": "This offering writes %s.",
   "gui.feedback.research_table.hint.variants": "Or a material strong in an element, for a ward against its opposite.",
   "attunement.feedback.lore": "Lore",
-  "attunement.feedback.fracture": "Fracture",
+  "attunement.feedback.fracture": "Liberate",
   "attunement.feedback.fury": "Fury",
   "attunement.feedback.fury.mirror": "Temper",
   "attunement.feedback.rile": "Rile",
@@ -5564,7 +5564,7 @@
   "gui.feedback.research_table.blurb.chemical_3": "A book on how to make bombs. Do *not* cook with this, unless you take issue with hierarchical power structures.",
   "gui.feedback.research_table.blurb.materials_1": "A book on how to work a metal to draw out desirable properties. The front page warns that the instructions do not apply to the book itself.",
   "gui.feedback.research_table.blurb.attuned.lore": "A rite that makes a part keep what its work shows it. Kills and ore both pay out more experience, which is exactly as much of a free lunch as it sounds, so it is capped.",
-  "gui.feedback.research_table.blurb.attuned.fracture": "Occultists have one trick for a soul: hit it hard enough and a piece stays behind, whole enough to be called back. This puts the trick in the metal.",
+  "gui.feedback.research_table.blurb.attuned.fracture": "Occultists have one trick for a soul: hit it hard enough and a piece stays behind, whole enough to be called back. Turned the other way, the soul is let go and warms the hand that freed it. This puts the trick in the metal.",
   "gui.feedback.research_table.blurb.attuned.fury": "A rite that lets a part draw on the hand that holds it. The blow lands harder, the holder feels it afterwards, and the part is the more brittle for the arrangement.",
   "gui.feedback.research_table.blurb.attuned.rile": "A rite that wakes whatever the part touches. A struck creature moves and strikes faster for a while, which is a kindness to a mount and a poor idea against anything else.",
   "gui.feedback.research_table.blurb.attuned.felling": "A rite that teaches an edge to follow the grain. One cut at the foot of a trunk and the rest of the tree comes down after it, at a point of wear a log.",
@@ -12747,5 +12747,11 @@
   "tooltip.feedback.attuned.meal_drive": "Meal drives (%s)",
   "tooltip.feedback.attuned.desc.meal_drive": "eaten, it spends charge from a Charge tool you carry and you are strong while it lasts.",
   "tooltip.feedback.attuned.meal_hush": "Meal hushes (%s)",
-  "tooltip.feedback.attuned.desc.meal_hush": "eaten, your steps and actions make no vibration for a while."
+  "tooltip.feedback.attuned.desc.meal_hush": "eaten, your steps and actions make no vibration for a while.",
+  "tooltip.feedback.attuned.fluid_shed": "Keeps fluid back (%s)",
+  "tooltip.feedback.attuned.desc.fluid_shed": "held in the main hand or worn on the feet, water and lava flow back from around the holder.",
+  "attunement.feedback.fracture.mirror": "Fracture",
+  "tooltip.feedback.attuned.liberate": "Frees the souls it kills (%s)",
+  "tooltip.feedback.attuned.desc.liberate": "what it kills gives its soul up, and the wielder is healed a little for each.",
+  "tooltip.feedback.attuned.desc.liberate.machine": "what a pivot mast strikes dead heals the players near it a little."
 }

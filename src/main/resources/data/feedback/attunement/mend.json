@@ -814,6 +814,153 @@
     },
     "die": {
       "kind": "tithe"
+    },
+    "frame": {
+      "kind": "tithe"
+    },
+    "machine_winding": {
+      "kind": "tithe"
+    },
+    "core": {
+      "kind": "tithe"
+    },
+    "housing": {
+      "kind": "tithe"
+    },
+    "bearing": {
+      "kind": "tithe"
+    },
+    "plates": {
+      "kind": "tithe"
+    },
+    "case": {
+      "kind": "tithe"
+    },
+    "engine_block": {
+      "kind": "tithe"
+    },
+    "pistons": {
+      "kind": "tithe"
+    },
+    "crankshaft": {
+      "kind": "tithe"
+    },
+    "cylinder_head": {
+      "kind": "tithe"
+    },
+    "pump_impeller": {
+      "kind": "tithe"
+    },
+    "volute": {
+      "kind": "tithe"
+    },
+    "wheel_rim": {
+      "kind": "tithe"
+    },
+    "rim_ring": {
+      "kind": "tithe"
+    },
+    "flywheel_disc": {
+      "kind": "tithe"
+    },
+    "rim_band": {
+      "kind": "tithe"
+    },
+    "flywheel_bearing": {
+      "kind": "tithe"
+    },
+    "cutter_head": {
+      "kind": "tithe"
+    },
+    "compressor_rotor": {
+      "kind": "tithe"
+    },
+    "exchanger_core": {
+      "kind": "tithe"
+    },
+    "fin_stack": {
+      "kind": "tithe"
+    },
+    "magnet_core": {
+      "kind": "tithe"
+    },
+    "yoke": {
+      "kind": "tithe"
+    },
+    "lamp_filament": {
+      "kind": "tithe"
+    },
+    "gear_set": {
+      "kind": "tithe"
+    },
+    "synchro": {
+      "kind": "tithe"
+    },
+    "gearbox_case": {
+      "kind": "tithe"
+    },
+    "prop_hub": {
+      "kind": "tithe"
+    },
+    "prop_blades": {
+      "kind": "tithe"
+    },
+    "band": {
+      "kind": "tithe"
+    },
+    "cleat": {
+      "kind": "tithe"
+    },
+    "drive": {
+      "kind": "tithe"
+    },
+    "pilot": {
+      "kind": "tithe"
+    },
+    "centrifuge_rotor": {
+      "kind": "tithe"
+    },
+    "motor_winding": {
+      "kind": "tithe"
+    },
+    "jet_compressor": {
+      "kind": "tithe"
+    },
+    "lattice_body": {
+      "kind": "tithe"
+    },
+    "lattice_frame": {
+      "kind": "tithe"
+    },
+    "note_body": {
+      "kind": "tithe"
+    },
+    "piston_rod": {
+      "kind": "tithe"
+    },
+    "resonator_crystal": {
+      "kind": "tithe"
+    },
+    "robot_chassis": {
+      "kind": "tithe"
+    },
+    "robot_drive": {
+      "kind": "tithe"
+    },
+    "robot_loader": {
+      "kind": "tithe"
+    },
+    "tray_deck": {
+      "kind": "tithe"
+    },
+    "tube_cathode": {
+      "kind": "tithe"
+    },
+    "tube_grid": {
+      "kind": "tithe"
+    },
+    "tube_plate": {
+      "kind": "tithe"
     }
   },
   "books": [

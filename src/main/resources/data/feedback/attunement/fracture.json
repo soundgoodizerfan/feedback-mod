@@ -12,6 +12,21 @@
   "band": 0.09,
   "roles": {
     "head": {
+      "kind": "liberate",
+      "flaw": 0
+    },
+    "blade": {
+      "kind": "liberate",
+      "flaw": 0
+    },
+    "tip": {
+      "kind": "liberate",
+      "flaw": 0
+    }
+  },
+  "offering": "toughness",
+  "mirror": {
+    "head": {
       "kind": "shatter",
       "flaw": 0
     },
@@ -24,8 +39,7 @@
       "flaw": 0
     }
   },
-  "books": [
+  "mirror_books": [
     "occultism:fracture_soul"
-  ],
-  "offering": "toughness"
+  ]
 }
