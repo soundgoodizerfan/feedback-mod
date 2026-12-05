@@ -115,6 +115,16 @@ public class LeydenJarBlockEntity extends ElectricNode implements io.github.soun
         setChanged();
     }
 
+    /** Takes up to {@code eu} of charge out for a motor part to turn into force; the Eu taken. */
+    public float take(float eu) {
+        float taken = Math.max(0f, Math.min(eu, charge));
+        if (taken > 0f) {
+            charge -= taken;
+            setChanged();
+        }
+        return taken;
+    }
+
     /** Empties the jar and returns the Eu it held. */
     public float drain() {
         float held = charge;

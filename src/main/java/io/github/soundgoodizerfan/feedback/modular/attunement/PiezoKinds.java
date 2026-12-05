@@ -7,6 +7,7 @@ import io.github.soundgoodizerfan.feedback.machine.capacitor.LeydenJarBlockEntit
 import io.github.soundgoodizerfan.feedback.core.hazard.Shock;
 import io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
+import io.github.soundgoodizerfan.feedback.modular.combat.StrikeSource;
 import java.util.Map;
 
 import net.minecraft.network.chat.Component;
@@ -101,7 +102,52 @@ public final class PiezoKinds {
     /** Blocks within which a sensing part says its stroke. [OPEN] until played */
     private static final double SENSE_REACH = 5.0;
 
+    /** Charge a level of motor spends per blow, and the damage that blow gains per level. [OPEN] until played */
+    private static final float DRIVE_BLOW_COST = 1f, DRIVE_DAMAGE_PER_LEVEL = 1.5f;
+    /** Charge a level of worn motor spends to stiffen a hit, and the share of the hit it takes off, per level, to a ceiling. [OPEN] until played */
+    private static final float STIFFEN_COST = 1f, STIFFEN_CUT_PER_LEVEL = 0.15f, STIFFEN_CUT_MAX = 0.6f;
+    /** Charge a level of motor spends to give a meal's or a bed's strength. [OPEN] until played */
+    private static final float DRIVE_EFFECT_COST = 4f;
+    /** Share of a jar's or a battery's capacity a level of motor takes per call, and the extra stroke it makes per level. [OPEN] until played */
+    private static final float MOTOR_DRAW_SHARE = 0.002f, MOTOR_BOOST_PER_LEVEL = 0.25f;
+
+    /**
+     * Motor food and rest: spends charge from the Charge tool {@code first} (when it holds any) or any the carrier holds, and while it lasts gives
+     * strength for {@code ticks} a level.
+     */
+    static void drive(LivingEntity who, ItemStack first, int level, int ticks) {
+        if (ChargeKinds.draw(who, first, DRIVE_EFFECT_COST * level) > 0f)
+            who.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_BOOST, ticks * level));
+    }
+
+    /**
+     * A motor part at a machine: draws a little charge from a Leyden jar or battery beside it and, while it has any to draw, makes a harder stroke.
+     * The factor on the stroke: 1 with no motor or no charge to draw.
+     */
+    public static float boost(net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos, Map<String, Integer> levels) {
+        int motor = levels.getOrDefault("drive", 0);
+        if (motor == 0 || level.isClientSide)
+            return 1f;
+        boolean drew = false;
+        for (net.minecraft.core.Direction d : net.minecraft.core.Direction.values()) {
+            var next = level.getBlockEntity(pos.relative(d));
+            if (next instanceof LeydenJarBlockEntity jar)
+                drew |= jar.take(MOTOR_DRAW_SHARE * motor * jar.capacity()) > 0f;
+            else if (next instanceof io.github.soundgoodizerfan.feedback.machine.battery.BatteryBlockEntity battery)
+                drew |= battery.spend(MOTOR_DRAW_SHARE * motor * battery.effectiveCapacity());
+        }
+        return drew ? 1f + MOTOR_BOOST_PER_LEVEL * motor : 1f;
+    }
+
     public static void register() {
+        // Motor on a head or blade: the blow lands harder per level for as long as the carried charge lasts.
+        AttunementKinds.onStrike("drive", (event, a) -> {
+            if (!(event.getSource().getEntity() instanceof Player wielder) || wielder.level().isClientSide)
+                return;
+            float cost = DRIVE_BLOW_COST * a.level();
+            if (ChargeKinds.draw(wielder, StrikeSource.weapon(wielder, event.getSource()), cost) >= cost)
+                event.setAmount(event.getAmount() + DRIVE_DAMAGE_PER_LEVEL * a.level());
+        });
         AttunementKinds.onStrike("sense", (event, a) -> {
             if (!(event.getSource().getEntity() instanceof Player wielder) || wielder.level().isClientSide)
                 return;
@@ -141,6 +187,11 @@ public final class PiezoKinds {
                                 arc = io.github.soundgoodizerfan.feedback.core.unit.VoltageBand.values()[i + 1];
                         Shock.apply(attacker, arc);
                     }
+                } else if (a.kind().equals("stiffen")) {
+                    // A worn motor spends carried charge to stiffen the hit taken, while the charge lasts.
+                    float cost = STIFFEN_COST * a.level();
+                    if (ChargeKinds.draw(wearer, ItemStack.EMPTY, cost) >= cost)
+                        event.setAmount(event.getAmount() * (1f - Math.min(STIFFEN_CUT_MAX, STIFFEN_CUT_PER_LEVEL * a.level())));
                 } else if (a.kind().equals("soak") && event.getAmount() > SOAK_ABOVE) {
                     float cut = (event.getAmount() - SOAK_ABOVE) * Math.min(SOAK_CUT_MAX, SOAK_CUT_PER_LEVEL * a.level());
                     event.setAmount(event.getAmount() - cut);

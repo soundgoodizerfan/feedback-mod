@@ -1,5 +1,5 @@
 {
-  "element": "zephyr",
+  "element": "fulgur",
   "aspect": "air",
   "stages": 2,
   "draw_level": 10,
@@ -304,6 +304,9 @@
     },
     "die": {
       "kind": "hush"
+    },
+    "container": {
+      "kind": "meal_hush"
     }
   },
   "offering": "toughness"

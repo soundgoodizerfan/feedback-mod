@@ -155,6 +155,8 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
         for (MaterialPerks.Attunement a : MaterialPerks.attunements(design))
             if (a.kind().equals("pulse_bank"))
                 bank += a.level();
+            else if (a.kind().equals("pulse_drain"))
+                bank -= a.level();
         for (ModularDesign.Part p : design.parts()) {
             ModularType.Role role = type.roles().get(p.role());
             Material m = materials.get(p.material());
@@ -459,7 +461,7 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
 
     /** The hard ceiling on the work one pulse holds: the seat's conductor. */
     public float ceilWork() {
-        return ModularTuning.EGUN_SEAT_CEIL_WORK * Mth.clamp(seatAmp, 0.1f, 3f) * (1f + ModularTuning.EGUN_BANK_PER_LEVEL * bank);
+        return ModularTuning.EGUN_SEAT_CEIL_WORK * Mth.clamp(seatAmp, 0.1f, 3f) * Math.max(0.2f, 1f + ModularTuning.EGUN_BANK_PER_LEVEL * bank);
     }
 
     /** The share of the ceiling this tier takes. */

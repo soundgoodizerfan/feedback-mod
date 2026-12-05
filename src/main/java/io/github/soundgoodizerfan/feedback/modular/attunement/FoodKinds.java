@@ -34,6 +34,8 @@ public final class FoodKinds {
     /** Share of the rot rate one level turns away (a seal, a pest ward, a cure field, a lamp's light) or adds (kin of pests, a warm container). Placeholder. */
     private static final float SLOW_PER_LEVEL = 0.15f, QUICKEN_PER_LEVEL = 0.15f, SLOW_FLOOR = 0.2f;
     /** Food points one level of nourish adds or thin takes; experience points one level of tithe pays a meal; durability one level of restore closes on worn gear. */
+    /** Ticks of strength a motor meal gives per level while the eater's charge lasts. [OPEN] until played */
+    private static final int DRIVE_MEAL_TICKS = 600;
     private static final int FOOD_PER_LEVEL = 1, TITHE_XP_PER_LEVEL = 3, RESTORE_PER_LEVEL = 2;
 
     /** Ticks of effect a level gives; saturation per level; reaches in blocks; share of a level of echo. Placeholder. */
@@ -66,7 +68,7 @@ public final class FoodKinds {
         for (MaterialPerks.Attunement a : MaterialPerks.attunements(dish))
             switch (a.kind()) {
                 case "seal", "pest_ward", "cure", "glow", "insulate", "meal_hold" -> slow += a.level();
-                case "pest_lure", "burn_wielder", "meal_slip" -> quick += a.level();
+                case "pest_lure", "burn_wielder", "meal_slip", "stir" -> quick += a.level();
                 default -> {
                 }
             }
@@ -148,6 +150,12 @@ public final class FoodKinds {
         int pulse = level(dish, "meal_pulse");
         if (pulse > 0)
             PiezoKinds.strain(level, p.blockPosition(), java.util.Map.of("pulse", pulse), 1f, 0f);
+        int drive = level(dish, "meal_drive");
+        if (drive > 0)
+            PiezoKinds.drive(p, ItemStack.EMPTY, drive, DRIVE_MEAL_TICKS);
+        int hush = level(dish, "meal_hush");
+        if (hush > 0)
+            RingKinds.hush(p, hush);
         int ring = level(dish, "meal_ring");
         if (ring > 0) {
             level.gameEvent(p, GameEvent.EXPLODE, p.position());

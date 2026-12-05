@@ -129,6 +129,9 @@ public final class RestKinds {
         int pulse = lv(bed, "bed_pulse");
         if (pulse > 0)
             PiezoKinds.strain(level, player.getSleepingPos().orElse(player.blockPosition()), java.util.Map.of("pulse", pulse), 1f, 0f);
+        int motor = lv(bed, "bed_drive");
+        if (motor > 0)
+            PiezoKinds.drive(player, ItemStack.EMPTY, motor, SWIFT_TICKS);
         int draw = lv(bed, "bed_draw") - lv(bed, "bed_fling");
         if (draw != 0)
             for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(DRAW_REACH * Math.abs(draw)))) {

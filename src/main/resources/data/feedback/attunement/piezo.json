@@ -122,118 +122,118 @@
   },
   "mirror": {
     "head": {
-      "kind": "sense"
+      "kind": "drive"
     },
     "second_head": {
-      "kind": "sense"
+      "kind": "drive"
     },
     "blade": {
-      "kind": "sense"
+      "kind": "drive"
     },
     "plate": {
-      "kind": "soak"
-    },
-    "bolt": {
-      "kind": "cycle_gauge"
-    },
-    "slide": {
-      "kind": "cycle_gauge"
+      "kind": "stiffen"
     },
     "pistons": {
-      "kind": "sense"
+      "kind": "drive"
     },
     "shell": {
-      "kind": "soak"
+      "kind": "stiffen"
     },
     "hard_liner": {
-      "kind": "soak"
+      "kind": "stiffen"
     },
     "strap": {
-      "kind": "soak"
+      "kind": "stiffen"
     },
     "pack_frame": {
-      "kind": "soak"
+      "kind": "stiffen"
     },
     "hip_belt": {
-      "kind": "soak"
+      "kind": "stiffen"
     },
     "buckle": {
-      "kind": "soak"
+      "kind": "stiffen"
     },
-    "module_casing": {
-      "kind": "soak"
-    },
-    "module_plating": {
-      "kind": "soak"
-    },
-    "wiring": {
-      "kind": "soak"
-    },
-    "barrel": {
-      "kind": "sense"
+    "bed_frame": {
+      "kind": "bed_drive"
     },
     "container": {
-      "kind": "meal_sense"
+      "kind": "meal_drive"
+    },
+    "module_casing": {
+      "kind": "stiffen"
+    },
+    "module_plating": {
+      "kind": "stiffen"
+    },
+    "wiring": {
+      "kind": "stiffen"
+    },
+    "stock": {
+      "kind": "drive"
+    },
+    "bayonet": {
+      "kind": "drive"
     },
     "wheel": {
-      "kind": "sense"
+      "kind": "drive"
     },
     "body": {
-      "kind": "soak"
+      "kind": "stiffen"
     },
     "coil_element": {
-      "kind": "soak"
+      "kind": "stiffen"
     },
     "whip": {
-      "kind": "soak"
+      "kind": "stiffen"
     },
     "resonator_electrode": {
-      "kind": "soak"
+      "kind": "stiffen"
     },
     "face_piece": {
-      "kind": "soak"
+      "kind": "stiffen"
     },
     "robot_radio": {
-      "kind": "soak"
+      "kind": "stiffen"
     },
     "roll": {
-      "kind": "sense"
+      "kind": "drive"
     },
     "module_optic": {
-      "kind": "soak"
+      "kind": "stiffen"
     },
     "module_filter": {
-      "kind": "soak"
+      "kind": "stiffen"
     },
     "module_thermal": {
-      "kind": "soak"
+      "kind": "stiffen"
     },
     "module_actuator": {
-      "kind": "soak"
+      "kind": "stiffen"
     },
     "module_thruster": {
-      "kind": "soak"
+      "kind": "stiffen"
     },
     "module_coil": {
-      "kind": "soak"
+      "kind": "stiffen"
     },
     "module_spring": {
-      "kind": "soak"
+      "kind": "stiffen"
     },
     "module_tread": {
-      "kind": "soak"
+      "kind": "stiffen"
     },
     "module_dispenser": {
-      "kind": "soak"
+      "kind": "stiffen"
     },
     "thermo_wire": {
-      "kind": "soak"
+      "kind": "stiffen"
     },
     "thermo_leg": {
-      "kind": "soak"
+      "kind": "stiffen"
     },
     "die": {
-      "kind": "sense"
+      "kind": "drive"
     }
   },
   "offering": "hardness"

@@ -161,7 +161,10 @@ public final class HeadSlot {
             lagAt = now;
             st = held;
         }
-        io.github.soundgoodizerfan.feedback.modular.attunement.PiezoKinds.strain(level, at.getBlockPos(), MachineKinds.levels(head), st, ceiling().value());
+        var levels = MachineKinds.levels(head);
+        // A motor head draws charge from a jar or battery beside the machine for a harder stroke while it lasts.
+        st *= io.github.soundgoodizerfan.feedback.modular.attunement.PiezoKinds.boost(level, at.getBlockPos(), levels);
+        io.github.soundgoodizerfan.feedback.modular.attunement.PiezoKinds.strain(level, at.getBlockPos(), levels, st, ceiling().value());
         return new St(st);
     }
 

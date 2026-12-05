@@ -69,7 +69,7 @@
       "kind": "reserve"
     },
     "vial": {
-      "kind": "reserve"
+      "kind": "xp_bank"
     },
     "casing": {
       "kind": "reserve"

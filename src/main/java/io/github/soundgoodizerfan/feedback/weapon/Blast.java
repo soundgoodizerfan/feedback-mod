@@ -88,6 +88,8 @@ public final class Blast {
         for (var a : io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks.attunements(design))
             if (a.kind().equals("blast_arc"))
                 arcs += a.level();
+            else if (a.kind().equals("blast_dry"))
+                arcs -= a.level();
             else if (a.kind().equals("blast_hold"))
                 holds += a.level();
             else if (a.kind().equals("blast_vent"))
@@ -124,7 +126,8 @@ public final class Blast {
                 filler.add(new Cartridge.Charge(part.material(), part.count()));
         }
         Material cased = casing;
-        int arc = arcs;
+        // A dry casing carries no charge and quenches the charge other casings carry: never below none.
+        int arc = Math.max(0, arcs);
         float held = 1f + GunTuning.BLAST_HOLD_PER_LEVEL * holds;
         float c = confine, f = frag, add = burnAdd, pf = payloadFrag;
         boolean fireAlways = forceFire, flashed = flash, hit = impact, lined = shapedCase;

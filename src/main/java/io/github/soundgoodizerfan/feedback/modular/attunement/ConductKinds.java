@@ -136,12 +136,39 @@ public final class ConductKinds {
         return m != null && Exposure.conduction(m) == Exposure.Conduction.INSULATES;
     }
 
+    /** Chance per second, per level of worn rod, that a storm under open sky strikes the wearer. [OPEN] until played */
+    private static final float ROD_CHANCE = 0.03f;
+    /** Charge a bolt that strikes a rod wearer puts into each Charge tool they carry. [OPEN] until played */
+    private static final float ROD_CHARGE = 8f;
+    /** Blocks around a machine whose housing is a rod within which a storm's bolt is drawn onto it. [OPEN] until played */
+    private static final int ROD_REACH = 16;
+
+    private static int worn(LivingEntity entity, String kind) {
+        int n = 0;
+        for (ItemStack worn : GearKinds.worn(entity))
+            n += TideKinds.level(worn, kind);
+        return n;
+    }
+
+    /** Whether a held tool is baffled: lightning never strikes its holder. */
+    private static boolean baffled(LivingEntity entity) {
+        return TideKinds.level(entity.getMainHandItem(), "lightproof") > 0 || TideKinds.level(entity.getOffhandItem(), "lightproof") > 0;
+    }
+
     @SubscribeEvent
     public static void onTick(PlayerTickEvent.Post event) {
         Player player = event.getEntity();
         if (!(player.level() instanceof ServerLevel level) || player.tickCount % 20 != 0 || !level.isThundering()
                 || !level.canSeeSky(player.blockPosition()))
             return;
+        int rod = worn(player, "rod");
+        if (rod > 0 && player.getRandom().nextFloat() < ROD_CHANCE * rod) {
+            LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
+            if (bolt != null) {
+                bolt.moveTo(player.position());
+                level.addFreshEntity(bolt);
+            }
+        }
         ItemStack held = player.getMainHandItem();
         float chance = 0f;
         for (MaterialPerks.Attunement a : MaterialPerks.attunements(held))
@@ -180,8 +207,16 @@ public final class ConductKinds {
             event.setCanceled(true);
             return;
         }
-        if (event.getEntity() instanceof LivingEntity living && shed(living) >= SHED_TURNS_ASIDE)
+        if (event.getEntity() instanceof LivingEntity living && (shed(living) >= SHED_TURNS_ASIDE || baffled(living))) {
             event.setCanceled(true);
+            return;
+        }
+        // A rod draws the charge in: every Charge tool the wearer carries takes it.
+        if (event.getEntity() instanceof Player p && worn(p, "rod") > 0) {
+            for (ItemStack carried : p.getInventory().items)
+                ChargeKinds.add(carried, p, ROD_CHARGE);
+            ChargeKinds.add(p.getOffhandItem(), p, ROD_CHARGE);
+        }
     }
 
     /** Blocks around a machine whose shedding housing takes a lightning strike to ground. [OPEN] until played */
@@ -203,6 +238,18 @@ public final class ConductKinds {
                     for (var be : chunk.getBlockEntities().values())
                         if (be.getBlockPos().distSqr(at) <= GROUND_REACH * GROUND_REACH && MachineAura.levelsOf(be).getOrDefault("shed", 0) > 0) {
                             bolt.setVisualOnly(true);
+                            return;
+                        }
+            }
+        // A rod housing draws a storm's bolt from further off onto itself.
+        for (int dx = -1; dx <= 1; dx++)
+            for (int dz = -1; dz <= 1; dz++) {
+                var chunk = level.getChunkSource().getChunkNow((at.getX() >> 4) + dx, (at.getZ() >> 4) + dz);
+                if (chunk != null)
+                    for (var be : chunk.getBlockEntities().values())
+                        if (be.getBlockPos().distSqr(at) <= ROD_REACH * ROD_REACH && MachineAura.levelsOf(be).getOrDefault("rod", 0) > 0
+                                && level.canSeeSky(be.getBlockPos().above())) {
+                            bolt.moveTo(net.minecraft.world.phys.Vec3.atBottomCenterOf(be.getBlockPos().above()));
                             return;
                         }
             }
