@@ -59,7 +59,8 @@
             "cells": 4
           },
           {
-            "name": "cage_setting"
+            "name": "cage_setting",
+            "mass": 1.2
           }
         ]
       }

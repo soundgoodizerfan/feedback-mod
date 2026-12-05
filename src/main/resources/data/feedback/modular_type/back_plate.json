@@ -13,12 +13,10 @@
         "mass"
       ],
       "H": [
-        "mass",
-        "carried_mass"
+        "mass"
       ],
       "A": [
-        "mass",
-        "carried_mass"
+        "mass"
       ]
     }
   },

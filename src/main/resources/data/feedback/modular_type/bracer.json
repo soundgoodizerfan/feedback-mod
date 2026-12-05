@@ -17,16 +17,10 @@
         "mass"
       ],
       "T": [
-        "mass",
-        "parry_window",
-        "weapon_joint",
-        "armour"
+        "mass"
       ],
       "A": [
-        "mass",
-        "parry_window",
-        "weapon_joint",
-        "armour"
+        "mass"
       ]
     }
   },

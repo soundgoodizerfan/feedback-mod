@@ -57,7 +57,7 @@ final class CurioBake {
             }
             case "quiver_case" -> {
                 float room = main.axis("quiver_capacity") * main.param("room", 1f);
-                f.put(Fig.QUIVER_SLOTS, (float) Math.max(1, Math.round(room)));
+                f.put(Fig.QUIVER_SLOTS, (float) Math.max(1, Math.min(9, Math.round(room))));
                 f.put(Fig.SLOW, CurioTuning.CLOAK_SLOW_PER_MU * main.share("quiver_capacity") * 4f);
             }
             case "mask_shell" -> {

@@ -12,27 +12,22 @@
       "B": [
         "roll_distance",
         "roll_recovery",
-        "roll_dodge",
-        "durability",
-        "mass"
+        "sneak_slow",
+        "mass",
+        "durability"
       ],
       "K": [
-        "mass",
         "roll_distance",
-        "roll_recovery",
-        "roll_dodge"
+        "roll_dodge",
+        "mass"
       ],
       "A": [
-        "mass",
-        "roll_distance",
-        "roll_recovery",
-        "roll_dodge"
+        "mass"
       ]
     }
   },
   "required": [
-    "B",
-    "K"
+    "B"
   ],
   "wear_litres": 0.2,
   "wear_role": "B",
@@ -128,7 +123,8 @@
             "cells": 3
           },
           {
-            "name": "ring_buckle"
+            "name": "ring_buckle",
+            "mass": 0.8
           },
           {
             "name": "toggle_buckle",
@@ -158,6 +154,13 @@
     [
       "B",
       "K",
+      "A"
+    ],
+    [
+      "B"
+    ],
+    [
+      "B",
       "A"
     ]
   ],

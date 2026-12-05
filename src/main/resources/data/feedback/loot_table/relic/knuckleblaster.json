@@ -17,7 +17,24 @@
             {
               "function": "minecraft:set_components",
               "components": {
-                "feedback:modular_design": null
+                "feedback:modular_design": {
+                  "type": "feedback:bracer",
+                  "parts": [
+                    {
+                      "role": "S",
+                      "material": "feedback:knuckleblaster",
+                      "form": "ingot",
+                      "count": 3,
+                      "kind": "bracer_shell"
+                    },
+                    {
+                      "role": "T",
+                      "material": "feedback:leather",
+                      "form": "leather",
+                      "count": 1
+                    }
+                  ]
+                }
               }
             },
             {

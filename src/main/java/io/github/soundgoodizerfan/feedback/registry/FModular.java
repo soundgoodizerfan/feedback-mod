@@ -207,7 +207,7 @@ public final class FModular {
 
     /** The modular curios: one item per type, all one class; the type file says what its parts make. */
     public static final java.util.List<DeferredItem<io.github.soundgoodizerfan.feedback.modular.item.ModularCurio>> CURIOS = java.util.stream.Stream.of(
-            "belt", "bracer", "back_plate", "cloak", "scarf", "spectacles", "quiver", "instrument", "pendant", "circlet", "mask", "ring", "bangle", "bead_strand", "charm", "head_ornament", "back_ornament")
+            "waist_belt", "bracer", "back_plate", "cloak", "scarf", "spectacles", "quiver", "instrument", "pendant", "circlet", "mask", "ring", "bangle", "bead_strand", "charm", "head_ornament", "back_ornament")
             .map(id -> ITEMS.register(id, () -> new io.github.soundgoodizerfan.feedback.modular.item.ModularCurio(ModularStacks.properties())))
             .toList();
 

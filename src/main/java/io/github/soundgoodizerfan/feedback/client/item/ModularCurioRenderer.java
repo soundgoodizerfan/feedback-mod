@@ -98,7 +98,7 @@ final class ModularCurioRenderer implements ICurioRenderer {
         // the arm box runs from x -1 (left) or -3 (right), four wide; wrist things clear a cuff by a pixel and a bit
         float ax = first ? -2.3f : -4.3f;
         switch (design.type().getPath()) {
-            case "belt" -> {
+            case "waist_belt" -> {
                 float h = Math.max(0.8f, role.axis(main, "band_width") / 4f);
                 ring(out, Limb.BODY, key, -5f, 10.5f - h / 2f, -3.2f, 10f, h, 6.4f);
                 out.add(new Box(Limb.BODY, "K", -1.2f, 9.6f, -3.7f, 2.4f, 1.8f, 0.5f));

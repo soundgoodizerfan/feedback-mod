@@ -54,7 +54,8 @@
             "cells": 4
           },
           {
-            "name": "open_bangle"
+            "name": "open_bangle",
+            "mass": 0.85
           }
         ]
       },

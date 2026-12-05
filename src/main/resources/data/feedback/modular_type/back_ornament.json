@@ -50,7 +50,8 @@
             "cells": 5
           },
           {
-            "name": "tail"
+            "name": "tail",
+            "mass": 0.8
           },
           {
             "name": "back_ring",

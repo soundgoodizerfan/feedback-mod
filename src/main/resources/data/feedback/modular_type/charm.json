@@ -47,13 +47,16 @@
             "name": "talisman"
           },
           {
-            "name": "lucky_foot"
+            "name": "lucky_foot",
+            "mass": 1.2
           },
           {
-            "name": "fang"
+            "name": "fang",
+            "mass": 0.8
           },
           {
-            "name": "knot"
+            "name": "knot",
+            "mass": 0.6
           }
         ]
       },

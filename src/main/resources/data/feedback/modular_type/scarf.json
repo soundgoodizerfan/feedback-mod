@@ -17,10 +17,7 @@
         "mass"
       ],
       "A": [
-        "mass",
-        "heat_kept",
-        "fume_cut",
-        "breath_drag"
+        "mass"
       ]
     }
   },
