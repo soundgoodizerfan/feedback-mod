@@ -1,6 +1,5 @@
 {
   "element": "moros",
-  "aspect": "light",
   "stages": 2,
   "target": 0.85,
   "band": 0.07,
@@ -81,6 +80,93 @@
     "die": {
       "kind": "mark",
       "flaw": 0
+    },
+    "plate": {
+      "kind": "brand"
+    },
+    "lining": {
+      "kind": "brand"
+    },
+    "studs": {
+      "kind": "brand"
+    },
+    "shell": {
+      "kind": "brand"
+    },
+    "hard_liner": {
+      "kind": "brand"
+    },
+    "strap": {
+      "kind": "brand"
+    },
+    "pack_frame": {
+      "kind": "brand"
+    },
+    "hip_belt": {
+      "kind": "brand"
+    },
+    "buckle": {
+      "kind": "brand"
+    },
+    "module_casing": {
+      "kind": "brand"
+    },
+    "module_plating": {
+      "kind": "brand"
+    },
+    "wiring": {
+      "kind": "brand"
+    },
+    "body": {
+      "kind": "brand"
+    },
+    "coil_element": {
+      "kind": "brand"
+    },
+    "whip": {
+      "kind": "brand"
+    },
+    "resonator_electrode": {
+      "kind": "brand"
+    },
+    "face_piece": {
+      "kind": "brand"
+    },
+    "robot_radio": {
+      "kind": "brand"
+    },
+    "module_optic": {
+      "kind": "brand"
+    },
+    "module_filter": {
+      "kind": "brand"
+    },
+    "module_thermal": {
+      "kind": "brand"
+    },
+    "module_actuator": {
+      "kind": "brand"
+    },
+    "module_thruster": {
+      "kind": "brand"
+    },
+    "module_coil": {
+      "kind": "brand"
+    },
+    "module_spring": {
+      "kind": "brand"
+    },
+    "module_tread": {
+      "kind": "brand"
+    },
+    "module_dispenser": {
+      "kind": "brand"
+    },
+    "thermo_wire": {
+      "kind": "brand"
+    },
+    "thermo_leg": {
+      "kind": "brand"
     }
   },
   "mirror": {
@@ -202,6 +288,69 @@
     "thermo_leg": {
       "kind": "taunt",
       "flaw": 2
+    },
+    "head": {
+      "kind": "decoy"
+    },
+    "second_head": {
+      "kind": "decoy"
+    },
+    "blade": {
+      "kind": "decoy"
+    },
+    "tip": {
+      "kind": "decoy"
+    },
+    "sight": {
+      "kind": "decoy"
+    },
+    "lit_reticle": {
+      "kind": "decoy"
+    },
+    "cutter_head": {
+      "kind": "taunt"
+    },
+    "flywheel_disc": {
+      "kind": "taunt"
+    },
+    "pistons": {
+      "kind": "taunt"
+    },
+    "wheel_rim": {
+      "kind": "taunt"
+    },
+    "mattress": {
+      "kind": "taunt"
+    },
+    "bed_frame": {
+      "kind": "taunt"
+    },
+    "wheel": {
+      "kind": "decoy"
+    },
+    "bit": {
+      "kind": "decoy"
+    },
+    "centrifuge_rotor": {
+      "kind": "taunt"
+    },
+    "noisemaker": {
+      "kind": "decoy"
+    },
+    "second_noisemaker": {
+      "kind": "decoy"
+    },
+    "robot_sensor": {
+      "kind": "taunt"
+    },
+    "roll": {
+      "kind": "decoy"
+    },
+    "bowl": {
+      "kind": "decoy"
+    },
+    "die": {
+      "kind": "decoy"
     }
   },
   "offering": "melting_point",

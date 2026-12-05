@@ -1,0 +1,74 @@
+{
+  "title": "Learning a blow",
+  "concepts": {
+    "bruise": {
+      "label": "Bruise",
+      "traits": [
+        "hurt",
+        "again"
+      ]
+    },
+    "scar": {
+      "label": "Scar",
+      "traits": [
+        "again",
+        "kept"
+      ]
+    },
+    "callus": {
+      "label": "Callus",
+      "traits": [
+        "kept",
+        "tough"
+      ]
+    },
+    "hide": {
+      "label": "Hide",
+      "traits": [
+        "tough",
+        "strong"
+      ]
+    },
+    "novel": {
+      "label": "Novel",
+      "traits": [
+        "hurt",
+        "sudden"
+      ]
+    },
+    "shock": {
+      "label": "Shock",
+      "traits": [
+        "sudden",
+        "strong"
+      ]
+    },
+    "habit": {
+      "label": "Habit",
+      "traits": [
+        "again",
+        "tough"
+      ]
+    },
+    "wince": {
+      "label": "Wince",
+      "traits": [
+        "hurt",
+        "kept"
+      ]
+    }
+  },
+  "start": "bruise",
+  "goal": "hide",
+  "replay": [
+    "A bruise taken twice leaves a callus. Skin that has met a blow before stands it better and flinches from the new.",
+    "The part hurts less from what it knows."
+  ],
+  "question": "What does an adapt rite teach a part?",
+  "options": [
+    "To take a familiar blow better",
+    "To break on the first hit",
+    "To glow"
+  ],
+  "answer": 0
+}

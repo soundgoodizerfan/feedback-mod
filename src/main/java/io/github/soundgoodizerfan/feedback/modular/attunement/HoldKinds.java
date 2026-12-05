@@ -26,7 +26,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 public final class HoldKinds {
 
     /** Sneaking speed added per level of limber (base is 0.3). [OPEN] until played */
-    private static final double LIMBER_PER_LEVEL = 0.1;
+    private static final double LIMBER_PER_LEVEL = 0.1, STIFF_LEAST = 0.15;
 
     private static final ResourceLocation LIMBER = ResourceLocation.fromNamespaceAndPath(Feedback.MOD_ID, "hold_limber");
 
@@ -60,6 +60,9 @@ public final class HoldKinds {
         Player player = event.getEntity();
         if (player.level().isClientSide || player.tickCount % 10 != 0)
             return;
-        TideKinds.sync(player, Attributes.SNEAKING_SPEED, LIMBER, TideKinds.level(player.getItemBySlot(EquipmentSlot.LEGS), "limber") * LIMBER_PER_LEVEL);
+        ItemStack legs = player.getItemBySlot(EquipmentSlot.LEGS);
+        // Stiff, the flip of limber: a legging lining that crouches slower. Never below a share of the base speed.
+        TideKinds.sync(player, Attributes.SNEAKING_SPEED, LIMBER,
+                Math.max(-STIFF_LEAST, (TideKinds.level(legs, "limber") - TideKinds.level(legs, "stiff")) * LIMBER_PER_LEVEL));
     }
 }

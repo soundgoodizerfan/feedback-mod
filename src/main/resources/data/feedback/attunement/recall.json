@@ -1,10 +1,141 @@
 {
   "element": "moros",
-  "aspect": "water",
   "stages": 3,
   "target": 0.55,
   "band": 0.12,
   "roles": {
+    "head": {
+      "kind": "anchor",
+      "flaw": 1
+    },
+    "tip": {
+      "kind": "anchor",
+      "flaw": 1
+    },
+    "receiver": {
+      "kind": "anchor_round",
+      "flaw": 1
+    },
+    "bed_frame": {
+      "kind": "bed_anchor"
+    },
+    "wheel": {
+      "kind": "anchor",
+      "flaw": 1
+    },
+    "bit": {
+      "kind": "anchor",
+      "flaw": 1
+    },
+    "noisemaker": {
+      "kind": "anchor",
+      "flaw": 1
+    },
+    "second_noisemaker": {
+      "kind": "anchor",
+      "flaw": 1
+    },
+    "roll": {
+      "kind": "anchor",
+      "flaw": 1
+    },
+    "bowl": {
+      "kind": "anchor",
+      "flaw": 1
+    },
+    "die": {
+      "kind": "anchor",
+      "flaw": 1
+    },
+    "plate": {
+      "kind": "unmoved"
+    },
+    "lining": {
+      "kind": "unmoved"
+    },
+    "studs": {
+      "kind": "unmoved"
+    },
+    "shell": {
+      "kind": "unmoved"
+    },
+    "hard_liner": {
+      "kind": "unmoved"
+    },
+    "strap": {
+      "kind": "unmoved"
+    },
+    "pack_frame": {
+      "kind": "unmoved"
+    },
+    "hip_belt": {
+      "kind": "unmoved"
+    },
+    "buckle": {
+      "kind": "unmoved"
+    },
+    "module_casing": {
+      "kind": "unmoved"
+    },
+    "module_plating": {
+      "kind": "unmoved"
+    },
+    "wiring": {
+      "kind": "unmoved"
+    },
+    "body": {
+      "kind": "unmoved"
+    },
+    "coil_element": {
+      "kind": "unmoved"
+    },
+    "whip": {
+      "kind": "unmoved"
+    },
+    "resonator_electrode": {
+      "kind": "unmoved"
+    },
+    "face_piece": {
+      "kind": "unmoved"
+    },
+    "robot_radio": {
+      "kind": "unmoved"
+    },
+    "module_optic": {
+      "kind": "unmoved"
+    },
+    "module_filter": {
+      "kind": "unmoved"
+    },
+    "module_thermal": {
+      "kind": "unmoved"
+    },
+    "module_actuator": {
+      "kind": "unmoved"
+    },
+    "module_thruster": {
+      "kind": "unmoved"
+    },
+    "module_coil": {
+      "kind": "unmoved"
+    },
+    "module_spring": {
+      "kind": "unmoved"
+    },
+    "module_tread": {
+      "kind": "unmoved"
+    },
+    "module_dispenser": {
+      "kind": "unmoved"
+    },
+    "thermo_wire": {
+      "kind": "unmoved"
+    },
+    "thermo_leg": {
+      "kind": "unmoved"
+    }
+  },
+  "mirror": {
     "head": {
       "kind": "recall",
       "flaw": 1
@@ -165,55 +296,10 @@
       "flaw": 1
     }
   },
-  "mirror": {
-    "head": {
-      "kind": "anchor",
-      "flaw": 1
-    },
-    "tip": {
-      "kind": "anchor",
-      "flaw": 1
-    },
-    "receiver": {
-      "kind": "anchor_round",
-      "flaw": 1
-    },
-    "bed_frame": {
-      "kind": "bed_anchor"
-    },
-    "wheel": {
-      "kind": "anchor",
-      "flaw": 1
-    },
-    "bit": {
-      "kind": "anchor",
-      "flaw": 1
-    },
-    "noisemaker": {
-      "kind": "anchor",
-      "flaw": 1
-    },
-    "second_noisemaker": {
-      "kind": "anchor",
-      "flaw": 1
-    },
-    "roll": {
-      "kind": "anchor",
-      "flaw": 1
-    },
-    "bowl": {
-      "kind": "anchor",
-      "flaw": 1
-    },
-    "die": {
-      "kind": "anchor",
-      "flaw": 1
-    }
-  },
-  "books": [
+  "offering": "density",
+  "mirror_books": [
     "minecraft:loyalty",
     "goety:magnet",
     "malum:rebound"
-  ],
-  "offering": "conductivity"
+  ]
 }

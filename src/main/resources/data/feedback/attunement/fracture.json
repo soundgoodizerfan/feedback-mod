@@ -6,11 +6,25 @@
     }
   ],
   "element": "anima",
-  "aspect": "dark",
   "stages": 2,
   "target": 0.65,
   "band": 0.09,
   "roles": {
+    "head": {
+      "kind": "liberate",
+      "flaw": 0
+    },
+    "blade": {
+      "kind": "liberate",
+      "flaw": 0
+    },
+    "tip": {
+      "kind": "liberate",
+      "flaw": 0
+    }
+  },
+  "offering": "specific_heat",
+  "mirror": {
     "head": {
       "kind": "shatter",
       "flaw": 0
@@ -24,8 +38,7 @@
       "flaw": 0
     }
   },
-  "books": [
+  "mirror_books": [
     "occultism:fracture_soul"
-  ],
-  "offering": "toughness"
+  ]
 }

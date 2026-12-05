@@ -1,293 +1,292 @@
 {
-  "element": "moros",
-  "aspect": "earth",
+  "element": "zephyr",
   "stages": 2,
   "target": 0.25,
   "band": 0.05,
   "roles": {
     "tip": {
-      "kind": "point_dense"
+      "kind": "away_dense"
     },
     "plate": {
-      "kind": "worn_point_dense"
+      "kind": "worn_away_dense"
     },
     "lining": {
-      "kind": "worn_point_dense"
+      "kind": "worn_away_dense"
     },
     "frame": {
-      "kind": "point_dense"
+      "kind": "away_dense"
     },
     "bearing": {
-      "kind": "point_dense"
+      "kind": "away_dense"
     },
     "crankshaft": {
-      "kind": "point_dense"
+      "kind": "away_dense"
     },
     "flywheel_bearing": {
-      "kind": "point_dense"
+      "kind": "away_dense"
     },
     "crank_arm": {
-      "kind": "point_dense"
+      "kind": "away_dense"
     },
     "rim_ring": {
-      "kind": "point_dense"
+      "kind": "away_dense"
     },
     "shell": {
-      "kind": "worn_point_dense"
+      "kind": "worn_away_dense"
     },
     "hard_liner": {
-      "kind": "worn_point_dense"
+      "kind": "worn_away_dense"
     },
     "strap": {
-      "kind": "worn_point_dense"
+      "kind": "worn_away_dense"
     },
     "pack_frame": {
-      "kind": "worn_point_dense"
+      "kind": "worn_away_dense"
     },
     "hip_belt": {
-      "kind": "worn_point_dense"
+      "kind": "worn_away_dense"
     },
     "buckle": {
-      "kind": "worn_point_dense"
+      "kind": "worn_away_dense"
     },
     "bed_frame": {
-      "kind": "point_dense"
+      "kind": "away_dense"
     },
     "container": {
-      "kind": "point_dense"
+      "kind": "away_dense"
     },
     "module_casing": {
-      "kind": "worn_point_dense"
+      "kind": "worn_away_dense"
     },
     "module_plating": {
-      "kind": "worn_point_dense"
+      "kind": "worn_away_dense"
     },
     "wiring": {
-      "kind": "worn_point_dense"
+      "kind": "worn_away_dense"
     },
     "stock": {
-      "kind": "point_dense"
+      "kind": "away_dense"
     },
     "drive": {
-      "kind": "point_dense"
+      "kind": "away_dense"
     },
     "bit": {
-      "kind": "point_dense"
+      "kind": "away_dense"
     },
     "body": {
-      "kind": "worn_point_dense"
+      "kind": "worn_away_dense"
     },
     "coil_element": {
-      "kind": "worn_point_dense"
+      "kind": "worn_away_dense"
     },
     "whip": {
-      "kind": "worn_point_dense"
+      "kind": "worn_away_dense"
     },
     "lattice_frame": {
-      "kind": "point_dense"
+      "kind": "away_dense"
     },
     "noisemaker": {
-      "kind": "point_dense"
+      "kind": "away_dense"
     },
     "second_noisemaker": {
-      "kind": "point_dense"
+      "kind": "away_dense"
     },
     "piston_rod": {
-      "kind": "point_dense"
+      "kind": "away_dense"
     },
     "resonator_electrode": {
-      "kind": "worn_point_dense"
+      "kind": "worn_away_dense"
     },
     "face_piece": {
-      "kind": "worn_point_dense"
+      "kind": "worn_away_dense"
     },
     "robot_chassis": {
-      "kind": "point_dense"
+      "kind": "away_dense"
     },
     "robot_radio": {
-      "kind": "worn_point_dense"
+      "kind": "worn_away_dense"
     },
     "bowl": {
-      "kind": "point_dense"
+      "kind": "away_dense"
     },
     "module_optic": {
-      "kind": "worn_point_dense"
+      "kind": "worn_away_dense"
     },
     "module_filter": {
-      "kind": "worn_point_dense"
+      "kind": "worn_away_dense"
     },
     "module_thermal": {
-      "kind": "worn_point_dense"
+      "kind": "worn_away_dense"
     },
     "module_actuator": {
-      "kind": "worn_point_dense"
+      "kind": "worn_away_dense"
     },
     "module_thruster": {
-      "kind": "worn_point_dense"
+      "kind": "worn_away_dense"
     },
     "module_coil": {
-      "kind": "worn_point_dense"
+      "kind": "worn_away_dense"
     },
     "module_spring": {
-      "kind": "worn_point_dense"
+      "kind": "worn_away_dense"
     },
     "module_tread": {
-      "kind": "worn_point_dense"
+      "kind": "worn_away_dense"
     },
     "module_dispenser": {
-      "kind": "worn_point_dense"
+      "kind": "worn_away_dense"
     },
     "thermo_wire": {
-      "kind": "worn_point_dense"
+      "kind": "worn_away_dense"
     },
     "thermo_leg": {
-      "kind": "worn_point_dense"
+      "kind": "worn_away_dense"
     },
     "tray_deck": {
-      "kind": "point_dense"
+      "kind": "away_dense"
     }
   },
   "mirror": {
     "tip": {
-      "kind": "away_dense"
+      "kind": "point_dense"
     },
     "plate": {
-      "kind": "worn_away_dense"
+      "kind": "worn_point_dense"
     },
     "lining": {
-      "kind": "worn_away_dense"
+      "kind": "worn_point_dense"
     },
     "frame": {
-      "kind": "away_dense"
+      "kind": "point_dense"
     },
     "bearing": {
-      "kind": "away_dense"
+      "kind": "point_dense"
     },
     "crankshaft": {
-      "kind": "away_dense"
+      "kind": "point_dense"
     },
     "flywheel_bearing": {
-      "kind": "away_dense"
+      "kind": "point_dense"
     },
     "crank_arm": {
-      "kind": "away_dense"
+      "kind": "point_dense"
     },
     "rim_ring": {
-      "kind": "away_dense"
+      "kind": "point_dense"
     },
     "shell": {
-      "kind": "worn_away_dense"
+      "kind": "worn_point_dense"
     },
     "hard_liner": {
-      "kind": "worn_away_dense"
+      "kind": "worn_point_dense"
     },
     "strap": {
-      "kind": "worn_away_dense"
+      "kind": "worn_point_dense"
     },
     "pack_frame": {
-      "kind": "worn_away_dense"
+      "kind": "worn_point_dense"
     },
     "hip_belt": {
-      "kind": "worn_away_dense"
+      "kind": "worn_point_dense"
     },
     "buckle": {
-      "kind": "worn_away_dense"
+      "kind": "worn_point_dense"
     },
     "bed_frame": {
-      "kind": "away_dense"
+      "kind": "point_dense"
     },
     "container": {
-      "kind": "away_dense"
+      "kind": "point_dense"
     },
     "module_casing": {
-      "kind": "worn_away_dense"
+      "kind": "worn_point_dense"
     },
     "module_plating": {
-      "kind": "worn_away_dense"
+      "kind": "worn_point_dense"
     },
     "wiring": {
-      "kind": "worn_away_dense"
+      "kind": "worn_point_dense"
     },
     "stock": {
-      "kind": "away_dense"
+      "kind": "point_dense"
     },
     "drive": {
-      "kind": "away_dense"
+      "kind": "point_dense"
     },
     "bit": {
-      "kind": "away_dense"
+      "kind": "point_dense"
     },
     "body": {
-      "kind": "worn_away_dense"
+      "kind": "worn_point_dense"
     },
     "coil_element": {
-      "kind": "worn_away_dense"
+      "kind": "worn_point_dense"
     },
     "whip": {
-      "kind": "worn_away_dense"
+      "kind": "worn_point_dense"
     },
     "lattice_frame": {
-      "kind": "away_dense"
+      "kind": "point_dense"
     },
     "noisemaker": {
-      "kind": "away_dense"
+      "kind": "point_dense"
     },
     "second_noisemaker": {
-      "kind": "away_dense"
+      "kind": "point_dense"
     },
     "piston_rod": {
-      "kind": "away_dense"
+      "kind": "point_dense"
     },
     "resonator_electrode": {
-      "kind": "worn_away_dense"
+      "kind": "worn_point_dense"
     },
     "face_piece": {
-      "kind": "worn_away_dense"
+      "kind": "worn_point_dense"
     },
     "robot_chassis": {
-      "kind": "away_dense"
+      "kind": "point_dense"
     },
     "robot_radio": {
-      "kind": "worn_away_dense"
+      "kind": "worn_point_dense"
     },
     "bowl": {
-      "kind": "away_dense"
+      "kind": "point_dense"
     },
     "module_optic": {
-      "kind": "worn_away_dense"
+      "kind": "worn_point_dense"
     },
     "module_filter": {
-      "kind": "worn_away_dense"
+      "kind": "worn_point_dense"
     },
     "module_thermal": {
-      "kind": "worn_away_dense"
+      "kind": "worn_point_dense"
     },
     "module_actuator": {
-      "kind": "worn_away_dense"
+      "kind": "worn_point_dense"
     },
     "module_thruster": {
-      "kind": "worn_away_dense"
+      "kind": "worn_point_dense"
     },
     "module_coil": {
-      "kind": "worn_away_dense"
+      "kind": "worn_point_dense"
     },
     "module_spring": {
-      "kind": "worn_away_dense"
+      "kind": "worn_point_dense"
     },
     "module_tread": {
-      "kind": "worn_away_dense"
+      "kind": "worn_point_dense"
     },
     "module_dispenser": {
-      "kind": "worn_away_dense"
+      "kind": "worn_point_dense"
     },
     "thermo_wire": {
-      "kind": "worn_away_dense"
+      "kind": "worn_point_dense"
     },
     "thermo_leg": {
-      "kind": "worn_away_dense"
+      "kind": "worn_point_dense"
     },
     "tray_deck": {
-      "kind": "away_dense"
+      "kind": "point_dense"
     }
   },
   "offering": "density"

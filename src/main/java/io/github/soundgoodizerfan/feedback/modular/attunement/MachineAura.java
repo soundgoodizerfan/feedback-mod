@@ -167,6 +167,9 @@ public final class MachineAura {
         int wall = levels.getOrDefault("wall_heat", 0);
         if (wall > 0 && be instanceof io.github.soundgoodizerfan.feedback.machine.crucible.CrucibleBlockEntity c)
             c.wallHeat(wall, c.holdsAnything() && MachineKinds.draw(level, pos, "wall_heat", HEAT_XP_PER_LEVEL * wall), level.getGameTime());
+        int cold = levels.getOrDefault("wall_cold", 0);
+        if (cold > 0 && be instanceof io.github.soundgoodizerfan.feedback.machine.crucible.CrucibleBlockEntity c)
+            c.wallCold(cold, c.holdsAnything() && MachineKinds.draw(level, pos, "wall_cold", HEAT_XP_PER_LEVEL * cold), level.getGameTime());
         ReservoirKinds.absorb(level, be);
         GrudgeKinds.aura(level, be, levels.getOrDefault("grudge", 0));
         if (!running(be))
@@ -214,7 +217,9 @@ public final class MachineAura {
         int bane = levels.getOrDefault("bane", 0), calm = levels.getOrDefault("kin_calm", 0), mark = levels.getOrDefault("mark", 0);
         int stick = levels.getOrDefault("bed_stick", 0), slick = levels.getOrDefault("bed_slick", 0), keen = levels.getOrDefault("bed_keen", 0),
                 pull = levels.getOrDefault("bed_pull", 0);
-        if (bane + calm + mark + stick + slick + keen + pull == 0)
+        // Decoy parts (a machine's flip of mark): the machine draws hostile creatures near it toward itself.
+        int decoy = levels.getOrDefault("taunt", 0) + levels.getOrDefault("decoy", 0);
+        if (bane + calm + mark + stick + slick + keen + pull + decoy == 0)
             return;
         var box = new net.minecraft.world.phys.AABB(pos).inflate(CREATURE_REACH);
         // Bane pays one read's worth the first time a quarry is near; a run that cannot pay leaves it quiet.
@@ -231,6 +236,8 @@ public final class MachineAura {
                 m.setTarget(null);
             if (mark > 0)
                 MarkKinds.mark(e, mark);
+            if (decoy > 0 && e instanceof Mob m && m.getTarget() == null)
+                m.getNavigation().moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 1.0);
             // A placed bed's frame and mattress: sticky sheets hold a hostile creature at its side, slick ones throw it off, a keen frame cuts it, a pulling one reels it in.
             if (stick > 0)
                 e.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, BED_HOLD_TICKS, 1));

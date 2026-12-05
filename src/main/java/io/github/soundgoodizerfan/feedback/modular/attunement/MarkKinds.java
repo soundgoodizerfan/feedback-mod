@@ -43,6 +43,34 @@ public final class MarkKinds {
 
     public static void register() {
         onStrike("mark", (event, a) -> mark(event.getEntity(), a.level()));
+        // Decoy: the blow marks the wielder, taunt-like: they glow, the next blow on them does extra, and hostile mobs near them turn on them.
+        onStrike("decoy", (event, a) -> {
+            if (event.getSource().getEntity() instanceof LivingEntity wielder && !wielder.level().isClientSide) {
+                mark(wielder, a.level());
+                if (wielder instanceof net.minecraft.world.entity.player.Player p)
+                    pull(p, a.level());
+            }
+        });
+    }
+
+    /** Turns the hostile mobs within a taunt's reach for {@code level} onto {@code p}. */
+    private static void pull(net.minecraft.world.entity.player.Player p, int level) {
+        double r = Math.min(TAUNT_RADIUS_CAP, TAUNT_RADIUS_BASE + TAUNT_RADIUS_PER_LEVEL * level);
+        for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(r),
+                m -> m instanceof Enemy && m.getTarget() != p && m.canAttack(p)))
+            m.setTarget(p);
+    }
+
+    /** Brand, the + side worn: whoever strikes the wearer is marked, glowing, and the next blow on them does extra. */
+    @SubscribeEvent
+    public static void onBranded(LivingIncomingDamageEvent event) {
+        if (event.getEntity().level().isClientSide || !(event.getSource().getEntity() instanceof LivingEntity attacker))
+            return;
+        int level = 0;
+        for (ItemStack worn : GearKinds.worn(event.getEntity()))
+            level += TideKinds.level(worn, "brand");
+        if (level > 0)
+            mark(attacker, level);
     }
 
     /** Marks {@code victim}: it glows, and the next blow on it, from anyone, does extra. A machine's marking face does this to what stands near it. */
@@ -95,9 +123,6 @@ public final class MarkKinds {
                         level += a.level();
         if (level == 0)
             return;
-        double r = Math.min(TAUNT_RADIUS_CAP, TAUNT_RADIUS_BASE + TAUNT_RADIUS_PER_LEVEL * level);
-        for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(r),
-                m -> m instanceof Enemy && m.getTarget() != p && m.canAttack(p)))
-            m.setTarget(p);
+        pull(p, level);
     }
 }

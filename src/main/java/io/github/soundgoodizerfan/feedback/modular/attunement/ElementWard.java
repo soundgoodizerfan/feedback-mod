@@ -69,7 +69,7 @@ public final class ElementWard {
             ModularDesign design = ModularStacks.design(stack);
             ModularDesign.Part plate = design == null ? null : design.part("P");
             Material material = plate == null ? null : materials.get(plate.material());
-            if (material != null && material.nullElements().contains(element))
+            if (material != null && AttunementField.isNull(material, element, materials))
                 total += ModularTuning.WARD_PER_PIECE;
         }
         return Math.min(ModularTuning.WARD_MOST, total);

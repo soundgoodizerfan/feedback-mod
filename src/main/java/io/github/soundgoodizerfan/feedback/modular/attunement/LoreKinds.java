@@ -20,7 +20,7 @@ import net.neoforged.neoforge.event.level.BlockDropsEvent;
 public final class LoreKinds {
 
     /** Share of the dropped experience added per level, and the most that can be added (placeholders, invented). */
-    private static final float PER_LEVEL = 0.2f, CAP = 1.0f;
+    private static final float PER_LEVEL = 0.2f, CAP = 1.0f, FORGET_CAP = 0.8f;
 
     private LoreKinds() {
     }
@@ -30,8 +30,9 @@ public final class LoreKinds {
 
     private static float share(Player player) {
         ItemStack held = player.getMainHandItem();
-        int level = held.isEmpty() ? 0 : TideKinds.level(held, "lore");
-        return Math.min(CAP, level * PER_LEVEL);
+        // Lore adds to the experience a kill or an ore gives; forget, its flip, takes from it.
+        int level = held.isEmpty() ? 0 : TideKinds.level(held, "lore") - TideKinds.level(held, "forget");
+        return Math.max(-FORGET_CAP, Math.min(CAP, level * PER_LEVEL));
     }
 
     @SubscribeEvent

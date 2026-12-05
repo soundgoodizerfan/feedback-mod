@@ -45,12 +45,17 @@ public final class MachineKinds {
         shape("pad", "MbPerRpm", -0.15f, "Load", -0.2f);
         // A face driven past its comfort (fury) and one that follows the whole grain (fell) both cut deeper per turn and load more.
         shape("fury", "MbPerRpm", 0.25f, "Load", 0.3f);
+        shape("temper", "MbPerRpm", -0.25f, "Load", -0.3f);
         shape("fell", "MbPerRpm", 0.2f, "Load", 0.2f);
+        shape("prune", "MbPerRpm", -0.2f, "Load", -0.2f);
         // A face coupled to fire makes more heat; coupled to cold, less (a chilled winding or rotor).
         shape("ignite_target", "Heat", 0.25f, "CoreLoss", 0.25f, "WindingDrop", 0.25f);
         shape("freeze", "Heat", -0.25f, "CoreLoss", -0.2f, "WindingDrop", -0.2f);
         // A lagging or housing that insulates sheds less of its heat; a sealed jar leaks less of its charge.
         shape("insulate", "Leak", -0.25f, "Seep", -0.25f);
+        // A casing coupled to fire runs hot and sheds more of its heat; one coupled to cold sheds less (what lagging did).
+        shape("ignite_attacker", "Leak", 0.25f, "Seep", 0.25f);
+        shape("chill_attacker", "Leak", -0.25f, "Seep", -0.25f);
         shape("seal", "Leak", -0.2f, "Seep", -0.2f);
         // Throwing back what it strikes is thrust and push; drawing it in is suction.
         shape("shove", "Force", 0.2f, "Power", 0.2f);
@@ -64,9 +69,16 @@ public final class MachineKinds {
         // Charge: a face that builds it holds more, a dielectric that stores it holds more, a conductor carries more.
         shape("build", "StoresEu", 0.2f, "Capacity", 0.2f, "AnodeEu", 0.2f);
         shape("capacitor", "StoresEu", 0.15f, "Capacity", 0.15f);
+        shape("bleed", "StoresEu", -0.2f, "Capacity", -0.2f, "AnodeEu", -0.2f);
+        shape("shunt", "StoresEu", -0.15f, "Capacity", -0.15f);
         shape("channel", "WindingDrop", -0.15f, "BurstAmps", 0.2f);
+        shape("choke", "WindingDrop", 0.15f, "BurstAmps", -0.2f);
         shape("douse", "Heat", -0.2f);
         shape("affinity", "Load", -0.15f);
+        shape("balk", "Load", 0.15f);
+        // Glass that takes water in leaks its charge faster (seal's flip).
+        shape("weep", "Leak", 0.2f, "Seep", 0.2f);
+        shape("dry_blow", "Heat", 0.2f);
         shape("glow", "Amps", -0.15f);
         shape("dim", "Burnout", 0.15f);
         shape("draw", "Range", 0.2f);
@@ -179,7 +191,8 @@ public final class MachineKinds {
 
     /** The share of a vessel's burst that gets through its damping shell. */
     public static float blastShare(ModularDesign design) {
-        return 1f - Math.min(DAMP_CAP, level(design, "damp") * DAMP_PER_LEVEL);
+        // blow_out, damp's flip, lets the burst through stronger: the shell flings what it holds.
+        return 1f - Math.min(DAMP_CAP, level(design, "damp") * DAMP_PER_LEVEL) + level(design, "blow_out") * DAMP_PER_LEVEL;
     }
 
     /** The share of its lines a shell of this condition gives way at: 1 as built, less as it wears. */

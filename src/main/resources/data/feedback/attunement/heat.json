@@ -1,6 +1,5 @@
 {
   "element": "ember",
-  "aspect": "fire",
   "stages": 2,
   "draw_level": 15,
   "reagent": "feedback:ignite",
@@ -180,6 +179,24 @@
     },
     "die": {
       "kind": "ignite_target"
+    },
+    "lining": {
+      "kind": "burn_wielder"
+    },
+    "lagging": {
+      "kind": "ignite_attacker"
+    },
+    "housing": {
+      "kind": "ignite_attacker"
+    },
+    "note_body": {
+      "kind": "ignite_attacker"
+    },
+    "robot_loader": {
+      "kind": "ignite_attacker"
+    },
+    "tube_plate": {
+      "kind": "ignite_attacker"
     }
   },
   "mirror": {
@@ -220,25 +237,25 @@
       "kind": "freeze"
     },
     "lagging": {
-      "kind": "insulate"
+      "kind": "chill_attacker"
     },
     "housing": {
-      "kind": "insulate"
+      "kind": "chill_attacker"
     },
     "hard_liner": {
-      "kind": "insulate"
+      "kind": "chill_attacker"
     },
     "strap": {
-      "kind": "insulate"
+      "kind": "chill_attacker"
     },
     "pack_frame": {
-      "kind": "insulate"
+      "kind": "chill_attacker"
     },
     "hip_belt": {
-      "kind": "insulate"
+      "kind": "chill_attacker"
     },
     "buckle": {
-      "kind": "insulate"
+      "kind": "chill_attacker"
     },
     "container": {
       "kind": "insulate"
@@ -247,10 +264,10 @@
       "kind": "bed_cool"
     },
     "module_plating": {
-      "kind": "insulate"
+      "kind": "chill_attacker"
     },
     "wiring": {
-      "kind": "insulate"
+      "kind": "chill_attacker"
     },
     "wheel": {
       "kind": "freeze"
@@ -259,10 +276,10 @@
       "kind": "freeze"
     },
     "coil_element": {
-      "kind": "insulate"
+      "kind": "chill_attacker"
     },
     "whip": {
-      "kind": "insulate"
+      "kind": "chill_attacker"
     },
     "motor_winding": {
       "kind": "freeze"
@@ -274,7 +291,7 @@
       "kind": "freeze"
     },
     "note_body": {
-      "kind": "insulate"
+      "kind": "chill_attacker"
     },
     "noisemaker": {
       "kind": "freeze"
@@ -283,13 +300,13 @@
       "kind": "freeze"
     },
     "resonator_electrode": {
-      "kind": "insulate"
+      "kind": "chill_attacker"
     },
     "robot_loader": {
-      "kind": "insulate"
+      "kind": "chill_attacker"
     },
     "robot_radio": {
-      "kind": "insulate"
+      "kind": "chill_attacker"
     },
     "roll": {
       "kind": "freeze"
@@ -298,16 +315,82 @@
       "kind": "freeze"
     },
     "thermo_wire": {
-      "kind": "insulate"
+      "kind": "chill_attacker"
     },
     "thermo_leg": {
-      "kind": "insulate"
+      "kind": "chill_attacker"
     },
     "tube_plate": {
-      "kind": "insulate"
+      "kind": "chill_attacker"
     },
     "die": {
       "kind": "freeze"
+    },
+    "handle": {
+      "kind": "insulate"
+    },
+    "grip": {
+      "kind": "insulate"
+    },
+    "plate": {
+      "kind": "chill_attacker"
+    },
+    "shell": {
+      "kind": "chill_attacker"
+    },
+    "vial": {
+      "kind": "insulate"
+    },
+    "casing": {
+      "kind": "insulate"
+    },
+    "module_casing": {
+      "kind": "chill_attacker"
+    },
+    "crucible_shell": {
+      "kind": "wall_cold"
+    },
+    "burner_nozzle": {
+      "kind": "insulate"
+    },
+    "body": {
+      "kind": "chill_attacker"
+    },
+    "jet_nozzle": {
+      "kind": "insulate"
+    },
+    "face_piece": {
+      "kind": "chill_attacker"
+    },
+    "robot_head": {
+      "kind": "insulate"
+    },
+    "module_optic": {
+      "kind": "chill_attacker"
+    },
+    "module_filter": {
+      "kind": "chill_attacker"
+    },
+    "module_thermal": {
+      "kind": "chill_attacker"
+    },
+    "module_actuator": {
+      "kind": "chill_attacker"
+    },
+    "module_thruster": {
+      "kind": "chill_attacker"
+    },
+    "module_coil": {
+      "kind": "chill_attacker"
+    },
+    "module_spring": {
+      "kind": "chill_attacker"
+    },
+    "module_tread": {
+      "kind": "chill_attacker"
+    },
+    "module_dispenser": {
+      "kind": "chill_attacker"
     }
   },
   "books": [

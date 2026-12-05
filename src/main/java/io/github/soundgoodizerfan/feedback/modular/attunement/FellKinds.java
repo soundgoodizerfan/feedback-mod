@@ -34,12 +34,29 @@ public final class FellKinds {
     public static void register() {
     }
 
+    /** The tool a pruning cut was made with and the wear it had before the cut. */
+    private record Spared(ItemStack tool, int damage) {
+    }
+
+    private static final java.util.Map<java.util.UUID, Spared> SPARED = new java.util.HashMap<>();
+
+    /** Gives back the wear a pruning cut cost, once the cut has been made. */
+    @SubscribeEvent
+    public static void onTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
+        Spared s = SPARED.remove(event.getEntity().getUUID());
+        if (s != null && s.tool() == event.getEntity().getMainHandItem() && s.tool().getDamageValue() > s.damage())
+            s.tool().setDamageValue(s.damage());
+    }
+
     @SubscribeEvent
     public static void onBreak(BlockEvent.BreakEvent event) {
         Player player = event.getPlayer();
         if (!(event.getLevel() instanceof ServerLevel level) || player.isCreative() || !event.getState().is(BlockTags.LOGS))
             return;
         ItemStack held = player.getMainHandItem();
+        // Prune, the flip: one log at a time, and the cut costs the tool nothing (the wear it takes is given back next tick).
+        if (!held.isEmpty() && TideKinds.level(held, "prune") > 0)
+            SPARED.put(player.getUUID(), new Spared(held, held.getDamageValue()));
         int level0 = held.isEmpty() ? 0 : TideKinds.level(held, "fell");
         if (level0 <= 0)
             return;

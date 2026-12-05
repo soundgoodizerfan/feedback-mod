@@ -56,6 +56,7 @@ public final class RestKinds {
         int pack = lv(bed, "bed_pack"), lone = lv(bed, "bed_lone");
         if (pack + lone > 0)
             m *= PackKinds.share(PackKinds.allies(player, null), pack, lone);
+        m *= 1f + WagerKinds.HEDGE_PER_LEVEL * lv(bed, "bed_hedge");
         if (lv(bed, "bed_gamble") > 0)
             m *= player.getRandom().nextFloat() < WIN ? 2f : 0f;
         return m;
@@ -82,7 +83,8 @@ public final class RestKinds {
 
     /** Whether the night leaves the bed unworn (a fortune's roll). */
     public static boolean unworn(ItemStack bed, ServerPlayer player) {
-        return player.getRandom().nextFloat() < FORTUNE_PER_LEVEL * lv(bed, "bed_fortune");
+        // Intact, fortune's flip, is a sure thing: a night in it never wears the bed.
+        return lv(bed, "bed_intact") > 0 || player.getRandom().nextFloat() < FORTUNE_PER_LEVEL * lv(bed, "bed_fortune");
     }
 
     /** What the sleeper gets on waking. */
@@ -113,6 +115,10 @@ public final class RestKinds {
             player.clearFire();
             player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, DOUSE_FIRE_TICKS * (douse + cool)));
         }
+        // Oleum's bed keeps water out of you: waking, you hold your breath a long while.
+        int dry = lv(bed, "bed_dry");
+        if (dry > 0)
+            player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, DOUSE_FIRE_TICKS * dry));
         int charge = lv(bed, "bed_charge") - lv(bed, "bed_ground");
         if (charge != 0) {
             for (ItemStack carried : player.getInventory().items)
@@ -125,6 +131,9 @@ public final class RestKinds {
         int pulse = lv(bed, "bed_pulse");
         if (pulse > 0)
             PiezoKinds.strain(level, player.getSleepingPos().orElse(player.blockPosition()), java.util.Map.of("pulse", pulse), 1f, 0f);
+        int motor = lv(bed, "bed_drive");
+        if (motor > 0)
+            PiezoKinds.drive(player, ItemStack.EMPTY, motor, SWIFT_TICKS);
         int draw = lv(bed, "bed_draw") - lv(bed, "bed_fling");
         if (draw != 0)
             for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(DRAW_REACH * Math.abs(draw)))) {

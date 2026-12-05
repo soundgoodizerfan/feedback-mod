@@ -373,7 +373,9 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
             return Math.max(1, menu.infusionCost());
         Material.Attuning p = attuning();
         int base = p == null ? ModularTuning.ENCHANT_XP_COST.value() : EnchantGame.cost(p, playing ? startTemperature : heat());
-        return Math.max(1, Math.round(base * menu.library().costFactor()));
+        Attunements.Effect e = effect();
+        float grain = e == null || menu.material() == null ? 0f : menu.worstGrain(e);
+        return Math.max(1, Math.round(base * menu.library().costFactor() * EnchantGame.costScale(grain)));
     }
 
     private String why() {
@@ -468,7 +470,8 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         Sigil.Result r = pen.result();
         for (int i = 0; i < word.length(); i++)
             accuracy[i] = Math.max(pen.letterAccuracy(i, false), pen.letterAccuracy(i, true));
-        EnchantGame.Verdict v = EnchantGame.judge(e, Math.max(1, menu.library().top(e)), menu.library().bandFactor(), r.accuracy(), r.negative(), r.reached());
+        EnchantGame.Verdict v = EnchantGame.judge(e, Math.max(1, menu.library().top(e)),
+                menu.library().bandFactor() * EnchantGame.bandScale(menu.grain(e, r.negative())), r.accuracy(), r.negative(), r.reached());
         resultLevel = v.none() ? 0 : menu.fit(e, v.level());
         if (resultLevel == 0)
             v = new EnchantGame.Verdict(0, 0);
@@ -1029,8 +1032,23 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         boolean seated = menu.material() != null;
         int plus = seated ? menu.fit(e, top) : top;
         if (!e.hasMirror())
-            return Component.translatable("gui.feedback.enchant.room.rite", off, plus);
-        return Component.translatable("gui.feedback.enchant.room.rite.mirror", off, plus, seated ? -menu.fit(e, -top) : top);
+            return Component.translatable("gui.feedback.enchant.room.rite", off, plus).append(grain(e, false, seated));
+        return Component.translatable("gui.feedback.enchant.room.rite.mirror", off, plus, seated ? -menu.fit(e, -top) : top)
+                .append(grain(e, true, seated));
+    }
+
+    /** The seated part's grain for each side of the chosen effect, in words: with it, against it, or neither. */
+    private Component grain(Attunements.Effect e, boolean mirror, boolean seated) {
+        if (!seated)
+            return Component.empty();
+        Component plus = grainWord(menu.grain(e, false));
+        return mirror ? Component.translatable("gui.feedback.enchant.grain.mirror", plus, grainWord(menu.grain(e, true)))
+                : Component.translatable("gui.feedback.enchant.grain", plus);
+    }
+
+    private static Component grainWord(float grain) {
+        return Component.translatable("gui.feedback.enchant.grain." + (grain >= ModularTuning.ATTUNE_GRAIN_WITH ? "with"
+                : grain <= -ModularTuning.ATTUNE_GRAIN_WITH ? "against" : "none"));
     }
 
     @Override

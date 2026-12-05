@@ -1,10 +1,219 @@
 {
-  "element": "anima",
-  "aspect": "water",
+  "element": "moros",
   "stages": 3,
   "target": 0.5,
   "band": 0.06,
   "roles": {
+    "handle": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "grip": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "binding": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "plate": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "lining": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "pommel": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "stock": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "housing": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "case": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "volute": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "engine_block": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "vessel_shell": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "boiler_shell": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "tank_shell": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "shell": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "hard_liner": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "strap": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "pack_frame": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "hip_belt": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "buckle": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "container": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "vial": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "casing": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "mattress": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "module_casing": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "module_plating": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "wiring": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "burner_nozzle": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "tank": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "crucible_shell": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "body": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "coil_element": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "whip": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "jet_nozzle": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "note_body": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "resonator_electrode": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "face_piece": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "robot_head": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "robot_loader": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "robot_radio": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "module_optic": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "module_filter": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "module_thermal": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "module_actuator": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "module_thruster": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "module_coil": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "module_spring": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "module_tread": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "module_dispenser": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "thermo_wire": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "thermo_leg": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "tube_plate": {
+      "kind": "spill",
+      "flaw": 1
+    }
+  },
+  "mirror": {
     "handle": {
       "kind": "reserve"
     },
@@ -69,7 +278,7 @@
       "kind": "reserve"
     },
     "vial": {
-      "kind": "reserve"
+      "kind": "xp_bank"
     },
     "casing": {
       "kind": "reserve"
@@ -162,12 +371,11 @@
       "kind": "reserve"
     }
   },
-  "books": [
+  "offering": "hardness",
+  "mirror_books": [
     "minecraft:infinity",
     "ars_nouveau:mana_boost",
     "malum:capacitor",
     "apothic_enchanting:endless_quiver"
-  ],
-  "mirror": {},
-  "offering": "specific_heat"
+  ]
 }

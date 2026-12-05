@@ -41,6 +41,9 @@ public final class ChargeKinds {
     /** Charge a level of bleed drains per blow. [OPEN] until played */
     private static final float BLEED_PER_LEVEL = 2f;
 
+    /** The narrowest a shunted bar gets, in levels. [OPEN] until played */
+    private static final float MIN_BAR = 0.25f;
+
     /** Charge one bolt costs when the tool also draws (Conduct): a release then calls lightning, rain or not. [OPEN] until played */
     private static final float BOLT_COST = 8f;
 
@@ -69,7 +72,42 @@ public final class ChargeKinds {
             for (MaterialPerks.Attunement a : MaterialPerks.attunements(worn))
                 if (a.kind().equals("capacitor"))
                     n += a.level() * a.material().ampacity().orElse(0f);
-        return n;
+                else if (a.kind().equals("shunt"))
+                    n -= a.level() * a.material().ampacity().orElse(1f);
+        return Math.max(MIN_BAR, n);
+    }
+
+    /** Whether something the wielder wears shunts the bar: a narrower bar that never arcs the holder. */
+    private static boolean shunted(LivingEntity wearer) {
+        for (ItemStack worn : GearKinds.worn(wearer))
+            if (TideKinds.level(worn, "shunt") > 0)
+                return true;
+        return false;
+    }
+
+    /**
+     * Spends up to {@code amount} of charge from a Charge tool's meter, the weapon first and then whatever else {@code carrier} carries;
+     * the charge actually taken. Piezo's motors run on it.
+     */
+    static float draw(LivingEntity carrier, ItemStack first, float amount) {
+        float need = amount;
+        java.util.List<ItemStack> stacks = new java.util.ArrayList<>();
+        stacks.add(first);
+        if (carrier instanceof Player p) {
+            stacks.addAll(p.getInventory().items);
+            stacks.add(p.getOffhandItem());
+        }
+        for (ItemStack s : stacks) {
+            float held = s.isEmpty() ? 0f : stored(s);
+            if (held <= 0f)
+                continue;
+            float take = Math.min(held, need);
+            s.set(FDataComponents.CHARGE_STORED.get(), held - take);
+            need -= take;
+            if (need <= 0f)
+                break;
+        }
+        return amount - need;
     }
 
     /** Add (or, negative, take) charge on a Charge tool's meter, held to its capacity; does nothing for a tool with no build. For Grudge. */
@@ -87,7 +125,7 @@ public final class ChargeKinds {
             float capacity = capacity(weapon, wielder);
             float held = stored(weapon), limit = 2 * SAFE_PER_LEVEL * capacity;
             if (held > SAFE_PER_LEVEL * capacity && TideKinds.level(weapon, "bleed") == 0
-                    && !ConductKinds.insulated(weapon))
+                    && !ConductKinds.insulated(weapon) && !shunted(wielder))
                 Shock.apply(wielder, ARC_BAND, ARC_PACKETS * io.github.soundgoodizerfan.feedback.core.electric.ElectricRules.packetEu(ARC_BAND));
             weapon.set(FDataComponents.CHARGE_STORED.get(), Math.min(limit, held + BUILD_PER_BLOW * a.level()));
         });

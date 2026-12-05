@@ -134,6 +134,8 @@ public class EngineBlockEntity extends RotationNode implements Switchable, Analo
     /** What the fuel gives this tick, as a share of a reference fuel; 0 when starved or misfiring. */
     private float power;
     private float fuelOwed;
+    /** Extra push from motor pistons while the charge beside the engine lasts; 1 with none. Refreshed every 10 ticks. */
+    private float driveBoost = 1f;
     private boolean running;
     /**
      * How far open, 0 to 1 -- the vehicle's analog input ({@link Analog}, spec section 5,
@@ -411,7 +413,11 @@ public class EngineBlockEntity extends RotationNode implements Switchable, Analo
                 fuel.burn(drawn);
             float ignition = fuel.ignition();
             boolean misfire = ignition > design.compression().misfireAbove;
-            power = misfire ? 0f : factor;
+            // Motor pistons draw charge from a jar or battery beside the engine for more push while it lasts; checked every 10 ticks.
+            if (level.getGameTime() % 10 == 0)
+                driveBoost = io.github.soundgoodizerfan.feedback.modular.attunement.PiezoKinds.boost(level, pos,
+                        io.github.soundgoodizerfan.feedback.modular.attunement.MachineAura.levelsOf(this));
+            power = misfire ? 0f : factor * driveBoost;
             if (!misfire && ignition < design.compression().knockBelow) {
                 condition = Math.max(VehicleTuning.ENGINE_CONDITION_FLOOR, condition - VehicleTuning.ENGINE_KNOCK_WEAR_PER_TICK * opening() * io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.wearShare(build));
                 setChanged();

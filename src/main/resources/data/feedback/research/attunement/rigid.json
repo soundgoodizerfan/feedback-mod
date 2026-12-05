@@ -1,0 +1,74 @@
+{
+  "title": "Holding the line",
+  "concepts": {
+    "rod": {
+      "label": "Rod",
+      "traits": [
+        "hard",
+        "even"
+      ]
+    },
+    "beam": {
+      "label": "Beam",
+      "traits": [
+        "even",
+        "strong"
+      ]
+    },
+    "pillar": {
+      "label": "Pillar",
+      "traits": [
+        "strong",
+        "stay"
+      ]
+    },
+    "wall": {
+      "label": "Wall",
+      "traits": [
+        "stay",
+        "hold"
+      ]
+    },
+    "oak": {
+      "label": "Oak",
+      "traits": [
+        "strong",
+        "bend"
+      ]
+    },
+    "reed": {
+      "label": "Reed",
+      "traits": [
+        "bend",
+        "soft"
+      ]
+    },
+    "clay": {
+      "label": "Clay",
+      "traits": [
+        "soft",
+        "hold"
+      ]
+    },
+    "stone": {
+      "label": "Stone",
+      "traits": [
+        "hard",
+        "stay"
+      ]
+    }
+  },
+  "start": "rod",
+  "goal": "wall",
+  "replay": [
+    "A rod does not sag under its load; it holds true until the moment it snaps.",
+    "The part keeps its full strength until it breaks."
+  ],
+  "question": "What does a rigid rite make a part do as it wears?",
+  "options": [
+    "Keep full strength until it breaks",
+    "Weaken as it wears",
+    "Mend itself"
+  ],
+  "answer": 0
+}
