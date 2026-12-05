@@ -83,6 +83,17 @@ public final class ReservoirKinds {
 
     /** A reserve housing draws the experience orbs that drift to it, each aura read, up to what it holds. */
     static void absorb(ServerLevel level, BlockEntity be) {
+        int spill = MachineAura.levelsOf(be).getOrDefault("spill", 0);
+        if (spill > 0)
+            // A spilling housing holds none and makes the orbs near it worth more, once each.
+            for (ExperienceOrb orb : level.getEntitiesOfClass(ExperienceOrb.class, new AABB(be.getBlockPos()).inflate(ORB_REACH))) {
+                if (orb.getPersistentData().getBoolean(SPILLED))
+                    continue;
+                orb.getPersistentData().putBoolean(SPILLED, true);
+                int extra = Math.round(orb.getValue() * SPILL_SHARE_PER_LEVEL * spill);
+                if (extra > 0)
+                    ExperienceOrb.award(level, orb.position(), extra);
+            }
         if (MachineAura.levelsOf(be).getOrDefault("reserve", 0) == 0)
             return;
         for (ExperienceOrb orb : level.getEntitiesOfClass(ExperienceOrb.class, new AABB(be.getBlockPos()).inflate(ORB_REACH))) {
@@ -94,6 +105,11 @@ public final class ReservoirKinds {
                 ExperienceOrb.award(level, orb.position(), value - took);
         }
     }
+
+    /** Share of an orb's value a level of spill on a machine adds as a second orb, once per orb. [OPEN] until played */
+    private static final float SPILL_SHARE_PER_LEVEL = 0.15f;
+    /** Entity data marking an orb a spilling housing has already added to. */
+    private static final String SPILLED = "feedback_spilled";
 
     /** Blocks around a reserve housing whose orbs it draws in. [OPEN] until played */
     private static final double ORB_REACH = 2.5;
@@ -115,14 +131,16 @@ public final class ReservoirKinds {
         int levels = 0, bank = 0;
         float top = 0;
         for (MaterialPerks.Attunement a : MaterialPerks.attunements(stack))
-            if (a.kind().equals("reserve") || a.kind().equals("xp_bank")) {
+            if (a.kind().equals("spill"))
+                levels -= a.level(); // Spill, the flip: a spilling part holds none and takes the place of a reserving one.
+            else if (a.kind().equals("reserve") || a.kind().equals("xp_bank")) {
                 // A vial's Reservoir row is xp_bank: it is a reserve level and raises the ceiling too.
                 levels += a.level();
                 top += a.level() * a.material().xpStore().map(Material.XpCapacity::topLevel).orElse(DEFAULT_TOP_LEVEL);
                 if (a.kind().equals("xp_bank"))
                     bank += a.level();
             }
-        if (levels == 0)
+        if (levels <= 0)
             return null;
         XpStore held = stack.get(FDataComponents.XP_STORE.get());
         // A charged vial holds more: a capacitor's plates around the same store.

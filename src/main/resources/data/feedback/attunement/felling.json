@@ -1,5 +1,5 @@
 {
-  "element": "zephyr",
+  "element": "moros",
   "aspect": "air",
   "stages": 2,
   "target": 0.6,
@@ -25,5 +25,19 @@
   "books": [
     "apothic_enchanting:chainsaw"
   ],
-  "offering": "density"
+  "offering": "density",
+  "mirror": {
+    "head": {
+      "kind": "prune"
+    },
+    "cutter_head": {
+      "kind": "prune"
+    },
+    "wheel": {
+      "kind": "prune"
+    },
+    "bit": {
+      "kind": "prune"
+    }
+  }
 }

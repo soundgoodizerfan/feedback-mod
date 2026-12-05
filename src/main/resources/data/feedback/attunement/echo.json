@@ -15,10 +15,10 @@
       "kind": "echo_blow"
     },
     "plate": {
-      "kind": "echo_wear"
+      "kind": "echo_hit"
     },
     "studs": {
-      "kind": "echo_wear"
+      "kind": "echo_hit"
     },
     "barrel": {
       "kind": "echo_blow"
@@ -27,22 +27,22 @@
       "kind": "echo_blow"
     },
     "shell": {
-      "kind": "echo_wear"
+      "kind": "echo_hit"
     },
     "hard_liner": {
-      "kind": "echo_wear"
+      "kind": "echo_hit"
     },
     "strap": {
-      "kind": "echo_wear"
+      "kind": "echo_hit"
     },
     "pack_frame": {
-      "kind": "echo_wear"
+      "kind": "echo_hit"
     },
     "hip_belt": {
-      "kind": "echo_wear"
+      "kind": "echo_hit"
     },
     "buckle": {
-      "kind": "echo_wear"
+      "kind": "echo_hit"
     },
     "mattress": {
       "kind": "bed_echo"
@@ -51,13 +51,13 @@
       "kind": "meal_echo"
     },
     "module_casing": {
-      "kind": "echo_wear"
+      "kind": "echo_hit"
     },
     "module_plating": {
-      "kind": "echo_wear"
+      "kind": "echo_hit"
     },
     "wiring": {
-      "kind": "echo_wear"
+      "kind": "echo_hit"
     },
     "wheel": {
       "kind": "echo_blow"
@@ -66,13 +66,13 @@
       "kind": "echo_blow"
     },
     "body": {
-      "kind": "echo_wear"
+      "kind": "echo_hit"
     },
     "coil_element": {
-      "kind": "echo_wear"
+      "kind": "echo_hit"
     },
     "whip": {
-      "kind": "echo_wear"
+      "kind": "echo_hit"
     },
     "noisemaker": {
       "kind": "echo_blow"
@@ -81,13 +81,13 @@
       "kind": "echo_blow"
     },
     "resonator_electrode": {
-      "kind": "echo_wear"
+      "kind": "echo_hit"
     },
     "face_piece": {
-      "kind": "echo_wear"
+      "kind": "echo_hit"
     },
     "robot_radio": {
-      "kind": "echo_wear"
+      "kind": "echo_hit"
     },
     "roll": {
       "kind": "echo_blow"
@@ -96,37 +96,37 @@
       "kind": "echo_blow"
     },
     "module_optic": {
-      "kind": "echo_wear"
+      "kind": "echo_hit"
     },
     "module_filter": {
-      "kind": "echo_wear"
+      "kind": "echo_hit"
     },
     "module_thermal": {
-      "kind": "echo_wear"
+      "kind": "echo_hit"
     },
     "module_actuator": {
-      "kind": "echo_wear"
+      "kind": "echo_hit"
     },
     "module_thruster": {
-      "kind": "echo_wear"
+      "kind": "echo_hit"
     },
     "module_coil": {
-      "kind": "echo_wear"
+      "kind": "echo_hit"
     },
     "module_spring": {
-      "kind": "echo_wear"
+      "kind": "echo_hit"
     },
     "module_tread": {
-      "kind": "echo_wear"
+      "kind": "echo_hit"
     },
     "module_dispenser": {
-      "kind": "echo_wear"
+      "kind": "echo_hit"
     },
     "thermo_wire": {
-      "kind": "echo_wear"
+      "kind": "echo_hit"
     },
     "thermo_leg": {
-      "kind": "echo_wear"
+      "kind": "echo_hit"
     },
     "die": {
       "kind": "echo_blow"

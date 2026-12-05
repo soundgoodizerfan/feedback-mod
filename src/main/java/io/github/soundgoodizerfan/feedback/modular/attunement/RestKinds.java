@@ -56,6 +56,7 @@ public final class RestKinds {
         int pack = lv(bed, "bed_pack"), lone = lv(bed, "bed_lone");
         if (pack + lone > 0)
             m *= PackKinds.share(PackKinds.allies(player, null), pack, lone);
+        m *= 1f + WagerKinds.HEDGE_PER_LEVEL * lv(bed, "bed_hedge");
         if (lv(bed, "bed_gamble") > 0)
             m *= player.getRandom().nextFloat() < WIN ? 2f : 0f;
         return m;

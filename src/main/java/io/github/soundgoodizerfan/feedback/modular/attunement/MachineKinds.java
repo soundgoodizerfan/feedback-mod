@@ -47,6 +47,7 @@ public final class MachineKinds {
         shape("fury", "MbPerRpm", 0.25f, "Load", 0.3f);
         shape("temper", "MbPerRpm", -0.25f, "Load", -0.3f);
         shape("fell", "MbPerRpm", 0.2f, "Load", 0.2f);
+        shape("prune", "MbPerRpm", -0.2f, "Load", -0.2f);
         // A face coupled to fire makes more heat; coupled to cold, less (a chilled winding or rotor).
         shape("ignite_target", "Heat", 0.25f, "CoreLoss", 0.25f, "WindingDrop", 0.25f);
         shape("freeze", "Heat", -0.25f, "CoreLoss", -0.2f, "WindingDrop", -0.2f);

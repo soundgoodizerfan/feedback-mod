@@ -168,6 +168,9 @@ public final class FoodKinds {
             p.hurtMarked = true;
         }
         int gamble = level(dish, "meal_gamble"), fortune = level(dish, "meal_fortune");
+        int hedge = level(dish, "meal_hedge");
+        if (hedge > 0)
+            p.getFoodData().eat(hedge * FOOD_PER_LEVEL * 2, 0.3f);
         if (gamble > 0 && level.random.nextFloat() < 0.5f)
             p.getFoodData().eat(gamble * FOOD_PER_LEVEL * 4, 0.3f);
         if (fortune > 0 && level.random.nextFloat() < FORTUNE_PER_LEVEL * fortune)

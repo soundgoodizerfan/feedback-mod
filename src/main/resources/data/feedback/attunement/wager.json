@@ -129,6 +129,130 @@
       "kind": "gamble"
     }
   },
-  "mirror": {},
+  "mirror": {
+    "head": {
+      "kind": "hedge"
+    },
+    "blade": {
+      "kind": "hedge"
+    },
+    "tip": {
+      "kind": "hedge"
+    },
+    "plate": {
+      "kind": "hedge_ward"
+    },
+    "studs": {
+      "kind": "hedge_ward"
+    },
+    "trigger": {
+      "kind": "hedge"
+    },
+    "shell": {
+      "kind": "hedge_ward"
+    },
+    "hard_liner": {
+      "kind": "hedge_ward"
+    },
+    "strap": {
+      "kind": "hedge_ward"
+    },
+    "pack_frame": {
+      "kind": "hedge_ward"
+    },
+    "hip_belt": {
+      "kind": "hedge_ward"
+    },
+    "buckle": {
+      "kind": "hedge_ward"
+    },
+    "mattress": {
+      "kind": "bed_hedge"
+    },
+    "container": {
+      "kind": "meal_hedge"
+    },
+    "module_casing": {
+      "kind": "hedge_ward"
+    },
+    "module_plating": {
+      "kind": "hedge_ward"
+    },
+    "wiring": {
+      "kind": "hedge_ward"
+    },
+    "wheel": {
+      "kind": "hedge"
+    },
+    "bit": {
+      "kind": "hedge"
+    },
+    "body": {
+      "kind": "hedge_ward"
+    },
+    "coil_element": {
+      "kind": "hedge_ward"
+    },
+    "whip": {
+      "kind": "hedge_ward"
+    },
+    "noisemaker": {
+      "kind": "hedge"
+    },
+    "second_noisemaker": {
+      "kind": "hedge"
+    },
+    "resonator_electrode": {
+      "kind": "hedge_ward"
+    },
+    "face_piece": {
+      "kind": "hedge_ward"
+    },
+    "robot_radio": {
+      "kind": "hedge_ward"
+    },
+    "roll": {
+      "kind": "hedge"
+    },
+    "bowl": {
+      "kind": "hedge"
+    },
+    "module_optic": {
+      "kind": "hedge_ward"
+    },
+    "module_filter": {
+      "kind": "hedge_ward"
+    },
+    "module_thermal": {
+      "kind": "hedge_ward"
+    },
+    "module_actuator": {
+      "kind": "hedge_ward"
+    },
+    "module_thruster": {
+      "kind": "hedge_ward"
+    },
+    "module_coil": {
+      "kind": "hedge_ward"
+    },
+    "module_spring": {
+      "kind": "hedge_ward"
+    },
+    "module_tread": {
+      "kind": "hedge_ward"
+    },
+    "module_dispenser": {
+      "kind": "hedge_ward"
+    },
+    "thermo_wire": {
+      "kind": "hedge_ward"
+    },
+    "thermo_leg": {
+      "kind": "hedge_ward"
+    },
+    "die": {
+      "kind": "hedge"
+    }
+  },
   "offering": "melting_point"
 }
