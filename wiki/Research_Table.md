@@ -18,7 +18,7 @@ Some volumes also need volumes of other schools held before they can be research
 
 ### Attunements
 
-The Rites tab lists the attunements, and any of them can be researched again and again. The [elemental wards](#elemental-wards) are reached through Ward's entry. Each attunement is about one material property: hardness, toughness, strength, weight, heat resistance, conduction or heat capacity. Its power sets a bar. The **offering** is any stock of a material, and it must rank at least that far up the property among the solid materials (fluids are not counted); the screen calls the bar modest, good, fine or exceptional. The further the offering is over the bar, the more ink it gives, up to 4 extra. **Mend** is about toughness and asks for an offering in the top tenth of materials by toughness.
+The Rites tab lists the attunements, and any of them can be researched again and again. The [elemental wards](#elemental-wards) are reached through Ward's entry. Each attunement is about one material property: hardness, toughness, strength, weight, lightness, heat resistance, conduction or heat capacity. Its power sets a bar. The **offering** is any stock of a material, and it must rank at least that far up the property among the solid materials (fluids are not counted); the screen calls the bar modest, good, fine or exceptional. The further the offering is over the bar, the more ink it gives, up to 4 extra. **Mend** is about toughness and asks for an offering in the top tenth of materials by toughness.
 
 The **reagent** is an optional brewed potion.
 
@@ -118,11 +118,11 @@ A run that does not reach the target gives 0.05 to 0.25 by how close the score c
 
 ## Purifying a rite
 
-The Rites tab's **Research** button opens a 5 by 5 grid. Its cells are **murk**, the raw effect, each of one of six elements, drawn as its own tile: fire, water, earth, air, light and dark. Fire and water, earth and air, and light and dark are opposites. A few **anchors**, cells of the effect's own element, sit in the grid. Anchors stay in the grid, and they count as filled when a line is checked.
+The Rites tab's **Research** button opens a 5 by 5 grid. Its cells are **murk**, the raw effect, each of one of six colors, drawn as its own tile. The six are the two sides of three [element pairs](Enchanting_Table.md#elements-and-capacity): the effect's own pair, and two more picked by the offering's two strongest elements and by the reagent potion. A side and its mirror side, such as Ember and Stasis, are opposites. A few **anchors**, cells of the effect's own side, sit in the grid. Anchors stay in the grid, and they count as filled when a line is checked.
 
 Under the grid is a tray of 3 pieces, each of a single element and 1 to 4 cells. Press a piece and drag it: it lifts onto the pointer at full size. Release it over the grid to set it on the nearest cells where it fits, centered on the pointer. While you hold it, the cells it would cover show green where it fits and red where it does not, and any row or column it would complete glows. Released elsewhere, or where it does not fit, the piece flies back to its tray slot (with a shake if it was over the grid). Clicking a cell places nothing. Pieces do not rotate.
 
-When a row or column is full, it clears and your own pieces in it vanish. A murk cell in the line is cleansed only if the line also holds the opposite of that murk's element, in any cell, anchors and other murk included. A full line without it clears your pieces and leaves the murk.
+When a row or column is full, it clears and your own pieces in it vanish. A murk cell in the line is cleansed only if the line also holds the other side of that murk's pair, in any cell, anchors and other murk included. A full line without it clears your pieces and leaves the murk.
 
 A grid is done when all its murk is gone. A rite takes 1 to 3 grids depending on the attunement, and each grid is thicker than the one before.
 

@@ -34,10 +34,10 @@ What a part of each holds of the seven [attunement elements](Enchanting_Table.md
 
 | Material | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Moros |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Arcane | 25/25 | 25/25 | 33/18 | 25/25 | 40/10 | 25/25 | 10/40 |
-| Mithril | 18/32 | 25/25 | 33/18 | 40/10 | 40/10 | 40/10 | 10/40 |
-| Arcane Cloth | 38/12 | 16/34 | 26/24 | 33/18 | 33/18 | 33/18 | 10/40 |
-| Bloody Vellum | 36/14 | 40/10 | 18/33 | 25/25 | 25/25 | 10/40 | 25/25 |
+| Arcane | 25/25 | 25/25 | 33/18 | 25/25 | 40/12 | 25/25 | 12/40 |
+| Mithril | 19/32 | 25/25 | 33/18 | 40/12 | 40/12 | 40/12 | 12/40 |
+| Arcane Cloth | 38/14 | 18/34 | 26/24 | 33/18 | 33/18 | 33/18 | 12/40 |
+| Bloody Vellum | 36/16 | 40/12 | 18/33 | 25/25 | 25/25 | 12/40 | 25/25 |
 
 Their [mana capacity and flow](Materials.md#mana-capacity-and-flow) are set figures.
 

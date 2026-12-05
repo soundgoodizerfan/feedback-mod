@@ -25,7 +25,7 @@ Gold is a very soft, very dense metal that does not corrode. It is the noblest m
 
 Gold is nearly three times as heavy as iron and very soft. A gold head hits hard and swings slowly, and a gold edge is too soft to mine iron ore and wears out fast ([Tools and Weapons](Tools_and_Weapons.md#what-the-parts-do)). Gold armor protects little but is heavy, with the knockback resistance of dense metal ([Armor](Armor.md)). A gold gun chamber rates only 1 Pu ([Gun Parts](Gun_Parts.md#the-chamber)).
 
-Gold holds every attunement element on both sides, most of all Plastos, then Fulgur and Anima ([capacities](Materials.md#attunement-capacity)).
+Gold holds most of Plastos, then Fulgur and Anima, and nothing of Loam ([capacities](Materials.md#attunement-capacity)).
 
 ## What it is used in
 

@@ -111,4 +111,4 @@ A head attuned with **Ward** takes only part of that wear, and one with **Edge**
 
 ## Attunements
 
-Beyond Ward and Edge above, a seated head takes **Mend** (it closes the head's wear), **Echo**, **Lag**, **Wager**, **Pack**, **Lone**, **Piezo**, **Gauge**, **Hunger**, **Famine** and **Recall**, which change each stroke or act on the crew around the machine. See the [Enchanting Table](Enchanting_Table.md#on-a-machine) page.
+Beyond Ward and Edge above, a seated head takes **Mend** (it closes the head's wear), **Echo**, **Lag**, **Wager**, **Pack**, **Lone**, **Piezo**, **Motor**, **Gauge**, **Hedge**, **Hunger**, **Famine** and **Recall**, which change each stroke or act on the crew around the machine. See the [Enchanting Table](Enchanting_Table.md#on-a-machine) page.
