@@ -323,4 +323,4 @@ feedback:unlearning_token
 
 ## Skills from gear
 
-A worn curio can **grant** a technique directly, as if you'd bought it. The [Feedbacker](Special_Loot.md#feedbacker) grants its projectile punch and the [Knuckleblaster](Special_Loot.md#knuckleblaster) its heavy punch this way.
+A worn curio can **grant** a technique directly, as if you'd bought it. The [Feedbacker](Special_Loot.md#feedbacker) bracer grants its projectile punch and the [Knuckleblaster](Special_Loot.md#knuckleblaster) bracer its heavy punch this way.

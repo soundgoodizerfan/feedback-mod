@@ -1,6 +1,6 @@
 # Backpack
 
-A pack worn in the Curios **back** slot. It holds 9, 18 or 27 items, and the strap decides how much weight you can carry in it before it slows you.
+A pack worn in the Curios **back** slot, which it shares with the [back plate, quiver and back ornament](Accessories.md#slots). It holds 9, 18 or 27 items, and the strap decides how much weight you can carry in it before it slows you.
 
 ## Crafting
 

@@ -1,3 +1,3 @@
 # Curios Compatibility
 
-**Required.** [Leather Gloves](Hazards.md#gloves) sit in Curios' hands slot, and the three pieces of [Combat Gear](Combat_Gear.md) each take a slot that the mod adds to the Curios screen.
+**Required.** Gloves, [accessories and jewelry](Accessories.md), the [Backpack](Backpack.md), the [Respirator](Respirator.md) and other worn items go in Curios slots. The mod adds its slots to the Curios screen; [the slot table](Accessories.md#slots) lists what each takes.

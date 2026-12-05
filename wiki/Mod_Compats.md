@@ -7,7 +7,7 @@ The mods Feedback works with, and what each one gives you. Each has its own page
 | [Sable](Mod_Sable.md) | Required | Moving physics bodies for [Vehicles](Vehicles.md) |
 | [Dimensional Sable](Mod_Sable.md) | Required | Carries a craft between dimensions |
 | [Sable Scaling](Mod_Sable.md) | Required | Scales a craft |
-| [Curios](Mod_Curios.md) | Required | Worn slots for gloves and combat gear |
+| [Curios](Mod_Curios.md) | Required | Worn slots for gloves, accessories and jewelry |
 | [Better Combat](Mod_Better_Combat.md) | Required | Swing animations and attack arcs |
 | [Flywheel](Mod_Flywheel.md) | Required | Rendering on the client |
 | [JEI](Mod_JEI.md) | Optional | Recipe, process and info pages |
