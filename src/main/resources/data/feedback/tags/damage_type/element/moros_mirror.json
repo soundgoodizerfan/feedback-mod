@@ -6,6 +6,14 @@
     {
       "id": "irons_spellbooks:evocation_magic",
       "required": false
+    },
+    {
+      "id": "irons_spellbooks:ender_magic",
+      "required": false
+    },
+    {
+      "id": "goety:magic_bolt",
+      "required": false
     }
   ]
 }
