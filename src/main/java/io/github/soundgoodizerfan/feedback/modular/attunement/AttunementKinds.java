@@ -109,6 +109,7 @@ public final class AttunementKinds {
         LoreKinds.register();
         FuryKinds.register();
         RileKinds.register();
+        BlendKinds.register();
         FellKinds.register();
         ChromaKinds.register();
     }
