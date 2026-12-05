@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "feedback:respirator"
+    "feedback:respirator",
+    "feedback:spectacles",
+    "feedback:mask"
   ]
 }

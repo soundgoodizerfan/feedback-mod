@@ -473,6 +473,7 @@ public final class Parrying {
         float over = impact / rating;
         int cost = ParryTuning.WEAR_CLEAN + (over > 1 && !flat ? (int) Math.ceil((over - 1) * ParryTuning.WEAR_PER_OVER) : 0);
         stats.stack().hurtAndBreak(ModularStacks.cap(stats.stack(), cost), defender, LivingEntity.getSlotForHand(stats.hand()));
+        CombatGear.wear(defender, io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig.PARRY_WINDOW);
 
         if (defender instanceof ServerPlayer player)
             (over > 1 ? FeelTuning.HEAVY : FeelTuning.LIGHT)

@@ -560,8 +560,8 @@ public final class ModularTuning {
     public static final float BINDING_JOINT_RELIEF = 0.3f;
     /** Crossbow magazine: draw ticks added per unit of the plate's friction (bolts drag through the feed). */
     public static final float MAGAZINE_DRAW_PER_FRICTION = 0.3f;
-    /** Glove: armour share a vambrace adds by its hardness, and a lining by its competence (as {@link #LINING_SHARE}). */
-    public static final float VAMBRACE_ARMOUR_SHARE = 0.5f, GLOVE_LINING_ARMOUR_SHARE = 0.25f;
+    /** Glove: armour share a lining adds by its competence (as {@link #LINING_SHARE}). */
+    public static final float GLOVE_LINING_ARMOUR_SHARE = 0.25f;
     /** Backpack: carry per unit of strength a rigid back pad spreads; share the buckle's weakness takes off the carry at worst; durability share a hard liner adds, and a hot lamp bracket takes. */
     public static final float PACK_PAD_CARRY = 1f, PACK_BUCKLE_SPAN = 0.2f, PACK_LINER_DURABILITY = 0.3f, PACK_BRACKET_HEAT = 0.2f;
     /** Backpack fire patch: the heat conductance (the patch's conductivity times its volume) at which half a scorch gets through. */

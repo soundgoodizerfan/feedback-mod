@@ -1,0 +1,8 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "feedback:item/modular/grey/part_tube_composite",
+    "layer1": "feedback:item/modular/grey/part_rope",
+    "layer2": "feedback:item/modular/grey/part_rope"
+  }
+}

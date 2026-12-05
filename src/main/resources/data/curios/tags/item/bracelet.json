@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "feedback:instrument",
+    "feedback:bangle",
+    "feedback:bead_strand"
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "family": "accessory",
+  "measures": {
+    "show": [
+      "magnification",
+      "durability",
+      "mass"
+    ],
+    "roles": {
+      "F": [
+        "magnification",
+        "durability",
+        "mass"
+      ],
+      "L": [
+        "mass",
+        "magnification"
+      ],
+      "A": [
+        "mass",
+        "magnification"
+      ]
+    }
+  },
+  "required": [
+    "F",
+    "L"
+  ],
+  "wear_litres": 0.2,
+  "wear_role": "F",
+  "primary": "F",
+  "roles": {
+    "F": {
+      "name": "spectacle_frame",
+      "forms": [
+        "spectacle_frame"
+      ],
+      "litres": 0.015,
+      "layer": 0,
+      "part": {
+        "item": "feedback:spectacle_frame",
+        "cells": 2,
+        "stock": [
+          "ingot",
+          "@cord",
+          "@board"
+        ],
+        "base": "pair_frame",
+        "variants": [
+          {
+            "name": "pair_frame"
+          },
+          {
+            "name": "monocle",
+            "cells": 1,
+            "params": {
+              "zoom": 0.85
+            }
+          },
+          {
+            "name": "pince_nez",
+            "cells": 1
+          },
+          {
+            "name": "visor_band",
+            "cells": 3,
+            "params": {
+              "zoom": 0.9
+            }
+          }
+        ]
+      }
+    },
+    "L": {
+      "name": "spectacle_lens",
+      "forms": [
+        "lens",
+        "@gem"
+      ],
+      "litres": 0.01,
+      "layer": 1,
+      "axes": {
+        "focal": {
+          "min": 10,
+          "max": 60,
+          "unit": "cm",
+          "default": 30,
+          "step": 5,
+          "scales": false
+        },
+        "tint": {
+          "min": 0,
+          "max": 10,
+          "unit": "",
+          "default": 0,
+          "step": 1,
+          "scales": false
+        }
+      }
+    },
+    "A": {
+      "name": "spectacles_accent",
+      "forms": [
+        "@cord",
+        "@skin",
+        "nugget",
+        "ingot",
+        "@gem"
+      ],
+      "litres": 0.006,
+      "layer": 2
+    }
+  },
+  "patterns": [
+    [
+      "F",
+      "L"
+    ],
+    [
+      "F",
+      "L",
+      "A"
+    ]
+  ],
+  "defaults": {
+    "F": "feedback:copper",
+    "L": "feedback:glass"
+  },
+  "vanilla": {}
+}

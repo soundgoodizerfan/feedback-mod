@@ -24,21 +24,13 @@
   ],
   "result": {
     "count": 1,
-    "id": "feedback:whiplash",
+    "id": "feedback:bracer_shell",
     "components": {
-      "feedback:gear": {
-        "shell": "feedback:wrought_iron",
-        "strap": "feedback:wrought_iron",
-        "window": 0,
-        "joint": 0,
-        "roll_distance": 0,
-        "recovery_shave": 0,
-        "i_frames": 0,
-        "mass": 0
-      },
-      "feedback:grants": [
-        "feedback:whiplash"
-      ]
+      "feedback:made_of": {
+        "material": "feedback:whiplash",
+        "stock": "ingot",
+        "cells": 3
+      }
     }
   },
   "tool": [

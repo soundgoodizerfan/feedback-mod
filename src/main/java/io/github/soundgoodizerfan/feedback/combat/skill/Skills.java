@@ -158,7 +158,13 @@ public final class Skills {
     /** Multiplier on the poison a fume dose gives. */
     public static float fumeShare(LivingEntity who) {
         float share = Math.max(0.1f, 1 - modifier(who, Figure.FUME_SOFTEN));
-        return io.github.soundgoodizerfan.feedback.modular.item.ModularRespirator.filtering(who) ? share * io.github.soundgoodizerfan.feedback.core.FTuning.RESPIRATOR_FUME_SHARE : share;
+        // A filter mask does better than a scarf and the two do not add: the better one counts.
+        if (io.github.soundgoodizerfan.feedback.modular.item.ModularRespirator.filtering(who))
+            return share * io.github.soundgoodizerfan.feedback.core.FTuning.RESPIRATOR_FUME_SHARE;
+        float cut = io.github.soundgoodizerfan.feedback.combat.gear.CombatGear.of(who).fumeCut();
+        if (cut > 0f)
+            io.github.soundgoodizerfan.feedback.combat.gear.CombatGear.wear(who, io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig.FUME_CUT);
+        return share * (1f - cut);
     }
 
     /** Multiplier on how fast the radiation dose clears. */

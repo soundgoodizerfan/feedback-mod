@@ -27,11 +27,7 @@
         "shell": "feedback:lead",
         "strap": "feedback:leather",
         "window": 0,
-        "joint": 0.2,
-        "roll_distance": 0,
-        "recovery_shave": 0,
-        "i_frames": 0,
-        "mass": 0
+        "joint": 0.2
       },
       "feedback:grants": [
         "feedback:magic_deflect"

@@ -1,0 +1,12 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "feedback:item/modular/grey/part_chainlinks",
+    "layer1": "feedback:item/modular/grey/part_chainlinks",
+    "layer2": "feedback:item/modular/grey/part_chainlinks",
+    "layer3": "feedback:item/modular/grey/part_chainlinks",
+    "layer4": "feedback:item/modular/grey/part_chainlinks",
+    "layer5": "feedback:item/modular/grey/part_chainlinks",
+    "layer6": "feedback:item/modular/grey/part_chainlinks"
+  }
+}

@@ -18,21 +18,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 
 /**
- * A bracer, sash or back piece, worn in the Curios slot of its {@link GearKind}. The item holds no
- * figure: a blank one does nothing, and a crafted one carries {@link GearStats} baked from its
- * materials by {@link GearRecipe}. {@link CombatGear} is what reads them.
+ * The deflector bracer, worn in the Curios bracer slot: the one piece of gear not yet modular. It carries
+ * {@link GearStats} and its granted technique on the stack; {@link CombatGear} is what reads them.
  */
 public class GearItem extends Item {
 
-    private final GearKind kind;
-
-    public GearItem(Properties properties, GearKind kind) {
+    public GearItem(Properties properties) {
         super(properties.stacksTo(1));
-        this.kind = kind;
-    }
-
-    public GearKind kind() {
-        return kind;
     }
 
     @Override
@@ -49,10 +41,6 @@ public class GearItem extends Item {
         tooltip.add(Component.translatable("item.feedback.gear.strap", name(g.strap())).withStyle(ChatFormatting.GRAY));
         line(tooltip, "window", g.window());
         line(tooltip, "joint", g.joint());
-        line(tooltip, "roll_distance", g.rollDistance());
-        line(tooltip, "recovery_shave", g.recoveryShave());
-        line(tooltip, "i_frames", g.iFrames());
-        line(tooltip, "mass", g.mass());
         List<ResourceLocation> grants = stack.get(FDataComponents.GRANTS.get());
         if (grants != null)
             for (ResourceLocation id : grants)

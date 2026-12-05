@@ -10,7 +10,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent;
 
 /**
- * Vambrace (spec 5.3, armour addon on a glove): a cuff on the forearm turns a melee blow aside when the main hand
+ * Vambrace (a bracer shell variant): a guard down the forearm turns a melee blow aside when the main hand
  * is empty or the blow is light (at most {@code light_damage}): it does {@code parry_mult} of its damage and shoves
  * {@code stagger_mult} as hard. A disarming shot cannot pull what the wearer holds ({@link #resistsDisarm}). Worn: counts once.
  */

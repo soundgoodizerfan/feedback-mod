@@ -259,6 +259,8 @@ public final class ModularBake {
             // a tube's envelope insulates and withstands heat, its cathode emits, its grid conducts, its plate sheds heat
             case TUBE -> TubeDesign.suits(roleKey, material);
             case ELEMENT -> ElementDesign.suits(type.roles().get(roleKey).name(), material);
+            // a spectacle lens bends light too
+            case ACCESSORY -> !type.roles().get(roleKey).name().equals("spectacle_lens") || material.refractiveIndex().isPresent();
             // a lens bends light: a material that states no refractive index cannot be one
             case TELESCOPE -> !type.roles().get(roleKey).name().endsWith("_lens") || material.refractiveIndex().isPresent();
             case PROPELLER -> engineMetal(material) && (!roleKey.equals(PROP_BLADES) || material.mechanical().yieldStrength().isPresent());
@@ -1185,17 +1187,19 @@ public final class ModularBake {
                             f.put(Fig.CORROSION, (f.getOrDefault(Fig.CORROSION, 0f) * shell + plate.corrosionResistance().orElse(0f) * set) / (shell + set));
                     }
                 }
-                // A vambrace guards the forearm by its hardness; a lining pads the blow by its competence (as armour's underlayer does).
+                // A lining pads the blow by its competence (as armour's underlayer does).
                 for (Part p : design.parts()) {
                     Material pm = by.get(p.role());
                     switch (type.roles().get(p.role()).name()) {
-                        case "vambrace" -> f.merge(Fig.ARMOUR, GearTuning.GLOVE_ARMOUR * ModularTuning.VAMBRACE_ARMOUR_SHARE
-                                * GearTuning.saturate(pm.hardness().value(), GearTuning.HARDNESS_HALF) * worn, Float::sum);
                         case "lining" -> f.merge(Fig.ARMOUR, GearTuning.GLOVE_ARMOUR * ModularTuning.GLOVE_LINING_ARMOUR_SHARE
                                 * competence(pm) / (competence(pm) + ModularTuning.ARMOUR_HALF_COMPETENCE) * worn, Float::sum);
                         default -> { }
                     }
                 }
+            }
+            case ACCESSORY, JEWEL, ORNAMENT -> {
+                if (!CurioBake.bake(design, type, by, f, worn))
+                    return Optional.empty();
             }
             case RESPIRATOR -> {
                 float total = 0;

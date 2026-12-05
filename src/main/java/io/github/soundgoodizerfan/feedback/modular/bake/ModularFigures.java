@@ -271,7 +271,31 @@ public record ModularFigures(List<Float> values, int step) {
         /** How well a blade works as a knife at a bench, 0 to 1. */
         BENCH_KNIFE,
         /** How well a hammer works at a bench, 0 to 1. */
-        BENCH_HAMMER;
+        BENCH_HAMMER,
+        /** A worn bracer's ticks of parry window. */
+        PARRY_WINDOW,
+        /** Share of a parried blow taken off the weapon's joint. */
+        WEAPON_JOINT,
+        /** Share added to a roll's speed. */
+        ROLL_DISTANCE,
+        /** Ticks off a roll's recovery; below nothing for gear that snags. */
+        ROLL_RECOVERY,
+        /** Ticks added to a roll's untouchable part. */
+        ROLL_DODGE,
+        /** {@code Mu} a worn back plate adds to the body's mass for stagger. */
+        CARRIED_MASS,
+        /** Share of fire and freezing damage a worn piece stops. */
+        HEAT_KEPT,
+        /** Share of fall damage a worn cloak takes off. */
+        FALL_SOFTEN,
+        /** Share of a fume's poison a scarf stops. */
+        FUME_CUT,
+        /** Stacks of arrows or bolts a quiver holds. */
+        QUIVER_SLOTS,
+        /** Share of sneaking speed a hanging tail costs. */
+        SNEAK_SLOW,
+        /** Share a dark lens takes off how long a blinding lasts. */
+        GLARE_CUT;
 
         /** Most attachments one module carries. */
         public static final int ATTACHMENTS = 4;

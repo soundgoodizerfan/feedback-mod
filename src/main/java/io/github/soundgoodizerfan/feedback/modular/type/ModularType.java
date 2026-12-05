@@ -275,7 +275,13 @@ public record ModularType(Family family, Slot slot, List<Mine> mines, float stri
         /** A modular spellbook ({@code spellbook}): cover, pages and clasp. Only mass and wear are baked here; what a caster gets is read off the materials by {@code compat/irons/api}. */
         SPELLBOOK,
         /** A modular casting staff ({@code staff}): rod, focus and grip, read for casting by {@code compat/irons/api} as the spellbook is. */
-        STAFF;
+        STAFF,
+        /** A mundane modular curio (belt, bracer, back plate, cloak, scarf, spectacles, quiver, instrument): its bake reads figures by role name ({@code CurioBake}). */
+        ACCESSORY,
+        /** A modular jewel (pendant, circlet, mask, ring, bangle, bead strand, charm): what it does is its attunement. */
+        JEWEL,
+        /** A modular ornament (head, back): looks only. */
+        ORNAMENT;
 
         /** The form a finished item of this family takes when held in another item's role, or empty if it cannot be held ({@link ModularNest}). A circuit is held too, as form {@code circuit}, though it is no modular family. */
         public String nestForm() {

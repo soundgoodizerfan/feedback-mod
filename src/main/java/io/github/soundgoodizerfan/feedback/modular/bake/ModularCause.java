@@ -92,7 +92,18 @@ public final class ModularCause {
                 // the head sets the point and the edge; the haft behind it sets how well it thrusts
                 case STAB_FIT, SWING_FIT, HEAD_MASS, FACE_AREA, BENCH_KNIFE, BENCH_HAMMER -> p.role().equals(type.wearRole()) || (fig == Fig.STAB_FIT && role.rod());
                 case COMFORT, WARMTH -> p.role().equals(ModularBed.MATTRESS) || p.role().equals(ModularBed.FRAME);
-                case FIST, SWING_DRAG -> p.role().equals(ModularGlove.PLATE);
+                case FIST -> p.role().equals(ModularGlove.PLATE);
+                case SWING_DRAG -> p.role().equals(ModularGlove.PLATE) || role.name().equals("bracer_shell");
+                // a curio's: the part that makes it, and the ones named for what they add
+                case PARRY_WINDOW, WEAPON_JOINT -> role.name().equals("bracer_shell");
+                case ROLL_DISTANCE, ROLL_DODGE -> role.name().equals("waist_buckle");
+                case ROLL_RECOVERY, SNEAK_SLOW -> role.name().equals("waist_band") || role.name().equals("bracer_shell");
+                case CARRIED_MASS -> role.name().equals("backplate_slab");
+                case HEAT_KEPT, FALL_SOFTEN -> role.name().equals("cloak_cloth") || role.name().equals("cloak_lining")
+                        || role.name().equals("scarf_cloth") || role.name().equals("mask_shell");
+                case FUME_CUT -> role.name().equals("scarf_cloth");
+                case QUIVER_SLOTS -> role.name().equals("quiver_case");
+                case GLARE_CUT -> role.name().equals("spectacle_lens");
                 case BREATH_FLOOR, FILTER_LIFE, BREATH_DRAG -> p.role().equals(ModularRespirator.FILTER);
                 case AIR_CAPACITY -> p.role().equals(ModularRespirator.CYLINDER);
                 case MAGNIFICATION, TELESCOPE_BLUR -> !p.role().equals(ModularTelescope.TUBE);

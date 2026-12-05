@@ -1,0 +1,152 @@
+{
+  "family": "accessory",
+  "measures": {
+    "show": [
+      "parry_window",
+      "weapon_joint",
+      "armour",
+      "durability",
+      "mass"
+    ],
+    "roles": {
+      "S": [
+        "parry_window",
+        "weapon_joint",
+        "armour",
+        "durability",
+        "mass"
+      ],
+      "T": [
+        "mass",
+        "parry_window",
+        "weapon_joint",
+        "armour"
+      ],
+      "A": [
+        "mass",
+        "parry_window",
+        "weapon_joint",
+        "armour"
+      ]
+    }
+  },
+  "required": [
+    "S",
+    "T"
+  ],
+  "wear_litres": 0.2,
+  "wear_role": "S",
+  "primary": "S",
+  "roles": {
+    "S": {
+      "name": "bracer_shell",
+      "forms": [
+        "bracer_shell"
+      ],
+      "litres": 0.12,
+      "layer": 0,
+      "part": {
+        "item": "feedback:bracer_shell",
+        "cells": 3,
+        "stock": [
+          "ingot",
+          "plate",
+          "@sheet",
+          "@skin",
+          "@board"
+        ],
+        "base": "cuff",
+        "variants": [
+          {
+            "name": "cuff",
+            "params": {
+              "window": 1,
+              "joint": 1,
+              "armour": 0
+            }
+          },
+          {
+            "name": "vambrace",
+            "cells": 5,
+            "trait": "vambrace",
+            "params": {
+              "window": 0.5,
+              "joint": 1,
+              "armour": 1,
+              "parry_mult": 0.6,
+              "stagger_mult": 0.5,
+              "light_damage": 4
+            }
+          },
+          {
+            "name": "splinted",
+            "cells": 4,
+            "params": {
+              "window": 0.7,
+              "joint": 1.5,
+              "armour": 0.4
+            }
+          }
+        ]
+      },
+      "axes": {
+        "bracer_length": {
+          "min": 8,
+          "max": 28,
+          "unit": "cm",
+          "default": 16,
+          "step": 1,
+          "scales": true
+        },
+        "flare": {
+          "min": 0,
+          "max": 4,
+          "unit": "cm",
+          "default": 1,
+          "step": 0.5,
+          "scales": true
+        }
+      }
+    },
+    "T": {
+      "name": "bracer_strap",
+      "forms": [
+        "@skin",
+        "@cord"
+      ],
+      "litres": 0.02,
+      "layer": 1,
+      "traits": [
+        "cordage"
+      ]
+    },
+    "A": {
+      "name": "bracer_accent",
+      "forms": [
+        "@cord",
+        "@skin",
+        "nugget",
+        "ingot",
+        "@gem"
+      ],
+      "litres": 0.006,
+      "layer": 2
+    }
+  },
+  "patterns": [
+    [
+      "S",
+      "T"
+    ],
+    [
+      "S",
+      "T",
+      "A"
+    ]
+  ],
+  "defaults": {
+    "S": "feedback:wrought_iron",
+    "T": "feedback:leather"
+  },
+  "vanilla": {}
+}

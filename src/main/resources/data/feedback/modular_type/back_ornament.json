@@ -1,0 +1,125 @@
+{
+  "family": "ornament",
+  "measures": {
+    "show": [
+      "durability",
+      "mass"
+    ],
+    "roles": {
+      "F": [
+        "durability",
+        "mass"
+      ],
+      "C": [
+        "mass"
+      ],
+      "A": [
+        "mass"
+      ]
+    }
+  },
+  "required": [
+    "F"
+  ],
+  "wear_litres": 0.2,
+  "wear_role": "F",
+  "primary": "F",
+  "roles": {
+    "F": {
+      "name": "ornament_frame",
+      "forms": [
+        "ornament_frame"
+      ],
+      "litres": 0.1,
+      "layer": 0,
+      "part": {
+        "item": "feedback:ornament_frame",
+        "cells": 3,
+        "stock": [
+          "@board",
+          "ingot",
+          "@long"
+        ],
+        "base": "banner_pole",
+        "variants": [
+          {
+            "name": "banner_pole"
+          },
+          {
+            "name": "wing_frame",
+            "cells": 5
+          },
+          {
+            "name": "tail"
+          },
+          {
+            "name": "back_ring",
+            "cells": 4
+          }
+        ]
+      },
+      "axes": {
+        "span": {
+          "min": 20,
+          "max": 120,
+          "unit": "cm",
+          "default": 60,
+          "step": 5,
+          "scales": true
+        },
+        "ornament_length": {
+          "min": 20,
+          "max": 120,
+          "unit": "cm",
+          "default": 60,
+          "step": 5,
+          "scales": true
+        }
+      }
+    },
+    "C": {
+      "name": "ornament_cover",
+      "forms": [
+        "@mat",
+        "@skin",
+        "@cord"
+      ],
+      "litres": 0.1,
+      "layer": 1
+    },
+    "A": {
+      "name": "back_ornament_accent",
+      "forms": [
+        "@cord",
+        "@skin",
+        "nugget",
+        "ingot",
+        "@gem"
+      ],
+      "litres": 0.006,
+      "layer": 2
+    }
+  },
+  "patterns": [
+    [
+      "F"
+    ],
+    [
+      "F",
+      "C"
+    ],
+    [
+      "F",
+      "A"
+    ],
+    [
+      "F",
+      "C",
+      "A"
+    ]
+  ],
+  "defaults": {
+    "F": "feedback:wrought_iron"
+  },
+  "vanilla": {}
+}

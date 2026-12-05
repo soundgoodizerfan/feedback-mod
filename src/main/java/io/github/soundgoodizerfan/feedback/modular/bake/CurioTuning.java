@@ -1,0 +1,47 @@
+// Copyright (C) 2026 soundgoodizerfan
+// SPDX-License-Identifier: GPL-3.0-or-later
+package io.github.soundgoodizerfan.feedback.modular.bake;
+
+/**
+ * Every figure of the modular curios ({@link CurioBake}). The shared quality curve and the parry, roll
+ * and mass numbers are {@code combat/gear/GearTuning}'s. All placeholder until played.
+ */
+public final class CurioTuning {
+
+    /** Belt: how far each axis moves its figure either side of the default (a narrow band rolls further, a wide one recovers sooner). */
+    public static final float BELT_WIDTH_SWING = 0.25f, BELT_TAIL_SHAVE = 0.35f;
+    /** Belt: share of sneaking speed the longest tail costs. */
+    public static final float BELT_TAIL_SNEAK = 0.2f;
+
+    /** Bracer: how far length moves the joint share and armour; swing speed the longest costs; the recovery ticks the widest flare adds. */
+    public static final float BRACER_LENGTH_SWING = 0.3f, BRACER_LONG_DRAG = 0.05f, BRACER_FLARE_JOINT = 0.25f, BRACER_FLARE_SNAG = 1.5f;
+    /** Bracer: share of a glove plate's armour a full-length vambrace gives with a perfectly hard shell. */
+    public static final float BRACER_ARMOUR_SHARE = 0.5f;
+
+    /** Back plate: the cells of stock the carried mass is counted at, for a slab of the default size. */
+    public static final float BACKPLATE_REF_PLATES = 3f;
+
+    /** Cloak: heat and cold share a perfectly insulating cape of the default cut keeps off; the lining's share on top; the most. */
+    public static final float CLOAK_HEAT = 0.25f, CLOAK_LINING = 0.15f, CLOAK_HEAT_MAX = 0.4f;
+    /** Cloak: share of fall damage the widest, longest cloak takes off, and the share of walking speed its length and mass may cost. */
+    public static final float CLOAK_FALL = 0.2f, CLOAK_LONG_SLOW = 0.04f, CLOAK_SLOW_PER_MU = 0.01f, CLOAK_SLOW_MAX = 0.1f;
+
+    /** Scarf: heat and cold share a perfect insulator of the default length keeps off; fume share the closest weave cuts; breath it costs. */
+    public static final float SCARF_HEAT = 0.12f, SCARF_FUME = 0.3f, SCARF_DRAG = 0.04f;
+    /** Scarf: the weave below which it costs no breath. */
+    public static final float SCARF_FREE_WEAVE = 3f;
+
+    /** Mask: heat share a full-coverage shell of a perfect insulator stops, and the breath it costs. */
+    public static final float MASK_HEAT = 0.12f, MASK_DRAG = 0.03f;
+
+    /** Spectacles: zoom added by the strongest lens of a high refractive index; the index that counts as full; glare cut of the darkest tint. */
+    public static final float SPECTACLE_ZOOM = 0.8f, SPECTACLE_FULL_INDEX = 1.9f, SPECTACLE_GLARE = 0.8f;
+
+    /** The most worn curios together may keep off heat and cold, shave off a fall, or cut of a fume. */
+    public static final float MAX_HEAT_KEPT = 0.5f, MAX_FALL_SOFTEN = 0.25f, MAX_FUME_CUT = 0.3f;
+    /** A roll's recovery may be lengthened this much by snagging gear, no more. */
+    public static final float MAX_RECOVERY_ADDED = 3f;
+
+    private CurioTuning() {
+    }
+}

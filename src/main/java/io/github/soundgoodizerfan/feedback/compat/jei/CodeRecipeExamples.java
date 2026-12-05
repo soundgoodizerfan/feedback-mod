@@ -8,8 +8,6 @@ import java.util.List;
 import java.util.Map;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
-import io.github.soundgoodizerfan.feedback.combat.gear.GearKind;
-import io.github.soundgoodizerfan.feedback.combat.gear.GearRecipe;
 import io.github.soundgoodizerfan.feedback.item.Tongs;
 import io.github.soundgoodizerfan.feedback.machine.cable.CableItem;
 import io.github.soundgoodizerfan.feedback.machine.cable.CableRecipe;
@@ -42,7 +40,6 @@ final class CodeRecipeExamples {
         var ext = new ElectronicsCrafting.Extension();
         crafting.addExtension(io.github.soundgoodizerfan.feedback.item.TongsRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
         crafting.addExtension(io.github.soundgoodizerfan.feedback.item.HammerCamRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
-        crafting.addExtension(GearRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
         crafting.addExtension(io.github.soundgoodizerfan.feedback.machine.cable.FenceRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
         crafting.addExtension(io.github.soundgoodizerfan.feedback.machine.breaker.BreakerRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
         crafting.addExtension(io.github.soundgoodizerfan.feedback.machine.xp.XpWireRecipe.class, new ElectronicsCrafting.ExtensionOf<>(ext));
@@ -89,24 +86,6 @@ final class CodeRecipeExamples {
                 return t;
             }).toList();
             out.add(holder("tongs", List.of(List.of(hammer), rodStacks, rodStacks, List.of(grips.get(0).getValue())), 3, 2, tongs));
-        }
-
-        // Combat gear: plates of one metal, straps of one leather; one card per piece.
-        var plates = stocks(materials, "plate");
-        var straps = stocks(materials, "leather");
-        if (!plates.isEmpty() && !straps.isEmpty()) {
-            var strap = straps.get(0);
-            List<ItemStack> plateStacks = plates.stream().map(Map.Entry::getValue).toList();
-            for (GearKind kind : GearKind.values()) {
-                List<List<ItemStack>> in = new ArrayList<>();
-                for (int i = 0; i < kind.plates(); i++)
-                    in.add(plateStacks);
-                for (int i = 0; i < kind.straps(); i++)
-                    in.add(List.of(strap.getValue()));
-                List<ItemStack> made = plates.stream().map(p -> GearRecipe.make(kind, p.getKey(), materials.get(p.getKey()),
-                        strap.getKey(), materials.get(strap.getKey()))).toList();
-                out.add(holder("gear_" + kind.name().toLowerCase(), in, 3, (in.size() + 2) / 3, made));
-            }
         }
 
         // Fence: a cable over two rods in a column.

@@ -1,0 +1,138 @@
+{
+  "family": "jewel",
+  "measures": {
+    "show": [
+      "durability",
+      "mass"
+    ],
+    "roles": {
+      "B": [
+        "durability",
+        "mass"
+      ],
+      "G": [
+        "mass"
+      ],
+      "A": [
+        "mass"
+      ]
+    }
+  },
+  "required": [
+    "B"
+  ],
+  "wear_litres": 0.2,
+  "wear_role": "B",
+  "primary": "B",
+  "roles": {
+    "B": {
+      "name": "circlet_band",
+      "forms": [
+        "circlet_band"
+      ],
+      "litres": 0.05,
+      "layer": 0,
+      "part": {
+        "item": "feedback:circlet_band",
+        "cells": 3,
+        "stock": [
+          "ingot",
+          "@cord",
+          "@board"
+        ],
+        "base": "plain_circlet",
+        "variants": [
+          {
+            "name": "plain_circlet"
+          },
+          {
+            "name": "tiara",
+            "cells": 4
+          },
+          {
+            "name": "pointed_crown",
+            "cells": 5
+          },
+          {
+            "name": "laurel",
+            "cells": 4
+          },
+          {
+            "name": "floating_halo",
+            "cells": 3
+          }
+        ]
+      },
+      "axes": {
+        "crown_height": {
+          "min": 1,
+          "max": 12,
+          "unit": "cm",
+          "default": 3,
+          "step": 1,
+          "scales": true
+        },
+        "points": {
+          "min": 3,
+          "max": 9,
+          "unit": "",
+          "default": 5,
+          "step": 1,
+          "scales": false
+        }
+      }
+    },
+    "G": {
+      "name": "circlet_stone",
+      "forms": [
+        "@gem"
+      ],
+      "litres": 0.01,
+      "layer": 1,
+      "axes": {
+        "stone_size": {
+          "min": 2,
+          "max": 20,
+          "unit": "mm",
+          "default": 8,
+          "step": 1,
+          "scales": true
+        }
+      }
+    },
+    "A": {
+      "name": "circlet_accent",
+      "forms": [
+        "@cord",
+        "@skin",
+        "nugget",
+        "ingot",
+        "@gem"
+      ],
+      "litres": 0.006,
+      "layer": 2
+    }
+  },
+  "patterns": [
+    [
+      "B"
+    ],
+    [
+      "B",
+      "G"
+    ],
+    [
+      "B",
+      "A"
+    ],
+    [
+      "B",
+      "G",
+      "A"
+    ]
+  ],
+  "defaults": {
+    "B": "feedback:gold"
+  },
+  "vanilla": {}
+}

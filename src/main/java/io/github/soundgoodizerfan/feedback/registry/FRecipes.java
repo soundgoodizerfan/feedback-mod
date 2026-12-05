@@ -88,11 +88,6 @@ public class FRecipes {
             MODULAR_SWAP = SERIALIZERS.register("modular_swap",
                     () -> new SimpleCraftingRecipeSerializer<>(io.github.soundgoodizerfan.feedback.modular.engineering.ModularSwapRecipe::new));
 
-    /** Plates and straps -> a bracer, sash or back piece baked from them (combat gear). */
-    public static final DeferredHolder<RecipeSerializer<?>, SimpleCraftingRecipeSerializer<io.github.soundgoodizerfan.feedback.combat.gear.GearRecipe>>
-            GEAR = SERIALIZERS.register("gear",
-                    () -> new SimpleCraftingRecipeSerializer<>(io.github.soundgoodizerfan.feedback.combat.gear.GearRecipe::new));
-
     /** A creel over a water wheel -> a fish wheel carrying that wheel's parts and figures. */
     public static final DeferredHolder<RecipeSerializer<?>, SimpleCraftingRecipeSerializer<io.github.soundgoodizerfan.feedback.machine.fishwheel.FishWheelRecipe>>
             FISH_WHEEL = SERIALIZERS.register("fish_wheel",

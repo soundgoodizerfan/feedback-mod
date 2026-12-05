@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "feedback:item/modular/grey/part_rope",
+    "layer1": "feedback:item/modular/grey/part_rope"
+  }
+}

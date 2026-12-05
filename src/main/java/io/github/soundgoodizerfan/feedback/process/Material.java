@@ -136,7 +136,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
                        Optional<Integer> luminance, boolean phosphor, Optional<Neutron> neutron, Optional<Integer> fastener,
                        Optional<Float> toxicity, Optional<Float> corrosivity, Optional<Float> abundance, Optional<Float> ph, Optional<Float> attenuation,
                        Optional<Float> transition, Optional<Float> refractiveIndex,
-                       Map<String, List<String>> accepts, Optional<String> tag, Optional<String> relic,
+                       Map<String, List<String>> accepts, Optional<String> tag, Optional<Relic> relic,
                        Optional<ResourceLocation> setIn, Optional<Float> conduit, Optional<Additive> additive,
                        Optional<Float> manaCapacity, Optional<Float> manaFlow,
                        Optional<Float> structuralOrder, Optional<Float> soul, List<AttunementElement> nullElements) {
@@ -982,7 +982,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         Optional<Float> refractiveIndex() { return extras.refractiveIndex(); }
         Map<String, List<String>> accepts() { return extras.accepts(); }
         Optional<String> tag() { return extras.tag(); }
-        Optional<String> relic() { return extras.relic(); }
+        Optional<Relic> relic() { return extras.relic(); }
         Optional<ResourceLocation> setIn() { return extras.setIn(); }
         Optional<Float> conduit() { return extras.conduit(); }
         Optional<Additive> additive() { return extras.additive(); }
@@ -1019,6 +1019,17 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
     }
 
     /**
+     * What a relic file is: the part it is, and the techniques a built thing holding that part grants. A file with nothing to grant
+     * writes the form alone ({@code "relic": "blade"}).
+     */
+    public record Relic(String form, List<ResourceLocation> grants) {
+        static final Codec<Relic> CODEC = Codec.withAlternative(RecordCodecBuilder.create(i -> i.group(
+                Codec.STRING.fieldOf("form").forGetter(Relic::form),
+                ResourceLocation.CODEC.listOf().optionalFieldOf("grants", List.of()).forGetter(Relic::grants)
+        ).apply(i, Relic::new)), Codec.STRING.xmap(form -> new Relic(form, List.of()), Relic::form));
+    }
+
+    /**
      * The last small keys, grouped only because a record codec stops at sixteen; the JSON keeps them top level.
      *
      * @param toxicity how harmful it is swallowed: a log-compressed index of the real oral LD50 in mg/kg (author 2026-11-13);
@@ -1039,7 +1050,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
      *                {@code #tag}, or an item told apart by a component, {@code item[component={"field":"id"}]} ({@link ComponentItem}), for another
      *                mod's one item that holds many stuffs (an essentia crystal of each aspect). Only {@link #find}, a derived crystal melt and the recipe browser read it; nothing is generated from it and no step outputs
      *                it, so it is the compat key for another mod's mercury, cluster or finished gear. An id or tag nothing registers is ignored.
-     * @param relic the form of the shaped part this is (for example {@code blade}) when the file is a relic, loaded from a {@code relic} folder
+     * @param relic the shaped part this is (its form, for example {@code blade}, and what it grants) when the file is a relic, loaded from a {@code relic} folder
      *             instead of {@code material/}: a modular part that is its own thing, not a shape cut from a stock material. It carries the full figure
      *             set like any material, but has no stock forms, so no picker lists it and no item is generated; the part is found through its {@code MadeOf}.
      *             Absent for every ordinary material. See {@code docs/specs/relic_parts_spec.md}.
@@ -1051,7 +1062,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
     private record Extras(Optional<Integer> luminance, boolean phosphor, Optional<Integer> fastener, Optional<Float> toxicity,
                           Optional<Float> corrosivity, Optional<Float> abundance, Optional<Float> ph, Optional<Float> attenuation,
                           Optional<Float> transition, Optional<Float> refractiveIndex,
-                          Map<String, List<String>> accepts, Optional<String> tag, Optional<String> relic,
+                          Map<String, List<String>> accepts, Optional<String> tag, Optional<Relic> relic,
                           Optional<ResourceLocation> setIn, Optional<Float> conduit, Optional<Additive> additive) {
         static final com.mojang.serialization.MapCodec<Extras> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
                 Codec.intRange(0, 15).optionalFieldOf("luminance").forGetter(Extras::luminance),
@@ -1066,7 +1077,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
                 Codec.floatRange(1f, 10f).optionalFieldOf("refractive_index").forGetter(Extras::refractiveIndex),
                 Codec.unboundedMap(Codec.STRING, Codec.STRING.listOf()).optionalFieldOf("accepts", Map.of()).forGetter(Extras::accepts),
                 Codec.STRING.optionalFieldOf("tag").forGetter(Extras::tag),
-                Codec.STRING.optionalFieldOf("relic").forGetter(Extras::relic),
+                Relic.CODEC.optionalFieldOf("relic").forGetter(Extras::relic),
                 ResourceLocation.CODEC.optionalFieldOf("set_in").forGetter(Extras::setIn),
                 Codec.floatRange(-1f, 1f).optionalFieldOf("conduit").forGetter(Extras::conduit),
                 Additive.CODEC.optionalFieldOf("additive").forGetter(Extras::additive)

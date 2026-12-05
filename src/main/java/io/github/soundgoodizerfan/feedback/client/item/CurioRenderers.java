@@ -85,12 +85,9 @@ public final class CurioRenderers {
     @SubscribeEvent
     public static void register(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
-            reg(FItems.BRACER.get(), () -> new Worn(Limb.LEFT_ARM, () -> box(-1.5f, 5f, -2.5f, 5f, 4f, 5f)));
-            reg(FItems.FEEDBACKER.get(), FeedbackerArm::new);
-            reg(FItems.KNUCKLEBLASTER.get(), KnuckleblasterArm::new);
-            reg(FItems.WHIPLASH.get(), WhiplashArm::new);
-            reg(FItems.SASH.get(), () -> new Worn(Limb.BODY, () -> box(-4.4f, 9f, -2.4f, 8.8f, 2f, 4.8f)));
-            reg(FItems.BACK_PIECE.get(), () -> new Worn(Limb.BODY, () -> box(-3f, 1f, 2f, 6f, 7f, 2f)));
+            for (var curio : io.github.soundgoodizerfan.feedback.registry.FModular.CURIOS)
+                reg(curio.get(), curio.getId().getPath().equals("bracer") ? Bracer::new : ModularCurioRenderer::new);
+            reg(FItems.DEFLECTOR_BRACER.get(), () -> new Worn(Limb.LEFT_ARM, () -> box(-2.3f, 5f, -3.2f, 6.6f, 4f, 6.4f)));
             reg(io.github.soundgoodizerfan.feedback.registry.FModular.GLOVE.get(), Gloves::new);
             reg(io.github.soundgoodizerfan.feedback.registry.FModular.RESPIRATOR.get(), Mask::new);
             reg(io.github.soundgoodizerfan.feedback.registry.FModular.BACKPACK.get(), Packs::new);
@@ -103,6 +100,28 @@ public final class CurioRenderers {
     }
 
     private enum Limb { LEFT_ARM, BODY }
+
+    /** A modular bracer: a relic shell wears its skin arm, any other the boxes of its parts. */
+    private static final class Bracer implements ICurioRenderer {
+        private final ICurioRenderer boxes = new ModularCurioRenderer();
+        private ICurioRenderer feedbacker, knuckleblaster, whiplash;
+
+        @Override
+        public <T extends LivingEntity, M extends EntityModel<T>> void render(ItemStack stack, SlotContext slot, PoseStack pose,
+                RenderLayerParent<T, M> parent, MultiBufferSource buffer, int light, float limbSwing, float limbSwingAmount,
+                float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
+            if (feedbacker == null) {
+                feedbacker = new FeedbackerArm();
+                knuckleblaster = new KnuckleblasterArm();
+                whiplash = new WhiplashArm();
+            }
+            var grants = stack.getOrDefault(FDataComponents.GRANTS.get(), java.util.List.<ResourceLocation>of());
+            ICurioRenderer worn = grants.contains(ParryTuning.PUNCH_PROJECTILES) ? feedbacker
+                    : grants.contains(PunchTuning.HEAVY_PUNCH) ? knuckleblaster
+                    : grants.contains(io.github.soundgoodizerfan.feedback.combat.whip.WhipTuning.WHIPLASH) ? whiplash : boxes;
+            worn.render(stack, slot, pose, parent, buffer, light, limbSwing, limbSwingAmount, partialTicks, ageInTicks, netHeadYaw, headPitch);
+        }
+    }
 
     private static void draw(ModelPart box, ModelPart limb, PoseStack pose, MultiBufferSource buffer, int light, int rgb) {
         draw(box, limb, pose, buffer, light, rgb, TEXTURE);

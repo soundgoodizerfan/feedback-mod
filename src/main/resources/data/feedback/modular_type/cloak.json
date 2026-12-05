@@ -1,0 +1,184 @@
+{
+  "family": "accessory",
+  "measures": {
+    "show": [
+      "heat_kept",
+      "fall_soften",
+      "slow",
+      "durability",
+      "mass"
+    ],
+    "roles": {
+      "C": [
+        "heat_kept",
+        "fall_soften",
+        "slow",
+        "durability",
+        "mass"
+      ],
+      "K": [
+        "mass",
+        "heat_kept",
+        "fall_soften",
+        "slow"
+      ],
+      "L": [
+        "mass",
+        "heat_kept",
+        "fall_soften",
+        "slow"
+      ],
+      "A": [
+        "mass",
+        "heat_kept",
+        "fall_soften",
+        "slow"
+      ]
+    }
+  },
+  "required": [
+    "C",
+    "K"
+  ],
+  "wear_litres": 0.2,
+  "wear_role": "C",
+  "primary": "C",
+  "roles": {
+    "C": {
+      "name": "cloak_cloth",
+      "forms": [
+        "cloak_cloth"
+      ],
+      "litres": 0.35,
+      "layer": 0,
+      "part": {
+        "item": "feedback:cloak_cloth",
+        "cells": 6,
+        "stock": [
+          "@skin",
+          "@mat",
+          "@cord"
+        ],
+        "base": "cape",
+        "variants": [
+          {
+            "name": "cape"
+          },
+          {
+            "name": "full_cloak",
+            "cells": 9,
+            "mass": 1.5,
+            "params": {
+              "cover": 1.5
+            }
+          },
+          {
+            "name": "half_cape",
+            "cells": 3,
+            "mass": 0.5,
+            "params": {
+              "cover": 0.5
+            }
+          },
+          {
+            "name": "split_cape",
+            "params": {
+              "cover": 0.85
+            }
+          },
+          {
+            "name": "ragged_cape",
+            "cells": 5,
+            "mass": 0.8,
+            "params": {
+              "cover": 0.75
+            }
+          }
+        ]
+      },
+      "axes": {
+        "cloak_length": {
+          "min": 40,
+          "max": 130,
+          "unit": "cm",
+          "default": 90,
+          "step": 5,
+          "scales": true
+        },
+        "flare": {
+          "min": 30,
+          "max": 120,
+          "unit": "cm",
+          "default": 60,
+          "step": 5,
+          "scales": true
+        }
+      }
+    },
+    "K": {
+      "name": "cloak_clasp",
+      "forms": [
+        "ingot",
+        "nugget",
+        "@gem",
+        "@board",
+        "@cord"
+      ],
+      "litres": 0.015,
+      "layer": 1
+    },
+    "L": {
+      "name": "cloak_lining",
+      "forms": [
+        "@loose",
+        "@cord",
+        "@mat",
+        "@skin"
+      ],
+      "litres": 0.08,
+      "layer": 2,
+      "traits": [
+        "stuffing"
+      ]
+    },
+    "A": {
+      "name": "cloak_accent",
+      "forms": [
+        "@cord",
+        "@skin",
+        "nugget",
+        "ingot",
+        "@gem"
+      ],
+      "litres": 0.006,
+      "layer": 3
+    }
+  },
+  "patterns": [
+    [
+      "C",
+      "K"
+    ],
+    [
+      "C",
+      "K",
+      "L"
+    ],
+    [
+      "C",
+      "K",
+      "A"
+    ],
+    [
+      "C",
+      "K",
+      "L",
+      "A"
+    ]
+  ],
+  "defaults": {
+    "C": "feedback:leather",
+    "K": "feedback:wrought_iron"
+  },
+  "vanilla": {}
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "feedback:item/modular/grey/part_rubber_gasket",
+    "layer1": "feedback:item/modular/grey/xp_crystal",
+    "layer2": "feedback:item/modular/grey/xp_crystal"
+  }
+}

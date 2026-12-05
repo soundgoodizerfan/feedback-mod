@@ -137,51 +137,16 @@ public class FItems {
                     new io.github.soundgoodizerfan.feedback.item.Tongs(Feedback.id("wrought_iron"), Feedback.id("wood")))),
                     new Item.Properties());
 
-    /** Combat gear curios (bracer slot, belt slot, back slot), baked from materials by {@code GearRecipe}. A blank one does nothing. */
+    /** The deflector bracer: not yet a modular bracer shell (it waits on the attunement element pairs). Worn in the Curios bracer slot. */
     public static final DeferredItem<io.github.soundgoodizerfan.feedback.combat.gear.GearItem>
-            BRACER = ITEMS.registerItem("bracer",
-                    props -> new io.github.soundgoodizerfan.feedback.combat.gear.GearItem(props, io.github.soundgoodizerfan.feedback.combat.gear.GearKind.BRACER),
-                    new Item.Properties()),
-            SASH = ITEMS.registerItem("sash",
-                    props -> new io.github.soundgoodizerfan.feedback.combat.gear.GearItem(props, io.github.soundgoodizerfan.feedback.combat.gear.GearKind.SASH),
-                    new Item.Properties()),
-            FEEDBACKER = ITEMS.registerItem("feedbacker",
-                    props -> new io.github.soundgoodizerfan.feedback.combat.gear.GearItem(props.durability(400)
-                            // Default components, so a bare /give is the same gauntlet the recipe makes.
-                            .component(FDataComponents.GEAR.get(), new io.github.soundgoodizerfan.feedback.combat.gear.GearStats(
-                                    Feedback.id("tempered_steel"), Feedback.id("leather"), 1.43f, 0.29f, 0f, 0f, 0f, 0f))
-                            .component(FDataComponents.GRANTS.get(), java.util.List.of(
-                                    io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning.PUNCH_PROJECTILES)),
-                            io.github.soundgoodizerfan.feedback.combat.gear.GearKind.BRACER),
-                    new Item.Properties()),
-            KNUCKLEBLASTER = ITEMS.registerItem("knuckleblaster",
-                    props -> new io.github.soundgoodizerfan.feedback.combat.gear.GearItem(props.durability(500)
-                            .component(FDataComponents.GEAR.get(), new io.github.soundgoodizerfan.feedback.combat.gear.GearStats(
-                                    Feedback.id("tempered_steel"), Feedback.id("leather"), 0f, 0.5f, 0f, 0f, 0f, 0f))
-                            .component(FDataComponents.GRANTS.get(), java.util.List.of(
-                                    io.github.soundgoodizerfan.feedback.combat.punch.PunchTuning.HEAVY_PUNCH)),
-                            io.github.soundgoodizerfan.feedback.combat.gear.GearKind.BRACER),
-                    new Item.Properties()),
-            WHIPLASH = ITEMS.registerItem("whiplash",
-                    props -> new io.github.soundgoodizerfan.feedback.combat.gear.GearItem(props.durability(500)
-                            .component(FDataComponents.GEAR.get(), new io.github.soundgoodizerfan.feedback.combat.gear.GearStats(
-                                    Feedback.id("wrought_iron"), Feedback.id("wrought_iron"), 0f, 0f, 0f, 0f, 0f, 0f))
-                            .component(FDataComponents.GRANTS.get(), java.util.List.of(
-                                    io.github.soundgoodizerfan.feedback.combat.whip.WhipTuning.WHIPLASH)),
-                            io.github.soundgoodizerfan.feedback.combat.gear.GearKind.BRACER),
-                    new Item.Properties()),
             DEFLECTOR_BRACER = ITEMS.registerItem("deflector_bracer",
                     props -> new io.github.soundgoodizerfan.feedback.combat.gear.GearItem(props.durability(400)
                             // The shell decides whether it deflects (attunement capacity); a bare /give is a leather-strapped shell of tempered steel, which holds
                             // magic and so turns none: the recipe's own stats name the shell that does.
                             .component(FDataComponents.GEAR.get(), new io.github.soundgoodizerfan.feedback.combat.gear.GearStats(
-                                    Feedback.id("tempered_steel"), Feedback.id("leather"), 0f, 0.2f, 0f, 0f, 0f, 0f))
+                                    Feedback.id("tempered_steel"), Feedback.id("leather"), 0f, 0.2f))
                             .component(FDataComponents.GRANTS.get(), java.util.List.of(
-                                    io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning.MAGIC_DEFLECT)),
-                            io.github.soundgoodizerfan.feedback.combat.gear.GearKind.BRACER),
-                    new Item.Properties()),
-            BACK_PIECE = ITEMS.registerItem("back_piece",
-                    props -> new io.github.soundgoodizerfan.feedback.combat.gear.GearItem(props, io.github.soundgoodizerfan.feedback.combat.gear.GearKind.BACK),
+                                    io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning.MAGIC_DEFLECT))),
                     new Item.Properties());
 
     /**

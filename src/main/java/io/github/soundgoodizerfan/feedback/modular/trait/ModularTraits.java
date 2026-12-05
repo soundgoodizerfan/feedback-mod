@@ -13,6 +13,7 @@ import java.util.Optional;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.combat.StrikeSource;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularArmor;
+import io.github.soundgoodizerfan.feedback.modular.item.ModularCurio;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularGlove;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
@@ -568,17 +569,18 @@ public final class ModularTraits {
                     out.add(new Worn(id, a.trait(), a.params(), piece, slot));
             }
         }
-        // A glove is worn in the Curios hands slot; its addons (a vambrace) count with the armour, after it.
+        // Gloves and modular curios are worn in Curios slots; their traits (a vambrace bracer) count with the armour, after it.
         if (entity instanceof Player player)
-            top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player)
-                    .flatMap(inv -> inv.findFirstCurio(s -> s.getItem() instanceof ModularGlove)).ifPresent(found -> {
-                        ItemStack glove = found.stack();
-                        for (Active a : actives(glove)) {
+            top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player).ifPresent(inv -> inv
+                    .findCurios(s -> (s.getItem() instanceof ModularGlove || s.getItem() instanceof ModularCurio) && !ModularStacks.broken(s))
+                    .forEach(found -> {
+                        ItemStack curio = found.stack();
+                        for (Active a : actives(curio)) {
                             String id = idOf(a.trait());
                             if (id != null && out.stream().noneMatch(w -> w.id().equals(id)))
-                                out.add(new Worn(id, a.trait(), a.params(), glove, EquipmentSlot.MAINHAND));
+                                out.add(new Worn(id, a.trait(), a.params(), curio, EquipmentSlot.MAINHAND));
                         }
-                    });
+                    }));
         return out;
     }
 

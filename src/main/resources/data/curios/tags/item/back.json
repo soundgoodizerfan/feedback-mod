@@ -1,7 +1,9 @@
 {
   "replace": false,
   "values": [
-    "feedback:back_piece",
-    "feedback:backpack"
+    "feedback:backpack",
+    "feedback:back_plate",
+    "feedback:quiver",
+    "feedback:back_ornament"
   ]
 }
