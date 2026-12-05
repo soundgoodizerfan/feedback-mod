@@ -173,35 +173,85 @@ public final class GunPreview {
 
     private static net.minecraft.client.player.RemotePlayer mannequin;
 
-    /** Puts {@code stack} on the mannequin (the player's own skin, nothing else worn) so it draws as it looks worn; false if there is no world to hold one. */
-    private static boolean dress(ItemStack stack, ModularType type) {
+    /**
+     * How the camera frames the mannequin: the height up the body it centres on, in blocks, the entity's scale as a share of
+     * the box, and whether it starts turned to show the back.
+     */
+    private record Framing(float height, float scale, boolean behind) {
+        static final Framing WHOLE = new Framing(0.9f, 0.5f, false);
+
+        static Framing of(String slot) {
+            return switch (slot) {
+                case "head", "face" -> new Framing(1.65f, 1.1f, false);
+                case "necklace" -> new Framing(1.3f, 0.95f, false);
+                case "back" -> new Framing(1.15f, 0.7f, true);
+                case "body" -> new Framing(0.9f, 0.55f, true);
+                default -> new Framing(0.85f, 0.85f, false); // belt, bracer, bracelet, hands, ring, charm
+            };
+        }
+    }
+
+    /** The stack the mannequin was last dressed in as a curio, so each change of dress is logged once. */
+    private static ItemStack loggedCurio = ItemStack.EMPTY;
+
+    /**
+     * Puts {@code stack} on the mannequin (the player's own skin, nothing else worn) as armour or in a curio slot it fits, so it
+     * draws as it looks worn; null if it has no worn model or there is no world to hold a mannequin.
+     */
+    private static Framing dress(ItemStack stack, ModularType type) {
         var mc = net.minecraft.client.Minecraft.getInstance();
         if (mc.level == null || mc.player == null)
-            return false;
+            return null;
+        boolean armour = type.family() == ModularType.Family.ARMOUR;
+        if (!armour && top.theillusivec4.curios.api.client.CuriosRendererRegistry.getRenderer(stack.getItem()).isEmpty())
+            return null;
         if (mannequin == null || mannequin.level() != mc.level)
             mannequin = new net.minecraft.client.player.RemotePlayer(mc.level, mc.player.getGameProfile());
         for (net.minecraft.world.entity.EquipmentSlot s : net.minecraft.world.entity.EquipmentSlot.values())
-            mannequin.setItemSlot(s, s == type.slot().equipment() ? stack : ItemStack.EMPTY);
-        return true;
+            mannequin.setItemSlot(s, armour && s == type.slot().equipment() ? stack : ItemStack.EMPTY);
+        var curios = top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(mannequin).orElse(null);
+        String slot = armour || curios == null ? null
+                : top.theillusivec4.curios.api.CuriosApi.getItemStackSlots(stack, mannequin).keySet().stream()
+                        .filter(curios.getCurios()::containsKey).sorted().findFirst().orElse(null);
+        if (curios != null)
+            curios.getCurios().forEach((id, handler) -> {
+                for (int i = 0; i < handler.getStacks().getSlots(); i++) {
+                    ItemStack worn = id.equals(slot) && i == 0 ? stack : ItemStack.EMPTY;
+                    if (handler.getStacks().getStackInSlot(i) != worn)
+                        handler.getStacks().setStackInSlot(i, worn);
+                }
+            });
+        if (armour)
+            return Framing.WHOLE;
+        if (loggedCurio != stack) {
+            loggedCurio = stack;
+            io.github.soundgoodizerfan.feedback.Feedback.LOGGER.info("preview mannequin: {} in curio slot {} (inventory {})",
+                    stack.getItem(), slot, curios != null);
+        }
+        return slot == null ? null : Framing.of(slot);
     }
 
     /**
      * {@code stack} drawn centred on (cx, cy) filling about {@code size} pixels, turned by yaw and pitch, at depth z. A gun
-     * is its own mesh, bare of hands; anything else goes through the item renderer (a slab of tinted layers).
+     * is its own mesh, bare of hands; armour and anything with a worn curio model is shown worn on a mannequin; anything else
+     * goes through the item renderer (a slab of tinted layers).
      */
     public static void drawStack(GuiGraphics g, ItemStack stack, float cx, float cy, float size, float yaw, float pitch, float z) {
         if (stack.isEmpty())
             return;
         ModularDesign design = ModularStacks.design(stack);
         ModularType type = design == null ? null : ModularTypes.known(design.type());
-        if (type != null && type.family() == ModularType.Family.ARMOUR && dress(stack, type)) {
+        Framing framing = type == null ? null : dress(stack, type);
+        if (framing != null) {
+            var turn = new org.joml.Quaternionf().rotationZ((float) Math.PI)
+                    .rotateY((float) Math.toRadians(yaw - 90f + (framing.behind() ? 180f : 0f))).rotateX((float) Math.toRadians(-pitch));
+            // The vanilla call places the entity's feet at (cx, cy) moved by this vector: undoing the turned height pivots on the framed spot.
+            var offset = turn.transform(new org.joml.Vector3f(0f, framing.height(), 0f)).negate();
             // The vanilla call scales its translate vector by the entity scale, so depth goes in the pose (it adds 50 itself).
             g.pose().pushPose();
             g.pose().translate(0f, 0f, z - 50f);
-            net.minecraft.client.gui.screens.inventory.InventoryScreen.renderEntityInInventory(g, cx, cy + size * 0.45f, size * 0.5f,
-                    new org.joml.Vector3f(0f, 0f, 0f), new org.joml.Quaternionf().rotationZ((float) Math.PI)
-                            .rotateY((float) Math.toRadians(yaw - 90f)).rotateX((float) Math.toRadians(-pitch)),
-                    null, mannequin);
+            net.minecraft.client.gui.screens.inventory.InventoryScreen.renderEntityInInventory(g, cx, cy, size * framing.scale(),
+                    offset, turn, null, mannequin);
             g.flush();
             g.pose().popPose();
             return;
