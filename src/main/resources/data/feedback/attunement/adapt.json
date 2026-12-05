@@ -1,0 +1,73 @@
+{
+  "element": "brine",
+  "aspect": "water",
+  "stages": 2,
+  "target": 0.35,
+  "band": 0.1,
+  "roles": {
+    "plate": {
+      "kind": "worn_adapt"
+    },
+    "lining": {
+      "kind": "worn_adapt"
+    },
+    "studs": {
+      "kind": "worn_adapt"
+    },
+    "shell": {
+      "kind": "worn_adapt"
+    },
+    "hard_liner": {
+      "kind": "worn_adapt"
+    },
+    "strap": {
+      "kind": "worn_adapt"
+    },
+    "pack_frame": {
+      "kind": "worn_adapt"
+    },
+    "hip_belt": {
+      "kind": "worn_adapt"
+    },
+    "buckle": {
+      "kind": "worn_adapt"
+    },
+    "face": {
+      "kind": "worn_adapt"
+    }
+  },
+  "mirror": {
+    "plate": {
+      "kind": "worn_aloof"
+    },
+    "lining": {
+      "kind": "worn_aloof"
+    },
+    "studs": {
+      "kind": "worn_aloof"
+    },
+    "shell": {
+      "kind": "worn_aloof"
+    },
+    "hard_liner": {
+      "kind": "worn_aloof"
+    },
+    "strap": {
+      "kind": "worn_aloof"
+    },
+    "pack_frame": {
+      "kind": "worn_aloof"
+    },
+    "hip_belt": {
+      "kind": "worn_aloof"
+    },
+    "buckle": {
+      "kind": "worn_aloof"
+    },
+    "face": {
+      "kind": "worn_aloof"
+    }
+  },
+  "books": [],
+  "offering": "toughness"
+}

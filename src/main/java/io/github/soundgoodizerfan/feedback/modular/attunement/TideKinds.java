@@ -40,7 +40,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * The runtime kinds of the Tide effect: the three that read fluid drag.
  * {@code seal} (a helmet part: breath lasts), {@code stride} (a boot part: the wearer wades with less drag) and
  * {@code affinity} (a tool head in the main hand: digging under water is not slowed) are each a transient attribute
- * modifier, put on or taken off while the attuned part is where it counts. The thrust-against-drag side is not built.
+ * modifier, put on or taken off while the attuned part is where it counts. {@code wade_drag}, {@code balk} and {@code dry_blow} are the water-refusing flips.
  */
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class TideKinds {
@@ -55,6 +55,11 @@ public final class TideKinds {
     private static final ResourceLocation SEAL = id("tide_seal");
     private static final ResourceLocation STRIDE = id("tide_stride");
     private static final ResourceLocation AFFINITY = id("tide_affinity");
+    private static final ResourceLocation WADE = id("tide_wade_drag");
+    /** Share of walking speed a level of wade_drag takes while the wearer is in water, and the least submerged mining a level of balk leaves. [OPEN] until played */
+    private static final double WADE_DRAG_PER_LEVEL = 0.12, BALK_PER_LEVEL = 0.1, BALK_LEAST = -0.15;
+    /** Ticks of burning a level of dry_blow adds to a target already alight: the blow keeps water from it. [OPEN] until played */
+    private static final int KEEP_FIRE_TICKS_PER_LEVEL = 60;
 
     /** Extra damage per level of douse against a target that water hurts. [OPEN] until played */
     private static final float DOUSE_DAMAGE_PER_LEVEL = 3f;
@@ -78,6 +83,12 @@ public final class TideKinds {
         AttunementKinds.onStrike("dry_round", (event, a) -> {
             if (!event.getEntity().isInWater())
                 event.setAmount(event.getAmount() * Math.max(0f, 1f - a.level() * DRY_LOSS_PER_LEVEL));
+        });
+        // Oleum on a head: the blow beads water off what it strikes, so a fire on it burns on.
+        AttunementKinds.onStrike("dry_blow", (event, a) -> {
+            LivingEntity target = event.getEntity();
+            if (target.isOnFire() && !target.isInWaterOrRain())
+                target.setRemainingFireTicks(target.getRemainingFireTicks() + a.level() * KEEP_FIRE_TICKS_PER_LEVEL);
         });
         AttunementKinds.onStrike("douse", (event, a) -> {
             LivingEntity target = event.getEntity();
@@ -119,8 +130,15 @@ public final class TideKinds {
         AttributeInstance instance = player.getAttribute(attribute);
         if (instance == null)
             return;
-        if (amount > 0)
-            instance.addOrUpdateTransientModifier(new AttributeModifier(id, amount, AttributeModifier.Operation.ADD_VALUE));
+        sync(player, attribute, id, amount, AttributeModifier.Operation.ADD_VALUE);
+    }
+
+    static void sync(Player player, Holder<Attribute> attribute, ResourceLocation id, double amount, AttributeModifier.Operation operation) {
+        AttributeInstance instance = player.getAttribute(attribute);
+        if (instance == null)
+            return;
+        if (amount != 0)
+            instance.addOrUpdateTransientModifier(new AttributeModifier(id, amount, operation));
         else if (instance.hasModifier(id))
             instance.removeModifier(id);
     }
@@ -132,9 +150,20 @@ public final class TideKinds {
             return;
         sync(player, Attributes.OXYGEN_BONUS, SEAL, level(player.getItemBySlot(EquipmentSlot.HEAD), "seal") * SEAL_PER_LEVEL);
         sync(player, Attributes.WATER_MOVEMENT_EFFICIENCY, STRIDE, level(player.getItemBySlot(EquipmentSlot.FEET), "stride") * STRIDE_PER_LEVEL);
-        sync(player, Attributes.SUBMERGED_MINING_SPEED, AFFINITY, level(player.getMainHandItem(), "affinity") * AFFINITY_PER_LEVEL);
-        if (player.isOnFire() && level(player.getMainHandItem(), "douse") + level(io.github.soundgoodizerfan.feedback.modular.part.ModularBackpack.wornStack(player), "douse") > 0)
-            player.clearFire();
+        // Oleum's balk and dry_blow are the flip: a part that refuses water works worse under it. A head's douse is at home in it as affinity is.
+        ItemStack held = player.getMainHandItem();
+        double mining = (level(held, "affinity") + level(held, "douse")) * AFFINITY_PER_LEVEL
+                - (level(held, "balk") + level(held, "dry_blow")) * BALK_PER_LEVEL;
+        sync(player, Attributes.SUBMERGED_MINING_SPEED, AFFINITY, Math.max(BALK_LEAST, mining));
+        sync(player, Attributes.MOVEMENT_SPEED, WADE, player.isInWater()
+                ? -level(player.getItemBySlot(EquipmentSlot.FEET), "wade_drag") * WADE_DRAG_PER_LEVEL : 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        if (player.isOnFire()) {
+            int douse = level(held, "douse");
+            for (ItemStack worn : GearKinds.worn(player))
+                douse += level(worn, "douse");
+            if (douse > 0)
+                player.clearFire();
+        }
     }
 
     /** Cold on boots (chill_attacker on the plate or body of a boot): lava source under the wearer's feet cools to obsidian, which runs again soon after. */

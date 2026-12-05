@@ -71,6 +71,10 @@ public final class MachineKinds {
         shape("channel", "WindingDrop", -0.15f, "BurstAmps", 0.2f);
         shape("douse", "Heat", -0.2f);
         shape("affinity", "Load", -0.15f);
+        shape("balk", "Load", 0.15f);
+        // Glass that takes water in leaks its charge faster (seal's flip).
+        shape("weep", "Leak", 0.2f, "Seep", 0.2f);
+        shape("dry_blow", "Heat", 0.2f);
         shape("glow", "Amps", -0.15f);
         shape("dim", "Burnout", 0.15f);
         shape("draw", "Range", 0.2f);

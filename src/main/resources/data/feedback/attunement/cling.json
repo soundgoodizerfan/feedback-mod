@@ -61,6 +61,12 @@
     },
     "die": {
       "kind": "stick"
+    },
+    "flywheel_disc": {
+      "kind": "stick"
+    },
+    "centrifuge_rotor": {
+      "kind": "stick"
     }
   },
   "mirror": {
@@ -122,6 +128,9 @@
       "kind": "slick"
     },
     "die": {
+      "kind": "slick"
+    },
+    "cleat": {
       "kind": "slick"
     }
   },

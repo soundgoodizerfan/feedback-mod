@@ -113,6 +113,10 @@ public final class RestKinds {
             player.clearFire();
             player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, DOUSE_FIRE_TICKS * (douse + cool)));
         }
+        // Oleum's bed keeps water out of you: waking, you hold your breath a long while.
+        int dry = lv(bed, "bed_dry");
+        if (dry > 0)
+            player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, DOUSE_FIRE_TICKS * dry));
         int charge = lv(bed, "bed_charge") - lv(bed, "bed_ground");
         if (charge != 0) {
             for (ItemStack carried : player.getInventory().items)

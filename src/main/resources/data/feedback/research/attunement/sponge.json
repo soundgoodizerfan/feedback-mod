@@ -1,0 +1,74 @@
+{
+  "title": "Soaking it up",
+  "concepts": {
+    "puddle": {
+      "label": "Puddle",
+      "traits": [
+        "wet",
+        "flat"
+      ]
+    },
+    "cloth": {
+      "label": "Cloth",
+      "traits": [
+        "flat",
+        "soak"
+      ]
+    },
+    "sponge": {
+      "label": "Sponge",
+      "traits": [
+        "soak",
+        "hollow"
+      ]
+    },
+    "pore": {
+      "label": "Pore",
+      "traits": [
+        "hollow",
+        "dry"
+      ]
+    },
+    "bone": {
+      "label": "Bone",
+      "traits": [
+        "dry",
+        "hard"
+      ]
+    },
+    "rain": {
+      "label": "Rain",
+      "traits": [
+        "wet",
+        "down"
+      ]
+    },
+    "drip": {
+      "label": "Drip",
+      "traits": [
+        "down",
+        "soak"
+      ]
+    },
+    "wring": {
+      "label": "Wring",
+      "traits": [
+        "hard",
+        "hollow"
+      ]
+    }
+  },
+  "start": "puddle",
+  "goal": "sponge",
+  "replay": [
+    "A cloth laid in a puddle drinks it. A sponge is only a cloth full of holes.",
+    "The part drinks the water it touches."
+  ],
+  "question": "What does a sponge rite make a part do?",
+  "options": [
+    "Drink the water it touches",
+    "Make water",
+    "Freeze water"
+  ],
+  "answer": 0
+}

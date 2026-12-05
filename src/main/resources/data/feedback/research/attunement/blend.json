@@ -1,0 +1,74 @@
+{
+  "title": "Mixing what is in the cup",
+  "concepts": {
+    "cup": {
+      "label": "Cup",
+      "traits": [
+        "kept",
+        "mix"
+      ]
+    },
+    "stir": {
+      "label": "Stir",
+      "traits": [
+        "mix",
+        "flow"
+      ]
+    },
+    "swirl": {
+      "label": "Swirl",
+      "traits": [
+        "flow",
+        "spread"
+      ]
+    },
+    "stream": {
+      "label": "Stream",
+      "traits": [
+        "spread",
+        "share"
+      ]
+    },
+    "vial": {
+      "label": "Vial",
+      "traits": [
+        "share",
+        "give"
+      ]
+    },
+    "dose": {
+      "label": "Dose",
+      "traits": [
+        "give",
+        "kept"
+      ]
+    },
+    "pour": {
+      "label": "Pour",
+      "traits": [
+        "flow",
+        "share"
+      ]
+    },
+    "dregs": {
+      "label": "Dregs",
+      "traits": [
+        "kept",
+        "spread"
+      ]
+    }
+  },
+  "start": "cup",
+  "goal": "dose",
+  "replay": [
+    "Two cups poured together swirl into one. Whatever one carried, the other now carries a share.",
+    "The part passes a potion on."
+  ],
+  "question": "What does a blend rite do with a potion effect?",
+  "options": [
+    "Passes it on",
+    "Makes it permanent",
+    "Turns it to water"
+  ],
+  "answer": 0
+}
