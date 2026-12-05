@@ -956,10 +956,14 @@ public final class ModularTuning {
     public static final int ATTUNE_OVER_PER_FLAW = 10, ATTUNE_WRITE_OVER = 20;
     /** Share of a written level that crosses to a touching part when both carry the element perfectly. */
     public static final float ATTUNE_LEAK_SHARE = 0.5f;
-    /** The band a derived capacity is held to, and the capacity a part tooltip lists without Shift. */
+    /** The capacity a school draws on from a source it only half uses and the bottom of the offering scale, the most a side holds, and the capacity a part tooltip lists without Shift. */
     public static final int ATTUNE_DERIVED_MIN = 10, ATTUNE_DERIVED_MAX = 55, ATTUNE_LISTED = 35;
-    /** What a side holds at the middle of its pair, and what a full lean adds or takes. */
+    /** What a side holds at the middle of its pair, and what a full lean toward it adds (a full lean away takes all the middle). */
     public static final float ATTUNE_CAP_MIDDLE = 25f, ATTUNE_CAP_SPAN = 30f;
+    /** The grain at which a part acts a level higher (with it) or lower (against it) than written. */
+    public static final float ATTUNE_GRAIN_WITH = 0.5f;
+    /** What a full grain adds to or takes off the writing band and the experience a session costs, as shares; and the share of write headroom a full grain against takes. */
+    public static final float ATTUNE_GRAIN_BAND = 0.5f, ATTUNE_GRAIN_COST = 0.25f, ATTUNE_HEADROOM_LOSS = 0.5f;
     /** Mana figures of a material that leans nowhere, and what leaning fully on every pair adds. */
     public static final float MANA_DERIVED_BASE = 10f, MANA_DERIVED_SPAN = 40f;
     /** The experience level a material wholly Thelema's stores to. */

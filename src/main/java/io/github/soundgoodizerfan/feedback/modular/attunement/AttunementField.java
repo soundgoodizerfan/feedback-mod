@@ -43,13 +43,16 @@ public final class AttunementField {
     /**
      * One part resolved.
      *
-     * @param acting   each effect's acting level on the part, signed (negative on the mirror side), never 0.
+     * @param acting   each effect's acting level on the part, signed (negative on the mirror side), never 0: the written level after leak and
+     *                 cancel, moved one by the part's grain.
+     * @param grain    per effect, +1 where the part is with the grain (the level is a step higher), -1 where it is against it (a step lower, never
+     *                 under 1), 0 where it is neither.
      * @param load     load per element side ({@link #side}), after cancel.
      * @param overload flaws from load past capacity.
      */
-    public record Resolved(Map<Attunements.Effect, Integer> acting, int[] load, int overload) {
+    public record Resolved(Map<Attunements.Effect, Integer> acting, Map<Attunements.Effect, Integer> grain, int[] load, int overload) {
 
-        static final Resolved NONE = new Resolved(Map.of(), new int[AttunementElement.values().length * 2], 0);
+        static final Resolved NONE = new Resolved(Map.of(), Map.of(), new int[AttunementElement.values().length * 2], 0);
 
         /** Flaws this adds to the part in a role of this name and class: overload, plus each behaviour's flaw times its acting level. */
         public int flaw(String role, String cls) {
@@ -213,9 +216,16 @@ public final class AttunementField {
             load[plus] -= drop;
             load[minus] -= drop;
         }
-        Map<Attunements.Effect, Integer> acting = new LinkedHashMap<>();
-        combined.forEach((effect, level) -> acting.put(effect, !opposed[effect.element().ordinal()] ? level
-                : Integer.signum(level) * Math.max(1, Math.round(Math.abs(level) * ModularTuning.ATTUNE_CANCEL_LEVEL))));
+        Map<Attunements.Effect, Integer> acting = new LinkedHashMap<>(), moved = new LinkedHashMap<>();
+        combined.forEach((effect, level) -> {
+            int held = !opposed[effect.element().ordinal()] ? Math.abs(level)
+                    : Math.max(1, Math.round(Math.abs(level) * ModularTuning.ATTUNE_CANCEL_LEVEL));
+            // Grain moves the level last: a part that takes the side gladly acts one higher, one that resists acts one lower.
+            float grain = grain(material, effect.element(), level < 0, materials);
+            int way = grain >= ModularTuning.ATTUNE_GRAIN_WITH ? 1 : grain <= -ModularTuning.ATTUNE_GRAIN_WITH ? -1 : 0;
+            acting.put(effect, Integer.signum(level) * Math.max(1, held + way));
+            moved.put(effect, way);
+        });
         int overload = 0;
         for (AttunementElement element : AttunementElement.values())
             for (boolean mirror : new boolean[] {false, true}) {
@@ -223,7 +233,7 @@ public final class AttunementField {
                 if (over > 0)
                     overload += (over + ModularTuning.ATTUNE_OVER_PER_FLAW - 1) / ModularTuning.ATTUNE_OVER_PER_FLAW;
             }
-        return new Resolved(acting, load, overload);
+        return new Resolved(acting, moved, load, overload);
     }
 
     // --- writing ----------------------------------------------------------------------------------
@@ -238,7 +248,7 @@ public final class AttunementField {
         int sign = Integer.signum(signed);
         if (sign != 0 && !effect.writes(sign < 0))
             return 0;
-        int limit = capacity(material, effect.element(), sign < 0, materials) + headroom;
+        int limit = capacity(material, effect.element(), sign < 0, materials) + headroom(material, effect.element(), sign < 0, materials, headroom);
         Map<Attunements.Effect, Integer> held = written(attuned);
         for (int level = Math.min(Math.abs(signed), ModularTuning.riteCeiling()); level > 0; level--) {
             held.put(effect, sign * level);
@@ -246,6 +256,17 @@ public final class AttunementField {
                 return sign * level;
         }
         return 0;
+    }
+
+    /**
+     * {@code headroom} as a part of {@code material} gets it on one side: all of it at grain 0 or with the grain, falling linearly to half
+     * at grain -1, none where the pair is null.
+     */
+    public static int headroom(Material material, AttunementElement element, boolean mirror, Map<ResourceLocation, Material> materials, int headroom) {
+        if (isNull(material, element, materials))
+            return 0;
+        float grain = grain(material, element, mirror, materials);
+        return grain >= 0f ? headroom : Math.round(headroom * (1f + ModularTuning.ATTUNE_HEADROOM_LOSS * grain));
     }
 
     /** Whether level 1 of either side of {@code effect} can be written on a part holding {@code attuned}. */
@@ -262,7 +283,36 @@ public final class AttunementField {
      * remainder at this material's derived figure; else the figure derived from its properties.
      */
     public static int capacity(Material material, AttunementElement element, boolean mirror, Map<ResourceLocation, Material> materials) {
-        return material.nullElements().contains(element) ? 0 : side(lean(material, element, materials), mirror);
+        return isNull(material, element, materials) ? 0 : side(lean(material, element, materials), mirror);
+    }
+
+    /**
+     * Whether {@code material} takes no part in a pair: its file says so, or its composition's null constituents (one level deep) hold
+     * more than half of it.
+     */
+    public static boolean isNull(Material material, AttunementElement element, Map<ResourceLocation, Material> materials) {
+        if (material.nullElements().contains(element))
+            return true;
+        Map<ResourceLocation, Float> composition = material.composition();
+        if (composition.isEmpty())
+            return false;
+        float total = 0f;
+        for (float share : composition.values())
+            total += share;
+        float scale = total > 1f ? 1f / total : 1f;
+        float nulled = 0f;
+        for (Map.Entry<ResourceLocation, Float> e : composition.entrySet()) {
+            Material part = materials.get(e.getKey());
+            if (part != null && part.nullElements().contains(element))
+                nulled += e.getValue() * scale;
+        }
+        return nulled > 0.5f;
+    }
+
+    /** What a part of {@code material} leans toward one side of an element: its lean, sign flipped for the mirror side. Above 0 is with the grain, below 0 against it. */
+    public static float grain(Material material, AttunementElement element, boolean mirror, Map<ResourceLocation, Material> materials) {
+        float lean = lean(material, element, materials);
+        return mirror ? -lean : lean;
     }
 
     /**
@@ -272,7 +322,7 @@ public final class AttunementField {
      * properties. A null element has no lean and reads 0.
      */
     public static float lean(Material material, AttunementElement element, Map<ResourceLocation, Material> materials) {
-        if (material.nullElements().contains(element))
+        if (isNull(material, element, materials))
             return 0f;
         Map<ResourceLocation, Float> composition = material.composition();
         if (!material.attuningElements().containsKey(element)
@@ -309,10 +359,15 @@ public final class AttunementField {
         return m.nullElements().contains(element) ? 0 : side(ownLean(m, element), mirror);
     }
 
-    /** What a lean holds of one side: the middle's figure, raised toward its own side and lowered toward the other. */
+    /**
+     * What a lean holds of one side: the middle's figure raised by the span toward the favoured side (to {@code ATTUNE_DERIVED_MAX} at
+     * most), and on the opposed half falling linearly from the middle to nothing at the full opposite lean.
+     */
     private static int side(float lean, boolean mirror) {
-        int held = Math.round(ModularTuning.ATTUNE_CAP_MIDDLE + ModularTuning.ATTUNE_CAP_SPAN * (mirror ? -lean : lean));
-        return Math.max(ModularTuning.ATTUNE_DERIVED_MIN, Math.min(ModularTuning.ATTUNE_DERIVED_MAX, held));
+        float grain = mirror ? -lean : lean;
+        float held = grain >= 0f ? ModularTuning.ATTUNE_CAP_MIDDLE + ModularTuning.ATTUNE_CAP_SPAN * grain
+                : ModularTuning.ATTUNE_CAP_MIDDLE * (1f + grain);
+        return Math.max(0, Math.min(ModularTuning.ATTUNE_DERIVED_MAX, Math.round(held)));
     }
 
     /**
