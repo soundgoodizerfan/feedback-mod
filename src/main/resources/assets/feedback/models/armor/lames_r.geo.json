@@ -1,0 +1,101 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.lames_r",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "right_arm",
+     "pivot": [
+      -5,
+      22,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -9.02,
+        23.23,
+        -3.77
+       ],
+       "size": [
+        6.04,
+        2.29,
+        7.54
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "tone": 1.1,
+       "accent": "hem",
+       "surface": "plate",
+       "hand": "x_lames_r_0",
+       "grow": 0.02,
+       "texels": [
+        5,
+        2,
+        6
+       ]
+      },
+      {
+       "origin": [
+        -9.75,
+        21,
+        -3.5
+       ],
+       "size": [
+        5.5,
+        2.25,
+        7
+       ],
+       "uv": [
+        22,
+        0
+       ],
+       "accent": "hem",
+       "surface": "plate",
+       "hand": "x_lames_r_1",
+       "grow": 0.0,
+       "texels": [
+        4,
+        2,
+        6
+       ]
+      },
+      {
+       "origin": [
+        -10.25,
+        18.75,
+        -3.25
+       ],
+       "size": [
+        4.5,
+        2.25,
+        6.5
+       ],
+       "uv": [
+        0,
+        15
+       ],
+       "tone": 0.9,
+       "accent": "hem",
+       "surface": "plate",
+       "hand": "x_lames_r_2",
+       "grow": 0.0,
+       "texels": [
+        4,
+        2,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

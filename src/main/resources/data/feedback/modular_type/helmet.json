@@ -34,6 +34,9 @@
         "armour",
         "mass"
       ],
+      "A": [
+        "mass"
+      ],
       "T": [
         "armour",
         "durability"
@@ -345,6 +348,18 @@
       "traits": [
         "strength>=strong"
       ]
+    },
+    "A": {
+      "name": "accent",
+      "forms": [
+        "@cord",
+        "@skin",
+        "nugget",
+        "ingot"
+      ],
+      "litres": 0.006,
+      "layer": 3,
+      "traits": []
     }
   },
   "patterns": [

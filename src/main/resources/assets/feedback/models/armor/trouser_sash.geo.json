@@ -1,0 +1,50 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.trouser_sash",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.02,
+        11.48,
+        -3.02
+       ],
+       "size": [
+        10.04,
+        2.79,
+        6.04
+       ],
+       "uv": [
+        18,
+        0
+       ],
+       "tone": 0.85,
+       "accent": "all",
+       "surface": "cloth",
+       "hand": "x_trouser_sash_0",
+       "grow": 0.02,
+       "texels": [
+        8,
+        2,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

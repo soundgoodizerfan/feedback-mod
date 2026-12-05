@@ -1,0 +1,100 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.tabard_panel",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.27,
+        12.48,
+        -3.77
+       ],
+       "size": [
+        6.54,
+        12.79,
+        0.79
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "tone": 1.05,
+       "accent": "frame",
+       "surface": "cloth",
+       "hand": "x_tabard_panel_0",
+       "grow": 0.02,
+       "texels": [
+        5,
+        10,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -3.25,
+        12.5,
+        3
+       ],
+       "size": [
+        6.5,
+        12.75,
+        0.75
+       ],
+       "uv": [
+        12,
+        0
+       ],
+       "accent": "frame",
+       "surface": "cloth",
+       "hand": "x_tabard_panel_1",
+       "grow": 0.0,
+       "texels": [
+        5,
+        10,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -1.25,
+        18,
+        -4
+       ],
+       "size": [
+        2.5,
+        2.5,
+        0.25
+       ],
+       "uv": [
+        0,
+        11
+       ],
+       "accent": "all",
+       "surface": "cloth",
+       "hand": "x_tabard_panel_2",
+       "grow": 0.0,
+       "texels": [
+        2,
+        2,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

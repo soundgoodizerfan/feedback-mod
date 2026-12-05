@@ -1,0 +1,75 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.tabard_sash",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.125,
+        13.5,
+        -4.0
+       ],
+       "size": [
+        10.25,
+        1.5,
+        8
+       ],
+       "uv": [
+        24,
+        0
+       ],
+       "tone": 0.72,
+       "accent": "all",
+       "hand": "x_tabard_sash_0",
+       "grow": 0.0,
+       "texels": [
+        8,
+        1,
+        6
+       ]
+      },
+      {
+       "origin": [
+        -1.25,
+        13.25,
+        -4.5
+       ],
+       "size": [
+        2.5,
+        2.0,
+        0.5
+       ],
+       "uv": [
+        6,
+        11
+       ],
+       "tone": 1.15,
+       "accent": "all",
+       "surface": "plate",
+       "hand": "x_tabard_sash_1",
+       "grow": 0.0,
+       "texels": [
+        2,
+        2,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

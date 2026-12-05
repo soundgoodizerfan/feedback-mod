@@ -1,0 +1,51 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.mantle_wing_l",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "left_arm",
+     "pivot": [
+      5,
+      22,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        3.25,
+        21,
+        -4
+       ],
+       "size": [
+        6.5,
+        4.5,
+        8
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "tone": 1.06,
+       "accent": "hem",
+       "surface": "cloth",
+       "hand": "x_mantle_wing_r_0",
+       "mirror": true,
+       "grow": 0.0,
+       "texels": [
+        5,
+        4,
+        6
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

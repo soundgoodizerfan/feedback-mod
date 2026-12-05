@@ -1,0 +1,75 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.segmented_waist",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.52,
+        13.48,
+        -3.52
+       ],
+       "size": [
+        11.04,
+        1.79,
+        7.04
+       ],
+       "uv": [
+        0,
+        8
+       ],
+       "accent": "hem",
+       "surface": "plate",
+       "hand": "x_segmented_waist_0",
+       "grow": 0.02,
+       "texels": [
+        9,
+        1,
+        6
+       ]
+      },
+      {
+       "origin": [
+        -5.29,
+        11.46,
+        -3.29
+       ],
+       "size": [
+        10.58,
+        2.08,
+        6.58
+       ],
+       "uv": [
+        30,
+        8
+       ],
+       "tone": 0.88,
+       "accent": "hem",
+       "surface": "plate",
+       "hand": "x_segmented_waist_1",
+       "grow": 0.04,
+       "texels": [
+        8,
+        2,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

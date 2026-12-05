@@ -1,53 +1,336 @@
 {
  "slots": {
   "head": {
-   "conical": ["crest"],
-   "ridged": ["crest"],
-   "pointed_face": ["visor", "brim"],
-   "tailed": ["neck", "brim"],
-   "pointed_hat": ["hat"],
-   "hood": ["hood"],
-   "default": ["brow"]
+   "round": [
+    "round_brim",
+    "round_cap"
+   ],
+   "conical": [
+    "conical_band",
+    "conical_cone",
+    "conical_nasal"
+   ],
+   "ridged": [
+    "ridged_comb",
+    "ridged_cheeks"
+   ],
+   "tailed": [
+    "tailed_neck",
+    "tailed_peak"
+   ],
+   "pointed_face": [
+    "bascinet_face",
+    "bascinet_snout"
+   ],
+   "pointed_hat": [
+    "hat"
+   ],
+   "hood": [
+    "hood"
+   ],
+   "default": [
+    "round_brim",
+    "round_cap"
+   ]
   },
   "chest": {
-   "breastplate": ["ridge"],
-   "hauberk": ["skirt"],
-   "scale": ["skirt"],
-   "lamellar": ["skirt"],
-   "segmented": ["ridge", "pauldron_r", "pauldron_l"],
+   "brigandine": [
+    "brigandine_straps",
+    "brigandine_belt"
+   ],
+   "breastplate": [
+    "breast_front",
+    "breast_fauld"
+   ],
+   "hauberk": [
+    "hauberk_skirt_r",
+    "hauberk_skirt_l",
+    "hauberk_belt"
+   ],
+   "scale": [
+    "scale_cap_r",
+    "scale_cap_l",
+    "scale_skirt_r",
+    "scale_skirt_l"
+   ],
+   "lamellar": [
+    "lamellar_board_r",
+    "lamellar_board_l",
+    "lamellar_tasset_r",
+    "lamellar_tasset_l",
+    "lamellar_belt"
+   ],
+   "segmented": [
+    "lames_r",
+    "lames_l",
+    "segmented_waist"
+   ],
+   "robe": [
+    "robe_skirt_r",
+    "robe_skirt_l",
+    "robe_sleeve_r",
+    "robe_sleeve_l",
+    "robe_collar",
+    "robe_sash"
+   ],
+   "mantle": [
+    "mantle_wing_r",
+    "mantle_wing_l",
+    "mantle_cape",
+    "mantle_belt"
+   ],
+   "tabard": [
+    "tabard_panel",
+    "tabard_tail_r",
+    "tabard_tail_l",
+    "tabard_sash"
+   ],
    "default": []
   },
   "legs": {
-   "articulated": ["knee_r", "knee_l"],
-   "mail_chausses": ["thigh_r", "thigh_l"],
-   "default": []
+   "plain_leggings": [
+    "plain_belt"
+   ],
+   "articulated": [
+    "poleyn_cop_r",
+    "poleyn_cop_l"
+   ],
+   "mail_chausses": [
+    "chausse_garter_r",
+    "chausse_garter_l",
+    "chausse_belt"
+   ],
+   "quilted": [
+    "quilt_thigh_r",
+    "quilt_thigh_l",
+    "quilt_knee_r",
+    "quilt_knee_l"
+   ],
+   "sash_trousers": [
+    "trouser_bag_r",
+    "trouser_bag_l",
+    "trouser_sash",
+    "trouser_tail_r"
+   ],
+   "long_skirt": [
+    "skirt_fall_r",
+    "skirt_fall_l",
+    "skirt_band"
+   ],
+   "default": [
+    "plain_belt"
+   ]
   },
   "feet": {
-   "sabatons": ["toe_r", "toe_l"],
-   "default": []
+   "plain_boots": [
+    "boot_sole_r",
+    "boot_sole_l"
+   ],
+   "sabatons": [
+    "sabaton_toe_r",
+    "sabaton_toe_l",
+    "sabaton_ankle_r",
+    "sabaton_ankle_l"
+   ],
+   "wrapped_boot": [
+    "wrap_turn_r",
+    "wrap_turn_l"
+   ],
+   "folded_boot": [
+    "fold_top_r",
+    "fold_top_l",
+    "fold_foot_r",
+    "fold_foot_l"
+   ],
+   "sandals": [
+    "sandal_sole_r",
+    "sandal_sole_l"
+   ],
+   "default": [
+    "boot_sole_r",
+    "boot_sole_l"
+   ]
   }
  },
  "roles": {
   "head": {
-   "collar": ["gorget"]
+   "collar": [
+    "gorget"
+   ]
   },
   "chest": {
-   "collar": ["collar"],
-   "pauldron": ["pauldron_r", "pauldron_l"]
+   "collar": [
+    "collar"
+   ],
+   "pauldron": [
+    "pauldron_r",
+    "pauldron_l"
+   ]
   },
   "legs": {
-   "poleyn": ["knee_r", "knee_l"]
+   "poleyn": [
+    "knee_r",
+    "knee_l"
+   ]
   },
   "feet": {
-   "spurs": ["spur_r", "spur_l"],
-   "hobnails": ["nails_r", "nails_l"]
+   "spurs": [
+    "spur_r",
+    "spur_l"
+   ],
+   "hobnails": [
+    "nails_r",
+    "nails_l"
+   ]
   }
  },
- "sheets": {"hat": "modular_cloth_hat", "hood": "modular_cloth_hood"},
- "bare": {"head": ["pointed_hat", "hood"]},
+ "sheets": {
+  "round_brim": "modular_var_round",
+  "round_cap": "modular_var_round",
+  "conical_band": "modular_var_conical",
+  "conical_cone": "modular_var_conical",
+  "conical_nasal": "modular_var_conical",
+  "ridged_comb": "modular_var_ridged",
+  "ridged_cheeks": "modular_var_ridged",
+  "tailed_neck": "modular_var_tailed",
+  "tailed_peak": "modular_var_tailed",
+  "bascinet_face": "modular_var_pointed_face",
+  "bascinet_snout": "modular_var_pointed_face",
+  "hat": "modular_cloth_hat",
+  "hood": "modular_cloth_hood",
+  "brigandine_straps": "modular_var_brigandine",
+  "brigandine_belt": "modular_var_brigandine",
+  "breast_front": "modular_var_breastplate",
+  "breast_fauld": "modular_var_breastplate",
+  "hauberk_skirt_r": "modular_var_hauberk",
+  "hauberk_skirt_l": "modular_var_hauberk",
+  "hauberk_belt": "modular_var_hauberk",
+  "scale_cap_r": "modular_var_scale",
+  "scale_cap_l": "modular_var_scale",
+  "scale_skirt_r": "modular_var_scale",
+  "scale_skirt_l": "modular_var_scale",
+  "lamellar_board_r": "modular_var_lamellar",
+  "lamellar_board_l": "modular_var_lamellar",
+  "lamellar_tasset_r": "modular_var_lamellar",
+  "lamellar_tasset_l": "modular_var_lamellar",
+  "lamellar_belt": "modular_var_lamellar",
+  "lames_r": "modular_var_segmented",
+  "lames_l": "modular_var_segmented",
+  "segmented_waist": "modular_var_segmented",
+  "robe_skirt_r": "modular_var_robe",
+  "robe_skirt_l": "modular_var_robe",
+  "robe_sleeve_r": "modular_var_robe",
+  "robe_sleeve_l": "modular_var_robe",
+  "robe_collar": "modular_var_robe",
+  "robe_sash": "modular_var_robe",
+  "mantle_wing_r": "modular_var_mantle",
+  "mantle_wing_l": "modular_var_mantle",
+  "mantle_cape": "modular_var_mantle",
+  "mantle_belt": "modular_var_mantle",
+  "tabard_panel": "modular_var_tabard",
+  "tabard_tail_r": "modular_var_tabard",
+  "tabard_tail_l": "modular_var_tabard",
+  "tabard_sash": "modular_var_tabard",
+  "plain_belt": "modular_var_plain_leggings",
+  "poleyn_cop_r": "modular_var_articulated",
+  "poleyn_cop_l": "modular_var_articulated",
+  "chausse_garter_r": "modular_var_mail_chausses",
+  "chausse_garter_l": "modular_var_mail_chausses",
+  "chausse_belt": "modular_var_mail_chausses",
+  "quilt_thigh_r": "modular_var_quilted",
+  "quilt_thigh_l": "modular_var_quilted",
+  "quilt_knee_r": "modular_var_quilted",
+  "quilt_knee_l": "modular_var_quilted",
+  "trouser_bag_r": "modular_var_sash_trousers",
+  "trouser_bag_l": "modular_var_sash_trousers",
+  "trouser_sash": "modular_var_sash_trousers",
+  "trouser_tail_r": "modular_var_sash_trousers",
+  "skirt_fall_r": "modular_var_long_skirt",
+  "skirt_fall_l": "modular_var_long_skirt",
+  "skirt_band": "modular_var_long_skirt",
+  "boot_sole_r": "modular_var_plain_boots",
+  "boot_sole_l": "modular_var_plain_boots",
+  "sabaton_toe_r": "modular_var_sabatons",
+  "sabaton_toe_l": "modular_var_sabatons",
+  "sabaton_ankle_r": "modular_var_sabatons",
+  "sabaton_ankle_l": "modular_var_sabatons",
+  "wrap_turn_r": "modular_var_wrapped_boot",
+  "wrap_turn_l": "modular_var_wrapped_boot",
+  "fold_top_r": "modular_var_folded_boot",
+  "fold_top_l": "modular_var_folded_boot",
+  "fold_foot_r": "modular_var_folded_boot",
+  "fold_foot_l": "modular_var_folded_boot",
+  "sandal_sole_r": "modular_var_sandals",
+  "sandal_sole_l": "modular_var_sandals"
+ },
+ "bare": {
+  "head": [
+   "pointed_hat",
+   "hood"
+  ]
+ },
  "fit": [
-  {"slot": "head", "axis": "face_opening", "band": "closed", "add": ["visor"]},
-  {"slot": "head", "axis": "face_opening", "band": "open", "remove": ["visor", "brim"]},
-  {"slot": "feet", "axis": "shaft", "band_not": "ankle", "add": ["cuff_r", "cuff_l"]}
- ]
+  {
+   "slot": "head",
+   "axis": "face_opening",
+   "band": "closed",
+   "add": [
+    "visor"
+   ]
+  },
+  {
+   "slot": "head",
+   "axis": "face_opening",
+   "band": "open",
+   "remove": [
+    "visor",
+    "brim",
+    "bascinet_snout"
+   ]
+  },
+  {
+   "slot": "feet",
+   "axis": "shaft",
+   "band_not": "ankle",
+   "add": [
+    "cuff_r",
+    "cuff_l"
+   ]
+  }
+ ],
+ "shells": {
+  "head": [
+   "round",
+   "conical",
+   "ridged",
+   "tailed",
+   "pointed_face"
+  ],
+  "chest": [
+   "brigandine",
+   "breastplate",
+   "hauberk",
+   "scale",
+   "lamellar",
+   "segmented",
+   "robe",
+   "mantle",
+   "tabard"
+  ],
+  "legs": [
+   "plain_leggings",
+   "articulated",
+   "mail_chausses",
+   "quilted",
+   "sash_trousers",
+   "long_skirt"
+  ],
+  "feet": [
+   "plain_boots",
+   "sabatons",
+   "wrapped_boot",
+   "folded_boot",
+   "sandals"
+  ]
+ }
 }

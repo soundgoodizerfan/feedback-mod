@@ -1,0 +1,50 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.conical_band",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.25,
+        31.75,
+        -5.25
+       ],
+       "size": [
+        10.5,
+        1.5,
+        10.5
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "tone": 0.9,
+       "accent": "all",
+       "surface": "plate",
+       "hand": "x_conical_band_0",
+       "grow": 0.0,
+       "texels": [
+        8,
+        1,
+        8
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

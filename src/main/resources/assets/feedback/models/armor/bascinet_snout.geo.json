@@ -1,0 +1,333 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.bascinet_snout",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.25,
+        26.75,
+        -7.4
+       ],
+       "size": [
+        6.5,
+        0.75,
+        1.5
+       ],
+       "uv": [
+        48,
+        0
+       ],
+       "tone": 1.1,
+       "surface": "cone",
+       "hand": "x_bascinet_snout_0",
+       "pivot": [
+        0,
+        27.5,
+        -5.9
+       ],
+       "rotation": [
+        24.9,
+        0,
+        0
+       ],
+       "grow": 0.0,
+       "texels": [
+        5,
+        1,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -2.25,
+        26.75,
+        -8.9
+       ],
+       "size": [
+        4.5,
+        0.75,
+        1.5
+       ],
+       "uv": [
+        12,
+        5
+       ],
+       "tone": 1.14,
+       "surface": "cone",
+       "hand": "x_bascinet_snout_1",
+       "pivot": [
+        0,
+        27.5,
+        -5.9
+       ],
+       "rotation": [
+        24.9,
+        0,
+        0
+       ],
+       "grow": 0.0,
+       "texels": [
+        4,
+        1,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -1.25,
+        26.75,
+        -10.4
+       ],
+       "size": [
+        2.5,
+        0.75,
+        1.5
+       ],
+       "uv": [
+        40,
+        5
+       ],
+       "tone": 1.18,
+       "surface": "cone",
+       "hand": "x_bascinet_snout_2",
+       "pivot": [
+        0,
+        27.5,
+        -5.9
+       ],
+       "rotation": [
+        24.9,
+        0,
+        0
+       ],
+       "grow": 0.0,
+       "texels": [
+        2,
+        1,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -3.25,
+        23.5,
+        -7.35
+       ],
+       "size": [
+        6.5,
+        0.75,
+        1.45
+       ],
+       "uv": [
+        0,
+        5
+       ],
+       "tone": 0.92,
+       "surface": "cone",
+       "hand": "x_bascinet_snout_3",
+       "pivot": [
+        0,
+        23.5,
+        -5.9
+       ],
+       "rotation": [
+        -18.9,
+        0,
+        0
+       ],
+       "grow": 0.0,
+       "texels": [
+        5,
+        1,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -2.25,
+        23.5,
+        -8.8
+       ],
+       "size": [
+        4.5,
+        0.75,
+        1.45
+       ],
+       "uv": [
+        22,
+        5
+       ],
+       "tone": 0.96,
+       "surface": "cone",
+       "hand": "x_bascinet_snout_4",
+       "pivot": [
+        0,
+        23.5,
+        -5.9
+       ],
+       "rotation": [
+        -18.9,
+        0,
+        0
+       ],
+       "grow": 0.0,
+       "texels": [
+        4,
+        1,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -1.27,
+        23.48,
+        -10.27
+       ],
+       "size": [
+        2.54,
+        0.79,
+        1.49
+       ],
+       "uv": [
+        46,
+        5
+       ],
+       "surface": "cone",
+       "hand": "x_bascinet_snout_5",
+       "pivot": [
+        0,
+        23.5,
+        -5.9
+       ],
+       "rotation": [
+        -18.9,
+        0,
+        0
+       ],
+       "grow": 0.02,
+       "texels": [
+        2,
+        1,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -3,
+        24.2,
+        -7.2
+       ],
+       "size": [
+        6,
+        2.2,
+        1.3
+       ],
+       "uv": [
+        18,
+        0
+       ],
+       "tone": 0.96,
+       "surface": "cone",
+       "hand": "x_bascinet_snout_6",
+       "grow": 0.0,
+       "texels": [
+        5,
+        2,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -2,
+        24.6,
+        -8.5
+       ],
+       "size": [
+        4,
+        1.6,
+        1.3
+       ],
+       "uv": [
+        32,
+        5
+       ],
+       "surface": "cone",
+       "hand": "x_bascinet_snout_7",
+       "grow": 0.0,
+       "texels": [
+        3,
+        1,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -1,
+        24.85,
+        -9.6
+       ],
+       "size": [
+        2,
+        1,
+        1.1
+       ],
+       "uv": [
+        52,
+        5
+       ],
+       "tone": 1.04,
+       "surface": "cone",
+       "hand": "x_bascinet_snout_8",
+       "grow": 0.0,
+       "texels": [
+        2,
+        1,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -0.645,
+        24.73,
+        -10.27
+       ],
+       "size": [
+        1.29,
+        1.14,
+        0.79
+       ],
+       "uv": [
+        8,
+        7
+       ],
+       "tone": 1.16,
+       "accent": "all",
+       "surface": "plate",
+       "hand": "x_bascinet_snout_9",
+       "grow": 0.02,
+       "texels": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

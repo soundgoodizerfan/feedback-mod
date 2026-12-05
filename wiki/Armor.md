@@ -21,6 +21,60 @@ Stock is ingots, plates, leather, gems or chain, all the same material. A metal 
 
 Boots also [shape your kick](Combat.md#boots-and-your-foot) by their weight and hardness.
 
+## Plate shapes
+
+Each plate shape looks different when worn, in the color of the plate. The last column compares weight and plate thickness with the standard build of the same material; a thinner plate gives less. Stock costs are under [Making the piece](#making-the-piece), and the effects some shapes carry are under [Other tools, other shapes](Tools_and_Weapons.md#other-tools-other-shapes).
+
+### Helmets
+
+| Shape | Worn look | Build |
+| --- | --- | --- |
+| Round | cap with a round kettle brim | standard |
+| Conical | stepped cone with a nasal bar | light, thick |
+| Ridged | comb and cheek plates | heavy, thick |
+| Tailed | sallet with a peak and a stepped neck guard | standard |
+| Pointed-face | bascinet with a snout | slightly heavy, thick |
+| Pointed hat | wide brim, buckled band and bent pointed crown | light, thin |
+| Hood | deep hood with lapels and a peak | light, thin |
+
+A helmet with an open face opening shows no visor or snout. A pointed hat or hood is drawn as its cloth shape alone, without a helmet shell, visor or studs.
+
+### Chestplates
+
+| Shape | Worn look | Build |
+| --- | --- | --- |
+| Plain | straps and a belt | standard |
+| Brigandine | rivets, straps and a belt | standard |
+| Breastplate | keeled front and a fauld | standard |
+| Hauberk | mail with a belt and skirt | standard |
+| Scale | shoulder caps and a stepped hem | light, thin |
+| Lamellar | shoulder boards, a belt and tassets | slightly thin |
+| Segmented | lames on the shoulders and waist | heavy, thick |
+| Robe | long open coat with deep cuffs, a collar, a sash and a split skirt | light, thin |
+| Mantle | belted tunic under a caped shoulder mantle | light, thin |
+| Tabard | sleeves under hanging front and back panels, with a sash | the lightest of these, thin |
+
+### Leggings
+
+| Shape | Worn look | Build |
+| --- | --- | --- |
+| Plain | belted | standard |
+| Articulated | knee cops | standard |
+| Mail chausses | mail with a belt and garters | standard |
+| Quilted | padded thighs and knees | light, thin |
+| Sash trousers | loose gathered trousers under a wide sash | the lightest of these, thin |
+| Long skirt | split skirt to the ankle | slightly light, thin |
+
+### Boots
+
+| Shape | Worn look | Build |
+| --- | --- | --- |
+| Plain | boot with a sole | standard |
+| Sabatons | plated toes and ankles | standard |
+| Wrapped | strips wound about the foot | light, thin |
+| Folded boot | soft shaft turned down at the top over a thick sole | light, thin |
+| Sandals | a sole and straps | the lightest and thinnest of these |
+
 ## Lining and studs
 
 Shape the parts at a part bench like a plate: an **Armor Lining** (stuffing stock: leather, wool; see [What a Part Slot Takes](What_a_Part_Slot_Takes.md#uses)) for a little extra protection, and a **Stud Plate** (gem, shard or nugget stock). Then put the piece in the item slot of the Engineering Table's [Fit tab](Engineering_Table.md#fit-tab), the lining and/or studs in the attachment slots, and press **Apply**:
@@ -57,6 +111,10 @@ A finished piece takes fittings on the [Fit tab](Engineering_Table.md#fit-tab), 
 | **Battery bay** | chestplate | Adds a little armor; a more competent plate adds more. |
 | **Poleyn** | leggings | Raises durability; a more competent plate raises it more. |
 
+## Accent
+
+An accent is edging along the hems, belts and openings of a helmet, chestplate, leggings or boots, shown in the color of its own material. It takes [cord](What_a_Part_Slot_Takes.md#shapes) (string, wire, chain, fiber or a bundle), leather or hide, a nugget or an ingot. Fit it on the Engineering Table's [Fit tab](Engineering_Table.md#fit-tab) with the piece in the item slot and the stock in an attachment slot. It adds a little weight and no protection. It is separate from the armor trims applied at the [Smithing Table](Smithing_Table.md).
+
 ## Axes, aiming and names
 
 Each plate has **axes**: continuous measures you aim at the bench before you make it. A chestplate has **width** and **torso length**, a helmet **face opening** and **crown height**, leggings **length** and **width**, boots **shaft height** and **sole thickness**. The axes also shape the piece you wear: crown height, chest width, torso length and leggings width and length change its size, a closed face opening shows a tall visor with an eye slit and a nose bar, and a boot shaft longer than the **ankle** band shows a cuff. Pick the plate's shape in the fan, then use the strip that appears (minus and plus, or drag the plate preview) to set each axis, and click the shape again to make it. More material means more cover and more weight, and more stock. How well the work goes sets how close the made part is to what you aimed at: a little over or under by chance, and a poor forging misses by more.
@@ -77,24 +135,6 @@ With Legendary Survival Overhaul installed, worn armor also insulates the body (
 - **Dense metal resists being pushed.** Heavy metals like gold and netherite give knockback resistance.
 - **Weight slows you.** A chestplate of dense metal (gold is nearly three times iron's weight) makes you a little slower. Iron does not slow you.
 
-The piece is drawn on the vanilla armor shape, **tinted by the plate**. Each plate variant adds its own pieces to the silhouette:
-
-| Piece | Shape | Added shape |
-| --- | --- | --- |
-| Helmet | conical, ridged | crest |
-| Helmet | pointed-faced | visor and brim |
-| Helmet | tailed | neck guard and brim |
-| Helmet | pointed hat | wide brim, buckled band and bent pointed crown |
-| Helmet | hood | deep hood with lapels and a peak |
-| Chestplate | breastplate | ridge |
-| Chestplate | segmented | ridge and pauldrons |
-| Chestplate | hauberk, scale, lamellar | skirt |
-| Leggings | articulated | knee guards |
-| Leggings | mail chausses | thigh plates |
-| Boots | sabatons | toe caps |
-
-A helmet with an open face opening shows no visor or brim. A pointed hat or hood is drawn as its cloth shape alone, in the plate's color, without a helmet shell, visor or studs.
-
 [Fittings](#fittings) and [studs](#studs) show on the piece, each in the color of its own material:
 
 | Fitted | Shows as |
@@ -105,6 +145,7 @@ A helmet with an open face opening shows no visor or brim. A pointed hat or hood
 | Poleyn | knee plates |
 | Spurs | spurs on the boots |
 | Hobnails | nails on the boots |
+| [Accent](#accent) | colored hems, belts and openings |
 
 ## Elemental protection
 

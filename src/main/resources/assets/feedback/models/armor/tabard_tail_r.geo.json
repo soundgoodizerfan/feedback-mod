@@ -1,0 +1,75 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.tabard_tail_r",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "right_leg",
+     "pivot": [
+      -1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.39,
+        5.36,
+        -3.89
+       ],
+       "size": [
+        3.38,
+        7.28,
+        1.03
+       ],
+       "uv": [
+        52,
+        0
+       ],
+       "tone": 1.05,
+       "accent": "frame",
+       "surface": "cloth",
+       "hand": "x_tabard_tail_r_0",
+       "grow": 0.14,
+       "texels": [
+        2,
+        6,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -3.25,
+        5.5,
+        3
+       ],
+       "size": [
+        3.1,
+        7,
+        0.75
+       ],
+       "uv": [
+        58,
+        0
+       ],
+       "accent": "frame",
+       "surface": "cloth",
+       "hand": "x_tabard_tail_r_1",
+       "grow": 0.0,
+       "texels": [
+        2,
+        6,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
