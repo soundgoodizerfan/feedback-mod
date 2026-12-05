@@ -1,0 +1,74 @@
+{
+  "title": "Taking the blow",
+  "concepts": {
+    "post": {
+      "label": "Post",
+      "traits": [
+        "hard",
+        "stay"
+      ]
+    },
+    "root": {
+      "label": "Root",
+      "traits": [
+        "stay",
+        "ground"
+      ]
+    },
+    "boulder": {
+      "label": "Boulder",
+      "traits": [
+        "ground",
+        "dense"
+      ]
+    },
+    "anvil": {
+      "label": "Anvil",
+      "traits": [
+        "dense",
+        "hard"
+      ]
+    },
+    "wall": {
+      "label": "Wall",
+      "traits": [
+        "hard",
+        "hold"
+      ]
+    },
+    "knock": {
+      "label": "Knock",
+      "traits": [
+        "hold",
+        "back"
+      ]
+    },
+    "push": {
+      "label": "Push",
+      "traits": [
+        "back",
+        "push"
+      ]
+    },
+    "tumble": {
+      "label": "Tumble",
+      "traits": [
+        "push",
+        "back"
+      ]
+    }
+  },
+  "start": "post",
+  "goal": "knock",
+  "replay": [
+    "A post set in the ground does not move when something hits it. The blow goes into the ground.",
+    "The wearer stands firm against a blow."
+  ],
+  "question": "What does a stand rite do for its wearer?",
+  "options": [
+    "Takes the knock off a blow",
+    "Throws the wearer back",
+    "Makes the wearer fly"
+  ],
+  "answer": 0
+}

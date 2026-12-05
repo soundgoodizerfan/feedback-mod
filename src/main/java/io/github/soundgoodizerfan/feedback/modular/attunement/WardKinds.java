@@ -22,6 +22,9 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public final class WardKinds {
 
+    /** Give, the flip of soak: extra points of wear a level costs a part per point, and the share of a blow a level takes off the wearer (the most the outfit can), which the parts wear for. [OPEN] until played */
+    private static final float GIVE_WEAR_PER_LEVEL = 0.5f, GIVE_SHARE_PER_LEVEL = 0.1f, GIVE_SHARE_MOST = 0.5f, GIVE_WORN_PER_POINT = 0.5f;
+
     private WardKinds() {
     }
 
@@ -31,14 +34,20 @@ public final class WardKinds {
      * ever shortens wear a use or a misuse already caused.
      */
     public static int soak(ItemStack stack, int amount) {
-        int n = levels(stack);
-        if (n == 0)
+        int n = levels(stack), give = kindLevels(stack, "give");
+        if (n == 0 && give == 0)
             return amount;
         int kept = 0;
         for (int i = 0; i < amount; i++)
             if (java.util.concurrent.ThreadLocalRandom.current().nextInt(n + 1) == 0)
                 kept++;
-        return kept;
+        // Give: each point that gets through costs more, a whole point per two levels and the odd half by chance.
+        float extra = give * GIVE_WEAR_PER_LEVEL * kept;
+        return kept + (int) extra + (java.util.concurrent.ThreadLocalRandom.current().nextFloat() < extra - (int) extra ? 1 : 0);
+    }
+
+    private static int kindLevels(ItemStack stack, String kind) {
+        return level(stack, kind);
     }
 
     /** The Ward levels across {@code stack}'s parts. A gun's bore wear is divided by {@code levels + 1}, the same odds as a tool's. */
@@ -60,7 +69,38 @@ public final class WardKinds {
         for (MaterialPerks.Attunement a : MaterialPerks.attunements(design))
             if (a.kind().equals("soak"))
                 n += a.level();
-        return 1f / (n + 1);
+        int give = 0;
+        for (MaterialPerks.Attunement a : MaterialPerks.attunements(design))
+            if (a.kind().equals("give"))
+                give += a.level();
+        return (1f + give * GIVE_WEAR_PER_LEVEL) / (n + 1);
+    }
+
+    /** A part that gives: the blow is turned off the wearer by a share and the part wears for it. */
+    @SubscribeEvent
+    public static void onGive(LivingIncomingDamageEvent event) {
+        LivingEntity wearer = event.getEntity();
+        if (wearer.level().isClientSide)
+            return;
+        java.util.Map<ItemStack, Integer> giving = new java.util.LinkedHashMap<>();
+        int total = 0;
+        for (ItemStack worn : GearKinds.worn(wearer)) {
+            int n = level(worn, "give");
+            if (n > 0) {
+                giving.put(worn, n);
+                total += n;
+            }
+        }
+        if (total == 0)
+            return;
+        float taken = event.getAmount() * Math.min(GIVE_SHARE_MOST, total * GIVE_SHARE_PER_LEVEL);
+        event.setAmount(event.getAmount() - taken);
+        for (var e : giving.entrySet()) {
+            ItemStack piece = e.getKey();
+            int wear = Math.max(1, Math.round(taken * GIVE_WORN_PER_POINT * e.getValue() / total));
+            if (piece.isDamageableItem())
+                piece.setDamageValue(Math.max(piece.getDamageValue(), Math.min(piece.getMaxDamage() - 1, piece.getDamageValue() + wear)));
+        }
     }
 
     public static void register() {

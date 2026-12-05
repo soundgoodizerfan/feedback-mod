@@ -71,9 +71,7 @@
     "die": {
       "kind": "extra_damage",
       "flaw": 1
-    }
-  },
-  "mirror": {
+    },
     "plate": {
       "kind": "deflect",
       "flaw": 1
@@ -81,33 +79,6 @@
     "studs": {
       "kind": "deflect",
       "flaw": 1
-    },
-    "head": {
-      "kind": "pad",
-      "flaw": 0
-    },
-    "blade": {
-      "kind": "pad",
-      "flaw": 0
-    },
-    "tip": {
-      "kind": "pad",
-      "flaw": 0
-    },
-    "barrel": {
-      "kind": "pad"
-    },
-    "second_barrel": {
-      "kind": "pad"
-    },
-    "pump_impeller": {
-      "kind": "pad"
-    },
-    "compressor_rotor": {
-      "kind": "pad"
-    },
-    "cutter_head": {
-      "kind": "pad"
     },
     "shell": {
       "kind": "deflect",
@@ -133,15 +104,6 @@
       "kind": "deflect",
       "flaw": 1
     },
-    "bayonet": {
-      "kind": "bayonet_pad"
-    },
-    "mattress": {
-      "kind": "bed_pad"
-    },
-    "container": {
-      "kind": "meal_pad"
-    },
     "module_casing": {
       "kind": "deflect",
       "flaw": 1
@@ -153,14 +115,6 @@
     "wiring": {
       "kind": "deflect",
       "flaw": 1
-    },
-    "wheel": {
-      "kind": "pad",
-      "flaw": 0
-    },
-    "bit": {
-      "kind": "pad",
-      "flaw": 0
     },
     "body": {
       "kind": "deflect",
@@ -174,17 +128,6 @@
       "kind": "deflect",
       "flaw": 1
     },
-    "jet_compressor": {
-      "kind": "pad"
-    },
-    "noisemaker": {
-      "kind": "pad",
-      "flaw": 0
-    },
-    "second_noisemaker": {
-      "kind": "pad",
-      "flaw": 0
-    },
     "resonator_electrode": {
       "kind": "deflect",
       "flaw": 1
@@ -196,14 +139,6 @@
     "robot_radio": {
       "kind": "deflect",
       "flaw": 1
-    },
-    "roll": {
-      "kind": "pad",
-      "flaw": 0
-    },
-    "bowl": {
-      "kind": "pad",
-      "flaw": 0
     },
     "module_optic": {
       "kind": "deflect",
@@ -249,9 +184,164 @@
       "kind": "deflect",
       "flaw": 1
     },
+    "mattress": {
+      "kind": "bed_keen"
+    }
+  },
+  "mirror": {
+    "plate": {
+      "kind": "catch"
+    },
+    "studs": {
+      "kind": "catch"
+    },
+    "head": {
+      "kind": "pad",
+      "flaw": 0
+    },
+    "blade": {
+      "kind": "pad",
+      "flaw": 0
+    },
+    "tip": {
+      "kind": "pad",
+      "flaw": 0
+    },
+    "barrel": {
+      "kind": "pad"
+    },
+    "second_barrel": {
+      "kind": "pad"
+    },
+    "pump_impeller": {
+      "kind": "pad"
+    },
+    "compressor_rotor": {
+      "kind": "pad"
+    },
+    "cutter_head": {
+      "kind": "pad"
+    },
+    "shell": {
+      "kind": "catch"
+    },
+    "hard_liner": {
+      "kind": "catch"
+    },
+    "strap": {
+      "kind": "catch"
+    },
+    "pack_frame": {
+      "kind": "catch"
+    },
+    "hip_belt": {
+      "kind": "catch"
+    },
+    "buckle": {
+      "kind": "catch"
+    },
+    "bayonet": {
+      "kind": "bayonet_pad"
+    },
+    "mattress": {
+      "kind": "bed_pad"
+    },
+    "container": {
+      "kind": "meal_pad"
+    },
+    "module_casing": {
+      "kind": "catch"
+    },
+    "module_plating": {
+      "kind": "catch"
+    },
+    "wiring": {
+      "kind": "catch"
+    },
+    "wheel": {
+      "kind": "pad",
+      "flaw": 0
+    },
+    "bit": {
+      "kind": "pad",
+      "flaw": 0
+    },
+    "body": {
+      "kind": "catch"
+    },
+    "coil_element": {
+      "kind": "catch"
+    },
+    "whip": {
+      "kind": "catch"
+    },
+    "jet_compressor": {
+      "kind": "pad"
+    },
+    "noisemaker": {
+      "kind": "pad",
+      "flaw": 0
+    },
+    "second_noisemaker": {
+      "kind": "pad",
+      "flaw": 0
+    },
+    "resonator_electrode": {
+      "kind": "catch"
+    },
+    "face_piece": {
+      "kind": "catch"
+    },
+    "robot_radio": {
+      "kind": "catch"
+    },
+    "roll": {
+      "kind": "pad",
+      "flaw": 0
+    },
+    "bowl": {
+      "kind": "pad",
+      "flaw": 0
+    },
+    "module_optic": {
+      "kind": "catch"
+    },
+    "module_filter": {
+      "kind": "catch"
+    },
+    "module_thermal": {
+      "kind": "catch"
+    },
+    "module_actuator": {
+      "kind": "catch"
+    },
+    "module_thruster": {
+      "kind": "catch"
+    },
+    "module_coil": {
+      "kind": "catch"
+    },
+    "module_spring": {
+      "kind": "catch"
+    },
+    "module_tread": {
+      "kind": "catch"
+    },
+    "module_dispenser": {
+      "kind": "catch"
+    },
+    "thermo_wire": {
+      "kind": "catch"
+    },
+    "thermo_leg": {
+      "kind": "catch"
+    },
     "die": {
       "kind": "pad",
       "flaw": 0
+    },
+    "bed_frame": {
+      "kind": "bed_pad"
     }
   },
   "starter": true,

@@ -623,6 +623,8 @@ public final class ModularTuning {
 
     /** Fractions worn at which the figures drop a step, and what is left of them after each. */
     public static final float[] WEAR_STEPS = {0.5f, 0.75f, 0.9f};
+    /** How much sooner a pliant part climbs the wear ladder: its wear is read this many times over. */
+    public static final float PLIANT_WEAR_SCALE = 1.5f;
     public static final float[] WEAR_FACTOR = {1f, 0.9f, 0.75f, 0.5f};
 
     // --- fallbacks ----------------------------------------------------------------------------
