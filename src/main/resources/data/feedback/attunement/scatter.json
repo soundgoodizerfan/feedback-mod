@@ -1,141 +1,10 @@
 {
-  "element": "fulgur",
+  "element": "zephyr",
   "aspect": "earth",
   "stages": 3,
   "target": 0.2,
   "band": 0.07,
   "roles": {
-    "head": {
-      "kind": "draw"
-    },
-    "tip": {
-      "kind": "draw"
-    },
-    "plate": {
-      "kind": "worn_draw"
-    },
-    "lining": {
-      "kind": "worn_draw"
-    },
-    "studs": {
-      "kind": "worn_draw"
-    },
-    "barrel": {
-      "kind": "draw_round"
-    },
-    "second_barrel": {
-      "kind": "draw_round"
-    },
-    "magnet_core": {
-      "kind": "draw"
-    },
-    "shell": {
-      "kind": "worn_draw"
-    },
-    "hard_liner": {
-      "kind": "worn_draw"
-    },
-    "strap": {
-      "kind": "worn_draw"
-    },
-    "pack_frame": {
-      "kind": "worn_draw"
-    },
-    "hip_belt": {
-      "kind": "worn_draw"
-    },
-    "buckle": {
-      "kind": "worn_draw"
-    },
-    "bed_frame": {
-      "kind": "bed_draw"
-    },
-    "container": {
-      "kind": "meal_draw"
-    },
-    "module_casing": {
-      "kind": "worn_draw"
-    },
-    "module_plating": {
-      "kind": "worn_draw"
-    },
-    "wiring": {
-      "kind": "worn_draw"
-    },
-    "wheel": {
-      "kind": "draw"
-    },
-    "bit": {
-      "kind": "draw"
-    },
-    "body": {
-      "kind": "worn_draw"
-    },
-    "coil_element": {
-      "kind": "worn_draw"
-    },
-    "whip": {
-      "kind": "worn_draw"
-    },
-    "noisemaker": {
-      "kind": "draw"
-    },
-    "second_noisemaker": {
-      "kind": "draw"
-    },
-    "resonator_electrode": {
-      "kind": "worn_draw"
-    },
-    "face_piece": {
-      "kind": "worn_draw"
-    },
-    "robot_radio": {
-      "kind": "worn_draw"
-    },
-    "roll": {
-      "kind": "draw"
-    },
-    "bowl": {
-      "kind": "draw"
-    },
-    "module_optic": {
-      "kind": "worn_draw"
-    },
-    "module_filter": {
-      "kind": "worn_draw"
-    },
-    "module_thermal": {
-      "kind": "worn_draw"
-    },
-    "module_actuator": {
-      "kind": "worn_draw"
-    },
-    "module_thruster": {
-      "kind": "worn_draw"
-    },
-    "module_coil": {
-      "kind": "worn_draw"
-    },
-    "module_spring": {
-      "kind": "worn_draw"
-    },
-    "module_tread": {
-      "kind": "worn_draw"
-    },
-    "module_dispenser": {
-      "kind": "worn_draw"
-    },
-    "thermo_wire": {
-      "kind": "worn_draw"
-    },
-    "thermo_leg": {
-      "kind": "worn_draw"
-    },
-    "die": {
-      "kind": "draw"
-    }
-  },
-  "mirror": {
     "head": {
       "kind": "fling"
     },
@@ -266,5 +135,137 @@
       "kind": "fling"
     }
   },
-  "offering": "density"
+  "mirror": {
+    "head": {
+      "kind": "draw"
+    },
+    "tip": {
+      "kind": "draw"
+    },
+    "plate": {
+      "kind": "worn_draw"
+    },
+    "lining": {
+      "kind": "worn_draw"
+    },
+    "studs": {
+      "kind": "worn_draw"
+    },
+    "barrel": {
+      "kind": "draw_round"
+    },
+    "second_barrel": {
+      "kind": "draw_round"
+    },
+    "magnet_core": {
+      "kind": "draw"
+    },
+    "shell": {
+      "kind": "worn_draw"
+    },
+    "hard_liner": {
+      "kind": "worn_draw"
+    },
+    "strap": {
+      "kind": "worn_draw"
+    },
+    "pack_frame": {
+      "kind": "worn_draw"
+    },
+    "hip_belt": {
+      "kind": "worn_draw"
+    },
+    "buckle": {
+      "kind": "worn_draw"
+    },
+    "bed_frame": {
+      "kind": "bed_draw"
+    },
+    "container": {
+      "kind": "meal_draw"
+    },
+    "module_casing": {
+      "kind": "worn_draw"
+    },
+    "module_plating": {
+      "kind": "worn_draw"
+    },
+    "wiring": {
+      "kind": "worn_draw"
+    },
+    "wheel": {
+      "kind": "draw"
+    },
+    "bit": {
+      "kind": "draw"
+    },
+    "body": {
+      "kind": "worn_draw"
+    },
+    "coil_element": {
+      "kind": "worn_draw"
+    },
+    "whip": {
+      "kind": "worn_draw"
+    },
+    "noisemaker": {
+      "kind": "draw"
+    },
+    "second_noisemaker": {
+      "kind": "draw"
+    },
+    "resonator_electrode": {
+      "kind": "worn_draw"
+    },
+    "face_piece": {
+      "kind": "worn_draw"
+    },
+    "robot_radio": {
+      "kind": "worn_draw"
+    },
+    "roll": {
+      "kind": "draw"
+    },
+    "bowl": {
+      "kind": "draw"
+    },
+    "module_optic": {
+      "kind": "worn_draw"
+    },
+    "module_filter": {
+      "kind": "worn_draw"
+    },
+    "module_thermal": {
+      "kind": "worn_draw"
+    },
+    "module_actuator": {
+      "kind": "worn_draw"
+    },
+    "module_thruster": {
+      "kind": "worn_draw"
+    },
+    "module_coil": {
+      "kind": "worn_draw"
+    },
+    "module_spring": {
+      "kind": "worn_draw"
+    },
+    "module_tread": {
+      "kind": "worn_draw"
+    },
+    "module_dispenser": {
+      "kind": "worn_draw"
+    },
+    "thermo_wire": {
+      "kind": "worn_draw"
+    },
+    "thermo_leg": {
+      "kind": "worn_draw"
+    },
+    "die": {
+      "kind": "draw"
+    }
+  },
+  "offering": "density",
+  "books": []
 }

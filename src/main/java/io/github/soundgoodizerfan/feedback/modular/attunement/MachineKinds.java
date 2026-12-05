@@ -187,7 +187,8 @@ public final class MachineKinds {
 
     /** The share of a vessel's burst that gets through its damping shell. */
     public static float blastShare(ModularDesign design) {
-        return 1f - Math.min(DAMP_CAP, level(design, "damp") * DAMP_PER_LEVEL);
+        // blow_out, damp's flip, lets the burst through stronger: the shell flings what it holds.
+        return 1f - Math.min(DAMP_CAP, level(design, "damp") * DAMP_PER_LEVEL) + level(design, "blow_out") * DAMP_PER_LEVEL;
     }
 
     /** The share of its lines a shell of this condition gives way at: 1 as built, less as it wears. */

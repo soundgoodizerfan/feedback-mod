@@ -39,16 +39,25 @@ public final class SpringKinds {
     }
 
     private static int coil(net.minecraft.world.entity.player.Player player, boolean wear) {
+        return worn(player, "coil", wear);
+    }
+
+    /** Snap, the flip: every jump a little higher, no charge-up (a lift per level of hop on legs, boots and pack). [OPEN] until played. */
+    private static final double HOP_LIFT_PER_LEVEL = 0.06;
+    /** Extra fall damage per level of deaden: the housing gives the energy back as a hard stop. [OPEN] until played. */
+    private static final float DEADEN_PER_LEVEL = 0.25f;
+
+    private static int worn(net.minecraft.world.entity.player.Player player, String kind, boolean wear) {
         int total = 0;
         for (net.minecraft.world.entity.EquipmentSlot slot : new net.minecraft.world.entity.EquipmentSlot[] {
                 net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET }) {
             ItemStack stack = player.getItemBySlot(slot);
-            int level = stack.isEmpty() ? 0 : level(stack, "coil");
+            int level = stack.isEmpty() ? 0 : level(stack, kind);
             total += level;
             if (wear && level > 0)
                 stack.setDamageValue(Math.min(stack.getMaxDamage() - 1, stack.getDamageValue() + level * COIL_WEAR_PER_LEVEL));
         }
-        total += level(io.github.soundgoodizerfan.feedback.modular.part.ModularBackpack.wornStack(player), "coil");
+        total += level(io.github.soundgoodizerfan.feedback.modular.part.ModularBackpack.wornStack(player), kind);
         return total;
     }
 
@@ -68,8 +77,14 @@ public final class SpringKinds {
 
     @SubscribeEvent
     public static void onJump(net.neoforged.neoforge.event.entity.living.LivingEvent.LivingJumpEvent event) {
-        if (!(event.getEntity() instanceof net.minecraft.world.entity.player.Player player) || player.level().isClientSide
-                || !player.getPersistentData().contains(COIL_START))
+        if (!(event.getEntity() instanceof net.minecraft.world.entity.player.Player player) || player.level().isClientSide)
+            return;
+        int hop = worn(player, "hop", false);
+        if (hop > 0) {
+            player.setDeltaMovement(player.getDeltaMovement().add(0, HOP_LIFT_PER_LEVEL * hop, 0));
+            player.hurtMarked = true;
+        }
+        if (!player.getPersistentData().contains(COIL_START))
             return;
         long start = player.getPersistentData().getLong(COIL_START);
         player.getPersistentData().remove(COIL_START);
@@ -130,7 +145,12 @@ public final class SpringKinds {
         if (e.level().isClientSide || event.getDistance() < 1f)
             return;
         var be = e.level().getBlockEntity(e.blockPosition().below());
-        int coil = be == null ? 0 : MachineAura.levelsOf(be).getOrDefault("coil", 0);
+        var levels = be == null ? java.util.Map.<String, Integer>of() : MachineAura.levelsOf(be);
+        int coil = levels.getOrDefault("coil", 0), deaden = levels.getOrDefault("deaden", 0);
+        if (deaden > 0 && coil == 0) {
+            event.setDamageMultiplier(event.getDamageMultiplier() * (1f + DEADEN_PER_LEVEL * deaden));
+            return;
+        }
         if (coil == 0)
             return;
         event.setDamageMultiplier(0f);

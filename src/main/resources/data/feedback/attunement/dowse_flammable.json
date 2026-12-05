@@ -1,293 +1,293 @@
 {
-  "element": "moros",
+  "element": "zephyr",
   "aspect": "fire",
   "stages": 2,
   "target": 0.9,
   "band": 0.05,
   "roles": {
     "tip": {
-      "kind": "point_flammable"
+      "kind": "away_flammable"
     },
     "plate": {
-      "kind": "worn_point_flammable"
+      "kind": "worn_away_flammable"
     },
     "lining": {
-      "kind": "worn_point_flammable"
+      "kind": "worn_away_flammable"
     },
     "frame": {
-      "kind": "point_flammable"
+      "kind": "away_flammable"
     },
     "bearing": {
-      "kind": "point_flammable"
+      "kind": "away_flammable"
     },
     "crankshaft": {
-      "kind": "point_flammable"
+      "kind": "away_flammable"
     },
     "flywheel_bearing": {
-      "kind": "point_flammable"
+      "kind": "away_flammable"
     },
     "crank_arm": {
-      "kind": "point_flammable"
+      "kind": "away_flammable"
     },
     "rim_ring": {
-      "kind": "point_flammable"
+      "kind": "away_flammable"
     },
     "shell": {
-      "kind": "worn_point_flammable"
+      "kind": "worn_away_flammable"
     },
     "hard_liner": {
-      "kind": "worn_point_flammable"
+      "kind": "worn_away_flammable"
     },
     "strap": {
-      "kind": "worn_point_flammable"
+      "kind": "worn_away_flammable"
     },
     "pack_frame": {
-      "kind": "worn_point_flammable"
+      "kind": "worn_away_flammable"
     },
     "hip_belt": {
-      "kind": "worn_point_flammable"
+      "kind": "worn_away_flammable"
     },
     "buckle": {
-      "kind": "worn_point_flammable"
+      "kind": "worn_away_flammable"
     },
     "bed_frame": {
-      "kind": "point_flammable"
+      "kind": "away_flammable"
     },
     "container": {
-      "kind": "point_flammable"
+      "kind": "away_flammable"
     },
     "module_casing": {
-      "kind": "worn_point_flammable"
+      "kind": "worn_away_flammable"
     },
     "module_plating": {
-      "kind": "worn_point_flammable"
+      "kind": "worn_away_flammable"
     },
     "wiring": {
-      "kind": "worn_point_flammable"
+      "kind": "worn_away_flammable"
     },
     "stock": {
-      "kind": "point_flammable"
+      "kind": "away_flammable"
     },
     "drive": {
-      "kind": "point_flammable"
+      "kind": "away_flammable"
     },
     "bit": {
-      "kind": "point_flammable"
+      "kind": "away_flammable"
     },
     "body": {
-      "kind": "worn_point_flammable"
+      "kind": "worn_away_flammable"
     },
     "coil_element": {
-      "kind": "worn_point_flammable"
+      "kind": "worn_away_flammable"
     },
     "whip": {
-      "kind": "worn_point_flammable"
+      "kind": "worn_away_flammable"
     },
     "lattice_frame": {
-      "kind": "point_flammable"
+      "kind": "away_flammable"
     },
     "noisemaker": {
-      "kind": "point_flammable"
+      "kind": "away_flammable"
     },
     "second_noisemaker": {
-      "kind": "point_flammable"
+      "kind": "away_flammable"
     },
     "piston_rod": {
-      "kind": "point_flammable"
+      "kind": "away_flammable"
     },
     "resonator_electrode": {
-      "kind": "worn_point_flammable"
+      "kind": "worn_away_flammable"
     },
     "face_piece": {
-      "kind": "worn_point_flammable"
+      "kind": "worn_away_flammable"
     },
     "robot_chassis": {
-      "kind": "point_flammable"
+      "kind": "away_flammable"
     },
     "robot_radio": {
-      "kind": "worn_point_flammable"
+      "kind": "worn_away_flammable"
     },
     "bowl": {
-      "kind": "point_flammable"
+      "kind": "away_flammable"
     },
     "module_optic": {
-      "kind": "worn_point_flammable"
+      "kind": "worn_away_flammable"
     },
     "module_filter": {
-      "kind": "worn_point_flammable"
+      "kind": "worn_away_flammable"
     },
     "module_thermal": {
-      "kind": "worn_point_flammable"
+      "kind": "worn_away_flammable"
     },
     "module_actuator": {
-      "kind": "worn_point_flammable"
+      "kind": "worn_away_flammable"
     },
     "module_thruster": {
-      "kind": "worn_point_flammable"
+      "kind": "worn_away_flammable"
     },
     "module_coil": {
-      "kind": "worn_point_flammable"
+      "kind": "worn_away_flammable"
     },
     "module_spring": {
-      "kind": "worn_point_flammable"
+      "kind": "worn_away_flammable"
     },
     "module_tread": {
-      "kind": "worn_point_flammable"
+      "kind": "worn_away_flammable"
     },
     "module_dispenser": {
-      "kind": "worn_point_flammable"
+      "kind": "worn_away_flammable"
     },
     "thermo_wire": {
-      "kind": "worn_point_flammable"
+      "kind": "worn_away_flammable"
     },
     "thermo_leg": {
-      "kind": "worn_point_flammable"
+      "kind": "worn_away_flammable"
     },
     "tray_deck": {
-      "kind": "point_flammable"
+      "kind": "away_flammable"
     }
   },
   "mirror": {
     "tip": {
-      "kind": "away_flammable"
+      "kind": "point_flammable"
     },
     "plate": {
-      "kind": "worn_away_flammable"
+      "kind": "worn_point_flammable"
     },
     "lining": {
-      "kind": "worn_away_flammable"
+      "kind": "worn_point_flammable"
     },
     "frame": {
-      "kind": "away_flammable"
+      "kind": "point_flammable"
     },
     "bearing": {
-      "kind": "away_flammable"
+      "kind": "point_flammable"
     },
     "crankshaft": {
-      "kind": "away_flammable"
+      "kind": "point_flammable"
     },
     "flywheel_bearing": {
-      "kind": "away_flammable"
+      "kind": "point_flammable"
     },
     "crank_arm": {
-      "kind": "away_flammable"
+      "kind": "point_flammable"
     },
     "rim_ring": {
-      "kind": "away_flammable"
+      "kind": "point_flammable"
     },
     "shell": {
-      "kind": "worn_away_flammable"
+      "kind": "worn_point_flammable"
     },
     "hard_liner": {
-      "kind": "worn_away_flammable"
+      "kind": "worn_point_flammable"
     },
     "strap": {
-      "kind": "worn_away_flammable"
+      "kind": "worn_point_flammable"
     },
     "pack_frame": {
-      "kind": "worn_away_flammable"
+      "kind": "worn_point_flammable"
     },
     "hip_belt": {
-      "kind": "worn_away_flammable"
+      "kind": "worn_point_flammable"
     },
     "buckle": {
-      "kind": "worn_away_flammable"
+      "kind": "worn_point_flammable"
     },
     "bed_frame": {
-      "kind": "away_flammable"
+      "kind": "point_flammable"
     },
     "container": {
-      "kind": "away_flammable"
+      "kind": "point_flammable"
     },
     "module_casing": {
-      "kind": "worn_away_flammable"
+      "kind": "worn_point_flammable"
     },
     "module_plating": {
-      "kind": "worn_away_flammable"
+      "kind": "worn_point_flammable"
     },
     "wiring": {
-      "kind": "worn_away_flammable"
+      "kind": "worn_point_flammable"
     },
     "stock": {
-      "kind": "away_flammable"
+      "kind": "point_flammable"
     },
     "drive": {
-      "kind": "away_flammable"
+      "kind": "point_flammable"
     },
     "bit": {
-      "kind": "away_flammable"
+      "kind": "point_flammable"
     },
     "body": {
-      "kind": "worn_away_flammable"
+      "kind": "worn_point_flammable"
     },
     "coil_element": {
-      "kind": "worn_away_flammable"
+      "kind": "worn_point_flammable"
     },
     "whip": {
-      "kind": "worn_away_flammable"
+      "kind": "worn_point_flammable"
     },
     "lattice_frame": {
-      "kind": "away_flammable"
+      "kind": "point_flammable"
     },
     "noisemaker": {
-      "kind": "away_flammable"
+      "kind": "point_flammable"
     },
     "second_noisemaker": {
-      "kind": "away_flammable"
+      "kind": "point_flammable"
     },
     "piston_rod": {
-      "kind": "away_flammable"
+      "kind": "point_flammable"
     },
     "resonator_electrode": {
-      "kind": "worn_away_flammable"
+      "kind": "worn_point_flammable"
     },
     "face_piece": {
-      "kind": "worn_away_flammable"
+      "kind": "worn_point_flammable"
     },
     "robot_chassis": {
-      "kind": "away_flammable"
+      "kind": "point_flammable"
     },
     "robot_radio": {
-      "kind": "worn_away_flammable"
+      "kind": "worn_point_flammable"
     },
     "bowl": {
-      "kind": "away_flammable"
+      "kind": "point_flammable"
     },
     "module_optic": {
-      "kind": "worn_away_flammable"
+      "kind": "worn_point_flammable"
     },
     "module_filter": {
-      "kind": "worn_away_flammable"
+      "kind": "worn_point_flammable"
     },
     "module_thermal": {
-      "kind": "worn_away_flammable"
+      "kind": "worn_point_flammable"
     },
     "module_actuator": {
-      "kind": "worn_away_flammable"
+      "kind": "worn_point_flammable"
     },
     "module_thruster": {
-      "kind": "worn_away_flammable"
+      "kind": "worn_point_flammable"
     },
     "module_coil": {
-      "kind": "worn_away_flammable"
+      "kind": "worn_point_flammable"
     },
     "module_spring": {
-      "kind": "worn_away_flammable"
+      "kind": "worn_point_flammable"
     },
     "module_tread": {
-      "kind": "worn_away_flammable"
+      "kind": "worn_point_flammable"
     },
     "module_dispenser": {
-      "kind": "worn_away_flammable"
+      "kind": "worn_point_flammable"
     },
     "thermo_wire": {
-      "kind": "worn_away_flammable"
+      "kind": "worn_point_flammable"
     },
     "thermo_leg": {
-      "kind": "worn_away_flammable"
+      "kind": "worn_point_flammable"
     },
     "tray_deck": {
-      "kind": "away_flammable"
+      "kind": "point_flammable"
     }
   },
   "offering": "specific_heat"

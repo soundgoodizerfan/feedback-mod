@@ -90,6 +90,8 @@ public final class Blast {
                 arcs += a.level();
             else if (a.kind().equals("blast_hold"))
                 holds += a.level();
+            else if (a.kind().equals("blast_vent"))
+                holds -= a.level();
         for (var a : io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks.attunements(design))
             shoved += (a.kind().equals("blast_shove") ? 1 : a.kind().equals("blast_pull") ? -1 : 0) * a.level();
         float shove = shoved * GunTuning.BLAST_SHOVE_PER_LEVEL;
