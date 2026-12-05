@@ -31,6 +31,14 @@ public final class RingKinds {
     /** Ticks between a ringing wearer's steps. [OPEN] until played */
     private static final int STEP_PERIOD = 20;
     private static final String HUSH = "feedback_hush";
+    /** Game time until which a meal hushes its eater's steps and actions, set per level of meal_hush. */
+    private static final String HUSH_UNTIL = "feedback_hush_until";
+    private static final int HUSH_MEAL_TICKS = 1200;
+
+    /** A hushing meal: the eater's steps and actions make no vibration for a while, longer per level. */
+    static void hush(LivingEntity who, int level) {
+        who.getPersistentData().putLong(HUSH_UNTIL, who.level().getGameTime() + (long) HUSH_MEAL_TICKS * level);
+    }
 
     private RingKinds() {
     }
@@ -96,6 +104,10 @@ public final class RingKinds {
             event.setCanceled(true);
         else if (cause instanceof Player p && event.getVanillaEvent().is(GameEvent.STEP.key())
                 && BaitKinds.worn(p, "worn_hush") > 0)
+            event.setCanceled(true);
+        else if (cause.getPersistentData().getLong(HUSH_UNTIL) > event.getLevel().getGameTime()
+                && (event.getVanillaEvent().is(GameEvent.STEP.key()) || event.getVanillaEvent().is(GameEvent.EAT.key())
+                        || event.getVanillaEvent().is(GameEvent.ENTITY_ACTION.key())))
             event.setCanceled(true);
     }
 }

@@ -42,6 +42,144 @@
     "die": {
       "kind": "channel",
       "flaw": 1
+    },
+    "plate": {
+      "kind": "rod",
+      "flaw": 1
+    },
+    "housing": {
+      "kind": "rod"
+    },
+    "case": {
+      "kind": "rod"
+    },
+    "gearbox_case": {
+      "kind": "rod"
+    },
+    "outer_sleeve": {
+      "kind": "rod"
+    },
+    "yoke": {
+      "kind": "rod"
+    },
+    "shell": {
+      "kind": "rod",
+      "flaw": 1
+    },
+    "hard_liner": {
+      "kind": "rod",
+      "flaw": 1
+    },
+    "strap": {
+      "kind": "rod",
+      "flaw": 1
+    },
+    "pack_frame": {
+      "kind": "rod",
+      "flaw": 1
+    },
+    "hip_belt": {
+      "kind": "rod",
+      "flaw": 1
+    },
+    "buckle": {
+      "kind": "rod",
+      "flaw": 1
+    },
+    "bed_frame": {
+      "kind": "rod"
+    },
+    "module_casing": {
+      "kind": "rod",
+      "flaw": 1
+    },
+    "module_plating": {
+      "kind": "rod",
+      "flaw": 1
+    },
+    "wiring": {
+      "kind": "rod",
+      "flaw": 1
+    },
+    "body": {
+      "kind": "rod",
+      "flaw": 1
+    },
+    "coil_element": {
+      "kind": "rod",
+      "flaw": 1
+    },
+    "whip": {
+      "kind": "rod",
+      "flaw": 1
+    },
+    "note_body": {
+      "kind": "rod"
+    },
+    "resonator_electrode": {
+      "kind": "rod",
+      "flaw": 1
+    },
+    "face_piece": {
+      "kind": "rod",
+      "flaw": 1
+    },
+    "robot_drive": {
+      "kind": "rod"
+    },
+    "robot_loader": {
+      "kind": "rod"
+    },
+    "robot_radio": {
+      "kind": "rod",
+      "flaw": 1
+    },
+    "module_optic": {
+      "kind": "rod",
+      "flaw": 1
+    },
+    "module_filter": {
+      "kind": "rod",
+      "flaw": 1
+    },
+    "module_thermal": {
+      "kind": "rod",
+      "flaw": 1
+    },
+    "module_actuator": {
+      "kind": "rod",
+      "flaw": 1
+    },
+    "module_thruster": {
+      "kind": "rod",
+      "flaw": 1
+    },
+    "module_coil": {
+      "kind": "rod",
+      "flaw": 1
+    },
+    "module_spring": {
+      "kind": "rod",
+      "flaw": 1
+    },
+    "module_tread": {
+      "kind": "rod",
+      "flaw": 1
+    },
+    "module_dispenser": {
+      "kind": "rod",
+      "flaw": 1
+    },
+    "thermo_wire": {
+      "kind": "rod",
+      "flaw": 1
+    },
+    "thermo_leg": {
+      "kind": "rod",
+      "flaw": 1
+    },
+    "tube_plate": {
+      "kind": "rod"
     }
   },
   "mirror": {
@@ -188,6 +326,33 @@
     },
     "tube_plate": {
       "kind": "shed"
+    },
+    "head": {
+      "kind": "lightproof"
+    },
+    "blade": {
+      "kind": "lightproof"
+    },
+    "machine_winding": {
+      "kind": "choke"
+    },
+    "foil": {
+      "kind": "choke"
+    },
+    "container": {
+      "kind": "stir"
+    },
+    "wheel": {
+      "kind": "lightproof"
+    },
+    "motor_winding": {
+      "kind": "choke"
+    },
+    "roll": {
+      "kind": "lightproof"
+    },
+    "die": {
+      "kind": "lightproof"
     }
   },
   "books": [

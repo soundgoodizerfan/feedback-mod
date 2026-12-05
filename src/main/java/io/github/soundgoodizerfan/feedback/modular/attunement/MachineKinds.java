@@ -68,7 +68,10 @@ public final class MachineKinds {
         // Charge: a face that builds it holds more, a dielectric that stores it holds more, a conductor carries more.
         shape("build", "StoresEu", 0.2f, "Capacity", 0.2f, "AnodeEu", 0.2f);
         shape("capacitor", "StoresEu", 0.15f, "Capacity", 0.15f);
+        shape("bleed", "StoresEu", -0.2f, "Capacity", -0.2f, "AnodeEu", -0.2f);
+        shape("shunt", "StoresEu", -0.15f, "Capacity", -0.15f);
         shape("channel", "WindingDrop", -0.15f, "BurstAmps", 0.2f);
+        shape("choke", "WindingDrop", 0.15f, "BurstAmps", -0.2f);
         shape("douse", "Heat", -0.2f);
         shape("affinity", "Load", -0.15f);
         shape("balk", "Load", 0.15f);

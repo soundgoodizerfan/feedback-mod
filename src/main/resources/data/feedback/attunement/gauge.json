@@ -1,0 +1,43 @@
+{
+  "element": "fulgur",
+  "aspect": "light",
+  "stages": 2,
+  "target": 0.35,
+  "band": 0.08,
+  "offering": "hardness",
+  "roles": {
+    "head": {
+      "kind": "sense"
+    },
+    "second_head": {
+      "kind": "sense"
+    },
+    "blade": {
+      "kind": "sense"
+    },
+    "bolt": {
+      "kind": "cycle_gauge"
+    },
+    "slide": {
+      "kind": "cycle_gauge"
+    },
+    "pistons": {
+      "kind": "sense"
+    },
+    "barrel": {
+      "kind": "sense"
+    },
+    "container": {
+      "kind": "meal_sense"
+    },
+    "wheel": {
+      "kind": "sense"
+    },
+    "roll": {
+      "kind": "sense"
+    },
+    "die": {
+      "kind": "sense"
+    }
+  }
+}

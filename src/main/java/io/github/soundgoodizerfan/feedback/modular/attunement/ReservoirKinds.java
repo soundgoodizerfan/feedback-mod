@@ -115,11 +115,13 @@ public final class ReservoirKinds {
         int levels = 0, bank = 0;
         float top = 0;
         for (MaterialPerks.Attunement a : MaterialPerks.attunements(stack))
-            if (a.kind().equals("reserve")) {
+            if (a.kind().equals("reserve") || a.kind().equals("xp_bank")) {
+                // A vial's Reservoir row is xp_bank: it is a reserve level and raises the ceiling too.
                 levels += a.level();
                 top += a.level() * a.material().xpStore().map(Material.XpCapacity::topLevel).orElse(DEFAULT_TOP_LEVEL);
-            } else if (a.kind().equals("xp_bank"))
-                bank += a.level();
+                if (a.kind().equals("xp_bank"))
+                    bank += a.level();
+            }
         if (levels == 0)
             return null;
         XpStore held = stack.get(FDataComponents.XP_STORE.get());
