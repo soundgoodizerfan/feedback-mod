@@ -106,6 +106,16 @@ public final class EnchantGame {
         return Math.max(1, Math.round(full * (1f - ModularTuning.ENCHANT_HOT_DISCOUNT * h)));
     }
 
+    /** What the part's grain for the side being written does to the band: wider with the grain, narrower against it, multiplying the room's own scale. */
+    public static float bandScale(float grain) {
+        return 1f + ModularTuning.ATTUNE_GRAIN_BAND * grain;
+    }
+
+    /** What the part's grain for the side being written does to the price: cheaper with the grain, dearer against it, multiplying the room's own factor. */
+    public static float costScale(float grain) {
+        return 1f - ModularTuning.ATTUNE_GRAIN_COST * grain;
+    }
+
     /** The heat a session starts at: the part's own, or for a cold-worked material the attuning point, whatever it held. */
     public static float start(Material.Attuning p, float partHeat) {
         return p.cold() ? p.temperature().value() : partHeat;

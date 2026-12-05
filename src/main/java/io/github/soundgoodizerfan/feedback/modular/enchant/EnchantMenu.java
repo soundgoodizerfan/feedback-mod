@@ -293,6 +293,17 @@ public class EnchantMenu extends AbstractContainerMenu {
         return m == null ? 0 : AttunementField.fit(held(), e, signed, m, ClientMaterials.on(player.level()), room().writeHeadroom());
     }
 
+    /** The seated part's grain for one side of {@code e}: its material's lean toward that side, 0 with nothing seated. */
+    public float grain(Attunements.Effect e, boolean mirror) {
+        Material m = material();
+        return m == null ? 0f : AttunementField.grain(m, e.element(), mirror, ClientMaterials.on(player.level()));
+    }
+
+    /** The grain of the side {@code e} is written on for a pen that has not yet named one: the worst of the sides it can be written on, so the price asked up front covers either. */
+    public float worstGrain(Attunements.Effect e) {
+        return e.hasMirror() ? Math.min(grain(e, false), grain(e, true)) : grain(e, false);
+    }
+
     /** The Creative XP source beside the table that can pay a session, or null. */
     private CreativeXpBlockEntity tap(int cost) {
         // evaluate wraps its result in Optional.of, so a null from the lambda is an NPE: return an Optional of our own.
@@ -356,7 +367,8 @@ public class EnchantMenu extends AbstractContainerMenu {
         float temperature = EnchantGame.start(m.attuning(), ItemHeat.get(part(), server.level()).value());
         Rites.Library room = room();
         Attunements.Effect named = Attunements.get().effects().get(effect);
-        int owed = Math.max(1, Math.round(price(server, named, EnchantGame.cost(m.attuning(), temperature)) * room.costFactor()));
+        int owed = Math.max(1, Math.round(price(server, named, EnchantGame.cost(m.attuning(), temperature)) * room.costFactor()
+                * EnchantGame.costScale(worstGrain(named))));
         if (room.top(named) <= 0) {
             say(server, "no_rite");
         } else if (full(effect)) {
@@ -459,8 +471,9 @@ public class EnchantMenu extends AbstractContainerMenu {
             say(server, "no_rite");
             return;
         }
-        EnchantGame.Verdict verdict = EnchantGame.judge(e, top, room.bandFactor(), result.accuracy(), result.negative(), result.reached());
-        int cost = Math.max(1, Math.round(price(server, e, EnchantGame.cost(m.attuning(), session.temperature())) * room.costFactor()));
+        float grain = grain(e, result.negative());
+        EnchantGame.Verdict verdict = EnchantGame.judge(e, top, room.bandFactor() * EnchantGame.bandScale(grain), result.accuracy(), result.negative(), result.reached());
+        int cost = Math.max(1, Math.round(price(server, e, EnchantGame.cost(m.attuning(), session.temperature())) * room.costFactor() * EnchantGame.costScale(grain)));
         // The potion reagent is burned with the session, whatever the outcome; the empty bottle comes back.
         int reagent = reagentSlot(server, e);
         if (reagent >= 0) {
