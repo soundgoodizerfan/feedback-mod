@@ -241,6 +241,25 @@ A worn [Backpack](Backpack.md) reads attunements like armor, on its **shell**, *
 
 A worn [pendant](Accessories.md#pendant) takes attunements on its **stone**, a [circlet](Accessories.md#circlet) on its **stone** and a [mask](Accessories.md#mask) on its **shell**. They read the armor effects: the stone of a pendant acts as a lining or plate, and the stone of a circlet and the shell of a mask act as a helmet's face piece. Every armor effect that works on those parts works on them too, except Heat, Edge and Cling. Each effect acts at **half its level**, rounded up, so a single level still acts. A jewel whose material is [null](Materials.md#null-materials) for an element wards that element's spells at half the share of a piece of armor. Every effect that reads what you wear counts the jewels: oxygen seals, dowsing needles, written wards, Mend and the meal and bed effects that read your gear.
 
+## On a ring or bangle
+
+A worn [ring](Accessories.md#ring) takes attunements on its **stone**, and a [bangle](Accessories.md#bangle) on its **inlay**. A stone holding Heat, Cold, Rile, Lull, Gleam, Shade, Tide or Sponge grants a **cast** while the curio is worn: the ring an aimed cast, fired at the creature or block you look at, the bangle a burst round you. If the stone holds several attunements, only the highest level one grants a cast. The cast goes in one of the five cast slots, fires from the cast keys and the radial like any technique, and shows on the Equip tab of the [skill screen](Skills.md) while the curio is worn.
+
+| Attunement | Ring | Bangle |
+| --- | --- | --- |
+| Heat | Heat Dart: sets a creature alight, or a block where fire can stand | Flame Ring: everything near burns |
+| Cold | Frost Lance: stacks freezing on a creature, freezes water or cools lava | Frost Ring: everything near chills and nearby fires go out |
+| Rile | Rile: speeds a creature | Rile All: speeds you and everything near, foes too |
+| Lull | Lull: slows and calms a creature | Lull All: slows and calms everything near |
+| Gleam | Gleam: a creature glows and shows through walls | Flash: dazzles what faces you |
+| Shade | Shade: blinds a creature briefly | Veil of Shadow: in low light, hostiles lose you |
+| Tide | Water Jet: douses a creature and hurts what water hurts | Drench: douses everything near and hurts what water hurts |
+| Sponge | Drink: drinks a few blocks of the water you aim at | Drink Deep: drinks the water around you |
+
+A cast costs experience: the stone's own experience store pays first if its material has one, then yours. A higher level and a bigger stone cost more. Each cast also wears the curio, less on a wider band. Nothing is paid when the effect finds nothing to act on.
+
+After a cast the technique rearms after a cooldown that grows with its cost. Several worn curios granting the same cast are charges: each use spends one, and the cooldown starts when the last is spent. A partly spent pool refills after 30 seconds unused.
+
 ## On a food container
 
 A dish, soup, pie, bread, skewer or wrap takes an attunement on its container. It acts on the food inside, and most effects act when the food is eaten.

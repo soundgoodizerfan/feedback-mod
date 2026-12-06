@@ -245,7 +245,7 @@ feedback:circlet
 
 ## Ring
 
-A ring, worn for its look. Two can be worn.
+A ring, worn for its look. Two can be worn. An [attunement](Enchanting_Table.md#on-a-ring-or-bangle) on its stone can grant an aimed cast.
 
 ```recipe
 feedback:ring
@@ -258,7 +258,7 @@ The ring is drawn on the finger in the shape of its variant: a Signet with a fla
 
 ## Bangle
 
-A rigid band for the wrist, worn for its look.
+A rigid band for the wrist, worn for its look. An [attunement](Enchanting_Table.md#on-a-ring-or-bangle) on its inlay can grant a burst cast round you.
 
 ```recipe
 feedback:bangle
