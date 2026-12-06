@@ -29,7 +29,7 @@ public record PotionShapeCard(PotionShape.Type type, List<ItemStack> plants) imp
 
 
 
-    private static final int WIDTH = 168, HEIGHT = 110, BX0 = 8, BY0 = 52, BX1 = 160, BY1 = 106, SAMPLES = 64;
+    private static final int WIDTH = 168, HEIGHT = 84, BX0 = 8, BY0 = 26, BX1 = 160, BY1 = 80, SAMPLES = 64;
     /** Ticks of the loop in milliseconds: the walk, then a hold on the end before it starts again. */
     private static final long WALK_MS = 2600, HOLD_MS = 900;
 
@@ -81,6 +81,12 @@ public record PotionShapeCard(PotionShape.Type type, List<ItemStack> plants) imp
         return builder.slots();
     }
 
+    /** The long words about the shape sit on hover over its path. */
+    @Override
+    public List<Component> tooltipAt(int mouseX, int mouseY) {
+        return mouseY >= BY0 - 4 && mouseX < WIDTH ? List.of(Component.translatable("feedback.jei.shape." + type().getSerializedName() + ".tip")) : List.of();
+    }
+
     @Override
     public void draw(GuiGraphics g, int mouseX, int mouseY) {
         var card = this;
@@ -89,11 +95,6 @@ public record PotionShapeCard(PotionShape.Type type, List<ItemStack> plants) imp
         String name = card.type().getSerializedName();
         g.drawString(font, Component.translatable("feedback.jei.shape." + name).getString().toUpperCase(java.util.Locale.ROOT), 1, 1, 0xFF3F3F3F, false);
         g.fill(1, 22, WIDTH - 1, 23, 0x40000000);
-        int y = 26;
-        for (FormattedCharSequence line : font.split(Component.translatable("feedback.jei.shape." + name + ".tip"), WIDTH - 2)) {
-            g.drawString(font, line, 1, y, 0xFF3F3F3F, false);
-            y += 9;
-        }
         PotionShape shape = PotionShape.of(card.type());
         // Fit the whole curve in the box, keeping its proportions.
         float[] p = new float[2];
