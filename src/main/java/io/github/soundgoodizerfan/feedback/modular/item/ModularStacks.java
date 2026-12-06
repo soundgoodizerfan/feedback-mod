@@ -96,6 +96,9 @@ public final class ModularStacks {
 
     /** Whether the stack is spent: one point from its limit, where it stops. */
     public static boolean broken(ItemStack stack) {
+        // a rigid or pliant cast holds a worn piece to its work for a while
+        if (io.github.soundgoodizerfan.feedback.combat.cast.JewelCasts.marked(stack, "held"))
+            return false;
         // A hafted tool is spent only when every face is: the bar shows its most worn face, which may be one of several that still work.
         ModularDesign d = design(stack);
         if (d != null && ModularFaces.hafted(d))

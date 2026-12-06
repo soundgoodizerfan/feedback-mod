@@ -34,6 +34,8 @@ public final class WardKinds {
      * ever shortens wear a use or a misuse already caused.
      */
     public static int soak(ItemStack stack, int amount) {
+        if (io.github.soundgoodizerfan.feedback.combat.cast.JewelCasts.marked(stack, "nowear"))
+            return 0;
         int n = levels(stack), give = kindLevels(stack, "give");
         if (n == 0 && give == 0)
             return amount;
