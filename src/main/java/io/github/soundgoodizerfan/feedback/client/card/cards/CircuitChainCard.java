@@ -37,7 +37,7 @@ public record CircuitChainCard(ItemStack brick, ItemStack substrate, ItemStack d
 
 
 
-    private static final int WIDTH = 168, HEIGHT = 62;
+    private static final int WIDTH = 136, HEIGHT = 80;
     private static final int LABEL_COLOUR = 0xFF3F3F3F, NOTE_COLOUR = 0xFF7A7A7A;
 
     /** One card, or none if the table has no substrate, paste or solder to build it from. */
@@ -101,52 +101,56 @@ public record CircuitChainCard(ItemStack brick, ItemStack substrate, ItemStack d
         var c = this;
         CardLayout builder = new CardLayout();
 
-        // One row: brick, substrate, board, pasted board, circuit; what each step needs sits over its arrow.
-        builder.addSlot(CardSlot.Role.INPUT, item(0), ITEM_Y).setStandardSlotBackground().addItemStack(c.brick());
-        builder.addSlot(CardSlot.Role.OUTPUT, item(1), ITEM_Y).setOutputSlotBackground().addItemStack(c.substrate());
-        builder.addSlot(CardSlot.Role.OUTPUT, item(2), ITEM_Y).setOutputSlotBackground().addItemStack(c.board());
-        builder.addSlot(CardSlot.Role.OUTPUT, item(3), ITEM_Y).setOutputSlotBackground().addItemStack(c.pasted());
-        builder.addSlot(CardSlot.Role.OUTPUT, item(4), ITEM_Y).setOutputSlotBackground().addItemStack(c.circuit());
-        // 1 grind: a grinding wheel.
-        builder.addSlot(CardSlot.Role.CATALYST, over(0), STATION_Y).setStandardSlotBackground().addItemStack(new ItemStack(FItems.GRINDING_WHEEL.get()));
-        // 2 traces: redstone dust laid on the substrate.
-        builder.addSlot(CardSlot.Role.INPUT, over(1), STATION_Y).setStandardSlotBackground().addItemStack(c.dust());
-        // 3 mount and paste: a coherer and a solder ingot; the cheapest solder is the first the slot shows.
-        builder.addSlot(CardSlot.Role.INPUT, over(2), STATION_Y).setStandardSlotBackground().addItemStack(c.coherer());
-        builder.addSlot(CardSlot.Role.INPUT, over(2), STATION_Y + 18).setStandardSlotBackground().addItemStacks(c.solders())
-                .addTooltip(Component.translatable("feedback.jei.circuit_chain.cheapest"));
-        // 4 solder: a hot iron, or an oven.
-        builder.addSlot(CardSlot.Role.CATALYST, over(3), STATION_Y).setStandardSlotBackground()
-                .addItemStacks(List.of(new ItemStack(FItems.SOLDERING_IRON.get()), new ItemStack(FItems.REFLOW_OVEN.get())));
+        // Four small recipes, one line each: inputs, then the station (none for work by hand), then what comes out.
+        row(builder, 0, List.of(List.of(c.brick())), List.of(new ItemStack(FItems.GRINDING_WHEEL.get())), c.substrate());
+        row(builder, 1, List.of(List.of(c.substrate()), List.of(c.dust())), List.of(), c.board());
+        // the cheapest solder is the first the slot shows
+        row(builder, 2, List.of(List.of(c.board()), List.of(c.coherer()), c.solders()), List.of(), c.pasted());
+        row(builder, 3, List.of(List.of(c.pasted())), List.of(new ItemStack(FItems.SOLDERING_IRON.get()), new ItemStack(FItems.REFLOW_OVEN.get())), c.circuit());
         return builder.slots();
+    }
+
+    private static void row(CardLayout builder, int step, List<List<ItemStack>> inputs, List<ItemStack> station, ItemStack out) {
+        int y = rowY(step);
+        for (int i = 0; i < inputs.size(); i++) {
+            var slot = builder.addInputSlot(LAST_INPUT_X - 20 * (inputs.size() - 1 - i), y).setStandardSlotBackground().addItemStacks(inputs.get(i));
+            if (inputs.get(i).size() > 1)
+                slot.addTooltip(Component.translatable("feedback.jei.circuit_chain.cheapest"));
+        }
+        if (!station.isEmpty())
+            builder.addSlot(CardSlot.Role.CATALYST, STATION_X, y).setStandardSlotBackground().addItemStacks(station);
+        builder.addOutputSlot(OUT_X, y).setStandardSlotBackground().addItemStack(out);
     }
 
     @Override
     public void draw(GuiGraphics graphics, int mouseX, int mouseY) {
-        Font font = Minecraft.getInstance().font;
         for (int i = 0; i < 4; i++) {
-            CardText.arrow(graphics, item(i) + 19, ITEM_Y + 8, GAP - 22);
-            graphics.drawString(font, String.valueOf(i + 1), item(i) + 19, ITEM_Y - 3, NOTE_COLOUR, false);
+            int y = rowY(i) + 8;
+            if (hasStation(i)) {
+                CardText.arrow(graphics, LAST_INPUT_X + 20, y, 14);
+                CardText.arrow(graphics, STATION_X + 20, y, 14);
+            } else
+                CardText.arrow(graphics, LAST_INPUT_X + 20, y, OUT_X - LAST_INPUT_X - 22);
         }
     }
 
-    /** Which step's words a point is over: the numbered arrows. */
+    private static boolean hasStation(int step) {
+        return step == 0 || step == 3;
+    }
+
+    /** Which step's words a point is over: the arrows. */
     @Override
     public List<Component> tooltipAt(int mouseX, int mouseY) {
         for (int i = 0; i < 4; i++)
-            if (mouseX >= item(i) + 18 && mouseX < item(i + 1) - 1 && mouseY >= ITEM_Y - 4 && mouseY < ITEM_Y + 14)
+            if (mouseX >= LAST_INPUT_X + 18 && mouseX < OUT_X - 1 && mouseY >= rowY(i) + 2 && mouseY < rowY(i) + 14
+                    && !(hasStation(i) && mouseX >= STATION_X - 1 && mouseX < STATION_X + 17))
                 return List.of(Component.translatable("feedback.jei.circuit_chain.step" + (i + 1)));
         return List.of();
     }
 
-    private static final int ITEM_Y = 40, STATION_Y = 2, GAP = 34;
+    private static final int LAST_INPUT_X = 41, STATION_X = 80, OUT_X = 116;
 
-    private static int item(int i) {
-        return 1 + i * GAP;
-    }
-
-    /** A station slot centred over the arrow after item {@code i}. */
-    private static int over(int i) {
-        return item(i) + 18 + (GAP - 18 - 16) / 2;
+    private static int rowY(int i) {
+        return 1 + i * 20;
     }
 }
