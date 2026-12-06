@@ -10,6 +10,11 @@ import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.damagesource.DamageType;
+import io.github.soundgoodizerfan.feedback.Feedback;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -67,6 +72,10 @@ final class JewelEffects {
     record Effect(Tier tier, Act aimed, Act burst) {
     }
 
+    private static final TagKey<DamageType> ELEMENT_FIRE = TagKey.create(Registries.DAMAGE_TYPE, Feedback.id("element/ember")),
+            ELEMENT_FROST = TagKey.create(Registries.DAMAGE_TYPE, Feedback.id("element/ember_mirror")),
+            ELEMENT_WATER = TagKey.create(Registries.DAMAGE_TYPE, Feedback.id("element/brine"));
+
     private static final Map<String, Effect> TABLE = Map.ofEntries(
             Map.entry("heat", new Effect(Tier.MEDIUM, JewelEffects::heatAimed, JewelEffects::heatBurst)),
             Map.entry("heat_mirror", new Effect(Tier.MEDIUM, JewelEffects::coldAimed, JewelEffects::coldBurst)),
@@ -75,7 +84,23 @@ final class JewelEffects {
             Map.entry("gleam", new Effect(Tier.LOW, c -> effectOn(c, MobEffects.GLOWING, false), JewelEffects::flash)),
             Map.entry("gleam_mirror", new Effect(Tier.MEDIUM, JewelEffects::shadeAimed, JewelEffects::shadeBurst)),
             Map.entry("tide", new Effect(Tier.MEDIUM, JewelEffects::tideAimed, JewelEffects::tideBurst)),
-            Map.entry("sponge", new Effect(Tier.LOW, JewelEffects::drinkAimed, JewelEffects::drinkBurst)));
+            Map.entry("sponge", new Effect(Tier.LOW, JewelEffects::drinkAimed, JewelEffects::drinkBurst)),
+            Map.entry("sponge_mirror", new Effect(Tier.MEDIUM, JewelEffects::shedAimed, c -> hold(c, 2))),
+            Map.entry("tide_mirror", new Effect(Tier.LOW, JewelEffects::beadAimed, c -> hold(c, 1))),
+            Map.entry("yield", new Effect(Tier.HIGH, c -> breakAimed(c, JewelStates.YIELD), c -> nextBreaks(c, JewelStates.YIELD))),
+            Map.entry("yield_mirror", new Effect(Tier.HIGH, c -> breakAimed(c, JewelStates.INTACT), c -> nextBreaks(c, JewelStates.INTACT))),
+            Map.entry("fury", new Effect(Tier.MEDIUM, JewelEffects::goad, JewelEffects::rage)),
+            Map.entry("fury_mirror", new Effect(Tier.MEDIUM, JewelEffects::softBlow, JewelEffects::calmAll)),
+            Map.entry("ward_ember", new Effect(Tier.MEDIUM, c -> guardAimed(c, ELEMENT_FROST), c -> guardAll(c, ELEMENT_FROST))),
+            Map.entry("ward_ember_mirror", new Effect(Tier.MEDIUM, c -> guardAimed(c, ELEMENT_FIRE), c -> guardAll(c, ELEMENT_FIRE))),
+            Map.entry("ward_brine", new Effect(Tier.MEDIUM, c -> guardAimed(c, ELEMENT_WATER), c -> guardAll(c, ELEMENT_WATER))),
+            Map.entry("ward_brine_mirror", new Effect(Tier.MEDIUM, c -> guardAimed(c, ELEMENT_WATER), c -> guardAll(c, ELEMENT_WATER))),
+            Map.entry("cling", new Effect(Tier.LOW, JewelEffects::stickAimed, JewelEffects::stickAll)),
+            Map.entry("cling_mirror", new Effect(Tier.MEDIUM, c -> glaze(c, aimPoint(c)), c -> glaze(c, c.p().position()))),
+            Map.entry("blend", new Effect(Tier.MEDIUM, JewelEffects::throwEffect, JewelEffects::shareEffects)),
+            Map.entry("blend_mirror", new Effect(Tier.MEDIUM, JewelEffects::stripAimed, JewelEffects::shedHarm)),
+            Map.entry("adapt", new Effect(Tier.MEDIUM, JewelEffects::teachSkin, JewelEffects::hardenSelf)),
+            Map.entry("adapt_mirror", new Effect(Tier.MEDIUM, JewelEffects::aloofAimed, JewelEffects::aloofSelf)));
 
     static boolean has(String effect, boolean mirror) {
         return TABLE.containsKey(effect + (mirror ? "_mirror" : ""));
@@ -337,5 +362,255 @@ final class JewelEffects {
 
     private static boolean drinkBurst(Ctx c) {
         return drink(c, c.p().blockPosition(), 1 + c.level());
+    }
+
+    // ---- Ember, Stasis: Yield, Intact, Fury, Temper, the guards ---------------------------------------------------------
+
+    /** Breaks the aimed block as the caster would (protection, events and tool apply), the break carrying {@code kind}'s extra. */
+    private static boolean breakAimed(Ctx c, String kind) {
+        BlockHitResult hit = aimedBlock(c, false);
+        if (hit == null)
+            return false;
+        BlockPos at = hit.getBlockPos();
+        BlockState state = c.p().level().getBlockState(at);
+        if (state.getDestroySpeed(c.p().level(), at) < 0 || !mayChange(c, at))
+            return false;
+        JewelStates.put(c.p(), kind, c.level(), 20, 1);
+        boolean broke = c.p().gameMode.destroyBlock(at);
+        JewelStates.put(c.p(), kind, c.level(), 0, 0);
+        if (broke)
+            puff(c, ParticleTypes.CRIT, Vec3.atCenterOf(at), 10);
+        return broke;
+    }
+
+    /** The next few breaks carry {@code kind}'s extra. */
+    private static boolean nextBreaks(Ctx c, String kind) {
+        JewelStates.put(c.p(), kind, c.level(), c.ticks() * 2, 2 + c.level());
+        puff(c, ParticleTypes.CRIT, c.p().position().add(0, 1, 0), 10);
+        return true;
+    }
+
+    /** The aimed creature hits harder and takes more. */
+    private static boolean goad(Ctx c) {
+        LivingEntity target = aimedAt(c);
+        if (target == null || !harmable(c, target))
+            return false;
+        JewelStates.put(target, JewelStates.GOAD, c.level(), c.ticks(), -1);
+        JewelStates.put(target, JewelStates.FURY, c.level(), c.ticks(), -1);
+        puff(c, ParticleTypes.ANGRY_VILLAGER, target.getBoundingBox().getCenter(), 6);
+        return true;
+    }
+
+    /** Pays health for harder blows. */
+    private static boolean rage(Ctx c) {
+        float cost = 2f * c.level();
+        if (c.p().getHealth() <= cost + 2f)
+            return false;
+        c.p().setHealth(c.p().getHealth() - cost);
+        JewelStates.put(c.p(), JewelStates.FURY, c.level(), c.ticks(), -1);
+        puff(c, ParticleTypes.ANGRY_VILLAGER, c.p().position().add(0, 1.5, 0), 8);
+        return true;
+    }
+
+    /** A soft blow of half the damage that returns the same to the caster. */
+    private static boolean softBlow(Ctx c) {
+        LivingEntity target = aimedAt(c);
+        if (target == null || !harmable(c, target))
+            return false;
+        float dealt = c.damage() / 2f;
+        target.hurt(c.p().damageSources().indirectMagic(c.p(), c.p()), dealt);
+        c.p().heal(dealt);
+        puff(c, ParticleTypes.HEART, c.p().position().add(0, 1.5, 0), 4);
+        return true;
+    }
+
+    /** What is near strikes softer; the caster heals a little. */
+    private static boolean calmAll(Ctx c) {
+        around(c).forEach(e -> JewelStates.put(e, JewelStates.CALM, c.level(), c.ticks(), -1));
+        c.p().heal(c.level());
+        puff(c, ParticleTypes.HAPPY_VILLAGER, c.p().position().add(0, 1, 0), 16);
+        return true;
+    }
+
+    private static boolean guardAimed(Ctx c, TagKey<DamageType> tag) {
+        LivingEntity target = aimedAt(c);
+        if (target == null)
+            return false;
+        JewelStates.guard(target, tag, c.level(), c.size(), c.ticks());
+        puff(c, ParticleTypes.ENCHANT, target.getBoundingBox().getCenter(), 14);
+        return true;
+    }
+
+    /** A guard on the caster and everything near that is not set against them: players, and creatures that are not hostile to the caster. */
+    private static boolean guardAll(Ctx c, TagKey<DamageType> tag) {
+        JewelStates.guard(c.p(), tag, c.level(), c.size(), c.ticks());
+        for (LivingEntity e : Casts.near(c.p(), c.p().position(), c.radius()))
+            if (e instanceof Player || !(e instanceof Mob mob) || mob.getTarget() != c.p())
+                JewelStates.guard(e, tag, c.level(), c.size(), c.ticks());
+        puff(c, ParticleTypes.ENCHANT, c.p().position().add(0, 1, 0), 24);
+        return true;
+    }
+
+    // ---- Brine, Oleum: Cling, Glaze, Blend, Sift, Adapt, Aloof, Bead, Shed ---------------------------------------------------
+
+    private static boolean stickAimed(Ctx c) {
+        LivingEntity target = aimedAt(c);
+        if (target == null || !harmable(c, target))
+            return false;
+        target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, c.ticks(), c.level()));
+        puff(c, ParticleTypes.ITEM_SLIME, target.getBoundingBox().getCenter(), 10);
+        return true;
+    }
+
+    private static boolean stickAll(Ctx c) {
+        around(c).forEach(e -> e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, c.ticks(), c.level() - 1)));
+        puff(c, ParticleTypes.ITEM_SLIME, c.p().position().add(0, 0.5, 0), 20);
+        return true;
+    }
+
+    private static Vec3 aimPoint(Ctx c) {
+        LivingEntity t = aimedAt(c);
+        if (t != null)
+            return t.position();
+        BlockHitResult hit = aimedBlock(c, false);
+        return hit == null ? null : Vec3.atBottomCenterOf(hit.getBlockPos().above());
+    }
+
+    /** Grease: everything on the patch slides on in the way it was going and burns longer if it burns. */
+    private static boolean glaze(Ctx c, Vec3 centre) {
+        if (centre == null)
+            return false;
+        double r = 2 + c.level() / 2d;
+        net.minecraft.world.phys.AABB box = new net.minecraft.world.phys.AABB(centre, centre).inflate(r, 1.5, r);
+        for (LivingEntity e : c.p().level().getEntitiesOfClass(LivingEntity.class, box, e -> e != c.p() && harmable(c, e))) {
+            Vec3 v = e.getDeltaMovement();
+            e.setDeltaMovement(v.x * 2.5, v.y, v.z * 2.5);
+            e.hurtMarked = true;
+            if (e.isOnFire())
+                e.igniteForSeconds(c.ticks() / 20f);
+        }
+        puff(c, ParticleTypes.ITEM_SLIME, centre.add(0, 0.2, 0), 24);
+        return true;
+    }
+
+    /** Throws the caster's first lasting effect onto the aimed creature. */
+    private static boolean throwEffect(Ctx c) {
+        LivingEntity target = aimedAt(c);
+        if (target == null || !harmable(c, target))
+            return false;
+        for (MobEffectInstance e : c.p().getActiveEffects())
+            if (!e.isInfiniteDuration() && e.getDuration() > 20) {
+                target.addEffect(new MobEffectInstance(e));
+                puff(c, ParticleTypes.WITCH, target.getBoundingBox().getCenter(), 10);
+                return true;
+            }
+        return false;
+    }
+
+    private static boolean shareEffects(Ctx c) {
+        List<MobEffectInstance> mine = c.p().getActiveEffects().stream().filter(e -> !e.isInfiniteDuration() && e.getDuration() > 20).toList();
+        if (mine.isEmpty())
+            return false;
+        around(c).forEach(o -> mine.forEach(e -> o.addEffect(new MobEffectInstance(e))));
+        puff(c, ParticleTypes.WITCH, c.p().position().add(0, 1, 0), 20);
+        return true;
+    }
+
+    /** Strips one effect, a harmful one first. */
+    private static boolean strip(LivingEntity e) {
+        MobEffectInstance pick = null;
+        for (MobEffectInstance m : e.getActiveEffects())
+            if (pick == null || m.getEffect().value().getCategory() == net.minecraft.world.effect.MobEffectCategory.HARMFUL)
+                pick = m;
+        return pick != null && e.removeEffect(pick.getEffect());
+    }
+
+    private static boolean stripAimed(Ctx c) {
+        LivingEntity target = aimedAt(c);
+        if (target == null || !strip(target))
+            return false;
+        puff(c, ParticleTypes.POOF, target.getBoundingBox().getCenter(), 8);
+        return true;
+    }
+
+    private static boolean shedHarm(Ctx c) {
+        boolean any = false;
+        for (MobEffectInstance m : List.copyOf(c.p().getActiveEffects()))
+            if (m.getEffect().value().getCategory() == net.minecraft.world.effect.MobEffectCategory.HARMFUL)
+                any |= c.p().removeEffect(m.getEffect());
+        puff(c, ParticleTypes.POOF, c.p().position().add(0, 1, 0), 12);
+        return any;
+    }
+
+    /** The aimed creature's skin hardens against the last kind of damage it took. */
+    private static boolean teachSkin(Ctx c) {
+        LivingEntity target = aimedAt(c);
+        var type = target == null ? null : JewelStates.last(target);
+        if (type == null)
+            return false;
+        JewelStates.guardType(target, type, c.level(), c.size(), c.ticks());
+        puff(c, ParticleTypes.ENCHANT, target.getBoundingBox().getCenter(), 14);
+        return true;
+    }
+
+    private static boolean hardenSelf(Ctx c) {
+        var type = JewelStates.last(c.p());
+        if (type == null)
+            return false;
+        JewelStates.guardType(c.p(), type, c.level(), c.size(), c.ticks());
+        puff(c, ParticleTypes.ENCHANT, c.p().position().add(0, 1, 0), 14);
+        return true;
+    }
+
+    private static boolean aloofAimed(Ctx c) {
+        LivingEntity target = aimedAt(c);
+        if (target == null)
+            return false;
+        JewelStates.put(target, JewelStates.ALOOF, c.level(), c.ticks() * 2, 1);
+        puff(c, ParticleTypes.ENCHANT, target.getBoundingBox().getCenter(), 10);
+        return true;
+    }
+
+    private static boolean aloofSelf(Ctx c) {
+        JewelStates.put(c.p(), JewelStates.ALOOF, c.level(), c.ticks() * 2, 1);
+        puff(c, ParticleTypes.ENCHANT, c.p().position().add(0, 1, 0), 10);
+        return true;
+    }
+
+    /** Dries the aimed creature: fire out, frost off. */
+    private static boolean beadAimed(Ctx c) {
+        LivingEntity target = aimedAt(c);
+        if (target == null)
+            return false;
+        target.clearFire();
+        target.setTicksFrozen(0);
+        puff(c, ParticleTypes.SPLASH, target.getBoundingBox().getCenter(), 14);
+        return true;
+    }
+
+    /** Fluids near the caster are held off for a while: water at level 1, lava too at 2 (applied on the tick, JewelStates). */
+    private static boolean hold(Ctx c, int what) {
+        JewelStates.put(c.p(), JewelStates.HOLD, what, c.ticks(), -1);
+        puff(c, ParticleTypes.SPLASH, c.p().position().add(0, 1, 0), 16);
+        return true;
+    }
+
+    /** Throws the water and lava back from the aimed spot, flowing and still alike. */
+    private static boolean shedAimed(Ctx c) {
+        BlockHitResult hit = aimedBlock(c, true);
+        if (hit == null)
+            return false;
+        ServerLevel level = c.p().serverLevel();
+        BlockPos centre = hit.getBlockPos();
+        int r = 1 + c.level() / 2;
+        boolean any = false;
+        for (BlockPos pos : BlockPos.betweenClosed(centre.offset(-r, -r, -r), centre.offset(r, r, r)))
+            if (level.getBlockState(pos).getBlock() instanceof net.minecraft.world.level.block.LiquidBlock && mayChange(c, pos)) {
+                level.setBlock(pos.immutable(), Blocks.AIR.defaultBlockState(), 3);
+                any = true;
+            }
+        if (any)
+            puff(c, ParticleTypes.SPLASH, Vec3.atCenterOf(centre), 16);
+        return any;
     }
 }

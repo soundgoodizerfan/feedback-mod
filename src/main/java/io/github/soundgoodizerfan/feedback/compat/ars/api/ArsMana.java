@@ -17,6 +17,16 @@ public final class ArsMana {
     private ArsMana() {
     }
 
+    /** Whether the player's Ars pool holds {@code mana}; takes it too when {@code take}. */
+    public static boolean spend(Player player, double mana, boolean take) {
+        var pool = CapabilityRegistry.getMana(player);
+        if (pool == null || pool.getCurrentMana() < mana)
+            return false;
+        if (take)
+            pool.removeMana(mana);
+        return true;
+    }
+
     public static float fill(Player player) {
         var mana = CapabilityRegistry.getMana(player);
         return mana == null || mana.getMaxMana() <= 0 ? 0f : (float) Math.min(1d, mana.getCurrentMana() / mana.getMaxMana());
