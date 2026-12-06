@@ -37,9 +37,12 @@ public record CardChip(Glyph glyph, int x, int y, String text, String unit, List
         return new CardChip(glyph, x, y, "", "", hover, List.of());
     }
 
-    /** A badge on the bottom right corner of the 16 by 16 slot whose top left is {@code slotX, slotY}. */
+    /**
+     * A badge beside the 16 by 16 slot whose top left is {@code slotX, slotY}: just right of its frame, so the slot's own hover (which wins
+     * over the card's) never covers it. A card leaves the 9 pixels free.
+     */
     public static CardChip badge(Glyph glyph, int slotX, int slotY, List<Component> hover) {
-        return icon(glyph, slotX + 9, slotY + 9, hover);
+        return icon(glyph, slotX + 18, slotY + 4, hover);
     }
 
     private int textX() {

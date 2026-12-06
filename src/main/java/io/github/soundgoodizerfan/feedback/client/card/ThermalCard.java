@@ -225,29 +225,24 @@ public final class ThermalCard {
     private record Figures(CardScale strip, CardScale coatStrip, List<CardChip> chips, int end) {
     }
 
-    /** Chips laid left to right, wrapping at the card's edge. */
+    /** Chips stacked down, three to a column, then the next column. */
     private static final class Flow {
-        final List<CardChip> out = new ArrayList<>();
-        int x = 1, y;
+        final CardFlow flow;
+        List<CardChip> out;
+        int y;
 
         Flow(int y) {
             this.y = y;
+            flow = new CardFlow(1, y, WIDTH);
+            out = flow.chips();
         }
 
         void add(CardChip.Glyph glyph, String text, String unit, Component hover, String unitKey) {
-            List<Component> unitHover = unitKey == null ? List.of() : List.of(Component.translatable(unitKey));
-            CardChip chip = CardChip.prefix(glyph, x, y, text, unit, List.of(hover), unitHover);
-            if (x > 1 && x + chip.width() > WIDTH) {
-                x = 1;
-                y += 10;
-                chip = CardChip.prefix(glyph, x, y, text, unit, List.of(hover), unitHover);
-            }
-            out.add(chip);
-            x += chip.width() + 8;
+            flow.add(glyph, text, unit, hover, unitKey);
         }
 
         int end() {
-            return out.isEmpty() ? y : y + 10;
+            return out.isEmpty() ? y : flow.end();
         }
     }
 
@@ -298,6 +293,7 @@ public final class ThermalCard {
             y += 12;
         }
         flow.y = y;
+        flow.flow.moveTo(y);
         if (p.fire().isPresent())
             flow.add(CardChip.Glyph.DROP, Readout.number(p.fire().get().thickness()), "Qu",
                     Component.translatable("feedback.jei.fire.output", Readout.number(p.fire().get().thickness())), "feedback.jei.unit.qu");

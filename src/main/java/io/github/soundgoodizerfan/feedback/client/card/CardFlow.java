@@ -7,39 +7,62 @@ import java.util.List;
 
 import net.minecraft.network.chat.Component;
 
-/** Chips laid left to right from a start point, wrapping at the card's width: a card's row of figures without a coordinate per chip. */
+/**
+ * Chips stacked top to bottom from a start point, one to a line; a column holds {@link #rows} chips and the next chip starts the next
+ * column to its right: a card's figures without a coordinate per chip.
+ */
 public final class CardFlow {
 
     public static final int LINE = 10, GAP = 8;
 
     private final List<CardChip> out = new ArrayList<>();
-    private final int width, left;
-    private int x, y;
+    private int rows = 3, top, colX, colWidth, row, used;
+    private int x;
 
     public CardFlow(int left, int y, int width) {
-        this.left = left;
+        this.colX = left;
         this.x = left;
-        this.y = y;
-        this.width = width;
+        this.top = y;
     }
 
-    /** Leaves {@code pixels} of room (for something the card draws itself) before the next chip. */
+    /** Chips to a column before the next column starts. */
+    public CardFlow rows(int rows) {
+        this.rows = Math.max(1, rows);
+        return this;
+    }
+
+    /** Leaves {@code pixels} of room (for something the card draws itself) before the first chip. */
     public CardFlow skip(int pixels) {
-        x += pixels;
+        colX += pixels;
+        x = colX;
+        return this;
+    }
+
+    /** Moves the start down to {@code y}, when nothing is placed yet. */
+    public CardFlow moveTo(int y) {
+        if (out.isEmpty())
+            top = y;
         return this;
     }
 
     /** A glyph, a value and its unit; {@code unitKey} is the lang key of the unit's hover, or null. */
     public CardFlow add(CardChip.Glyph glyph, String text, String unit, List<Component> hover, String unitKey) {
-        List<Component> unitHover = unitKey == null ? List.of() : List.of(Component.translatable(unitKey));
-        CardChip chip = CardChip.prefix(glyph, x, y, text, unit, hover, unitHover);
-        if (x > left && x + chip.width() > width) {
-            x = left;
-            y += LINE;
-            chip = CardChip.prefix(glyph, x, y, text, unit, hover, unitHover);
+        return addWith(glyph, text, unit, hover, unitKey == null ? List.of() : List.of(Component.translatable(unitKey)));
+    }
+
+    /** As {@link #add} with the unit's hover given whole (a unit whose words carry figures). */
+    public CardFlow addWith(CardChip.Glyph glyph, String text, String unit, List<Component> hover, List<Component> unitHover) {
+        if (row >= rows) {
+            colX += colWidth + GAP;
+            x = colX;
+            colWidth = 0;
+            row = 0;
         }
+        CardChip chip = CardChip.prefix(glyph, x, top + row * LINE, text, unit, hover, unitHover);
         out.add(chip);
-        x += chip.width() + GAP;
+        colWidth = Math.max(colWidth, chip.width());
+        row++;
+        used = Math.max(used, row);
         return this;
     }
 
@@ -56,13 +79,8 @@ public final class CardFlow {
         return out;
     }
 
-    /** The y of the line the next chip would go on. */
-    public int y() {
-        return y;
-    }
-
     /** The first y under everything placed. */
     public int end() {
-        return out.isEmpty() && x == left ? y : y + LINE;
+        return top + used * LINE;
     }
 }

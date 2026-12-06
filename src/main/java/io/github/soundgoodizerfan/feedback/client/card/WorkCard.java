@@ -26,6 +26,8 @@ public final class WorkCard {
 
     public static final int WIDTH = 150;
     public static final int HEIGHT = 62;
+    /** Three chips stacked: the room a card with a working window needs. */
+    public static final int TALL = 72;
 
     private static final int TITLE_COLOUR = 0xFF3F3F3F;
     private static final int RULE_COLOUR = 0x40000000;
@@ -39,7 +41,7 @@ public final class WorkCard {
         builder.addInputSlot(1, SLOT_Y).setStandardSlotBackground().addIngredients(input);
         builder.addSlot(CardSlot.Role.CATALYST, OP_X, SLOT_Y).setStandardSlotBackground().addItemStacks(CardTools.operationStacks(operation))
                 .addTooltip(Component.translatable(operation.translationKey()).withStyle(net.minecraft.ChatFormatting.GOLD));
-        builder.addOutputSlot(OUT_X, SLOT_Y).setOutputSlotBackground().addItemStack(result);
+        builder.addOutputSlot(OUT_X, SLOT_Y).setStandardSlotBackground().addItemStack(result);
     }
 
     /** The place of a second output (swarf, slag). */
@@ -53,15 +55,12 @@ public final class WorkCard {
 
     /** The chips of a card: work, the hardness to beat, and a working window when there is one ({@code window} is null for none). */
     public static List<CardChip> chips(int work, St hardness, String hardnessHover, String window) {
-        List<CardChip> out = new ArrayList<>();
-        out.add(CardChip.prefix(CardChip.Glyph.HAMMER, 1, CHIP_Y, String.valueOf(work), "Wu",
-                List.of(Component.translatable("feedback.jei.work.chip")), List.of(Component.translatable("feedback.jei.unit.wu"))));
-        out.add(CardChip.prefix(CardChip.Glyph.WEIGHT, 56, CHIP_Y, Readout.number(hardness.value()), "St",
-                List.of(Component.translatable(hardnessHover)), List.of(Component.translatable("feedback.jei.unit.st"))));
+        CardFlow flow = new CardFlow(1, CHIP_Y, WIDTH);
+        flow.add(CardChip.Glyph.HAMMER, String.valueOf(work), "Wu", Component.translatable("feedback.jei.work.chip"), "feedback.jei.unit.wu");
+        flow.add(CardChip.Glyph.WEIGHT, Readout.number(hardness.value()), "St", Component.translatable(hardnessHover), "feedback.jei.unit.st");
         if (window != null)
-            out.add(CardChip.prefix(CardChip.Glyph.THERMOMETER, 1, CHIP_Y + 12, window, "Tu",
-                    List.of(Component.translatable("feedback.jei.worked_at")), CardAnchors.unitTu()));
-        return out;
+            flow.addWith(CardChip.Glyph.THERMOMETER, window, "Tu", List.of(Component.translatable("feedback.jei.worked_at")), CardAnchors.unitTu());
+        return new ArrayList<>(flow.chips());
     }
 
     public static void draw(GuiGraphics graphics, ItemStack result, List<CardChip> chips) {

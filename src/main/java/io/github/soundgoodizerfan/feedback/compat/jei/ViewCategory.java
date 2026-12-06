@@ -83,7 +83,7 @@ public class ViewCategory<V> implements IRecipeCategory<V> {
         for (CardSlot slot : shown(card).slots) {
             IRecipeSlotBuilder b = switch (slot.role()) {
                 case INPUT -> builder.addInputSlot(slot.x(), slot.y()).setStandardSlotBackground();
-                case OUTPUT -> builder.addOutputSlot(slot.x(), slot.y()).setOutputSlotBackground();
+                case OUTPUT -> builder.addOutputSlot(slot.x(), slot.y()).setStandardSlotBackground();
                 case CATALYST -> builder.addSlot(RecipeIngredientRole.CATALYST, slot.x(), slot.y()).setStandardSlotBackground();
             };
             if (!slot.items().isEmpty())
