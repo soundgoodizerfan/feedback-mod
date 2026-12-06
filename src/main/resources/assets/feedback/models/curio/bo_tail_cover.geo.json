@@ -1,0 +1,129 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.bo_tail_cover",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": []
+    },
+    {
+     "name": "t1",
+     "parent": "body",
+     "pivot": [
+      0,
+      14.0,
+      2.6
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -2.0,
+        8.0,
+        2.6
+       ],
+       "size": [
+        4,
+        6,
+        3
+       ],
+       "uv": [
+        48,
+        20
+       ],
+       "texels": [
+        4,
+        6,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "name": "t2",
+     "parent": "t1",
+     "pivot": [
+      0,
+      8.0,
+      3.2
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1.5,
+        3.0,
+        2.9
+       ],
+       "size": [
+        3,
+        5,
+        3
+       ],
+       "uv": [
+        0,
+        30
+       ],
+       "texels": [
+        3,
+        5,
+        3
+       ]
+      }
+     ],
+     "rotation": [
+      30,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "t3",
+     "parent": "t2",
+     "pivot": [
+      0,
+      3.0,
+      3.5
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1.0,
+        -1.0,
+        3.2
+       ],
+       "size": [
+        2,
+        4,
+        2
+       ],
+       "uv": [
+        20,
+        30
+       ],
+       "texels": [
+        2,
+        4,
+        2
+       ]
+      }
+     ],
+     "rotation": [
+      30,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

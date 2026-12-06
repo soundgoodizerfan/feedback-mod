@@ -1,0 +1,118 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.bp_trim_seg",
+    "texture_width": 64,
+    "texture_height": 32
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": []
+    },
+    {
+     "name": "slab",
+     "parent": "body",
+     "pivot": [
+      0,
+      18.0,
+      2.1
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.0,
+        22.0,
+        3.13
+       ],
+       "size": [
+        10,
+        1,
+        0
+       ],
+       "uv": [
+        32,
+        29
+       ],
+       "texels": [
+        10,
+        1,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -5.0,
+        19.6,
+        3.33
+       ],
+       "size": [
+        10,
+        1,
+        0
+       ],
+       "uv": [
+        0,
+        31
+       ],
+       "texels": [
+        10,
+        1,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -5.0,
+        17.2,
+        3.13
+       ],
+       "size": [
+        10,
+        1,
+        0
+       ],
+       "uv": [
+        20,
+        31
+       ],
+       "texels": [
+        10,
+        1,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -5.0,
+        14.8,
+        3.33
+       ],
+       "size": [
+        10,
+        1,
+        0
+       ],
+       "uv": [
+        40,
+        31
+       ],
+       "texels": [
+        10,
+        1,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

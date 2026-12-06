@@ -124,24 +124,6 @@ final class ModularCurioRenderer implements ICurioRenderer {
                     ring(out, arm, key, ax - flare, 9f - h, -3.2f - flare, 6.6f + 2 * flare, 0.8f, 6.4f + 2 * flare);
                 ring(out, arm, "T", ax - 0.1f, 8f, -3.3f, 6.8f, 0.6f, 6.6f);
             }
-            case "back_plate" -> {
-                float t = Math.max(0.4f, role.axis(main, "thickness") / 8f);
-                float w = role.axis(main, "span") / 4.5f;
-                switch (shape) {
-                    case "kite_slab" -> {
-                        out.add(new Box(Limb.BODY, key, -w / 2f, 1f, 3.3f, w, 5f, t));
-                        out.add(new Box(Limb.BODY, key, -w / 4f, 6f, 3.3f, w / 2f, 4f, t));
-                    }
-                    case "segmented_slab" -> {
-                        for (int i = 0; i < 4; i++)
-                            out.add(new Box(Limb.BODY, key, -w / 2f, 1f + i * 2.4f, 3.3f + (i % 2) * 0.2f, w, 2.2f, t));
-                    }
-                    case "spine_slab" -> out.add(new Box(Limb.BODY, key, -1.2f, 0.5f, 3.3f, 2.4f, 11f, t));
-                    default -> out.add(new Box(Limb.BODY, key, -w / 2f, 5f - w / 2f, 3.3f, w, w, t));
-                }
-                out.add(new Box(Limb.BODY, "H", -3.5f, 0f, -3.1f, 1f, 8f, 0.2f));
-                out.add(new Box(Limb.BODY, "H", 2.5f, 0f, -3.1f, 1f, 8f, 0.2f));
-            }
             case "scarf" -> {
                 float len = role.axis(main, "scarf_length") / 20f;
                 ring(out, Limb.BODY, key, -4.8f, -1f, -3.4f, 9.6f, 2f, 6.8f);
@@ -168,18 +150,6 @@ final class ModularCurioRenderer implements ICurioRenderer {
                     out.add(new Box(Limb.HEAD, key, -5.1f, -4.6f, -5.2f, 0.2f, 0.4f, 6f));
                     out.add(new Box(Limb.HEAD, key, 4.9f, -4.6f, -5.2f, 0.2f, 0.4f, 6f));
                 }
-            }
-            case "quiver" -> {
-                float room = 1.8f + role.axis(main, "quiver_capacity") / 4f;
-                switch (shape) {
-                    case "hip_bag" -> out.add(new Box(Limb.BODY, key, -room / 2f, 8f, 3.4f, room, 4f, 2.2f));
-                    case "bolt_box" -> out.add(new Box(Limb.BODY, key, -room / 2f - 0.5f, 3f, 3.4f, room + 1f, 5f, room));
-                    default -> {
-                        out.add(new Box(Limb.BODY, key, -3.5f, 1f, 3.4f, room, 9f, room));
-                        out.add(new Box(Limb.BODY, "T", -3.5f, -0.5f, 3.6f, 0.5f, 1.5f, 0.5f));
-                    }
-                }
-                out.add(new Box(Limb.BODY, "T", 2.5f, 0f, -3.15f, 1f, 9f, 0.2f));
             }
             case "instrument" -> {
                 ring(out, arm, "B", ax, 8f, -3.2f, 6.6f, 0.6f, 6.4f);
@@ -288,29 +258,6 @@ final class ModularCurioRenderer implements ICurioRenderer {
                         pair(out, key, 2.2f + out2 / 2f, -5.2f - len, -2f, 1.4f, len, 1.4f);
                         if (curl > 0f)
                             pair(out, key, 2.2f + out2 / 2f, -5.2f - len, -2f - curl, 1.2f, 1.2f, curl);
-                    }
-                }
-            }
-            case "back_ornament" -> {
-                float span = role.axis(main, "span") / 6f;
-                float len = role.axis(main, "ornament_length") / 6f;
-                String cover = design.part("C") != null ? "C" : key;
-                switch (shape) {
-                    case "wing_frame" -> {
-                        out.add(new Box(Limb.BODY, key, -span - 1f, 1f, 3.8f, span, 0.8f, 0.8f));
-                        out.add(new Box(Limb.BODY, key, 1f, 1f, 3.8f, span, 0.8f, 0.8f));
-                        out.add(new Box(Limb.BODY, cover, -span - 1f, 1.8f, 4f, span * 0.9f, len / 2f, 0.4f));
-                        out.add(new Box(Limb.BODY, cover, 1f + span * 0.1f, 1.8f, 4f, span * 0.9f, len / 2f, 0.4f));
-                    }
-                    case "tail" -> {
-                        out.add(new Box(Limb.BODY, key, -0.6f, 10f, 3f, 1.2f, 1.2f, len / 2f));
-                        out.add(new Box(Limb.BODY, cover, -1f, 10f - len / 4f, 3f + len / 2f, 2f, len / 4f + 1.2f, 2f));
-                    }
-                    case "back_ring" -> ring(out, Limb.BODY, key, -span / 2f, -4f, 4f, span, 0.8f, 0.8f);
-                    default -> {
-                        out.add(new Box(Limb.BODY, key, -0.4f, 8f - len, 3.6f, 0.8f, len, 0.8f));
-                        out.add(new Box(Limb.BODY, key, -span / 2f, 8f - len, 3.6f, span, 0.6f, 0.6f));
-                        out.add(new Box(Limb.BODY, cover, -span / 2f, 8.6f - len, 3.9f, span, len * 0.6f, 0.3f));
                     }
                 }
             }

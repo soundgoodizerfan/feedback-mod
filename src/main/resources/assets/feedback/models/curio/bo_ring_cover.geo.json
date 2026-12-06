@@ -1,0 +1,76 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.bo_ring_cover",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": []
+    },
+    {
+     "name": "ribbons",
+     "parent": "body",
+     "pivot": [
+      0,
+      22.0,
+      3.5
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -2.0,
+        14.0,
+        3.5
+       ],
+       "size": [
+        2,
+        8,
+        0
+       ],
+       "uv": [
+        12,
+        30
+       ],
+       "texels": [
+        2,
+        8,
+        0
+       ]
+      },
+      {
+       "origin": [
+        1.0,
+        14.0,
+        3.5
+       ],
+       "size": [
+        2,
+        8,
+        0
+       ],
+       "uv": [
+        16,
+        30
+       ],
+       "texels": [
+        2,
+        8,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
