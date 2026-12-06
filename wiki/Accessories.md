@@ -50,6 +50,8 @@ feedback:waist_belt
 
 A long tail slows sneaking, by up to 20%. A Wide Band shortens recovery further. A Double Band adds to both distance and recovery. A Knotted Sash rolls farther and recovers less quickly; without a buckle it adds no invulnerability, and its own weight counts in place of the buckle's.
 
+The band is drawn round your waist, and width raises it. The tail hangs as the ends of a sash and lengthens with the tail measure. The buckle is drawn in the shape of its variant.
+
 ## Bracer
 
 A shell on the forearm for [parrying](Combat.md#parry).
@@ -124,9 +126,11 @@ A scarf worn at the neck. It cuts a little fire and freezing damage and some of 
 feedback:scarf
 ```
 
-- **Scarf cloth** (hide, mat or cord): Wrapped Scarf, Long Scarf, Neckerchief or Fringed Scarf. Measures: **length** (40 to 240 cm) and **weave** (1 to 10).
+- **Scarf cloth** (hide, mat or cord): Wrapped Scarf, Long Scarf, Neckerchief, Fringed Scarf or Draped Scarf. Measures: **length** (40 to 240 cm) and **weave** (1 to 10).
 
 A longer scarf of a poor heat conductor keeps more heat and cold off. A closer weave cuts more of a fume, up to 30%. A weave above 3 costs breath and slows your walk, by up to 4%.
+
+The scarf is drawn at the neck, and length stretches its tails. The Draped Scarf wraps the neck and covers your right shoulder and the top of your arm.
 
 The fume cut does not add to a [Respirator](Respirator.md) with a working filter: the filter's cut applies alone.
 
@@ -209,6 +213,8 @@ feedback:pendant
 - **Chain** (cord or hide), with a chain length.
 - **Stone** (gem, lump or nugget), with a stone size.
 
+The pendant hangs on your chest. Chain length lets it down and stone size grows the stone. The Torc is drawn larger than the other settings.
+
 ## Circlet
 
 A band round the head, worn for its look, with or without a helmet.
@@ -264,6 +270,8 @@ feedback:charm
 
 - **Charm body** (gem, board or lump): Talisman, Foot, Fang or Knot. Measure: stone size.
 - **Charm cord** (hide or cord).
+
+Charms hang one on each hip, drawn in the shape of the body. Stone size grows the charm.
 
 ## Head ornament
 
