@@ -96,6 +96,39 @@ public final class CardTools {
         return out;
     }
 
+    /** Every hand tool and machine that does {@code operation}: hand tools by what they do (built ones too), then the machines that answer for it. */
+    public static List<ItemStack> operationStacks(io.github.soundgoodizerfan.feedback.process.Operation operation) {
+        return kept("op:" + operation, () -> {
+            List<ItemStack> out = new ArrayList<>(), candidates = new ArrayList<>(templateTools(ClientMaterials.get()));
+            BuiltInRegistries.ITEM.forEach(item -> candidates.add(new ItemStack(item)));
+            for (ItemStack s : candidates) {
+                try {
+                    if (s.getItem() instanceof io.github.soundgoodizerfan.feedback.item.HandTool tool && tool.getOperation(s) == operation)
+                        out.add(s);
+                } catch (RuntimeException e) {
+                    // a tool that cannot say what it does without a design is not listed
+                }
+            }
+            switch (operation) {
+                case BLOW -> {
+                    out.add(new ItemStack(io.github.soundgoodizerfan.feedback.registry.FItems.TILT_HAMMER.get()));
+                    out.add(new ItemStack(io.github.soundgoodizerfan.feedback.registry.FItems.MECHANICAL_HAMMER.get()));
+                    out.add(new ItemStack(io.github.soundgoodizerfan.feedback.registry.FItems.MECHANICAL_PRESS.get()));
+                }
+                case DRAW -> out.add(new ItemStack(io.github.soundgoodizerfan.feedback.registry.FItems.WIRE_DRAWER.get()));
+                case ROLL -> out.add(new ItemStack(io.github.soundgoodizerfan.feedback.registry.FItems.ROLLING_MILL.get()));
+                case TURN -> out.add(new ItemStack(io.github.soundgoodizerfan.feedback.registry.FItems.LATHE.get()));
+                case DRILL -> out.add(new ItemStack(io.github.soundgoodizerfan.feedback.registry.FItems.DRILL_PRESS.get()));
+                case GRIND -> out.add(new ItemStack(io.github.soundgoodizerfan.feedback.registry.FItems.GRINDING_WHEEL.get()));
+                case SAW -> out.add(new ItemStack(io.github.soundgoodizerfan.feedback.registry.FItems.POWER_CUTTER.get()));
+                case THRESH -> out.add(new ItemStack(io.github.soundgoodizerfan.feedback.registry.FItems.THRESHER.get()));
+                default -> {
+                }
+            }
+            return out;
+        });
+    }
+
     /** Every fastener form of every material whose fastener quality reaches {@code floor}, best last. */
     public static List<ItemStack> fastenerStacks(int floor, List<String> forms) {
         return kept(new FastenerKey(floor, List.copyOf(forms)), () -> buildFastenerStacks(floor, forms));

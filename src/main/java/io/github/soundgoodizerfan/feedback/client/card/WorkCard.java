@@ -2,83 +2,80 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.client.card;
 
-import io.github.soundgoodizerfan.feedback.client.card.CardText;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 import io.github.soundgoodizerfan.feedback.client.tooltip.Readout;
 import io.github.soundgoodizerfan.feedback.core.unit.St;
 import io.github.soundgoodizerfan.feedback.process.Operation;
 
-
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 
 /**
- * The card {@link DeformationCategory} and {@link RemovalCategory} share: input and output slots
- * down the left, a headed list of figures to the right. The two records differ only in what their
- * hardness means, so the caller names that row's label.
+ * The card {@link io.github.soundgoodizerfan.feedback.client.card.cards.DeformationCard} and
+ * {@link io.github.soundgoodizerfan.feedback.client.card.cards.RemovalCard} share: the input, the operation as an item slot cycling every
+ * tool or machine that does it (shown like a mould), the output, and chips for the work needed and the hardness the tool must beat.
+ * The two records differ only in what their hardness means, so the caller names that chip's hover.
  */
 public final class WorkCard {
 
-    public static final int WIDTH = 192;
-    public static final int HEIGHT = 102;
+    public static final int WIDTH = 150;
+    public static final int HEIGHT = 62;
 
-    /** Where the labels start, clear of the slot column, and where their values line up. */
-    private static final int LABEL_X = 24;
-    private static final int VALUE_X = 72;
-
-    /**
-     * Colours for JEI's light grey recipe background.
-     * <p>
-     * Worth stating because it was got wrong once: these were first written as near-white on the
-     * assumption of a dark panel, and the whole card came out washed out and hard to read. The
-     * background belongs to JEI, not to us, and it is light.
-     */
     private static final int TITLE_COLOUR = 0xFF3F3F3F;
-    private static final int LABEL_COLOUR = 0xFF7A7A7A;
-    private static final int VALUE_COLOUR = 0xFF262626;
     private static final int RULE_COLOUR = 0x40000000;
+    private static final int OP_X = 40, OUT_X = 100, SLOT_Y = 16, BYPRODUCT_Y = 36, CHIP_Y = 42;
 
     private WorkCard() {
     }
 
-    public static void slots(CardLayout builder, Ingredient input, ItemStack result) {
-        builder.addInputSlot(1, 13).setStandardSlotBackground().addIngredients(input);
-        builder.addOutputSlot(1, 57).setOutputSlotBackground().addItemStack(result);
+    /** The input, the operation's tools and the output; {@code byproduct} (swarf, slag) sits under the output when there is one. */
+    public static void slots(CardLayout builder, Ingredient input, Operation operation, ItemStack result) {
+        builder.addInputSlot(1, SLOT_Y).setStandardSlotBackground().addIngredients(input);
+        builder.addSlot(CardSlot.Role.CATALYST, OP_X, SLOT_Y).setStandardSlotBackground().addItemStacks(CardTools.operationStacks(operation))
+                .addTooltip(Component.translatable(operation.translationKey()).withStyle(net.minecraft.ChatFormatting.GOLD));
+        builder.addOutputSlot(OUT_X, SLOT_Y).setOutputSlotBackground().addItemStack(result);
     }
 
-    /**
-     * @param lastKey   a sixth row's label, or null for none: the hot-working window on a
-     *                  deformation, the swarf shed on a removal. Both are things the card used to
-     *                  leave out -- steel's plate read as if any heat would do.
-     * @param lastValue that row's value.
-     */
-    public static void draw(GuiGraphics graphics, Operation operation, Ingredient input, int work,
-                     String hardnessKey, St hardness, ItemStack result, String lastKey, String lastValue) {
-        Font font = Minecraft.getInstance().font;
-        CardText.title(graphics, font, result.getHoverName().getString().toUpperCase(Locale.ROOT), 1, 1, WIDTH - 2, TITLE_COLOUR);
-        // A hairline under the title so the card reads as a headed entry rather than loose lines.
+    /** The place of a second output (swarf, slag). */
+    public static int byproductX() {
+        return OUT_X;
+    }
+
+    public static int byproductY() {
+        return BYPRODUCT_Y;
+    }
+
+    /** The chips of a card: work, the hardness to beat, and a working window when there is one ({@code window} is null for none). */
+    public static List<CardChip> chips(int work, St hardness, String hardnessHover, String window) {
+        List<CardChip> out = new ArrayList<>();
+        out.add(CardChip.prefix(CardChip.Glyph.HAMMER, 1, CHIP_Y, String.valueOf(work), "Wu",
+                List.of(Component.translatable("feedback.jei.work.chip")), List.of(Component.translatable("feedback.jei.unit.wu"))));
+        out.add(CardChip.prefix(CardChip.Glyph.WEIGHT, 56, CHIP_Y, Readout.number(hardness.value()), "St",
+                List.of(Component.translatable(hardnessHover)), List.of(Component.translatable("feedback.jei.unit.st"))));
+        if (window != null)
+            out.add(CardChip.prefix(CardChip.Glyph.THERMOMETER, 1, CHIP_Y + 12, window, "Tu",
+                    List.of(Component.translatable("feedback.jei.worked_at")), CardAnchors.unitTu()));
+        return out;
+    }
+
+    public static void draw(GuiGraphics graphics, ItemStack result, List<CardChip> chips) {
+        CardText.title(graphics, Minecraft.getInstance().font, result.getHoverName().getString().toUpperCase(Locale.ROOT), 1, 1, WIDTH - 2, TITLE_COLOUR);
         graphics.fill(1, 11, WIDTH - 1, 12, RULE_COLOUR);
-
-        ItemStack[] accepted = input.getItems();
-        row(graphics, font, 18, "feedback.jei.operation", Component.translatable(operation.translationKey()).getString());
-        row(graphics, font, 30, "feedback.jei.input", quantity(accepted.length == 0 ? ItemStack.EMPTY : accepted[0]));
-        row(graphics, font, 42, "feedback.jei.work", work + " Wu");
-        row(graphics, font, 54, hardnessKey, Readout.number(hardness.value()));
-        row(graphics, font, 66, "feedback.jei.output", quantity(result));
-        if (lastKey != null)
-            row(graphics, font, 84, lastKey, lastValue);
+        // arrows: input to the tool to the output
+        arrow(graphics, 20, SLOT_Y + 4);
+        arrow(graphics, 62, SLOT_Y + 4);
+        CardChip.drawAll(graphics, chips);
     }
 
-    private static void row(GuiGraphics graphics, Font font, int y, String labelKey, String value) {
-        CardText.row(graphics, font, WIDTH, LABEL_X, y, Component.translatable(labelKey), value, LABEL_COLOUR, VALUE_COLOUR, false);
-    }
-
-    private static String quantity(ItemStack stack) {
-        return stack.isEmpty() ? "-" : stack.getCount() + " × " + stack.getHoverName().getString();
+    private static void arrow(GuiGraphics graphics, int x, int y) {
+        graphics.fill(x, y + 3, x + 11, y + 5, 0xFF8B8B8B);
+        for (int i = 0; i < 4; i++)
+            graphics.fill(x + 11 + i, y + i, x + 12 + i, y + 8 - i, 0xFF8B8B8B);
     }
 }

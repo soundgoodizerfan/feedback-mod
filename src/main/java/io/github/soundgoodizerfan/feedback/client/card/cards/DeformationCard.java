@@ -62,28 +62,34 @@ public record DeformationCard(Deformation recipe) implements CardView {
 
         CardLayout builder = new CardLayout();
 
-        WorkCard.slots(builder, recipe.input(), recipe.result());
+        WorkCard.slots(builder, recipe.input(), recipe.operation(), recipe.result());
         // What the work drives out of the piece (a bloom's slag) is a second output.
         if (!recipe.byproduct().isEmpty())
-            builder.addOutputSlot(1, 77).setOutputSlotBackground().addItemStack(recipe.byproduct());
+            builder.addOutputSlot(WorkCard.byproductX(), WorkCard.byproductY()).setOutputSlotBackground().addItemStack(recipe.byproduct());
         // A step that only a particular die makes shows that die.
         if (!recipe.die().isEmpty())
-            builder.addSlot(CardSlot.Role.CATALYST, 1, 77).setStandardSlotBackground()
+            builder.addSlot(CardSlot.Role.CATALYST, 40, WorkCard.byproductY()).setStandardSlotBackground()
                     .addItemStack(new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM
                             .get(io.github.soundgoodizerfan.feedback.Feedback.id(recipe.die()))));
         return builder.slots();
     }
 
-    @Override
-    public void draw(GuiGraphics graphics, int mouseX, int mouseY) {
-
+    private List<io.github.soundgoodizerfan.feedback.client.card.CardChip> chips() {
         boolean floor = recipe.minTemperature().value() > 0, ceiling = recipe.maxTemperature().value() < Float.MAX_VALUE;
         String min = Readout.number(recipe.minTemperature().value()), max = Readout.number(recipe.maxTemperature().value());
-        String window = floor && ceiling ? min + "-" + max + " Tu" : floor ? ">= " + min + " Tu" : ceiling ? "<= " + max + " Tu" : null;
-        WorkCard.draw(graphics, recipe.operation(), recipe.input(), recipe.work(),
-                "feedback.jei.hardness", recipe.hardness(), recipe.result(),
-                window == null ? null : "feedback.jei.worked_at", window);
-        if (window != null)
+        String window = floor && ceiling ? min + "-" + max : floor ? ">= " + min : ceiling ? "<= " + max : null;
+        return WorkCard.chips(recipe.work(), recipe.hardness(), "feedback.jei.hardness", window);
+    }
+
+    @Override
+    public List<Component> tooltipAt(int mouseX, int mouseY) {
+        return io.github.soundgoodizerfan.feedback.client.card.CardChip.hover(chips(), mouseX, mouseY);
+    }
+
+    @Override
+    public void draw(GuiGraphics graphics, int mouseX, int mouseY) {
+        WorkCard.draw(graphics, recipe.result(), chips());
+        if (recipe.minTemperature().value() > 0 || recipe.maxTemperature().value() < Float.MAX_VALUE)
             ReachCard.draw(graphics, WorkCard.WIDTH, WorkCard.HEIGHT, io.github.soundgoodizerfan.feedback.instrument.Quantity.TEMPERATURE, 0xFF7A7A7A, 0xFF262626);
     }
 }
