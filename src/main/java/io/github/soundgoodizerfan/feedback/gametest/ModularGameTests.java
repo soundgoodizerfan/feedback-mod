@@ -84,6 +84,33 @@ public class ModularGameTests {
         return craft(helper, List.of(h, s, s, binding(helper)));
     }
 
+    /** A ring band and a gem make a ring with the gem as its stone (a gem once went to the accent, then to no ring at all). */
+    @GameTest(template = "empty")
+    public static void ringTakesGemAsStone(GameTestHelper helper) {
+        ItemStack band = partOf(helper, "ring_band", Items.GOLD_INGOT, 1);
+        for (Item gem : List.of(Items.DIAMOND, Items.AMETHYST_SHARD, Items.EMERALD)) {
+            ItemStack ring = craft(helper, List.of(band, new ItemStack(gem)));
+            var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(ring);
+            helper.assertTrue(design != null && design.type().getPath().equals("ring"), gem + " with a band made " + ring);
+            helper.assertTrue(design.part("G") != null && design.part("A") == null, gem + " should be the ring's stone, got " + design.parts());
+        }
+        // the same band in ceramic steel, through the Engineering Table's second pass (a start, one type)
+        for (String form : List.of("plate", "ingot", "sheet")) {
+            ItemStack ceramic = new ItemStack(FModular.PARTS.stream().filter(pt -> pt.getId().getPath().equals("ring_band")).findFirst().orElseThrow().get());
+            ceramic.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get(),
+                    new io.github.soundgoodizerfan.feedback.process.MadeOf(io.github.soundgoodizerfan.feedback.Feedback.id("ceramic_steel_armour"), form, 1));
+            List<ItemStack> grid = new ArrayList<>(List.of(ceramic, new ItemStack(Items.DIAMOND)));
+            while (grid.size() < ModularAssembly.GRID_SLOTS)
+                grid.add(ItemStack.EMPTY);
+            var types = ModularTypes.on(helper.getLevel());
+            var made = ModularAssembly.infer(grid, ItemStack.EMPTY, ClientMaterials.on(helper.getLevel()),
+                    java.util.Map.of(io.github.soundgoodizerfan.feedback.Feedback.id("ring"), types.get(io.github.soundgoodizerfan.feedback.Feedback.id("ring"))),
+                    t -> true, new io.github.soundgoodizerfan.feedback.modular.type.ModularFit.Start(0, -1f));
+            helper.assertTrue(made.isPresent(), "a ceramic steel band (" + form + ") with a gem should make a ring through the engineering pass");
+        }
+        helper.succeed();
+    }
+
     /** The blueprint board's tree layout gives every part of every type its own cell, so no two nodes can overlap. */
     @GameTest(template = "empty")
     public static void boardLayoutNeverOverlaps(GameTestHelper helper) {

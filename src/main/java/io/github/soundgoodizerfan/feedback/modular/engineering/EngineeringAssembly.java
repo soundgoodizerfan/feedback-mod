@@ -190,6 +190,11 @@ public final class EngineeringAssembly {
         Map<ResourceLocation, ModularType> types = types(level);
         int mask = input.known() | Treatises.mask(input.binder());
         Optional<ModularAssembly.Match> found = ModularAssembly.infer(grid, blueprint, materials, types, Treatises.assembles(mask), null);
+        if (found.isEmpty() && grid.stream().anyMatch(s -> !s.isEmpty()))
+            io.github.soundgoodizerfan.feedback.Feedback.LOGGER.debug("Engineering table: no type takes {}; school-free infer: {}",
+                    grid.stream().filter(s -> !s.isEmpty()).map(s -> s.getItem() + " " + Material.find(materials, s)
+                            .map(l -> l.id() + "/" + l.form()).orElse("no material") + " made=" + s.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get())).toList(),
+                    ModularAssembly.infer(grid, blueprint, materials, types).map(m -> m.type().toString()).orElse("none"));
         if (found.isEmpty())
             return ModularAssembly.infer(grid, blueprint, materials, types).isPresent()
                     ? new Plan(SCHOOL, ItemStack.EMPTY, Plan.NONE.take()) : Plan.NONE;
