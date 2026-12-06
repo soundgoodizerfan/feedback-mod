@@ -82,6 +82,11 @@ public record MagicStatsCard(ResourceLocation id, Material material) implements 
             Component mirror = element.label(true);
             graphics.drawString(font, mirror, WIDTH_PX - 1 - font.width(mirror), y, INK, false);
             bar(graphics, y + BAR_DROP, element, AttunementField.isNull(material, element, materials), AttunementField.lean(material, element, materials));
+            for (ResourceLocation anchor : ANCHORS) {
+                Material m = materials.get(anchor);
+                if (m != null && !AttunementField.isNull(m, element, materials))
+                    graphics.fill(tickX(AttunementField.lean(m, element, materials)), y + BAR_DROP + BAR + 1, tickX(AttunementField.lean(m, element, materials)) + 1, y + BAR_DROP + BAR + 4, INK);
+            }
             y += ROW;
         }
         int line = FOOT_TOP;
@@ -125,8 +130,35 @@ public record MagicStatsCard(ResourceLocation id, Material material) implements 
         return out;
     }
 
+    /** Vanilla things the player knows, read against each bar by their own lean: a wood, a stone, iron and diamond. */
+    private static final List<ResourceLocation> ANCHORS = List.of(ResourceLocation.fromNamespaceAndPath("feedback", "birch"),
+            ResourceLocation.fromNamespaceAndPath("feedback", "granite"), ResourceLocation.fromNamespaceAndPath("feedback", "iron"),
+            ResourceLocation.fromNamespaceAndPath("feedback", "diamond"));
+
+    private static int tickX(float lean) {
+        return 2 + Math.round((WIDTH_PX - 5) * (lean + 1f) / 2f);
+    }
+
     @Override
     public List<Component> tooltipAt(int mouseX, int mouseY) {
+        var all = ClientMaterials.get();
+        // The unit hovers: what mana capacity and flow measure, against iron and diamond.
+        int footRow = Math.floorDiv(mouseY - FOOT_TOP, LINE);
+        if (footRow >= 0 && footRow < 2 && mouseY >= FOOT_TOP) {
+            Material iron = all.get(ANCHORS.get(2)), diamond = all.get(ANCHORS.get(3));
+            if (iron != null && diamond != null)
+                return List.of(footRow == 0
+                        ? Component.translatable("feedback.jei.magic_stats.mana_capacity.tip", Math.round(AttunementField.manaCapacity(iron, all)), Math.round(AttunementField.manaCapacity(diamond, all)))
+                        : Component.translatable("feedback.jei.magic_stats.mana_flow.tip", Math.round(AttunementField.manaFlow(iron, all)), Math.round(AttunementField.manaFlow(diamond, all))));
+        }
+        int rowAt = Math.floorDiv(mouseY - ROWS_TOP, ROW), into = mouseY - ROWS_TOP - rowAt * ROW;
+        if (rowAt >= 0 && rowAt < AttunementElement.values().length && into >= BAR_DROP + BAR && into <= BAR_DROP + BAR + 5)
+            for (ResourceLocation anchor : ANCHORS) {
+                Material m = all.get(anchor);
+                AttunementElement e = AttunementElement.values()[rowAt];
+                if (m != null && !AttunementField.isNull(m, e, all) && Math.abs(mouseX - tickX(AttunementField.lean(m, e, all))) <= 1)
+                    return List.of(Component.translatable("feedback.jei.anchor.mark", Component.translatable("material." + anchor.getNamespace() + "." + anchor.getPath())));
+            }
         int row = Math.floorDiv(mouseY - ROWS_TOP, ROW);
         if (row < 0 || row >= AttunementElement.values().length || mouseX < 1 || mouseX >= WIDTH_PX)
             return List.of();
