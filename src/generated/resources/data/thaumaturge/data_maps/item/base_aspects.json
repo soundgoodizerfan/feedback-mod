@@ -21014,6 +21014,20 @@
         "aspect": "thaumaturge:volatus"
       }
     ],
+    "feedback:feedbacker": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:cognitio"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:machina"
+      }
+    ],
     "feedback:fence": [
       {
         "amount": 4,
@@ -29860,6 +29874,20 @@
       {
         "amount": 4,
         "aspect": "thaumaturge:perditio"
+      }
+    ],
+    "feedback:knuckleblaster": [
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:aversio"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:metallum"
       }
     ],
     "feedback:lamp_filament": [
@@ -82296,6 +82324,20 @@
       {
         "amount": 3,
         "aspect": "thaumaturge:machina"
+      }
+    ],
+    "feedback:whiplash": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:fabrico"
+      },
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:metallum"
       }
     ],
     "feedback:wicked_spirit_crystal_plate": [
