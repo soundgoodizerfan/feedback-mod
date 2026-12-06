@@ -1,6 +1,7 @@
 // Copyright (C) 2026 soundgoodizerfan
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.client.card.cards;
+import io.github.soundgoodizerfan.feedback.client.card.CardChip;
 import io.github.soundgoodizerfan.feedback.client.card.CardLayout;
 import io.github.soundgoodizerfan.feedback.client.card.CardSlot;
 import io.github.soundgoodizerfan.feedback.client.card.CardText;
@@ -14,6 +15,7 @@ import io.github.soundgoodizerfan.feedback.process.MadeOf;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -25,37 +27,53 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 /**
- * The Tool Table's tool cards: one per form of each type -- which roles it has and how many of
- * each -- as a slot per role, cycling through everything that fits it (a part of every material
- * for a shaped role, every item of a form it takes for stock). There is no grid: the table has six
- * slots and the roles may sit in any of them, so the card says what goes in, not where.
- * Below, what the pattern leaves out: the set-in tip or studs, a binding, regrinding the edge at a
- * grindstone, and plating.
+ * The Tool Table's tool card: one per modular type. Each role is a slot cycling through everything that fits it (a part of every
+ * material for a shaped role, every item of a form it takes for stock), a short label and, for stock or a ranged role, a count chip
+ * ({@code x1-5}). A role the type may go without is dimmed with an optional chip. The table has six slots and the roles may sit in any
+ * of them, which the table chip says on hover; the cell chip says what plating gives. The build patterns of a type collapse into this one
+ * card: a role present in only some patterns is optional here.
  * <p>
  * Built from the client's copy of the {@link ModularType}s and the material table, so a pack's own
  * type or material shows with no edit, and no item is named (philosophy 12).
  */
-public record PartBenchToolCard(ResourceLocation type, int form) implements CardView {
+public record PartBenchToolCard(ResourceLocation type) implements CardView {
 
-
-
-    
-
-    private static final int WIDTH = 232, HEIGHT = 302;
     /** Rows of slots in a column; a type with more roles than this (a gun) takes a second column. */
-    private static final int ROWS = 8;
+    private static final int ROWS = 8, COLUMN = 112, TOP = 14, ROW = 20;
+    private static final int TITLE_COLOUR = 0xFF3F3F3F, VALUE_COLOUR = 0xFF262626;
 
-    /** The output slot's top, in the top right corner; the words under the roles start below it. */
-    private static final int OUTPUT_Y = 18, UNDER_OUTPUT = OUTPUT_Y + 24;
-
-    private static int column(Map<String, Integer> roles, int i) {
-        return roles.size() > ROWS ? i / ROWS * 84 : 0;
+    /** One role as the card shows it: its least and most count over the patterns, and whether the type may go without it. */
+    private record Row(String name, ModularType.Role role, int low, int high, boolean optional) {
     }
-    private static final int TITLE_COLOUR = 0xFF3F3F3F, LABEL_COLOUR = 0xFF7A7A7A, VALUE_COLOUR = 0xFF262626;
 
-    /** The roles the form itself has, in the type's order, and how many of each: {@link ToolDesigns}' own answer. Optional parts are a line of text, not slots. */
-    private static Map<String, Integer> roles(ModularType type, int form) {
-        return ToolDesigns.counts(type, form, java.util.Set.of(), java.util.Map.of());
+    private static List<Row> rows(ModularType type) {
+        Map<String, int[]> seen = new LinkedHashMap<>();
+        var bases = type.baseForms();
+        for (String r : type.order()) {
+            int lo = Integer.MAX_VALUE, hi = 0;
+            boolean absent = false;
+            for (var base : bases) {
+                Integer n = base.get(r);
+                if (n == null)
+                    absent = true;
+                else {
+                    lo = Math.min(lo, n);
+                    hi = Math.max(hi, n);
+                }
+            }
+            if (type.ranged(r)) {
+                lo = Math.max(1, type.ranges().get(r).get(0));
+                hi = type.ranges().get(r).get(1);
+                if (hi > 0)
+                    seen.put(r, new int[] {lo, hi, absent ? 1 : 0});
+            } else if (hi > 0)
+                seen.put(r, new int[] {lo, hi, absent ? 1 : 0});
+            else if (type.optionals().contains(r))
+                seen.put(r, new int[] {1, Math.max(1, type.roles().get(r).bulk()), 1});
+        }
+        List<Row> out = new ArrayList<>();
+        seen.forEach((r, v) -> out.add(new Row(r, type.roles().get(r), v[0], v[1], v[2] == 1 || type.optionals().contains(r))));
+        return out;
     }
 
     /**
@@ -79,25 +97,30 @@ public record PartBenchToolCard(ResourceLocation type, int form) implements Card
         return out;
     }
 
-    private static int note(GuiGraphics graphics, Font font, int y, String key) {
-        return note(graphics, font, y, Component.translatable(key));
+    private int width(int rows) {
+        return rows > ROWS ? 2 * COLUMN + 26 : COLUMN + 38;
     }
 
-    private static int note(GuiGraphics graphics, Font font, int y, Component text) {
-        graphics.drawWordWrap(font, text, 1, y, WIDTH - 2, LABEL_COLOUR);
-        return y + 10 * font.split(text, WIDTH - 2).size() + 2;
+    private int height(int rows) {
+        return TOP + ROW * Math.min(ROWS, Math.max(rows, 2)) + 2;
     }
 
-    public static final int WIDTH_PX = WIDTH, HEIGHT_PX = HEIGHT;
+    private int count() {
+        ModularType type = ModularTypes.known(this.type);
+        return type == null ? 0 : rows(type).size();
+    }
+
+    // The card is sized from its role count; the viewer asks for the size once the types are in.
+    public static final int WIDTH_PX = 250, HEIGHT_PX = 176;
 
     @Override
     public int width() {
-        return WIDTH;
+        return width(count());
     }
 
     @Override
     public int height() {
-        return HEIGHT;
+        return height(count());
     }
 
     @Override
@@ -105,75 +128,93 @@ public record PartBenchToolCard(ResourceLocation type, int form) implements Card
         return Component.translatable("feedback.jei.tool_table_tool");
     }
 
+    private static int colX(int rows, int i) {
+        return 1 + (rows > ROWS ? i / ROWS * COLUMN : 0);
+    }
+
+    private static int rowY(int i) {
+        return TOP + ROW * (i % ROWS);
+    }
+
     @Override
     public List<CardSlot> slots() {
-        var card = this;
         CardLayout builder = new CardLayout();
-
-        ModularType type = ModularTypes.known(card.type());
+        ModularType type = ModularTypes.known(this.type);
         if (type == null)
             return builder.slots();
         Map<ResourceLocation, Material> materials = ClientMaterials.get();
-        int i = 0;
-        Map<String, Integer> roles = roles(type, card.form());
-        for (Map.Entry<String, Integer> r : roles.entrySet()) {
-            builder.addInputSlot(1 + column(roles, i), 14 + 20 * (i % ROWS)).setStandardSlotBackground()
-                    .addItemStacks(stacks(type.roles().get(r.getKey()), r.getValue(), materials));
-            i++;
+        List<Row> rows = rows(type);
+        for (int i = 0; i < rows.size(); i++) {
+            Row r = rows.get(i);
+            builder.addInputSlot(colX(rows.size(), i), rowY(i)).setStandardSlotBackground()
+                    .addItemStacks(stacks(r.role(), r.high(), materials))
+                    .addTooltip(Component.translatable("modular.feedback.role." + r.role().name()).withStyle(net.minecraft.ChatFormatting.GOLD))
+                    .addTooltip(Component.translatable("feedback.jei.tool_table_tool.fits").withStyle(net.minecraft.ChatFormatting.GRAY));
         }
-        builder.addOutputSlot(WIDTH - 25, OUTPUT_Y).setOutputSlotBackground()
-                .addItemStack(new ItemStack(BuiltInRegistries.ITEM.get(card.type())));
+        var output = builder.addOutputSlot(width(rows.size()) - 25, 1).setOutputSlotBackground()
+                .addItemStack(new ItemStack(BuiltInRegistries.ITEM.get(this.type)));
+        if (io.github.soundgoodizerfan.feedback.vehicle.micro.FineHosts.hostableType(this.type)) {
+            String fine = io.github.soundgoodizerfan.feedback.vehicle.micro.FineHosts.fineCounts(rows.stream()
+                    .collect(java.util.stream.Collectors.toMap(Row::name, Row::high, (a, b) -> a, LinkedHashMap::new))).entrySet().stream()
+                    .map(r -> Component.translatable("modular.feedback.role." + type.roles().get(r.getKey()).name()).getString()
+                            + (r.getValue() > 1 && !ToolDesigns.shaped(type.roles().get(r.getKey())) ? " x" + r.getValue() : ""))
+                    .collect(java.util.stream.Collectors.joining(", "));
+            output.addTooltip(Component.translatable("feedback.jei.tool_table_tool.fine", fine).withStyle(net.minecraft.ChatFormatting.GRAY));
+        }
         return builder.slots();
+    }
+
+    private List<CardChip> chips(ModularType type) {
+        List<Row> rows = rows(type);
+        List<CardChip> out = new ArrayList<>();
+        for (int i = 0; i < rows.size(); i++) {
+            Row r = rows.get(i);
+            int x = colX(rows.size(), i), y = rowY(i);
+            String count = r.high() > 1 && (!ToolDesigns.shaped(r.role()) || type.ranged(r.name()))
+                    ? "x" + (r.low() == r.high() ? String.valueOf(r.high()) : r.low() + "-" + r.high()) : "";
+            if (r.optional())
+                out.add(CardChip.prefix(CardChip.Glyph.OPTIONAL, x + 74, y + 4, count, "",
+                        List.of(Component.translatable("feedback.jei.tool_table_tool.optional_chip")), List.of()));
+            else if (!count.isEmpty())
+                out.add(CardChip.prefix(CardChip.Glyph.WEIGHT, x + 74, y + 4, count, "",
+                        List.of(Component.translatable("feedback.jei.tool_table_tool.count_chip")), List.of()));
+        }
+        int cx = width(rows.size()) - 22;
+        boolean dish = type.family() == ModularType.Family.DISH;
+        out.add(CardChip.icon(CardChip.Glyph.TABLE, cx, 22, List.of(Component.translatable(dish ? "feedback.jei.tool_table_tool.dish" : "feedback.jei.tool_table_tool.slots"))));
+        if (!dish)
+            out.add(CardChip.icon(CardChip.Glyph.CELL, cx, 34, List.of(Component.translatable("feedback.jei.modular.coat"))));
+        return out;
+    }
+
+    @Override
+    public List<Component> tooltipAt(int mouseX, int mouseY) {
+        ModularType type = ModularTypes.known(this.type);
+        return type == null ? List.of() : CardChip.hover(chips(type), mouseX, mouseY);
     }
 
     @Override
     public void draw(GuiGraphics graphics, int mouseX, int mouseY) {
-        var card = this;
-
-        ModularType type = ModularTypes.known(card.type());
+        ModularType type = ModularTypes.known(this.type);
         if (type == null)
             return;
         Font font = Minecraft.getInstance().font;
-        CardText.title(graphics, font, BuiltInRegistries.ITEM.get(card.type()).getDescription().getString().toUpperCase(Locale.ROOT),
-                1, 1, WIDTH - 2, TITLE_COLOUR);
-        graphics.fill(1, 11, WIDTH - 1, 12, 0x40000000);
-        Map<String, Integer> roles = roles(type, card.form());
-        int i = 0;
-        for (Map.Entry<String, Integer> r : roles.entrySet()) {
-            ModularType.Role role = type.roles().get(r.getKey());
-            String line = Component.translatable("modular.feedback.role." + role.name()).getString()
-                    + (r.getValue() > 1 && !ToolDesigns.shaped(role) ? " x" + r.getValue() : "");
-            if (roles.size() > ROWS)
-                line = font.plainSubstrByWidth(line, 56);
-            graphics.drawString(font, line, 24 + column(roles, i), 19 + 20 * (i % ROWS), VALUE_COLOUR, false);
-            i++;
+        List<Row> rows = rows(type);
+        int w = width(rows.size());
+        CardText.title(graphics, font, BuiltInRegistries.ITEM.get(this.type).getDescription().getString().toUpperCase(Locale.ROOT),
+                1, 1, w - 30, TITLE_COLOUR);
+        graphics.fill(1, 11, w - 28, 12, 0x40000000);
+        for (int i = 0; i < rows.size(); i++) {
+            Row r = rows.get(i);
+            int x = colX(rows.size(), i), y = rowY(i);
+            CardText.title(graphics, font, Component.translatable("modular.feedback.role." + r.role().name()).getString(), x + 22, y + 4, 50, VALUE_COLOUR);
+            if (r.optional()) {
+                graphics.pose().pushPose();
+                graphics.pose().translate(0f, 0f, 250f);
+                graphics.fill(x - 1, y - 1, x + 17, y + 17, 0x90C6C6C6);
+                graphics.pose().popPose();
+            }
         }
-        int y = Math.max(UNDER_OUTPUT, 20 + 20 * Math.min(ROWS, roles.size()) - 2);
-        boolean dish = type.family() == ModularType.Family.DISH;
-        y = note(graphics, font, y, dish ? "feedback.jei.tool_table_tool.dish" : "feedback.jei.tool_table_tool.slots");
-        if (dish)
-            return;
-        String extras = type.optionals().stream().filter(r -> !roles.containsKey(r))
-                .map(r -> Component.translatable("modular.feedback.role." + type.roles().get(r).name()).getString())
-                .collect(java.util.stream.Collectors.joining(", "));
-        if (!extras.isEmpty())
-            y = note(graphics, font, y, Component.translatable("feedback.jei.tool_table_tool.optional", extras));
-        if (roles.keySet().stream().anyMatch(r -> type.roles().get(r).set()))
-            y = note(graphics, font, y, "feedback.jei.modular.studs");
-        else if (type.family() != ModularType.Family.ARMOUR && type.roles().values().stream().anyMatch(ModularType.Role::set))
-            y = note(graphics, font, y, "feedback.jei.modular.tip");
-        if (type.roles().values().stream().anyMatch(r -> r.name().equals("binding")))
-            y = note(graphics, font, y, "feedback.jei.modular.binding");
-        if (type.edged())
-            y = note(graphics, font, y, "feedback.jei.modular.grind");
-        y = note(graphics, font, y, "feedback.jei.modular.coat");
-        // A type a cell hosts may be drawn fine on a blueprint: the same machine from a quarter of the parts, placed only in finespace.
-        if (io.github.soundgoodizerfan.feedback.vehicle.micro.FineHosts.hostableType(card.type())) {
-            String fine = io.github.soundgoodizerfan.feedback.vehicle.micro.FineHosts.fineCounts(roles).entrySet().stream()
-                    .map(r -> Component.translatable("modular.feedback.role." + type.roles().get(r.getKey()).name()).getString()
-                            + (r.getValue() > 1 && !ToolDesigns.shaped(type.roles().get(r.getKey())) ? " x" + r.getValue() : ""))
-                    .collect(java.util.stream.Collectors.joining(", "));
-            note(graphics, font, y, Component.translatable("feedback.jei.tool_table_tool.fine", fine));
-        }
+        CardChip.drawAll(graphics, chips(type));
     }
 }

@@ -914,8 +914,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         types.forEach((id, type) -> {
             if (type.face())
                 return;
-            for (int i = 0; i < type.baseForms().size(); i++)
-                tools.add(new PartBenchToolCard(id, i));
+            tools.add(new PartBenchToolCard(id));
         });
         registration.addRecipes(PartBenchToolCategory.TYPE, tools);
         registration.addRecipes(EngineeringCategory.TYPE, EngineeringCategory.generated(types));
