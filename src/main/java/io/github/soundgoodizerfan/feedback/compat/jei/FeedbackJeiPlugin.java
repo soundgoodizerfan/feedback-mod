@@ -244,7 +244,11 @@ public class FeedbackJeiPlugin implements IModPlugin {
                 new EngineeringCategory(registration.getJeiHelpers().getGuiHelper()),
                 new GunOptionCategory(registration.getJeiHelpers().getGuiHelper()),
                 // Reference: what to read, never what to run.
-                new MaterialStatsCategory(registration.getJeiHelpers().getGuiHelper()),
+                new MaterialStatsCategory(registration.getJeiHelpers().getGuiHelper(), io.github.soundgoodizerfan.feedback.client.card.cards.MaterialStatsCard.Domain.MECHANICAL),
+                new MaterialStatsCategory(registration.getJeiHelpers().getGuiHelper(), io.github.soundgoodizerfan.feedback.client.card.cards.MaterialStatsCard.Domain.THERMAL),
+                new MaterialStatsCategory(registration.getJeiHelpers().getGuiHelper(), io.github.soundgoodizerfan.feedback.client.card.cards.MaterialStatsCard.Domain.CHEMICAL),
+                new MaterialStatsCategory(registration.getJeiHelpers().getGuiHelper(), io.github.soundgoodizerfan.feedback.client.card.cards.MaterialStatsCard.Domain.ELECTRICAL),
+                new WeaponCategory(registration.getJeiHelpers().getGuiHelper()),
                 new MagicStatsCategory(registration.getJeiHelpers().getGuiHelper()),
                 new OreVeinCategory(registration.getJeiHelpers().getGuiHelper()),
                 new GunBlueprintPoolCategory(registration.getJeiHelpers().getGuiHelper()),
@@ -266,7 +270,9 @@ public class FeedbackJeiPlugin implements IModPlugin {
         registration.addRecipes(ThermalProcessCategory.TYPE, io.github.soundgoodizerfan.feedback.client.card.CardSources.thermalCards());
         registration.addRecipes(SolderingCategory.TYPE, io.github.soundgoodizerfan.feedback.client.card.cards.SolderingCard.cards(materials));
         registration.addRecipes(CircuitChainCategory.TYPE, CircuitChainCard.cards(materials));
-        registration.addRecipes(MaterialStatsCategory.TYPE, io.github.soundgoodizerfan.feedback.client.card.cards.MaterialStatsCard.cards(materials));
+        for (var domain : io.github.soundgoodizerfan.feedback.client.card.cards.MaterialStatsCard.Domain.values())
+            registration.addRecipes(MaterialStatsCategory.type(domain), io.github.soundgoodizerfan.feedback.client.card.cards.MaterialStatsCard.cards(materials, domain));
+        registration.addRecipes(WeaponCategory.TYPE, io.github.soundgoodizerfan.feedback.client.card.cards.WeaponCard.cards(materials));
         registration.addRecipes(MagicStatsCategory.TYPE, io.github.soundgoodizerfan.feedback.client.card.cards.MagicStatsCard.cards(materials));
         registration.addRecipes(BrewingIngredientCategory.TYPE, BrewingIngredientCard.cards(materials));
         registration.addRecipes(SeparationCategory.TYPE, SeparationCard.cards(materials));

@@ -10,15 +10,21 @@ import net.minecraft.world.item.ItemStack;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.RecipeType;
 
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.ItemStack;
-
-/** JEI's side of the material_stats cards; MaterialStatsCard holds their slots and drawing, shared with the in-game guide. */
+/**
+ * JEI's side of the material stats cards, one tab per domain (mechanical, thermal, chemical, electrical); MaterialStatsCard holds their
+ * slots and drawing, shared with the in-game guide. The mechanical tab keeps the id {@code material_stats}.
+ */
 public class MaterialStatsCategory extends ViewCategory<MaterialStatsCard> {
 
-    static final RecipeType<MaterialStatsCard> TYPE = RecipeType.create("feedback", "material_stats", MaterialStatsCard.class);
+    static final RecipeType<MaterialStatsCard> MECHANICAL = type(MaterialStatsCard.Domain.MECHANICAL), THERMAL = type(MaterialStatsCard.Domain.THERMAL),
+            CHEMICAL = type(MaterialStatsCard.Domain.CHEMICAL), ELECTRICAL = type(MaterialStatsCard.Domain.ELECTRICAL);
 
-    public MaterialStatsCategory(IGuiHelper guiHelper) {
-        super(TYPE, Component.translatable("feedback.jei.material_stats"), guiHelper.createDrawableItemStack(new ItemStack(FItems.CALIPERS.get())), MaterialStatsCard.WIDTH_PX, MaterialStatsCard.HEIGHT_PX, c -> c);
+    static RecipeType<MaterialStatsCard> type(MaterialStatsCard.Domain domain) {
+        return RecipeType.create("feedback", domain == MaterialStatsCard.Domain.MECHANICAL ? "material_stats" : "material_stats_" + domain.key, MaterialStatsCard.class);
+    }
+
+    public MaterialStatsCategory(IGuiHelper guiHelper, MaterialStatsCard.Domain domain) {
+        super(type(domain), Component.translatable("feedback.jei.material_stats." + domain.key), guiHelper.createDrawableItemStack(new ItemStack(FItems.CALIPERS.get())),
+                MaterialStatsCard.WIDTH_PX, MaterialStatsCard.heightPx(domain), c -> c);
     }
 }
