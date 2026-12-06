@@ -85,6 +85,9 @@ feedback:back_plate
 
 - **Back slab** (ingot, plate or board): Round Slab, Kite Slab, Segmented Slab or Spine Guard. Measures: **thickness** (2 to 30 mm) and **span** (20 to 45 cm).
 - **Harness** (hide or cord).
+- **Accent** (optional; cord, hide, nugget, ingot or gem).
+
+Each slab shape has its own drawing. Span widens the slab and thickness stands it further off the back. The harness shows as straps over the shoulders and down the chest and back. The accent is a trim along the slab's outline.
 
 Denser, thicker and wider slabs carry more. The Segmented Slab is heavier than the Round Slab; the Kite Slab and Spine Guard are lighter. A back plate wears when a creature strikes you.
 
@@ -168,6 +171,9 @@ feedback:quiver
 
 - **Quiver case** (hide, board or sheet): Back Tube, Hip Bag or Bolt Box. Measure: **capacity** (2 to 9).
 - **Strap** (hide or cord).
+- **Accent** (optional; cord, hide, nugget, ingot or gem).
+
+The Back Tube is a sloped case on a chest sling, the Hip Bag a pouch with a flap on a waist belt, and the Bolt Box a box low on the back on shoulder straps. Capacity grows the case. The accent shows as bands or an outline trim. No arrows show in the case.
 
 Hold the quiver and right-click to open it. It has up to 9 slots, set by the capacity; a Hip Bag holds fewer and a Bolt Box more. A bow or crossbow draws arrows from the worn quiver first. A bigger case slows your walk, by up to 4%.
 
@@ -281,6 +287,9 @@ feedback:back_ornament
 
 - **Ornament frame** (board, ingot or long piece): Banner, Wing Frame, Tail or Back Ring. Measures: span and length.
 - **Cover** (optional; mat, hide or cord).
+- **Accent** (optional; cord, hide, nugget, ingot or gem).
+
+The Banner is a pole and banner standing behind the head, the Wing Frame a pair of raised, spread wings, the Tail a long furred sweep, and the Back Ring an octagon ring behind the head with ribbons. Span and length scale the drawing. The accent is edge trim: the banner's hem and sides, the wing edges, bands at the tail's joints, or beads on the ring.
 
 ## Glove
 
