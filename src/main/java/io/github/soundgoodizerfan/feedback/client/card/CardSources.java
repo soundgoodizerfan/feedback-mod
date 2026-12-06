@@ -81,19 +81,25 @@ public final class CardSources {
      * form the material table has -- the press accepts any, so the card says any.
      */
     public static List<PressCard> pressCards(Map<ResourceLocation, io.github.soundgoodizerfan.feedback.process.Material> materials) {
-        List<Item> cases = new ArrayList<>(), bullets = new ArrayList<>();
+        List<Item> cases = new ArrayList<>();
         materials.forEach((id, m) -> {
             m.item(id, "case").ifPresent(cases::add);
             m.item(id, "paper_case").ifPresent(cases::add);
-            for (var shape : io.github.soundgoodizerfan.feedback.weapon.BulletShape.values())
-                m.item(id, shape.form()).ifPresent(bullets::add);
         });
         List<PressCard> cards = new ArrayList<>();
-        materials.forEach((id, m) -> m.propellant().ifPresent(p -> {
-            List<Item> charge = new ArrayList<>(m.items(id).values());
-            if (!charge.isEmpty() && !cases.isEmpty() && !bullets.isEmpty())
-                cards.add(new PressCard(id, charge, cases, bullets, p.peakPressure().value(), p.burnRate()));
-        }));
+        if (cases.isEmpty())
+            return cards;
+        for (var shape : io.github.soundgoodizerfan.feedback.weapon.BulletShape.values()) {
+            List<Item> bullets = new ArrayList<>();
+            materials.forEach((id, m) -> m.item(id, shape.form()).ifPresent(bullets::add));
+            List<PressCard.Powder> powders = new ArrayList<>();
+            materials.forEach((id, m) -> m.propellant().ifPresent(p -> {
+                for (Item charge : m.items(id).values())
+                    powders.add(new PressCard.Powder(id, charge, p.peakPressure().value(), p.burnRate()));
+            }));
+            if (!bullets.isEmpty() && !powders.isEmpty())
+                cards.add(new PressCard(shape, powders, cases, bullets));
+        }
         return cards;
     }
 
