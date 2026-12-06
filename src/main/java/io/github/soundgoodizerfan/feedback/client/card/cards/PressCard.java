@@ -3,6 +3,7 @@
 package io.github.soundgoodizerfan.feedback.client.card.cards;
 import io.github.soundgoodizerfan.feedback.client.card.CardChip;
 import io.github.soundgoodizerfan.feedback.client.card.CardDisplay;
+import io.github.soundgoodizerfan.feedback.client.card.CardFlow;
 import io.github.soundgoodizerfan.feedback.client.card.CardLayout;
 import io.github.soundgoodizerfan.feedback.client.card.CardSlot;
 import io.github.soundgoodizerfan.feedback.client.card.CardText;
@@ -42,9 +43,9 @@ public record PressCard(BulletShape shape, List<Powder> powders, List<Item> case
     public record Powder(ResourceLocation material, Item item, float peakPressure, float burnRate) {
     }
 
-    private static final int WIDTH = 160, HEIGHT = 98 + ReachCard.HEIGHT;
+    private static final int WIDTH = 170, HEIGHT = 96 + ReachCard.HEIGHT;
     private static final int TITLE_COLOUR = 0xFF3F3F3F, LABEL_COLOUR = 0xFF7A7A7A, VALUE_COLOUR = 0xFF262626;
-    private static final int ADD_X = 30, OUT_X = WIDTH - 25, CHIP_Y = 72;
+    private static final int PRESS_X = 40, OUT_X = 80, CHIP_X = 106, ADD_Y = 74, ADD_PITCH = 32;
     private static final int BORE = 9;
 
     public static final int WIDTH_PX = WIDTH, HEIGHT_PX = HEIGHT;
@@ -105,10 +106,10 @@ public record PressCard(BulletShape shape, List<Powder> powders, List<Item> case
         builder.addInputSlot(1, 34).setStandardSlotBackground()
                 .addItemStacks(powders.stream().map(p -> new ItemStack(p.item(), GunTuning.GUN_CHARGE_NOMINAL)).toList());
         builder.addInputSlot(1, 52).setStandardSlotBackground().addItemStacks(bullets.stream().map(ItemStack::new).toList());
-        builder.addInputSlot(ADD_X, 16).setStandardSlotBackground().addItemStacks(accepting(4));
-        builder.addInputSlot(ADD_X, 34).setStandardSlotBackground().addItemStacks(accepting(5));
-        builder.addInputSlot(ADD_X, 52).setStandardSlotBackground().addItemStacks(accepting(6));
-        builder.addOutputSlot(OUT_X, 34).setOutputSlotBackground().addItemStacks(powders.stream().map(this::round).toList());
+        builder.addSlot(CardSlot.Role.CATALYST, PRESS_X, 34).setStandardSlotBackground().addItemStack(new ItemStack(FWeapons.RELOADING_PRESS_ITEM.get()));
+        for (int i = 0; i < 3; i++)
+            builder.addInputSlot(1 + ADD_PITCH * i, ADD_Y).setStandardSlotBackground().addItemStacks(accepting(4 + i));
+        builder.addOutputSlot(OUT_X, 34).setStandardSlotBackground().addItemStacks(powders.stream().map(this::round).toList());
         return builder.slots();
     }
 
@@ -122,20 +123,18 @@ public record PressCard(BulletShape shape, List<Powder> powders, List<Item> case
     }
 
     private List<CardChip> chips() {
-        List<CardChip> out = new ArrayList<>();
+        CardFlow flow = new CardFlow(CHIP_X, 18, WIDTH).rows(4);
         shown().ifPresent(p -> {
-            out.add(CardChip.prefix(CardChip.Glyph.GAUGE, 1, CHIP_Y, Readout.number(p.peakPressure()), "Pu",
-                    List.of(Component.translatable("feedback.jei.press.peak")), List.of(Component.translatable("feedback.jei.unit.pu"))));
-            out.add(CardChip.prefix(CardChip.Glyph.FLAME, 74, CHIP_Y, Readout.number(p.burnRate()), "per m",
-                    List.of(Component.translatable("feedback.jei.press.burn")), List.of(Component.translatable("feedback.jei.press.burn_unit"))));
+            flow.add(CardChip.Glyph.GAUGE, Readout.number(p.peakPressure()), "Pu", Component.translatable("feedback.jei.press.peak"), "feedback.jei.unit.pu");
+            flow.add(CardChip.Glyph.FLAME, Readout.number(p.burnRate()), "per m", Component.translatable("feedback.jei.press.burn"), "feedback.jei.press.burn_unit");
         });
-        out.add(CardChip.prefix(CardChip.Glyph.WEIGHT, 1, CHIP_Y + 12, String.valueOf(GunTuning.GUN_CHARGE_NOMINAL), "of " + GunTuning.GUN_CHARGE_MAX,
-                List.of(Component.translatable("feedback.jei.press.charge", GunTuning.GUN_CHARGE_NOMINAL, GunTuning.GUN_CHARGE_MAX,
-                        Math.round(GunTuning.GUN_CHARGE_REF_BORE_MM))), List.of()));
-        out.add(CardChip.prefix(CardChip.Glyph.BULLET, 74, CHIP_Y + 12, String.valueOf(BORE), "mm",
-                List.of(Component.translatable("feedback.jei.press.bore")), List.of(Component.translatable("feedback.jei.unit.mm"))));
+        flow.add(CardChip.Glyph.WEIGHT, String.valueOf(GunTuning.GUN_CHARGE_NOMINAL), "of " + GunTuning.GUN_CHARGE_MAX,
+                Component.translatable("feedback.jei.press.charge", GunTuning.GUN_CHARGE_NOMINAL, GunTuning.GUN_CHARGE_MAX,
+                        Math.round(GunTuning.GUN_CHARGE_REF_BORE_MM)), null);
+        flow.add(CardChip.Glyph.BULLET, String.valueOf(BORE), "mm", Component.translatable("feedback.jei.press.bore"), "feedback.jei.unit.mm");
+        List<CardChip> out = new ArrayList<>(flow.chips());
         for (int i = 0; i < 3; i++)
-            out.add(CardChip.badge(CardChip.Glyph.OPTIONAL, ADD_X, 16 + 18 * i,
+            out.add(CardChip.badge(CardChip.Glyph.OPTIONAL, 1 + ADD_PITCH * i, ADD_Y,
                     List.of(Component.translatable("feedback.jei.press.addition." + i))));
         return out;
     }
@@ -154,12 +153,13 @@ public record PressCard(BulletShape shape, List<Powder> powders, List<Item> case
         for (int i = 0; i < 3; i++) {
             graphics.pose().pushPose();
             graphics.pose().translate(0f, 0f, 250f);
-            graphics.fill(ADD_X - 1, 15 + 18 * i, ADD_X + 17, 33 + 18 * i - 1, 0x90C6C6C6);
+            graphics.fill(1 + ADD_PITCH * i - 1, ADD_Y - 1, 1 + ADD_PITCH * i + 17, ADD_Y + 17, 0x90C6C6C6);
             graphics.pose().popPose();
         }
-        for (int i = 0; i < 4; i++)
-            graphics.fill(OUT_X - 18 + i, 38 + i, OUT_X - 17 + i, 46 - i, 0xFF8B8B8B);
+        // inputs to the press, the press to the round
+        CardText.arrow(graphics, 21, 43, 15);
+        CardText.arrow(graphics, 60, 43, 15);
         CardChip.drawAll(graphics, chips());
-        ReachCard.draw(graphics, WIDTH, 98, io.github.soundgoodizerfan.feedback.instrument.Quantity.PRESSURE, LABEL_COLOUR, VALUE_COLOUR);
+        ReachCard.draw(graphics, WIDTH, 96, io.github.soundgoodizerfan.feedback.instrument.Quantity.PRESSURE, LABEL_COLOUR, VALUE_COLOUR);
     }
 }

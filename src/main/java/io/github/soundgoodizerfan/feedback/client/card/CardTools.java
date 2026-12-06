@@ -103,12 +103,25 @@ public final class CardTools {
             BuiltInRegistries.ITEM.forEach(item -> candidates.add(new ItemStack(item)));
             for (ItemStack s : candidates) {
                 try {
-                    if (s.getItem() instanceof io.github.soundgoodizerfan.feedback.item.HandTool tool && tool.getOperation(s) == operation)
+                    var op = s.getItem() instanceof io.github.soundgoodizerfan.feedback.item.HandTool tool ? tool.getOperation(s) : null;
+                    // Swaging is the hammer's blow worked in a swage block, so a swage lists the hammers, then the blocks.
+                    boolean striking = op == io.github.soundgoodizerfan.feedback.process.Operation.BLOW;
+                    if (striking && (operation == io.github.soundgoodizerfan.feedback.process.Operation.BLOW
+                            || operation == io.github.soundgoodizerfan.feedback.process.Operation.SWAGE))
+                        striking = io.github.soundgoodizerfan.feedback.modular.item.ModularHandTool.strikes(s);
+                    if (op == operation && striking || striking && operation == io.github.soundgoodizerfan.feedback.process.Operation.SWAGE
+                            || op == operation && op != io.github.soundgoodizerfan.feedback.process.Operation.BLOW)
                         out.add(s);
                 } catch (RuntimeException e) {
                     // a tool that cannot say what it does without a design is not listed
                 }
             }
+            if (operation == io.github.soundgoodizerfan.feedback.process.Operation.SWAGE)
+                BuiltInRegistries.ITEM.forEach(item -> {
+                    var located = Material.find(ClientMaterials.get(), item);
+                    if (located.isPresent() && io.github.soundgoodizerfan.feedback.registry.FormItems.dieOf(located.get().form()).filter(o -> o == operation).isPresent())
+                        out.add(new ItemStack(item));
+                });
             switch (operation) {
                 case BLOW -> {
                     out.add(new ItemStack(io.github.soundgoodizerfan.feedback.registry.FItems.TILT_HAMMER.get()));

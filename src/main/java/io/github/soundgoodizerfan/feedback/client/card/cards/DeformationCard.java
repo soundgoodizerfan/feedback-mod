@@ -40,7 +40,7 @@ import net.minecraft.world.item.ItemStack;
 public record DeformationCard(Deformation recipe) implements CardView {
 
 
-    public static final int WIDTH_PX = WorkCard.WIDTH, HEIGHT_PX = WorkCard.HEIGHT + ReachCard.HEIGHT;
+    public static final int WIDTH_PX = WorkCard.WIDTH, HEIGHT_PX = WorkCard.TALL + ReachCard.HEIGHT;
 
     @Override
     public int width() {
@@ -49,7 +49,7 @@ public record DeformationCard(Deformation recipe) implements CardView {
 
     @Override
     public int height() {
-        return WorkCard.HEIGHT + ReachCard.HEIGHT;
+        return WorkCard.TALL + ReachCard.HEIGHT;
     }
 
     @Override
@@ -68,7 +68,7 @@ public record DeformationCard(Deformation recipe) implements CardView {
             builder.addOutputSlot(WorkCard.byproductX(), WorkCard.byproductY()).setOutputSlotBackground().addItemStack(recipe.byproduct());
         // A step that only a particular die makes shows that die.
         if (!recipe.die().isEmpty())
-            builder.addSlot(CardSlot.Role.CATALYST, 40, WorkCard.byproductY()).setStandardSlotBackground()
+            builder.addSlot(CardSlot.Role.CATALYST, 62, WorkCard.byproductY()).setStandardSlotBackground()
                     .addItemStack(new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM
                             .get(io.github.soundgoodizerfan.feedback.Feedback.id(recipe.die()))));
         return builder.slots();
@@ -90,6 +90,6 @@ public record DeformationCard(Deformation recipe) implements CardView {
     public void draw(GuiGraphics graphics, int mouseX, int mouseY) {
         WorkCard.draw(graphics, recipe.result(), chips());
         if (recipe.minTemperature().value() > 0 || recipe.maxTemperature().value() < Float.MAX_VALUE)
-            ReachCard.draw(graphics, WorkCard.WIDTH, WorkCard.HEIGHT, io.github.soundgoodizerfan.feedback.instrument.Quantity.TEMPERATURE, 0xFF7A7A7A, 0xFF262626);
+            ReachCard.draw(graphics, WorkCard.WIDTH, WorkCard.TALL, io.github.soundgoodizerfan.feedback.instrument.Quantity.TEMPERATURE, 0xFF7A7A7A, 0xFF262626);
     }
 }
