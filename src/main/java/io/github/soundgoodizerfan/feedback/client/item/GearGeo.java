@@ -80,7 +80,7 @@ public final class GearGeo {
     }
 
     /** The armour layer's own sheet, which the shell's unwraps are laid out on. */
-    private static final int SHEET_WIDTH = 64, SHEET_HEIGHT = 32;
+    static final int SHEET_WIDTH = 64, SHEET_HEIGHT = 32;
 
     /** A fit rule: when {@code slot}'s plate axis is (or is not) in {@code band}, add and remove extras. */
     record Rule(String slot, String axis, String band, boolean not, List<String> add, List<String> remove) {
@@ -194,7 +194,7 @@ public final class GearGeo {
      * A geo file's bones: one named for a vanilla part sits on that part, and any other names its parent and may be turned
      * about its pivot. A cube with a rotation of its own turns about its own pivot.
      */
-    private static Extra parse(String name, JsonObject file) {
+    static Extra parse(String name, JsonObject file) {
         JsonObject geometry = file.getAsJsonArray("minecraft:geometry").get(0).getAsJsonObject();
         Map<String, JsonObject> bones = new LinkedHashMap<>();
         for (JsonElement el : geometry.getAsJsonArray("bones"))

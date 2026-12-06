@@ -588,7 +588,8 @@ public record ModularType(Family family, Slot slot, List<Mine> mines, float stri
 
         /** The shaping of the part item {@code made} is: this role's, or for a hafted face the head kind's; empty for raw stock. */
         public Optional<Shaping> shapingOf(ModularDesign.Part made) {
-            return striker() ? ModularHeads.of(ModularHeads.kindOf(made, this)).map(ModularHeads::shaping) : part;
+            return (striker() ? ModularHeads.of(ModularHeads.kindOf(made, this)).map(ModularHeads::shaping) : part)
+                    .map(s -> s.forVariant(made.variant()));
         }
 
         /** The variant {@code made} was shaped in, if it has one. */
@@ -887,7 +888,8 @@ public record ModularType(Family family, Slot slot, List<Mine> mines, float stri
      *              traits and numbers. Empty when the standard shape is only the plain part.
      * @param kinds the kinds of material the part's main material may be (a beam lens: glass and crystals); empty for any.
      * @param slots the materials the part is composed of, in order; the first is the part's main material ({@code MadeOf.material}).
-     *              Empty for a part of one material. Slots add no choice of shape: every variant has the same ones.
+     *              Empty for a part of one material. Slots add no choice of shape; a slot may name the variants that have it
+     *              ({@link #forVariant}), so read them off a shaping narrowed to the shape in hand.
      */
     public record Shaping(ResourceLocation item, float cells, List<String> stock, List<Variant> variants, String base,
                           List<String> traits, List<PartSlot> slots, List<Material.Kind> kinds) {
@@ -905,6 +907,13 @@ public record ModularType(Family family, Slot slot, List<Mine> mines, float stri
         /** The slot called {@code name}, if the part has one. */
         public Optional<PartSlot> slot(String name) {
             return slots.stream().filter(s -> s.name().equals(name)).findFirst();
+        }
+
+        /** This shaping with only the slots the variant called {@code name} has (empty: the standard shape's); itself when no slot is limited. */
+        public Shaping forVariant(String name) {
+            String shape = name.isEmpty() ? base : name;
+            List<PartSlot> own = slots.stream().filter(s -> s.variants().isEmpty() || s.variants().contains(shape)).toList();
+            return own.size() == slots.size() ? this : new Shaping(item, cells, stock, variants, base, traits, own, kinds);
         }
 
         /** The slots after the first that the player picks the material of, in order: one bench stock slot and one board stepper each. */
@@ -959,15 +968,26 @@ public record ModularType(Family family, Slot slot, List<Mine> mines, float stri
      * @param share  its share of the part's cells, relative to the other slots; 0 for an even split.
      * @param standard for a slot that does not matter as a choice: the material every part is made with there. The part still requires the stock (its share
      *               of the cells is in the cost), but the player picks nothing for it.
+     * @param kinds  the kinds of material it takes (a pin's bloom: flowers); empty for any. A slot with kinds has to be filled: the part's
+     *               own material cannot stand in for it.
+     * @param variants the part's variants that have this slot; empty for every one.
      */
-    public record PartSlot(String name, List<String> forms, List<String> traits, float share, Optional<ResourceLocation> standard) {
+    public record PartSlot(String name, List<String> forms, List<String> traits, float share, Optional<ResourceLocation> standard,
+                           List<Material.Kind> kinds, List<String> variants) {
         static final Codec<PartSlot> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 Codec.STRING.fieldOf("name").forGetter(PartSlot::name),
                 Codec.STRING.listOf().optionalFieldOf("forms", List.of()).forGetter(PartSlot::forms),
                 Codec.STRING.listOf().optionalFieldOf("traits", List.of()).forGetter(PartSlot::traits),
                 Codec.FLOAT.optionalFieldOf("share", 0f).forGetter(PartSlot::share),
-                ResourceLocation.CODEC.optionalFieldOf("standard").forGetter(PartSlot::standard)
+                ResourceLocation.CODEC.optionalFieldOf("standard").forGetter(PartSlot::standard),
+                Material.Kind.CODEC.listOf().optionalFieldOf("kinds", List.of()).forGetter(PartSlot::kinds),
+                Codec.STRING.listOf().optionalFieldOf("variants", List.of()).forGetter(PartSlot::variants)
         ).apply(instance, PartSlot::new));
+
+        /** Whether the part cannot be made without stock of this slot's own: it takes kinds the part's material need not be. */
+        public boolean required() {
+            return chosen() && !kinds.isEmpty();
+        }
 
         /** Whether the player picks this slot's material: a slot with a {@code standard} material is fixed in data, with no picker, no bench slot and no board stepper. */
         public boolean chosen() {
@@ -976,7 +996,8 @@ public record ModularType(Family family, Slot slot, List<Mine> mines, float stri
 
         /** Whether {@code l} is stock this slot takes, given the part's own stock forms {@code partForms}. */
         public boolean accepts(Material.Located l, List<String> partForms) {
-            return fits(forms.isEmpty() ? partForms : forms, l.form()) && MaterialNeeds.hasAll(l.material(), traits);
+            return fits(forms.isEmpty() ? partForms : forms, l.form()) && MaterialNeeds.hasAll(l.material(), traits)
+                    && (kinds.isEmpty() || l.material().kind().filter(kinds::contains).isPresent());
         }
     }
 

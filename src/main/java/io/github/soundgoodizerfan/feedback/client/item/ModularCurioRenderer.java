@@ -61,6 +61,10 @@ final class ModularCurioRenderer implements ICurioRenderer {
         ModularType type = design == null ? null : ModularTypes.known(design.type());
         if (type == null)
             return;
+        if (CurioGeo.draws(design.type())) {
+            CurioGeo.render(design, type, slot.entity(), m, pose, buffer, light);
+            return;
+        }
         for (Box box : boxes(design, type, slot.index() % 2 == 0)) {
             ModularDesign.Part part = design.part(box.role());
             if (part == null)

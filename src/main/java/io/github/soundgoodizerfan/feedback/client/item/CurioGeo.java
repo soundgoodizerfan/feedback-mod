@@ -1,0 +1,263 @@
+// Copyright (C) 2026 soundgoodizerfan
+// SPDX-License-Identifier: GPL-3.0-or-later
+package io.github.soundgoodizerfan.feedback.client.item;
+
+import java.io.Reader;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+
+import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.modular.type.MaterialColors;
+import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
+
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ArmorItem;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+
+/**
+ * Worn modular curios drawn from geo files: {@code assets/feedback/models/curio/<extra>.geo.json} (the same Bedrock geometry
+ * {@link GearGeo} reads) and the table {@code models/curio/worn.json}, which says per modular type which extra shows which part,
+ * for which variants of the main part, and how that part's axes move its bones. Each extra is tinted by its part's material and
+ * drawn from the type's greyscale sheet, {@code textures/models/curio/<type>.png}. A type with no line in the table is left to the
+ * caller. Read at every resource reload (F3+T).
+ */
+@EventBusSubscriber(modid = Feedback.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+final class CurioGeo {
+
+    /** Head pieces grow by this about the middle of the head when a helmet is under them, so they clear its shell. */
+    private static final float OVER_HELMET = 1.15f;
+
+    /** The middle of the head below its pivot, in model pixels. */
+    private static final float HEAD_MIDDLE = -4f;
+
+    /** One bone moved by one axis of a part: {@code from} at the axis's least, {@code to} at its most. */
+    private record Op(List<String> path, String role, String axis, String kind, int dim, float from, float to) {}
+
+    /** An extra of a type: the part it shows (and the slot of it, or empty for its main material), the main variants it is drawn for (empty: every one) and how it is placed. */
+    private record Piece(ModelPart root, List<ModelPart> bones, String role, String slot, List<String> variants, List<Op> ops, String around,
+            float radius, Fade fade, boolean translucent) {}
+
+    private record Fade(String role, String axis, float from, float to) {}
+
+    private static Map<String, List<Piece>> types = Map.of();
+
+    private CurioGeo() {
+    }
+
+    @SubscribeEvent
+    public static void registerReload(RegisterClientReloadListenersEvent event) {
+        event.registerReloadListener((ResourceManagerReloadListener) CurioGeo::load);
+    }
+
+    private static void load(ResourceManager rm) {
+        Map<String, List<Piece>> found = new HashMap<>();
+        try (Reader reader = rm.getResourceOrThrow(Feedback.id("models/curio/worn.json")).openAsReader()) {
+            for (var type : JsonParser.parseReader(reader).getAsJsonObject().entrySet()) {
+                List<Piece> pieces = new ArrayList<>();
+                for (JsonElement el : type.getValue().getAsJsonArray()) {
+                    JsonObject entry = el.getAsJsonObject();
+                    try {
+                        pieces.add(piece(rm, entry));
+                    } catch (Exception e) {
+                        Feedback.LOGGER.error("Curio model {} did not load, leaving it out", entry.get("extra"), e);
+                    }
+                }
+                found.put(type.getKey(), List.copyOf(pieces));
+            }
+        } catch (Exception e) {
+            Feedback.LOGGER.error("Curio table models/curio/worn.json did not load", e);
+        }
+        types = found;
+        found.forEach((type, pieces) -> Feedback.LOGGER.debug("Worn curio {}: {} pieces", type, pieces.size()));
+    }
+
+    private static Piece piece(ResourceManager rm, JsonObject entry) throws java.io.IOException {
+        String name = entry.get("extra").getAsString(), role = entry.get("role").getAsString();
+        GearGeo.Extra extra;
+        try (Reader reader = rm.getResourceOrThrow(Feedback.id("models/curio/" + name + ".geo.json")).openAsReader()) {
+            extra = GearGeo.parse(name, JsonParser.parseReader(reader).getAsJsonObject());
+        }
+        GearGeo.Node head = extra.hosts().get("head");
+        if (head == null)
+            throw new IllegalArgumentException("no head bone");
+        MeshDefinition mesh = new MeshDefinition();
+        head.addTo(mesh.getRoot(), "head", false, extra);
+        ModelPart root = LayerDefinition.create(mesh, GearGeo.SHEET_WIDTH, GearGeo.SHEET_HEIGHT).bakeRoot().getChild("head");
+        List<Op> ops = new ArrayList<>();
+        List<ModelPart> bones = new ArrayList<>();
+        if (entry.has("bones"))
+            for (JsonElement el : entry.getAsJsonArray("bones")) {
+                JsonObject o = el.getAsJsonObject();
+                List<String> path = path(head, o.get("bone").getAsString());
+                if (path == null)
+                    throw new IllegalArgumentException("no bone " + o.get("bone"));
+                ModelPart bone = root;
+                for (String step : path)
+                    bone = bone.getChild(step);
+                bones.add(bone);
+                ops.add(new Op(path, o.has("of") ? o.get("of").getAsString() : role, o.get("axis").getAsString(),
+                        o.get("op").getAsString(), o.get("dim").getAsInt(), o.get("from").getAsFloat(), o.get("to").getAsFloat()));
+            }
+        List<String> variants = new ArrayList<>();
+        if (entry.has("variant"))
+            for (JsonElement v : (JsonArray) entry.getAsJsonArray("variant"))
+                variants.add(v.getAsString());
+        JsonObject around = entry.has("around") ? entry.getAsJsonObject("around") : null;
+        JsonObject fade = entry.has("fade") ? entry.getAsJsonObject("fade") : null;
+        return new Piece(root, bones, role, entry.has("slot") ? entry.get("slot").getAsString() : "", variants, ops,around == null ? null : around.get("axis").getAsString(),
+                around == null ? 0f : around.get("radius").getAsFloat(),
+                fade == null ? null : new Fade(fade.get("of").getAsString(), fade.get("axis").getAsString(),
+                        fade.get("from").getAsFloat(), fade.get("to").getAsFloat()),
+                entry.has("translucent") && entry.get("translucent").getAsBoolean());
+    }
+
+    /** The child names leading from {@code from} down to the bone {@code name}, or null. */
+    private static List<String> path(GearGeo.Node from, String name) {
+        for (GearGeo.Node child : from.children()) {
+            if (child.name().equals(name))
+                return List.of(name);
+            List<String> below = path(child, name);
+            if (below != null) {
+                List<String> out = new ArrayList<>();
+                out.add(child.name());
+                out.addAll(below);
+                return out;
+            }
+        }
+        return null;
+    }
+
+    /** Whether the table draws this type. */
+    static boolean draws(ResourceLocation id) {
+        return types.containsKey(id.getPath());
+    }
+
+    static void render(ModularDesign design, ModularType type, LivingEntity wearer, HumanoidModel<?> model, PoseStack pose,
+            MultiBufferSource buffer, int light) {
+        List<Piece> pieces = types.get(design.type().getPath());
+        ModularDesign.Part main = design.part(type.primary());
+        ModularType.Role primary = type.roles().get(type.primary());
+        if (pieces == null || main == null || primary == null)
+            return;
+        String shape = primary.variant(main).map(ModularType.Variant::name).filter(n -> !n.isEmpty())
+                .orElseGet(() -> primary.part().map(ModularType.Shaping::base).orElse(""));
+        ResourceLocation sheet = Feedback.id("textures/models/curio/" + design.type().getPath() + ".png");
+        pose.pushPose();
+        model.head.translateAndRotate(pose);
+        if (wearer.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof ArmorItem) {
+            pose.translate(0f, HEAD_MIDDLE / 16f, 0f);
+            pose.scale(OVER_HELMET, OVER_HELMET, OVER_HELMET);
+            pose.translate(0f, -HEAD_MIDDLE / 16f, 0f);
+        }
+        for (Piece p : pieces) {
+            ModularDesign.Part part = design.part(p.role());
+            if (part == null || !p.variants().isEmpty() && !p.variants().contains(shape))
+                continue;
+            pose(p, design, type);
+            float alpha = p.fade() == null ? 1f
+                    : lerp(design, type, p.fade().role(), p.fade().axis(), p.fade().from(), p.fade().to(), 1f);
+            var filled = part.measures().slots().get(p.slot());
+            int colour = Mth.floor(Mth.clamp(alpha, 0f, 1f) * 255f) << 24
+                    | MaterialColors.of(filled == null ? part.material() : filled.material()) & 0xFFFFFF;
+            var vc = buffer.getBuffer(p.translucent() ? RenderType.entityTranslucent(sheet) : RenderType.entityCutoutNoCull(sheet));
+            if (p.around() == null) {
+                p.root().render(pose, vc, light, OverlayTexture.NO_OVERLAY, colour);
+                continue;
+            }
+            // repeated round the head's square: evenly along its perimeter, each turned to face out of the side it stands on
+            ModularType.Role role = type.roles().get(p.role());
+            int count = Math.max(1, Math.round(role.axis(part, p.around())));
+            float r = p.radius();
+            for (int i = 0; i < count; i++) {
+                float at = (i * 8f * r / count + r) % (8f * r);
+                int side = (int) (at / (2f * r));
+                pose.pushPose();
+                pose.mulPose(Axis.YP.rotationDegrees(side * 90f));
+                pose.translate((at % (2f * r) - r) / 16f, 0f, 0f);
+                p.root().render(pose, vc, light, OverlayTexture.NO_OVERLAY, colour);
+                pose.popPose();
+            }
+        }
+        pose.popPose();
+    }
+
+    /** Sets a piece's bones to where this design's axes put them; the baked parts are shared, so each is reset first. */
+    private static void pose(Piece p, ModularDesign design, ModularType type) {
+        for (ModelPart bone : p.bones()) {
+            bone.resetPose();
+            bone.xScale = bone.yScale = bone.zScale = 1f;
+        }
+        for (int i = 0; i < p.ops().size(); i++) {
+            Op op = p.ops().get(i);
+            float v = lerp(design, type, op.role(), op.axis(), op.from(), op.to(), Float.NaN);
+            if (Float.isNaN(v))
+                continue;
+            ModelPart bone = p.bones().get(i);
+            switch (op.kind()) {
+                case "scale" -> {
+                    if (op.dim() == 0)
+                        bone.xScale *= v;
+                    else if (op.dim() == 1)
+                        bone.yScale *= v;
+                    else
+                        bone.zScale *= v;
+                }
+                case "move" -> {
+                    if (op.dim() == 0)
+                        bone.x += v;
+                    else if (op.dim() == 1)
+                        bone.y += v;
+                    else
+                        bone.z += v;
+                }
+                default -> {
+                    float turn = v * Mth.DEG_TO_RAD;
+                    if (op.dim() == 0)
+                        bone.xRot += turn;
+                    else if (op.dim() == 1)
+                        bone.yRot += turn;
+                    else
+                        bone.zRot += turn;
+                }
+            }
+        }
+    }
+
+    /** {@code from..to} read at where the part's axis stands in its range, or {@code otherwise} with no such part or axis. */
+    private static float lerp(ModularDesign design, ModularType type, String key, String name, float from, float to, float otherwise) {
+        ModularDesign.Part part = design.part(key);
+        ModularType.Role role = type.roles().get(key);
+        if (part == null || role == null)
+            return otherwise;
+        ModularType.Axis axis = role.axesFor(part).get(name);
+        if (axis == null || axis.max() <= axis.min())
+            return otherwise;
+        return Mth.lerp(Mth.clamp((role.axis(part, name) - axis.min()) / (axis.max() - axis.min()), 0f, 1f), from, to);
+    }
+}

@@ -63,7 +63,29 @@
           },
           {
             "name": "flower_pin",
-            "cells": 1
+            "cells": 2
+          }
+        ],
+        "slots": [
+          {
+            "name": "pin",
+            "share": 1,
+            "variants": [
+              "flower_pin"
+            ]
+          },
+          {
+            "name": "bloom",
+            "forms": [
+              "raw"
+            ],
+            "kinds": [
+              "flower"
+            ],
+            "share": 1,
+            "variants": [
+              "flower_pin"
+            ]
           }
         ]
       },

@@ -883,16 +883,20 @@ public class FeedbackJeiPlugin implements IModPlugin {
                     continue;
                 io.github.soundgoodizerfan.feedback.modular.type.ModularType.Shaping sh = r.part().get();
                 net.minecraft.world.item.Item item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(sh.item());
-                for (io.github.soundgoodizerfan.feedback.modular.type.ModularType.PartSlot slot : sh.choices())
+                for (io.github.soundgoodizerfan.feedback.modular.type.ModularType.PartSlot slot : sh.choices()) {
+                    // a slot only some variants have is listed on the first of them
+                    String shape = slot.variants().isEmpty() ? "" : slot.variants().get(0);
+                    float cells = sh.variant(shape).map(io.github.soundgoodizerfan.feedback.modular.type.ModularType.Variant::cells).filter(c -> c > 0f).orElse(sh.cells());
                     for (io.github.soundgoodizerfan.feedback.process.Material.Located l : io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns
                             .slotMaterials(slot, sh, io.github.soundgoodizerfan.feedback.process.ClientMaterials.get())) {
                         ItemStack s = new ItemStack(item);
                         s.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get(),
-                                new io.github.soundgoodizerfan.feedback.process.MadeOf(main, "ingot", (int) Math.ceil(sh.cells()))
+                                new io.github.soundgoodizerfan.feedback.process.MadeOf(main, "ingot", (int) Math.ceil(cells), shape, 0)
                                         .withMeasures(io.github.soundgoodizerfan.feedback.process.Measures.NONE.withSlots(java.util.Map.of(slot.name(),
                                                 new io.github.soundgoodizerfan.feedback.process.Measures.Slot(l.id(), l.form())))));
                         out.add(s);
                     }
+                }
             }
         return out;
     }

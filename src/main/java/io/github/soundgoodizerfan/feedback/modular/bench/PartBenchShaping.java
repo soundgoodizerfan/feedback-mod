@@ -117,7 +117,7 @@ public final class PartBenchShaping {
                 all.addAll(shaping.forged());
                 for (ModularType.Variant v : all)
                     if (seen.add(shaping.item() + "/" + v.name()))
-                        out.add(new Option(e.getKey(), shaping, v));
+                        out.add(new Option(e.getKey(), shaping.forVariant(v.name()), v));
             }
         }
         return out;
@@ -442,6 +442,9 @@ public final class PartBenchShaping {
     public static Optional<ItemStack> part(Option option, Stock stock, int flaw, float workDone, Map<String, Float> axes, Level level) {
         // shortcut: the axes' noise (spread) still reads the forge's ratio alone, not the stock's ledger; widen it if a pressed plate should come out rougher.
         float fromStock = stock.work();
+        // a slot of its own kind (a pin's bloom) has no stand-in: no part until its pile is in
+        if (option.shaping().choices().stream().anyMatch(s -> s.required() && stock.more().stream().noneMatch(e -> e.slot().equals(s.name()))))
+            return Optional.empty();
         return BuiltInRegistries.ITEM.getOptional(option.shaping().item()).map(item -> {
             float work = Math.max(ForgeRhythm.MIN_WORK, Math.min(ForgeRhythm.MAX_WORK, workDone * fromStock));
             ItemStack out = new ItemStack(item);
