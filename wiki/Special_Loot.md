@@ -112,7 +112,7 @@ The left arm is drawn with a green skin, in first and third person, for you and 
 
 A bracer that **turns spells aside**: a solid spell projectile flies back at its caster, and a beam, aura or curse is negated.
 
-It is a bracer-slot [combat gear](Combat_Gear.md) piece, so it shares its slot with the [Feedbacker](#feedbacker), the [Knuckleblaster](#knuckleblaster) and the [Whiplash](#whiplash). It grants the technique without any skill.
+It is a bracer-slot [combat gear](Accessories.md) piece, so it shares its slot with the [Feedbacker](#feedbacker), the [Knuckleblaster](#knuckleblaster) and the [Whiplash](#whiplash). It grants the technique without any skill.
 
 ### How to craft it
 
