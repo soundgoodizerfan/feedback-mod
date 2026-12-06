@@ -1328,11 +1328,7 @@
   "feedback.jei.tool_table_tool.dish": "Made at the Prep Table: pick this dish there, then put in a container and foods. The parts decide what is made, and a seasoning is poured on at the end.",
   "feedback.jei.tool_table_tool.slots": "The table: six slots, and the roles may sit in any of them. The parts decide what is made.",
   "feedback.jei.tool_table_part": "Tool parts",
-  "feedback.jei.tool_table_part.stock": "Stock: %s ingots",
-  "feedback.jei.tool_table_part.hammer": "Hand hammer, in the table",
-  "feedback.jei.tool_table_part.knife": "Knife, in the Prep Table",
-  "feedback.jei.tool_table_part.note": "Choose the shape at the table and put the stock in its cells. Steel and the like must be hot.",
-  "feedback.jei.tool_table_part.forged": "Forged: choose it at the table, put in the stock, and play the pattern. Steel and the like must be hot.",
+  "feedback.jei.tool_table_part.forged": "Forged: played as a pattern at the table, with the stock hot if it needs to be.",
   "feedback.jei.modular.coat": "Electrolytic cell: plating gives a coat, corrosion resistance, and a harder skin on armor.",
   "feedback.jei.quench.from": "Quenched from",
   "feedback.jei.quench.into": "Into",
@@ -14170,5 +14166,6 @@
   "tooltip.feedback.attuned.desc.bed_intact": "a night in the bed never wears it.",
   "feedback.jei.tool_table_tool.fits": "Fits this role: any part or stock the cycle shows.",
   "feedback.jei.tool_table_tool.optional_chip": "Optional: the tool works without this role. The range is how many go in if you add it.",
-  "feedback.jei.tool_table_tool.count_chip": "How many go in: each is one piece of stock, or a counted part."
+  "feedback.jei.tool_table_tool.count_chip": "How many go in: each is one piece of stock, or a counted part.",
+  "feedback.jei.tool_table_part.hot": "Work it hot: this stock only gives to a blow while it glows."
 }
