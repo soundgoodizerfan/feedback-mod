@@ -94,6 +94,14 @@ public class ModularGameTests {
             helper.assertTrue(design != null && design.type().getPath().equals("ring"), gem + " with a band made " + ring);
             helper.assertTrue(design.part("G") != null && design.part("A") == null, gem + " should be the ring's stone, got " + design.parts());
         }
+        // an attuned gem carries MADE_OF for what is written on it, and is still the ring's stone
+        var found = io.github.soundgoodizerfan.feedback.process.Material.find(
+                io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials(), Items.DIAMOND).orElseThrow();
+        ItemStack attuned = new ItemStack(Items.DIAMOND);
+        attuned.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get(), new io.github.soundgoodizerfan.feedback.process.MadeOf(
+                found.id(), found.form(), 1, "", 0, new io.github.soundgoodizerfan.feedback.process.Measures(java.util.Map.of(), 1f, java.util.Map.of("fulgur", 1f), java.util.Map.of())));
+        var withAttuned = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(craft(helper, List.of(band, attuned)));
+        helper.assertTrue(withAttuned != null && withAttuned.part("G") != null, "an attuned gem should still be the ring's stone, got " + withAttuned);
         // the same band in ceramic steel, through the Engineering Table's second pass (a start, one type)
         for (String form : List.of("plate", "ingot", "sheet")) {
             ItemStack ceramic = new ItemStack(FModular.PARTS.stream().filter(pt -> pt.getId().getPath().equals("ring_band")).findFirst().orElseThrow().get());
