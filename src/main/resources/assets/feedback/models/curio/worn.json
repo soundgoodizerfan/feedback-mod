@@ -3656,5 +3656,1683 @@
    ],
    "side": "second"
   }
+ ],
+ "bracer": [
+  {
+   "extra": "br_cuff_first",
+   "role": "S",
+   "variant": [
+    "cuff"
+   ],
+   "side": "first",
+   "bones": [
+    {
+     "bone": "len",
+     "axis": "bracer_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6
+    }
+   ]
+  },
+  {
+   "extra": "br_cuff_second",
+   "role": "S",
+   "variant": [
+    "cuff"
+   ],
+   "side": "second",
+   "bones": [
+    {
+     "bone": "len",
+     "axis": "bracer_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6
+    }
+   ]
+  },
+  {
+   "extra": "br_cuff_strap_first",
+   "role": "T",
+   "variant": [
+    "cuff"
+   ],
+   "side": "first",
+   "bones": [
+    {
+     "bone": "len",
+     "axis": "bracer_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6,
+     "of": "S"
+    }
+   ]
+  },
+  {
+   "extra": "br_cuff_strap_second",
+   "role": "T",
+   "variant": [
+    "cuff"
+   ],
+   "side": "second",
+   "bones": [
+    {
+     "bone": "len",
+     "axis": "bracer_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6,
+     "of": "S"
+    }
+   ]
+  },
+  {
+   "extra": "br_cuff_trim_first",
+   "role": "A",
+   "variant": [
+    "cuff"
+   ],
+   "side": "first",
+   "bones": [
+    {
+     "bone": "len",
+     "axis": "bracer_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6,
+     "of": "S"
+    }
+   ]
+  },
+  {
+   "extra": "br_cuff_trim_second",
+   "role": "A",
+   "variant": [
+    "cuff"
+   ],
+   "side": "second",
+   "bones": [
+    {
+     "bone": "len",
+     "axis": "bracer_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6,
+     "of": "S"
+    }
+   ]
+  },
+  {
+   "extra": "br_vamb_first",
+   "role": "S",
+   "variant": [
+    "vambrace"
+   ],
+   "side": "first",
+   "bones": [
+    {
+     "bone": "len",
+     "axis": "bracer_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6
+    },
+    {
+     "bone": "mouth",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.9,
+     "to": 1.15
+    },
+    {
+     "bone": "mouth",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.9,
+     "to": 1.15
+    }
+   ]
+  },
+  {
+   "extra": "br_vamb_second",
+   "role": "S",
+   "variant": [
+    "vambrace"
+   ],
+   "side": "second",
+   "bones": [
+    {
+     "bone": "len",
+     "axis": "bracer_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6
+    },
+    {
+     "bone": "mouth",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.9,
+     "to": 1.15
+    },
+    {
+     "bone": "mouth",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.9,
+     "to": 1.15
+    }
+   ]
+  },
+  {
+   "extra": "br_vamb_strap_first",
+   "role": "T",
+   "variant": [
+    "vambrace"
+   ],
+   "side": "first",
+   "bones": [
+    {
+     "bone": "len",
+     "axis": "bracer_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6,
+     "of": "S"
+    }
+   ]
+  },
+  {
+   "extra": "br_vamb_strap_second",
+   "role": "T",
+   "variant": [
+    "vambrace"
+   ],
+   "side": "second",
+   "bones": [
+    {
+     "bone": "len",
+     "axis": "bracer_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6,
+     "of": "S"
+    }
+   ]
+  },
+  {
+   "extra": "br_vamb_trim_first",
+   "role": "A",
+   "variant": [
+    "vambrace"
+   ],
+   "side": "first",
+   "bones": [
+    {
+     "bone": "len",
+     "axis": "bracer_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6,
+     "of": "S"
+    },
+    {
+     "bone": "mouth",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.9,
+     "to": 1.15,
+     "of": "S"
+    },
+    {
+     "bone": "mouth",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.9,
+     "to": 1.15,
+     "of": "S"
+    }
+   ]
+  },
+  {
+   "extra": "br_vamb_trim_second",
+   "role": "A",
+   "variant": [
+    "vambrace"
+   ],
+   "side": "second",
+   "bones": [
+    {
+     "bone": "len",
+     "axis": "bracer_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6,
+     "of": "S"
+    },
+    {
+     "bone": "mouth",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.9,
+     "to": 1.15,
+     "of": "S"
+    },
+    {
+     "bone": "mouth",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.9,
+     "to": 1.15,
+     "of": "S"
+    }
+   ]
+  },
+  {
+   "extra": "br_splint_first",
+   "role": "S",
+   "variant": [
+    "splinted"
+   ],
+   "side": "first",
+   "bones": [
+    {
+     "bone": "len",
+     "axis": "bracer_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6
+    }
+   ]
+  },
+  {
+   "extra": "br_splint_second",
+   "role": "S",
+   "variant": [
+    "splinted"
+   ],
+   "side": "second",
+   "bones": [
+    {
+     "bone": "len",
+     "axis": "bracer_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6
+    }
+   ]
+  },
+  {
+   "extra": "br_splint_strap_first",
+   "role": "T",
+   "variant": [
+    "splinted"
+   ],
+   "side": "first",
+   "bones": [
+    {
+     "bone": "len",
+     "axis": "bracer_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6,
+     "of": "S"
+    }
+   ]
+  },
+  {
+   "extra": "br_splint_strap_second",
+   "role": "T",
+   "variant": [
+    "splinted"
+   ],
+   "side": "second",
+   "bones": [
+    {
+     "bone": "len",
+     "axis": "bracer_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6,
+     "of": "S"
+    }
+   ]
+  },
+  {
+   "extra": "br_splint_trim_first",
+   "role": "A",
+   "variant": [
+    "splinted"
+   ],
+   "side": "first",
+   "bones": [
+    {
+     "bone": "len",
+     "axis": "bracer_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6,
+     "of": "S"
+    }
+   ]
+  },
+  {
+   "extra": "br_splint_trim_second",
+   "role": "A",
+   "variant": [
+    "splinted"
+   ],
+   "side": "second",
+   "bones": [
+    {
+     "bone": "len",
+     "axis": "bracer_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6,
+     "of": "S"
+    }
+   ]
+  }
+ ],
+ "instrument": [
+  {
+   "extra": "in_strap_round_first",
+   "role": "B",
+   "variant": [
+    "round_case"
+   ],
+   "side": "first"
+  },
+  {
+   "extra": "in_strap_round_second",
+   "role": "B",
+   "variant": [
+    "round_case"
+   ],
+   "side": "second"
+  },
+  {
+   "extra": "in_strap_square_first",
+   "role": "B",
+   "variant": [
+    "square_case"
+   ],
+   "side": "first"
+  },
+  {
+   "extra": "in_strap_square_second",
+   "role": "B",
+   "variant": [
+    "square_case"
+   ],
+   "side": "second"
+  },
+  {
+   "extra": "in_strap_hanging_first",
+   "role": "B",
+   "variant": [
+    "hanging_case"
+   ],
+   "side": "first"
+  },
+  {
+   "extra": "in_strap_hanging_second",
+   "role": "B",
+   "variant": [
+    "hanging_case"
+   ],
+   "side": "second"
+  },
+  {
+   "extra": "in_case_round_first",
+   "role": "C",
+   "variant": [
+    "round_case"
+   ],
+   "side": "first"
+  },
+  {
+   "extra": "in_case_round_second",
+   "role": "C",
+   "variant": [
+    "round_case"
+   ],
+   "side": "second"
+  },
+  {
+   "extra": "in_case_square_first",
+   "role": "C",
+   "variant": [
+    "square_case"
+   ],
+   "side": "first"
+  },
+  {
+   "extra": "in_case_square_second",
+   "role": "C",
+   "variant": [
+    "square_case"
+   ],
+   "side": "second"
+  },
+  {
+   "extra": "in_case_hanging_first",
+   "role": "C",
+   "variant": [
+    "hanging_case"
+   ],
+   "side": "first"
+  },
+  {
+   "extra": "in_case_hanging_second",
+   "role": "C",
+   "variant": [
+    "hanging_case"
+   ],
+   "side": "second"
+  },
+  {
+   "extra": "in_dial_round_case_clock_first",
+   "role": "D",
+   "variant": [
+    "clock_dial"
+   ],
+   "side": "first",
+   "variant_of": "D"
+  },
+  {
+   "extra": "in_dial_round_case_clock_second",
+   "role": "D",
+   "variant": [
+    "clock_dial"
+   ],
+   "side": "second",
+   "variant_of": "D"
+  },
+  {
+   "extra": "in_dial_round_case_compass_first",
+   "role": "D",
+   "variant": [
+    "compass_dial"
+   ],
+   "side": "first",
+   "variant_of": "D"
+  },
+  {
+   "extra": "in_dial_round_case_compass_second",
+   "role": "D",
+   "variant": [
+    "compass_dial"
+   ],
+   "side": "second",
+   "variant_of": "D"
+  },
+  {
+   "extra": "in_dial_round_case_pressure_first",
+   "role": "D",
+   "variant": [
+    "pressure_dial"
+   ],
+   "side": "first",
+   "variant_of": "D"
+  },
+  {
+   "extra": "in_dial_round_case_pressure_second",
+   "role": "D",
+   "variant": [
+    "pressure_dial"
+   ],
+   "side": "second",
+   "variant_of": "D"
+  },
+  {
+   "extra": "in_dial_square_case_clock_first",
+   "role": "D",
+   "variant": [
+    "clock_dial"
+   ],
+   "side": "first",
+   "variant_of": "D"
+  },
+  {
+   "extra": "in_dial_square_case_clock_second",
+   "role": "D",
+   "variant": [
+    "clock_dial"
+   ],
+   "side": "second",
+   "variant_of": "D"
+  },
+  {
+   "extra": "in_dial_square_case_compass_first",
+   "role": "D",
+   "variant": [
+    "compass_dial"
+   ],
+   "side": "first",
+   "variant_of": "D"
+  },
+  {
+   "extra": "in_dial_square_case_compass_second",
+   "role": "D",
+   "variant": [
+    "compass_dial"
+   ],
+   "side": "second",
+   "variant_of": "D"
+  },
+  {
+   "extra": "in_dial_square_case_pressure_first",
+   "role": "D",
+   "variant": [
+    "pressure_dial"
+   ],
+   "side": "first",
+   "variant_of": "D"
+  },
+  {
+   "extra": "in_dial_square_case_pressure_second",
+   "role": "D",
+   "variant": [
+    "pressure_dial"
+   ],
+   "side": "second",
+   "variant_of": "D"
+  },
+  {
+   "extra": "in_dial_hanging_case_clock_first",
+   "role": "D",
+   "variant": [
+    "clock_dial"
+   ],
+   "side": "first",
+   "variant_of": "D"
+  },
+  {
+   "extra": "in_dial_hanging_case_clock_second",
+   "role": "D",
+   "variant": [
+    "clock_dial"
+   ],
+   "side": "second",
+   "variant_of": "D"
+  },
+  {
+   "extra": "in_dial_hanging_case_compass_first",
+   "role": "D",
+   "variant": [
+    "compass_dial"
+   ],
+   "side": "first",
+   "variant_of": "D"
+  },
+  {
+   "extra": "in_dial_hanging_case_compass_second",
+   "role": "D",
+   "variant": [
+    "compass_dial"
+   ],
+   "side": "second",
+   "variant_of": "D"
+  },
+  {
+   "extra": "in_dial_hanging_case_pressure_first",
+   "role": "D",
+   "variant": [
+    "pressure_dial"
+   ],
+   "side": "first",
+   "variant_of": "D"
+  },
+  {
+   "extra": "in_dial_hanging_case_pressure_second",
+   "role": "D",
+   "variant": [
+    "pressure_dial"
+   ],
+   "side": "second",
+   "variant_of": "D"
+  }
+ ],
+ "ring": [
+  {
+   "extra": "rg_plain_ring_first",
+   "role": "B",
+   "variant": [
+    "plain_ring"
+   ],
+   "side": "first",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "ring_width",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0
+    }
+   ]
+  },
+  {
+   "extra": "rg_plain_ring_second",
+   "role": "B",
+   "variant": [
+    "plain_ring"
+   ],
+   "side": "second",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "ring_width",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0
+    }
+   ]
+  },
+  {
+   "extra": "rg_plain_ring_trim_first",
+   "role": "A",
+   "variant": [
+    "plain_ring"
+   ],
+   "side": "first",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "ring_width",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0,
+     "of": "B"
+    }
+   ]
+  },
+  {
+   "extra": "rg_plain_ring_trim_second",
+   "role": "A",
+   "variant": [
+    "plain_ring"
+   ],
+   "side": "second",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "ring_width",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0,
+     "of": "B"
+    }
+   ]
+  },
+  {
+   "extra": "rg_signet_first",
+   "role": "B",
+   "variant": [
+    "signet"
+   ],
+   "side": "first",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "ring_width",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0
+    }
+   ]
+  },
+  {
+   "extra": "rg_signet_second",
+   "role": "B",
+   "variant": [
+    "signet"
+   ],
+   "side": "second",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "ring_width",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0
+    }
+   ]
+  },
+  {
+   "extra": "rg_signet_trim_first",
+   "role": "A",
+   "variant": [
+    "signet"
+   ],
+   "side": "first",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "ring_width",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0,
+     "of": "B"
+    }
+   ]
+  },
+  {
+   "extra": "rg_signet_trim_second",
+   "role": "A",
+   "variant": [
+    "signet"
+   ],
+   "side": "second",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "ring_width",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0,
+     "of": "B"
+    }
+   ]
+  },
+  {
+   "extra": "rg_solitaire_first",
+   "role": "B",
+   "variant": [
+    "solitaire"
+   ],
+   "side": "first",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "ring_width",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0
+    }
+   ]
+  },
+  {
+   "extra": "rg_solitaire_second",
+   "role": "B",
+   "variant": [
+    "solitaire"
+   ],
+   "side": "second",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "ring_width",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0
+    }
+   ]
+  },
+  {
+   "extra": "rg_solitaire_trim_first",
+   "role": "A",
+   "variant": [
+    "solitaire"
+   ],
+   "side": "first",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "ring_width",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0,
+     "of": "B"
+    }
+   ]
+  },
+  {
+   "extra": "rg_solitaire_trim_second",
+   "role": "A",
+   "variant": [
+    "solitaire"
+   ],
+   "side": "second",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "ring_width",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0,
+     "of": "B"
+    }
+   ]
+  },
+  {
+   "extra": "rg_twisted_ring_first",
+   "role": "B",
+   "variant": [
+    "twisted_ring"
+   ],
+   "side": "first",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "ring_width",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0
+    }
+   ]
+  },
+  {
+   "extra": "rg_twisted_ring_second",
+   "role": "B",
+   "variant": [
+    "twisted_ring"
+   ],
+   "side": "second",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "ring_width",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0
+    }
+   ]
+  },
+  {
+   "extra": "rg_twisted_ring_trim_first",
+   "role": "A",
+   "variant": [
+    "twisted_ring"
+   ],
+   "side": "first",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "ring_width",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0,
+     "of": "B"
+    }
+   ]
+  },
+  {
+   "extra": "rg_twisted_ring_trim_second",
+   "role": "A",
+   "variant": [
+    "twisted_ring"
+   ],
+   "side": "second",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "ring_width",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0,
+     "of": "B"
+    }
+   ]
+  },
+  {
+   "extra": "rg_coil_ring_first",
+   "role": "B",
+   "variant": [
+    "coil_ring"
+   ],
+   "side": "first",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "ring_width",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0
+    }
+   ]
+  },
+  {
+   "extra": "rg_coil_ring_second",
+   "role": "B",
+   "variant": [
+    "coil_ring"
+   ],
+   "side": "second",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "ring_width",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0
+    }
+   ]
+  },
+  {
+   "extra": "rg_coil_ring_trim_first",
+   "role": "A",
+   "variant": [
+    "coil_ring"
+   ],
+   "side": "first",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "ring_width",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0,
+     "of": "B"
+    }
+   ]
+  },
+  {
+   "extra": "rg_coil_ring_trim_second",
+   "role": "A",
+   "variant": [
+    "coil_ring"
+   ],
+   "side": "second",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "ring_width",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0,
+     "of": "B"
+    }
+   ]
+  },
+  {
+   "extra": "rg_stone_solitaire_first",
+   "role": "G",
+   "variant": [
+    "solitaire"
+   ],
+   "side": "first",
+   "bones": [
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.7,
+     "to": 1.8
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.7,
+     "to": 1.8
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.7,
+     "to": 1.8
+    }
+   ]
+  },
+  {
+   "extra": "rg_stone_solitaire_second",
+   "role": "G",
+   "variant": [
+    "solitaire"
+   ],
+   "side": "second",
+   "bones": [
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.7,
+     "to": 1.8
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.7,
+     "to": 1.8
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.7,
+     "to": 1.8
+    }
+   ]
+  },
+  {
+   "extra": "rg_stone_signet_first",
+   "role": "G",
+   "variant": [
+    "signet"
+   ],
+   "side": "first",
+   "bones": [
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.7,
+     "to": 1.8
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.7,
+     "to": 1.8
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.7,
+     "to": 1.8
+    }
+   ]
+  },
+  {
+   "extra": "rg_stone_signet_second",
+   "role": "G",
+   "variant": [
+    "signet"
+   ],
+   "side": "second",
+   "bones": [
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.7,
+     "to": 1.8
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.7,
+     "to": 1.8
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.7,
+     "to": 1.8
+    }
+   ]
+  },
+  {
+   "extra": "rg_stone_plain_first",
+   "role": "G",
+   "variant": [
+    "plain_ring",
+    "twisted_ring",
+    "coil_ring"
+   ],
+   "side": "first",
+   "bones": [
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.7,
+     "to": 1.8
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.7,
+     "to": 1.8
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.7,
+     "to": 1.8
+    }
+   ]
+  },
+  {
+   "extra": "rg_stone_plain_second",
+   "role": "G",
+   "variant": [
+    "plain_ring",
+    "twisted_ring",
+    "coil_ring"
+   ],
+   "side": "second",
+   "bones": [
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.7,
+     "to": 1.8
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.7,
+     "to": 1.8
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.7,
+     "to": 1.8
+    }
+   ]
+  }
+ ],
+ "bangle": [
+  {
+   "extra": "bg_smooth_bangle_first",
+   "role": "B",
+   "variant": [
+    "smooth_bangle"
+   ],
+   "side": "first",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "thickness",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0
+    }
+   ]
+  },
+  {
+   "extra": "bg_smooth_bangle_second",
+   "role": "B",
+   "variant": [
+    "smooth_bangle"
+   ],
+   "side": "second",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "thickness",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0
+    }
+   ]
+  },
+  {
+   "extra": "bg_smooth_bangle_trim_first",
+   "role": "A",
+   "variant": [
+    "smooth_bangle"
+   ],
+   "side": "first",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "thickness",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0,
+     "of": "B"
+    }
+   ]
+  },
+  {
+   "extra": "bg_smooth_bangle_trim_second",
+   "role": "A",
+   "variant": [
+    "smooth_bangle"
+   ],
+   "side": "second",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "thickness",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0,
+     "of": "B"
+    }
+   ]
+  },
+  {
+   "extra": "bg_twisted_bangle_first",
+   "role": "B",
+   "variant": [
+    "twisted_bangle"
+   ],
+   "side": "first",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "thickness",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0
+    }
+   ]
+  },
+  {
+   "extra": "bg_twisted_bangle_second",
+   "role": "B",
+   "variant": [
+    "twisted_bangle"
+   ],
+   "side": "second",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "thickness",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0
+    }
+   ]
+  },
+  {
+   "extra": "bg_twisted_bangle_trim_first",
+   "role": "A",
+   "variant": [
+    "twisted_bangle"
+   ],
+   "side": "first",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "thickness",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0,
+     "of": "B"
+    }
+   ]
+  },
+  {
+   "extra": "bg_twisted_bangle_trim_second",
+   "role": "A",
+   "variant": [
+    "twisted_bangle"
+   ],
+   "side": "second",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "thickness",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0,
+     "of": "B"
+    }
+   ]
+  },
+  {
+   "extra": "bg_hinged_cuff_first",
+   "role": "B",
+   "variant": [
+    "hinged_cuff"
+   ],
+   "side": "first",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "thickness",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0
+    }
+   ]
+  },
+  {
+   "extra": "bg_hinged_cuff_second",
+   "role": "B",
+   "variant": [
+    "hinged_cuff"
+   ],
+   "side": "second",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "thickness",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0
+    }
+   ]
+  },
+  {
+   "extra": "bg_hinged_cuff_trim_first",
+   "role": "A",
+   "variant": [
+    "hinged_cuff"
+   ],
+   "side": "first",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "thickness",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0,
+     "of": "B"
+    }
+   ]
+  },
+  {
+   "extra": "bg_hinged_cuff_trim_second",
+   "role": "A",
+   "variant": [
+    "hinged_cuff"
+   ],
+   "side": "second",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "thickness",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0,
+     "of": "B"
+    }
+   ]
+  },
+  {
+   "extra": "bg_open_bangle_first",
+   "role": "B",
+   "variant": [
+    "open_bangle"
+   ],
+   "side": "first",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "thickness",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0
+    }
+   ]
+  },
+  {
+   "extra": "bg_open_bangle_second",
+   "role": "B",
+   "variant": [
+    "open_bangle"
+   ],
+   "side": "second",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "thickness",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0
+    }
+   ]
+  },
+  {
+   "extra": "bg_open_bangle_trim_first",
+   "role": "A",
+   "variant": [
+    "open_bangle"
+   ],
+   "side": "first",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "thickness",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0,
+     "of": "B"
+    }
+   ]
+  },
+  {
+   "extra": "bg_open_bangle_trim_second",
+   "role": "A",
+   "variant": [
+    "open_bangle"
+   ],
+   "side": "second",
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "thickness",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.0,
+     "of": "B"
+    }
+   ]
+  },
+  {
+   "extra": "bg_stone_first",
+   "role": "G",
+   "side": "first",
+   "bones": [
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.7,
+     "to": 1.8
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.7,
+     "to": 1.8
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.7,
+     "to": 1.8
+    }
+   ]
+  },
+  {
+   "extra": "bg_stone_second",
+   "role": "G",
+   "side": "second",
+   "bones": [
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.7,
+     "to": 1.8
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.7,
+     "to": 1.8
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.7,
+     "to": 1.8
+    }
+   ]
+  }
+ ],
+ "bead_strand": [
+  {
+   "extra": "bs_cord_first",
+   "role": "R",
+   "side": "first"
+  },
+  {
+   "extra": "bs_cord_second",
+   "role": "R",
+   "side": "second"
+  },
+  {
+   "extra": "bs_clasp_first",
+   "role": "C",
+   "side": "first"
+  },
+  {
+   "extra": "bs_clasp_second",
+   "role": "C",
+   "side": "second"
+  },
+  {
+   "extra": "bs_bead_V_first",
+   "role": "V",
+   "side": "first"
+  },
+  {
+   "extra": "bs_bead_V_second",
+   "role": "V",
+   "side": "second"
+  },
+  {
+   "extra": "bs_bead_W_first",
+   "role": "W",
+   "side": "first"
+  },
+  {
+   "extra": "bs_bead_W_second",
+   "role": "W",
+   "side": "second"
+  },
+  {
+   "extra": "bs_bead_X_first",
+   "role": "X",
+   "side": "first"
+  },
+  {
+   "extra": "bs_bead_X_second",
+   "role": "X",
+   "side": "second"
+  },
+  {
+   "extra": "bs_bead_Y_first",
+   "role": "Y",
+   "side": "first"
+  },
+  {
+   "extra": "bs_bead_Y_second",
+   "role": "Y",
+   "side": "second"
+  },
+  {
+   "extra": "bs_bead_Z_first",
+   "role": "Z",
+   "side": "first"
+  },
+  {
+   "extra": "bs_bead_Z_second",
+   "role": "Z",
+   "side": "second"
+  }
  ]
 }

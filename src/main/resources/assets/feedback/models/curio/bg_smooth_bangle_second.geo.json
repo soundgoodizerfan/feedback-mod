@@ -1,0 +1,55 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.bg_smooth_bangle_second",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "right_arm",
+     "pivot": [
+      -5.0,
+      22.0,
+      0.0
+     ],
+     "cubes": []
+    },
+    {
+     "name": "band",
+     "parent": "right_arm",
+     "pivot": [
+      -6.0,
+      13.4,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8.35,
+        13.4,
+        -2.35
+       ],
+       "size": [
+        4.7,
+        1.5,
+        4.7
+       ],
+       "uv": [
+        20,
+        0
+       ],
+       "texels": [
+        5,
+        2,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

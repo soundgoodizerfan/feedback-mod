@@ -1,0 +1,45 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.bs_bead_Y_second",
+    "texture_width": 64,
+    "texture_height": 32
+   },
+   "bones": [
+    {
+     "name": "right_arm",
+     "pivot": [
+      -5.0,
+      22.0,
+      0.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -9.049999999999999,
+        12.75,
+        -1.55
+       ],
+       "size": [
+        1.2,
+        1.2,
+        1.2
+       ],
+       "uv": [
+        16,
+        6
+       ],
+       "texels": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
