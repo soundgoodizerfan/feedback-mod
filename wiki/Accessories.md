@@ -75,6 +75,8 @@ A longer shell takes more off the joint and gives more armor, and slows your swi
 
 **Vambrace guard:** with your main hand empty, or against a melee blow of 4 damage or less, you take 40% less damage and half the shove. A disarming shot cannot pull away what you hold.
 
+The shell is drawn on the forearm: a Cuff as a plain cuff, a Vambrace as a guard with a flared mouth, a Splinted as a cuff with splints. Length stretches it and flare opens the mouth. The strap shows at the cuff edges and the accent as trim.
+
 The three [relic bracers](Special_Loot.md#relic-bracers) are bracers with a relic shell.
 
 ## Back plate
@@ -201,6 +203,8 @@ feedback:instrument
 
 A harder dial metal reads in finer steps. Several worn instruments each show a line.
 
+Worn on the wrist, the case sits on the outside of the wrist on its strap, as a round, square or hanging case, with a clock, compass or pressure dial on its face.
+
 ## Pendant
 
 A stone in a setting, worn at the neck for its look.
@@ -237,6 +241,8 @@ feedback:ring
 - **Ring band** (ingot, nugget or board): Plain Band, Signet, Solitaire, Twisted Band or Coil. Measure: width.
 - **Stone** (optional; gem or lump), with a stone size.
 
+The ring is drawn on the finger in the shape of its variant: a Signet with a flat face, a Solitaire with a raised stone setting, a Twisted Band with a twist and a Coil with several turns. Width raises the band and stone size grows the stone.
+
 ## Bangle
 
 A rigid band for the wrist, worn for its look.
@@ -247,6 +253,8 @@ feedback:bangle
 
 - **Bangle band** (ingot, plate or board): Smooth Bangle, Twisted Bangle, Hinged Cuff or Open Bangle. Measure: thickness.
 - **Inlay** (optional; gem, nugget or cord), with a stone size.
+
+The bangle is drawn round the wrist in the shape of its variant, the Hinged Cuff with a hinge and the Open Bangle with a gap. Thickness raises the band, and the inlay is a stone set in it.
 
 ## Bead strand
 
@@ -259,6 +267,8 @@ feedback:bead_strand
 - **Strand clasp** (ingot, nugget or board).
 - **Cord** (cord or hide).
 - **Beads**, one to five (gem, board or nugget), each its own material.
+
+The strand is a cord round the wrist with the beads strung along it, each in its own color, and the clasp at the join.
 
 ## Charm
 
