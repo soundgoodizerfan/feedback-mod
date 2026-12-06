@@ -10,6 +10,8 @@ The Feedbacker, Knuckleblaster and Whiplash are **relic bracer shells**. Craft t
 feedback:bracer_shell
 ```
 
+Each item of its repair list restores an eighth of a relic bracer's durability: the Feedbacker takes iron ingots and redstone, the Knuckleblaster iron ingots and gold ingots, and the Whiplash string, leather and iron nuggets.
+
 ## Feedbacker
 
 A gauntlet that **punches any projectile back** at whoever sent it, faster than it came. The name comes from the [Feedbacker](https://ultrakill.fandom.com/wiki/Feedbacker) arm in ULTRAKILL.

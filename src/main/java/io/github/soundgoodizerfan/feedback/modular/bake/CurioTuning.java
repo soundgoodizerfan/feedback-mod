@@ -31,7 +31,7 @@ public final class CurioTuning {
     /** Scarf: the weave below which it costs no breath. */
     public static final float SCARF_FREE_WEAVE = 3f;
 
-    /** Back plate: share of swimming speed the widest span costs. Cloak: share of walking speed a wet, long, absorbent cloak costs at most. Mask: share of splash a full-coverage shell turns away. Quiver: draw ticks the smallest case saves. [OPEN] until played */
+    /** Back plate: share of swimming speed the widest span costs. Cloak: share of walking speed a wet, long, absorbent cloak costs at most. Mask: share of splash a full-coverage shell turns away. Quiver: chance per tick the smallest case saves a draw tick. [OPEN] until played */
     public static final float BACKPLATE_WATER_DRAG = 0.25f, CLOAK_WET = 0.08f, MASK_SPLASH = 0.8f, QUIVER_DRAW = 0.5f;
     /** Pendant locket: share of area reach the longest chain adds, and the chain share (0 to 1) at or below which a pendant is a choker. */
     public static final float LOCKET_REACH = 0.5f, CHOKER_SHARE = 0.1f;

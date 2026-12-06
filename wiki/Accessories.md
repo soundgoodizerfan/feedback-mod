@@ -27,7 +27,7 @@ Every piece except the instrument and the bead strand also takes an optional **a
 
 ## Using a piece
 
-Put it in its slot. It is drawn on your body, tinted by the materials of its parts. In a pair of slots, the piece in the first one is drawn on the left. A circlet, head ornament, mask or spectacles worn with a helmet is drawn outside it.
+Put it in its slot. It is drawn on your body, tinted by the materials of its parts. In a pair of slots, the piece in the first one is drawn on the left. A circlet, head ornament, mask or spectacles worn with a helmet is drawn outside it. A circlet or head ornament rises with a tall helmet crown. Under a hood, only horns, antlers, ears and feathers show. A cloak stands off a worn [Backpack](Backpack.md).
 
 For the figures below, a better material gives more, and each effect has a cap. A piece loses wear when what it gives is used, such as a parry, a roll, a fall or a burn. At its last point it gives nothing. See [mending](Tools_and_Weapons.md#when-it-breaks-mending-and-swapping-parts).
 
@@ -106,7 +106,7 @@ feedback:back_plate
 
 Each slab shape has its own drawing. Span widens the slab and thickness stands it further off the back. The harness shows as straps over the shoulders and down the chest and back. The accent is a trim along the slab's outline.
 
-Denser, thicker and wider slabs carry more. The Segmented Slab is heavier than the Round Slab; the Kite Slab and Spine Guard are lighter. A back plate wears when a creature strikes you.
+Denser, thicker and wider slabs carry more. The Segmented Slab is heavier than the Round Slab; the Kite Slab and Spine Guard are lighter. A wide span drags in water and costs swimming speed (**Water drag**, up to 25%). A back plate wears when a creature strikes you.
 
 ## Cloak
 
@@ -128,6 +128,8 @@ Each cloth shape has its own drawing, and length and flare stretch it. The clasp
 | Less fire and freezing damage | 40% | cloth and lining that conduct heat poorly, length, a fuller cut |
 | Less fall damage | 20% | a wide flare, a long cloth |
 | Slower walk | 10% | length, weight |
+
+Cloth that takes up water is heavy when wet: in water or rain it slows you by up to 8% more (**Wet weight**). Hide and waxed cloth shed rain. Cloth that burns wears the cloak and keeps you alight longer while you are on fire (**Flame risk**).
 
 The Full Cloak covers the most and the Half Cape the least, with the Split Cape and Ragged Cape between a Half Cape and a Cape.
 
@@ -165,6 +167,8 @@ The **Bandana** is cloth tied over the nose and mouth, below the eyes. Its shell
 
 Every shape but the Bandana is drawn taller with more coverage. More coverage and a poorer heat conductor keep more off. More coverage also slows your walk, by up to 3%.
 
+Coverage turns away part of the harmful effects of a thrown or lingering potion that reaches your face, up to 80% on a full-coverage shell (**Splash guard**). Each splash wears the mask.
+
 ## Spectacles
 
 Lenses that bring the distance closer while you crouch in first person. It does not apply while you look through a spyglass.
@@ -194,7 +198,7 @@ feedback:quiver
 
 The Back Tube is a sloped case on a chest sling, the Hip Bag a pouch with a flap on a waist belt, and the Bolt Box a box low on the back on shoulder straps. Capacity grows the case. The accent shows as bands or an outline trim. No arrows show in the case.
 
-Hold the quiver and right-click to open it. It has up to 9 slots, set by the capacity; a Hip Bag holds fewer and a Bolt Box more. A bow or crossbow draws arrows from the worn quiver first. A bigger case slows your walk, by up to 4%.
+Hold the quiver and right-click to open it. It has up to 9 slots, set by the capacity; a Hip Bag holds fewer and a Bolt Box more. A bow or crossbow draws arrows from the worn quiver first. A bigger case slows your walk, by up to 4%. A small case draws bows and crossbows quicker, by a share of the draw time (**Quick draw**).
 
 ## Instrument
 
@@ -229,6 +233,10 @@ feedback:pendant
 - **Pendant setting** (ingot, nugget or board): Drop, Medallion, Torc or Cage.
 - **Chain** (cord or hide), with a chain length.
 - **Stone** (gem, lump or nugget), with a stone size.
+- **Locket** (optional; gem, lump, nugget or cord): one small keepsake. Its material adds its own attunements.
+- **Accent** (optional; cord, hide, nugget, ingot or gem).
+
+With a locket, a long chain widens the reach of area effects you carry (lure, scare, taunt and [jewel casts](#ring-and-bangle-casts)) by up to 50% (**Area reach**). A chain in the shortest tenth of its range (20 cm up to about 27 cm) makes a **choker**: area effects you carry act from your head instead of your feet (**Head height**).
 
 The pendant hangs on your chest. Chain length lets it down and stone size grows the stone. The Torc is drawn larger than the other settings.
 
@@ -252,7 +260,7 @@ feedback:ring
 ```
 
 - **Ring band** (ingot, nugget or board): Plain Band, Signet, Solitaire, Twisted Band or Coil. Measure: width.
-- **Stone** (optional; gem or lump), with a stone size.
+- **Stone** (optional; gem, lump or wire), with a stone size.
 
 The ring is drawn on the finger in the shape of its variant: a Signet with a flat face, a Solitaire with a raised stone setting, a Twisted Band with a twist and a Coil with several turns. Width raises the band and stone size grows the stone.
 
