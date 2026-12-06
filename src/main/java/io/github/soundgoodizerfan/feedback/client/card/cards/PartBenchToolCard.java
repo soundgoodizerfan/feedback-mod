@@ -248,12 +248,6 @@ public record PartBenchToolCard(ResourceLocation type, int[] scroll) implements 
             Row r = plan.slots().get(i);
             int x = colX(i), y = rowY(i);
             CardText.title(graphics, font, Component.translatable("modular.feedback.role." + r.role().name()).getString(), x + 20, y + 1, TEXT_W, VALUE_COLOUR);
-            if (r.optional()) {
-                graphics.pose().pushPose();
-                graphics.pose().translate(0f, 0f, 250f);
-                graphics.fill(x - 1, y - 1, x + 17, y + 17, 0x90C6C6C6);
-                graphics.pose().popPose();
-            }
         }
         if (!plan.list().isEmpty()) {
             graphics.fill(1, LIST_Y - 3, WIDTH - 20, LIST_Y - 2, 0x40000000);

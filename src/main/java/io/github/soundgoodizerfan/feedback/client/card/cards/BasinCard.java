@@ -72,8 +72,17 @@ public record BasinCard(Basin basin) implements CardView {
         }
         return CardScale.auto(BAR_X, VOLUME_Y, BAR_W, lo, hi,
                 List.of(new CardScale.Mark(FTuning.BUCKET_MB, Component.translatable("feedback.jei.basin.bucket", FTuning.BUCKET_MB))),
-                basin.volumeMb(), Readout.number(basin.volumeMb()), "mB", List.of(Component.translatable("feedback.jei.basin.volume.tip")),
-                List.of(Component.translatable("feedback.jei.unit.mb")));
+                basin.volumeMb(), Readout.number(scaled(basin.volumeMb())), unit(basin.volumeMb()), List.of(Component.translatable("feedback.jei.basin.volume.tip")),
+                List.of(Component.translatable(basin.volumeMb() >= FTuning.BUCKET_MB ? "feedback.jei.unit.bucket" : "feedback.jei.unit.mb")));
+    }
+
+    /** A vein holds millions of mB: print it in buckets (B) or thousands of buckets (kB) so the figure stays short. */
+    private static float scaled(float mb) {
+        return mb >= 1000f * FTuning.BUCKET_MB ? mb / (1000f * FTuning.BUCKET_MB) : mb >= FTuning.BUCKET_MB ? mb / FTuning.BUCKET_MB : mb;
+    }
+
+    private static String unit(float mb) {
+        return mb >= 1000f * FTuning.BUCKET_MB ? "kB" : mb >= FTuning.BUCKET_MB ? "B" : "mB";
     }
 
     private List<CardChip> chips() {

@@ -150,12 +150,6 @@ public record PressCard(BulletShape shape, List<Powder> powders, List<Item> case
         CardText.title(graphics, font, Component.translatable("gui.feedback.reloading_press.shape." + shape.getSerializedName())
                 .getString().toUpperCase(Locale.ROOT), 1, 1, WIDTH - 2, TITLE_COLOUR);
         graphics.fill(1, 11, WIDTH - 1, 12, 0x40000000);
-        for (int i = 0; i < 3; i++) {
-            graphics.pose().pushPose();
-            graphics.pose().translate(0f, 0f, 250f);
-            graphics.fill(1 + ADD_PITCH * i - 1, ADD_Y - 1, 1 + ADD_PITCH * i + 17, ADD_Y + 17, 0x90C6C6C6);
-            graphics.pose().popPose();
-        }
         // inputs to the press, the press to the round
         CardText.arrow(graphics, 21, 43, 15);
         CardText.arrow(graphics, 60, 43, 15);

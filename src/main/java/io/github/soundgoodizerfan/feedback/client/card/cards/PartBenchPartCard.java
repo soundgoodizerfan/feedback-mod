@@ -17,6 +17,7 @@ import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.process.MadeOf;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.registry.FormItems;
 import java.util.ArrayList;
 import java.util.IdentityHashMap;
@@ -39,10 +40,10 @@ public record PartBenchPartCard(PartBenchShaping.Option option) implements CardV
 
     private static final int WIDTH = 150, HEIGHT = 56;
     private static final int TITLE_COLOUR = 0xFF3F3F3F;
-    private static final int STOCK_Y = 18, TOOL_X = 40, PART_X = WIDTH - 25;
+    private static final int STOCK_Y = 18, TOOL_X = 40, STATION_X = 60, PART_X = WIDTH - 25;
 
-    /** One material's row of the card: its stock, the tool that works it, the part it makes and whether it is worked hot. */
-    private record Entry(ItemStack stock, ItemStack tool, ItemStack part, boolean hot) {
+    /** One material's row of the card: its stock, the tool and table that work it, the part it makes and whether it is worked hot. */
+    private record Entry(ItemStack stock, ItemStack tool, ItemStack station, ItemStack part, boolean hot) {
     }
 
     /** Rows are made once per material table; the cards of every shape ask for them. */
@@ -84,7 +85,10 @@ public record PartBenchPartCard(PartBenchShaping.Option option) implements CardV
                         boolean metal = m.kind().filter(k -> k == Material.Kind.METAL).isPresent() || m.minTemperature().value() > 0f;
                         boolean organic = m.kind().filter(k -> k == Material.Kind.ORGANIC).isPresent();
                         ItemStack tool = kitchen(option) ? knife : metal ? hammer : organic ? axe : saw;
-                        out.add(new Entry(stock, tool.isEmpty() ? hammer : tool, part, m.minTemperature().value() > 0f));
+                        // The table follows the same split as the tool, so the card never shows a smithing hammer on wood.
+                        ItemStack station = new ItemStack(kitchen(option) ? FModular.PREP_TABLE_ITEM.get() : metal ? FModular.SMITHING_TABLE_ITEM.get()
+                                : organic ? FModular.WOODWORKING_TABLE_ITEM.get() : FModular.STONECUTTER_ITEM.get());
+                        out.add(new Entry(stock, tool.isEmpty() ? hammer : tool, station, part, m.minTemperature().value() > 0f));
                     }));
         });
         ENTRIES.put(option, out);
@@ -114,6 +118,7 @@ public record PartBenchPartCard(PartBenchShaping.Option option) implements CardV
         List<Entry> entries = entries();
         builder.addInputSlot(1, STOCK_Y).setStandardSlotBackground().addItemStacks(entries.stream().map(Entry::stock).toList());
         builder.addSlot(CardSlot.Role.CATALYST, TOOL_X, STOCK_Y).setStandardSlotBackground().addItemStacks(entries.stream().map(Entry::tool).toList());
+        builder.addSlot(CardSlot.Role.CATALYST, STATION_X, STOCK_Y).setStandardSlotBackground().addItemStacks(entries.stream().map(Entry::station).toList());
         var out = builder.addOutputSlot(PART_X, STOCK_Y).setOutputSlotBackground().addItemStacks(entries.stream().map(Entry::part).toList());
         if (!option.shaping().choices().isEmpty())
             out.addTooltip(Component.translatable("feedback.jei.tool_table_part.slots", java.util.stream.Stream.concat(java.util.stream.Stream.of(option.shaping().slots().get(0)), option.shaping().choices().stream())
@@ -149,6 +154,7 @@ public record PartBenchPartCard(PartBenchShaping.Option option) implements CardV
         Font font = Minecraft.getInstance().font;
         CardText.title(graphics, font, option.label().getString().toUpperCase(Locale.ROOT), 1, 1, WIDTH - 2, TITLE_COLOUR);
         graphics.fill(1, 11, WIDTH - 1, 12, 0x40000000);
+        CardText.arrow(graphics, STATION_X + 21, STOCK_Y + 8, PART_X - STATION_X - 25);
         CardChip.drawAll(graphics, chips());
     }
 }
