@@ -16,7 +16,7 @@ Every attunement is one axis with two sides. The written side and its **mirror**
 
 Put one part in the slot: a shaped part, or raw stock that some tool takes as a part (a rod, a grip, a bone). Any part can be attuned, hot or cold. A part you have just heated in a [furnace](Furnaces.md) or the [Hearth](Hearth.md) and carried over costs less experience, but it cools while you write and the window closes; a cold part costs full price and takes as long as it needs.
 
-Pick an effect from the list on the left; an effect with no rite shelved at the table shows as **???**, except the four starters (Edge, Ward, Yield and Free), which work at level 1 without one. Each row shows what the effect does on the part's role in its tooltip; a dimmed row does nothing on this part or finds no room on it, and a gold pip marks an effect the part already has. Each row's tooltip also names the [element](#elements-and-capacity) it loads.
+Pick an effect from the list on the left; an effect with no rite shelved at the table shows as **???**, except the four starters (Edge, Ward, Yield and Free), which work at level 1 without one. A dimmed row does nothing on this part or finds no room on it, and a gold pip marks an effect the part already has. See [Reading the effect tooltip](#reading-the-effect-tooltip) for what a row's tooltip shows.
 
 Seven narrow **columns** show the seated part's [capacity](#elements-and-capacity), one per element, in the order Ember, Brine, Loam, Zephyr, Fulgur, Anima, Moros. Each has a written-side bar over a mirror-side bar, filled by how much of the capacity is used and red when the load is past it. The picked effect's column is outlined. Hover a column to read *used* and *held* for both sides.
 
@@ -114,6 +114,12 @@ In an assembled thing, a written effect **leaks** into each touching part at up 
 - Dishes do not leak. A suit module fitted in a suit piece leaks within itself only.
 
 Raw stock, a cutter head and a loose part have nothing to leak into.
+
+### Reading the effect tooltip
+
+Hover an effect row to read its tooltip. It shows one entry at a time: the effect's name, the [element](#elements-and-capacity) it loads (*Loads X.*), one line that names a group of things (jewel, weapon, tool, armor and worn gear, machine, vehicle, container, electrical part, bed, meal, or anything) with what the effect does there, and a marker such as *< 2/5 >*. Press the left and right arrow keys to step through the entries: the effect's own groups first, then its mirror's, then any lines for machine heads. A potion reagent is named on the written side's entries.
+
+Hold `Ctrl` to replace the group with the exact part roles the entry covers. For a cast, `Ctrl` also adds a cost line: a cast costs experience, wears the curio and rearms in time, and curios with the same cast are charges (see [Casts](#on-a-ring-or-bangle)). A cast entry reads *Ring: <aimed cast>. Bangle: <burst>.*
 
 ### Reading capacities
 
