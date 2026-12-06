@@ -1,6 +1,13 @@
 // Copyright (C) 2026 soundgoodizerfan
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.client.card.cards;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+import io.github.soundgoodizerfan.feedback.client.card.CardAnchors;
+import io.github.soundgoodizerfan.feedback.client.card.CardChip;
 import io.github.soundgoodizerfan.feedback.client.card.CardLayout;
 import io.github.soundgoodizerfan.feedback.client.card.CardSlot;
 import io.github.soundgoodizerfan.feedback.client.card.CardText;
@@ -8,34 +15,23 @@ import io.github.soundgoodizerfan.feedback.client.card.CardView;
 import io.github.soundgoodizerfan.feedback.client.card.ReachCard;
 import io.github.soundgoodizerfan.feedback.client.tooltip.Readout;
 import io.github.soundgoodizerfan.feedback.process.Mixture;
-import io.github.soundgoodizerfan.feedback.registry.FWeapons;
-import io.github.soundgoodizerfan.feedback.weapon.CartridgeItem;
-import java.util.Locale;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-/** A mixture card: the window each part must sit in, how hot it may be, and what it resolves into. The Mixer, the Reloading Press and a crucible's melt ledger ask this table. */
+
+/**
+ * A mixture card: a part slot per constituent, each with a share bar showing the window it must sit in; one stacked bar of the whole mix with
+ * a grey segment for what else may be in it; a heat chip and a free-fall chip. The Mixer, the Reloading Press and a crucible's melt ledger ask this table.
+ */
 public record MixtureCard(Mixture recipe) implements CardView {
 
-
-    private static final int WIDTH = 168, HEIGHT = 136 + ReachCard.HEIGHT;
-    private static final int TITLE_COLOUR = 0xFF3F3F3F, LABEL_COLOUR = 0xFF7A7A7A, VALUE_COLOUR = 0xFF262626;
-
-    private static String band(Mixture recipe) {
-        boolean floor = recipe.minTemperature().value() > -Float.MAX_VALUE;
-        boolean ceiling = recipe.maxTemperature().value() < Float.MAX_VALUE;
-        String min = Readout.number(recipe.minTemperature().value()), max = Readout.number(recipe.maxTemperature().value());
-        if (floor && ceiling)
-            return min + "-" + max + " Tu";
-        if (floor)
-            return ">= " + min + " Tu";
-        if (ceiling)
-            return "<= " + max + " Tu";
-        return Component.translatable("feedback.jei.dip.any").getString();
-    }
+    private static final int WIDTH = 168, ROW = 16, TOP = 13, BAR_X = 21, BAR_W = 100, MAX_PARTS = 5;
+    private static final int HEIGHT = TOP + ROW * MAX_PARTS + 12 + 12 + ReachCard.HEIGHT;
+    private static final int TITLE_COLOUR = 0xFF3F3F3F, LABEL_COLOUR = 0xFF7A7A7A, VALUE_COLOUR = 0xFF262626, TRACK = 0xFF8B8B8B, STRAY = 0xFFBDBDBD;
+    private static final int[] PART_COLOURS = {0xFF4F7FBF, 0xFFC9803A, 0xFF4FA05A, 0xFFA85C9E, 0xFFBFA43A};
 
     public static final int WIDTH_PX = WIDTH, HEIGHT_PX = HEIGHT;
 
@@ -56,58 +52,104 @@ public record MixtureCard(Mixture recipe) implements CardView {
 
     @Override
     public List<CardSlot> slots() {
-
         CardLayout builder = new CardLayout();
-
         // Parts are material amounts, not items: each part's slot cycles every item of that material, so a lookup on any of them lists the mix under Uses.
         var materials = io.github.soundgoodizerfan.feedback.process.ClientMaterials.get();
-        int x = 1;
+        int row = 0;
         for (var id : recipe.parts().keySet()) {
+            int y = TOP + ROW * row++;
             var trait = Mixture.traitOf(id);
             if (trait != null) {
                 // A trait part: any material with the trait, each as its stock.
                 var stacks = materials.entrySet().stream().filter(e -> e.getValue().traits().contains(trait))
                         .flatMap(e -> e.getValue().shownStacks(e.getKey()).stream()).toList();
-                if (!stacks.isEmpty()) {
-                    builder.addInputSlot(x, 84).setStandardSlotBackground().addItemStacks(stacks);
-                    x += 18;
-                }
+                if (!stacks.isEmpty())
+                    builder.addInputSlot(1, y).setStandardSlotBackground().addItemStacks(stacks)
+                            .addTooltip(Component.translatable("feedback.jei.mixture.trait." + trait.name().toLowerCase(Locale.ROOT)));
                 continue;
             }
             var material = materials.get(id);
-            var shown = material == null ? java.util.List.<ItemStack>of() : material.shownStacks(id);
-            if (shown.isEmpty())
-                continue;
-            builder.addInputSlot(x, 84).setStandardSlotBackground().addItemStacks(shown);
-            x += 18;
+            var shown = material == null ? List.<ItemStack>of() : material.shownStacks(id);
+            if (!shown.isEmpty())
+                builder.addInputSlot(1, y).setStandardSlotBackground().addItemStacks(shown);
         }
         if (recipe.hasFluidResult())
-            builder.addOutputSlot(143, 22).setOutputSlotBackground()
+            builder.addOutputSlot(WIDTH - 19, 1).setOutputSlotBackground()
                     .addFluidStack(recipe.resultFluid().getFluid(), recipe.resultFluid().getAmount()).setFluidRenderer(Math.max(1, recipe.resultFluid().getAmount()), false, 16, 16);
         else
-            builder.addOutputSlot(143, 22).setOutputSlotBackground().addItemStack(recipe.result());
+            builder.addOutputSlot(WIDTH - 19, 1).setOutputSlotBackground().addItemStack(recipe.result());
         return builder.slots();
+    }
+
+    private List<CardChip> chips() {
+        List<CardChip> out = new ArrayList<>();
+        int y = TOP + ROW * recipe.parts().size() + 12, x = 1;
+        boolean floor = recipe.minTemperature().value() > -Float.MAX_VALUE, ceiling = recipe.maxTemperature().value() < Float.MAX_VALUE;
+        String min = Readout.number(recipe.minTemperature().value()), max = Readout.number(recipe.maxTemperature().value());
+        String band = floor && ceiling ? min + "-" + max : floor ? ">= " + min : ceiling ? "<= " + max : "";
+        CardChip heat = band.isEmpty()
+                ? CardChip.prefix(CardChip.Glyph.THERMOMETER, x, y, Component.translatable("feedback.jei.dip.any").getString(), "", List.of(Component.translatable("feedback.jei.mixture.heat")), List.of())
+                : CardChip.prefix(CardChip.Glyph.THERMOMETER, x, y, band, "Tu", List.of(Component.translatable("feedback.jei.mixture.heat")), CardAnchors.unitTu());
+        out.add(heat);
+        x += heat.width() + 8;
+        if (recipe.freeFall())
+            out.add(CardChip.icon(CardChip.Glyph.WEIGHT, x, y, List.of(Component.translatable("feedback.jei.mixture.free_fall"))));
+        return out;
+    }
+
+    private int barY() {
+        return TOP + ROW * recipe.parts().size() + 3;
+    }
+
+    @Override
+    public List<Component> tooltipAt(int mouseX, int mouseY) {
+        List<Component> chip = CardChip.hover(chips(), mouseX, mouseY);
+        if (!chip.isEmpty())
+            return chip;
+        int row = 0;
+        for (var part : recipe.parts().values()) {
+            int y = TOP + ROW * row++;
+            if (mouseX >= 1 && mouseX < 17 && mouseY >= y && mouseY < y + 16 && part.dispersed())
+                return List.of(Component.translatable("feedback.jei.mixture.dispersed"));
+            if (mouseX >= BAR_X && mouseX < BAR_X + BAR_W + 40 && mouseY >= y && mouseY < y + 16)
+                return List.of(Component.translatable("feedback.jei.mixture.window", Math.round(part.min() * 100), Math.round(part.max() * 100)));
+        }
+        if (mouseX >= BAR_X && mouseX < BAR_X + BAR_W && mouseY >= barY() - 2 && mouseY <= barY() + 8)
+            return List.of(recipe.stray() > 0 ? Component.translatable("feedback.jei.mixture.stray", Math.round(recipe.stray() * 100))
+                    : Component.translatable("feedback.jei.mixture.pure"));
+        return List.of();
     }
 
     @Override
     public void draw(GuiGraphics graphics, int mouseX, int mouseY) {
-
         Font font = Minecraft.getInstance().font;
-        CardText.title(graphics, font, (recipe.hasFluidResult() ? recipe.resultFluid().getHoverName() : recipe.result().getHoverName()).getString().toUpperCase(Locale.ROOT), 1, 1, WIDTH - 2, TITLE_COLOUR);
-        int y = 13;
-        for (var part : recipe.parts().entrySet()) {
-            graphics.drawString(font, Math.round(part.getValue().min() * 100) + "-" + Math.round(part.getValue().max() * 100) + "%" + (part.getValue().dispersed() ? " " + Component.translatable("feedback.jei.mixture.dispersed").getString() : ""), 1, y, VALUE_COLOUR, false);
-            var trait = Mixture.traitOf(part.getKey());
-            Component name = trait != null ? Component.translatable("feedback.jei.mixture.trait." + trait.name().toLowerCase(Locale.ROOT))
-                    : CartridgeItem.name(part.getKey());
-            graphics.drawString(font, name, 40, y, VALUE_COLOUR, false);
-            y += 9;
+        CardText.title(graphics, font, (recipe.hasFluidResult() ? recipe.resultFluid().getHoverName() : recipe.result().getHoverName()).getString().toUpperCase(Locale.ROOT), 1, 1, WIDTH - 24, TITLE_COLOUR);
+        int row = 0;
+        float sum = 0f;
+        for (var part : recipe.parts().values()) {
+            int y = TOP + ROW * row, colour = PART_COLOURS[row % PART_COLOURS.length];
+            graphics.fill(BAR_X, y + 5, BAR_X + BAR_W, y + 11, TRACK);
+            graphics.fill(BAR_X + Math.round(part.min() * BAR_W), y + 4, BAR_X + Math.max(Math.round(part.max() * BAR_W), Math.round(part.min() * BAR_W) + 1), y + 12, colour);
+            graphics.drawString(font, Math.round(part.min() * 100) + "-" + Math.round(part.max() * 100), BAR_X + BAR_W + 3, y + 4, VALUE_COLOUR, false);
+            graphics.drawString(font, "%", BAR_X + BAR_W + 3 + font.width(Math.round(part.min() * 100) + "-" + Math.round(part.max() * 100)) + 1, y + 4, LABEL_COLOUR, false);
+            if (part.dispersed())
+                CardChip.badge(CardChip.Glyph.CELL, 1, y, List.of()).draw(graphics);
+            sum += (part.min() + part.max()) / 2f;
+            row++;
         }
-        graphics.drawString(font, recipe.stray() > 0 ? Component.translatable("feedback.jei.mixture.stray", Math.round(recipe.stray() * 100)) : Component.translatable("feedback.jei.mixture.pure"), 1, y + 2, LABEL_COLOUR, false);
-        graphics.drawString(font, band(recipe), 1, y + 13, LABEL_COLOUR, false);
-        if (recipe.freeFall())
-            // Under the part slots: it runs to several lines.
-            CardText.wrap(graphics, font, Component.translatable("feedback.jei.mixture.free_fall"), 1, 104, WIDTH - 2, LABEL_COLOUR);
-        ReachCard.draw(graphics, WIDTH, 136, io.github.soundgoodizerfan.feedback.instrument.Quantity.TEMPERATURE, LABEL_COLOUR, VALUE_COLOUR);
+        // The mix as one bar: each part at the middle of its window, then the grey share anything else may take.
+        int y = barY(), x = BAR_X;
+        row = 0;
+        float total = Math.max(1f, sum + recipe.stray());
+        for (var part : recipe.parts().values()) {
+            int w = Math.round((part.min() + part.max()) / 2f / total * BAR_W);
+            graphics.fill(x, y, x + w, y + 6, PART_COLOURS[row++ % PART_COLOURS.length]);
+            x += w;
+        }
+        if (recipe.stray() > 0)
+            graphics.fill(x, y, BAR_X + BAR_W, y + 6, STRAY);
+        graphics.fill(BAR_X, y + 6, BAR_X + BAR_W, y + 7, 0x40000000);
+        CardChip.drawAll(graphics, chips());
+        ReachCard.draw(graphics, WIDTH, HEIGHT - ReachCard.HEIGHT, io.github.soundgoodizerfan.feedback.instrument.Quantity.TEMPERATURE, LABEL_COLOUR, VALUE_COLOUR);
     }
 }
