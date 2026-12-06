@@ -366,7 +366,9 @@ public final class ModularAssembly {
             return false;
         boolean shaped = role.part().isPresent() || role.striker();
         boolean part = stack.has(FDataComponents.MADE_OF.get());
-        if ((shaped && !part) || (!shaped && part && !role.forms().contains(what.form())))
+        // Raw stock that carries MADE_OF only for what is written on it (an attuned gem) is still stock, taken by its form's shape.
+        boolean attunedStock = part && !(stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem);
+        if ((shaped && !part) || (!shaped && part && !attunedStock && !role.forms().contains(what.form())))
             return false;
         // A part shaped in a variant its role does not list (a coil barrel in a flintlock) is not that role's part.
         var made = stack.get(FDataComponents.MADE_OF.get());
