@@ -59,8 +59,7 @@ public final class CardKinds {
         List<CardView> out = new java.util.ArrayList<>();
         io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known().forEach((id, type) -> {
             if (!type.face())
-                for (int i = 0; i < type.baseForms().size(); i++)
-                    out.add(new PartBenchToolCard(id, i));
+                out.add(new PartBenchToolCard(id));
         });
         return out;
     }
