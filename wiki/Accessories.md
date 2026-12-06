@@ -99,6 +99,9 @@ feedback:cloak
 - **Cloak cloth** (hide, mat or cord): Cape, Full Cloak, Half Cape, Split Cape or Ragged Cape. Measures: **length** (40 to 130 cm) and **flare** (30 to 120 cm).
 - **Clasp** (ingot, nugget, gem, board or cord).
 - **Lining** (optional; loose fill, cord, mat or hide).
+- **Accent** (optional; cord, hide or gem).
+
+Each cloth shape has its own drawing, and length and flare stretch it. The clasp shows as two studs joined by a chain on the chest. The lining tints the inside face against your back. The accent is a band along the hem that follows the length and flare. The drape swings backward when you move and leans when you crouch. It stands out far enough to clear a worn chestplate.
 
 | Effect | Maximum | What raises it |
 | --- | --- | --- |
