@@ -58,6 +58,11 @@ def on_config(config):
     data = json.loads(path.read_text()) if path.exists() else {"categories": {}, "icons": [], "recipes": {}}
     if not path.exists():
         log.warning("no wiki-data/recipes.json: pages build without recipes")
+    # An export from before hover areas: every card one look with none.
+    if "areas" not in data:
+        data.update(tips=[], areas=[[]])
+        for recipe in data["recipes"].values():
+            recipe.update(views=[[recipe["panel"], 0]], seq=[[0]])
     by_output, ids_by_name = {}, {}
     for rid, recipe in data["recipes"].items():
         made = {data["icons"][i]["id"] for s in recipe["slots"] if s["role"] == "output" for i, _ in s["items"]}
@@ -68,6 +73,7 @@ def on_config(config):
     state.clear()
     state.update(data=data, by_output=by_output, ids_by_name=ids_by_name, colours={}, used={}, pages={}, trims={})
     state.update(groups={}, titles={})
+    state["used"][f"{PREFIX}/tips.json"] = ("json", {"tips": data["tips"], "areas": data["areas"]})
     config["nav"] = navigation(Path(config["docs_dir"]))
     config["theme"]["logo"] = f"{PREFIX}/brand/logo.png"
     config["theme"]["favicon"] = f"{PREFIX}/brand/favicon.png"
@@ -312,44 +318,74 @@ def picture(index):
     return name
 
 
-def trimmed(recipe):
-    """The panel cut to its content. The game gives every card of a kind the height of the longest; a page need not.
-    Returns the picture's name and height."""
-    name = recipe["panel"]
+def content_start(name):
+    """Where a panel picture's blank body starts (its bottom frame is the rows under the last one that matches the body),
+    or None when the picture is missing."""
     if name not in state["trims"]:
         source = DATA / "panels" / name
-        height, out = recipe["h"], None
+        start = None
         if source.exists():
             image = Image.open(source).convert("RGBA")
             row = lambda y: image.crop((0, y, image.width, y + 1)).tobytes()
-            # The bottom frame is the rows under the last one that matches the blank body.
             end = image.height - FRAME
             blank = row(end - 1)
             start = end
             while start > 0 and row(start - 1) == blank:
                 start -= 1
-            floor = max((s["y"] + s["h"] + SLOT_FRAME for s in recipe["slots"]), default=0)
-            keep = max(start + PAD, floor)
-            if keep < end:
-                height = keep + FRAME
+        state["trims"][name] = start
+    return state["trims"][name]
+
+
+def trimmed(recipe):
+    """The card's pictures cut to its content, all to one height (the game gives every card of a kind the height of the
+    longest; a page need not). Returns {picture name: file in the site} and the height."""
+    names = list(dict.fromkeys(v[0] for v in recipe["views"]))
+    floor = max((s["y"] + s["h"] + SLOT_FRAME for s in recipe["slots"]), default=0)
+    starts = [content_start(n) for n in names]
+    height, keep = recipe["h"], None
+    if all(s is not None for s in starts):
+        keep = max([s + PAD for s in starts] + [floor])
+        if keep < recipe["h"] - FRAME:
+            height = keep + FRAME
+        else:
+            keep = None
+    targets = {}
+    for name in names:
+        if keep is None:
+            target = f"{PREFIX}/panels/{name}"
+            state["used"][target] = ("copy", DATA / "panels" / name)
+        else:
+            target = f"{PREFIX}/panels/trim_{height}_{name}"
+            if target not in state["used"]:
+                image = Image.open(DATA / "panels" / name).convert("RGBA")
                 out = Image.new("RGBA", (image.width, height))
                 out.paste(image.crop((0, 0, image.width, keep)), (0, 0))
-                out.paste(image.crop((0, end, image.width, image.height)), (0, keep))
-        state["trims"][name] = (out, height)
-    out, height = state["trims"][name]
-    if out is None:
-        target = f"{PREFIX}/panels/{name}"
-        state["used"][target] = ("copy", DATA / "panels" / name)
-    else:
-        target = f"{PREFIX}/panels/trim_{height}_{name}"
-        state["used"][target] = ("image", out)
-    return target, height
+                out.paste(image.crop((0, image.height - FRAME, image.width, image.height)), (0, keep))
+                state["used"][target] = ("image", out)
+        targets[name] = target
+    return targets, height
+
+
+def tip_text(index):
+    """A hover text as plain lines, for the boxes' labels."""
+    return "\n".join("".join(r if isinstance(r, str) else r[0] for r in line) for line in state["data"]["tips"][index])
+
+
+def hot_boxes(area, height):
+    """The invisible hover boxes of one hover area list; the script writes the same markup when a picture changes."""
+    boxes = []
+    for x, y, w, h, tip in state["data"]["areas"][area]:
+        if y >= height:
+            continue
+        style = f"left:{x * ZOOM}px;top:{y * ZOOM}px;width:{w * ZOOM}px;height:{min(h, height - y) * ZOOM}px"
+        boxes.append(f'<i class="mcr-hot" role="img" style="{style}" data-t="{tip}" aria-label="{html.escape(tip_text(tip))}"></i>')
+    return "".join(boxes)
 
 
 def panel(rid, page):
     recipe = state["data"]["recipes"][rid]
     category = state["data"]["categories"].get(recipe["category"], recipe["category"])
-    background, tall = trimmed(recipe)
+    backgrounds, tall = trimmed(recipe)
 
     def url(target):
         return html.escape(get_relative_url(target, page.url))
@@ -368,12 +404,22 @@ def panel(rid, page):
         href = f' href="{html.escape(link)}"' if link else ""
         packed = html.escape(json.dumps(alternatives, separators=(",", ":"), ensure_ascii=False), quote=True)
         count = amount if amount > 1 else ""
-        slots.append(f'<a class="mcr-slot"{href} style="{style}" data-alts="{packed}">'
+        extra = f' data-tip="{slot["tip"]}"' if "tip" in slot else ""
+        slots.append(f'<a class="mcr-slot"{href} style="{style}" data-alts="{packed}"{extra}>'
                      f'<img src="{html.escape(source)}" alt="{html.escape(name)}" loading="lazy"><span>{count}</span></a>')
     width, height = recipe["w"] * ZOOM, tall * ZOOM
+    views = recipe["views"]
+    # The card's looks ([picture, hover areas]), which one shows at each scroll position and cycle step, and where the wheel scrolls.
+    looks = json.dumps([[url(backgrounds[name]), area] for name, area in views], separators=(",", ":"))
+    seq = json.dumps(recipe["seq"], separators=(",", ":"))
+    scroll = f' data-scroll="{",".join(str(v * ZOOM) for v in recipe["scroll"])}"' if "scroll" in recipe else ""
+    tips = html.escape(get_relative_url(f"{PREFIX}/tips.json", page.url))
+    first = views[recipe["seq"][0][0]]
     return (f'<figure class="mcr"><figcaption>{html.escape(category)}</figcaption><div class="mcr-scroll">'
-            f'<div class="mcr-panel" style="width:{width}px;height:{height}px">'
-            f'<img class="mcr-back" src="{url(background)}" alt="" loading="lazy">{"".join(slots)}</div></div></figure>')
+            f'<div class="mcr-panel" style="width:{width}px;height:{height}px" data-looks="{html.escape(looks)}" '
+            f'data-seq="{seq}" data-zoom="{ZOOM}" data-tips="{tips}"{scroll}>'
+            f'<img class="mcr-back" src="{url(backgrounds[first[0]])}" alt="" loading="lazy">'
+            f'<div class="mcr-hots">{hot_boxes(first[1], tall)}</div>{"".join(slots)}</div></div></figure>')
 
 
 def section(ids, page):
@@ -445,6 +491,9 @@ def on_post_build(config):
             continue
         if job[0] == "image":
             job[1].save(target)
+            continue
+        if job[0] == "json":
+            target.write_text(json.dumps(job[1], separators=(",", ":"), ensure_ascii=False))
             continue
         _, form, colour = job
         source = RESOURCES / "assets/feedback/textures/item/form" / f"{form}.png"

@@ -4,6 +4,8 @@
 .md-typeset .mcr figcaption { margin: 0 0 .2rem; max-width: none; font-style: normal; font-size: .65rem; opacity: .75; }
 .mcr-scroll { overflow-x: auto; }
 .mcr-panel { position: relative; }
+.mcr-hots { position: absolute; inset: 0; pointer-events: none; }
+.mcr-hot { position: absolute; display: block; pointer-events: auto; }
 .md-typeset .mcr-panel img { image-rendering: pixelated; max-width: none; cursor: default; }
 .md-typeset .mcr-back { position: absolute; inset: 0; width: 100%; height: 100%; }
 .md-typeset .mcr-slot { position: absolute; display: block; }

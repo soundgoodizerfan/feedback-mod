@@ -31,6 +31,18 @@ public final class CardDisplay {
         }
     }
 
+    private static List<ItemStack> forced;
+
+    /** The web wiki export shows each slot's stack for a cycle step it chooses; null goes back to what the viewer's slots show. */
+    public static void force(List<ItemStack> stacks) {
+        forced = stacks;
+    }
+
+    /** The stacks the export forces, or null. */
+    public static List<ItemStack> forced() {
+        return forced;
+    }
+
     /** The slots of {@code card}: the viewer's, or freshly made when it set none. */
     public static List<CardSlot> slots(CardView card) {
         return slots != null ? slots : card.slots();
