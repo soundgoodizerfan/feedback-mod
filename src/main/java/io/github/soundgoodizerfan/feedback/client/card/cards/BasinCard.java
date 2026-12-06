@@ -39,6 +39,16 @@ public record BasinCard(Basin basin) implements CardView {
 
     public static final int WIDTH_PX = WIDTH, HEIGHT_PX = HEIGHT;
 
+    /** The reach block goes under the last chip. */
+    private int reachY() {
+        return CardChip.bottom(chips()) + 2;
+    }
+
+    @Override
+    public int contentHeight() {
+        return reachY() + ReachCard.HEIGHT;
+    }
+
     @Override
     public int width() {
         return WIDTH;
@@ -128,6 +138,6 @@ public record BasinCard(Basin basin) implements CardView {
         share(graphics, LIGHT_Y, basin.crude().lightFraction(), LIGHT);
         share(graphics, SULFUR_Y, basin.crude().sulfur(), SULFUR);
         CardChip.drawAll(graphics, chips());
-        ReachCard.draw(graphics, WIDTH, HEIGHT - ReachCard.HEIGHT, io.github.soundgoodizerfan.feedback.instrument.Quantity.PRESSURE, LABEL_COLOUR, VALUE_COLOUR);
+        ReachCard.draw(graphics, WIDTH, reachY(),io.github.soundgoodizerfan.feedback.instrument.Quantity.PRESSURE, LABEL_COLOUR, VALUE_COLOUR);
     }
 }

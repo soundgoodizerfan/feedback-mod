@@ -49,6 +49,12 @@ public record BrewingIngredientCard(ResourceLocation id, Material material) impl
 
     public static final int WIDTH_PX = WIDTH, HEIGHT_PX = HEIGHT;
 
+    /** The stirring and cutting slots end the card. */
+    @Override
+    public int contentHeight() {
+        return ROW_Y + SLOT_END;
+    }
+
     @Override
     public int width() {
         return WIDTH;

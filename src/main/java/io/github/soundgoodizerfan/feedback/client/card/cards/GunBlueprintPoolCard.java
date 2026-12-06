@@ -24,6 +24,12 @@ public record GunBlueprintPoolCard(List<GunBlueprintPool.Listing> entries, boole
     private static final int WIDTH = 168, HEIGHT = 54, GRID_Y = 14;
     public static final int WIDTH_PX = WIDTH, HEIGHT_PX = HEIGHT;
 
+    /** One row of slots for each {@link #COLUMNS} entries. */
+    @Override
+    public int contentHeight() {
+        return GRID_Y + 18 * ((entries.size() + COLUMNS - 1) / COLUMNS);
+    }
+
     /** Chest cards for every listing, then skeleton cards for the early ones, each at most {@link #PER_CARD} slots. */
     public static List<GunBlueprintPoolCard> cards(List<GunBlueprintPool.Listing> listings) {
         List<GunBlueprintPoolCard> out = new ArrayList<>();

@@ -44,8 +44,10 @@ public final class CardText {
 
     /** Words wrapped to {@code width} from {@code y} down; the y the next line goes at. */
     public static int wrap(GuiGraphics graphics, Font font, Component text, int x, int y, int width, int colour) {
+        // a null graphics only measures
         for (var line : font.split(text, width)) {
-            graphics.drawString(font, line, x, y, colour, false);
+            if (graphics != null)
+                graphics.drawString(font, line, x, y, colour, false);
             y += LINE;
         }
         return y;

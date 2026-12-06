@@ -73,9 +73,28 @@ public class ViewCategory<V> implements IRecipeCategory<V> {
         return width;
     }
 
+    private int measured;
+    private Object measuredFor;
+
+    /**
+     * One size for the whole category: as tall as its tallest card's drawn content among the recipes JEI holds (categories are made before
+     * recipes are registered, so this asks when first shown). Measured once per material table; the constructor's height stands in until
+     * JEI is running and when the category has no recipe.
+     */
     @Override
     public int getHeight() {
-        return height;
+        var runtime = FeedbackJeiPlugin.runtime();
+        if (runtime == null)
+            return height;
+        Object table = io.github.soundgoodizerfan.feedback.process.ClientMaterials.get();
+        if (measuredFor != table) {
+            measuredFor = table;
+            int tallest = 0;
+            for (V recipe : runtime.getRecipeManager().createRecipeLookup(type).includeHidden().get().toList())
+                tallest = Math.max(tallest, view.apply(recipe).contentHeight());
+            measured = tallest > 0 ? tallest : height;
+        }
+        return measured;
     }
 
     @Override

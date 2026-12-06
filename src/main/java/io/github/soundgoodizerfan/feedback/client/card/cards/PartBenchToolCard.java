@@ -124,6 +124,24 @@ public record PartBenchToolCard(ResourceLocation type, int[] scroll) implements 
     /** Every tool card is this size, so JEI shows them in one frame. */
     public static final int WIDTH_PX = WIDTH, HEIGHT_PX = LIST_Y + LIST_LINES * LINE + 1;
 
+    /** The list of the roles that have no slot starts under the rows of slots this tool has. */
+    private static int listY(Plan plan) {
+        return TOP + ROW * ((plan.slots().size() + 1) / 2) + 4;
+    }
+
+    /** The slot rows (and the two chips beside them), then the list's lines when there is one. */
+    @Override
+    public int contentHeight() {
+        ModularType type = ModularTypes.known(this.type);
+        if (type == null)
+            return HEIGHT_PX;
+        Plan plan = plan(type);
+        int end = Math.max(TOP + ROW * ((plan.slots().size() + 1) / 2), CardChip.bottom(chips(type, plan)));
+        if (!plan.list().isEmpty())
+            end = Math.max(end, listY(plan) + Math.min(LIST_LINES, plan.list().size()) * LINE + 1);
+        return end;
+    }
+
     @Override
     public int width() {
         return WIDTH;
@@ -202,7 +220,7 @@ public record PartBenchToolCard(ResourceLocation type, int[] scroll) implements 
         for (int i = first; i < Math.min(plan.list().size(), first + LIST_LINES); i++) {
             Row r = plan.list().get(i);
             String count = count(type, r);
-            out.add(mark(type, r, 1, LIST_Y + (i - first) * LINE,
+            out.add(mark(type, r, 1, listY(plan) + (i - first) * LINE,
                     Component.translatable("modular.feedback.role." + r.role().name()).getString() + (count.isEmpty() ? "" : " " + count)));
         }
         int cx = WIDTH - 14;
@@ -216,7 +234,7 @@ public record PartBenchToolCard(ResourceLocation type, int[] scroll) implements 
     @Override
     public int[] scrollArea() {
         ModularType type = ModularTypes.known(this.type);
-        return type == null || plan(type).list().size() <= LIST_LINES ? null : new int[] {0, LIST_Y, WIDTH, LIST_LINES * LINE};
+        return type == null || plan(type).list().size() <= LIST_LINES ? null : new int[] {0, listY(plan(type)), WIDTH, LIST_LINES * LINE};
     }
 
     @Override
@@ -250,12 +268,13 @@ public record PartBenchToolCard(ResourceLocation type, int[] scroll) implements 
             CardText.title(graphics, font, Component.translatable("modular.feedback.role." + r.role().name()).getString(), x + 20, y + 1, TEXT_W, VALUE_COLOUR);
         }
         if (!plan.list().isEmpty()) {
-            graphics.fill(1, LIST_Y - 3, WIDTH - 20, LIST_Y - 2, 0x40000000);
+            int listY = listY(plan);
+            graphics.fill(1, listY - 3, WIDTH - 20, listY - 2, 0x40000000);
             int more = plan.list().size() - LIST_LINES;
             if (more > 0) {
                 int track = LIST_LINES * LINE, thumb = Math.max(4, track * LIST_LINES / plan.list().size());
-                int at = LIST_Y + (track - thumb) * firstLine(plan) / more;
-                graphics.fill(WIDTH - 4, LIST_Y, WIDTH - 2, LIST_Y + track, 0xFFB5B5B5);
+                int at = listY + (track - thumb) * firstLine(plan) / more;
+                graphics.fill(WIDTH - 4, listY, WIDTH - 2, listY + track, 0xFFB5B5B5);
                 graphics.fill(WIDTH - 4, at, WIDTH - 2, at + thumb, 0xFF6B6B6B);
             }
         }

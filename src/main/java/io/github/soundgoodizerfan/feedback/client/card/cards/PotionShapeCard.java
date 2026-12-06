@@ -57,6 +57,12 @@ public record PotionShapeCard(PotionShape.Type type, List<ItemStack> plants) imp
 
     public static final int WIDTH_PX = WIDTH, HEIGHT_PX = HEIGHT;
 
+    /** The curve is fitted inside its box, which ends at {@code BY1}; nothing is drawn under it. */
+    @Override
+    public int contentHeight() {
+        return BY1;
+    }
+
     @Override
     public int width() {
         return WIDTH;

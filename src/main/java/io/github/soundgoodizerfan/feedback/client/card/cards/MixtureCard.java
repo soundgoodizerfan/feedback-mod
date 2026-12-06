@@ -35,6 +35,16 @@ public record MixtureCard(Mixture recipe) implements CardView {
 
     public static final int WIDTH_PX = WIDTH, HEIGHT_PX = HEIGHT;
 
+    /** The reach block goes under the heat chips (and the bar); a row of parts each takes {@link #ROW}. */
+    private int reachY() {
+        return Math.max(barY() + 8, CardChip.bottom(chips()) + 2);
+    }
+
+    @Override
+    public int contentHeight() {
+        return reachY() + ReachCard.HEIGHT;
+    }
+
     @Override
     public int width() {
         return WIDTH;
@@ -151,6 +161,6 @@ public record MixtureCard(Mixture recipe) implements CardView {
             graphics.fill(x, y, BAR_X + BAR_W, y + 6, STRAY);
         graphics.fill(BAR_X, y + 6, BAR_X + BAR_W, y + 7, 0x40000000);
         CardChip.drawAll(graphics, chips());
-        ReachCard.draw(graphics, WIDTH, HEIGHT - ReachCard.HEIGHT, io.github.soundgoodizerfan.feedback.instrument.Quantity.TEMPERATURE, LABEL_COLOUR, VALUE_COLOUR);
+        ReachCard.draw(graphics, WIDTH, reachY(),io.github.soundgoodizerfan.feedback.instrument.Quantity.TEMPERATURE, LABEL_COLOUR, VALUE_COLOUR);
     }
 }

@@ -34,6 +34,14 @@ public record FuelCard(ResourceLocation id, Material material) implements CardVi
     public static final int WIDTH = 168, HEIGHT = 70 + ReachCard.HEIGHT;
     private static final int ROW = 11;
 
+    /** The reach block goes under the burn and spread chips (the lowest, at 42). */
+    private static final int REACH_Y = 54;
+
+    @Override
+    public int contentHeight() {
+        return REACH_Y + ReachCard.HEIGHT;
+    }
+
     public static List<FuelCard> cards(Map<ResourceLocation, Material> materials) {
         List<FuelCard> out = new ArrayList<>();
         materials.forEach((id, m) -> {
@@ -113,6 +121,6 @@ public record FuelCard(ResourceLocation id, Material material) implements CardVi
         graphics.fill(1, 22, WIDTH - 1, 23, 0x40000000);
         strip().draw(graphics);
         CardChip.drawAll(graphics, chips());
-        ReachCard.draw(graphics, WIDTH, 70, io.github.soundgoodizerfan.feedback.instrument.Quantity.TEMPERATURE, 0xFF7A7A7A, 0xFF262626);
+        ReachCard.draw(graphics, WIDTH, REACH_Y,io.github.soundgoodizerfan.feedback.instrument.Quantity.TEMPERATURE, 0xFF7A7A7A, 0xFF262626);
     }
 }

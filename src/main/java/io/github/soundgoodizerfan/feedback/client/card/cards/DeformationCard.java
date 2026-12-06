@@ -42,6 +42,16 @@ public record DeformationCard(Deformation recipe) implements CardView {
 
     public static final int WIDTH_PX = WorkCard.WIDTH, HEIGHT_PX = WorkCard.TALL + ReachCard.HEIGHT;
 
+    private boolean windowed() {
+        return recipe.minTemperature().value() > 0 || recipe.maxTemperature().value() < Float.MAX_VALUE;
+    }
+
+    /** Two chips, or three and the reach block when the work has a temperature window. */
+    @Override
+    public int contentHeight() {
+        return windowed() ? WorkCard.TALL + ReachCard.HEIGHT : WorkCard.HEIGHT;
+    }
+
     @Override
     public int width() {
         return WorkCard.WIDTH;

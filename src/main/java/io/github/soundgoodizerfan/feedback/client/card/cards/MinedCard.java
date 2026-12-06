@@ -45,6 +45,11 @@ public record MinedCard(List<Item> ores, Item drop) implements CardView {
     public static final int WIDTH_PX = WIDTH, HEIGHT_PX = HEIGHT;
 
     @Override
+    public int contentHeight() {
+        return 14 + SLOT_END;
+    }
+
+    @Override
     public int width() {
         return WIDTH;
     }

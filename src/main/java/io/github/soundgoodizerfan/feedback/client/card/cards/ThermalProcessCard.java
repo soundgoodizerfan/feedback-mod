@@ -29,6 +29,11 @@ public record ThermalProcessCard(ThermalProcess recipe) implements CardView {
     }
 
     @Override
+    public int contentHeight() {
+        return ThermalCard.contentHeight(recipe, slots());
+    }
+
+    @Override
     public Component heading() {
         return Component.translatable("feedback.jei.thermal_process");
     }

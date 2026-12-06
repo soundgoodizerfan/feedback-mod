@@ -77,6 +77,12 @@ public record ResearchCard(School school, int volume, ResourceLocation effect, S
 
     public static final int WIDTH_PX = WIDTH, HEIGHT_PX = HEIGHT;
 
+    /** The slot row, then the chips under it. */
+    @Override
+    public int contentHeight() {
+        return Math.max(18 + SLOT_END, CardChip.bottom(chips()));
+    }
+
     @Override
     public int width() {
         return WIDTH;

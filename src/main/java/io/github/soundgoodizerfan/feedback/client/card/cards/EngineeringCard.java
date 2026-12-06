@@ -58,6 +58,16 @@ public record EngineeringCard(ResourceLocation id, boolean generated, List<Ingre
     private static final int TOOLS_Y = 76, ROW = 18, MAX_TOOLS = 4, RIGHT_X = 130, BUILDS = 40;
     private static final int TITLE_COLOUR = 0xFF3F3F3F;
 
+    /** The grid, the tool and fastener rows under it, the treatise column and the chips beside it: whichever reaches lowest. */
+    @Override
+    public int contentHeight() {
+        int rows = Math.min(tools.size(), MAX_TOOLS) + (need.count() > 0 ? 1 : 0);
+        int end = 14 + 3 * ROW;
+        if (rows > 0)
+            end = Math.max(end, TOOLS_Y + ROW * rows);
+        return Math.max(Math.max(end, 14 + ROW * treatises().size()), CardChip.bottom(chips()));
+    }
+
     @Override
     public boolean equals(Object o) {
         return o instanceof EngineeringCard c && c.generated == generated && c.id.equals(id);

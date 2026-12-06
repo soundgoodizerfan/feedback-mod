@@ -333,7 +333,8 @@ public record MaterialStatsCard(ResourceLocation id, Material material, Domain d
     private static Object heightsFor;
 
     /** Where {@link #draw} ends: the bars, the gap, the plain rows, and a little margin. */
-    private int contentHeight() {
+    @Override
+    public int contentHeight() {
         int plain = plain(material, domain).size();
         return ROWS_TOP + ROW_HEIGHT * bars(material, domain).size() + (plain > 0 ? 3 + ROW_HEIGHT * plain : 0) + 2;
     }

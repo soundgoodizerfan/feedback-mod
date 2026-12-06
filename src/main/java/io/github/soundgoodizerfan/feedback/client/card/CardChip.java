@@ -66,6 +66,14 @@ public record CardChip(Glyph glyph, int x, int y, String text, String unit, List
             graphics.drawString(font, unit, unitX(font), y, 0xFF7A7A7A, false);
     }
 
+    /** The first y under every chip (a chip is a line of text, 9 high); 0 for none. */
+    public static int bottom(List<CardChip> chips) {
+        int bottom = 0;
+        for (CardChip chip : chips)
+            bottom = Math.max(bottom, chip.y + SIZE + 1);
+        return bottom;
+    }
+
     /** The width the chip takes, glyph and words. */
     public int width() {
         Font font = Minecraft.getInstance().font;

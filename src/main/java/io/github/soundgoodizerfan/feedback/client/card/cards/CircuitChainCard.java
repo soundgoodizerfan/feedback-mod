@@ -82,6 +82,11 @@ public record CircuitChainCard(ItemStack brick, ItemStack substrate, ItemStack d
     public static final int WIDTH_PX = WIDTH, HEIGHT_PX = HEIGHT;
 
     @Override
+    public int contentHeight() {
+        return rowY(3) + SLOT_END;
+    }
+
+    @Override
     public int width() {
         return WIDTH;
     }
