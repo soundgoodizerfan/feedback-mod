@@ -63,6 +63,16 @@ public final class PartBenchShaping {
     /** One entry in the shape list: a shape of a part of some type. */
     public record Option(ResourceLocation type, ModularType.Shaping shaping, ModularType.Variant variant) {
 
+        /** The stock forms this shape is made from: its own where it states them, else the part's. */
+        public List<String> stock() {
+            return variant.takes().stock().isEmpty() ? shaping.stock() : variant.takes().stock();
+        }
+
+        /** Whether {@code material} has every trait the part and this shape of it ask for. */
+        public boolean admits(Material material) {
+            return MaterialNeeds.hasAll(material, shaping.traits()) && MaterialNeeds.hasAll(material, variant.takes().traits());
+        }
+
         /** Whether it is played on the anvil rather than made as soon as the stock is in. */
         public boolean forged() {
             return variant.cells() <= 0f && !variant.rhythm().isEmpty();
@@ -155,8 +165,8 @@ public final class PartBenchShaping {
      */
     public static boolean takes(Station station, Option option, Material.Located what) {
         return (!option.forged() || station.forges()) && station.accepts(what.material())
-                && ModularType.fits(option.shaping().stock(), what.form())
-                && MaterialNeeds.hasAll(what.material(), option.shaping().traits())
+                && ModularType.fits(option.stock(), what.form())
+                && option.admits(what.material())
                 && (option.shaping().kinds().isEmpty() || what.material().kind().filter(option.shaping().kinds()::contains).isPresent())
                 && holdsExperience(option, what);
     }
@@ -316,7 +326,7 @@ public final class PartBenchShaping {
             Optional<Material.Located> l = Material.find(materials, s);
             int share = Math.max(1, (int) Math.ceil(need * option.shaping().shareOf(i) / ModularTuning.NUGGET_MB - 1e-3f)) * ModularTuning.NUGGET_MB;
             int mb = s.getCount() * (l.isEmpty() ? 0 : FormItems.volume(l.get().form()));
-            if (l.isEmpty() || !station.accepts(l.get().material()) || !slots.get(i).accepts(l.get(), option.shaping().stock()) || mb < share)
+            if (l.isEmpty() || !station.accepts(l.get().material()) || !slots.get(i).accepts(l.get(), option.stock()) || mb < share)
                 return Optional.empty();
             float heat = ItemHeat.get(s, level).value();
             Material em = l.get().material();

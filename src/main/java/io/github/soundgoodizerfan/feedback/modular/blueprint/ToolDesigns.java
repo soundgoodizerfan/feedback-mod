@@ -152,8 +152,8 @@ public final class ToolDesigns {
         if (shape == null)
             return scan(materials, form -> ModularType.fits(role.forms(), form), role::accepts);
         int stockMb = shape.stockMb(1f);
-        return scan(materials, form -> ModularType.fits(shape.shaping().stock(), form) && stockMb % io.github.soundgoodizerfan.feedback.registry.FormItems.volume(form) == 0,
-                l -> MaterialNeeds.hasAll(l.material(), role.traits())
+        return scan(materials, form -> ModularType.fits(shape.stock(), form) && stockMb % io.github.soundgoodizerfan.feedback.registry.FormItems.volume(form) == 0,
+                l -> MaterialNeeds.hasAll(l.material(), role.traits()) && MaterialNeeds.hasAll(l.material(), shape.variant().takes().traits())
                         && (shape.shaping().kinds().isEmpty() || l.material().kind().filter(shape.shaping().kinds()::contains).isPresent()));
     }
 

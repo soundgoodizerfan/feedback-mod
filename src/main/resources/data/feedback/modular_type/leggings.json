@@ -120,18 +120,21 @@
           },
           {
             "name": "quilted",
+            "takes": {"stock": ["@fabric", "@mat", "@skin", "@cord"], "traits": ["fibrous"]},
             "rhythm": "t.t.t.tt.t.t",
             "mass": 0.8,
             "section": 0.8
           },
           {
             "name": "sash_trousers",
+            "takes": {"stock": ["@fabric", "@mat", "@skin", "@cord"], "traits": ["fibrous"]},
             "rhythm": "t..t.t..t..t",
             "mass": 0.65,
             "section": 0.75
           },
           {
             "name": "long_skirt",
+            "takes": {"stock": ["@fabric", "@mat", "@skin", "@cord"], "traits": ["fibrous"]},
             "rhythm": "t...tt...tt.",
             "mass": 0.85,
             "section": 0.75

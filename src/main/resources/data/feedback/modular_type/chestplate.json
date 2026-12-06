@@ -153,18 +153,21 @@
           },
           {
             "name": "robe",
+            "takes": {"stock": ["@fabric", "@mat", "@skin", "@cord"], "traits": ["fibrous"]},
             "rhythm": "t..t..tt..t.",
             "mass": 0.8,
             "section": 0.75
           },
           {
             "name": "mantle",
+            "takes": {"stock": ["@fabric", "@mat", "@skin", "@cord"], "traits": ["fibrous"]},
             "rhythm": "t.t...t.t.hh",
             "mass": 0.75,
             "section": 0.85
           },
           {
             "name": "tabard",
+            "takes": {"stock": ["@fabric", "@mat", "@skin", "@cord"], "traits": ["fibrous"]},
             "rhythm": "tt...tt...t.",
             "mass": 0.65,
             "section": 0.75

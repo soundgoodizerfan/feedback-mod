@@ -65,7 +65,8 @@
           {
             "name": "blank_mask",
             "cells": 4
-          }
+          },
+          {"name": "bandana", "cells": 2, "takes": {"stock": ["@fabric", "@mat", "@skin", "@cord"], "traits": ["fibrous"]}}
         ]
       },
       "axes": {
