@@ -33,7 +33,8 @@ import net.minecraft.world.item.ItemStack;
  */
 public record BasinCard(Basin basin) implements CardView {
 
-    private static final int WIDTH = 168, HEIGHT = 86 + ReachCard.HEIGHT, DEPTH_X = 152, DEPTH_H = 52, BAR_X = 12, BAR_W = 80;
+    private static final int WIDTH = 168, HEIGHT = 118 + ReachCard.HEIGHT, DEPTH_X = 152, DEPTH_H = 52, BAR_X = 12, BAR_W = 80;
+    private static final int VOLUME_Y = 40, LIGHT_Y = 55, SULFUR_Y = 69, FLOW_Y = 86;
     private static final int TITLE_COLOUR = 0xFF3F3F3F, LABEL_COLOUR = 0xFF7A7A7A, VALUE_COLOUR = 0xFF262626, TRACK = 0xFF8B8B8B, LIGHT = 0xFFD9C27A, SULFUR = 0xFFC9B21A;
 
     public static final int WIDTH_PX = WIDTH, HEIGHT_PX = HEIGHT;
@@ -69,7 +70,7 @@ public record BasinCard(Basin basin) implements CardView {
             lo = Math.min(lo, other.volumeMb());
             hi = Math.max(hi, other.volumeMb());
         }
-        return CardScale.auto(BAR_X, 38, BAR_W, lo, hi,
+        return CardScale.auto(BAR_X, VOLUME_Y, BAR_W, lo, hi,
                 List.of(new CardScale.Mark(FTuning.BUCKET_MB, Component.translatable("feedback.jei.basin.bucket", FTuning.BUCKET_MB))),
                 basin.volumeMb(), Readout.number(basin.volumeMb()), "mB", List.of(Component.translatable("feedback.jei.basin.volume.tip")),
                 List.of(Component.translatable("feedback.jei.unit.mb")));
@@ -77,12 +78,12 @@ public record BasinCard(Basin basin) implements CardView {
 
     private List<CardChip> chips() {
         List<CardChip> out = new ArrayList<>();
-        out.add(CardChip.icon(CardChip.Glyph.DROP, 1, 37, List.of(Component.translatable("feedback.jei.basin.volume.tip"))));
+        out.add(CardChip.icon(CardChip.Glyph.DROP, 1, VOLUME_Y - 1, List.of(Component.translatable("feedback.jei.basin.volume.tip"))));
         if (basin.indicator().isPresent())
-            out.add(CardChip.icon(CardChip.Glyph.EYE, 22, 18, List.of(Component.translatable("feedback.jei.basin.seep.tip"))));
-        out.add(CardChip.icon(CardChip.Glyph.LEAF, 1, 49, List.of(Component.translatable("feedback.jei.basin.light.tip", Readout.number(basin.crude().lightFraction() * 100f)))));
-        out.add(CardChip.icon(CardChip.Glyph.FLASK, 1, 57, List.of(Component.translatable("feedback.jei.basin.sulfur.tip", Readout.number(basin.crude().sulfur() * 100f)))));
-        CardFlow flow = new CardFlow(1, 68, WIDTH);
+            out.add(CardChip.badge(CardChip.Glyph.EYE, 32, 14, List.of(Component.translatable("feedback.jei.basin.seep.tip"))));
+        out.add(CardChip.icon(CardChip.Glyph.LEAF, 1, LIGHT_Y - 1, List.of(Component.translatable("feedback.jei.basin.light.tip", Readout.number(basin.crude().lightFraction() * 100f)))));
+        out.add(CardChip.icon(CardChip.Glyph.FLASK, 1, SULFUR_Y - 1, List.of(Component.translatable("feedback.jei.basin.sulfur.tip", Readout.number(basin.crude().sulfur() * 100f)))));
+        CardFlow flow = new CardFlow(1, FLOW_Y, WIDTH);
         flow.add(CardChip.Glyph.GAUGE, Readout.number(basin.drivePu()), "Pu", Component.translatable("feedback.jei.basin.drive.tip"), "feedback.jei.unit.pu");
         flow.add(CardChip.Glyph.DRILL, basin.minY() + ".." + basin.maxY(), "Y", Component.translatable("feedback.jei.basin.depth.tip"), "feedback.jei.unit.y");
         flow.add(CardChip.Glyph.WEIGHT, Readout.number(basin.crude().density()), "Mu/mB", Component.translatable("feedback.jei.basin.density.tip"), "feedback.unit.density.hover");
@@ -115,8 +116,8 @@ public record BasinCard(Basin basin) implements CardView {
         CardText.title(graphics, font, basin.kind().replace('_', ' ').toUpperCase(Locale.ROOT), 1, 1, WIDTH - 2, TITLE_COLOUR);
         CardDepth.draw(graphics, DEPTH_X, 14, DEPTH_H, basin.minY(), basin.maxY());
         volume().draw(graphics);
-        share(graphics, 50, basin.crude().lightFraction(), LIGHT);
-        share(graphics, 58, basin.crude().sulfur(), SULFUR);
+        share(graphics, LIGHT_Y, basin.crude().lightFraction(), LIGHT);
+        share(graphics, SULFUR_Y, basin.crude().sulfur(), SULFUR);
         CardChip.drawAll(graphics, chips());
         ReachCard.draw(graphics, WIDTH, HEIGHT - ReachCard.HEIGHT, io.github.soundgoodizerfan.feedback.instrument.Quantity.PRESSURE, LABEL_COLOUR, VALUE_COLOUR);
     }
