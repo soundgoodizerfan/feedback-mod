@@ -52,7 +52,7 @@ Every glass casts into a placeable **Block of** that glass in a mold pressed fro
 
 ### Uranium glass block
 
-The **Block of Uranium Glass** fluoresces. With no radiation near it stays dark; as the [dose](Radiation.md) around it climbs it lights from level 1 to level 8, starting at **0.02 Ru** and brightening at 0.1, 0.3, 1, 3, 10, 30 and 100 Ru. The glow follows a change in dose within about 2 seconds. The glass is faintly radioactive itself, so a heap of blocks glows at level 1 on its own. Jade reads **Dark**, **Faint glow**, **Glowing** or **Bright glow**.
+The **Block of Uranium Glass** fluoresces. With no radiation near it stays dark; as the [dose](Radiation.md) around it climbs it lights from level 1 to level 8 (dimmer than a torch), starting at **0.02 Ru** and brightening at 0.1, 0.3, 1, 3, 10, 30 and 100 Ru. The glow follows a change in dose within about 2 seconds. The glass is faintly radioactive itself, so a heap of blocks glows at level 1 on its own. Jade reads **Dark**, **Faint glow**, **Glowing** or **Bright glow**.
 
 ## Silica aerogel
 

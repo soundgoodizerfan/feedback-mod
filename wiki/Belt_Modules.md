@@ -195,7 +195,7 @@ feedback:belt_module_linear
 
 ### Belt Cooler
 
-A cold plate that cools cargo passing over it, down to 60 Tu.
+A cold plate that cools cargo passing over it, down to 60 Tu. Cargo cooled here can ride a leather band further down the line.
 
 ```recipe
 feedback:belt_module_cooler

@@ -38,6 +38,8 @@ Landing inside a node makes its effect: the flask's center must be inside the no
 
 **The family key.** A plant's family colors the Dud Draft and sets its taste. A plant's curve on the map and its heading in JEI show where it goes.
 
+**The ghost line.** Hovering a plant in your inventory or in a slot draws the curve it would add from the end of the path, so you can see where adding it would take the flask.
+
 **The flask has a size.** It touches a zone or a vortex when its edge does, not only its center, and it is drawn that size on the map, growing and shrinking as you zoom. A node needs the flask's center inside its ring.
 
 **The wall.** The edge of the map pushes the flask back at no cost, so a flask driven into it slides along it.
