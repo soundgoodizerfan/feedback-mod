@@ -476,7 +476,10 @@ public class SkillTreeScreen extends Screen {
         int keys = CastState.of(minecraft.player).slots().size(), top = STRIP_H + 30;
         for (int i = 0; i < keys; i++)
             at.put("#" + i, new int[]{width / 2 + Math.round((i - (keys - 1) / 2f) * 100), top});
-        List<String> have = Casts.ALL.stream().map(Casts.Cast::id).filter(id -> Skills.owned(minecraft.player, id)).toList();
+        List<String> have = new java.util.ArrayList<>(Casts.ALL.stream().map(Casts.Cast::id).filter(id -> Skills.owned(minecraft.player, id)).toList());
+        // what the worn rings and bangles grant: built from the attunement table
+        io.github.soundgoodizerfan.feedback.combat.cast.JewelCasts.owned(minecraft.player).stream()
+                .filter(id -> Casts.find(id) != null).forEach(have::add);
         int cols = Math.max(1, Math.min(have.size(), (width - 40) / EQUIP_CELL));
         for (int k = 0; k < have.size(); k++) {
             int row = k / cols, inRow = Math.min(cols, have.size() - row * cols);

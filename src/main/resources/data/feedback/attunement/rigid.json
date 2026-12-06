@@ -24,6 +24,12 @@
     },
     "pendant_stone": {
       "kind": "rigid"
+    },
+    "ring_stone": {
+      "kind": "cast_rigid"
+    },
+    "bangle_inlay": {
+      "kind": "cast_rigid"
     }
   },
   "mirror": {
@@ -47,6 +53,12 @@
     },
     "pendant_stone": {
       "kind": "pliant"
+    },
+    "ring_stone": {
+      "kind": "cast_rigid_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_rigid_mirror"
     }
   },
   "books": [],

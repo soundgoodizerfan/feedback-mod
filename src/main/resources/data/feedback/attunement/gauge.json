@@ -37,6 +37,12 @@
     },
     "die": {
       "kind": "sense"
+    },
+    "ring_stone": {
+      "kind": "cast_gauge"
+    },
+    "bangle_inlay": {
+      "kind": "cast_gauge"
     }
   }
 }

@@ -12,6 +12,12 @@
     },
     "pendant_stone": {
       "kind": "ward_moros_mirror"
+    },
+    "ring_stone": {
+      "kind": "cast_ward_moros"
+    },
+    "bangle_inlay": {
+      "kind": "cast_ward_moros"
     }
   },
   "mirror": {
@@ -23,6 +29,12 @@
     },
     "pendant_stone": {
       "kind": "ward_moros"
+    },
+    "ring_stone": {
+      "kind": "cast_ward_moros_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_ward_moros_mirror"
     }
   },
   "variant_of": "feedback:ward"

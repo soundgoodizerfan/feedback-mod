@@ -185,6 +185,12 @@
     },
     "mattress": {
       "kind": "bed_keen"
+    },
+    "ring_stone": {
+      "kind": "cast_edge"
+    },
+    "bangle_inlay": {
+      "kind": "cast_edge"
     }
   },
   "mirror": {
@@ -341,6 +347,12 @@
     },
     "bed_frame": {
       "kind": "bed_pad"
+    },
+    "ring_stone": {
+      "kind": "cast_edge_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_edge_mirror"
     }
   },
   "starter": true,

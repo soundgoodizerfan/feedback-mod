@@ -163,6 +163,12 @@
     },
     "pendant_stone": {
       "kind": "worn_ring"
+    },
+    "ring_stone": {
+      "kind": "cast_ring"
+    },
+    "bangle_inlay": {
+      "kind": "cast_ring"
     }
   },
   "mirror": {
@@ -324,6 +330,12 @@
     },
     "pendant_stone": {
       "kind": "worn_hush"
+    },
+    "ring_stone": {
+      "kind": "cast_ring_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_ring_mirror"
     }
   },
   "offering": "conductivity"

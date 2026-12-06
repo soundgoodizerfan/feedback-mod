@@ -153,7 +153,7 @@ public final class ReservoirKinds {
         return s == null || s.maxPoints() == 0 ? -1f : s.points() / (float) s.maxPoints();
     }
 
-    static int stored(ItemStack stack) {
+    public static int stored(ItemStack stack) {
         XpStore s = store(stack);
         return s == null ? 0 : s.points();
     }
@@ -175,7 +175,7 @@ public final class ReservoirKinds {
     }
 
     /** Takes up to {@code points} out; the points that came. */
-    static int take(ItemStack stack, int points) {
+    public static int take(ItemStack stack, int points) {
         XpStore s = store(stack);
         int taken = s == null ? 0 : Math.min(points, s.points());
         if (taken > 0)

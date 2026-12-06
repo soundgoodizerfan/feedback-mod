@@ -141,6 +141,12 @@
     },
     "pendant_stone": {
       "kind": "worn_reserve"
+    },
+    "ring_stone": {
+      "kind": "cast_hunger"
+    },
+    "bangle_inlay": {
+      "kind": "cast_hunger"
     }
   },
   "mirror": {
@@ -281,6 +287,12 @@
     },
     "pendant_stone": {
       "kind": "worn_famine"
+    },
+    "ring_stone": {
+      "kind": "cast_hunger_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_hunger_mirror"
     }
   },
   "offering": "specific_heat",

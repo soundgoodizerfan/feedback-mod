@@ -12,6 +12,12 @@
     },
     "pendant_stone": {
       "kind": "ward_anima_mirror"
+    },
+    "ring_stone": {
+      "kind": "cast_ward_anima"
+    },
+    "bangle_inlay": {
+      "kind": "cast_ward_anima"
     }
   },
   "mirror": {
@@ -23,6 +29,12 @@
     },
     "pendant_stone": {
       "kind": "ward_anima"
+    },
+    "ring_stone": {
+      "kind": "cast_ward_anima_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_ward_anima_mirror"
     }
   },
   "variant_of": "feedback:ward"

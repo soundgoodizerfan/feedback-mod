@@ -19,6 +19,12 @@
     "bit": {
       "kind": "fell",
       "flaw": 0
+    },
+    "ring_stone": {
+      "kind": "cast_felling"
+    },
+    "bangle_inlay": {
+      "kind": "cast_felling"
     }
   },
   "books": [
@@ -37,6 +43,12 @@
     },
     "bit": {
       "kind": "prune"
+    },
+    "ring_stone": {
+      "kind": "cast_felling_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_felling_mirror"
     }
   }
 }

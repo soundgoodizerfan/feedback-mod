@@ -142,6 +142,12 @@
     },
     "pendant_stone": {
       "kind": "unmoved"
+    },
+    "ring_stone": {
+      "kind": "cast_recall"
+    },
+    "bangle_inlay": {
+      "kind": "cast_recall"
     }
   },
   "mirror": {
@@ -315,6 +321,12 @@
     "pendant_stone": {
       "kind": "rewind",
       "flaw": 1
+    },
+    "ring_stone": {
+      "kind": "cast_recall_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_recall_mirror"
     }
   },
   "offering": "density",

@@ -141,6 +141,12 @@
     },
     "pendant_stone": {
       "kind": "worn_fling"
+    },
+    "ring_stone": {
+      "kind": "cast_scatter"
+    },
+    "bangle_inlay": {
+      "kind": "cast_scatter"
     }
   },
   "mirror": {
@@ -281,6 +287,12 @@
     },
     "pendant_stone": {
       "kind": "worn_draw"
+    },
+    "ring_stone": {
+      "kind": "cast_scatter_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_scatter_mirror"
     }
   },
   "offering": "lightness",

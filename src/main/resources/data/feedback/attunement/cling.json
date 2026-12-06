@@ -66,6 +66,12 @@
     },
     "centrifuge_rotor": {
       "kind": "stick"
+    },
+    "ring_stone": {
+      "kind": "cast_cling"
+    },
+    "bangle_inlay": {
+      "kind": "cast_cling"
     }
   },
   "mirror": {
@@ -131,6 +137,12 @@
     },
     "cleat": {
       "kind": "slick"
+    },
+    "ring_stone": {
+      "kind": "cast_cling_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_cling_mirror"
     }
   },
   "books": [

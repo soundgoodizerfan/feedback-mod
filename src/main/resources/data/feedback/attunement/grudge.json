@@ -213,6 +213,12 @@
     "pendant_stone": {
       "kind": "grudge",
       "flaw": 1
+    },
+    "ring_stone": {
+      "kind": "cast_grudge"
+    },
+    "bangle_inlay": {
+      "kind": "cast_grudge"
     }
   },
   "mirror": {
@@ -386,6 +392,12 @@
     },
     "pendant_stone": {
       "kind": "calm"
+    },
+    "ring_stone": {
+      "kind": "cast_grudge_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_grudge_mirror"
     }
   },
   "books": [

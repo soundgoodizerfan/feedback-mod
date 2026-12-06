@@ -13,6 +13,12 @@
     },
     "pendant_stone": {
       "kind": "ward_fulgur"
+    },
+    "ring_stone": {
+      "kind": "cast_ward_fulgur_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_ward_fulgur_mirror"
     }
   },
   "variant_of": "feedback:ward"

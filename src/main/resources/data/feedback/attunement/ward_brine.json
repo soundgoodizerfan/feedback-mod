@@ -13,6 +13,12 @@
     },
     "pendant_stone": {
       "kind": "ward_brine"
+    },
+    "ring_stone": {
+      "kind": "cast_ward_brine_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_ward_brine_mirror"
     }
   },
   "variant_of": "feedback:ward"

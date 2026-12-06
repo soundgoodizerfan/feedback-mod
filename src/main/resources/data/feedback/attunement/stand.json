@@ -21,6 +21,12 @@
     },
     "pendant_stone": {
       "kind": "worn_stand"
+    },
+    "ring_stone": {
+      "kind": "cast_stand"
+    },
+    "bangle_inlay": {
+      "kind": "cast_stand"
     }
   },
   "mirror": {
@@ -41,6 +47,12 @@
     },
     "pendant_stone": {
       "kind": "worn_roll"
+    },
+    "ring_stone": {
+      "kind": "cast_stand_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_stand_mirror"
     }
   },
   "books": [],

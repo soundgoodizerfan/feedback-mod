@@ -13,6 +13,12 @@
     },
     "pendant_stone": {
       "kind": "ward_loam"
+    },
+    "ring_stone": {
+      "kind": "cast_ward_loam_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_ward_loam_mirror"
     }
   },
   "variant_of": "feedback:ward"

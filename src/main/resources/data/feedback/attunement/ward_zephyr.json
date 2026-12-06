@@ -13,6 +13,12 @@
     },
     "pendant_stone": {
       "kind": "ward_zephyr"
+    },
+    "ring_stone": {
+      "kind": "cast_ward_zephyr_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_ward_zephyr_mirror"
     }
   },
   "variant_of": "feedback:ward"

@@ -54,6 +54,12 @@
     },
     "pendant_stone": {
       "kind": "worn_rile"
+    },
+    "ring_stone": {
+      "kind": "cast_rile"
+    },
+    "bangle_inlay": {
+      "kind": "cast_rile"
     }
   },
   "mirror": {
@@ -107,6 +113,12 @@
     },
     "pendant_stone": {
       "kind": "worn_lull"
+    },
+    "ring_stone": {
+      "kind": "cast_rile_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_rile_mirror"
     }
   },
   "books": [],

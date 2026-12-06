@@ -446,6 +446,10 @@ public final class ModularStacks {
         List<ResourceLocation> out = new ArrayList<>(design.parts().stream().map(p -> MaterialTable.get().materials().get(p.material()))
                 .filter(java.util.Objects::nonNull).flatMap(m -> m.relic().stream()).flatMap(r -> r.grants().stream()).distinct().toList());
         // a shell shaped as a deflector turns spells, whatever it is made of
+        // a ring or bangle whose stone is attuned grants the cast of it
+        for (ResourceLocation cast : io.github.soundgoodizerfan.feedback.combat.cast.JewelCasts.grantsOf(design))
+            if (!out.contains(cast))
+                out.add(cast);
         ModularType type = ModularTypes.known(design.type());
         ModularDesign.Part main = type == null ? null : design.part(type.primary());
         if (main != null && type.roles().get(type.primary()).variant(main).map(v -> v.params().getOrDefault("deflect", 0f) > 0f).orElse(false)
