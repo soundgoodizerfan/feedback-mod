@@ -28,8 +28,8 @@ import net.minecraft.world.item.ItemStack;
  */
 public record MixtureCard(Mixture recipe) implements CardView {
 
-    private static final int WIDTH = 168, ROW = 16, TOP = 13, BAR_X = 21, BAR_W = 100, MAX_PARTS = 5;
-    private static final int HEIGHT = TOP + ROW * MAX_PARTS + 12 + 12 + ReachCard.HEIGHT;
+    private static final int WIDTH = 168, ROW = 16, TOP = 13, BAR_X = 29, BAR_W = 90, MAX_PARTS = 5;
+    private static final int HEIGHT = TOP + ROW * MAX_PARTS + 12 + 22 + ReachCard.HEIGHT;
     private static final int TITLE_COLOUR = 0xFF3F3F3F, LABEL_COLOUR = 0xFF7A7A7A, VALUE_COLOUR = 0xFF262626, TRACK = 0xFF8B8B8B, STRAY = 0xFFBDBDBD;
     private static final int[] PART_COLOURS = {0xFF4F7FBF, 0xFFC9803A, 0xFF4FA05A, 0xFFA85C9E, 0xFFBFA43A};
 
@@ -91,9 +91,14 @@ public record MixtureCard(Mixture recipe) implements CardView {
                 ? CardChip.prefix(CardChip.Glyph.THERMOMETER, x, y, Component.translatable("feedback.jei.dip.any").getString(), "", List.of(Component.translatable("feedback.jei.mixture.heat")), List.of())
                 : CardChip.prefix(CardChip.Glyph.THERMOMETER, x, y, band, "Tu", List.of(Component.translatable("feedback.jei.mixture.heat")), CardAnchors.unitTu());
         out.add(heat);
-        x += heat.width() + 8;
         if (recipe.freeFall())
-            out.add(CardChip.icon(CardChip.Glyph.WEIGHT, x, y, List.of(Component.translatable("feedback.jei.mixture.free_fall"))));
+            out.add(CardChip.icon(CardChip.Glyph.WEIGHT, x, y + 10, List.of(Component.translatable("feedback.jei.mixture.free_fall"))));
+        int row = 0;
+        for (var part : recipe.parts().values()) {
+            if (part.dispersed())
+                out.add(CardChip.badge(CardChip.Glyph.CELL, 1, TOP + ROW * row, List.of(Component.translatable("feedback.jei.mixture.dispersed"))));
+            row++;
+        }
         return out;
     }
 
@@ -109,8 +114,6 @@ public record MixtureCard(Mixture recipe) implements CardView {
         int row = 0;
         for (var part : recipe.parts().values()) {
             int y = TOP + ROW * row++;
-            if (mouseX >= 1 && mouseX < 17 && mouseY >= y && mouseY < y + 16 && part.dispersed())
-                return List.of(Component.translatable("feedback.jei.mixture.dispersed"));
             if (mouseX >= BAR_X && mouseX < BAR_X + BAR_W + 40 && mouseY >= y && mouseY < y + 16)
                 return List.of(Component.translatable("feedback.jei.mixture.window", Math.round(part.min() * 100), Math.round(part.max() * 100)));
         }
@@ -132,8 +135,6 @@ public record MixtureCard(Mixture recipe) implements CardView {
             graphics.fill(BAR_X + Math.round(part.min() * BAR_W), y + 4, BAR_X + Math.max(Math.round(part.max() * BAR_W), Math.round(part.min() * BAR_W) + 1), y + 12, colour);
             graphics.drawString(font, Math.round(part.min() * 100) + "-" + Math.round(part.max() * 100), BAR_X + BAR_W + 3, y + 4, VALUE_COLOUR, false);
             graphics.drawString(font, "%", BAR_X + BAR_W + 3 + font.width(Math.round(part.min() * 100) + "-" + Math.round(part.max() * 100)) + 1, y + 4, LABEL_COLOUR, false);
-            if (part.dispersed())
-                CardChip.badge(CardChip.Glyph.CELL, 1, y, List.of()).draw(graphics);
             sum += (part.min() + part.max()) / 2f;
             row++;
         }
