@@ -149,6 +149,24 @@
     },
     "bangle_inlay": {
       "kind": "cast_lore"
+    },
+    "charm_body": {
+      "kind": "cast_lore"
+    },
+    "bead_1": {
+      "kind": "cast_lore"
+    },
+    "bead_2": {
+      "kind": "cast_lore"
+    },
+    "bead_3": {
+      "kind": "cast_lore"
+    },
+    "bead_4": {
+      "kind": "cast_lore"
+    },
+    "bead_5": {
+      "kind": "cast_lore"
     }
   },
   "offering": "hardness",
@@ -262,6 +280,24 @@
       "kind": "cast_lore_mirror"
     },
     "bangle_inlay": {
+      "kind": "cast_lore_mirror"
+    },
+    "charm_body": {
+      "kind": "cast_lore_mirror"
+    },
+    "bead_1": {
+      "kind": "cast_lore_mirror"
+    },
+    "bead_2": {
+      "kind": "cast_lore_mirror"
+    },
+    "bead_3": {
+      "kind": "cast_lore_mirror"
+    },
+    "bead_4": {
+      "kind": "cast_lore_mirror"
+    },
+    "bead_5": {
       "kind": "cast_lore_mirror"
     }
   },

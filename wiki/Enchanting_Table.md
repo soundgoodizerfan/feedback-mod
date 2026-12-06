@@ -243,20 +243,9 @@ A worn [pendant](Accessories.md#pendant) takes attunements on its **stone**, a [
 
 ## On a ring or bangle
 
-A worn [ring](Accessories.md#ring) takes attunements on its **stone**, and a [bangle](Accessories.md#bangle) on its **inlay**. A stone holding Heat, Cold, Rile, Lull, Gleam, Shade, Tide or Sponge grants a **cast** while the curio is worn: the ring an aimed cast, fired at the creature or block you look at, the bangle a burst round you. If the stone holds several attunements, only the highest level one grants a cast. The cast goes in one of the five cast slots, fires from the cast keys and the radial like any technique, and shows on the Equip tab of the [skill screen](Skills.md) while the curio is worn.
+A worn [ring](Accessories.md#ring) takes attunements on its **stone**, and a [bangle](Accessories.md#bangle) on its **inlay**. Most attunements, on either side, grant a **cast** while the curio is worn: the ring an aimed cast, fired at the creature or block you look at, the bangle a burst round you. [Ring and bangle casts](Accessories.md#ring-and-bangle-casts) lists what each does. If the stone holds several attunements, only the highest level one grants a cast. The cast goes in one of the five cast slots, fires from the cast keys and the radial like any technique, and shows on the Equip tab of the [skill screen](Skills.md) while the curio is worn.
 
-| Attunement | Ring | Bangle |
-| --- | --- | --- |
-| Heat | Heat Dart: sets a creature alight, or a block where fire can stand | Flame Ring: everything near burns |
-| Cold | Frost Lance: stacks freezing on a creature, freezes water or cools lava | Frost Ring: everything near chills and nearby fires go out |
-| Rile | Rile: speeds a creature | Rile All: speeds you and everything near, foes too |
-| Lull | Lull: slows and calms a creature | Lull All: slows and calms everything near |
-| Gleam | Gleam: a creature glows and shows through walls | Flash: dazzles what faces you |
-| Shade | Shade: blinds a creature briefly | Veil of Shadow: in low light, hostiles lose you |
-| Tide | Water Jet: douses a creature and hurts what water hurts | Drench: douses everything near and hurts what water hurts |
-| Sponge | Drink: drinks a few blocks of the water you aim at | Drink Deep: drinks the water around you |
-
-A cast costs experience: the stone's own experience store pays first if its material has one, then yours. A higher level and a bigger stone cost more. Each cast also wears the curio, less on a wider band. Nothing is paid when the effect finds nothing to act on.
+A cast costs experience: the stone's own experience store pays first if its material has one, then yours. A higher level and a bigger stone cost more. With [Iron's Spells 'n Spellbooks](Mod_Irons_Spells_n_Spellbooks.md#casts-paid-in-mana) or [Ars Nouveau](Mod_Ars_Nouveau.md#casts-paid-in-mana) installed, what the stone's store does not cover is paid in mana. Each cast also wears the curio, less on a wider band. Nothing is paid when the effect finds nothing to act on.
 
 After a cast the technique rearms after a cooldown that grows with its cost. Several worn curios granting the same cast are charges: each use spends one, and the cooldown starts when the last is spent. A partly spent pool refills after 30 seconds unused.
 

@@ -19,6 +19,24 @@
     },
     "bangle_inlay": {
       "kind": "cast_ward_zephyr_mirror"
+    },
+    "charm_body": {
+      "kind": "cast_ward_zephyr_mirror"
+    },
+    "bead_1": {
+      "kind": "cast_ward_zephyr_mirror"
+    },
+    "bead_2": {
+      "kind": "cast_ward_zephyr_mirror"
+    },
+    "bead_3": {
+      "kind": "cast_ward_zephyr_mirror"
+    },
+    "bead_4": {
+      "kind": "cast_ward_zephyr_mirror"
+    },
+    "bead_5": {
+      "kind": "cast_ward_zephyr_mirror"
     }
   },
   "variant_of": "feedback:ward"

@@ -73,3 +73,7 @@ A found Misery, Boreal Blade or Legionnaire Flamberge converts to a modular swor
 - **Gale:** hold use for a moment and let go to throw Iron's spear, which hits with the weapon's attack damage. The weapon stays in your hand, takes 1 wear and rests 10 seconds before the next throw.
 - **Immolate:** while the chest piece is worn, your Iron's fire magic adds a stack of Iron's Immolation to what it hurts.
 - The mana of a worn Tarnished Crown and a worn Infernal Sorcerer chest piece adds up.
+
+## Casts paid in mana
+
+A ring or bangle [cast](Accessories.md#ring-and-bangle-casts) can be paid in Iron's mana instead of the wearer's experience. The stone's own experience store pays first. For the rest the cast takes 10 mana per point of experience it would cost, when the pool holds that much; a wearer short of mana pays in experience. With Ars Nouveau installed as well, the mana comes from the pool [Ars 'n Spells](Mod_Ars_n_Spells.md) prefers. The server setting `useMana` in `feedback-jewels.toml` switches this on or off, and `manaPerExperience` sets the rate.

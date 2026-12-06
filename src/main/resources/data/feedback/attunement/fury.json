@@ -33,6 +33,24 @@
     },
     "bangle_inlay": {
       "kind": "cast_fury"
+    },
+    "charm_body": {
+      "kind": "cast_fury"
+    },
+    "bead_1": {
+      "kind": "cast_fury"
+    },
+    "bead_2": {
+      "kind": "cast_fury"
+    },
+    "bead_3": {
+      "kind": "cast_fury"
+    },
+    "bead_4": {
+      "kind": "cast_fury"
+    },
+    "bead_5": {
+      "kind": "cast_fury"
     }
   },
   "books": [
@@ -68,6 +86,24 @@
       "kind": "cast_fury_mirror"
     },
     "bangle_inlay": {
+      "kind": "cast_fury_mirror"
+    },
+    "charm_body": {
+      "kind": "cast_fury_mirror"
+    },
+    "bead_1": {
+      "kind": "cast_fury_mirror"
+    },
+    "bead_2": {
+      "kind": "cast_fury_mirror"
+    },
+    "bead_3": {
+      "kind": "cast_fury_mirror"
+    },
+    "bead_4": {
+      "kind": "cast_fury_mirror"
+    },
+    "bead_5": {
       "kind": "cast_fury_mirror"
     }
   }

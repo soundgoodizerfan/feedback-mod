@@ -18,6 +18,24 @@
     },
     "bangle_inlay": {
       "kind": "cast_ward_moros"
+    },
+    "charm_body": {
+      "kind": "cast_ward_moros"
+    },
+    "bead_1": {
+      "kind": "cast_ward_moros"
+    },
+    "bead_2": {
+      "kind": "cast_ward_moros"
+    },
+    "bead_3": {
+      "kind": "cast_ward_moros"
+    },
+    "bead_4": {
+      "kind": "cast_ward_moros"
+    },
+    "bead_5": {
+      "kind": "cast_ward_moros"
     }
   },
   "mirror": {
@@ -34,6 +52,24 @@
       "kind": "cast_ward_moros_mirror"
     },
     "bangle_inlay": {
+      "kind": "cast_ward_moros_mirror"
+    },
+    "charm_body": {
+      "kind": "cast_ward_moros_mirror"
+    },
+    "bead_1": {
+      "kind": "cast_ward_moros_mirror"
+    },
+    "bead_2": {
+      "kind": "cast_ward_moros_mirror"
+    },
+    "bead_3": {
+      "kind": "cast_ward_moros_mirror"
+    },
+    "bead_4": {
+      "kind": "cast_ward_moros_mirror"
+    },
+    "bead_5": {
       "kind": "cast_ward_moros_mirror"
     }
   },

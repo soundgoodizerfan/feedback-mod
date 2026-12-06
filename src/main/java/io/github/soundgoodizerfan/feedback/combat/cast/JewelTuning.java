@@ -26,6 +26,9 @@ final class JewelTuning {
 
     /** Each acting level above the first adds this share to the experience cost; a full-size stone costs this much more than the least. */
     static final float XP_PER_LEVEL = 0.25f, XP_SIZE_SPREAD = 0.6f;
+    /** Share of a cast's experience each bead rider adds, the acting level cap of a rider, and the strand's wear per cast it rides. */
+    static final float RIDER_XP = 0.25f;
+    static final int RIDER_LEVEL_MOST = 2, RIDER_WEAR = 1;
     /** Ticks a partly spent pool of charges waits unused before it refills. */
     static final int POOL_REFILL_TICKS = 600;
     /** How far a ring's aim reaches, in blocks, and the share of the look a creature must lie within. */
