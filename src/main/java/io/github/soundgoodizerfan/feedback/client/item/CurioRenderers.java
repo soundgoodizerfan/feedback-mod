@@ -9,7 +9,6 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.gear.CombatGear;
-import io.github.soundgoodizerfan.feedback.combat.gear.GearStats;
 import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
 import io.github.soundgoodizerfan.feedback.combat.punch.PunchTuning;
 import io.github.soundgoodizerfan.feedback.modular.type.MaterialColors;
@@ -87,7 +86,6 @@ public final class CurioRenderers {
         event.enqueueWork(() -> {
             for (var curio : io.github.soundgoodizerfan.feedback.registry.FModular.CURIOS)
                 reg(curio.get(), curio.getId().getPath().equals("bracer") ? Bracer::new : ModularCurioRenderer::new);
-            reg(FItems.DEFLECTOR_BRACER.get(), () -> new Worn(Limb.LEFT_ARM, () -> box(-2.3f, 5f, -3.2f, 6.6f, 4f, 6.4f)));
             reg(io.github.soundgoodizerfan.feedback.registry.FModular.GLOVE.get(), Gloves::new);
             reg(io.github.soundgoodizerfan.feedback.registry.FModular.RESPIRATOR.get(), Mask::new);
             reg(io.github.soundgoodizerfan.feedback.registry.FModular.BACKPACK.get(), Packs::new);
@@ -133,33 +131,6 @@ public final class CurioRenderers {
         VertexConsumer vc = buffer.getBuffer(RenderType.entityCutoutNoCull(texture));
         box.render(pose, vc, light, OverlayTexture.NO_OVERLAY, 0xFF000000 | rgb);
         pose.popPose();
-    }
-
-    private static final class Worn implements ICurioRenderer {
-        private final Limb limb;
-        private final Supplier<ModelPart> boxSupplier;
-        private ModelPart box;
-
-        Worn(Limb limb, Supplier<ModelPart> box) {
-            this.limb = limb;
-            this.boxSupplier = box;
-        }
-
-        @Override
-        public <T extends LivingEntity, M extends EntityModel<T>> void render(ItemStack stack, SlotContext slot, PoseStack pose,
-                RenderLayerParent<T, M> parent, MultiBufferSource buffer, int light, float limbSwing, float limbSwingAmount,
-                float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-            if (!(parent.getModel() instanceof HumanoidModel<?> m))
-                return;
-            if (box == null)
-                box = boxSupplier.get();
-            ModelPart part = switch (limb) {
-                case LEFT_ARM -> m.leftArm;
-                case BODY -> m.body;
-            };
-            GearStats g = stack.get(FDataComponents.GEAR.get());
-            draw(box, part, pose, buffer, light, g == null ? 0xC0C0C0 : MaterialColors.of(g.shell()));
-        }
     }
 
     private static final ResourceLocation SKIN = Feedback.id("textures/entity/feedbacker_skin.png");

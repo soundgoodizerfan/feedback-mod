@@ -3,7 +3,6 @@
 package io.github.soundgoodizerfan.feedback.registry;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
-import io.github.soundgoodizerfan.feedback.combat.gear.GearStats;
 import io.github.soundgoodizerfan.feedback.core.unit.VoltageBand;
 import io.github.soundgoodizerfan.feedback.machine.cable.CableGauge;
 import io.github.soundgoodizerfan.feedback.machine.cable.CableItem;
@@ -366,9 +365,6 @@ public class FCreativeTabs {
         for (var core : List.of(FWeapons.SOURCE_TUNER, FWeapons.FIELD_MANIPULATOR, FWeapons.SOUL_CHANNELER))
             if (!io.github.soundgoodizerfan.feedback.compat.Interop.hidden(core.get()))
                 out.accept(core.get());
-        ItemStack deflector = new ItemStack(FItems.DEFLECTOR_BRACER.get());
-        deflector.set(FDataComponents.GEAR.get(), new GearStats(Feedback.id("lead"), Feedback.id("leather"), 0f, 0.2f));
-        out.accept(deflector);
         // Ammunition, simple to advanced: the empty magazine, a loaded one, a round, a shotgun shell.
         out.accept(new ItemStack(FWeapons.MAGAZINE_ITEM.get()));
         ItemStack loaded = new ItemStack(FWeapons.MAGAZINE_ITEM.get());

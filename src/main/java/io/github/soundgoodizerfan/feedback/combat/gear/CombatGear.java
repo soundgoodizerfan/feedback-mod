@@ -74,11 +74,6 @@ public final class CombatGear {
                 fume = Math.max(fume, f.get(Fig.FUME_CUT));
                 glare = Math.max(glare, f.get(Fig.GLARE_CUT));
             }
-            GearStats g = stack.get(FDataComponents.GEAR.get());
-            if (g == null)
-                continue;
-            window += g.window();
-            joint += g.joint();
         }
         return new Figures(Math.min(window, GearTuning.MAX_WINDOW), Math.min(joint, GearTuning.MAX_JOINT),
                 Math.min(distance, GearTuning.MAX_ROLL_DISTANCE),
@@ -142,7 +137,7 @@ public final class CombatGear {
     private static List<ItemStack> worn(LivingEntity who) {
         List<ItemStack> out = new ArrayList<>(4);
         CuriosApi.getCuriosInventory(who).ifPresent(inv ->
-                inv.findCurios(s -> s.has(FDataComponents.GEAR.get()) || s.has(FDataComponents.GRANTS.get()) || s.getItem() instanceof ModularGlove
+                inv.findCurios(s -> s.has(FDataComponents.GRANTS.get()) || s.getItem() instanceof ModularGlove
                         || s.getItem() instanceof ModularCurio)
                         .forEach(r -> out.add(r.stack())));
         return out;

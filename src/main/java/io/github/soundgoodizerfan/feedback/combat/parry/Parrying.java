@@ -78,7 +78,7 @@ public final class Parrying {
             hand = io.github.soundgoodizerfan.feedback.combat.punch.Punching.hand(player); // the left arm, where the gauntlet is worn
             io.github.soundgoodizerfan.feedback.weapon.HeatPellets.punch(player); // or the wielder's own slow heat pellets
         } else if (!MagicDeflection.worn(player).isEmpty()) {
-            window = MagicDeflection.window(MagicDeflection.worn(player)) + CombatGear.of(player).windowTicks();
+            window = ParryTuning.DEFLECT_WINDOW_MAX + CombatGear.of(player).windowTicks();
             recovery = ParryTuning.DEFLECT_RECOVERY;
             hand = io.github.soundgoodizerfan.feedback.combat.punch.Punching.hand(player);
         } else
@@ -241,6 +241,16 @@ public final class Parrying {
         Entity direct = source.getDirectEntity();
         Vec3 from = direct != null ? direct.position() : source.getSourcePosition();
         if (from == null || !inCone(defender, from, ParryTuning.DEFLECT_CONE_DEG))
+            return false;
+        // The press opened the full window; this spell is turned only if it lands inside the share this shell gives its element side.
+        int pad = defender instanceof ServerPlayer p ? Mth.clamp(p.connection.latency() / 50, 0, ParryTuning.PING_CAP) : 0;
+        int gear = CombatGear.of(defender).windowTicks();
+        int full = ParryTuning.DEFLECT_WINDOW_MAX + gear + pad;
+        int allowed = MagicDeflection.allowed(bracer, source);
+        int elapsed = full - CombatState.of(defender).ticksLeft();
+        Feedback.LOGGER.debug("deflect: {} elapsed {} of allowed {} (share {})", source.getMsgId(), elapsed, allowed + gear + pad,
+                MagicDeflection.share(bracer, source));
+        if (allowed <= 0 || elapsed >= allowed + gear + pad)
             return false;
         event.setCanceled(true);
         CombatState.set(defender, new CombatState(CombatPhase.IDLE, 0, 0, CombatState.of(defender).iFrames()));

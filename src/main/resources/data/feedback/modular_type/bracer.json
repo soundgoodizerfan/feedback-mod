@@ -81,6 +81,16 @@
               "joint": 1.5,
               "armour": 0.4
             }
+          },
+          {
+            "name": "deflector",
+            "cells": 4,
+            "params": {
+              "window": 0,
+              "joint": 0.3,
+              "armour": 0,
+              "deflect": 1
+            }
           }
         ]
       },
