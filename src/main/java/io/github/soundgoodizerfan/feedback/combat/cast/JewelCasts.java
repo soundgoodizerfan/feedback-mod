@@ -91,7 +91,7 @@ public final class JewelCasts {
         return best == null ? List.of() : List.of(Feedback.id(parseKind(best.kind(), delivery.equals("bangle")).id()));
     }
 
-    private static Spec parseKind(String kind, boolean burst) {
+    static Spec parseKind(String kind, boolean burst) {
         String body = kind.substring("cast_".length());
         boolean mirror = body.endsWith("_mirror");
         Spec spec = new Spec(mirror ? body.substring(0, body.length() - "_mirror".length()) : body, mirror, burst);
@@ -140,8 +140,15 @@ public final class JewelCasts {
     /** What a cast key does: pays, fires the effect from the next curio in turn, wears it, spends a charge. True if it happened. */
     private static boolean act(ServerPlayer p, String id) {
         Spec spec = parse(id);
-        List<ItemStack> curios = granting(p, id);
-        JewelEffects.Effect effect = spec == null ? null : JewelEffects.get(spec.effect(), spec.mirror());
+        return spec != null && fire(p, id, spec, granting(p, id));
+    }
+
+    /**
+     * The core of a cast, from a key ({@link #act}) or a charm's trigger ({@link JewelCharms}): {@code curios} are the whole worn curios that share
+     * {@code id}'s pool, taken in turn. Pays, acts, lets the worn bead strands ride along ({@link JewelRiders}), wears, and spends a charge.
+     */
+    static boolean fire(ServerPlayer p, String id, Spec spec, List<ItemStack> curios) {
+        JewelEffects.Effect effect = JewelEffects.get(spec.effect(), spec.mirror());
         if (effect == null || curios.isEmpty() || !ready(p, id))
             return false;
         Map<String, Pool> mine = POOLS.computeIfAbsent(p.getUUID(), k -> new HashMap<>());
@@ -149,8 +156,9 @@ public final class JewelCasts {
         ItemStack stack = curios.get(pool.next() % curios.size());
         ModularDesign design = ModularStacks.design(stack);
         ModularType type = design == null ? null : ModularTypes.known(design.type());
-        ModularDesign.Part stone = type == null ? null : design.part("G");
-        ModularType.Role stoneRole = type == null ? null : type.roles().get("G");
+        boolean charm = design != null && design.type().getPath().equals("charm");
+        ModularDesign.Part stone = type == null ? null : design.part(charm ? "B" : "G");
+        ModularType.Role stoneRole = type == null ? null : type.roles().get(charm ? "B" : "G");
         if (stone == null || stoneRole == null)
             return false;
         int level = 0;
@@ -160,11 +168,12 @@ public final class JewelCasts {
         if (level <= 0)
             return false;
         float size = stoneRole.axis(stone, "stone_size");
-        ModularType.Role band = type.roles().get("B");
+        ModularType.Role band = charm ? null : type.roles().get("B");
         float width = band == null ? 3f : Math.max(1f, band.axis(design.part("B"), design.type().getPath().equals("ring") ? "ring_width" : "thickness"));
         float spread = Math.max(0f, Math.min(1f, (size - 2f) / 18f));
+        List<JewelRiders.Rider> riders = JewelRiders.worn(p);
         int xp = Math.max(1, Math.round(effect.tier().xp * (1f + JewelTuning.XP_PER_LEVEL * (level - 1))
-                * (1f - JewelTuning.XP_SIZE_SPREAD / 2f + JewelTuning.XP_SIZE_SPREAD * spread)));
+                * (1f - JewelTuning.XP_SIZE_SPREAD / 2f + JewelTuning.XP_SIZE_SPREAD * spread) * (1f + JewelTuning.RIDER_XP * riders.size())));
         int fromStone = Math.min(ReservoirKinds.stored(stack), xp);
         int rest = xp - fromStone;
         // what the stone's own store does not cover: mana of the preferred pool when the config allows and it holds enough, else the wearer's experience
@@ -178,6 +187,7 @@ public final class JewelCasts {
             Feedback.LOGGER.debug("jewel cast {}: nothing to act on", id);
             return false;
         }
+        JewelRiders.ride(p, riders, spec.burst(), spread);
         ReservoirKinds.take(stack, fromStone);
         if (byMana)
             JewelMana.spend(p, mana, true);

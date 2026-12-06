@@ -43,6 +43,24 @@
     },
     "bangle_inlay": {
       "kind": "cast_gauge"
+    },
+    "charm_body": {
+      "kind": "cast_gauge"
+    },
+    "bead_1": {
+      "kind": "cast_gauge"
+    },
+    "bead_2": {
+      "kind": "cast_gauge"
+    },
+    "bead_3": {
+      "kind": "cast_gauge"
+    },
+    "bead_4": {
+      "kind": "cast_gauge"
+    },
+    "bead_5": {
+      "kind": "cast_gauge"
     }
   }
 }

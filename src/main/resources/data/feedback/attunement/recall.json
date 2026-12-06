@@ -148,6 +148,24 @@
     },
     "bangle_inlay": {
       "kind": "cast_recall"
+    },
+    "charm_body": {
+      "kind": "cast_recall"
+    },
+    "bead_1": {
+      "kind": "cast_recall"
+    },
+    "bead_2": {
+      "kind": "cast_recall"
+    },
+    "bead_3": {
+      "kind": "cast_recall"
+    },
+    "bead_4": {
+      "kind": "cast_recall"
+    },
+    "bead_5": {
+      "kind": "cast_recall"
     }
   },
   "mirror": {
@@ -326,6 +344,24 @@
       "kind": "cast_recall_mirror"
     },
     "bangle_inlay": {
+      "kind": "cast_recall_mirror"
+    },
+    "charm_body": {
+      "kind": "cast_recall_mirror"
+    },
+    "bead_1": {
+      "kind": "cast_recall_mirror"
+    },
+    "bead_2": {
+      "kind": "cast_recall_mirror"
+    },
+    "bead_3": {
+      "kind": "cast_recall_mirror"
+    },
+    "bead_4": {
+      "kind": "cast_recall_mirror"
+    },
+    "bead_5": {
       "kind": "cast_recall_mirror"
     }
   },

@@ -77,3 +77,7 @@ A blow with a scribed modular weapon in the main hand casts its spell on the tar
 - A Feedback armor piece with a part made of **Magebloom Fiber** counts as Ars's own armor. It gives the max mana and mana regeneration of its tier, and its perks work while worn. The sorcerer, arcanist and battlemage pieces convert to modular armor in Magebloom Fiber and keep their perks.
 - Right-clicking a Potion Jar with a Feedback bottle pours its one effect in as the matching vanilla potion and returns a glass bottle.
 - Source Gem, Sourcestone, Archwood, Magebloom Fiber and the Wilden Horn, Spike and Wing count as materials. Ars's spell damage counts as magic, so the [deflector bracer shell](Accessories.md#deflector-shell) turns it.
+
+## Casts paid in mana
+
+A ring or bangle [cast](Accessories.md#ring-and-bangle-casts) can be paid in Ars Nouveau mana instead of the wearer's experience. The stone's own experience store pays first. For the rest the cast takes 10 mana per point of experience it would cost, when the pool holds that much; a wearer short of mana pays in experience. With Iron's Spells 'n Spellbooks installed as well, [Ars 'n Spells](Mod_Ars_n_Spells.md) decides the pool: in its Ars-primary mode the cast bills Ars Nouveau, in every other mode Iron's. The server setting `useMana` in `feedback-jewels.toml` switches this on or off, and `manaPerExperience` sets the rate.
