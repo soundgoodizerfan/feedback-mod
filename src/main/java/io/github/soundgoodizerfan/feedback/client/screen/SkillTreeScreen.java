@@ -468,10 +468,21 @@ public class SkillTreeScreen extends Screen {
 
     /**
      * Where the loadout's orbs sit, in screen pixels: the keys ({@code "#0"} on) in a row, then the techniques in
-     * centred rows. shortcut: no scroll, so a player owning more techniques than fit the window loses the last rows off
-     * the bottom; add a by-pixel scroll when that happens.
+     * centred rows, scrolled by pixel (wheel or drag) when more rows are owned than fit.
      */
     private Map<String, int[]> equipSpots() {
+        return equipSpots(equipScroll.px());
+    }
+
+    /** The loadout's scroll, by pixel: the techniques glide under the cast keys when there are more rows than fit. */
+    private final GuiStyle.Scroll equipScroll = new GuiStyle.Scroll();
+
+    /** Where the technique rows may show: below the keys' labels, above the plate. {top, bottom} in screen pixels. */
+    private int[] equipClip() {
+        return new int[]{STRIP_H + 30 + 56, height - INFO_H};
+    }
+
+    private Map<String, int[]> equipSpots(int scroll) {
         Map<String, int[]> at = new LinkedHashMap<>();
         int keys = CastState.of(minecraft.player).slots().size(), top = STRIP_H + 30;
         for (int i = 0; i < keys; i++)
@@ -481,9 +492,11 @@ public class SkillTreeScreen extends Screen {
         io.github.soundgoodizerfan.feedback.combat.cast.JewelCasts.owned(minecraft.player).stream()
                 .filter(id -> Casts.find(id) != null).forEach(have::add);
         int cols = Math.max(1, Math.min(have.size(), (width - 40) / EQUIP_CELL));
+        int rows = (have.size() + cols - 1) / cols;
+        equipScroll.setMax(Math.max(0, top + 84 + (rows - 1) * 56 + R + 30 - (height - INFO_H)));
         for (int k = 0; k < have.size(); k++) {
             int row = k / cols, inRow = Math.min(cols, have.size() - row * cols);
-            at.put(have.get(k), new int[]{width / 2 + Math.round((k % cols - (inRow - 1) / 2f) * EQUIP_CELL), top + 84 + row * 56});
+            at.put(have.get(k), new int[]{width / 2 + Math.round((k % cols - (inRow - 1) / 2f) * EQUIP_CELL), top + 84 + row * 56 - scroll});
         }
         return at;
     }
@@ -493,6 +506,8 @@ public class SkillTreeScreen extends Screen {
             return null;
         for (var e : equipSpots().entrySet()) {
             int[] p = e.getValue();
+            if (!e.getKey().startsWith("#") && (my < equipClip()[0] || my > equipClip()[1]))
+                continue;
             if (Math.abs(mx - p[0]) <= EQUIP_CELL / 2 - 4 && my >= p[1] - R - 2 && my <= p[1] + R + (e.getKey().startsWith("#") ? 24 : 14))
                 return e.getKey();
         }
@@ -875,8 +890,18 @@ public class SkillTreeScreen extends Screen {
     private void loadout(GuiGraphics g, int mouseX, int mouseY, float beat) {
         var slots = CastState.of(minecraft.player).slots();
         String over = opening.settled() ? equipAt(mouseX, mouseY) : null;
-        for (var e : equipSpots().entrySet()) {
+        equipScroll.update();
+        int[] clip = equipClip();
+        boolean techniques = false;
+        for (int pass = 0; pass < 2; pass++) {
+            if (pass == 1) {
+                g.enableScissor(0, clip[0], width, clip[1]);
+                techniques = true;
+            }
+            for (var e : equipSpots().entrySet()) {
             String k = e.getKey();
+            if (k.startsWith("#") == techniques)
+                continue;
             int[] p = e.getValue();
             if (k.startsWith("#")) {
                 int i = Integer.parseInt(k.substring(1));
@@ -886,7 +911,11 @@ public class SkillTreeScreen extends Screen {
                         !move.isEmpty() && move.equals(picked), k.equals(over), beat);
             } else
                 castOrb(g, p[0], p[1], R, k, Component.literal(moveName(k)), null, slots.contains(k), k.equals(picked), k.equals(over), beat);
+            }
         }
+        g.disableScissor();
+        int total = clip[1] - clip[0] + Math.round(equipScroll.max());
+        SKIN.scrollbar(g, width - 8, clip[0], clip[1] - clip[0], total, clip[1] - clip[0], equipScroll.px());
     }
 
     /** One loadout orb in screen pixels, built like a tree node: halo, ring, the technique's icon, and its labels beneath. */
@@ -1063,6 +1092,13 @@ public class SkillTreeScreen extends Screen {
 
     @Override
     public boolean mouseDragged(double mouseX, double mouseY, int button, double dx, double dy) {
+        if (dragging && equip) {
+            if (dragMoved || Math.abs(dx) + Math.abs(dy) > 1) {
+                dragMoved = true;
+                equipScroll.snap(equipScroll.target() - (float) dy);
+            }
+            return true;
+        }
         if (!dragging || equip)
             return super.mouseDragged(mouseX, mouseY, button, dx, dy);
         if (dragMoved || Math.abs(dx) + Math.abs(dy) > 1) {
@@ -1096,7 +1132,13 @@ public class SkillTreeScreen extends Screen {
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
         if (tree() == null && !equip)
             return false;
-        if (equip || !inView(mouseX, mouseY))
+        if (equip) {
+            if (!inView(mouseX, mouseY))
+                return false;
+            equipScroll.by((float) -scrollY * 56f);
+            return true;
+        }
+        if (!inView(mouseX, mouseY))
             return false;
         double fx0 = toCanvasX(mouseX), fy0 = toCanvasY(mouseY);
         zoom = Mth.clamp(zoom * Math.pow(ZOOM_STEP, scrollY), MIN_ZOOM, MAX_ZOOM);
