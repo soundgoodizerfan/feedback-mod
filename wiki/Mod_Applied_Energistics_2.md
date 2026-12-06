@@ -7,7 +7,7 @@
 | **Certus Quartz** | A quartz-like piezo crystal | ehv | 1.0 |
 | **Fluix** | A weaker mixed crystal | hv | 0.7 |
 
-Certus Quartz and Fluix crystals and dusts count as their material. Their blocks, buds and ores do not. Using one opens the material's stats card in JEI, whose item box lists it.
+Certus Quartz and Fluix crystals and dusts count as their material. Their blocks, buds and ores do not. Using one opens the material's cards in JEI, whose item box lists it.
 
 AE2's fluid cells hold Feedback's fluids and gases.
 

@@ -49,7 +49,7 @@ Any food from another mod (an item that is edible and is not from Minecraft or F
 
 [Cataclysm](Mod_Cataclysm.md), [Born in Chaos](Mod_Born_in_Chaos.md), [Thaumic Bases](Mod_Thaumic_Bases.md), [Deeper and Darker](Mod_Deeper_and_Darker.md) and [Aether](Mod_Aether.md) each bring materials that exist only with that mod installed.
 
-- The mod's own ingots, nuggets, blocks, plates, gems and dusts of a material, where it has them, count as that material in every process. Using one opens the material's stats card in JEI, whose item box lists it.
+- The mod's own ingots, nuggets, blocks, plates, gems and dusts of a material, where it has them, count as that material in every process. Using one opens the material's cards in JEI, whose item box lists it.
 - Feedback adds other forms of the material. Each metal gets the [forms](Metals.md#forms) the mod lacks, such as wire, rods and machined parts.
 - Black Steel, Thauminite and Resonarium gear from these mods (swords, pickaxes, axes, shovels, hoes, helmets, chestplates, leggings and boots) is converted on the spot into the modular item of that kind in that material, like vanilla tools (see [Old vanilla tools](Tools_and_Weapons.md#old-vanilla-tools)). Other mods' recipes that ask for one of these items accept the converted item.
 - A [perk](Material_Perks.md) listed for a material comes with any weapon part made of it.

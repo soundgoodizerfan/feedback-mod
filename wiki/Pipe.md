@@ -28,7 +28,7 @@ A run held over **5 Pu** can burst, the same way a [Boiler](Boiler.md#pressure) 
 
 ## Corrosion
 
-A corrosive fluid (an acid such as [nitric acid](Chemicals.md#nitric-acid) or [sulfuric acid](Chemicals.md#acids), or a base such as [lye](Chemicals.md#lye)) eats at a pipe whose material resists it poorly. About every 5 seconds one pipe of the run is checked; the poorer the material's resistance (below 0.9), the likelier that pipe is eaten through. The pipe breaks away and the run's fluid is lost with it, so the damage shows and the gap can be patched. Pipes of a material with resistance 0.9 or higher are safe, as is a run with no corrosive fluid. A material's corrosion resistance is in JEI's Material Stats.
+A corrosive fluid (an acid such as [nitric acid](Chemicals.md#nitric-acid) or [sulfuric acid](Chemicals.md#acids), or a base such as [lye](Chemicals.md#lye)) eats at a pipe whose material resists it poorly. About every 5 seconds one pipe of the run is checked; the poorer the material's resistance (below 0.9), the likelier that pipe is eaten through. The pipe breaks away and the run's fluid is lost with it, so the damage shows and the gap can be patched. Pipes of a material with resistance 0.9 or higher are safe, as is a run with no corrosive fluid. A material's corrosion resistance is on the *Material: Chemical* tab in JEI.
 
 ## Notes
 

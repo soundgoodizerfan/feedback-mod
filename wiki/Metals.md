@@ -24,7 +24,7 @@ Sorted by the age each belongs to, then by how a player meets them ([ages](Ages.
 | [Titanium](Titanium.md) | Alloy | Light, strong and corrosion-proof; stores hydrogen. |
 | [Tungsten](Tungsten.md) | Alloy | The highest melting point; plasma heads and carbide. |
 
-Each page's figures are those of JEI's *Material Stats* page. **Hardness** and **yield strength** are in St and decide what shapes the metal; **density** is Mu per mB; **melting point** is in Tu; **expansion** is the millionths of its length it gains per Tu; **conductivity** is read against copper's 1; **corrosion resistance** runs from 0 to 1 and higher is better. See [what the figures do](Materials.md#what-the-figures-do).
+Each page's figures are those on JEI's *Material* tabs (hardness, yield strength and density under *Mechanical*; melting point and expansion under *Thermal*; corrosion resistance under *Chemical*; conductivity under *Electrical*). **Hardness** and **yield strength** are in St and decide what shapes the metal; **density** is Mu per mB; **melting point** is in Tu; **expansion** is the millionths of its length it gains per Tu; **conductivity** is read against copper's 1; **corrosion resistance** runs from 0 to 1 and higher is better. See [what the figures do](Materials.md#what-the-figures-do).
 
 ## Every metal
 
