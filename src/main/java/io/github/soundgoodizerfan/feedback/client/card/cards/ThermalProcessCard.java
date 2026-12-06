@@ -41,6 +41,11 @@ public record ThermalProcessCard(ThermalProcess recipe) implements CardView {
     }
 
     @Override
+    public List<Component> tooltipAt(int mouseX, int mouseY) {
+        return ThermalCard.tooltipAt(recipe, io.github.soundgoodizerfan.feedback.client.card.CardDisplay.slots(this), mouseX, mouseY);
+    }
+
+    @Override
     public void draw(GuiGraphics graphics, int mouseX, int mouseY) {
         ThermalCard.draw(recipe, io.github.soundgoodizerfan.feedback.client.card.CardDisplay.slots(this), graphics);
     }

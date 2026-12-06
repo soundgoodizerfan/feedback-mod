@@ -21,11 +21,11 @@ public record CardChip(Glyph glyph, int x, int y, String text, String unit, List
     /** The glyph set; the order is the order of the cells in {@code textures/gui/card_chips.png} (8 to a row). */
     public enum Glyph {
         THERMOMETER, CLOCK, HAMMER, AXE, SAW, FILE, DRILL, BOOK, BLUEPRINT, FLAME, SNOWFLAKE, ANVIL, WRENCH, SOLDERING_IRON, GAUGE, WEIGHT,
-        COIN, STAR, LOCK, CELL, OPTIONAL, TABLE, MAGNET, BULLET
+        COIN, STAR, LOCK, CELL, OPTIONAL, TABLE, MAGNET, BULLET, XP, CHEST, SKULL, DROP, LEAF, FLASK, SPARK, EYE, GLOBE
     }
 
     private static final ResourceLocation ATLAS = ResourceLocation.fromNamespaceAndPath("feedback", "textures/gui/card_chips.png");
-    private static final int SIZE = 8, COLUMNS = 8, SHEET_W = 32, SHEET_H = 12, TEXT_COLOUR = 0xFF262626;
+    private static final int SIZE = 8, COLUMNS = 8, SHEET_W = 32, SHEET_H = 20, TEXT_COLOUR = 0xFF262626;
 
     /** A glyph then a value (and its unit): {@code prefix(Glyph.THERMOMETER, 1, 20, "217-280", "Tu", hover, unitHover)}. */
     public static CardChip prefix(Glyph glyph, int x, int y, String text, String unit, List<Component> hover, List<Component> unitHover) {

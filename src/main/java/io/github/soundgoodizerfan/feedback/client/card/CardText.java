@@ -17,6 +17,14 @@ public final class CardText {
     /** The height of one wrapped line. */
     public static final int LINE = 10;
 
+    /** A right-pointing arrow {@code length} pixels long whose shaft is on row {@code y}. */
+    public static void arrow(GuiGraphics graphics, int x, int y, int length) {
+        graphics.fill(x, y, x + length, y + 1, 0xFF262626);
+        graphics.fill(x + length - 3, y - 2, x + length - 2, y + 3, 0xFF262626);
+        graphics.fill(x + length - 2, y - 1, x + length - 1, y + 2, 0xFF262626);
+        graphics.fill(x + length - 1, y, x + length, y + 1, 0xFF262626);
+    }
+
     /** A card's heading on one line, drawn smaller when its words are wider than {@code width}. */
     public static void title(GuiGraphics graphics, Font font, String text, int x, int y, int width, int colour) {
         float scale = Math.min(1f, width / (float) Math.max(1, font.width(text)));
