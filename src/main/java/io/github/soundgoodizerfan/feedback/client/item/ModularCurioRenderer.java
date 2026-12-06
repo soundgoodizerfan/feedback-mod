@@ -62,7 +62,7 @@ final class ModularCurioRenderer implements ICurioRenderer {
         if (type == null)
             return;
         if (CurioGeo.draws(design.type())) {
-            CurioGeo.render(design, type, slot.entity(), m, pose, buffer, light);
+            CurioGeo.render(design, type, slot.entity(), m, pose, buffer, light, partialTicks);
             return;
         }
         for (Box box : boxes(design, type, slot.index() % 2 == 0)) {
@@ -141,29 +141,6 @@ final class ModularCurioRenderer implements ICurioRenderer {
                 }
                 out.add(new Box(Limb.BODY, "H", -3.5f, 0f, -3.1f, 1f, 8f, 0.2f));
                 out.add(new Box(Limb.BODY, "H", 2.5f, 0f, -3.1f, 1f, 8f, 0.2f));
-            }
-            case "cloak" -> {
-                float len = role.axis(main, "cloak_length") / 5.5f;
-                float w = 6f + role.axis(main, "flare") / 24f;
-                switch (shape) {
-                    case "full_cloak" -> {
-                        out.add(new Box(Limb.BODY, key, -w / 2f, -0.3f, 3.6f, w, len, 0.5f));
-                        out.add(new Box(Limb.BODY, key, -w / 2f - 0.5f, -0.3f, -1f, 0.5f, len, 4.6f));
-                        out.add(new Box(Limb.BODY, key, w / 2f, -0.3f, -1f, 0.5f, len, 4.6f));
-                    }
-                    case "half_cape" -> out.add(new Box(Limb.BODY, key, 0f, -0.3f, 3.6f, w / 2f, len * 0.7f, 0.5f));
-                    case "split_cape" -> {
-                        out.add(new Box(Limb.BODY, key, -w / 2f, -0.3f, 3.6f, w / 2f - 0.5f, len, 0.5f));
-                        out.add(new Box(Limb.BODY, key, 0.5f, -0.3f, 3.6f, w / 2f - 0.5f, len, 0.5f));
-                    }
-                    case "ragged_cape" -> {
-                        for (int i = 0; i < 4; i++)
-                            out.add(new Box(Limb.BODY, key, -w / 2f + i * w / 4f, -0.3f, 3.6f, w / 4f, len * (i % 2 == 0 ? 1f : 0.75f), 0.5f));
-                    }
-                    default -> out.add(new Box(Limb.BODY, key, -w / 2f, -0.3f, 3.6f, w, len, 0.5f));
-                }
-                out.add(new Box(Limb.BODY, "K", -4f, -0.2f, -3.5f, 1.5f, 1.5f, 0.6f));
-                out.add(new Box(Limb.BODY, "K", 2.5f, -0.2f, -3.5f, 1.5f, 1.5f, 0.6f));
             }
             case "scarf" -> {
                 float len = role.axis(main, "scarf_length") / 20f;

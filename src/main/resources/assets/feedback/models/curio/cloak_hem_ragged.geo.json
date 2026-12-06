@@ -1,0 +1,60 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.cloak_hem_ragged",
+    "texture_width": 64,
+    "texture_height": 128
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": []
+    },
+    {
+     "name": "drape",
+     "parent": "body",
+     "pivot": [
+      0,
+      24.0,
+      2.35
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -6.1,
+        11.0,
+        2.25
+       ],
+       "size": [
+        12.2,
+        1,
+        1.2
+       ],
+       "uv": [
+        26,
+        104
+       ],
+       "texels": [
+        12,
+        1,
+        1
+       ]
+      }
+     ],
+     "rotation": [
+      7,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

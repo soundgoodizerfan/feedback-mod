@@ -987,5 +987,380 @@
     "flower_pin"
    ]
   }
+ ],
+ "cloak": [
+  {
+   "extra": "cloak_cape",
+   "role": "C",
+   "variant": [
+    "cape"
+   ],
+   "bones": [
+    {
+     "bone": "drape",
+     "axis": "cloak_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 1.4
+    },
+    {
+     "bone": "drape",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.7,
+     "to": 1.6
+    }
+   ]
+  },
+  {
+   "extra": "cloak_half",
+   "role": "C",
+   "variant": [
+    "half_cape"
+   ],
+   "bones": [
+    {
+     "bone": "drape",
+     "axis": "cloak_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 1.4
+    },
+    {
+     "bone": "drape",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.7,
+     "to": 1.6
+    }
+   ]
+  },
+  {
+   "extra": "cloak_split",
+   "role": "C",
+   "variant": [
+    "split_cape"
+   ],
+   "bones": [
+    {
+     "bone": "drape",
+     "axis": "cloak_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 1.4
+    },
+    {
+     "bone": "drape",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.7,
+     "to": 1.6
+    }
+   ]
+  },
+  {
+   "extra": "cloak_ragged",
+   "role": "C",
+   "variant": [
+    "ragged_cape"
+   ],
+   "bones": [
+    {
+     "bone": "drape",
+     "axis": "cloak_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 1.4
+    },
+    {
+     "bone": "drape",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.7,
+     "to": 1.6
+    }
+   ]
+  },
+  {
+   "extra": "cloak_full",
+   "role": "C",
+   "variant": [
+    "full_cloak"
+   ],
+   "bones": [
+    {
+     "bone": "drape",
+     "axis": "cloak_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 1.4
+    },
+    {
+     "bone": "drape",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.7,
+     "to": 1.6
+    }
+   ]
+  },
+  {
+   "extra": "cloak_lining",
+   "role": "L",
+   "variant": [
+    "cape"
+   ],
+   "bones": [
+    {
+     "bone": "drape",
+     "axis": "cloak_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 1.4,
+     "of": "C"
+    },
+    {
+     "bone": "drape",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.7,
+     "to": 1.6,
+     "of": "C"
+    }
+   ]
+  },
+  {
+   "extra": "cloak_lining_half",
+   "role": "L",
+   "variant": [
+    "half_cape"
+   ],
+   "bones": [
+    {
+     "bone": "drape",
+     "axis": "cloak_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 1.4,
+     "of": "C"
+    },
+    {
+     "bone": "drape",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.7,
+     "to": 1.6,
+     "of": "C"
+    }
+   ]
+  },
+  {
+   "extra": "cloak_lining_split",
+   "role": "L",
+   "variant": [
+    "split_cape"
+   ],
+   "bones": [
+    {
+     "bone": "drape",
+     "axis": "cloak_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 1.4,
+     "of": "C"
+    },
+    {
+     "bone": "drape",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.7,
+     "to": 1.6,
+     "of": "C"
+    }
+   ]
+  },
+  {
+   "extra": "cloak_lining_ragged",
+   "role": "L",
+   "variant": [
+    "ragged_cape"
+   ],
+   "bones": [
+    {
+     "bone": "drape",
+     "axis": "cloak_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 1.4,
+     "of": "C"
+    },
+    {
+     "bone": "drape",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.7,
+     "to": 1.6,
+     "of": "C"
+    }
+   ]
+  },
+  {
+   "extra": "cloak_lining_full",
+   "role": "L",
+   "variant": [
+    "full_cloak"
+   ],
+   "bones": [
+    {
+     "bone": "drape",
+     "axis": "cloak_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 1.4,
+     "of": "C"
+    },
+    {
+     "bone": "drape",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.7,
+     "to": 1.6,
+     "of": "C"
+    }
+   ]
+  },
+  {
+   "extra": "cloak_clasp",
+   "role": "K"
+  },
+  {
+   "extra": "cloak_hem",
+   "role": "A",
+   "variant": [
+    "cape",
+    "split_cape"
+   ],
+   "bones": [
+    {
+     "bone": "drape",
+     "axis": "cloak_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 1.4,
+     "of": "C"
+    },
+    {
+     "bone": "drape",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.7,
+     "to": 1.6,
+     "of": "C"
+    }
+   ]
+  },
+  {
+   "extra": "cloak_hem_half",
+   "role": "A",
+   "variant": [
+    "half_cape"
+   ],
+   "bones": [
+    {
+     "bone": "drape",
+     "axis": "cloak_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 1.4,
+     "of": "C"
+    },
+    {
+     "bone": "drape",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.7,
+     "to": 1.6,
+     "of": "C"
+    }
+   ]
+  },
+  {
+   "extra": "cloak_hem_ragged",
+   "role": "A",
+   "variant": [
+    "ragged_cape"
+   ],
+   "bones": [
+    {
+     "bone": "drape",
+     "axis": "cloak_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 1.4,
+     "of": "C"
+    },
+    {
+     "bone": "drape",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.7,
+     "to": 1.6,
+     "of": "C"
+    }
+   ]
+  },
+  {
+   "extra": "cloak_hem_full",
+   "role": "A",
+   "variant": [
+    "full_cloak"
+   ],
+   "bones": [
+    {
+     "bone": "drape",
+     "axis": "cloak_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 1.4,
+     "of": "C"
+    },
+    {
+     "bone": "drape",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.7,
+     "to": 1.6,
+     "of": "C"
+    }
+   ]
+  }
  ]
 }
