@@ -39,6 +39,9 @@
     },
     "buckle": {
       "kind": "worn_blend"
+    },
+    "pendant_stone": {
+      "kind": "worn_blend"
     }
   },
   "mirror": {
@@ -76,6 +79,9 @@
       "kind": "worn_sift"
     },
     "buckle": {
+      "kind": "worn_sift"
+    },
+    "pendant_stone": {
       "kind": "worn_sift"
     }
   },

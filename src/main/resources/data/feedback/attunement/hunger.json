@@ -132,6 +132,15 @@
     },
     "die": {
       "kind": "feed"
+    },
+    "circlet_stone": {
+      "kind": "worn_reserve"
+    },
+    "mask_shell": {
+      "kind": "worn_reserve"
+    },
+    "pendant_stone": {
+      "kind": "worn_reserve"
     }
   },
   "mirror": {
@@ -263,6 +272,15 @@
     },
     "die": {
       "kind": "drain"
+    },
+    "circlet_stone": {
+      "kind": "worn_famine"
+    },
+    "mask_shell": {
+      "kind": "worn_famine"
+    },
+    "pendant_stone": {
+      "kind": "worn_famine"
     }
   },
   "offering": "specific_heat",

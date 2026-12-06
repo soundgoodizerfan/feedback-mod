@@ -126,6 +126,15 @@
     },
     "die": {
       "kind": "gamble"
+    },
+    "circlet_stone": {
+      "kind": "gamble_ward"
+    },
+    "mask_shell": {
+      "kind": "gamble_ward"
+    },
+    "pendant_stone": {
+      "kind": "gamble_ward"
     }
   },
   "mirror": {
@@ -251,6 +260,15 @@
     },
     "die": {
       "kind": "hedge"
+    },
+    "circlet_stone": {
+      "kind": "hedge_ward"
+    },
+    "mask_shell": {
+      "kind": "hedge_ward"
+    },
+    "pendant_stone": {
+      "kind": "hedge_ward"
     }
   },
   "offering": "melting_point"

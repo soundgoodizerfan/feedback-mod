@@ -15,6 +15,9 @@
     },
     "body": {
       "kind": "sponge"
+    },
+    "pendant_stone": {
+      "kind": "sponge"
     }
   },
   "mirror": {
@@ -28,6 +31,9 @@
       "kind": "fluid_shed"
     },
     "body": {
+      "kind": "fluid_shed"
+    },
+    "pendant_stone": {
       "kind": "fluid_shed"
     }
   },

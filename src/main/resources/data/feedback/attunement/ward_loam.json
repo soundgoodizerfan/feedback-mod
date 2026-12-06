@@ -10,6 +10,9 @@
     },
     "face": {
       "kind": "ward_loam"
+    },
+    "pendant_stone": {
+      "kind": "ward_loam"
     }
   },
   "variant_of": "feedback:ward"

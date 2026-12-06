@@ -161,6 +161,18 @@
     },
     "tube_plate": {
       "kind": "deaden"
+    },
+    "circlet_stone": {
+      "kind": "hop",
+      "flaw": 1
+    },
+    "mask_shell": {
+      "kind": "hop",
+      "flaw": 1
+    },
+    "pendant_stone": {
+      "kind": "hop",
+      "flaw": 1
     }
   },
   "mirror": {
@@ -322,6 +334,18 @@
     },
     "string": {
       "kind": "store"
+    },
+    "circlet_stone": {
+      "kind": "coil",
+      "flaw": 1
+    },
+    "mask_shell": {
+      "kind": "coil",
+      "flaw": 1
+    },
+    "pendant_stone": {
+      "kind": "coil",
+      "flaw": 1
     }
   },
   "offering": "lightness",

@@ -37,6 +37,9 @@ public final class CurioTuning {
     /** Spectacles: zoom added by the strongest lens of a high refractive index; the index that counts as full; glare cut of the darkest tint. */
     public static final float SPECTACLE_ZOOM = 0.8f, SPECTACLE_FULL_INDEX = 1.9f, SPECTACLE_GLARE = 0.8f;
 
+    /** The curio types whose attunements act passively while worn, at half a level (they carry the armour rows of a face piece or lining). */
+    public static final java.util.Set<String> PASSIVE_JEWELS = java.util.Set.of("pendant", "circlet", "mask");
+
     /** The most worn curios together may keep off heat and cold, shave off a fall, or cut of a fume. */
     public static final float MAX_HEAT_KEPT = 0.5f, MAX_FALL_SOFTEN = 0.25f, MAX_FUME_CUT = 0.3f;
     /** A roll's recovery may be lengthened this much by snagging gear, no more. */

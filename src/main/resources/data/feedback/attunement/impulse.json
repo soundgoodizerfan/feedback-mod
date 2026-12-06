@@ -227,6 +227,17 @@
     },
     "metacarpal": {
       "kind": "reflect"
+    },
+    "circlet_stone": {
+      "kind": "reflect",
+      "flaw": 1
+    },
+    "mask_shell": {
+      "kind": "reflect",
+      "flaw": 1
+    },
+    "pendant_stone": {
+      "kind": "reflect"
     }
   },
   "mirror": {
@@ -412,6 +423,15 @@
     },
     "wheel_rim": {
       "kind": "pull"
+    },
+    "circlet_stone": {
+      "kind": "draw_in"
+    },
+    "mask_shell": {
+      "kind": "draw_in"
+    },
+    "pendant_stone": {
+      "kind": "draw_in"
     }
   },
   "books": [

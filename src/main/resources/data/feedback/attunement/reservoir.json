@@ -211,6 +211,18 @@
     "tube_plate": {
       "kind": "spill",
       "flaw": 1
+    },
+    "circlet_stone": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "mask_shell": {
+      "kind": "spill",
+      "flaw": 1
+    },
+    "pendant_stone": {
+      "kind": "spill",
+      "flaw": 1
     }
   },
   "mirror": {
@@ -368,6 +380,15 @@
       "kind": "reserve"
     },
     "tube_plate": {
+      "kind": "reserve"
+    },
+    "circlet_stone": {
+      "kind": "reserve"
+    },
+    "mask_shell": {
+      "kind": "reserve"
+    },
+    "pendant_stone": {
       "kind": "reserve"
     }
   },

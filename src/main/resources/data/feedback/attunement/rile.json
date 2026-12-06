@@ -51,6 +51,9 @@
     },
     "buckle": {
       "kind": "worn_rile"
+    },
+    "pendant_stone": {
+      "kind": "worn_rile"
     }
   },
   "mirror": {
@@ -100,6 +103,9 @@
       "kind": "worn_lull"
     },
     "buckle": {
+      "kind": "worn_lull"
+    },
+    "pendant_stone": {
       "kind": "worn_lull"
     }
   },

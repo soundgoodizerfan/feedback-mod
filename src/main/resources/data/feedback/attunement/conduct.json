@@ -179,6 +179,18 @@
     },
     "tube_plate": {
       "kind": "rod"
+    },
+    "circlet_stone": {
+      "kind": "rod",
+      "flaw": 1
+    },
+    "mask_shell": {
+      "kind": "rod",
+      "flaw": 1
+    },
+    "pendant_stone": {
+      "kind": "rod",
+      "flaw": 1
     }
   },
   "mirror": {
@@ -352,6 +364,18 @@
     },
     "die": {
       "kind": "lightproof"
+    },
+    "circlet_stone": {
+      "kind": "shed",
+      "flaw": -1
+    },
+    "mask_shell": {
+      "kind": "shed",
+      "flaw": -1
+    },
+    "pendant_stone": {
+      "kind": "shed",
+      "flaw": -1
     }
   },
   "books": [

@@ -21,6 +21,9 @@
     },
     "lining": {
       "kind": "rigid"
+    },
+    "pendant_stone": {
+      "kind": "rigid"
     }
   },
   "mirror": {
@@ -40,6 +43,9 @@
       "kind": "pliant"
     },
     "lining": {
+      "kind": "pliant"
+    },
+    "pendant_stone": {
       "kind": "pliant"
     }
   },

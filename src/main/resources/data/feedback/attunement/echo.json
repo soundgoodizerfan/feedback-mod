@@ -129,6 +129,15 @@
     },
     "die": {
       "kind": "echo_blow"
+    },
+    "circlet_stone": {
+      "kind": "echo_hit"
+    },
+    "mask_shell": {
+      "kind": "echo_hit"
+    },
+    "pendant_stone": {
+      "kind": "echo_hit"
     }
   },
   "mirror": {
@@ -257,6 +266,15 @@
     },
     "die": {
       "kind": "lag_blow"
+    },
+    "circlet_stone": {
+      "kind": "lag_hit"
+    },
+    "mask_shell": {
+      "kind": "lag_hit"
+    },
+    "pendant_stone": {
+      "kind": "lag_hit"
     }
   },
   "offering": "toughness",

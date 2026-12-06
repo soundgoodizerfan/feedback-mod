@@ -133,6 +133,15 @@
     },
     "thermo_leg": {
       "kind": "unmoved"
+    },
+    "circlet_stone": {
+      "kind": "unmoved"
+    },
+    "mask_shell": {
+      "kind": "unmoved"
+    },
+    "pendant_stone": {
+      "kind": "unmoved"
     }
   },
   "mirror": {
@@ -293,6 +302,18 @@
     },
     "die": {
       "kind": "recall",
+      "flaw": 1
+    },
+    "circlet_stone": {
+      "kind": "rewind",
+      "flaw": 1
+    },
+    "mask_shell": {
+      "kind": "rewind",
+      "flaw": 1
+    },
+    "pendant_stone": {
+      "kind": "rewind",
       "flaw": 1
     }
   },

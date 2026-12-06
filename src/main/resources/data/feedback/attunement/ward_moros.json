@@ -9,6 +9,9 @@
     },
     "face": {
       "kind": "ward_moros_mirror"
+    },
+    "pendant_stone": {
+      "kind": "ward_moros_mirror"
     }
   },
   "mirror": {
@@ -16,6 +19,9 @@
       "kind": "ward_moros"
     },
     "face": {
+      "kind": "ward_moros"
+    },
+    "pendant_stone": {
       "kind": "ward_moros"
     }
   },

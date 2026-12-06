@@ -41,6 +41,10 @@
     "barrel": {
       "kind": "tint",
       "flaw": 0
+    },
+    "pendant_stone": {
+      "kind": "tint",
+      "flaw": 0
     }
   },
   "mirror_books": [

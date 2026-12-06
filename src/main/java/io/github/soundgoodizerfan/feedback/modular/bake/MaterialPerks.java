@@ -97,7 +97,14 @@ public final class MaterialPerks {
                         io.github.soundgoodizerfan.feedback.machine.cutter.CutterHeadItem.ROLE, "working_face", m);
             return out;
         }
-        return io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicVirtual.addTo(stack, attunements(ModularStacks.design(stack)));
+        java.util.List<Attunement> all = io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicVirtual.addTo(stack, attunements(ModularStacks.design(stack)));
+        if (!(stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.item.ModularCurio))
+            return all;
+        ModularDesign design = ModularStacks.design(stack);
+        if (design == null || !CurioTuning.PASSIVE_JEWELS.contains(design.type().getPath()))
+            return all;
+        // Jewellery is no second armour set: a pendant, circlet or mask acts at half a level, rounded up so a single level still does something.
+        return all.stream().map(a -> new Attunement(a.kind(), (a.level() + 1) / 2, a.material())).toList();
     }
 
     /** The same for a bare design: a placed machine keeps the design it was built from, not the stack. */

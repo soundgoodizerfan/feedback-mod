@@ -18,6 +18,9 @@
     },
     "hard_liner": {
       "kind": "worn_stand"
+    },
+    "pendant_stone": {
+      "kind": "worn_stand"
     }
   },
   "mirror": {
@@ -34,6 +37,9 @@
       "kind": "worn_roll"
     },
     "hard_liner": {
+      "kind": "worn_roll"
+    },
+    "pendant_stone": {
       "kind": "worn_roll"
     }
   },

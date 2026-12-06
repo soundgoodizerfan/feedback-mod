@@ -93,7 +93,8 @@ public final class DowseKinds {
             return;
         // Held needle first, then a helmet, then a chestplate; the first that reads owns the needle.
         if (!read(player, player.getMainHandItem(), false) && !read(player, player.getItemBySlot(EquipmentSlot.HEAD), true))
-            if (!read(player, player.getItemBySlot(EquipmentSlot.CHEST), true))
+            if (!read(player, player.getItemBySlot(EquipmentSlot.CHEST), true)
+                    && GearKinds.jewels(player).stream().noneMatch(jewel -> read(player, jewel, true)))
                 read(player, io.github.soundgoodizerfan.feedback.modular.part.ModularBackpack.wornStack(player), true);
     }
 
