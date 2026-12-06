@@ -7566,6 +7566,7 @@
   "tooltip.feedback.jar.sterilising": "Partly sterilised",
   "feedback.jei.info.food_form": "A whole block or rod of a foodstuff, worth a mouthful for each raw item it holds. You can eat it, and in any heated vessel it cooks, dries, chars and spoils like the plain food. Wiki: Food (Meat blocks and rods)",
   "feedback.jei.separation": "Separation",
+  "feedback.jei.separation_ore": "Ore separation",
   "feedback.jei.separation.magnet": "Magnet",
   "feedback.jei.separation.pulled": "Pulled",
   "feedback.jei.separation.ignored": "Ignored",

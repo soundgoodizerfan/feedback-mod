@@ -233,6 +233,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
                 new MinedCategory(registration.getJeiHelpers().getGuiHelper()),
                 new OreProcessingCategory(registration.getJeiHelpers().getGuiHelper()),
                 new SeparationCategory(registration.getJeiHelpers().getGuiHelper()),
+                new SeparationOreCategory(registration.getJeiHelpers().getGuiHelper()),
                 new MixtureCategory(registration.getJeiHelpers().getGuiHelper()),
                 new SolderingCategory(registration.getJeiHelpers().getGuiHelper()),
                 new CircuitChainCategory(registration.getJeiHelpers().getGuiHelper()),
@@ -275,7 +276,8 @@ public class FeedbackJeiPlugin implements IModPlugin {
         registration.addRecipes(WeaponCategory.TYPE, io.github.soundgoodizerfan.feedback.client.card.cards.WeaponCard.cards(materials));
         registration.addRecipes(MagicStatsCategory.TYPE, io.github.soundgoodizerfan.feedback.client.card.cards.MagicStatsCard.cards(materials));
         registration.addRecipes(BrewingIngredientCategory.TYPE, BrewingIngredientCard.cards(materials));
-        registration.addRecipes(SeparationCategory.TYPE, SeparationCard.cards(materials));
+        registration.addRecipes(SeparationCategory.TYPE, SeparationCard.plain(materials));
+        registration.addRecipes(SeparationOreCategory.TYPE, SeparationCard.ores(materials));
         registration.addRecipes(MinedCategory.TYPE, MinedCard.cards(materials));
         registration.addRecipes(OreProcessingCategory.TYPE, OreProcessingCard.cards(materials));
         registration.addRecipes(FuelCategory.TYPE, FuelCategory.cards(materials));
@@ -780,6 +782,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
                 FItems.DRILL_PRESS.get(), FItems.LATHE.get(), FItems.GRINDING_WHEEL.get());
         registration.addRecipeCatalysts(BrewingIngredientCategory.TYPE, FItems.BREWING_STAND.get());
         registration.addRecipeCatalysts(SeparationCategory.TYPE, FModular.ELECTROMAGNET.get(), io.github.soundgoodizerfan.feedback.registry.FWeapons.MIXER_ITEM.get());
+        registration.addRecipeCatalysts(SeparationOreCategory.TYPE, FModular.ELECTROMAGNET.get(), io.github.soundgoodizerfan.feedback.registry.FWeapons.MIXER_ITEM.get());
         registration.addRecipeCatalysts(OreProcessingCategory.TYPE, FItems.MECHANICAL_HAMMER.get(), FItems.ROLLING_MILL.get(),
                 io.github.soundgoodizerfan.feedback.registry.FWeapons.MIXER_ITEM.get(), FModular.ELECTROMAGNET.get(), FItems.REACTOR.get(), FItems.ELECTROLYSER.get());
         registration.addRecipeCatalysts(FuelCategory.TYPE, FItems.FIREBOX.get(), FModular.BURNER.get());

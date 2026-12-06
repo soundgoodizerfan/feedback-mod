@@ -39,7 +39,9 @@ import net.minecraft.world.item.ItemStack;
  */
 public record SeparationCard(ResourceLocation id, Material material) implements CardView {
 
-    private static final int WIDTH = 168, HEIGHT = 126, STRIP_Y = 36, HOST_Y = 52, ROWS_Y = 70, ROW = 18, BAR_X = 22, BAR_W = 90;
+    /** A plain material has the chips and the Curie strip; an ore adds its host rock and a row per method, so it is a tab of its own. */
+    private static final int WIDTH = 150, ORE_WIDTH = 168, PLAIN_HEIGHT = 58, ORE_HEIGHT = 138;
+    private static final int STRIP_Y = 46, HOST_Y = 60, ROWS_Y = 84, ROW = 18, BAR_X = 22, BAR_W = 90;
     private static final int TRACK = 0xFF8B8B8B, GREY = 0xFFB0B0B0, BAR = 0xFF3C7FA8, CRUSHED = 0xFF262626, LABEL = 0xFF7A7A7A, VALUE = 0xFF262626;
 
     public static List<SeparationCard> cards(Map<ResourceLocation, Material> materials) {
@@ -51,21 +53,29 @@ public record SeparationCard(ResourceLocation id, Material material) implements 
         return out;
     }
 
-    public static final int WIDTH_PX = WIDTH, HEIGHT_PX = HEIGHT;
+    public static List<SeparationCard> plain(Map<ResourceLocation, Material> materials) {
+        return cards(materials).stream().filter(c -> !c.ore()).toList();
+    }
+
+    public static List<SeparationCard> ores(Map<ResourceLocation, Material> materials) {
+        return cards(materials).stream().filter(SeparationCard::ore).toList();
+    }
+
+    public static final int WIDTH_PX = WIDTH, HEIGHT_PX = PLAIN_HEIGHT, ORE_WIDTH_PX = ORE_WIDTH, ORE_HEIGHT_PX = ORE_HEIGHT;
 
     @Override
     public int width() {
-        return WIDTH;
+        return ore() ? ORE_WIDTH : WIDTH;
     }
 
     @Override
     public int height() {
-        return HEIGHT;
+        return ore() ? ORE_HEIGHT : PLAIN_HEIGHT;
     }
 
     @Override
     public Component heading() {
-        return Component.translatable("feedback.jei.separation");
+        return Component.translatable(ore() ? "feedback.jei.separation_ore" : "feedback.jei.separation");
     }
 
     private static ItemStack station(OreLadder.Mode mode) {
@@ -91,7 +101,7 @@ public record SeparationCard(ResourceLocation id, Material material) implements 
     @Override
     public List<CardSlot> slots() {
         CardLayout builder = new CardLayout();
-        builder.addInputSlot(WIDTH - 19, 1).setStandardSlotBackground().addItemStacks(material.shownStacks(id));
+        builder.addInputSlot(width() - 19, 1).setStandardSlotBackground().addItemStacks(material.shownStacks(id));
         if (ore()) {
             ResourceLocation host = material.separation().gangue().orElse(OreLadder.DEFAULT_GANGUE);
             var hostMaterial = MaterialIngredient.materialsNow().get(host);
@@ -108,7 +118,7 @@ public record SeparationCard(ResourceLocation id, Material material) implements 
 
     private List<CardChip> chips() {
         var sep = material.separation();
-        CardFlow flow = new CardFlow(1, 14, WIDTH - 22);
+        CardFlow flow = new CardFlow(1, 14, width() - 22);
         if (sep.magnetic())
             flow.add(CardChip.Glyph.MAGNET, Component.translatable("feedback.jei.separation.pulled").getString() + " " + Readout.number(sep.magnetism() * 100f), "% iron",
                     Component.translatable("feedback.jei.separation.pulled.tip"), "feedback.jei.separation.iron.tip");
@@ -156,7 +166,7 @@ public record SeparationCard(ResourceLocation id, Material material) implements 
             OreLadder.Mode[] modes = OreLadder.Mode.values();
             for (int i = 0; i < modes.length; i++) {
                 int y = ROWS_Y + ROW * i;
-                if (mouseX >= BAR_X && mouseX <= WIDTH && mouseY >= y && mouseY < y + 16)
+                if (mouseX >= BAR_X && mouseX <= width() && mouseY >= y && mouseY < y + 16)
                     return List.of(share(modes[i], "dust") <= 0f ? Component.translatable("feedback.jei.separation.ore.none")
                             : Component.translatable("feedback.jei.separation.ore.share", Math.round(share(modes[i], "dust") * 100f), Math.round(share(modes[i], "crushed") * 100f)));
             }
@@ -168,11 +178,11 @@ public record SeparationCard(ResourceLocation id, Material material) implements 
     public void draw(GuiGraphics graphics, int mouseX, int mouseY) {
         var font = Minecraft.getInstance().font;
         CardText.title(graphics, font, Component.translatable("material." + id.getNamespace() + "." + id.getPath()).getString().toUpperCase(Locale.ROOT),
-                1, 1, WIDTH - 22, 0xFF3F3F3F);
+                1, 1, width() - 22, 0xFF3F3F3F);
         if (material.separation().magnetic() && material.separation().curieTemperature().isPresent())
             curie().draw(graphics);
         if (ore()) {
-            graphics.fill(1, ROWS_Y - 4, WIDTH - 1, ROWS_Y - 3, 0x40000000);
+            graphics.fill(1, ROWS_Y - 4, width() - 1, ROWS_Y - 3, 0x40000000);
             for (int i = 0; i < OreLadder.Mode.values().length; i++) {
                 var mode = OreLadder.Mode.values()[i];
                 int y = ROWS_Y + ROW * i;
