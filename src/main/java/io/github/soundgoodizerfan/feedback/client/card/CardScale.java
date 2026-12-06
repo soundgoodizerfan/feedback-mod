@@ -33,7 +33,7 @@ public record CardScale(int x, int y, int width, float min, float max, boolean l
     /** A scale over {@code min}..{@code max} that picks log or linear by the ten-to-one rule; ends are widened to hold the anchors and the value. */
     public static CardScale auto(int x, int y, int width, float min, float max, List<Mark> ticks, float value, String number, String unit,
             List<Component> hover, List<Component> unitHover) {
-        float lo = Math.min(min, value), hi = Math.max(max, value);
+        float lo = Float.isNaN(value) ? min : Math.min(min, value), hi = Float.isNaN(value) ? max : Math.max(max, value);
         for (Mark t : ticks) {
             lo = Math.min(lo, t.at());
             hi = Math.max(hi, t.at());
