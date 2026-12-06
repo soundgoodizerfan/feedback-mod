@@ -80,6 +80,12 @@
     "pendant_stone": {
       "kind": "limber",
       "flaw": 1
+    },
+    "ring_stone": {
+      "kind": "cast_free"
+    },
+    "bangle_inlay": {
+      "kind": "cast_free"
     }
   },
   "mirror": {
@@ -157,6 +163,12 @@
     },
     "pendant_stone": {
       "kind": "stiff"
+    },
+    "ring_stone": {
+      "kind": "cast_free_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_free_mirror"
     }
   },
   "starter": true,

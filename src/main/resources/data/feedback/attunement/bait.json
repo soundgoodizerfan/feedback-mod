@@ -163,6 +163,12 @@
     },
     "pendant_stone": {
       "kind": "worn_lure"
+    },
+    "ring_stone": {
+      "kind": "cast_bait"
+    },
+    "bangle_inlay": {
+      "kind": "cast_bait"
     }
   },
   "mirror": {
@@ -324,6 +330,12 @@
     },
     "pendant_stone": {
       "kind": "worn_scare"
+    },
+    "ring_stone": {
+      "kind": "cast_bait_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_bait_mirror"
     }
   },
   "books": [

@@ -183,6 +183,12 @@
     },
     "pendant_stone": {
       "kind": "worn_glow"
+    },
+    "ring_stone": {
+      "kind": "cast_gleam"
+    },
+    "bangle_inlay": {
+      "kind": "cast_gleam"
     }
   },
   "mirror": {
@@ -365,6 +371,12 @@
     },
     "pendant_stone": {
       "kind": "worn_dim"
+    },
+    "ring_stone": {
+      "kind": "cast_gleam_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_gleam_mirror"
     }
   },
   "offering": "melting_point"

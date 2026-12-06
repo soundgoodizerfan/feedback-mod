@@ -153,6 +153,12 @@
     },
     "pendant_stone": {
       "kind": "worn_away_flammable"
+    },
+    "ring_stone": {
+      "kind": "cast_dowse_flammable"
+    },
+    "bangle_inlay": {
+      "kind": "cast_dowse_flammable"
     }
   },
   "mirror": {
@@ -305,6 +311,12 @@
     },
     "pendant_stone": {
       "kind": "worn_point_flammable"
+    },
+    "ring_stone": {
+      "kind": "cast_dowse_flammable_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_dowse_flammable_mirror"
     }
   },
   "offering": "specific_heat"

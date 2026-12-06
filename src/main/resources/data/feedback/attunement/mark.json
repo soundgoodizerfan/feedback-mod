@@ -176,6 +176,12 @@
     },
     "pendant_stone": {
       "kind": "brand"
+    },
+    "ring_stone": {
+      "kind": "cast_mark"
+    },
+    "bangle_inlay": {
+      "kind": "cast_mark"
     }
   },
   "mirror": {
@@ -372,6 +378,12 @@
     "pendant_stone": {
       "kind": "taunt",
       "flaw": 2
+    },
+    "ring_stone": {
+      "kind": "cast_mark_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_mark_mirror"
     }
   },
   "offering": "melting_point",

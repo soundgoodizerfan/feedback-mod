@@ -138,6 +138,12 @@
     },
     "pendant_stone": {
       "kind": "echo_hit"
+    },
+    "ring_stone": {
+      "kind": "cast_echo"
+    },
+    "bangle_inlay": {
+      "kind": "cast_echo"
     }
   },
   "mirror": {
@@ -275,6 +281,12 @@
     },
     "pendant_stone": {
       "kind": "lag_hit"
+    },
+    "ring_stone": {
+      "kind": "cast_echo_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_echo_mirror"
     }
   },
   "offering": "toughness",

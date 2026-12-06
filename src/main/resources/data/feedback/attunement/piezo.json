@@ -126,6 +126,12 @@
     },
     "pendant_stone": {
       "kind": "arc"
+    },
+    "ring_stone": {
+      "kind": "cast_piezo"
+    },
+    "bangle_inlay": {
+      "kind": "cast_piezo"
     }
   },
   "mirror": {
@@ -251,6 +257,12 @@
     },
     "pendant_stone": {
       "kind": "stiffen"
+    },
+    "ring_stone": {
+      "kind": "cast_piezo_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_piezo_mirror"
     }
   },
   "offering": "hardness"

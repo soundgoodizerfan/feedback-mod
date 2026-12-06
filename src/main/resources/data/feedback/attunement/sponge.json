@@ -18,6 +18,12 @@
     },
     "pendant_stone": {
       "kind": "sponge"
+    },
+    "ring_stone": {
+      "kind": "cast_sponge"
+    },
+    "bangle_inlay": {
+      "kind": "cast_sponge"
     }
   },
   "mirror": {
@@ -35,6 +41,12 @@
     },
     "pendant_stone": {
       "kind": "fluid_shed"
+    },
+    "ring_stone": {
+      "kind": "cast_sponge_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_sponge_mirror"
     }
   },
   "books": [],

@@ -197,6 +197,12 @@
     },
     "tube_plate": {
       "kind": "ignite_attacker"
+    },
+    "ring_stone": {
+      "kind": "cast_heat"
+    },
+    "bangle_inlay": {
+      "kind": "cast_heat"
     }
   },
   "mirror": {
@@ -391,6 +397,12 @@
     },
     "module_dispenser": {
       "kind": "chill_attacker"
+    },
+    "ring_stone": {
+      "kind": "cast_heat_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_heat_mirror"
     }
   },
   "books": [

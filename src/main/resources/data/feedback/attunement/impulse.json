@@ -238,6 +238,12 @@
     },
     "pendant_stone": {
       "kind": "reflect"
+    },
+    "ring_stone": {
+      "kind": "cast_impulse"
+    },
+    "bangle_inlay": {
+      "kind": "cast_impulse"
     }
   },
   "mirror": {
@@ -432,6 +438,12 @@
     },
     "pendant_stone": {
       "kind": "draw_in"
+    },
+    "ring_stone": {
+      "kind": "cast_impulse_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_impulse_mirror"
     }
   },
   "books": [

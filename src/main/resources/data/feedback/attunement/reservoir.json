@@ -223,6 +223,12 @@
     "pendant_stone": {
       "kind": "spill",
       "flaw": 1
+    },
+    "ring_stone": {
+      "kind": "cast_reservoir"
+    },
+    "bangle_inlay": {
+      "kind": "cast_reservoir"
     }
   },
   "mirror": {
@@ -390,6 +396,12 @@
     },
     "pendant_stone": {
       "kind": "reserve"
+    },
+    "ring_stone": {
+      "kind": "cast_reservoir_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_reservoir_mirror"
     }
   },
   "offering": "hardness",

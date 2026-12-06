@@ -164,6 +164,12 @@
     },
     "pendant_stone": {
       "kind": "worn_sprint"
+    },
+    "ring_stone": {
+      "kind": "cast_momentum"
+    },
+    "bangle_inlay": {
+      "kind": "cast_momentum"
     }
   },
   "mirror": {
@@ -327,6 +333,12 @@
     },
     "pendant_stone": {
       "kind": "worn_stance"
+    },
+    "ring_stone": {
+      "kind": "cast_momentum_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_momentum_mirror"
     }
   },
   "books": [

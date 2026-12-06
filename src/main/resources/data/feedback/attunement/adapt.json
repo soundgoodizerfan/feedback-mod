@@ -36,6 +36,12 @@
     },
     "pendant_stone": {
       "kind": "worn_adapt"
+    },
+    "ring_stone": {
+      "kind": "cast_adapt"
+    },
+    "bangle_inlay": {
+      "kind": "cast_adapt"
     }
   },
   "mirror": {
@@ -71,6 +77,12 @@
     },
     "pendant_stone": {
       "kind": "worn_aloof"
+    },
+    "ring_stone": {
+      "kind": "cast_adapt_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_adapt_mirror"
     }
   },
   "books": [],

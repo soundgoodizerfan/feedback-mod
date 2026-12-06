@@ -173,6 +173,12 @@
     "pendant_stone": {
       "kind": "hop",
       "flaw": 1
+    },
+    "ring_stone": {
+      "kind": "cast_snap"
+    },
+    "bangle_inlay": {
+      "kind": "cast_snap"
     }
   },
   "mirror": {
@@ -346,6 +352,12 @@
     "pendant_stone": {
       "kind": "coil",
       "flaw": 1
+    },
+    "ring_stone": {
+      "kind": "cast_snap_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_snap_mirror"
     }
   },
   "offering": "lightness",

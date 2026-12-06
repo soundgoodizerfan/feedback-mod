@@ -151,6 +151,9 @@ public final class Casts {
     }
 
     public static Cast find(String id) {
+        // a ring's or bangle's cast is built from the attunement table, not listed
+        if (JewelCasts.is(id))
+            return JewelCasts.cast(id);
         for (Cast c : ALL)
             if (c.id().equals(id))
                 return c;
@@ -189,14 +192,16 @@ public final class Casts {
             return;
         // Second Mark's second coin costs stamina but no rearm.
         boolean followUp = c.id().equals("coin_flip") && CoinShot.followUp(p);
-        if (c.rearms() && !followUp && !Rearms.ready(p, c.id()))
+        boolean jewel = JewelCasts.is(c.id());
+        if (c.rearms() && !followUp && !(jewel ? JewelCasts.ready(p, c.id()) : Rearms.ready(p, c.id())))
             return;
         if (!c.act().test(p))
             return;
         io.github.soundgoodizerfan.feedback.core.EventTrigger.fire(p, "progress/combat/first_cast");
         treeOf(c.id()).ifPresent(t -> io.github.soundgoodizerfan.feedback.core.EventTrigger.fire(p, "progress/combat/cast_" + t));
         Stamina.spend(p, c.cost());
-        if (c.rearms() && !followUp)
+        // a jewel cast pays, wears and starts its own cooldown inside its act (JewelCasts), a charge at a time
+        if (c.rearms() && !followUp && !jewel)
             Rearms.spend(p, c.id()); // after the act, so a stagger it dealt does not rearm it at once
         if (c.id().equals("cauterize") && Skills.unlocked(p, "sear_shut"))
             Rearms.shorten(p, "cauterize", CastTuning.SEAR_SHUT_REARM);
@@ -309,7 +314,8 @@ public final class Casts {
         for (String tech : st.slots()) {
             Cast c = find(tech);
             waits.add(c == null ? 0 : !Skills.gearAllows(p, c.id()) ? WRONG_GEAR
-                    : !c.rearms() || c.id().equals("coin_flip") && CoinShot.followUp(p) ? 0 : Rearms.wait(p, c.id()));
+                    : !c.rearms() || c.id().equals("coin_flip") && CoinShot.followUp(p) ? 0
+                    : JewelCasts.is(c.id()) ? JewelCasts.wait(p, c.id()) : Rearms.wait(p, c.id()));
         }
         if (!waits.equals(st.waits()))
             CastState.set(p, st.withWaits(waits));

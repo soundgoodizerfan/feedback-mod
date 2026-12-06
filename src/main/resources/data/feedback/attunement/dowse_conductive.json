@@ -153,6 +153,12 @@
     },
     "pendant_stone": {
       "kind": "worn_away_conductive"
+    },
+    "ring_stone": {
+      "kind": "cast_dowse_conductive"
+    },
+    "bangle_inlay": {
+      "kind": "cast_dowse_conductive"
     }
   },
   "mirror": {
@@ -305,6 +311,12 @@
     },
     "pendant_stone": {
       "kind": "worn_point_conductive"
+    },
+    "ring_stone": {
+      "kind": "cast_dowse_conductive_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_dowse_conductive_mirror"
     }
   },
   "offering": "conductivity"

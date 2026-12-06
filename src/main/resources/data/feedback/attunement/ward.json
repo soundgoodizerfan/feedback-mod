@@ -506,6 +506,12 @@
     },
     "pendant_stone": {
       "kind": "soak"
+    },
+    "ring_stone": {
+      "kind": "cast_ward"
+    },
+    "bangle_inlay": {
+      "kind": "cast_ward"
     }
   },
   "starter": true,
@@ -1019,6 +1025,12 @@
     },
     "pendant_stone": {
       "kind": "give"
+    },
+    "ring_stone": {
+      "kind": "cast_ward_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_ward_mirror"
     }
   },
   "offering": "toughness"

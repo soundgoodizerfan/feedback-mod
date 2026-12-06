@@ -140,6 +140,12 @@
     },
     "pendant_stone": {
       "kind": "douse"
+    },
+    "ring_stone": {
+      "kind": "cast_tide"
+    },
+    "bangle_inlay": {
+      "kind": "cast_tide"
     }
   },
   "mirror": {
@@ -298,6 +304,12 @@
     "pendant_stone": {
       "kind": "seal",
       "flaw": 1
+    },
+    "ring_stone": {
+      "kind": "cast_tide_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_tide_mirror"
     }
   },
   "books": [

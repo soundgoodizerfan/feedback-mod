@@ -9,6 +9,12 @@
     },
     "tip": {
       "kind": "bore"
+    },
+    "ring_stone": {
+      "kind": "cast_bore"
+    },
+    "bangle_inlay": {
+      "kind": "cast_bore"
     }
   },
   "mirror": {
@@ -17,6 +23,12 @@
     },
     "tip": {
       "kind": "mould"
+    },
+    "ring_stone": {
+      "kind": "cast_bore_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_bore_mirror"
     }
   },
   "books": [],

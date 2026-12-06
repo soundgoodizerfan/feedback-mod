@@ -1,0 +1,187 @@
+// Copyright (C) 2026 soundgoodizerfan
+// SPDX-License-Identifier: GPL-3.0-or-later
+package io.github.soundgoodizerfan.feedback.combat.cast;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.combat.skill.Rearms;
+import io.github.soundgoodizerfan.feedback.modular.attunement.ReservoirKinds;
+import io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks;
+import io.github.soundgoodizerfan.feedback.modular.item.ModularCurio;
+import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
+import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
+import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
+
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import top.theillusivec4.curios.api.CuriosApi;
+
+/**
+ * The casts of an attuned stone. A whole ring or bangle whose stone holds an attunement (a {@code cast_<effect>[_mirror]} row on its
+ * role) grants the technique {@code jewel_<effect>[_mirror]_<ring|bangle>}: the ring's aimed act, the bangle's burst. The techniques
+ * are built from the attunement table, never listed in {@link Casts#ALL}; {@link Casts#find} asks here for an id with the prefix.
+ * A cast costs experience (the stone's own store first, then the wearer's) and wears the curio that fired; each technique has a
+ * cooldown, and the whole curios granting the same technique are its charges: only spending the last starts the cooldown.
+ */
+public final class JewelCasts {
+
+    public static final String PREFIX = "jewel_";
+
+    private JewelCasts() {
+    }
+
+    /** One technique read apart: the effect (the attunement file's name), which side of it, and which delivery. */
+    record Spec(String effect, boolean mirror, boolean burst) {
+        String id() {
+            return PREFIX + effect + (mirror ? "_mirror" : "") + (burst ? "_bangle" : "_ring");
+        }
+    }
+
+    private static final Map<String, Casts.Cast> CACHE = new HashMap<>();
+
+    /** Whether {@code id} names a jewel technique. */
+    public static boolean is(String id) {
+        return id.startsWith(PREFIX);
+    }
+
+    static Spec parse(String id) {
+        if (!is(id))
+            return null;
+        boolean burst = id.endsWith("_bangle");
+        if (!burst && !id.endsWith("_ring"))
+            return null;
+        String body = id.substring(PREFIX.length(), id.length() - (burst ? "_bangle".length() : "_ring".length()));
+        boolean mirror = body.endsWith("_mirror");
+        return new Spec(mirror ? body.substring(0, body.length() - "_mirror".length()) : body, mirror, burst);
+    }
+
+    /** The cast of jewel technique {@code id}, or null when no such effect is built. */
+    public static Casts.Cast cast(String id) {
+        Spec spec = parse(id);
+        if (spec == null || !JewelEffects.has(spec.effect(), spec.mirror()))
+            return null;
+        return CACHE.computeIfAbsent(id, k -> new Casts.Cast(k, 0, p -> act(p, k)));
+    }
+
+    /** The jewel techniques a design grants: the one cast kind of its stone at the highest acting level, ties to the first written. */
+    public static List<ResourceLocation> grantsOf(ModularDesign design) {
+        ModularType type = ModularTypes.known(design.type());
+        String delivery = design.type().getPath();
+        if (type == null || !delivery.equals("ring") && !delivery.equals("bangle"))
+            return List.of();
+        MaterialPerks.Attunement best = null;
+        for (MaterialPerks.Attunement a : MaterialPerks.attunements(design))
+            if (a.kind().startsWith("cast_") && a.level() > 0 && (best == null || a.level() > best.level())
+                    && parseKind(a.kind(), delivery.equals("bangle")) != null)
+                best = a;
+        return best == null ? List.of() : List.of(Feedback.id(parseKind(best.kind(), delivery.equals("bangle")).id()));
+    }
+
+    private static Spec parseKind(String kind, boolean burst) {
+        String body = kind.substring("cast_".length());
+        boolean mirror = body.endsWith("_mirror");
+        Spec spec = new Spec(mirror ? body.substring(0, body.length() - "_mirror".length()) : body, mirror, burst);
+        return JewelEffects.has(spec.effect(), spec.mirror()) ? spec : null;
+    }
+
+    /** The technique ids a player's worn curios grant, for the equip screen and the radial. */
+    public static List<String> owned(LivingEntity who) {
+        List<String> out = new ArrayList<>();
+        for (ResourceLocation g : io.github.soundgoodizerfan.feedback.combat.gear.CombatGear.grants(who))
+            if (g.getNamespace().equals(Feedback.MOD_ID) && is(g.getPath()) && !out.contains(g.getPath()))
+                out.add(g.getPath());
+        return out;
+    }
+
+    /** Whole worn curios granting {@code id}. */
+    private static List<ItemStack> granting(LivingEntity who, String id) {
+        List<ItemStack> out = new ArrayList<>(2);
+        ResourceLocation want = Feedback.id(id);
+        CuriosApi.getCuriosInventory(who).ifPresent(inv -> inv
+                .findCurios(s -> s.getItem() instanceof ModularCurio && !ModularStacks.broken(s)
+                        && s.getOrDefault(io.github.soundgoodizerfan.feedback.registry.FDataComponents.GRANTS.get(), List.<ResourceLocation>of()).contains(want))
+                .forEach(f -> out.add(f.stack())));
+        return out;
+    }
+
+    private record Pool(int spent, long last, int next) {
+    }
+
+    private static final Map<UUID, Map<String, Pool>> POOLS = new HashMap<>();
+
+    /** Whether {@code id} may fire: not cooling down. A pool left partly spent for {@link JewelTuning#POOL_REFILL_TICKS} is full again. */
+    static boolean ready(ServerPlayer p, String id) {
+        Map<String, Pool> mine = POOLS.get(p.getUUID());
+        Pool pool = mine == null ? null : mine.get(id);
+        if (pool != null && p.level().getGameTime() - pool.last() > JewelTuning.POOL_REFILL_TICKS)
+            mine.remove(id);
+        return Rearms.ready(p, id);
+    }
+
+    /** The cooldown {@link Rearms#wait} reads for {@code id}, 0 when it may fire. */
+    public static int wait(ServerPlayer p, String id) {
+        return ready(p, id) ? 0 : Rearms.wait(p, id);
+    }
+
+    /** What a cast key does: pays, fires the effect from the next curio in turn, wears it, spends a charge. True if it happened. */
+    private static boolean act(ServerPlayer p, String id) {
+        Spec spec = parse(id);
+        List<ItemStack> curios = granting(p, id);
+        JewelEffects.Effect effect = spec == null ? null : JewelEffects.get(spec.effect(), spec.mirror());
+        if (effect == null || curios.isEmpty() || !ready(p, id))
+            return false;
+        Map<String, Pool> mine = POOLS.computeIfAbsent(p.getUUID(), k -> new HashMap<>());
+        Pool pool = mine.getOrDefault(id, new Pool(0, 0, 0));
+        ItemStack stack = curios.get(pool.next() % curios.size());
+        ModularDesign design = ModularStacks.design(stack);
+        ModularType type = design == null ? null : ModularTypes.known(design.type());
+        ModularDesign.Part stone = type == null ? null : design.part("G");
+        ModularType.Role stoneRole = type == null ? null : type.roles().get("G");
+        if (stone == null || stoneRole == null)
+            return false;
+        int level = 0;
+        for (MaterialPerks.Attunement a : MaterialPerks.attunements(stack))
+            if (a.kind().equals("cast_" + spec.effect() + (spec.mirror() ? "_mirror" : "")))
+                level = Math.max(level, a.level());
+        if (level <= 0)
+            return false;
+        float size = stoneRole.axis(stone, "stone_size");
+        ModularType.Role band = type.roles().get("B");
+        float width = band == null ? 3f : Math.max(1f, band.axis(design.part("B"), design.type().getPath().equals("ring") ? "ring_width" : "thickness"));
+        float spread = Math.max(0f, Math.min(1f, (size - 2f) / 18f));
+        int xp = Math.max(1, Math.round(effect.tier().xp * (1f + JewelTuning.XP_PER_LEVEL * (level - 1))
+                * (1f - JewelTuning.XP_SIZE_SPREAD / 2f + JewelTuning.XP_SIZE_SPREAD * spread)));
+        int have = ReservoirKinds.stored(stack) + p.totalExperience;
+        if (have < xp) {
+            Feedback.LOGGER.debug("jewel cast {}: needs {} experience, has {}", id, xp, have);
+            return false;
+        }
+        if (!(spec.burst() ? effect.burst() : effect.aimed()).run(new JewelEffects.Ctx(p, level, spread, spec.mirror()))) {
+            Feedback.LOGGER.debug("jewel cast {}: nothing to act on", id);
+            return false;
+        }
+        int fromStone = ReservoirKinds.take(stack, xp);
+        if (xp > fromStone)
+            p.giveExperiencePoints(-(xp - fromStone));
+        int wear = Math.max(1, Math.round(effect.tier().wear * level / Math.max(1f, width / 3f)));
+        stack.hurtAndBreak(ModularStacks.cap(stack, wear), p, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
+        int spent = pool.spent() + 1;
+        // the last charge spent starts the cooldown, which refills them all
+        if (spent >= curios.size()) {
+            Rearms.spendFor(p, id, effect.tier().cooldown);
+            mine.remove(id);
+        } else
+            mine.put(id, new Pool(spent, p.level().getGameTime(), pool.next() + 1));
+        Feedback.LOGGER.debug("jewel cast {}: level {} size {} paid {} experience, wore {}, {} of {} charges spent", id, level, size, xp, wear,
+                spent, curios.size());
+        return true;
+    }
+}

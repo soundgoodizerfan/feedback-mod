@@ -42,6 +42,12 @@
     },
     "pendant_stone": {
       "kind": "worn_blend"
+    },
+    "ring_stone": {
+      "kind": "cast_blend"
+    },
+    "bangle_inlay": {
+      "kind": "cast_blend"
     }
   },
   "mirror": {
@@ -83,6 +89,12 @@
     },
     "pendant_stone": {
       "kind": "worn_sift"
+    },
+    "ring_stone": {
+      "kind": "cast_blend_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_blend_mirror"
     }
   },
   "books": [],

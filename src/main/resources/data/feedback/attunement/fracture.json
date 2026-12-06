@@ -21,6 +21,12 @@
     "tip": {
       "kind": "liberate",
       "flaw": 0
+    },
+    "ring_stone": {
+      "kind": "cast_fracture"
+    },
+    "bangle_inlay": {
+      "kind": "cast_fracture"
     }
   },
   "offering": "specific_heat",
@@ -36,6 +42,12 @@
     "tip": {
       "kind": "shatter",
       "flaw": 0
+    },
+    "ring_stone": {
+      "kind": "cast_fracture_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_fracture_mirror"
     }
   },
   "mirror_books": [

@@ -490,6 +490,12 @@
     },
     "pendant_stone": {
       "kind": "mend"
+    },
+    "ring_stone": {
+      "kind": "cast_mend"
+    },
+    "bangle_inlay": {
+      "kind": "cast_mend"
     }
   },
   "mirror": {
@@ -978,6 +984,12 @@
     },
     "pendant_stone": {
       "kind": "tithe"
+    },
+    "ring_stone": {
+      "kind": "cast_mend_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_mend_mirror"
     }
   },
   "books": [

@@ -27,6 +27,12 @@
     "bit": {
       "kind": "fury",
       "flaw": 1
+    },
+    "ring_stone": {
+      "kind": "cast_fury"
+    },
+    "bangle_inlay": {
+      "kind": "cast_fury"
     }
   },
   "books": [
@@ -57,6 +63,12 @@
     "bit": {
       "kind": "temper",
       "flaw": -1
+    },
+    "ring_stone": {
+      "kind": "cast_fury_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_fury_mirror"
     }
   }
 }

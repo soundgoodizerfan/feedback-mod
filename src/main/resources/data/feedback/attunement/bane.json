@@ -202,6 +202,12 @@
     "pendant_stone": {
       "kind": "bane_ward",
       "flaw": 0
+    },
+    "ring_stone": {
+      "kind": "cast_bane"
+    },
+    "bangle_inlay": {
+      "kind": "cast_bane"
     }
   },
   "mirror": {
@@ -402,6 +408,12 @@
     "pendant_stone": {
       "kind": "kin_hide",
       "flaw": 0
+    },
+    "ring_stone": {
+      "kind": "cast_bane_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_bane_mirror"
     }
   },
   "books": [

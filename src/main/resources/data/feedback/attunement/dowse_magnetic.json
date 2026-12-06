@@ -153,6 +153,12 @@
     },
     "pendant_stone": {
       "kind": "worn_away_magnetic"
+    },
+    "ring_stone": {
+      "kind": "cast_dowse_magnetic"
+    },
+    "bangle_inlay": {
+      "kind": "cast_dowse_magnetic"
     }
   },
   "mirror": {
@@ -305,6 +311,12 @@
     },
     "pendant_stone": {
       "kind": "worn_point_magnetic"
+    },
+    "ring_stone": {
+      "kind": "cast_dowse_magnetic_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_dowse_magnetic_mirror"
     }
   },
   "offering": "density"

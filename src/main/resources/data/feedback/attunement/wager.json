@@ -135,6 +135,12 @@
     },
     "pendant_stone": {
       "kind": "gamble_ward"
+    },
+    "ring_stone": {
+      "kind": "cast_wager"
+    },
+    "bangle_inlay": {
+      "kind": "cast_wager"
     }
   },
   "mirror": {
@@ -269,6 +275,12 @@
     },
     "pendant_stone": {
       "kind": "hedge_ward"
+    },
+    "ring_stone": {
+      "kind": "cast_wager_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_wager_mirror"
     }
   },
   "offering": "melting_point"

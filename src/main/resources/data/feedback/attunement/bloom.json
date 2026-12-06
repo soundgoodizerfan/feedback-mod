@@ -103,6 +103,12 @@
     },
     "pendant_stone": {
       "kind": "worn_grow"
+    },
+    "ring_stone": {
+      "kind": "cast_bloom"
+    },
+    "bangle_inlay": {
+      "kind": "cast_bloom"
     }
   },
   "mirror": {
@@ -204,6 +210,12 @@
     },
     "pendant_stone": {
       "kind": "worn_reap"
+    },
+    "ring_stone": {
+      "kind": "cast_bloom_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_bloom_mirror"
     }
   },
   "books": [

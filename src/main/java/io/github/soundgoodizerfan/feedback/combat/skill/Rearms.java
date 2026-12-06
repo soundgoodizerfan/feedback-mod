@@ -83,6 +83,13 @@ public final class Rearms {
                 }
     }
 
+    /** {@code tech} fired and waits {@code ticks} (a jewel cast, which no tree node carries and which sets its own cooldown), cut by a practised hand. */
+    public static void spendFor(LivingEntity who, String tech, int ticks) {
+        long now = who.level().getGameTime();
+        long until = now + Math.max(1, ticks + Math.round(Skills.modifier(who, Figure.REARM_TICKS)));
+        SPENT.computeIfAbsent(who.getUUID(), k -> new HashMap<>()).put(tech, new Spent(Rearm.TIME, until, now));
+    }
+
     /** A timed rearm of {@code tech} that is running keeps only {@code share} of what it has left (a practised hand comes back sooner). */
     public static void shorten(LivingEntity who, String tech, float share) {
         Map<String, Spent> mine = SPENT.get(who.getUUID());

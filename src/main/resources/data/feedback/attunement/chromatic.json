@@ -45,6 +45,12 @@
     "pendant_stone": {
       "kind": "tint",
       "flaw": 0
+    },
+    "ring_stone": {
+      "kind": "cast_chromatic_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_chromatic_mirror"
     }
   },
   "mirror_books": [

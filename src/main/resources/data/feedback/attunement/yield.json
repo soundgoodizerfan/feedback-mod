@@ -55,6 +55,12 @@
     "die": {
       "kind": "fortune",
       "flaw": 0
+    },
+    "ring_stone": {
+      "kind": "cast_yield"
+    },
+    "bangle_inlay": {
+      "kind": "cast_yield"
     }
   },
   "mirror": {
@@ -108,6 +114,12 @@
     },
     "mattress": {
       "kind": "bed_intact"
+    },
+    "ring_stone": {
+      "kind": "cast_yield_mirror"
+    },
+    "bangle_inlay": {
+      "kind": "cast_yield_mirror"
     }
   },
   "starter": true,
