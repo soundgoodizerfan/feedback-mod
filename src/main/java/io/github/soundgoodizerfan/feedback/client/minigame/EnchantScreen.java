@@ -7,6 +7,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.TreeMap;
 
+import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat;
 import io.github.soundgoodizerfan.feedback.instrument.Quantity;
 import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementElement;
@@ -37,6 +38,7 @@ import io.github.soundgoodizerfan.feedback.client.tooltip.Readout;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.FormattedCharSequence;
@@ -211,23 +213,78 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         return Component.translatable("attunement.feedback." + e.id().getPath());
     }
 
-    /** The effect's name, then a line per distinct behaviour, from the row's kinds and flaws. */
+    /** One tooltip entry: a role group's line on one side of an effect. {@code lead} names the group, {@code exact} the roles (shown on Ctrl). */
+    private record Entry(boolean mirror, Component lead, Component exact, Component what, boolean cast) {}
+
+    private Object entryTypes;
+    private java.util.Map<String, String> entryPart;
+    private final java.util.Map<net.minecraft.resources.ResourceLocation, List<Entry>> entryCache = new java.util.HashMap<>();
+    /** The effect row the tooltip was last drawn for (-1 when none) and the entry it shows. */
+    private int hoverRow = -1;
+    private int entryIdx;
+
+    /** The effect's entries: its side's groups first, then the mirror's. Cached until the types or the seated part change. */
+    private List<Entry> entries(Attunements.Effect e) {
+        var types = ModularTypes.known();
+        if (types != entryTypes || !menu.roles().equals(entryPart)) {
+            entryCache.clear();
+            entryTypes = types;
+            entryPart = java.util.Map.copyOf(menu.roles());
+        }
+        return entryCache.computeIfAbsent(e.id(), k -> {
+            List<Entry> out = new ArrayList<>();
+            if (e.writes(false))
+                roleLines(out, false, e.roles(), menu.roles());
+            if (e.hasMirror())
+                roleLines(out, true, e.mirror(), menu.roles());
+            return out;
+        });
+    }
+
+    /** The tooltip of one effect: its name, what it loads, and the one entry the arrow keys have reached. */
     private List<Component> effectLines(Attunements.Effect e) {
         List<Component> lines = new ArrayList<>();
         lines.add(labelOf(e).copy().withStyle(ChatFormatting.LIGHT_PURPLE));
-        e.reagent().ifPresent(r -> lines.add(Component.translatable("gui.feedback.enchant.effect.reagent",
-                io.github.soundgoodizerfan.feedback.potion.PotionEffects.name(r)).withStyle(ChatFormatting.GRAY)));
-        if (e.writes(false)) {
-            lines.add(Component.translatable("gui.feedback.enchant.effect.element", e.element().label(false)).withStyle(ChatFormatting.GRAY));
-            roleLines(lines, e.roles(), menu.roles());
-        }
-        if (e.hasMirror()) {
+        List<Entry> all = entries(e);
+        entryIdx = all.isEmpty() ? 0 : Mth.clamp(entryIdx, 0, all.size() - 1);
+        Entry en = all.isEmpty() ? null : all.get(entryIdx);
+        boolean mirror = en != null && en.mirror();
+        if (!mirror)
+            e.reagent().ifPresent(r -> lines.add(Component.translatable("gui.feedback.enchant.effect.reagent",
+                    io.github.soundgoodizerfan.feedback.potion.PotionEffects.name(r)).withStyle(ChatFormatting.GRAY)));
+        else
             lines.add(Component.translatable("gui.feedback.enchant.effect.mirror",
                     Component.translatable("attunement.feedback." + e.id().getPath() + ".mirror")).withStyle(ChatFormatting.LIGHT_PURPLE));
-            lines.add(Component.translatable("gui.feedback.enchant.effect.element", e.element().label(true)).withStyle(ChatFormatting.GRAY));
-            roleLines(lines, e.mirror(), menu.roles());
-        }
+        if (e.writes(false) || mirror)
+            lines.add(Component.translatable("gui.feedback.enchant.effect.element", e.element().label(mirror)).withStyle(ChatFormatting.GRAY));
+        if (en == null)
+            return lines;
+        boolean ctrl = Screen.hasControlDown();
+        lines.add((ctrl ? en.exact() : en.lead()).copy().withStyle(ChatFormatting.GOLD).append(" ").append(en.what().copy().withStyle(ChatFormatting.WHITE)));
+        if (ctrl && en.cast())
+            lines.add(Component.translatable("gui.feedback.enchant.cast_cost").withStyle(ChatFormatting.GRAY));
+        else if (!ctrl && (en.cast() || !en.exact().getString().equals(en.lead().getString())))
+            lines.add(Component.translatable("gui.feedback.enchant.ctrl").withStyle(ChatFormatting.DARK_GRAY));
+        if (all.size() > 1)
+            lines.add(Component.translatable("gui.feedback.enchant.entry", entryIdx + 1, all.size()).withStyle(ChatFormatting.DARK_GRAY));
         return lines;
+    }
+
+    @Override
+    public boolean keyPressed(int key, int scan, int mods) {
+        // Left (263) and right (262) step the hovered effect's entries. Screen.keyPressed would only move widget focus with them, after this;
+        // NeoForge's ScreenEvent.KeyPressed.Pre (JEI's overlay) runs before the screen and may take the key first.
+        if (key == 262 || key == 263) {
+            Attunements.Effect e = hoverRow >= 0 && hoverRow < effects.size() ? effects.get(hoverRow) : null;
+            int n = e == null || !known(e) ? 0 : entries(e).size();
+            Feedback.LOGGER.info("[attune-tooltip] {} arrow reached the screen: hovered row {}, {} entries", key == 262 ? "right" : "left", hoverRow, n);
+            if (n > 1) {
+                entryIdx = Math.floorMod(entryIdx + (key == 262 ? 1 : -1), n);
+                Feedback.LOGGER.info("[attune-tooltip] stepped to entry {}/{} of {}", entryIdx + 1, n, e.id());
+                return true;
+            }
+        }
+        return super.keyPressed(key, scan, mods);
     }
 
     private static final String DESC = "tooltip.feedback.attuned.desc.";
@@ -262,6 +319,37 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         });
     }
 
+    private static final List<String> GROUPS = List.of("jewel", "weapon", "tool", "armor", "machine", "vehicle", "container", "electrical", "bed", "meal");
+
+    /** What a modular type is: from its family, and for placed blocks from the figures it shows (current: electrical; thrust: vehicle). */
+    private static String groupOf(ModularType t) {
+        List<String> show = t.measures().show();
+        boolean amps = show.stream().anyMatch(x -> x.equals("block.Amps") || x.equals("block.Ampacity") || x.equals("block.StoresEu") || x.equals("block.AnodeEu"));
+        boolean thrust = show.stream().anyMatch(x -> x.equals("block.Force") || x.equals("block.TipLimit"));
+        return switch (t.family()) {
+            case JEWEL, ORNAMENT, ACCESSORY -> "jewel";
+            case BLADE, HAMMER, BOW, CROSSBOW, GUN, AIR_GUN, ELECTRIC_GUN, CASTER, STAFF, CHARGE -> "weapon";
+            case ARMOUR, SHIELD, GLOVE, RESPIRATOR, SUIT_MODULE -> "armor";
+            case BACKPACK, VESSEL -> "container";
+            case PROPELLER -> "vehicle";
+            case CELL, MACHINE -> "electrical";
+            case BED -> "bed";
+            case DISH -> "meal";
+            case BELT, ENGINE, GEARBOX, PRESSURE, BLOCK, TUBE, ELEMENT, ROBOT, HEAD -> thrust ? "vehicle" : amps ? "electrical" : "machine";
+            default -> "tool";
+        };
+    }
+
+    /** The group a set of roles is mostly in: every role of every type that is one of the set votes for the type's group; a tie goes to the earlier group. */
+    private static String group(java.util.Collection<String> names) {
+        java.util.Map<String, Integer> votes = new java.util.HashMap<>();
+        ModularTypes.known().values().forEach(t -> t.roles().values().forEach(r -> {
+            if (names.contains(r.name()) || (!r.cls().isEmpty() && names.contains(Attunements.CLASS_KEY + r.cls())))
+                votes.merge(groupOf(t), 1, Integer::sum);
+        }));
+        return GROUPS.stream().max(Comparator.comparingInt((String g) -> votes.getOrDefault(g, 0)).thenComparing(g -> -GROUPS.indexOf(g))).orElse("tool");
+    }
+
     /** The description key a kind has on a role: the role's own, else its group's, else the kind's. Roles with different keys read on different lines. */
     private static String descKey(String kind, String role) {
         net.minecraft.locale.Language lang = net.minecraft.locale.Language.getInstance();
@@ -272,7 +360,7 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
     }
 
     /** One line per distinct behaviour and description, naming every role that has it; "anything" when it covers every non-gun role. */
-    private static void roleLines(List<Component> out, java.util.Map<String, Attunements.Behaviour> roles, java.util.Map<String, String> part) {
+    private static void roleLines(List<Entry> out, boolean mirror, java.util.Map<String, Attunements.Behaviour> roles, java.util.Map<String, String> part) {
         record Group(Attunements.Behaviour b, String key) {}
         java.util.Map<Group, java.util.List<String>> byBehaviour = new java.util.LinkedHashMap<>();
         new TreeMap<>(roles).forEach((role, b) -> byBehaviour.computeIfAbsent(new Group(b, descKey(b.kind(), role)), k -> new ArrayList<>()).add(role));
@@ -306,11 +394,13 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
                     .map(n -> Component.translatable(n.startsWith(Attunements.CLASS_KEY)
                             ? "modular.feedback.roleclass." + n.substring(Attunements.CLASS_KEY.length()) : "modular.feedback.role." + n).getString())
                     .collect(java.util.stream.Collectors.joining("/"));
-            MutableComponent lead = !part.isEmpty() ? Component.translatable("gui.feedback.enchant.effect.role", joined.apply(mine))
+            MutableComponent exact = !part.isEmpty() ? Component.translatable("gui.feedback.enchant.effect.role", joined.apply(mine))
                     : missing.isEmpty() ? Component.translatable("gui.feedback.enchant.effect.any")
                     : missing.size() * 3 <= names.size() ? Component.translatable("gui.feedback.enchant.effect.but", joined.apply(missing))
                     : Component.translatable("gui.feedback.enchant.effect.role", joined.apply(names));
-            out.add(lead.withStyle(ChatFormatting.GOLD).append(" ").append(what.withStyle(ChatFormatting.WHITE)));
+            // The group the roles are mostly in, named; "anything" stays as it is. Ctrl shows the exact roles.
+            Component lead = part.isEmpty() && missing.isEmpty() ? exact : Component.translatable("gui.feedback.enchant.group." + group(names));
+            out.add(new Entry(mirror, lead, exact, what, b.kind().startsWith("cast_")));
         });
         // A kind's `.also.<n>` lines are its other contexts ("As a machine head: ..."): a line of their own, once per kind.
         net.minecraft.locale.Language lang = net.minecraft.locale.Language.getInstance();
@@ -321,10 +411,8 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
             for (int n = 1; lang.has(DESC + kind + ".also." + n); n++) {
                 String text = lang.getOrDefault(DESC + kind + ".also." + n);
                 int colon = text.indexOf(": ");
-                MutableComponent line = colon < 0 ? Component.literal(text).withStyle(ChatFormatting.WHITE)
-                        : Component.literal(text.substring(0, colon + 1)).withStyle(ChatFormatting.GOLD)
-                                .append(Component.literal(text.substring(colon + 1)).withStyle(ChatFormatting.WHITE));
-                out.add(line);
+                Component lead = Component.literal(colon < 0 ? "" : text.substring(0, colon + 1));
+                out.add(new Entry(mirror, lead, lead, Component.literal(colon < 0 ? text : text.substring(colon + 2)), false));
             }
         });
     }
@@ -980,10 +1068,15 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
     @Override
     protected void renderTooltip(GuiGraphics g, int mouseX, int mouseY) {
         super.renderTooltip(g, mouseX, mouseY);
+        int before = hoverRow;
+        hoverRow = -1;
         if (hoveredSlot != null)
             return;
         int row = rowAt(mouseX, mouseY);
+        if (row != before)
+            entryIdx = 0;
         if (row >= 0) {
+            hoverRow = row;
             Attunements.Effect e = effects.get(row);
             List<Component> lines = known(e) ? new ArrayList<>(effectLines(e)) : new ArrayList<>(List.of(
                     shown(e).copy().withStyle(ChatFormatting.LIGHT_PURPLE),
