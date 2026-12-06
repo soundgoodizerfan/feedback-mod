@@ -7601,9 +7601,8 @@
   "feedback.jei.fuel.burn": "Burn time: %s ticks of fire from one item.",
   "feedback.jei.fuel.spread": "Spread: how readily the fire jumps to what is next to it.",
   "feedback.jei.brewing_ingredient": "Brewing Ingredient",
-  "feedback.jei.brewing_ingredient.note": "Stirred at the Brewing Stand, it drags the marker along a curve in this direction. Cutting it at the Prep Table lengthens the curve; a hotter pot lengthens it too.",
   "feedback.jei.brewing_ingredient.family": "Family",
-  "feedback.jei.brewing_ingredient.heading": "Heads %s",
+  "feedback.jei.brewing_ingredient.heading": "Heads %s. Stirred at the Brewing Stand, it drags the marker along a curve this way; cut at the Prep Table the curve is longer.",
   "feedback.jei.brewing_ingredient.steadies.x": "Steadies the strength.",
   "feedback.jei.brewing_ingredient.steadies.y": "Steadies the duration.",
   "feedback.jei.heading.east": "east",
@@ -14207,5 +14206,7 @@
   "feedback.jei.weapon.edge.what": "Edge: how readily the edge cuts.",
   "feedback.jei.weapon.edge.drivers": "A harder, stronger blade holds a sharper edge, and regrinding at a grindstone changes it.",
   "feedback.jei.weapon.parry.what": "Parry: the Work a parry takes clean before the sword wears.",
-  "feedback.jei.weapon.parry.drivers": "A heavier sword takes bigger blows clean; its heft also sets the window and recovery."
+  "feedback.jei.weapon.parry.drivers": "A heavier sword takes bigger blows clean; its heft also sets the window and recovery.",
+  "feedback.jei.brewing_ingredient.stand": "Stirred at the Brewing Stand, it drags the marker along a curve in the direction of the arrow.",
+  "feedback.jei.brewing_ingredient.prep": "Cut at the Prep Table, it makes a longer curve; a hotter pot lengthens it too."
 }
