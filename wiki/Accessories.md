@@ -23,7 +23,7 @@ Modular pieces worn in [Curios](Mod_Curios.md) slots: belts, bracers, cloaks, qu
 
 Each piece is put together like a [modular tool](Tools_and_Weapons.md#putting-one-together). Shape its shaped parts at the [bench for their stock](Tools_and_Weapons.md#making-the-parts), then lay them with the other parts in a crafting grid. A [Blueprint Table](Blueprint_Table.md) drawing sets shapes and measures. [What a Part Slot Takes](What_a_Part_Slot_Takes.md) explains the stock names below.
 
-Every piece except the instrument and the bead strand also takes an optional **accent** of cord, hide, nugget, ingot or gem.
+The back plate, cloak, quiver and back ornament also take an optional **accent** of cord, hide, nugget, ingot or gem (the cloak's has no nugget or ingot).
 
 ## Using a piece
 
@@ -234,7 +234,6 @@ feedback:pendant
 - **Chain** (cord or hide), with a chain length.
 - **Stone** (gem, lump or nugget), with a stone size.
 - **Locket** (optional; gem, lump, nugget or cord): one small keepsake. Its material adds its own attunements.
-- **Accent** (optional; cord, hide, nugget, ingot or gem).
 
 With a locket, a long chain widens the reach of area effects you carry (lure, scare, taunt and [jewel casts](#ring-and-bangle-casts)) by up to 50% (**Area reach**). A chain in the shortest tenth of its range (20 cm up to about 27 cm) makes a **choker**: area effects you carry act from your head instead of your feet (**Head height**).
 
@@ -261,6 +260,8 @@ feedback:ring
 
 - **Ring band** (ingot, nugget or board): Plain Band, Signet, Solitaire, Twisted Band or Coil. Measure: width.
 - **Stone** (optional; gem, lump or wire), with a stone size.
+
+A gem, attuned or not, set with a ring band makes a ring with that gem as its stone.
 
 The ring is drawn on the finger in the shape of its variant: a Signet with a flat face, a Solitaire with a raised stone setting, a Twisted Band with a twist and a Coil with several turns. Width raises the band and stone size grows the stone.
 
@@ -383,6 +384,8 @@ An attunement on a ring's stone or a bangle's inlay grants the casts below: the 
 | Yield | **Rich Strike**: Break the block you aim at; it drops more | **Rich Run**: Your next few breaks drop more |
 
 Discharge, Release, Release All, Spend and Stiffen spend the charge you carry on your Charge meters and do nothing without any. Drain and Drain All take charge from creatures that carry it. Gather stores orbs in the stone's own experience store, which a stone has only when its material holds one, and Spill Own empties the experience stores you carry. A cast that finds nothing to act on costs nothing.
+
+A ring cast draws a tapered streak from your hand to the target in the color of the effect's element, with a spark where it lands; a mirror-side ring draws a jagged bolt instead. A bangle or charm cast draws two rings that expand to the burst radius; a mirror-side one draws rings that close in. A cast that does nothing says why on the action bar in red: still rearming (with the seconds left), too little experience (or mana), nothing to act on, or the curio gone or worn out. Charm triggers give no message.
 
 ## Bead strand
 
