@@ -60,6 +60,9 @@ final class CurioGeo {
     /** Arm pieces grow this much about the middle of the arm when a chestplate is on, so they clear its sleeve. */
     private static final float OVER_ARM_X = 1.3f, OVER_ARM_Z = 1.35f;
 
+    /** Arm pieces grow this much, and rise this many pixels, when the chestplate wears pauldrons, so they clear the plates. */
+    private static final float OVER_PAULDRON_X = 1.65f, OVER_PAULDRON_Z = 1.65f, OVER_PAULDRON_RISE = 1.5f;
+
     /** Model pixels a head piece rises per centimetre of helmet crown over the default (14 cm). */
     private static final float CROWN_RISE = 0.25f;
 
@@ -207,6 +210,7 @@ final class CurioGeo {
             return;
         ResourceLocation sheet = Feedback.id("textures/models/curio/" + design.type().getPath() + ".png");
         boolean chest = wearer.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof ArmorItem;
+        boolean pauldrons = chest && wearsPauldrons(wearer.getItemBySlot(EquipmentSlot.CHEST));
         float[] swing = null;
         String kind = design.type().getPath();
         boolean headWear = kind.equals("circlet") || kind.equals("head_ornament");
@@ -242,7 +246,11 @@ final class CurioGeo {
                         // about the middle of the arm, 1 pixel off its pivot, so the grown piece still clears the sleeve
                         float middle = (right ? -1f : 1f) / 16f;
                         pose.translate(middle, 0f, 0f);
-                        pose.scale(OVER_ARM_X, 1f, OVER_ARM_Z);
+                        if (pauldrons) {
+                            pose.translate(0f, -OVER_PAULDRON_RISE / 16f, 0f);
+                            pose.scale(OVER_PAULDRON_X, 1f, OVER_PAULDRON_Z);
+                        } else
+                            pose.scale(OVER_ARM_X, 1f, OVER_ARM_Z);
                         pose.translate(-middle, 0f, 0f);
                     }
                 }
@@ -284,6 +292,20 @@ final class CurioGeo {
             }
             pose.popPose();
         }
+    }
+
+    /** Whether a worn chestplate carries pauldron plates, which stand further out than its sleeve. */
+    private static boolean wearsPauldrons(net.minecraft.world.item.ItemStack chest) {
+        ModularDesign d = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(chest);
+        var t = d == null ? null : io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known(d.type());
+        if (t == null)
+            return false;
+        for (ModularDesign.Part part : d.parts()) {
+            var role = t.roles().get(part.role());
+            if (role != null && role.name().equals("pauldron"))
+                return true;
+        }
+        return false;
     }
 
     /**
