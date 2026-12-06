@@ -37,9 +37,8 @@ public record CircuitChainCard(ItemStack brick, ItemStack substrate, ItemStack d
 
 
 
-    private static final int WIDTH = 168, HEIGHT = 150;
+    private static final int WIDTH = 168, HEIGHT = 62;
     private static final int LABEL_COLOUR = 0xFF3F3F3F, NOTE_COLOUR = 0xFF7A7A7A;
-    private static final int[] ROWS = {2, 26, 50, 74};
 
     /** One card, or none if the table has no substrate, paste or solder to build it from. */
     public static List<CircuitChainCard> cards(Map<ResourceLocation, Material> materials) {
@@ -102,40 +101,52 @@ public record CircuitChainCard(ItemStack brick, ItemStack substrate, ItemStack d
         var c = this;
         CardLayout builder = new CardLayout();
 
-        // 1 grind: brick on a grinding wheel.
-        builder.addSlot(CardSlot.Role.INPUT, 64, ROWS[0]).setStandardSlotBackground().addItemStack(c.brick());
-        builder.addSlot(CardSlot.Role.CATALYST, 84, ROWS[0]).setStandardSlotBackground().addItemStack(new ItemStack(FItems.GRINDING_WHEEL.get()));
-        builder.addSlot(CardSlot.Role.OUTPUT, 144, ROWS[0]).setOutputSlotBackground().addItemStack(c.substrate());
-        // 2 traces: substrate and redstone dust in a crafting grid.
-        builder.addSlot(CardSlot.Role.INPUT, 64, ROWS[1]).setStandardSlotBackground().addItemStack(c.substrate());
-        builder.addSlot(CardSlot.Role.INPUT, 84, ROWS[1]).setStandardSlotBackground().addItemStack(c.dust());
-        builder.addSlot(CardSlot.Role.OUTPUT, 144, ROWS[1]).setOutputSlotBackground().addItemStack(c.board());
-        // 3 mount and paste: a board, a coherer, a solder ingot (two grid crafts).
-        builder.addSlot(CardSlot.Role.INPUT, 64, ROWS[2]).setStandardSlotBackground().addItemStack(c.board());
-        builder.addSlot(CardSlot.Role.INPUT, 84, ROWS[2]).setStandardSlotBackground().addItemStack(c.coherer());
-        builder.addSlot(CardSlot.Role.INPUT, 104, ROWS[2]).setStandardSlotBackground().addItemStacks(c.solders());
-        builder.addSlot(CardSlot.Role.OUTPUT, 144, ROWS[2]).setOutputSlotBackground().addItemStack(c.pasted());
-        // 4 solder: the pasted board under a hot iron, or in an oven.
-        builder.addSlot(CardSlot.Role.INPUT, 64, ROWS[3]).setStandardSlotBackground().addItemStack(c.pasted());
-        builder.addSlot(CardSlot.Role.CATALYST, 84, ROWS[3]).setStandardSlotBackground()
+        // One row: brick, substrate, board, pasted board, circuit; what each step needs sits over its arrow.
+        builder.addSlot(CardSlot.Role.INPUT, item(0), ITEM_Y).setStandardSlotBackground().addItemStack(c.brick());
+        builder.addSlot(CardSlot.Role.OUTPUT, item(1), ITEM_Y).setOutputSlotBackground().addItemStack(c.substrate());
+        builder.addSlot(CardSlot.Role.OUTPUT, item(2), ITEM_Y).setOutputSlotBackground().addItemStack(c.board());
+        builder.addSlot(CardSlot.Role.OUTPUT, item(3), ITEM_Y).setOutputSlotBackground().addItemStack(c.pasted());
+        builder.addSlot(CardSlot.Role.OUTPUT, item(4), ITEM_Y).setOutputSlotBackground().addItemStack(c.circuit());
+        // 1 grind: a grinding wheel.
+        builder.addSlot(CardSlot.Role.CATALYST, over(0), STATION_Y).setStandardSlotBackground().addItemStack(new ItemStack(FItems.GRINDING_WHEEL.get()));
+        // 2 traces: redstone dust laid on the substrate.
+        builder.addSlot(CardSlot.Role.INPUT, over(1), STATION_Y).setStandardSlotBackground().addItemStack(c.dust());
+        // 3 mount and paste: a coherer and a solder ingot; the cheapest solder is the first the slot shows.
+        builder.addSlot(CardSlot.Role.INPUT, over(2), STATION_Y).setStandardSlotBackground().addItemStack(c.coherer());
+        builder.addSlot(CardSlot.Role.INPUT, over(2), STATION_Y + 18).setStandardSlotBackground().addItemStacks(c.solders())
+                .addTooltip(Component.translatable("feedback.jei.circuit_chain.cheapest"));
+        // 4 solder: a hot iron, or an oven.
+        builder.addSlot(CardSlot.Role.CATALYST, over(3), STATION_Y).setStandardSlotBackground()
                 .addItemStacks(List.of(new ItemStack(FItems.SOLDERING_IRON.get()), new ItemStack(FItems.REFLOW_OVEN.get())));
-        builder.addSlot(CardSlot.Role.OUTPUT, 144, ROWS[3]).setOutputSlotBackground().addItemStack(c.circuit());
         return builder.slots();
     }
 
     @Override
     public void draw(GuiGraphics graphics, int mouseX, int mouseY) {
-        var card = this;
-
         Font font = Minecraft.getInstance().font;
-        for (int i = 0; i < ROWS.length; i++) {
-            // The step's words keep left of the first slot, on two lines when long.
-            var words = font.split(Component.translatable("feedback.jei.circuit_chain.step" + (i + 1)), 61);
-            for (int line = 0; line < words.size() && line < 2; line++)
-                graphics.drawString(font, words.get(line), 1, ROWS[i] + (words.size() > 1 ? line * 9 : 5), LABEL_COLOUR, false);
-            graphics.drawString(font, "->", 126, ROWS[i] + 5, NOTE_COLOUR, false);
+        for (int i = 0; i < 4; i++) {
+            CardText.arrow(graphics, item(i) + 19, ITEM_Y + 8, GAP - 22);
+            graphics.drawString(font, String.valueOf(i + 1), item(i) + 19, ITEM_Y - 3, NOTE_COLOUR, false);
         }
-        int y = CardText.wrap(graphics, font, Component.translatable("feedback.jei.circuit_chain.note1"), 1, 98, WIDTH - 2, NOTE_COLOUR);
-        CardText.wrap(graphics, font, Component.translatable("feedback.jei.circuit_chain.note2"), 1, y, WIDTH - 2, NOTE_COLOUR);
+    }
+
+    /** Which step's words a point is over: the numbered arrows. */
+    @Override
+    public List<Component> tooltipAt(int mouseX, int mouseY) {
+        for (int i = 0; i < 4; i++)
+            if (mouseX >= item(i) + 18 && mouseX < item(i + 1) - 1 && mouseY >= ITEM_Y - 4 && mouseY < ITEM_Y + 14)
+                return List.of(Component.translatable("feedback.jei.circuit_chain.step" + (i + 1)));
+        return List.of();
+    }
+
+    private static final int ITEM_Y = 40, STATION_Y = 2, GAP = 34;
+
+    private static int item(int i) {
+        return 1 + i * GAP;
+    }
+
+    /** A station slot centred over the arrow after item {@code i}. */
+    private static int over(int i) {
+        return item(i) + 18 + (GAP - 18 - 16) / 2;
     }
 }

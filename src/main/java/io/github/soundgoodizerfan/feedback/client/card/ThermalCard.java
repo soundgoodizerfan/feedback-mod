@@ -97,7 +97,7 @@ public final class ThermalCard {
     }
 
     /** Every brewed potion there is, one stack each: an imbuing soak takes any of them. */
-    private static List<ItemStack> brews() {
+    public static List<ItemStack> brews() {
         List<ItemStack> out = new ArrayList<>();
         for (var potion : BuiltInRegistries.POTION.holders().toList())
             if (!potion.value().getEffects().isEmpty())

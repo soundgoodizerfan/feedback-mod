@@ -4,6 +4,8 @@ package io.github.soundgoodizerfan.feedback.client.card.cards;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.client.card.CardLayout;
 import io.github.soundgoodizerfan.feedback.client.card.CardSlot;
+import io.github.soundgoodizerfan.feedback.client.card.CardChip;
+import io.github.soundgoodizerfan.feedback.client.card.CardFlow;
 import io.github.soundgoodizerfan.feedback.client.card.CardText;
 import io.github.soundgoodizerfan.feedback.client.card.CardView;
 import io.github.soundgoodizerfan.feedback.modular.attunement.Attunements;
@@ -105,6 +107,9 @@ public record ResearchCard(School school, int volume, ResourceLocation effect, S
         }
         if (card.school() == null) {
             builder.addSlot(CardSlot.Role.INPUT, 1, 18).setStandardSlotBackground().addItemStack(new ItemStack(FModular.BLANK_RITE.get()));
+            if (card.reagent())
+                builder.addSlot(CardSlot.Role.CATALYST, 51, 18).setStandardSlotBackground().addItemStacks(io.github.soundgoodizerfan.feedback.client.card.ThermalCard.brews())
+                        .addTooltip(Component.translatable("feedback.jei.research.reagent"));
             builder.addOutputSlot(143, 18).setOutputSlotBackground().addItemStack(io.github.soundgoodizerfan.feedback.modular.attunement.Rites.of(card.effect(), 1f));
             return builder.slots();
         }
@@ -124,24 +129,31 @@ public record ResearchCard(School school, int volume, ResourceLocation effect, S
                 : card.school() == null ? Component.translatable("attunement.feedback." + card.effect().getPath()).getString()
                 : Component.translatable(card.school().itemKey(card.volume())).getString();
         CardText.title(graphics, font, title, 1, 1, WIDTH - 2, TITLE_COLOUR);
-        int y = 40;
-        if (card.app() != null) {
-            graphics.drawString(font, Component.translatable("feedback.jei.research.disk"), 1, y, LABEL_COLOUR, false);
-            graphics.drawString(font, Component.translatable("feedback.jei.research.subject"), 51, y, LABEL_COLOUR, false);
-            y += CardText.LINE;
-        } else if (card.school() == null) {
-            y = CardText.wrap(graphics, font, Component.translatable("feedback.jei.research.offering",
-                    Component.translatable("gui.feedback.research_table.grade." + card.grade()),
-                    Component.translatable("gui.feedback.research_table.property." + card.property())), 1, y, WIDTH - 2, VALUE_COLOUR);
-            if (card.reagent())
-                y = CardText.wrap(graphics, font, Component.translatable("feedback.jei.research.reagent"), 1, y, WIDTH - 2, VALUE_COLOUR);
-        } else {
-            graphics.drawString(font, Component.translatable("feedback.jei.research.blank"), 1, y, LABEL_COLOUR, false);
-            if (card.volume() > 1)
-                // Under the earlier volume's slot, a line down so it never runs into "blank".
-                graphics.drawString(font, Component.translatable("feedback.jei.research.held"), 21, y += CardText.LINE, LABEL_COLOUR, false);
-            y += CardText.LINE;
+        int lastX = card.app() != null || card.reagent() ? 51 : card.school() != null && card.volume() > 1 ? 21 : 1;
+        CardText.arrow(graphics, lastX + 20, 26, 141 - (lastX + 20) - 2);
+        CardChip.drawAll(graphics, chips());
+    }
+
+    private List<CardChip> chips() {
+        CardFlow flow = new CardFlow(1, 42, WIDTH);
+        flow.add(CardChip.Glyph.XP, "40", "XPu", Component.translatable("feedback.jei.research.cost"), "feedback.jei.unit.xpu");
+        if (school() == null && app() == null) {
+            flow.add(CardChip.Glyph.STAR, Component.translatable("gui.feedback.research_table.grade." + grade()).getString(), "",
+                    Component.translatable("feedback.jei.research.grade"), null);
+            flow.add(CardChip.Glyph.GAUGE, Component.translatable("gui.feedback.research_table.property." + property()).getString(), "",
+                    Component.translatable("feedback.jei.research.property"), null);
+            if (reagent())
+                flow.add(CardChip.Glyph.DROP, Component.translatable("feedback.jei.research.more_ink").getString(), "",
+                        Component.translatable("feedback.jei.research.reagent"), null);
         }
-        CardText.wrap(graphics, font, Component.translatable("feedback.jei.research.cost"), 1, y + 3, WIDTH - 2, LABEL_COLOUR);
+        List<CardChip> out = new ArrayList<>(flow.chips());
+        if (school() != null && volume() > 1)
+            out.add(CardChip.badge(CardChip.Glyph.BOOK, 21, 18, List.of(Component.translatable("feedback.jei.research.held"))));
+        return out;
+    }
+
+    @Override
+    public List<Component> tooltipAt(int mouseX, int mouseY) {
+        return CardChip.hover(chips(), mouseX, mouseY);
     }
 }
