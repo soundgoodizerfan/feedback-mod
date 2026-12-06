@@ -22,6 +22,7 @@ import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 
 import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
@@ -53,6 +54,12 @@ final class CurioGeo {
     /** Head pieces grow by this about the middle of the head when a helmet is under them, so they clear its shell. */
     private static final float OVER_HELMET = 1.15f;
 
+    /** Body pieces grow by these about the middle of the torso when a chestplate is on, so they clear its shell (it reaches z 3.0, x 5.0). */
+    private static final float OVER_CHEST_X = 1.2f, OVER_CHEST_Z = 1.4f;
+
+    /** The bone a hung piece swings from, named as in the geo file. */
+    private static final String DRAPE = "drape";
+
     /** The middle of the head below its pivot, in model pixels. */
     private static final float HEAD_MIDDLE = -4f;
 
@@ -60,7 +67,7 @@ final class CurioGeo {
     private record Op(List<String> path, String role, String axis, String kind, int dim, float from, float to) {}
 
     /** An extra of a type: the part it shows (and the slot of it, or empty for its main material), the main variants it is drawn for (empty: every one) and how it is placed. */
-    private record Piece(ModelPart root, List<ModelPart> bones, String role, String slot, List<String> variants, List<Op> ops, String around,
+    private record Piece(String host, ModelPart root, List<ModelPart> bones, String role, String slot, List<String> variants, List<Op> ops, String around,
             float radius, Fade fade, boolean translucent) {}
 
     private record Fade(String role, String axis, float from, float to) {}
@@ -103,12 +110,13 @@ final class CurioGeo {
         try (Reader reader = rm.getResourceOrThrow(Feedback.id("models/curio/" + name + ".geo.json")).openAsReader()) {
             extra = GearGeo.parse(name, JsonParser.parseReader(reader).getAsJsonObject());
         }
-        GearGeo.Node head = extra.hosts().get("head");
+        String host = extra.hosts().containsKey("head") ? "head" : "body";
+        GearGeo.Node head = extra.hosts().get(host);
         if (head == null)
-            throw new IllegalArgumentException("no head bone");
+            throw new IllegalArgumentException("no head or body bone");
         MeshDefinition mesh = new MeshDefinition();
-        head.addTo(mesh.getRoot(), "head", false, extra);
-        ModelPart root = LayerDefinition.create(mesh, GearGeo.SHEET_WIDTH, GearGeo.SHEET_HEIGHT).bakeRoot().getChild("head");
+        head.addTo(mesh.getRoot(), host, false, extra);
+        ModelPart root = LayerDefinition.create(mesh, GearGeo.SHEET_WIDTH, GearGeo.SHEET_HEIGHT).bakeRoot().getChild(host);
         List<Op> ops = new ArrayList<>();
         List<ModelPart> bones = new ArrayList<>();
         if (entry.has("bones"))
@@ -130,7 +138,7 @@ final class CurioGeo {
                 variants.add(v.getAsString());
         JsonObject around = entry.has("around") ? entry.getAsJsonObject("around") : null;
         JsonObject fade = entry.has("fade") ? entry.getAsJsonObject("fade") : null;
-        return new Piece(root, bones, role, entry.has("slot") ? entry.get("slot").getAsString() : "", variants, ops,around == null ? null : around.get("axis").getAsString(),
+        return new Piece(host, root, bones, role, entry.has("slot") ? entry.get("slot").getAsString() : "", variants, ops,around == null ? null : around.get("axis").getAsString(),
                 around == null ? 0f : around.get("radius").getAsFloat(),
                 fade == null ? null : new Fade(fade.get("of").getAsString(), fade.get("axis").getAsString(),
                         fade.get("from").getAsFloat(), fade.get("to").getAsFloat()),
@@ -159,7 +167,7 @@ final class CurioGeo {
     }
 
     static void render(ModularDesign design, ModularType type, LivingEntity wearer, HumanoidModel<?> model, PoseStack pose,
-            MultiBufferSource buffer, int light) {
+            MultiBufferSource buffer, int light, float partialTick) {
         List<Piece> pieces = types.get(design.type().getPath());
         ModularDesign.Part main = design.part(type.primary());
         ModularType.Role primary = type.roles().get(type.primary());
@@ -168,18 +176,27 @@ final class CurioGeo {
         String shape = primary.variant(main).map(ModularType.Variant::name).filter(n -> !n.isEmpty())
                 .orElseGet(() -> primary.part().map(ModularType.Shaping::base).orElse(""));
         ResourceLocation sheet = Feedback.id("textures/models/curio/" + design.type().getPath() + ".png");
-        pose.pushPose();
-        model.head.translateAndRotate(pose);
-        if (wearer.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof ArmorItem) {
-            pose.translate(0f, HEAD_MIDDLE / 16f, 0f);
-            pose.scale(OVER_HELMET, OVER_HELMET, OVER_HELMET);
-            pose.translate(0f, -HEAD_MIDDLE / 16f, 0f);
-        }
+        float[] swing = null;
         for (Piece p : pieces) {
             ModularDesign.Part part = design.part(p.role());
             if (part == null || !p.variants().isEmpty() && !p.variants().contains(shape))
                 continue;
-            pose(p, design, type);
+            pose.pushPose();
+            if (p.host().equals("head")) {
+                model.head.translateAndRotate(pose);
+                if (wearer.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof ArmorItem) {
+                    pose.translate(0f, HEAD_MIDDLE / 16f, 0f);
+                    pose.scale(OVER_HELMET, OVER_HELMET, OVER_HELMET);
+                    pose.translate(0f, -HEAD_MIDDLE / 16f, 0f);
+                }
+            } else {
+                model.body.translateAndRotate(pose);
+                if (wearer.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof ArmorItem)
+                    pose.scale(OVER_CHEST_X, 1f, OVER_CHEST_Z);
+                if (swing == null)
+                    swing = swing(wearer, partialTick);
+            }
+            pose(p, design, type, swing);
             float alpha = p.fade() == null ? 1f
                     : lerp(design, type, p.fade().role(), p.fade().axis(), p.fade().from(), p.fade().to(), 1f);
             var filled = part.measures().slots().get(p.slot());
@@ -189,6 +206,7 @@ final class CurioGeo {
             var vc = buffer.getBuffer(p.translucent() ? RenderType.entityTranslucentCull(sheet) : RenderType.entityCutout(sheet));
             if (p.around() == null) {
                 p.root().render(pose, vc, light, OverlayTexture.NO_OVERLAY, colour);
+                pose.popPose();
                 continue;
             }
             // repeated round the head's square: evenly along its perimeter, each turned to face out of the side it stands on
@@ -204,15 +222,44 @@ final class CurioGeo {
                 p.root().render(pose, vc, light, OverlayTexture.NO_OVERLAY, colour);
                 pose.popPose();
             }
+            pose.popPose();
         }
-        pose.popPose();
+    }
+
+    /**
+     * How far a hung piece swings off the body: x, y, z turns in degrees added to its drape bone. From vanilla
+     * {@code CapeLayer.render}: the cape hangs back by how far the wearer has moved against its own lagging position
+     * ({@code xCloak}, which only a player has), kicks with the step and leans when crouching. Anyone else hangs still but for the crouch.
+     */
+    private static float[] swing(LivingEntity wearer, float partialTick) {
+        float lift = wearer.isCrouching() ? 25f : 0f, back = 0f;
+        // a popout's stand-in wearer is not in the level, and its cloak fields do not follow it
+        if (wearer instanceof AbstractClientPlayer player && wearer.level().getEntity(wearer.getId()) == wearer) {
+            double dx = Mth.lerp(partialTick, player.xCloakO, player.xCloak) - Mth.lerp(partialTick, player.xo, player.getX());
+            double dy = Mth.lerp(partialTick, player.yCloakO, player.yCloak) - Mth.lerp(partialTick, player.yo, player.getY());
+            double dz = Mth.lerp(partialTick, player.zCloakO, player.zCloak) - Mth.lerp(partialTick, player.zo, player.getZ());
+            float body = Mth.rotLerp(partialTick, player.yBodyRotO, player.yBodyRot);
+            double sin = Mth.sin(body * Mth.DEG_TO_RAD), cos = -Mth.cos(body * Mth.DEG_TO_RAD);
+            lift += Mth.clamp((float) dy * 10f, -6f, 32f)
+                    + Mth.sin(Mth.lerp(partialTick, player.walkDistO, player.walkDist) * 6f) * 32f * Mth.lerp(partialTick, player.oBob, player.bob);
+            back = Mth.clamp((float) (dx * sin + dz * cos) * 100f, 0f, 150f) / 2f;
+        }
+        float[] out = {back + lift, 0f, 0f};
+        if (Feedback.LOGGER.isDebugEnabled())
+            Feedback.LOGGER.debug("Cloak swing x {} y {} z {}", out[0], out[1], out[2]);
+        return out;
     }
 
     /** Sets a piece's bones to where this design's axes put them; the baked parts are shared, so each is reset first. */
-    private static void pose(Piece p, ModularDesign design, ModularType type) {
+    private static void pose(Piece p, ModularDesign design, ModularType type, float[] swing) {
         for (ModelPart bone : p.bones()) {
             bone.resetPose();
             bone.xScale = bone.yScale = bone.zScale = 1f;
+            if (swing != null && p.root().hasChild(DRAPE) && bone == p.root().getChild(DRAPE)) {
+                bone.xRot += swing[0] * Mth.DEG_TO_RAD;
+                bone.yRot += swing[1] * Mth.DEG_TO_RAD;
+                bone.zRot += swing[2] * Mth.DEG_TO_RAD;
+            }
         }
         for (int i = 0; i < p.ops().size(); i++) {
             Op op = p.ops().get(i);
