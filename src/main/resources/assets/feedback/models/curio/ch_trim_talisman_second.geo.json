@@ -1,0 +1,55 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.ch_trim_talisman_second",
+    "texture_width": 64,
+    "texture_height": 32
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": []
+    },
+    {
+     "name": "hung",
+     "parent": "body",
+     "pivot": [
+      -3.0,
+      9.0,
+      -2.4
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.2,
+        8.4,
+        -2.7299999999999995
+       ],
+       "size": [
+        4.4,
+        0.6,
+        0
+       ],
+       "uv": [
+        18,
+        13
+       ],
+       "texels": [
+        4,
+        1,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

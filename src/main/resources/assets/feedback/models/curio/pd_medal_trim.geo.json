@@ -1,0 +1,55 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.pd_medal_trim",
+    "texture_width": 64,
+    "texture_height": 32
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": []
+    },
+    {
+     "name": "drop",
+     "parent": "body",
+     "pivot": [
+      0,
+      20.0,
+      -3.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -2.5,
+        14.5,
+        -3.23
+       ],
+       "size": [
+        5,
+        5,
+        0
+       ],
+       "uv": [
+        44,
+        0
+       ],
+       "texels": [
+        5,
+        5,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

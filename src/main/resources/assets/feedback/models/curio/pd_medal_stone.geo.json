@@ -1,0 +1,65 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.pd_medal_stone",
+    "texture_width": 64,
+    "texture_height": 32
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": []
+    },
+    {
+     "name": "drop",
+     "parent": "body",
+     "pivot": [
+      0,
+      20.0,
+      -3.0
+     ],
+     "cubes": []
+    },
+    {
+     "name": "stone",
+     "parent": "drop",
+     "pivot": [
+      0.0,
+      17.0,
+      -3.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1.0,
+        16.0,
+        -3.5
+       ],
+       "size": [
+        2,
+        2,
+        1
+       ],
+       "uv": [
+        44,
+        7
+       ],
+       "texels": [
+        2,
+        2,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

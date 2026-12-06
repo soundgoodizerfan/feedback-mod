@@ -1,0 +1,87 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.sc_fringe_trim",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": []
+    },
+    {
+     "name": "fall_l",
+     "parent": "body",
+     "pivot": [
+      -2.0,
+      21.5,
+      -2.6
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.0,
+        14.5,
+        -2.63
+       ],
+       "size": [
+        2,
+        1,
+        0
+       ],
+       "uv": [
+        34,
+        51
+       ],
+       "texels": [
+        2,
+        1,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "fall_r",
+     "parent": "body",
+     "pivot": [
+      2.0,
+      21.5,
+      -2.6
+     ],
+     "cubes": [
+      {
+       "origin": [
+        1.0,
+        14.5,
+        -2.63
+       ],
+       "size": [
+        2,
+        1,
+        0
+       ],
+       "uv": [
+        38,
+        51
+       ],
+       "texels": [
+        2,
+        1,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

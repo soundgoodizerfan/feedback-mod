@@ -1,0 +1,87 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.sc_draped",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4.5,
+        22.5,
+        -2.5
+       ],
+       "size": [
+        9,
+        2,
+        5
+       ],
+       "uv": [
+        0,
+        37
+       ],
+       "texels": [
+        9,
+        2,
+        5
+       ]
+      },
+      {
+       "origin": [
+        -4.5,
+        14.5,
+        -2.3
+       ],
+       "size": [
+        5,
+        9,
+        0
+       ],
+       "uv": [
+        12,
+        0
+       ],
+       "texels": [
+        5,
+        9,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -4.5,
+        14.5,
+        2.3
+       ],
+       "size": [
+        5,
+        9,
+        0
+       ],
+       "uv": [
+        22,
+        0
+       ],
+       "texels": [
+        5,
+        9,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

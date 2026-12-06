@@ -2185,5 +2185,1476 @@
     }
    ]
   }
+ ],
+ "scarf": [
+  {
+   "extra": "sc_collar_wrapped_scarf",
+   "role": "C",
+   "variant": [
+    "wrapped_scarf"
+   ]
+  },
+  {
+   "extra": "sc_collar_trim_wrapped_scarf",
+   "role": "A",
+   "variant": [
+    "wrapped_scarf"
+   ]
+  },
+  {
+   "extra": "sc_collar_long_scarf",
+   "role": "C",
+   "variant": [
+    "long_scarf"
+   ]
+  },
+  {
+   "extra": "sc_collar_trim_long_scarf",
+   "role": "A",
+   "variant": [
+    "long_scarf"
+   ]
+  },
+  {
+   "extra": "sc_collar_neckerchief",
+   "role": "C",
+   "variant": [
+    "neckerchief"
+   ]
+  },
+  {
+   "extra": "sc_collar_trim_neckerchief",
+   "role": "A",
+   "variant": [
+    "neckerchief"
+   ]
+  },
+  {
+   "extra": "sc_collar_fringed_scarf",
+   "role": "C",
+   "variant": [
+    "fringed_scarf"
+   ]
+  },
+  {
+   "extra": "sc_collar_trim_fringed_scarf",
+   "role": "A",
+   "variant": [
+    "fringed_scarf"
+   ]
+  },
+  {
+   "extra": "sc_wrap",
+   "role": "C",
+   "variant": [
+    "wrapped_scarf"
+   ],
+   "bones": [
+    {
+     "bone": "tail",
+     "axis": "scarf_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6
+    }
+   ]
+  },
+  {
+   "extra": "sc_wrap_trim",
+   "role": "A",
+   "variant": [
+    "wrapped_scarf"
+   ],
+   "bones": [
+    {
+     "bone": "tail",
+     "axis": "scarf_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6,
+     "of": "C"
+    }
+   ]
+  },
+  {
+   "extra": "sc_long",
+   "role": "C",
+   "variant": [
+    "long_scarf"
+   ],
+   "bones": [
+    {
+     "bone": "tail_b",
+     "axis": "scarf_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6
+    },
+    {
+     "bone": "tail_f",
+     "axis": "scarf_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6
+    }
+   ]
+  },
+  {
+   "extra": "sc_long_trim",
+   "role": "A",
+   "variant": [
+    "long_scarf"
+   ],
+   "bones": [
+    {
+     "bone": "tail_b",
+     "axis": "scarf_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6,
+     "of": "C"
+    },
+    {
+     "bone": "tail_f",
+     "axis": "scarf_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6,
+     "of": "C"
+    }
+   ]
+  },
+  {
+   "extra": "sc_kerchief",
+   "role": "C",
+   "variant": [
+    "neckerchief"
+   ]
+  },
+  {
+   "extra": "sc_kerchief_trim",
+   "role": "A",
+   "variant": [
+    "neckerchief"
+   ]
+  },
+  {
+   "extra": "sc_fringe",
+   "role": "C",
+   "variant": [
+    "fringed_scarf"
+   ],
+   "bones": [
+    {
+     "bone": "fall_l",
+     "axis": "scarf_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6
+    },
+    {
+     "bone": "fall_r",
+     "axis": "scarf_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6
+    }
+   ]
+  },
+  {
+   "extra": "sc_fringe_trim",
+   "role": "A",
+   "variant": [
+    "fringed_scarf"
+   ],
+   "bones": [
+    {
+     "bone": "fall_l",
+     "axis": "scarf_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6,
+     "of": "C"
+    },
+    {
+     "bone": "fall_r",
+     "axis": "scarf_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6,
+     "of": "C"
+    }
+   ]
+  },
+  {
+   "extra": "sc_draped",
+   "role": "C",
+   "variant": [
+    "draped_scarf"
+   ]
+  },
+  {
+   "extra": "sc_draped_trim",
+   "role": "A",
+   "variant": [
+    "draped_scarf"
+   ]
+  },
+  {
+   "extra": "sc_cap",
+   "role": "C",
+   "variant": [
+    "draped_scarf"
+   ]
+  },
+  {
+   "extra": "sc_cap_trim",
+   "role": "A",
+   "variant": [
+    "draped_scarf"
+   ]
+  }
+ ],
+ "pendant": [
+  {
+   "extra": "pd_chain_drop_setting",
+   "role": "C",
+   "variant": [
+    "drop_setting"
+   ],
+   "bones": [
+    {
+     "bone": "len",
+     "axis": "chain_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.0,
+     "to": 3.0
+    }
+   ]
+  },
+  {
+   "extra": "pd_chain_medallion",
+   "role": "C",
+   "variant": [
+    "medallion"
+   ],
+   "bones": [
+    {
+     "bone": "len",
+     "axis": "chain_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.0,
+     "to": 3.0
+    }
+   ]
+  },
+  {
+   "extra": "pd_chain_cage_setting",
+   "role": "C",
+   "variant": [
+    "cage_setting"
+   ],
+   "bones": [
+    {
+     "bone": "len",
+     "axis": "chain_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.0,
+     "to": 3.0
+    }
+   ]
+  },
+  {
+   "extra": "pd_drop",
+   "role": "S",
+   "variant": [
+    "drop_setting"
+   ],
+   "bones": [
+    {
+     "bone": "drop",
+     "axis": "chain_length",
+     "op": "move",
+     "dim": 1,
+     "from": -2.0,
+     "to": 4.0,
+     "of": "C"
+    }
+   ]
+  },
+  {
+   "extra": "pd_drop_stone",
+   "role": "G",
+   "variant": [
+    "drop_setting"
+   ],
+   "bones": [
+    {
+     "bone": "drop",
+     "axis": "chain_length",
+     "op": "move",
+     "dim": 1,
+     "from": -2.0,
+     "to": 4.0,
+     "of": "C"
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.8000000000000003
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.8000000000000003
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.6,
+     "to": 1.8000000000000003
+    }
+   ]
+  },
+  {
+   "extra": "pd_drop_trim",
+   "role": "A",
+   "variant": [
+    "drop_setting"
+   ],
+   "bones": [
+    {
+     "bone": "drop",
+     "axis": "chain_length",
+     "op": "move",
+     "dim": 1,
+     "from": -2.0,
+     "to": 4.0,
+     "of": "C"
+    }
+   ]
+  },
+  {
+   "extra": "pd_medal",
+   "role": "S",
+   "variant": [
+    "medallion"
+   ],
+   "bones": [
+    {
+     "bone": "drop",
+     "axis": "chain_length",
+     "op": "move",
+     "dim": 1,
+     "from": -2.0,
+     "to": 4.0,
+     "of": "C"
+    }
+   ]
+  },
+  {
+   "extra": "pd_medal_stone",
+   "role": "G",
+   "variant": [
+    "medallion"
+   ],
+   "bones": [
+    {
+     "bone": "drop",
+     "axis": "chain_length",
+     "op": "move",
+     "dim": 1,
+     "from": -2.0,
+     "to": 4.0,
+     "of": "C"
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.8000000000000003
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.8000000000000003
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.6,
+     "to": 1.8000000000000003
+    }
+   ]
+  },
+  {
+   "extra": "pd_medal_trim",
+   "role": "A",
+   "variant": [
+    "medallion"
+   ],
+   "bones": [
+    {
+     "bone": "drop",
+     "axis": "chain_length",
+     "op": "move",
+     "dim": 1,
+     "from": -2.0,
+     "to": 4.0,
+     "of": "C"
+    }
+   ]
+  },
+  {
+   "extra": "pd_cage",
+   "role": "S",
+   "variant": [
+    "cage_setting"
+   ],
+   "bones": [
+    {
+     "bone": "drop",
+     "axis": "chain_length",
+     "op": "move",
+     "dim": 1,
+     "from": -2.0,
+     "to": 4.0,
+     "of": "C"
+    }
+   ]
+  },
+  {
+   "extra": "pd_cage_stone",
+   "role": "G",
+   "variant": [
+    "cage_setting"
+   ],
+   "bones": [
+    {
+     "bone": "drop",
+     "axis": "chain_length",
+     "op": "move",
+     "dim": 1,
+     "from": -2.0,
+     "to": 4.0,
+     "of": "C"
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.8000000000000003
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.8000000000000003
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.6,
+     "to": 1.8000000000000003
+    }
+   ]
+  },
+  {
+   "extra": "pd_cage_trim",
+   "role": "A",
+   "variant": [
+    "cage_setting"
+   ],
+   "bones": [
+    {
+     "bone": "drop",
+     "axis": "chain_length",
+     "op": "move",
+     "dim": 1,
+     "from": -2.0,
+     "to": 4.0,
+     "of": "C"
+    }
+   ]
+  },
+  {
+   "extra": "pd_torc",
+   "role": "S",
+   "variant": [
+    "torc"
+   ]
+  },
+  {
+   "extra": "pd_torc_stone",
+   "role": "G",
+   "variant": [
+    "torc"
+   ],
+   "bones": [
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.8000000000000003
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.8000000000000003
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.6,
+     "to": 1.8000000000000003
+    }
+   ]
+  },
+  {
+   "extra": "pd_torc_trim",
+   "role": "A",
+   "variant": [
+    "torc"
+   ]
+  }
+ ],
+ "waist_belt": [
+  {
+   "extra": "wb_plain",
+   "role": "B",
+   "variant": [
+    "plain_band"
+   ],
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "band_width",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 2.2
+    }
+   ]
+  },
+  {
+   "extra": "wb_wide",
+   "role": "B",
+   "variant": [
+    "wide_band"
+   ],
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "band_width",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 2.2
+    }
+   ]
+  },
+  {
+   "extra": "wb_double",
+   "role": "B",
+   "variant": [
+    "double_band"
+   ],
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "band_width",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 2.2
+    }
+   ]
+  },
+  {
+   "extra": "wb_sash",
+   "role": "B",
+   "variant": [
+    "knotted_sash"
+   ],
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "band_width",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 2.2
+    },
+    {
+     "bone": "tail1",
+     "axis": "tail",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.35,
+     "to": 2.0
+    },
+    {
+     "bone": "tail2",
+     "axis": "tail",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.35,
+     "to": 2.0
+    }
+   ]
+  },
+  {
+   "extra": "wb_buckle_frame",
+   "role": "K",
+   "variant": [
+    "frame_buckle"
+   ],
+   "variant_of": "K"
+  },
+  {
+   "extra": "wb_buckle_plate",
+   "role": "K",
+   "variant": [
+    "plate_buckle"
+   ],
+   "variant_of": "K"
+  },
+  {
+   "extra": "wb_buckle_ring",
+   "role": "K",
+   "variant": [
+    "ring_buckle"
+   ],
+   "variant_of": "K"
+  },
+  {
+   "extra": "wb_buckle_toggle",
+   "role": "K",
+   "variant": [
+    "toggle_buckle"
+   ],
+   "variant_of": "K"
+  },
+  {
+   "extra": "wb_trim_plain_band",
+   "role": "A",
+   "variant": [
+    "plain_band"
+   ],
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "band_width",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 2.2,
+     "of": "B"
+    }
+   ]
+  },
+  {
+   "extra": "wb_trim_wide_band",
+   "role": "A",
+   "variant": [
+    "wide_band"
+   ],
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "band_width",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 2.2,
+     "of": "B"
+    }
+   ]
+  },
+  {
+   "extra": "wb_trim_double_band",
+   "role": "A",
+   "variant": [
+    "double_band"
+   ],
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "band_width",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 2.2,
+     "of": "B"
+    }
+   ]
+  },
+  {
+   "extra": "wb_trim_knotted_sash",
+   "role": "A",
+   "variant": [
+    "knotted_sash"
+   ],
+   "bones": [
+    {
+     "bone": "band",
+     "axis": "band_width",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 2.2,
+     "of": "B"
+    }
+   ]
+  }
+ ],
+ "charm": [
+  {
+   "extra": "ch_cord_talisman_first",
+   "role": "C",
+   "variant": [
+    "talisman"
+   ],
+   "side": "first"
+  },
+  {
+   "extra": "ch_cord_lucky_foot_first",
+   "role": "C",
+   "variant": [
+    "lucky_foot"
+   ],
+   "side": "first"
+  },
+  {
+   "extra": "ch_cord_fang_first",
+   "role": "C",
+   "variant": [
+    "fang"
+   ],
+   "side": "first"
+  },
+  {
+   "extra": "ch_cord_knot_first",
+   "role": "C",
+   "variant": [
+    "knot"
+   ],
+   "side": "first"
+  },
+  {
+   "extra": "ch_talisman_first",
+   "role": "B",
+   "variant": [
+    "talisman"
+   ],
+   "bones": [
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.7
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.7
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.6,
+     "to": 1.7
+    }
+   ],
+   "side": "first"
+  },
+  {
+   "extra": "ch_talisman_trim_first",
+   "role": "A",
+   "variant": [
+    "talisman"
+   ],
+   "bones": [
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.7,
+     "of": "B"
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.7,
+     "of": "B"
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.6,
+     "to": 1.7,
+     "of": "B"
+    }
+   ],
+   "side": "first"
+  },
+  {
+   "extra": "ch_foot_first",
+   "role": "B",
+   "variant": [
+    "lucky_foot"
+   ],
+   "bones": [
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.7
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.7
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.6,
+     "to": 1.7
+    }
+   ],
+   "side": "first"
+  },
+  {
+   "extra": "ch_fang_first",
+   "role": "B",
+   "variant": [
+    "fang"
+   ],
+   "bones": [
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.7
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.7
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.6,
+     "to": 1.7
+    }
+   ],
+   "side": "first"
+  },
+  {
+   "extra": "ch_knot_first",
+   "role": "B",
+   "variant": [
+    "knot"
+   ],
+   "bones": [
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.7
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.7
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.6,
+     "to": 1.7
+    }
+   ],
+   "side": "first"
+  },
+  {
+   "extra": "ch_trim_talisman_first",
+   "role": "A",
+   "variant": [
+    "talisman"
+   ],
+   "bones": [
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.7,
+     "of": "B"
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.7,
+     "of": "B"
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.6,
+     "to": 1.7,
+     "of": "B"
+    }
+   ],
+   "side": "first"
+  },
+  {
+   "extra": "ch_trim_lucky_foot_first",
+   "role": "A",
+   "variant": [
+    "lucky_foot"
+   ],
+   "bones": [
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.7,
+     "of": "B"
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.7,
+     "of": "B"
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.6,
+     "to": 1.7,
+     "of": "B"
+    }
+   ],
+   "side": "first"
+  },
+  {
+   "extra": "ch_trim_fang_first",
+   "role": "A",
+   "variant": [
+    "fang"
+   ],
+   "bones": [
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.7,
+     "of": "B"
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.7,
+     "of": "B"
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.6,
+     "to": 1.7,
+     "of": "B"
+    }
+   ],
+   "side": "first"
+  },
+  {
+   "extra": "ch_trim_knot_first",
+   "role": "A",
+   "variant": [
+    "knot"
+   ],
+   "bones": [
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.7,
+     "of": "B"
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.7,
+     "of": "B"
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.6,
+     "to": 1.7,
+     "of": "B"
+    }
+   ],
+   "side": "first"
+  },
+  {
+   "extra": "ch_cord_talisman_second",
+   "role": "C",
+   "variant": [
+    "talisman"
+   ],
+   "side": "second"
+  },
+  {
+   "extra": "ch_cord_lucky_foot_second",
+   "role": "C",
+   "variant": [
+    "lucky_foot"
+   ],
+   "side": "second"
+  },
+  {
+   "extra": "ch_cord_fang_second",
+   "role": "C",
+   "variant": [
+    "fang"
+   ],
+   "side": "second"
+  },
+  {
+   "extra": "ch_cord_knot_second",
+   "role": "C",
+   "variant": [
+    "knot"
+   ],
+   "side": "second"
+  },
+  {
+   "extra": "ch_talisman_second",
+   "role": "B",
+   "variant": [
+    "talisman"
+   ],
+   "bones": [
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.7
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.7
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.6,
+     "to": 1.7
+    }
+   ],
+   "side": "second"
+  },
+  {
+   "extra": "ch_talisman_trim_second",
+   "role": "A",
+   "variant": [
+    "talisman"
+   ],
+   "bones": [
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.7,
+     "of": "B"
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.7,
+     "of": "B"
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.6,
+     "to": 1.7,
+     "of": "B"
+    }
+   ],
+   "side": "second"
+  },
+  {
+   "extra": "ch_foot_second",
+   "role": "B",
+   "variant": [
+    "lucky_foot"
+   ],
+   "bones": [
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.7
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.7
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.6,
+     "to": 1.7
+    }
+   ],
+   "side": "second"
+  },
+  {
+   "extra": "ch_fang_second",
+   "role": "B",
+   "variant": [
+    "fang"
+   ],
+   "bones": [
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.7
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.7
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.6,
+     "to": 1.7
+    }
+   ],
+   "side": "second"
+  },
+  {
+   "extra": "ch_knot_second",
+   "role": "B",
+   "variant": [
+    "knot"
+   ],
+   "bones": [
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.7
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.7
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.6,
+     "to": 1.7
+    }
+   ],
+   "side": "second"
+  },
+  {
+   "extra": "ch_trim_talisman_second",
+   "role": "A",
+   "variant": [
+    "talisman"
+   ],
+   "bones": [
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.7,
+     "of": "B"
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.7,
+     "of": "B"
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.6,
+     "to": 1.7,
+     "of": "B"
+    }
+   ],
+   "side": "second"
+  },
+  {
+   "extra": "ch_trim_lucky_foot_second",
+   "role": "A",
+   "variant": [
+    "lucky_foot"
+   ],
+   "bones": [
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.7,
+     "of": "B"
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.7,
+     "of": "B"
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.6,
+     "to": 1.7,
+     "of": "B"
+    }
+   ],
+   "side": "second"
+  },
+  {
+   "extra": "ch_trim_fang_second",
+   "role": "A",
+   "variant": [
+    "fang"
+   ],
+   "bones": [
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.7,
+     "of": "B"
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.7,
+     "of": "B"
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.6,
+     "to": 1.7,
+     "of": "B"
+    }
+   ],
+   "side": "second"
+  },
+  {
+   "extra": "ch_trim_knot_second",
+   "role": "A",
+   "variant": [
+    "knot"
+   ],
+   "bones": [
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.7,
+     "of": "B"
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.7,
+     "of": "B"
+    },
+    {
+     "bone": "hung",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.6,
+     "to": 1.7,
+     "of": "B"
+    }
+   ],
+   "side": "second"
+  }
  ]
 }
