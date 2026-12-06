@@ -37,7 +37,7 @@ Click a part to select it; click bare canvas to let go of it. Its panel has a **
 **Material**
 
 - The **search box** matches a material's name, kind and traits.
-- The grid lists only materials the part can be made from. Hover a swatch for the material's name, kind and the six or fewer figures that change most (green arrow for a gain, red for a loss). A material the part cannot take says so in red.
+- The grid lists only materials the part can be made from in the drawn variant. Hover a swatch for the material's name, kind and the six or fewer figures that change most (green arrow for a gain, red for a loss). A material the part cannot take says so in red.
 - Hovering a part's role in the diagram shows **Takes:** (the shapes) and **Needs:** (the properties); hold `Shift` for the thresholds. See [What a Part Slot Takes](What_a_Part_Slot_Takes.md).
 - A part made of several materials has a slot picker or **material stepper** for each slot you choose; see [Composed Parts](Composed_Parts.md).
 

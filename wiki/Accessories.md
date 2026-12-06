@@ -132,9 +132,11 @@ A mask for the face. It cuts a little fire and freezing damage and gives no air.
 feedback:mask
 ```
 
-- **Mask shell** (board, sheet or hide): Half Mask, Full Mask, Beaked Mask, Horned Mask or Blank Face. Measure: **coverage** (40 to 100%).
+- **Mask shell** (board, sheet or hide): Half Mask, Full Mask, Beaked Mask, Horned Mask, Blank Face or Bandana. Measure: **coverage** (40 to 100%).
 - **Tie** (hide or cord).
 - **Paint** (optional; lump or loose fill).
+
+The **Bandana** is cloth tied over the nose and mouth, below the eyes. Its shell takes only soft, fibrous stock: cloth, wool, carpets and other mats, leather, hide, and string or other fiber cord.
 
 More coverage and a poorer heat conductor keep more off. More coverage also slows your walk, by up to 3%.
 
