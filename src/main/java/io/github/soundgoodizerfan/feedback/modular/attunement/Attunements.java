@@ -107,8 +107,14 @@ public final class Attunements extends SimpleJsonResourceReloadListener {
 
         /** What the effect does on {@code role}, on the mirror side when {@code negative}; null when it does nothing there. */
         public Behaviour on(String role, boolean negative) {
-            return (negative ? mirror : roles).get(role);
+            Map<String, Behaviour> side = negative ? mirror : roles;
+            // A glove's metacarpal plate is a blade's edge for the blow it lands bare-handed: it does what the effect does on a blade unless it names its own row.
+            Behaviour b = side.get(role);
+            return b == null && role.equals(METACARPAL) ? side.get("blade") : b;
         }
+
+        /** The glove plate's role name in the type file. */
+        private static final String METACARPAL = "metacarpal";
 
         /** As {@link #on(String, boolean)}, a row for the role's own name winning, else the row for its class ({@code class:<cls>}); {@code cls} empty for none. */
         public Behaviour on(String role, String cls, boolean negative) {

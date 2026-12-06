@@ -444,6 +444,12 @@ public final class CurioRenderers {
                 left = box(-1.3f, 7f, -2.3f, 4.6f, 3.3f, 4.6f);
             }
             var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(stack);
+            // The table in models/curio/worn.json draws the glove's own pieces, a pair for each arm; the boxes below are the fallback.
+            var type = design == null ? null : io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known(design.type());
+            if (type != null && CurioGeo.draws(design.type())) {
+                CurioGeo.render(design, type, slot.entity(), m, pose, buffer, light, partialTicks, true);
+                return;
+            }
             var plate = design == null ? null : design.part(io.github.soundgoodizerfan.feedback.modular.item.ModularGlove.PLATE);
             if (plate == null && design != null)
                 plate = design.part("B");

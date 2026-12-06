@@ -52,7 +52,7 @@ public final class ModularCause {
                 case HARDNESS_THIRD, EDGE_TOUGHNESS_THIRD, DIG_SPEED_THIRD -> p.role().equals("K");
                 case DURABILITY_B -> p.role().equals("J");
                 case DURABILITY_C -> p.role().equals("K");
-                case ARMOUR -> type.family() == ModularType.Family.GLOVE ? p.role().equals(ModularGlove.PLATE) || role.name().equals("vambrace") || role.name().equals("lining")
+                case ARMOUR -> type.family() == ModularType.Family.GLOVE ? p.role().equals(ModularGlove.PLATE) || role.name().equals("cuff") || role.name().equals("lining")
                         : wearing || role.name().equals("underlayer") || role.name().equals("battery_bay");
                 case PIERCE_RESIST -> p.role().equals(type.wearRole()) || role.name().equals("collar");
                 case FIRE_CONDUCT -> p.role().equals(type.wearRole()) || role.name().equals("fire_patch");
@@ -93,7 +93,12 @@ public final class ModularCause {
                 case STAB_FIT, SWING_FIT, HEAD_MASS, FACE_AREA, BENCH_KNIFE, BENCH_HAMMER -> p.role().equals(type.wearRole()) || (fig == Fig.STAB_FIT && role.rod());
                 case COMFORT, WARMTH -> p.role().equals(ModularBed.MATTRESS) || p.role().equals(ModularBed.FRAME);
                 case FIST -> p.role().equals(ModularGlove.PLATE);
-                case SWING_DRAG -> p.role().equals(ModularGlove.PLATE) || role.name().equals("bracer_shell");
+                case SWING_DRAG -> p.role().equals(ModularGlove.PLATE) || role.name().equals("bracer_shell") || role.name().equals("cuff");
+                // a glove's hold is the body's and the lining's; its padding is the lining's, the plate's weight takes it back
+                case GRIP -> p.role().equals(type.wearRole()) || role.name().equals("lining");
+                case PAD -> role.name().equals("lining") || p.role().equals(ModularGlove.PLATE) || role.name().equals("cuff");
+                case ATTUNE -> p.role().equals(ModularGlove.PLATE);
+                case HEAT_LEAK -> p.role().equals(type.wearRole());
                 // a curio's: the part that makes it, and the ones named for what they add
                 case PARRY_WINDOW, WEAPON_JOINT -> role.name().equals("bracer_shell");
                 case ROLL_DISTANCE, ROLL_DODGE -> role.name().equals("waist_buckle");

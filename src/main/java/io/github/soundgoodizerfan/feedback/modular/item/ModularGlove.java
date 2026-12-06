@@ -120,7 +120,10 @@ public class ModularGlove extends ModularItem implements Insulator {
         ResourceLocation body = material(stack, BODY);
         if (body == null || ModularStacks.broken(stack))
             return 0f;
-        float alone = Grip.safeUpTo(level, body, FTuning.GLOVE_EXPOSURE);
+        // The cut leaves more or less of the hand bare: a fingerless glove lets a share through that a cuffed one stops.
+        ModularFigures figures = ModularStacks.figures(stack);
+        float leak = figures == null || figures.get(Fig.HEAT_LEAK) <= 0f ? 1f : figures.get(Fig.HEAT_LEAK);
+        float alone = Grip.safeUpTo(level, body, Math.min(1f, FTuning.GLOVE_EXPOSURE * leak));
         ResourceLocation lining = material(stack, "L");
         if (lining == null || Grip.material(level, lining).filter(Grip::insulates).isEmpty())
             return alone;
@@ -128,7 +131,7 @@ public class ModularGlove extends ModularItem implements Insulator {
         // glove's exposure, a better insulator less, a poorer one more (a figure-less organic is taken as the reference).
         float conductivity = Grip.material(level, lining).flatMap(m -> m.thermal().conductivity()).map(c -> c.workPerTickPerTu())
                 .orElse(ModularTuning.LINING_REF_CONDUCTIVITY);
-        float exposure = Math.min(1f, FTuning.GLOVE_EXPOSURE * ModularTuning.GLOVE_LINING_SHARE * conductivity / ModularTuning.LINING_REF_CONDUCTIVITY);
+        float exposure = Math.min(1f, FTuning.GLOVE_EXPOSURE * leak * ModularTuning.GLOVE_LINING_SHARE * conductivity / ModularTuning.LINING_REF_CONDUCTIVITY);
         return Math.max(alone, Grip.safeUpTo(level, lining, exposure));
     }
 

@@ -122,6 +122,11 @@ public final class ModularBake {
                 .orElse(ModularTuning.STRENGTH_FALLBACK);
     }
 
+    /** A material's hold on a hand, 0 to 1: its sliding friction (a file with none is taken as {@link GearTuning#GLOVE_GRIP_FRICTION_FALLBACK}). */
+    private static float gripOf(Material m) {
+        return GearTuning.saturate(m.mechanical().friction().orElse(GearTuning.GLOVE_GRIP_FRICTION_FALLBACK), GearTuning.GLOVE_GRIP_FRICTION_HALF);
+    }
+
     /** 1 for a material that gives under the hand, falling to 0 as it hardens. */
     private static float soft(Material m) {
         return 1f - GearTuning.saturate(m.hardness().value(), GearTuning.HARDNESS_HALF);
@@ -1187,15 +1192,43 @@ public final class ModularBake {
                             f.put(Fig.CORROSION, (f.getOrDefault(Fig.CORROSION, 0f) * shell + plate.corrosionResistance().orElse(0f) * set) / (shell + set));
                     }
                 }
-                // A lining pads the blow by its competence (as armour's underlayer does).
+                // A lining pads the blow by its competence (as armour's underlayer does); a forearm cuff is armour and weight beside the plate.
+                float pad = 0f;
                 for (Part p : design.parts()) {
                     Material pm = by.get(p.role());
                     switch (type.roles().get(p.role()).name()) {
-                        case "lining" -> f.merge(Fig.ARMOUR, GearTuning.GLOVE_ARMOUR * ModularTuning.GLOVE_LINING_ARMOUR_SHARE
-                                * competence(pm) / (competence(pm) + ModularTuning.ARMOUR_HALF_COMPETENCE) * worn, Float::sum);
+                        case "lining" -> {
+                            f.merge(Fig.ARMOUR, GearTuning.GLOVE_ARMOUR * ModularTuning.GLOVE_LINING_ARMOUR_SHARE
+                                    * competence(pm) / (competence(pm) + ModularTuning.ARMOUR_HALF_COMPETENCE) * worn, Float::sum);
+                            pad = GearTuning.GLOVE_PAD_SOFT * soft(pm);
+                        }
+                        case "cuff" -> {
+                            float cuffMass = mass(type.roles().get(p.role()), p, pm);
+                            float hard = GearTuning.saturate(pm.hardness().value(), GearTuning.HARDNESS_HALF);
+                            f.merge(Fig.ARMOUR, GearTuning.GLOVE_ARMOUR * worn * hard * Math.min(1f, cuffMass * GearTuning.GLOVE_CUFF_ARMOUR_PER_MU), Float::sum);
+                            f.put(Fig.SWING_DRAG, Math.min(GearTuning.GLOVE_DRAG_MAX,
+                                    f.getOrDefault(Fig.SWING_DRAG, 0f) + cuffMass * GearTuning.GLOVE_DRAG_PER_MU * GearTuning.GLOVE_CUFF_DRAG_SHARE));
+                        }
                         default -> { }
                     }
                 }
+                // Grip is the body's friction, a lining's on top; a plate's weight takes the padding's steadiness back.
+                Material bodyMade = by.get(type.wearRole());
+                if (bodyMade != null) {
+                    float grip = gripOf(bodyMade);
+                    for (Part p : design.parts())
+                        if (type.roles().get(p.role()).name().equals("lining"))
+                            grip = grip * (1f - GearTuning.GLOVE_LINING_GRIP_SHARE) + gripOf(by.get(p.role())) * GearTuning.GLOVE_LINING_GRIP_SHARE;
+                    f.put(Fig.GRIP, grip * worn);
+                }
+                f.put(Fig.PAD, Math.max(0f, pad - f.getOrDefault(Fig.SWING_DRAG, 0f) * GearTuning.GLOVE_PAD_DRAG_TAKEN) * worn);
+                // The plate's variant says how much of its attunement a blow carries; the body's says how much heat leaks past it.
+                Part plateOn = design.part(ModularGlove.PLATE);
+                if (plateOn != null)
+                    f.put(Fig.ATTUNE, type.roles().get(ModularGlove.PLATE).variant(plateOn).map(v -> v.params().getOrDefault("attune", 1f)).orElse(1f));
+                Part bodyOn = design.part(type.wearRole());
+                f.put(Fig.HEAT_LEAK, bodyOn == null ? 1f
+                        : type.roles().get(bodyOn.role()).variant(bodyOn).map(v -> v.params().getOrDefault("leak", 1f)).orElse(1f));
             }
             case ACCESSORY, JEWEL, ORNAMENT -> {
                 if (!CurioBake.bake(design, type, by, f, worn))
