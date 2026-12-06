@@ -74,6 +74,21 @@ public final class ModularRework {
         ModularType type = design == null ? null : types.get(design.type());
         if (type == null || stock.isEmpty())
             return Optional.empty();
+        // A relic is not made of stock: its own list of repair items puts back an eighth of the life each.
+        if (mode.mend && type.wearRole() != null && design.part(type.wearRole()) != null) {
+            Material wornMaterial = materials.get(design.part(type.wearRole()).material());
+            var relic = wornMaterial == null ? java.util.Optional.<Material.Relic>empty() : wornMaterial.relic();
+            if (relic.isPresent() && !relic.get().repair().isEmpty()) {
+                if (tool.getDamageValue() == 0 || !stock.stream().allMatch(o -> relic.get().repair().contains(BuiltInRegistries.ITEM.getKey(o.getItem()))))
+                    return Optional.empty();
+                ItemStack mended = tool.copy();
+                mended.setCount(1);
+                int items = stock.stream().mapToInt(ItemStack::getCount).sum();
+                mended.setDamageValue(Math.max(0, tool.getDamageValue() - Math.round(tool.getMaxDamage() / 8f * items)));
+                ModularStacks.refresh(mended);
+                return Optional.of(mended);
+            }
+        }
         Material.Located what = Material.find(materials, stock.get(0)).orElse(null);
         if (what == null)
             return Optional.empty();

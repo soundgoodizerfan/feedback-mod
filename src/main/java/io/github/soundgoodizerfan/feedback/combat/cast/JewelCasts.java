@@ -107,6 +107,11 @@ public final class JewelCasts {
         return out;
     }
 
+    /** How many whole worn curios grant {@code id}: the charges of its pool (the HUD shows them as a count after the name). */
+    public static int charges(LivingEntity who, String id) {
+        return granting(who, id).size();
+    }
+
     /** Whole worn curios granting {@code id}. */
     private static List<ItemStack> granting(LivingEntity who, String id) {
         List<ItemStack> out = new ArrayList<>(2);
@@ -183,7 +188,8 @@ public final class JewelCasts {
             Feedback.LOGGER.debug("jewel cast {}: needs {} experience (or {} mana), stone holds {}, wearer has {}", id, xp, mana, fromStone, p.totalExperience);
             return false;
         }
-        if (!(spec.burst() ? effect.burst() : effect.aimed()).run(new JewelEffects.Ctx(p, level, spread, spec.mirror(), stack))) {
+        JewelEffects.Ctx ctx = new JewelEffects.Ctx(p, level, spread, spec.mirror(), stack);
+        if (!(spec.burst() ? effect.burst() : effect.aimed()).run(ctx)) {
             Feedback.LOGGER.debug("jewel cast {}: nothing to act on", id);
             return false;
         }
@@ -193,7 +199,11 @@ public final class JewelCasts {
             JewelMana.spend(p, mana, true);
         else if (rest > 0)
             p.giveExperiencePoints(-rest);
-        int wear = Math.max(1, Math.round(effect.tier().wear * level / Math.max(1f, width / 3f)));
+        // each overload flaw of the stone (load past its capacity) adds a point of wear per cast; three or more and a burst lands on the wearer too
+        int over = io.github.soundgoodizerfan.feedback.modular.attunement.AttunementField.of(design).part(design.parts().indexOf(stone)).overload();
+        int wear = Math.max(1, Math.round(effect.tier().wear * level / Math.max(1f, width / 3f))) + over;
+        if (over >= 3 && spec.burst())
+            p.hurt(p.damageSources().magic(), Math.max(1f, ctx.damage() / 2f));
         stack.hurtAndBreak(ModularStacks.cap(stack, wear), p, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
         int spent = pool.spent() + 1;
         // the last charge spent starts the cooldown, which refills them all

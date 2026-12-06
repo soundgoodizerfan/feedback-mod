@@ -294,7 +294,14 @@ public final class CastRadialScreen extends Screen {
     }
 
     private static Component label(String tech) {
-        return Component.translatableWithFallback("skill.feedback.move." + tech, tech);
+        Component name = Component.translatableWithFallback("skill.feedback.move." + tech, tech);
+        var mc = net.minecraft.client.Minecraft.getInstance();
+        if (mc.player != null && io.github.soundgoodizerfan.feedback.combat.cast.JewelCasts.is(tech)) {
+            int n = io.github.soundgoodizerfan.feedback.combat.cast.JewelCasts.charges(mc.player, tech);
+            if (n > 1)
+                return Component.empty().append(name).append(" x" + n);
+        }
+        return name;
     }
 
     @Override

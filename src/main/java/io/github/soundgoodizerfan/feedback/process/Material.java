@@ -1020,13 +1020,15 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
 
     /**
      * What a relic file is: the part it is, and the techniques a built thing holding that part grants. A file with nothing to grant
-     * writes the form alone ({@code "relic": "blade"}).
+     * writes the form alone ({@code "relic": "blade"}). {@code repair} lists the items that mend a worn part of it, an eighth of its life each
+     * (the Engineering Table's Repair tab); empty, nothing mends it.
      */
-    public record Relic(String form, List<ResourceLocation> grants) {
+    public record Relic(String form, List<ResourceLocation> grants, List<ResourceLocation> repair) {
         static final Codec<Relic> CODEC = Codec.withAlternative(RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.fieldOf("form").forGetter(Relic::form),
-                ResourceLocation.CODEC.listOf().optionalFieldOf("grants", List.of()).forGetter(Relic::grants)
-        ).apply(i, Relic::new)), Codec.STRING.xmap(form -> new Relic(form, List.of()), Relic::form));
+                ResourceLocation.CODEC.listOf().optionalFieldOf("grants", List.of()).forGetter(Relic::grants),
+                ResourceLocation.CODEC.listOf().optionalFieldOf("repair", List.of()).forGetter(Relic::repair)
+        ).apply(i, Relic::new)), Codec.STRING.xmap(form -> new Relic(form, List.of(), List.of()), Relic::form));
     }
 
     /**

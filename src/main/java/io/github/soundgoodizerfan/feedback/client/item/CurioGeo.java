@@ -60,6 +60,30 @@ final class CurioGeo {
     /** Arm pieces grow this much about the middle of the arm when a chestplate is on, so they clear its sleeve. */
     private static final float OVER_ARM_X = 1.3f, OVER_ARM_Z = 1.35f;
 
+    /** Model pixels a head piece rises per centimetre of helmet crown over the default (14 cm). */
+    private static final float CROWN_RISE = 0.25f;
+
+    /** Model pixels a cloak stands out from the back when a backpack is worn under it. */
+    private static final float OVER_PACK = 3f;
+
+    /** Head ornaments that stand clear of a hood (the rest hide under it). */
+    private static final java.util.Set<String> UNDER_HOOD_SHOWS = java.util.Set.of("crest_horns", "crest_antlers", "crest_ears", "crest_feathers", "crest_accent_horns", "crest_accent_antlers", "crest_accent_animal_ears", "crest_accent_feather_crest");
+
+    /** The helmet's crown (cm over the default) and whether it is a hood, read off the worn helmet's design; {0, 0} for none. */
+    private static float[] helmetShape(LivingEntity wearer) {
+        var stack = wearer.getItemBySlot(EquipmentSlot.HEAD);
+        ModularDesign hd = stack.isEmpty() ? null : io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(stack);
+        ModularType ht = hd == null ? null : io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known(hd.type());
+        if (ht == null || !hd.type().getPath().equals("helmet"))
+            return new float[] { 0f, 0f };
+        ModularDesign.Part plate = hd.part("P");
+        ModularType.Role role = ht.roles().get("P");
+        if (plate == null || role == null)
+            return new float[] { 0f, 0f };
+        boolean hood = role.variant(plate).map(v -> v.name().equals("hood")).orElse(false);
+        return new float[] { Math.max(0f, role.axis(plate, "crown") - 14f), hood ? 1f : 0f };
+    }
+
     /** The bone a hung piece swings from, named as in the geo file. */
     private static final String DRAPE = "drape";
 
@@ -75,7 +99,7 @@ final class CurioGeo {
      * ({@code side} 0 the first, 1 the second, -1 either) and how it is placed.
      */
     private record Piece(String host, ModelPart root, List<ModelPart> bones, String role, String slot, List<String> variants, List<Op> ops, String around,
-            float radius, Fade fade, boolean translucent, String variantOf, int side) {}
+            float radius, Fade fade, boolean translucent, String variantOf, int side, String name) {}
 
     private record Fade(String role, String axis, float from, float to) {}
 
@@ -150,7 +174,7 @@ final class CurioGeo {
                         fade.get("from").getAsFloat(), fade.get("to").getAsFloat()),
                 entry.has("translucent") && entry.get("translucent").getAsBoolean(),
                 entry.has("variant_of") ? entry.get("variant_of").getAsString() : "",
-                !entry.has("side") ? -1 : entry.get("side").getAsString().equals("first") ? 0 : 1);
+                !entry.has("side") ? -1 : entry.get("side").getAsString().equals("first") ? 0 : 1, name);
     }
 
     /** The child names leading from {@code from} down to the bone {@code name}, or null. */
@@ -184,11 +208,19 @@ final class CurioGeo {
         ResourceLocation sheet = Feedback.id("textures/models/curio/" + design.type().getPath() + ".png");
         boolean chest = wearer.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof ArmorItem;
         float[] swing = null;
+        String kind = design.type().getPath();
+        boolean headWear = kind.equals("circlet") || kind.equals("head_ornament");
+        float[] helmet = headWear ? helmetShape(wearer) : new float[] { 0f, 0f };
+        boolean packed = kind.equals("cloak") && wearer instanceof net.minecraft.world.entity.player.Player pl
+                && !io.github.soundgoodizerfan.feedback.modular.part.ModularBackpack.wornStack(pl).isEmpty();
         for (Piece p : pieces) {
             ModularDesign.Part part = design.part(p.role());
             if (part == null || p.side() >= 0 && p.side() != (first ? 0 : 1))
                 continue;
             if (!p.variants().isEmpty() && !p.variants().contains(shapeOf(design, type, p.variantOf().isEmpty() ? type.primary() : p.variantOf())))
+                continue;
+            // under a hood only what sticks out shows
+            if (helmet[1] > 0f && !UNDER_HOOD_SHOWS.contains(p.name()))
                 continue;
             pose.pushPose();
             switch (p.host()) {
@@ -199,6 +231,9 @@ final class CurioGeo {
                         pose.scale(OVER_HELMET, OVER_HELMET, OVER_HELMET);
                         pose.translate(0f, -HEAD_MIDDLE / 16f, 0f);
                     }
+                    // a tall crown lifts what sits on it
+                    if (helmet[0] > 0f)
+                        pose.translate(0f, -helmet[0] * CROWN_RISE / 16f, 0f);
                 }
                 case "right_arm", "left_arm" -> {
                     boolean right = p.host().equals("right_arm");
@@ -215,6 +250,8 @@ final class CurioGeo {
                     model.body.translateAndRotate(pose);
                     if (chest)
                         pose.scale(OVER_CHEST_X, 1f, OVER_CHEST_Z);
+                    if (packed)
+                        pose.translate(0f, 0f, OVER_PACK / 16f);
                     if (swing == null)
                         swing = swing(wearer, partialTick);
                 }

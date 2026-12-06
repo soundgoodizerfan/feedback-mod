@@ -313,7 +313,7 @@ public final class Casts {
         List<Integer> waits = new ArrayList<>();
         for (String tech : st.slots()) {
             Cast c = find(tech);
-            waits.add(c == null ? 0 : !Skills.gearAllows(p, c.id()) ? WRONG_GEAR
+            waits.add(c == null ? 0 : !Skills.gearAllows(p, c.id()) || JewelCasts.is(c.id()) && !JewelCasts.owned(p).contains(c.id()) ? WRONG_GEAR
                     : !c.rearms() || c.id().equals("coin_flip") && CoinShot.followUp(p) ? 0
                     : JewelCasts.is(c.id()) ? JewelCasts.wait(p, c.id()) : Rearms.wait(p, c.id()));
         }

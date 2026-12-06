@@ -83,6 +83,7 @@ public class ModularCurio extends ModularItem {
         add(event, id, Attributes.ARMOR, f.get(Fig.ARMOUR), AttributeModifier.Operation.ADD_VALUE);
         add(event, id, Attributes.ATTACK_SPEED, -f.get(Fig.SWING_DRAG), AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         add(event, id, Attributes.MOVEMENT_SPEED, -f.get(Fig.SLOW) - f.get(Fig.BREATH_DRAG), AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        add(event, id, net.neoforged.neoforge.common.NeoForgeMod.SWIM_SPEED, -f.get(Fig.WATER_DRAG), AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         add(event, id, Attributes.SNEAKING_SPEED, -f.get(Fig.SNEAK_SLOW), AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         add(event, id, Attributes.FALL_DAMAGE_MULTIPLIER, -f.get(Fig.FALL_SOFTEN), AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
     }
@@ -91,6 +92,77 @@ public class ModularCurio extends ModularItem {
                             AttributeModifier.Operation how) {
         if (amount != 0f)
             event.addModifier(attribute, new AttributeModifier(id, amount, how));
+    }
+
+    private static final ResourceLocation WET = Feedback.id("cloak_wet");
+
+    /** A wet absorbent cloak is heavy; a burning one wears and feeds the fire. */
+    @SubscribeEvent
+    public static void onTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
+        Player p = event.getEntity();
+        if (p.level().isClientSide || p.tickCount % 10 != 0)
+            return;
+        var speed = p.getAttribute(Attributes.MOVEMENT_SPEED);
+        float heavy = p.isInWaterOrRain() ? CombatGear.sum(p, Fig.WET_WEIGHT) : 0f;
+        if (speed != null) {
+            boolean has = speed.hasModifier(WET);
+            if (heavy > 0f && (!has || speed.getModifier(WET).amount() != -heavy)) {
+                speed.removeModifier(WET);
+                speed.addTransientModifier(new AttributeModifier(WET, -heavy, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+            } else if (heavy <= 0f && has)
+                speed.removeModifier(WET);
+        }
+        if (p.isOnFire() && p.tickCount % io.github.soundgoodizerfan.feedback.modular.bake.CurioTuning.CLOAK_FLAME_PERIOD == 0 && CombatGear.sum(p, Fig.FLAME_RISK) > 0f) {
+            CombatGear.wear(p, Fig.FLAME_RISK);
+            p.setRemainingFireTicks(p.getRemainingFireTicks() + io.github.soundgoodizerfan.feedback.modular.bake.CurioTuning.CLOAK_FLAME_EXTRA);
+        }
+    }
+
+    /** Where and when a thrown potion last burst: its effects land in the same tick, a few blocks round. */
+    private static net.minecraft.world.phys.Vec3 burstAt;
+    private static long burstTick = -1;
+
+    @SubscribeEvent
+    public static void onBurst(net.neoforged.neoforge.event.entity.ProjectileImpactEvent event) {
+        if (event.getProjectile() instanceof net.minecraft.world.entity.projectile.ThrownPotion potion && !potion.level().isClientSide) {
+            burstAt = potion.position();
+            burstTick = potion.level().getGameTime();
+        }
+    }
+
+    /** Whether an effect reaching {@code p} comes from a thrown or lingering potion: its source says so, or the potion burst this tick beside {@code p}, or {@code p} stands in a cloud. */
+    private static boolean fromPotion(Player p, net.minecraft.world.entity.Entity source) {
+        if (source instanceof net.minecraft.world.entity.projectile.ThrownPotion || source instanceof net.minecraft.world.entity.AreaEffectCloud)
+            return true;
+        if (burstAt != null && burstTick == p.level().getGameTime() && burstAt.distanceToSqr(p.position()) < 36)
+            return true;
+        return !p.level().getEntitiesOfClass(net.minecraft.world.entity.AreaEffectCloud.class, p.getBoundingBox()).isEmpty();
+    }
+
+    /** A mask's coverage turns away part of a thrown or lingering potion's harm. */
+    @SubscribeEvent
+    public static void onSplash(MobEffectEvent.Applicable event) {
+        if (!(event.getEntity() instanceof Player p) || p.level().isClientSide || event.getEffectInstance().getEffect().value().isBeneficial()
+                || !fromPotion(p, event.getEffectSource()))
+            return;
+        float guard = CombatGear.sum(p, Fig.SPLASH_GUARD);
+        if (guard > 0f && p.getRandom().nextFloat() < guard) {
+            event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
+            CombatGear.wear(p, Fig.SPLASH_GUARD);
+        }
+    }
+
+    /** A small quiver case draws quicker: some draw ticks count twice. */
+    @SubscribeEvent
+    public static void onDraw(net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent.Tick event) {
+        if (!(event.getEntity() instanceof Player p) || p.level().isClientSide)
+            return;
+        var anim = event.getItem().getUseAnimation();
+        if (anim != net.minecraft.world.item.UseAnim.BOW && anim != net.minecraft.world.item.UseAnim.CROSSBOW)
+            return;
+        float quick = CombatGear.sum(p, Fig.QUIVER_DRAW);
+        if (quick > 0f && p.getRandom().nextFloat() < quick && event.getDuration() > 1)
+            event.setDuration(event.getDuration() - 1);
     }
 
     /** A back plate takes a blow's shock and a cloak a fall's: each wears for it. */
