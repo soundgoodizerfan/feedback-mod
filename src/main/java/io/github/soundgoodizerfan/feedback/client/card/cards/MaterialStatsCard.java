@@ -310,9 +310,32 @@ public record MaterialStatsCard(ResourceLocation id, Material material, Domain d
 
     public static final int WIDTH_PX = WIDTH;
 
-    /** The tallest tab's height: a JEI category has one size. */
+    /**
+     * A JEI category has one size, so the tab is as tall as its tallest card among the loaded materials; the
+     * domain's fixed height stands in only before materials are synced.
+     */
     public static int heightPx(Domain domain) {
-        return domain.height;
+        var materials = io.github.soundgoodizerfan.feedback.process.ClientMaterials.get();
+        if (heightsFor != materials) {
+            HEIGHTS.clear();
+            heightsFor = materials;
+        }
+        return HEIGHTS.computeIfAbsent(domain, d -> {
+            int tallest = 0;
+            for (MaterialStatsCard card : cards(materials, d))
+                tallest = Math.max(tallest, card.contentHeight());
+            return tallest > 0 ? tallest : d.height;
+        });
+    }
+
+    /** Heights are measured once per material table; a card asks every frame. */
+    private static final Map<Domain, Integer> HEIGHTS = new java.util.EnumMap<>(Domain.class);
+    private static Object heightsFor;
+
+    /** Where {@link #draw} ends: the bars, the gap, the plain rows, and a little margin. */
+    private int contentHeight() {
+        int plain = plain(material, domain).size();
+        return ROWS_TOP + ROW_HEIGHT * bars(material, domain).size() + (plain > 0 ? 3 + ROW_HEIGHT * plain : 0) + 2;
     }
 
     @Override
@@ -322,7 +345,7 @@ public record MaterialStatsCard(ResourceLocation id, Material material, Domain d
 
     @Override
     public int height() {
-        return domain.height;
+        return heightPx(domain);
     }
 
     @Override
