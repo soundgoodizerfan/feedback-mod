@@ -238,6 +238,15 @@ final class ModularCurioRenderer implements ICurioRenderer {
                 stone(out, design, type, "G", Limb.HEAD, 0f, y + 0.4f, -5.4f);
             }
             case "mask" -> {
+                if (shape.equals("bandana")) {
+                    // Below the eyes only: a flap over nose and mouth, its point under the chin, tied round and knotted behind.
+                    out.add(new Box(Limb.HEAD, key, -4.2f, -3f, -4.5f, 8.4f, 3f, 0.3f));
+                    out.add(new Box(Limb.HEAD, key, -2f, 0f, -4.5f, 4f, 1.2f, 0.3f));
+                    ring(out, Limb.HEAD, "T", -4.25f, -3f, -4.25f, 8.5f, 0.5f, 8.5f);
+                    out.add(new Box(Limb.HEAD, "T", -1f, -3.3f, 4.25f, 2f, 1.5f, 0.8f));
+                    out.add(new Box(Limb.HEAD, "P", -2f, -1.6f, -4.7f, 4f, 0.5f, 0.15f));
+                    break;
+                }
                 float h = 2f + role.axis(main, "coverage") / 100f * 6f;
                 float top = shape.equals("half_mask") ? -6f : -h - 0.3f;
                 out.add(new Box(Limb.HEAD, key, -4.2f, Math.min(top, -6f), -5.5f, 8.4f, shape.equals("half_mask") ? 3f : h, 0.4f));

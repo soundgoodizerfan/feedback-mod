@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 import io.github.soundgoodizerfan.feedback.process.MaterialNeeds;
 
@@ -22,12 +23,17 @@ final class RoleNeeds {
 
     private RoleNeeds() { }
 
-    /** The lines for a role's tooltip: what it takes, what it needs, and with Shift the thresholds. Empty for a role that takes a finished component. */
-    static List<Component> lines(ModularType.Role role) {
+    /**
+     * The lines for a role's tooltip, narrowed by the drawn {@code shape} (null for a role with none): what it takes, what it needs,
+     * and with Shift the thresholds. Empty for a role that takes a finished component.
+     */
+    static List<Component> lines(ModularType.Role role, PartBenchShaping.Option shape) {
         if (role.component())
             return List.of();
-        List<String> forms = role.part().map(p -> p.stock()).orElse(role.forms());
+        List<String> forms = shape != null ? shape.stock() : role.part().map(p -> p.stock()).orElse(role.forms());
         List<String> needs = new ArrayList<>(role.part().map(p -> p.traits()).orElse(role.traits()));
+        if (shape != null)
+            needs.addAll(shape.variant().takes().traits());
         List<String> any = role.part().isPresent() ? List.of() : role.anyTraits();
         List<Component> out = new ArrayList<>();
         if (!forms.isEmpty())

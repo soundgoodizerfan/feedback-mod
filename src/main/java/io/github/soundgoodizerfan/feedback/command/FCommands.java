@@ -222,7 +222,7 @@ public final class FCommands {
             String path = o.shaping().item().getPath();
             if (!o.variant().name().isEmpty() || !(path.equals(name) || path.equals(name + "_head")))
                 continue;
-            for (String form : o.shaping().stock()) {
+            for (String form : o.stock()) {
                 if (m == null || form.contains("*") || m.item(id, form).isEmpty()
                         || !PartBenchShaping.takes(Station.TOOL, o, new Material.Located(id, m, form)))
                     continue;

@@ -111,12 +111,14 @@
           },
           {
             "name": "wrapped_boot",
+            "takes": {"stock": ["@fabric", "@mat", "@skin", "@cord"], "traits": ["fibrous"]},
             "rhythm": "t.t..t.t..tt",
             "mass": 0.7,
             "section": 0.7
           },
           {
             "name": "folded_boot",
+            "takes": {"stock": ["@fabric", "@mat", "@skin", "@cord"], "traits": ["fibrous"]},
             "rhythm": "t.t.t..t..hh",
             "mass": 0.8,
             "section": 0.8

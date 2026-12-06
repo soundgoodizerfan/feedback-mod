@@ -69,9 +69,9 @@ public record PartBenchPartCard(PartBenchShaping.Option option) implements CardV
         List<ItemStack> stock = new ArrayList<>(), parts = new ArrayList<>();
         ClientMaterials.get().forEach((id, m) -> {
             // Same trait gate as PartBenchShaping.check: a food shape takes only dough (kneadable).
-            if (MaterialNeeds.hasAll(m, option.shaping().traits()))
+            if (option.admits(m))
                 m.stockForms(id).stream()
-                        .filter(f -> ModularType.fits(option.shaping().stock(), f))
+                        .filter(f -> ModularType.fits(option.stock(), f))
                         .filter(f -> option.stockMb(1f) % FormItems.volume(f) == 0)
                         .findFirst().ifPresent(f -> m.stockStack(id, f, option.stockMb(1f) / FormItems.volume(f)).ifPresent(s -> {
                             stock.add(s);

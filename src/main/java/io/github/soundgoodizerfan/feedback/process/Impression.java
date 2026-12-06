@@ -7,6 +7,7 @@ import java.util.Optional;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
+import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.registry.FormItems;
@@ -105,6 +106,8 @@ public record Impression(ItemStack pattern, boolean forming) {
             if (melt.kind().filter(k -> k == Material.Kind.METAL).isEmpty() || !melt.items(meltId).containsKey("ingot"))
                 return Optional.empty();
             MadeOf made = pattern.get(FDataComponents.MADE_OF.get());
+            if (!shapeAdmits(made.variant(), melt))
+                return Optional.empty();
             ItemStack out = new ItemStack(pattern.getItem(), 1);
             out.set(FDataComponents.MADE_OF.get(), new MadeOf(meltId, made.stock(), made.cells(), made.variant(), 0,
                     Measures.ofAxes(made.measures().axes())));
@@ -112,6 +115,15 @@ public record Impression(ItemStack pattern, boolean forming) {
         }
         var item = melt.items(meltId).get(form());
         return item == null ? Optional.empty() : Optional.of(new ItemStack(item, count()));
+    }
+
+    /** Whether the shape this part pattern was made in takes the melt: a cloth shape's impression cannot be cast in metal. */
+    private boolean shapeAdmits(String variant, Material melt) {
+        var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(pattern.getItem());
+        return ModularTypes.known().values().stream().flatMap(t -> t.roles().values().stream())
+                .flatMap(r -> r.part().stream()).filter(s -> s.item().equals(item))
+                .flatMap(s -> s.variant(variant.isEmpty() ? s.base() : variant).stream())
+                .allMatch(v -> MaterialNeeds.hasAll(melt, v.takes().traits()));
     }
 
     public Impression forming(boolean f) {

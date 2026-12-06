@@ -122,12 +122,14 @@
           },
           {
             "name": "pointed_hat",
+            "takes": {"stock": ["@fabric", "@mat", "@skin", "@cord"], "traits": ["fibrous"]},
             "rhythm": "t...t...t.hh",
             "mass": 0.8,
             "section": 0.85
           },
           {
             "name": "hood",
+            "takes": {"stock": ["@fabric", "@mat", "@skin", "@cord"], "traits": ["fibrous"]},
             "rhythm": "t..t..t..t..",
             "mass": 0.7,
             "section": 0.85
