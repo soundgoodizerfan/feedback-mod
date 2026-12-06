@@ -136,17 +136,40 @@ public class ViewCategory<V> implements IRecipeCategory<V> {
         });
     }
 
+    /** The card behind a recipe (the web wiki export reads its scroll area and scrolls it). */
+    public CardView cardOf(V card) {
+        return shown(card).view;
+    }
+
+    /** The extra tooltip lines of the card's slot {@code index} (JEI's slot order is the card's). */
+    public java.util.List<Component> slotTooltip(V card, int index) {
+        java.util.List<CardSlot> all = shown(card).slots;
+        return index < all.size() ? all.get(index).tooltip() : java.util.List.of();
+    }
+
+    /** What each slot shows now (the export may force it), in slot order. */
+    private static java.util.List<net.minecraft.world.item.ItemStack> displayed(IRecipeSlotsView slots) {
+        var forced = io.github.soundgoodizerfan.feedback.client.card.CardDisplay.forced();
+        if (forced != null)
+            return forced;
+        java.util.List<net.minecraft.world.item.ItemStack> displayed = new java.util.ArrayList<>();
+        for (var slotView : slots.getSlotViews())
+            displayed.add(slotView.getDisplayedItemStack().orElse(net.minecraft.world.item.ItemStack.EMPTY));
+        return displayed;
+    }
+
     @Override
     public java.util.List<Component> getTooltipStrings(V card, IRecipeSlotsView slots, double mouseX, double mouseY) {
-        return shown(card).view.tooltipAt((int) mouseX, (int) mouseY);
+        Shown s = shown(card);
+        java.util.List<Component>[] lines = new java.util.List[1];
+        // Text that follows a slot's stack follows the stack JEI shows, as in draw.
+        io.github.soundgoodizerfan.feedback.client.card.CardDisplay.with(s.slots, displayed(slots), () -> lines[0] = s.view.tooltipAt((int) mouseX, (int) mouseY));
+        return lines[0];
     }
 
     @Override
     public void draw(V card, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX, double mouseY) {
         Shown s = shown(card);
-        java.util.List<net.minecraft.world.item.ItemStack> displayed = new java.util.ArrayList<>();
-        for (var slotView : slots.getSlotViews())
-            displayed.add(slotView.getDisplayedItemStack().orElse(net.minecraft.world.item.ItemStack.EMPTY));
-        io.github.soundgoodizerfan.feedback.client.card.CardDisplay.with(s.slots, displayed, () -> s.view.draw(graphics, (int) mouseX, (int) mouseY));
+        io.github.soundgoodizerfan.feedback.client.card.CardDisplay.with(s.slots, displayed(slots), () -> s.view.draw(graphics, (int) mouseX, (int) mouseY));
     }
 }
