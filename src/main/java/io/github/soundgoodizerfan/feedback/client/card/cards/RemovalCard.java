@@ -57,17 +57,23 @@ public record RemovalCard(Removal recipe) implements CardView {
 
         CardLayout builder = new CardLayout();
 
-        WorkCard.slots(builder, recipe.input(), recipe.result());
+        WorkCard.slots(builder, recipe.input(), recipe.operation(), recipe.result());
         if (!recipe.swarf().isEmpty())
-            builder.addOutputSlot(1, 79).setOutputSlotBackground().addItemStack(recipe.swarf());
+            builder.addOutputSlot(WorkCard.byproductX(), WorkCard.byproductY()).setOutputSlotBackground().addItemStack(recipe.swarf());
         return builder.slots();
+    }
+
+    private java.util.List<io.github.soundgoodizerfan.feedback.client.card.CardChip> chips() {
+        return WorkCard.chips(recipe.work(), recipe.hardness(), "feedback.jei.tool_must_beat", null);
+    }
+
+    @Override
+    public List<Component> tooltipAt(int mouseX, int mouseY) {
+        return io.github.soundgoodizerfan.feedback.client.card.CardChip.hover(chips(), mouseX, mouseY);
     }
 
     @Override
     public void draw(GuiGraphics graphics, int mouseX, int mouseY) {
-
-        WorkCard.draw(graphics, recipe.operation(), recipe.input(), recipe.work(),
-                "feedback.jei.tool_must_beat", recipe.hardness(), recipe.result(),
-                recipe.swarf().isEmpty() ? null : "feedback.jei.sheds", recipe.swarf().getHoverName().getString());
+        WorkCard.draw(graphics, recipe.result(), chips());
     }
 }
