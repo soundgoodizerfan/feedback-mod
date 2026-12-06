@@ -31,7 +31,7 @@ import net.minecraft.world.item.ItemStack;
  */
 public record OreVeinCard(OreVein vein) implements CardView {
 
-    private static final int WIDTH = 168, HEIGHT = 118, PIC = 26, PIC_Y = 14, RINGS_X = 58, DEPTH_X = 152, DEPTH_H = 52, CHIPS_Y = 70, SLOTS_Y = 98;
+    private static final int WIDTH = 168, HEIGHT = 124, PIC = 26, PIC_Y = 14, RINGS_X = 58, DEPTH_X = 152, DEPTH_H = 52, CHIPS_Y = 70, SLOTS_Y = 104;
     private static final int TITLE_COLOUR = 0xFF3F3F3F, LABEL_COLOUR = 0xFF7A7A7A, VALUE_COLOUR = 0xFF262626, TRACK = 0xFF8B8B8B;
     private static final int[] RING_COLOURS = {0xFFB5482E, 0xFFD9A441, 0xFF7E9B52, 0xFF6F8FBF, 0xFF9A7BBF, 0xFF7A7A7A};
 

@@ -134,7 +134,7 @@ public record OreProcessingCard(ResourceLocation id, Material material) implemen
                         .addFluidStack(BuiltInRegistries.FLUID.get(out.get(0).fluid()), out.get(0).mb())
                         .setFluidRenderer(Math.max(1, out.get(0).mb()), false, 16, 16);
             if (!row.get().result().isEmpty())
-                builder.addSlot(CardSlot.Role.OUTPUT, WIDTH - 17, STAGE_Y).setOutputSlotBackground().addItemStack(row.get().result());
+                builder.addSlot(CardSlot.Role.OUTPUT, stageX(3), HEIGHT - 20).setStandardSlotBackground().addItemStack(row.get().result());
         }
         m.stack(id, "tailings").ifPresent(t -> builder.addSlot(CardSlot.Role.OUTPUT, stageX(2), HEIGHT - 20).setOutputSlotBackground().addItemStack(t)
                 .addTooltip(Component.translatable("feedback.jei.ore_processing.tailings")));
