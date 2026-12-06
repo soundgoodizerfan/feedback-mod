@@ -98,6 +98,11 @@ public record PartBenchPartCard(PartBenchShaping.Option option) implements CardV
     public static final int WIDTH_PX = WIDTH, HEIGHT_PX = HEIGHT;
 
     @Override
+    public int contentHeight() {
+        return STOCK_Y + SLOT_END;
+    }
+
+    @Override
     public int width() {
         return WIDTH;
     }

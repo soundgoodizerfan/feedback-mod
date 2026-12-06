@@ -33,6 +33,11 @@ public record GunOptionCard(GunOption option) implements CardView {
     private static final int WIDTH = 168, HEIGHT = 70, ROW_Y = 14, CHIPS_Y = 38, PARAMS_X = 62;
     private static final int TITLE_COLOUR = 0xFF3F3F3F;
 
+    @Override
+    public int contentHeight() {
+        return Math.max(ROW_Y + SLOT_END, CardChip.bottom(chips()));
+    }
+
     public static final int WIDTH_PX = WIDTH, HEIGHT_PX = HEIGHT;
 
     private static ItemStack part(String id) {

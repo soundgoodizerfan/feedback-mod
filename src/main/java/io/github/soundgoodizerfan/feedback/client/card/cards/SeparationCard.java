@@ -63,6 +63,15 @@ public record SeparationCard(ResourceLocation id, Material material) implements 
 
     public static final int WIDTH_PX = WIDTH, HEIGHT_PX = PLAIN_HEIGHT, ORE_WIDTH_PX = ORE_WIDTH, ORE_HEIGHT_PX = ORE_HEIGHT;
 
+    /** The chips and the Curie strip (a chip sits on it); an ore adds the host slot and a row per method. */
+    @Override
+    public int contentHeight() {
+        int end = Math.max(CardChip.bottom(chips()), 1 + SLOT_END);
+        if (ore())
+            end = Math.max(end, ROWS_Y + ROW * (OreLadder.Mode.values().length - 1) + SLOT_END);
+        return end;
+    }
+
     @Override
     public int width() {
         return ore() ? ORE_WIDTH : WIDTH;

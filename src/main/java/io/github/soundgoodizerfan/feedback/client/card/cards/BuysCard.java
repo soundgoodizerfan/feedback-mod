@@ -32,6 +32,15 @@ public record BuysCard(Want want) implements CardView {
 
     public static final int WIDTH_PX = WIDTH, HEIGHT_PX = HEIGHT;
 
+    /** The slot row, the daily-maximum chip under it, and the food note (wrapped to its column) beside the slots. */
+    @Override
+    public int contentHeight() {
+        int end = Math.max(18 + SLOT_END, io.github.soundgoodizerfan.feedback.client.card.CardChip.bottom(chips()));
+        if (want.food())
+            end = Math.max(end, 22 + CardText.LINE * Minecraft.getInstance().font.split(Component.translatable("feedback.jei.buys.food"), 105).size());
+        return end;
+    }
+
     @Override
     public int width() {
         return WIDTH;

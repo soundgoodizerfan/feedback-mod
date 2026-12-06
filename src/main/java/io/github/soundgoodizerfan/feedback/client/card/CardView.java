@@ -21,6 +21,17 @@ public interface CardView {
 
     int height();
 
+    /** The bottom of a slot's frame under its y, plus a pixel of margin. */
+    int SLOT_END = 18;
+
+    /**
+     * The y where this card's drawing really ends (slots, chips, rows, a reserved reach block), from the same layout math as
+     * {@link #draw}. A JEI category is as tall as its tallest card's content; {@link #height()} stays the fixed guess the guide may use.
+     */
+    default int contentHeight() {
+        return height();
+    }
+
     /** Slots, in card pixels. */
     List<CardSlot> slots();
 

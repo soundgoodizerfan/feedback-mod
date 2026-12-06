@@ -366,18 +366,38 @@ public final class ThermalCard {
         if (f.coatStrip != null)
             f.coatStrip.draw(graphics);
         CardChip.drawAll(graphics, f.chips);
-        y = f.end;
+        rowsEnd(graphics, p, slots, f.end);
+    }
+
+    /** True while {@link #contentHeight} runs: a reach block is counted whether or not a machine is linked now. */
+    private static boolean measuring;
+
+    /** Where the card's drawing ends: the figures, then every row, with the linked machine's reach rows counted. */
+    public static int contentHeight(ThermalProcess p, List<CardSlot> slots) {
+        measuring = true;
+        try {
+            return rowsEnd(null, p, slots, figures(p, shownForm(p, slots), slotsBottom(slots)).end);
+        } finally {
+            measuring = false;
+        }
+    }
+
+    /** Draws the rows from {@code y} (nothing when {@code graphics} is null) and returns the y under the last. */
+    private static int rowsEnd(GuiGraphics graphics, ThermalProcess p, List<CardSlot> slots, int y) {
+        Font font = Minecraft.getInstance().font;
         for (Row r : rows(p, shownForm(p, slots))) {
             if (r.value.isEmpty()) {
                 y = CardText.wrap(graphics, font, Component.literal(r.label), 1, y, WIDTH - 2, LABEL_COLOUR);
                 continue;
             }
-            graphics.drawString(font, r.label, 1, y, LABEL_COLOUR, false);
+            if (graphics != null)
+                graphics.drawString(font, r.label, 1, y, LABEL_COLOUR, false);
             // A label wider than its column pushes the value to the next line.
             if (font.width(r.label) >= VALUE_X - 1)
                 y += CardText.LINE;
             y = CardText.wrap(graphics, font, Component.literal(r.value), VALUE_X, y, WIDTH - VALUE_X - 1, r.colour);
         }
+        return y;
     }
 
     private static String t(String key, Object... args) {
@@ -469,13 +489,19 @@ public final class ThermalCard {
      */
     private static void reach(List<Row> rows, io.github.soundgoodizerfan.feedback.instrument.Quantity quantity) {
         var machine = io.github.soundgoodizerfan.feedback.client.LinkedMachine.current();
-        if (machine == null || machine.of(quantity) >= Float.MAX_VALUE)
-            return;
         String unit = switch (quantity) {
             case PRESSURE -> "Pu";
             case SPEED -> "RPM";
             default -> "Tu";
         };
+        if (machine == null && measuring) {
+            // Which machine is linked is not known when the tab is sized: room for the longest case (a name that pushes its value down a line).
+            rows.add(new Row("Cupola furnace body", t("feedback.jei.reach." + unit.toLowerCase(Locale.ROOT), "0000.0"), VALUE_COLOUR));
+            rows.add(new Row(t("feedback.jei.reach.reading"), t("feedback.jei.reach.step", "0.001", unit, "Precision thermometer"), VALUE_COLOUR));
+            return;
+        }
+        if (machine == null || machine.of(quantity) >= Float.MAX_VALUE)
+            return;
         rows.add(new Row(machine.name().getString(), t("feedback.jei.reach." + unit.toLowerCase(Locale.ROOT), Readout.number(machine.of(quantity))), VALUE_COLOUR));
         var instrument = io.github.soundgoodizerfan.feedback.instrument.Instruments.reading(Minecraft.getInstance().player, quantity);
         rows.add(new Row(t("feedback.jei.reach.reading"), instrument == null ? t("feedback.jei.reach.by_eye")

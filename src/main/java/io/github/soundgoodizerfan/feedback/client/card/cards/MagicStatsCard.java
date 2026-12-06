@@ -47,6 +47,12 @@ public record MagicStatsCard(ResourceLocation id, Material material) implements 
         return out;
     }
 
+    /** The footer's lines: mana capacity and flow, and the school when Iron's Spells is loaded. */
+    @Override
+    public int contentHeight() {
+        return FOOT_TOP + LINE * (ModList.get().isLoaded("irons_spellbooks") ? 3 : 2);
+    }
+
     @Override
     public int width() {
         return WIDTH_PX;

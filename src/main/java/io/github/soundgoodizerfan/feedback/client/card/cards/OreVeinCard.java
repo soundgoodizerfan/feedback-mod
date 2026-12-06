@@ -37,6 +37,15 @@ public record OreVeinCard(OreVein vein) implements CardView {
 
     public static final int WIDTH_PX = WIDTH, HEIGHT_PX = HEIGHT;
 
+    /** The cross-section and its slots, the chips under them, and the companion and outcrop row when the vein has either. */
+    @Override
+    public int contentHeight() {
+        int end = Math.max(PIC_Y + 18 * Math.min(3, ores(vein).size()), CardChip.bottom(chips()));
+        if (!vein.companions().isEmpty() || !vein.indicators().isEmpty())
+            end = Math.max(end, SLOTS_Y + SLOT_END);
+        return end;
+    }
+
     private static ItemStack stack(ResourceLocation id) {
         return new ItemStack(BuiltInRegistries.ITEM.get(id));
     }

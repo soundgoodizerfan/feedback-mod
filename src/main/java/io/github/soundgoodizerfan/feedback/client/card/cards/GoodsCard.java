@@ -31,6 +31,11 @@ public record GoodsCard(Good good) implements CardView {
     public static final int WIDTH_PX = WIDTH, HEIGHT_PX = HEIGHT;
 
     @Override
+    public int contentHeight() {
+        return Math.max(22 + SLOT_END, io.github.soundgoodizerfan.feedback.client.card.CardChip.bottom(chips()));
+    }
+
+    @Override
     public int width() {
         return WIDTH;
     }

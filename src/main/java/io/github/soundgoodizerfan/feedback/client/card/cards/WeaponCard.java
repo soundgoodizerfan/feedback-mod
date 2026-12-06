@@ -137,6 +137,12 @@ public record WeaponCard(ResourceLocation id, Material material, ItemStack sword
 
     public static final int WIDTH_PX = WIDTH, HEIGHT_PX = HEIGHT;
 
+    /** The last bar sits at {@code TOP + ROW * 3 + 3}; its number is a line of text starting a pixel above it. */
+    @Override
+    public int contentHeight() {
+        return TOP + ROW * (KEYS.length - 1) + 3 + 8;
+    }
+
     @Override
     public int width() {
         return WIDTH;

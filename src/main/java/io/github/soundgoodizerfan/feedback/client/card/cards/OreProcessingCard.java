@@ -84,6 +84,16 @@ public record OreProcessingCard(ResourceLocation id, Material material) implemen
 
     public static final int WIDTH_PX = WIDTH, HEIGHT_PX = HEIGHT;
 
+    /** The row of slots under the yields: the tailings, and what the last stage leaves. */
+    private static final int LOW_Y = 76;
+
+    /** The yield text ends at the stage's figure line; the low slots reach further when the card has them. */
+    @Override
+    public int contentHeight() {
+        boolean low = material.stack(id, "tailings").isPresent() || route(this).map(r -> !r.result().isEmpty()).orElse(false);
+        return low ? LOW_Y + SLOT_END : STAGE_Y + 29 + 9;
+    }
+
     @Override
     public int width() {
         return WIDTH;
@@ -134,9 +144,9 @@ public record OreProcessingCard(ResourceLocation id, Material material) implemen
                         .addFluidStack(BuiltInRegistries.FLUID.get(out.get(0).fluid()), out.get(0).mb())
                         .setFluidRenderer(Math.max(1, out.get(0).mb()), false, 16, 16);
             if (!row.get().result().isEmpty())
-                builder.addSlot(CardSlot.Role.OUTPUT, stageX(3), HEIGHT - 20).setStandardSlotBackground().addItemStack(row.get().result());
+                builder.addSlot(CardSlot.Role.OUTPUT, stageX(3), LOW_Y).setStandardSlotBackground().addItemStack(row.get().result());
         }
-        m.stack(id, "tailings").ifPresent(t -> builder.addSlot(CardSlot.Role.OUTPUT, stageX(2), HEIGHT - 20).setOutputSlotBackground().addItemStack(t)
+        m.stack(id, "tailings").ifPresent(t -> builder.addSlot(CardSlot.Role.OUTPUT, stageX(2), LOW_Y).setOutputSlotBackground().addItemStack(t)
                 .addTooltip(Component.translatable("feedback.jei.ore_processing.tailings")));
         return builder.slots();
     }
