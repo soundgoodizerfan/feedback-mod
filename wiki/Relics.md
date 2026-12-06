@@ -39,7 +39,7 @@ What each blade holds of the seven [attunement elements](Enchanting_Table.md#ele
 | Holy Sword blade | 37/15 | 25/25 | 25/25 | 25/25 | 25/25 | 55/0 | 25/25 |
 | Flaming Sword blade | 55/0 | 25/25 | 37/15 | 25/25 | 25/25 | 25/25 | 25/25 |
 | Lightning Sword blade | 25/25 | 25/25 | 25/25 | 37/15 | 55/0 | 25/25 | 25/25 |
-| Candy Cane Sword blade | 12/40 | 46/8 | 25/25 | 25/25 | 25/25 | 37/15 | 25/25 |
+| Candy Cane Sword blade | 13/40 | 46/8 | 25/25 | 25/25 | 25/25 | 37/15 | 25/25 |
 | Enchanter's Sword blade | 37/15 | 25/25 | 25/25 | 25/25 | 25/25 | 55/0 | 25/25 |
 
 ## Mending and scrap
