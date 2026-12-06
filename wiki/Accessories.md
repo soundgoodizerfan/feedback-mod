@@ -378,7 +378,7 @@ Discharge, Release, Release All, Spend and Stiffen spend the charge you carry on
 
 ## Bead strand
 
-Beads strung for the wrist, worn for their look.
+Beads strung for the wrist, worn for their look. An [attunement](Enchanting_Table.md#on-a-ring-or-bangle) on a bead makes it a rider on the casts of your rings, bangles and charms.
 
 ```recipe
 feedback:bead_strand
@@ -390,9 +390,18 @@ feedback:bead_strand
 
 The strand is a cord round the wrist with the beads strung along it, each in its own color, and the clasp at the join.
 
+### Riders
+
+A strand has no cast of its own. Each attuned bead runs its side's effect again after every ring, bangle or charm cast you make: an aimed effect at the same aim after a ring cast, the burst after a bangle or charm cast. A rider acts at a quarter of the bead's level, at least level 1 and at most level 2. A rider never sets off other riders.
+
+- Each rider adds to the cast's experience cost.
+- Each rider that acts wears the strand once.
+- Beads of the same side add along the strand and beads of opposite sides cancel.
+- Neighboring beads leak into each other, so the order of the beads changes the result.
+
 ## Charm
 
-A token hung from your gear, worn for its look. Two can be worn.
+A token hung from your gear, worn for its look. Two can be worn. An [attunement](Enchanting_Table.md#on-a-ring-or-bangle) on its body fires a burst round you when its trigger happens.
 
 ```recipe
 feedback:charm
@@ -402,6 +411,19 @@ feedback:charm
 - **Charm cord** (hide or cord).
 
 Charms hang one on each hip, drawn in the shape of the body. Stone size grows the charm.
+
+### Charm triggers
+
+A worn charm whose body is attuned fires the burst of its attunement's side, as listed in the Bangle column of [Ring and bangle casts](#ring-and-bangle-casts), centered on you. The trigger depends on the body:
+
+| Body | Fires |
+| --- | --- |
+| Talisman | When you are hurt |
+| Foot | On a fall that would hurt |
+| Fang | When your health drops under a third |
+| Knot | While you are burning or drowning |
+
+The burst fires before the damage or landing that set it off. A charm cast costs experience (or mana), wears the charm and has a cooldown and charges like any other jewel cast, as described on the [Enchanting Table](Enchanting_Table.md#on-a-ring-or-bangle) page. Two charms of the same side and trigger share one pool of charges. A charm takes no cast slot. With too little experience it does nothing. [Bead strand](#bead-strand) riders run after a charm cast.
 
 ## Head ornament
 
