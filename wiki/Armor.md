@@ -160,9 +160,9 @@ A modular armor piece whose **plate** material is [null](Materials.md#null-mater
 | Zephyr | wind charges | – | wind blast | windshear |
 | Fulgur | lightning bolts | lightning | lightning, shock | – |
 | Anima | – | holy | venom, swarm | – |
-| Eidolon | – | blood | soul, soul leech, life leech | – |
-| Moros | wither effect, wither skulls, dragon breath | ender, eldritch | void, rot, doom | – |
-| Thelema | magic, such as harming potions | evocation | – | – |
+| Eidolon | – | blood, blood cauldron | soul, soul leech, life leech | – |
+| Moros | wither effect, wither skulls, dragon breath | eldritch | void, rot, doom | – |
+| Thelema | magic, such as harming potions | evocation, ender | magic bolt | – |
 
 [Nuclear magic](Nuclear_Magic.md) is Thelema damage too. Thelema is the mirror side of Moros, so a plate null for Moros protects against it.
 

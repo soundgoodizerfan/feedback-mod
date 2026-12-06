@@ -133,7 +133,7 @@ Wear it in the bracer slot and press **G** (parry) with **nothing in your hand t
 
 ### The shell sets the window
 
-How long the window stays open depends on how much magic can take hold in the shell's material, the total of its attunement capacity over all fourteen sides. A total of **250 or less** gives the full 8 ticks. The window shortens as the total rises, to nothing at **400 or more**. Lead gives 4 ticks, leather 3, wrought iron, gold and steel 2, and copper 1. A material [null](Materials.md#null-materials) for one or two elements gives 4 or 5, and one null for all seven gives 8.
+How long the window stays open depends on how much magic can take hold in the shell's material, the total of its attunement capacity over all fourteen sides. A total of **250 or less** gives the full 8 ticks. The window shortens as the total rises, to nothing at **400 or more**. Lead gives 4 ticks, and leather, wrought iron, gold, steel and copper 2. A material [null](Materials.md#null-materials) for one element gives 4 or 5, and one null for all seven gives 8.
 
 ### What it costs
 

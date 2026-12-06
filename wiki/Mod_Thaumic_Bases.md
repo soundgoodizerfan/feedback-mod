@@ -16,4 +16,4 @@ What a part of each holds of the seven [attunement elements](Enchanting_Table.md
 
 | Material | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Moros |
 |---|---|---|---|---|---|---|---|
-| Thauminite | 20/31 | 25/25 | 40/12 | 19/32 | 28/22 | 25/25 | 12/40 |
+| Thauminite | 20/31 | 25/25 | 40/13 | 19/32 | 28/22 | 25/25 | 12/40 |

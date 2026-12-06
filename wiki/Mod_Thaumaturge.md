@@ -129,10 +129,10 @@ What a part of each holds of the seven [attunement elements](Enchanting_Table.md
 
 | Material | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Moros |
 |---|---|---|---|---|---|---|---|
-| Thaumium | 32/19 | 25/25 | 40/12 | 19/32 | 19/32 | 25/25 | 12/40 |
-| Void Metal | 24/26 | 25/25 | 12/40 | 12/40 | 29/22 | 18/33 | 40/12 |
-| Greatwood | 39/13 | 33/18 | 33/18 | 33/18 | 25/25 | 48/6 | 12/40 |
-| Silverwood | 39/13 | 33/18 | 33/18 | 33/18 | 25/25 | 48/6 | 12/40 |
+| Thaumium | 32/19 | 25/25 | 40/13 | 19/32 | 19/32 | 25/25 | 13/40 |
+| Void Metal | 24/26 | 25/25 | 13/40 | 13/40 | 29/22 | 19/33 | 40/13 |
+| Greatwood | 39/13 | 33/19 | 33/19 | 33/19 | 25/25 | 48/6 | 13/40 |
+| Silverwood | 39/13 | 33/19 | 33/19 | 33/19 | 25/25 | 48/6 | 13/40 |
 
 Each primal essentia leans a full **100** on one pair: Aer to Zephyr, Terra to Loam, Ignis to Ember, Aqua to Brine, Ordo to Desmos and Perditio to Moros. All but Perditio also lean **50** to Thelema. Praecantatio leans 100 to Thelema. Vitreus is [null](Materials.md#null-materials) for Brine.
 
@@ -140,43 +140,43 @@ Essentia crystals, the primals first:
 
 | Essentia | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Moros |
 |---|---|---|---|---|---|---|---|
-| Aer Essentia | 25/25 | 25/25 | 25/25 | 55/0 | 25/25 | 25/25 | 12/40 |
-| Terra Essentia | 25/25 | 25/25 | 55/0 | 25/25 | 25/25 | 25/25 | 12/40 |
-| Ignis Essentia | 55/0 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 12/40 |
-| Aqua Essentia | 25/25 | 55/0 | 25/25 | 25/25 | 25/25 | 25/25 | 12/40 |
-| Ordo Essentia | 25/25 | 25/25 | 25/25 | 0/55 | 25/25 | 25/25 | 12/40 |
+| Aer Essentia | 25/25 | 25/25 | 25/25 | 55/0 | 25/25 | 25/25 | 13/40 |
+| Terra Essentia | 25/25 | 25/25 | 55/0 | 25/25 | 25/25 | 25/25 | 13/40 |
+| Ignis Essentia | 55/0 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 13/40 |
+| Aqua Essentia | 25/25 | 55/0 | 25/25 | 25/25 | 25/25 | 25/25 | 13/40 |
+| Ordo Essentia | 25/25 | 25/25 | 25/25 | 0/55 | 25/25 | 25/25 | 13/40 |
 | Perditio Essentia | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 55/0 |
-| Alienis Essentia | 25/25 | 25/25 | 25/25 | 40/12 | 22/28 | 18/33 | 12/40 |
-| Alkimia Essentia | 25/25 | 48/6 | 25/25 | 33/18 | 25/25 | 25/25 | 12/40 |
-| Auram Essentia | 25/25 | 25/25 | 25/25 | 40/12 | 25/25 | 25/25 | 6/48 |
-| Aversio Essentia | 40/12 | 28/22 | 28/22 | 25/25 | 18/33 | 25/25 | 40/12 |
-| Bestia Essentia | 25/25 | 28/22 | 33/18 | 40/12 | 25/25 | 48/6 | 12/40 |
-| Cognitio Essentia | 33/18 | 28/22 | 28/22 | 25/25 | 33/18 | 12/40 | 6/48 |
-| Desiderium Essentia | 25/25 | 28/22 | 28/22 | 6/48 | 25/25 | 25/25 | 6/48 |
-| Exanimis Essentia | 25/25 | 27/23 | 27/23 | 40/12 | 33/18 | 6/48 | 18/33 |
-| Fabrico Essentia | 25/25 | 37/15 | 6/48 | 12/40 | 25/25 | 25/25 | 12/40 |
-| Gelum Essentia | 6/48 | 33/18 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 |
-| Herba Essentia | 25/25 | 33/18 | 33/18 | 25/25 | 25/25 | 48/6 | 12/40 |
-| Humanus Essentia | 25/25 | 31/20 | 31/20 | 25/25 | 25/25 | 40/12 | 6/48 |
-| Instrumentum Essentia | 25/25 | 25/25 | 40/12 | 12/40 | 33/18 | 25/25 | 18/33 |
-| Lux Essentia | 40/12 | 25/25 | 25/25 | 40/12 | 40/12 | 25/25 | 12/40 |
-| Machina Essentia | 25/25 | 25/25 | 40/12 | 12/40 | 40/12 | 25/25 | 15/37 |
-| Metallum Essentia | 25/25 | 25/25 | 48/6 | 12/40 | 48/6 | 25/25 | 12/40 |
-| Mortuus Essentia | 25/25 | 28/22 | 28/22 | 25/25 | 25/25 | 12/40 | 48/6 |
-| Motus Essentia | 25/25 | 25/25 | 25/25 | 48/6 | 40/12 | 25/25 | 12/40 |
-| Permutatio Essentia | 25/25 | 48/6 | 12/40 | 12/40 | 40/12 | 25/25 | 18/33 |
-| Potentia Essentia | 48/6 | 25/25 | 25/25 | 12/40 | 25/25 | 25/25 | 12/40 |
-| Praecantatio Essentia | 37/15 | 25/25 | 25/25 | 33/18 | 25/25 | 25/25 | 0/55 |
-| Praemunio Essentia | 25/25 | 28/22 | 48/6 | 25/25 | 6/48 | 25/25 | 25/25 |
-| Sensus Essentia | 25/25 | 28/22 | 28/22 | 40/12 | 40/12 | 40/12 | 18/33 |
-| Spiritus Essentia | 25/25 | 31/20 | 31/20 | 25/25 | 25/25 | 6/48 | 18/33 |
-| Tenebrae Essentia | 25/25 | 25/25 | 25/25 | 25/25 | 18/33 | 18/33 | 33/18 |
+| Alienis Essentia | 25/25 | 25/25 | 25/25 | 40/13 | 23/28 | 19/33 | 13/40 |
+| Alkimia Essentia | 25/25 | 48/6 | 25/25 | 33/19 | 25/25 | 25/25 | 13/40 |
+| Auram Essentia | 25/25 | 25/25 | 25/25 | 40/13 | 25/25 | 25/25 | 6/48 |
+| Aversio Essentia | 40/13 | 28/23 | 28/23 | 25/25 | 19/33 | 25/25 | 40/13 |
+| Bestia Essentia | 25/25 | 28/23 | 33/19 | 40/13 | 25/25 | 48/6 | 13/40 |
+| Cognitio Essentia | 33/19 | 28/23 | 28/23 | 25/25 | 33/19 | 13/40 | 6/48 |
+| Desiderium Essentia | 25/25 | 28/23 | 28/23 | 6/48 | 25/25 | 25/25 | 6/48 |
+| Exanimis Essentia | 25/25 | 27/24 | 27/24 | 40/13 | 33/19 | 6/48 | 19/33 |
+| Fabrico Essentia | 25/25 | 37/15 | 6/48 | 13/40 | 25/25 | 25/25 | 13/40 |
+| Gelum Essentia | 6/48 | 33/19 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 |
+| Herba Essentia | 25/25 | 33/19 | 33/19 | 25/25 | 25/25 | 48/6 | 13/40 |
+| Humanus Essentia | 25/25 | 31/20 | 31/20 | 25/25 | 25/25 | 40/13 | 6/48 |
+| Instrumentum Essentia | 25/25 | 25/25 | 40/13 | 13/40 | 33/19 | 25/25 | 19/33 |
+| Lux Essentia | 40/13 | 25/25 | 25/25 | 40/13 | 40/13 | 25/25 | 13/40 |
+| Machina Essentia | 25/25 | 25/25 | 40/13 | 13/40 | 40/13 | 25/25 | 15/37 |
+| Metallum Essentia | 25/25 | 25/25 | 48/6 | 13/40 | 48/6 | 25/25 | 13/40 |
+| Mortuus Essentia | 25/25 | 28/23 | 28/23 | 25/25 | 25/25 | 13/40 | 48/6 |
+| Motus Essentia | 25/25 | 25/25 | 25/25 | 48/6 | 40/13 | 25/25 | 13/40 |
+| Permutatio Essentia | 25/25 | 48/6 | 13/40 | 13/40 | 40/13 | 25/25 | 19/33 |
+| Potentia Essentia | 48/6 | 25/25 | 25/25 | 13/40 | 25/25 | 25/25 | 13/40 |
+| Praecantatio Essentia | 37/15 | 25/25 | 25/25 | 33/19 | 25/25 | 25/25 | 0/55 |
+| Praemunio Essentia | 25/25 | 28/23 | 48/6 | 25/25 | 6/48 | 25/25 | 25/25 |
+| Sensus Essentia | 25/25 | 28/23 | 28/23 | 40/13 | 40/13 | 40/13 | 19/33 |
+| Spiritus Essentia | 25/25 | 31/20 | 31/20 | 25/25 | 25/25 | 6/48 | 19/33 |
+| Tenebrae Essentia | 25/25 | 25/25 | 25/25 | 25/25 | 19/33 | 19/33 | 33/19 |
 | Vacuos Essentia | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 | 48/6 |
-| Victus Essentia | 25/25 | 33/18 | 33/18 | 25/25 | 25/25 | 55/0 | 12/40 |
-| Vinculum Essentia | 12/40 | 25/25 | 25/25 | 0/55 | 12/40 | 25/25 | 25/25 |
-| Vitium Essentia | 25/25 | 25/25 | 18/33 | 25/25 | 25/25 | 18/33 | 48/6 |
-| Vitreus Essentia | 25/25 | null | 40/12 | 12/40 | 25/25 | 25/25 | 12/40 |
-| Volatus Essentia | 25/25 | 25/25 | 25/25 | 48/6 | 25/25 | 25/25 | 12/40 |
+| Victus Essentia | 25/25 | 33/19 | 33/19 | 25/25 | 25/25 | 55/0 | 13/40 |
+| Vinculum Essentia | 13/40 | 25/25 | 25/25 | 0/55 | 13/40 | 25/25 | 25/25 |
+| Vitium Essentia | 25/25 | 25/25 | 19/33 | 25/25 | 25/25 | 19/33 | 48/6 |
+| Vitreus Essentia | 25/25 | null | 40/13 | 13/40 | 25/25 | 25/25 | 13/40 |
+| Volatus Essentia | 25/25 | 25/25 | 25/25 | 48/6 | 25/25 | 25/25 | 13/40 |
 
 An essentia that leans toward Thelema [holds experience](Experience.md#materials-that-hold-experience). Top level of a vial, which holds 15 points for each level:
 
