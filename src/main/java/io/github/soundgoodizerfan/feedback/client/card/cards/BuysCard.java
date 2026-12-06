@@ -44,7 +44,7 @@ public record BuysCard(Want want) implements CardView {
 
     @Override
     public Component heading() {
-        return Component.translatable("feedback.jei.buys");
+        return Component.translatable("feedback.jei.villager_trade");
     }
 
     @Override
@@ -52,8 +52,9 @@ public record BuysCard(Want want) implements CardView {
 
         CardLayout builder = new CardLayout();
 
-        builder.addSlot(CardSlot.Role.INPUT, 1, 18).setStandardSlotBackground().addItemStack(want.icon());
-        builder.addOutputSlot(143, 18).setOutputSlotBackground().addItemStack(new ItemStack(Items.EMERALD, want.price()));
+        // Emeralds stay on the left as in the goods card; the arrow points at them from the item.
+        builder.addOutputSlot(1, 18).setOutputSlotBackground().addItemStack(new ItemStack(Items.EMERALD, want.price()));
+        builder.addSlot(CardSlot.Role.INPUT, WIDTH - 19, 18).setStandardSlotBackground().addItemStack(want.icon());
         return builder.slots();
     }
 
@@ -62,8 +63,9 @@ public record BuysCard(Want want) implements CardView {
 
         Font font = Minecraft.getInstance().font;
         CardText.title(graphics, font, buyer(want).getString().toUpperCase(Locale.ROOT), 1, 1, WIDTH - 2, TITLE_COLOUR);
+        CardText.arrowLeft(graphics, 20, 27, 10);
         if (want.food())
-            CardText.wrap(graphics, font, Component.translatable("feedback.jei.buys.food"), 24, 22, 115, VALUE_COLOUR);
+            CardText.wrap(graphics, font, Component.translatable("feedback.jei.buys.food"), 32, 22, 105, VALUE_COLOUR);
         io.github.soundgoodizerfan.feedback.client.card.CardChip.drawAll(graphics, chips());
     }
 

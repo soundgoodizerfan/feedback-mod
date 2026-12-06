@@ -213,49 +213,53 @@ public class FeedbackJeiPlugin implements IModPlugin {
     }
 
     /**
-     * JEI lists categories in registration order, so this order is the sort rule. Three groups, in the order a
-     * player reaches for them: processes (what a machine or a hand does to matter: heat first, then shaping hand
-     * before machine, separation, chemistry, electronics, brewing), assembly (bench work that makes parts and
-     * designs), reference (pages that are read, not run: material figures, veins, blueprint pools, trade). A new
-     * category goes in the group it belongs to, at the point the same simple-before-advanced rule puts it.
+     * JEI lists categories in registration order, so this order is the sort rule: vanilla crafting first, then
+     * these groups, then other mods. Ore and metal, shaping and building, electronics, combat, food and potions,
+     * world, knowledge, and last the stats pages. A new category goes in the group it belongs to. The test pack
+     * ships the same order as config/jei/recipe-category-sort-order.ini, which is what JEI actually reads.
      * Creative tabs have their own order, documented on {@code FCreativeTabs}.
      */
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
+        var g = registration.getJeiHelpers().getGuiHelper();
         registration.addRecipeCategories(
-                // Processes: heat, shaping, separation, chemistry, then electronics and brewing.
-                new ThermalProcessCategory(registration.getJeiHelpers().getGuiHelper()),
-                new FuelCategory(registration.getJeiHelpers().getGuiHelper()),
-                new BasinCategory(registration.getJeiHelpers().getGuiHelper()),
-                new DeformationCategory(registration.getJeiHelpers().getGuiHelper()),
-                new PressCategory(registration.getJeiHelpers().getGuiHelper()),
-                new RemovalCategory(registration.getJeiHelpers().getGuiHelper()),
-                new MinedCategory(registration.getJeiHelpers().getGuiHelper()),
-                new OreProcessingCategory(registration.getJeiHelpers().getGuiHelper()),
-                new SeparationCategory(registration.getJeiHelpers().getGuiHelper()),
-                new SeparationOreCategory(registration.getJeiHelpers().getGuiHelper()),
-                new MixtureCategory(registration.getJeiHelpers().getGuiHelper()),
-                new SolderingCategory(registration.getJeiHelpers().getGuiHelper()),
-                new CircuitChainCategory(registration.getJeiHelpers().getGuiHelper()),
-                new PotionShapeCategory(registration.getJeiHelpers().getGuiHelper()),
-                new BrewingIngredientCategory(registration.getJeiHelpers().getGuiHelper()),
-                // Assembly: where parts and designs are made.
-                new PartBenchPartCategory(registration.getJeiHelpers().getGuiHelper()),
-                new PartBenchToolCategory(registration.getJeiHelpers().getGuiHelper()),
-                new EngineeringCategory(registration.getJeiHelpers().getGuiHelper()),
-                new GunOptionCategory(registration.getJeiHelpers().getGuiHelper()),
-                // Reference: what to read, never what to run.
-                new MaterialStatsCategory(registration.getJeiHelpers().getGuiHelper(), io.github.soundgoodizerfan.feedback.client.card.cards.MaterialStatsCard.Domain.MECHANICAL),
-                new MaterialStatsCategory(registration.getJeiHelpers().getGuiHelper(), io.github.soundgoodizerfan.feedback.client.card.cards.MaterialStatsCard.Domain.THERMAL),
-                new MaterialStatsCategory(registration.getJeiHelpers().getGuiHelper(), io.github.soundgoodizerfan.feedback.client.card.cards.MaterialStatsCard.Domain.CHEMICAL),
-                new MaterialStatsCategory(registration.getJeiHelpers().getGuiHelper(), io.github.soundgoodizerfan.feedback.client.card.cards.MaterialStatsCard.Domain.ELECTRICAL),
-                new WeaponCategory(registration.getJeiHelpers().getGuiHelper()),
-                new MagicStatsCategory(registration.getJeiHelpers().getGuiHelper()),
-                new OreVeinCategory(registration.getJeiHelpers().getGuiHelper()),
-                new GunBlueprintPoolCategory(registration.getJeiHelpers().getGuiHelper()),
-                new GoodsCategory(registration.getJeiHelpers().getGuiHelper()),
-                new BuysCategory(registration.getJeiHelpers().getGuiHelper()),
-                new ResearchCategory(registration.getJeiHelpers().getGuiHelper()));
+                // Ore and metal.
+                new MinedCategory(g),
+                new OreProcessingCategory(g),
+                new SeparationOreCategory(g),
+                new SeparationCategory(g),
+                new ThermalProcessCategory(g),
+                new MixtureCategory(g),
+                // Shaping and building.
+                new DeformationCategory(g),
+                new RemovalCategory(g),
+                new PartBenchPartCategory(g),
+                new PartBenchToolCategory(g),
+                new EngineeringCategory(g),
+                // Electronics.
+                new SolderingCategory(g),
+                new CircuitChainCategory(g),
+                // Combat.
+                new PressCategory(g),
+                new GunOptionCategory(g),
+                new GunBlueprintPoolCategory(g),
+                // Food and potions.
+                new BrewingIngredientCategory(g),
+                new PotionShapeCategory(g),
+                // World.
+                new OreVeinCategory(g),
+                new BasinCategory(g),
+                new VillagerTradeCategory(g),
+                // Knowledge.
+                new ResearchCategory(g),
+                // Stats, last.
+                new MaterialStatsCategory(g, io.github.soundgoodizerfan.feedback.client.card.cards.MaterialStatsCard.Domain.MECHANICAL),
+                new MaterialStatsCategory(g, io.github.soundgoodizerfan.feedback.client.card.cards.MaterialStatsCard.Domain.THERMAL),
+                new MaterialStatsCategory(g, io.github.soundgoodizerfan.feedback.client.card.cards.MaterialStatsCard.Domain.CHEMICAL),
+                new MaterialStatsCategory(g, io.github.soundgoodizerfan.feedback.client.card.cards.MaterialStatsCard.Domain.ELECTRICAL),
+                new WeaponCategory(g),
+                new FuelCategory(g),
+                new MagicStatsCategory(g));
     }
 
     /**
@@ -288,10 +292,9 @@ public class FeedbackJeiPlugin implements IModPlugin {
         registration.addRecipes(RecipeTypes.CRAFTING, examples);
         registerModular(registration);
         registration.addRecipes(MixtureCategory.TYPE, ClientTable.MIXTURES.get());
-        registration.addRecipes(GoodsCategory.TYPE, ClientTable.GOODS.get());
+        registration.addRecipes(VillagerTradeCategory.TYPE, io.github.soundgoodizerfan.feedback.client.card.CardKinds.villagerTrades());
         registration.addRecipes(GunOptionCategory.TYPE, ClientTable.GUN_OPTIONS.get());
         registration.addRecipes(GunBlueprintPoolCategory.TYPE, io.github.soundgoodizerfan.feedback.client.card.cards.GunBlueprintPoolCard.cards(ClientTable.GUN_BLUEPRINTS.get()));
-        registration.addRecipes(BuysCategory.TYPE, ClientTable.BUYS.get());
         registration.addRecipes(ResearchCategory.TYPE, ResearchCard.cards(ClientTable.RESEARCH.get(),
                 io.github.soundgoodizerfan.feedback.modular.attunement.Attunements.get().effects()));
         registration.addRecipes(OreVeinCategory.TYPE, ClientTable.ORE_VEINS.get());

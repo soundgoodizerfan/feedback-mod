@@ -40,10 +40,9 @@ public final class CardKinds {
             Map.entry("feedback:potion_shape", () -> PotionShapeCard.cards(ClientMaterials.get())),
             Map.entry("feedback:reloading_press", () -> CardSources.pressCards(ClientMaterials.get())),
             Map.entry("feedback:mixture", () -> wrap(ClientTable.MIXTURES.get(), MixtureCard::new)),
-            Map.entry("feedback:goods", () -> wrap(ClientTable.GOODS.get(), GoodsCard::new)),
+            Map.entry("feedback:villager_trade", CardKinds::villagerTrades),
             Map.entry("feedback:gun_option", () -> wrap(ClientTable.GUN_OPTIONS.get(), GunOptionCard::new)),
             Map.entry("feedback:gun_blueprint_pool", () -> new java.util.ArrayList<CardView>(GunBlueprintPoolCard.cards(ClientTable.GUN_BLUEPRINTS.get()))),
-            Map.entry("feedback:buys", () -> wrap(ClientTable.BUYS.get(), BuysCard::new)),
             Map.entry("feedback:research", () -> ResearchCard.cards(ClientTable.RESEARCH.get(),
                     io.github.soundgoodizerfan.feedback.modular.attunement.Attunements.get().effects())),
             Map.entry("feedback:ore_vein", () -> wrap(ClientTable.ORE_VEINS.get(), OreVeinCard::new)),
@@ -56,6 +55,13 @@ public final class CardKinds {
         List<CardView> out = new java.util.ArrayList<>();
         for (T t : data)
             out.add(card.apply(t));
+        return out;
+    }
+
+    /** Both sides of a trade: what villagers sell, then what they buy. */
+    public static List<CardView> villagerTrades() {
+        List<CardView> out = wrap(ClientTable.GOODS.get(), GoodsCard::new);
+        out.addAll(wrap(ClientTable.BUYS.get(), BuysCard::new));
         return out;
     }
 

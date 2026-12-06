@@ -19,7 +19,7 @@ import net.minecraft.world.item.Items;
 public record GoodsCard(Good good) implements CardView {
 
 
-    private static final int WIDTH = 132, HEIGHT = 56;
+    private static final int WIDTH = 168, HEIGHT = 56;
     private static final int TITLE_COLOUR = 0xFF3F3F3F, LABEL_COLOUR = 0xFF7A7A7A, VALUE_COLOUR = 0xFF262626;
 
     private static Component seller(Good good) {
@@ -42,7 +42,7 @@ public record GoodsCard(Good good) implements CardView {
 
     @Override
     public Component heading() {
-        return Component.translatable("feedback.jei.goods");
+        return Component.translatable("feedback.jei.villager_trade");
     }
 
     @Override
@@ -62,12 +62,13 @@ public record GoodsCard(Good good) implements CardView {
 
         Font font = Minecraft.getInstance().font;
         CardText.title(graphics, font, seller(good).getString().toUpperCase(Locale.ROOT), 1, 1, WIDTH - 2, TITLE_COLOUR);
+        CardText.arrow(graphics, 20, 31, 10);
         io.github.soundgoodizerfan.feedback.client.card.CardChip.drawAll(graphics, chips());
     }
 
     /** Level as star chip, stock a day as a clock chip, standing needed as a lock chip, the blueprint as a blueprint chip. */
     private List<io.github.soundgoodizerfan.feedback.client.card.CardChip> chips() {
-        var flow = new io.github.soundgoodizerfan.feedback.client.card.CardFlow(24, 14, WIDTH).rows(4);
+        var flow = new io.github.soundgoodizerfan.feedback.client.card.CardFlow(32, 14, WIDTH - 20).rows(4);
         flow.add(io.github.soundgoodizerfan.feedback.client.card.CardChip.Glyph.STAR,String.valueOf(good.level()), "",
                 Component.translatable("feedback.jei.goods.level", good.level()), null);
         flow.add(io.github.soundgoodizerfan.feedback.client.card.CardChip.Glyph.CLOCK, String.valueOf(good.stock()), "a day",
