@@ -50,6 +50,11 @@ public record CardScale(int x, int y, int width, float min, float max, boolean l
         return new CardScale(x, y, width, lo, hi, spansTenFold(lo, hi), ticks, marks, low, high, value, number, unit, hover, unitHover);
     }
 
+    /** The same strip on a linear axis, for a figure that is already a log scale or a share (pH, a 0 to 1 resistance). */
+    public CardScale linear() {
+        return new CardScale(x, y, width, min, max, false, ticks, limits, bandLow, bandHigh, value, number, unit, hover, unitHover);
+    }
+
     private int px(float v) {
         float t = log ? (float) (Math.log(Math.max(v, min)) - Math.log(min)) / (float) (Math.log(max) - Math.log(min)) : (v - min) / (max - min);
         return x + Math.round(Math.max(0f, Math.min(1f, t)) * (width - 1));
