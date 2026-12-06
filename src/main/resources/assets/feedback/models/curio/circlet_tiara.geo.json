@@ -1,0 +1,140 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.circlet_tiara",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4.5,
+        29.0,
+        -4.55
+       ],
+       "size": [
+        9,
+        1,
+        0
+       ],
+       "uv": [
+        34,
+        42
+       ],
+       "texels": [
+        9,
+        1,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -4.5,
+        29.0,
+        4.55
+       ],
+       "size": [
+        9,
+        1,
+        0
+       ],
+       "uv": [
+        0,
+        44
+       ],
+       "texels": [
+        9,
+        1,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -4.55,
+        29.0,
+        -4.5
+       ],
+       "size": [
+        0,
+        1,
+        9
+       ],
+       "uv": [
+        0,
+        23
+       ],
+       "texels": [
+        0,
+        1,
+        9
+       ]
+      },
+      {
+       "origin": [
+        4.55,
+        29.0,
+        -4.5
+       ],
+       "size": [
+        0,
+        1,
+        9
+       ],
+       "uv": [
+        18,
+        23
+       ],
+       "texels": [
+        0,
+        1,
+        9
+       ]
+      }
+     ]
+    },
+    {
+     "name": "crown",
+     "parent": "head",
+     "pivot": [
+      0,
+      30.0,
+      -4.57
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4.5,
+        30.0,
+        -4.57
+       ],
+       "size": [
+        9,
+        4,
+        0
+       ],
+       "uv": [
+        0,
+        33
+       ],
+       "texels": [
+        9,
+        4,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,991 @@
+{
+ "spectacles": [
+  {
+   "extra": "spec_pair",
+   "role": "F",
+   "variant": [
+    "pair_frame"
+   ]
+  },
+  {
+   "extra": "spec_pair_lens",
+   "role": "L",
+   "variant": [
+    "pair_frame"
+   ],
+   "translucent": true,
+   "fade": {
+    "axis": "tint",
+    "of": "L",
+    "from": 0.55,
+    "to": 0.95
+   }
+  },
+  {
+   "extra": "spec_mono",
+   "role": "F",
+   "variant": [
+    "monocle"
+   ]
+  },
+  {
+   "extra": "spec_mono_lens",
+   "role": "L",
+   "variant": [
+    "monocle"
+   ],
+   "translucent": true,
+   "fade": {
+    "axis": "tint",
+    "of": "L",
+    "from": 0.55,
+    "to": 0.95
+   }
+  },
+  {
+   "extra": "spec_pince",
+   "role": "F",
+   "variant": [
+    "pince_nez"
+   ]
+  },
+  {
+   "extra": "spec_pince_lens",
+   "role": "L",
+   "variant": [
+    "pince_nez"
+   ],
+   "translucent": true,
+   "fade": {
+    "axis": "tint",
+    "of": "L",
+    "from": 0.55,
+    "to": 0.95
+   }
+  },
+  {
+   "extra": "spec_visor",
+   "role": "F",
+   "variant": [
+    "visor_band"
+   ]
+  },
+  {
+   "extra": "spec_visor_lens",
+   "role": "L",
+   "variant": [
+    "visor_band"
+   ],
+   "translucent": true,
+   "fade": {
+    "axis": "tint",
+    "of": "L",
+    "from": 0.55,
+    "to": 0.95
+   }
+  },
+  {
+   "extra": "spec_accent_pair_frame",
+   "role": "A",
+   "variant": [
+    "pair_frame"
+   ]
+  },
+  {
+   "extra": "spec_accent_monocle",
+   "role": "A",
+   "variant": [
+    "monocle"
+   ]
+  },
+  {
+   "extra": "spec_accent_pince_nez",
+   "role": "A",
+   "variant": [
+    "pince_nez"
+   ]
+  },
+  {
+   "extra": "spec_accent_visor_band",
+   "role": "A",
+   "variant": [
+    "visor_band"
+   ]
+  }
+ ],
+ "circlet": [
+  {
+   "extra": "circlet_plain",
+   "role": "B",
+   "variant": [
+    "plain_circlet"
+   ]
+  },
+  {
+   "extra": "circlet_tiara",
+   "role": "B",
+   "variant": [
+    "tiara"
+   ],
+   "bones": [
+    {
+     "bone": "crown",
+     "axis": "crown_height",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.55,
+     "to": 2.2
+    }
+   ]
+  },
+  {
+   "extra": "circlet_crown",
+   "role": "B",
+   "variant": [
+    "pointed_crown"
+   ]
+  },
+  {
+   "extra": "circlet_point",
+   "role": "B",
+   "variant": [
+    "pointed_crown"
+   ],
+   "bones": [
+    {
+     "bone": "crown",
+     "axis": "crown_height",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.5,
+     "to": 2.2
+    }
+   ],
+   "around": {
+    "axis": "points",
+    "radius": 4.55
+   }
+  },
+  {
+   "extra": "circlet_laurel",
+   "role": "B",
+   "variant": [
+    "laurel"
+   ]
+  },
+  {
+   "extra": "circlet_halo",
+   "role": "B",
+   "variant": [
+    "floating_halo"
+   ]
+  },
+  {
+   "extra": "circlet_stone_low",
+   "role": "G",
+   "variant": [
+    "plain_circlet",
+    "tiara",
+    "pointed_crown",
+    "laurel"
+   ],
+   "bones": [
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.7,
+     "to": 1.7
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.7,
+     "to": 1.7
+    }
+   ]
+  },
+  {
+   "extra": "circlet_stone_high",
+   "role": "G",
+   "variant": [
+    "floating_halo"
+   ],
+   "bones": [
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.7,
+     "to": 1.7
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.7,
+     "to": 1.7
+    }
+   ]
+  },
+  {
+   "extra": "circlet_accent",
+   "role": "A",
+   "variant": [
+    "plain_circlet",
+    "tiara",
+    "pointed_crown",
+    "laurel"
+   ]
+  },
+  {
+   "extra": "circlet_accent_halo",
+   "role": "A",
+   "variant": [
+    "floating_halo"
+   ]
+  }
+ ],
+ "mask": [
+  {
+   "extra": "mask_half",
+   "role": "M",
+   "variant": [
+    "half_mask"
+   ],
+   "bones": [
+    {
+     "bone": "cover",
+     "axis": "coverage",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.85,
+     "to": 1.2,
+     "of": "M"
+    }
+   ]
+  },
+  {
+   "extra": "mask_full",
+   "role": "M",
+   "variant": [
+    "full_mask"
+   ],
+   "bones": [
+    {
+     "bone": "cover",
+     "axis": "coverage",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.85,
+     "to": 1.2,
+     "of": "M"
+    }
+   ]
+  },
+  {
+   "extra": "mask_beak",
+   "role": "M",
+   "variant": [
+    "beaked_mask"
+   ],
+   "bones": [
+    {
+     "bone": "cover",
+     "axis": "coverage",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.85,
+     "to": 1.2,
+     "of": "M"
+    }
+   ]
+  },
+  {
+   "extra": "mask_blank",
+   "role": "M",
+   "variant": [
+    "blank_mask"
+   ],
+   "bones": [
+    {
+     "bone": "cover",
+     "axis": "coverage",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.85,
+     "to": 1.2,
+     "of": "M"
+    }
+   ]
+  },
+  {
+   "extra": "mask_horned",
+   "role": "M",
+   "variant": [
+    "horned_mask"
+   ],
+   "bones": [
+    {
+     "bone": "cover",
+     "axis": "coverage",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.85,
+     "to": 1.2,
+     "of": "M"
+    }
+   ]
+  },
+  {
+   "extra": "mask_bandana",
+   "role": "M",
+   "variant": [
+    "bandana"
+   ]
+  },
+  {
+   "extra": "mask_bandana_knot",
+   "role": "T",
+   "variant": [
+    "bandana"
+   ]
+  },
+  {
+   "extra": "mask_tie",
+   "role": "T",
+   "variant": [
+    "half_mask",
+    "full_mask",
+    "beaked_mask",
+    "horned_mask",
+    "blank_mask"
+   ]
+  },
+  {
+   "extra": "mask_paint",
+   "role": "P",
+   "variant": [
+    "full_mask",
+    "horned_mask",
+    "blank_mask"
+   ],
+   "bones": [
+    {
+     "bone": "cover",
+     "axis": "coverage",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.85,
+     "to": 1.2,
+     "of": "M"
+    }
+   ]
+  },
+  {
+   "extra": "mask_paint_upper",
+   "role": "P",
+   "variant": [
+    "half_mask",
+    "beaked_mask"
+   ],
+   "bones": [
+    {
+     "bone": "cover",
+     "axis": "coverage",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.85,
+     "to": 1.2,
+     "of": "M"
+    }
+   ]
+  },
+  {
+   "extra": "mask_paint_bandana",
+   "role": "P",
+   "variant": [
+    "bandana"
+   ]
+  },
+  {
+   "extra": "mask_accent",
+   "role": "A",
+   "variant": [
+    "half_mask",
+    "full_mask",
+    "beaked_mask",
+    "horned_mask",
+    "blank_mask"
+   ]
+  },
+  {
+   "extra": "mask_accent_bandana",
+   "role": "A",
+   "variant": [
+    "bandana"
+   ]
+  }
+ ],
+ "head_ornament": [
+  {
+   "extra": "crest_horns",
+   "role": "M",
+   "variant": [
+    "horns"
+   ],
+   "bones": [
+    {
+     "bone": "right",
+     "axis": "spread",
+     "op": "move",
+     "dim": 0,
+     "from": -0.5,
+     "to": 0.9
+    },
+    {
+     "bone": "left",
+     "axis": "spread",
+     "op": "move",
+     "dim": 0,
+     "from": 0.5,
+     "to": -0.9
+    },
+    {
+     "bone": "right",
+     "axis": "spread",
+     "op": "turn",
+     "dim": 2,
+     "from": -6,
+     "to": 22
+    },
+    {
+     "bone": "left",
+     "axis": "spread",
+     "op": "turn",
+     "dim": 2,
+     "from": 6,
+     "to": -22
+    },
+    {
+     "bone": "grow_r",
+     "axis": "crest_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.7
+    },
+    {
+     "bone": "grow_l",
+     "axis": "crest_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.7
+    },
+    {
+     "bone": "curl_r",
+     "axis": "curl",
+     "op": "turn",
+     "dim": 0,
+     "from": 0,
+     "to": -45
+    },
+    {
+     "bone": "curl_l",
+     "axis": "curl",
+     "op": "turn",
+     "dim": 0,
+     "from": 0,
+     "to": -45
+    },
+    {
+     "bone": "tip_r",
+     "axis": "curl",
+     "op": "turn",
+     "dim": 0,
+     "from": 0,
+     "to": -45
+    },
+    {
+     "bone": "tip_l",
+     "axis": "curl",
+     "op": "turn",
+     "dim": 0,
+     "from": 0,
+     "to": -45
+    }
+   ]
+  },
+  {
+   "extra": "crest_antlers",
+   "role": "M",
+   "variant": [
+    "antlers"
+   ],
+   "bones": [
+    {
+     "bone": "right",
+     "axis": "spread",
+     "op": "move",
+     "dim": 0,
+     "from": -0.5,
+     "to": 0.9
+    },
+    {
+     "bone": "left",
+     "axis": "spread",
+     "op": "move",
+     "dim": 0,
+     "from": 0.5,
+     "to": -0.9
+    },
+    {
+     "bone": "right",
+     "axis": "spread",
+     "op": "turn",
+     "dim": 2,
+     "from": -6,
+     "to": 22
+    },
+    {
+     "bone": "left",
+     "axis": "spread",
+     "op": "turn",
+     "dim": 2,
+     "from": 6,
+     "to": -22
+    },
+    {
+     "bone": "grow_r",
+     "axis": "crest_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.7
+    },
+    {
+     "bone": "grow_l",
+     "axis": "crest_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.7
+    },
+    {
+     "bone": "tine_r",
+     "axis": "curl",
+     "op": "turn",
+     "dim": 0,
+     "from": 15,
+     "to": -40
+    },
+    {
+     "bone": "tine_l",
+     "axis": "curl",
+     "op": "turn",
+     "dim": 0,
+     "from": 15,
+     "to": -40
+    }
+   ]
+  },
+  {
+   "extra": "crest_ears",
+   "role": "M",
+   "variant": [
+    "animal_ears"
+   ],
+   "bones": [
+    {
+     "bone": "right",
+     "axis": "spread",
+     "op": "move",
+     "dim": 0,
+     "from": -0.5,
+     "to": 0.9
+    },
+    {
+     "bone": "left",
+     "axis": "spread",
+     "op": "move",
+     "dim": 0,
+     "from": 0.5,
+     "to": -0.9
+    },
+    {
+     "bone": "right",
+     "axis": "spread",
+     "op": "turn",
+     "dim": 2,
+     "from": -6,
+     "to": 22
+    },
+    {
+     "bone": "left",
+     "axis": "spread",
+     "op": "turn",
+     "dim": 2,
+     "from": 6,
+     "to": -22
+    },
+    {
+     "bone": "grow_r",
+     "axis": "crest_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.65,
+     "to": 1.8
+    },
+    {
+     "bone": "grow_l",
+     "axis": "crest_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.65,
+     "to": 1.8
+    },
+    {
+     "bone": "fold_r",
+     "axis": "curl",
+     "op": "turn",
+     "dim": 0,
+     "from": 0,
+     "to": 80
+    },
+    {
+     "bone": "fold_l",
+     "axis": "curl",
+     "op": "turn",
+     "dim": 0,
+     "from": 0,
+     "to": 80
+    }
+   ]
+  },
+  {
+   "extra": "crest_feathers",
+   "role": "M",
+   "variant": [
+    "feather_crest"
+   ],
+   "bones": [
+    {
+     "bone": "right",
+     "axis": "spread",
+     "op": "move",
+     "dim": 0,
+     "from": -0.5,
+     "to": 0.9
+    },
+    {
+     "bone": "left",
+     "axis": "spread",
+     "op": "move",
+     "dim": 0,
+     "from": 0.5,
+     "to": -0.9
+    },
+    {
+     "bone": "right",
+     "axis": "spread",
+     "op": "turn",
+     "dim": 2,
+     "from": -6,
+     "to": 22
+    },
+    {
+     "bone": "left",
+     "axis": "spread",
+     "op": "turn",
+     "dim": 2,
+     "from": 6,
+     "to": -22
+    },
+    {
+     "bone": "grow1",
+     "axis": "crest_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.65,
+     "to": 1.7
+    },
+    {
+     "bone": "grow-1",
+     "axis": "crest_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.65,
+     "to": 1.7
+    },
+    {
+     "bone": "grow0",
+     "axis": "crest_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.65,
+     "to": 1.7
+    },
+    {
+     "bone": "vane1_1",
+     "axis": "curl",
+     "op": "turn",
+     "dim": 0,
+     "from": 10,
+     "to": -28
+    },
+    {
+     "bone": "vane-1_1",
+     "axis": "curl",
+     "op": "turn",
+     "dim": 0,
+     "from": 10,
+     "to": -28
+    },
+    {
+     "bone": "vane0_2",
+     "axis": "curl",
+     "op": "turn",
+     "dim": 0,
+     "from": 10,
+     "to": -28
+    },
+    {
+     "bone": "vane1_2",
+     "axis": "curl",
+     "op": "turn",
+     "dim": 0,
+     "from": 10,
+     "to": -28
+    },
+    {
+     "bone": "vane-1_2",
+     "axis": "curl",
+     "op": "turn",
+     "dim": 0,
+     "from": 10,
+     "to": -28
+    }
+   ]
+  },
+  {
+   "extra": "crest_ribbon",
+   "role": "M",
+   "variant": [
+    "ribbon"
+   ],
+   "bones": [
+    {
+     "bone": "grow_r",
+     "axis": "crest_length",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.65,
+     "to": 1.5
+    },
+    {
+     "bone": "grow_l",
+     "axis": "crest_length",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.65,
+     "to": 1.5
+    },
+    {
+     "bone": "tail_r",
+     "axis": "crest_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.7
+    },
+    {
+     "bone": "tail_l",
+     "axis": "crest_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.7
+    },
+    {
+     "bone": "tail_r",
+     "axis": "spread",
+     "op": "turn",
+     "dim": 2,
+     "from": -8,
+     "to": 20
+    },
+    {
+     "bone": "tail_l",
+     "axis": "spread",
+     "op": "turn",
+     "dim": 2,
+     "from": 8,
+     "to": -20
+    }
+   ]
+  },
+  {
+   "extra": "crest_flower",
+   "role": "M",
+   "variant": [
+    "flower_pin"
+   ],
+   "bones": [
+    {
+     "bone": "grow",
+     "axis": "crest_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.7,
+     "to": 1.5
+    },
+    {
+     "bone": "grow",
+     "axis": "crest_length",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.7,
+     "to": 1.5
+    }
+   ]
+  },
+  {
+   "extra": "crest_flower_bloom",
+   "role": "M",
+   "variant": [
+    "flower_pin"
+   ],
+   "slot": "bloom",
+   "bones": [
+    {
+     "bone": "grow",
+     "axis": "crest_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.7,
+     "to": 1.5
+    },
+    {
+     "bone": "grow",
+     "axis": "crest_length",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.7,
+     "to": 1.5
+    },
+    {
+     "bone": "leaf",
+     "axis": "spread",
+     "op": "turn",
+     "dim": 0,
+     "from": -25,
+     "to": 35
+    }
+   ]
+  },
+  {
+   "extra": "crest_accent_horns",
+   "role": "A",
+   "variant": [
+    "horns"
+   ],
+   "bones": [
+    {
+     "bone": "right",
+     "axis": "spread",
+     "op": "move",
+     "dim": 0,
+     "from": -0.5,
+     "to": 0.9,
+     "of": "M"
+    },
+    {
+     "bone": "left",
+     "axis": "spread",
+     "op": "move",
+     "dim": 0,
+     "from": 0.5,
+     "to": -0.9,
+     "of": "M"
+    },
+    {
+     "bone": "right",
+     "axis": "spread",
+     "op": "turn",
+     "dim": 2,
+     "from": -6,
+     "to": 22,
+     "of": "M"
+    },
+    {
+     "bone": "left",
+     "axis": "spread",
+     "op": "turn",
+     "dim": 2,
+     "from": 6,
+     "to": -22,
+     "of": "M"
+    },
+    {
+     "bone": "grow_r",
+     "axis": "crest_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.7,
+     "of": "M"
+    },
+    {
+     "bone": "grow_l",
+     "axis": "crest_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.7,
+     "of": "M"
+    }
+   ]
+  },
+  {
+   "extra": "crest_accent_antlers",
+   "role": "A",
+   "variant": [
+    "antlers"
+   ]
+  },
+  {
+   "extra": "crest_accent_animal_ears",
+   "role": "A",
+   "variant": [
+    "animal_ears"
+   ]
+  },
+  {
+   "extra": "crest_accent_feather_crest",
+   "role": "A",
+   "variant": [
+    "feather_crest"
+   ]
+  },
+  {
+   "extra": "crest_accent_ribbon",
+   "role": "A",
+   "variant": [
+    "ribbon"
+   ]
+  },
+  {
+   "extra": "crest_accent_flower",
+   "role": "A",
+   "variant": [
+    "flower_pin"
+   ]
+  }
+ ]
+}

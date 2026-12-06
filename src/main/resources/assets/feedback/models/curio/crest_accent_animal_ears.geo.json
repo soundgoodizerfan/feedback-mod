@@ -1,0 +1,87 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.crest_accent_animal_ears",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.5,
+        29.5,
+        -1.5
+       ],
+       "size": [
+        1,
+        1,
+        1
+       ],
+       "uv": [
+        20,
+        39
+       ],
+       "texels": [
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "origin": [
+        4.5,
+        29.5,
+        -1.5
+       ],
+       "size": [
+        1,
+        1,
+        1
+       ],
+       "uv": [
+        24,
+        39
+       ],
+       "texels": [
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -1.5,
+        32.5,
+        -1.5
+       ],
+       "size": [
+        3,
+        1,
+        1
+       ],
+       "uv": [
+        28,
+        39
+       ],
+       "texels": [
+        3,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

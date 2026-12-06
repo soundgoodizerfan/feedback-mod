@@ -1,0 +1,92 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.crest_flower_bloom",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": []
+    },
+    {
+     "name": "grow",
+     "parent": "head",
+     "pivot": [
+      -5.25,
+      30.0,
+      -2.5
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.25,
+        27.5,
+        -5.0
+       ],
+       "size": [
+        0,
+        5,
+        5
+       ],
+       "uv": [
+        36,
+        0
+       ],
+       "texels": [
+        0,
+        5,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leaf",
+     "parent": "head",
+     "pivot": [
+      -5.2,
+      29.0,
+      -1.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.2,
+        26.0,
+        -2.0
+       ],
+       "size": [
+        0,
+        3,
+        2
+       ],
+       "uv": [
+        12,
+        24
+       ],
+       "texels": [
+        0,
+        3,
+        2
+       ]
+      }
+     ],
+     "rotation": [
+      -55,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

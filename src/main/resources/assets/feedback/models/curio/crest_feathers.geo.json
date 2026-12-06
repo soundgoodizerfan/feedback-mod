@@ -1,0 +1,396 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.crest_feathers",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.0,
+        32.0,
+        -2.0
+       ],
+       "size": [
+        10,
+        1,
+        2
+       ],
+       "uv": [
+        0,
+        36
+       ],
+       "texels": [
+        10,
+        1,
+        2
+       ]
+      },
+      {
+       "origin": [
+        -5.0,
+        28.0,
+        -2.0
+       ],
+       "size": [
+        1,
+        4,
+        2
+       ],
+       "uv": [
+        26,
+        18
+       ],
+       "texels": [
+        1,
+        4,
+        2
+       ]
+      },
+      {
+       "origin": [
+        4.0,
+        28.0,
+        -2.0
+       ],
+       "size": [
+        1,
+        4,
+        2
+       ],
+       "uv": [
+        32,
+        18
+       ],
+       "texels": [
+        1,
+        4,
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "name": "right",
+     "parent": "head",
+     "pivot": [
+      1.0,
+      33.0,
+      0
+     ],
+     "cubes": []
+    },
+    {
+     "name": "left",
+     "parent": "head",
+     "pivot": [
+      -1.0,
+      33.0,
+      0
+     ],
+     "cubes": []
+    },
+    {
+     "name": "grow1",
+     "parent": "right",
+     "pivot": [
+      1.0,
+      32.5,
+      -1.0
+     ],
+     "cubes": []
+    },
+    {
+     "name": "vane1_1",
+     "parent": "grow1",
+     "pivot": [
+      1.0,
+      32.5,
+      -0.5
+     ],
+     "cubes": [
+      {
+       "origin": [
+        1.0,
+        32.0,
+        -2.0
+       ],
+       "size": [
+        0,
+        5,
+        3
+       ],
+       "uv": [
+        52,
+        0
+       ],
+       "texels": [
+        0,
+        5,
+        3
+       ]
+      }
+     ],
+     "rotation": [
+      -28,
+      -35,
+      0
+     ]
+    },
+    {
+     "name": "vane1_2",
+     "parent": "grow1",
+     "pivot": [
+      1.0,
+      32.5,
+      1.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        1.0,
+        32.0,
+        -0.5
+       ],
+       "size": [
+        0,
+        3,
+        3
+       ],
+       "uv": [
+        38,
+        18
+       ],
+       "texels": [
+        0,
+        3,
+        3
+       ]
+      }
+     ],
+     "rotation": [
+      -50,
+      -35,
+      0
+     ]
+    },
+    {
+     "name": "grow-1",
+     "parent": "left",
+     "pivot": [
+      -1.0,
+      32.5,
+      -1.0
+     ],
+     "cubes": []
+    },
+    {
+     "name": "vane-1_1",
+     "parent": "grow-1",
+     "pivot": [
+      -1.0,
+      32.5,
+      -0.5
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1.0,
+        32.0,
+        -2.0
+       ],
+       "size": [
+        0,
+        5,
+        3
+       ],
+       "uv": [
+        58,
+        0
+       ],
+       "texels": [
+        0,
+        5,
+        3
+       ]
+      }
+     ],
+     "rotation": [
+      -36,
+      35,
+      0
+     ]
+    },
+    {
+     "name": "vane-1_2",
+     "parent": "grow-1",
+     "pivot": [
+      -1.0,
+      32.5,
+      1.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1.0,
+        32.0,
+        -0.5
+       ],
+       "size": [
+        0,
+        3,
+        3
+       ],
+       "uv": [
+        44,
+        18
+       ],
+       "texels": [
+        0,
+        3,
+        3
+       ]
+      }
+     ],
+     "rotation": [
+      -58,
+      35,
+      0
+     ]
+    },
+    {
+     "name": "grow0",
+     "parent": "head",
+     "pivot": [
+      0.0,
+      32.5,
+      -1.0
+     ],
+     "cubes": []
+    },
+    {
+     "name": "vane0_0",
+     "parent": "grow0",
+     "pivot": [
+      0.0,
+      32.5,
+      -2.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        0.0,
+        32.0,
+        -3.5
+       ],
+       "size": [
+        0,
+        5,
+        3
+       ],
+       "uv": [
+        0,
+        10
+       ],
+       "texels": [
+        0,
+        5,
+        3
+       ]
+      }
+     ],
+     "rotation": [
+      -12,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "vane0_1",
+     "parent": "grow0",
+     "pivot": [
+      0.0,
+      32.5,
+      -0.5
+     ],
+     "cubes": [
+      {
+       "origin": [
+        0.0,
+        32.0,
+        -2.0
+       ],
+       "size": [
+        0,
+        6,
+        3
+       ],
+       "uv": [
+        46,
+        0
+       ],
+       "texels": [
+        0,
+        6,
+        3
+       ]
+      }
+     ],
+     "rotation": [
+      -32,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "vane0_2",
+     "parent": "grow0",
+     "pivot": [
+      0.0,
+      32.5,
+      1.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        0.0,
+        32.0,
+        -0.5
+       ],
+       "size": [
+        0,
+        4,
+        3
+       ],
+       "uv": [
+        6,
+        10
+       ],
+       "texels": [
+        0,
+        4,
+        3
+       ]
+      }
+     ],
+     "rotation": [
+      -54,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}
