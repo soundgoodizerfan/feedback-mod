@@ -27,7 +27,7 @@ Every piece except the instrument and the bead strand also takes an optional **a
 
 ## Using a piece
 
-Put it in its slot. It is drawn on your body, tinted by the materials of its parts. In a pair of slots, the piece in the first one is drawn on the left.
+Put it in its slot. It is drawn on your body, tinted by the materials of its parts. In a pair of slots, the piece in the first one is drawn on the left. A circlet, head ornament, mask or spectacles worn with a helmet is drawn outside it.
 
 For the figures below, a better material gives more, and each effect has a cap. A piece loses wear when what it gives is used, such as a parry, a roll, a fall or a burn. At its last point it gives nothing. See [mending](Tools_and_Weapons.md#when-it-breaks-mending-and-swapping-parts).
 
@@ -138,7 +138,7 @@ feedback:mask
 
 The **Bandana** is cloth tied over the nose and mouth, below the eyes. Its shell takes only soft, fibrous stock: cloth, wool, carpets and other mats, leather, hide, and string or other fiber cord.
 
-More coverage and a poorer heat conductor keep more off. More coverage also slows your walk, by up to 3%.
+Every shape but the Bandana is drawn taller with more coverage. More coverage and a poorer heat conductor keep more off. More coverage also slows your walk, by up to 3%.
 
 ## Spectacles
 
@@ -153,7 +153,7 @@ feedback:spectacles
 
 A longer focal length and a material that bends light more strongly magnify more. The Monocle and Visor Band magnify a little less.
 
-A tint dims your view in first person, and **shortens blindness and darkness**, by up to 80% at the darkest.
+A darker tint makes the worn lens less see-through. A tint dims your view in first person, and **shortens blindness and darkness**, by up to 80% at the darkest.
 
 ## Quiver
 
@@ -208,7 +208,7 @@ A band round the head, worn for its look, with or without a helmet.
 feedback:circlet
 ```
 
-- **Circlet band** (ingot, cord or board): Plain Circlet, Tiara, Pointed Crown, Laurel or Halo. Measures: height and number of points.
+- **Circlet band** (ingot, cord or board): Plain Circlet, Tiara, Pointed Crown, Laurel or Halo. Measures: height (shows on the Tiara and Pointed Crown) and number of points (shows on the Pointed Crown).
 - **Stone** (optional; gem), with a stone size.
 
 ## Ring
@@ -264,9 +264,9 @@ Something worn on the head for its look.
 feedback:head_ornament
 ```
 
-- **Crest** (board, hide, mat, ingot or gem): Horns, Antlers, Ears, Feather Crest, Ribbon or Pin. Measures: length, spread and curl.
+- **Crest** (board, hide, mat, ingot or gem): Horns, Antlers, Ears, Feather Crest, Ribbon or Pin. Measures: length, spread and curl. Curl does not show on the Ribbon or Pin.
 
-The **Pin** holds a flower at the temple. Its crest is [composed](Composed_Parts.md#slots-you-choose) of two cells: one of crest stock for the pin and one [flower](Flower_Materials.md) in the **Bloom** slot. The Bloom takes only a flower, and the crest is not made until one is in it. A Pin crest cannot be [cast](Casting.md#molds).
+The **Pin** holds a flower at the temple. Its crest is [composed](Composed_Parts.md#slots-you-choose) of two cells: one of crest stock for the pin and one [flower](Flower_Materials.md) in the **Bloom** slot. The Bloom takes only a flower, and the crest is not made until one is in it. The worn bloom takes the flower's color. A Pin crest cannot be [cast](Casting.md#molds).
 
 ## Back ornament
 
