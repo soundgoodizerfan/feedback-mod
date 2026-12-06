@@ -117,13 +117,13 @@ public record Impression(ItemStack pattern, boolean forming) {
         return item == null ? Optional.empty() : Optional.of(new ItemStack(item, count()));
     }
 
-    /** Whether the shape this part pattern was made in takes the melt: a cloth shape's impression cannot be cast in metal. */
+    /** Whether the shape this part pattern was made in takes the melt: a cloth shape's impression cannot be cast in metal, nor one with a slot the melt cannot fill. */
     private boolean shapeAdmits(String variant, Material melt) {
         var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(pattern.getItem());
         return ModularTypes.known().values().stream().flatMap(t -> t.roles().values().stream())
                 .flatMap(r -> r.part().stream()).filter(s -> s.item().equals(item))
-                .flatMap(s -> s.variant(variant.isEmpty() ? s.base() : variant).stream())
-                .allMatch(v -> MaterialNeeds.hasAll(melt, v.takes().traits()));
+                .allMatch(s -> s.forVariant(variant).choices().stream().noneMatch(slot -> slot.required())
+                        && s.variant(variant.isEmpty() ? s.base() : variant).map(v -> MaterialNeeds.hasAll(melt, v.takes().traits())).orElse(true));
     }
 
     public Impression forming(boolean f) {
