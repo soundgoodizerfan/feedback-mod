@@ -2870,20 +2870,6 @@
         "aspect": "thaumaturge:metallum"
       }
     ],
-    "feedback:feedbacker": [
-      {
-        "amount": 2,
-        "aspect": "thaumaturge:potentia"
-      },
-      {
-        "amount": 2,
-        "aspect": "thaumaturge:cognitio"
-      },
-      {
-        "amount": 4,
-        "aspect": "thaumaturge:machina"
-      }
-    ],
     "feedback:fibreglass_block": [
       {
         "amount": 38,
@@ -3946,20 +3932,6 @@
       {
         "amount": 1,
         "aspect": "thaumaturge:ignis"
-      }
-    ],
-    "feedback:knuckleblaster": [
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:aversio"
-      },
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:machina"
-      },
-      {
-        "amount": 1,
-        "aspect": "thaumaturge:metallum"
       }
     ],
     "feedback:large_cog": [
@@ -10380,20 +10352,6 @@
       {
         "amount": 2,
         "aspect": "thaumaturge:machina"
-      }
-    ],
-    "feedback:whiplash": [
-      {
-        "amount": 6,
-        "aspect": "thaumaturge:instrumentum"
-      },
-      {
-        "amount": 1,
-        "aspect": "thaumaturge:fabrico"
-      },
-      {
-        "amount": 2,
-        "aspect": "thaumaturge:metallum"
       }
     ],
     "feedback:whisker": [
