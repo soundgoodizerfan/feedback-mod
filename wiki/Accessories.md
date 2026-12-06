@@ -12,7 +12,7 @@ Modular pieces worn in [Curios](Mod_Curios.md) slots: belts, bracers, cloaks, qu
 | Body | 1 | [cloak](#cloak) |
 | Back | 1 | [back plate](#back-plate), [quiver](#quiver), [back ornament](#back-ornament), [Backpack](Backpack.md) |
 | Belt | 1 | [waist belt](#waist-belt) |
-| Bracer | 1 | [bracer](#bracer), [Deflector Bracer](Special_Loot.md#deflector-bracer) |
+| Bracer | 1 | [bracer](#bracer) |
 | Bracelet | 2 | [bangle](#bangle), [bead strand](#bead-strand), [instrument](#instrument) |
 | Hands | 1 | [glove](#glove) |
 | Ring | 2 | [ring](#ring) |
@@ -60,7 +60,7 @@ A shell on the forearm for [parrying](Combat.md#parry).
 feedback:bracer
 ```
 
-- **Bracer shell** (ingot, plate, sheet, hide or board): Cuff, Vambrace or Splinted. Measures: **length** (8 to 28 cm) and **flare** (0 to 4 cm).
+- **Bracer shell** (ingot, plate, sheet, hide or board): Cuff, Vambrace, Splinted or Deflector. Measures: **length** (8 to 28 cm) and **flare** (0 to 4 cm).
 - **Strap** (hide or cord).
 
 A harder shell **widens your parry window** (up to +2 ticks). A tougher or harder shell takes a share of each blow off your weapon's joint (up to half), so the weapon parries heavier hits before it takes extra wear.
@@ -70,12 +70,25 @@ A harder shell **widens your parry window** (up to +2 ticks). A tougher or harde
 | Cuff | the widest parry window; no armor |
 | Vambrace | half the window; the most armor; the vambrace guard below |
 | Splinted | a narrower window than the cuff; the most taken off the joint; a little armor |
+| Deflector | no parry window against blows and no armor; a little taken off the joint; [turns spells](#deflector-shell) |
 
 A longer shell takes more off the joint and gives more armor, and slows your swing by up to 5%. A wider flare takes more off the joint and lengthens your roll recovery.
 
 **Vambrace guard:** with your main hand empty, or against a melee blow of 4 damage or less, you take 40% less damage and half the shove. A disarming shot cannot pull away what you hold.
 
 The shell is drawn on the forearm: a Cuff as a plain cuff, a Vambrace as a guard with a flared mouth, a Splinted as a cuff with splints. Length stretches it and flare opens the mouth. The strap shows at the cuff edges and the accent as trim.
+
+### Deflector shell
+
+A deflector shell in any material is worn as a rune-etched vambrace and grants a spell-turning parry. Press **G** (parry) with **nothing in your hand that parries**. A window opens in a 160° cone for 8 ticks (plus up to 2 from a worn bracer's window), followed by 24 ticks of recovery.
+
+How well a spell is turned depends on the shell's material. A spell of one side of an element is turned by the material's [attunement capacity](Materials.md#attunement-capacity) on the opposite side; a mirror spell is turned by the written side's capacity. A material [null](Materials.md#null-materials) to the element turns both sides as if it held the maximum. A spell is turned only if it lands inside its share of the window: the higher the capacity, the longer into the window it still turns. Magic with no element tag counts as Thelema, turned by Moros capacity. Fire, frost and lightning of the plain world are not turned.
+
+- **A solid spell projectile** is sent back at its caster.
+- **A beam, aura or curse** is negated.
+- **A creature caster** is staggered.
+
+A turned spell wears the bracer by 1 point plus **3 for every point of damage** turned. A spell that cannot be turned wears it more. At its last point it stays in the slot and stops turning spells. Spells from other mods that count as magic are turned the same way.
 
 The three [relic bracers](Special_Loot.md#relic-bracers) are bracers with a relic shell.
 
@@ -334,4 +347,4 @@ Heat protection comes from the body and lining. A broken glove does nothing.
 
 ## Granting techniques
 
-Some gear **grants** techniques while worn, the same as buying the node in the [skill tree](Skills.md#skills-from-gear). The [relic bracers](Special_Loot.md#relic-bracers) do so, and so does the [Deflector Bracer](Special_Loot.md#deflector-bracer), which parries spells.
+Some gear **grants** techniques while worn, the same as buying the node in the [skill tree](Skills.md#skills-from-gear). The [relic bracers](Special_Loot.md#relic-bracers) do so, and so does the [deflector shell](#deflector-shell), which parries spells.

@@ -19,7 +19,7 @@ The Iron's guide book carries entries on the Nuclear school and spell guns.
 - **Stagger.** A caster in the stagger state of [combat](Combat.md) loses the cast they were making or starting. Casting costs no stamina.
 - **Converted gear.** The wizard, pyromancer, cryomancer, electromancer, archevoker, cultist, priest, shadowwalker, plagued, wandering magician and pumpkin sets convert to Arcane Cloth, the netherite mage set to Netherite and the paladin set to Wrought Iron. A converted piece keeps its mana and spell-power attributes.
 - **Weapons.** The Magehunter, Spellbreaker, Amethyst Rapier and Keeper's Flamberge convert to a modular sword with the matching [relic](Relics.md) blade. They keep their spell resistance and cooldown attributes.
-- Mithril, Arcane, Arcane Essence, Arcane Cloth and Bloody Vellum count as [materials](#materials). The school damage types count as magic, so the [Deflector Bracer](Special_Loot.md#deflector-bracer) turns them, and the evocation damage is also parryable by a weapon.
+- Mithril, Arcane, Arcane Essence, Arcane Cloth and Bloody Vellum count as [materials](#materials). The school damage types count as magic, so the [deflector bracer shell](Accessories.md#deflector-shell) turns them, and the evocation damage is also parryable by a weapon.
 
 ## Materials
 
