@@ -1,0 +1,45 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.spec_pince",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.0,
+        22.0,
+        -4.65
+       ],
+       "size": [
+        10,
+        8,
+        0
+       ],
+       "uv": [
+        40,
+        11
+       ],
+       "texels": [
+        10,
+        8,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

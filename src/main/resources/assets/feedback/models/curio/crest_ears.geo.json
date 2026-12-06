@@ -1,0 +1,235 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.crest_ears",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.0,
+        32.0,
+        -2.0
+       ],
+       "size": [
+        10,
+        1,
+        2
+       ],
+       "uv": [
+        24,
+        33
+       ],
+       "texels": [
+        10,
+        1,
+        2
+       ]
+      },
+      {
+       "origin": [
+        -5.0,
+        28.0,
+        -2.0
+       ],
+       "size": [
+        1,
+        4,
+        2
+       ],
+       "uv": [
+        14,
+        18
+       ],
+       "texels": [
+        1,
+        4,
+        2
+       ]
+      },
+      {
+       "origin": [
+        4.0,
+        28.0,
+        -2.0
+       ],
+       "size": [
+        1,
+        4,
+        2
+       ],
+       "uv": [
+        20,
+        18
+       ],
+       "texels": [
+        1,
+        4,
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "name": "right",
+     "parent": "head",
+     "pivot": [
+      3.0,
+      32.5,
+      -1.0
+     ],
+     "cubes": []
+    },
+    {
+     "name": "grow_r",
+     "parent": "right",
+     "pivot": [
+      3.0,
+      32.5,
+      -1.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        1.0,
+        32.5,
+        -1.0
+       ],
+       "size": [
+        4,
+        2,
+        0
+       ],
+       "uv": [
+        30,
+        36
+       ],
+       "texels": [
+        4,
+        2,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "fold_r",
+     "parent": "grow_r",
+     "pivot": [
+      3.0,
+      34.5,
+      -1.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        1.0,
+        34.5,
+        -1.0
+       ],
+       "size": [
+        4,
+        2,
+        0
+       ],
+       "uv": [
+        38,
+        36
+       ],
+       "texels": [
+        4,
+        2,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "left",
+     "parent": "head",
+     "pivot": [
+      -3.0,
+      32.5,
+      -1.0
+     ],
+     "cubes": []
+    },
+    {
+     "name": "grow_l",
+     "parent": "left",
+     "pivot": [
+      -3.0,
+      32.5,
+      -1.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.0,
+        32.5,
+        -1.0
+       ],
+       "size": [
+        4,
+        2,
+        0
+       ],
+       "uv": [
+        46,
+        36
+       ],
+       "texels": [
+        4,
+        2,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "fold_l",
+     "parent": "grow_l",
+     "pivot": [
+      -3.0,
+      34.5,
+      -1.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.0,
+        34.5,
+        -1.0
+       ],
+       "size": [
+        4,
+        2,
+        0
+       ],
+       "uv": [
+        54,
+        36
+       ],
+       "texels": [
+        4,
+        2,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

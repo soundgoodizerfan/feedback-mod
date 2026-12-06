@@ -1,0 +1,55 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.mask_paint_upper",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": []
+    },
+    {
+     "name": "cover",
+     "parent": "head",
+     "pivot": [
+      0,
+      27.5,
+      -5.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.0,
+        23.0,
+        -4.75
+       ],
+       "size": [
+        10,
+        9,
+        0
+       ],
+       "uv": [
+        20,
+        30
+       ],
+       "texels": [
+        10,
+        9,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

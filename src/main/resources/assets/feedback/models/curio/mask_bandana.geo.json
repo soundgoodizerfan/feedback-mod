@@ -1,0 +1,108 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.mask_bandana",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.0,
+        21.0,
+        -4.55
+       ],
+       "size": [
+        10,
+        6,
+        0
+       ],
+       "uv": [
+        0,
+        39
+       ],
+       "texels": [
+        10,
+        6,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -5.0,
+        25.0,
+        -4.55
+       ],
+       "size": [
+        1,
+        2,
+        9
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "texels": [
+        1,
+        2,
+        9
+       ]
+      },
+      {
+       "origin": [
+        4.0,
+        25.0,
+        -4.55
+       ],
+       "size": [
+        1,
+        2,
+        9
+       ],
+       "uv": [
+        20,
+        0
+       ],
+       "texels": [
+        1,
+        2,
+        9
+       ]
+      },
+      {
+       "origin": [
+        -5.0,
+        25.0,
+        4.45
+       ],
+       "size": [
+        10,
+        2,
+        1
+       ],
+       "uv": [
+        22,
+        45
+       ],
+       "texels": [
+        10,
+        2,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
