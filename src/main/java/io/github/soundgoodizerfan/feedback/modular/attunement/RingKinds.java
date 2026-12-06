@@ -35,6 +35,11 @@ public final class RingKinds {
     private static final String HUSH_UNTIL = "feedback_hush_until";
     private static final int HUSH_MEAL_TICKS = 1200;
 
+    /** Silences {@code who} for {@code ticks}: no step or act of it makes a vibration. */
+    public static void hushFor(LivingEntity who, int ticks) {
+        who.getPersistentData().putLong(HUSH_UNTIL, who.level().getGameTime() + ticks);
+    }
+
     /** A hushing meal: the eater's steps and actions make no vibration for a while, longer per level. */
     static void hush(LivingEntity who, int level) {
         who.getPersistentData().putLong(HUSH_UNTIL, who.level().getGameTime() + (long) HUSH_MEAL_TICKS * level);
