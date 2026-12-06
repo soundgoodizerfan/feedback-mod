@@ -60,6 +60,16 @@ public final class IronsApi {
             Utils.serverSideCancelCast(player);
     }
 
+    /** Whether the player's Iron's pool holds {@code mana}; takes it too when {@code take}. */
+    public static boolean spend(Player player, float mana, boolean take) {
+        MagicData data = MagicData.getPlayerMagicData(player);
+        if (data.getMana() < mana)
+            return false;
+        if (take)
+            data.addMana(-mana);
+        return true;
+    }
+
     /** The share of the player's Iron's mana pool that is full, 0 to 1. */
     public static float fill(Player player) {
         float max = (float) player.getAttributeValue(AttributeRegistry.MAX_MANA);

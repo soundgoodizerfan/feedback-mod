@@ -10,6 +10,7 @@ import java.util.UUID;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.skill.Rearms;
+import io.github.soundgoodizerfan.feedback.compat.JewelMana;
 import io.github.soundgoodizerfan.feedback.modular.attunement.ReservoirKinds;
 import io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularCurio;
@@ -159,18 +160,24 @@ public final class JewelCasts {
         float spread = Math.max(0f, Math.min(1f, (size - 2f) / 18f));
         int xp = Math.max(1, Math.round(effect.tier().xp * (1f + JewelTuning.XP_PER_LEVEL * (level - 1))
                 * (1f - JewelTuning.XP_SIZE_SPREAD / 2f + JewelTuning.XP_SIZE_SPREAD * spread)));
-        int have = ReservoirKinds.stored(stack) + p.totalExperience;
-        if (have < xp) {
-            Feedback.LOGGER.debug("jewel cast {}: needs {} experience, has {}", id, xp, have);
+        int fromStone = Math.min(ReservoirKinds.stored(stack), xp);
+        int rest = xp - fromStone;
+        // what the stone's own store does not cover: mana of the preferred pool when the config allows and it holds enough, else the wearer's experience
+        float mana = rest * JewelConfig.MANA_PER_EXPERIENCE.get();
+        boolean byMana = rest > 0 && JewelConfig.USE_MANA.get() && JewelMana.spend(p, mana, false);
+        if (rest > 0 && !byMana && p.totalExperience < rest) {
+            Feedback.LOGGER.debug("jewel cast {}: needs {} experience (or {} mana), stone holds {}, wearer has {}", id, xp, mana, fromStone, p.totalExperience);
             return false;
         }
         if (!(spec.burst() ? effect.burst() : effect.aimed()).run(new JewelEffects.Ctx(p, level, spread, spec.mirror()))) {
             Feedback.LOGGER.debug("jewel cast {}: nothing to act on", id);
             return false;
         }
-        int fromStone = ReservoirKinds.take(stack, xp);
-        if (xp > fromStone)
-            p.giveExperiencePoints(-(xp - fromStone));
+        ReservoirKinds.take(stack, fromStone);
+        if (byMana)
+            JewelMana.spend(p, mana, true);
+        else if (rest > 0)
+            p.giveExperiencePoints(-rest);
         int wear = Math.max(1, Math.round(effect.tier().wear * level / Math.max(1f, width / 3f)));
         stack.hurtAndBreak(ModularStacks.cap(stack, wear), p, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
         int spent = pool.spent() + 1;
@@ -180,7 +187,7 @@ public final class JewelCasts {
             mine.remove(id);
         } else
             mine.put(id, new Pool(spent, p.level().getGameTime(), pool.next() + 1));
-        Feedback.LOGGER.debug("jewel cast {}: level {} size {} paid {} experience, wore {}, {} of {} charges spent", id, level, size, xp, wear,
+        Feedback.LOGGER.debug("jewel cast {}: level {} size {} paid {} experience ({}), wore {}, {} of {} charges spent", id, level, size, xp, byMana ? "by mana" : "by experience", wear,
                 spent, curios.size());
         return true;
     }

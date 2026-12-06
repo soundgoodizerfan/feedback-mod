@@ -109,7 +109,7 @@ public final class IronsCompat {
     }
 
     /** {@code mana_unification_mode} from Ars 'n Spells's config file, as text; its default when none is found. */
-    private static String readMode() {
+    public static String readMode() {
         try (Stream<Path> files = Files.list(FMLPaths.CONFIGDIR.get())) {
             for (Path file : (Iterable<Path>) files.filter(p -> p.getFileName().toString().startsWith("ars_n_spells") && p.toString().endsWith(".toml"))::iterator) {
                 Matcher m = MODE.matcher(Files.readString(file));
