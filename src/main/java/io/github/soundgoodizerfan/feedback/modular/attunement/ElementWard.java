@@ -88,6 +88,16 @@ public final class ElementWard {
             if (material != null && AttunementField.isNull(material, element, materials))
                 total += ModularTuning.WARD_PER_PIECE;
         }
+        // a worn jewel whose main part is null to the element wards at half a piece of armour: jewellery is no second set
+        for (ItemStack jewel : GearKinds.jewels(wearer)) {
+            ModularDesign design = ModularStacks.design(jewel);
+            io.github.soundgoodizerfan.feedback.modular.type.ModularType type = design == null
+                    ? null : io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known(design.type());
+            ModularDesign.Part main = type == null ? null : design.part(type.primary());
+            Material material = main == null ? null : materials.get(main.material());
+            if (material != null && AttunementField.isNull(material, element, materials))
+                total += ModularTuning.WARD_PER_PIECE / 2f;
+        }
         return Math.min(ModularTuning.WARD_MOST, total);
     }
 }

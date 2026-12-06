@@ -148,7 +148,10 @@ public final class TideKinds {
         Player player = event.getEntity();
         if (player.level().isClientSide || player.tickCount % 10 != 0)
             return;
-        sync(player, Attributes.OXYGEN_BONUS, SEAL, level(player.getItemBySlot(EquipmentSlot.HEAD), "seal") * SEAL_PER_LEVEL);
+        int seal = level(player.getItemBySlot(EquipmentSlot.HEAD), "seal");
+        for (ItemStack jewel : GearKinds.jewels(player))
+            seal += level(jewel, "seal");
+        sync(player, Attributes.OXYGEN_BONUS, SEAL, seal * SEAL_PER_LEVEL);
         sync(player, Attributes.WATER_MOVEMENT_EFFICIENCY, STRIDE, level(player.getItemBySlot(EquipmentSlot.FEET), "stride") * STRIDE_PER_LEVEL);
         // Oleum's balk and dry_blow are the flip: a part that refuses water works worse under it. A head's douse is at home in it as affinity is.
         ItemStack held = player.getMainHandItem();

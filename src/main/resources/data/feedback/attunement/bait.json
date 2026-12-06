@@ -154,6 +154,15 @@
     },
     "tray_deck": {
       "kind": "lure"
+    },
+    "circlet_stone": {
+      "kind": "worn_lure"
+    },
+    "mask_shell": {
+      "kind": "worn_lure"
+    },
+    "pendant_stone": {
+      "kind": "worn_lure"
     }
   },
   "mirror": {
@@ -306,6 +315,15 @@
     },
     "tray_deck": {
       "kind": "scare"
+    },
+    "circlet_stone": {
+      "kind": "worn_scare"
+    },
+    "mask_shell": {
+      "kind": "worn_scare"
+    },
+    "pendant_stone": {
+      "kind": "worn_scare"
     }
   },
   "books": [

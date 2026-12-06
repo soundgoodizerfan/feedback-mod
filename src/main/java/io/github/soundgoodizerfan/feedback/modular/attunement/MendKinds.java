@@ -52,6 +52,7 @@ public final class MendKinds {
             if (slot.getType() != EquipmentSlot.Type.ANIMAL_ARMOR)
                 carried.add(player.getItemBySlot(slot));
         carried.add(io.github.soundgoodizerfan.feedback.modular.part.ModularBackpack.wornStack(player));
+        carried.addAll(GearKinds.jewels(player));
         boolean reserved = carried.stream().anyMatch(s -> ReservoirKinds.stored(s) > 0);
         for (ItemStack stack : carried) {
             float boreWear = GunCondition.wear(stack);

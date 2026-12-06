@@ -10,6 +10,9 @@
     },
     "face": {
       "kind": "ward_fulgur"
+    },
+    "pendant_stone": {
+      "kind": "ward_fulgur"
     }
   },
   "variant_of": "feedback:ward"

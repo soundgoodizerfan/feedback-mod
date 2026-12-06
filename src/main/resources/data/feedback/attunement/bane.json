@@ -190,6 +190,18 @@
     "die": {
       "kind": "bane",
       "flaw": 0
+    },
+    "circlet_stone": {
+      "kind": "bane_ward",
+      "flaw": 0
+    },
+    "mask_shell": {
+      "kind": "bane_ward",
+      "flaw": 0
+    },
+    "pendant_stone": {
+      "kind": "bane_ward",
+      "flaw": 0
     }
   },
   "mirror": {
@@ -377,6 +389,18 @@
     },
     "die": {
       "kind": "kin_calm",
+      "flaw": 0
+    },
+    "circlet_stone": {
+      "kind": "kin_hide",
+      "flaw": 0
+    },
+    "mask_shell": {
+      "kind": "kin_hide",
+      "flaw": 0
+    },
+    "pendant_stone": {
+      "kind": "kin_hide",
       "flaw": 0
     }
   },

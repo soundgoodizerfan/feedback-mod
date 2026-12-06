@@ -9,6 +9,9 @@
     },
     "face": {
       "kind": "ward_ember_mirror"
+    },
+    "pendant_stone": {
+      "kind": "ward_ember_mirror"
     }
   },
   "mirror": {
@@ -16,6 +19,9 @@
       "kind": "ward_ember"
     },
     "face": {
+      "kind": "ward_ember"
+    },
+    "pendant_stone": {
       "kind": "ward_ember"
     }
   },

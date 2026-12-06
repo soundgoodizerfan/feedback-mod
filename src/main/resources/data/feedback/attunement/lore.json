@@ -131,6 +131,18 @@
     "thermo_leg": {
       "kind": "forget",
       "flaw": 1
+    },
+    "circlet_stone": {
+      "kind": "forget",
+      "flaw": 1
+    },
+    "mask_shell": {
+      "kind": "forget",
+      "flaw": 1
+    },
+    "pendant_stone": {
+      "kind": "forget",
+      "flaw": 1
     }
   },
   "offering": "hardness",
@@ -229,6 +241,15 @@
       "kind": "scavenge"
     },
     "thermo_leg": {
+      "kind": "scavenge"
+    },
+    "circlet_stone": {
+      "kind": "scavenge"
+    },
+    "mask_shell": {
+      "kind": "scavenge"
+    },
+    "pendant_stone": {
       "kind": "scavenge"
     }
   },

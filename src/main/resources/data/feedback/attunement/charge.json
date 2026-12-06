@@ -194,6 +194,18 @@
     "grip": {
       "kind": "build",
       "flaw": 1
+    },
+    "circlet_stone": {
+      "kind": "capacitor",
+      "flaw": 1
+    },
+    "mask_shell": {
+      "kind": "capacitor",
+      "flaw": 1
+    },
+    "pendant_stone": {
+      "kind": "capacitor",
+      "flaw": 1
     }
   },
   "mirror": {
@@ -349,6 +361,15 @@
     },
     "die": {
       "kind": "bleed"
+    },
+    "circlet_stone": {
+      "kind": "shunt"
+    },
+    "mask_shell": {
+      "kind": "shunt"
+    },
+    "pendant_stone": {
+      "kind": "shunt"
     }
   },
   "books": [

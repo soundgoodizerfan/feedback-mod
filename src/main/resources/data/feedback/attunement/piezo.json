@@ -117,6 +117,15 @@
     },
     "die": {
       "kind": "pulse"
+    },
+    "circlet_stone": {
+      "kind": "arc"
+    },
+    "mask_shell": {
+      "kind": "arc"
+    },
+    "pendant_stone": {
+      "kind": "arc"
     }
   },
   "mirror": {
@@ -233,6 +242,15 @@
     },
     "die": {
       "kind": "drive"
+    },
+    "circlet_stone": {
+      "kind": "stiffen"
+    },
+    "mask_shell": {
+      "kind": "stiffen"
+    },
+    "pendant_stone": {
+      "kind": "stiffen"
     }
   },
   "offering": "hardness"

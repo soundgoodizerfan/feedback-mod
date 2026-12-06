@@ -99,6 +99,10 @@ public final class RestKinds {
                 if (worn.isDamaged() && slot != EquipmentSlot.BODY)
                     worn.setDamageValue(Math.max(0, worn.getDamageValue() - mend * MEND_PER_LEVEL));
             }
+        if (mend > 0)
+            for (ItemStack jewel : GearKinds.jewels(player))
+                if (jewel.isDamaged())
+                    jewel.setDamageValue(Math.max(0, jewel.getDamageValue() - mend * MEND_PER_LEVEL));
         int tithe = lv(bed, "bed_tithe");
         if (tithe > 0)
             ExperienceOrb.award(level, player.position(), tithe * TITHE_XP_PER_LEVEL);

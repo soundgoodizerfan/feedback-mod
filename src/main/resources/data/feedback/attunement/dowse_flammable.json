@@ -144,6 +144,15 @@
     },
     "tray_deck": {
       "kind": "away_flammable"
+    },
+    "circlet_stone": {
+      "kind": "worn_away_flammable"
+    },
+    "mask_shell": {
+      "kind": "worn_away_flammable"
+    },
+    "pendant_stone": {
+      "kind": "worn_away_flammable"
     }
   },
   "mirror": {
@@ -287,6 +296,15 @@
     },
     "tray_deck": {
       "kind": "point_flammable"
+    },
+    "circlet_stone": {
+      "kind": "worn_point_flammable"
+    },
+    "mask_shell": {
+      "kind": "worn_point_flammable"
+    },
+    "pendant_stone": {
+      "kind": "worn_point_flammable"
     }
   },
   "offering": "specific_heat"

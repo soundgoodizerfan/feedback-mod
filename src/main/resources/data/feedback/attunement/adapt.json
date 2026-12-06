@@ -33,6 +33,9 @@
     },
     "face": {
       "kind": "worn_adapt"
+    },
+    "pendant_stone": {
+      "kind": "worn_adapt"
     }
   },
   "mirror": {
@@ -64,6 +67,9 @@
       "kind": "worn_aloof"
     },
     "face": {
+      "kind": "worn_aloof"
+    },
+    "pendant_stone": {
       "kind": "worn_aloof"
     }
   },

@@ -154,6 +154,15 @@
     },
     "die": {
       "kind": "ring"
+    },
+    "circlet_stone": {
+      "kind": "worn_ring"
+    },
+    "mask_shell": {
+      "kind": "worn_ring"
+    },
+    "pendant_stone": {
+      "kind": "worn_ring"
     }
   },
   "mirror": {
@@ -306,6 +315,15 @@
     },
     "container": {
       "kind": "meal_hush"
+    },
+    "circlet_stone": {
+      "kind": "worn_hush"
+    },
+    "mask_shell": {
+      "kind": "worn_hush"
+    },
+    "pendant_stone": {
+      "kind": "worn_hush"
     }
   },
   "offering": "conductivity"

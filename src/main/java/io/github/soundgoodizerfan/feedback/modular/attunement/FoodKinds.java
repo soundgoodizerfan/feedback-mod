@@ -92,6 +92,10 @@ public final class FoodKinds {
                 if (worn.isDamaged() && slot != EquipmentSlot.BODY)
                     worn.setDamageValue(Math.max(0, worn.getDamageValue() - restore * RESTORE_PER_LEVEL));
             }
+        if (restore > 0)
+            for (ItemStack jewel : GearKinds.jewels(player))
+                if (jewel.isDamaged())
+                    jewel.setDamageValue(Math.max(0, jewel.getDamageValue() - restore * RESTORE_PER_LEVEL));
         if (tithe > 0)
             ExperienceOrb.award((ServerLevel) player.level(), player.position(), tithe * TITHE_XP_PER_LEVEL);
         meal((ServerLevel) player.level(), player, dish);

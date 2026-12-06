@@ -124,6 +124,8 @@ public final class WardKinds {
                 int levels = 0;
                 for (ItemStack worn : wearer.getArmorSlots())
                     levels += level(worn, kind);
+                for (ItemStack jewel : GearKinds.jewels(wearer))
+                    levels += level(jewel, kind);
                 if (wearer.isBlocking())
                     levels += level(wearer.getUseItem(), kind);
                 if (levels == 0)

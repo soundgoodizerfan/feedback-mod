@@ -167,6 +167,15 @@
     },
     "thermo_leg": {
       "kind": "brand"
+    },
+    "circlet_stone": {
+      "kind": "brand"
+    },
+    "mask_shell": {
+      "kind": "brand"
+    },
+    "pendant_stone": {
+      "kind": "brand"
     }
   },
   "mirror": {
@@ -351,6 +360,18 @@
     },
     "die": {
       "kind": "decoy"
+    },
+    "circlet_stone": {
+      "kind": "taunt",
+      "flaw": 2
+    },
+    "mask_shell": {
+      "kind": "taunt",
+      "flaw": 2
+    },
+    "pendant_stone": {
+      "kind": "taunt",
+      "flaw": 2
     }
   },
   "offering": "melting_point",

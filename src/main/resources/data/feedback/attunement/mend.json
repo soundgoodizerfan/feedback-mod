@@ -481,6 +481,15 @@
     },
     "die": {
       "kind": "mend"
+    },
+    "circlet_stone": {
+      "kind": "mend"
+    },
+    "mask_shell": {
+      "kind": "mend"
+    },
+    "pendant_stone": {
+      "kind": "mend"
     }
   },
   "mirror": {
@@ -959,6 +968,15 @@
       "kind": "tithe"
     },
     "tube_plate": {
+      "kind": "tithe"
+    },
+    "circlet_stone": {
+      "kind": "tithe"
+    },
+    "mask_shell": {
+      "kind": "tithe"
+    },
+    "pendant_stone": {
       "kind": "tithe"
     }
   },

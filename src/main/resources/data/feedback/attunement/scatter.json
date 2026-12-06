@@ -132,6 +132,15 @@
     },
     "die": {
       "kind": "fling"
+    },
+    "circlet_stone": {
+      "kind": "worn_fling"
+    },
+    "mask_shell": {
+      "kind": "worn_fling"
+    },
+    "pendant_stone": {
+      "kind": "worn_fling"
     }
   },
   "mirror": {
@@ -263,6 +272,15 @@
     },
     "die": {
       "kind": "draw"
+    },
+    "circlet_stone": {
+      "kind": "worn_draw"
+    },
+    "mask_shell": {
+      "kind": "worn_draw"
+    },
+    "pendant_stone": {
+      "kind": "worn_draw"
     }
   },
   "offering": "lightness",

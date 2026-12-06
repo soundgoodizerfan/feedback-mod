@@ -178,6 +178,18 @@
     "die": {
       "kind": "pack",
       "flaw": 0
+    },
+    "circlet_stone": {
+      "kind": "pack_guard",
+      "flaw": 0
+    },
+    "mask_shell": {
+      "kind": "pack_guard",
+      "flaw": 0
+    },
+    "pendant_stone": {
+      "kind": "pack_guard",
+      "flaw": 0
     }
   },
   "mirror": {
@@ -354,6 +366,18 @@
     },
     "die": {
       "kind": "lone",
+      "flaw": 0
+    },
+    "circlet_stone": {
+      "kind": "lone_guard",
+      "flaw": 0
+    },
+    "mask_shell": {
+      "kind": "lone_guard",
+      "flaw": 0
+    },
+    "pendant_stone": {
+      "kind": "lone_guard",
       "flaw": 0
     }
   },

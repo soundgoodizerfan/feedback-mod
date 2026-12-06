@@ -131,6 +131,15 @@
     },
     "tube_envelope": {
       "kind": "weep"
+    },
+    "circlet_stone": {
+      "kind": "douse"
+    },
+    "mask_shell": {
+      "kind": "douse"
+    },
+    "pendant_stone": {
+      "kind": "douse"
     }
   },
   "mirror": {
@@ -277,6 +286,18 @@
     },
     "tube_envelope": {
       "kind": "seal"
+    },
+    "circlet_stone": {
+      "kind": "seal",
+      "flaw": 1
+    },
+    "mask_shell": {
+      "kind": "seal",
+      "flaw": 1
+    },
+    "pendant_stone": {
+      "kind": "seal",
+      "flaw": 1
     }
   },
   "books": [

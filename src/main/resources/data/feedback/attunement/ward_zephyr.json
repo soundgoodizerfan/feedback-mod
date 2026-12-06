@@ -10,6 +10,9 @@
     },
     "face": {
       "kind": "ward_zephyr"
+    },
+    "pendant_stone": {
+      "kind": "ward_zephyr"
     }
   },
   "variant_of": "feedback:ward"

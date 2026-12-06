@@ -201,6 +201,18 @@
     "die": {
       "kind": "grudge",
       "flaw": 1
+    },
+    "circlet_stone": {
+      "kind": "grudge",
+      "flaw": 1
+    },
+    "mask_shell": {
+      "kind": "grudge",
+      "flaw": 1
+    },
+    "pendant_stone": {
+      "kind": "grudge",
+      "flaw": 1
     }
   },
   "mirror": {
@@ -364,6 +376,15 @@
       "kind": "calm"
     },
     "die": {
+      "kind": "calm"
+    },
+    "circlet_stone": {
+      "kind": "calm"
+    },
+    "mask_shell": {
+      "kind": "calm"
+    },
+    "pendant_stone": {
       "kind": "calm"
     }
   },

@@ -76,6 +76,10 @@
     },
     "robot_head": {
       "kind": "blast_vent"
+    },
+    "pendant_stone": {
+      "kind": "limber",
+      "flaw": 1
     }
   },
   "mirror": {
@@ -149,6 +153,9 @@
       "kind": "clamp"
     },
     "lining": {
+      "kind": "stiff"
+    },
+    "pendant_stone": {
       "kind": "stiff"
     }
   },

@@ -94,6 +94,15 @@
     "die": {
       "kind": "grow",
       "flaw": 1
+    },
+    "circlet_stone": {
+      "kind": "worn_grow"
+    },
+    "mask_shell": {
+      "kind": "worn_grow"
+    },
+    "pendant_stone": {
+      "kind": "worn_grow"
     }
   },
   "mirror": {
@@ -186,6 +195,15 @@
     "die": {
       "kind": "reap",
       "flaw": 1
+    },
+    "circlet_stone": {
+      "kind": "worn_reap"
+    },
+    "mask_shell": {
+      "kind": "worn_reap"
+    },
+    "pendant_stone": {
+      "kind": "worn_reap"
     }
   },
   "books": [

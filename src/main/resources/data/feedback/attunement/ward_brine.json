@@ -10,6 +10,9 @@
     },
     "face": {
       "kind": "ward_brine"
+    },
+    "pendant_stone": {
+      "kind": "ward_brine"
     }
   },
   "variant_of": "feedback:ward"

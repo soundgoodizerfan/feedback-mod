@@ -495,6 +495,17 @@
     },
     "die": {
       "kind": "soak"
+    },
+    "circlet_stone": {
+      "kind": "fracture",
+      "flaw": -1
+    },
+    "mask_shell": {
+      "kind": "fracture",
+      "flaw": -1
+    },
+    "pendant_stone": {
+      "kind": "soak"
     }
   },
   "starter": true,
@@ -996,6 +1007,17 @@
       "kind": "give"
     },
     "die": {
+      "kind": "give"
+    },
+    "circlet_stone": {
+      "kind": "give",
+      "flaw": 1
+    },
+    "mask_shell": {
+      "kind": "give",
+      "flaw": 1
+    },
+    "pendant_stone": {
       "kind": "give"
     }
   },

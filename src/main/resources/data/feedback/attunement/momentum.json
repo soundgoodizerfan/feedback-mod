@@ -155,6 +155,15 @@
     },
     "thermo_leg": {
       "kind": "worn_sprint"
+    },
+    "circlet_stone": {
+      "kind": "worn_sprint"
+    },
+    "mask_shell": {
+      "kind": "worn_sprint"
+    },
+    "pendant_stone": {
+      "kind": "worn_sprint"
     }
   },
   "mirror": {
@@ -309,6 +318,15 @@
     },
     "wheel_rim": {
       "kind": "brace"
+    },
+    "circlet_stone": {
+      "kind": "worn_stance"
+    },
+    "mask_shell": {
+      "kind": "worn_stance"
+    },
+    "pendant_stone": {
+      "kind": "worn_stance"
     }
   },
   "books": [
