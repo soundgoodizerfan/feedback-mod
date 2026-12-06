@@ -20,6 +20,7 @@ import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -152,10 +153,21 @@ public final class JewelCasts {
      * The core of a cast, from a key ({@link #act}) or a charm's trigger ({@link JewelCharms}): {@code curios} are the whole worn curios that share
      * {@code id}'s pool, taken in turn. Pays, acts, lets the worn bead strands ride along ({@link JewelRiders}), wears, and spends a charge.
      */
+    /** Says on the action bar why a cast did nothing; a charm's own trigger stays quiet. */
+    private static void deny(ServerPlayer p, String id, Component why) {
+        if (!id.startsWith("charm_"))
+            p.displayClientMessage(why.copy().withStyle(net.minecraft.ChatFormatting.RED), true);
+    }
+
     static boolean fire(ServerPlayer p, String id, Spec spec, List<ItemStack> curios) {
         JewelEffects.Effect effect = JewelEffects.get(spec.effect(), spec.mirror());
-        if (effect == null || curios.isEmpty() || !ready(p, id))
+        if (effect == null || curios.isEmpty())
             return false;
+        if (!ready(p, id)) {
+            int w = wait(p, id);
+            deny(p, id, w >= 10 ? Component.translatable("gui.feedback.cast.fail.wait", ((w - 10) * 5 + 19) / 20) : Component.translatable("gui.feedback.cast.fail.wait.soon"));
+            return false;
+        }
         Map<String, Pool> mine = POOLS.computeIfAbsent(p.getUUID(), k -> new HashMap<>());
         Pool pool = mine.getOrDefault(id, new Pool(0, 0, 0));
         ItemStack stack = curios.get(pool.next() % curios.size());
@@ -164,14 +176,18 @@ public final class JewelCasts {
         boolean charm = design != null && design.type().getPath().equals("charm");
         ModularDesign.Part stone = type == null ? null : design.part(charm ? "B" : "G");
         ModularType.Role stoneRole = type == null ? null : type.roles().get(charm ? "B" : "G");
-        if (stone == null || stoneRole == null)
+        if (stone == null || stoneRole == null) {
+            deny(p, id, Component.translatable("gui.feedback.cast.fail.worn"));
             return false;
+        }
         int level = 0;
         for (MaterialPerks.Attunement a : MaterialPerks.attunements(stack))
             if (a.kind().equals("cast_" + spec.effect() + (spec.mirror() ? "_mirror" : "")))
                 level = Math.max(level, a.level());
-        if (level <= 0)
+        if (level <= 0) {
+            deny(p, id, Component.translatable("gui.feedback.cast.fail.worn"));
             return false;
+        }
         float size = stoneRole.axis(stone, "stone_size");
         ModularType.Role band = charm ? null : type.roles().get("B");
         float width = band == null ? 3f : Math.max(1f, band.axis(design.part("B"), design.type().getPath().equals("ring") ? "ring_width" : "thickness"));
@@ -186,11 +202,15 @@ public final class JewelCasts {
         boolean byMana = rest > 0 && JewelConfig.USE_MANA.get() && JewelMana.spend(p, mana, false);
         if (rest > 0 && !byMana && p.totalExperience < rest) {
             Feedback.LOGGER.debug("jewel cast {}: needs {} experience (or {} mana), stone holds {}, wearer has {}", id, xp, mana, fromStone, p.totalExperience);
+            deny(p, id, JewelConfig.USE_MANA.get() && JewelMana.available()
+                    ? Component.translatable("gui.feedback.cast.fail.xp_or_mana", rest, Math.round(mana))
+                    : Component.translatable("gui.feedback.cast.fail.xp", rest));
             return false;
         }
         JewelEffects.Ctx ctx = new JewelEffects.Ctx(p, level, spread, spec.mirror(), stack);
         if (!(spec.burst() ? effect.burst() : effect.aimed()).run(ctx)) {
             Feedback.LOGGER.debug("jewel cast {}: nothing to act on", id);
+            deny(p, id, Component.translatable("gui.feedback.cast.fail.target"));
             return false;
         }
         JewelRiders.ride(p, riders, spec.burst(), spread);

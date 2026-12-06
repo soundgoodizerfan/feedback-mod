@@ -51,6 +51,12 @@ public final class JewelMana {
         return arsSpend != null && ModList.get().isLoaded(IronsCompat.ANS) && IronsCompat.readMode().equals("ars_primary");
     }
 
+    /** Whether a mana mod is installed to pay from. */
+    public static boolean available() {
+        resolve();
+        return ironsSpend != null || arsSpend != null;
+    }
+
     /** Whether the preferred pool holds {@code mana}; takes it too when {@code take}. False, and nothing taken, with no pool or less in it. Server side. */
     public static boolean spend(Player player, float mana, boolean take) {
         resolve();
