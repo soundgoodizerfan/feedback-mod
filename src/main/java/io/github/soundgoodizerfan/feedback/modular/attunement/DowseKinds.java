@@ -83,6 +83,19 @@ public final class DowseKinds {
         });
     }
 
+    /** Whether the material of {@code stack}'s item has {@code property} (magnetic, dense, conductive, flammable). */
+    public static boolean hasItem(String property, net.minecraft.world.item.ItemStack stack) {
+        if (!PROPERTIES.containsKey(property))
+            return false;
+        var found = Material.find(MaterialTable.get().materials(), stack.getItem());
+        return found.isPresent() && PROPERTIES.get(property).test(found.get().material());
+    }
+
+    /** Whether the block has {@code property}. */
+    public static boolean hasBlock(String property, Block block) {
+        return PROPERTIES.containsKey(property) && has(property, block);
+    }
+
     public static void register() {
     }
 

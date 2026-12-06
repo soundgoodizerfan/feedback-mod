@@ -44,7 +44,7 @@ final class JewelStates {
     }
 
     /** The kinds. A guard is {@code guard_<tag>}; {@code adapt_<type>} is a guard against one damage type. */
-    static final String GOAD = "goad", FURY = "fury", CALM = "calm", ALOOF = "aloof", STAND = "stand", HOLD = "hold", YIELD = "yield", INTACT = "intact";
+    static final String GOAD = "goad", FURY = "fury", CALM = "calm", ALOOF = "aloof", STAND = "stand", ROLL = "roll", SOFT = "soft", HOLDFAST = "holdfast", HOLD = "hold", YIELD = "yield", INTACT = "intact";
 
     record State(long until, int level, int count) {
     }
@@ -70,6 +70,20 @@ final class JewelStates {
     private static void use(LivingEntity e, String kind, State s) {
         if (s.count() > 0)
             STATES.get(e).put(kind, new State(s.until(), s.level(), s.count() - 1));
+    }
+
+    private static final Map<ItemStack, Map<String, Long>> MARKS = new WeakHashMap<>();
+    private static long clock;
+
+    /** Marks {@code stack} with {@code kind} for {@code ticks} (the stack object itself, so it holds while the piece stays where it is). */
+    static void mark(ItemStack stack, String kind, int ticks) {
+        MARKS.computeIfAbsent(stack, k -> new HashMap<>()).put(kind, clock + ticks);
+    }
+
+    static boolean marked(ItemStack stack, String kind) {
+        Map<String, Long> m = MARKS.get(stack);
+        Long until = m == null ? null : m.get(kind);
+        return until != null && until >= clock;
     }
 
     static ResourceKey<DamageType> last(LivingEntity e) {
@@ -112,6 +126,8 @@ final class JewelStates {
                     use(who, kind, s);
                 }
             }
+        if (get(who, ROLL) != null)
+            amount *= 0.4f;
         // the one who strikes: a fury hits harder, a calm softer
         if (event.getSource().getEntity() instanceof LivingEntity by && !by.level().isClientSide) {
             State fury = get(by, FURY), calm = get(by, CALM);
@@ -126,8 +142,12 @@ final class JewelStates {
 
     @SubscribeEvent
     public static void onKnockBack(LivingKnockBackEvent event) {
-        if (!event.getEntity().level().isClientSide && get(event.getEntity(), STAND) != null)
+        if (event.getEntity().level().isClientSide)
+            return;
+        if (get(event.getEntity(), STAND) != null)
             event.setCanceled(true);
+        else if (get(event.getEntity(), ROLL) != null)
+            event.setStrength(event.getStrength() * 2.5f);
     }
 
     /** The next breaks of a digger who holds a yield or an intact state: more drops, or the block itself. */
@@ -154,10 +174,27 @@ final class JewelStates {
         }
     }
 
+    @SubscribeEvent
+    public static void onFall(net.neoforged.neoforge.event.entity.living.LivingFallEvent event) {
+        State soft = event.getEntity().level().isClientSide ? null : get(event.getEntity(), SOFT);
+        if (soft != null)
+            event.setDamageMultiplier(Math.max(0f, 1f - 0.25f * soft.level()) * event.getDamageMultiplier());
+    }
+
+    /** A held fast hand cannot throw what it holds. */
+    @SubscribeEvent
+    public static void onToss(net.neoforged.neoforge.event.entity.item.ItemTossEvent event) {
+        if (!event.getPlayer().level().isClientSide && get(event.getPlayer(), HOLDFAST) != null)
+            event.setCanceled(true);
+    }
+
     /** Held-off fluids, and the clock that drops spent states. */
     @SubscribeEvent
     public static void onTick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer p) || p.tickCount % 4 != 0)
+        if (!(event.getEntity() instanceof ServerPlayer p))
+            return;
+        clock = p.level().getGameTime();
+        if (p.tickCount % 4 != 0)
             return;
         State hold = get(p, HOLD);
         if (hold != null) {

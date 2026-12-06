@@ -76,7 +76,7 @@ final class JewelEffects {
             ELEMENT_FROST = TagKey.create(Registries.DAMAGE_TYPE, Feedback.id("element/ember_mirror")),
             ELEMENT_WATER = TagKey.create(Registries.DAMAGE_TYPE, Feedback.id("element/brine"));
 
-    private static final Map<String, Effect> TABLE = Map.ofEntries(
+    private static final Map<String, Effect> BASE = Map.ofEntries(
             Map.entry("heat", new Effect(Tier.MEDIUM, JewelEffects::heatAimed, JewelEffects::heatBurst)),
             Map.entry("heat_mirror", new Effect(Tier.MEDIUM, JewelEffects::coldAimed, JewelEffects::coldBurst)),
             Map.entry("rile", new Effect(Tier.MEDIUM, c -> effectOn(c, MobEffects.MOVEMENT_SPEED, true), c -> effectAround(c, MobEffects.MOVEMENT_SPEED, true))),
@@ -102,6 +102,14 @@ final class JewelEffects {
             Map.entry("adapt", new Effect(Tier.MEDIUM, JewelEffects::teachSkin, JewelEffects::hardenSelf)),
             Map.entry("adapt_mirror", new Effect(Tier.MEDIUM, JewelEffects::aloofAimed, JewelEffects::aloofSelf)));
 
+    /** Every side built: this file's (Ember, Stasis, Brine, Oleum) and the earth and air sides (JewelEarthAir). */
+    private static final Map<String, Effect> TABLE = new java.util.HashMap<>();
+
+    static {
+        TABLE.putAll(BASE);
+        TABLE.putAll(JewelEarthAir.TABLE);
+    }
+
     static boolean has(String effect, boolean mirror) {
         return TABLE.containsKey(effect + (mirror ? "_mirror" : ""));
     }
@@ -112,11 +120,11 @@ final class JewelEffects {
 
     // ---- aiming and reach ------------------------------------------------------------------------------------------------
 
-    private static LivingEntity aimedAt(Ctx c) {
+    static LivingEntity aimedAt(Ctx c) {
         return Casts.ahead(c.p(), JewelTuning.AIM_RANGE, JewelTuning.AIM_DOT);
     }
 
-    private static BlockHitResult aimedBlock(Ctx c, boolean fluids) {
+    static BlockHitResult aimedBlock(Ctx c, boolean fluids) {
         Vec3 eye = c.p().getEyePosition();
         Vec3 to = eye.add(c.p().getLookAngle().scale(JewelTuning.AIM_RANGE));
         BlockHitResult hit = c.p().level().clip(new ClipContext(eye, to, ClipContext.Block.OUTLINE,
@@ -125,25 +133,25 @@ final class JewelEffects {
     }
 
     /** Living things within the burst, who the caster may harm (another player only where player fighting is on). */
-    private static List<LivingEntity> around(Ctx c) {
+    static List<LivingEntity> around(Ctx c) {
         return Casts.near(c.p(), c.p().position(), c.radius()).stream()
                 .filter(e -> !(e instanceof Player other) || c.p().canHarmPlayer(other)).toList();
     }
 
-    private static boolean harmable(Ctx c, LivingEntity e) {
+    static boolean harmable(Ctx c, LivingEntity e) {
         return !(e instanceof Player other) || c.p().canHarmPlayer(other);
     }
 
-    private static void puff(Ctx c, ParticleOptions kind, Vec3 at, int count) {
+    static void puff(Ctx c, ParticleOptions kind, Vec3 at, int count) {
         if (c.p().level() instanceof ServerLevel level)
             level.sendParticles(kind, at.x, at.y, at.z, count, 0.4, 0.4, 0.4, 0.02);
     }
 
-    private static void hurt(Ctx c, LivingEntity target) {
+    static void hurt(Ctx c, LivingEntity target) {
         target.hurt(c.p().damageSources().indirectMagic(c.p(), c.p()), c.damage());
     }
 
-    private static boolean mayChange(Ctx c, BlockPos pos) {
+    static boolean mayChange(Ctx c, BlockPos pos) {
         return c.p().level().mayInteract(c.p(), pos);
     }
 
@@ -432,7 +440,7 @@ final class JewelEffects {
         return true;
     }
 
-    private static boolean guardAimed(Ctx c, TagKey<DamageType> tag) {
+    static boolean guardAimed(Ctx c, TagKey<DamageType> tag) {
         LivingEntity target = aimedAt(c);
         if (target == null)
             return false;
@@ -442,7 +450,7 @@ final class JewelEffects {
     }
 
     /** A guard on the caster and everything near that is not set against them: players, and creatures that are not hostile to the caster. */
-    private static boolean guardAll(Ctx c, TagKey<DamageType> tag) {
+    static boolean guardAll(Ctx c, TagKey<DamageType> tag) {
         JewelStates.guard(c.p(), tag, c.level(), c.size(), c.ticks());
         for (LivingEntity e : Casts.near(c.p(), c.p().position(), c.radius()))
             if (e instanceof Player || !(e instanceof Mob mob) || mob.getTarget() != c.p())

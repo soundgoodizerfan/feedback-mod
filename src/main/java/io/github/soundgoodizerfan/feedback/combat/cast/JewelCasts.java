@@ -48,6 +48,11 @@ public final class JewelCasts {
 
     private static final Map<String, Casts.Cast> CACHE = new HashMap<>();
 
+    /** Whether a cast has marked {@code stack} with {@code kind} ("nowear": takes no wear; "held": works despite wear) and the mark has not run out. */
+    public static boolean marked(ItemStack stack, String kind) {
+        return JewelStates.marked(stack, kind);
+    }
+
     /** Whether {@code id} names a jewel technique. */
     public static boolean is(String id) {
         return id.startsWith(PREFIX);
