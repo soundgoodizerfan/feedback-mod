@@ -4,13 +4,14 @@ Every material slot of a modular part accepts stock by its **shape** and by its 
 
 ## Shapes
 
-A stock item belongs to one shape class. A slot names the shapes it takes.
+A stock item belongs to one shape class. A slot names the shapes it takes, and some part variants, such as the armor [cloth shapes](Armor.md#cloth-shapes), name their own.
 
 | Shape | Items |
 | --- | --- |
 | long piece | stick, rod, bone, bamboo stalk |
 | sheet | plate, pane, foil, paper |
 | hide | leather, hide |
+| cloth | cloth, wool |
 | mat | carpets, polymer mats |
 | gem | gem, shard |
 | cord | string, wire, chain, fiber, polymer fiber, bundle |

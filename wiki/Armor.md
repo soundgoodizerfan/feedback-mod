@@ -17,9 +17,20 @@ Four variant shapes cost a different amount: a tailed helmet 6, a brigandine 7, 
 
 Two helmet plates are cloth-style head covers, the **Pointed Hat Form** (a [Wizard Hat](Designations.md#armor)) and the **Hood Form** (a Hood). Both cost 5 stock, and both are lighter and thinner than a round shell, the hood more so in weight.
 
-Stock is ingots, plates, leather, gems or chain, all the same material. A metal with a hot-working window (steel) has to be hot to shape, as under any hammer.
+Stock is ingots, plates, leather, gems or chain, all the same material; the [cloth shapes](#cloth-shapes) take soft stock only. A metal with a hot-working window (steel) has to be hot to shape, as under any hammer.
 
 Boots also [shape your kick](Combat.md#boots-and-your-foot) by their weight and hardness.
+
+### Cloth shapes
+
+These plates take only soft, fibrous stock: cloth, wool, carpets and other mats, leather, hide, and string or other fiber cord. Metal, gems and boards are refused.
+
+| Piece | Cloth shapes |
+| --- | --- |
+| **Helmet** | Pointed hat, Hood |
+| **Chestplate** | Robe, Mantle, Tabard |
+| **Leggings** | Quilted, Sash trousers, Long skirt |
+| **Boots** | Wrapped, Folded boot |
 
 ## Plate shapes
 
