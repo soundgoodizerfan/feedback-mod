@@ -16,7 +16,7 @@ feedback:gas_cell_membrane
 
 The bladder skin is the lightest, and gas-tight. A ghast killed by a player drops Ghast Bladders ([Oil](Oil.md) has the rest).
 
-Coated cloth is heavier than a bladder skin, and it slowly seeps gas, so a full cell loses a little even at rest.
+Coated cloth is cloth coated in slime. It is heavier than a bladder skin, and it slowly seeps gas, so a full cell loses a little even at rest.
 
 ## Using it
 

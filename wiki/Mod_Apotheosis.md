@@ -38,9 +38,14 @@ Other Apothic enchantments are attunements too: Crescendo of Bolts is **Echo**, 
 
 A **Rite offering** recipe takes a rite, an Apothic Warden Tendril or Infused Breath, and an amethyst shard, and returns the rite at a higher quality. The recipe exists only with Apothic Enchanting installed.
 
-## Anvil tomes
+## Tomes
 
-In the [Anvil](Anvil.md)'s Repair tab, a **Scrap Tome** or **Improved Scrap Tome** in the material slot destroys an attuned part or tool and returns half its attunements, rounded up, as rites. An **Extraction Tome** returns all of them as rites and keeps the item stripped. Each rite comes at the lowest quality that holds the level, so a round trip does not gain.
+In the [Anvil](Anvil.md)'s Repair tab, put an attuned part or tool in the first slot and a tome in the material slot.
+
+- A **Scrap Tome** or **Improved Scrap Tome** destroys the part and returns half its attunements, rounded up, as rites. The half with the lower names comes back; the first rite is the result and the rest go into your inventory.
+- An **Extraction Tome** returns every attunement as a rite and keeps the part without them. Its flaws stay.
+
+Each rite comes at the lowest quality that holds the level, so a round trip does not gain.
 
 ## Affixes, gems and salvage
 

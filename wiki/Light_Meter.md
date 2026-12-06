@@ -22,7 +22,7 @@ feedback:photocell
 
 ## Photomultiplier
 
-The fine light instrument: steps of a tenth of a light level, down to **0.05** of a level.
+The fine light instrument: steps of a tenth of a light level, down to **0.05** of a level, so it still answers in near darkness.
 
 ```recipe
 feedback:photomultiplier

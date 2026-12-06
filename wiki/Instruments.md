@@ -406,7 +406,7 @@ Listens for [radiation](Radiation.md). Hold it and it clicks: a few clicks a sec
 feedback:geiger_counter
 ```
 
-A field under **0.3 Ru** is **too faint to read**: the counter gives no figure and says so.
+A field under **0.3 Ru** is **too faint to read**: the counter gives no figure and says so. A [circuit](#fitting-a-circuit) with gain fitted lowers that floor.
 
 Carry one and instruments read radiation as a figure in Ru. Hold it and the same figure shows on your hand card. The figure comes from counting the clicks of the last five seconds, so it jitters, and a weak source can read as nothing for a moment.
 

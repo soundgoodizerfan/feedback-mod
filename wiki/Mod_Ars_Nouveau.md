@@ -76,6 +76,7 @@ A blow with a scribed modular weapon in the main hand casts its spell on the tar
 
 - A Feedback armor piece with a part made of **Magebloom Fiber** counts as Ars's own armor. It gives the max mana and mana regeneration of its tier, and its perks work while worn. The sorcerer, arcanist and battlemage pieces convert to modular armor in Magebloom Fiber and keep their perks.
 - Right-clicking a Potion Jar with a Feedback bottle pours its one effect in as the matching vanilla potion and returns a glass bottle.
+- A **Wixie Charm** makes a wixie brew into Potion Jars the way a brewing stand does, without the stand. A bottle taken out of a jar by hand becomes a Feedback bottle holding the potion's first effect, fresh and in water. A bottle moved by an automated line stays the vanilla potion until it is picked up.
 - Source Gem, Sourcestone, Archwood, Magebloom Fiber and the Wilden Horn, Spike and Wing count as materials. Ars's spell damage counts as magic, so the [deflector bracer shell](Accessories.md#deflector-shell) turns it.
 
 ## Casts paid in mana

@@ -22,12 +22,12 @@ Set kill-method blocks in the wall so they touch the inside. They work together;
 | --- | --- | --- |
 | Fall Plate | anything that takes fall damage; empty hand steps the height, shown on a strip under the crosshair | mobs that take no fall damage |
 | Fire Plate | anything that burns, as hot as the heat pointed at it | fireproof mobs |
-| Crush Head | everything, with the strength of a seated [Hammer Head](Hammer.md#in-machines) turned by a shaft | |
+| Crush Head | everything, with the strength of a seated [Hammer Head](Hammer.md#in-machines) turned by a shaft; a head too light for the mobs wears | |
 | Fume Port | mobs that breathe, with the toxicity of the gas piped in | undead and non-breathers |
 | Shock Plate | anything, with the power fed to it | a few mobs, such as creepers |
 | Radiation Source | everything living, from a radioactive item loaded by hand | |
 
-Heat cooks food drops; food left in the output chars. A Shock Plate scorches what large bodies leave. A Radiation Source makes the drops contaminated and gives off radiation itself. A Fume Port with a full tank and nothing to do seeps into the room outside.
+Heat cooks food drops; food left in the output chars. A Shock Plate scorches what large bodies leave. A Radiation Source makes the drops contaminated, and they give off radiation themselves, as does the source: stand clear. A Fume Port with a full tank and nothing to do seeps into the room outside.
 
 ```recipe
 feedback:fall_plate

@@ -149,7 +149,7 @@ Linking a sensor or block to the Controller happens in the world with the [Data 
 
 ## Function Cards
 
-A **Function Card** (a Punch Card and a piece of paper) saves a part of a program. Select cards in the editor, hold a blank Function Card and press **Save fn**: the selected cards go onto it, with any wire that led outside the selection cut. Hold a saved Function Card and press **Stamp**: its cards appear at the cursor as ordinary cards, inputs unwired, with the variables they use declared. Input and Switch cards keep what they ask for. Stamped cards count against the Controller's card limit like any others.
+A **Function Card** (a Punch Card and a piece of paper) saves a part of a program. Select cards in the editor, hold a blank Function Card and press **Save fn**: the selected cards go onto it, with any wire that led outside the selection cut. Hold a saved Function Card and press **Stamp**: its cards appear at the cursor as ordinary cards, inputs unwired, with the variables they use declared. Input and Switch cards keep what they ask for. Stamped cards count against the Controller's card limit like any others. **Print** flattens a function into the program, so a Controller needs no support for functions.
 
 **Close the Programmer only after printing.** Unprinted edits are lost when you close it.
 

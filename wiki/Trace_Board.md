@@ -8,7 +8,7 @@ A flat ceramic or polymer sheet with traces on it, the raw stuff of a circuit. T
 2. **Lay traces**, in a crafting grid, one of two ways:
    - **Etched**: a substrate and **two fine wires of one metal** (from the [Wire Drawer](Wire_Drawer.md)). Fine, and it can carry power.
    - **Printed**: a substrate and a **dust that sets as a trace** (redstone dust). The cheapest route, and the one for a first circuit: no wire machines. Lossy and for signals only, and the paste scorches at a lower heat than a wire.
-3. **Mount parts** (optional): board plus one part in the grid, before pasting. See [Basic Electronic Circuit](Basic_Electronic_Circuit.md).
+3. **Mount parts** (optional): board plus one part in the grid, before pasting. A rectifying crystal such as Galena or Pyrite is a switching part. See [Basic Electronic Circuit](Basic_Electronic_Circuit.md).
 4. **Paste**: a board and a **solder ingot** in the grid; a plain Tin Ingot works. Pasting uses up the solder, however the soldering turns out.
 
 ## Soldering it
