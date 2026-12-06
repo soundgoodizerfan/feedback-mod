@@ -61,6 +61,9 @@ public final class CastHud {
             int ink = cast == null || wait != 0 ? SKIN.dim() : SKIN.ink();
             Component name = cast == null ? Component.translatable("gui.feedback.cast_empty")
                     : Component.translatableWithFallback("skill.feedback.move." + tech, tech);
+            if (cast != null && io.github.soundgoodizerfan.feedback.combat.cast.JewelCasts.is(tech)
+                    && io.github.soundgoodizerfan.feedback.combat.cast.JewelCasts.charges(mc.player, tech) > 1)
+                name = Component.empty().append(name).append(" x" + io.github.soundgoodizerfan.feedback.combat.cast.JewelCasts.charges(mc.player, tech));
             g.fill(x, cy, x + BAR_W, cy + CHIP_H, 0x33000000);
             g.fill(x, cy, x + 14, cy + CHIP_H, wait != 0 ? 0xFF777777 : 0xFF555555);
             g.drawCenteredString(font, CombatKeys.castLabel(i), x + 7, cy + 2, 0xFFFFFFFF);

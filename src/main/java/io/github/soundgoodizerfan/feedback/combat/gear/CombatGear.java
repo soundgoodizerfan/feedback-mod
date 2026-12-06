@@ -82,6 +82,27 @@ public final class CombatGear {
                 Math.min(heat, CurioTuning.MAX_HEAT_KEPT), Math.min(fume, CurioTuning.MAX_FUME_CUT), Math.min(glare, 1f));
     }
 
+    /** What {@code fig} adds up to over every whole curio {@code who} wears (no cap: the caller reads it as the one figure it is). */
+    public static float sum(LivingEntity who, Fig fig) {
+        float total = 0f;
+        for (ItemStack stack : worn(who)) {
+            ModularFigures f = stack.getItem() instanceof ModularCurio && !ModularStacks.broken(stack) ? ModularStacks.figures(stack) : null;
+            if (f != null)
+                total += f.get(fig);
+        }
+        return total;
+    }
+
+    /** Where an area effect of {@code who} is centred: the feet, or head height under a choker locket. */
+    public static net.minecraft.world.phys.Vec3 areaCentre(LivingEntity who) {
+        return sum(who, Fig.AREA_HEIGHT) > 0f ? who.getEyePosition() : who.position();
+    }
+
+    /** Multiplier on the reach of an area effect of {@code who}: a long locket chain widens it. */
+    public static double areaReach(LivingEntity who) {
+        return 1d + Math.min(CurioTuning.LOCKET_REACH, sum(who, Fig.AREA_REACH));
+    }
+
     /** A use of what {@code fig} gives: the first worn whole curio that gives it takes a point of wear. */
     public static void wear(LivingEntity who, Fig fig) {
         if (who.level().isClientSide)

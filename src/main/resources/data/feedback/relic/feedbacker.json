@@ -4,6 +4,10 @@
     "form": "bracer_shell",
     "grants": [
       "feedback:punch_projectiles"
+    ],
+    "repair": [
+      "minecraft:iron_ingot",
+      "minecraft:redstone"
     ]
   },
   "forms": null,

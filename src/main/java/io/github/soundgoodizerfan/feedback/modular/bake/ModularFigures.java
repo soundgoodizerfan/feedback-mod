@@ -295,7 +295,21 @@ public record ModularFigures(List<Float> values, int step) {
         /** Share of sneaking speed a hanging tail costs. */
         SNEAK_SLOW,
         /** Share a dark lens takes off how long a blinding lasts. */
-        GLARE_CUT;
+        GLARE_CUT,
+        /** Share of swimming speed a wide back plate costs: it drags in water. */
+        WATER_DRAG,
+        /** Share of walking speed a cloak that takes up water costs while its wearer is wet (rain or water). */
+        WET_WEIGHT,
+        /** 1 where the cloak's cloth burns: a wearer on fire wears it and burns longer. */
+        FLAME_RISK,
+        /** Share of a thrown or lingering potion's harmful effects a mask's coverage keeps off the wearer. */
+        SPLASH_GUARD,
+        /** Share of bow and crossbow draw ticks a small quiver case saves. */
+        QUIVER_DRAW,
+        /** Share a locket's long chain adds to the reach of area effects the wearer carries. */
+        AREA_REACH,
+        /** 1 for a locket on a choker: area effects act at head height. */
+        AREA_HEIGHT;
 
         /** Most attachments one module carries. */
         public static final int ATTACHMENTS = 4;

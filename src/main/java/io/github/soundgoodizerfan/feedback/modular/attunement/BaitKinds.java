@@ -69,8 +69,8 @@ public final class BaitKinds {
         if (lure + scare == 0)
             return;
         boolean scares = scare > 0;
-        double r = Math.min(MAX_RADIUS, RADIUS_PER_LEVEL * (lure + scare));
-        List<Mob> near = player.level().getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(r),
+        double r = Math.min(MAX_RADIUS, RADIUS_PER_LEVEL * (lure + scare)) * io.github.soundgoodizerfan.feedback.combat.gear.CombatGear.areaReach(player);
+        List<Mob> near = player.level().getEntitiesOfClass(Mob.class, player.getBoundingBox().move(io.github.soundgoodizerfan.feedback.combat.gear.CombatGear.areaCentre(player).subtract(player.position())).inflate(r),
                 m -> m instanceof Animal || (scares && m instanceof Enemy && m.getMaxHealth() <= WEAK_HEALTH));
         for (Mob mob : near) {
             if (mob instanceof TamableAnimal pet && pet.isTame())

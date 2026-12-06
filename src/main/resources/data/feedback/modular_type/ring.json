@@ -79,7 +79,8 @@
       "name": "ring_stone",
       "forms": [
         "@gem",
-        "@lump"
+        "@lump",
+        "wire"
       ],
       "litres": 0.003,
       "layer": 1,

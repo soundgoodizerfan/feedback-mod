@@ -98,7 +98,11 @@ public final class ModularCause {
                 case PARRY_WINDOW, WEAPON_JOINT -> role.name().equals("bracer_shell");
                 case ROLL_DISTANCE, ROLL_DODGE -> role.name().equals("waist_buckle");
                 case ROLL_RECOVERY, SNEAK_SLOW -> role.name().equals("waist_band") || role.name().equals("bracer_shell");
-                case CARRIED_MASS -> role.name().equals("backplate_slab");
+                case CARRIED_MASS, WATER_DRAG -> role.name().equals("backplate_slab");
+                case WET_WEIGHT, FLAME_RISK -> role.name().equals("cloak_cloth");
+                case SPLASH_GUARD -> role.name().equals("mask_shell");
+                case AREA_REACH, AREA_HEIGHT -> role.name().equals("pendant_chain");
+                case QUIVER_DRAW -> role.name().equals("quiver_case");
                 case HEAT_KEPT, FALL_SOFTEN -> role.name().equals("cloak_cloth") || role.name().equals("cloak_lining")
                         || role.name().equals("scarf_cloth") || role.name().equals("mask_shell");
                 case FUME_CUT -> role.name().equals("scarf_cloth");

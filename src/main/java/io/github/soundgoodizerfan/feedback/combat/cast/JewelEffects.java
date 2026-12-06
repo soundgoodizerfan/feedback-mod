@@ -55,7 +55,8 @@ final class JewelEffects {
 
         /** The reach of a burst. */
         double radius() {
-            return (JewelTuning.BURST_RADIUS + JewelTuning.BURST_PER_LEVEL * (level - 1)) * (1d + size / 3d);
+            return (JewelTuning.BURST_RADIUS + JewelTuning.BURST_PER_LEVEL * (level - 1)) * (1d + size / 3d)
+                    * io.github.soundgoodizerfan.feedback.combat.gear.CombatGear.areaReach(p);
         }
 
         /** Damage of a blow of this cast, through the one work-to-damage rate. */
@@ -138,7 +139,7 @@ final class JewelEffects {
 
     /** Living things within the burst, who the caster may harm (another player only where player fighting is on). */
     static List<LivingEntity> around(Ctx c) {
-        return Casts.near(c.p(), c.p().position(), c.radius()).stream()
+        return Casts.near(c.p(), io.github.soundgoodizerfan.feedback.combat.gear.CombatGear.areaCentre(c.p()), c.radius()).stream()
                 .filter(e -> !(e instanceof Player other) || c.p().canHarmPlayer(other)).toList();
     }
 

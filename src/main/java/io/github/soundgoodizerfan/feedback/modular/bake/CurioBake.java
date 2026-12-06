@@ -35,9 +35,12 @@ final class CurioBake {
                 return belt(design, type, by, f, main, worn);
             }
             case "bracer_shell" -> bracer(f, main, worn);
-            case "backplate_slab" -> f.put(Fig.CARRIED_MASS, Math.min(GearTuning.MAX_MASS, GearTuning.BACK_MU_PER_DENSITY
+            case "backplate_slab" -> {
+                f.put(Fig.WATER_DRAG, CurioTuning.BACKPLATE_WATER_DRAG * main.share("span") * worn);
+                f.put(Fig.CARRIED_MASS, Math.min(GearTuning.MAX_MASS, GearTuning.BACK_MU_PER_DENSITY
                     * CurioTuning.BACKPLATE_REF_PLATES * main.material().density().muPerMb()
                     * main.role().volumeScale(main.part()) * main.role().kept(main.part())));
+            }
             case "cloak_cloth" -> cloak(design, type, by, f, main, total, worn);
             case "scarf_cloth" -> {
                 float length = main.share("scarf_length");
@@ -58,12 +61,23 @@ final class CurioBake {
             case "quiver_case" -> {
                 float room = main.axis("quiver_capacity") * main.param("room", 1f);
                 f.put(Fig.QUIVER_SLOTS, (float) Math.max(1, Math.min(9, Math.round(room))));
+                f.put(Fig.QUIVER_DRAW, CurioTuning.QUIVER_DRAW * (1f - main.share("quiver_capacity")) * worn);
                 f.put(Fig.SLOW, CurioTuning.CLOAK_SLOW_PER_MU * main.share("quiver_capacity") * 4f);
+            }
+            case "pendant_setting" -> {
+                Made chain = named(design, type, by, "pendant_chain");
+                if (chain != null && named(design, type, by, "pendant_locket") != null) {
+                    float share = chain.share("chain_length");
+                    boolean choker = share <= CurioTuning.CHOKER_SHARE;
+                    f.put(Fig.AREA_REACH, choker ? 0f : CurioTuning.LOCKET_REACH * share * worn);
+                    f.put(Fig.AREA_HEIGHT, choker ? 1f : 0f);
+                }
             }
             case "mask_shell" -> {
                 float cover = main.axis("coverage") / 100f;
                 f.put(Fig.HEAT_KEPT, CurioTuning.MASK_HEAT * insulation(main.material()) * cover * worn);
                 f.put(Fig.BREATH_DRAG, CurioTuning.MASK_DRAG * main.share("coverage"));
+                f.put(Fig.SPLASH_GUARD, CurioTuning.MASK_SPLASH * cover * worn);
             }
             default -> { }
         }
@@ -116,6 +130,10 @@ final class CurioBake {
         f.put(Fig.HEAT_KEPT, Math.min(CurioTuning.CLOAK_HEAT_MAX, kept) * worn);
         f.put(Fig.FALL_SOFTEN, CurioTuning.CLOAK_FALL * flare * (0.5f + 0.5f * length) * Math.min(1f, cover) * worn);
         f.put(Fig.SLOW, Math.min(CurioTuning.CLOAK_SLOW_MAX, CurioTuning.CLOAK_LONG_SLOW * length + CurioTuning.CLOAK_SLOW_PER_MU * total));
+        // Cloth that takes up water (porous, or fibrous at 0.6) is heavier wet; one that burns carries a flame risk; waxed hide and the like shed rain.
+        float absorbs = cloth.material().traits().contains(Material.Trait.POROUS) ? 1f : cloth.material().traits().contains(Material.Trait.FIBROUS) ? 0.6f : 0f;
+        f.put(Fig.WET_WEIGHT, CurioTuning.CLOAK_WET * (0.5f + length) * absorbs);
+        f.put(Fig.FLAME_RISK, cloth.material().traits().contains(Material.Trait.FLAMMABLE) ? 1f : 0f);
     }
 
     /** 1 for a material that passes no heat, one half at the reference lining's conductivity; one that states none is taken as the reference. */

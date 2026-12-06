@@ -19,6 +19,9 @@
       ],
       "A": [
         "mass"
+      ],
+      "L": [
+        "mass"
       ]
     }
   },
@@ -76,7 +79,7 @@
       "layer": 1,
       "axes": {
         "chain_length": {
-          "min": 30,
+          "min": 20,
           "max": 90,
           "unit": "cm",
           "default": 50,
@@ -116,6 +119,17 @@
       ],
       "litres": 0.006,
       "layer": 3
+    },
+    "L": {
+      "name": "pendant_locket",
+      "forms": [
+        "@gem",
+        "@lump",
+        "nugget",
+        "@cord"
+      ],
+      "litres": 0.004,
+      "layer": 4
     }
   },
   "patterns": [
@@ -129,6 +143,19 @@
       "C",
       "G",
       "A"
+    ],
+    [
+      "S",
+      "C",
+      "G",
+      "L"
+    ],
+    [
+      "S",
+      "C",
+      "G",
+      "A",
+      "L"
     ]
   ],
   "defaults": {

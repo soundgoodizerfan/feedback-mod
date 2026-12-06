@@ -55,8 +55,8 @@ public final class MarkKinds {
 
     /** Turns the hostile mobs within a taunt's reach for {@code level} onto {@code p}. */
     private static void pull(net.minecraft.world.entity.player.Player p, int level) {
-        double r = Math.min(TAUNT_RADIUS_CAP, TAUNT_RADIUS_BASE + TAUNT_RADIUS_PER_LEVEL * level);
-        for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(r),
+        double r = Math.min(TAUNT_RADIUS_CAP, TAUNT_RADIUS_BASE + TAUNT_RADIUS_PER_LEVEL * level) * io.github.soundgoodizerfan.feedback.combat.gear.CombatGear.areaReach(p);
+        for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().move(io.github.soundgoodizerfan.feedback.combat.gear.CombatGear.areaCentre(p).subtract(p.position())).inflate(r),
                 m -> m instanceof Enemy && m.getTarget() != p && m.canAttack(p)))
             m.setTarget(p);
     }
