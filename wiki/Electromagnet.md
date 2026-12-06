@@ -62,4 +62,4 @@ You can check a magnet's condition with [Calipers](Instruments.md#calipers), but
 
 ## Attunements
 
-**Lode** on the magnet core reaches further, **Scatter** throws magnetic items away and pulls diamagnetic ones in; **Ward** and **Mend** handle its overload wear, and the yoke takes **Ground**. See the [Enchanting Table](Enchanting_Table.md#on-a-machine) page.
+**Lode** on the magnet core reaches further, **Scatter** throws magnetic items away and pulls diamagnetic ones in; **Ward** and **Mend** handle its overload wear, and the yoke takes **Conduct** and **Baffle**. See the [Enchanting Table](Enchanting_Table.md#on-a-machine) page.

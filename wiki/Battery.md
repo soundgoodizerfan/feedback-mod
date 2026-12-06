@@ -85,4 +85,4 @@ An [Arc Welder](Arc_Welder.md) draws its charge from a Battery in your inventory
 
 ## Attunements
 
-**Mend** on the plates or case closes the wear. **Charge** on the plates or case holds more charge, and a seated **Piezo** head or knocking engine beside the battery tops it up a little per stroke. The case also takes **Ground**, **Spring**, **Reservoir** and **Grudge**. See the [Enchanting Table](Enchanting_Table.md#on-a-machine) page.
+**Mend** on the plates or case closes the wear. **Charge** on the plates or case holds more charge, and a seated **Piezo** head or knocking engine beside the battery tops it up a little per stroke. The case also takes **Conduct**, **Baffle**, **Snap**, **Spring**, **Reservoir** and **Grudge**. See the [Enchanting Table](Enchanting_Table.md#on-a-machine) page.
