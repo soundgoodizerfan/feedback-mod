@@ -60,16 +60,29 @@ public record GoodsCard(Good good) implements CardView {
 
         Font font = Minecraft.getInstance().font;
         CardText.title(graphics, font, seller(good).getString().toUpperCase(Locale.ROOT), 1, 1, WIDTH - 2, TITLE_COLOUR);
-        // Between the two slots.
-        int room = 115;
-        int y = CardText.wrap(graphics, font, Component.translatable("feedback.jei.goods.price", good.price()), 24, 14, room, VALUE_COLOUR);
-        y = CardText.wrap(graphics, font, Component.translatable("feedback.jei.goods.level", good.level()), 24, y, room, LABEL_COLOUR);
-        y = CardText.wrap(graphics, font, Component.translatable("feedback.jei.goods.stock", good.stock()), 24, y, room, LABEL_COLOUR);
-        if (good.standing() > 0)
-            y = CardText.wrap(graphics, font, Component.translatable("feedback.jei.goods.standing", good.standing()), 24, y, room, LABEL_COLOUR);
-        if (good.blueprint().isPresent())
-            y = CardText.wrap(graphics, font, Component.translatable("feedback.jei.goods.blueprint", good.blueprint().get().getPath().replace('_', ' ')), 24, y, room, LABEL_COLOUR);
+        io.github.soundgoodizerfan.feedback.client.card.CardChip.drawAll(graphics, chips());
         if (good.enchantedBook())
-            CardText.wrap(graphics, font, Component.translatable("feedback.jei.goods.book"), 24, y, room, LABEL_COLOUR);
+            CardText.wrap(graphics, font, Component.translatable("feedback.jei.goods.book"), 24, 60, 115, LABEL_COLOUR);
+    }
+
+    /** Level as star chip, stock a day as a clock chip, standing needed as a lock chip, the blueprint as a blueprint chip. */
+    private List<io.github.soundgoodizerfan.feedback.client.card.CardChip> chips() {
+        List<io.github.soundgoodizerfan.feedback.client.card.CardChip> out = new java.util.ArrayList<>();
+        out.add(io.github.soundgoodizerfan.feedback.client.card.CardChip.prefix(io.github.soundgoodizerfan.feedback.client.card.CardChip.Glyph.STAR, 30, 14,
+                String.valueOf(good.level()), "", List.of(Component.translatable("feedback.jei.goods.level", good.level())), List.of()));
+        out.add(io.github.soundgoodizerfan.feedback.client.card.CardChip.prefix(io.github.soundgoodizerfan.feedback.client.card.CardChip.Glyph.CLOCK, 30, 26,
+                String.valueOf(good.stock()), "a day", List.of(Component.translatable("feedback.jei.goods.stock", good.stock())), List.of()));
+        if (good.standing() > 0)
+            out.add(io.github.soundgoodizerfan.feedback.client.card.CardChip.prefix(io.github.soundgoodizerfan.feedback.client.card.CardChip.Glyph.LOCK, 30, 38,
+                    String.valueOf(good.standing()), "", List.of(Component.translatable("feedback.jei.goods.standing", good.standing())), List.of()));
+        good.blueprint().ifPresent(b -> out.add(io.github.soundgoodizerfan.feedback.client.card.CardChip.prefix(
+                io.github.soundgoodizerfan.feedback.client.card.CardChip.Glyph.BLUEPRINT, 30, 50,
+                b.getPath().replace('_', ' '), "", List.of(Component.translatable("feedback.jei.goods.blueprint", b.getPath().replace('_', ' '))), List.of())));
+        return out;
+    }
+
+    @Override
+    public List<Component> tooltipAt(int mouseX, int mouseY) {
+        return io.github.soundgoodizerfan.feedback.client.card.CardChip.hover(chips(), mouseX, mouseY);
     }
 }

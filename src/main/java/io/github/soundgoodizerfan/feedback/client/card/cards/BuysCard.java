@@ -62,10 +62,19 @@ public record BuysCard(Want want) implements CardView {
 
         Font font = Minecraft.getInstance().font;
         CardText.title(graphics, font, buyer(want).getString().toUpperCase(Locale.ROOT), 1, 1, WIDTH - 2, TITLE_COLOUR);
-        // Between the two slots.
-        int room = 115;
-        int y = CardText.wrap(graphics, font, want.food() ? Component.translatable("feedback.jei.buys.food") : want.icon().getHoverName(), 24, 14, room, VALUE_COLOUR);
-        y = CardText.wrap(graphics, font, Component.translatable("feedback.jei.buys.each", want.price()), 24, y, room, LABEL_COLOUR);
-        CardText.wrap(graphics, font, Component.translatable("feedback.jei.buys.max", want.max()), 24, y, room, LABEL_COLOUR);
+        if (want.food())
+            CardText.wrap(graphics, font, Component.translatable("feedback.jei.buys.food"), 24, 22, 115, VALUE_COLOUR);
+        io.github.soundgoodizerfan.feedback.client.card.CardChip.drawAll(graphics, chips());
+    }
+
+    /** The daily cap, as a chip between the slots. */
+    private List<io.github.soundgoodizerfan.feedback.client.card.CardChip> chips() {
+        return List.of(io.github.soundgoodizerfan.feedback.client.card.CardChip.prefix(io.github.soundgoodizerfan.feedback.client.card.CardChip.Glyph.CLOCK,
+                60, 36, String.valueOf(want.max()), "a day", List.of(Component.translatable("feedback.jei.buys.max", want.max())), List.of()));
+    }
+
+    @Override
+    public List<Component> tooltipAt(int mouseX, int mouseY) {
+        return io.github.soundgoodizerfan.feedback.client.card.CardChip.hover(chips(), mouseX, mouseY);
     }
 }
