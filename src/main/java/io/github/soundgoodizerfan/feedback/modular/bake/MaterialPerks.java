@@ -174,6 +174,10 @@ public final class MaterialPerks {
         if (event.getSource().getDirectEntity() != attacker)
             return;
         ItemStack weapon = StrikeSource.weapon(attacker, event.getSource());
+        if (weapon.isEmpty() && attacker instanceof Player puncher) {
+            punch(event, puncher);
+            return;
+        }
         for (Attunement attunement : attunements(weapon))
             AttunementKinds.strike(event, attunement);
         Map<Perk, Integer> perks = of(weapon);
@@ -184,6 +188,41 @@ public final class MaterialPerks {
         if (bonus > 0f)
             event.setAmount(event.getAmount() + bonus);
         affect(perks, target, attacker);
+    }
+
+    /**
+     * A bare-handed blow from a wearer of a plated glove: the metacarpal plate acts as a blade's edge, so what is written on
+     * the plate and what its material does to a blow ({@code perks}) land with the fist, at the share the plate's variant carries
+     * (a gauntlet all of it, knuckles and claws half, rounded up so a single level still does something). The body and lining never strike.
+     */
+    private static void punch(LivingIncomingDamageEvent event, Player puncher) {
+        ItemStack glove = io.github.soundgoodizerfan.feedback.combat.gear.CombatGear.platedGlove(puncher);
+        ModularDesign design = glove.isEmpty() ? null : ModularStacks.design(glove);
+        ModularType type = design == null ? null : ModularTypes.known(design.type());
+        ModularFigures figures = glove.isEmpty() ? null : ModularStacks.figures(glove);
+        if (type == null || figures == null || figures.get(ModularFigures.Fig.ATTUNE) <= 0f)
+            return;
+        float share = figures.get(ModularFigures.Fig.ATTUNE);
+        AttunementField.Field field = AttunementField.of(design);
+        for (int i = 0; i < design.parts().size(); i++) {
+            ModularDesign.Part part = design.parts().get(i);
+            ModularType.Role role = type.roles().get(part.role());
+            Material m = MaterialIngredient.materialsNow().get(part.material());
+            if (role == null || m == null || !part.role().equals(io.github.soundgoodizerfan.feedback.modular.item.ModularGlove.PLATE))
+                continue;
+            java.util.List<Attunement> written = new java.util.ArrayList<>();
+            add(written, field.part(i), role.name(), role.cls(), m);
+            for (Attunement a : written)
+                AttunementKinds.strike(event, new Attunement(a.kind(), (int) Math.ceil(a.level() * share), a.material()));
+            Map<Perk, Integer> perks = new EnumMap<>(Perk.class);
+            m.perks().forEach((perk, level) -> perks.put(perk, (int) Math.ceil(level * share)));
+            if (perks.isEmpty())
+                continue;
+            float bonus = bonus(perks, event.getEntity());
+            if (bonus > 0f)
+                event.setAmount(event.getAmount() + bonus);
+            affect(perks, event.getEntity(), puncher);
+        }
     }
 
     /** An attuned plate worn sets whoever struck the wearer alight. */

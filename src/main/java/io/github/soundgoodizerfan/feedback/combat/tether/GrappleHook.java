@@ -449,6 +449,8 @@ public class GrappleHook extends Projectile {
         if (load > rating)
             strain += (load / rating - 1f) * ModularTuning.GRAPPLE_STRAIN_PER_TICK;
         tension(owner, load / rating);
+        if (owner instanceof net.minecraft.server.level.ServerPlayer holder && living == owner)
+            handBurn(holder, load);
         Vec3 end = living.position().add(0, living.getBbHeight() * 0.5, 0);
         java.util.List<Vec3> path = path(to, end);
         strain += burn(path) + cut(path, owner, living, rating);
@@ -565,6 +567,21 @@ public class GrappleHook extends Projectile {
         for (int i = 0; i + 1 < path.size(); i++)
             best = Math.min(best, distanceToSegment(p, path.get(i), path.get(i + 1)));
         return best;
+    }
+
+    /**
+     * A line held under a load the hand cannot grip runs through it and burns it: the hand holds
+     * {@link ModularTuning#GRAPPLE_HAND_HOLD} bare and more by the grip of a worn glove ({@code Fig.GRIP}). A consequence, never a lock:
+     * the line still holds; the wearer is hurt, and told why.
+     */
+    private void handBurn(net.minecraft.server.level.ServerPlayer holder, float load) {
+        float grip = io.github.soundgoodizerfan.feedback.combat.gear.CombatGear.glove(holder,
+                io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig.GRIP);
+        float hold = ModularTuning.GRAPPLE_HAND_HOLD * (1f + ModularTuning.GRAPPLE_HAND_GRIP_GAIN * Math.min(1f, grip));
+        if (load <= hold || tickCount % ModularTuning.GRAPPLE_HAND_BURN_TICKS != 0)
+            return;
+        holder.hurt(level().damageSources().generic(), Math.min(ModularTuning.GRAPPLE_HAND_BURN_MAX, (load / hold - 1f) * ModularTuning.GRAPPLE_HAND_BURN));
+        holder.displayClientMessage(net.minecraft.network.chat.Component.translatable("gui.feedback.grapple.hand_burn").withStyle(net.minecraft.ChatFormatting.RED), true);
     }
 
     /** Strain this tick from fire or lava touching the line, when it is hotter than the line's material oxidises. */

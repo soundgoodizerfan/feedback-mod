@@ -155,6 +155,16 @@ public final class CombatGear {
         return ItemStack.EMPTY;
     }
 
+    /** A figure of the glove {@code who} wears (plated or not) as it stands now: 0 for no glove or a broken one. */
+    public static float glove(LivingEntity who, Fig fig) {
+        for (ItemStack stack : worn(who))
+            if (stack.getItem() instanceof ModularGlove && !ModularStacks.broken(stack)) {
+                ModularFigures f = ModularStacks.figures(stack);
+                return f == null ? 0f : f.get(fig);
+            }
+        return 0f;
+    }
+
     private static List<ItemStack> worn(LivingEntity who) {
         List<ItemStack> out = new ArrayList<>(4);
         CuriosApi.getCuriosInventory(who).ifPresent(inv ->

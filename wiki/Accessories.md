@@ -472,18 +472,31 @@ feedback:glove
 
 Worn in the hands slot, the body keeps warm work and weak shocks off the hand, as far as the material stands it. Add an insulating lining (wool, say) against the hand and it cuts the heat that reaches it, by how poorly its material conducts heat: wool is the middle case, a better insulator than wool lets you hold a hotter piece, and a poorer one (leather, say) a less hot piece. The lining adds a little armor by its material.
 
+The body comes in four shapes. The **standard** body is the base. The **short** body is cut shorter and lets a little more heat through. The **cuffed** body has a long cuff and keeps the most heat off the hand. The **fingerless** body gives finer touch and lets twice the heat reach the hand.
+
+An optional **cuff** (plate or sheet stock, mounted on the body's wrist) adds armor and weight and does not strike. An optional **accent** (nugget, ingot or gem) changes only how the glove looks.
+
 A **metacarpal plate** (shaped from ingot or plate stock, laid over the back of the hand) turns the glove into a fighting glove. By its hardness and density it:
 
 - adds damage to **barehanded swings only** (weapons get nothing, and the fist moves scale with it);
 - adds **armor** while worn, by hardness;
 - lets a bare hand **parry** a melee blow (the same tight window as the [Feedbacker](Special_Loot.md#feedbacker); projectiles are not parried), wearing the glove as it does;
-- **slows your swing** in proportion to its weight: a heavy plate costs attack speed.
+- **slows your swing** in proportion to its weight: a heavy plate costs attack speed;
+- puts what is written on the plate (its [attunements](Enchanting_Table.md), using the blade's effect unless the effect has its own plate row) and its material's blow perks on every barehanded hit.
 
-The plate comes in three shapes. The **knuckle plate** (a bar of four ingots) punches much harder but covers little of the hand, so it adds little armor. The **claw plate** (three prongs from six ingots, ground light) weighs little so it slows the swing least and adds almost no armor. Its blow lands a little softer than a plain plate's, but a barehanded hit opens a bleed (1 damage a second for 5 seconds, not stacking) that counts as your damage, kills included. The [Veil](Skills.md#veil) nodes Clawhold and Opening cut and the [Chaos](Skills.md#chaos) nodes Gouge and Tear straps build on claws.
+The plate comes in three shapes. The **knuckle plate** (a bar of four ingots) punches much harder but covers little of the hand, so it adds little armor. The **claw plate** (three prongs from six ingots, ground light) weighs little so it slows the swing least and adds almost no armor. Its blow lands a little softer than a plain plate's, but a barehanded hit opens a bleed (1 damage a second for 5 seconds, not stacking) that counts as your damage, kills included. The [Veil](Skills.md#veil) nodes Clawhold and Opening cut and the [Chaos](Skills.md#chaos) nodes Gouge and Tear straps build on claws. The **gauntlet plate** (ten cells of stock) is a set of large jointed plates over the back of the hand and the fingers. It gives the most armor and slows the swing most.
+
+A gauntlet applies all of the plate's attunements and perks to a hit; knuckles and claws apply half. The body and lining take no attunements.
 
 The plate's metal also counts in the glove's **Corrosion** figure, mixed with the body's by the size of each.
 
 Heat protection comes from the body and lining. A broken glove does nothing.
+
+### Grip and padding
+
+The body's and lining's friction sets the glove's **grip**. A [grapple](Grapple.md) line held under more load than the hand grips (about 120 Mu bare-handed, up to three times that with a perfect grip) burns the hand and shows a red action bar message; the line still holds. After a disarming shot, the dropped weapon cannot be picked up for about 2 seconds bare-handed, sooner with grip and at once with a perfect grip. A [bracer's](#bracer) vambrace still stops a disarm outright.
+
+Padding from a soft lining steadies a piece held in the hand while [filing](Hand_Tools.md#filing-a-rod), sawing with hand tools or drilling. A heavy plate or cuff takes the steadiness back.
 
 ## Granting techniques
 

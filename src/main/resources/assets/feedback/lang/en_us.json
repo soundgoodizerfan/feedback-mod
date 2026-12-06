@@ -14248,6 +14248,8 @@
   "feedback.jei.separation.a_pass": "a pass",
   "feedback.jei.ore_processing.tailings": "Tailings: the waste rock a separator throws out.",
   "feedback.jei.ore_processing.ingots": "ingots",
+  "feedback.jei.gun_blueprint_pool.skeletons": "Skeletons",
+  "feedback.jei.gun_blueprint_pool.chests.tip": "These turn up in dungeon and village chests.",
   "feedback.jei.thermal.vessel":"Any of these vessels reaches the heat this needs.",
   "feedback.jei.thermal.window": "The heat window: the green band is where the part reacts. Dark ticks are a campfire, lava and the best heat.",
   "feedback.jei.thermal.best": "Best at %s Tu: the reaction runs fastest and cleanest here.",

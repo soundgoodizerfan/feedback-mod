@@ -186,6 +186,10 @@ public final class HandWork {
             }
         } else
             piece = tool.get(FDataComponents.HAND_WORK);
+        // A piece held in the hand shifts less in a padded glove (a vice has its own play).
+        if (vicePos == null)
+            wobble *= 1f - io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.PAD_STEADY
+                    * Math.min(1f, io.github.soundgoodizerfan.feedback.combat.gear.CombatGear.glove(player, io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig.PAD));
         ItemStack next = stroke(tool, piece, level, wobble);
         if (next == null) {
             player.stopUsingItem();

@@ -41,7 +41,13 @@ final class DisarmShot {
         if (!io.github.soundgoodizerfan.feedback.modular.trait.Vambrace.resistsDisarm(t)) {
             ItemStack dropped = t.getMainHandItem().copy();
             t.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-            t.spawnAtLocation(dropped);
+            // A glove's grip closes the hand on it as it falls: the better the grip, the sooner it can be picked up again.
+            net.minecraft.world.entity.item.ItemEntity item = t.spawnAtLocation(dropped);
+            if (item != null) {
+                float grip = Math.min(1f, io.github.soundgoodizerfan.feedback.combat.gear.CombatGear.glove(t,
+                        io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig.GRIP));
+                item.setPickUpDelay(Math.round(io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.DISARM_PICKUP_TICKS * (1f - grip)));
+            }
             Disorder.note(p, t, Disorder.Kind.STRIPPED);
         }
         stagger(p, t, new Work(GunFu.lastImpulse(p) * GunFuTuning.MUZZLE_JOULES_PER_IMPULSE));

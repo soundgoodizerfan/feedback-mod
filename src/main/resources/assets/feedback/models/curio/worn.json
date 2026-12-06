@@ -5514,5 +5514,151 @@
    "role": "Z",
    "side": "second"
   }
+ ],
+ "glove": [
+  {
+   "extra": "gl_body_standard_l",
+   "role": "B",
+   "variant": [
+    "standard"
+   ],
+   "variant_of": "B"
+  },
+  {
+   "extra": "gl_body_standard_r",
+   "role": "B",
+   "variant": [
+    "standard"
+   ],
+   "variant_of": "B"
+  },
+  {
+   "extra": "gl_body_short_l",
+   "role": "B",
+   "variant": [
+    "short"
+   ],
+   "variant_of": "B"
+  },
+  {
+   "extra": "gl_body_short_r",
+   "role": "B",
+   "variant": [
+    "short"
+   ],
+   "variant_of": "B"
+  },
+  {
+   "extra": "gl_body_cuffed_l",
+   "role": "B",
+   "variant": [
+    "cuffed"
+   ],
+   "variant_of": "B"
+  },
+  {
+   "extra": "gl_body_cuffed_r",
+   "role": "B",
+   "variant": [
+    "cuffed"
+   ],
+   "variant_of": "B"
+  },
+  {
+   "extra": "gl_body_fingerless_l",
+   "role": "B",
+   "variant": [
+    "fingerless"
+   ],
+   "variant_of": "B"
+  },
+  {
+   "extra": "gl_body_fingerless_r",
+   "role": "B",
+   "variant": [
+    "fingerless"
+   ],
+   "variant_of": "B"
+  },
+  {
+   "extra": "gl_plate_plain_l",
+   "role": "M",
+   "variant": [
+    ""
+   ],
+   "variant_of": "M"
+  },
+  {
+   "extra": "gl_plate_plain_r",
+   "role": "M",
+   "variant": [
+    ""
+   ],
+   "variant_of": "M"
+  },
+  {
+   "extra": "gl_plate_knuckles_l",
+   "role": "M",
+   "variant": [
+    "knuckles"
+   ],
+   "variant_of": "M"
+  },
+  {
+   "extra": "gl_plate_knuckles_r",
+   "role": "M",
+   "variant": [
+    "knuckles"
+   ],
+   "variant_of": "M"
+  },
+  {
+   "extra": "gl_plate_claws_l",
+   "role": "M",
+   "variant": [
+    "claws"
+   ],
+   "variant_of": "M"
+  },
+  {
+   "extra": "gl_plate_claws_r",
+   "role": "M",
+   "variant": [
+    "claws"
+   ],
+   "variant_of": "M"
+  },
+  {
+   "extra": "gl_plate_gauntlet_l",
+   "role": "M",
+   "variant": [
+    "gauntlet"
+   ],
+   "variant_of": "M"
+  },
+  {
+   "extra": "gl_plate_gauntlet_r",
+   "role": "M",
+   "variant": [
+    "gauntlet"
+   ],
+   "variant_of": "M"
+  },
+  {
+   "extra": "gl_cuff_l",
+   "role": "C"
+  },
+  {
+   "extra": "gl_cuff_r",
+   "role": "C"
+  },
+  {
+   "extra": "gl_accent_l",
+   "role": "A"
+  },
+  {
+   "extra": "gl_accent_r",
+   "role": "A"
+  }
  ]
 }

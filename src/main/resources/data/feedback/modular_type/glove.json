@@ -1,9 +1,12 @@
 {
   "family": "glove",
+  "hide_absent": true,
   "measures": {
     "show": [
       "fist",
       "armour",
+      "grip",
+      "pad",
       "swing_drag",
       "durability",
       "mass",
@@ -12,6 +15,7 @@
     "roles": {
       "M": [
         "fist",
+        "attune",
         "armour",
         "swing_drag",
         "mass",
@@ -19,10 +23,22 @@
       ],
       "B": [
         "durability",
+        "grip",
+        "heat_leak",
         "mass"
       ],
       "L": [
         "armour",
+        "grip",
+        "pad",
+        "mass"
+      ],
+      "C": [
+        "armour",
+        "swing_drag",
+        "mass"
+      ],
+      "A": [
         "mass"
       ]
     }
@@ -51,6 +67,36 @@
         ],
         "traits": [
           "fabric"
+        ],
+        "base": "standard",
+        "variants": [
+          {
+            "name": "standard",
+            "params": {
+              "leak": 1
+            }
+          },
+          {
+            "name": "short",
+            "cells": 3,
+            "params": {
+              "leak": 1.3
+            }
+          },
+          {
+            "name": "cuffed",
+            "cells": 6,
+            "params": {
+              "leak": 0.8
+            }
+          },
+          {
+            "name": "fingerless",
+            "cells": 3,
+            "params": {
+              "leak": 2
+            }
+          }
         ]
       },
       "offers": [
@@ -93,7 +139,8 @@
             "cells": 4,
             "strike": 1.4,
             "params": {
-              "armour": 0.3
+              "armour": 0.3,
+              "attune": 0.5
             }
           },
           {
@@ -103,31 +150,63 @@
             "mass": 0.6,
             "params": {
               "armour": 0.2,
+              "attune": 0.5,
               "bleed_damage": 1,
               "bleed_seconds": 5
+            }
+          },
+          {
+            "name": "gauntlet",
+            "cells": 10,
+            "strike": 1.1,
+            "mass": 1.2,
+            "params": {
+              "armour": 0.9,
+              "attune": 1
             }
           }
         ]
       }
+    },
+    "C": {
+      "name": "cuff",
+      "class": "housing",
+      "forms": [
+        "plate",
+        "@sheet"
+      ],
+      "litres": 0.06,
+      "layer": 3,
+      "mount": "wrist"
+    },
+    "A": {
+      "name": "glove_accent",
+      "forms": [
+        "nugget",
+        "ingot",
+        "@gem"
+      ],
+      "litres": 0.006,
+      "layer": 4
     }
   },
   "patterns": [
-    [
-      "B"
-    ],
-    [
-      "B",
-      "L"
-    ],
-    [
-      "B",
-      "M"
-    ],
-    [
-      "B",
-      "L",
-      "M"
-    ]
+    ["B"],
+    ["B", "L"],
+    ["B", "M"],
+    ["B", "C"],
+    ["B", "A"],
+    ["B", "L", "M"],
+    ["B", "L", "C"],
+    ["B", "L", "A"],
+    ["B", "M", "C"],
+    ["B", "M", "A"],
+    ["B", "C", "A"],
+    ["B", "L", "M", "C"],
+    ["B", "L", "M", "A"],
+    ["B", "L", "C", "A"],
+    ["B", "M", "C", "A"],
+    ["B", "L", "M", "C", "A"]
   ],
   "defaults": {
     "B": "feedback:leather"

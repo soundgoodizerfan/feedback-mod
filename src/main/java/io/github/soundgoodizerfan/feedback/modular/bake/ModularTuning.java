@@ -860,6 +860,13 @@ public final class ModularTuning {
     public static final double GRAPPLE_BEND_CLEARANCE = 0.05;
     /** Extra share of the load a line takes for every edge it is dragged over: a corner saws the line. */
     public static final float GRAPPLE_BEND_LOAD = 0.25f;
+    /** Invented. Mu of load a bare hand holds on a line before it burns (a player is ~78 Mu, a stalled reel triples it), the share more a perfect glove grip adds, and the burn: damage per share of load over the hold, the most one burn deals, and ticks between burns. */
+    public static final float GRAPPLE_HAND_HOLD = 120f, GRAPPLE_HAND_GRIP_GAIN = 2f, GRAPPLE_HAND_BURN = 2f, GRAPPLE_HAND_BURN_MAX = 4f;
+    public static final int GRAPPLE_HAND_BURN_TICKS = 10;
+    /** Invented. Ticks a weapon shot out of a bare hand cannot be picked up; a perfect glove grip leaves none (the hand closes on it as it falls). */
+    public static final int DISARM_PICKUP_TICKS = 40;
+    /** Invented. Share a perfect pad takes off the wobble of hold-use hand work (a bare hand has the full wobble). */
+    public static final float PAD_STEADY = 0.5f;
     /** STAND-IN: Mu a block holds a hook per point of hardness (a player is ~78 Mu: dirt lets go, stone holds). */
     public static final float GRAPPLE_HOLD_PER_HARDNESS = 100f;
     /** STAND-IN: share of the holding figure a falling block (sand, gravel) keeps. */

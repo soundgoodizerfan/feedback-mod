@@ -309,7 +309,15 @@ public record ModularFigures(List<Float> values, int step) {
         /** Share a locket's long chain adds to the reach of area effects the wearer carries. */
         AREA_REACH,
         /** 1 for a locket on a choker: area effects act at head height. */
-        AREA_HEIGHT;
+        AREA_HEIGHT,
+        /** A glove's hold on what it grips, 0 to 1: its body's and lining's friction. A line held under load and a weapon shot loose both read it. */
+        GRIP,
+        /** A glove's padding, 0 to 1: a soft lining steadies hold-use hand work; a heavy plate takes it back. */
+        PAD,
+        /** Share of a blow's attunement and perks a glove's plate carries into a bare-handed hit, 0 to 1. */
+        ATTUNE,
+        /** Share a glove's body adds to the heat that reaches the hand (1 is a standard glove; a fingerless one is above, a cuffed one below). */
+        HEAT_LEAK;
 
         /** Most attachments one module carries. */
         public static final int ATTACHMENTS = 4;

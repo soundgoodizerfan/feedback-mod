@@ -29,6 +29,12 @@ public final class GearTuning {
     public static final float GLOVE_ARMOUR = 2f;
     /** Metacarpal plate: share of attack speed lost per Mu of plate (an iron plate is about 1 Mu), and the most a plate may cost. Invented. */
     public static final float GLOVE_DRAG_PER_MU = 0.08f, GLOVE_DRAG_MAX = 0.4f;
+    /** Glove grip: the sliding friction of half a perfect hold, the friction taken for a material whose file states none, and the share of the grip a lining gives (the body gives the rest). Invented. */
+    public static final float GLOVE_GRIP_FRICTION_HALF = 0.5f, GLOVE_GRIP_FRICTION_FALLBACK = 0.3f, GLOVE_LINING_GRIP_SHARE = 0.3f;
+    /** Glove cuff: share of a plate's armour a forearm cuff of the same hardness adds per Mu, and the share of the cuff's weight that costs swing speed as a plate's does. Invented. */
+    public static final float GLOVE_CUFF_ARMOUR_PER_MU = 0.5f, GLOVE_CUFF_DRAG_SHARE = 0.5f;
+    /** Glove pad: share of its softness a lining's padding gives, and the pad a plate of full drag takes back. Invented. */
+    public static final float GLOVE_PAD_SOFT = 1f, GLOVE_PAD_DRAG_TAKEN = 1.5f;
 
     /** The most worn gear may add, whatever the slots hold. */
     public static final float MAX_WINDOW = 2f, MAX_JOINT = 0.5f, MAX_ROLL_DISTANCE = 0.2f,
