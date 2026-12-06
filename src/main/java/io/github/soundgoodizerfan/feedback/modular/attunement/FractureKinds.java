@@ -56,6 +56,11 @@ public final class FractureKinds {
             target.getPersistentData().putInt(MACHINE_FREE, free);
     }
 
+    /** Marks {@code target} so that a kill by the next blow leaves a soul shard (shatter) or heals players near it (free); {@link #machineStruck} clears it. */
+    public static void markStrike(LivingEntity target, boolean shatter, int level) {
+        target.getPersistentData().putInt(shatter ? MACHINE : MACHINE_FREE, level);
+    }
+
     public static void machineStruck(LivingEntity target) {
         target.getPersistentData().remove(MACHINE);
         target.getPersistentData().remove(MACHINE_FREE);

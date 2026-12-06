@@ -174,7 +174,7 @@ public final class JewelCasts {
             Feedback.LOGGER.debug("jewel cast {}: needs {} experience (or {} mana), stone holds {}, wearer has {}", id, xp, mana, fromStone, p.totalExperience);
             return false;
         }
-        if (!(spec.burst() ? effect.burst() : effect.aimed()).run(new JewelEffects.Ctx(p, level, spread, spec.mirror()))) {
+        if (!(spec.burst() ? effect.burst() : effect.aimed()).run(new JewelEffects.Ctx(p, level, spread, spec.mirror(), stack))) {
             Feedback.LOGGER.debug("jewel cast {}: nothing to act on", id);
             return false;
         }
