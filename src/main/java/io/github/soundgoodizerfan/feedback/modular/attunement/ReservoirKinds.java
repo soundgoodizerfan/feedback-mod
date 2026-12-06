@@ -170,7 +170,7 @@ public final class ReservoirKinds {
         return taken;
     }
 
-    static int add(ItemStack stack, int points) {
+    public static int add(ItemStack stack, int points) {
         return add(stack, points, Float.MAX_VALUE);
     }
 

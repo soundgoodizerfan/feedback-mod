@@ -44,7 +44,7 @@ final class JewelStates {
     }
 
     /** The kinds. A guard is {@code guard_<tag>}; {@code adapt_<type>} is a guard against one damage type. */
-    static final String GOAD = "goad", FURY = "fury", CALM = "calm", ALOOF = "aloof", ROD = "rod", STAND = "stand", ROLL = "roll", SOFT = "soft", HOLDFAST = "holdfast", HOLD = "hold", YIELD = "yield", INTACT = "intact";
+    static final String GOAD = "goad", FURY = "fury", CALM = "calm", ALOOF = "aloof", ROD = "rod", ECHO = "echo", MARK = "mark", LAG = "lag",  STAND = "stand", ROLL = "roll", SOFT = "soft", HOLDFAST = "holdfast", HOLD = "hold", YIELD = "yield", INTACT = "intact";
 
     record State(long until, int level, int count) {
     }
@@ -106,6 +106,29 @@ final class JewelStates {
         return out;
     }
 
+    /** The last blow each striker landed: how hard, on whom, and when. */
+    record Blow(float amount, LivingEntity target, long at) {
+    }
+
+    private static final Map<LivingEntity, Blow> LAST_BLOW = new WeakHashMap<>();
+    private static final Map<ServerPlayer, java.util.ArrayDeque<net.minecraft.world.phys.Vec3>> TRAIL = new WeakHashMap<>();
+    private static boolean lagging;
+
+    static Blow lastBlow(LivingEntity by) {
+        return LAST_BLOW.get(by);
+    }
+
+    /** Where {@code p} stood about five seconds ago, or null. */
+    static net.minecraft.world.phys.Vec3 trailEnd(ServerPlayer p) {
+        java.util.ArrayDeque<net.minecraft.world.phys.Vec3> t = TRAIL.get(p);
+        return t == null || t.size() < 4 ? null : t.peekFirst();
+    }
+
+    private record Delayed(LivingEntity who, net.minecraft.world.damagesource.DamageSource source, float amount, long at) {
+    }
+
+    private static final java.util.List<Delayed> LATER = new java.util.ArrayList<>();
+
     static ResourceKey<DamageType> last(LivingEntity e) {
         return LAST.get(e);
     }
@@ -148,11 +171,22 @@ final class JewelStates {
             }
         if (get(who, ROLL) != null)
             amount *= 0.4f;
+        State mark = get(who, MARK);
+        if (mark != null) {
+            amount *= 1f + 0.3f * mark.level();
+            use(who, MARK, mark);
+        }
         // the one who strikes: a fury hits harder, a calm softer
         if (event.getSource().getEntity() instanceof LivingEntity by && !by.level().isClientSide) {
             State fury = get(by, FURY), calm = get(by, CALM);
             if (fury != null)
                 amount *= 1f + 0.15f * fury.level();
+            State echo = get(by, ECHO);
+            if (echo != null) {
+                amount *= 2f;
+                use(by, ECHO, echo);
+            }
+            LAST_BLOW.put(by, new Blow(amount, who, who.level().getGameTime()));
             if (calm != null)
                 amount *= Math.max(0.1f, 1f - 0.15f * calm.level());
         }
@@ -162,10 +196,24 @@ final class JewelStates {
             event.setCanceled(true);
             return;
         }
+        State lag = lagging ? null : get(who, LAG);
+        if (lag != null) {
+            LATER.add(new Delayed(who, event.getSource(), amount, who.level().getGameTime() + 20L * (1 + lag.level())));
+            event.setCanceled(true);
+            return;
+        }
         LAST_AMOUNT.put(who, amount);
         if (event.getSource().getEntity() instanceof LivingEntity by)
             HIT_BY.computeIfAbsent(who, k -> new WeakHashMap<>()).put(by, who.level().getGameTime());
         event.setAmount(amount);
+    }
+
+    /** A creature that has forgotten a player does not take it as a target. */
+    @SubscribeEvent
+    public static void onTarget(net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent event) {
+        LivingEntity next = event.getNewAboutToBeSetTarget();
+        if (next != null && !event.getEntity().level().isClientSide && get(event.getEntity(), "forget_" + next.getUUID()) != null)
+            event.setCanceled(true);
     }
 
     @SubscribeEvent
@@ -222,6 +270,26 @@ final class JewelStates {
         if (!(event.getEntity() instanceof ServerPlayer p))
             return;
         clock = p.level().getGameTime();
+        if (p.tickCount % 20 == 0) {
+            java.util.ArrayDeque<net.minecraft.world.phys.Vec3> trail = TRAIL.computeIfAbsent(p, k -> new java.util.ArrayDeque<>());
+            trail.addLast(p.position());
+            if (trail.size() > 5)
+                trail.removeFirst();
+        }
+        for (java.util.Iterator<Delayed> it = LATER.iterator(); it.hasNext(); ) {
+            Delayed d = it.next();
+            if (d.who().isRemoved() || !d.who().isAlive())
+                it.remove();
+            else if (d.at() <= clock) {
+                it.remove();
+                lagging = true;
+                try {
+                    d.who().hurt(d.source(), d.amount());
+                } finally {
+                    lagging = false;
+                }
+            }
+        }
         if (p.tickCount % 4 != 0)
             return;
         State hold = get(p, HOLD);

@@ -25,6 +25,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.Blocks;
@@ -46,7 +47,7 @@ final class JewelEffects {
     }
 
     /** What a cast knows: the caster, the acting level of the stone, the stone's size from 0 (least) to 1, and which side was written. */
-    record Ctx(ServerPlayer p, int level, float size, boolean mirror) {
+    record Ctx(ServerPlayer p, int level, float size, boolean mirror, ItemStack stone) {
         /** How long a timed effect lasts: more for a higher level and a bigger stone. */
         int ticks() {
             return Math.round(20f * (JewelTuning.SECONDS + JewelTuning.SECONDS_PER_LEVEL * (level - 1)) * (1f + size / 2f));
@@ -109,6 +110,8 @@ final class JewelEffects {
         TABLE.putAll(BASE);
         TABLE.putAll(JewelEarthAir.TABLE);
         TABLE.putAll(JewelStorm.TABLE);
+        TABLE.putAll(JewelSoul.TABLE);
+        TABLE.putAll(JewelFate.TABLE);
     }
 
     static boolean has(String effect, boolean mirror) {
