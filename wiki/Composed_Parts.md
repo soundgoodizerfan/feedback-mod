@@ -4,7 +4,7 @@ A part can be made of **several materials**. Each material sits in its own **slo
 
 ## Slots you choose
 
-When a part has a slot you choose, the part bench shows **one more stock slot** for it. Put the main stock in the center and the extra material in its own slot; the bench takes each slot's share of the cost from its own pile. A slot left empty is cut from the main stock. On the [Blueprint Table](Blueprint_Table.md) the part panel shows a **material stepper** for each such slot, and the drawing pins those materials.
+When a part has a slot you choose, the part bench shows **one more stock slot** for it. Put the main stock in the center and the extra material in its own slot; the bench takes each slot's share of the cost from its own pile. A slot left empty is cut from the main stock; the Bloom slot has to be filled. On the [Blueprint Table](Blueprint_Table.md) the part panel shows a **material stepper** for each such slot, and the drawing pins those materials.
 
 | Slot | On | What it does |
 | --- | --- | --- |
@@ -18,6 +18,7 @@ When a part has a slot you choose, the part bench shows **one more stock slot** 
 | **Wrap** | gun grip | The wrap sets the hold. |
 | **Padding** | bed mattress | The padding sets the [comfort and warmth](Bed.md). |
 | **Frame and core** | [staff focus](Staff.md#focus-frame-and-core) | The frame is the main material and holds the head. The core decides the school power the focus lends. |
+| **Bloom** | [head ornament](Accessories.md#head-ornament) crest in the Pin shape | The flower the pin holds. It takes only a flower. |
 
 Each slot's material adds mass by its share of the part.
 

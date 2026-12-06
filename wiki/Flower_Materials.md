@@ -1,6 +1,6 @@
 # Flower Materials
 
-Flowers as materials, used as plant ingredients in the [Brewing Stand](Brewing_Stand.md).
+Flowers as materials, used as plant ingredients in the [Brewing Stand](Brewing_Stand.md) and as the bloom of a Pin [head ornament](Accessories.md#head-ornament).
 
 ## Flowers
 

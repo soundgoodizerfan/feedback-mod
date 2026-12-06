@@ -266,6 +266,8 @@ feedback:head_ornament
 
 - **Crest** (board, hide, mat, ingot or gem): Horns, Antlers, Ears, Feather Crest, Ribbon or Pin. Measures: length, spread and curl.
 
+The **Pin** holds a flower at the temple. Its crest is [composed](Composed_Parts.md#slots-you-choose) of two cells: one of crest stock for the pin and one [flower](Flower_Materials.md) in the **Bloom** slot. The Bloom takes only a flower, and the crest is not made until one is in it. A Pin crest cannot be [cast](Casting.md#molds).
+
 ## Back ornament
 
 Something carried on the back for its look.
