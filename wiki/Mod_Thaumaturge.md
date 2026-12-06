@@ -60,7 +60,7 @@ Amounts follow the size of the form: a nugget carries less than an ingot, a bloc
 
 ## Thaumaturge items as materials
 
-Thaumaturge items that match a Feedback material are read as that material in every process, as any item tagged as that metal is. Using one opens the material's stats card, whose item box lists it.
+Thaumaturge items that match a Feedback material are read as that material in every process, as any item tagged as that metal is. Using one opens the material's cards, whose item box lists it.
 
 - Quicksilver and its nuggets are mercury.
 - Clusters (iron, gold, copper, tin, silver, lead, cinnabar and quartz) are a cluster form of those metals and minerals.

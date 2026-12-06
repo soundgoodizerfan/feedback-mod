@@ -18,7 +18,7 @@ A gas that makes fire burn harder and that a lung can breathe at full strength. 
 - **Oxidizer.** A fuel burned with it burns as if blown on. See [Fuels](Fuels.md).
 - **Breathable.** Its oxygen share is 1: all of it is usable. Open air has about a fifth of that. A [Culture Dish](Sculk.md) breathes it at full rate.
 
-JEI's Material Stats page lists the figure as **Oxygen share**.
+JEI's *Material: Chemical* tab lists the figure as **Oxygen share**.
 
 ## Brine
 

@@ -4,7 +4,7 @@ Fruits, berries and cocoa beans: what each carries as food and in a brew.
 
 ## Fruits
 
-Sorted by name. **Carries** lists the compounds a food gives when eaten; amounts are on JEI's *Material Stats* card ([Food](Food.md#what-feedback-does)). **Perks** are explained under [Food perks](Food.md#food-perks). **Brewing family** is the family it belongs to in the [Brewing Stand](Brewing_Stand.md#making-a-potion).
+Sorted by name. **Carries** lists the compounds a food gives when eaten; amounts are on JEI's *Material: Chemical* tab ([Food](Food.md#what-feedback-does)). **Perks** are explained under [Food perks](Food.md#food-perks). **Brewing family** is the family it belongs to in the [Brewing Stand](Brewing_Stand.md#making-a-potion).
 
 | Material | Carries | Perks | Brewing family |
 | --- | --- | --- | --- |

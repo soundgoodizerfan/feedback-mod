@@ -87,7 +87,7 @@ Magnetism is how strongly a magnet takes a material, as a share of iron's. A wea
 
 ## Heat and other figures
 
-JEI's *Material Stats* page also shows these figures:
+JEI's *Material: Thermal* and *Material: Chemical* tabs also show these figures:
 
 - **Specific heat** (Wu/Mu/Tu): the work to warm one Mu of it by one Tu. High means it soaks up a lot of heat before it gets hot. A vessel's thermal mass is its walls plus what it holds, each by its mass and specific heat, so a full crucible heats slower than an empty one, and food warms at its own rate.
 - **Melting heat** (Wu/Mu): the work to melt one Mu at its melting point, with no change in temperature. Melting takes it out of the vessel, so the pot cools while a charge melts.
@@ -236,7 +236,7 @@ Dust reacts and melts faster than a lump or ingot of the same material. A finer 
 
 ## Reading the figures
 
-JEI's **Material Stats** page shows every figure a material has (kind, XP top level, XP capacity, XP conductance, XP leak, oxygen share, hardness, density, heat (including specific, melting and boiling heat), toxicity, corrosivity, shear thickening, strength, electrical, and for foods moisture, fat, fiber, germs and toxin in Qu, with its compounds and perks). Attunement and mana figures are on the separate [**Magic Figures** card](#attunement-capacity). Figures that are zero are left out, and hovering a row says what it means. Hardness, density, melting point, service temperature, thermal conductivity, toughness, yield, friction and flame temperature carry a word beside the figure (low, middling or high, against the range across all materials); holding `Ctrl` while hovering gives the edges. A material that skins gas cells also shows its permeability.
+JEI's **Material** tabs show a material's figures, one card per material in each tab where it has a figure that matters. *Mechanical*: hardness, toughness, yield strength, density, friction, abrasiveness, ductility, permeability, crush energy and whether it hardens. *Thermal*: melting and boiling point, anneal temperature, service temperature, shock limit, thermal conductivity, cooling rate, specific heat, latent heats and expansion (a melting or boiling point a wood or food would never reach is left off). *Chemical*: kind, oxidation, flame, flash and ignition temperatures, corrosion resistance, pH, toxicity, corrosivity, shear thickening, burn time, oxygen share, XP figures, and for foods moisture, fat, fiber, germs and toxin in Qu with compounds and perks. *Electrical*: electrical conductivity and insulation. Most figures are bars with ticks for vanilla materials (oak, stone, iron, diamond) or, for heat, a campfire and lava, with the number and unit beside them; hovering a bar, tick, unit or plain row says what it means. Attunement and mana figures are on the separate [**Magic Figures** card](#attunement-capacity). A material that skins gas cells also shows its permeability.
 
 Some materials also carry a **[perk](Material_Perks.md)**: what they do to whatever a weapon made of them hits.
 
