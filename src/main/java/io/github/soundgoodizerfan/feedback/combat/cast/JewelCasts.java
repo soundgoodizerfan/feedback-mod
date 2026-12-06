@@ -208,11 +208,13 @@ public final class JewelCasts {
             return false;
         }
         JewelEffects.Ctx ctx = new JewelEffects.Ctx(p, level, spread, spec.mirror(), stack);
+        net.minecraft.world.phys.Vec3 aim = spec.burst() ? null : JewelFx.aim(ctx);
         if (!(spec.burst() ? effect.burst() : effect.aimed()).run(ctx)) {
             Feedback.LOGGER.debug("jewel cast {}: nothing to act on", id);
             deny(p, id, Component.translatable("gui.feedback.cast.fail.target"));
             return false;
         }
+        JewelFx.show(ctx, spec, aim);
         JewelRiders.ride(p, riders, spec.burst(), spread);
         ReservoirKinds.take(stack, fromStone);
         if (byMana)
