@@ -25,7 +25,7 @@ public record MinedCard(List<Item> ores, Item drop) implements CardView {
 
 
 
-    private static final int WIDTH = 168, HEIGHT = 56;
+    private static final int WIDTH = 168, HEIGHT = 36;
 
     /** One card per material that has an ore block and a lump or raw form. */
     public static List<MinedCard> cards(Map<ResourceLocation, Material> materials) {
@@ -66,8 +66,28 @@ public record MinedCard(List<Item> ores, Item drop) implements CardView {
 
         builder.addSlot(CardSlot.Role.INPUT, 1, 14).setStandardSlotBackground()
                 .addItemStacks(card.ores().stream().map(ItemStack::new).toList());
+        builder.addSlot(CardSlot.Role.CATALYST, 28, 14).setStandardSlotBackground()
+                .addItemStacks(io.github.soundgoodizerfan.feedback.client.card.CardTools.toolStacks(net.neoforged.neoforge.common.ItemAbilities.PICKAXE_DIG));
         builder.addSlot(CardSlot.Role.OUTPUT, 60, 14).setOutputSlotBackground().addItemStack(new ItemStack(card.drop()));
+        // A pick enchanted with silk touch lifts the block itself: the book leads to the ore block.
+        builder.addSlot(CardSlot.Role.CATALYST, 100, 14).setStandardSlotBackground().addItemStack(silkBook());
+        builder.addOutputSlot(130, 14).setOutputSlotBackground().addItemStack(new ItemStack(card.ores().get(0)));
         return builder.slots();
+    }
+
+    /** An enchanted book of silk touch, or a plain book when the client has no world to look the enchantment up in. */
+    private static ItemStack silkBook() {
+        var level = Minecraft.getInstance().level;
+        if (level == null)
+            return new ItemStack(net.minecraft.world.item.Items.ENCHANTED_BOOK);
+        ItemStack book = new ItemStack(net.minecraft.world.item.Items.ENCHANTED_BOOK);
+        level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
+                .getHolder(net.minecraft.world.item.enchantment.Enchantments.SILK_TOUCH).ifPresent(h -> {
+                    var stored = new net.minecraft.world.item.enchantment.ItemEnchantments.Mutable(net.minecraft.world.item.enchantment.ItemEnchantments.EMPTY);
+                    stored.set(h, 1);
+                    book.set(net.minecraft.core.component.DataComponents.STORED_ENCHANTMENTS, stored.toImmutable());
+                });
+        return book;
     }
 
     @Override
@@ -76,10 +96,8 @@ public record MinedCard(List<Item> ores, Item drop) implements CardView {
 
         var font = Minecraft.getInstance().font;
         graphics.drawString(font, new ItemStack(card.ores().get(0)).getHoverName().getString().toUpperCase(java.util.Locale.ROOT), 1, 1, 0xFF3F3F3F, false);
-        int y = 36;
-        for (var part : font.split(Component.translatable("feedback.jei.mined.note"), WIDTH - 2)) {
-            graphics.drawString(font, part, 1, y, 0xFF7A7A7A, false);
-            y += 10;
-        }
+        // arrows: ore to drop through the pick; silk touch to the block itself
+        graphics.fill(46, 20, 58, 22, 0xFF8B8B8B);
+        graphics.fill(118, 20, 128, 22, 0xFF8B8B8B);
     }
 }
