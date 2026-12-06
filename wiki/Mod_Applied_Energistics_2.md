@@ -17,5 +17,5 @@ What a part of each holds of the seven [attunement elements](Enchanting_Table.md
 
 | Material | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Moros |
 |---|---|---|---|---|---|---|---|
-| Certus Quartz | null | 25/25 | 26/24 | 18/33 | 48/10 | 25/25 | 18/33 |
-| Fluix | null | 25/25 | 26/24 | 10/40 | 48/10 | 25/25 | 10/40 |
+| Certus Quartz | null | 25/25 | 26/24 | 19/33 | 48/6 | 25/25 | 19/33 |
+| Fluix | null | 25/25 | 26/24 | 13/40 | 48/6 | 25/25 | 13/40 |

@@ -4,10 +4,6 @@
     "minecraft:wither_skull",
     "minecraft:dragon_breath",
     {
-      "id": "irons_spellbooks:ender_magic",
-      "required": false
-    },
-    {
       "id": "irons_spellbooks:eldritch_magic",
       "required": false
     },

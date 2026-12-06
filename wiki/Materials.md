@@ -108,7 +108,7 @@ JEI's *Material Stats* page also shows these figures:
 
 Every material stands somewhere on each of the seven [attunement element](Enchanting_Table.md#elements-and-capacity) pairs: a written side and a mirror side, such as *Ember* and *Stasis*. Its **lean** on a pair runs from **100** toward the mirror side, through **0** in the middle, to **100** toward the written side. The mirror side [names](Enchanting_Table.md#elements-and-capacity) are on the Enchanting Table page.
 
-The lean sets the **capacity** the material holds on each side of the pair. In the middle both sides hold **25**. A lean adds up to **30** to the side it points to and takes as much from the other, within **10** and **55**. A part holds what its material holds. A bullet's capacity also sets what a [spell gun](Spell_Guns.md#the-bullet) can cast.
+The lean sets the **capacity** the material holds on each side of the pair, and its **grain** for a side: how readily that side's magic changes the material. In the middle both sides hold **25**. A lean adds up to **30** to the side it points to, to at most **55**, and takes the other side down in proportion, to **0** at a full lean. A part holds what its material holds. Copper has grain for Fulgur because it already conducts. See [Grain](Enchanting_Table.md#grain) for what it does to an attunement. A bullet's capacity also sets what a [spell gun](Spell_Guns.md#the-bullet) can cast.
 
 JEI's **Magic Figures** tab has a card for each material with a bar for each pair, split where the material leans. Hovering a bar reads the lean and what each side holds. Under the bars are the material's [mana capacity and flow](#mana-capacity-and-flow) and, with [Iron's Spells](Mod_Irons_Spells_n_Spellbooks.md) installed, the **best spell school**: the school its capacities favor, or *none* if no school's side holds more than 25.
 
@@ -116,56 +116,56 @@ Capacities of common materials, written side / mirror side:
 
 | Material | Ember | Brine | Loam | Zephyr | Fulgur | Anima | Moros |
 |---|---|---|---|---|---|---|---|
-| Gold | 33/18 | 25/25 | 10/55 | 33/18 | 40/10 | 40/10 | 18/33 |
-| Silver | 22/28 | 33/18 | 17/33 | 25/25 | 40/10 | 48/10 | 25/25 |
-| Copper | 33/18 | 33/18 | 10/48 | 25/25 | 55/10 | 33/18 | 33/18 |
-| Pure Iron | 33/18 | 25/25 | 40/10 | 18/33 | 18/33 | 25/25 | 40/10 |
-| Cast Iron | 33/18 | 25/25 | 40/10 | 18/33 | 18/33 | 25/25 | 33/18 |
-| Wrought Iron | 33/18 | 25/25 | 48/10 | 18/33 | 18/33 | 25/25 | 33/18 |
-| Steel, tempered and hardened too | 18/32 | 25/25 | 48/10 | 10/40 | 33/18 | 25/25 | 33/18 |
-| Lead | 10/40 | 25/25 | 10/48 | null | 10/40 | 18/33 | 48/10 |
-| Bronze | 32/18 | 32/18 | 40/10 | 25/25 | 52/10 | 33/18 | 32/18 |
-| Brass | 29/21 | 30/20 | 10/40 | 18/33 | 47/10 | 30/20 | 35/15 |
-| Netherite and Cast Netherite | 40/10 | 25/25 | 55/10 | 10/40 | 26/24 | 18/33 | 32/18 |
-| Diamond | 17/33 | 10/40 | 48/10 | 10/48 | 25/25 | 25/25 | null |
-| Quartz | null | 25/25 | 26/24 | 18/33 | 37/13 | 25/25 | 18/33 |
-| Amethyst | 18/33 | 18/33 | 26/24 | 10/40 | 18/33 | 33/18 | 10/40 |
-| Emerald | 16/34 | 33/18 | 27/23 | 10/45 | 10/45 | 40/10 | 18/33 |
-| Echo shard | 10/40 | 25/25 | 26/24 | 10/40 | 25/25 | 10/48 | 18/33 |
-| Blaze rod | 55/10 | 25/25 | 26/24 | 40/10 | 33/18 | 25/25 | 35/15 |
-| Breeze rod | 17/33 | 25/25 | 27/23 | 55/10 | 33/18 | 25/25 | 35/15 |
-| Leather | 18/33 | 14/36 | 10/40 | 31/19 | 18/33 | 33/18 | 35/15 |
-| Wood | 39/11 | 33/18 | 33/18 | 33/18 | 25/25 | 40/10 | 35/15 |
-| Oak | 39/11 | 33/18 | 40/10 | 33/18 | 33/18 | 40/10 | 35/15 |
-| Spruce | 18/33 | 33/18 | 33/18 | 33/18 | 25/25 | 40/10 | 36/14 |
-| Birch | 33/18 | 33/18 | 33/18 | 33/18 | 25/25 | 40/10 | 36/14 |
-| Jungle | 39/11 | 33/18 | 33/18 | 33/18 | 25/25 | 40/10 | 34/16 |
-| Acacia | 33/18 | 33/18 | 33/18 | 33/18 | 25/25 | 40/10 | 35/15 |
-| Dark oak | 39/11 | 33/18 | 40/10 | 33/18 | 25/25 | 40/10 | 35/15 |
-| Mangrove | 39/11 | 40/10 | 33/18 | 33/18 | 25/25 | 40/10 | 31/19 |
-| Cherry | 39/11 | 33/18 | 33/18 | 40/10 | 25/25 | 40/10 | 33/18 |
-| Bamboo | 38/12 | 15/35 | 10/40 | 43/10 | 25/25 | 48/10 | 36/14 |
-| Wool | 38/12 | 16/34 | 26/24 | 40/10 | 10/48 | 33/18 | 36/14 |
-| Stone | 16/34 | 25/25 | 40/10 | 16/34 | 25/25 | null | 25/25 |
-| Bone | 25/25 | 25/25 | 33/18 | 25/25 | 25/25 | 10/40 | 48/10 |
-| Wither Bone | 25/25 | 25/25 | 33/18 | 25/25 | 25/25 | 10/48 | 55/10 |
-| Ender pearl | 15/35 | 25/25 | 26/24 | 40/10 | 25/25 | 25/25 | 10/48 |
-| Nether Star | 33/18 | 25/25 | 26/24 | 10/40 | 25/25 | 18/33 | 10/55 |
-| Slime | 25/25 | 48/10 | 10/48 | 10/40 | 25/25 | 25/25 | 35/15 |
-| Honey | 10/40 | 40/10 | 25/25 | 10/48 | 25/25 | 40/10 | 34/16 |
-| Prismarine | 15/35 | 48/10 | 33/18 | 13/37 | 25/25 | 25/25 | 25/25 |
-| Ice | 10/48 | 10/40 | 25/25 | 33/18 | 25/25 | 25/25 | 31/19 |
-| Blue ice | 10/55 | 10/40 | 25/25 | 40/10 | 25/25 | 25/25 | 31/19 |
-| Glowstone | 40/10 | 25/25 | 25/25 | 25/25 | 33/18 | 25/25 | 18/33 |
-| Redstone | 18/32 | 25/25 | 25/25 | 25/25 | 48/10 | 25/25 | 38/12 |
-| Lapis lazuli | 18/33 | 25/25 | 26/24 | 18/33 | 31/19 | 34/16 | 10/40 |
-| Sculk | 25/25 | 25/25 | 25/25 | 18/33 | 33/18 | 46/10 | 10/40 |
-| Sculk Shrieker | 25/25 | 25/25 | 25/25 | 18/33 | 33/18 | 55/10 | 10/40 |
-| Water | 10/48 | 55/10 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 |
-| Crude oil | 40/10 | 10/55 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 |
-| Heavy oil | 33/18 | 10/48 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 |
-| Creeper oil | 40/10 | 10/48 | 25/25 | 25/25 | 25/25 | 25/25 | 33/18 |
-| Soul oil | 40/10 | 10/48 | 25/25 | 25/25 | 25/25 | 10/40 | 25/25 |
+| Gold | 33/19 | 25/25 | 0/55 | 33/19 | 40/13 | 40/13 | 19/33 |
+| Silver | 23/28 | 33/19 | 18/33 | 25/25 | 40/13 | 48/6 | 25/25 |
+| Copper | 33/19 | 33/19 | 6/48 | 25/25 | 55/0 | 33/19 | 33/19 |
+| Pure Iron | 33/19 | 25/25 | 40/13 | 19/33 | 19/33 | 25/25 | 40/13 |
+| Cast Iron | 33/19 | 25/25 | 40/13 | 19/33 | 19/33 | 25/25 | 33/19 |
+| Wrought Iron | 33/19 | 25/25 | 48/6 | 19/33 | 19/33 | 25/25 | 33/19 |
+| Steel, tempered and hardened too | 20/32 | 25/25 | 48/6 | 13/40 | 33/19 | 25/25 | 33/19 |
+| Lead | 13/40 | 25/25 | 6/48 | null | 13/40 | 19/33 | 48/6 |
+| Bronze | 32/20 | 32/19 | 40/13 | 25/25 | 52/2 | 33/19 | 32/19 |
+| Brass | 29/22 | 30/21 | 13/40 | 19/33 | 47/7 | 30/21 | 35/17 |
+| Netherite and Cast Netherite | 40/13 | 25/25 | 55/0 | 13/40 | 26/24 | 19/33 | 32/19 |
+| Diamond | 18/33 | 13/40 | 48/6 | 6/48 | 25/25 | 25/25 | null |
+| Quartz | null | 25/25 | 26/24 | 19/33 | 37/15 | 25/25 | 19/33 |
+| Amethyst | 19/33 | 19/33 | 26/24 | 13/40 | 19/33 | 33/19 | 13/40 |
+| Emerald | 17/34 | 33/19 | 27/24 | 8/45 | 8/45 | 40/13 | 19/33 |
+| Echo shard | 13/40 | 25/25 | 26/24 | 13/40 | 25/25 | 6/48 | 19/33 |
+| Blaze rod | 55/0 | 25/25 | 26/24 | 40/13 | 33/19 | 25/25 | 35/17 |
+| Breeze rod | 18/33 | 25/25 | 27/24 | 55/0 | 33/19 | 25/25 | 35/17 |
+| Leather | 19/33 | 16/36 | 13/40 | 31/20 | 19/33 | 33/19 | 35/17 |
+| Wood | 39/13 | 33/19 | 33/19 | 33/19 | 25/25 | 40/13 | 35/16 |
+| Oak | 39/13 | 33/19 | 40/13 | 33/19 | 33/19 | 40/13 | 35/16 |
+| Spruce | 19/33 | 33/19 | 33/19 | 33/19 | 25/25 | 40/13 | 36/16 |
+| Birch | 33/19 | 33/19 | 33/19 | 33/19 | 25/25 | 40/13 | 36/16 |
+| Jungle | 39/13 | 33/19 | 33/19 | 33/19 | 25/25 | 40/13 | 34/17 |
+| Acacia | 33/19 | 33/19 | 33/19 | 33/19 | 25/25 | 40/13 | 35/17 |
+| Dark oak | 39/13 | 33/19 | 40/13 | 33/19 | 25/25 | 40/13 | 35/17 |
+| Mangrove | 39/13 | 40/13 | 33/19 | 33/19 | 25/25 | 40/13 | 31/20 |
+| Cherry | 39/13 | 33/19 | 33/19 | 40/13 | 25/25 | 40/13 | 33/19 |
+| Bamboo | 38/14 | 16/35 | 13/40 | 43/10 | 25/25 | 48/6 | 36/15 |
+| Wool | 38/14 | 17/34 | 26/24 | 40/13 | 6/48 | 33/19 | 36/15 |
+| Stone | 17/34 | 25/25 | 40/13 | 18/34 | 25/25 | null | 25/25 |
+| Bone | 25/25 | 25/25 | 33/19 | 25/25 | 25/25 | 13/40 | 48/6 |
+| Wither Bone | 25/25 | 25/25 | 33/19 | 25/25 | 25/25 | 6/48 | 55/0 |
+| Ender pearl | 17/35 | 25/25 | 26/24 | 40/13 | 25/25 | 25/25 | 6/48 |
+| Nether Star | 33/19 | 25/25 | 26/24 | 13/40 | 25/25 | 19/33 | 0/55 |
+| Slime | 25/25 | 48/6 | 6/48 | 13/40 | 25/25 | 25/25 | 35/17 |
+| Honey | 13/40 | 40/13 | 25/25 | 6/48 | 25/25 | 40/13 | 34/17 |
+| Prismarine | 17/35 | 48/6 | 33/19 | 15/37 | 25/25 | 25/25 | 25/25 |
+| Ice | 6/48 | 13/40 | 25/25 | 33/19 | 25/25 | 25/25 | 31/20 |
+| Blue ice | 0/55 | 13/40 | 25/25 | 40/13 | 25/25 | 25/25 | 31/20 |
+| Glowstone | 40/13 | 25/25 | 25/25 | 25/25 | 33/19 | 25/25 | 19/33 |
+| Redstone | 19/32 | 25/25 | 25/25 | 25/25 | 48/6 | 25/25 | 38/14 |
+| Lapis lazuli | 19/33 | 25/25 | 26/24 | 19/33 | 31/20 | 34/18 | 13/40 |
+| Sculk | 25/25 | 25/25 | 25/25 | 19/33 | 33/19 | 46/8 | 13/40 |
+| Sculk Shrieker | 25/25 | 25/25 | 25/25 | 19/33 | 33/19 | 55/0 | 13/40 |
+| Water | 6/48 | 55/0 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 |
+| Crude oil | 40/13 | 0/55 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 |
+| Heavy oil | 33/19 | 6/48 | 25/25 | 25/25 | 25/25 | 25/25 | 25/25 |
+| Creeper oil | 40/13 | 6/48 | 25/25 | 25/25 | 25/25 | 25/25 | 33/19 |
+| Soul oil | 40/13 | 6/48 | 25/25 | 25/25 | 25/25 | 13/40 | 25/25 |
 
 A pair a material has no set lean on takes one from its figures. Each side needs both of the figures named below, and a lean from figures stops at **75**. What speaks for the written side is weighed against what speaks for the mirror side.
 
@@ -181,7 +181,7 @@ A pair a material has no set lean on takes one from its figures. Each side needs
 
 A radioactive material's Moros pair takes its lean from figures toward Thelema alone, rising with its dose rate and density.
 
-An alloy or mixture takes its constituents' leans in proportion on a pair where it has no set lean and a constituent has one. Any remainder comes from its own figures.
+An alloy or mixture takes its constituents' leans in proportion on a pair where it has no set lean and a constituent has one. Any remainder comes from its own figures. A blend is null for a pair when more than half of it is made of materials null for that pair.
 
 ### Null materials
 
