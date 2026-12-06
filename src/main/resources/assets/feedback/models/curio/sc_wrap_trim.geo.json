@@ -1,0 +1,55 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.sc_wrap_trim",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": []
+    },
+    {
+     "name": "tail",
+     "parent": "body",
+     "pivot": [
+      1.5,
+      20.5,
+      -2.6
+     ],
+     "cubes": [
+      {
+       "origin": [
+        0.5,
+        15.5,
+        -2.63
+       ],
+       "size": [
+        2,
+        1,
+        0
+       ],
+       "uv": [
+        18,
+        51
+       ],
+       "texels": [
+        2,
+        1,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

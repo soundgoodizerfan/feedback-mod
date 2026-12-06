@@ -1,0 +1,76 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.pd_cage_trim",
+    "texture_width": 64,
+    "texture_height": 32
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": []
+    },
+    {
+     "name": "drop",
+     "parent": "body",
+     "pivot": [
+      0,
+      20.0,
+      -3.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1.8,
+        14.8,
+        -3.45
+       ],
+       "size": [
+        3.6,
+        0.5,
+        0
+       ],
+       "uv": [
+        0,
+        15
+       ],
+       "texels": [
+        4,
+        1,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -1.8,
+        19.8,
+        -3.45
+       ],
+       "size": [
+        3.6,
+        0.5,
+        0
+       ],
+       "uv": [
+        8,
+        15
+       ],
+       "texels": [
+        4,
+        1,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

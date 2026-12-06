@@ -62,7 +62,7 @@ final class ModularCurioRenderer implements ICurioRenderer {
         if (type == null)
             return;
         if (CurioGeo.draws(design.type())) {
-            CurioGeo.render(design, type, slot.entity(), m, pose, buffer, light, partialTicks);
+            CurioGeo.render(design, type, slot.entity(), m, pose, buffer, light, partialTicks, slot.index() % 2 == 0);
             return;
         }
         for (Box box : boxes(design, type, slot.index() % 2 == 0)) {
@@ -102,16 +102,6 @@ final class ModularCurioRenderer implements ICurioRenderer {
         // the arm box runs from x -1 (left) or -3 (right), four wide; wrist things clear a cuff by a pixel and a bit
         float ax = first ? -2.3f : -4.3f;
         switch (design.type().getPath()) {
-            case "waist_belt" -> {
-                float h = Math.max(0.8f, role.axis(main, "band_width") / 4f);
-                ring(out, Limb.BODY, key, -5f, 10.5f - h / 2f, -3.2f, 10f, h, 6.4f);
-                out.add(new Box(Limb.BODY, "K", -1.2f, 9.6f, -3.7f, 2.4f, 1.8f, 0.5f));
-                float tail = role.axis(main, "tail") / 8f;
-                if (tail > 0f || shape.equals("knotted_sash"))
-                    out.add(new Box(Limb.BODY, key, 2f, 11f, -3.5f, 1.2f, Math.max(2f, tail), 0.3f));
-                if (shape.equals("double_band"))
-                    ring(out, Limb.BODY, key, -5.1f, 8.2f, -3.3f, 10.2f, 0.8f, 6.6f);
-            }
             case "bracer" -> {
                 float h = shape.equals("cuff") ? 3f : role.axis(main, "bracer_length") / 3f;
                 float flare = role.axis(main, "flare") / 4f;
@@ -123,19 +113,6 @@ final class ModularCurioRenderer implements ICurioRenderer {
                 if (flare > 0f)
                     ring(out, arm, key, ax - flare, 9f - h, -3.2f - flare, 6.6f + 2 * flare, 0.8f, 6.4f + 2 * flare);
                 ring(out, arm, "T", ax - 0.1f, 8f, -3.3f, 6.8f, 0.6f, 6.6f);
-            }
-            case "scarf" -> {
-                float len = role.axis(main, "scarf_length") / 20f;
-                ring(out, Limb.BODY, key, -4.8f, -1f, -3.4f, 9.6f, 2f, 6.8f);
-                switch (shape) {
-                    case "neckerchief" -> out.add(new Box(Limb.BODY, key, -2f, 1f, -3.6f, 4f, 2.5f, 0.3f));
-                    case "long_scarf" -> out.add(new Box(Limb.BODY, key, 1f, 0f, 3.5f, 2.5f, len, 0.4f));
-                    case "fringed_scarf" -> {
-                        out.add(new Box(Limb.BODY, key, -3f, 1f, -3.6f, 2f, len / 2f, 0.3f));
-                        out.add(new Box(Limb.BODY, key, 1f, 1f, -3.6f, 2f, len / 2f, 0.3f));
-                    }
-                    default -> out.add(new Box(Limb.BODY, key, 0.5f, 1f, -3.6f, 2.2f, len / 3f, 0.3f));
-                }
             }
             case "spectacles" -> {
                 if (shape.equals("visor_band"))
@@ -156,22 +133,6 @@ final class ModularCurioRenderer implements ICurioRenderer {
                 float x = first ? 4.3f : -5.3f;
                 out.add(new Box(arm, key, x, 6.8f, -1.4f, 1f, 2.8f, 2.8f));
                 out.add(new Box(arm, "D", first ? 5.3f : -5.5f, 7.4f, -0.8f, 0.2f, 1.6f, 1.6f));
-            }
-            case "pendant" -> {
-                float drop = 3f;
-                var chain = type.roles().get("C");
-                ModularDesign.Part c = design.part("C");
-                if (chain != null && c != null)
-                    drop = chain.axis(c, "chain_length") / 15f;
-                if (shape.equals("torc"))
-                    ring(out, Limb.BODY, key, -4.7f, -0.6f, -3.3f, 9.4f, 0.9f, 6.6f);
-                else {
-                    out.add(new Box(Limb.BODY, "C", -2f, 0f, -3.45f, 0.4f, drop, 0.2f));
-                    out.add(new Box(Limb.BODY, "C", 1.6f, 0f, -3.45f, 0.4f, drop, 0.2f));
-                    float size = shape.equals("medallion") ? 3.2f : 2f;
-                    out.add(new Box(Limb.BODY, key, -size / 2f, drop - 0.2f, -3.6f, size, size, 0.4f));
-                }
-                stone(out, design, type, "G", Limb.BODY, 0f, (shape.equals("torc") ? 0f : drop + 0.8f), -3.9f);
             }
             case "circlet" -> {
                 float h = Math.max(0.6f, role.axis(main, "crown_height") / 3f);
@@ -228,12 +189,6 @@ final class ModularCurioRenderer implements ICurioRenderer {
                 for (int i = 0; i < beads.length; i++)
                     out.add(new Box(arm, beads[i], first ? 3.9f : -5.1f, 8f, -2.8f + i * 1.15f, 1.1f, 1.1f, 1.1f));
                 out.add(new Box(arm, key, ax + 2.8f, 8f, -3.5f, 1f, 1f, 0.5f));
-            }
-            case "charm" -> {
-                float size = 1f + role.axis(main, "stone_size") / 20f;
-                float x = first ? 3f : -3f;
-                out.add(new Box(Limb.BODY, "C", x, 10.5f, -3.5f, 0.3f, 2f, 0.2f));
-                out.add(new Box(Limb.BODY, key, x - size / 2f, 12.3f, -3.8f, size, shape.equals("fang") ? size * 1.8f : size, 0.6f));
             }
             case "head_ornament" -> {
                 float len = role.axis(main, "crest_length") / 2.5f;

@@ -57,6 +57,9 @@ final class CurioGeo {
     /** Body pieces grow by these about the middle of the torso when a chestplate is on, so they clear its shell (it reaches z 3.0, x 5.0). */
     private static final float OVER_CHEST_X = 1.2f, OVER_CHEST_Z = 1.4f;
 
+    /** Arm pieces grow this much about the middle of the arm when a chestplate is on, so they clear its sleeve. */
+    private static final float OVER_ARM_X = 1.3f, OVER_ARM_Z = 1.35f;
+
     /** The bone a hung piece swings from, named as in the geo file. */
     private static final String DRAPE = "drape";
 
@@ -66,9 +69,13 @@ final class CurioGeo {
     /** One bone moved by one axis of a part: {@code from} at the axis's least, {@code to} at its most. */
     private record Op(List<String> path, String role, String axis, String kind, int dim, float from, float to) {}
 
-    /** An extra of a type: the part it shows (and the slot of it, or empty for its main material), the main variants it is drawn for (empty: every one) and how it is placed. */
+    /**
+     * An extra of a type: the part it shows (and the slot of it, or empty for its main material), the variants it is drawn for
+     * (empty: every one; of the main part unless {@code variantOf} names another role), which of a pair of curios it is for
+     * ({@code side} 0 the first, 1 the second, -1 either) and how it is placed.
+     */
     private record Piece(String host, ModelPart root, List<ModelPart> bones, String role, String slot, List<String> variants, List<Op> ops, String around,
-            float radius, Fade fade, boolean translucent) {}
+            float radius, Fade fade, boolean translucent, String variantOf, int side) {}
 
     private record Fade(String role, String axis, float from, float to) {}
 
@@ -110,10 +117,9 @@ final class CurioGeo {
         try (Reader reader = rm.getResourceOrThrow(Feedback.id("models/curio/" + name + ".geo.json")).openAsReader()) {
             extra = GearGeo.parse(name, JsonParser.parseReader(reader).getAsJsonObject());
         }
-        String host = extra.hosts().containsKey("head") ? "head" : "body";
+        // an extra sits on one vanilla part: the first of its bones that is one
+        String host = extra.hosts().keySet().iterator().next();
         GearGeo.Node head = extra.hosts().get(host);
-        if (head == null)
-            throw new IllegalArgumentException("no head or body bone");
         MeshDefinition mesh = new MeshDefinition();
         head.addTo(mesh.getRoot(), host, false, extra);
         ModelPart root = LayerDefinition.create(mesh, GearGeo.SHEET_WIDTH, GearGeo.SHEET_HEIGHT).bakeRoot().getChild(host);
@@ -142,7 +148,9 @@ final class CurioGeo {
                 around == null ? 0f : around.get("radius").getAsFloat(),
                 fade == null ? null : new Fade(fade.get("of").getAsString(), fade.get("axis").getAsString(),
                         fade.get("from").getAsFloat(), fade.get("to").getAsFloat()),
-                entry.has("translucent") && entry.get("translucent").getAsBoolean());
+                entry.has("translucent") && entry.get("translucent").getAsBoolean(),
+                entry.has("variant_of") ? entry.get("variant_of").getAsString() : "",
+                !entry.has("side") ? -1 : entry.get("side").getAsString().equals("first") ? 0 : 1);
     }
 
     /** The child names leading from {@code from} down to the bone {@code name}, or null. */
@@ -167,34 +175,49 @@ final class CurioGeo {
     }
 
     static void render(ModularDesign design, ModularType type, LivingEntity wearer, HumanoidModel<?> model, PoseStack pose,
-            MultiBufferSource buffer, int light, float partialTick) {
+            MultiBufferSource buffer, int light, float partialTick, boolean first) {
         List<Piece> pieces = types.get(design.type().getPath());
         ModularDesign.Part main = design.part(type.primary());
         ModularType.Role primary = type.roles().get(type.primary());
         if (pieces == null || main == null || primary == null)
             return;
-        String shape = primary.variant(main).map(ModularType.Variant::name).filter(n -> !n.isEmpty())
-                .orElseGet(() -> primary.part().map(ModularType.Shaping::base).orElse(""));
         ResourceLocation sheet = Feedback.id("textures/models/curio/" + design.type().getPath() + ".png");
+        boolean chest = wearer.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof ArmorItem;
         float[] swing = null;
         for (Piece p : pieces) {
             ModularDesign.Part part = design.part(p.role());
-            if (part == null || !p.variants().isEmpty() && !p.variants().contains(shape))
+            if (part == null || p.side() >= 0 && p.side() != (first ? 0 : 1))
+                continue;
+            if (!p.variants().isEmpty() && !p.variants().contains(shapeOf(design, type, p.variantOf().isEmpty() ? type.primary() : p.variantOf())))
                 continue;
             pose.pushPose();
-            if (p.host().equals("head")) {
-                model.head.translateAndRotate(pose);
-                if (wearer.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof ArmorItem) {
-                    pose.translate(0f, HEAD_MIDDLE / 16f, 0f);
-                    pose.scale(OVER_HELMET, OVER_HELMET, OVER_HELMET);
-                    pose.translate(0f, -HEAD_MIDDLE / 16f, 0f);
+            switch (p.host()) {
+                case "head" -> {
+                    model.head.translateAndRotate(pose);
+                    if (wearer.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof ArmorItem) {
+                        pose.translate(0f, HEAD_MIDDLE / 16f, 0f);
+                        pose.scale(OVER_HELMET, OVER_HELMET, OVER_HELMET);
+                        pose.translate(0f, -HEAD_MIDDLE / 16f, 0f);
+                    }
                 }
-            } else {
-                model.body.translateAndRotate(pose);
-                if (wearer.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof ArmorItem)
-                    pose.scale(OVER_CHEST_X, 1f, OVER_CHEST_Z);
-                if (swing == null)
-                    swing = swing(wearer, partialTick);
+                case "right_arm", "left_arm" -> {
+                    boolean right = p.host().equals("right_arm");
+                    (right ? model.rightArm : model.leftArm).translateAndRotate(pose);
+                    if (chest) {
+                        // about the middle of the arm, 1 pixel off its pivot, so the grown piece still clears the sleeve
+                        float middle = (right ? -1f : 1f) / 16f;
+                        pose.translate(middle, 0f, 0f);
+                        pose.scale(OVER_ARM_X, 1f, OVER_ARM_Z);
+                        pose.translate(-middle, 0f, 0f);
+                    }
+                }
+                default -> {
+                    model.body.translateAndRotate(pose);
+                    if (chest)
+                        pose.scale(OVER_CHEST_X, 1f, OVER_CHEST_Z);
+                    if (swing == null)
+                        swing = swing(wearer, partialTick);
+                }
             }
             pose(p, design, type, swing);
             float alpha = p.fade() == null ? 1f
@@ -248,6 +271,16 @@ final class CurioGeo {
         if (Feedback.LOGGER.isDebugEnabled())
             Feedback.LOGGER.debug("Cloak swing x {} y {} z {}", out[0], out[1], out[2]);
         return out;
+    }
+
+    /** The name of the variant a role's part is, or the role's base shape with none chosen. */
+    private static String shapeOf(ModularDesign design, ModularType type, String key) {
+        ModularDesign.Part part = design.part(key);
+        ModularType.Role role = type.roles().get(key);
+        if (part == null || role == null)
+            return "";
+        return role.variant(part).map(ModularType.Variant::name).filter(n -> !n.isEmpty())
+                .orElseGet(() -> role.part().map(ModularType.Shaping::base).orElse(""));
     }
 
     /** Sets a piece's bones to where this design's axes put them; the baked parts are shared, so each is reset first. */
