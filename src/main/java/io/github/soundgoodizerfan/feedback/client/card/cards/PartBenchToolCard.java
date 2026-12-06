@@ -27,23 +27,33 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 /**
- * The Tool Table's tool card: one per modular type. Each role is a slot cycling through everything that fits it (a part of every
- * material for a shaped role, every item of a form it takes for stock), a short label and, for stock or a ranged role, a count chip
- * ({@code x1-5}). A role the type may go without is dimmed with an optional chip. The table has six slots and the roles may sit in any
- * of them, which the table chip says on hover; the cell chip says what plating gives. The build patterns of a type collapse into this one
- * card: a role present in only some patterns is optional here.
+ * The Tool Table's tool card: one per modular type. A role is a slot cycling through everything that fits it (a part of every material
+ * for a shaped role, every item of a form it takes for stock) with its name and, under the name, a chip: the count ({@code x1-5}) or
+ * the optional mark. At most {@link #MAX_SLOTS} roles take a slot, required ones first; an optional role has a slot (dimmed) only when the type has
+ * three or fewer of them, else the optional roles, and any required ones past the slots, are a scrolling list of names under the slots
+ * (the wheel scrolls it). The table has six slots and the roles may sit in any of them, which the table chip says on hover; the cell chip
+ * says what plating gives. The build patterns of a type collapse into this one card: a role present in only some patterns is optional here.
  * <p>
  * Built from the client's copy of the {@link ModularType}s and the material table, so a pack's own
  * type or material shows with no edit, and no item is named (philosophy 12).
+ *
+ * @param scroll the list's first visible line, held in a cell so the viewer can move it.
  */
-public record PartBenchToolCard(ResourceLocation type) implements CardView {
+public record PartBenchToolCard(ResourceLocation type, int[] scroll) implements CardView {
 
-    /** Rows of slots in a column; a type with more roles than this (a gun) takes a second column. */
-    private static final int ROWS = 8, COLUMN = 112, TOP = 14, ROW = 20;
+    public PartBenchToolCard(ResourceLocation type) {
+        this(type, new int[1]);
+    }
+
+    private static final int MAX_SLOTS = 6, COLUMN = 76, TOP = 14, ROW = 18, LIST_LINES = 3, LINE = 10, TEXT_W = 54;
+    private static final int WIDTH = 2 * COLUMN + 24, LIST_Y = TOP + ROW * (MAX_SLOTS / 2) + 4;
     private static final int TITLE_COLOUR = 0xFF3F3F3F, VALUE_COLOUR = 0xFF262626;
 
     /** One role as the card shows it: its least and most count over the patterns, and whether the type may go without it. */
     private record Row(String name, ModularType.Role role, int low, int high, boolean optional) {
+    }
+
+    private record Plan(List<Row> slots, List<Row> list) {
     }
 
     private static List<Row> rows(ModularType type) {
@@ -76,6 +86,20 @@ public record PartBenchToolCard(ResourceLocation type) implements CardView {
         return out;
     }
 
+    /** Which roles take a slot and which are named in the list. */
+    private static Plan plan(ModularType type) {
+        List<Row> required = new ArrayList<>(), optional = new ArrayList<>(), slots = new ArrayList<>(), list = new ArrayList<>();
+        for (Row r : rows(type))
+            (r.optional() ? optional : required).add(r);
+        for (Row r : required)
+            (slots.size() < MAX_SLOTS ? slots : list).add(r);
+        if (optional.size() <= 3 && slots.size() + optional.size() <= MAX_SLOTS)
+            slots.addAll(optional);
+        else
+            list.addAll(optional);
+        return new Plan(slots, list);
+    }
+
     /**
      * What fits a role, from the shared model: the standard part of every material for a shaped
      * role (every kind of head for a twin's), {@code count} items of each fitting stock for a raw one.
@@ -97,30 +121,17 @@ public record PartBenchToolCard(ResourceLocation type) implements CardView {
         return out;
     }
 
-    private int width(int rows) {
-        return rows > ROWS ? 2 * COLUMN + 26 : COLUMN + 38;
-    }
-
-    private int height(int rows) {
-        return TOP + ROW * Math.min(ROWS, Math.max(rows, 2)) + 2;
-    }
-
-    private int count() {
-        ModularType type = ModularTypes.known(this.type);
-        return type == null ? 0 : rows(type).size();
-    }
-
-    // The card is sized from its role count; the viewer asks for the size once the types are in.
-    public static final int WIDTH_PX = 250, HEIGHT_PX = 176;
+    /** Every tool card is this size, so JEI shows them in one frame. */
+    public static final int WIDTH_PX = WIDTH, HEIGHT_PX = LIST_Y + LIST_LINES * LINE + 1;
 
     @Override
     public int width() {
-        return width(count());
+        return WIDTH;
     }
 
     @Override
     public int height() {
-        return height(count());
+        return HEIGHT_PX;
     }
 
     @Override
@@ -128,12 +139,12 @@ public record PartBenchToolCard(ResourceLocation type) implements CardView {
         return Component.translatable("feedback.jei.tool_table_tool");
     }
 
-    private static int colX(int rows, int i) {
-        return 1 + (rows > ROWS ? i / ROWS * COLUMN : 0);
+    private static int colX(int i) {
+        return 1 + i % 2 * COLUMN;
     }
 
     private static int rowY(int i) {
-        return TOP + ROW * (i % ROWS);
+        return TOP + ROW * (i / 2);
     }
 
     @Override
@@ -143,18 +154,18 @@ public record PartBenchToolCard(ResourceLocation type) implements CardView {
         if (type == null)
             return builder.slots();
         Map<ResourceLocation, Material> materials = ClientMaterials.get();
-        List<Row> rows = rows(type);
+        List<Row> rows = plan(type).slots();
         for (int i = 0; i < rows.size(); i++) {
             Row r = rows.get(i);
-            builder.addInputSlot(colX(rows.size(), i), rowY(i)).setStandardSlotBackground()
+            builder.addInputSlot(colX(i), rowY(i)).setStandardSlotBackground()
                     .addItemStacks(stacks(r.role(), r.high(), materials))
                     .addTooltip(Component.translatable("modular.feedback.role." + r.role().name()).withStyle(net.minecraft.ChatFormatting.GOLD))
                     .addTooltip(Component.translatable("feedback.jei.tool_table_tool.fits").withStyle(net.minecraft.ChatFormatting.GRAY));
         }
-        var output = builder.addOutputSlot(width(rows.size()) - 25, 1).setOutputSlotBackground()
+        var output = builder.addOutputSlot(WIDTH - 18, 1).setStandardSlotBackground()
                 .addItemStack(new ItemStack(BuiltInRegistries.ITEM.get(this.type)));
         if (io.github.soundgoodizerfan.feedback.vehicle.micro.FineHosts.hostableType(this.type)) {
-            String fine = io.github.soundgoodizerfan.feedback.vehicle.micro.FineHosts.fineCounts(rows.stream()
+            String fine = io.github.soundgoodizerfan.feedback.vehicle.micro.FineHosts.fineCounts(rows(type).stream()
                     .collect(java.util.stream.Collectors.toMap(Row::name, Row::high, (a, b) -> a, LinkedHashMap::new))).entrySet().stream()
                     .map(r -> Component.translatable("modular.feedback.role." + type.roles().get(r.getKey()).name()).getString()
                             + (r.getValue() > 1 && !ToolDesigns.shaped(type.roles().get(r.getKey())) ? " x" + r.getValue() : ""))
@@ -164,22 +175,37 @@ public record PartBenchToolCard(ResourceLocation type) implements CardView {
         return builder.slots();
     }
 
-    private List<CardChip> chips(ModularType type) {
-        List<Row> rows = rows(type);
+    private static String count(ModularType type, Row r) {
+        return r.high() > 1 && (!ToolDesigns.shaped(r.role()) || type.ranged(r.name()))
+                ? "x" + (r.low() == r.high() ? String.valueOf(r.high()) : r.low() + "-" + r.high()) : "";
+    }
+
+    private static CardChip mark(ModularType type, Row r, int x, int y, String text) {
+        return r.optional()
+                ? CardChip.prefix(CardChip.Glyph.OPTIONAL, x, y, text, "", List.of(Component.translatable("feedback.jei.tool_table_tool.optional_chip")), List.of())
+                : CardChip.prefix(CardChip.Glyph.WEIGHT, x, y, text, "", List.of(Component.translatable("feedback.jei.tool_table_tool.count_chip")), List.of());
+    }
+
+    private int firstLine(Plan plan) {
+        return Math.max(0, Math.min(scroll[0], plan.list().size() - LIST_LINES));
+    }
+
+    private List<CardChip> chips(ModularType type, Plan plan) {
         List<CardChip> out = new ArrayList<>();
-        for (int i = 0; i < rows.size(); i++) {
-            Row r = rows.get(i);
-            int x = colX(rows.size(), i), y = rowY(i);
-            String count = r.high() > 1 && (!ToolDesigns.shaped(r.role()) || type.ranged(r.name()))
-                    ? "x" + (r.low() == r.high() ? String.valueOf(r.high()) : r.low() + "-" + r.high()) : "";
-            if (r.optional())
-                out.add(CardChip.prefix(CardChip.Glyph.OPTIONAL, x + 74, y + 4, count, "",
-                        List.of(Component.translatable("feedback.jei.tool_table_tool.optional_chip")), List.of()));
-            else if (!count.isEmpty())
-                out.add(CardChip.prefix(CardChip.Glyph.WEIGHT, x + 74, y + 4, count, "",
-                        List.of(Component.translatable("feedback.jei.tool_table_tool.count_chip")), List.of()));
+        for (int i = 0; i < plan.slots().size(); i++) {
+            Row r = plan.slots().get(i);
+            String count = count(type, r);
+            if (r.optional() || !count.isEmpty())
+                out.add(mark(type, r, colX(i) + 20, rowY(i) + 9, count));
         }
-        int cx = width(rows.size()) - 22;
+        int first = firstLine(plan);
+        for (int i = first; i < Math.min(plan.list().size(), first + LIST_LINES); i++) {
+            Row r = plan.list().get(i);
+            String count = count(type, r);
+            out.add(mark(type, r, 1, LIST_Y + (i - first) * LINE,
+                    Component.translatable("modular.feedback.role." + r.role().name()).getString() + (count.isEmpty() ? "" : " " + count)));
+        }
+        int cx = WIDTH - 14;
         boolean dish = type.family() == ModularType.Family.DISH;
         out.add(CardChip.icon(CardChip.Glyph.TABLE, cx, 22, List.of(Component.translatable(dish ? "feedback.jei.tool_table_tool.dish" : "feedback.jei.tool_table_tool.slots"))));
         if (!dish)
@@ -188,9 +214,24 @@ public record PartBenchToolCard(ResourceLocation type) implements CardView {
     }
 
     @Override
+    public int[] scrollArea() {
+        ModularType type = ModularTypes.known(this.type);
+        return type == null || plan(type).list().size() <= LIST_LINES ? null : new int[] {0, LIST_Y, WIDTH, LIST_LINES * LINE};
+    }
+
+    @Override
+    public boolean scrolled(int direction) {
+        ModularType type = ModularTypes.known(this.type);
+        if (type == null)
+            return false;
+        scroll[0] = Math.max(0, Math.min(plan(type).list().size() - LIST_LINES, scroll[0] + direction));
+        return true;
+    }
+
+    @Override
     public List<Component> tooltipAt(int mouseX, int mouseY) {
         ModularType type = ModularTypes.known(this.type);
-        return type == null ? List.of() : CardChip.hover(chips(type), mouseX, mouseY);
+        return type == null ? List.of() : CardChip.hover(chips(type, plan(type)), mouseX, mouseY);
     }
 
     @Override
@@ -199,15 +240,14 @@ public record PartBenchToolCard(ResourceLocation type) implements CardView {
         if (type == null)
             return;
         Font font = Minecraft.getInstance().font;
-        List<Row> rows = rows(type);
-        int w = width(rows.size());
+        Plan plan = plan(type);
         CardText.title(graphics, font, BuiltInRegistries.ITEM.get(this.type).getDescription().getString().toUpperCase(Locale.ROOT),
-                1, 1, w - 30, TITLE_COLOUR);
-        graphics.fill(1, 11, w - 28, 12, 0x40000000);
-        for (int i = 0; i < rows.size(); i++) {
-            Row r = rows.get(i);
-            int x = colX(rows.size(), i), y = rowY(i);
-            CardText.title(graphics, font, Component.translatable("modular.feedback.role." + r.role().name()).getString(), x + 22, y + 4, 50, VALUE_COLOUR);
+                1, 1, WIDTH - 22, TITLE_COLOUR);
+        graphics.fill(1, 11, WIDTH - 20, 12, 0x40000000);
+        for (int i = 0; i < plan.slots().size(); i++) {
+            Row r = plan.slots().get(i);
+            int x = colX(i), y = rowY(i);
+            CardText.title(graphics, font, Component.translatable("modular.feedback.role." + r.role().name()).getString(), x + 20, y + 1, TEXT_W, VALUE_COLOUR);
             if (r.optional()) {
                 graphics.pose().pushPose();
                 graphics.pose().translate(0f, 0f, 250f);
@@ -215,6 +255,16 @@ public record PartBenchToolCard(ResourceLocation type) implements CardView {
                 graphics.pose().popPose();
             }
         }
-        CardChip.drawAll(graphics, chips(type));
+        if (!plan.list().isEmpty()) {
+            graphics.fill(1, LIST_Y - 3, WIDTH - 20, LIST_Y - 2, 0x40000000);
+            int more = plan.list().size() - LIST_LINES;
+            if (more > 0) {
+                int track = LIST_LINES * LINE, thumb = Math.max(4, track * LIST_LINES / plan.list().size());
+                int at = LIST_Y + (track - thumb) * firstLine(plan) / more;
+                graphics.fill(WIDTH - 4, LIST_Y, WIDTH - 2, LIST_Y + track, 0xFFB5B5B5);
+                graphics.fill(WIDTH - 4, at, WIDTH - 2, at + thumb, 0xFF6B6B6B);
+            }
+        }
+        CardChip.drawAll(graphics, chips(type, plan));
     }
 }

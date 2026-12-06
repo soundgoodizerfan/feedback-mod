@@ -98,6 +98,26 @@ public class ViewCategory<V> implements IRecipeCategory<V> {
     }
 
     @Override
+    public void createRecipeExtras(mezz.jei.api.gui.widgets.IRecipeExtrasBuilder builder, V card, IFocusGroup focuses) {
+        CardView v = shown(card).view;
+        int[] area = v.scrollArea();
+        if (area == null)
+            return;
+        var rect = new net.minecraft.client.gui.navigation.ScreenRectangle(area[0], area[1], area[2], area[3]);
+        builder.addInputHandler(new mezz.jei.api.gui.inputs.IJeiInputHandler() {
+            @Override
+            public net.minecraft.client.gui.navigation.ScreenRectangle getArea() {
+                return rect;
+            }
+
+            @Override
+            public boolean handleMouseScrolled(double mouseX, double mouseY, double scrollDeltaX, double scrollDeltaY) {
+                return v.scrolled(scrollDeltaY > 0 ? -1 : 1);
+            }
+        });
+    }
+
+    @Override
     public java.util.List<Component> getTooltipStrings(V card, IRecipeSlotsView slots, double mouseX, double mouseY) {
         return shown(card).view.tooltipAt((int) mouseX, (int) mouseY);
     }

@@ -32,6 +32,16 @@ public interface CardView {
         return List.of();
     }
 
+    /** The area (x, y, width, height in card pixels) the wheel scrolls, or null when the card has nothing to scroll. */
+    default int[] scrollArea() {
+        return null;
+    }
+
+    /** Moves the scrolled area by {@code direction} lines (positive is down); true when it did. */
+    default boolean scrolled(int direction) {
+        return false;
+    }
+
     /** The card's own name, for a heading above it (the category title). */
     Component heading();
 
