@@ -65,7 +65,8 @@ public final class MachineKinds {
         shape("clamp", "RimRpm", 0.1f, "TearRpm", 0.1f, "FrameSu", 0.1f);
         shape("slip", "FrameSu", -0.08f);
         shape("slick", "Drag", -0.2f);
-        shape("stick", "Friction", 0.2f);
+        // Stick is slick's flip on the same figure: a sticking disc or rotor drags more where a slick one drags less; belts take Friction.
+        shape("stick", "Friction", 0.2f, "Drag", 0.2f);
         // Charge: a face that builds it holds more, a dielectric that stores it holds more, a conductor carries more.
         shape("build", "StoresEu", 0.2f, "Capacity", 0.2f, "AnodeEu", 0.2f);
         shape("capacitor", "StoresEu", 0.15f, "Capacity", 0.15f);
