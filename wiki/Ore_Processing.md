@@ -59,7 +59,7 @@ Sooty Soil bears no metal.
 
 ## Separating
 
-A separation sorts crushed ore or dust a unit at a time. A unit either reports to the concentrate (you get one Concentrate and one Tailings) or stays where it was to go round again, so a weak separator costs only extra passes. How often a unit reports depends on how different the ore is from its host rock in the property the separator reads, and crushed grains report less often than dust because some are still locked in rock. JEI's **Separation** card lists, per ore, the host rock, which separator suits it and its share a pass for crushed ore and for dust.
+A separation sorts crushed ore or dust a unit at a time. A unit either reports to the concentrate (you get one Concentrate and one Tailings) or stays where it was to go round again, so a weak separator costs only extra passes. How often a unit reports depends on how different the ore is from its host rock in the property the separator reads, and crushed grains report less often than dust because some are still locked in rock. JEI's **Ore separation** tab lists, per ore, the host rock and one row per method (wash, magnet, optical sorter) with its station and its share a pass for dust and for crushed ore.
 
 | Separator | Reads | Setup |
 | --- | --- | --- |

@@ -33,7 +33,7 @@ With [Jade](https://modrinth.com/mod/jade) you can see what is in the drum, how 
 
 ## Washing ore
 
-A drum holding water (a full bucket, 1000 mB, from a bucket on the block or a pipe at the fluid port) washes ore. Put crushed ore or dust in the input slots and turn the shaft: about every half second one unit is washed, and the water carries the lighter rock away from the heavier ore. A washed unit spills over the rim as one **Concentrate** and one **Tailings**; a unit the water cannot tell from its rock stays in the slot and goes round again, so nothing is lost. How well a wash works depends on how much denser the ore is than its host rock, which JEI's Separation card shows. See [Ore Processing](Ore_Processing.md#separating).
+A drum holding water (a full bucket, 1000 mB, from a bucket on the block or a pipe at the fluid port) washes ore. Put crushed ore or dust in the input slots and turn the shaft: about every half second one unit is washed, and the water carries the lighter rock away from the heavier ore. A washed unit spills over the rim as one **Concentrate** and one **Tailings**; a unit the water cannot tell from its rock stays in the slot and goes round again, so nothing is lost. How well a wash works depends on how much denser the ore is than its host rock, which JEI's **Ore separation** tab shows. See [Ore Processing](Ore_Processing.md#separating).
 
 ## Alloying with heat
 
