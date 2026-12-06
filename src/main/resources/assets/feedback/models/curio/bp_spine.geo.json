@@ -1,0 +1,118 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.bp_spine",
+    "texture_width": 64,
+    "texture_height": 32
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": []
+    },
+    {
+     "name": "slab",
+     "parent": "body",
+     "pivot": [
+      0,
+      18.0,
+      2.1
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1.5,
+        12.0,
+        2.1
+       ],
+       "size": [
+        3,
+        12,
+        1
+       ],
+       "uv": [
+        20,
+        0
+       ],
+       "texels": [
+        3,
+        12,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -3.5,
+        14.0,
+        2.1
+       ],
+       "size": [
+        7,
+        1,
+        1
+       ],
+       "uv": [
+        44,
+        26
+       ],
+       "texels": [
+        7,
+        1,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -3.5,
+        17.5,
+        2.1
+       ],
+       "size": [
+        7,
+        1,
+        1
+       ],
+       "uv": [
+        0,
+        29
+       ],
+       "texels": [
+        7,
+        1,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -3.5,
+        21.0,
+        2.1
+       ],
+       "size": [
+        7,
+        1,
+        1
+       ],
+       "uv": [
+        16,
+        29
+       ],
+       "texels": [
+        7,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

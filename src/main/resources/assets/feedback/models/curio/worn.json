@@ -1362,5 +1362,828 @@
     }
    ]
   }
+ ],
+ "back_plate": [
+  {
+   "extra": "bp_round",
+   "role": "P",
+   "variant": [
+    "round_slab"
+   ],
+   "bones": [
+    {
+     "bone": "slab",
+     "axis": "span",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.4
+    },
+    {
+     "bone": "slab",
+     "axis": "thickness",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.5,
+     "to": 2.8
+    }
+   ]
+  },
+  {
+   "extra": "bp_kite",
+   "role": "P",
+   "variant": [
+    "kite_slab"
+   ],
+   "bones": [
+    {
+     "bone": "slab",
+     "axis": "span",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.4
+    },
+    {
+     "bone": "slab",
+     "axis": "thickness",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.5,
+     "to": 2.8
+    }
+   ]
+  },
+  {
+   "extra": "bp_seg",
+   "role": "P",
+   "variant": [
+    "segmented_slab"
+   ],
+   "bones": [
+    {
+     "bone": "slab",
+     "axis": "span",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.4
+    },
+    {
+     "bone": "slab",
+     "axis": "thickness",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.5,
+     "to": 2.8
+    }
+   ]
+  },
+  {
+   "extra": "bp_spine",
+   "role": "P",
+   "variant": [
+    "spine_slab"
+   ],
+   "bones": [
+    {
+     "bone": "slab",
+     "axis": "span",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.4
+    },
+    {
+     "bone": "slab",
+     "axis": "thickness",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.5,
+     "to": 2.8
+    }
+   ]
+  },
+  {
+   "extra": "bp_harness",
+   "role": "H"
+  },
+  {
+   "extra": "bp_trim_round",
+   "role": "A",
+   "variant": [
+    "round_slab"
+   ],
+   "bones": [
+    {
+     "bone": "slab",
+     "axis": "span",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.4,
+     "of": "P"
+    },
+    {
+     "bone": "slab",
+     "axis": "thickness",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.5,
+     "to": 2.8,
+     "of": "P"
+    }
+   ]
+  },
+  {
+   "extra": "bp_trim_kite",
+   "role": "A",
+   "variant": [
+    "kite_slab"
+   ],
+   "bones": [
+    {
+     "bone": "slab",
+     "axis": "span",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.4,
+     "of": "P"
+    },
+    {
+     "bone": "slab",
+     "axis": "thickness",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.5,
+     "to": 2.8,
+     "of": "P"
+    }
+   ]
+  },
+  {
+   "extra": "bp_trim_spine",
+   "role": "A",
+   "variant": [
+    "spine_slab"
+   ],
+   "bones": [
+    {
+     "bone": "slab",
+     "axis": "span",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.4,
+     "of": "P"
+    },
+    {
+     "bone": "slab",
+     "axis": "thickness",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.5,
+     "to": 2.8,
+     "of": "P"
+    }
+   ]
+  },
+  {
+   "extra": "bp_trim_seg",
+   "role": "A",
+   "variant": [
+    "segmented_slab"
+   ],
+   "bones": [
+    {
+     "bone": "slab",
+     "axis": "span",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.4,
+     "of": "P"
+    },
+    {
+     "bone": "slab",
+     "axis": "thickness",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.5,
+     "to": 2.8,
+     "of": "P"
+    }
+   ]
+  }
+ ],
+ "quiver": [
+  {
+   "extra": "qv_tube",
+   "role": "C",
+   "variant": [
+    "back_tube"
+   ],
+   "bones": [
+    {
+     "bone": "grow",
+     "axis": "quiver_capacity",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.68,
+     "to": 1.8,
+     "of": "C"
+    },
+    {
+     "bone": "grow",
+     "axis": "quiver_capacity",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.68,
+     "to": 1.8,
+     "of": "C"
+    },
+    {
+     "bone": "grow",
+     "axis": "quiver_capacity",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.8,
+     "to": 1.4,
+     "of": "C"
+    }
+   ]
+  },
+  {
+   "extra": "qv_hip",
+   "role": "C",
+   "variant": [
+    "hip_bag"
+   ],
+   "bones": [
+    {
+     "bone": "grow",
+     "axis": "quiver_capacity",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.8,
+     "to": 1.5,
+     "of": "C"
+    },
+    {
+     "bone": "grow",
+     "axis": "quiver_capacity",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.8,
+     "to": 1.5,
+     "of": "C"
+    },
+    {
+     "bone": "grow",
+     "axis": "quiver_capacity",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.8,
+     "to": 1.5,
+     "of": "C"
+    }
+   ]
+  },
+  {
+   "extra": "qv_box",
+   "role": "C",
+   "variant": [
+    "bolt_box"
+   ],
+   "bones": [
+    {
+     "bone": "grow",
+     "axis": "quiver_capacity",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.8,
+     "to": 1.5,
+     "of": "C"
+    },
+    {
+     "bone": "grow",
+     "axis": "quiver_capacity",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.8,
+     "to": 1.5,
+     "of": "C"
+    },
+    {
+     "bone": "grow",
+     "axis": "quiver_capacity",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.8,
+     "to": 1.5,
+     "of": "C"
+    }
+   ]
+  },
+  {
+   "extra": "qv_sling",
+   "role": "T",
+   "variant": [
+    "back_tube"
+   ]
+  },
+  {
+   "extra": "qv_belt",
+   "role": "T",
+   "variant": [
+    "hip_bag"
+   ]
+  },
+  {
+   "extra": "qv_box_strap",
+   "role": "T",
+   "variant": [
+    "bolt_box"
+   ]
+  },
+  {
+   "extra": "qv_trim_tube",
+   "role": "A",
+   "variant": [
+    "back_tube"
+   ],
+   "bones": [
+    {
+     "bone": "grow",
+     "axis": "quiver_capacity",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.68,
+     "to": 1.8,
+     "of": "C"
+    },
+    {
+     "bone": "grow",
+     "axis": "quiver_capacity",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.68,
+     "to": 1.8,
+     "of": "C"
+    },
+    {
+     "bone": "grow",
+     "axis": "quiver_capacity",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.8,
+     "to": 1.4,
+     "of": "C"
+    }
+   ]
+  },
+  {
+   "extra": "qv_trim_hip",
+   "role": "A",
+   "variant": [
+    "hip_bag"
+   ],
+   "bones": [
+    {
+     "bone": "grow",
+     "axis": "quiver_capacity",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.8,
+     "to": 1.5,
+     "of": "C"
+    },
+    {
+     "bone": "grow",
+     "axis": "quiver_capacity",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.8,
+     "to": 1.5,
+     "of": "C"
+    },
+    {
+     "bone": "grow",
+     "axis": "quiver_capacity",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.8,
+     "to": 1.5,
+     "of": "C"
+    }
+   ]
+  },
+  {
+   "extra": "qv_trim_box",
+   "role": "A",
+   "variant": [
+    "bolt_box"
+   ],
+   "bones": [
+    {
+     "bone": "grow",
+     "axis": "quiver_capacity",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.8,
+     "to": 1.5,
+     "of": "C"
+    },
+    {
+     "bone": "grow",
+     "axis": "quiver_capacity",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.8,
+     "to": 1.5,
+     "of": "C"
+    },
+    {
+     "bone": "grow",
+     "axis": "quiver_capacity",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.8,
+     "to": 1.5,
+     "of": "C"
+    }
+   ]
+  }
+ ],
+ "back_ornament": [
+  {
+   "extra": "bo_pole",
+   "role": "F",
+   "variant": [
+    "banner_pole"
+   ],
+   "bones": [
+    {
+     "bone": "pole",
+     "axis": "ornament_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.67,
+     "to": 1.5
+    },
+    {
+     "bone": "top",
+     "axis": "span",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.67,
+     "to": 1.5
+    },
+    {
+     "bone": "top",
+     "axis": "ornament_length",
+     "op": "move",
+     "dim": 1,
+     "from": -6.3,
+     "to": 9.5
+    }
+   ]
+  },
+  {
+   "extra": "bo_banner",
+   "role": "C",
+   "variant": [
+    "banner_pole"
+   ],
+   "bones": [
+    {
+     "bone": "top",
+     "axis": "span",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.67,
+     "to": 1.5,
+     "of": "F"
+    },
+    {
+     "bone": "top",
+     "axis": "ornament_length",
+     "op": "move",
+     "dim": 1,
+     "from": -6.3,
+     "to": 9.5,
+     "of": "F"
+    }
+   ]
+  },
+  {
+   "extra": "bo_trim_pole",
+   "role": "A",
+   "variant": [
+    "banner_pole"
+   ],
+   "bones": [
+    {
+     "bone": "top",
+     "axis": "span",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.67,
+     "to": 1.5,
+     "of": "F"
+    },
+    {
+     "bone": "top",
+     "axis": "ornament_length",
+     "op": "move",
+     "dim": 1,
+     "from": -6.3,
+     "to": 9.5,
+     "of": "F"
+    }
+   ]
+  },
+  {
+   "extra": "bo_wing",
+   "role": "F",
+   "variant": [
+    "wing_frame"
+   ],
+   "bones": [
+    {
+     "bone": "wr",
+     "axis": "ornament_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.67,
+     "to": 1.5
+    },
+    {
+     "bone": "wr",
+     "axis": "span",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.67,
+     "to": 1.5
+    },
+    {
+     "bone": "wl",
+     "axis": "ornament_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.67,
+     "to": 1.5
+    },
+    {
+     "bone": "wl",
+     "axis": "span",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.67,
+     "to": 1.5
+    }
+   ]
+  },
+  {
+   "extra": "bo_wing_cover",
+   "role": "C",
+   "variant": [
+    "wing_frame"
+   ],
+   "bones": [
+    {
+     "bone": "wr",
+     "axis": "ornament_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.67,
+     "to": 1.5,
+     "of": "F"
+    },
+    {
+     "bone": "wr",
+     "axis": "span",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.67,
+     "to": 1.5,
+     "of": "F"
+    },
+    {
+     "bone": "wl",
+     "axis": "ornament_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.67,
+     "to": 1.5,
+     "of": "F"
+    },
+    {
+     "bone": "wl",
+     "axis": "span",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.67,
+     "to": 1.5,
+     "of": "F"
+    }
+   ]
+  },
+  {
+   "extra": "bo_wing_trim",
+   "role": "A",
+   "variant": [
+    "wing_frame"
+   ],
+   "bones": [
+    {
+     "bone": "wr",
+     "axis": "ornament_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.67,
+     "to": 1.5,
+     "of": "F"
+    },
+    {
+     "bone": "wr",
+     "axis": "span",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.67,
+     "to": 1.5,
+     "of": "F"
+    },
+    {
+     "bone": "wl",
+     "axis": "ornament_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.67,
+     "to": 1.5,
+     "of": "F"
+    },
+    {
+     "bone": "wl",
+     "axis": "span",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.67,
+     "to": 1.5,
+     "of": "F"
+    }
+   ]
+  },
+  {
+   "extra": "bo_tail",
+   "role": "F",
+   "variant": [
+    "tail"
+   ],
+   "bones": []
+  },
+  {
+   "extra": "bo_tail_cover",
+   "role": "C",
+   "variant": [
+    "tail"
+   ],
+   "bones": [
+    {
+     "bone": "t1",
+     "axis": "ornament_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.67,
+     "to": 1.5,
+     "of": "F"
+    },
+    {
+     "bone": "t1",
+     "axis": "span",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.67,
+     "to": 1.5,
+     "of": "F"
+    },
+    {
+     "bone": "t1",
+     "axis": "span",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.67,
+     "to": 1.5,
+     "of": "F"
+    }
+   ]
+  },
+  {
+   "extra": "bo_tail_trim",
+   "role": "A",
+   "variant": [
+    "tail"
+   ],
+   "bones": [
+    {
+     "bone": "t1",
+     "axis": "ornament_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.67,
+     "to": 1.5,
+     "of": "F"
+    },
+    {
+     "bone": "t1",
+     "axis": "span",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.67,
+     "to": 1.5,
+     "of": "F"
+    },
+    {
+     "bone": "t1",
+     "axis": "span",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.67,
+     "to": 1.5,
+     "of": "F"
+    }
+   ]
+  },
+  {
+   "extra": "bo_ring",
+   "role": "F",
+   "variant": [
+    "back_ring"
+   ],
+   "bones": [
+    {
+     "bone": "ring",
+     "axis": "span",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.67,
+     "to": 1.5
+    },
+    {
+     "bone": "ring",
+     "axis": "span",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.67,
+     "to": 1.5
+    }
+   ]
+  },
+  {
+   "extra": "bo_ring_cover",
+   "role": "C",
+   "variant": [
+    "back_ring"
+   ],
+   "bones": [
+    {
+     "bone": "ribbons",
+     "axis": "ornament_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.67,
+     "to": 1.5,
+     "of": "F"
+    }
+   ]
+  },
+  {
+   "extra": "bo_ring_trim",
+   "role": "A",
+   "variant": [
+    "back_ring"
+   ],
+   "bones": [
+    {
+     "bone": "ring",
+     "axis": "span",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.67,
+     "to": 1.5,
+     "of": "F"
+    },
+    {
+     "bone": "ring",
+     "axis": "span",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.67,
+     "to": 1.5,
+     "of": "F"
+    }
+   ]
+  }
  ]
 }

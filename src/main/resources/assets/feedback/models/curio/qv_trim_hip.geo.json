@@ -1,0 +1,76 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.qv_trim_hip",
+    "texture_width": 64,
+    "texture_height": 32
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": []
+    },
+    {
+     "name": "grow",
+     "parent": "body",
+     "pivot": [
+      2.5,
+      10.0,
+      2.1
+     ],
+     "cubes": [
+      {
+       "origin": [
+        0.0,
+        10.0,
+        5.13
+       ],
+       "size": [
+        5,
+        5,
+        0
+       ],
+       "uv": [
+        36,
+        20
+       ],
+       "texels": [
+        5,
+        5,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -0.2,
+        15.0,
+        5.430000000000001
+       ],
+       "size": [
+        5.4,
+        1,
+        0
+       ],
+       "uv": [
+        44,
+        25
+       ],
+       "texels": [
+        5,
+        1,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

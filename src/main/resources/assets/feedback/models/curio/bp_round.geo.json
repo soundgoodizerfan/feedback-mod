@@ -1,0 +1,55 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.bp_round",
+    "texture_width": 64,
+    "texture_height": 32
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": []
+    },
+    {
+     "name": "slab",
+     "parent": "body",
+     "pivot": [
+      0,
+      18.0,
+      2.1
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4.5,
+        13.0,
+        2.1
+       ],
+       "size": [
+        9,
+        9,
+        1
+       ],
+       "uv": [
+        0,
+        13
+       ],
+       "texels": [
+        9,
+        9,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
