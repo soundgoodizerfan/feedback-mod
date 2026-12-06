@@ -1,0 +1,55 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.bg_stone_second",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "right_arm",
+     "pivot": [
+      -5.0,
+      22.0,
+      0.0
+     ],
+     "cubes": []
+    },
+    {
+     "name": "stone",
+     "parent": "right_arm",
+     "pivot": [
+      -8.7,
+      14.200000000000001,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -9.299999999999999,
+        13.600000000000001,
+        -0.6
+       ],
+       "size": [
+        1.2,
+        1.2,
+        1.2
+       ],
+       "uv": [
+        52,
+        32
+       ],
+       "texels": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

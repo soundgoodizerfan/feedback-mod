@@ -1,0 +1,45 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.bs_clasp_second",
+    "texture_width": 64,
+    "texture_height": 32
+   },
+   "bones": [
+    {
+     "name": "right_arm",
+     "pivot": [
+      -5.0,
+      22.0,
+      0.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -6.8,
+        13.0,
+        2.1
+       ],
+       "size": [
+        1.6,
+        0.9,
+        0.5
+       ],
+       "uv": [
+        46,
+        0
+       ],
+       "texels": [
+        2,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

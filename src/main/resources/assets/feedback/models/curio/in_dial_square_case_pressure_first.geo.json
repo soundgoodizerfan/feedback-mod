@@ -1,0 +1,45 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.in_dial_square_case_pressure_first",
+    "texture_width": 64,
+    "texture_height": 32
+   },
+   "bones": [
+    {
+     "name": "left_arm",
+     "pivot": [
+      5.0,
+      22.0,
+      0.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        9.5,
+        12.899999999999999,
+        -1.5
+       ],
+       "size": [
+        0,
+        3,
+        3
+       ],
+       "uv": [
+        6,
+        26
+       ],
+       "texels": [
+        0,
+        3,
+        3
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.rg_twisted_ring_second",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "right_arm",
+     "pivot": [
+      -5.0,
+      22.0,
+      0.0
+     ],
+     "cubes": []
+    },
+    {
+     "name": "band",
+     "parent": "right_arm",
+     "pivot": [
+      -6.0,
+      12.0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8.15,
+        12.0,
+        -2.15
+       ],
+       "size": [
+        4.3,
+        2,
+        4.3
+       ],
+       "uv": [
+        16,
+        6
+       ],
+       "texels": [
+        4,
+        2,
+        4
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

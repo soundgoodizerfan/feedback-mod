@@ -1,0 +1,87 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.br_vamb_trim_second",
+    "texture_width": 64,
+    "texture_height": 128
+   },
+   "bones": [
+    {
+     "name": "right_arm",
+     "pivot": [
+      -5.0,
+      22.0,
+      0.0
+     ],
+     "cubes": []
+    },
+    {
+     "name": "len",
+     "parent": "right_arm",
+     "pivot": [
+      -6.0,
+      13.4,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8.6,
+        13.4,
+        -2.6
+       ],
+       "size": [
+        5.2,
+        0.5,
+        5.2
+       ],
+       "uv": [
+        0,
+        51
+       ],
+       "texels": [
+        5,
+        1,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "name": "mouth",
+     "parent": "len",
+     "pivot": [
+      -6.0,
+      19.4,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -9.1,
+        19.9,
+        -3.1
+       ],
+       "size": [
+        6.2,
+        0.5,
+        6.2
+       ],
+       "uv": [
+        0,
+        26
+       ],
+       "texels": [
+        6,
+        1,
+        6
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

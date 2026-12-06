@@ -1,0 +1,97 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.bg_open_bangle_first",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "left_arm",
+     "pivot": [
+      5.0,
+      22.0,
+      0.0
+     ],
+     "cubes": []
+    },
+    {
+     "name": "band",
+     "parent": "left_arm",
+     "pivot": [
+      6.0,
+      13.4,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        3.65,
+        13.4,
+        -2.2
+       ],
+       "size": [
+        4.7,
+        1.5,
+        0.5
+       ],
+       "uv": [
+        0,
+        32
+       ],
+       "texels": [
+        5,
+        2,
+        1
+       ]
+      },
+      {
+       "origin": [
+        3.65,
+        13.4,
+        1.7
+       ],
+       "size": [
+        4.7,
+        1.5,
+        0.5
+       ],
+       "uv": [
+        12,
+        32
+       ],
+       "texels": [
+        5,
+        2,
+        1
+       ]
+      },
+      {
+       "origin": [
+        3.55,
+        13.4,
+        0
+       ],
+       "size": [
+        0.5,
+        1.5,
+        4
+       ],
+       "uv": [
+        0,
+        26
+       ],
+       "texels": [
+        1,
+        2,
+        4
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
