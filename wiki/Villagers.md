@@ -192,4 +192,4 @@ The cartographer sells calibrated reference instruments: calipers, thermometer, 
 
 ## See also
 
-- The emerald has an info page in JEI about commissions, and JEI has a Village goods category listing what each profession sells (blueprint lines read "Blueprint: " and the design's name) and a Villagers buy category listing what they buy.
+- The emerald has an info page in JEI about commissions, and JEI has a Villager trade tab listing what each profession sells (blueprint lines read "Blueprint: " and the design's name) and what they buy.
