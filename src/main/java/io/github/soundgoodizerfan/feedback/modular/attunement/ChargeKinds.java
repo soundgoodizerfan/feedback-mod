@@ -89,7 +89,7 @@ public final class ChargeKinds {
      * Spends up to {@code amount} of charge from a Charge tool's meter, the weapon first and then whatever else {@code carrier} carries;
      * the charge actually taken. Piezo's motors run on it.
      */
-    static float draw(LivingEntity carrier, ItemStack first, float amount) {
+    public static float draw(LivingEntity carrier, ItemStack first, float amount) {
         float need = amount;
         java.util.List<ItemStack> stacks = new java.util.ArrayList<>();
         stacks.add(first);
@@ -108,6 +108,38 @@ public final class ChargeKinds {
                 break;
         }
         return amount - need;
+    }
+
+    /** The charge all the meters {@code carrier} carries hold together. */
+    public static float carried(LivingEntity carrier) {
+        float sum = carrier.getMainHandItem().isEmpty() ? 0f : stored(carrier.getMainHandItem());
+        if (carrier instanceof Player p) {
+            for (ItemStack s : p.getInventory().items)
+                if (!s.isEmpty() && s != p.getMainHandItem())
+                    sum += stored(s);
+            sum += stored(p.getOffhandItem());
+        }
+        return sum;
+    }
+
+    /** Puts up to {@code amount} onto the first meter {@code carrier} carries that has room; the charge that went on. */
+    public static float give(LivingEntity carrier, float amount) {
+        java.util.List<ItemStack> stacks = new java.util.ArrayList<>();
+        stacks.add(carrier.getMainHandItem());
+        if (carrier instanceof Player p) {
+            stacks.addAll(p.getInventory().items);
+            stacks.add(p.getOffhandItem());
+        }
+        for (ItemStack s : stacks) {
+            float cap = s.isEmpty() ? 0f : 2 * SAFE_PER_LEVEL * capacity(s, carrier);
+            float room = cap - stored(s);
+            if (room > 0f) {
+                float put = Math.min(room, amount);
+                s.set(FDataComponents.CHARGE_STORED.get(), stored(s) + put);
+                return put;
+            }
+        }
+        return 0f;
     }
 
     /** Add (or, negative, take) charge on a Charge tool's meter, held to its capacity; does nothing for a tool with no build. For Grudge. */

@@ -44,7 +44,7 @@ final class JewelStates {
     }
 
     /** The kinds. A guard is {@code guard_<tag>}; {@code adapt_<type>} is a guard against one damage type. */
-    static final String GOAD = "goad", FURY = "fury", CALM = "calm", ALOOF = "aloof", STAND = "stand", ROLL = "roll", SOFT = "soft", HOLDFAST = "holdfast", HOLD = "hold", YIELD = "yield", INTACT = "intact";
+    static final String GOAD = "goad", FURY = "fury", CALM = "calm", ALOOF = "aloof", ROD = "rod", STAND = "stand", ROLL = "roll", SOFT = "soft", HOLDFAST = "holdfast", HOLD = "hold", YIELD = "yield", INTACT = "intact";
 
     record State(long until, int level, int count) {
     }
@@ -84,6 +84,26 @@ final class JewelStates {
         Map<String, Long> m = MARKS.get(stack);
         Long until = m == null ? null : m.get(kind);
         return until != null && until >= clock;
+    }
+
+    private static final Map<LivingEntity, Float> LAST_AMOUNT = new WeakHashMap<>();
+    private static final Map<LivingEntity, Map<LivingEntity, Long>> HIT_BY = new WeakHashMap<>();
+
+    /** The size of the last blow {@code e} took, 0 if none. */
+    static float lastAmount(LivingEntity e) {
+        return LAST_AMOUNT.getOrDefault(e, 0f);
+    }
+
+    /** What struck {@code e} within {@code ticks}. */
+    static java.util.List<LivingEntity> struckBy(LivingEntity e, int ticks) {
+        Map<LivingEntity, Long> m = HIT_BY.get(e);
+        java.util.List<LivingEntity> out = new java.util.ArrayList<>();
+        if (m != null)
+            m.forEach((by, at) -> {
+                if (e.level().getGameTime() - at <= ticks && by.isAlive())
+                    out.add(by);
+            });
+        return out;
     }
 
     static ResourceKey<DamageType> last(LivingEntity e) {
@@ -137,6 +157,14 @@ final class JewelStates {
                 amount *= Math.max(0.1f, 1f - 0.15f * calm.level());
         }
         event.getSource().typeHolder().unwrapKey().ifPresent(k -> LAST.put(who, k));
+        if (get(who, ROD) != null && event.getSource().is(net.minecraft.world.damagesource.DamageTypes.LIGHTNING_BOLT)) {
+            io.github.soundgoodizerfan.feedback.modular.attunement.ChargeKinds.give(who, 8f);
+            event.setCanceled(true);
+            return;
+        }
+        LAST_AMOUNT.put(who, amount);
+        if (event.getSource().getEntity() instanceof LivingEntity by)
+            HIT_BY.computeIfAbsent(who, k -> new WeakHashMap<>()).put(by, who.level().getGameTime());
         event.setAmount(amount);
     }
 

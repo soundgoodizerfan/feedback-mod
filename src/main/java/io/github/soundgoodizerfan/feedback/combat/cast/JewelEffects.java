@@ -108,6 +108,7 @@ final class JewelEffects {
     static {
         TABLE.putAll(BASE);
         TABLE.putAll(JewelEarthAir.TABLE);
+        TABLE.putAll(JewelStorm.TABLE);
     }
 
     static boolean has(String effect, boolean mirror) {
