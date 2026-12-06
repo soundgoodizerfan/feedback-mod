@@ -1339,10 +1339,9 @@
   "feedback.jei.solid_at": "Solid at",
   "feedback.jei.amount": "Melt",
   "feedback.jei.reloading_press": "Reloading Press",
-  "feedback.jei.press.peak": "Peak pressure",
-  "feedback.jei.press.burn": "Burn rate",
-  "feedback.jei.press.charge": "Charge",
-  "feedback.jei.press.note": "Seats what is in it.",
+  "feedback.jei.press.peak": "Peak pressure of a nominal charge of this powder; the barrel must hold it.",
+  "feedback.jei.press.burn": "Burn rate: how fast this powder burns, which sets how the pressure builds along the barrel.",
+  "feedback.jei.press.charge": "Charge: %s of this powder is nominal and %s the most, at a bore of %s mm; a wider case takes more.",
   "feedback.jei.inputs": "Inputs",
   "feedback.jei.temperature": "Tu",
   "feedback.jei.reaction": "Reaction",
@@ -14167,5 +14166,12 @@
   "feedback.jei.anchor.lava": "Lava burns at %s Tu.",
   "feedback.jei.work.chip": "Work needed in total: each blow or pass adds its share until this is reached.",
   "feedback.jei.unit.wu": "Wu: work. A blow's work is its strength in St divided by the piece's hardness.",
-  "feedback.jei.unit.st": "St: strength of one blow or cut. It must beat the hardness: copper is about 4 St, iron about 8."
+  "feedback.jei.unit.st": "St: strength of one blow or cut. It must beat the hardness: copper is about 4 St, iron about 8.",
+  "feedback.jei.press.burn_unit": "per m: burn per metre of barrel.",
+  "feedback.jei.press.bore": "Bore the round is shown for. It fits a gun of the same bore.",
+  "feedback.jei.press.addition.0": "Optional: a core in the bullet.",
+  "feedback.jei.press.addition.1": "Optional: a payload the bullet carries.",
+  "feedback.jei.press.addition.2": "Optional: a fuse that sets a shell off.",
+  "feedback.jei.unit.pu": "Pu: pressure. Higher needs a stronger barrel and chamber.",
+  "feedback.jei.unit.mm": "mm: millimetres, the width of the bore."
 }
