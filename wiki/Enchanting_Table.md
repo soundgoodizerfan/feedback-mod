@@ -237,6 +237,10 @@ Effects that act on the world near a machine do so every 2 seconds or so. A mach
 
 A worn [Backpack](Backpack.md) reads attunements like armor, on its **shell**, **hard liner**, **strap**, **frame**, **hip belt** and **quick-release buckle**. Every effect that reads what you wear counts the pack too.
 
+## On a pendant, circlet or mask
+
+A worn [pendant](Accessories.md#pendant) takes attunements on its **stone**, a [circlet](Accessories.md#circlet) on its **stone** and a [mask](Accessories.md#mask) on its **shell**. They read the armor effects: the stone of a pendant acts as a lining or plate, and the stone of a circlet and the shell of a mask act as a helmet's face piece. Every armor effect that works on those parts works on them too, except Heat, Edge and Cling. Each effect acts at **half its level**, rounded up, so a single level still acts. A jewel whose material is [null](Materials.md#null-materials) for an element wards that element's spells at half the share of a piece of armor. Every effect that reads what you wear counts the jewels: oxygen seals, dowsing needles, written wards, Mend and the meal and bed effects that read your gear.
+
 ## On a food container
 
 A dish, soup, pie, bread, skewer or wrap takes an attunement on its container. It acts on the food inside, and most effects act when the food is eaten.

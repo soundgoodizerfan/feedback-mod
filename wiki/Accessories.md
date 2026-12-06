@@ -151,7 +151,7 @@ The fume cut does not add to a [Respirator](Respirator.md) with a working filter
 
 ## Mask
 
-A mask for the face. It cuts a little fire and freezing damage and gives no air.
+A mask for the face. It cuts a little fire and freezing damage and gives no air. An [attunement](Enchanting_Table.md#on-a-pendant-circlet-or-mask) on its shell acts on you at half its level.
 
 ```recipe
 feedback:mask
@@ -220,7 +220,7 @@ Worn on the wrist, the case sits on the outside of the wrist on its strap, as a 
 
 ## Pendant
 
-A stone in a setting, worn at the neck for its look.
+A stone in a setting, worn at the neck for its look. An [attunement](Enchanting_Table.md#on-a-pendant-circlet-or-mask) on its stone acts on you at half its level.
 
 ```recipe
 feedback:pendant
@@ -234,7 +234,7 @@ The pendant hangs on your chest. Chain length lets it down and stone size grows 
 
 ## Circlet
 
-A band round the head, worn for its look, with or without a helmet.
+A band round the head, worn for its look, with or without a helmet. An [attunement](Enchanting_Table.md#on-a-pendant-circlet-or-mask) on its stone acts on you at half its level.
 
 ```recipe
 feedback:circlet
