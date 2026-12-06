@@ -5,6 +5,7 @@ package io.github.soundgoodizerfan.feedback.client.card.cards;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 import io.github.soundgoodizerfan.feedback.client.card.CardChip;
 import io.github.soundgoodizerfan.feedback.client.card.CardFlow;
@@ -29,7 +30,7 @@ import net.minecraft.world.item.ItemStack;
  */
 public record GunOptionCard(GunOption option) implements CardView {
 
-    private static final int WIDTH = 168, HEIGHT = 58, ROW_Y = 14, CHIPS_Y = 38;
+    private static final int WIDTH = 168, HEIGHT = 70, ROW_Y = 14, CHIPS_Y = 38, PARAMS_X = 62;
     private static final int TITLE_COLOUR = 0xFF3F3F3F;
 
     public static final int WIDTH_PX = WIDTH, HEIGHT_PX = HEIGHT;
@@ -79,11 +80,23 @@ public record GunOptionCard(GunOption option) implements CardView {
         CardFlow flow = new CardFlow(1, CHIPS_Y, WIDTH);
         flow.add(CardChip.Glyph.DROP, Readout.number(option.metalMb()), "mB", Component.translatable("feedback.jei.gun_option.metal", Readout.number(option.metalMb())), "feedback.jei.unit.mb");
         flow.add(CardChip.Glyph.TABLE, option.slot(), "", Component.translatable("feedback.jei.gun_option.slot", option.slot()), null);
-        option.params().forEach((key, value) -> flow.add(CardChip.Glyph.GAUGE, key.replace('_', ' ') + " " + Readout.number(value), "",
-                Component.translatable("feedback.jei.gun_option.reads." + option.form()), null));
         if (!option.trait().isEmpty())
             flow.add(CardChip.Glyph.STAR, option.trait().replace('_', ' '), "", Component.translatable("feedback.jei.gun_option.trait", option.trait().replace('_', ' ')), null);
-        return flow.chips();
+        // The figures it sets: three at most on the card, the rest folded into one chip whose hover lists them all.
+        CardFlow figures = new CardFlow(PARAMS_X, CHIPS_Y, WIDTH);
+        List<Map.Entry<String, Float>> params = new ArrayList<>(option.params().entrySet());
+        Component reads = Component.translatable("feedback.jei.gun_option.reads." + option.form());
+        int shown = params.size() > 3 ? 2 : params.size();
+        for (int i = 0; i < shown; i++)
+            figures.add(CardChip.Glyph.GAUGE, params.get(i).getKey().replace('_', ' ') + " " + Readout.number(params.get(i).getValue()), "", reads, null);
+        if (params.size() > shown) {
+            List<Component> all = new ArrayList<>(List.of(reads));
+            params.forEach(e -> all.add(Component.literal(e.getKey().replace('_', ' ') + " " + Readout.number(e.getValue()))));
+            figures.add(CardChip.Glyph.GAUGE, "+" + (params.size() - shown), "", all, null);
+        }
+        List<CardChip> out = new ArrayList<>(flow.chips());
+        out.addAll(figures.chips());
+        return out;
     }
 
     @Override

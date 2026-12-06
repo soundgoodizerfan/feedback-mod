@@ -29,7 +29,7 @@ public record BrewingIngredientCard(ResourceLocation id, Material material) impl
 
 
 
-    private static final int WIDTH = 168, HEIGHT = 110, ROW_HEIGHT = 9;
+    private static final int WIDTH = 128, HEIGHT = 58, ROW_HEIGHT = 9, ROW_Y = 37;
 
     public static List<BrewingIngredientCard> cards(Map<ResourceLocation, Material> materials) {
         List<BrewingIngredientCard> out = new ArrayList<>();
@@ -71,9 +71,9 @@ public record BrewingIngredientCard(ResourceLocation id, Material material) impl
 
         builder.addInputSlot(WIDTH - 19, 1).setStandardSlotBackground().addItemStacks(card.material().shownStacks(card.id()));
         // Where it is stirred (the curve) and where it is cut (a longer curve).
-        builder.addSlot(CardSlot.Role.CATALYST, 1, 62).setStandardSlotBackground().addItemStack(new net.minecraft.world.item.ItemStack(io.github.soundgoodizerfan.feedback.registry.FItems.BREWING_STAND.get()))
+        builder.addSlot(CardSlot.Role.CATALYST, 26, ROW_Y).setStandardSlotBackground().addItemStack(new net.minecraft.world.item.ItemStack(io.github.soundgoodizerfan.feedback.registry.FItems.BREWING_STAND.get()))
                 .addTooltip(Component.translatable("feedback.jei.brewing_ingredient.stand"));
-        builder.addSlot(CardSlot.Role.CATALYST, 21, 62).setStandardSlotBackground().addItemStack(new net.minecraft.world.item.ItemStack(io.github.soundgoodizerfan.feedback.registry.FModular.PREP_TABLE_ITEM.get()))
+        builder.addSlot(CardSlot.Role.CATALYST, 46, ROW_Y).setStandardSlotBackground().addItemStack(new net.minecraft.world.item.ItemStack(io.github.soundgoodizerfan.feedback.registry.FModular.PREP_TABLE_ITEM.get()))
                 .addTooltip(Component.translatable("feedback.jei.brewing_ingredient.prep"));
         return builder.slots();
     }
@@ -82,7 +82,7 @@ public record BrewingIngredientCard(ResourceLocation id, Material material) impl
         Material.Potion plant = material.potion().orElseThrow();
         List<io.github.soundgoodizerfan.feedback.client.card.CardChip> out = new ArrayList<>();
         if (plant.pull().isPresent())
-            out.add(io.github.soundgoodizerfan.feedback.client.card.CardChip.icon(io.github.soundgoodizerfan.feedback.client.card.CardChip.Glyph.GAUGE, 1, 50,
+            out.add(io.github.soundgoodizerfan.feedback.client.card.CardChip.icon(io.github.soundgoodizerfan.feedback.client.card.CardChip.Glyph.GAUGE, 68, ROW_Y + 5,
                     List.of(Component.translatable("feedback.jei.brewing_ingredient.steadies." + (plant.pull().get().axisX() ? "x" : "y")))));
         return out;
     }
@@ -90,7 +90,7 @@ public record BrewingIngredientCard(ResourceLocation id, Material material) impl
     @Override
     public List<Component> tooltipAt(int mouseX, int mouseY) {
         Material.Potion plant = material.potion().orElseThrow();
-        if (mouseX >= 1 && mouseX <= 40 && mouseY >= 36 && mouseY <= 48)
+        if (mouseX >= 1 && mouseX <= 21 && mouseY >= ROW_Y - 1 && mouseY <= ROW_Y + 18)
             return List.of(Component.translatable("feedback.jei.brewing_ingredient.heading", Component.translatable("feedback.jei.heading." + point(plant.heading()))));
         return io.github.soundgoodizerfan.feedback.client.card.CardChip.hover(chips(), mouseX, mouseY);
     }
@@ -115,9 +115,9 @@ public record BrewingIngredientCard(ResourceLocation id, Material material) impl
         Font font = Minecraft.getInstance().font;
         graphics.drawString(font, Component.translatable("material." + card.id().getNamespace() + "." + card.id().getPath())
                 .getString().toUpperCase(Locale.ROOT), 1, 1, 0xFF3F3F3F, false);
-        graphics.fill(1, 22, WIDTH - 1, 23, 0x40000000);
+        graphics.fill(1, 20, WIDTH - 1, 21, 0x40000000);
         Material.Potion plant = card.material().potion().orElseThrow();
-        int y = 28;
+        int y = 25;
         graphics.drawString(font, Component.translatable("feedback.jei.brewing_ingredient.family"), 1, y, 0xFF7A7A7A, false);
         Component family = Component.translatable("compound.feedback." + plant.family());
         graphics.drawString(font, family, WIDTH - 1 - font.width(family), y, 0xFF262626, false);
@@ -125,7 +125,7 @@ public record BrewingIngredientCard(ResourceLocation id, Material material) impl
         if (dot >= 0)
             graphics.fill(WIDTH - 1 - font.width(family) - 8, y + 1, WIDTH - 1 - font.width(family) - 2, y + 7, 0xFF000000 | dot);
         // The heading as an arrow, and the chips and the slots that stir and cut.
-        arrow(graphics, 14, 42, plant.heading(), 9);
+        arrow(graphics, 11, ROW_Y + 9, plant.heading(), 8);
         io.github.soundgoodizerfan.feedback.client.card.CardChip.drawAll(graphics, chips());
     }
 }

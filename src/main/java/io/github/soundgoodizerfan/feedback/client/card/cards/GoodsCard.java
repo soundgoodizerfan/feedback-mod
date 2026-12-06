@@ -19,7 +19,7 @@ import net.minecraft.world.item.Items;
 public record GoodsCard(Good good) implements CardView {
 
 
-    private static final int WIDTH = 168, HEIGHT = 96;
+    private static final int WIDTH = 132, HEIGHT = 56;
     private static final int TITLE_COLOUR = 0xFF3F3F3F, LABEL_COLOUR = 0xFF7A7A7A, VALUE_COLOUR = 0xFF262626;
 
     private static Component seller(Good good) {
@@ -51,7 +51,9 @@ public record GoodsCard(Good good) implements CardView {
         CardLayout builder = new CardLayout();
 
         builder.addSlot(CardSlot.Role.INPUT, 1, 22).setStandardSlotBackground().addItemStack(new ItemStack(Items.EMERALD, good.price()));
-        builder.addOutputSlot(143, 22).setOutputSlotBackground().addItemStack(good.enchantedBook() ? new ItemStack(Items.ENCHANTED_BOOK) : good.stack());
+        var out = builder.addOutputSlot(WIDTH - 19, 22).setStandardSlotBackground().addItemStack(good.enchantedBook() ? new ItemStack(Items.ENCHANTED_BOOK) : good.stack());
+        if (good.enchantedBook())
+            out.addTooltip(Component.translatable("feedback.jei.goods.book"));
         return builder.slots();
     }
 
@@ -61,24 +63,21 @@ public record GoodsCard(Good good) implements CardView {
         Font font = Minecraft.getInstance().font;
         CardText.title(graphics, font, seller(good).getString().toUpperCase(Locale.ROOT), 1, 1, WIDTH - 2, TITLE_COLOUR);
         io.github.soundgoodizerfan.feedback.client.card.CardChip.drawAll(graphics, chips());
-        if (good.enchantedBook())
-            CardText.wrap(graphics, font, Component.translatable("feedback.jei.goods.book"), 24, 60, 115, LABEL_COLOUR);
     }
 
     /** Level as star chip, stock a day as a clock chip, standing needed as a lock chip, the blueprint as a blueprint chip. */
     private List<io.github.soundgoodizerfan.feedback.client.card.CardChip> chips() {
-        List<io.github.soundgoodizerfan.feedback.client.card.CardChip> out = new java.util.ArrayList<>();
-        out.add(io.github.soundgoodizerfan.feedback.client.card.CardChip.prefix(io.github.soundgoodizerfan.feedback.client.card.CardChip.Glyph.STAR, 30, 14,
-                String.valueOf(good.level()), "", List.of(Component.translatable("feedback.jei.goods.level", good.level())), List.of()));
-        out.add(io.github.soundgoodizerfan.feedback.client.card.CardChip.prefix(io.github.soundgoodizerfan.feedback.client.card.CardChip.Glyph.CLOCK, 30, 26,
-                String.valueOf(good.stock()), "a day", List.of(Component.translatable("feedback.jei.goods.stock", good.stock())), List.of()));
+        var flow = new io.github.soundgoodizerfan.feedback.client.card.CardFlow(24, 14, WIDTH).rows(4);
+        flow.add(io.github.soundgoodizerfan.feedback.client.card.CardChip.Glyph.STAR,String.valueOf(good.level()), "",
+                Component.translatable("feedback.jei.goods.level", good.level()), null);
+        flow.add(io.github.soundgoodizerfan.feedback.client.card.CardChip.Glyph.CLOCK, String.valueOf(good.stock()), "a day",
+                Component.translatable("feedback.jei.goods.stock", good.stock()), null);
         if (good.standing() > 0)
-            out.add(io.github.soundgoodizerfan.feedback.client.card.CardChip.prefix(io.github.soundgoodizerfan.feedback.client.card.CardChip.Glyph.LOCK, 30, 38,
-                    String.valueOf(good.standing()), "", List.of(Component.translatable("feedback.jei.goods.standing", good.standing())), List.of()));
-        good.blueprint().ifPresent(b -> out.add(io.github.soundgoodizerfan.feedback.client.card.CardChip.prefix(
-                io.github.soundgoodizerfan.feedback.client.card.CardChip.Glyph.BLUEPRINT, 30, 50,
-                b.getPath().replace('_', ' '), "", List.of(Component.translatable("feedback.jei.goods.blueprint", b.getPath().replace('_', ' '))), List.of())));
-        return out;
+            flow.add(io.github.soundgoodizerfan.feedback.client.card.CardChip.Glyph.LOCK, String.valueOf(good.standing()), "",
+                    Component.translatable("feedback.jei.goods.standing", good.standing()), null);
+        good.blueprint().ifPresent(b -> flow.add(io.github.soundgoodizerfan.feedback.client.card.CardChip.Glyph.BLUEPRINT, b.getPath().replace('_', ' '), "",
+                Component.translatable("feedback.jei.goods.blueprint", b.getPath().replace('_', ' ')), null));
+        return flow.chips();
     }
 
     @Override
