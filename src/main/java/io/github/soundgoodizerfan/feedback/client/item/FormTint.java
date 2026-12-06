@@ -201,11 +201,6 @@ public final class FormTint {
             MadeOf made = stack.get(FDataComponents.MADE_OF.get());
             return layer == 0 && made != null ? 0xFF000000 | MaterialColors.of(made.material()) : 0xFFFFFFFF;
         }, FItems.CABLE.get(), FItems.FENCE.get(), FItems.XP_WIRE.get(), FItems.LEVITATION_PLATE.get(), FItems.LEVITATION_SLEEVE.get(), FItems.COUPLING_SLEEVE.get(), FItems.PYRO_PLATE.get());
-        // The deflector bracer: its shell's metal, on the shared plate sprite (placeholder art).
-        event.register((stack, layer) -> {
-            var gear = stack.get(FDataComponents.GEAR.get());
-            return layer == 0 && gear != null ? 0xFF000000 | MaterialColors.of(gear.shell()) : 0xFFFFFFFF;
-        }, FItems.DEFLECTOR_BRACER.get());
     }
 
     @SubscribeEvent

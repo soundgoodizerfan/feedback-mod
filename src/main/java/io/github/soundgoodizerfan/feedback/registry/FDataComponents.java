@@ -595,13 +595,6 @@ public class FDataComponents {
                     .networkSynchronized(net.minecraft.core.BlockPos.STREAM_CODEC)
                     .build());
 
-    /** What a piece of combat gear is made of and what that made of it -- see {@code combat/gear/GearStats}. */
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.combat.gear.GearStats>> GEAR =
-            COMPONENTS.register("gear", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.combat.gear.GearStats>builder()
-                    .persistent(io.github.soundgoodizerfan.feedback.combat.gear.GearStats.CODEC)
-                    .networkSynchronized(io.github.soundgoodizerfan.feedback.combat.gear.GearStats.STREAM_CODEC)
-                    .build());
-
     /** Technique ids a worn curio grants; queried through {@code CombatGear.grants}. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<java.util.List<net.minecraft.resources.ResourceLocation>>> GRANTS =
             COMPONENTS.register("grants", () -> DataComponentType.<java.util.List<net.minecraft.resources.ResourceLocation>>builder()

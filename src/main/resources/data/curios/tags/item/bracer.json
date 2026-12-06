@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "feedback:deflector_bracer",
     "feedback:bracer"
   ]
 }

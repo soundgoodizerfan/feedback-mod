@@ -137,18 +137,6 @@ public class FItems {
                     new io.github.soundgoodizerfan.feedback.item.Tongs(Feedback.id("wrought_iron"), Feedback.id("wood")))),
                     new Item.Properties());
 
-    /** The deflector bracer: not yet a modular bracer shell (it waits on the attunement element pairs). Worn in the Curios bracer slot. */
-    public static final DeferredItem<io.github.soundgoodizerfan.feedback.combat.gear.GearItem>
-            DEFLECTOR_BRACER = ITEMS.registerItem("deflector_bracer",
-                    props -> new io.github.soundgoodizerfan.feedback.combat.gear.GearItem(props.durability(400)
-                            // The shell decides whether it deflects (attunement capacity); a bare /give is a leather-strapped shell of tempered steel, which holds
-                            // magic and so turns none: the recipe's own stats name the shell that does.
-                            .component(FDataComponents.GEAR.get(), new io.github.soundgoodizerfan.feedback.combat.gear.GearStats(
-                                    Feedback.id("tempered_steel"), Feedback.id("leather"), 0f, 0.2f))
-                            .component(FDataComponents.GRANTS.get(), java.util.List.of(
-                                    io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning.MAGIC_DEFLECT))),
-                    new Item.Properties());
-
     /**
      * The slice's first instrument. Registered here with the blocks rather than off in a tools
      * section, because §7 insists an instrument is a yield technology and not a tier -- it sits

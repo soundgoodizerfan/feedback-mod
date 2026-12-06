@@ -4061,6 +4061,186 @@
      "of": "S"
     }
    ]
+  },
+  {
+   "extra": "br_deflect_first",
+   "role": "S",
+   "variant": [
+    "deflector"
+   ],
+   "side": "first",
+   "bones": [
+    {
+     "bone": "len",
+     "axis": "bracer_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6
+    },
+    {
+     "bone": "mouth",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.9,
+     "to": 1.15
+    },
+    {
+     "bone": "mouth",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.9,
+     "to": 1.15
+    }
+   ]
+  },
+  {
+   "extra": "br_deflect_second",
+   "role": "S",
+   "variant": [
+    "deflector"
+   ],
+   "side": "second",
+   "bones": [
+    {
+     "bone": "len",
+     "axis": "bracer_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6
+    },
+    {
+     "bone": "mouth",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.9,
+     "to": 1.15
+    },
+    {
+     "bone": "mouth",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.9,
+     "to": 1.15
+    }
+   ]
+  },
+  {
+   "extra": "br_deflect_strap_first",
+   "role": "T",
+   "variant": [
+    "deflector"
+   ],
+   "side": "first",
+   "bones": [
+    {
+     "bone": "len",
+     "axis": "bracer_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6,
+     "of": "S"
+    }
+   ]
+  },
+  {
+   "extra": "br_deflect_strap_second",
+   "role": "T",
+   "variant": [
+    "deflector"
+   ],
+   "side": "second",
+   "bones": [
+    {
+     "bone": "len",
+     "axis": "bracer_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6,
+     "of": "S"
+    }
+   ]
+  },
+  {
+   "extra": "br_deflect_accent_first",
+   "role": "A",
+   "variant": [
+    "deflector"
+   ],
+   "side": "first",
+   "bones": [
+    {
+     "bone": "len",
+     "axis": "bracer_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6,
+     "of": "S"
+    },
+    {
+     "bone": "mouth",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.9,
+     "to": 1.15,
+     "of": "S"
+    },
+    {
+     "bone": "mouth",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.9,
+     "to": 1.15,
+     "of": "S"
+    }
+   ]
+  },
+  {
+   "extra": "br_deflect_accent_second",
+   "role": "A",
+   "variant": [
+    "deflector"
+   ],
+   "side": "second",
+   "bones": [
+    {
+     "bone": "len",
+     "axis": "bracer_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6,
+     "of": "S"
+    },
+    {
+     "bone": "mouth",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.9,
+     "to": 1.15,
+     "of": "S"
+    },
+    {
+     "bone": "mouth",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.9,
+     "to": 1.15,
+     "of": "S"
+    }
+   ]
   }
  ],
  "instrument": [

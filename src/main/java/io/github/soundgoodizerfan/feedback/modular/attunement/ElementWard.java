@@ -41,6 +41,22 @@ public final class ElementWard {
 
     private static final TagKey<DamageType> MUNDANE = TagKey.create(Registries.DAMAGE_TYPE, Feedback.id("element/mundane"));
 
+    /**
+     * The element side a magic damage source belongs to: its tagged side, Thelema (Moros' mirror) when magic carries no element tag,
+     * empty for the mundane fire, frost and lightning of the plain world.
+     */
+    public static java.util.Optional<io.github.soundgoodizerfan.feedback.weapon.spell.SpellSide> sideOf(net.minecraft.world.damagesource.DamageSource source) {
+        if (source.is(MUNDANE))
+            return java.util.Optional.empty();
+        for (AttunementElement element : AttunementElement.values())
+            for (boolean mirror : new boolean[] {false, true})
+                if (source.is(tag(element, mirror)))
+                    return java.util.Optional.of(new io.github.soundgoodizerfan.feedback.weapon.spell.SpellSide(element, mirror,
+                            io.github.soundgoodizerfan.feedback.weapon.spell.SpellSide.Source.ANY));
+        return java.util.Optional.of(new io.github.soundgoodizerfan.feedback.weapon.spell.SpellSide(AttunementElement.MOROS, true,
+                io.github.soundgoodizerfan.feedback.weapon.spell.SpellSide.Source.ANY));
+    }
+
     @SubscribeEvent
     public static void onIncoming(LivingIncomingDamageEvent event) {
         LivingEntity wearer = event.getEntity();

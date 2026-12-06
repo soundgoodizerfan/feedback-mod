@@ -2384,20 +2384,6 @@
         "aspect": "thaumaturge:machina"
       }
     ],
-    "feedback:deflector_bracer": [
-      {
-        "amount": 4,
-        "aspect": "thaumaturge:instrumentum"
-      },
-      {
-        "amount": 1,
-        "aspect": "thaumaturge:fabrico"
-      },
-      {
-        "amount": 1,
-        "aspect": "thaumaturge:metallum"
-      }
-    ],
     "feedback:depot": [
       {
         "amount": 4,

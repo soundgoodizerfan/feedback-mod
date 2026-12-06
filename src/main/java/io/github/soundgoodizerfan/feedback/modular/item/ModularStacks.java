@@ -443,8 +443,14 @@ public final class ModularStacks {
 
     /** The techniques the relic parts in a curio grant. */
     private static void grants(ItemStack stack, ModularDesign design) {
-        List<ResourceLocation> out = design.parts().stream().map(p -> MaterialTable.get().materials().get(p.material()))
-                .filter(java.util.Objects::nonNull).flatMap(m -> m.relic().stream()).flatMap(r -> r.grants().stream()).distinct().toList();
+        List<ResourceLocation> out = new ArrayList<>(design.parts().stream().map(p -> MaterialTable.get().materials().get(p.material()))
+                .filter(java.util.Objects::nonNull).flatMap(m -> m.relic().stream()).flatMap(r -> r.grants().stream()).distinct().toList());
+        // a shell shaped as a deflector turns spells, whatever it is made of
+        ModularType type = ModularTypes.known(design.type());
+        ModularDesign.Part main = type == null ? null : design.part(type.primary());
+        if (main != null && type.roles().get(type.primary()).variant(main).map(v -> v.params().getOrDefault("deflect", 0f) > 0f).orElse(false)
+                && !out.contains(io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning.MAGIC_DEFLECT))
+            out.add(io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning.MAGIC_DEFLECT);
         if (out.isEmpty())
             stack.remove(FDataComponents.GRANTS.get());
         else

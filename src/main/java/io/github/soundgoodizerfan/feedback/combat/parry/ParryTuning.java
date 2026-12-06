@@ -88,12 +88,6 @@ public final class ParryTuning {
     /** The deflector's window ticks and recovery (a bare arm, so the shell decides how long it holds) and the half-angle of its cone. */
     public static final int DEFLECT_WINDOW_MAX = 8, DEFLECT_RECOVERY = 24;
     public static final float DEFLECT_CONE_DEG = 80f;
-    /**
-     * A shell's attunement capacity summed over all fourteen sides of the seven elements, at and above which magic takes hold of it and it
-     * deflects nothing; at {@code DEFLECT_CAPACITY_FULL} or less it gives the whole window. Capacity is how much magic a material lets form in it ({@code AttunementField.capacity}); a shell where none can
-     * form turns a spell, and the window falls off linearly with the capacity it does hold.
-     */
-    public static final int DEFLECT_CAPACITY_FULL = 250, DEFLECT_CAPACITY_CEILING = 400;
     /** Wear per deflected spell: the blow's damage times this, on top of {@link #WEAR_CLEAN} (a spell that cannot be turned, a beam, wears more). */
     public static final int DEFLECT_WEAR_PER_DAMAGE = 3;
 

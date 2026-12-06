@@ -20,8 +20,7 @@
   "rewards": {
     "recipes": [
       "feedback:grapple",
-      "feedback:whiplash",
-      "feedback:deflector_bracer"
+      "feedback:whiplash"
     ]
   }
 }
