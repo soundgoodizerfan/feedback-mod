@@ -130,7 +130,8 @@ public record ResearchCard(School school, int volume, ResourceLocation effect, S
                 : Component.translatable(card.school().itemKey(card.volume())).getString();
         CardText.title(graphics, font, title, 1, 1, WIDTH - 2, TITLE_COLOUR);
         int lastX = card.app() != null || card.reagent() ? 51 : card.school() != null && card.volume() > 1 ? 21 : 1;
-        CardText.arrow(graphics, lastX + 20, 26, 141 - (lastX + 20) - 2);
+        int from = lastX + (card.school() != null && card.volume() > 1 ? 30 : 20);
+        CardText.arrow(graphics, from, 26, 141 - from - 2);
         CardChip.drawAll(graphics, chips());
     }
 

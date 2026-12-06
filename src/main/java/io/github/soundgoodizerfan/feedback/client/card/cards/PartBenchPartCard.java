@@ -135,7 +135,7 @@ public record PartBenchPartCard(PartBenchShaping.Option option) implements CardV
                 }
         }
         if (option.forged())
-            out.add(CardChip.icon(CardChip.Glyph.ANVIL, 24, STOCK_Y + 4, List.of(Component.translatable("feedback.jei.tool_table_part.forged"))));
+            out.add(CardChip.icon(CardChip.Glyph.ANVIL, 29, STOCK_Y + 4, List.of(Component.translatable("feedback.jei.tool_table_part.forged"))));
         return out;
     }
 
