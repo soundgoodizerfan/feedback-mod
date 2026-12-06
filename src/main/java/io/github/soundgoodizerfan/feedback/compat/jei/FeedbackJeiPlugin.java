@@ -288,7 +288,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         registration.addRecipes(MixtureCategory.TYPE, ClientTable.MIXTURES.get());
         registration.addRecipes(GoodsCategory.TYPE, ClientTable.GOODS.get());
         registration.addRecipes(GunOptionCategory.TYPE, ClientTable.GUN_OPTIONS.get());
-        registration.addRecipes(GunBlueprintPoolCategory.TYPE, ClientTable.GUN_BLUEPRINTS.get());
+        registration.addRecipes(GunBlueprintPoolCategory.TYPE, io.github.soundgoodizerfan.feedback.client.card.cards.GunBlueprintPoolCard.cards(ClientTable.GUN_BLUEPRINTS.get()));
         registration.addRecipes(BuysCategory.TYPE, ClientTable.BUYS.get());
         registration.addRecipes(ResearchCategory.TYPE, ResearchCard.cards(ClientTable.RESEARCH.get(),
                 io.github.soundgoodizerfan.feedback.modular.attunement.Attunements.get().effects()));

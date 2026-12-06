@@ -15,11 +15,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
 /** JEI's side of the gun_blueprint_pool cards; GunBlueprintPoolCard holds their slots and drawing, shared with the in-game guide. */
-public class GunBlueprintPoolCategory extends ViewCategory<GunBlueprintPool.Listing> {
+public class GunBlueprintPoolCategory extends ViewCategory<GunBlueprintPoolCard> {
 
-    static final RecipeType<GunBlueprintPool.Listing> TYPE = RecipeType.create("feedback", "gun_blueprint_pool", GunBlueprintPool.Listing.class);
+    static final RecipeType<GunBlueprintPoolCard> TYPE = RecipeType.create("feedback", "gun_blueprint_pool", GunBlueprintPoolCard.class);
 
     public GunBlueprintPoolCategory(IGuiHelper guiHelper) {
-        super(TYPE, Component.translatable("feedback.jei.gun_blueprint_pool"), guiHelper.createDrawableItemStack(new ItemStack(FModular.BLUEPRINT.get())), GunBlueprintPoolCard.WIDTH_PX, GunBlueprintPoolCard.HEIGHT_PX, GunBlueprintPoolCard::new);
+        super(TYPE, Component.translatable("feedback.jei.gun_blueprint_pool"), guiHelper.createDrawableItemStack(new ItemStack(FModular.BLUEPRINT.get())), GunBlueprintPoolCard.WIDTH_PX, GunBlueprintPoolCard.HEIGHT_PX, c -> c);
     }
 }
