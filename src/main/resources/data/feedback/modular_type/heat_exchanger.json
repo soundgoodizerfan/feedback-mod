@@ -20,6 +20,7 @@
       "forms": [
         "exchanger_core"
       ],
+      "traits": ["structural"],
       "litres": 0.5,
       "layer": 0,
       "axes": {

@@ -31,6 +31,7 @@
       "forms": [
         "engine_block"
       ],
+      "traits": ["load_bearing"],
       "litres": 0.125,
       "layer": 0,
       "part": {
@@ -87,6 +88,7 @@
       "forms": [
         "piston_set"
       ],
+      "traits": ["load_bearing"],
       "litres": 0.125,
       "layer": 1,
       "axes": {
@@ -130,6 +132,7 @@
       "forms": [
         "crankshaft"
       ],
+      "traits": ["load_bearing"],
       "litres": 0.125,
       "layer": 2,
       "axes": {
@@ -167,6 +170,7 @@
       "forms": [
         "cylinder_head"
       ],
+      "traits": ["hot_structural"],
       "litres": 0.125,
       "layer": 3,
       "part": {
@@ -201,6 +205,7 @@
       "forms": [
         "spark_plug"
       ],
+      "traits": ["hot_structural"],
       "litres": 0.03125,
       "layer": 4,
       "part": {

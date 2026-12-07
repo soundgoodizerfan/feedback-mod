@@ -182,6 +182,32 @@ public final class MaterialNeeds {
         }
     }
 
+    /** Whether {@code need} names something {@link #has} can answer: a built-in, a stated trait, a band of a ladder, or a composite whose entries are all known. */
+    public static boolean known(String need) {
+        load();
+        return known(need, 0);
+    }
+
+    private static boolean known(String need, int depth) {
+        if (depth > 4)
+            return false;
+        int le = need.indexOf("<="), ge = need.indexOf(">="), eq = need.indexOf(':');
+        int at = le > 0 ? le : ge > 0 ? ge : eq;
+        if (at > 0) {
+            Ladder l = ladders.get(need.substring(0, at));
+            return l != null && l.rank(need.substring(at + (eq == at ? 1 : 2))) >= 0;
+        }
+        if (need.equals("magnetic") || need.equals("edible") || need.equals("propellant") || need.equals("fluid"))
+            return true;
+        Composite c = composites.get(need);
+        if (c != null)
+            return java.util.stream.Stream.of(c.all(), c.any(), c.none()).flatMap(List::stream).allMatch(n -> known(n, depth + 1));
+        for (Material.Trait t : Material.Trait.values())
+            if (t.getSerializedName().equals(need))
+                return true;
+        return false;
+    }
+
     /** Every need name a role may use: for a lang check and the tooltip's gloss. */
     public static List<String> composites() {
         load();

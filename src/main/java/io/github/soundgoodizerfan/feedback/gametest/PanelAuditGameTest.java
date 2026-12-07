@@ -30,4 +30,12 @@ public class PanelAuditGameTest {
         Files.write(Path.of(System.getProperty("feedback.panelAudit", "panel_audit.txt")), lines);
         helper.succeed();
     }
+
+    /** What every part takes and whether a need limits it; {@code scripts/check_part_limits.py} reads the report. */
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void partLimits(GameTestHelper helper) throws IOException {
+        List<String> lines = io.github.soundgoodizerfan.feedback.modular.blueprint.PartLimitAudit.run(ModularTypes.get().types(), MaterialTable.get().materials());
+        Files.write(Path.of(System.getProperty("feedback.partLimits", "part_limits.txt")), lines);
+        helper.succeed();
+    }
 }

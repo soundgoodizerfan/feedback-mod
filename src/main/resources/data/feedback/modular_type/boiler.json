@@ -22,6 +22,7 @@
       "forms": [
         "boiler_shell"
       ],
+      "traits": ["hot_structural"],
       "litres": 0.5,
       "layer": 0,
       "axes": {
@@ -90,6 +91,7 @@
       "forms": [
         "rod"
       ],
+      "traits": ["load_bearing"],
       "litres": 0.02,
       "layer": 1,
       "bulk": 4

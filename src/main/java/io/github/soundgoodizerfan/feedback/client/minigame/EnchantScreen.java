@@ -80,6 +80,16 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
     private final List<Attunements.Effect> effects = new ArrayList<>(Attunements.known().values());
     private int chosen = -1;
     private final GuiStyle.RowList list = new GuiStyle.RowList(ROW, ROW * ROWS);
+    /** Dropdowns by what an effect loads; a group in this set shows its effects. All start shut. */
+    private final java.util.Set<Integer> open = new java.util.HashSet<>();
+    /**
+     * The rows showing: {@code 2 * index into effects + side} (side 1 = listed under its mirror element), or {@code -1 - group} for a header.
+     * A group is {@code 2 * element ordinal + side}: each element has a plain group ("Loads Ember") and a mirror one ("Loads Stasis").
+     */
+    private final List<Integer> view = new ArrayList<>();
+    /** The panel's current hue (RGB) and how far it is pulled toward it, eased each frame. */
+    private int hueRgb;
+    private float hueAmount;
     private Button begin, commit;
 
     private boolean playing;
@@ -132,8 +142,9 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
             effects.add(io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicInfusion.EFFECT);
         else {
             effects.addAll(Attunements.known().values());
-            effects.sort(Comparator.comparing(e -> labelOf(e).getString()));
+            effects.sort(Comparator.<Attunements.Effect, Integer>comparing(e -> e.element().ordinal()).thenComparing(e -> labelOf(e).getString()));
         }
+        rebuildView();
         initials = new int[effects.size()][][];
         for (int i = 0; i < initials.length; i++) {
             String w = Sigil.word(effects.get(i));
@@ -148,6 +159,41 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         playing = false;
         dragging = false;
         result = "";
+    }
+
+    /** Whether an effect is listed in a group: its plain side under its element, its mirror side under the mirror element (so a mirror-only effect lives only there). */
+    private static boolean inGroup(Attunements.Effect e, int group) {
+        if (e.element().ordinal() != group >> 1)
+            return false;
+        return (group & 1) == 1 ? e.writes(true) : e.writes(false) || !e.hasMirror();
+    }
+
+    /** The rows to draw: the infusion tab's one row bare, otherwise a header per element side with its effects under it while open. */
+    private void rebuildView() {
+        view.clear();
+        if (shownInfusing) {
+            for (int i = 0; i < effects.size(); i++)
+                view.add(i * 2);
+            return;
+        }
+        for (int group = 0; group < AttunementElement.values().length * 2; group++) {
+            final int g = group;
+            if (effects.stream().noneMatch(e -> inGroup(e, g)))
+                continue;
+            view.add(-1 - group);
+            if (open.contains(group))
+                for (int i = 0; i < effects.size(); i++)
+                    if (inGroup(effects.get(i), group))
+                        view.add(i * 2 + (group & 1));
+        }
+    }
+
+    /** Whether the hovered row sits under a mirror header, which flips what the tooltip shows by default. */
+    private boolean hoverMirror;
+
+    /** The side the tooltip shows: the hovered group's, flipped while Shift is held. */
+    private boolean wantMirror() {
+        return hoverMirror != Screen.hasShiftDown();
     }
 
     @Override
@@ -241,11 +287,25 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         });
     }
 
+    private boolean lastShift;
+
+    /** The entries the tooltip steps through: the plain side, or the mirror's while Shift is held. An effect with only one side shows it either way. */
+    private List<Entry> visible(Attunements.Effect e) {
+        List<Entry> all = entries(e);
+        boolean shift = wantMirror();
+        List<Entry> side = all.stream().filter(x -> x.mirror() == shift).toList();
+        return side.isEmpty() ? all : side;
+    }
+
     /** The tooltip of one effect: its name, what it loads, and the one entry the arrow keys have reached. */
     private List<Component> effectLines(Attunements.Effect e) {
         List<Component> lines = new ArrayList<>();
         lines.add(labelOf(e).copy().withStyle(ChatFormatting.LIGHT_PURPLE));
-        List<Entry> all = entries(e);
+        if (wantMirror() != lastShift) {
+            lastShift = wantMirror();
+            entryIdx = 0;
+        }
+        List<Entry> all = visible(e);
         entryIdx = all.isEmpty() ? 0 : Mth.clamp(entryIdx, 0, all.size() - 1);
         Entry en = all.isEmpty() ? null : all.get(entryIdx);
         boolean mirror = en != null && en.mirror();
@@ -265,6 +325,8 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
             lines.add(Component.translatable("gui.feedback.enchant.cast_cost").withStyle(ChatFormatting.GRAY));
         else if (!ctrl && (en.cast() || !en.exact().getString().equals(en.lead().getString())))
             lines.add(Component.translatable("gui.feedback.enchant.ctrl").withStyle(ChatFormatting.DARK_GRAY));
+        if (e.hasMirror() && e.writes(false))
+            lines.add(Component.translatable(Screen.hasShiftDown() ? "gui.feedback.enchant.shift_off" : "gui.feedback.enchant.shift").withStyle(ChatFormatting.DARK_GRAY));
         if (all.size() > 1)
             lines.add(Component.translatable("gui.feedback.enchant.entry", entryIdx + 1, all.size()).withStyle(ChatFormatting.DARK_GRAY));
         return lines;
@@ -276,7 +338,7 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         // NeoForge's ScreenEvent.KeyPressed.Pre (JEI's overlay) runs before the screen and may take the key first.
         if (key == 262 || key == 263) {
             Attunements.Effect e = hoverRow >= 0 && hoverRow < effects.size() ? effects.get(hoverRow) : null;
-            int n = e == null || !known(e) ? 0 : entries(e).size();
+            int n = e == null || !known(e) ? 0 : visible(e).size();
             Feedback.LOGGER.info("[attune-tooltip] {} arrow reached the screen: hovered row {}, {} entries", key == 262 ? "right" : "left", hoverRow, n);
             if (n > 1) {
                 entryIdx = Math.floorMod(entryIdx + (key == 262 ? 1 : -1), n);
@@ -721,6 +783,12 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
 
     /** The effect row under the pointer, or -1. */
     private int rowAt(double mx, double my) {
+        int v = viewAt(mx, my);
+        return v >= 0 && v < view.size() && view.get(v) >= 0 ? view.get(v) >> 1 : -1;
+    }
+
+    /** The row of {@link #view} under the pointer, or -1. */
+    private int viewAt(double mx, double my) {
         if (!over(mx, my, LIST_X + 1, LIST_Y + 2, LIST_W - 6, ROW * ROWS))
             return -1;
         return list.rowAt(my, topPos + LIST_Y + 2);
@@ -728,7 +796,7 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
 
     @Override
     public boolean mouseScrolled(double mx, double my, double scrollX, double scrollY) {
-        if (over(mx, my, LIST_X, LIST_Y, LIST_W, LIST_H) && effects.size() > ROWS) {
+        if (over(mx, my, LIST_X, LIST_Y, LIST_W, LIST_H) && view.size() > ROWS) {
             list.wheel(scrollY);
             return true;
         }
@@ -738,6 +806,14 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
         if (settled() && button == 0) {
+            int v = viewAt(mx, my);
+            if (v >= 0 && v < view.size() && view.get(v) < 0) {
+                int group = -1 - view.get(v);
+                if (!open.remove(group))
+                    open.add(group);
+                rebuildView();
+                return true;
+            }
             int row = rowAt(mx, my);
             if (row >= 0) {
                 if (playing)
@@ -820,7 +896,18 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
 
     @Override
     protected void renderBg(GuiGraphics g, float partial, int mx, int my) {
+        // The panel's violet is pulled toward the chosen effect's element colour, fading between effects (snapping with reduce motion).
+        var tintEffect = effect();
+        boolean tinted = tintEffect != null && !menu.infusing();
+        if (tinted) {
+            int target = tintEffect.element().colour(flip);
+            hueRgb = hueAmount < 0.05f || ClientSettings.reduceMotion() ? target : GuiSkin.lerp(hueRgb, target, 0.15f) & 0xFFFFFF;
+        }
+        hueAmount = ClientSettings.reduceMotion() ? (tinted ? 1f : 0f) : Mth.lerp(0.15f, hueAmount, tinted ? 1f : 0f);
+        GuiSkin.panelHue = hueRgb;
+        GuiSkin.panelHueAmount = hueAmount;
         skin.panel(g, leftPos, topPos, imageWidth, imageHeight);
+        GuiSkin.panelHueAmount = 0f;
         skin.slot(g, leftPos + EnchantMenu.PART_X, topPos + EnchantMenu.PART_Y);
         inventory(g, EnchantMenu.INV_X, EnchantMenu.INV_Y);
         if (menu.infusing()) {
@@ -873,13 +960,24 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         // The effect list.
         int lx = leftPos + LIST_X, ly = topPos + LIST_Y;
         skin.inset(g, lx, ly, LIST_W, LIST_H);
-        list.size(effects.size());
+        list.size(view.size());
         list.update(skin);
         list.begin(g, lx + 1, ly + 2, LIST_W - 6);
         for (int r = 0; r < list.drawn(); r++) {
-            int idx = list.first() + r;
-            Attunements.Effect row = effects.get(idx);
+            int vi = list.first() + r;
             int ry = ly + 2 + r * ROW - list.offset(), rx = lx + 1, rw = LIST_W - 6;
+            if (view.get(vi) < 0) {
+                int group = -1 - view.get(vi);
+                var el = AttunementElement.values()[group >> 1];
+                boolean side = (group & 1) == 1;
+                skin.row(g, rx, ry, rw, ROW, false, !playing && over(mx, my, LIST_X + 1, ry - topPos, rw, ROW));
+                g.fill(rx, ry + 1, rx + 2, ry + ROW - 1, 0xFF000000 | el.colour(side));
+                g.drawString(font, (open.contains(group) ? "- " : "+ ") + Component.translatable("gui.feedback.enchant.group", el.label(side)).getString(),
+                        rx + 6, ry + 4, 0xFF000000 | el.colour(side), false);
+                continue;
+            }
+            int idx = view.get(vi) >> 1;
+            Attunements.Effect row = effects.get(idx);
             boolean picked = idx == chosen;
             skin.row(g, rx, ry, rw, ROW, picked, !playing && over(mx, my, LIST_X + 1, ry - topPos, rw, ROW));
             int colour = picked ? skin.accent() : inert(row) || menu.full(row.id()) ? skin.dim() : skin.ink();
@@ -1077,6 +1175,7 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
             entryIdx = 0;
         if (row >= 0) {
             hoverRow = row;
+            hoverMirror = (view.get(viewAt(mouseX, mouseY)) & 1) == 1;
             Attunements.Effect e = effects.get(row);
             List<Component> lines = known(e) ? new ArrayList<>(effectLines(e)) : new ArrayList<>(List.of(
                     shown(e).copy().withStyle(ChatFormatting.LIGHT_PURPLE),

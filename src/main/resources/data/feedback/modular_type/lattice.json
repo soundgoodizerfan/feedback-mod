@@ -60,6 +60,7 @@
       "forms": [
         "lattice_frame"
       ],
+      "traits": ["structural"],
       "litres": 0.015625,
       "layer": 1,
       "part": {

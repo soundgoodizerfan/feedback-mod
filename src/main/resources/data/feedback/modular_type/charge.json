@@ -60,6 +60,7 @@
       "forms": [
         "charge_casing"
       ],
+      "traits": ["structural"],
       "litres": 0.1,
       "layer": 0,
       "axes": {
@@ -103,6 +104,7 @@
       "forms": [
         "dust"
       ],
+      "traits": ["propellant"],
       "litres": 0.01,
       "layer": 1
     },
@@ -111,6 +113,7 @@
       "forms": [
         "dust"
       ],
+      "traits": ["propellant"],
       "litres": 0.01,
       "layer": 2,
       "alt": "F"
@@ -120,6 +123,7 @@
       "forms": [
         "charge_fuse"
       ],
+      "traits": ["flammable"],
       "litres": 0.01,
       "layer": 3,
       "part": {
@@ -174,6 +178,7 @@
       "forms": [
         "charge_primer"
       ],
+      "traits": ["flammable"],
       "litres": 0.01,
       "layer": 4,
       "part": {

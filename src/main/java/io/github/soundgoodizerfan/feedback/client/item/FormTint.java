@@ -226,7 +226,7 @@ public final class FormTint {
                     ? io.github.soundgoodizerfan.feedback.modular.part.ModularBed.MATTRESS : io.github.soundgoodizerfan.feedback.modular.part.ModularBed.FRAME);
             if (part == null)
                 return 0xFFFFFFFF;
-            int rgb = MaterialColors.of(part.material());
+            int rgb = MaterialColors.of(part);
             // The cover keeps the dye a converted vanilla bed was: the colour is multiplied over the cloth.
             if (tintIndex == 0 && design.colour() != io.github.soundgoodizerfan.feedback.modular.type.ModularDesign.DEFAULT_COLOUR) {
                 int d = design.colour();

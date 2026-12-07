@@ -22,6 +22,7 @@
       "forms": [
         "rack_frame"
       ],
+      "traits": ["structural"],
       "litres": 0.25,
       "layer": 0,
       "part": {
@@ -38,6 +39,7 @@
       "forms": [
         "rack_shelf"
       ],
+      "traits": ["structural"],
       "litres": 0.25,
       "layer": 1,
       "part": {

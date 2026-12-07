@@ -24,6 +24,7 @@
       "forms": [
         "jar_glass"
       ],
+      "traits": ["transparent"],
       "litres": 0.5,
       "layer": 0,
       "axes": {
@@ -93,6 +94,7 @@
       "forms": [
         "foil"
       ],
+      "traits": ["electric_conduction>=good"],
       "litres": 0.01,
       "layer": 1,
       "bulk": 2
@@ -103,6 +105,7 @@
       "forms": [
         "tubing"
       ],
+      "traits": ["heat_conduction<=poor"],
       "litres": 0.02,
       "layer": 2,
       "bulk": 1

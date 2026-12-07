@@ -1,0 +1,4 @@
+{
+  "all": ["weight<=heavy"],
+  "none": ["edible", "propellant", "corrosive", "fluid"]
+}

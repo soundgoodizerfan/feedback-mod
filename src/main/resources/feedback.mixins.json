@@ -10,6 +10,7 @@
     "ars.EnchantApparatusMixin",
     "ars.ApparatusResultMixin",
     "SubLevelAssemblyMixin",
+    "ItemStackFoilMixin",
     "thaumaturge.AspectResolveMixin",
     "thaumaturge.BlueprintBlockMixin",
     "thaumaturge.BlueprintStateMixin",
@@ -41,6 +42,7 @@
   ],
   "client": [
     "AdapterRenderMixin",
+    "ItemRendererMixin",
     "thaumaturge.AspectOverlayMixin",
     "thaumaturge.EntryDetailIconMixin",
     "thaumaturge.InventoryScanMixin",

@@ -124,7 +124,7 @@ public final class GearModels {
                 var role = type.roles().get(part.role());
                 if (role == null)
                     continue;
-                int colour = 0xFF000000 | MaterialColors.of(part.material());
+                int colour = 0xFF000000 | MaterialColors.of(part);
                 if (role.name().equals(STUDS) && !bare)
                     studs = colour;
                 if (role.name().equals(ACCENT))

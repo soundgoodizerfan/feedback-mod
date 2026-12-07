@@ -139,7 +139,13 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
                        Map<String, List<String>> accepts, Optional<String> tag, Optional<Relic> relic,
                        Optional<ResourceLocation> setIn, Optional<Float> conduit, Optional<Additive> additive,
                        Optional<Float> manaCapacity, Optional<Float> manaFlow,
-                       Optional<Float> structuralOrder, Optional<Float> soul, List<AttunementElement> nullElements) {
+                       Optional<Float> structuralOrder, Optional<Float> soul, List<AttunementElement> nullElements,
+                       Optional<Boolean> dyeable) {
+
+    /** Whether a part of it takes dye: the file's own {@code dyeable} when it says, else whether it is {@link Trait#CLOTH}. */
+    public boolean dyes() {
+        return dyeable.orElse(traits.contains(Trait.CLOTH));
+    }
 
     /**
      * What a piece of it does when it is added to a process (author 2026-12-02; every figure optional, absent meaning none): a
@@ -306,6 +312,8 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
         ALLOY, FLAMMABLE, FIREPROOF, TRANSPARENT, LUMINOUS,
         /** Gives off light when hot enough to glow (every metal does; other materials opt in). */
         INCANDESCENT, FIBROUS, POROUS, STICKY,
+        /** Woven or spun fibre (wool, linen, canvas, a synthetic cloth): takes dye unless its file says {@code "dyeable": false} ({@link Material#dyes}). */
+        CLOTH,
         /** Timber: grown wood a saw cuts across the grain (a form type's {@code traits} opens {@code shaving} to it; kerf falls as shavings). */
         WOODY,
         /** An acid or a base: eats a vessel whose corrosion resistance is below {@code HazardTuning.CORROSIVE_BITE} (core/hazard/Corrosion). */
@@ -937,12 +945,12 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
             Combustion.CODEC.optionalFieldOf("combustion").forGetter(Material::combustion),
             // Sixteen is RecordCodecBuilder's ceiling, so the last keys ride as one group. The
             // JSON is unchanged: they stay plain top-level keys.
-            Tail.CODEC.forGetter(m -> new Tail(m.electrical(), m.composition(), m.attuningElements(), new Magic(m.manaCapacity(), m.manaFlow(), m.structuralOrder(), m.soul(), m.nullElements()), m.color(), m.perks(), m.attunement(), m.food(), m.bears(), m.radioactivity(), m.catalyst(), m.potion(), m.storesXp(), m.neutron(), new Extras(m.luminance(), m.phosphor(), m.fastener(), m.toxicity(), m.corrosivity(), m.abundance(), m.ph(), m.attenuation(), m.transition(), m.refractiveIndex(), m.accepts(), m.tag(), m.relic(), m.setIn(), m.conduit(), m.additive())))
+            Tail.CODEC.forGetter(m -> new Tail(m.electrical(), m.composition(), m.attuningElements(), new Magic(m.manaCapacity(), m.manaFlow(), m.structuralOrder(), m.soul(), m.nullElements()), m.color(), m.perks(), m.attunement(), m.food(), m.bears(), m.radioactivity(), m.catalyst(), m.potion(), m.storesXp(), m.neutron(), m.dyeable(), new Extras(m.luminance(), m.phosphor(), m.fastener(), m.toxicity(), m.corrosivity(), m.abundance(), m.ph(), m.attenuation(), m.transition(), m.refractiveIndex(), m.accepts(), m.tag(), m.relic(), m.setIn(), m.conduit(), m.additive())))
     ).apply(instance, (hardness, min, max, forms, exclude, density, kind, traits, thermal, mechanical,
                        molten, separation, ampacity, corrosion, combustion, tail) -> new Material(
             hardness, min, max, forms, exclude, density, kind, traits, thermal, mechanical, molten,
             separation, ampacity, corrosion, combustion, tail.electrical(), tail.composition(),
-            tail.attuningElements(), tail.color(), tail.perks(), tail.attunement(), tail.food().map(f -> f.heated(thermal.specificHeat())), tail.bears(), tail.radioactivity(), tail.catalyst(), tail.potion(), tail.storesXp(), tail.luminance(), tail.phosphor(), tail.neutron(), tail.fastener(), tail.toxicity(), tail.corrosivity(), tail.abundance(), tail.ph(), tail.attenuation(), tail.transition(), tail.refractiveIndex(), tail.accepts(), tail.tag(), tail.relic(), tail.setIn(), tail.conduit(), tail.additive(), tail.magic().manaCapacity(), tail.magic().manaFlow(), tail.magic().structuralOrder(), tail.magic().soul(), tail.magic().nullElements())));
+            tail.attuningElements(), tail.color(), tail.perks(), tail.attunement(), tail.food().map(f -> f.heated(thermal.specificHeat())), tail.bears(), tail.radioactivity(), tail.catalyst(), tail.potion(), tail.storesXp(), tail.luminance(), tail.phosphor(), tail.neutron(), tail.fastener(), tail.toxicity(), tail.corrosivity(), tail.abundance(), tail.ph(), tail.attenuation(), tail.transition(), tail.refractiveIndex(), tail.accepts(), tail.tag(), tail.relic(), tail.setIn(), tail.conduit(), tail.additive(), tail.magic().manaCapacity(), tail.magic().manaFlow(), tail.magic().structuralOrder(), tail.magic().soul(), tail.magic().nullElements(), tail.dyeable())));
 
     /**
      * The keys that did not fit the codec's sixteen.
@@ -969,7 +977,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
                         Magic magic, Optional<Integer> color,
                         Map<Perk, Integer> perks, Optional<Attuning> attunement, Optional<Food> food,
                         Map<ResourceLocation, Float> bears, Optional<Ru> radioactivity, Optional<Catalyst> catalyst, Optional<Potion> potion, boolean storesXp,
-                        Optional<Neutron> neutron, Extras extras) {
+                        Optional<Neutron> neutron, Optional<Boolean> dyeable, Extras extras) {
         Optional<Integer> luminance() { return extras.luminance(); }
         boolean phosphor() { return extras.phosphor(); }
         Optional<Integer> fastener() { return extras.fastener(); }
@@ -1002,6 +1010,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
                 Potion.CODEC.optionalFieldOf("potion").forGetter(Tail::potion),
                 Codec.BOOL.optionalFieldOf("stores_xp", false).forGetter(Tail::storesXp),
                 Neutron.CODEC.optionalFieldOf("neutron").forGetter(Tail::neutron),
+                Codec.BOOL.optionalFieldOf("dyeable").forGetter(Tail::dyeable),
                 Extras.CODEC.forGetter(Tail::extras)
         ).apply(instance, Tail::new));
     }

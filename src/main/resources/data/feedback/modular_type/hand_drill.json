@@ -35,6 +35,7 @@
       "forms": [
         "drill_tip"
       ],
+      "traits": ["hard_edge"],
       "litres": 0.06,
       "at": 0.08,
       "rides": true,

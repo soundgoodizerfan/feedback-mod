@@ -26,6 +26,7 @@
       "forms": [
         "battery_plates"
       ],
+      "traits": ["electric_conduction>=good"],
       "litres": 0.125,
       "layer": 0,
       "part": {

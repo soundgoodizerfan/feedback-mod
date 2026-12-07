@@ -110,11 +110,11 @@ public final class BuildNames {
         });
         MutableComponent out = Component.empty();
         ModularType.Role role = type.roles().get(type.wearRole());
-        // Size words: the bands the plate's axes sit in, but the unremarkable one.
+        // Size words: the bands the plate's axes sit in, but the unremarkable one and the one the axis starts in (single point, unbarbed).
         if (role != null)
             for (Map.Entry<String, ModularType.Axis> a : role.axesFor(plate).entrySet()) {
                 ModularType.Band band = a.getValue().band(plate.axis(a.getKey(), a.getValue().def()));
-                if (band != null && !band.name().equals("normal") && !dropped.contains(band.name()))
+                if (band != null && !band.name().equals("normal") && band != a.getValue().band(a.getValue().def()) && !dropped.contains(band.name()))
                     out.append(Component.translatable("modular.feedback.band." + band.name())).append(" ");
             }
         // A pulse gun's Light and Heavy power tiers are size words too; Standard says nothing.

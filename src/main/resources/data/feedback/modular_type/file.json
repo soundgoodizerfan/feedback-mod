@@ -38,6 +38,7 @@
       "forms": [
         "file_head"
       ],
+      "traits": ["structural"],
       "litres": 0.1,
       "at": 0.08,
       "rides": true,

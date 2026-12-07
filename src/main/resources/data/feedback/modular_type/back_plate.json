@@ -5,7 +5,9 @@
     "show": [
       "carried_mass",
       "durability",
-      "mass"
+      "mass",
+      "magic.capacity",
+      "magic.flow"
     ],
     "roles": {
       "P": [
@@ -17,7 +19,9 @@
         "mass"
       ],
       "A": [
-        "mass"
+        "mass",
+        "magic.capacity",
+        "magic.flow"
       ]
     }
   },
@@ -34,6 +38,7 @@
       "forms": [
         "backplate_slab"
       ],
+      "traits": ["structural"],
       "litres": 0.4,
       "layer": 0,
       "part": {
@@ -106,6 +111,7 @@
         "ingot",
         "@gem"
       ],
+      "traits": ["trim"],
       "litres": 0.006,
       "layer": 2
     }

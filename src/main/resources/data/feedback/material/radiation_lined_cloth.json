@@ -9,7 +9,8 @@
   "kind": "organic",
   "traits": [
     "flammable",
-    "fibrous"
+    "fibrous",
+    "cloth"
   ],
   "hardness": 1.0,
   "density": 4.0,

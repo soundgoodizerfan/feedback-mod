@@ -421,7 +421,7 @@ final class JewelFate {
 
     private static boolean passXp(Ctx c) {
         LivingEntity target = JewelEffects.aimedAt(c);
-        int give = Math.min(c.p().totalExperience, 10 * c.level());
+        int give = (int) Math.min(io.github.soundgoodizerfan.feedback.modular.research.Researching.points(c.p()), 10 * c.level());
         if (!(target instanceof Player other) || give <= 0 || other == c.p())
             return false;
         c.p().giveExperiencePoints(-give);

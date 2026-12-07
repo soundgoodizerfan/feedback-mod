@@ -23,6 +23,7 @@
       "forms": [
         "lamp_filament"
       ],
+      "traits": ["electric_conduction>=good", "heat_limit>=high"],
       "litres": 0.5,
       "layer": 0,
       "axes": {

@@ -86,6 +86,7 @@ public final class AttunementField {
     public static void clear() {
         int size = CACHE.size();
         CACHE.clear();
+        AttunedTint.clear();
         if (size > 0)
             Feedback.LOGGER.debug("Cleared {} cached attunement designs", size);
     }

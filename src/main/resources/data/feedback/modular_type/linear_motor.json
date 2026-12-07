@@ -22,6 +22,7 @@
       "forms": [
         "motor_winding"
       ],
+      "traits": ["electric_conduction>=good"],
       "litres": 0.3,
       "layer": 0,
       "axes": {

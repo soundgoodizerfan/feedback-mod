@@ -26,6 +26,7 @@
       "forms": [
         "die_blank"
       ],
+      "traits": ["hard_edge"],
       "litres": 0.15,
       "layer": 0,
       "axes": {

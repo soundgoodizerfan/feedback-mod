@@ -54,7 +54,7 @@ public final class ModularMeasures {
             "pack.free", "pack.fire", "resp.airtime", "resp.filtertime", "bed.heal", "bed.nights",
             "dish.buffs", "dish.eat", "dish.seal", "dish.spill",
             // spellbooks and staves (client/bench/MagicUses)
-            "magic.slots", "magic.most", "magic.mana", "magic.regen", "magic.cooldown", "magic.cast", "magic.walk",
+            "magic.slots", "magic.most", "magic.capacity", "magic.flow", "magic.pair.ember", "magic.pair.brine", "magic.pair.loam", "magic.pair.zephyr", "magic.pair.fulgur", "magic.pair.anima", "magic.pair.moros", "magic.mana", "magic.regen", "magic.cooldown", "magic.cast", "magic.walk",
             "magic.power", "magic.resist", "magic.summon", "magic.damage", "magic.swing", "magic.reach", "magic.focus",
             "magic.fire", "magic.ice", "magic.lightning", "magic.holy", "magic.ender", "magic.blood",
             "magic.evocation", "magic.nature", "magic.eldritch", "magic.nuclear");
@@ -63,6 +63,22 @@ public final class ModularMeasures {
     public static final Set<String> MACHINE_USES = Set.of(
             "tank.air", "tank.relief", "engine.fuels", "engine.fuel", "engine.plug", "gearbox.ratios",
             "prop.rpm", "prop.servo", "belt.slope", "machine.loss", "machine.shed", "cell.amps", "cell.efficiency", "cell.cold", "head.wear");
+
+    /** The lean-on-a-pair rows ({@code magic.pair.<element>}): a part an attunement acts on lists them, whatever its type declares, so what a material leans to is always on show. */
+    public static final String PAIR = "magic.pair.";
+
+    /** Whether some attunement acts on {@code role} of {@code type}: the part can be enchanted. */
+    public static boolean attunable(ModularType type, String role) {
+        ModularType.Role r = type.roles().get(role);
+        return r != null && io.github.soundgoodizerfan.feedback.modular.attunement.Attunements.known().values().stream().anyMatch(e -> e.acts(r.name(), r.cls()));
+    }
+
+    /** The pair rows for the picked part (every enchantable part of the type when {@code role} is null). */
+    private static List<String> pairs(ModularType type, String role) {
+        boolean any = role != null ? attunable(type, role) : type.roles().keySet().stream().anyMatch(k -> attunable(type, k));
+        return !any ? List.of() : java.util.Arrays.stream(io.github.soundgoodizerfan.feedback.modular.attunement.AttunementElement.values())
+                .map(e -> PAIR + e.getSerializedName()).toList();
+    }
 
     /** The prefixes of ids that name a figure outside the two lists above: a placed block's, and a part's axis. */
     public static final String BLOCK = "block.", AXIS = "axis.";
@@ -116,6 +132,7 @@ public final class ModularMeasures {
         if (role != null)
             out.addAll(m.roles().getOrDefault(role, List.of()));
         out.addAll(m.show());
+        out.addAll(pairs(type, null));
         out.addAll(added(type, design));
         return List.copyOf(out);
     }
@@ -149,6 +166,7 @@ public final class ModularMeasures {
             out.addAll(own);
         else
             out.addAll(m.sort().isEmpty() ? m.show() : m.sort());
+        out.addAll(pairs(type, role));
         out.removeIf(id -> id.startsWith(AXIS));
         return out;
     }

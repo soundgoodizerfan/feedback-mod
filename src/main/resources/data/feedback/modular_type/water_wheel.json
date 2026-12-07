@@ -22,6 +22,7 @@
       "forms": [
         "wheel_rim"
       ],
+      "traits": ["structural"],
       "litres": 0.5,
       "layer": 0,
       "axes": {
@@ -67,6 +68,7 @@
       "forms": [
         "plate"
       ],
+      "traits": ["structural"],
       "litres": 0.03,
       "layer": 1,
       "bulk": 2

@@ -33,6 +33,7 @@
       "forms": [
         "instrument_case"
       ],
+      "traits": ["structural"],
       "litres": 0.02,
       "layer": 0,
       "part": {
@@ -64,6 +65,7 @@
       "forms": [
         "instrument_dial"
       ],
+      "traits": ["structural"],
       "litres": 0.008,
       "layer": 1,
       "part": {
@@ -95,6 +97,7 @@
         "@skin",
         "@cord"
       ],
+      "traits": ["strap"],
       "litres": 0.01,
       "layer": 2
     }

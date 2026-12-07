@@ -1,0 +1,4 @@
+{
+  "all": ["cordage", "fibrous"],
+  "none": ["edible", "propellant", "corrosive", "fluid"]
+}

@@ -58,6 +58,7 @@
       "forms": [
         "spring_gun_barrel"
       ],
+      "traits": ["load_bearing"],
       "litres": 0.1,
       "layer": 0,
       "axes": {
@@ -123,6 +124,7 @@
       "forms": [
         "spring_gun_receiver"
       ],
+      "traits": ["load_bearing"],
       "litres": 0.1,
       "layer": 1,
       "part": {
@@ -147,6 +149,7 @@
         "rod",
         "ingot"
       ],
+      "traits": ["load_bearing"],
       "litres": 0.01,
       "layer": 2
     },

@@ -269,7 +269,7 @@ final class CurioGeo {
                     : lerp(design, type, p.fade().role(), p.fade().axis(), p.fade().from(), p.fade().to(), 1f);
             var filled = part.measures().slots().get(p.slot());
             int colour = Mth.floor(Mth.clamp(alpha, 0f, 1f) * 255f) << 24
-                    | MaterialColors.of(filled == null ? part.material() : filled.material()) & 0xFFFFFF;
+                    | (filled == null ? MaterialColors.of(part) : MaterialColors.of(filled.material())) & 0xFFFFFF;
             // culled: a flat plane is a box of no depth, whose two faces would fight over the same pixels if both were drawn
             var vc = buffer.getBuffer(p.translucent() ? RenderType.entityTranslucentCull(sheet) : RenderType.entityCutout(sheet));
             if (p.around() == null) {

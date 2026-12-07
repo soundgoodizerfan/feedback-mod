@@ -25,6 +25,7 @@
       "forms": [
         "coil_element"
       ],
+      "traits": ["electric_conduction>=good"],
       "litres": 0.2,
       "layer": 0,
       "axes": {

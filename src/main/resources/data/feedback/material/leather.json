@@ -1,6 +1,7 @@
 {
   "color": "#a0602e",
   "kind": "organic",
+  "dyeable": true,
   "traits": [
     "flammable",
     "fibrous"

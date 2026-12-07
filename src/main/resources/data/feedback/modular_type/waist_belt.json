@@ -7,7 +7,9 @@
       "roll_recovery",
       "roll_dodge",
       "durability",
-      "mass"
+      "mass",
+      "magic.capacity",
+      "magic.flow"
     ],
     "roles": {
       "B": [
@@ -23,7 +25,9 @@
         "mass"
       ],
       "A": [
-        "mass"
+        "mass",
+        "magic.capacity",
+        "magic.flow"
       ]
     }
   },
@@ -39,12 +43,14 @@
       "forms": [
         "waist_band"
       ],
+      "traits": ["woven"],
       "litres": 0.06,
       "layer": 0,
       "part": {
         "item": "feedback:waist_band",
         "cells": 3,
         "stock": [
+          "@fabric",
           "@skin",
           "@mat",
           "@cord"
@@ -103,6 +109,7 @@
       "forms": [
         "belt_buckle"
       ],
+      "traits": ["trim"],
       "litres": 0.03,
       "layer": 1,
       "part": {
@@ -143,6 +150,7 @@
         "ingot",
         "@gem"
       ],
+      "traits": ["trim"],
       "litres": 0.006,
       "layer": 2
     }

@@ -4,7 +4,9 @@
   "measures": {
     "show": [
       "durability",
-      "mass"
+      "mass",
+      "magic.capacity",
+      "magic.flow"
     ],
     "roles": {
       "C": [
@@ -15,19 +17,29 @@
         "mass"
       ],
       "V": [
-        "mass"
+        "mass",
+        "magic.capacity",
+        "magic.flow"
       ],
       "W": [
-        "mass"
+        "mass",
+        "magic.capacity",
+        "magic.flow"
       ],
       "X": [
-        "mass"
+        "mass",
+        "magic.capacity",
+        "magic.flow"
       ],
       "Y": [
-        "mass"
+        "mass",
+        "magic.capacity",
+        "magic.flow"
       ],
       "Z": [
-        "mass"
+        "mass",
+        "magic.capacity",
+        "magic.flow"
       ]
     }
   },
@@ -45,6 +57,7 @@
       "forms": [
         "strand_clasp"
       ],
+      "traits": ["structural"],
       "litres": 0.006,
       "layer": 0,
       "part": {
@@ -63,6 +76,7 @@
         "@cord",
         "@skin"
       ],
+      "traits": ["cordage"],
       "litres": 0.008,
       "layer": 1
     },
@@ -73,6 +87,7 @@
         "@board",
         "nugget"
       ],
+      "traits": ["trim"],
       "litres": 0.004,
       "layer": 2
     },
@@ -83,6 +98,7 @@
         "@board",
         "nugget"
       ],
+      "traits": ["trim"],
       "litres": 0.004,
       "layer": 3
     },
@@ -93,6 +109,7 @@
         "@board",
         "nugget"
       ],
+      "traits": ["trim"],
       "litres": 0.004,
       "layer": 4
     },
@@ -103,6 +120,7 @@
         "@board",
         "nugget"
       ],
+      "traits": ["trim"],
       "litres": 0.004,
       "layer": 5
     },
@@ -113,6 +131,7 @@
         "@board",
         "nugget"
       ],
+      "traits": ["trim"],
       "litres": 0.004,
       "layer": 6
     }

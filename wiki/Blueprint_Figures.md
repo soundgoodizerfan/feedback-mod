@@ -2,6 +2,8 @@
 
 The figures the [Blueprint Table](Blueprint_Table.md#reading-the-figures) shows for each type of drawing, grouped by kind. Fitted attachments and chosen variants add figures of their own, such as the brace of a stock or bipod, or the drive and loss of an armor servo. **Part sizes** (length, width, head size, limb length, face size, bore) are plain lines set by the steppers.
 
+**Element lean** rows appear on every type with enchantable parts (parts an attunement acts on): Ember/Stasis, Brine/Oleum, Loam/Plastos, Zephyr/Desmos, Fulgur/Obex, Anima/Eidolon and Moros/Thelema. Each shows the mean lean of those parts from -10 (wholly the second element) to +10 (wholly the first), for example "Ember/Stasis: +1.5". A pair the materials take no part in is left out. The rows sort the material swatches like any other row. The lean of each material is on [Materials](Materials.md#attunement-capacity).
+
 ## Tools, weapons and armor
 
 | Drawing | Shows |
@@ -67,6 +69,7 @@ The figures the [Blueprint Table](Blueprint_Table.md#reading-the-figures) shows 
 | [Spectacles](Accessories.md#spectacles) | Magnification, durability and mass. |
 | [Quiver](Accessories.md#quiver) | Slots, slowness, durability and mass. |
 | Other [accessories and jewelry](Accessories.md) | Durability and mass. |
+| Ring, bangle, circlet, pendant, charm, bead strand, mask, cloak, scarf, quiver, waist belt, back plate, back ornament, head ornament, bracer or glove with a part cut from gem stock | Also **Mana pool** (the stones' capacity, summed) and **Mana flow** (their mean). |
 | [Spellbook](Spellbook.md) | Spell slots and the most the pages hold, max mana, mana regeneration, cooldown and cast time reduction, movement while casting, spell power, spell resistance, summon damage, the inlay's school and each school's spell power. |
 | [Backpack](Backpack.md) | Slots, carry rating, free carry, mounting points left, store slots, and the chance fire reaches the shell with a fire patch. |
 | [Bed](Bed.md) | Comfort, warmth, health healed a night (also in snow country) and nights it lasts. |

@@ -7,7 +7,9 @@
       "fall_soften",
       "slow",
       "durability",
-      "mass"
+      "mass",
+      "magic.capacity",
+      "magic.flow"
     ],
     "roles": {
       "C": [
@@ -19,7 +21,9 @@
       ],
       "K": [
         "mass",
-        "slow"
+        "slow",
+        "magic.capacity",
+        "magic.flow"
       ],
       "L": [
         "mass",
@@ -28,7 +32,9 @@
       ],
       "A": [
         "mass",
-        "slow"
+        "slow",
+        "magic.capacity",
+        "magic.flow"
       ]
     }
   },
@@ -45,12 +51,14 @@
       "forms": [
         "cloak_cloth"
       ],
+      "traits": ["woven"],
       "litres": 0.35,
       "layer": 0,
       "part": {
         "item": "feedback:cloak_cloth",
         "cells": 6,
         "stock": [
+          "@fabric",
           "@skin",
           "@mat",
           "@cord"
@@ -120,6 +128,7 @@
         "@board",
         "@cord"
       ],
+      "traits": ["trim"],
       "litres": 0.015,
       "layer": 1
     },
@@ -146,6 +155,7 @@
         "ingot",
         "@gem"
       ],
+      "traits": ["trim"],
       "litres": 0.006,
       "layer": 3
     }

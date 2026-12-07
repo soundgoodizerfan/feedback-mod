@@ -126,10 +126,6 @@
       "c": [
         "gun.seal"
       ],
-      "d": [
-        "kick",
-        "cycle"
-      ],
       "e": [
         "gun.reticle"
       ],
@@ -181,6 +177,7 @@
       "forms": [
         "receiver"
       ],
+      "traits": ["load_bearing"],
       "litres": 0.3,
       "layer": 1,
       "part": {
@@ -221,6 +218,7 @@
       "forms": [
         "gun_barrel"
       ],
+      "traits": ["load_bearing"],
       "litres": 0.3,
       "layer": 0,
       "axes": {
@@ -298,6 +296,7 @@
       "forms": [
         "gun_barrel"
       ],
+      "traits": ["load_bearing"],
       "litres": 0.3,
       "layer": 0,
       "alt": "B",
@@ -364,6 +363,7 @@
       "forms": [
         "slide"
       ],
+      "traits": ["load_bearing"],
       "litres": 0.15,
       "layer": 2,
       "part": {
@@ -398,6 +398,7 @@
       "forms": [
         "bolt"
       ],
+      "traits": ["load_bearing"],
       "litres": 0.15,
       "layer": 2,
       "part": {
@@ -473,6 +474,7 @@
       "forms": [
         "trigger_group"
       ],
+      "traits": ["structural"],
       "litres": 0.03,
       "layer": 3,
       "part": {
@@ -490,6 +492,7 @@
       "forms": [
         "gun_grip"
       ],
+      "traits": ["structural"],
       "litres": 0.12,
       "layer": 4,
       "part": {
@@ -546,6 +549,7 @@
       "forms": [
         "cylinder"
       ],
+      "traits": ["load_bearing"],
       "litres": 0.1,
       "layer": 5,
       "part": {
@@ -570,6 +574,7 @@
       "forms": [
         "magazine_tube"
       ],
+      "traits": ["structural"],
       "litres": 0.1,
       "layer": 5,
       "part": {
@@ -587,6 +592,7 @@
       "forms": [
         "belt_feed"
       ],
+      "traits": ["structural"],
       "litres": 0.1,
       "layer": 5,
       "part": {
@@ -613,6 +619,7 @@
       "forms": [
         "box_feed"
       ],
+      "traits": ["structural"],
       "litres": 0.1,
       "layer": 5,
       "part": {
@@ -630,6 +637,7 @@
       "forms": [
         "sight"
       ],
+      "traits": ["structural"],
       "litres": 0.05,
       "layer": 6,
       "part": {
@@ -728,6 +736,7 @@
       "forms": [
         "suppressor"
       ],
+      "traits": ["hot_structural"],
       "litres": 0.05,
       "layer": 7,
       "part": {
@@ -745,6 +754,7 @@
       "forms": [
         "muzzle_brake"
       ],
+      "traits": ["hot_structural"],
       "litres": 0.05,
       "layer": 7,
       "part": {
@@ -763,6 +773,7 @@
       "forms": [
         "eddy_sleeve"
       ],
+      "traits": ["hot_structural"],
       "litres": 0.05,
       "layer": 7,
       "part": {
@@ -781,6 +792,7 @@
       "forms": [
         "thermal_sleeve"
       ],
+      "traits": ["hot_structural"],
       "litres": 0.05,
       "layer": 12,
       "part": {
@@ -798,6 +810,7 @@
       "forms": [
         "counterweight"
       ],
+      "traits": ["structural"],
       "litres": 0.05,
       "layer": 12,
       "part": {
@@ -816,6 +829,7 @@
       "forms": [
         "bipod"
       ],
+      "traits": ["structural"],
       "litres": 0.05,
       "layer": 12,
       "part": {
@@ -833,6 +847,7 @@
       "forms": [
         "bayonet"
       ],
+      "traits": ["structural"],
       "litres": 0.05,
       "layer": 12,
       "part": {
@@ -850,6 +865,7 @@
       "forms": [
         "selector_switch"
       ],
+      "traits": ["structural"],
       "litres": 0.05,
       "layer": 12,
       "part": {
@@ -867,6 +883,7 @@
       "forms": [
         "resonance_weight"
       ],
+      "traits": ["structural"],
       "litres": 0.05,
       "layer": 12,
       "axes": {
@@ -893,6 +910,7 @@
       "forms": [
         "relief_vent"
       ],
+      "traits": ["structural"],
       "litres": 0.05,
       "layer": 8,
       "part": {
@@ -911,6 +929,7 @@
       "forms": [
         "barrel_shroud"
       ],
+      "traits": ["load_bearing"],
       "litres": 0.05,
       "layer": 9,
       "part": {
@@ -928,6 +947,7 @@
       "forms": [
         "obturator"
       ],
+      "traits": ["hardness<=soft"],
       "litres": 0.05,
       "layer": 12,
       "part": {
@@ -1060,6 +1080,7 @@
       "forms": [
         "magnetic_sear"
       ],
+      "traits": ["magnetic"],
       "litres": 0.05,
       "layer": 12,
       "part": {
@@ -1078,6 +1099,7 @@
       "forms": [
         "gun_stock"
       ],
+      "traits": ["structural"],
       "litres": 0.15,
       "layer": 4,
       "part": {
@@ -1133,6 +1155,7 @@
       "forms": [
         "foregrip"
       ],
+      "traits": ["structural"],
       "litres": 0.1,
       "layer": 12,
       "part": {

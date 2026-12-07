@@ -1,9 +1,11 @@
 {
   "color": "#d9d2c0",
   "kind": "organic",
+  "dyeable": false,
   "traits": [
     "flammable",
     "fibrous",
+    "cloth",
     "sticky"
   ],
   "hardness": 0.5,

@@ -6,7 +6,9 @@
       "quiver_slots",
       "slow",
       "durability",
-      "mass"
+      "mass",
+      "magic.capacity",
+      "magic.flow"
     ],
     "roles": {
       "C": [
@@ -19,7 +21,9 @@
         "mass"
       ],
       "A": [
-        "mass"
+        "mass",
+        "magic.capacity",
+        "magic.flow"
       ]
     }
   },
@@ -36,6 +40,7 @@
       "forms": [
         "quiver_case"
       ],
+      "traits": ["shell_body"],
       "litres": 0.25,
       "layer": 0,
       "part": {
@@ -99,6 +104,7 @@
         "ingot",
         "@gem"
       ],
+      "traits": ["trim"],
       "litres": 0.006,
       "layer": 2
     }

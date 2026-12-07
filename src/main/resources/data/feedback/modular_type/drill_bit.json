@@ -26,6 +26,7 @@
       "forms": [
         "drill_blank"
       ],
+      "traits": ["hard_edge"],
       "litres": 0.05,
       "layer": 0,
       "axes": {

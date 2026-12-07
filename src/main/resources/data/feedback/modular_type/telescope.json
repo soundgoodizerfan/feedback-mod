@@ -34,6 +34,7 @@
       "forms": [
         "objective_lens"
       ],
+      "traits": ["transparent"],
       "litres": 0.05,
       "layer": 0,
       "axes": {
@@ -67,6 +68,7 @@
       "forms": [
         "eyepiece_lens"
       ],
+      "traits": ["transparent"],
       "litres": 0.02,
       "layer": 1,
       "axes": {
@@ -93,6 +95,7 @@
       "forms": [
         "telescope_tube"
       ],
+      "traits": ["structural"],
       "litres": 0.1,
       "layer": 2,
       "axes": {

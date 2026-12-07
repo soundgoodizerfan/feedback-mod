@@ -35,6 +35,7 @@ import net.minecraft.world.level.Level;
  * <li>FAIL claim: a row the type's {@code measures} names for this part never moves with it.</li>
  * <li>FAIL variant: a shape of the part leaves every listed row where the standard shape has it.</li>
  * <li>FAIL idle: a row the type always shows that no part moves.</li>
+ * <li>FAIL gem: a part cut from gem stock moves only its mass (a stone's magic figures must show).</li>
  * <li>WARN weight: the only listed row the part moves is its mass.</li>
  * </ul>
  */
@@ -190,6 +191,12 @@ public final class PanelAudit {
                 && seen.shaped.containsAll(seen.tried) && claimed(type, key).stream().allMatch(m -> !seen.listed.contains(m) || seen.moved.contains(m));
     }
 
+    /** A part cut from gem stock holds a stone: its panel must say what the stone is to magic, not only what it weighs. */
+    private static boolean gemRole(ModularType type, String key) {
+        ModularType.Role r = type.roles().get(key);
+        return r != null && r.forms().contains("@gem");
+    }
+
     private static void report(String where, ModularType type, String key, Seen seen, List<String> out) {
         for (String variant : seen.tried)
             if (!seen.shaped.contains(variant))
@@ -199,7 +206,7 @@ public final class PanelAudit {
         if (real.isEmpty())
             out.add("FAIL " + where + ": dead, moves none of " + seen.listed);
         else if (real.stream().allMatch(m -> m.equals("mass")))
-            out.add("WARN " + where + ": weight only, moves nothing listed but mass of " + seen.listed);
+            out.add((gemRole(type, key) ? "FAIL gem " : "WARN ") + where + ": weight only, moves nothing listed but mass of " + seen.listed);
         for (String m : claimed(type, key))
             if (seen.listed.contains(m) && !seen.moved.contains(m))
                 out.add("FAIL " + where + ": claim '" + m + "' never moves with it");

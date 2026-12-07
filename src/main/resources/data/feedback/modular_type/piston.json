@@ -31,6 +31,7 @@
       "forms": [
         "piston_cylinder"
       ],
+      "traits": ["structural"],
       "litres": 0.5,
       "layer": 0,
       "axes": {
@@ -71,6 +72,7 @@
       "forms": [
         "piston_rod"
       ],
+      "traits": ["structural"],
       "litres": 0.2,
       "layer": 1,
       "axes": {

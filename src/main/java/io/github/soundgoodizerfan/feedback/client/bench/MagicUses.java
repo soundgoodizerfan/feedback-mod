@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
+import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementElement;
+import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementField;
 import io.github.soundgoodizerfan.feedback.modular.bake.MagicGear;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularBake;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
@@ -56,7 +58,62 @@ final class MagicUses {
             out.add(use("magic.reach", (float) s.reach()));
             schools(s, out);
         }
+        else if (t.family() == ModularType.Family.JEWEL || t.family() == ModularType.Family.ACCESSORY || t.family() == ModularType.Family.ORNAMENT || t.family() == ModularType.Family.GLOVE)
+            gems(d, t, mats, out);
+        pairs(d, t, mats, out);
         return out;
+    }
+
+    /** A curio's stones: what the gem parts hold of mana (summed) and how fast they pass it (the mean). */
+    private static void gems(ModularDesign d, ModularType t, Map<ResourceLocation, Material> mats, List<BenchUses.Use> out) {
+        float capacity = 0, flow = 0;
+        int stones = 0;
+        for (ModularDesign.Part p : d.parts()) {
+            ModularType.Role r = t.roles().get(p.role());
+            Material m = mats.get(p.material());
+            if (r == null || m == null || !r.forms().contains("@gem"))
+                continue;
+            capacity += AttunementField.manaCapacity(m, mats);
+            flow += AttunementField.manaFlow(m, mats);
+            stones++;
+        }
+        if (capacity <= 0)
+            return;
+        out.add(use("magic.capacity", capacity));
+        out.add(use("magic.flow", flow / stones));
+    }
+
+    /** Where the enchantable parts of any type lean on each element pair: the mean over those parts, a pair every one of them takes no part in left out. */
+    private static void pairs(ModularDesign d, ModularType t, Map<ResourceLocation, Material> mats, List<BenchUses.Use> out) {
+        float[] lean = new float[AttunementElement.values().length];
+        int[] voices = new int[lean.length];
+        for (ModularDesign.Part p : d.parts()) {
+            Material m = mats.get(p.material());
+            if (m == null || !ModularMeasures.attunable(t, p.role()))
+                continue;
+            for (AttunementElement e : AttunementElement.values())
+                if (!AttunementField.isNull(m, e, mats)) {
+                    lean[e.ordinal()] += AttunementField.lean(m, e, mats);
+                    voices[e.ordinal()]++;
+                }
+        }
+        for (AttunementElement e : AttunementElement.values())
+            if (voices[e.ordinal()] > 0)
+                out.add(use(PAIR + e.getSerializedName(), PAIR_SCALE * lean[e.ordinal()] / voices[e.ordinal()]));
+    }
+
+    /** A stone's lean on an element pair, as its own row: id prefix, and the scale of its number (-10 wholly the mirror side, 10 wholly the element). */
+    private static final String PAIR = "magic.pair.";
+    private static final float PAIR_SCALE = 10f;
+
+    static boolean pair(String id) {
+        return id.startsWith(PAIR);
+    }
+
+    /** "Ember/Stasis": the two sides of the pair row {@code id} names. */
+    static String pairName(String id) {
+        AttunementElement e = AttunementElement.valueOf(id.substring(PAIR.length()).toUpperCase(Locale.ROOT));
+        return e.label(false).getString() + "/" + e.label(true).getString();
     }
 
     private static void casting(MagicGear.Stats s, List<BenchUses.Use> out) {
@@ -93,8 +150,11 @@ final class MagicUses {
 
     /** What the value of line {@code id} reads as. */
     static String word(String id, float v) {
+        if (pair(id))
+            return String.format(Locale.ROOT, "%+.1f", v);
         return switch (id) {
             case "magic.slots", "magic.most" ->Integer.toString(Math.round(v));
+            case "magic.capacity", "magic.flow" -> Integer.toString(Math.round(v));
             case "magic.mana" -> String.format(Locale.ROOT, "%+d", Math.round(v));
             case "magic.damage" -> String.format(Locale.ROOT, "%+.1f", v);
             // The attack speed modifier on a bare hand's four swings a second.

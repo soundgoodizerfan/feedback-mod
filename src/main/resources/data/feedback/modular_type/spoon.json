@@ -35,6 +35,7 @@
       "forms": [
         "spoon_bowl"
       ],
+      "traits": ["structural"],
       "litres": 0.125,
       "at": 0.05,
       "rides": true,

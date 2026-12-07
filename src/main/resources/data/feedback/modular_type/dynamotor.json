@@ -31,6 +31,7 @@
       "forms": [
         "machine_frame"
       ],
+      "traits": ["structural"],
       "litres": 0.125,
       "layer": 0,
       "part": {
@@ -67,6 +68,7 @@
       "forms": [
         "machine_winding"
       ],
+      "traits": ["electric_conduction>=good"],
       "litres": 0.125,
       "layer": 1,
       "part": {
@@ -108,6 +110,7 @@
       "forms": [
         "ingot"
       ],
+      "traits": ["magnetic"],
       "litres": 0.125,
       "layer": 2
     },
@@ -117,6 +120,7 @@
       "forms": [
         "machine_housing"
       ],
+      "traits": ["structural"],
       "litres": 0.125,
       "layer": 3,
       "part": {
@@ -133,6 +137,7 @@
       "forms": [
         "machine_bearing"
       ],
+      "traits": ["structural"],
       "litres": 0.02,
       "layer": 4,
       "part": {

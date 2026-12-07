@@ -21,6 +21,7 @@
       "forms": [
         "thermo_wire"
       ],
+      "traits": ["electric_conduction>=good"],
       "litres": 0.1,
       "layer": 0,
       "part": {

@@ -36,6 +36,7 @@
       "forms": [
         "pry_head"
       ],
+      "traits": ["hard_edge"],
       "litres": 0.15,
       "at": 0.08,
       "rides": true,

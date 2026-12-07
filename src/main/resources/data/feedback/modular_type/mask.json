@@ -4,7 +4,9 @@
   "measures": {
     "show": [
       "durability",
-      "mass"
+      "mass",
+      "magic.capacity",
+      "magic.flow"
     ],
     "roles": {
       "M": [
@@ -18,7 +20,9 @@
         "mass"
       ],
       "A": [
-        "mass"
+        "mass",
+        "magic.capacity",
+        "magic.flow"
       ]
     }
   },
@@ -35,6 +39,7 @@
       "forms": [
         "mask_shell"
       ],
+      "traits": ["shell_body"],
       "litres": 0.06,
       "layer": 0,
       "part": {
@@ -86,6 +91,7 @@
         "@skin",
         "@cord"
       ],
+      "traits": ["strap"],
       "litres": 0.01,
       "layer": 1
     },
@@ -95,6 +101,7 @@
         "@lump",
         "@loose"
       ],
+      "traits": ["trim"],
       "litres": 0.004,
       "layer": 2
     },
@@ -107,6 +114,7 @@
         "ingot",
         "@gem"
       ],
+      "traits": ["trim"],
       "litres": 0.006,
       "layer": 3
     }

@@ -10,7 +10,9 @@
       "swing_drag",
       "durability",
       "mass",
-      "corrosion"
+      "corrosion",
+      "magic.capacity",
+      "magic.flow"
     ],
     "roles": {
       "M": [
@@ -39,7 +41,9 @@
         "mass"
       ],
       "A": [
-        "mass"
+        "mass",
+        "magic.capacity",
+        "magic.flow"
       ]
     }
   },
@@ -124,6 +128,7 @@
       "forms": [
         "metacarpal_plate"
       ],
+      "traits": ["structural"],
       "litres": 0.125,
       "layer": 2,
       "part": {
@@ -175,6 +180,7 @@
         "plate",
         "@sheet"
       ],
+      "traits": ["shell_body"],
       "litres": 0.06,
       "layer": 3,
       "mount": "wrist"
@@ -186,27 +192,92 @@
         "ingot",
         "@gem"
       ],
+      "traits": ["trim"],
       "litres": 0.006,
       "layer": 4
     }
   },
   "patterns": [
-    ["B"],
-    ["B", "L"],
-    ["B", "M"],
-    ["B", "C"],
-    ["B", "A"],
-    ["B", "L", "M"],
-    ["B", "L", "C"],
-    ["B", "L", "A"],
-    ["B", "M", "C"],
-    ["B", "M", "A"],
-    ["B", "C", "A"],
-    ["B", "L", "M", "C"],
-    ["B", "L", "M", "A"],
-    ["B", "L", "C", "A"],
-    ["B", "M", "C", "A"],
-    ["B", "L", "M", "C", "A"]
+    [
+      "B"
+    ],
+    [
+      "B",
+      "L"
+    ],
+    [
+      "B",
+      "M"
+    ],
+    [
+      "B",
+      "C"
+    ],
+    [
+      "B",
+      "A"
+    ],
+    [
+      "B",
+      "L",
+      "M"
+    ],
+    [
+      "B",
+      "L",
+      "C"
+    ],
+    [
+      "B",
+      "L",
+      "A"
+    ],
+    [
+      "B",
+      "M",
+      "C"
+    ],
+    [
+      "B",
+      "M",
+      "A"
+    ],
+    [
+      "B",
+      "C",
+      "A"
+    ],
+    [
+      "B",
+      "L",
+      "M",
+      "C"
+    ],
+    [
+      "B",
+      "L",
+      "M",
+      "A"
+    ],
+    [
+      "B",
+      "L",
+      "C",
+      "A"
+    ],
+    [
+      "B",
+      "M",
+      "C",
+      "A"
+    ],
+    [
+      "B",
+      "L",
+      "M",
+      "C",
+      "A"
+    ]
   ],
   "defaults": {
     "B": "feedback:leather"

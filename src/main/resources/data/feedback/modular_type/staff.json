@@ -35,6 +35,7 @@
     "R": {
       "name": "rod",
       "forms": ["staff_rod"],
+      "traits": ["structural"],
       "litres": 0.35,
       "layer": 0,
       "class": "working_face",
@@ -49,6 +50,7 @@
     "F": {
       "name": "focus",
       "forms": ["staff_focus"],
+      "traits": ["stone_setting"],
       "litres": 0.1,
       "layer": 1,
       "part": {
@@ -69,12 +71,14 @@
     "G": {
       "name": "grip",
       "forms": ["stick", "rod", "bone"],
+      "traits": ["structural"],
       "litres": 0.2,
       "layer": 2
     },
     "B": {
       "name": "butt",
       "forms": ["staff_butt"],
+      "traits": ["structural"],
       "litres": 0.04,
       "layer": 3,
       "part": {

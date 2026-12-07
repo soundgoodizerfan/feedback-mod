@@ -200,14 +200,14 @@ public abstract class GuiSkin {
         @Override
         public void drawPanel(GuiGraphics g, int x, int y, int w, int h) {
             g.fill(x + 3, y + 4, x + w + 3, y + h + 4, 0x60000000);
-            g.fillGradient(x, y, x + w, y + h, VIOLET, DEEP);
+            g.fillGradient(x, y, x + w, y + h, hued(VIOLET), hued(DEEP));
             float t = seconds();
             // Aurora: three soft violet bands drifting vertically, each two gradients (fade in, fade out), clipped to the panel.
             for (int k = 0; k < 3; k++) {
                 float c = y + h * (0.5f + 0.4f * Mth.sin(t * (0.12f + 0.05f * k) + k * 2.1f));
                 int half = 14 + 4 * k, top = Math.max(y + 1, (int) c - half), mid = Mth.clamp((int) c, y + 1, y + h - 1),
                         bot = Math.min(y + h - 1, (int) c + half);
-                int col = k == 1 ? 0x6A3CC8 : 0x8A4CE0, a = (int) (0x14 + 0x0C * Mth.sin(t * 0.3f + k)) << 24;
+                int col = hued(k == 1 ? 0x6A3CC8 : 0x8A4CE0) & 0xFFFFFF, a = (int) (0x14 + 0x0C * Mth.sin(t * 0.3f + k)) << 24;
                 if (mid > top)
                     g.fillGradient(x + 1, top, x + w - 1, mid, col, a | col);
                 if (bot > mid)
@@ -1120,6 +1120,21 @@ public abstract class GuiSkin {
         if (sound != null)
             Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound,
                     pitch * (0.96f + 0.08f * ThreadLocalRandom.current().nextFloat()), volume));
+    }
+
+    /** The RGB (0xRRGGBB) and strength 0..1 the MYSTIC panel's violet is pulled toward; a screen sets it before {@code panel} and clears it after. */
+    public static int panelHue;
+    public static float panelHueAmount;
+
+    /** {@code base} with its hue pulled toward {@link #panelHue}, keeping its own brightness so a dark panel stays dark. */
+    static int hued(int base) {
+        if (panelHueAmount <= 0f)
+            return 0xFF000000 | base;
+        int br = base >> 16 & 255, bg = base >> 8 & 255, bb = base & 255;
+        int tr = panelHue >> 16 & 255, tg = panelHue >> 8 & 255, tb = panelHue & 255;
+        float scale = (0.3f * br + 0.59f * bg + 0.11f * bb + 1f) / (0.3f * tr + 0.59f * tg + 0.11f * tb + 1f);
+        int scaled = 0xFF000000 | Math.min(255, Math.round(tr * scale)) << 16 | Math.min(255, Math.round(tg * scale)) << 8 | Math.min(255, Math.round(tb * scale));
+        return lerp(0xFF000000 | base, scaled, 0.85f * panelHueAmount);
     }
 
     public static int lerp(int a, int b, float t) {

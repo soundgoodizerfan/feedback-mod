@@ -56,7 +56,7 @@ public final class MendKinds {
         boolean reserved = carried.stream().anyMatch(s -> ReservoirKinds.stored(s) > 0);
         for (ItemStack stack : carried) {
             float boreWear = GunCondition.wear(stack);
-            if ((!stack.isDamaged() && boreWear <= 0f) || (player.totalExperience <= 0 && !reserved))
+            if ((!stack.isDamaged() && boreWear <= 0f) || (io.github.soundgoodizerfan.feedback.modular.research.Researching.points(player) <= 0 && !reserved))
                 continue;
             int level = 0;
             for (MaterialPerks.Attunement a : MaterialPerks.attunements(stack))

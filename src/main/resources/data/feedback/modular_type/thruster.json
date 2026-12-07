@@ -24,6 +24,7 @@
       "forms": [
         "thruster_nozzle"
       ],
+      "traits": ["hot_structural"],
       "litres": 0.5,
       "layer": 0,
       "axes": {

@@ -1,6 +1,7 @@
 {
   "color": "#dde6e8",
   "kind": "polymer",
+  "traits": ["fibrous", "cloth"],
   "hardness": 2,
   "density": 1.38,
   "thermal": {

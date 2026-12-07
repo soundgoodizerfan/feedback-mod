@@ -234,7 +234,7 @@ public final class ReservoirKinds {
         if (player.level().isClientSide || !player.isShiftKeyDown() || s == null)
             return;
         if (level(player) >= s.level()) {
-            int moved = add(stack, Math.min(TRANSFER, player.totalExperience));
+            int moved = add(stack, (int) Math.min(TRANSFER, io.github.soundgoodizerfan.feedback.modular.research.Researching.points(player)));
             if (moved > 0) {
                 player.giveExperiencePoints(-moved);
                 player.displayClientMessage(Component.translatable("feedback.reservoir.filled"), true);

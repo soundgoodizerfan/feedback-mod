@@ -48,6 +48,12 @@ A material can carry a **permeability**: how fast a gas cell skinned in it lets 
 
 "Stands" is the temperature a grip or glove can bear against your hand. See [Hazards](Hazards.md).
 
+## Dyeing cloth parts
+
+A part made of cloth, wool, arcane cloth, radiation lined cloth, manaweave, phantom ripstop, polyester, aramid or leather takes dye. Put the part in the crafting grid with one or more vanilla dyes, in any arrangement, to get the part back in the new color. Several dyes blend their colors the way they do on leather armor. A part that is already dyed counts as one more input to the blend, so dyeing it again shifts its color. Coated cloth cannot be dyed.
+
+The color stays on the part when it is built into a tool, curio, shield, bed or gun, and tints the cloth part's sprite.
+
 ## Magnetism
 
 Magnetism is how strongly a magnet takes a material, as a share of iron's. A weakly magnetic item drifts to an [Electromagnet](Electromagnet.md) more slowly. A weaker material also does less as the core or yoke of a magnet, as a [Magnetic Sear](Gun_Parts.md#fittings) or [Zoom Charge](Electric_Gun.md#fittings) core, and as cookware on an [Induction Stove](Induction.md#induction-stove). JEI's *Separation* card shows the figure. Other materials of Feedback and Minecraft are not magnetic.

@@ -7,7 +7,7 @@ A pack worn in the Curios **back** slot, which it shares with the [back plate, q
 Made at the [Woodworking Table](Woodworking_Table.md) (or the [Smithing Table](Smithing_Table.md) for plate parts) from two parts, as for any [modular tool](Tools_and_Weapons.md):
 
 - **Shell** (Backpack Shell): the body, shaped from leather, carpet or plate stock. Its **capacity** stepper (1 to 9 cells) fixes the slots: one cell holds 9, three cells (the standard) 18, nine cells 27, and the steps between fall between. The shell's material sets how heavy it is.
-- **Strap**: leather, string or wire (any [cordage or hide](What_a_Part_Slot_Takes.md) tough enough). It sets the carry rating, and it is the part that wears.
+- **Strap**: leather, hide or fibrous cordage such as wool or polyester string (see [strap stock](What_a_Part_Slot_Takes.md#uses)). It sets the carry rating, and it is the part that wears.
 
 The [Blueprint Table](Blueprint_Table.md) shows the slots, the carry rating, the mounting points left and the store slots of a drawing before you make it, with its **free carry** (the carry rating less the pack's own mass: what the contents can weigh before the pack slows you) and, with a fire patch fitted, the chance fire reaches the shell.
 

@@ -1,0 +1,4 @@
+{
+  "all": ["hardness>=hard"],
+  "none": ["edible", "propellant", "corrosive", "fluid"]
+}
