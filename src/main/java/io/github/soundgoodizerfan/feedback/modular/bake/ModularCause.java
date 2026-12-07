@@ -53,10 +53,10 @@ public final class ModularCause {
                 case DURABILITY_B -> p.role().equals("J");
                 case DURABILITY_C -> p.role().equals("K");
                 case ARMOUR -> type.family() == ModularType.Family.GLOVE ? p.role().equals(ModularGlove.PLATE) || role.name().equals("cuff") || role.name().equals("lining")
-                        : wearing || role.name().equals("underlayer") || role.name().equals("battery_bay");
-                case PIERCE_RESIST -> p.role().equals(type.wearRole()) || role.name().equals("collar");
+                        : wearing || role.name().equals("underlayer") || role.name().equals("battery_bay") || role.name().equals("pane");
+                case PIERCE_RESIST -> p.role().equals(type.wearRole()) || role.name().equals("collar") || role.name().equals("pane");
                 case FIRE_CONDUCT -> p.role().equals(type.wearRole()) || role.name().equals("fire_patch");
-                case SEAL -> p.role().equals(type.wearRole());
+                case SEAL, REACTOR -> p.role().equals(type.wearRole());
                 case KNOCKBACK_RESISTANCE -> p.role().equals(type.wearRole()) || role.name().equals("spurs") || role.name().equals("hobnails");
                 case CORROSION -> p.role().equals(type.wearRole());
                 case REACH -> role.rod();

@@ -90,7 +90,8 @@ final class SuitScreen extends Screen {
         addRenderableWidget(GuiStyle.button(SKIN, Component.translatable("gui.feedback.suit.bay.fit"), b -> {
             var inv = minecraft.player.getInventory();
             for (int s = 0; s < inv.getContainerSize(); s++)
-                if (BatteryStack.is(inv.getItem(s)) && inv.getItem(s).getCount() == 1) {
+                if (BatteryStack.is(inv.getItem(s)) && inv.getItem(s).getCount() == 1
+                        || inv.getItem(s).is(net.minecraft.world.item.Items.NETHER_STAR) && ExoSuit.seats(minecraft.player.getItemBySlot(EquipmentSlot.CHEST))) {
                     PacketDistributor.sendToServer(new SuitPayload(SuitPayload.BAY_PUT, s));
                     return;
                 }

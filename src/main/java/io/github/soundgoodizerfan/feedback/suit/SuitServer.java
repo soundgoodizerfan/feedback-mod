@@ -187,11 +187,15 @@ public final class SuitServer {
         r.cloak = powered && (on & Ability.CLOAK.bit()) != 0;
         r.pending += drawn;
         r.draw = drawn;
+        // a seated star never stops: it feeds the battery whether or not the servos run, and its heat goes into the suit below
+        float star = ExoSuit.reactor(chest);
+        if (star > 0f && bt != null && BatteryStack.ready(bt))
+            r.pending = Math.max(r.pending - star * SuitTuning.REACTOR_EU, BatteryStack.charge(bt) - BatteryStack.effectiveCapacity(bt));
 
         // heat: waste in, the world takes it out
         float amb = AmbientTable.at(p.level()).value();
         float heat = r.heat <= 0f ? amb : r.heat;
-        heat += waste * SuitTuning.HEAT_PER_WASTE;
+        heat += waste * SuitTuning.HEAT_PER_WASTE + star * SuitTuning.REACTOR_HEAT;
         if (p.tickCount % 20 == 0)
             r.coldMult = p.level().getBiome(p.blockPosition()).value().coldEnoughToSnow(p.blockPosition()) ? SuitTuning.COOL_COLD : 1f;
         float mult = p.isInWater() ? SuitTuning.COOL_WATER : p.isInWaterOrRain() ? SuitTuning.COOL_RAIN : r.coldMult;
@@ -439,10 +443,13 @@ public final class SuitServer {
     private static void flush(ItemStack chest, Run r) {
         ItemStack bat = ExoSuit.battery(chest);
         CompoundTag t = BatteryStack.state(bat);
-        if (t != null && r.pending > 0f) {
+        if (t != null && r.pending != 0f) {
             ItemStack copy = bat.copy();
             CompoundTag next = t.copy();
-            BatteryStack.draw(next, r.pending);
+            if (r.pending > 0f)
+                BatteryStack.draw(next, r.pending);
+            else
+                BatteryStack.store(next, -r.pending);
             copy.set(FDataComponents.BATTERY.get(), next);
             ExoSuit.setBattery(chest, copy);
         }
@@ -510,23 +517,32 @@ public final class SuitServer {
             }
             case SuitPayload.JET -> r.jet = arg == 1 && r.powered && (r.toggles & Ability.JET.bit()) != 0 && rig.can(Ability.JET);
             case SuitPayload.BAY_PUT -> {
-                if (!ExoSuit.battery(chest).isEmpty() || arg < 0 || arg >= p.getInventory().getContainerSize())
+                if (arg < 0 || arg >= p.getInventory().getContainerSize())
                     return;
                 ItemStack from = p.getInventory().getItem(arg);
-                if (BatteryStack.is(from) && from.getCount() == 1) {
+                if (ExoSuit.battery(chest).isEmpty() && BatteryStack.is(from) && from.getCount() == 1) {
                     ExoSuit.setBattery(chest, from.copy());
                     p.getInventory().setItem(arg, ItemStack.EMPTY);
                     r.pending = 0f;
+                } else if (ExoSuit.star(chest).isEmpty() && from.is(net.minecraft.world.item.Items.NETHER_STAR)
+                        && ExoSuit.seats(chest)) {
+                    ExoSuit.setStar(chest, from.copyWithCount(1));
+                    from.shrink(1);
                 }
             }
             case SuitPayload.BAY_TAKE -> {
                 flush(chest, r);
                 ItemStack bat = ExoSuit.battery(chest).copy();
-                if (!bat.isEmpty()) {
+                ItemStack out = bat;
+                if (!bat.isEmpty())
                     ExoSuit.setBattery(chest, ItemStack.EMPTY);
-                    if (!p.getInventory().add(bat))
-                        p.drop(bat, false);
+                else {
+                    out = ExoSuit.star(chest).copy();
+                    if (!out.isEmpty())
+                        ExoSuit.setStar(chest, ItemStack.EMPTY);
                 }
+                if (!out.isEmpty() && !p.getInventory().add(out))
+                    p.drop(out, false);
             }
             default -> { }
         }

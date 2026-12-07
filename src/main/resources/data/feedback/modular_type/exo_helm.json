@@ -32,6 +32,11 @@
       ],
       "A": [
         "mass"
+      ],
+      "V": [
+        "armour",
+        "pierce_resist",
+        "mass"
       ]
     },
     "addons": {
@@ -309,6 +314,30 @@
       },
       "mount": "plate",
       "school": "robotics:1"
+    },
+    "V": {
+      "name": "pane",
+      "forms": [
+        "pane",
+        "block",
+        "lens",
+        "@gem"
+      ],
+      "traits": [
+        "transparent"
+      ],
+      "litres": 0.01,
+      "layer": 2,
+      "axes": {
+        "glass_area": {
+          "min": 10,
+          "max": 90,
+          "unit": "%",
+          "default": 40,
+          "step": 5,
+          "scales": true
+        }
+      }
     }
   },
   "patterns": [
@@ -318,6 +347,15 @@
     [
       "P",
       "L"
+    ],
+    [
+      "P",
+      "V"
+    ],
+    [
+      "P",
+      "L",
+      "V"
     ]
   ],
   "defaults": {

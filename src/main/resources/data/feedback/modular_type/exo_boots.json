@@ -129,8 +129,14 @@
             "cells": 5,
             "mass": 0.7,
             "section": 0.7,
+            "trait": "talons",
             "params": {
-              "pierce": 0.6
+              "pierce": 0.6,
+              "slip_friction": 0.9,
+              "grip_mult": 0.3,
+              "visibility_mult": 1.15,
+              "climb": 0.12,
+              "wear": 1
             }
           }
         ],
