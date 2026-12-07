@@ -22,6 +22,8 @@ import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
  */
 public final class Trample implements ModularTrait {
 
+    private static final String SLAMMED = "feedback_trample_tick";
+
     @Override
     public void onWornFall(LivingFallEvent event, LivingEntity wearer, ItemStack piece, Params params) {
         var below = wearer.getBlockStateOn();
@@ -30,6 +32,10 @@ public final class Trample implements ModularTrait {
         float fall = event.getDistance();
         if (fall < params.get("min_fall", 3f))
             return;
+        // sabatons and stomper legs together land one slam, not two
+        if (wearer.getPersistentData().getLong(SLAMMED) == wearer.level().getGameTime())
+            return;
+        wearer.getPersistentData().putLong(SLAMMED, wearer.level().getGameTime());
         if (LandOn.land(wearer, fall, params.get("radius", 1.5f), params.get("weight", 40f)))
             event.setDamageMultiplier(event.getDamageMultiplier() * 0.5f);
         Smash.shockwave(wearer.level(), wearer, wearer.position(), wearer.getOnPos(), Smash.RADIUS, params.get("shove", 1f),

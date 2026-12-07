@@ -226,6 +226,8 @@ public record ModularFigures(List<Float> values, int step) {
         FIRE_CONDUCT,
         /** 0 to 1: how well the piece's frame is sealed against gas, smoke and water (an exosuit variant's own; 0 for open armour). */
         SEAL,
+        /** 0 or more: how strongly a chest frame's bay holds a Nether star as a reactor (an exosuit variant's own; 0 for any other armour). */
+        REACTOR,
         // --- a spring gun's (family AIR_GUN) ---
         /** Work the cocked spring stores, before any set. */
         SPRING_ENERGY,

@@ -29,6 +29,17 @@ Four modular types, **Exo Helm**, **Exo Chest**, **Exo Legs** and **Exo Boots**,
 
 Plated and Angular variants have a higher armor ceiling. Sleek and Angular helms carry the **Hidden Eyes** trait: an enderman does not take your stare as one. Open frames such as Skullcap, Harness and Strut are light with less protection. Fishbowl has the best seal and no deflection.
 
+### Frame traits
+
+- **Reactor** chest: the battery bay also seats a Nether Star, see [The battery](#the-battery).
+- **Stomper** legs and **Sabatons** carry **Trample**: a landing from 3 or more blocks slams every creature within 1.5 blocks, throws a shockwave and halves the fall damage you take. Worn together they land one slam.
+- **Strut** legs carry **Stride**: you walk 10% faster and step up 0.4 blocks higher while they are worn.
+- **Talon** boots carry **Talons**: the grip of hobnails on ice, with audible claws. Sneaking against a wall in the air holds you there and stops the fall; pushing forward then climbs at about 2.4 blocks a second. Holding on wears the claws by 1 point a second.
+
+### Helm pane
+
+All four helms take an optional **Pane** of glass (a glass pane, a glass block, a lens or a gem) with a **Window** axis from 10 to 90% of the face, 40% by default. The glass holds the hit as well as its own material does: a tough glass holds, a weak glass is the thin place in the helm. A wider window is lighter.
+
 ### Sealing
 
 A sealed variant has a **Seal** figure on the Blueprint Table. You are **sealed** while both your head and your chest piece are sealed frames. A sealed wearer takes a twentieth of any gas or fume dose, cannot be choked by a smoke cloud, and under water breathes from an air cylinder fitted to the suit.
@@ -46,6 +57,8 @@ The dark cubes of the suit take the underlayer's color. Glass parts (the visor, 
 ## The battery
 
 Open the **Suit diagnostic** screen (key `J`) and use **Fit battery** or **Take battery** to seat or remove a [Battery](Battery.md) from your inventory. The diagnostic shows each piece, the charge, the draw, the suit's mass, each servo's drive and loss, and the condition. Without a battery, or with it flat, the suit is dead weight and the plate is plain armor.
+
+The Reactor chest's bay can also seat a **Nether Star**: the screen's Fit button puts one in, and Take returns the battery first, then the star. The star is never used up. A seated star trickles charge into the bay battery every tick and heats the suit all the time, with no off switch. A heat plate or a coolant loop carries the heat off; a sealed suit sheds it more slowly.
 
 Charge the battery by taking the suit's battery out and seating it in a [Charger](Charger.md), or by standing in a [Charging Gantry](Charger.md#charging-gantry) with the suit on.
 

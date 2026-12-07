@@ -5,6 +5,7 @@
       "armour",
       "armour_toughness",
       "pierce_resist",
+      "reactor",
       "seal",
       "durability",
       "slow",
@@ -24,7 +25,8 @@
         "durability",
         "corrosion",
         "fire_conduct",
-        "seal"
+        "seal",
+        "reactor"
       ],
       "L": [
         "armour",
@@ -101,7 +103,8 @@
             "mass": 0.9,
             "section": 0.8,
             "params": {
-              "pierce": 0.8
+              "pierce": 0.8,
+              "reactor": 1
             }
           },
           {

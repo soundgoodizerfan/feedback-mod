@@ -461,6 +461,8 @@ public final class ModularModifiers {
             case "poleyn" -> new Object[]{n((1 - p(v, "fall_mult", 0.75f)) * 100), n((1 - p(v, "stagger_mult", 0.5f)) * 100)};
             case "vambrace" -> new Object[]{n(p(v, "light_damage", 4)), n((1 - p(v, "parry_mult", 0.6f)) * 100), n((1 - p(v, "stagger_mult", 0.5f)) * 100)};
             case "hobnails" -> new Object[]{n(p(v, "grip_mult", 0.3f) * 100), n((p(v, "visibility_mult", 1.15f) - 1) * 100)};
+            case "talons" -> new Object[]{n(p(v, "grip_mult", 0.3f) * 100), n((p(v, "visibility_mult", 1.15f) - 1) * 100), n(p(v, "climb", 0.12f) * 20), n(p(v, "wear", 1))};
+            case "stride" -> new Object[]{n(p(v, "speed", 0.1f) * 100), n(p(v, "step", 0.4f))};
             default -> new Object[0];
         };
         return Optional.of(new Modifier(Kind.TRAIT, id, name(Kind.TRAIT, id),

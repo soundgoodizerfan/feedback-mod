@@ -1074,7 +1074,7 @@ public final class ModularBake {
                 float total = 0;
                 // What a fitting's own metal adds: a hard collar stops a point, a tough pauldron takes the glancing blow, a poleyn
                 // outlasts the knee's knocks, spurs bite and hobnails grip the ground, a bay's plate is armour over the cells.
-                float pierce = 0, toughAdd = 0, durGain = 0, groundGrip = 0;
+                float pierce = 0, toughAdd = 0, durGain = 0, groundGrip = 0, paneArea = 0, paneHold = 0;
                 for (Part p : design.parts()) {
                     ModularType.Role r = type.roles().get(p.role());
                     Material pm = by.get(p.role());
@@ -1089,6 +1089,10 @@ public final class ModularBake {
                             var thick = r.axesFor(p).get("thickness");
                             float pad = thick == null ? 1f : (float) Math.pow(r.axis(p, "thickness") / thick.def(), ModularTuning.LINING_THICKNESS_EXPONENT);
                             points += type.armourMax() * ModularTuning.LINING_SHARE * pad * c / (c + ModularTuning.ARMOUR_HALF_COMPETENCE);
+                        }
+                        case "pane" -> {
+                            paneArea = clamp(r.axis(p, "glass_area") / 100f, 0f, 1f);
+                            paneHold = competence(pm) / (competence(pm) + ModularTuning.ARMOUR_HALF_COMPETENCE);
                         }
                         case "studs" -> pierce += ModularTuning.STUD_PIERCE * io.github.soundgoodizerfan.feedback.modular.trait.Studded.count(r, p);
                         case "battery_bay" -> {
@@ -1106,8 +1110,12 @@ public final class ModularBake {
                 }
                 f.put(Fig.DURABILITY, (float) Math.max(1, Math.round(f.get(Fig.DURABILITY) * (1f + durGain))));
                 f.put(Fig.MASS, total);
-                f.put(Fig.PIERCE_RESIST, clamp(share * cover * param(plateRole, plate, "pierce") + pierce, 0f, ModularTuning.PIERCE_RESIST_MAX));
+                // a pane in the window holds the share of the face it covers as well as its own material does: glass takes the hit softer than the frame
+                float window = 1f - paneArea * (1f - paneHold);
+                points *= window;
+                f.put(Fig.PIERCE_RESIST, clamp(share * cover * window * param(plateRole, plate, "pierce") + pierce, 0f, ModularTuning.PIERCE_RESIST_MAX));
                 f.put(Fig.SEAL, plateRole.paramOf(plate, "seal", 0f));
+                f.put(Fig.REACTOR, plateRole.paramOf(plate, "reactor", 0f));
                 respire(f, type, design, by, worn);
                 f.put(Fig.FIRE_CONDUCT, edge.thermal().conductivity().map(c -> c.workPerTickPerTu()).orElse(0f) * plateRole.volume(plate));
                 f.put(Fig.ARMOUR, points * worn);

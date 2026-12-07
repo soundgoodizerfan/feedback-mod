@@ -18,6 +18,12 @@ public final class SuitTuning {
     /** Share of the gap to ambient shed each tick in still air; water, rain and cold multiply it. */
     /** Invented. The seal a frame needs to count as shutting its wearer in, and the share of the suit's heat shed a full seal takes away. */
     public static final float SEALED_MIN = 0.5f, SEAL_SHED_CUT = 0.6f;
+    /**
+     * Invented. A seated Nether star never stops: per tick it adds {@code REACTOR_EU} to the battery and {@code REACTOR_HEAT} Tu to the suit,
+     * times the frame's reactor figure. Unsealed it settles about fifty Tu over the air; sealed it climbs toward the servo cut-out unless a
+     * heat plate or coolant loop is fitted.
+     */
+    public static final float REACTOR_EU = 0.15f, REACTOR_HEAT = 0.1f;
     public static final float COOL_RATE = 0.002f, COOL_WATER = 6f, COOL_RAIN = 2f, COOL_COLD = 1.5f;
 
     /**

@@ -15,6 +15,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemContainerContents;
 
 /**
@@ -190,11 +191,46 @@ public final class ExoSuit {
         return ItemStack.EMPTY;
     }
 
+    /** Replaces the bay's battery; a Nether star seated beside it stays. */
     public static void setBattery(ItemStack chest, ItemStack battery) {
-        if (battery.isEmpty())
+        seat(chest, battery, star(chest));
+    }
+
+    /** The Nether star seated in a reactor chest's bay, or empty. Like the star seat block, it is never consumed. */
+    public static ItemStack star(ItemStack chest) {
+        ItemContainerContents c = chest.get(DataComponents.CONTAINER);
+        if (c == null)
+            return ItemStack.EMPTY;
+        for (ItemStack s : c.nonEmptyItems())
+            if (s.is(Items.NETHER_STAR))
+                return s;
+        return ItemStack.EMPTY;
+    }
+
+    public static void setStar(ItemStack chest, ItemStack star) {
+        seat(chest, battery(chest), star);
+    }
+
+    private static void seat(ItemStack chest, ItemStack battery, ItemStack star) {
+        List<ItemStack> held = new java.util.ArrayList<>();
+        if (!battery.isEmpty())
+            held.add(battery);
+        if (!star.isEmpty())
+            held.add(star);
+        if (held.isEmpty())
             chest.remove(DataComponents.CONTAINER);
         else
-            chest.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(List.of(battery)));
+            chest.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(held));
+    }
+
+    /** Whether the chest frame is a reactor frame, whose bay can seat a star. */
+    public static boolean seats(ItemStack chest) {
+        return fig(chest, Fig.REACTOR) > 0f;
+    }
+
+    /** The reactor's strength: the frame's reactor figure while a star is seated, else 0. */
+    public static float reactor(ItemStack chest) {
+        return fig(chest, Fig.REACTOR) > 0f && !star(chest).isEmpty() ? fig(chest, Fig.REACTOR) : 0f;
     }
 
     /** Charge left in the bay's battery as a share of what it can hold now, 0 when there is none or it is dry. */
