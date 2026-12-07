@@ -124,7 +124,7 @@ A finished piece takes fittings on the [Fit tab](Engineering_Table.md#fit-tab), 
 
 ## Accent
 
-An accent is edging along the hems, belts and openings of a helmet, chestplate, leggings or boots, shown in the color of its own material. It takes [cord](What_a_Part_Slot_Takes.md#shapes) (string, wire, chain, fiber or a bundle), leather or hide, a nugget or an ingot. Fit it on the Engineering Table's [Fit tab](Engineering_Table.md#fit-tab) with the piece in the item slot and the stock in an attachment slot. It adds a little weight and no protection. It is separate from the armor trims applied at the [Smithing Table](Smithing_Table.md).
+An accent is edging along the hems, belts and openings of a helmet, chestplate, leggings or boots, shown in the color of its own material. It takes [cord](What_a_Part_Slot_Takes.md#shapes) (string, wire, chain, fiber or a leather strip), leather or hide, a nugget or an ingot. Fit it on the Engineering Table's [Fit tab](Engineering_Table.md#fit-tab) with the piece in the item slot and the stock in an attachment slot. It adds a little weight and no protection. It is separate from the armor trims applied at the [Smithing Table](Smithing_Table.md).
 
 ## Axes, aiming and names
 

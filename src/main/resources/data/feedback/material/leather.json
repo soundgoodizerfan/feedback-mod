@@ -32,7 +32,7 @@
   "forms": {
     "leather": "minecraft:leather",
     "horse_armor": "minecraft:leather_horse_armor",
-    "bundle": "minecraft:bundle",
+    "strip": "feedback:leather_strip",
     "helmet": "minecraft:leather_helmet",
     "chestplate": "minecraft:leather_chestplate",
     "leggings": "minecraft:leather_leggings",

@@ -14,7 +14,7 @@ A stock item belongs to one shape class. A slot names the shapes it takes, and s
 | cloth | cloth, wool |
 | mat | carpets, polymer mats |
 | gem | gem, shard |
-| cord | string, wire, chain, fiber, polymer fiber, bundle |
+| cord | string, wire, chain, fiber, polymer fiber, leather strip |
 | lump | ingot, nugget, block, cobble, brick, slug |
 | board | any planks, bamboo and nether wood included |
 | loose fill | dust, raw plant matter, feathers, flint, polymer foam |

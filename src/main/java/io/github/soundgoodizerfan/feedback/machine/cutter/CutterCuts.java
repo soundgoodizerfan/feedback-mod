@@ -64,6 +64,8 @@ final class CutterCuts {
         List<Cut> out = new ArrayList<>();
         if (head == CutterHeadItem.Type.SAW || head == CutterHeadItem.Type.WATERJET && Station.STONECUTTING.accepts(what.material())) {
             for (WoodCuts.Cut c : WoodCuts.of(level, in)) {
+                if (c.knife())
+                    continue;
                 int inputs = c.inputs(in);
                 int left = c.leftover(in);
                 ItemStack spare = left > 0 ? WoodCuts.planksOf(level, in).map(p -> new ItemStack(p, left)).orElse(ItemStack.EMPTY) : ItemStack.EMPTY;

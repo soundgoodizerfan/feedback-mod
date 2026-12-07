@@ -428,7 +428,7 @@ public final class ModularStacks {
                 }
                 Part plate = design.part(type.wearRole());
                 if (plate != null)
-                    stack.set(DataComponents.DYED_COLOR, new net.minecraft.world.item.component.DyedItemColor(MaterialColors.of(plate.material()), false));
+                    stack.set(DataComponents.DYED_COLOR, new net.minecraft.world.item.component.DyedItemColor(MaterialColors.of(plate), false));
             }
             default -> { }
         }
