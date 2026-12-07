@@ -139,16 +139,6 @@
       ],
       "litres": 0.05,
       "length": 0.35,
-      "axes": {
-        "length": {
-          "min": 20,
-          "max": 120,
-          "unit": "cm",
-          "default": 35,
-          "step": 5,
-          "scales": true
-        }
-      },
       "layer": 1,
       "offers": [
         "grip",
