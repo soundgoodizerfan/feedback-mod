@@ -30464,6 +30464,12 @@
         "aspect": "thaumaturge:mortuus"
       }
     ],
+    "feedback:leather_strip": [
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:ignis"
+      }
+    ],
     "feedback:leggings": [
       {
         "amount": 7,
