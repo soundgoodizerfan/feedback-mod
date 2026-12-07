@@ -60,7 +60,8 @@
     }
   },
   "required": [
-    "P"
+    "P",
+    "L"
   ],
   "minigame": "feedback:fitting",
   "fit_order": [
@@ -107,7 +108,8 @@
             "section": 0.9,
             "trait": "ender_mask",
             "params": {
-              "pierce": 0.8
+              "pierce": 0.8,
+              "glass_area": 10
             }
           },
           {
@@ -117,7 +119,8 @@
             "section": 1.1,
             "params": {
               "pierce": 1.0,
-              "seal": 1
+              "seal": 1,
+              "glass_area": 40
             }
           },
           {
@@ -128,7 +131,8 @@
             "trait": "ender_mask",
             "params": {
               "pierce": 1.4,
-              "armour_mult": 1.25
+              "armour_mult": 1.25,
+              "glass_area": 15
             }
           },
           {
@@ -137,7 +141,8 @@
             "mass": 0.6,
             "section": 0.7,
             "params": {
-              "pierce": 0.6
+              "pierce": 0.6,
+              "glass_area": 20
             }
           },
           {
@@ -147,14 +152,27 @@
             "section": 1.0,
             "params": {
               "pierce": 0.3,
-              "seal": 1
+              "seal": 1,
+              "glass_area": 80
             }
           }
         ],
         "base": "exo_helm_sleek",
         "traits": []
       },
-      "axes": {}
+      "axes": {
+        "glass_area": {
+          "min": 10,
+          "max": 90,
+          "unit": "%",
+          "default": 40,
+          "step": 5,
+          "scales": false,
+          "variants": [
+            "exo_helm_visored"
+          ]
+        }
+      }
     },
     "L": {
       "name": "underlayer",
@@ -327,30 +345,13 @@
         "transparent"
       ],
       "litres": 0.01,
-      "layer": 2,
-      "axes": {
-        "glass_area": {
-          "min": 10,
-          "max": 90,
-          "unit": "%",
-          "default": 40,
-          "step": 5,
-          "scales": true
-        }
-      }
+      "layer": 2
     }
   },
   "patterns": [
     [
-      "P"
-    ],
-    [
       "P",
       "L"
-    ],
-    [
-      "P",
-      "V"
     ],
     [
       "P",

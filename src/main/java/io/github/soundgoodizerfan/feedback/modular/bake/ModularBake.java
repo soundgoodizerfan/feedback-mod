@@ -1091,7 +1091,6 @@ public final class ModularBake {
                             points += type.armourMax() * ModularTuning.LINING_SHARE * pad * c / (c + ModularTuning.ARMOUR_HALF_COMPETENCE);
                         }
                         case "pane" -> {
-                            paneArea = clamp(r.axis(p, "glass_area") / 100f, 0f, 1f);
                             paneHold = competence(pm) / (competence(pm) + ModularTuning.ARMOUR_HALF_COMPETENCE);
                         }
                         case "studs" -> pierce += ModularTuning.STUD_PIERCE * io.github.soundgoodizerfan.feedback.modular.trait.Studded.count(r, p);
@@ -1111,6 +1110,9 @@ public final class ModularBake {
                 f.put(Fig.DURABILITY, (float) Math.max(1, Math.round(f.get(Fig.DURABILITY) * (1f + durGain))));
                 f.put(Fig.MASS, total);
                 // a pane in the window holds the share of the face it covers as well as its own material does: glass takes the hit softer than the frame
+                // the window's share of the face: the visored frame's own axis, else the share its shape gives (a plate param)
+                paneArea = paneHold == 0f ? 0f : clamp((plateRole.axesFor(plate).containsKey("glass_area") ? plateRole.axis(plate, "glass_area")
+                        : plateRole.paramOf(plate, "glass_area", 0f)) / 100f, 0f, 1f);
                 float window = 1f - paneArea * (1f - paneHold);
                 points *= window;
                 f.put(Fig.PIERCE_RESIST, clamp(share * cover * window * param(plateRole, plate, "pierce") + pierce, 0f, ModularTuning.PIERCE_RESIST_MAX));
