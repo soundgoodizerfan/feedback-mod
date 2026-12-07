@@ -4,7 +4,9 @@
   "measures": {
     "show": [
       "durability",
-      "mass"
+      "mass",
+      "magic.capacity",
+      "magic.flow"
     ],
     "roles": {
       "B": [
@@ -12,7 +14,9 @@
         "mass"
       ],
       "G": [
-        "mass"
+        "mass",
+        "magic.capacity",
+        "magic.flow"
       ],
       "A": [
         "mass"
@@ -31,6 +35,7 @@
       "forms": [
         "circlet_band"
       ],
+      "traits": ["structural"],
       "litres": 0.05,
       "layer": 0,
       "part": {
@@ -89,6 +94,7 @@
       "forms": [
         "@gem"
       ],
+      "traits": ["stone_setting"],
       "litres": 0.01,
       "layer": 1,
       "axes": {
@@ -110,6 +116,7 @@
         "nugget",
         "ingot"
       ],
+      "traits": ["trim"],
       "litres": 0.006,
       "layer": 2
     }

@@ -27,6 +27,7 @@
       "forms": [
         "antenna_whip"
       ],
+      "traits": ["structural"],
       "litres": 0.05,
       "layer": 0,
       "part": {
@@ -54,6 +55,7 @@
         "wire",
         "fine_wire"
       ],
+      "traits": ["electric_conduction>=good"],
       "litres": 0.01,
       "layer": 1,
       "bulk": 3

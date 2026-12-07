@@ -64,6 +64,7 @@
       "forms": [
         "backpack_shell"
       ],
+      "traits": ["shell_body"],
       "litres": 0.125,
       "layer": 0,
       "part": {
@@ -197,7 +198,7 @@
       "litres": 0.08,
       "layer": 9,
       "bulk": 2,
-      "traits": []
+      "traits": ["structural"]
     },
     "L": {
       "name": "hard_liner",
@@ -205,6 +206,7 @@
       "forms": [
         "plate"
       ],
+      "traits": ["structural"],
       "litres": 0.03,
       "layer": 10,
       "bulk": 2
@@ -251,6 +253,7 @@
       "forms": [
         "nugget"
       ],
+      "traits": ["trim", "structural"],
       "litres": 0.005,
       "layer": 14,
       "bulk": 1
@@ -260,6 +263,7 @@
       "forms": [
         "rod"
       ],
+      "traits": ["structural"],
       "litres": 0.01,
       "layer": 15,
       "bulk": 1

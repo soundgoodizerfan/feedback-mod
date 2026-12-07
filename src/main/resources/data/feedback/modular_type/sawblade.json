@@ -32,6 +32,7 @@
       "forms": [
         "saw_blade"
       ],
+      "traits": ["structural"],
       "litres": 0.25,
       "at": 0.05,
       "rides": true,
@@ -74,6 +75,7 @@
       "forms": [
         "tool_tip"
       ],
+      "traits": ["hard_edge"],
       "litres": 0.01,
       "at": 0.05,
       "rides": true,

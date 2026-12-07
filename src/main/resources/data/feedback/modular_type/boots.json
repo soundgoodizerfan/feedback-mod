@@ -78,6 +78,7 @@
       "forms": [
         "boots_plate"
       ],
+      "traits": ["shell_body"],
       "litres": 0.125,
       "layer": 0,
       "factor": {
@@ -90,7 +91,8 @@
           "@lump",
           "@sheet",
           "@skin",
-          "@cord",
+          "chain",
+          "string",
           "@gem",
           "@board"
         ],
@@ -242,7 +244,7 @@
         "max": 3,
         "wear": 1
       },
-      "traits": [],
+      "traits": ["trim"],
       "part": {
         "item": "feedback:armour_studs",
         "cells": 1,
@@ -312,7 +314,7 @@
         "visibility_mult": 1.15
       },
       "mount": "foot",
-      "traits": []
+      "traits": ["trim"]
     },
     "H": {
       "name": "hobnails",
@@ -329,7 +331,7 @@
         "visibility_mult": 1.15
       },
       "mount": "foot",
-      "traits": []
+      "traits": ["trim"]
     },
     "U": {
       "name": "underlayer",
@@ -353,7 +355,7 @@
       ],
       "litres": 0.006,
       "layer": 3,
-      "traits": []
+      "traits": ["trim"]
     }
   },
   "patterns": [

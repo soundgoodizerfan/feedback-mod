@@ -51,6 +51,7 @@
       "forms": [
         "robot_chassis"
       ],
+      "traits": ["structural"],
       "litres": 0.2,
       "layer": 0,
       "part": {
@@ -67,6 +68,7 @@
       "forms": [
         "robot_drive"
       ],
+      "traits": ["structural"],
       "litres": 0.1,
       "layer": 1,
       "part": {
@@ -106,6 +108,7 @@
       "forms": [
         "robot_head"
       ],
+      "traits": ["structural"],
       "litres": 0.08,
       "layer": 2,
       "strike": 1.0,
@@ -123,6 +126,7 @@
       "forms": [
         "robot_sensor"
       ],
+      "traits": ["structural"],
       "litres": 0.02,
       "layer": 3,
       "part": {
@@ -157,6 +161,7 @@
       "forms": [
         "robot_loader"
       ],
+      "traits": ["structural"],
       "litres": 0.03,
       "layer": 4,
       "part": {
@@ -181,6 +186,7 @@
       "forms": [
         "robot_radio"
       ],
+      "traits": ["structural"],
       "litres": 0.02,
       "layer": 5,
       "part": {

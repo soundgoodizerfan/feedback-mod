@@ -36,6 +36,7 @@
       "forms": [
         "tube_envelope"
       ],
+      "traits": ["transparent"],
       "litres": 0.0625,
       "layer": 0,
       "axes": {
@@ -63,6 +64,7 @@
       "forms": [
         "tube_cathode"
       ],
+      "traits": ["electric_conduction>=good"],
       "litres": 0.015625,
       "layer": 1,
       "axes": {
@@ -90,6 +92,7 @@
       "forms": [
         "tube_grid"
       ],
+      "traits": ["electric_conduction>=good"],
       "litres": 0.015625,
       "layer": 2,
       "axes": {
@@ -123,6 +126,7 @@
       "forms": [
         "tube_plate"
       ],
+      "traits": ["electric_conduction>=good"],
       "litres": 0.03125,
       "layer": 3,
       "axes": {

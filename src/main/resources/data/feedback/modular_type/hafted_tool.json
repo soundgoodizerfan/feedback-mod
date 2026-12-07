@@ -128,7 +128,7 @@
       "offers": [
         "face"
       ],
-      "traits": []
+      "traits": ["structural"]
     },
     "S": {
       "name": "handle",
@@ -139,6 +139,16 @@
       ],
       "litres": 0.05,
       "length": 0.35,
+      "axes": {
+        "length": {
+          "min": 20,
+          "max": 120,
+          "unit": "cm",
+          "default": 35,
+          "step": 5,
+          "scales": true
+        }
+      },
       "layer": 1,
       "offers": [
         "grip",
@@ -155,6 +165,7 @@
       "forms": [
         "sword_guard"
       ],
+      "traits": ["structural"],
       "litres": 0.03,
       "at": 0.15,
       "layer": 2,
@@ -205,6 +216,7 @@
       "forms": [
         "tool_pommel"
       ],
+      "traits": ["structural"],
       "litres": 0.03,
       "at": -0.08,
       "layer": 4,
@@ -268,7 +280,7 @@
       "offers": [
         "face"
       ],
-      "traits": []
+      "traits": ["structural"]
     },
     "K": {
       "name": "third_head",
@@ -298,7 +310,7 @@
       "offers": [
         "face"
       ],
-      "traits": []
+      "traits": ["structural"]
     },
     "B": {
       "name": "binding",
@@ -347,6 +359,7 @@
       "forms": [
         "tool_tip"
       ],
+      "traits": ["hard_edge"],
       "litres": 0.01,
       "at": 0.08,
       "rides": true,
@@ -426,6 +439,7 @@
       "forms": [
         "plate"
       ],
+      "traits": ["structural"],
       "litres": 0.03,
       "bulk": 1,
       "mount": "head"
@@ -436,6 +450,7 @@
       "forms": [
         "turned_rod"
       ],
+      "traits": ["structural"],
       "litres": 0.02,
       "bulk": 1,
       "mount": "butt"

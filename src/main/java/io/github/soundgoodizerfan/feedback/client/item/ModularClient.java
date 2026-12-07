@@ -32,7 +32,7 @@ public final class ModularClient {
         event.register((stack, layer) -> {
             io.github.soundgoodizerfan.feedback.process.MadeOf made =
                     stack.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get());
-            return made == null || layer != 0 ? 0xFFFFFFFF : 0xFF000000 | MaterialColors.of(made.material());
+            return made == null || layer != 0 ? 0xFFFFFFFF : 0xFF000000 | MaterialColors.of(made);
         }, FModular.PARTS.stream().map(p -> (net.minecraft.world.item.Item) p.get()).toArray(net.minecraft.world.item.Item[]::new));
     }
 
@@ -187,6 +187,6 @@ public final class ModularClient {
         // A hafted tool's model (HaftedModel) tints by the role's place in the order, and its binding, tip, edge guard and spring have no layer number, so they are tinted all the same.
         boolean drawn = type.family() == ModularType.Family.HAFTED || (layer < order.size() && type.roles().get(order.get(layer)).layer() < 9);
         ModularDesign.Part part = layer < order.size() && drawn ? design.part(order.get(layer)) : null;
-        return part == null ? 0xFFFFFFFF : 0xFF000000 | MaterialColors.of(part.material());
+        return part == null ? 0xFFFFFFFF : 0xFF000000 | MaterialColors.of(part);
     }
 }

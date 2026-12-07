@@ -4,7 +4,9 @@
   "measures": {
     "show": [
       "durability",
-      "mass"
+      "mass",
+      "magic.capacity",
+      "magic.flow"
     ],
     "roles": {
       "B": [
@@ -12,7 +14,9 @@
         "mass"
       ],
       "G": [
-        "mass"
+        "mass",
+        "magic.capacity",
+        "magic.flow"
       ],
       "A": [
         "mass"
@@ -31,6 +35,7 @@
       "forms": [
         "ring_band"
       ],
+      "traits": ["structural"],
       "litres": 0.008,
       "layer": 0,
       "part": {
@@ -78,10 +83,9 @@
     "G": {
       "name": "ring_stone",
       "forms": [
-        "@gem",
-        "@lump",
-        "wire"
+        "@gem"
       ],
+      "traits": ["stone_setting"],
       "litres": 0.003,
       "layer": 1,
       "axes": {
@@ -103,6 +107,7 @@
         "nugget",
         "ingot"
       ],
+      "traits": ["trim"],
       "litres": 0.006,
       "layer": 2
     }

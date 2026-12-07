@@ -50,6 +50,7 @@
       "forms": [
         "ceramic_bowl"
       ],
+      "traits": ["heat_limit>=moderate"],
       "litres": 0.2,
       "layer": 0,
       "part": {

@@ -24,6 +24,7 @@
       "forms": [
         "magnet_core"
       ],
+      "traits": ["magnetic"],
       "litres": 0.5,
       "layer": 0,
       "axes": {

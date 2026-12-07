@@ -47,6 +47,7 @@
       "forms": [
         "axe_head"
       ],
+      "traits": ["structural"],
       "litres": 0.125,
       "at": 0.08,
       "rides": true,
@@ -243,6 +244,7 @@
       "forms": [
         "tool_tip"
       ],
+      "traits": ["hard_edge"],
       "litres": 0.01,
       "at": 0.08,
       "rides": true,
@@ -283,6 +285,7 @@
       "forms": [
         "tool_pommel"
       ],
+      "traits": ["structural"],
       "litres": 0.03,
       "at": -0.08,
       "layer": 3,
@@ -341,6 +344,7 @@
       "forms": [
         "plate"
       ],
+      "traits": ["structural"],
       "litres": 0.03,
       "bulk": 1
     }

@@ -82,6 +82,7 @@
       "forms": [
         "module_casing"
       ],
+      "traits": ["structural"],
       "litres": 0.05,
       "layer": 0,
       "part": {
@@ -97,6 +98,7 @@
       "forms": [
         "module_wiring"
       ],
+      "traits": ["electric_conduction>=good"],
       "litres": 0.02,
       "layer": 1,
       "part": {
@@ -121,6 +123,7 @@
       "forms": [
         "module_optic"
       ],
+      "traits": ["structural"],
       "litres": 0.03,
       "layer": 2,
       "part": {
@@ -177,6 +180,7 @@
       "forms": [
         "module_filter"
       ],
+      "traits": ["structural"],
       "litres": 0.03,
       "layer": 3,
       "part": {
@@ -274,6 +278,7 @@
       "forms": [
         "module_plating"
       ],
+      "traits": ["structural"],
       "litres": 0.03,
       "layer": 5,
       "part": {
@@ -314,6 +319,7 @@
       "forms": [
         "module_actuator"
       ],
+      "traits": ["structural"],
       "litres": 0.03,
       "layer": 6,
       "part": {
@@ -363,6 +369,7 @@
       "forms": [
         "module_thruster"
       ],
+      "traits": ["structural"],
       "litres": 0.03,
       "layer": 7,
       "part": {
@@ -445,6 +452,7 @@
       "forms": [
         "module_spring"
       ],
+      "traits": ["strength>=strong"],
       "litres": 0.03,
       "layer": 9,
       "part": {
@@ -485,6 +493,7 @@
       "forms": [
         "module_tread"
       ],
+      "traits": ["shell_body"],
       "litres": 0.03,
       "layer": 10,
       "part": {
@@ -525,6 +534,7 @@
       "forms": [
         "module_dispenser"
       ],
+      "traits": ["structural"],
       "litres": 0.03,
       "layer": 11,
       "part": {

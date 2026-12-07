@@ -149,7 +149,7 @@ record GunView(GunLayout.Type type, String action, boolean slide, float len, flo
                 if (bark != null)
                     woods.put(p.role(), bark);
             }
-            int rgb = MaterialColors.of(p.material());
+            int rgb = MaterialColors.of(p);
             if (glow > 0 && HOT.contains(p.role()) && material != null && Incandescence.glows(material))
                 rgb = GlowColours.heated(rgb, tu);
             colours.put(p.role(), 0xFF000000 | rgb);

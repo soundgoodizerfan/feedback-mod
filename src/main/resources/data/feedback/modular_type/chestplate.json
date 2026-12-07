@@ -84,6 +84,7 @@
       "forms": [
         "chestplate_plate"
       ],
+      "traits": ["shell_body"],
       "litres": 0.125,
       "layer": 0,
       "factor": {
@@ -96,7 +97,8 @@
           "@lump",
           "@sheet",
           "@skin",
-          "@cord",
+          "chain",
+          "string",
           "@gem",
           "@board"
         ],
@@ -279,7 +281,7 @@
         "max": 3,
         "wear": 1
       },
-      "traits": [],
+      "traits": ["trim"],
       "part": {
         "item": "feedback:armour_studs",
         "cells": 1,
@@ -367,7 +369,7 @@
         "flex_share": 0.2
       },
       "mount": "neck",
-      "traits": []
+      "traits": ["shell_body"]
     },
     "D": {
       "name": "pauldron",
@@ -386,7 +388,7 @@
         "falling_mult": 0.6
       },
       "mount": "shoulder",
-      "traits": []
+      "traits": ["shell_body"]
     },
     "U": {
       "name": "underlayer",
@@ -410,7 +412,7 @@
       ],
       "litres": 0.008,
       "layer": 3,
-      "traits": []
+      "traits": ["trim"]
     }
   },
   "patterns": [

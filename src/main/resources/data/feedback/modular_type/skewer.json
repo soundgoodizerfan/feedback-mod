@@ -53,6 +53,7 @@
       "forms": [
         "wooden_skewer"
       ],
+      "traits": ["heat_limit>=moderate"],
       "litres": 0.2,
       "layer": 0,
       "part": {

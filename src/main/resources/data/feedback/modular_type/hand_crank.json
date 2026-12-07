@@ -65,6 +65,7 @@
       "forms": [
         "plate"
       ],
+      "traits": ["structural"],
       "litres": 0.03,
       "layer": 1,
       "bulk": 2

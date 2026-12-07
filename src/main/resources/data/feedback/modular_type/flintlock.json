@@ -67,6 +67,7 @@
       "forms": [
         "receiver"
       ],
+      "traits": ["load_bearing"],
       "litres": 0.3,
       "layer": 1,
       "part": {
@@ -95,6 +96,7 @@
       "forms": [
         "gun_barrel"
       ],
+      "traits": ["load_bearing"],
       "litres": 0.3,
       "layer": 0,
       "axes": {
@@ -144,6 +146,7 @@
       "forms": [
         "trigger_group"
       ],
+      "traits": ["structural"],
       "litres": 0.03,
       "layer": 3,
       "part": {
@@ -162,6 +165,7 @@
       "forms": [
         "grip"
       ],
+      "traits": ["structural"],
       "litres": 0.12,
       "layer": 4
     },
@@ -170,6 +174,7 @@
       "forms": [
         "bolt"
       ],
+      "traits": ["structural"],
       "litres": 0.15,
       "layer": 2,
       "part": {
@@ -194,6 +199,7 @@
       "forms": [
         "gun_stock"
       ],
+      "traits": ["structural"],
       "litres": 0.15,
       "layer": 4,
       "part": {

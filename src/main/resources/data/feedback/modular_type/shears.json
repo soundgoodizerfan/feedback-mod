@@ -39,6 +39,7 @@
       "forms": [
         "shears_blade"
       ],
+      "traits": ["structural"],
       "litres": 0.125,
       "at": 0.1,
       "layer": 0,
@@ -119,6 +120,7 @@
         "rod",
         "wire"
       ],
+      "traits": ["structural"],
       "litres": 0.01,
       "at": 0.05,
       "layer": 1

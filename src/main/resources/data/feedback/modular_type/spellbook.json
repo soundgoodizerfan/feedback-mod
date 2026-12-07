@@ -33,6 +33,7 @@
     "C": {
       "name": "cover",
       "forms": ["spellbook_cover"],
+      "traits": ["shell_body"],
       "litres": 0.2,
       "layer": 0,
       "class": "housing",
@@ -43,7 +44,7 @@
         "base": "bound_boards",
         "variants": [
           {"name": "bound_boards"},
-          {"name": "limp_wrap", "cells": 2.5, "params": {"movespeed": 0.2, "resist": -0.08}},
+          {"name": "limp_wrap", "cells": 2, "params": {"movespeed": 0.2, "resist": -0.08}},
           {"name": "box_case", "cells": 4, "params": {"resist": 0.1, "movespeed": -0.15}}
         ]
       }
@@ -51,6 +52,7 @@
     "P": {
       "name": "pages",
       "forms": ["spellbook_pages"],
+      "traits": ["woven"],
       "litres": 0.3,
       "layer": 1,
       "part": {
@@ -74,6 +76,7 @@
     "K": {
       "name": "clasp",
       "forms": ["spellbook_clasp"],
+      "traits": ["trim"],
       "litres": 0.02,
       "layer": 2,
       "part": {"item": "feedback:spellbook_clasp", "cells": 1, "stock": ["ingot", "wire", "@gem"]}
@@ -81,6 +84,7 @@
     "M": {
       "name": "ribbons",
       "forms": ["spellbook_ribbons"],
+      "traits": ["strap"],
       "litres": 0.01,
       "layer": 3,
       "params": {"cooldown": 0.08, "mana": -20},
@@ -89,6 +93,7 @@
     "I": {
       "name": "inlay",
       "forms": ["spellbook_inlay"],
+      "traits": ["trim"],
       "litres": 0.02,
       "layer": 4,
       "part": {"item": "feedback:spellbook_inlay", "cells": 1, "stock": ["ingot", "wire", "plate", "@gem"]}

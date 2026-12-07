@@ -38,7 +38,9 @@ public record FittingPhysics(float ventYield, float bleed, float gasCut, float b
      * sleeve needs a conductor.
      */
     public static boolean suits(GunOption option, Material m) {
-        if (!GunSpec.buildable(m) || m.thermal().serviceTemperature().isEmpty() || m.thermal().meltingPoint().isEmpty())
+        // A buffer is a sticky fill, never metal: it states the heat it stands and where it flows, and its own need (sticky) does the rest.
+        boolean fill = option.form().equals("hydraulic_buffer");
+        if (!(fill || GunSpec.buildable(m)) || m.thermal().serviceTemperature().isEmpty() || m.thermal().meltingPoint().isEmpty())
             return false;
         return switch (option.form()) {
             case "suppressor", "barrel_shroud" -> m.thermal().conductivity().isPresent();

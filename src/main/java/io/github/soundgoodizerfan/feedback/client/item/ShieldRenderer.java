@@ -93,9 +93,9 @@ public final class ShieldRenderer extends BlockEntityWithoutLevelRenderer {
         ModularDesign design = ModularStacks.design(stack);
         ModularDesign.Part face = design == null ? null : design.part("F"), rim = design == null ? null : design.part("R"),
                 grip = design == null ? null : design.part("G");
-        int faceColour = face == null ? 0xFFFFFFFF : 0xFF000000 | MaterialColors.of(face.material());
-        int rimColour = rim == null ? faceColour : 0xFF000000 | MaterialColors.of(rim.material());
-        int gripColour = grip == null ? faceColour : 0xFF000000 | MaterialColors.of(grip.material());
+        int faceColour = face == null ? 0xFFFFFFFF : 0xFF000000 | MaterialColors.of(face);
+        int rimColour = rim == null ? faceColour : 0xFF000000 | MaterialColors.of(rim);
+        int gripColour = grip == null ? faceColour : 0xFF000000 | MaterialColors.of(grip);
         float[] size = size(design, face);
         float w = 12 * size[0], h = 22 * size[1];
         float t = rim == null ? 1f : 1f + 0.25f * (rim.axis("rim_width", 1f) - 1f);

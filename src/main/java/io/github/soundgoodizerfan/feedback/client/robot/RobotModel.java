@@ -148,7 +148,7 @@ public final class RobotModel {
 
     private static int colour(ModularDesign design, String role) {
         ModularDesign.Part part = design.part(role);
-        return part == null ? UNTINTED : 0xFF000000 | MaterialColors.of(part.material());
+        return part == null ? UNTINTED : 0xFF000000 | MaterialColors.of(part);
     }
 
     /** Draws boxes in the pose it was made with. */

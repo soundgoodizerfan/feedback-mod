@@ -34,8 +34,12 @@ import net.minecraft.resources.ResourceLocation;
  * @param slots    the materials of a composed part beyond its first slot (which is {@code MadeOf.material}), by slot name
  *                 ({@link io.github.soundgoodizerfan.feedback.modular.type.ModularType.PartSlot}): a scope's lens, a blade's edge. A slot left out is
  *                 made of the main material.
+ * @param dye      the RGB a dyeable (cloth) part was dyed, mixed as leather armour mixes ({@code Dyeing}); {@link #UNDYED} for the material's own colour.
  */
-public record Measures(Map<String, Float> axes, float work, Map<String, Float> attuned, Map<String, Float> state, Map<String, Slot> slots, Map<String, Float> aimed) {
+public record Measures(Map<String, Float> axes, float work, Map<String, Float> attuned, Map<String, Float> state, Map<String, Slot> slots, Map<String, Float> aimed, int dye) {
+
+    /** {@link #dye} of a part that was never dyed. */
+    public static final int UNDYED = -1;
 
     /** One extra slot's material and the form it went in as. */
     public record Slot(ResourceLocation material, String form) {
@@ -47,7 +51,16 @@ public record Measures(Map<String, Float> axes, float work, Map<String, Float> a
                 ResourceLocation.STREAM_CODEC, Slot::material, ByteBufCodecs.STRING_UTF8, Slot::form, Slot::new);
     }
 
-    public static final Measures NONE = new Measures(Map.of(), 1f, Map.of(), Map.of(), Map.of(), Map.of());
+    public static final Measures NONE = new Measures(Map.of(), 1f, Map.of(), Map.of(), Map.of(), Map.of(), UNDYED);
+
+    public Measures(Map<String, Float> axes, float work, Map<String, Float> attuned, Map<String, Float> state, Map<String, Slot> slots, Map<String, Float> aimed) {
+        this(axes, work, attuned, state, slots, aimed, UNDYED);
+    }
+
+    /** This with {@code rgb} as its dye ({@link #UNDYED} to wash it out). */
+    public Measures withDye(int rgb) {
+        return new Measures(axes, work, attuned, state, slots, aimed, rgb);
+    }
 
     public Measures {
         axes = Map.copyOf(axes);
@@ -67,7 +80,7 @@ public record Measures(Map<String, Float> axes, float work, Map<String, Float> a
     }
 
     public Measures withSlots(Map<String, Slot> slots) {
-        return new Measures(axes, work, attuned, state, slots, aimed);
+        return new Measures(axes, work, attuned, state, slots, aimed, dye);
     }
 
     public static Measures ofAxes(Map<String, Float> axes) {
@@ -80,7 +93,7 @@ public record Measures(Map<String, Float> axes, float work, Map<String, Float> a
 
     /** True when nothing is set: the part is exactly as its drawing and material say. */
     public boolean isNone() {
-        return axes.isEmpty() && work == 1f && attuned.isEmpty() && state.isEmpty() && slots.isEmpty() && aimed.isEmpty();
+        return axes.isEmpty() && work == 1f && attuned.isEmpty() && state.isEmpty() && slots.isEmpty() && aimed.isEmpty() && dye == UNDYED;
     }
 
     /** The as-built axis {@code name}, else {@code fallback}. */
@@ -94,39 +107,39 @@ public record Measures(Map<String, Float> axes, float work, Map<String, Float> a
     }
 
     public Measures withAxis(String name, float value) {
-        return new Measures(with(axes, name, value), work, attuned, state, slots, aimed);
+        return new Measures(with(axes, name, value), work, attuned, state, slots, aimed, dye);
     }
 
     public Measures withAxes(Map<String, Float> axes) {
-        return new Measures(axes, work, attuned, state, slots, aimed);
+        return new Measures(axes, work, attuned, state, slots, aimed, dye);
     }
 
     public Measures withAimed(Map<String, Float> aimed) {
-        return new Measures(axes, work, attuned, state, slots, aimed);
+        return new Measures(axes, work, attuned, state, slots, aimed, dye);
     }
 
     public Measures withWork(float work) {
-        return new Measures(axes, work, attuned, state, slots, aimed);
+        return new Measures(axes, work, attuned, state, slots, aimed, dye);
     }
 
     public Measures withAttuned(String key, float level) {
-        return new Measures(axes, work, with(attuned, key, level), state, slots, aimed);
+        return new Measures(axes, work, with(attuned, key, level), state, slots, aimed, dye);
     }
 
     public Measures withAttuned(Map<String, Float> attuned) {
-        return new Measures(axes, work, attuned, state, slots, aimed);
+        return new Measures(axes, work, attuned, state, slots, aimed, dye);
     }
 
     public Measures withState(String name, float value) {
-        return new Measures(axes, work, attuned, with(state, name, value), slots, aimed);
+        return new Measures(axes, work, attuned, with(state, name, value), slots, aimed, dye);
     }
 
     public Measures withState(Map<String, Float> state) {
-        return new Measures(axes, work, attuned, state, slots, aimed);
+        return new Measures(axes, work, attuned, state, slots, aimed, dye);
     }
 
     public Measures withoutAttuned() {
-        return new Measures(axes, work, Map.of(), state, slots, aimed);
+        return new Measures(axes, work, Map.of(), state, slots, aimed, dye);
     }
 
     private static Map<String, Float> with(Map<String, Float> in, String key, float value) {
@@ -145,15 +158,23 @@ public record Measures(Map<String, Float> axes, float work, Map<String, Float> a
             FLOATS.optionalFieldOf("attuned", Map.of()).forGetter(Measures::attuned),
             FLOATS.optionalFieldOf("state", Map.of()).forGetter(Measures::state),
             Codec.unboundedMap(Codec.STRING, Slot.CODEC).optionalFieldOf("slots", Map.of()).forGetter(Measures::slots),
-            FLOATS.optionalFieldOf("aimed", Map.of()).forGetter(Measures::aimed)
+            FLOATS.optionalFieldOf("aimed", Map.of()).forGetter(Measures::aimed),
+            Codec.INT.optionalFieldOf("dye", UNDYED).forGetter(Measures::dye)
     ).apply(i, Measures::new));
 
-    public static final StreamCodec<ByteBuf, Measures> STREAM_CODEC = StreamCodec.composite(
-            FLOATS_STREAM, Measures::axes,
-            ByteBufCodecs.FLOAT, Measures::work,
-            FLOATS_STREAM, Measures::attuned,
-            FLOATS_STREAM, Measures::state,
-            ByteBufCodecs.map(HashMap::new, ByteBufCodecs.STRING_UTF8, Slot.STREAM), Measures::slots,
-            FLOATS_STREAM, Measures::aimed,
-            Measures::new);
+    private static final StreamCodec<ByteBuf, Map<String, Slot>> SLOTS_STREAM = ByteBufCodecs.map(HashMap::new, ByteBufCodecs.STRING_UTF8, Slot.STREAM);
+
+    /** Seven fields, one more than {@code StreamCodec.composite} takes. */
+    public static final StreamCodec<ByteBuf, Measures> STREAM_CODEC = StreamCodec.of(
+            (buf, m) -> {
+                FLOATS_STREAM.encode(buf, m.axes());
+                ByteBufCodecs.FLOAT.encode(buf, m.work());
+                FLOATS_STREAM.encode(buf, m.attuned());
+                FLOATS_STREAM.encode(buf, m.state());
+                SLOTS_STREAM.encode(buf, m.slots());
+                FLOATS_STREAM.encode(buf, m.aimed());
+                ByteBufCodecs.INT.encode(buf, m.dye());
+            },
+            buf -> new Measures(FLOATS_STREAM.decode(buf), ByteBufCodecs.FLOAT.decode(buf), FLOATS_STREAM.decode(buf), FLOATS_STREAM.decode(buf),
+                    SLOTS_STREAM.decode(buf), FLOATS_STREAM.decode(buf), ByteBufCodecs.INT.decode(buf)));
 }

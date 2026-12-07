@@ -55,6 +55,7 @@
       "forms": [
         "shield_face"
       ],
+      "traits": ["structural"],
       "litres": 0.125,
       "layer": 0,
       "part": {
@@ -152,6 +153,7 @@
       "forms": [
         "shield_rim"
       ],
+      "traits": ["structural"],
       "litres": 0.02,
       "layer": 1,
       "part": {
@@ -224,6 +226,7 @@
       "forms": [
         "plate"
       ],
+      "traits": ["structural"],
       "litres": 0.04,
       "bulk": 1,
       "trait": "boss",

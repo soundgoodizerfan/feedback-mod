@@ -171,6 +171,7 @@
         "ingot",
         "trigger_group"
       ],
+      "traits": ["structural"],
       "litres": 0.04,
       "layer": 3,
       "offers": [
@@ -192,7 +193,7 @@
         "spread_mult": 5
       },
       "mount": "lock",
-      "traits": []
+      "traits": ["structural"]
     },
     "B": {
       "name": "binding",

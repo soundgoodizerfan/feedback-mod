@@ -39,6 +39,7 @@
       "forms": [
         "hoe_head"
       ],
+      "traits": ["structural"],
       "litres": 0.125,
       "at": 0.08,
       "rides": true,
@@ -189,6 +190,7 @@
       "forms": [
         "tool_tip"
       ],
+      "traits": ["hard_edge"],
       "litres": 0.01,
       "at": 0.08,
       "rides": true,

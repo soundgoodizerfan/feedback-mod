@@ -26,6 +26,7 @@
       "forms": [
         "roll_body"
       ],
+      "traits": ["structural"],
       "litres": 0.5,
       "layer": 0,
       "axes": {

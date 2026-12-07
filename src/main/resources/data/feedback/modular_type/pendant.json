@@ -4,7 +4,9 @@
   "measures": {
     "show": [
       "durability",
-      "mass"
+      "mass",
+      "magic.capacity",
+      "magic.flow"
     ],
     "roles": {
       "S": [
@@ -15,13 +17,17 @@
         "mass"
       ],
       "G": [
-        "mass"
+        "mass",
+        "magic.capacity",
+        "magic.flow"
       ],
       "A": [
         "mass"
       ],
       "L": [
-        "mass"
+        "mass",
+        "magic.capacity",
+        "magic.flow"
       ]
     }
   },
@@ -39,6 +45,7 @@
       "forms": [
         "pendant_setting"
       ],
+      "traits": ["structural"],
       "litres": 0.015,
       "layer": 0,
       "part": {
@@ -75,6 +82,7 @@
         "@cord",
         "@skin"
       ],
+      "traits": ["cordage"],
       "litres": 0.012,
       "layer": 1,
       "axes": {
@@ -91,10 +99,9 @@
     "G": {
       "name": "pendant_stone",
       "forms": [
-        "@gem",
-        "@lump",
-        "nugget"
+        "@gem"
       ],
+      "traits": ["stone_setting"],
       "litres": 0.01,
       "layer": 2,
       "axes": {
@@ -116,6 +123,7 @@
         "nugget",
         "ingot"
       ],
+      "traits": ["trim"],
       "litres": 0.006,
       "layer": 3
     },
@@ -127,6 +135,7 @@
         "nugget",
         "@cord"
       ],
+      "traits": ["trim"],
       "litres": 0.004,
       "layer": 4
     }

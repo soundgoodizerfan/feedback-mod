@@ -39,6 +39,7 @@
       "forms": [
         "jet_compressor"
       ],
+      "traits": ["load_bearing"],
       "litres": 0.5,
       "layer": 0,
       "axes": {
@@ -100,6 +101,7 @@
       "forms": [
         "plate"
       ],
+      "traits": ["hot_structural"],
       "litres": 0.04,
       "layer": 1,
       "bulk": 2
@@ -110,6 +112,7 @@
       "forms": [
         "plate"
       ],
+      "traits": ["hot_structural"],
       "litres": 0.04,
       "layer": 2,
       "bulk": 2
@@ -120,6 +123,7 @@
       "forms": [
         "jet_nozzle"
       ],
+      "traits": ["hot_structural"],
       "litres": 0.3,
       "layer": 3,
       "part": {
@@ -164,6 +168,7 @@
       "forms": [
         "plate"
       ],
+      "traits": ["hot_structural"],
       "litres": 0.06,
       "layer": 4,
       "bulk": 2

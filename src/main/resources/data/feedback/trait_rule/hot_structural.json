@@ -1,0 +1,4 @@
+{
+  "all": ["strength>=fair", "toughness>=tough", "heat_limit>=high"],
+  "none": ["edible", "propellant", "corrosive", "fluid"]
+}

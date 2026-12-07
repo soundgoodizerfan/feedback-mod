@@ -3101,8 +3101,10 @@ public final class BlueprintBoard {
             int ry = top + r * ROW_H;
             String id = row.id();
             skin.row(g, x + 2, ry - 1, res.w() - 7, ROW_H, false, figScroll + r == hoverRow);
-            fit(g, row.fig() != null ? label(row.fig()) : BenchRows.label(row.use()), x + 5, ry + 1, LABEL_W,
-                    id.equals(sortId) ? skin.accent() : sorts(id) ? skin.ink() : skin.dim());
+            boolean pair = row.use() != null && MagicUses.pair(id);
+            if (!pair)
+                fit(g, row.fig() != null ? label(row.fig()) : BenchRows.label(row.use()), x + 5, ry + 1, LABEL_W,
+                        id.equals(sortId) ? skin.accent() : sorts(id) ? skin.ink() : skin.dim());
             float v = row.fig() != null ? cur.get(row.fig()) : row.use().value();
             Float was = row.fig() != null ? reference.map(rf -> rf.get(row.fig())).orElse(null) : referenceUses.get(id);
             if (row.use() != null && BenchRows.text(id)) {
@@ -3111,7 +3113,12 @@ public final class BlueprintBoard {
                 String word = BenchRows.word(row.use());
                 int wordW = res.w() - (bx - x) - 14;
                 boolean differs = gv != null && gv != v;
-                fit(g, differs ? ghostWord(row.use(), gv) : word, bx, ry + 1, wordW, differs ? skin.accent() : skin.ink());
+                String shown = differs ? ghostWord(row.use(), gv) : word;
+                // a pair names both its sides ("Ember/Stasis: +1.5"), which the label column is too narrow for: the row is one line
+                if (pair)
+                    fit(g, MagicUses.pairName(id) + ": " + shown, x + 5, ry + 1, res.w() - 20, differs ? skin.accent() : id.equals(sortId) ? skin.accent() : skin.ink());
+                else
+                    fit(g, shown, bx, ry + 1, wordW, differs ? skin.accent() : skin.ink());
                 if (id.equals(traceFor))
                     g.renderOutline(bx - 2, ry, wordW + 2, 9, alpha(skin.accent(), 0xA0));
                 if (was != null && was != v)

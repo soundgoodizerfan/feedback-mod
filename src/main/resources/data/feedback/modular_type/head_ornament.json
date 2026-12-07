@@ -4,7 +4,9 @@
   "measures": {
     "show": [
       "durability",
-      "mass"
+      "mass",
+      "magic.capacity",
+      "magic.flow"
     ],
     "roles": {
       "M": [
@@ -12,7 +14,9 @@
         "mass"
       ],
       "A": [
-        "mass"
+        "mass",
+        "magic.capacity",
+        "magic.flow"
       ]
     }
   },
@@ -28,6 +32,7 @@
       "forms": [
         "ornament_crest"
       ],
+      "traits": ["trim"],
       "litres": 0.05,
       "layer": 0,
       "part": {
@@ -125,6 +130,7 @@
         "ingot",
         "@gem"
       ],
+      "traits": ["trim"],
       "litres": 0.006,
       "layer": 1
     }

@@ -4,7 +4,9 @@
   "measures": {
     "show": [
       "durability",
-      "mass"
+      "mass",
+      "magic.capacity",
+      "magic.flow"
     ],
     "roles": {
       "B": [
@@ -12,7 +14,9 @@
         "mass"
       ],
       "G": [
-        "mass"
+        "mass",
+        "magic.capacity",
+        "magic.flow"
       ],
       "A": [
         "mass"
@@ -31,6 +35,7 @@
       "forms": [
         "bangle_band"
       ],
+      "traits": ["structural"],
       "litres": 0.03,
       "layer": 0,
       "part": {
@@ -78,6 +83,7 @@
         "nugget",
         "@cord"
       ],
+      "traits": ["trim"],
       "litres": 0.006,
       "layer": 1,
       "axes": {
@@ -99,6 +105,7 @@
         "nugget",
         "ingot"
       ],
+      "traits": ["trim"],
       "litres": 0.006,
       "layer": 2
     }

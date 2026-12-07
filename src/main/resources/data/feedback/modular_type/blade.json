@@ -60,6 +60,7 @@
       "forms": [
         "blade"
       ],
+      "traits": ["structural"],
       "litres": 0.125,
       "at": 0.0,
       "layer": 0,
@@ -375,7 +376,7 @@
           "bands": [
             {
               "name": "unbarbed",
-              "max": 0
+              "max": 0.5
             },
             {
               "name": "barbed",
@@ -409,6 +410,7 @@
       "forms": [
         "sword_guard"
       ],
+      "traits": ["structural"],
       "litres": 0.03,
       "at": 0.15,
       "layer": 2,
@@ -458,6 +460,7 @@
       "forms": [
         "tool_pommel"
       ],
+      "traits": ["structural"],
       "litres": 0.03,
       "at": -0.08,
       "layer": 3,
@@ -498,6 +501,7 @@
       "forms": [
         "tool_tip"
       ],
+      "traits": ["hard_edge"],
       "litres": 0.01,
       "at": 0.0,
       "set": true,
@@ -615,6 +619,7 @@
       "forms": [
         "plate"
       ],
+      "traits": ["structural"],
       "litres": 0.03,
       "bulk": 1
     }

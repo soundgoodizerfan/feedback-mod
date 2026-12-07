@@ -1629,7 +1629,7 @@ public final class ModularBake {
         float rodLength = 0;
         for (Part p : design.parts()) {
             ModularType.Role r = type.roles().get(p.role());
-            rodLength += r.length() * p.count();
+            rodLength += r.length() * p.count() + (r.rod() ? r.reach(p) : 0f);
         }
         float total = 0;
         float feltTotal = 0;

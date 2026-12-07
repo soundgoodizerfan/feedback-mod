@@ -28,6 +28,7 @@
       "forms": [
         "vessel_shell"
       ],
+      "traits": ["load_bearing"],
       "litres": 0.5,
       "layer": 0,
       "axes": {
@@ -96,6 +97,7 @@
       "forms": [
         "rod"
       ],
+      "traits": ["load_bearing"],
       "litres": 0.02,
       "layer": 1,
       "bulk": 4
@@ -105,6 +107,7 @@
       "forms": [
         "nugget"
       ],
+      "traits": ["load_bearing"],
       "litres": 0.01,
       "layer": 2,
       "bulk": 2

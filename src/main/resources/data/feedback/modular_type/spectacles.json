@@ -35,6 +35,7 @@
       "forms": [
         "spectacle_frame"
       ],
+      "traits": ["structural"],
       "litres": 0.015,
       "layer": 0,
       "part": {
@@ -77,6 +78,7 @@
         "lens",
         "@gem"
       ],
+      "traits": ["transparent"],
       "litres": 0.01,
       "layer": 1,
       "axes": {
@@ -106,6 +108,7 @@
         "nugget",
         "ingot"
       ],
+      "traits": ["trim"],
       "litres": 0.006,
       "layer": 2
     }

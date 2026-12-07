@@ -389,7 +389,7 @@ public final class CurioRenderers {
             var pieces = cache.computeIfAbsent(key, k -> build((int) slots, fm, fr));
             for (Piece p : pieces) {
                 var part = design == null ? null : design.part(p.role());
-                int rgb = part == null ? LEATHER : io.github.soundgoodizerfan.feedback.modular.type.MaterialColors.of(part.material());
+                int rgb = part == null ? LEATHER : io.github.soundgoodizerfan.feedback.modular.type.MaterialColors.of(part);
                 if (p.role().equals("R"))
                     rgb = 0xB9A58A;
                 else if (p.role().equals("K") && p.shade() > 1.5f)
@@ -453,7 +453,7 @@ public final class CurioRenderers {
             var plate = design == null ? null : design.part(io.github.soundgoodizerfan.feedback.modular.item.ModularGlove.PLATE);
             if (plate == null && design != null)
                 plate = design.part("B");
-            int rgb = plate == null ? LEATHER : io.github.soundgoodizerfan.feedback.modular.type.MaterialColors.of(plate.material());
+            int rgb = plate == null ? LEATHER : io.github.soundgoodizerfan.feedback.modular.type.MaterialColors.of(plate);
             draw(right, m.rightArm, pose, buffer, light, rgb);
             draw(left, m.leftArm, pose, buffer, light, rgb);
         }
@@ -473,7 +473,7 @@ public final class CurioRenderers {
                 box = box(-3f, -3f, -5f, 6f, 3f, 1.5f);
             var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(stack);
             var face = design == null ? null : design.part(io.github.soundgoodizerfan.feedback.modular.item.ModularRespirator.FACE);
-            int rgb = face == null ? LEATHER : io.github.soundgoodizerfan.feedback.modular.type.MaterialColors.of(face.material());
+            int rgb = face == null ? LEATHER : io.github.soundgoodizerfan.feedback.modular.type.MaterialColors.of(face);
             draw(box, m.head, pose, buffer, light, rgb);
         }
     }

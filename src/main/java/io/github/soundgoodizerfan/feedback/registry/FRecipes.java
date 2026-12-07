@@ -63,6 +63,11 @@ public class FRecipes {
             GRAPPLE_UPGRADE = SERIALIZERS.register("grapple_upgrade",
                     () -> new SimpleCraftingRecipeSerializer<>(io.github.soundgoodizerfan.feedback.item.GrappleUpgradeRecipe::new));
 
+    /** A part of a dyeable material (cloth) and dyes -> that part dyed, mixed as leather armour mixes. */
+    public static final DeferredHolder<RecipeSerializer<?>, SimpleCraftingRecipeSerializer<io.github.soundgoodizerfan.feedback.modular.part.DyeRecipe>>
+            DYE_PART = SERIALIZERS.register("dye_part",
+                    () -> new SimpleCraftingRecipeSerializer<>(io.github.soundgoodizerfan.feedback.modular.part.DyeRecipe::new));
+
     /** Two rods of a metal and a grip -> tongs made of exactly those (hot-contact protection). */
     public static final DeferredHolder<RecipeSerializer<?>, SimpleCraftingRecipeSerializer<io.github.soundgoodizerfan.feedback.item.TongsRecipe>>
             TONGS = SERIALIZERS.register("tongs",

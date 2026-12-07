@@ -76,7 +76,7 @@ final class JewelSoul {
 
     /** Takes {@code points} of the caster's own experience; false and nothing taken when there are fewer. */
     private static boolean pay(Ctx c, int points) {
-        if (c.p().totalExperience < points)
+        if (io.github.soundgoodizerfan.feedback.modular.research.Researching.points(c.p()) < points)
             return false;
         c.p().giveExperiencePoints(-points);
         return true;
