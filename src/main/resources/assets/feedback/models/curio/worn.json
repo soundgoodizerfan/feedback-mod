@@ -347,6 +347,17 @@
    "role": "M",
    "variant": [
     "bandana"
+   ],
+   "bones": [
+    {
+     "bone": "cover",
+     "axis": "coverage",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.85,
+     "to": 1.2,
+     "of": "M"
+    }
    ]
   },
   {
@@ -411,6 +422,17 @@
    "role": "P",
    "variant": [
     "bandana"
+   ],
+   "bones": [
+    {
+     "bone": "cover",
+     "axis": "coverage",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.85,
+     "to": 1.2,
+     "of": "M"
+    }
    ]
   },
   {
@@ -2335,6 +2357,17 @@
    "role": "C",
    "variant": [
     "neckerchief"
+   ],
+   "bones": [
+    {
+     "bone": "tail",
+     "axis": "scarf_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6,
+     "of": "C"
+    }
    ]
   },
   {
@@ -2342,6 +2375,17 @@
    "role": "A",
    "variant": [
     "neckerchief"
+   ],
+   "bones": [
+    {
+     "bone": "tail",
+     "axis": "scarf_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6,
+     "of": "C"
+    }
    ]
   },
   {
@@ -2401,6 +2445,17 @@
    "role": "C",
    "variant": [
     "draped_scarf"
+   ],
+   "bones": [
+    {
+     "bone": "hang",
+     "axis": "scarf_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6,
+     "of": "C"
+    }
    ]
   },
   {
@@ -2408,6 +2463,17 @@
    "role": "A",
    "variant": [
     "draped_scarf"
+   ],
+   "bones": [
+    {
+     "bone": "hang",
+     "axis": "scarf_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6,
+     "of": "C"
+    }
    ]
   },
   {
@@ -2415,6 +2481,17 @@
    "role": "C",
    "variant": [
     "draped_scarf"
+   ],
+   "bones": [
+    {
+     "bone": "hang",
+     "axis": "scarf_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6,
+     "of": "C"
+    }
    ]
   },
   {
@@ -2422,6 +2499,17 @@
    "role": "A",
    "variant": [
     "draped_scarf"
+   ],
+   "bones": [
+    {
+     "bone": "hang",
+     "axis": "scarf_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.6,
+     "of": "C"
+    }
    ]
   }
  ],
@@ -4007,6 +4095,24 @@
      "dim": 1,
      "from": 0.6,
      "to": 1.6
+    },
+    {
+     "bone": "len",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.9,
+     "to": 1.15,
+     "of": "S"
+    },
+    {
+     "bone": "len",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.9,
+     "to": 1.15,
+     "of": "S"
     }
    ]
   },
@@ -4025,6 +4131,24 @@
      "dim": 1,
      "from": 0.6,
      "to": 1.6
+    },
+    {
+     "bone": "len",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.9,
+     "to": 1.15,
+     "of": "S"
+    },
+    {
+     "bone": "len",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.9,
+     "to": 1.15,
+     "of": "S"
     }
    ]
   },
@@ -4043,6 +4167,24 @@
      "dim": 1,
      "from": 0.6,
      "to": 1.6,
+     "of": "S"
+    },
+    {
+     "bone": "len",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.9,
+     "to": 1.15,
+     "of": "S"
+    },
+    {
+     "bone": "len",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.9,
+     "to": 1.15,
      "of": "S"
     }
    ]
@@ -4063,6 +4205,24 @@
      "from": 0.6,
      "to": 1.6,
      "of": "S"
+    },
+    {
+     "bone": "len",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.9,
+     "to": 1.15,
+     "of": "S"
+    },
+    {
+     "bone": "len",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.9,
+     "to": 1.15,
+     "of": "S"
     }
    ]
   },
@@ -4082,6 +4242,24 @@
      "from": 0.6,
      "to": 1.6,
      "of": "S"
+    },
+    {
+     "bone": "len",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.9,
+     "to": 1.15,
+     "of": "S"
+    },
+    {
+     "bone": "len",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.9,
+     "to": 1.15,
+     "of": "S"
     }
    ]
   },
@@ -4100,6 +4278,24 @@
      "dim": 1,
      "from": 0.6,
      "to": 1.6,
+     "of": "S"
+    },
+    {
+     "bone": "len",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.9,
+     "to": 1.15,
+     "of": "S"
+    },
+    {
+     "bone": "len",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.9,
+     "to": 1.15,
      "of": "S"
     }
    ]
@@ -4299,6 +4495,24 @@
      "dim": 1,
      "from": 0.6,
      "to": 1.6
+    },
+    {
+     "bone": "len",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.9,
+     "to": 1.15,
+     "of": "S"
+    },
+    {
+     "bone": "len",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.9,
+     "to": 1.15,
+     "of": "S"
     }
    ]
   },
@@ -4317,6 +4531,24 @@
      "dim": 1,
      "from": 0.6,
      "to": 1.6
+    },
+    {
+     "bone": "len",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.9,
+     "to": 1.15,
+     "of": "S"
+    },
+    {
+     "bone": "len",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.9,
+     "to": 1.15,
+     "of": "S"
     }
    ]
   },
@@ -4335,6 +4567,24 @@
      "dim": 1,
      "from": 0.6,
      "to": 1.6,
+     "of": "S"
+    },
+    {
+     "bone": "len",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.9,
+     "to": 1.15,
+     "of": "S"
+    },
+    {
+     "bone": "len",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.9,
+     "to": 1.15,
      "of": "S"
     }
    ]
@@ -4355,6 +4605,24 @@
      "from": 0.6,
      "to": 1.6,
      "of": "S"
+    },
+    {
+     "bone": "len",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.9,
+     "to": 1.15,
+     "of": "S"
+    },
+    {
+     "bone": "len",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.9,
+     "to": 1.15,
+     "of": "S"
     }
    ]
   },
@@ -4374,6 +4642,24 @@
      "from": 0.6,
      "to": 1.6,
      "of": "S"
+    },
+    {
+     "bone": "len",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.9,
+     "to": 1.15,
+     "of": "S"
+    },
+    {
+     "bone": "len",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.9,
+     "to": 1.15,
+     "of": "S"
     }
    ]
   },
@@ -4392,6 +4678,24 @@
      "dim": 1,
      "from": 0.6,
      "to": 1.6,
+     "of": "S"
+    },
+    {
+     "bone": "len",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.9,
+     "to": 1.15,
+     "of": "S"
+    },
+    {
+     "bone": "len",
+     "axis": "flare",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.9,
+     "to": 1.15,
      "of": "S"
     }
    ]

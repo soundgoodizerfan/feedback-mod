@@ -117,7 +117,8 @@
           "unit": "",
           "default": 3,
           "step": 1,
-          "scales": false
+          "scales": false,
+          "variants": ["horns", "antlers", "animal_ears", "feather_crest"]
         }
       }
     },

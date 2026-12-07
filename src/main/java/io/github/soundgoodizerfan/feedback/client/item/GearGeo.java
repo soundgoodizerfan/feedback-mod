@@ -86,6 +86,11 @@ public final class GearGeo {
     record Rule(String slot, String axis, String band, boolean not, List<String> add, List<String> remove) {
     }
 
+    /** A stretch: an extra's bone scaled along {@code dim} from {@code from} at the plate axis's least to {@code to} at its most. */
+    record Stretch(String extra, String bone, String slot, String axis, int dim, float from, float to) {
+    }
+
+    private static List<Stretch> stretches = List.of();
     private static Map<String, Extra> extras = Map.of();
     private static Map<String, Map<String, List<String>>> slots = Map.of();
     private static Map<String, Map<String, List<String>>> roles = Map.of();
@@ -110,6 +115,10 @@ public final class GearGeo {
 
     static List<Rule> rules() {
         return rules;
+    }
+
+    static List<Stretch> stretches() {
+        return stretches;
     }
 
     /** The extras a slot's plate variant wears ("default" when the variant has no line of its own). */
@@ -307,6 +316,14 @@ public final class GearGeo {
                     o.has("add") ? names(o.get("add")) : List.of(), o.has("remove") ? names(o.get("remove")) : List.of()));
         }
         rules = r;
+        List<Stretch> s = new ArrayList<>();
+        if (json.has("stretch"))
+            for (JsonElement el : json.getAsJsonArray("stretch")) {
+                JsonObject o = el.getAsJsonObject();
+                s.add(new Stretch(o.get("extra").getAsString(), o.get("bone").getAsString(), o.get("slot").getAsString(),
+                        o.get("axis").getAsString(), o.get("dim").getAsInt(), o.get("from").getAsFloat(), o.get("to").getAsFloat()));
+            }
+        stretches = List.copyOf(s);
     }
 
     private static List<String> names(JsonElement array) {

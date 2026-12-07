@@ -36,7 +36,18 @@
         4,
         5
        ]
-      },
+      }
+     ]
+    },
+    {
+     "name": "hang",
+     "parent": "right_arm",
+     "pivot": [
+      -6.5,
+      23.5,
+      0
+     ],
+     "cubes": [
       {
        "origin": [
         -8.5,

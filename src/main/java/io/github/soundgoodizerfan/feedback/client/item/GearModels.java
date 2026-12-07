@@ -110,6 +110,12 @@ public final class GearModels {
             ModularDesign.Part plate = design == null ? null : design.part("P");
             var type = design == null ? null : ModularTypes.known(design.type());
             on = GearGeo.wears(slotName, plate == null ? "" : plate.variant());
+            for (GearGeo.Stretch s : GearGeo.stretches())
+                for (ModelPart part : extra.getOrDefault(s.extra(), List.of()))
+                    if (part.hasChild(s.bone())) {
+                        ModelPart bone = part.getChild(s.bone());
+                        bone.xScale = bone.yScale = bone.zScale = 1f;
+                    }
             scales.clear();
             fitted.clear();
             pass = EVERY_CUBE;
@@ -120,6 +126,7 @@ public final class GearModels {
             if (plate == null || type == null)
                 return;
             fit(type, plate, slot);
+            stretch(type, plate, slotName);
             for (ModularDesign.Part part : design.parts()) {
                 var role = type.roles().get(part.role());
                 if (role == null)
@@ -178,6 +185,28 @@ public final class GearModels {
                     if (!shown.contains(n))
                         shown.add(n);
                 on = shown;
+            }
+        }
+
+        /** The plate's axes stretch the bones of the extras it wears (a thicker sole), each along its own dimension. */
+        private void stretch(ModularType type, ModularDesign.Part plate, String slotName) {
+            var role = type.roles().get("P");
+            if (role == null)
+                return;
+            for (GearGeo.Stretch s : GearGeo.stretches()) {
+                ModularType.Axis a = role.axes().get(s.axis());
+                if (!s.slot().equals(slotName) || !on.contains(s.extra()) || a == null || a.max() <= a.min())
+                    continue;
+                float k = Mth.lerp(Mth.clamp((axisValue(role, plate, s.axis()) - a.min()) / (a.max() - a.min()), 0f, 1f), s.from(), s.to());
+                for (ModelPart part : extra.getOrDefault(s.extra(), List.of()))
+                    if (part.hasChild(s.bone())) {
+                        ModelPart bone = part.getChild(s.bone());
+                        switch (s.dim()) {
+                            case 0 -> bone.xScale = k;
+                            case 1 -> bone.yScale = k;
+                            default -> bone.zScale = k;
+                        }
+                    }
             }
         }
 

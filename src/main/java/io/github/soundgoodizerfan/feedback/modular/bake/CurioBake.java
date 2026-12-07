@@ -90,7 +90,9 @@ final class CurioBake {
         if (buckle == null && !band.shape().equals("knotted_sash"))
             return false;
         float width = band.share("band_width") - 0.5f;
-        float tail = band.share("tail");
+        // Only a knotted sash has a tail to draw, so only it has the axis; the other bands sit at its middle and drag nothing.
+        boolean tailed = band.shape().equals("knotted_sash");
+        float tail = tailed ? band.share("tail") : 0.5f;
         float tough = GearTuning.saturate(toughness(band.material()), GearTuning.TOUGHNESS_HALF);
         Made fastening = buckle == null ? band : buckle;
         float light = 1f - GearTuning.saturate(fastening.material().density().muPerMb(), GearTuning.DENSITY_HALF);
@@ -100,7 +102,7 @@ final class CurioBake {
                 * (1f - CurioTuning.BELT_TAIL_SHAVE + 2f * CurioTuning.BELT_TAIL_SHAVE * tail) * band.param("recovery", 1f) * worn);
         f.put(Fig.ROLL_DODGE, buckle == null ? 0f : GearTuning.SASH_I_FRAMES * light
                 * 2f * GearTuning.saturate(buckle.material().hardness().value(), GearTuning.HARDNESS_HALF) * worn);
-        f.put(Fig.SNEAK_SLOW, CurioTuning.BELT_TAIL_SNEAK * tail);
+        f.put(Fig.SNEAK_SLOW, CurioTuning.BELT_TAIL_SNEAK * (tailed ? tail : 0f));
         return true;
     }
 

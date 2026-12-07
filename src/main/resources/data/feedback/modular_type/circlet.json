@@ -77,7 +77,8 @@
           "unit": "cm",
           "default": 3,
           "step": 1,
-          "scales": true
+          "scales": true,
+          "variants": ["tiara", "pointed_crown"]
         },
         "points": {
           "min": 3,
@@ -85,7 +86,8 @@
           "unit": "",
           "default": 5,
           "step": 1,
-          "scales": false
+          "scales": false,
+          "variants": ["pointed_crown"]
         }
       }
     },

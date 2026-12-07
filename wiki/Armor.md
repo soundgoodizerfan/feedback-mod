@@ -48,7 +48,7 @@ Each plate shape looks different when worn, in the color of the plate. The last 
 | Pointed hat | wide brim, buckled band and bent pointed crown | light, thin |
 | Hood | deep hood with lapels and a peak | light, thin |
 
-A helmet with an open face opening shows no visor or snout. A pointed hat or hood is drawn as its cloth shape alone, without a helmet shell, visor or studs.
+A helmet with an open face opening shows no visor or snout, and a round helmet's brim drops. On a hood, a closed face opening lets the brow hang lower and an open one makes it thinner. A pointed hat or hood is drawn as its cloth shape alone, without a helmet shell, visor or studs.
 
 ### Chestplates
 
@@ -128,7 +128,7 @@ An accent is edging along the hems, belts and openings of a helmet, chestplate, 
 
 ## Axes, aiming and names
 
-Each plate has **axes**: continuous measures you aim at the bench before you make it. A chestplate has **width** and **torso length**, a helmet **face opening** and **crown height**, leggings **length** and **width**, boots **shaft height** and **sole thickness**. The axes also shape the piece you wear: crown height, chest width, torso length and leggings width and length change its size, a closed face opening shows a tall visor with an eye slit and a nose bar, and a boot shaft longer than the **ankle** band shows a cuff. Pick the plate's shape in the fan, then use the strip that appears (minus and plus, or drag the plate preview) to set each axis, and click the shape again to make it. More material means more cover and more weight, and more stock. How well the work goes sets how close the made part is to what you aimed at: a little over or under by chance, and a poor forging misses by more.
+Each plate has **axes**: continuous measures you aim at the bench before you make it. A chestplate has **width** and **torso length**, a helmet **face opening** (not on the pointed hat) and **crown height**, leggings **length** and **width**, boots **shaft height** and **sole thickness** (Plain boots and Sandals; a thicker sole is drawn taller). The axes also shape the piece you wear: crown height, chest width, torso length and leggings width and length change its size, a closed face opening shows a tall visor with an eye slit and a nose bar, and a boot shaft longer than the **ankle** band shows a cuff. Pick the plate's shape in the fan, then use the strip that appears (minus and plus, or drag the plate preview) to set each axis, and click the shape again to make it. More material means more cover and more weight, and more stock. How well the work goes sets how close the made part is to what you aimed at: a little over or under by chance, and a poor forging misses by more.
 
 A word for the range an axis sits in (narrow, wide, short, long, closed, open, thin, thick...) is a **band**. Some bands carry a trait: a long torso is cramped to crouch in, a tall crown is a lever for blows to the head, long leggings tire a sprint and drag in water, a high boot shaft keeps water and powder snow out, a thick sole cuts fall damage, a closed face is a closed visor and an open one sees well.
 
