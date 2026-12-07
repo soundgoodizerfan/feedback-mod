@@ -45,7 +45,8 @@
     }
   },
   "required": [
-    "P"
+    "P",
+    "L"
   ],
   "minigame": "feedback:fitting",
   "fit_order": [
@@ -229,9 +230,6 @@
     }
   },
   "patterns": [
-    [
-      "P"
-    ],
     [
       "P",
       "L"

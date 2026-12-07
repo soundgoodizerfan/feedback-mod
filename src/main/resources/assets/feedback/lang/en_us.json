@@ -10298,7 +10298,7 @@
   "modular.feedback.role.pane": "pane",
   "modular.feedback.role.pane.tip": "Glass set in the helm's window. Where it sits the glass takes the hit, not the frame, so a tough glass holds and a weak one is the thin place in the helm.",
   "modular.feedback.axis.glass_area": "Window",
-  "modular.feedback.axis.glass_area.tip": "How much of the face the glass covers. A wide window is light and lets the pane's material carry more of the protection; a narrow one leaves the frame to do it.",
+  "modular.feedback.axis.glass_area.tip": "How much of the visored frame the glass covers, with a pane fitted. A wide window is light and lets the pane's material carry more of the protection; a narrow one leaves the frame to do it.",
   "modular.feedback.role.battery_bay": "battery bay",
   "modular.feedback.role.battery_bay.tip": "A plate cradle in the chest that holds the battery the whole suit runs on.",
   "modular.feedback.fig.suit_drive": "Servo drive",

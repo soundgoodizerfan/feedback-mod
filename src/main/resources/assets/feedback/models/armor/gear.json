@@ -653,6 +653,24 @@
    "dim": 1,
    "from": 2.4,
    "to": 0.4
+  },
+  {
+   "extra": "exo_visor_glass",
+   "bone": "pane",
+   "slot": "head",
+   "axis": "glass_area",
+   "dim": 1,
+   "from": 0.4,
+   "to": 1.6
+  },
+  {
+   "extra": "exo_visor_glass",
+   "bone": "pane",
+   "slot": "head",
+   "axis": "glass_area",
+   "dim": 0,
+   "from": 0.8,
+   "to": 1.05
   }
  ]
 }

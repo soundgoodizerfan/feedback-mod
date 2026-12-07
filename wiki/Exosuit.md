@@ -18,7 +18,7 @@ A servo's drive and waste come from its motor's rated amps: a motor rated higher
 
 ## Exosuit frames
 
-Four modular types, **Exo Helm**, **Exo Chest**, **Exo Legs** and **Exo Boots**, are powered frames drawn on the [Blueprint Table](Blueprint_Table.md) like armor and offered only while you hold Robotics Treatise I ([Treatise](Treatise.md)). The drawing takes a **frame** (a Helm, Chest, Legs or Boots Frame, shaped from plate stock) and an optional **underlayer** lining. The fittings in the table above go on at the Fit tab of the Engineering Table. An unpowered frame works but is heavy and slow; servos and a battery remove that. Pieces mix freely and there is no set bonus. The piece takes its name from its frame variant, such as Sleek Exo Helm.
+Four modular types, **Exo Helm**, **Exo Chest**, **Exo Legs** and **Exo Boots**, are powered frames drawn on the [Blueprint Table](Blueprint_Table.md) like armor and offered only while you hold Robotics Treatise I ([Treatise](Treatise.md)). The drawing takes a **frame** (a Helm, Chest, Legs or Boots Frame, shaped from plate stock) and an **underlayer** lining; a frame alone makes no item. The fittings in the table above go on at the Fit tab of the Engineering Table. An unpowered frame works but is heavy and slow; servos and a battery remove that. Pieces mix freely and there is no set bonus. The piece takes its name from its frame variant, such as Sleek Exo Helm.
 
 | Slot | Frame variants | Sealed variants |
 | --- | --- | --- |
@@ -38,7 +38,9 @@ Plated and Angular variants have a higher armor ceiling. Sleek and Angular helms
 
 ### Helm pane
 
-All four helms take an optional **Pane** of glass (a glass pane, a glass block, a lens or a gem) with a **Window** axis from 10 to 90% of the face, 40% by default. The glass holds the hit as well as its own material does: a tough glass holds, a weak glass is the thin place in the helm. A wider window is lighter.
+All four helms take an optional **Pane** of glass (a glass pane, a glass block, a lens or a gem). The pane sets how the window's share of the face holds a hit: a tough glass holds, a weak glass is the thin place in the helm. With no pane the window does nothing.
+
+The window's size comes from the frame. Sleek and Angular helms have a small window, Skullcap a smaller one, Fishbowl a large one. The Visored Frame has a **Window** setting from 10 to 90% of the face, shown in the Shape tab under Visored Frame; the worn glass pane grows and shrinks with it, and a wider window is lighter.
 
 ### Sealing
 
