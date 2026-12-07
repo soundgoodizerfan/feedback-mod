@@ -60,7 +60,8 @@ final class JewelFx {
             CastFx.shards(l, chest, rgb, 0.7f, 5);
             return;
         }
-        Vec3 hand = eye.add(look.scale(0.6)).add(0, -0.3, 0);
+        // an amulet casts from the stone on the chest, a ring from the hand
+        Vec3 hand = spec.amulet() ? eye.add(look.scale(0.3)).add(0, -0.5, 0) : eye.add(look.scale(0.6)).add(0, -0.3, 0);
         if (aim == null)
             aim = eye.add(look.scale(JewelTuning.AIM_RANGE));
         if (spec.mirror())

@@ -62,6 +62,9 @@
     "bangle_inlay": {
       "kind": "cast_yield"
     },
+    "amulet_stone": {
+      "kind": "cast_yield"
+    },
     "charm_body": {
       "kind": "cast_yield"
     },
@@ -137,6 +140,9 @@
       "kind": "cast_yield_mirror"
     },
     "bangle_inlay": {
+      "kind": "cast_yield_mirror"
+    },
+    "amulet_stone": {
       "kind": "cast_yield_mirror"
     },
     "charm_body": {

@@ -16,7 +16,9 @@ Every attunement is one axis with two sides. The written side and its **mirror**
 
 Put one part in the slot: a shaped part, or raw stock that some tool takes as a part (a rod, a grip, a bone). Any part can be attuned, hot or cold. A part you have just heated in a [furnace](Furnaces.md) or the [Hearth](Hearth.md) and carried over costs less experience, but it cools while you write and the window closes; a cold part costs full price and takes as long as it needs.
 
-Pick an effect from the list on the left; an effect with no rite shelved at the table shows as **???**, except the four starters (Edge, Ward, Yield and Free), which work at level 1 without one. A dimmed row does nothing on this part or finds no room on it, and a gold pip marks an effect the part already has. See [Reading the effect tooltip](#reading-the-effect-tooltip) for what a row's tooltip shows.
+The list on the left groups effects into one dropdown per side of each [element](#elements-and-capacity), each headed *Loads <Side>* in that side's color: *Loads Ember* and *Loads Stasis*, *Loads Brine* and *Loads Oleum*, and so on for up to fourteen headers. A header shows only when an effect writes that side. An effect with a mirror is listed under both its written side's header and its mirror side's header; an effect that works only as a mirror is listed under its mirror header alone. The dropdowns start closed; click a header to open or close it. Effects sit under their header sorted by name. The table's purple background shifts hue toward the picked effect's element color (the mirror side's color when Flip is ticked), staying dark and fading smoothly between effects. With nothing picked it is the usual enchanting table purple.
+
+Pick an effect from an open dropdown; an effect with no rite shelved at the table shows as **???**, except the four starters (Edge, Ward, Yield and Free), which work at level 1 without one. A dimmed row does nothing on this part or finds no room on it, and a gold pip marks an effect the part already has. See [Reading the effect tooltip](#reading-the-effect-tooltip) for what a row's tooltip shows.
 
 Seven narrow **columns** show the seated part's [capacity](#elements-and-capacity), one per element, in the order Ember, Brine, Loam, Zephyr, Fulgur, Anima, Moros. Each has a written-side bar over a mirror-side bar, filled by how much of the capacity is used and red when the load is past it. The picked effect's column is outlined. Hover a column to read *used* and *held* for both sides.
 
@@ -77,6 +79,10 @@ A part's material holds a **capacity** for each element on each side ([capacitie
 
 The highest level you can write comes from the rite (see [Rites](#rites)), up to 5.
 
+### Attuned glint
+
+A stack with attunements shows an enchantment glint in the colors of its elements: modular tools, weapons, armor items, curios, parts and attuned raw stock. The glint is the average of the colors of the element sides acting on it, each weighted by its acting level, and a mirror side counts in its own color. One level of Ember glints Ember orange; Ember and Loam together glint a mix of the two. It shows in the inventory, in the hand, on the ground and in item frames. Armor on the body keeps the plain glint.
+
 ### Grain
 
 A part's **grain** for a side is how readily that side's magic changes its material (see [Attunement capacity](Materials.md#attunement-capacity)). A part with grain for a side holds up to **55** of it; a part against the grain holds less, down to **0** at the full opposite.
@@ -117,7 +123,7 @@ Raw stock, a cutter head and a loose part have nothing to leak into.
 
 ### Reading the effect tooltip
 
-Hover an effect row to read its tooltip. It shows one entry at a time: the effect's name, the [element](#elements-and-capacity) it loads (*Loads X.*), one line that names a group of things (jewel, weapon, tool, armor and worn gear, machine, vehicle, container, electrical part, bed, meal, or anything) with what the effect does there, and a marker such as *< 2/5 >*. Press the left and right arrow keys to step through the entries: the effect's own groups first, then its mirror's, then any lines for machine heads. A potion reagent is named on the written side's entries.
+Hover an effect row to read its tooltip. It shows one entry at a time: the effect's name, the [element](#elements-and-capacity) it loads (*Loads X.*), one line that names a group of things (jewel, weapon, tool, armor and worn gear, machine, vehicle, container, electrical part, bed, meal, or anything) with what the effect does there, and a marker such as *< 2/5 >*. The tooltip shows the entries of the side of the header the row sits under: the written side under a written header, the mirror side under a mirror header. Hold `Shift` to show the other side's entries instead. An effect with both sides shows a *Shift: mirror side* hint while `Shift` is up and *Shift: plain side* while it is held, and an effect with one side shows that side either way. Press the left and right arrow keys to step through the shown side's entries: the effect's groups first, then any lines for machine heads. The marker counts the entries of the shown side. A potion reagent is named on the written side's entries.
 
 Hold `Ctrl` to replace the group with the exact part roles the entry covers. For a cast, `Ctrl` also adds a cost line: a cast costs experience, wears the curio and rearms in time, and curios with the same cast are charges (see [Casts](#on-a-ring-or-bangle)). A cast entry reads *Ring: <aimed cast>. Bangle: <burst>.*
 
@@ -286,6 +292,10 @@ A worn [ring](Accessories.md#ring) takes attunements on its **stone**, and a [ba
 A cast costs experience: the stone's own experience store pays first if its material has one, then yours. A higher level and a bigger stone cost more. With [Iron's Spells 'n Spellbooks](Mod_Irons_Spells_n_Spellbooks.md#casts-paid-in-mana) or [Ars Nouveau](Mod_Ars_Nouveau.md#casts-paid-in-mana) installed, what the stone's store does not cover is paid in mana. Each cast also wears the curio, less on a wider band. Each **overload** flaw on the stone adds one point of wear per cast, and with three or more a burst also hurts you. Nothing is paid when the effect finds nothing to act on.
 
 After a cast the technique rearms after a cooldown that grows with its cost. Several worn curios granting the same cast are charges: each use spends one, and the cooldown starts when the last is spent. A partly spent pool refills after 30 seconds unused. The cast HUD and the radial show the pooled charges as xN.
+
+## On an amulet
+
+A worn [amulet](Accessories.md#amulet) takes attunements on its **stone**. An attunement with a cast grants the ring's aimed cast as a held cast: [Amulet casts](Accessories.md#amulet-casts) describes charging and channeling. Cost, wear, cooldown and charges are those of [a ring or bangle](#on-a-ring-or-bangle).
 
 ## On a food container
 

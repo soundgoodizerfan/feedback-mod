@@ -170,6 +170,9 @@
     "bangle_inlay": {
       "kind": "cast_bait"
     },
+    "amulet_stone": {
+      "kind": "cast_bait"
+    },
     "charm_body": {
       "kind": "cast_bait"
     },
@@ -353,6 +356,9 @@
       "kind": "cast_bait_mirror"
     },
     "bangle_inlay": {
+      "kind": "cast_bait_mirror"
+    },
+    "amulet_stone": {
       "kind": "cast_bait_mirror"
     },
     "charm_body": {

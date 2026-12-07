@@ -61,6 +61,9 @@
     "bangle_inlay": {
       "kind": "cast_rile"
     },
+    "amulet_stone": {
+      "kind": "cast_rile"
+    },
     "charm_body": {
       "kind": "cast_rile"
     },
@@ -136,6 +139,9 @@
       "kind": "cast_rile_mirror"
     },
     "bangle_inlay": {
+      "kind": "cast_rile_mirror"
+    },
+    "amulet_stone": {
       "kind": "cast_rile_mirror"
     },
     "charm_body": {
