@@ -160,6 +160,9 @@
     "bangle_inlay": {
       "kind": "cast_dowse_conductive"
     },
+    "amulet_stone": {
+      "kind": "cast_dowse_conductive"
+    },
     "charm_body": {
       "kind": "cast_dowse_conductive"
     },
@@ -334,6 +337,9 @@
       "kind": "cast_dowse_conductive_mirror"
     },
     "bangle_inlay": {
+      "kind": "cast_dowse_conductive_mirror"
+    },
+    "amulet_stone": {
       "kind": "cast_dowse_conductive_mirror"
     },
     "charm_body": {

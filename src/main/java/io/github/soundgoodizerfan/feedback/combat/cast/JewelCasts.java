@@ -41,9 +41,9 @@ public final class JewelCasts {
     }
 
     /** One technique read apart: the effect (the attunement file's name), which side of it, and which delivery. */
-    record Spec(String effect, boolean mirror, boolean burst) {
+    record Spec(String effect, boolean mirror, boolean burst, boolean amulet) {
         String id() {
-            return PREFIX + effect + (mirror ? "_mirror" : "") + (burst ? "_bangle" : "_ring");
+            return PREFIX + effect + (mirror ? "_mirror" : "") + (amulet ? "_amulet" : burst ? "_bangle" : "_ring");
         }
     }
 
@@ -62,12 +62,12 @@ public final class JewelCasts {
     static Spec parse(String id) {
         if (!is(id))
             return null;
-        boolean burst = id.endsWith("_bangle");
-        if (!burst && !id.endsWith("_ring"))
+        boolean burst = id.endsWith("_bangle"), amulet = id.endsWith("_amulet");
+        if (!burst && !amulet && !id.endsWith("_ring"))
             return null;
-        String body = id.substring(PREFIX.length(), id.length() - (burst ? "_bangle".length() : "_ring".length()));
+        String body = id.substring(PREFIX.length(), id.length() - (burst ? "_bangle".length() : amulet ? "_amulet".length() : "_ring".length()));
         boolean mirror = body.endsWith("_mirror");
-        return new Spec(mirror ? body.substring(0, body.length() - "_mirror".length()) : body, mirror, burst);
+        return new Spec(mirror ? body.substring(0, body.length() - "_mirror".length()) : body, mirror, burst, amulet);
     }
 
     /** The cast of jewel technique {@code id}, or null when no such effect is built. */
@@ -75,6 +75,8 @@ public final class JewelCasts {
         Spec spec = parse(id);
         if (spec == null || !JewelEffects.has(spec.effect(), spec.mirror()))
             return null;
+        if (spec.amulet())
+            return CACHE.computeIfAbsent(id, k -> new Casts.Cast(k, 0, true, p -> JewelHeld.begin(p, k, spec), new Casts.Hold(0, JewelHeld::tick, JewelHeld::letGo)));
         return CACHE.computeIfAbsent(id, k -> new Casts.Cast(k, 0, p -> act(p, k)));
     }
 
@@ -82,20 +84,24 @@ public final class JewelCasts {
     public static List<ResourceLocation> grantsOf(ModularDesign design) {
         ModularType type = ModularTypes.known(design.type());
         String delivery = design.type().getPath();
-        if (type == null || !delivery.equals("ring") && !delivery.equals("bangle"))
+        if (type == null || !delivery.equals("ring") && !delivery.equals("bangle") && !delivery.equals("amulet"))
             return List.of();
         MaterialPerks.Attunement best = null;
         for (MaterialPerks.Attunement a : MaterialPerks.attunements(design))
             if (a.kind().startsWith("cast_") && a.level() > 0 && (best == null || a.level() > best.level())
-                    && parseKind(a.kind(), delivery.equals("bangle")) != null)
+                    && parseKind(a.kind(), delivery.equals("bangle"), delivery.equals("amulet")) != null)
                 best = a;
-        return best == null ? List.of() : List.of(Feedback.id(parseKind(best.kind(), delivery.equals("bangle")).id()));
+        return best == null ? List.of() : List.of(Feedback.id(parseKind(best.kind(), delivery.equals("bangle"), delivery.equals("amulet")).id()));
     }
 
     static Spec parseKind(String kind, boolean burst) {
+        return parseKind(kind, burst, false);
+    }
+
+    static Spec parseKind(String kind, boolean burst, boolean amulet) {
         String body = kind.substring("cast_".length());
         boolean mirror = body.endsWith("_mirror");
-        Spec spec = new Spec(mirror ? body.substring(0, body.length() - "_mirror".length()) : body, mirror, burst);
+        Spec spec = new Spec(mirror ? body.substring(0, body.length() - "_mirror".length()) : body, mirror, burst, amulet);
         return JewelEffects.has(spec.effect(), spec.mirror()) ? spec : null;
     }
 
@@ -114,7 +120,7 @@ public final class JewelCasts {
     }
 
     /** Whole worn curios granting {@code id}. */
-    private static List<ItemStack> granting(LivingEntity who, String id) {
+    static List<ItemStack> granting(LivingEntity who, String id) {
         List<ItemStack> out = new ArrayList<>(2);
         ResourceLocation want = Feedback.id(id);
         CuriosApi.getCuriosInventory(who).ifPresent(inv -> inv
@@ -160,6 +166,14 @@ public final class JewelCasts {
     }
 
     static boolean fire(ServerPlayer p, String id, Spec spec, List<ItemStack> curios) {
+        return fire(p, id, spec, curios, 0, 1f, true, true);
+    }
+
+    /**
+     * {@link #fire} for a held cast ({@link JewelHeld}): {@code bonus} levels of charge on the stone's, {@code xpShare} of the cast's experience
+     * (a channel's pulse), {@code wears} whether the curio takes its wear this time, {@code closes} whether it spends a charge and starts the cooldown.
+     */
+    static boolean fire(ServerPlayer p, String id, Spec spec, List<ItemStack> curios, int bonus, float xpShare, boolean wears, boolean closes) {
         JewelEffects.Effect effect = JewelEffects.get(spec.effect(), spec.mirror());
         if (effect == null || curios.isEmpty())
             return false;
@@ -188,20 +202,22 @@ public final class JewelCasts {
             deny(p, id, Component.translatable("gui.feedback.cast.fail.worn"));
             return false;
         }
+        level += bonus;
         float size = stoneRole.axis(stone, "stone_size");
         ModularType.Role band = charm ? null : type.roles().get("B");
         float width = band == null ? 3f : Math.max(1f, band.axis(design.part("B"), design.type().getPath().equals("ring") ? "ring_width" : "thickness"));
         float spread = Math.max(0f, Math.min(1f, (size - 2f) / 18f));
         List<JewelRiders.Rider> riders = JewelRiders.worn(p);
         int xp = Math.max(1, Math.round(effect.tier().xp * (1f + JewelTuning.XP_PER_LEVEL * (level - 1))
-                * (1f - JewelTuning.XP_SIZE_SPREAD / 2f + JewelTuning.XP_SIZE_SPREAD * spread) * (1f + JewelTuning.RIDER_XP * riders.size())));
+                * (1f - JewelTuning.XP_SIZE_SPREAD / 2f + JewelTuning.XP_SIZE_SPREAD * spread) * (1f + JewelTuning.RIDER_XP * riders.size()) * xpShare));
         int fromStone = Math.min(ReservoirKinds.stored(stack), xp);
         int rest = xp - fromStone;
         // what the stone's own store does not cover: mana of the preferred pool when the config allows and it holds enough, else the wearer's experience
         float mana = rest * JewelConfig.MANA_PER_EXPERIENCE.get();
         boolean byMana = rest > 0 && JewelConfig.USE_MANA.get() && JewelMana.spend(p, mana, false);
-        if (rest > 0 && !byMana && p.totalExperience < rest) {
-            Feedback.LOGGER.debug("jewel cast {}: needs {} experience (or {} mana), stone holds {}, wearer has {}", id, xp, mana, fromStone, p.totalExperience);
+        long have = io.github.soundgoodizerfan.feedback.modular.research.Researching.points(p);
+        if (rest > 0 && !byMana && have < rest) {
+            Feedback.LOGGER.debug("jewel cast {}: needs {} experience (or {} mana), stone holds {}, wearer has {}", id, xp, mana, fromStone, have);
             deny(p, id, JewelConfig.USE_MANA.get() && JewelMana.available()
                     ? Component.translatable("gui.feedback.cast.fail.xp_or_mana", rest, Math.round(mana))
                     : Component.translatable("gui.feedback.cast.fail.xp", rest));
@@ -226,7 +242,10 @@ public final class JewelCasts {
         int wear = Math.max(1, Math.round(effect.tier().wear * level / Math.max(1f, width / 3f))) + over;
         if (over >= 3 && spec.burst())
             p.hurt(p.damageSources().magic(), Math.max(1f, ctx.damage() / 2f));
-        stack.hurtAndBreak(ModularStacks.cap(stack, wear), p, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
+        if (wears)
+            stack.hurtAndBreak(ModularStacks.cap(stack, wear), p, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
+        if (!closes)
+            return true;
         int spent = pool.spent() + 1;
         // the last charge spent starts the cooldown, which refills them all
         if (spent >= curios.size()) {

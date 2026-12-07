@@ -8,7 +8,7 @@ Modular pieces worn in [Curios](Mod_Curios.md) slots: belts, bracers, cloaks, qu
 | --- | --- | --- |
 | Head | 1 | [circlet](#circlet), [head ornament](#head-ornament) |
 | Face | 1 | [spectacles](#spectacles), [mask](#mask), [Respirator](Respirator.md) |
-| Necklace | 1 | [scarf](#scarf), [pendant](#pendant) |
+| Necklace | 1 | [scarf](#scarf), [pendant](#pendant), [amulet](#amulet) |
 | Body | 1 | [cloak](#cloak) |
 | Back | 1 | [back plate](#back-plate), [quiver](#quiver), [back ornament](#back-ornament), [Backpack](Backpack.md) |
 | Belt | 1 | [waist belt](#waist-belt) |
@@ -239,6 +239,28 @@ With a locket, a long chain widens the reach of area effects you carry (lure, sc
 
 The pendant hangs on your chest. Chain length lets it down and stone size grows the stone. The Torc is drawn larger than the other settings.
 
+## Amulet
+
+A stone in a setting, worn at the neck. An [attunement](Enchanting_Table.md#on-an-amulet) on its stone grants a held cast, listed under [Amulet casts](#amulet-casts). It shares the necklace slot with the pendant and scarf.
+
+```recipe
+feedback:amulet
+```
+
+- **Amulet setting** (ingot, nugget or board): Drop, Medallion, Torc or Cage.
+- **Chain** (cord or hide), with a chain length.
+- **Stone** (gem), with a stone size.
+- **Accent** (optional; cord, hide, nugget or ingot): edging in its own material.
+
+## Amulet casts
+
+The stone's attunement grants the same aimed cast as a ring's, at the creature or block you look at; the effects are in the Ring column of [Ring and bangle casts](#ring-and-bangle-casts). The cast goes in a cast slot and is held on its key. Cost, wear, cooldown and charges follow the [ring and bangle rules](Enchanting_Table.md#on-a-ring-or-bangle). Most effects **charge**; some **channel**.
+
+- **Charge**: hold the key to gather, up to about 2 seconds. Each moment held adds up to 2 levels to the cast, and releasing fires it at the level reached. An early release fires at the charge so far. The experience is paid on release, scaled by the level reached. A blow taken while charging breaks the charge and pays nothing.
+- **Channel**: while the key is held, the aimed cast repeats every half second. Each pulse costs a quarter of a cast's experience, so 2 seconds held cost one ring cast. It ends on release, when experience runs out or when nothing is aimed at. The cooldown starts when it ends, and the amulet wears one cast's worth for every 4 pulses. [Bead strand](#bead-strand) riders run on each pulse.
+
+Channeled effects, on both sides: Heat, Rile, Gleam, Sponge, Charge, Impulse, Mend, Hunger, Fury, every Ward and every Dowse. One side only: Water Jet (Tide), Bloom and Yank (Scatter) (the side named). Every other effect charges. A gathering ring forms at your chest, in the color of the effect's element, and grows with the charge.
+
 ## Circlet
 
 A band round the head, worn for its look, with or without a helmet. An [attunement](Enchanting_Table.md#on-a-pendant-circlet-or-mask) on its stone acts on you at half its level.
@@ -259,7 +281,7 @@ feedback:ring
 ```
 
 - **Ring band** (ingot, nugget or board): Plain Band, Signet, Solitaire, Twisted Band or Coil. Measure: width.
-- **Stone** (optional; gem, lump or wire), with a stone size.
+- **Stone** (optional; gem), with a stone size.
 
 A gem, attuned or not, set with a ring band makes a ring with that gem as its stone.
 

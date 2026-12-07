@@ -20,6 +20,9 @@
     "bangle_inlay": {
       "kind": "cast_ward_brine_mirror"
     },
+    "amulet_stone": {
+      "kind": "cast_ward_brine_mirror"
+    },
     "charm_body": {
       "kind": "cast_ward_brine_mirror"
     },

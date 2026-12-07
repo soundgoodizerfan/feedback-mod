@@ -1,0 +1,153 @@
+{
+  "family": "jewel",
+  "hide_absent": true,
+  "measures": {
+    "show": [
+      "durability",
+      "mass",
+      "magic.capacity",
+      "magic.flow"
+    ],
+    "roles": {
+      "S": [
+        "durability",
+        "mass"
+      ],
+      "C": [
+        "mass"
+      ],
+      "G": [
+        "mass",
+        "magic.capacity",
+        "magic.flow"
+      ],
+      "A": [
+        "mass"
+      ]
+    }
+  },
+  "required": [
+    "S",
+    "C",
+    "G"
+  ],
+  "wear_litres": 0.2,
+  "wear_role": "S",
+  "primary": "S",
+  "roles": {
+    "S": {
+      "name": "amulet_setting",
+      "forms": [
+        "amulet_setting"
+      ],
+      "traits": [
+        "structural"
+      ],
+      "litres": 0.015,
+      "layer": 0,
+      "part": {
+        "item": "feedback:amulet_setting",
+        "cells": 2,
+        "stock": [
+          "ingot",
+          "nugget",
+          "@board"
+        ],
+        "base": "drop_setting",
+        "variants": [
+          {
+            "name": "drop_setting"
+          },
+          {
+            "name": "medallion",
+            "cells": 3
+          },
+          {
+            "name": "torc",
+            "cells": 4
+          },
+          {
+            "name": "cage_setting",
+            "mass": 1.2
+          }
+        ]
+      }
+    },
+    "C": {
+      "name": "amulet_chain",
+      "forms": [
+        "@cord",
+        "@skin"
+      ],
+      "traits": [
+        "cordage"
+      ],
+      "litres": 0.012,
+      "layer": 1,
+      "axes": {
+        "chain_length": {
+          "min": 20,
+          "max": 90,
+          "unit": "cm",
+          "default": 50,
+          "step": 5,
+          "scales": true
+        }
+      }
+    },
+    "G": {
+      "name": "amulet_stone",
+      "forms": [
+        "@gem"
+      ],
+      "traits": [
+        "stone_setting"
+      ],
+      "litres": 0.01,
+      "layer": 2,
+      "axes": {
+        "stone_size": {
+          "min": 2,
+          "max": 20,
+          "unit": "mm",
+          "default": 8,
+          "step": 1,
+          "scales": true
+        }
+      }
+    },
+    "A": {
+      "name": "amulet_accent",
+      "forms": [
+        "@cord",
+        "@skin",
+        "nugget",
+        "ingot"
+      ],
+      "traits": [
+        "trim"
+      ],
+      "litres": 0.006,
+      "layer": 3
+    }
+  },
+  "patterns": [
+    [
+      "S",
+      "C",
+      "G"
+    ],
+    [
+      "S",
+      "C",
+      "G",
+      "A"
+    ]
+  ],
+  "defaults": {
+    "S": "feedback:gold",
+    "C": "feedback:leather",
+    "G": "feedback:amethyst"
+  },
+  "vanilla": {}
+}

@@ -40,4 +40,7 @@ final class JewelTuning {
     static final float WORK_PER_LEVEL = 20f;
     /** Seconds an effect of a cast lasts at the first level, and what each level adds. */
     static final float SECONDS = 4, SECONDS_PER_LEVEL = 2;
+    /** The amulet's held casts: ticks of hold for a full charge, the levels a full charge adds, ticks between a channel's pulses, the share of a cast's experience a pulse costs, and the pulses that wear the curio as much as one cast. STAND-INS. */
+    static final int AMULET_CHARGE_TICKS = 40, AMULET_LEVEL_BONUS = 2, CHANNEL_PULSE = 10, CHANNEL_PULSES_PER_CAST = 4;
+    static final float CHANNEL_XP_SHARE = 0.25f;
 }

@@ -28,6 +28,9 @@
     "bangle_inlay": {
       "kind": "cast_fracture"
     },
+    "amulet_stone": {
+      "kind": "cast_fracture"
+    },
     "charm_body": {
       "kind": "cast_fracture"
     },
@@ -65,6 +68,9 @@
       "kind": "cast_fracture_mirror"
     },
     "bangle_inlay": {
+      "kind": "cast_fracture_mirror"
+    },
+    "amulet_stone": {
       "kind": "cast_fracture_mirror"
     },
     "charm_body": {

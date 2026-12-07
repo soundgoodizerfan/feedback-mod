@@ -28,6 +28,9 @@
     "bangle_inlay": {
       "kind": "cast_stand"
     },
+    "amulet_stone": {
+      "kind": "cast_stand"
+    },
     "charm_body": {
       "kind": "cast_stand"
     },
@@ -70,6 +73,9 @@
       "kind": "cast_stand_mirror"
     },
     "bangle_inlay": {
+      "kind": "cast_stand_mirror"
+    },
+    "amulet_stone": {
       "kind": "cast_stand_mirror"
     },
     "charm_body": {

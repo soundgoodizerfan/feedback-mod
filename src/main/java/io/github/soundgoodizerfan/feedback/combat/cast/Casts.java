@@ -306,7 +306,7 @@ public final class Casts {
         if (h != null) {
             if (!h.cast().hold().tick().test(p))
                 HOLDING.remove(p.getUUID());
-            else if (!Stamina.spend(p, h.cast().hold().drain()))
+            else if (h.cast().hold().drain() > 0 && !Stamina.spend(p, h.cast().hold().drain()))
                 letGo(p);
         }
         CastState st = CastState.of(p);

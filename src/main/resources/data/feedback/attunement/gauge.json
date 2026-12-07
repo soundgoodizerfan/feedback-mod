@@ -44,6 +44,9 @@
     "bangle_inlay": {
       "kind": "cast_gauge"
     },
+    "amulet_stone": {
+      "kind": "cast_gauge"
+    },
     "charm_body": {
       "kind": "cast_gauge"
     },

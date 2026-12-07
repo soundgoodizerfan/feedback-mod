@@ -87,6 +87,9 @@
     "bangle_inlay": {
       "kind": "cast_free"
     },
+    "amulet_stone": {
+      "kind": "cast_free"
+    },
     "charm_body": {
       "kind": "cast_free"
     },
@@ -186,6 +189,9 @@
       "kind": "cast_free_mirror"
     },
     "bangle_inlay": {
+      "kind": "cast_free_mirror"
+    },
+    "amulet_stone": {
       "kind": "cast_free_mirror"
     },
     "charm_body": {

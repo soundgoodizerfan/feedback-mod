@@ -171,6 +171,9 @@
     "bangle_inlay": {
       "kind": "cast_momentum"
     },
+    "amulet_stone": {
+      "kind": "cast_momentum"
+    },
     "charm_body": {
       "kind": "cast_momentum"
     },
@@ -356,6 +359,9 @@
       "kind": "cast_momentum_mirror"
     },
     "bangle_inlay": {
+      "kind": "cast_momentum_mirror"
+    },
+    "amulet_stone": {
       "kind": "cast_momentum_mirror"
     },
     "charm_body": {

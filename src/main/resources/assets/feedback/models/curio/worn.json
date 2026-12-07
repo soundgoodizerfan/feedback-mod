@@ -2759,6 +2759,340 @@
    ]
   }
  ],
+ "amulet": [
+  {
+   "extra": "pd_chain_drop_setting",
+   "role": "C",
+   "variant": [
+    "drop_setting"
+   ],
+   "bones": [
+    {
+     "bone": "len",
+     "axis": "chain_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.0,
+     "to": 3.0
+    }
+   ]
+  },
+  {
+   "extra": "pd_chain_medallion",
+   "role": "C",
+   "variant": [
+    "medallion"
+   ],
+   "bones": [
+    {
+     "bone": "len",
+     "axis": "chain_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.0,
+     "to": 3.0
+    }
+   ]
+  },
+  {
+   "extra": "pd_chain_cage_setting",
+   "role": "C",
+   "variant": [
+    "cage_setting"
+   ],
+   "bones": [
+    {
+     "bone": "len",
+     "axis": "chain_length",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.0,
+     "to": 3.0
+    }
+   ]
+  },
+  {
+   "extra": "pd_drop",
+   "role": "S",
+   "variant": [
+    "drop_setting"
+   ],
+   "bones": [
+    {
+     "bone": "drop",
+     "axis": "chain_length",
+     "op": "move",
+     "dim": 1,
+     "from": -2.0,
+     "to": 4.0,
+     "of": "C"
+    }
+   ]
+  },
+  {
+   "extra": "pd_drop_stone",
+   "role": "G",
+   "variant": [
+    "drop_setting"
+   ],
+   "bones": [
+    {
+     "bone": "drop",
+     "axis": "chain_length",
+     "op": "move",
+     "dim": 1,
+     "from": -2.0,
+     "to": 4.0,
+     "of": "C"
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.8000000000000003
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.8000000000000003
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.6,
+     "to": 1.8000000000000003
+    }
+   ]
+  },
+  {
+   "extra": "pd_drop_trim",
+   "role": "A",
+   "variant": [
+    "drop_setting"
+   ],
+   "bones": [
+    {
+     "bone": "drop",
+     "axis": "chain_length",
+     "op": "move",
+     "dim": 1,
+     "from": -2.0,
+     "to": 4.0,
+     "of": "C"
+    }
+   ]
+  },
+  {
+   "extra": "pd_medal",
+   "role": "S",
+   "variant": [
+    "medallion"
+   ],
+   "bones": [
+    {
+     "bone": "drop",
+     "axis": "chain_length",
+     "op": "move",
+     "dim": 1,
+     "from": -2.0,
+     "to": 4.0,
+     "of": "C"
+    }
+   ]
+  },
+  {
+   "extra": "pd_medal_stone",
+   "role": "G",
+   "variant": [
+    "medallion"
+   ],
+   "bones": [
+    {
+     "bone": "drop",
+     "axis": "chain_length",
+     "op": "move",
+     "dim": 1,
+     "from": -2.0,
+     "to": 4.0,
+     "of": "C"
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.8000000000000003
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.8000000000000003
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.6,
+     "to": 1.8000000000000003
+    }
+   ]
+  },
+  {
+   "extra": "pd_medal_trim",
+   "role": "A",
+   "variant": [
+    "medallion"
+   ],
+   "bones": [
+    {
+     "bone": "drop",
+     "axis": "chain_length",
+     "op": "move",
+     "dim": 1,
+     "from": -2.0,
+     "to": 4.0,
+     "of": "C"
+    }
+   ]
+  },
+  {
+   "extra": "pd_cage",
+   "role": "S",
+   "variant": [
+    "cage_setting"
+   ],
+   "bones": [
+    {
+     "bone": "drop",
+     "axis": "chain_length",
+     "op": "move",
+     "dim": 1,
+     "from": -2.0,
+     "to": 4.0,
+     "of": "C"
+    }
+   ]
+  },
+  {
+   "extra": "pd_cage_stone",
+   "role": "G",
+   "variant": [
+    "cage_setting"
+   ],
+   "bones": [
+    {
+     "bone": "drop",
+     "axis": "chain_length",
+     "op": "move",
+     "dim": 1,
+     "from": -2.0,
+     "to": 4.0,
+     "of": "C"
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.8000000000000003
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.8000000000000003
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.6,
+     "to": 1.8000000000000003
+    }
+   ]
+  },
+  {
+   "extra": "pd_cage_trim",
+   "role": "A",
+   "variant": [
+    "cage_setting"
+   ],
+   "bones": [
+    {
+     "bone": "drop",
+     "axis": "chain_length",
+     "op": "move",
+     "dim": 1,
+     "from": -2.0,
+     "to": 4.0,
+     "of": "C"
+    }
+   ]
+  },
+  {
+   "extra": "pd_torc",
+   "role": "S",
+   "variant": [
+    "torc"
+   ]
+  },
+  {
+   "extra": "pd_torc_stone",
+   "role": "G",
+   "variant": [
+    "torc"
+   ],
+   "bones": [
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 0,
+     "from": 0.6,
+     "to": 1.8000000000000003
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 1,
+     "from": 0.6,
+     "to": 1.8000000000000003
+    },
+    {
+     "bone": "stone",
+     "axis": "stone_size",
+     "op": "scale",
+     "dim": 2,
+     "from": 0.6,
+     "to": 1.8000000000000003
+    }
+   ]
+  },
+  {
+   "extra": "pd_torc_trim",
+   "role": "A",
+   "variant": [
+    "torc"
+   ]
+  }
+ ],
  "waist_belt": [
   {
    "extra": "wb_plain",
