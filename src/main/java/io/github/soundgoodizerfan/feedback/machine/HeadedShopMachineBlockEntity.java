@@ -34,8 +34,33 @@ public abstract class HeadedShopMachineBlockEntity extends ShopMachineBlockEntit
         return level == null ? 1f : circuit.oddsFactor(level);
     }
 
+    /** The die seated beside the head, if any: an item of a die family ({@link io.github.soundgoodizerfan.feedback.process.Dies}) that picks which of the steps sharing an input this machine's operation takes. */
+    private ItemStack die = ItemStack.EMPTY;
+
     protected HeadedShopMachineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
+    }
+
+    public ItemStack getDie() {
+        return die;
+    }
+
+    /** The die family the machine works through for {@code workpiece}: the seated die's, or none (the plain route). */
+    protected String dieFamily(ItemStack workpiece) {
+        return die.isEmpty() || level == null ? "" : io.github.soundgoodizerfan.feedback.process.Dies.family(die, level);
+    }
+
+    /** Whether a seated die stops the work: worn out, or softer than the piece, so it cannot hold it. */
+    protected boolean dieBlocks(ItemStack workpiece) {
+        return !die.isEmpty() && level != null && !io.github.soundgoodizerfan.feedback.process.Dies.holds(die, workpiece, level);
+    }
+
+    /** One finished piece wore the die a point. */
+    protected void wearDie() {
+        if (die.isEmpty())
+            return;
+        io.github.soundgoodizerfan.feedback.process.Dies.wear(die);
+        sync();
     }
 
     @Override
@@ -66,6 +91,8 @@ public abstract class HeadedShopMachineBlockEntity extends ShopMachineBlockEntit
             }
             return true;
         }
+        if (tryDie(player, stack))
+            return true;
         if (!takesHead(stack))
             return false;
         if (!player.level().isClientSide)
@@ -73,8 +100,35 @@ public abstract class HeadedShopMachineBlockEntity extends ShopMachineBlockEntit
         return true;
     }
 
-    /** The empty-handed take-out once the workpiece is out: the head. */
+    /** A player right-clicks with {@code stack}: a die of any family is seated and the one it replaces comes back. Returns whether it was a die. */
+    public boolean tryDie(net.minecraft.world.entity.player.Player player, ItemStack stack) {
+        if (!io.github.soundgoodizerfan.feedback.process.Dies.is(stack, player.level()))
+            return false;
+        if (!player.level().isClientSide) {
+            ItemStack old = die;
+            die = stack.split(1);
+            give(player, old);
+            sync();
+        }
+        return true;
+    }
+
+    /** Takes the seated die out (empty if none). */
+    public ItemStack removeDie() {
+        ItemStack out = die;
+        die = ItemStack.EMPTY;
+        sync();
+        return out;
+    }
+
+    /** The empty-handed take-out once the workpiece is out: the die, then the head, then the circuit. */
     public void giveHead(net.minecraft.world.entity.player.Player player) {
+        if (!die.isEmpty()) {
+            give(player, die);
+            die = ItemStack.EMPTY;
+            sync();
+            return;
+        }
         give(player, getHead().isEmpty() ? circuit.take() : removeHead());
     }
 
@@ -117,6 +171,7 @@ public abstract class HeadedShopMachineBlockEntity extends ShopMachineBlockEntit
         super.saveAdditional(tag, registries);
         head.save(tag, registries);
         circuit.save(tag, registries);
+        tag.put("Die", die.saveOptional(registries));
     }
 
     @Override
@@ -124,5 +179,6 @@ public abstract class HeadedShopMachineBlockEntity extends ShopMachineBlockEntit
         super.loadAdditional(tag, registries);
         head.load(tag, registries);
         circuit.load(tag, registries);
+        die = ItemStack.parseOptional(registries, tag.getCompound("Die"));
     }
 }

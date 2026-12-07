@@ -1676,17 +1676,33 @@ public class PartBenchMenu extends AbstractContainerMenu {
      * joined a server has not compiled.
      */
     public static Optional<Deformation> blowEntry(Level level, ItemStack stack, Operation operation) {
-        if (!level.isClientSide)
-            return DeformationTable.get().find(stack, operation);
-        for (Deformation d : io.github.soundgoodizerfan.feedback.process.ClientDeformations.get())
-            if (d.operation() == operation && d.input().test(stack))
-                return Optional.of(d);
-        return Optional.empty();
+        return blowEntry(level, stack, operation, "");
     }
 
-    /** What the stock in the centre becomes under the die's operation: the fan's 'hammer out' node reads this. */
+    /** As {@link #blowEntry(Level, ItemStack, Operation)}, through the die family seated ({@code ""} for none): the step that names it, else the plain route. */
+    public static Optional<Deformation> blowEntry(Level level, ItemStack stack, Operation operation, String die) {
+        if (!level.isClientSide)
+            return DeformationTable.get().find(stack, operation, die);
+        Deformation plain = null;
+        for (Deformation d : io.github.soundgoodizerfan.feedback.process.ClientDeformations.get()) {
+            if (d.operation() != operation || !d.input().test(stack))
+                continue;
+            if (d.die().equals(die))
+                return Optional.of(d);
+            if (plain == null && d.die().isEmpty())
+                plain = d;
+        }
+        return Optional.ofNullable(plain);
+    }
+
+    /** What the stock in the centre becomes under the die's operation and family: the fan's 'hammer out' node reads this. */
     public Optional<Deformation> workEntry(Level level) {
-        return blowEntry(level, centreStack(), workOperation(level));
+        return blowEntry(level, centreStack(), workOperation(level), dieFamily(level));
+    }
+
+    /** The die family of the die in the slot, or empty with none. */
+    private String dieFamily(Level level) {
+        return io.github.soundgoodizerfan.feedback.process.Dies.family(dieStack(), level);
     }
 
     /** Why the stock in the centre cannot be worked now, as the last part of a lang key under {@code work.feedback.refusal.}, or empty when it can. */
@@ -1721,7 +1737,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
 
     /** Whether {@code stack} may sit in the die slot. */
     public boolean isDie(ItemStack stack) {
-        return dieOf(stack, ClientMaterials.on(player.level())).isPresent();
+        return io.github.soundgoodizerfan.feedback.process.Dies.is(stack, player.level());
     }
 
     /** The operation a "hammer out" does here: the die's, or a blow on the bare anvil face. */
@@ -1755,7 +1771,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
                 return Optional.empty();
             Optional<Material.Located> stuff = stuff(level);
             Operation op = workOperation(level);
-            Optional<Deformation> entry = blowEntry(level, centreStack(), op);
+            Optional<Deformation> entry = blowEntry(level, centreStack(), op, dieFamily(level));
             if (stuff.isEmpty() || entry.isEmpty() || !entry.get().byproduct().isEmpty())
                 return Optional.empty();
             Material material = stuff.get().material();
@@ -1914,13 +1930,13 @@ public class PartBenchMenu extends AbstractContainerMenu {
         ItemStack centre = centreStack();
         int made = 0;
         while (made < items && !centre.isEmpty()) {
-            Optional<Deformation> entry = DeformationTable.get().find(centre, job.operation());
+            Optional<Deformation> entry = DeformationTable.get().find(centre, job.operation(), dieFamily(level));
             if (entry.isEmpty())
                 break;
             int put = autoPlay ? Math.round(entry.get().work() * (1f + ModularTuning.AUTO_OVERSHOOT)) : wu;
             ItemStack piece = centre.copyWithCount(1);
             io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat.set(piece, new io.github.soundgoodizerfan.feedback.core.unit.Tu(begun.temperature()), level);
-            Deforming.Blow blow = Deforming.apply(piece, new io.github.soundgoodizerfan.feedback.core.unit.St(put * setup.material().hardness().value()), level, job.operation());
+            Deforming.Blow blow = Deforming.apply(piece, new io.github.soundgoodizerfan.feedback.core.unit.St(put * setup.material().hardness().value()), level, job.operation(), dieFamily(level));
             if (!blow.landed())
                 break;
             ItemStack out = blow.result();

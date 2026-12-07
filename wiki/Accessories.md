@@ -171,7 +171,7 @@ Coverage turns away part of the harmful effects of a thrown or lingering potion 
 
 ## Spectacles
 
-Lenses that bring the distance closer while you crouch in first person. It does not apply while you look through a spyglass.
+Lenses that extend your block interaction range while worn, by 2.5 blocks for each point of magnification above 1.
 
 ```recipe
 feedback:spectacles
@@ -285,7 +285,7 @@ feedback:ring
 
 A gem, attuned or not, set with a ring band makes a ring with that gem as its stone.
 
-The ring is drawn on the finger in the shape of its variant: a Signet with a flat face, a Solitaire with a raised stone setting, a Twisted Band with a twist and a Coil with several turns. Width raises the band and stone size grows the stone.
+A worn ring shows as a single dot just below the arm, in the band's color, or in the stone's color when a stone is set. All band variants look the same.
 
 ## Bangle
 

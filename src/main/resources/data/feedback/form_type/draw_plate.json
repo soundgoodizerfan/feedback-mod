@@ -4,5 +4,6 @@
     "metal"
   ],
   "durability": 240,
-  "die": "draw"
+  "die": "draw",
+  "die_operation": "draw"
 }

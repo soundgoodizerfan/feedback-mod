@@ -79,6 +79,11 @@ public class ViceBlock extends Block implements EntityBlock {
                 give(player, vice.seatScrew(stack));
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
+        if (io.github.soundgoodizerfan.feedback.process.Dies.is(stack, level)) {
+            if (!level.isClientSide)
+                give(player, vice.seatDie(stack));
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (!level.isClientSide)
             vice.insert(stack);
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
@@ -89,6 +94,8 @@ public class ViceBlock extends Block implements EntityBlock {
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof ViceBlockEntity vice) {
             if (!vice.getWorkpiece().isEmpty())
                 give(player, vice.removeWorkpiece());
+            else if (!vice.getDie().isEmpty())
+                give(player, vice.removeDie());
             else
                 give(player, vice.removeScrew());
         }
@@ -125,6 +132,8 @@ public class ViceBlock extends Block implements EntityBlock {
                 Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), vice.getWorkpiece());
             if (!vice.getScrew().isEmpty())
                 Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), vice.getScrew());
+            if (!vice.getDie().isEmpty())
+                Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), vice.getDie());
         }
         super.onRemove(state, level, pos, newState, moved);
     }

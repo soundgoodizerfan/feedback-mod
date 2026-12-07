@@ -44,13 +44,15 @@ public class MechanicalPressBlockEntity extends HeadedShopMachineBlockEntity {
         if (level == null || level.isClientSide || getHead().isEmpty())
             return;
         boolean changed = false;
-        for (int due = strokesDue(); due > 0 && !workpiece.isEmpty(); due--) {
+        for (int due = strokesDue(); due > 0 && !workpiece.isEmpty() && !dieBlocks(workpiece); due--) {
             St strength = getHead().stroke(level.random, this);
-            Deforming.Blow blow = Deforming.apply(workpiece, strength, level, OPERATION);
+            Deforming.Blow blow = Deforming.apply(workpiece, strength, level, OPERATION, dieFamily(workpiece));
             if (!blow.landed()) {
                 wear(strength.value());
                 continue;
             }
+            if (!net.minecraft.world.item.ItemStack.isSameItem(blow.result(), workpiece))
+                wearDie();
             workpiece = blow.result();
             changed = true;
         }

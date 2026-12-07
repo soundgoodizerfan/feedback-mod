@@ -80,13 +80,16 @@ public class WireDrawerBlockEntity extends HeadedShopMachineBlockEntity {
             return;
         boolean fast = isFastDraw();
         boolean changed = false;
-        for (int due = strokesDue(); due > 0 && !workpiece.isEmpty(); due--) {
+        for (int due = strokesDue(); due > 0 && !workpiece.isEmpty() && !dieBlocks(workpiece); due--) {
             St strength = new St(getHead().stroke(level.random, this).value() * (fast ? 1f : MachineTuning.WIRE_DRAWER_SLOW_SHARE));
-            Deforming.Blow blow = Deforming.apply(workpiece, strength, level, OPERATION, die());
+            String headDie = die();
+            Deforming.Blow blow = Deforming.apply(workpiece, strength, level, OPERATION, headDie.isEmpty() ? dieFamily(workpiece) : headDie);
             if (!blow.landed()) {
                 wear(strength.value());
                 continue;
             }
+            if (!ItemStack.isSameItem(blow.result(), workpiece))
+                wearDie();
             // Only a draw that actually pulls metal through the die can snap it.
             if (fast && level.random.nextFloat() < MachineTuning.WIRE_SNAP_CHANCE * spoilFactor()) {
                 workpiece = ItemStack.EMPTY;

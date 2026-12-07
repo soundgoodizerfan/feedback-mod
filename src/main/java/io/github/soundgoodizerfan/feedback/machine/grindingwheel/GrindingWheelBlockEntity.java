@@ -57,18 +57,20 @@ public class GrindingWheelBlockEntity extends HeadedShopMachineBlockEntity {
         if (level == null || level.isClientSide || workpiece.isEmpty() || getHead().isEmpty())
             return;
         float passes = passesDue();
-        if (passes <= 0)
+        if (passes <= 0 || dieBlocks(workpiece))
             return;
 
         // The wheel's grit sets both how hard it can be driven and how hard it cuts; as the grit goes the ceiling falls with it, and a bald wheel drives nothing.
         St driveForce = getHead().ceiling();
         Removing.Cut cut = Removing.apply(workpiece, driveForce, getHead().hardness(), Operation.GRIND,
-                passes, carriedWu, level);
+                passes, carriedWu, level, dieFamily(workpiece));
         carriedWu = cut.carried();
 
         // A wheel rubbing something it cannot cut still heats it -- as if every pass were Wu.
         float wu = cut.landed() ? cut.delivered() : driveForce.value() * passes;
         if (cut.landed()) {
+            if (!net.minecraft.world.item.ItemStack.isSameItem(cut.result(), workpiece))
+                wearDie();
             workpiece = cut.result();
             if (getHead().wear(wu, MachineTuning.GRINDING_WHEEL_WEAR_PER_WU, MachineTuning.GRINDING_WHEEL_CONDITION_FLOOR))
                 sync();

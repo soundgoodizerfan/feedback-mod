@@ -156,8 +156,10 @@ public class LatheBlockEntity extends HeadedShopMachineBlockEntity implements Se
         // which would have turned wear into a hard gate on steel.
         St driveForce = new St(Math.min((isHeavyPass() ? MachineTuning.LATHE_ST_HEAVY : MachineTuning.LATHE_ST_LIGHT).value() * getCondition(),
                 getHead().ceiling().value()) * (1f + feedError));
+        if (dieBlocks(workpiece))
+            return;
         Removing.Cut cut = Removing.apply(workpiece, driveForce, getHead().hardness(), Operation.TURN,
-                passes, carriedWu, level);
+                passes, carriedWu, level, dieFamily(workpiece));
         carriedWu = cut.carried();
 
         if (!cut.landed()) {
@@ -166,6 +168,8 @@ public class LatheBlockEntity extends HeadedShopMachineBlockEntity implements Se
         }
 
         turnedWu += cut.delivered();
+        if (!ItemStack.isSameItem(cut.result(), workpiece))
+            wearDie();
         workpiece = cut.result();
         maybeDropSwarf(cut);
         sync();

@@ -45,6 +45,9 @@ public final class CurioTuning {
     /** Spectacles: zoom added by the strongest lens of a high refractive index; the index that counts as full; glare cut of the darkest tint. */
     public static final float SPECTACLE_ZOOM = 0.8f, SPECTACLE_FULL_INDEX = 1.9f, SPECTACLE_GLARE = 0.8f;
 
+    /** Spectacles: blocks of block interaction range per point of magnification over 1, while worn whole. */
+    public static final float SPECTACLE_REACH = 2.5f;
+
     /** The curio types whose attunements act passively while worn, at half a level (they carry the armour rows of a face piece or lining). */
     public static final java.util.Set<String> PASSIVE_JEWELS = java.util.Set.of("pendant", "circlet", "mask");
 

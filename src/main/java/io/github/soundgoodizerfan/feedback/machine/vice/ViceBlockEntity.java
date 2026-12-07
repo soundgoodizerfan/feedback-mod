@@ -30,6 +30,7 @@ public class ViceBlockEntity extends BlockEntity implements WorkpieceHolder {
 
     private ItemStack piece = ItemStack.EMPTY;
     private ItemStack screw = ItemStack.EMPTY;
+    private ItemStack die = ItemStack.EMPTY;
 
     public ViceBlockEntity(BlockPos pos, BlockState state) {
         super(FBlockEntities.VICE.get(), pos, state);
@@ -100,6 +101,32 @@ public class ViceBlockEntity extends BlockEntity implements WorkpieceHolder {
         return old;
     }
 
+    /** The die in the jaws beside the piece: it shapes what the hand work makes of it ({@link io.github.soundgoodizerfan.feedback.process.Dies}). */
+    public ItemStack getDie() {
+        return die;
+    }
+
+    /** Seats one of {@code stack} as the die; the one it replaces comes back. */
+    public ItemStack seatDie(ItemStack stack) {
+        ItemStack old = die;
+        die = stack.split(1);
+        sync();
+        return old;
+    }
+
+    public ItemStack removeDie() {
+        ItemStack old = die;
+        die = ItemStack.EMPTY;
+        sync();
+        return old;
+    }
+
+    /** One finished piece wore the die a point. */
+    public void wearDie() {
+        io.github.soundgoodizerfan.feedback.process.Dies.wear(die);
+        sync();
+    }
+
     public void sync() {
         setChanged();
         if (level != null && !level.isClientSide)
@@ -111,6 +138,7 @@ public class ViceBlockEntity extends BlockEntity implements WorkpieceHolder {
         super.saveAdditional(tag, registries);
         tag.put("Piece", piece.saveOptional(registries));
         tag.put("Screw", screw.saveOptional(registries));
+        tag.put("Die", die.saveOptional(registries));
     }
 
     @Override
@@ -118,6 +146,7 @@ public class ViceBlockEntity extends BlockEntity implements WorkpieceHolder {
         super.loadAdditional(tag, registries);
         piece = ItemStack.parseOptional(registries, tag.getCompound("Piece"));
         screw = ItemStack.parseOptional(registries, tag.getCompound("Screw"));
+        die = ItemStack.parseOptional(registries, tag.getCompound("Die"));
     }
 
     @Override
