@@ -197,7 +197,7 @@ public final class SuitServer {
         float mult = p.isInWater() ? SuitTuning.COOL_WATER : p.isInWaterOrRain() ? SuitTuning.COOL_RAIN : r.coldMult;
         float loop = SuitModules.loop(rig.mod());
         float coolantGain = loop > 0f && heat > amb ? coolant(p, r, loop, (heat - amb) * SuitTuning.COOL_RATE * mult) : 0f;
-        heat -= (heat - amb) * SuitTuning.COOL_RATE * mult * (SuitModules.cooling(rig.mod()) + coolantGain);
+        heat -= (heat - amb) * SuitTuning.COOL_RATE * mult * (SuitModules.cooling(rig.mod()) + coolantGain) * (1f - SuitTuning.SEAL_SHED_CUT * Seal.mean(p));
         float limit = SuitTuning.LIMIT_TU;
         if (!r.cut && heat > limit)
             r.cut = true;

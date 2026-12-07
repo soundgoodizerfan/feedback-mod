@@ -27,3 +27,5 @@ Wear it in the Face slot. It acts by itself against [thin air](Hazards.md#thin-a
 ### Air cylinder
 
 The cylinder holds air and draws on it while the air outside is too thin to breathe. A thicker wall of a stronger metal holds more. The [Gas Compressor](Gas_Compressor.md) fills it; the air it holds shows on its tooltip like a fluid in any container. It works at any height and in the [Gap](The_Gap.md). An empty cylinder gives nothing.
+
+A sealed [Exosuit](Exosuit.md#respirator-parts-on-a-frame) helm or chest can carry the same filter cartridge or air cylinder and then acts as a respirator without the Face slot.

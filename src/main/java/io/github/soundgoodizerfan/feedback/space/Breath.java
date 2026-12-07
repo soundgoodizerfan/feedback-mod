@@ -29,16 +29,20 @@ public final class Breath {
 
     @SubscribeEvent
     public static void onBreathe(LivingBreatheEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer p) || p.isCreative() || p.isSpectator() || p.isEyeInFluid(FluidTags.WATER))
+        if (!(event.getEntity() instanceof ServerPlayer p) || p.isCreative() || p.isSpectator())
             return;
+        if (p.isEyeInFluid(FluidTags.WATER)) {
+            // A sealed head and chest keep the water out; the air they breathe is the suit's own, from a cylinder.
+            if (io.github.soundgoodizerfan.feedback.suit.Seal.sealed(p) && supplied(p, 0f))
+                event.setCanBreathe(true);
+            return;
+        }
         float lung = io.github.soundgoodizerfan.feedback.core.hazard.Shroud.chokes(p) ? 0f : AirDensityTable.breathable(p.level(), p.getEyeY());
         if (lung >= SpaceTuning.UNAIDED_BREATHABLE)
             return;
         if (Cabin.breathes(p, lung))
             return;
-        var gear = CuriosApi.getCuriosInventory(p)
-                .flatMap(inv -> inv.findFirstCurio(s -> s.getItem() instanceof BreathingGear));
-        if (gear.isPresent() && ((BreathingGear) gear.get().stack().getItem()).supply(gear.get().stack(), p, lung))
+        if (supplied(p, lung))
             return;
         event.setCanBreathe(false);
         if (p.tickCount % SpaceTuning.WARNING_INTERVAL == 0) {
@@ -47,5 +51,19 @@ public final class Breath {
             // shortcut: vanilla's breath sound stands in until the add-sound skill brings a laboured-breath sample.
             p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_BREATH, SoundSource.PLAYERS, 1f, 0.7f);
         }
+    }
+
+    /** Whether a worn respirator or a frame carrying a supply gives {@code p} air this tick; at a lung of 0 (under water) only a cylinder's stored air gives any. */
+    private static boolean supplied(ServerPlayer p, float lung) {
+        var gear = CuriosApi.getCuriosInventory(p).flatMap(inv -> inv.findFirstCurio(s -> s.getItem() instanceof BreathingGear));
+        if (gear.isPresent() && ((BreathingGear) gear.get().stack().getItem()).supply(gear.get().stack(), p, lung))
+            return true;
+        for (net.minecraft.world.entity.EquipmentSlot slot : new net.minecraft.world.entity.EquipmentSlot[] {
+                net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST}) {
+            net.minecraft.world.item.ItemStack worn = p.getItemBySlot(slot);
+            if (worn.getItem() instanceof BreathingGear g && g.supply(worn, p, lung))
+                return true;
+        }
+        return false;
     }
 }

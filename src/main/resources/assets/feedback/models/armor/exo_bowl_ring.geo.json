@@ -1,0 +1,76 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.exo_bowl_ring",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -6.02,
+        21.98,
+        -6.02
+       ],
+       "size": [
+        12.04,
+        1.54,
+        12.04
+       ],
+       "uv": [
+        0,
+        17
+       ],
+       "tone": 0.9,
+       "accent": "rim",
+       "surface": "plate",
+       "hand": "x_exo_bowl_ring_0",
+       "grow": 0.02,
+       "texels": [
+        10,
+        1,
+        10
+       ]
+      },
+      {
+       "origin": [
+        -1.5,
+        33,
+        -1.5
+       ],
+       "size": [
+        3,
+        1.5,
+        3
+       ],
+       "uv": [
+        56,
+        17
+       ],
+       "tone": 1.1,
+       "accent": "all",
+       "surface": "plate",
+       "hand": "x_exo_bowl_ring_1",
+       "grow": 0.0,
+       "texels": [
+        2,
+        1,
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

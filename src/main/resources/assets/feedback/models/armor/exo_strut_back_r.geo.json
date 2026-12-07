@@ -1,0 +1,101 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.exo_strut_back_r",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "right_leg",
+     "pivot": [
+      -1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.5,
+        1,
+        2.4
+       ],
+       "size": [
+        2,
+        9,
+        1
+       ],
+       "uv": [
+        24,
+        0
+       ],
+       "accent": "rim",
+       "surface": "plate",
+       "hand": "x_exo_strut_back_r_0",
+       "grow": 0.0,
+       "texels": [
+        2,
+        7,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -3.75,
+        5.5,
+        -2.8
+       ],
+       "size": [
+        3.5,
+        1.5,
+        5.6
+       ],
+       "uv": [
+        30,
+        0
+       ],
+       "tone": 0.9,
+       "accent": "all",
+       "surface": "plate",
+       "hand": "x_exo_strut_back_r_1",
+       "grow": 0.0,
+       "texels": [
+        3,
+        1,
+        4
+       ]
+      },
+      {
+       "origin": [
+        -3.27,
+        8.48,
+        -2.52
+       ],
+       "size": [
+        2.54,
+        1.54,
+        5.04
+       ],
+       "uv": [
+        44,
+        0
+       ],
+       "tone": 1.05,
+       "accent": "hem",
+       "surface": "plate",
+       "hand": "x_exo_strut_back_r_2",
+       "grow": 0.02,
+       "texels": [
+        2,
+        1,
+        4
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

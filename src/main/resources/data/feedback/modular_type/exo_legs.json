@@ -1,0 +1,270 @@
+{
+  "family": "armour",
+  "measures": {
+    "show": [
+      "armour",
+      "armour_toughness",
+      "pierce_resist",
+      "durability",
+      "slow",
+      "knockback_resistance",
+      "mass",
+      "corrosion",
+      "fire_conduct"
+    ],
+    "roles": {
+      "P": [
+        "armour",
+        "armour_toughness",
+        "pierce_resist",
+        "knockback_resistance",
+        "slow",
+        "mass",
+        "durability",
+        "corrosion",
+        "fire_conduct"
+      ],
+      "L": [
+        "armour",
+        "mass"
+      ],
+      "A": [
+        "mass"
+      ]
+    },
+    "addons": {
+      "S": [
+        "suit_drive",
+        "suit_loss"
+      ],
+      "G": [
+        "suit_gauge"
+      ]
+    }
+  },
+  "required": [
+    "P"
+  ],
+  "minigame": "feedback:fitting",
+  "fit_order": [
+    "L",
+    "U"
+  ],
+  "slot": "legs",
+  "armour_max": 6,
+  "wear_litres": 0.28,
+  "wear_role": "P",
+  "primary": "P",
+  "roles": {
+    "P": {
+      "name": "frame",
+      "class": "housing",
+      "forms": [
+        "exo_legs_frame"
+      ],
+      "traits": [
+        "shell_body"
+      ],
+      "litres": 0.125,
+      "layer": 0,
+      "factor": {
+        "chain": 0.75
+      },
+      "part": {
+        "item": "feedback:exo_legs_frame",
+        "cells": 7,
+        "stock": [
+          "@lump",
+          "@sheet",
+          "@skin",
+          "chain",
+          "string",
+          "@gem",
+          "@board"
+        ],
+        "variants": [
+          {
+            "name": "exo_legs_sleek",
+            "cells": 8,
+            "mass": 0.8,
+            "section": 0.8,
+            "params": {
+              "pierce": 0.8
+            }
+          },
+          {
+            "name": "exo_legs_plated",
+            "cells": 10,
+            "mass": 1.25,
+            "section": 1.3,
+            "params": {
+              "pierce": 1.2,
+              "armour_mult": 1.25
+            }
+          },
+          {
+            "name": "exo_legs_angular",
+            "cells": 10,
+            "mass": 1.15,
+            "section": 1.2,
+            "params": {
+              "pierce": 1.3,
+              "armour_mult": 1.25
+            }
+          },
+          {
+            "name": "exo_legs_strut",
+            "cells": 6,
+            "mass": 0.65,
+            "section": 0.6,
+            "params": {
+              "pierce": 0.5
+            }
+          },
+          {
+            "name": "exo_legs_stomper",
+            "cells": 12,
+            "mass": 1.5,
+            "section": 1.4,
+            "params": {
+              "pierce": 1.1
+            }
+          }
+        ],
+        "base": "exo_legs_sleek",
+        "traits": []
+      },
+      "axes": {}
+    },
+    "L": {
+      "name": "underlayer",
+      "class": "housing",
+      "forms": [
+        "armour_lining"
+      ],
+      "traits": [
+        "stuffing"
+      ],
+      "litres": 0.02,
+      "layer": 1,
+      "part": {
+        "item": "feedback:armour_lining",
+        "cells": 1,
+        "stock": [
+          "@loose",
+          "ball",
+          "@cord",
+          "@mat",
+          "@skin"
+        ]
+      },
+      "axes": {
+        "thickness": {
+          "min": 2,
+          "max": 20,
+          "unit": "mm",
+          "default": 6,
+          "step": 0.5,
+          "scales": true
+        }
+      }
+    },
+    "S": {
+      "name": "servo",
+      "school": "robotics:1",
+      "forms": [
+        "motor"
+      ],
+      "litres": 0.02,
+      "layer": 5,
+      "mount": "plate"
+    },
+    "G": {
+      "name": "gauge",
+      "school": "robotics:1",
+      "forms": [
+        "lens",
+        "@gem"
+      ],
+      "litres": 0.005,
+      "layer": 6,
+      "mount": "plate",
+      "traits": [
+        "transparent"
+      ]
+    },
+    "M": {
+      "name": "upgrade",
+      "school": "robotics:1",
+      "forms": [
+        "suit_module"
+      ],
+      "litres": 0.03,
+      "layer": 9,
+      "after": true,
+      "mount": "plate"
+    },
+    "A": {
+      "name": "accent",
+      "forms": [
+        "@cord",
+        "@skin",
+        "nugget",
+        "ingot"
+      ],
+      "litres": 0.008,
+      "layer": 3,
+      "traits": [
+        "trim"
+      ]
+    }
+  },
+  "patterns": [
+    [
+      "P"
+    ],
+    [
+      "P",
+      "L"
+    ]
+  ],
+  "defaults": {
+    "P": "feedback:wrought_iron"
+  },
+  "vanilla": {},
+  "school": "robotics:1",
+  "names": {
+    "designations": [
+      {
+        "name": "exo_legs_sleek",
+        "is": {
+          "variant": "exo_legs_sleek"
+        }
+      },
+      {
+        "name": "exo_legs_plated",
+        "is": {
+          "variant": "exo_legs_plated"
+        }
+      },
+      {
+        "name": "exo_legs_angular",
+        "is": {
+          "variant": "exo_legs_angular"
+        }
+      },
+      {
+        "name": "exo_legs_strut",
+        "is": {
+          "variant": "exo_legs_strut"
+        }
+      },
+      {
+        "name": "exo_legs_stomper",
+        "is": {
+          "variant": "exo_legs_stomper"
+        }
+      }
+    ]
+  }
+}

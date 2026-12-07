@@ -1,6 +1,6 @@
 # Exosuit
 
-A powered suit built from ordinary modular [armor](Armor.md) with fittings added at the [Engineering Table](Engineering_Table.md). A [Battery](Battery.md) in the chestplate runs five abilities (strength, jump and dash, plating, night sight and thermal view), and upgrade modules fitted to the pieces add more.
+A powered suit built from ordinary modular [armor](Armor.md), or from purpose-built [Exosuit frames](#exosuit-frames), with fittings added at the [Engineering Table](Engineering_Table.md). A [Battery](Battery.md) in the chestplate runs five abilities (strength, jump and dash, plating, night sight and thermal view), and upgrade modules fitted to the pieces add more.
 
 ## Building the suit
 
@@ -15,6 +15,33 @@ Make the pieces as described on [Armor](Armor.md), then add parts on the [Fit ta
 | **Suit Module** | a finished module built from casing, wiring and attachments | any piece | One upgrade for that piece; see [Upgrade modules](#upgrade-modules). |
 
 A servo's drive and waste come from its motor's rated amps: a motor rated higher drives harder, and a motor short of its full rating wastes more of the power as heat.
+
+## Exosuit frames
+
+Four modular types, **Exo Helm**, **Exo Chest**, **Exo Legs** and **Exo Boots**, are powered frames drawn on the [Blueprint Table](Blueprint_Table.md) like armor and offered only while you hold Robotics Treatise I ([Treatise](Treatise.md)). The drawing takes a **frame** (a Helm, Chest, Legs or Boots Frame, shaped from plate stock) and an optional **underlayer** lining. The fittings in the table above go on at the Fit tab of the Engineering Table. An unpowered frame works but is heavy and slow; servos and a battery remove that. Pieces mix freely and there is no set bonus. The piece takes its name from its frame variant, such as Sleek Exo Helm.
+
+| Slot | Frame variants | Sealed variants |
+| --- | --- | --- |
+| Helm | Sleek, Visored, Angular, Skullcap, Fishbowl | Visored, Fishbowl |
+| Chest | Reactor, Plated, Angular, Harness, Hardshell | Hardshell |
+| Legs | Sleek, Plated, Angular, Strut, Stomper | none |
+| Boots | Sleek, Plated, Angular, Sealed Boot, Talon | Sealed Boot |
+
+Plated and Angular variants have a higher armor ceiling. Sleek and Angular helms carry the **Hidden Eyes** trait: an enderman does not take your stare as one. Open frames such as Skullcap, Harness and Strut are light with less protection. Fishbowl has the best seal and no deflection.
+
+### Sealing
+
+A sealed variant has a **Seal** figure on the Blueprint Table. You are **sealed** while both your head and your chest piece are sealed frames. A sealed wearer takes a twentieth of any gas or fume dose, cannot be choked by a smoke cloud, and under water breathes from an air cylinder fitted to the suit.
+
+A sealed suit sheds its waste heat more slowly, by the mean seal of the four pieces. A heat plate (Module Thermal) and a coolant loop (see [Weight and heat](#weight-and-heat)) offset it.
+
+### Respirator parts on a frame
+
+A helm or chest frame can carry a **filter cartridge** or an **air cylinder**, the parts of a [Respirator](Respirator.md). The suit then gives the respirator's behavior, thin air and fume cut included, without a Face curio.
+
+### Worn look
+
+The dark cubes of the suit take the underlayer's color. Glass parts (the visor, the dome, the eyes) are see-through.
 
 ## The battery
 

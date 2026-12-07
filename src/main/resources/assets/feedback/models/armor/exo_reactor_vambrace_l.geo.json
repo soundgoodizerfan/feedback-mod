@@ -1,0 +1,49 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.exo_reactor_vambrace_l",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "left_arm",
+     "pivot": [
+      5,
+      22,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        3.3999999999999995,
+        12.4,
+        -2.6
+       ],
+       "size": [
+        5.2,
+        3.5,
+        5.2
+       ],
+       "uv": [
+        38,
+        0
+       ],
+       "surface": "plate",
+       "hand": "x_exo_reactor_vambrace_r_0",
+       "mirror": true,
+       "grow": 0.0,
+       "texels": [
+        4,
+        3,
+        4
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -28,6 +28,32 @@
    "hood": [
     "hood"
    ],
+   "exo_helm_sleek": [
+    "exo_sleek_eyes",
+    "exo_sleek_ears",
+    "exo_suit_head_sleek"
+   ],
+   "exo_helm_visored": [
+    "exo_visor_frame",
+    "exo_visor_glass",
+    "exo_suit_head_visored"
+   ],
+   "exo_helm_angular": [
+    "exo_angular_crest",
+    "exo_angular_cheeks",
+    "exo_angular_face",
+    "exo_suit_head_angular"
+   ],
+   "exo_helm_skullcap": [
+    "exo_skull_band",
+    "exo_skull_visor",
+    "exo_suit_head_skullcap"
+   ],
+   "exo_helm_fishbowl": [
+    "exo_bowl_dome",
+    "exo_bowl_ring",
+    "exo_suit_head_fishbowl"
+   ],
    "default": [
     "round_brim",
     "round_cap"
@@ -85,6 +111,56 @@
     "tabard_tail_l",
     "tabard_sash"
    ],
+   "exo_chest_reactor": [
+    "exo_reactor_ring",
+    "exo_reactor_core",
+    "exo_reactor_pack",
+    "exo_reactor_vambrace_r",
+    "exo_reactor_vambrace_l",
+    "exo_suit_chest_reactor",
+    "exo_suit_chest_reactor_arm_r",
+    "exo_suit_chest_reactor_arm_l"
+   ],
+   "exo_chest_plated": [
+    "exo_plated_chest",
+    "exo_plated_pauldron_r",
+    "exo_plated_pauldron_l",
+    "exo_plated_vambrace_r",
+    "exo_plated_vambrace_l",
+    "exo_suit_chest_plated",
+    "exo_suit_chest_plated_arm_r",
+    "exo_suit_chest_plated_arm_l"
+   ],
+   "exo_chest_angular": [
+    "exo_angular_tiers",
+    "exo_angular_shoulder_r",
+    "exo_angular_shoulder_l",
+    "exo_angular_vambrace_r",
+    "exo_angular_vambrace_l",
+    "exo_suit_chest_angular",
+    "exo_suit_chest_angular_arm_r",
+    "exo_suit_chest_angular_arm_l"
+   ],
+   "exo_chest_harness": [
+    "exo_harness_straps",
+    "exo_harness_frame",
+    "exo_harness_wires",
+    "exo_harness_conduit_r",
+    "exo_harness_conduit_l",
+    "exo_suit_chest_harness",
+    "exo_suit_chest_harness_arm_r",
+    "exo_suit_chest_harness_arm_l"
+   ],
+   "exo_chest_hardshell": [
+    "exo_hard_torso",
+    "exo_hard_pack",
+    "exo_hard_neck",
+    "exo_hard_gauntlet_r",
+    "exo_hard_gauntlet_l",
+    "exo_suit_chest_hardshell",
+    "exo_suit_chest_hardshell_arm_r",
+    "exo_suit_chest_hardshell_arm_l"
+   ],
    "default": []
   },
   "legs": {
@@ -117,6 +193,40 @@
     "skirt_fall_l",
     "skirt_band"
    ],
+   "exo_legs_sleek": [
+    "exo_sleek_servo_r",
+    "exo_sleek_servo_l",
+    "exo_sleek_belt",
+    "exo_suit_legs_sleek_r",
+    "exo_suit_legs_sleek_l"
+   ],
+   "exo_legs_plated": [
+    "exo_plated_greave_r",
+    "exo_plated_greave_l",
+    "exo_suit_legs_plated_r",
+    "exo_suit_legs_plated_l"
+   ],
+   "exo_legs_angular": [
+    "exo_angular_skirt_r",
+    "exo_angular_skirt_l",
+    "exo_suit_legs_angular_r",
+    "exo_suit_legs_angular_l"
+   ],
+   "exo_legs_strut": [
+    "exo_strut_back_r",
+    "exo_strut_back_l",
+    "exo_strut_wire_r",
+    "exo_strut_wire_l",
+    "exo_suit_legs_strut_r",
+    "exo_suit_legs_strut_l"
+   ],
+   "exo_legs_stomper": [
+    "exo_stomp_thigh_r",
+    "exo_stomp_thigh_l",
+    "exo_stomp_belt",
+    "exo_suit_legs_stomper_r",
+    "exo_suit_legs_stomper_l"
+   ],
    "default": [
     "plain_belt"
    ]
@@ -145,6 +255,36 @@
    "sandals": [
     "sandal_sole_r",
     "sandal_sole_l"
+   ],
+   "exo_boots_sleek": [
+    "exo_sleek_toe_r",
+    "exo_sleek_toe_l",
+    "exo_suit_feet_sleek_r",
+    "exo_suit_feet_sleek_l"
+   ],
+   "exo_boots_plated": [
+    "exo_plated_toe_r",
+    "exo_plated_toe_l",
+    "exo_suit_feet_plated_r",
+    "exo_suit_feet_plated_l"
+   ],
+   "exo_boots_angular": [
+    "exo_angular_toe_r",
+    "exo_angular_toe_l",
+    "exo_suit_feet_angular_r",
+    "exo_suit_feet_angular_l"
+   ],
+   "exo_boots_sealed_boot": [
+    "exo_sealed_shell_r",
+    "exo_sealed_shell_l",
+    "exo_suit_feet_sealed_r",
+    "exo_suit_feet_sealed_l"
+   ],
+   "exo_boots_talon": [
+    "exo_talon_toes_r",
+    "exo_talon_toes_l",
+    "exo_suit_feet_talon_r",
+    "exo_suit_feet_talon_l"
    ],
    "default": [
     "boot_sole_r",
@@ -198,6 +338,22 @@
   "bascinet_snout": "modular_var_pointed_face",
   "hat": "modular_cloth_hat",
   "hood": "modular_cloth_hood",
+  "exo_sleek_eyes": "modular_var_exo_helm_sleek",
+  "exo_sleek_ears": "modular_var_exo_helm_sleek",
+  "exo_suit_head_sleek": "modular_var_exo_helm_sleek",
+  "exo_visor_frame": "modular_var_exo_helm_visored",
+  "exo_visor_glass": "modular_var_exo_helm_visored",
+  "exo_suit_head_visored": "modular_var_exo_helm_visored",
+  "exo_angular_crest": "modular_var_exo_helm_angular",
+  "exo_angular_cheeks": "modular_var_exo_helm_angular",
+  "exo_angular_face": "modular_var_exo_helm_angular",
+  "exo_suit_head_angular": "modular_var_exo_helm_angular",
+  "exo_skull_band": "modular_var_exo_helm_skullcap",
+  "exo_skull_visor": "modular_var_exo_helm_skullcap",
+  "exo_suit_head_skullcap": "modular_var_exo_helm_skullcap",
+  "exo_bowl_dome": "modular_var_exo_helm_fishbowl",
+  "exo_bowl_ring": "modular_var_exo_helm_fishbowl",
+  "exo_suit_head_fishbowl": "modular_var_exo_helm_fishbowl",
   "brigandine_straps": "modular_var_brigandine",
   "brigandine_belt": "modular_var_brigandine",
   "breast_front": "modular_var_breastplate",
@@ -231,6 +387,46 @@
   "tabard_tail_r": "modular_var_tabard",
   "tabard_tail_l": "modular_var_tabard",
   "tabard_sash": "modular_var_tabard",
+  "exo_reactor_ring": "modular_var_exo_chest_reactor",
+  "exo_reactor_core": "modular_var_exo_chest_reactor",
+  "exo_reactor_pack": "modular_var_exo_chest_reactor",
+  "exo_reactor_vambrace_r": "modular_var_exo_chest_reactor",
+  "exo_reactor_vambrace_l": "modular_var_exo_chest_reactor",
+  "exo_suit_chest_reactor": "modular_var_exo_chest_reactor",
+  "exo_suit_chest_reactor_arm_r": "modular_var_exo_chest_reactor",
+  "exo_suit_chest_reactor_arm_l": "modular_var_exo_chest_reactor",
+  "exo_plated_chest": "modular_var_exo_chest_plated",
+  "exo_plated_pauldron_r": "modular_var_exo_chest_plated",
+  "exo_plated_pauldron_l": "modular_var_exo_chest_plated",
+  "exo_plated_vambrace_r": "modular_var_exo_chest_plated",
+  "exo_plated_vambrace_l": "modular_var_exo_chest_plated",
+  "exo_suit_chest_plated": "modular_var_exo_chest_plated",
+  "exo_suit_chest_plated_arm_r": "modular_var_exo_chest_plated",
+  "exo_suit_chest_plated_arm_l": "modular_var_exo_chest_plated",
+  "exo_angular_tiers": "modular_var_exo_chest_angular",
+  "exo_angular_shoulder_r": "modular_var_exo_chest_angular",
+  "exo_angular_shoulder_l": "modular_var_exo_chest_angular",
+  "exo_angular_vambrace_r": "modular_var_exo_chest_angular",
+  "exo_angular_vambrace_l": "modular_var_exo_chest_angular",
+  "exo_suit_chest_angular": "modular_var_exo_chest_angular",
+  "exo_suit_chest_angular_arm_r": "modular_var_exo_chest_angular",
+  "exo_suit_chest_angular_arm_l": "modular_var_exo_chest_angular",
+  "exo_harness_straps": "modular_var_exo_chest_harness",
+  "exo_harness_frame": "modular_var_exo_chest_harness",
+  "exo_harness_wires": "modular_var_exo_chest_harness",
+  "exo_harness_conduit_r": "modular_var_exo_chest_harness",
+  "exo_harness_conduit_l": "modular_var_exo_chest_harness",
+  "exo_suit_chest_harness": "modular_var_exo_chest_harness",
+  "exo_suit_chest_harness_arm_r": "modular_var_exo_chest_harness",
+  "exo_suit_chest_harness_arm_l": "modular_var_exo_chest_harness",
+  "exo_hard_torso": "modular_var_exo_chest_hardshell",
+  "exo_hard_pack": "modular_var_exo_chest_hardshell",
+  "exo_hard_neck": "modular_var_exo_chest_hardshell",
+  "exo_hard_gauntlet_r": "modular_var_exo_chest_hardshell",
+  "exo_hard_gauntlet_l": "modular_var_exo_chest_hardshell",
+  "exo_suit_chest_hardshell": "modular_var_exo_chest_hardshell",
+  "exo_suit_chest_hardshell_arm_r": "modular_var_exo_chest_hardshell",
+  "exo_suit_chest_hardshell_arm_l": "modular_var_exo_chest_hardshell",
   "plain_belt": "modular_var_plain_leggings",
   "poleyn_cop_r": "modular_var_articulated",
   "poleyn_cop_l": "modular_var_articulated",
@@ -248,6 +444,30 @@
   "skirt_fall_r": "modular_var_long_skirt",
   "skirt_fall_l": "modular_var_long_skirt",
   "skirt_band": "modular_var_long_skirt",
+  "exo_sleek_servo_r": "modular_var_exo_legs_sleek",
+  "exo_sleek_servo_l": "modular_var_exo_legs_sleek",
+  "exo_sleek_belt": "modular_var_exo_legs_sleek",
+  "exo_suit_legs_sleek_r": "modular_var_exo_legs_sleek",
+  "exo_suit_legs_sleek_l": "modular_var_exo_legs_sleek",
+  "exo_plated_greave_r": "modular_var_exo_legs_plated",
+  "exo_plated_greave_l": "modular_var_exo_legs_plated",
+  "exo_suit_legs_plated_r": "modular_var_exo_legs_plated",
+  "exo_suit_legs_plated_l": "modular_var_exo_legs_plated",
+  "exo_angular_skirt_r": "modular_var_exo_legs_angular",
+  "exo_angular_skirt_l": "modular_var_exo_legs_angular",
+  "exo_suit_legs_angular_r": "modular_var_exo_legs_angular",
+  "exo_suit_legs_angular_l": "modular_var_exo_legs_angular",
+  "exo_strut_back_r": "modular_var_exo_legs_strut",
+  "exo_strut_back_l": "modular_var_exo_legs_strut",
+  "exo_strut_wire_r": "modular_var_exo_legs_strut",
+  "exo_strut_wire_l": "modular_var_exo_legs_strut",
+  "exo_suit_legs_strut_r": "modular_var_exo_legs_strut",
+  "exo_suit_legs_strut_l": "modular_var_exo_legs_strut",
+  "exo_stomp_thigh_r": "modular_var_exo_legs_stomper",
+  "exo_stomp_thigh_l": "modular_var_exo_legs_stomper",
+  "exo_stomp_belt": "modular_var_exo_legs_stomper",
+  "exo_suit_legs_stomper_r": "modular_var_exo_legs_stomper",
+  "exo_suit_legs_stomper_l": "modular_var_exo_legs_stomper",
   "boot_sole_r": "modular_var_plain_boots",
   "boot_sole_l": "modular_var_plain_boots",
   "sabaton_toe_r": "modular_var_sabatons",
@@ -261,7 +481,27 @@
   "fold_foot_r": "modular_var_folded_boot",
   "fold_foot_l": "modular_var_folded_boot",
   "sandal_sole_r": "modular_var_sandals",
-  "sandal_sole_l": "modular_var_sandals"
+  "sandal_sole_l": "modular_var_sandals",
+  "exo_sleek_toe_r": "modular_var_exo_boots_sleek",
+  "exo_sleek_toe_l": "modular_var_exo_boots_sleek",
+  "exo_suit_feet_sleek_r": "modular_var_exo_boots_sleek",
+  "exo_suit_feet_sleek_l": "modular_var_exo_boots_sleek",
+  "exo_plated_toe_r": "modular_var_exo_boots_plated",
+  "exo_plated_toe_l": "modular_var_exo_boots_plated",
+  "exo_suit_feet_plated_r": "modular_var_exo_boots_plated",
+  "exo_suit_feet_plated_l": "modular_var_exo_boots_plated",
+  "exo_angular_toe_r": "modular_var_exo_boots_angular",
+  "exo_angular_toe_l": "modular_var_exo_boots_angular",
+  "exo_suit_feet_angular_r": "modular_var_exo_boots_angular",
+  "exo_suit_feet_angular_l": "modular_var_exo_boots_angular",
+  "exo_sealed_shell_r": "modular_var_exo_boots_sealed_boot",
+  "exo_sealed_shell_l": "modular_var_exo_boots_sealed_boot",
+  "exo_suit_feet_sealed_r": "modular_var_exo_boots_sealed_boot",
+  "exo_suit_feet_sealed_l": "modular_var_exo_boots_sealed_boot",
+  "exo_talon_toes_r": "modular_var_exo_boots_talon",
+  "exo_talon_toes_l": "modular_var_exo_boots_talon",
+  "exo_suit_feet_talon_r": "modular_var_exo_boots_talon",
+  "exo_suit_feet_talon_l": "modular_var_exo_boots_talon"
  },
  "bare": {
   "head": [
@@ -304,7 +544,12 @@
    "conical",
    "ridged",
    "tailed",
-   "pointed_face"
+   "pointed_face",
+   "exo_helm_sleek",
+   "exo_helm_visored",
+   "exo_helm_angular",
+   "exo_helm_skullcap",
+   "exo_helm_fishbowl"
   ],
   "chest": [
    "brigandine",
@@ -315,7 +560,12 @@
    "segmented",
    "robe",
    "mantle",
-   "tabard"
+   "tabard",
+   "exo_chest_reactor",
+   "exo_chest_plated",
+   "exo_chest_angular",
+   "exo_chest_harness",
+   "exo_chest_hardshell"
   ],
   "legs": [
    "plain_leggings",
@@ -323,16 +573,32 @@
    "mail_chausses",
    "quilted",
    "sash_trousers",
-   "long_skirt"
+   "long_skirt",
+   "exo_legs_sleek",
+   "exo_legs_plated",
+   "exo_legs_angular",
+   "exo_legs_strut",
+   "exo_legs_stomper"
   ],
   "feet": [
    "plain_boots",
    "sabatons",
    "wrapped_boot",
    "folded_boot",
-   "sandals"
+   "sandals",
+   "exo_boots_sleek",
+   "exo_boots_plated",
+   "exo_boots_angular",
+   "exo_boots_sealed_boot",
+   "exo_boots_talon"
   ]
  },
+ "glass": [
+  "exo_bowl_dome",
+  "exo_sleek_eyes",
+  "exo_skull_visor",
+  "exo_visor_glass"
+ ],
  "stretch": [
   {
    "extra": "boot_sole_r",

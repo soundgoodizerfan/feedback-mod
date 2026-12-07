@@ -1,0 +1,49 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.exo_suit_legs_stomper_r",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "right_leg",
+     "pivot": [
+      -1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4.2,
+        0.2,
+        -2.3
+       ],
+       "size": [
+        4.6,
+        11.9,
+        4.6
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "tone": 0.85,
+       "surface": "suit",
+       "hand": "x_exo_suit_legs_stomper_r_0",
+       "grow": 0.0,
+       "texels": [
+        4,
+        10,
+        4
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

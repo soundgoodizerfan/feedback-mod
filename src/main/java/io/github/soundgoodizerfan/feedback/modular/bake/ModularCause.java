@@ -56,6 +56,7 @@ public final class ModularCause {
                         : wearing || role.name().equals("underlayer") || role.name().equals("battery_bay");
                 case PIERCE_RESIST -> p.role().equals(type.wearRole()) || role.name().equals("collar");
                 case FIRE_CONDUCT -> p.role().equals(type.wearRole()) || role.name().equals("fire_patch");
+                case SEAL -> p.role().equals(type.wearRole());
                 case KNOCKBACK_RESISTANCE -> p.role().equals(type.wearRole()) || role.name().equals("spurs") || role.name().equals("hobnails");
                 case CORROSION -> p.role().equals(type.wearRole());
                 case REACH -> role.rod();

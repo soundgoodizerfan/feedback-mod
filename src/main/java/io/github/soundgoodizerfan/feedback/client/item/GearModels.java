@@ -56,7 +56,12 @@ public final class GearModels {
             EVERY_CUBE = -1;
 
     /** The roles whose material colours an overlay. */
-    private static final String STUDS = "studs", ACCENT = "accent";
+    private static final String STUDS = "studs", ACCENT = "accent", UNDERLAYER = "underlayer";
+    /** The extras of an exosuit frame that are the suit under the plate take the underlayer's colour (this dark when there is none). */
+    private static final String SUIT = "exo_suit_";
+    private static final int DEFAULT_SUIT = 0xFF2A3040;
+    /** The tint of see-through glass: pale blue at a little under half opacity. */
+    private static final int GLASS_TINT = 0x66A8D8F0;
 
     /** Looks already written to the log, so each is said once. */
     private static final Set<String> logged = new HashSet<>();
@@ -77,8 +82,12 @@ public final class GearModels {
         int studs;
         /** The accent material's colour, or 0 on a piece without one. */
         int accent;
+        /** The colour of the suit's own cubes (the {@code exo_suit_} extras), the underlayer's material or a dark default; 0 when the variant has none. */
+        int suit;
         /** The shell sheet of the plate's variant, or null. */
         private ResourceLocation shell;
+        /** The sheet the glass is drawn from: the variant's own, the same the cutout pass draws the rest of its extras from. */
+        private ResourceLocation glassSheet;
 
         final int generation = GearGeo.generation();
 
@@ -121,10 +130,13 @@ public final class GearModels {
             pass = EVERY_CUBE;
             studs = 0;
             accent = 0;
+            suit = 0;
             shell = plate == null ? null : GearGeo.shell(slotName, plate.variant());
+            glassSheet = sheet();
             bare = plate != null && GearGeo.bare(slotName, plate.variant());
             if (plate == null || type == null)
                 return;
+            int suitColour = DEFAULT_SUIT;
             fit(type, plate, slot);
             stretch(type, plate, slotName);
             for (ModularDesign.Part part : design.parts()) {
@@ -136,11 +148,15 @@ public final class GearModels {
                     studs = colour;
                 if (role.name().equals(ACCENT))
                     accent = colour;
+                if (role.name().equals(UNDERLAYER))
+                    suitColour = colour;
                 for (String name : GearGeo.fitted(slotName, role.name()))
                     fitted.put(name, colour);
             }
+            if (on.stream().anyMatch(n -> n.startsWith(SUIT)))
+                suit = suitColour;
             String look = slotName + " variant=" + plate.variant() + " plate=" + on + " fitted=" + fitted.keySet()
-                    + " studs=" + Integer.toHexString(studs) + " accent=" + Integer.toHexString(accent) + " shell=" + shell
+                    + " suit=" + Integer.toHexString(suit) + " glass=" + on.stream().filter(GearGeo::glass).toList() + " studs=" + Integer.toHexString(studs) + " accent=" + Integer.toHexString(accent) + " shell=" + shell
                     + " scales=" + scales.values().stream().map(java.util.Arrays::toString).toList();
             if (logged.size() < 200 && logged.add(look))
                 Feedback.LOGGER.info("Worn armour: {}", look);
@@ -265,8 +281,17 @@ public final class GearModels {
             }
             boolean own = pass != GEAR_LAYER;
             List<String> plain = on.stream().filter(n -> !fitted.containsKey(n) && (GearGeo.sheet(n) != null) == own).toList();
-            if (!plain.isEmpty())
-                draw(plain, true, pose, buffer, light, overlay, color);
+            // The suit's cubes take the underlayer's colour, and glass is drawn through a translucent buffer of its own.
+            List<String> suited = own && suit != 0 ? plain.stream().filter(n -> n.startsWith(SUIT)).toList() : List.of();
+            List<String> glazed = own ? plain.stream().filter(GearGeo::glass).toList() : List.of();
+            List<String> opaque = plain.stream().filter(n -> !suited.contains(n) && !glazed.contains(n)).toList();
+            if (!opaque.isEmpty())
+                draw(opaque, true, pose, buffer, light, overlay, color);
+            if (!suited.isEmpty())
+                draw(suited, true, pose, buffer, light, overlay, suit);
+            if (!glazed.isEmpty() && glassSheet != null)
+                draw(glazed, true, pose, net.minecraft.client.Minecraft.getInstance().renderBuffers().bufferSource()
+                        .getBuffer(net.minecraft.client.renderer.RenderType.entityTranslucent(glassSheet)), light, overlay, GLASS_TINT);
             if (!own)
                 for (int tint : new HashSet<>(fitted.values()))
                     draw(fitted.keySet().stream().filter(n -> fitted.get(n) == tint).toList(), true, pose, buffer, light, overlay, tint);

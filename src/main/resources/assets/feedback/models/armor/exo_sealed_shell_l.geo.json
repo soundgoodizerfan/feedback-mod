@@ -1,0 +1,77 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.exo_sealed_shell_l",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "left_leg",
+     "pivot": [
+      1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.46,
+        -0.56,
+        -4.56
+       ],
+       "size": [
+        6.02,
+        5.62,
+        8.62
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "accent": "hem",
+       "surface": "plate",
+       "hand": "x_exo_sealed_shell_r_0",
+       "mirror": true,
+       "grow": 0.06,
+       "texels": [
+        5,
+        4,
+        7
+       ]
+      },
+      {
+       "origin": [
+        -0.21,
+        4.94,
+        -3.56
+       ],
+       "size": [
+        5.52,
+        1.62,
+        7.12
+       ],
+       "uv": [
+        40,
+        0
+       ],
+       "tone": 1.1,
+       "accent": "all",
+       "surface": "plate",
+       "hand": "x_exo_sealed_shell_r_1",
+       "mirror": true,
+       "grow": 0.06,
+       "texels": [
+        4,
+        1,
+        6
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

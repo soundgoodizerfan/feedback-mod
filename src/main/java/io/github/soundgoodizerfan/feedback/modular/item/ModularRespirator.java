@@ -43,6 +43,11 @@ public class ModularRespirator extends ModularItem implements BreathingGear {
 
     @Override
     public boolean supply(ItemStack worn, ServerPlayer wearer, float breathable) {
+        return give(worn, wearer, breathable);
+    }
+
+    /** What a filter bed or an air cylinder on {@code worn} (a respirator, or an exosuit frame that carries one) gives the wearer this tick. */
+    public static boolean give(ItemStack worn, ServerPlayer wearer, float breathable) {
         if (ModularStacks.broken(worn))
             return false;
         ModularFigures f = ModularStacks.figures(worn);

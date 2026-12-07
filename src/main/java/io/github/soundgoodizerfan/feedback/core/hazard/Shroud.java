@@ -60,6 +60,8 @@ public final class Shroud {
 
     /** Whether {@code who} has its head in a ball that may take its air. */
     public static boolean chokes(LivingEntity who) {
+        if (io.github.soundgoodizerfan.feedback.suit.Seal.sealed(who))
+            return false;
         List<Ball> balls = BALLS.get(who.level());
         if (balls == null)
             return false;
