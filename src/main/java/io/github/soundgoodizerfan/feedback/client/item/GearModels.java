@@ -118,7 +118,11 @@ public final class GearModels {
             ModularDesign design = ModularStacks.design(stack);
             ModularDesign.Part plate = design == null ? null : design.part("P");
             var type = design == null ? null : ModularTypes.known(design.type());
-            on = GearGeo.wears(slotName, plate == null ? "" : plate.variant());
+            // a plate made in its type's first shape records no variant: it wears the base variant's look
+            String variant = plate == null ? "" : plate.variant();
+            if (variant.isEmpty() && type != null && type.roles().get("P") != null)
+                variant = type.roles().get("P").part().map(p -> p.base()).orElse("");
+            on = GearGeo.wears(slotName, variant);
             for (GearGeo.Stretch s : GearGeo.stretches())
                 for (ModelPart part : extra.getOrDefault(s.extra(), List.of()))
                     if (part.hasChild(s.bone())) {
@@ -131,9 +135,9 @@ public final class GearModels {
             studs = 0;
             accent = 0;
             suit = 0;
-            shell = plate == null ? null : GearGeo.shell(slotName, plate.variant());
+            shell = plate == null ? null : GearGeo.shell(slotName, variant);
             glassSheet = sheet();
-            bare = plate != null && GearGeo.bare(slotName, plate.variant());
+            bare = plate != null && GearGeo.bare(slotName, variant);
             if (plate == null || type == null)
                 return;
             int suitColour = DEFAULT_SUIT;
@@ -155,7 +159,7 @@ public final class GearModels {
             }
             if (on.stream().anyMatch(n -> n.startsWith(SUIT)))
                 suit = suitColour;
-            String look = slotName + " variant=" + plate.variant() + " plate=" + on + " fitted=" + fitted.keySet()
+            String look = slotName + " variant=" + variant + " plate=" + on + " fitted=" + fitted.keySet()
                     + " suit=" + Integer.toHexString(suit) + " glass=" + on.stream().filter(GearGeo::glass).toList() + " studs=" + Integer.toHexString(studs) + " accent=" + Integer.toHexString(accent) + " shell=" + shell
                     + " scales=" + scales.values().stream().map(java.util.Arrays::toString).toList();
             if (logged.size() < 200 && logged.add(look))
