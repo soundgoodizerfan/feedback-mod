@@ -15,6 +15,16 @@
       24,
       0
      ],
+     "cubes": []
+    },
+    {
+     "name": "tail",
+     "parent": "body",
+     "pivot": [
+      0,
+      21.5,
+      0
+     ],
      "cubes": [
       {
        "origin": [

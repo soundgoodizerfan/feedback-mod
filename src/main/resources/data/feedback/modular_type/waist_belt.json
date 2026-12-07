@@ -100,7 +100,8 @@
           "unit": "cm",
           "default": 10,
           "step": 5,
-          "scales": true
+          "scales": true,
+          "variants": ["knotted_sash"]
         }
       }
     },

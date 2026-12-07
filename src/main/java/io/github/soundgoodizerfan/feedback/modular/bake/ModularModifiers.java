@@ -441,6 +441,7 @@ public final class ModularModifiers {
             case "leg_drag" -> new Object[]{n(p(v, "sprint_exhaust", 0.01f)), n(p(v, "water_mult", 0.85f) * 100)};
             case "shaft_seal" -> new Object[]{n(p(v, "water_mult", 0.9f) * 100)};
             case "cushion_sole" -> new Object[]{n(p(v, "fall_mult", 0.8f) * 100)};
+            case "cowl" -> new Object[]{n(p(v, "visibility_mult", 0.85f) * 100), n(p(v, "speed_mult", 1f) * 100)};
             case "rigid" -> new Object[]{n(p(v, "absorb_mult", 0.7f))};
             case "mail" -> new Object[]{n(p(v, "slash_mult", 0.75f)), n(p(v, "blunt_mult", 1.3f))};
             case "push_through" -> new Object[]{n(p(v, "max", 0.8f) * 100), n(p(v, "exhaustion", 0.3f)), n(p(v, "wear", 1)),

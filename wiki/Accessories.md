@@ -39,7 +39,7 @@ A belt that changes your [roll](Combat.md).
 feedback:waist_belt
 ```
 
-- **Waist band** (hide, mat or cord): Plain Band, Wide Band, Double Band or Knotted Sash. Measures: **width** (3 to 15 cm) and **tail** (0 to 40 cm).
+- **Waist band** (hide, mat or cord): Plain Band, Wide Band, Double Band or Knotted Sash. Measures: **width** (3 to 15 cm) and, on the Knotted Sash only, **tail** (0 to 40 cm).
 - **Belt buckle** (ingot, plate, gem or board): Frame Buckle, Plate Buckle, Ring Buckle or Toggle. A Knotted Sash needs none.
 
 | Effect | Maximum | What raises it |
@@ -50,7 +50,7 @@ feedback:waist_belt
 
 A long tail slows sneaking, by up to 20%. A Wide Band shortens recovery further. A Double Band adds to both distance and recovery. A Knotted Sash rolls farther and recovers less quickly; without a buckle it adds no invulnerability, and its own weight counts in place of the buckle's.
 
-The band is drawn round your waist, and width raises it. The tail hangs as the ends of a sash and lengthens with the tail measure. The buckle is drawn in the shape of its variant.
+The band is drawn round your waist, and width raises it. The Knotted Sash's tail hangs as the ends of a sash and lengthens with the tail measure. The buckle is drawn in the shape of its variant.
 
 ## Bracer
 
@@ -76,7 +76,7 @@ A longer shell takes more off the joint and gives more armor, and slows your swi
 
 **Vambrace guard:** with your main hand empty, or against a melee blow of 4 damage or less, you take 40% less damage and half the shove. A disarming shot cannot pull away what you hold.
 
-The shell is drawn on the forearm: a Cuff as a plain cuff, a Vambrace as a guard with a flared mouth, a Splinted as a cuff with splints. Length stretches it and flare opens the mouth. The strap shows at the cuff edges and the accent as trim.
+The shell is drawn on the forearm: a Cuff as a plain cuff, a Vambrace as a guard with a flared mouth, a Splinted as a cuff with splints. Length stretches it and flare widens the Cuff, the Splinted shell and the mouth of the Vambrace. The strap shows at the cuff edges and the accent as trim.
 
 ### Deflector shell
 
@@ -147,7 +147,7 @@ feedback:scarf
 
 A longer scarf of a poor heat conductor keeps more heat and cold off. A closer weave cuts more of a fume, up to 30%. A weave above 3 costs breath and slows your walk, by up to 4%.
 
-The scarf is drawn at the neck, and length stretches its tails. The Draped Scarf wraps the neck and covers your right shoulder and the top of your arm.
+The scarf is drawn at the neck, and length lengthens the Neckerchief and the tails of the other shapes. The Draped Scarf wraps the neck and covers your right shoulder and the top of your arm, and length lengthens how far it hangs, also on the arm cap.
 
 The fume cut does not add to a [Respirator](Respirator.md) with a working filter: the filter's cut applies alone.
 
@@ -165,7 +165,7 @@ feedback:mask
 
 The **Bandana** is cloth tied over the nose and mouth, below the eyes. Its shell takes only soft, fibrous stock: cloth, wool, carpets and other mats, leather, hide, and string or other fiber cord.
 
-Every shape but the Bandana is drawn taller with more coverage. More coverage and a poorer heat conductor keep more off. More coverage also slows your walk, by up to 3%.
+Every shape is drawn taller with more coverage; on the Bandana the cloth hangs lower. More coverage and a poorer heat conductor keep more off. More coverage also slows your walk, by up to 3%.
 
 Coverage turns away part of the harmful effects of a thrown or lingering potion that reaches your face, up to 80% on a full-coverage shell (**Splash guard**). Each splash wears the mask.
 
@@ -269,7 +269,7 @@ A band round the head, worn for its look, with or without a helmet. An [attuneme
 feedback:circlet
 ```
 
-- **Circlet band** (ingot, cord or board): Plain Circlet, Tiara, Pointed Crown, Laurel or Halo. Measures: height (shows on the Tiara and Pointed Crown) and number of points (shows on the Pointed Crown).
+- **Circlet band** (ingot, cord or board): Plain Circlet, Tiara, Pointed Crown, Laurel or Halo. Measures: **height** (Tiara and Pointed Crown only) and **points** (Pointed Crown only).
 - **Stone** (optional; gem), with a stone size.
 
 ## Ring
@@ -282,6 +282,8 @@ feedback:ring
 
 - **Ring band** (ingot, nugget or board): Plain Band, Signet, Solitaire, Twisted Band or Coil. Measure: width.
 - **Stone** (optional; gem), with a stone size.
+
+Width and stone size set the width and size of the ring's casts.
 
 A gem, attuned or not, set with a ring band makes a ring with that gem as its stone.
 
@@ -466,7 +468,7 @@ Something worn on the head for its look.
 feedback:head_ornament
 ```
 
-- **Crest** (board, hide, mat, ingot or gem): Horns, Antlers, Ears, Feather Crest, Ribbon or Pin. Measures: length, spread and curl. Curl does not show on the Ribbon or Pin.
+- **Crest** (board, hide, mat, ingot or gem): Horns, Antlers, Ears, Feather Crest, Ribbon or Pin. Measures: length, spread and curl. Curl is offered on Horns, Antlers, Ears and Feather Crest.
 
 The **Pin** holds a flower at the temple. Its crest is [composed](Composed_Parts.md#slots-you-choose) of two cells: one of crest stock for the pin and one [flower](Flower_Materials.md) in the **Bloom** slot. The Bloom takes only a flower, and the crest is not made until one is in it. The worn bloom takes the flower's color. A Pin crest cannot be [cast](Casting.md#molds).
 

@@ -284,7 +284,7 @@
    "band": "open",
    "remove": [
     "visor",
-    "brim",
+    "round_brim",
     "bascinet_snout"
    ]
   },
@@ -332,5 +332,61 @@
    "folded_boot",
    "sandals"
   ]
- }
+ },
+ "stretch": [
+  {
+   "extra": "boot_sole_r",
+   "bone": "sole",
+   "slot": "feet",
+   "axis": "sole",
+   "dim": 1,
+   "from": 0.6,
+   "to": 2.0
+  },
+  {
+   "extra": "boot_sole_l",
+   "bone": "sole",
+   "slot": "feet",
+   "axis": "sole",
+   "dim": 1,
+   "from": 0.6,
+   "to": 2.0
+  },
+  {
+   "extra": "sandal_sole_r",
+   "bone": "sole",
+   "slot": "feet",
+   "axis": "sole",
+   "dim": 1,
+   "from": 0.6,
+   "to": 2.0
+  },
+  {
+   "extra": "sandal_sole_l",
+   "bone": "sole",
+   "slot": "feet",
+   "axis": "sole",
+   "dim": 1,
+   "from": 0.6,
+   "to": 2.0
+  },
+  {
+   "extra": "hood",
+   "bone": "neck",
+   "slot": "head",
+   "axis": "neck",
+   "dim": 1,
+   "from": 0.8,
+   "to": 1.4
+  },
+  {
+   "extra": "hood",
+   "bone": "brow",
+   "slot": "head",
+   "axis": "face_opening",
+   "dim": 1,
+   "from": 2.4,
+   "to": 0.4
+  }
+ ]
 }
