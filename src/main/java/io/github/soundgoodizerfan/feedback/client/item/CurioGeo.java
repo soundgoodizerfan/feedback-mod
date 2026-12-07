@@ -210,7 +210,8 @@ final class CurioGeo {
             return;
         ResourceLocation sheet = Feedback.id("textures/models/curio/" + design.type().getPath() + ".png");
         boolean chest = wearer.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof ArmorItem;
-        boolean pauldrons = chest && wearsPauldrons(wearer.getItemBySlot(EquipmentSlot.CHEST));
+        // gloves sit on the hand, below the plates, so they only clear the sleeve
+        boolean pauldrons = chest && !design.type().getPath().equals("glove") && wearsPauldrons(wearer.getItemBySlot(EquipmentSlot.CHEST));
         float[] swing = null;
         String kind = design.type().getPath();
         boolean headWear = kind.equals("circlet") || kind.equals("head_ornament");

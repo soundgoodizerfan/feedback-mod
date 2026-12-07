@@ -10,7 +10,7 @@ feedback:woodworking_table
 
 ## What it does
 
-Its tool slot takes an **axe** or a **saw** (any axe, vanilla or modular, or a [Sawblade](Sawblade.md); each act costs it a point).
+Its tool slot takes an **axe**, a **saw** or a **knife** (any axe, vanilla or modular, a [Sawblade](Sawblade.md) or a [Hand Knife](Hand_Tools.md); each act costs it a point).
 
 The screen is the [Smithing Table](Smithing_Table.md)'s: a center slot, a **fan** of nodes around the stock in it, and a column of slots on the right. Stock in the center works like this:
 
@@ -20,6 +20,7 @@ What the stock offers here:
 
 - **Shapes:** parts from organic stock: wood, nether wood, bamboo, bone, leather, wool and fiber. Tool heads, wooden hammer heads and blades, armor pieces, shield faces and guards all come from it. A part with measurable axes (a haft, say) is made in a [work session](#work-sessions); any other shape comes out as soon as you click it. The fan shows only what that stock can make: fabric offers only bindings and glove bases. Every wooden part can be made from one plank; a log or a plank counts as one ingot of stock.
 - **Saw:** a second folder tab above the panel. Put planks or a log in the center; the cuts appear in the fan, and the shapes stay on the **Parts** tab. It needs a saw in the tool slot, and the blade's kerf falls as **wood shavings**: about 2 per log with the default blade, more from a thicker blade (the sawblade has a thickness setting at the part bench). It makes what a crafting grid makes from planks and sticks alone: stairs, slabs, doors, trapdoors, fences, signs, boats, chests, bowls, sticks and the like (a stick counts as half a plank). **A log counts as four planks** for every one of these, so a log makes a door straight away (two logs for a chest, with the spare planks handed back). With an axe in the slot a log can be **stripped** (one log, one stripped log); with a saw it can also be sawn into four planks.
+- **Knife:** put a piece of leather in the center and a knife in the tool slot. A **Leather Strip** node appears in the fan and on the Saw tab; one piece of leather gives 3 strips. Straps, bottle loops, bandoliers and other cord slots take strips.
 
 The Saw tab reads the recipe book, so a modded recipe made of planks and sticks joins the list. Recipes that need any other ingredient are left out.
 

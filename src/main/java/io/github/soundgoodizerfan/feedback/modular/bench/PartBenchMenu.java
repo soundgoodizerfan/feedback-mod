@@ -544,7 +544,8 @@ public class PartBenchMenu extends AbstractContainerMenu {
      */
     public List<ItemStack> cuts(Level level) {
         ItemStack in = centreStack();
-        if (in.isEmpty() || mode.get() != MODE_PART || !cutTab())
+        // Leather is cut into strips from the Parts tab's fan too: a strip is a stock form, not a plank cut.
+        if (in.isEmpty() || mode.get() != MODE_PART || !cutTab() && !(station == Station.WOODWORKING && WoodCuts.of(level, in).stream().anyMatch(WoodCuts.Cut::knife)))
             return List.of();
         List<ItemStack> wood = station == Station.WOODWORKING || station == Station.STONECUTTING && !WoodCuts.of(level, in).isEmpty() || station == Station.CREATIVE
                 ? WoodCuts.of(level, in).stream().map(c -> c.result().copy()).toList() : List.of();
@@ -581,7 +582,7 @@ public class PartBenchMenu extends AbstractContainerMenu {
 
     /** Whether {@code stack} is what the tool slot takes: a knife at the Prep Table, an axe at the woodworking table, a saw at the stonecutter, a hand hammer elsewhere. */
     public boolean workTool(ItemStack stack) {
-        return !station.usesTool() ? false : dish ? PartBenchBlockEntity.isKnife(stack) : station == Station.WOODWORKING ? axe(stack) || PartBenchBlockEntity.isSaw(stack)
+        return !station.usesTool() ? false : dish ? PartBenchBlockEntity.isKnife(stack) : station == Station.WOODWORKING ? axe(stack) || PartBenchBlockEntity.isSaw(stack) || PartBenchBlockEntity.isKnife(stack)
                 : station == Station.STONECUTTING ? PartBenchBlockEntity.isSaw(stack) : PartBenchBlockEntity.isHammer(stack);
     }
 
@@ -590,16 +591,21 @@ public class PartBenchMenu extends AbstractContainerMenu {
     }
 
     /**
-     * Whether the tool in the slot is the one this wood cut takes: an axe strips a log, a saw cuts planks and everything made of them
+     * Whether the tool in the slot is the one this wood cut takes: an axe strips a log, a knife cuts leather into strips, a saw cuts planks and everything made of them
      * (the stonecutter's saw cuts on its own rule). A saw's kerf falls as shavings.
      */
     private boolean toolFor(WoodCuts.Cut cut) {
-        return station != Station.WOODWORKING || (cut.strip() ? axe(hammer()) : PartBenchBlockEntity.isSaw(hammer()));
+        return station != Station.WOODWORKING || (cut.knife() ? PartBenchBlockEntity.isKnife(hammer()) : cut.strip() ? axe(hammer()) : PartBenchBlockEntity.isSaw(hammer()));
     }
 
     /** The chosen wood cut is a sawing and the tool in the slot is an axe (or the reverse): the cut will not come out. */
     public boolean wrongTool(Level level) {
         return cutting() && sawing(level) && hasHammer() && woodCut(level).filter(w -> !toolFor(w)).isPresent();
+    }
+
+    /** The chosen cut is leather into strips, which takes a knife. */
+    public boolean wantsKnife(Level level) {
+        return woodCut(level).filter(WoodCuts.Cut::knife).isPresent();
     }
 
     /** The chosen wood cut is a strip: true when it takes an axe, false when it takes a sawblade. */

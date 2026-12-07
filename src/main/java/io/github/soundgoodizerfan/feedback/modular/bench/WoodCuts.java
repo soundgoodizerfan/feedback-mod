@@ -41,7 +41,11 @@ public final class WoodCuts {
      * One thing the saw can make. {@code cost} is in planks (one log, for a strip); {@code strip} marks the log-for-log
      * case, where the input is spent one for one and nothing is left over.
      */
-    public record Cut(ItemStack result, int cost, boolean strip) {
+    public record Cut(ItemStack result, int cost, boolean strip, boolean knife) {
+
+        public Cut(ItemStack result, int cost, boolean strip) {
+            this(result, cost, strip, false);
+        }
 
         /** Planks one item of {@code in} is worth here. */
         public int per(ItemStack in) {
@@ -65,14 +69,27 @@ public final class WoodCuts {
     private WoodCuts() {
     }
 
-    /** The cuts of {@code in}: empty unless it is a plank or a log. */
+    /** Strips one piece of leather is cut into (a strip is a third of a piece's volume, `form_type/strip.json`). */
+    public static final int STRIPS_PER_LEATHER = 3;
+
+    /** The cuts of {@code in}: empty unless it is a plank, a log or a piece of leather (cut with a knife into strips, the cord form). */
     public static List<Cut> of(Level level, ItemStack in) {
-        if (in.isEmpty() || !(in.is(ItemTags.PLANKS) || in.is(ItemTags.LOGS)))
+        if (in.isEmpty())
             return List.of();
+        if (!(in.is(ItemTags.PLANKS) || in.is(ItemTags.LOGS)))
+            return strips(in);
         synchronized (CACHE) {
             return CACHE.computeIfAbsent(level.getRecipeManager(), m -> new java.util.HashMap<>())
                     .computeIfAbsent(in.getItem(), item -> build(level, new ItemStack(item)));
         }
+    }
+
+    /** A piece of a material's `leather` form cut to its `strip` form, a knife's work; empty for anything else. */
+    private static List<Cut> strips(ItemStack in) {
+        return io.github.soundgoodizerfan.feedback.process.MaterialIngredient.locate(in.getItem())
+                .filter(l -> l.form().equals("leather"))
+                .flatMap(l -> l.material().item(l.id(), "strip"))
+                .map(strip -> List.of(new Cut(new ItemStack(strip, STRIPS_PER_LEATHER), 1, false, true))).orElse(List.of());
     }
 
     /** The plank a log saws to: what vanilla's own one-ingredient planks recipe for it makes. */

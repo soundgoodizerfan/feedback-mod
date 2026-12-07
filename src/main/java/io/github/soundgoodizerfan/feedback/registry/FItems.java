@@ -165,6 +165,8 @@ public class FItems {
 
     /** Arcane cloth quilted over lead foil: the nuclear caster's lining ({@code material/radiation_lined_cloth}). Hidden without Iron's. */
     public static final DeferredItem<Item> RADIATION_LINED_CLOTH = ITEMS.registerSimpleItem("radiation_lined_cloth");
+    /** Leather's cord form: a third of a piece, cut with a knife at the woodworking table (`form_type/strip.json`). */
+    public static final DeferredItem<Item> LEATHER_STRIP = ITEMS.registerSimpleItem("leather_strip");
 
     /** Crystal plate on a metal backing, hung in the electrolytic cell to read the deposit. */
     public static final DeferredItem<Item> MASS_PROBE = ITEMS.register("mass_probe",
