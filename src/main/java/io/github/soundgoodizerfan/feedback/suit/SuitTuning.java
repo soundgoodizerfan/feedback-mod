@@ -24,6 +24,10 @@ public final class SuitTuning {
      * heat plate or coolant loop is fitted.
      */
     public static final float REACTOR_EU = 0.15f, REACTOR_HEAT = 0.1f;
+    /** Invented. Ticks a seated star burns while the suit runs before it is spent: ten hours (roadmap 6.8, "decays very slowly"). */
+    public static final int STAR_LIFE_TICKS = 720_000;
+    /** Invented. Eu a tick the talon wall hold draws from a powered suit's battery. */
+    public static final float TALON_HOLD_DRAW = 0.05f;
     public static final float COOL_RATE = 0.002f, COOL_WATER = 6f, COOL_RAIN = 2f, COOL_COLD = 1.5f;
 
     /**

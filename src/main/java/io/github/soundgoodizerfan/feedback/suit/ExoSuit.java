@@ -223,6 +223,28 @@ public final class ExoSuit {
             chest.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(held));
     }
 
+    private static final String AGE = "feedback_star_age";
+
+    /** Ticks the seated star has burned. */
+    public static int starAge(ItemStack star) {
+        var tag = star.get(DataComponents.CUSTOM_DATA);
+        return tag == null ? 0 : tag.copyTag().getInt(AGE);
+    }
+
+    /** Burns the seated star {@code ticks} more; the star is gone once it passes {@link SuitTuning#STAR_LIFE_TICKS}. */
+    public static void burnStar(ItemStack chest, int ticks) {
+        ItemStack star = star(chest).copy();
+        if (star.isEmpty() || ticks <= 0)
+            return;
+        int age = starAge(star) + ticks;
+        if (age >= SuitTuning.STAR_LIFE_TICKS) {
+            setStar(chest, ItemStack.EMPTY);
+            return;
+        }
+        net.minecraft.world.item.component.CustomData.update(DataComponents.CUSTOM_DATA, star, t -> t.putInt(AGE, age));
+        setStar(chest, star);
+    }
+
     /** Whether the chest frame is a reactor frame, whose bay can seat a star. */
     public static boolean seats(ItemStack chest) {
         return fig(chest, Fig.REACTOR) > 0f;

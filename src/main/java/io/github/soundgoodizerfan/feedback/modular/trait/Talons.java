@@ -14,7 +14,7 @@ import net.neoforged.neoforge.event.entity.living.LivingEvent;
 /**
  * Exo talons (armour, boots): the hobnails' bite ({@link Hobnails}, same params, so ice does not carry the wearer and mobs hear the
  * claws), and a hold on a wall: a sneaking wearer pressed against a wall face in the air stops falling, and climbs at
- * {@code climb} blocks a tick while pushing forward. The claws wear {@code wear} points a second held on. Worn: counts once.
+ * {@code climb} blocks a tick while pushing forward. A powered suit pays the hold from its battery; with no power the claws wear {@code wear} points a second held on. Worn: counts once.
  */
 public final class Talons implements ModularTrait {
 
@@ -29,7 +29,8 @@ public final class Talons implements ModularTrait {
         wearer.setDeltaMovement(v.x, wearer.zza > 0f ? params.get("climb", 0.12f) : 0.0, v.z);
         wearer.fallDistance = 0f;
         wearer.hurtMarked = true;
-        if (wearer.tickCount % 20 == 0)
+        if (!io.github.soundgoodizerfan.feedback.suit.SuitServer.draw(wearer, io.github.soundgoodizerfan.feedback.suit.SuitTuning.TALON_HOLD_DRAW)
+                && wearer.tickCount % 20 == 0)
             piece.hurtAndBreak(ModularStacks.cap(piece, (int) params.get("wear", 1f)), wearer, ((ArmorItem) piece.getItem()).getEquipmentSlot());
     }
 
