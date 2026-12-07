@@ -1546,7 +1546,11 @@ public final class BlueprintBoard {
         float v = c.isEmpty() ? dim.def() : axisValue(role, name, ToolDesigns.part(role, c.get(), shapeOf(role), 1));
         String unit = dim.unit().isEmpty() ? "" : " " + (I18n.exists("modular.feedback.unit." + dim.unit())
                 ? I18n.get("modular.feedback.unit." + dim.unit()) : dim.unit());
-        return I18n.get("modular.feedback.axis." + name) + ": " + (dim.grain() < 1f ? String.format(java.util.Locale.ROOT, "%.2f", v) : String.valueOf(Math.round(v))) + unit;
+        String figure = (dim.grain() < 1f ? String.format(java.util.Locale.ROOT, "%.2f", v) : String.valueOf(Math.round(v))) + unit;
+        // A banded axis leads with the band's word, the figure in brackets: the word is what the player reads the part by.
+        ModularType.Band band = dim.band(v);
+        String word = band == null || !I18n.exists("modular.feedback.band." + band.name()) ? "" : I18n.get("modular.feedback.band." + band.name());
+        return I18n.get("modular.feedback.axis." + name) + ": " + (word.isEmpty() ? figure : word + " (" + figure + ")");
     }
 
     private static final int SEARCH_H = 14, TABS_W = 96;

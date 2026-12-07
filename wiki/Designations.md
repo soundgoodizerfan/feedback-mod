@@ -16,6 +16,7 @@ A **band** is a range an axis sits in. Armor and weapon parts have axes you aim 
 |  | Torso length | short up to 48 cm, normal up to 64 cm, long over 64 cm |
 | Helmet | Face opening | closed up to 2 cm, normal up to 9 cm, open over 9 cm |
 |  | Crown | low up to 10 cm, normal up to 18 cm, tall over 18 cm |
+|  | Neck (hood only) | collar up to 8 cm, hood up to 14 cm, cowl over 14 cm |
 | Leggings | Length | short up to 52 cm, normal up to 74 cm, long over 74 cm |
 |  | Width | slim up to 17 cm, normal up to 24 cm, wide over 24 cm |
 | Boots | Shaft | ankle up to 12 cm, normal up to 24 cm, high over 24 cm |

@@ -97,6 +97,9 @@ public final class MaterialPerks {
                         io.github.soundgoodizerfan.feedback.machine.cutter.CutterHeadItem.ROLE, "working_face", m);
             return out;
         }
+        // A blueprint's design is a drawing: it has no made parts to attune.
+        if (stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.blueprint.ModularBlueprintItem)
+            return java.util.List.of();
         java.util.List<Attunement> all = io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicVirtual.addTo(stack, attunements(ModularStacks.design(stack)));
         if (!(stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.item.ModularCurio))
             return all;
@@ -142,7 +145,8 @@ public final class MaterialPerks {
 
     /** The hottest flame among the parts of {@code stack} that give fire aspect, or null. */
     private static Tu flame(ItemStack stack) {
-        ModularDesign design = ModularStacks.design(stack);
+        // A blueprint (or any non-modular stack) carries a design as a drawing, not as parts: its ignitium is paper, not a flame.
+        ModularDesign design = stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.type.Modular ? ModularStacks.design(stack) : null;
         Tu hottest = null;
         if (design != null)
             for (ModularDesign.Part part : design.parts()) {

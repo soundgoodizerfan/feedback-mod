@@ -19,7 +19,7 @@ Pick a type (pickaxe, chestplate, bow and so on) from the row of icons across th
 ### Adding parts
 
 - **Required parts.** A type prints only when every part it cannot be made without is drawn: a gun needs a receiver, a barrel, a trigger and a grip; a hafted tool needs a head, a handle and a binding. A hammer head, which a machine takes, prints on its own. The list beside the figures names what is missing.
-- **Optional parts** are the dashed **+** slots (a tip, a guard). Click one to add the part, and use the **x** on a part's box to take it off. The parts drawn decide which others the type can take, and the handle's length axis sets how long it is.
+- **Optional parts** are the dashed **+** slots (a tip, a guard). Click one to add the part, and use the **x** on a part's box to take it off. The parts drawn decide which others the type can take, and the number of handles sets how long the haft is ([Tools and Weapons](Tools_and_Weapons.md#what-the-parts-do)).
 - **Gun attachments** hang on the part they fit. A part that can take one wears a **+**: click it to fan the attachments out round the part, and click empty canvas to close the fan. An attachment that clashes with a fitted one is grayed out. Attachments can hang on other attachments, such as a reticle on a sight.
 - **Swapping.** Where another part could stand in for the selected one, the part's title row has a **To** button naming that part (a gun's slide shows **To bolt**). The chosen material carries over if the new part accepts it.
 
@@ -31,7 +31,7 @@ Click a part to select it; click bare canvas to let go of it. Its panel has a **
 
 - A **Moves** line names the figures that differ between the part's variants. Hafted heads also have tabs for the head kinds.
 - The list has one row per variant (a rapier blade, a hatchet head). Click a row to draw it; hover one for its description and the figures it would give.
-- The drawn variant's row is open, with its description and the part's **< >** steppers: count, edge and measures such as length, head size or bore. A part with more than three measures shows three and scrolls the rest. A gun barrel's bore steps 1 mm at a time from 5 to 20 mm.
+- The drawn variant's row is open, with its description and the part's **< >** steppers: count, edge and measures such as length, head size or bore. A measure that has bands leads its row with the band word and the value, such as 'Crown: Tall (20 cm)'. A part with more than three measures shows three and scrolls the rest. A gun barrel's bore steps 1 mm at a time from 5 to 20 mm.
 - Right-click in the list to shut the open row; right-click again, or click a variant, to open one.
 
 **Material**
