@@ -36,6 +36,21 @@ public final class ModularEvents {
     private ModularEvents() {
     }
 
+    /** Spectacles' lenses reach: block interaction range grows with the magnification the lens figure carries. */
+    public static void onSpectacleReach(top.theillusivec4.curios.api.event.CurioAttributeModifierEvent event) {
+        ItemStack stack = event.getItemStack();
+        if (!stack.is(io.github.soundgoodizerfan.feedback.registry.FModular.curio("spectacles")) || ModularStacks.broken(stack))
+            return;
+        ModularFigures f = ModularStacks.figures(stack);
+        float extra = f == null ? 0f : Math.max(0f, f.get(ModularFigures.Fig.MAGNIFICATION) - 1f) * io.github.soundgoodizerfan.feedback.modular.bake.CurioTuning.SPECTACLE_REACH;
+        if (extra <= 0f)
+            return;
+        event.addModifier(net.minecraft.world.entity.ai.attributes.Attributes.BLOCK_INTERACTION_RANGE,
+                new net.minecraft.world.entity.ai.attributes.AttributeModifier(
+                        io.github.soundgoodizerfan.feedback.Feedback.id("spectacles_" + event.getSlotContext().identifier() + "_" + event.getSlotContext().index()),
+                        extra, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
+    }
+
     /** Once a second is plenty: a stack this rarely sits unconverted long enough to be used. */
     private static final int INVENTORY_INTERVAL_TICKS = 20;
 

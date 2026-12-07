@@ -105,6 +105,7 @@ public class GrindingWheelBlock extends Block implements EntityBlock, Rotatable 
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
         if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof GrindingWheelBlockEntity wheel) {
             Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), wheel.getHead().get());
+            Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), wheel.getDie());
             ItemStack held = wheel.getWorkpiece();
             if (!held.isEmpty())
                 Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), held);

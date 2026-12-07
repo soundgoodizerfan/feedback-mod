@@ -42,11 +42,20 @@ public final class DeformationTable {
         return find(stack, operation, "");
     }
 
-    /** As {@link #find(ItemStack, Operation)}, for the head type a step names ({@code die}; empty for the plain route). */
+    /**
+     * As {@link #find(ItemStack, Operation)}, with the die family seated ({@code ""} for none). A step that names this die is the one that
+     * answers; a die the stock has no step for leaves the plain route, as a seated die would that does not touch the piece.
+     */
     public Optional<Deformation> find(ItemStack stack, Operation operation, String die) {
-        for (Deformation entry : entries())
-            if (entry.operation() == operation && entry.die().equals(die) && entry.input().test(stack))
+        Deformation plain = null;
+        for (Deformation entry : entries()) {
+            if (entry.operation() != operation || !entry.input().test(stack))
+                continue;
+            if (entry.die().equals(die))
                 return Optional.of(entry);
-        return Optional.empty();
+            if (plain == null && entry.die().isEmpty())
+                plain = entry;
+        }
+        return Optional.ofNullable(plain);
     }
 }

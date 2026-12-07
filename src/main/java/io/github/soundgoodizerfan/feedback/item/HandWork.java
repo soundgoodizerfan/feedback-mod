@@ -62,18 +62,30 @@ public final class HandWork {
      */
     @Nullable
     public static ItemStack stroke(ItemStack tool, ItemStack workpiece, Level level, float wobble) {
+        return stroke(tool, workpiece, level, wobble, ItemStack.EMPTY);
+    }
+
+    /**
+     * As {@link #stroke(ItemStack, ItemStack, Level, float)} with a die seated in the vice ({@link io.github.soundgoodizerfan.feedback.process.Dies}):
+     * the step that names its family answers, and a die that cannot hold the piece lets no stroke land.
+     */
+    @Nullable
+    public static ItemStack stroke(ItemStack tool, ItemStack workpiece, Level level, float wobble, ItemStack die) {
         if (!(tool.getItem() instanceof HandTool handTool) || workpiece.isEmpty() || level == null)
             return null;
+        if (!io.github.soundgoodizerfan.feedback.process.Dies.holds(die, workpiece, level))
+            return null;
+        String family = io.github.soundgoodizerfan.feedback.process.Dies.family(die, level);
         float held = Math.max(0f, 1f - wobble);
         // A hand file or drill removes material: the same cut a machine makes, with the tool's own edge hardness as the gate.
         var op = handTool.getOperation(tool);
         if (op.removesMaterial()) {
             Removing.Cut cut = Removing.apply(workpiece, new io.github.soundgoodizerfan.feedback.core.unit.St(ModularHandTool.cutDrive(tool, op).value() * held),
-                    ModularHandTool.cutHardness(tool), op, 1f, 0f, level);
+                    ModularHandTool.cutHardness(tool), op, 1f, 0f, level, family);
             return cut.landed() ? cut.result() : null;
         }
         // Nowhere to put what the work drives out (a bloom's slag): that is the anvil's shingling, not a swing in the hand.
-        var entry = DeformationTable.get().find(workpiece, handTool.getOperation(tool));
+        var entry = DeformationTable.get().find(workpiece, handTool.getOperation(tool), family);
         if (entry.isPresent() && !entry.get().byproduct().isEmpty())
             return null;
         // A metal that must be hot to work (iron, steel) is the bench's: the smithing table and the anvil play it as a session (PartBenchMenu.beginWork).
@@ -81,7 +93,7 @@ public final class HandWork {
         if (entry.isPresent() && entry.get().isHotWorking())
             return null;
         Deforming.Blow blow = Deforming.apply(workpiece, new io.github.soundgoodizerfan.feedback.core.unit.St(handTool.getStrength(tool).value() * held),
-                level, handTool.getOperation(tool));
+                level, handTool.getOperation(tool), family);
         return blow.landed() ? blow.result() : null;
     }
 
@@ -93,7 +105,7 @@ public final class HandWork {
         // A piece clamped in the vice the player is looking at is worked where it sits: the tool is in one hand and the other stays free.
         ViceBlockEntity vice = viceLookedAt(level, player);
         if (vice != null && vice.clamps() && !vice.getWorkpiece().isEmpty()) {
-            if (stroke(tool, vice.getWorkpiece(), level, vice.wobble()) == null)
+            if (stroke(tool, vice.getWorkpiece(), level, vice.wobble(), vice.getDie()) == null)
                 return InteractionResultHolder.pass(tool);
             if (!level.isClientSide)
                 tool.set(FDataComponents.HAND_VICE, vice.getBlockPos());
@@ -190,14 +202,17 @@ public final class HandWork {
         if (vicePos == null)
             wobble *= 1f - io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.PAD_STEADY
                     * Math.min(1f, io.github.soundgoodizerfan.feedback.combat.gear.CombatGear.glove(player, io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig.PAD));
-        ItemStack next = stroke(tool, piece, level, wobble);
+        ItemStack next = stroke(tool, piece, level, wobble, vice == null ? ItemStack.EMPTY : vice.getDie());
         if (next == null) {
             player.stopUsingItem();
             return;
         }
         HandTool handTool = (HandTool) tool.getItem();
-        if (vice != null)
+        if (vice != null) {
+            if (!ItemStack.isSameItem(next, piece))
+                vice.wearDie();
             vice.setWorkpiece(next);
+        }
         else if (tongs != null)
             tongs.set(FDataComponents.TONGS_HELD, next);
         else

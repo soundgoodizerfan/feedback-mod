@@ -31,13 +31,11 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import top.theillusivec4.curios.api.CuriosApi;
 
 /**
- * What worn curios do to the wearer's own view: spectacles bring the far closer while crouched, a dark lens
- * dims the world, and a worn instrument reads out in the top left corner.
+ * What worn curios do to the wearer's own view: a dark lens dims the world, and a worn instrument reads out in the top left corner.
  */
 public final class CurioClient {
 
@@ -49,19 +47,6 @@ public final class CurioClient {
         return CuriosApi.getCuriosInventory(player)
                 .flatMap(inv -> inv.findFirstCurio(s -> s.is(FModular.curio(id)) && !ModularStacks.broken(s)))
                 .map(r -> r.stack()).orElse(ItemStack.EMPTY);
-    }
-
-    @EventBusSubscriber(modid = Feedback.MOD_ID, value = Dist.CLIENT)
-    public static final class Zoom {
-        @SubscribeEvent
-        public static void onFov(ComputeFovModifierEvent event) {
-            if (!(event.getPlayer() instanceof LocalPlayer player) || !player.isCrouching() || player.isScoping()
-                    || !Minecraft.getInstance().options.getCameraType().isFirstPerson())
-                return;
-            ModularFigures f = ModularStacks.figures(worn(player, "spectacles"));
-            if (f != null && f.get(Fig.MAGNIFICATION) > 1f)
-                event.setNewFovModifier(event.getNewFovModifier() / f.get(Fig.MAGNIFICATION));
-        }
     }
 
     @EventBusSubscriber(modid = Feedback.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)

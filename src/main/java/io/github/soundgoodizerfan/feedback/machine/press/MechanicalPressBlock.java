@@ -51,6 +51,9 @@ public class MechanicalPressBlock extends Block implements EntityBlock, Rotatabl
         if (!(level.getBlockEntity(pos) instanceof MechanicalPressBlockEntity press))
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 
+        if (press.tryDie(player, stack))
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+
         if (io.github.soundgoodizerfan.feedback.machine.HeadSlot.takes(stack)) {
             if (!level.isClientSide)
                 give(player, press.seatHead(stack));
@@ -74,7 +77,7 @@ public class MechanicalPressBlock extends Block implements EntityBlock, Rotatabl
         if (!(level.getBlockEntity(pos) instanceof MechanicalPressBlockEntity press))
             return InteractionResult.PASS;
         if (!level.isClientSide)
-            give(player, player.isShiftKeyDown() ? press.removeHead() : press.removeWorkpiece());
+            give(player, player.isShiftKeyDown() ? (press.getDie().isEmpty() ? press.removeHead() : press.removeDie()) : press.removeWorkpiece());
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
@@ -90,6 +93,7 @@ public class MechanicalPressBlock extends Block implements EntityBlock, Rotatabl
         if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof MechanicalPressBlockEntity press) {
             Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), press.getWorkpiece());
             Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), press.getHead().part());
+            Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), press.getDie());
         }
         super.onRemove(state, level, pos, newState, moved);
     }

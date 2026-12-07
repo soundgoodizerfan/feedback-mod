@@ -86,7 +86,13 @@ public final class FormItems {
     /** The operation a form is the die of at a bench (a swage block's: swaging), if it is one. */
     public static java.util.Optional<io.github.soundgoodizerfan.feedback.process.Operation> dieOf(String form) {
         FormType type = types.get(form);
-        return type == null ? java.util.Optional.empty() : type.die();
+        return type == null ? java.util.Optional.empty() : type.dieOperation();
+    }
+
+    /** The die family an item of {@code form} is, or empty when the form is no die. */
+    public static String dieFamily(String form) {
+        FormType type = types.get(form);
+        return type == null ? "" : type.die();
     }
 
     /** Millibuckets in one item of {@code form}: its form type's, else one ingot's worth. */

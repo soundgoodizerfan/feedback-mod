@@ -28,11 +28,25 @@ public final class RemovalTable {
         return FormTable.get().removals();
     }
 
-    /** What this stack becomes under the given {@link Operation}, if anything does. */
+    /** What this stack becomes under the given {@link Operation} by the plain route (no die), if anything does. */
     public Optional<Removal> find(ItemStack stack, Operation operation) {
-        for (Removal entry : entries())
-            if (entry.operation() == operation && entry.input().test(stack) && entry.applies(stack))
+        return find(stack, operation, "");
+    }
+
+    /**
+     * As {@link #find(ItemStack, Operation)}, with the die family seated ({@code ""} for none). A step that names this die is the one that
+     * answers; a die the stock has no step for leaves the plain route, as a seated die would that does not touch the piece.
+     */
+    public Optional<Removal> find(ItemStack stack, Operation operation, String die) {
+        Removal plain = null;
+        for (Removal entry : entries()) {
+            if (entry.operation() != operation || !entry.input().test(stack) || !entry.applies(stack))
+                continue;
+            if (entry.die().equals(die))
                 return Optional.of(entry);
-        return Optional.empty();
+            if (plain == null && entry.die().isEmpty())
+                plain = entry;
+        }
+        return Optional.ofNullable(plain);
     }
 }

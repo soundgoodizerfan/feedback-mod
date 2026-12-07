@@ -118,6 +118,7 @@ public class LatheBlock extends Block implements EntityBlock, Rotatable {
                 Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), lathe.getWorkpiece());
             if (!lathe.getHead().isEmpty())
                 Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), lathe.getHead().get());
+            Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), lathe.getDie());
             if (!lathe.getScrew().isEmpty())
                 Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), lathe.getScrew());
         }

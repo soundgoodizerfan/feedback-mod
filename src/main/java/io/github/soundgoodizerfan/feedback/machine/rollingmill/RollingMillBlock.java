@@ -89,7 +89,7 @@ public class RollingMillBlock extends Block implements EntityBlock, Rotatable {
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
         if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof RollingMillBlockEntity mill) {
-            for (ItemStack held : List.of(mill.getWorkpiece(), mill.getCladding(), mill.getHead().get()))
+            for (ItemStack held : List.of(mill.getWorkpiece(), mill.getCladding(), mill.getHead().get(), mill.getDie()))
                 if (!held.isEmpty())
                     Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), held);
         }

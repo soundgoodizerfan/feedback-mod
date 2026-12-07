@@ -80,10 +80,16 @@ public final class Removing {
      */
     public static Cut apply(ItemStack workpiece, St driveForce, St toolHardness, Operation operation,
                             float passes, float carriedWu, Level level) {
+        return apply(workpiece, driveForce, toolHardness, operation, passes, carriedWu, level, "");
+    }
+
+    /** {@link #apply(ItemStack, St, St, Operation, float, float, Level)} through a die family seated in the machine ({@code ""} for none). */
+    public static Cut apply(ItemStack workpiece, St driveForce, St toolHardness, Operation operation,
+                            float passes, float carriedWu, Level level, String die) {
         if (workpiece.isEmpty())
             return Cut.failed(workpiece, Outcome.NO_PROCESS, 0f);
 
-        Optional<Removal> maybe = RemovalTable.get().find(workpiece, operation);
+        Optional<Removal> maybe = RemovalTable.get().find(workpiece, operation, die);
         if (maybe.isEmpty()) // not a form step: perhaps a cut into a part's shape (spec 12)
             return Machining.get().cut(workpiece, driveForce, toolHardness, operation, passes)
                     .orElseGet(() -> Cut.failed(workpiece, Outcome.NO_PROCESS, carriedWu));
@@ -117,7 +123,7 @@ public final class Removing {
             if (WorkLedger.keeps(operation))
                 WorkLedger.stamp(result, stageWorked, stageWork);
 
-            Optional<Removal> next = RemovalTable.get().find(result, operation);
+            Optional<Removal> next = RemovalTable.get().find(result, operation, die);
             if (next.isEmpty()) {
                 worked = 0;
                 break;

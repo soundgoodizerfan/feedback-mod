@@ -65,7 +65,8 @@ public record WeaponCard(ResourceLocation id, Material material, ItemStack sword
                     .map(s -> {
                         ModularFigures f = ModularStacks.figures(s);
                         var parry = ParryTuning.profile(f.get(Fig.MASS), f.get(Fig.REACH), f.get(Fig.BALANCE));
-                        return new WeaponCard(id, material, s, f.get(Fig.DAMAGE), f.get(Fig.ATTACK_SPEED), f.get(Fig.BITE), parry.rating(), parry.window());
+                        return new WeaponCard(id, material, s, f.get(Fig.DAMAGE), f.get(Fig.ATTACK_SPEED), f.get(Fig.BITE),
+                                parry.rating() / ParryTuning.WORK_PER_DAMAGE / 2f /* Work -> damage points -> hearts (2 points each) */, parry.window());
                     });
         } catch (RuntimeException e) {
             return java.util.Optional.empty();

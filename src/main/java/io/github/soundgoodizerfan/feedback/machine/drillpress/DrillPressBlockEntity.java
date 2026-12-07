@@ -86,8 +86,10 @@ public class DrillPressBlockEntity extends HeadedShopMachineBlockEntity implemen
 
         St driveForce = new St(Math.min((fast ? MachineTuning.DRILL_PRESS_ST_FAST : MachineTuning.DRILL_PRESS_ST_SLOW).value() * getCondition(),
                 getHead().ceiling().value()));
+        if (dieBlocks(workpiece))
+            return;
         Removing.Cut cut = Removing.apply(workpiece, driveForce, getHead().hardness(), Operation.DRILL,
-                1f, carriedWu, level);
+                1f, carriedWu, level, dieFamily(workpiece));
         carriedWu = cut.carried();
         if (!cut.landed()) {
             // A bit that cannot cut, or nothing left to cut: the push goes into the machine.
@@ -95,6 +97,8 @@ public class DrillPressBlockEntity extends HeadedShopMachineBlockEntity implemen
             return;
         }
 
+        if (!net.minecraft.world.item.ItemStack.isSameItem(cut.result(), workpiece))
+            wearDie();
         workpiece = cut.result();
         maybeDropSwarf(cut);
         sync();

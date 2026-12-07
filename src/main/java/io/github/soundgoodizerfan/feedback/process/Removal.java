@@ -42,13 +42,19 @@ import net.minecraft.world.item.crafting.Ingredient;
  *                  clear it before any Wu accumulates at all (see {@link #cutFrom}).
  * @param result    what remains once the removal is complete.
  * @param operation which of {@code TURN}/{@code DRILL}/{@code GRIND} this entry is for.
+ * @param die       the die family this step needs seated; empty for the plain route (see {@link RemovalTable#find}).
  * @param swarf     what the cut-away metal is as loose scrap, or empty. Named per entry so swarf
  *                  keeps the material it came from -- never one generic item.
  */
 public record Removal(Ingredient input, int work, St hardness, ItemStack result, Operation operation,
-                      ItemStack swarf, boolean finer) {
+                      ItemStack swarf, boolean finer, String die) {
 
-    // Seven fields, one over what StreamCodec.composite takes.
+    /** A step of the plain route: no die. */
+    public Removal(Ingredient input, int work, St hardness, ItemStack result, Operation operation, ItemStack swarf, boolean finer) {
+        this(input, work, hardness, result, operation, swarf, finer, "");
+    }
+
+    // Eight fields, two over what StreamCodec.composite takes.
     public static final StreamCodec<RegistryFriendlyByteBuf, Removal> STREAM_CODEC = StreamCodec.of(
             (buf, r) -> {
                 Ingredient.CONTENTS_STREAM_CODEC.encode(buf, r.input);
@@ -58,10 +64,11 @@ public record Removal(Ingredient input, int work, St hardness, ItemStack result,
                 Operation.STREAM_CODEC.encode(buf, r.operation);
                 ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, r.swarf);
                 buf.writeBoolean(r.finer);
+                buf.writeUtf(r.die);
             },
             buf -> new Removal(Ingredient.CONTENTS_STREAM_CODEC.decode(buf), buf.readVarInt(),
                     Units.streamCodec(St::new).decode(buf), ItemStack.STREAM_CODEC.decode(buf),
-                    Operation.STREAM_CODEC.decode(buf), ItemStack.OPTIONAL_STREAM_CODEC.decode(buf), buf.readBoolean()));
+                    Operation.STREAM_CODEC.decode(buf), ItemStack.OPTIONAL_STREAM_CODEC.decode(buf), buf.readBoolean(), buf.readUtf()));
 
     /** Whether this entry answers for {@code stack}: a {@code finer} step stops at the finest cut. */
     public boolean applies(ItemStack stack) {

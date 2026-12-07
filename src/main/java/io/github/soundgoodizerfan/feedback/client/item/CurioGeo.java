@@ -57,6 +57,9 @@ final class CurioGeo {
     /** Body pieces grow by these about the middle of the torso when a chestplate is on, so they clear its shell (it reaches z 3.0, x 5.0). */
     private static final float OVER_CHEST_X = 1.2f, OVER_CHEST_Z = 1.4f;
 
+    /** Model pixels the draped scarf rises when a chestplate is on, so its slab (top y 24.5) clears the shoulder shell. */
+    private static final float OVER_CHEST_DRAPE_RISE = 2f;
+
     /** Arm pieces grow this much about the middle of the arm when a chestplate is on, so they clear its sleeve. */
     private static final float OVER_ARM_X = 1.3f, OVER_ARM_Z = 1.35f;
 
@@ -257,8 +260,12 @@ final class CurioGeo {
                 }
                 default -> {
                     model.body.translateAndRotate(pose);
-                    if (chest)
+                    if (chest) {
                         pose.scale(OVER_CHEST_X, 1f, OVER_CHEST_Z);
+                        // the draped scarf's shoulder slab sits under the chestplate's shoulder shell (it reaches y 25.8), so it rises above it
+                        if (p.name().equals("sc_draped"))
+                            pose.translate(0f, -OVER_CHEST_DRAPE_RISE / 16f, 0f);
+                    }
                     if (packed)
                         pose.translate(0f, 0f, OVER_PACK / 16f);
                     if (swing == null)

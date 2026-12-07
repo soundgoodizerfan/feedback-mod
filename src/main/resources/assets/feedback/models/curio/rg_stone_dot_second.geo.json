@@ -3,15 +3,15 @@
  "minecraft:geometry": [
   {
    "description": {
-    "identifier": "geometry.feedback.rg_plain_ring_trim_first",
+    "identifier": "geometry.feedback.rg_stone_dot_second",
     "texture_width": 64,
     "texture_height": 64
    },
    "bones": [
     {
-     "name": "left_arm",
+     "name": "right_arm",
      "pivot": [
-      5.0,
+      -5.0,
       22.0,
       0.0
      ],
@@ -19,32 +19,32 @@
     },
     {
      "name": "band",
-     "parent": "left_arm",
+     "parent": "right_arm",
      "pivot": [
-      6.0,
+      -6.0,
       12.0,
       0
      ],
      "cubes": [
       {
        "origin": [
-        3.8,
-        13.3,
-        -2.2
+        -6.6,
+        11.4,
+        -0.6
        ],
        "size": [
-        4.4,
-        0.3,
-        4.4
+        1.2,
+        0.6,
+        1.2
        ],
        "uv": [
-        32,
-        6
+        20,
+        32
        ],
        "texels": [
-        4,
         1,
-        4
+        1,
+        1
        ]
       }
      ]
