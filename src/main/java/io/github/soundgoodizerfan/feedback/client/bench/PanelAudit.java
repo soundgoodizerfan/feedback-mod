@@ -261,6 +261,10 @@ public final class PanelAudit {
             for (float v : new float[] {axis.min(), axis.max()})
                 others.add(base.withPart(was.withMeasures(was.measures().withAxis(name, v))));
         });
+        // a part with a length (a handle) lengthens with its count: one more of it is a change the panel must show
+        if (role.length() > 0)
+            others.add(base.withPart(new ModularDesign.Part(key, was.material(), was.form(), was.count() + 1, was.kind(), was.variant(), was.flaw(),
+                    was.measures(), was.sub())));
         // a part shaped by hand, not on the board (a dough), still comes off the bench in its shapes
         if (!ToolDesigns.shaped(role))
             for (ModularType.Shaping s : type.shapes())
