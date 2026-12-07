@@ -224,6 +224,8 @@ public record ModularFigures(List<Float> values, int step) {
         PIERCE_RESIST,
         /** The plate material's thermal conductivity times the plate's volume: how readily it carries fire's heat to the wearer. 0 for cloth and leather. */
         FIRE_CONDUCT,
+        /** 0 to 1: how well the piece's frame is sealed against gas, smoke and water (an exosuit variant's own; 0 for open armour). */
+        SEAL,
         // --- a spring gun's (family AIR_GUN) ---
         /** Work the cocked spring stores, before any set. */
         SPRING_ENERGY,

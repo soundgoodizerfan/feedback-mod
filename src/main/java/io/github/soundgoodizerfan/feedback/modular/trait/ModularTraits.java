@@ -128,6 +128,7 @@ public final class ModularTraits {
         register("shaft_seal", new io.github.soundgoodizerfan.feedback.modular.trait.ShaftSeal());
         register("cushion_sole", new io.github.soundgoodizerfan.feedback.modular.trait.CushionSole());
         register("cowl", new io.github.soundgoodizerfan.feedback.modular.trait.Cowl());
+        register("ender_mask", new io.github.soundgoodizerfan.feedback.modular.trait.EnderMask());
         register("collar", new io.github.soundgoodizerfan.feedback.modular.trait.Collar());
         register("pauldron", new io.github.soundgoodizerfan.feedback.modular.trait.Pauldron());
         register("poleyn", new io.github.soundgoodizerfan.feedback.modular.trait.Poleyn());

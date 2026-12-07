@@ -364,6 +364,8 @@ public final class FTuning {
 
     /** Invented. The share of a fume dose a worn Respirator lets through. */
     public static final float RESPIRATOR_FUME_SHARE = 0.2f;
+    /** Invented. The share of a fume dose that gets past a sealed head and chest. */
+    public static final float SEALED_FUME_SHARE = 0.05f;
 
     public static final float ENGINE_FUEL_MB_PER_TICK_PER_L = 0.004f, ENGINE_REFERENCE_FLAME_TU = 1300f;
 

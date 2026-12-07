@@ -1,0 +1,359 @@
+{
+  "family": "armour",
+  "measures": {
+    "show": [
+      "armour",
+      "armour_toughness",
+      "pierce_resist",
+      "seal",
+      "durability",
+      "slow",
+      "knockback_resistance",
+      "mass",
+      "corrosion",
+      "fire_conduct"
+    ],
+    "roles": {
+      "P": [
+        "armour",
+        "armour_toughness",
+        "pierce_resist",
+        "knockback_resistance",
+        "slow",
+        "mass",
+        "durability",
+        "corrosion",
+        "fire_conduct",
+        "seal"
+      ],
+      "L": [
+        "armour",
+        "mass"
+      ],
+      "A": [
+        "mass"
+      ]
+    },
+    "addons": {
+      "S": [
+        "suit_drive",
+        "suit_loss"
+      ],
+      "G": [
+        "suit_gauge"
+      ],
+      "B": [
+        "suit_bay"
+      ],
+      "F": [
+        "breath_floor",
+        "breath_drag"
+      ],
+      "T": [
+        "air_capacity"
+      ]
+    }
+  },
+  "required": [
+    "P"
+  ],
+  "minigame": "feedback:fitting",
+  "fit_order": [
+    "L",
+    "U"
+  ],
+  "slot": "chest",
+  "armour_max": 8,
+  "wear_litres": 0.3,
+  "wear_role": "P",
+  "primary": "P",
+  "roles": {
+    "P": {
+      "name": "frame",
+      "class": "housing",
+      "forms": [
+        "exo_chest_frame"
+      ],
+      "traits": [
+        "shell_body"
+      ],
+      "litres": 0.125,
+      "layer": 0,
+      "factor": {
+        "chain": 0.75
+      },
+      "part": {
+        "item": "feedback:exo_chest_frame",
+        "cells": 8,
+        "stock": [
+          "@lump",
+          "@sheet",
+          "@skin",
+          "chain",
+          "string",
+          "@gem",
+          "@board"
+        ],
+        "variants": [
+          {
+            "name": "exo_chest_reactor",
+            "cells": 8,
+            "mass": 0.9,
+            "section": 0.8,
+            "params": {
+              "pierce": 0.8
+            }
+          },
+          {
+            "name": "exo_chest_plated",
+            "cells": 11,
+            "mass": 1.3,
+            "section": 1.4,
+            "params": {
+              "pierce": 1.2,
+              "armour_mult": 1.25
+            }
+          },
+          {
+            "name": "exo_chest_angular",
+            "cells": 10,
+            "mass": 1.15,
+            "section": 1.3,
+            "params": {
+              "pierce": 1.4,
+              "armour_mult": 1.25
+            }
+          },
+          {
+            "name": "exo_chest_harness",
+            "cells": 6,
+            "mass": 0.7,
+            "section": 0.6,
+            "params": {
+              "pierce": 0.5
+            }
+          },
+          {
+            "name": "exo_chest_hardshell",
+            "cells": 11,
+            "mass": 1.4,
+            "section": 1.2,
+            "params": {
+              "pierce": 1.0,
+              "seal": 1
+            }
+          }
+        ],
+        "traits": [],
+        "base": "exo_chest_reactor"
+      },
+      "axes": {}
+    },
+    "L": {
+      "name": "underlayer",
+      "class": "housing",
+      "forms": [
+        "armour_lining"
+      ],
+      "traits": [
+        "stuffing"
+      ],
+      "litres": 0.02,
+      "layer": 1,
+      "part": {
+        "item": "feedback:armour_lining",
+        "cells": 1,
+        "stock": [
+          "@loose",
+          "ball",
+          "@cord",
+          "@mat",
+          "@skin"
+        ]
+      },
+      "axes": {
+        "thickness": {
+          "min": 2,
+          "max": 20,
+          "unit": "mm",
+          "default": 6,
+          "step": 0.5,
+          "scales": true
+        }
+      }
+    },
+    "S": {
+      "name": "servo",
+      "school": "robotics:1",
+      "forms": [
+        "motor"
+      ],
+      "litres": 0.02,
+      "layer": 5,
+      "mount": "plate"
+    },
+    "G": {
+      "name": "gauge",
+      "school": "robotics:1",
+      "forms": [
+        "lens",
+        "@gem"
+      ],
+      "litres": 0.005,
+      "layer": 6,
+      "mount": "plate",
+      "traits": [
+        "transparent"
+      ]
+    },
+    "B": {
+      "name": "battery_bay",
+      "class": "housing",
+      "school": "robotics:1",
+      "forms": [
+        "plate"
+      ],
+      "litres": 0.05,
+      "layer": 8,
+      "bulk": 2,
+      "mount": "plate",
+      "traits": [
+        "electric_conduction>=good"
+      ]
+    },
+    "M": {
+      "name": "upgrade",
+      "school": "robotics:1",
+      "forms": [
+        "suit_module"
+      ],
+      "litres": 0.03,
+      "layer": 9,
+      "after": true,
+      "mount": "plate"
+    },
+    "A": {
+      "name": "accent",
+      "forms": [
+        "@cord",
+        "@skin",
+        "nugget",
+        "ingot"
+      ],
+      "litres": 0.008,
+      "layer": 3,
+      "traits": [
+        "trim"
+      ]
+    },
+    "F": {
+      "name": "filter",
+      "class": "working_face",
+      "forms": [
+        "filter_cartridge"
+      ],
+      "litres": 0.15,
+      "layer": 6,
+      "axes": {
+        "bed": {
+          "min": 1,
+          "max": 10,
+          "unit": "cm",
+          "default": 4,
+          "step": 1
+        }
+      },
+      "part": {
+        "item": "feedback:filter_cartridge",
+        "cells": 3,
+        "stock": [
+          "@lump",
+          "@loose"
+        ],
+        "traits": [
+          "porous"
+        ]
+      },
+      "mount": "plate",
+      "school": "robotics:1"
+    },
+    "T": {
+      "name": "cylinder",
+      "class": "housing",
+      "forms": [
+        "air_cylinder"
+      ],
+      "traits": [
+        "load_bearing"
+      ],
+      "litres": 0.3,
+      "layer": 6,
+      "axes": {
+        "wall": {
+          "min": 1,
+          "max": 10,
+          "unit": "mm",
+          "default": 3,
+          "step": 1
+        }
+      },
+      "part": {
+        "item": "feedback:air_cylinder",
+        "cells": 5,
+        "stock": [
+          "plate"
+        ]
+      },
+      "mount": "plate",
+      "school": "robotics:1"
+    }
+  },
+  "patterns": [
+    [
+      "P"
+    ],
+    [
+      "P",
+      "L"
+    ]
+  ],
+  "defaults": {
+    "P": "feedback:wrought_iron"
+  },
+  "vanilla": {},
+  "school": "robotics:1",
+  "names": {
+    "designations": [
+      {
+        "name": "exo_chest_reactor",
+        "is": {
+          "variant": "exo_chest_reactor"
+        }
+      },
+      {
+        "name": "exo_chest_plated",
+        "is": {
+          "variant": "exo_chest_plated"
+        }
+      },
+      {
+        "name": "exo_chest_angular",
+        "is": {
+          "variant": "exo_chest_angular"
+        }
+      },
+      {
+        "name": "exo_chest_harness",
+        "is": {
+          "variant": "exo_chest_harness"
+        }
+      },
+      {
+        "name": "exo_chest_hardshell",
+        "is": {
+          "variant": "exo_chest_hardshell"
+        }
+      }
+    ]
+  }
+}

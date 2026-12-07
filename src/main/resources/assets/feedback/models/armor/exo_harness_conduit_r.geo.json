@@ -1,0 +1,74 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.exo_harness_conduit_r",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "right_arm",
+     "pivot": [
+      -5,
+      22,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -6.6,
+        12.5,
+        -2.55
+       ],
+       "size": [
+        0.5,
+        11,
+        0.5
+       ],
+       "uv": [
+        38,
+        0
+       ],
+       "accent": "all",
+       "surface": "plate",
+       "hand": "x_exo_harness_conduit_r_0",
+       "grow": 0.0,
+       "texels": [
+        1,
+        9,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -8.55,
+        12.5,
+        0.5
+       ],
+       "size": [
+        0.5,
+        11,
+        0.5
+       ],
+       "uv": [
+        42,
+        0
+       ],
+       "accent": "all",
+       "surface": "plate",
+       "hand": "x_exo_harness_conduit_r_1",
+       "grow": 0.0,
+       "texels": [
+        1,
+        9,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

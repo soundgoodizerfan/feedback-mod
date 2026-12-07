@@ -54,7 +54,8 @@ public final class ModularClient {
                 FModular.PARTS.stream().filter(p -> p.getId().getPath().startsWith("staff_")).map(p -> (net.minecraft.world.item.Item) p.get()))
                 .toArray(net.minecraft.world.item.Item[]::new));
         event.registerItem(new MoteRenderer.Extension(),io.github.soundgoodizerfan.feedback.registry.FItems.MOTE.get());
-        event.registerItem(new GearModels.Extension(), FModular.HELMET.get(), FModular.CHESTPLATE.get(), FModular.LEGGINGS.get(), FModular.BOOTS.get());
+        event.registerItem(new GearModels.Extension(), FModular.HELMET.get(), FModular.CHESTPLATE.get(), FModular.LEGGINGS.get(), FModular.BOOTS.get(),
+                FModular.EXO_HELM.get(), FModular.EXO_CHEST.get(), FModular.EXO_LEGS.get(), FModular.EXO_BOOTS.get());
         event.registerItem(new io.github.soundgoodizerfan.feedback.client.robot.RobotItemRenderer.Extension(), FModular.ROBOT.get());
         event.registerItem(new io.github.soundgoodizerfan.feedback.client.gun.GunRenderer.Extension(),
                 io.github.soundgoodizerfan.feedback.registry.FWeapons.GUN.get(), io.github.soundgoodizerfan.feedback.registry.FWeapons.FLINTLOCK.get(),

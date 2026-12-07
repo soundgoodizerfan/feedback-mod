@@ -16,6 +16,8 @@ public final class SuitTuning {
     /** Tu a waste Eu adds to the suit. */
     public static final float HEAT_PER_WASTE = 0.25f;
     /** Share of the gap to ambient shed each tick in still air; water, rain and cold multiply it. */
+    /** Invented. The seal a frame needs to count as shutting its wearer in, and the share of the suit's heat shed a full seal takes away. */
+    public static final float SEALED_MIN = 0.5f, SEAL_SHED_CUT = 0.6f;
     public static final float COOL_RATE = 0.002f, COOL_WATER = 6f, COOL_RAIN = 2f, COOL_COLD = 1.5f;
 
     /**

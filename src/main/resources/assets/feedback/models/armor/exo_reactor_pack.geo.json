@@ -1,0 +1,75 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.exo_reactor_pack",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.5,
+        13,
+        2
+       ],
+       "size": [
+        7,
+        8,
+        1.5
+       ],
+       "uv": [
+        0,
+        14
+       ],
+       "tone": 0.9,
+       "surface": "plate",
+       "hand": "x_exo_reactor_pack_0",
+       "grow": 0.0,
+       "texels": [
+        6,
+        6,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -1,
+        21,
+        2.2
+       ],
+       "size": [
+        2,
+        2.5,
+        1.5
+       ],
+       "uv": [
+        32,
+        14
+       ],
+       "tone": 1.1,
+       "accent": "all",
+       "surface": "plate",
+       "hand": "x_exo_reactor_pack_1",
+       "grow": 0.0,
+       "texels": [
+        2,
+        2,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

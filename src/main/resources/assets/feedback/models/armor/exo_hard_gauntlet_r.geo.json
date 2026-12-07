@@ -1,0 +1,75 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.exo_hard_gauntlet_r",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "right_arm",
+     "pivot": [
+      -5,
+      22,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8.8,
+        12.2,
+        -2.8
+       ],
+       "size": [
+        5.6,
+        6.5,
+        5.6
+       ],
+       "uv": [
+        16,
+        14
+       ],
+       "accent": "hem",
+       "surface": "plate",
+       "hand": "x_exo_hard_gauntlet_r_0",
+       "grow": 0.0,
+       "texels": [
+        4,
+        5,
+        4
+       ]
+      },
+      {
+       "origin": [
+        -9.1,
+        18,
+        -3.1
+       ],
+       "size": [
+        6.2,
+        1.5,
+        6.2
+       ],
+       "uv": [
+        32,
+        14
+       ],
+       "tone": 1.1,
+       "accent": "all",
+       "surface": "plate",
+       "hand": "x_exo_hard_gauntlet_r_1",
+       "grow": 0.0,
+       "texels": [
+        5,
+        1,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

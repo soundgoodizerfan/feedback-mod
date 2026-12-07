@@ -91,6 +91,7 @@ public final class GearGeo {
     }
 
     private static List<Stretch> stretches = List.of();
+    private static java.util.Set<String> glass = java.util.Set.of();
     private static Map<String, Extra> extras = Map.of();
     private static Map<String, Map<String, List<String>>> slots = Map.of();
     private static Map<String, Map<String, List<String>>> roles = Map.of();
@@ -119,6 +120,11 @@ public final class GearGeo {
 
     static List<Stretch> stretches() {
         return stretches;
+    }
+
+    /** Whether an extra is made of glass cubes, which are drawn see-through. */
+    static boolean glass(String extra) {
+        return glass.contains(extra);
     }
 
     /** The extras a slot's plate variant wears ("default" when the variant has no line of its own). */
@@ -324,6 +330,7 @@ public final class GearGeo {
                         o.get("axis").getAsString(), o.get("dim").getAsInt(), o.get("from").getAsFloat(), o.get("to").getAsFloat()));
             }
         stretches = List.copyOf(s);
+        glass = json.has("glass") ? java.util.Set.copyOf(names(json.get("glass"))) : java.util.Set.of();
     }
 
     private static List<String> names(JsonElement array) {

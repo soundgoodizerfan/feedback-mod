@@ -27,7 +27,7 @@ import io.github.soundgoodizerfan.feedback.modular.type.Modular;
 import net.minecraft.world.item.ArmorItem;
 
 /** A piece of armour; what it gives is on the stack, not in the material vanilla wants it constructed with. */
-public class ModularArmor extends net.minecraft.world.item.ArmorItem implements Modular {
+public class ModularArmor extends net.minecraft.world.item.ArmorItem implements Modular, io.github.soundgoodizerfan.feedback.space.BreathingGear {
 
     /** The texture a worn piece draws a layer from, or null for the layer's own; the client's armour drawing sets it. */
     public static BiFunction<ItemStack, String, ResourceLocation> wornTexture = (stack, layer) -> null;
@@ -41,6 +41,19 @@ public class ModularArmor extends net.minecraft.world.item.ArmorItem implements 
     public ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, ArmorMaterial.Layer layer,
             boolean innerModel) {
         return wornTexture.apply(stack, layer.texture(innerModel).getPath());
+    }
+
+    /** A filter bed or an air cylinder carried on a frame (an exosuit's) gives its wearer air as a respirator does; armour without one gives none. */
+    @Override
+    public boolean supply(ItemStack worn, net.minecraft.server.level.ServerPlayer wearer, float breathable) {
+        return ModularRespirator.give(worn, wearer, breathable);
+    }
+
+    /** A helmet with hidden eyes (the {@code ender_mask} trait) is no stare to an enderman, as with a pumpkin. */
+    @Override
+    public boolean isEnderMask(ItemStack stack, net.minecraft.world.entity.player.Player player, net.minecraft.world.entity.monster.EnderMan enderMan) {
+        return io.github.soundgoodizerfan.feedback.modular.trait.ModularTraits.actives(stack).stream()
+                .anyMatch(a -> a.trait() instanceof io.github.soundgoodizerfan.feedback.modular.trait.EnderMask);
     }
 
     @Override

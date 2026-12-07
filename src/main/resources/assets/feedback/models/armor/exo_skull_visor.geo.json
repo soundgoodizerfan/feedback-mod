@@ -1,0 +1,101 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.exo_skull_visor",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4.5,
+        26.5,
+        -5.7
+       ],
+       "size": [
+        9,
+        2,
+        1.1
+       ],
+       "uv": [
+        48,
+        0
+       ],
+       "tone": 0.85,
+       "accent": "all",
+       "surface": "glass",
+       "hand": "x_exo_skull_visor_0",
+       "grow": 0.0,
+       "texels": [
+        7,
+        2,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -4.77,
+        28.48,
+        -5.82
+       ],
+       "size": [
+        9.54,
+        1.29,
+        1.24
+       ],
+       "uv": [
+        0,
+        9
+       ],
+       "tone": 0.95,
+       "accent": "rim",
+       "surface": "plate",
+       "hand": "x_exo_skull_visor_1",
+       "grow": 0.02,
+       "texels": [
+        8,
+        1,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -4.75,
+        25.75,
+        -5.8
+       ],
+       "size": [
+        9.5,
+        0.75,
+        1.2
+       ],
+       "uv": [
+        18,
+        9
+       ],
+       "tone": 0.85,
+       "surface": "plate",
+       "hand": "x_exo_skull_visor_2",
+       "grow": 0.0,
+       "texels": [
+        8,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

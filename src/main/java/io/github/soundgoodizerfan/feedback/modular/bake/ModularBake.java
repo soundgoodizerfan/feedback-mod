@@ -1069,7 +1069,8 @@ public final class ModularBake {
                 ModularType.Role plateRole = type.roles().get(type.wearRole());
                 float canonical = type.canonicalCounts().getOrDefault(type.wearRole(), plate.count());
                 float cover = clamp(plateRole.cells(plate) * plateRole.volumeScale(plate) / Math.max(1f, canonical), 0f, ModularTuning.ARMOUR_COVER_MAX);
-                float points = type.armourMax() * share * type.roles().get(type.wearRole()).factor(plate.form()) * cover;
+                float points = type.armourMax() * share * type.roles().get(type.wearRole()).factor(plate.form()) * cover
+                        * plateRole.paramOf(plate, "armour_mult", 1f);
                 float total = 0;
                 // What a fitting's own metal adds: a hard collar stops a point, a tough pauldron takes the glancing blow, a poleyn
                 // outlasts the knee's knocks, spurs bite and hobnails grip the ground, a bay's plate is armour over the cells.
@@ -1106,6 +1107,8 @@ public final class ModularBake {
                 f.put(Fig.DURABILITY, (float) Math.max(1, Math.round(f.get(Fig.DURABILITY) * (1f + durGain))));
                 f.put(Fig.MASS, total);
                 f.put(Fig.PIERCE_RESIST, clamp(share * cover * param(plateRole, plate, "pierce") + pierce, 0f, ModularTuning.PIERCE_RESIST_MAX));
+                f.put(Fig.SEAL, plateRole.paramOf(plate, "seal", 0f));
+                respire(f, type, design, by, worn);
                 f.put(Fig.FIRE_CONDUCT, edge.thermal().conductivity().map(c -> c.workPerTickPerTu()).orElse(0f) * plateRole.volume(plate));
                 f.put(Fig.ARMOUR, points * worn);
                 f.put(Fig.ARMOUR_TOUGHNESS, ModularTuning.TOUGHNESS_MAX * Math.max(0f,
@@ -1241,25 +1244,10 @@ public final class ModularBake {
                 f.put(Fig.MASS, total);
                 // a cylinder needs no floor, so a mask without a filter bakes none (0: nothing to list); only the filter below sets one
                 f.put(Fig.DURABILITY, (float) ModularTuning.RESPIRATOR_BASE_DURABILITY);
-                // A filter: a deeper bed of porous media works down to thinner air and lasts longer, and resists the breath more.
-                Part filter = design.part(ModularRespirator.FILTER);
-                if (filter != null) {
-                    float bed = type.roles().get(ModularRespirator.FILTER).axis(filter, "bed");
-                    float depth = GearTuning.saturate(bed, ModularTuning.RESPIRATOR_BED_HALF_CM);
-                    f.put(Fig.BREATH_FLOOR, ModularTuning.RESPIRATOR_FLOOR_MIN
-                            + (1f - ModularTuning.RESPIRATOR_FLOOR_MIN) * (1f - depth));
-                    f.put(Fig.FILTER_LIFE, ModularTuning.RESPIRATOR_FILTER_TICKS_PER_CM * bed * worn);
-                    f.put(Fig.BREATH_DRAG, Math.min(ModularTuning.RESPIRATOR_DRAG_MAX, ModularTuning.RESPIRATOR_DRAG_PER_CM * bed));
+                respire(f, type, design, by, worn);
+                if (design.part(ModularRespirator.FILTER) != null)
                     // One point of wear a second of thin air breathed through it: the bed is the life.
                     f.put(Fig.DURABILITY, (float) Math.max(1, Math.round(f.get(Fig.FILTER_LIFE) / 20f)));
-                }
-                // A cylinder: capacity from its walls (a thicker wall holds more pressure), at the mass of the metal.
-                Part cylinder = design.part(ModularRespirator.CYLINDER);
-                if (cylinder != null) {
-                    float wall = type.roles().get(ModularRespirator.CYLINDER).axis(cylinder, "wall");
-                    float rating = GearTuning.saturate(wall * strength(by.get(ModularRespirator.CYLINDER)), ModularTuning.RESPIRATOR_RATING_HALF);
-                    f.put(Fig.AIR_CAPACITY, ModularTuning.RESPIRATOR_AIR_MB_MAX * rating * worn);
-                }
             }
             case TELESCOPE -> {
                 float total = 0;
@@ -1557,6 +1545,27 @@ public final class ModularBake {
     }
 
     /** The number a part's shape names under {@code name} (a binding's joint, a rim's capacity), as a multiple: 1 for none. */
+    /**
+     * What a worn supply gives its wearer: a filter bed (a deeper one works down to thinner air, lasts longer and resists the breath more) and
+     * an air cylinder (capacity from its walls, at the mass of the metal). Shared by the respirator and an exosuit piece that carries either.
+     */
+    private static void respire(Map<Fig, Float> f, ModularType type, ModularDesign design, Map<String, Material> by, float worn) {
+        Part filter = design.part(ModularRespirator.FILTER);
+        if (filter != null) {
+            float bed = type.roles().get(ModularRespirator.FILTER).axis(filter, "bed");
+            float depth = GearTuning.saturate(bed, ModularTuning.RESPIRATOR_BED_HALF_CM);
+            f.put(Fig.BREATH_FLOOR, ModularTuning.RESPIRATOR_FLOOR_MIN + (1f - ModularTuning.RESPIRATOR_FLOOR_MIN) * (1f - depth));
+            f.put(Fig.FILTER_LIFE, ModularTuning.RESPIRATOR_FILTER_TICKS_PER_CM * bed * worn);
+            f.put(Fig.BREATH_DRAG, Math.min(ModularTuning.RESPIRATOR_DRAG_MAX, ModularTuning.RESPIRATOR_DRAG_PER_CM * bed));
+        }
+        Part cylinder = design.part(ModularRespirator.CYLINDER);
+        if (cylinder != null) {
+            float wall = type.roles().get(ModularRespirator.CYLINDER).axis(cylinder, "wall");
+            float rating = GearTuning.saturate(wall * strength(by.get(ModularRespirator.CYLINDER)), ModularTuning.RESPIRATOR_RATING_HALF);
+            f.put(Fig.AIR_CAPACITY, ModularTuning.RESPIRATOR_AIR_MB_MAX * rating * worn);
+        }
+    }
+
     static float param(ModularType.Role role, Part part, String name) {
         return role.paramOf(part, name, 1f);
     }

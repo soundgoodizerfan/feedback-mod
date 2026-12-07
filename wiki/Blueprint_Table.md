@@ -123,7 +123,7 @@ A drawing of a machine that [finespace](Finespace.md#machines-in-finespace) can 
 
 ## Treatises
 
-Some types, shapes and parts (such as the servos of powered armor) belong to a [treatise](Treatise.md#volumes) volume. They are offered only while you [hold that volume](Treatise.md#using-it); a treatise on a shelf touching the table counts. Pressing **Print** without it names the volume needed. The treatise is kept.
+Some types, shapes and parts (such as the servos of powered armor and the [Exosuit frames](Exosuit.md#exosuit-frames)) belong to a [treatise](Treatise.md#volumes) volume. They are offered only while you [hold that volume](Treatise.md#using-it); a treatise on a shelf touching the table counts. Pressing **Print** without it names the volume needed. The treatise is kept.
 
 ## Blueprint Book
 
