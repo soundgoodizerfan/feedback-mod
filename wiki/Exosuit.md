@@ -34,7 +34,7 @@ Plated and Angular variants have a higher armor ceiling. Sleek and Angular helms
 - **Reactor** chest: the battery bay also seats a Nether Star, see [The battery](#the-battery).
 - **Stomper** legs and **Sabatons** carry **Trample**: a landing from 3 or more blocks slams every creature within 1.5 blocks, throws a shockwave and halves the fall damage you take. Worn together they land one slam.
 - **Strut** legs carry **Stride**: you walk 10% faster and step up 0.4 blocks higher while they are worn.
-- **Talon** boots carry **Talons**: the grip of hobnails on ice, with audible claws. Sneaking against a wall in the air holds you there and stops the fall; pushing forward then climbs at about 2.4 blocks a second. Holding on wears the claws by 1 point a second.
+- **Talon** boots carry **Talons**: the grip of hobnails on ice, with audible claws. Sneaking against a wall in the air holds you there and stops the fall; pushing forward then climbs at about 2.4 blocks a second. A powered suit pays for the hold from its battery; with the suit off or unpowered, holding on wears the claws by 1 point a second.
 
 ### Helm pane
 
@@ -54,13 +54,13 @@ A helm or chest frame can carry a **filter cartridge** or an **air cylinder**, t
 
 ### Worn look
 
-The dark cubes of the suit take the underlayer's color. Glass parts (the visor, the dome, the eyes) are see-through, in the Blueprint Table preview as well.
+The dark cubes of the suit take the underlayer's color. Glass parts (the visor, the dome, the eyes) are see-through, in the Blueprint Table preview as well. The helm's glass takes the color of the fitted pane's material (glass is pale blue); with no pane it is pale blue.
 
 ## The battery
 
 Open the **Suit diagnostic** screen (key `J`) and use **Fit battery** or **Take battery** to seat or remove a [Battery](Battery.md) from your inventory. The diagnostic shows each piece, the charge, the draw, the suit's mass, each servo's drive and loss, and the condition. Without a battery, or with it flat, the suit is dead weight and the plate is plain armor.
 
-The Reactor chest's bay can also seat a **Nether Star**: the screen's Fit button puts one in, and Take returns the battery first, then the star. The star is never used up. A seated star trickles charge into the bay battery every tick and heats the suit all the time, with no off switch. A heat plate or a coolant loop carries the heat off; a sealed suit sheds it more slowly.
+The Reactor chest's bay can also seat a **Nether Star**: the screen's Fit button puts one in, and Take returns the battery first, then the star. A seated star burns whenever the suit is worn: it trickles charge into the bay battery and heats the suit, with no off switch. After about ten hours of wear it is spent and the bay is empty. A heat plate or a coolant loop carries the heat off; a sealed suit sheds it more slowly.
 
 Charge the battery by taking the suit's battery out and seating it in a [Charger](Charger.md), or by standing in a [Charging Gantry](Charger.md#charging-gantry) with the suit on.
 

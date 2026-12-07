@@ -57,6 +57,8 @@ public final class SuitServer {
     /** One wearer's live state. */
     private static final class Run {
         float heat, pending, draw, carry = 1f, coldMult = 1f, lastSpeed, owed, owedCoolant;
+        /** Ticks the seated star has burned since the chestplate was last written. */
+        int starTicks;
         boolean cut, dash, hopped, powered, plating, jumpOn, nv, asked, jet, cloak;
         /** Ticks left before each pulse ability may fire again, by ability ordinal. */
         final int[] cool = new int[Ability.values().length];
@@ -66,6 +68,15 @@ public final class SuitServer {
     }
 
     private static final Map<UUID, Run> RUNS = new HashMap<>();
+
+    /** Draws {@code eu} from a powered suit's battery for something worn that holds on (the talons); false when the suit is off, so the caller wears itself instead. */
+    public static boolean draw(net.minecraft.world.entity.player.Player player, float eu) {
+        Run r = RUNS.get(player.getUUID());
+        if (r == null || !r.powered)
+            return false;
+        r.pending += eu;
+        return true;
+    }
 
     static float carryFactor(net.minecraft.world.entity.player.Player player) {
         Run r = RUNS.get(player.getUUID());
@@ -189,6 +200,8 @@ public final class SuitServer {
         r.draw = drawn;
         // a seated star never stops: it feeds the battery whether or not the servos run, and its heat goes into the suit below
         float star = ExoSuit.reactor(chest);
+        if (star > 0f)
+            r.starTicks++;
         if (star > 0f && bt != null && BatteryStack.ready(bt))
             r.pending = Math.max(r.pending - star * SuitTuning.REACTOR_EU, BatteryStack.charge(bt) - BatteryStack.effectiveCapacity(bt));
 
@@ -441,6 +454,10 @@ public final class SuitServer {
 
     /** Writes the drawn charge off the battery and the state onto the chestplate. */
     private static void flush(ItemStack chest, Run r) {
+        if (r.starTicks > 0) {
+            ExoSuit.burnStar(chest, r.starTicks);
+            r.starTicks = 0;
+        }
         ItemStack bat = ExoSuit.battery(chest);
         CompoundTag t = BatteryStack.state(bat);
         if (t != null && r.pending != 0f) {

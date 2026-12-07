@@ -88,6 +88,8 @@ public final class GearModels {
         private ResourceLocation shell;
         /** The sheet the glass is drawn from: the variant's own, the same the cutout pass draws the rest of its extras from. */
         private ResourceLocation glassSheet;
+        /** The glass tint: the fitted pane's colour at a little under half opacity, else {@link #GLASS_TINT}. */
+        private int glassTint = GLASS_TINT;
 
         final int generation = GearGeo.generation();
 
@@ -135,6 +137,7 @@ public final class GearModels {
             studs = 0;
             accent = 0;
             suit = 0;
+            glassTint = GLASS_TINT;
             shell = plate == null ? null : GearGeo.shell(slotName, variant);
             glassSheet = sheet();
             bare = plate != null && GearGeo.bare(slotName, variant);
@@ -154,6 +157,8 @@ public final class GearModels {
                     accent = colour;
                 if (role.name().equals(UNDERLAYER))
                     suitColour = colour;
+                if (role.name().equals("pane"))
+                    glassTint = (colour & 0xFFFFFF) | 0x66000000;
                 for (String name : GearGeo.fitted(slotName, role.name()))
                     fitted.put(name, colour);
             }
@@ -315,7 +320,7 @@ public final class GearModels {
                 return;
             var source = net.minecraft.client.Minecraft.getInstance().renderBuffers().bufferSource();
             var type = net.minecraft.client.renderer.RenderType.entityTranslucent(glassSheet);
-            draw(names, true, pose, source.getBuffer(type), light, overlay, GLASS_TINT);
+            draw(names, true, pose, source.getBuffer(type), light, overlay, glassTint);
             source.endBatch(type);
         }
 
