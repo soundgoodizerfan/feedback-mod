@@ -50,7 +50,7 @@ A material can carry a **permeability**: how fast a gas cell skinned in it lets 
 
 ## Dyeing cloth parts
 
-A part made of cloth, wool, arcane cloth, radiation lined cloth, manaweave, phantom ripstop, polyester, aramid or leather takes dye. Put the part in the crafting grid with one or more vanilla dyes, in any arrangement, to get the part back in the new color. Several dyes blend their colors the way they do on leather armor. A part that is already dyed counts as one more input to the blend, so dyeing it again shifts its color. Coated cloth cannot be dyed.
+A part made of cloth, wool, arcane cloth, radiation lined cloth, manaweave, phantom ripstop, polyester, aramid or leather takes dye. Put the part in the crafting grid with one or more vanilla dyes, in any arrangement, to get the part back in the new color. Several dyes blend their colors the way they do on leather armor. A part that is already dyed counts as one more input to the blend, so dyeing it again shifts its color. Coated cloth and carbon fiber cannot be dyed.
 
 The color stays on the part when it is built into a tool, curio, shield, bed or gun, and tints the cloth part's sprite.
 

@@ -88,7 +88,7 @@ A helmet with an open face opening shows no visor or snout, and a round helmet's
 
 ## Lining and studs
 
-Shape the parts at a part bench like a plate: an **Armor Lining** (stuffing stock: leather, wool; see [What a Part Slot Takes](What_a_Part_Slot_Takes.md#uses)) for a little extra protection, and a **Stud Plate** (gem, shard or nugget stock). Then put the piece in the item slot of the Engineering Table's [Fit tab](Engineering_Table.md#fit-tab), the lining and/or studs in the attachment slots, and press **Apply**:
+Shape the parts at a part bench like a plate: an **Armor Lining** (stuffing stock: leather, wool, and the fiber of carbon fiber, fiberglass, basalt fiber or a polymer; see [What a Part Slot Takes](What_a_Part_Slot_Takes.md#uses)) for a little extra protection, and a **Stud Plate** (gem, shard or nugget stock). Then put the piece in the item slot of the Engineering Table's [Fit tab](Engineering_Table.md#fit-tab), the lining and/or studs in the attachment slots, and press **Apply**:
 
 | On the piece | Gives |
 | --- | --- |

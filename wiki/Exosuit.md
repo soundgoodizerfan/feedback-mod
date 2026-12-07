@@ -18,7 +18,7 @@ A servo's drive and waste come from its motor's rated amps: a motor rated higher
 
 ## Exosuit frames
 
-Four modular types, **Exo Helm**, **Exo Chest**, **Exo Legs** and **Exo Boots**, are powered frames drawn on the [Blueprint Table](Blueprint_Table.md) like armor and offered only while you hold Robotics Treatise I ([Treatise](Treatise.md)). The drawing takes a **frame** (a Helm, Chest, Legs or Boots Frame, shaped from plate stock) and an **underlayer** lining; a frame alone makes no item. The fittings in the table above go on at the Fit tab of the Engineering Table. An unpowered frame works but is heavy and slow; servos and a battery remove that. Pieces mix freely and there is no set bonus. The piece takes its name from its frame variant, such as Sleek Exo Helm.
+Four modular types, **Exo Helm**, **Exo Chest**, **Exo Legs** and **Exo Boots**, are powered frames drawn on the [Blueprint Table](Blueprint_Table.md) like armor and offered only while you hold Robotics Treatise I ([Treatise](Treatise.md)). The drawing takes a **frame** (a Helm, Chest, Legs or Boots Frame, shaped from plate stock) and an **underlayer** lining, which starts as carbon fiber; a frame alone makes no item. The fittings in the table above go on at the Fit tab of the Engineering Table. An unpowered frame works but is heavy and slow; servos and a battery remove that. Pieces mix freely and there is no set bonus. The piece takes its name from its frame variant, such as Sleek Exo Helm.
 
 | Slot | Frame variants | Sealed variants |
 | --- | --- | --- |
@@ -54,7 +54,7 @@ A helm or chest frame can carry a **filter cartridge** or an **air cylinder**, t
 
 ### Worn look
 
-The dark cubes of the suit take the underlayer's color. Glass parts (the visor, the dome, the eyes) are see-through.
+The dark cubes of the suit take the underlayer's color. Glass parts (the visor, the dome, the eyes) are see-through, in the Blueprint Table preview as well.
 
 ## The battery
 
