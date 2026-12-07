@@ -4,7 +4,7 @@
   "hardness": 0.3,
   "density": 1.6,
   "thermal": {
-    "expansion": 1e-5,
+    "expansion": 1e-05,
     "melting_point": 900,
     "boiling_point": 800,
     "cooling_rate": 4.14,
@@ -36,5 +36,8 @@
   ],
   "attuning_elements": {
     "zephyr": -25
-  }
+  },
+  "exclude": [
+    "fibre"
+  ]
 }

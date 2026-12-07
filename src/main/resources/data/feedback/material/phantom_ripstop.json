@@ -1,11 +1,14 @@
 {
   "color": "#c9c4b8",
   "kind": "composite",
-  "traits": ["fibrous", "cloth"],
+  "traits": [
+    "fibrous",
+    "cloth"
+  ],
   "hardness": 0.5,
   "density": 0.9,
   "thermal": {
-    "expansion": 4e-5,
+    "expansion": 4e-05,
     "melting_point": 450,
     "boiling_point": 800,
     "cooling_rate": 4.21,
@@ -34,5 +37,8 @@
   },
   "electrical": {
     "insulation": "hv"
-  }
+  },
+  "exclude": [
+    "fibre"
+  ]
 }

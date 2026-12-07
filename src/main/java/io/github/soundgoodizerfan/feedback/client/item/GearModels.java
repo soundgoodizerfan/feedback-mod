@@ -280,7 +280,10 @@ public final class GearModels {
             if (pass == EVERY_CUBE) {
                 Set<String> all = new HashSet<>(on);
                 all.addAll(fitted.keySet());
+                List<String> clear = glassSheet == null ? List.of() : on.stream().filter(n -> !fitted.containsKey(n) && GearGeo.glass(n)).toList();
+                all.removeAll(clear);
                 draw(all, bare, pose, buffer, light, overlay, color);
+                glaze(clear, pose, light, overlay);
                 return;
             }
             boolean own = pass != GEAR_LAYER;
@@ -294,14 +297,26 @@ public final class GearModels {
             if (!suited.isEmpty())
                 draw(suited, true, pose, buffer, light, overlay, suit);
             if (!glazed.isEmpty() && glassSheet != null)
-                draw(glazed, true, pose, net.minecraft.client.Minecraft.getInstance().renderBuffers().bufferSource()
-                        .getBuffer(net.minecraft.client.renderer.RenderType.entityTranslucent(glassSheet)), light, overlay, GLASS_TINT);
+                glaze(glazed, pose, light, overlay);
             if (!own)
                 for (int tint : new HashSet<>(fitted.values()))
                     draw(fitted.keySet().stream().filter(n -> fitted.get(n) == tint).toList(), true, pose, buffer, light, overlay, tint);
             // The last layer: the passes after it cover everything.
             if (pass == ACCENT_SHEET_LAYER)
                 pass = EVERY_CUBE;
+        }
+
+        /**
+         * Draws glass extras see-through, pale and under half opaque, through a translucent buffer of their own, flushed at once: the
+         * armour layer's own buffer cannot blend, and a buffer left for the world's end flush never shows in a preview screen.
+         */
+        private void glaze(List<String> names, PoseStack pose, int light, int overlay) {
+            if (names.isEmpty() || glassSheet == null)
+                return;
+            var source = net.minecraft.client.Minecraft.getInstance().renderBuffers().bufferSource();
+            var type = net.minecraft.client.renderer.RenderType.entityTranslucent(glassSheet);
+            draw(names, true, pose, source.getBuffer(type), light, overlay, GLASS_TINT);
+            source.endBatch(type);
         }
 
         /** Draws the named extras, with or without vanilla's own cubes on the parts the slot shows. */

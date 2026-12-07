@@ -4,7 +4,7 @@
   "hardness": 150,
   "density": 5.2,
   "thermal": {
-    "expansion": 8e-6,
+    "expansion": 8e-06,
     "melting_point": 1500,
     "boiling_point": 800,
     "cooling_rate": 1.7,
@@ -30,5 +30,8 @@
     "viscosity": 100000,
     "density": 4.68,
     "shear_thickening": 0
-  }
+  },
+  "exclude": [
+    "fibre"
+  ]
 }

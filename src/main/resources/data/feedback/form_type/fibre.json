@@ -2,7 +2,8 @@
   "mb": 36,
   "kinds": [
     "glass",
-    "polymer"
+    "polymer",
+    "composite"
   ],
   "grain": 0.1
 }
