@@ -5,6 +5,7 @@
   "base": 5,
   "slope": 0.5,
   "kinds": [
-    "polymer"
+    "polymer",
+    "composite"
   ]
 }

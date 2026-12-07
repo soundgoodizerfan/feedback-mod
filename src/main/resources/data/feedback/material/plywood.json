@@ -8,7 +8,7 @@
   "hardness": 2.5,
   "density": 0.65,
   "thermal": {
-    "expansion": 5e-6,
+    "expansion": 5e-06,
     "melting_point": 300,
     "boiling_point": 800,
     "cooling_rate": 4.8,
@@ -39,5 +39,8 @@
     "flame_temperature": 760,
     "burn_ticks": 600,
     "spread": 0.12
-  }
+  },
+  "exclude": [
+    "fibre"
+  ]
 }

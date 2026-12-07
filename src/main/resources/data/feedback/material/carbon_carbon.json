@@ -4,7 +4,7 @@
   "hardness": 10,
   "density": 1.8,
   "thermal": {
-    "expansion": 1e-6,
+    "expansion": 1e-06,
     "melting_point": 3650,
     "boiling_point": 800,
     "cooling_rate": 4.15,
@@ -38,5 +38,8 @@
   "attuning_elements": {
     "ember": 0,
     "fulgur": 0
-  }
+  },
+  "exclude": [
+    "fibre"
+  ]
 }

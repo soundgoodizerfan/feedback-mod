@@ -319,7 +319,8 @@
     ]
   ],
   "defaults": {
-    "P": "feedback:wrought_iron"
+    "P": "feedback:wrought_iron",
+    "L": "feedback:carbon_fibre"
   },
   "vanilla": {},
   "school": "robotics:1",
