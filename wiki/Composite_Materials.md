@@ -12,7 +12,7 @@ A **composite** is two materials mixed into one plate: light and tough. Each is 
 | Cob | 60 to 72% clay, 14 to 24% sand, 8 to 18% wheat | Soft and rough (grip friction 0.7). Stands 900 Tu. Porous. |
 | Basalt Fiber | 60 to 70% basalt, 30 to 40% polypropylene | Tough (yield strength 20) and insulates to HV. Stands 250 Tu. |
 
-Composites come as ingot, block, plate and rod.
+Composites come as ingot, block, plate and rod. Fiberglass, Carbon Fiber and Basalt Fiber also come as fiber, drawn from the ingot at the [Wire Drawer](Wire_Drawer.md).
 
 ## Parts and protection
 
