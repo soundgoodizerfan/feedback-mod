@@ -340,14 +340,97 @@
     "A": {
       "name": "accent",
       "forms": [
-        "@cord",
-        "@skin",
-        "nugget",
-        "ingot"
+        "armour_trim"
       ],
       "litres": 0.008,
       "layer": 3,
-      "traits": ["trim"]
+      "traits": [
+        "trim"
+      ],
+      "part": {
+        "item": "feedback:armour_trim",
+        "cells": 1,
+        "stock": [
+          "@cord",
+          "@skin",
+          "nugget",
+          "ingot"
+        ],
+        "variants": [
+          {
+            "name": "sentry",
+            "cells": 1.5
+          },
+          {
+            "name": "dune",
+            "cells": 1.75
+          },
+          {
+            "name": "coast",
+            "cells": 1.25
+          },
+          {
+            "name": "wild",
+            "cells": 1.5
+          },
+          {
+            "name": "ward",
+            "cells": 1.25
+          },
+          {
+            "name": "eye",
+            "cells": 1.75
+          },
+          {
+            "name": "vex",
+            "cells": 1.5
+          },
+          {
+            "name": "tide",
+            "cells": 1.75
+          },
+          {
+            "name": "snout",
+            "cells": 1.5
+          },
+          {
+            "name": "rib",
+            "cells": 1.25
+          },
+          {
+            "name": "spire",
+            "cells": 1.25
+          },
+          {
+            "name": "wayfinder",
+            "cells": 1.5
+          },
+          {
+            "name": "shaper",
+            "cells": 1.25
+          },
+          {
+            "name": "silence",
+            "cells": 2.25
+          },
+          {
+            "name": "raiser",
+            "cells": 1.25
+          },
+          {
+            "name": "host",
+            "cells": 1.25
+          },
+          {
+            "name": "flow",
+            "cells": 1.5
+          },
+          {
+            "name": "bolt",
+            "cells": 1.5
+          }
+        ]
+      }
     }
   },
   "patterns": [

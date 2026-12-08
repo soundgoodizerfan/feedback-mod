@@ -158,6 +158,20 @@ public final class GearGeo {
         return sheet == null ? null : sheet.withPath(path -> path.replace(".png", "_accent.png"));
     }
 
+    private static final Map<ResourceLocation, Boolean> PATTERNED = new HashMap<>();
+
+    /**
+     * A sheet's accent overlay in a trim pattern ({@code _accent_<pattern>.png}), or the plain accent overlay where that pattern is
+     * not drawn for the sheet (or no pattern was chosen). Existence is looked up once per file, per reload.
+     */
+    static ResourceLocation accent(ResourceLocation sheet, String pattern) {
+        if (sheet == null || pattern == null || pattern.isEmpty())
+            return accent(sheet);
+        ResourceLocation own = sheet.withPath(path -> path.replace(".png", "_accent_" + pattern + ".png"));
+        boolean drawn = PATTERNED.computeIfAbsent(own, id -> net.minecraft.client.Minecraft.getInstance().getResourceManager().getResource(id).isPresent());
+        return drawn ? own : accent(sheet);
+    }
+
     /** Whether a slot's plate variant is drawn by its extras alone, with no armour shell under them. */
     static boolean bare(String slot, String variant) {
         return bare.getOrDefault(slot, List.of()).contains(variant);
@@ -175,6 +189,7 @@ public final class GearGeo {
     }
 
     private static void load(ResourceManager rm) {
+        PATTERNED.clear();
         Map<String, Extra> found = new LinkedHashMap<>();
         rm.listResources("models/armor", id -> id.getPath().endsWith(".geo.json")).forEach((id, resource) -> {
             if (!id.getNamespace().equals(Feedback.MOD_ID))
