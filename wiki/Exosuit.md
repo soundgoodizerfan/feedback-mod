@@ -68,6 +68,8 @@ A helm or chest frame can carry a **filter cartridge** or an **air cylinder**, t
 
 The dark cubes of the suit take the underlayer's color. Glass parts (the visor, the dome, the eyes) are see-through, in the Blueprint Table preview as well. The helm's glass takes the color of the fitted pane's material (glass is pale blue); with no pane it is pale blue.
 
+An optional **accent** on any of the four frames is a [Trim Plate](Trim_Plate.md). Each pattern has a powered-frame reading. On the Sleek helm the trim is a faceplate with a different design per pattern, and on the Titan frame it is a paint job on the pauldrons, forearms, thighs and helm crown.
+
 The Plated frames are drawn as a grey vented helmet with a wide visor and a mouth grille, a bulging chest plate, round shoulder pads, bare arms, a belt, trousers in the plate color with big round knee pads in the accent color, and tall boots with two strap plates on the shin. The arms are not armored; the suit's color shows through there.
 
 ## The battery

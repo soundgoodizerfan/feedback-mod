@@ -124,7 +124,7 @@ Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progre
 
 **Tools and armor / Tools and parts:** [Tools and Weapons](Tools_and_Weapons.md) · [Hand Tools](Hand_Tools.md) · [Wrench](Wrench.md) · [Pry Bar](Pry_Bar.md) · [Sawblade](Sawblade.md) · [Arc Welder](Arc_Welder.md) · [Hafted Tool](Hafted_Tool.md) · [Staff](Staff.md) · [Composed Parts](Composed_Parts.md) · [What a Part Slot Takes](What_a_Part_Slot_Takes.md) · [Designations](Designations.md) · [Fasteners](Fasteners.md) · [Heavy Core](Heavy_Core.md) · [Hoop](Hoop.md) · [Telescope](Telescope.md) · [Camera](Camera.md)
 
-**Tools and armor / Armor and protection:** [Armor](Armor.md) · [Exosuit](Exosuit.md) · [Backpack](Backpack.md) · [Respirator](Respirator.md) · [Leather Gloves](Hazards.md#gloves) · [Tongs](Hazards.md#tongs)
+**Tools and armor / Armor and protection:** [Armor](Armor.md) · [Exosuit](Exosuit.md) · [Backpack](Backpack.md) · [Respirator](Respirator.md) · [Leather Gloves](Hazards.md#gloves) · [Tongs](Hazards.md#tongs) · [Trim Plate](Trim_Plate.md)
 
 **Combat:** [Combat](Combat.md) · [Skills](Skills.md) · [Material Perks](Material_Perks.md) · [Accessories and Jewelry](Accessories.md) · [Special Loot](Special_Loot.md) · [Grapple](Grapple.md) · [Piton](Piton.md) · [Demolition Charge](Demolition_Charge.md)
 

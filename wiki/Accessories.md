@@ -23,7 +23,7 @@ Modular pieces worn in [Curios](Mod_Curios.md) slots: belts, bracers, cloaks, qu
 
 Each piece is put together like a [modular tool](Tools_and_Weapons.md#putting-one-together). Shape its shaped parts at the [bench for their stock](Tools_and_Weapons.md#making-the-parts), then lay them with the other parts in a crafting grid. A [Blueprint Table](Blueprint_Table.md) drawing sets shapes and measures. [What a Part Slot Takes](What_a_Part_Slot_Takes.md) explains the stock names below.
 
-The back plate, cloak, quiver and back ornament also take an optional **accent** of cord, hide, nugget, ingot or gem (the cloak's has no nugget or ingot).
+Most pieces take an optional **accent**, a [Trim Plate](Trim_Plate.md) in the color of its stock. Its shape draws a pattern as light and shade on the trim pieces: bands on cuffs, belts and cloak hems. Rings take none. Circlet, glove, mask and spectacles trims are too small for a pattern and show the color only. A trim cut from a gem keeps its stone and adds mana capacity and flow.
 
 ## Using a piece
 
@@ -119,7 +119,7 @@ feedback:cloak
 - **Cloak cloth** (hide, mat or cord): Cape, Full Cloak, Half Cape, Split Cape or Ragged Cape. Measures: **length** (40 to 130 cm) and **flare** (30 to 120 cm).
 - **Clasp** (ingot, nugget, gem, board or cord).
 - **Lining** (optional; loose fill, cord, mat or hide).
-- **Accent** (optional; cord, hide or gem).
+- **Accent** (optional; cord, hide, nugget, ingot or gem).
 
 Each cloth shape has its own drawing, and length and flare stretch it. The clasp shows as two studs joined by a chain on the chest. The lining tints the inside face against your back. The accent is a band along the hem that follows the length and flare. The drape swings backward when you move and leans when you crouch. It stands out far enough to clear a worn chestplate.
 
@@ -250,7 +250,7 @@ feedback:amulet
 - **Amulet setting** (ingot, nugget or board): Drop, Medallion, Torc or Cage.
 - **Chain** (cord or hide), with a chain length.
 - **Stone** (gem), with a stone size.
-- **Accent** (optional; cord, hide, nugget or ingot): edging in its own material.
+- **Accent** (optional; cord, hide, nugget or ingot): a [Trim Plate](Trim_Plate.md) in its own material.
 
 ## Amulet casts
 
