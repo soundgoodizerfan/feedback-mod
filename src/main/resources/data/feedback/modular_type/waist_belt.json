@@ -43,7 +43,9 @@
       "forms": [
         "waist_band"
       ],
-      "traits": ["woven"],
+      "traits": [
+        "woven"
+      ],
       "litres": 0.06,
       "layer": 0,
       "part": {
@@ -101,7 +103,9 @@
           "default": 10,
           "step": 5,
           "scales": true,
-          "variants": ["knotted_sash"]
+          "variants": [
+            "knotted_sash"
+          ]
         }
       }
     },
@@ -110,7 +114,9 @@
       "forms": [
         "belt_buckle"
       ],
-      "traits": ["trim"],
+      "traits": [
+        "trim"
+      ],
       "litres": 0.03,
       "layer": 1,
       "part": {
@@ -145,15 +151,98 @@
     "A": {
       "name": "belt_accent",
       "forms": [
-        "@cord",
-        "@skin",
-        "nugget",
-        "ingot",
-        "@gem"
+        "armour_trim"
       ],
-      "traits": ["trim"],
+      "traits": [
+        "trim"
+      ],
       "litres": 0.006,
-      "layer": 2
+      "layer": 2,
+      "part": {
+        "item": "feedback:armour_trim",
+        "cells": 1,
+        "stock": [
+          "@cord",
+          "@skin",
+          "nugget",
+          "ingot",
+          "@gem"
+        ],
+        "variants": [
+          {
+            "name": "sentry",
+            "cells": 1.5
+          },
+          {
+            "name": "dune",
+            "cells": 1.75
+          },
+          {
+            "name": "coast",
+            "cells": 1.25
+          },
+          {
+            "name": "wild",
+            "cells": 1.5
+          },
+          {
+            "name": "ward",
+            "cells": 1.25
+          },
+          {
+            "name": "eye",
+            "cells": 1.75
+          },
+          {
+            "name": "vex",
+            "cells": 1.5
+          },
+          {
+            "name": "tide",
+            "cells": 1.75
+          },
+          {
+            "name": "snout",
+            "cells": 1.5
+          },
+          {
+            "name": "rib",
+            "cells": 1.25
+          },
+          {
+            "name": "spire",
+            "cells": 1.25
+          },
+          {
+            "name": "wayfinder",
+            "cells": 1.5
+          },
+          {
+            "name": "shaper",
+            "cells": 1.25
+          },
+          {
+            "name": "silence",
+            "cells": 2.25
+          },
+          {
+            "name": "raiser",
+            "cells": 1.25
+          },
+          {
+            "name": "host",
+            "cells": 1.25
+          },
+          {
+            "name": "flow",
+            "cells": 1.5
+          },
+          {
+            "name": "bolt",
+            "cells": 1.5
+          }
+        ]
+      }
     }
   },
   "patterns": [

@@ -194,7 +194,7 @@ public final class PanelAudit {
     /** A part cut from gem stock holds a stone: its panel must say what the stone is to magic, not only what it weighs. */
     private static boolean gemRole(ModularType type, String key) {
         ModularType.Role r = type.roles().get(key);
-        return r != null && r.forms().contains("@gem");
+        return r != null && r.stockForms().contains("@gem");
     }
 
     private static void report(String where, ModularType type, String key, Seen seen, List<String> out) {

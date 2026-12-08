@@ -51,7 +51,9 @@
       "forms": [
         "cloak_cloth"
       ],
-      "traits": ["woven"],
+      "traits": [
+        "woven"
+      ],
       "litres": 0.35,
       "layer": 0,
       "part": {
@@ -128,7 +130,9 @@
         "@board",
         "@cord"
       ],
-      "traits": ["trim"],
+      "traits": [
+        "trim"
+      ],
       "litres": 0.015,
       "layer": 1
     },
@@ -149,15 +153,98 @@
     "A": {
       "name": "cloak_accent",
       "forms": [
-        "@cord",
-        "@skin",
-        "nugget",
-        "ingot",
-        "@gem"
+        "armour_trim"
       ],
-      "traits": ["trim"],
+      "traits": [
+        "trim"
+      ],
       "litres": 0.006,
-      "layer": 3
+      "layer": 3,
+      "part": {
+        "item": "feedback:armour_trim",
+        "cells": 1,
+        "stock": [
+          "@cord",
+          "@skin",
+          "nugget",
+          "ingot",
+          "@gem"
+        ],
+        "variants": [
+          {
+            "name": "sentry",
+            "cells": 1.5
+          },
+          {
+            "name": "dune",
+            "cells": 1.75
+          },
+          {
+            "name": "coast",
+            "cells": 1.25
+          },
+          {
+            "name": "wild",
+            "cells": 1.5
+          },
+          {
+            "name": "ward",
+            "cells": 1.25
+          },
+          {
+            "name": "eye",
+            "cells": 1.75
+          },
+          {
+            "name": "vex",
+            "cells": 1.5
+          },
+          {
+            "name": "tide",
+            "cells": 1.75
+          },
+          {
+            "name": "snout",
+            "cells": 1.5
+          },
+          {
+            "name": "rib",
+            "cells": 1.25
+          },
+          {
+            "name": "spire",
+            "cells": 1.25
+          },
+          {
+            "name": "wayfinder",
+            "cells": 1.5
+          },
+          {
+            "name": "shaper",
+            "cells": 1.25
+          },
+          {
+            "name": "silence",
+            "cells": 2.25
+          },
+          {
+            "name": "raiser",
+            "cells": 1.25
+          },
+          {
+            "name": "host",
+            "cells": 1.25
+          },
+          {
+            "name": "flow",
+            "cells": 1.5
+          },
+          {
+            "name": "bolt",
+            "cells": 1.5
+          }
+        ]
+      }
     }
   },
   "patterns": [

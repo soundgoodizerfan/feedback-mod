@@ -45,7 +45,9 @@
       "forms": [
         "pendant_setting"
       ],
-      "traits": ["structural"],
+      "traits": [
+        "structural"
+      ],
       "litres": 0.015,
       "layer": 0,
       "part": {
@@ -82,7 +84,9 @@
         "@cord",
         "@skin"
       ],
-      "traits": ["cordage"],
+      "traits": [
+        "cordage"
+      ],
       "litres": 0.012,
       "layer": 1,
       "axes": {
@@ -101,7 +105,9 @@
       "forms": [
         "@gem"
       ],
-      "traits": ["stone_setting"],
+      "traits": [
+        "stone_setting"
+      ],
       "litres": 0.01,
       "layer": 2,
       "axes": {
@@ -118,14 +124,97 @@
     "A": {
       "name": "pendant_accent",
       "forms": [
-        "@cord",
-        "@skin",
-        "nugget",
-        "ingot"
+        "armour_trim"
       ],
-      "traits": ["trim"],
+      "traits": [
+        "trim"
+      ],
       "litres": 0.006,
-      "layer": 3
+      "layer": 3,
+      "part": {
+        "item": "feedback:armour_trim",
+        "cells": 1,
+        "stock": [
+          "@cord",
+          "@skin",
+          "nugget",
+          "ingot"
+        ],
+        "variants": [
+          {
+            "name": "sentry",
+            "cells": 1.5
+          },
+          {
+            "name": "dune",
+            "cells": 1.75
+          },
+          {
+            "name": "coast",
+            "cells": 1.25
+          },
+          {
+            "name": "wild",
+            "cells": 1.5
+          },
+          {
+            "name": "ward",
+            "cells": 1.25
+          },
+          {
+            "name": "eye",
+            "cells": 1.75
+          },
+          {
+            "name": "vex",
+            "cells": 1.5
+          },
+          {
+            "name": "tide",
+            "cells": 1.75
+          },
+          {
+            "name": "snout",
+            "cells": 1.5
+          },
+          {
+            "name": "rib",
+            "cells": 1.25
+          },
+          {
+            "name": "spire",
+            "cells": 1.25
+          },
+          {
+            "name": "wayfinder",
+            "cells": 1.5
+          },
+          {
+            "name": "shaper",
+            "cells": 1.25
+          },
+          {
+            "name": "silence",
+            "cells": 2.25
+          },
+          {
+            "name": "raiser",
+            "cells": 1.25
+          },
+          {
+            "name": "host",
+            "cells": 1.25
+          },
+          {
+            "name": "flow",
+            "cells": 1.5
+          },
+          {
+            "name": "bolt",
+            "cells": 1.5
+          }
+        ]
+      }
     },
     "L": {
       "name": "pendant_locket",
@@ -135,7 +224,9 @@
         "nugget",
         "@cord"
       ],
-      "traits": ["trim"],
+      "traits": [
+        "trim"
+      ],
       "litres": 0.004,
       "layer": 4
     }
