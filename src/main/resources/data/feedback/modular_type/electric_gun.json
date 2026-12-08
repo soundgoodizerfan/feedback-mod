@@ -73,7 +73,9 @@
       "forms": [
         "receiver"
       ],
-      "traits": ["load_bearing"],
+      "traits": [
+        "load_bearing"
+      ],
       "litres": 0.3,
       "layer": 1,
       "part": {
@@ -123,7 +125,9 @@
       "forms": [
         "electric_gun_barrel"
       ],
-      "traits": ["load_bearing"],
+      "traits": [
+        "load_bearing"
+      ],
       "litres": 0.1,
       "layer": 0,
       "axes": {
@@ -191,7 +195,9 @@
       "forms": [
         "trigger_group"
       ],
-      "traits": ["structural"],
+      "traits": [
+        "structural"
+      ],
       "litres": 0.03,
       "layer": 3,
       "part": {
@@ -209,7 +215,9 @@
       "forms": [
         "gun_grip"
       ],
-      "traits": ["structural"],
+      "traits": [
+        "structural"
+      ],
       "litres": 0.12,
       "layer": 4,
       "part": {
@@ -246,6 +254,14 @@
             "params": {
               "friction_mult": 1.4
             }
+          },
+          {
+            "name": "mount",
+            "cells": 3,
+            "params": {
+              "friction_mult": 0.9,
+              "mount": 1
+            }
           }
         ],
         "slots": [
@@ -266,7 +282,9 @@
       "forms": [
         "gun_stock"
       ],
-      "traits": ["structural"],
+      "traits": [
+        "structural"
+      ],
       "litres": 0.15,
       "layer": 4,
       "part": {
@@ -322,7 +340,9 @@
       "forms": [
         "sight"
       ],
-      "traits": ["structural"],
+      "traits": [
+        "structural"
+      ],
       "litres": 0.05,
       "layer": 6,
       "part": {
@@ -469,7 +489,9 @@
       "forms": [
         "suppressor"
       ],
-      "traits": ["hot_structural"],
+      "traits": [
+        "hot_structural"
+      ],
       "litres": 0.05,
       "layer": 7,
       "part": {
@@ -487,7 +509,9 @@
       "forms": [
         "muzzle_brake"
       ],
-      "traits": ["hot_structural"],
+      "traits": [
+        "hot_structural"
+      ],
       "litres": 0.05,
       "layer": 7,
       "part": {
@@ -506,7 +530,9 @@
       "forms": [
         "thermal_sleeve"
       ],
-      "traits": ["hot_structural"],
+      "traits": [
+        "hot_structural"
+      ],
       "litres": 0.05,
       "layer": 12,
       "part": {
@@ -524,7 +550,9 @@
       "forms": [
         "counterweight"
       ],
-      "traits": ["structural"],
+      "traits": [
+        "structural"
+      ],
       "litres": 0.05,
       "layer": 12,
       "part": {
@@ -543,7 +571,9 @@
       "forms": [
         "bipod"
       ],
-      "traits": ["structural"],
+      "traits": [
+        "structural"
+      ],
       "litres": 0.05,
       "layer": 12,
       "part": {
@@ -561,7 +591,9 @@
       "forms": [
         "bayonet"
       ],
-      "traits": ["structural"],
+      "traits": [
+        "structural"
+      ],
       "litres": 0.05,
       "layer": 12,
       "part": {
@@ -580,7 +612,9 @@
       "forms": [
         "barrel_shroud"
       ],
-      "traits": ["load_bearing"],
+      "traits": [
+        "load_bearing"
+      ],
       "litres": 0.05,
       "layer": 9,
       "part": {
@@ -598,7 +632,9 @@
       "forms": [
         "resonance_weight"
       ],
-      "traits": ["structural"],
+      "traits": [
+        "structural"
+      ],
       "litres": 0.05,
       "layer": 12,
       "axes": {
@@ -625,7 +661,9 @@
       "forms": [
         "heat_governor"
       ],
-      "traits": ["structural"],
+      "traits": [
+        "structural"
+      ],
       "litres": 0.05,
       "layer": 8,
       "part": {
@@ -684,7 +722,9 @@
       "forms": [
         "hold_trigger"
       ],
-      "traits": ["structural"],
+      "traits": [
+        "structural"
+      ],
       "litres": 0.03,
       "layer": 3,
       "part": {
@@ -715,7 +755,9 @@
       "forms": [
         "pump_charge"
       ],
-      "traits": ["structural"],
+      "traits": [
+        "structural"
+      ],
       "litres": 0.04,
       "layer": 4,
       "part": {
@@ -843,7 +885,9 @@
       "forms": [
         "zoom_coil"
       ],
-      "traits": ["electric_conduction>=good"],
+      "traits": [
+        "electric_conduction>=good"
+      ],
       "litres": 0.05,
       "layer": 6,
       "part": {
@@ -876,7 +920,9 @@
       "forms": [
         "pulse_seat"
       ],
-      "traits": ["electric_conduction>=good"],
+      "traits": [
+        "electric_conduction>=good"
+      ],
       "litres": 0.15,
       "layer": 2,
       "part": {
@@ -1022,7 +1068,9 @@
       "forms": [
         "heat_gauge"
       ],
-      "traits": ["structural"],
+      "traits": [
+        "structural"
+      ],
       "litres": 0.05,
       "layer": 12,
       "part": {
@@ -1053,7 +1101,9 @@
       "forms": [
         "shock_lead"
       ],
-      "traits": ["electric_conduction>=good"],
+      "traits": [
+        "electric_conduction>=good"
+      ],
       "litres": 0.05,
       "layer": 4,
       "part": {
@@ -1106,7 +1156,9 @@
       "forms": [
         "tether_lead"
       ],
-      "traits": ["electric_conduction>=good"],
+      "traits": [
+        "electric_conduction>=good"
+      ],
       "litres": 0.05,
       "layer": 4,
       "part": {
@@ -1138,7 +1190,10 @@
       "forms": [
         "heat_sink"
       ],
-      "traits": ["hot_structural", "electric_conduction>=good"],
+      "traits": [
+        "hot_structural",
+        "electric_conduction>=good"
+      ],
       "litres": 0.12,
       "layer": 9,
       "part": {

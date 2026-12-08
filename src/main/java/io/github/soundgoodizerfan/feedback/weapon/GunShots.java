@@ -331,6 +331,9 @@ public final class GunShots {
     public static boolean trigger(ServerLevel level, Player shooter, net.minecraft.world.item.ItemStack gun,
                                   float yaw, float pitch, long nowMs, boolean aimed, InteractionHand hand) {
         GunMechanism mechanism = GunItem.mechanismOf(gun);
+        // a gun built for a mount is fired by the mount, never by hand
+        if (io.github.soundgoodizerfan.feedback.suit.SuitMounts.gripped(gun))
+            return false;
         return mechanism != null && mechanism.trigger(level, shooter, gun, yaw, pitch, nowMs, aimed, hand);
     }
 
@@ -827,6 +830,14 @@ public final class GunShots {
      * the gun's spread. The aim comes from the client so the shot leaves where the player was
      * looking when they pressed, not where the server last heard they were.
      */
+    /** Set only while a suit mount fires: the muzzle point of the shot, in place of the shooter's eye. */
+    private static Vec3 muzzleOverride;
+
+    /** Sets (or clears, with null) the muzzle point the next shots leave from; the suit's mounts fire from where they sit, not from the eye. */
+    public static void muzzle(Vec3 point) {
+        muzzleOverride = point;
+    }
+
     public static void fire(ServerLevel level, LivingEntity shooter, GunFigures f, float yaw, float pitch) {
         fire(level, shooter, f, yaw, pitch, false, false);
     }
@@ -872,7 +883,8 @@ public final class GunShots {
                             boolean tracer, boolean incendiary, int pellets, float hardness, ItemStack gun, float blast,
                             boolean rubber, Flight flight) {
         GunFigures each = pellets > 1 ? f.asPellet(pellets) : f;
-        Vec3 muzzle = shooter.getEyePosition().add(Vec3.directionFromRotation(pitch, yaw).scale(0.4));
+        Vec3 origin = muzzleOverride != null ? muzzleOverride : shooter.getEyePosition();
+        Vec3 muzzle = origin.add(Vec3.directionFromRotation(pitch, yaw).scale(0.4));
         // Dead Eye: the shot is exact, and its round is harder than it was (it goes through more armour).
         boolean exact = shooter instanceof net.minecraft.server.level.ServerPlayer sp
                 && io.github.soundgoodizerfan.feedback.combat.cast.DeadEye.consume(sp);
@@ -884,7 +896,7 @@ public final class GunShots {
             float aimPitch = Mth.clamp(pitch + r * Mth.sin(theta), -90f, 90f);
             float aimYaw = yaw + r * Mth.cos(theta);
             Vec3 dir = Vec3.directionFromRotation(aimPitch, aimYaw);
-            Shot shot = new Shot(shooter, shooter.getEyePosition().add(dir.scale(0.4)), dir.scale(each.muzzleSpeed()), each);
+            Shot shot = new Shot(shooter, origin.add(dir.scale(0.4)), dir.scale(each.muzzleSpeed()), each);
             shot.tracer = tracer;
             shot.incendiary = incendiary;
             shot.blast = blast;

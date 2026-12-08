@@ -171,6 +171,9 @@
     "module_winch": {
       "kind": "brand"
     },
+    "module_mount": {
+      "kind": "brand"
+    },
     "thermo_wire": {
       "kind": "brand"
     },
@@ -335,6 +338,10 @@
       "flaw": 2
     },
     "module_winch": {
+      "kind": "taunt",
+      "flaw": 2
+    },
+    "module_mount": {
       "kind": "taunt",
       "flaw": 2
     },

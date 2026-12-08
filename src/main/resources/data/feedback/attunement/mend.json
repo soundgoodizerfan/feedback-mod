@@ -461,6 +461,9 @@
     "module_winch": {
       "kind": "mend"
     },
+    "module_mount": {
+      "kind": "mend"
+    },
     "objective_lens": {
       "kind": "mend"
     },
@@ -848,6 +851,9 @@
       "kind": "tithe"
     },
     "module_winch": {
+      "kind": "tithe"
+    },
+    "module_mount": {
       "kind": "tithe"
     },
     "objective_lens": {

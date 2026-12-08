@@ -15,7 +15,7 @@ Make the pieces as described on [Armor](Armor.md), then add parts on the [Fit ta
 | **Module Thermal** | plate stock | chestplate, leggings | A heat plate. |
 | **Module Spring**, **Module Tread** | rod or plate stock | boots | A spring and a tread. |
 
-A plain armor piece has one upgrade slot. Exosuit frames carry one to four; the count is in the table below.
+A plain armor piece has one upgrade slot. Exosuit frames carry one to four; the count is in the table below. A glove has two.
 
 ## Exosuit frames
 
@@ -109,6 +109,8 @@ A **switch** stays on or off until you toggle it on the diagnostic screen. A **c
 | **Vent** | Module Heat Pump in the chest | Vents most of the suit's heat at once, which can end a heat cut-out. |
 | **Dose** | Module Dispenser in the chest | Takes a measured dose from a vial in your pack. |
 | **Reel** (held) | Module Winch in the chest | Reels a line to what you aim at while the key is down. |
+| **Volley** | Module Gun Mount | Every mounted gun fires at once; see [Gun mounts](#gun-mounts). Adds a large step of heat. |
+| **Ripple** | Module Gun Mount | The mounted guns fire one after another. |
 
 Strength is always on while the suit is powered and has no switch: a Module Actuator in the chest cancels the suit's weight slowdown, raises what a [Backpack](Backpack.md) can carry before it slows you, and adds attack damage and block-breaking speed.
 
@@ -128,7 +130,7 @@ feedback:suit_module
 
 - **Module Casing**: plate, 2 cells. Its material sets the module's weight.
 - **Module Wiring**: wire, 1 to 4 turns. The conductor sets how much of what the module draws is wasted as heat, and how much current it carries: a module wired for less than its mechanism wants runs at that share of its power.
-- **Mechanism part**: one of eight kinds (Module Optic, Module Actuator, Module Thruster, Module Coil, Module Heat Pump, Module Mask, Module Dispenser, Module Winch), cut from an ingot, plate or rod and tuned by one setting (focal length, stroke, bore, core length, flow, thickness, dose or drum). The material sets how strongly the upgrade works. Optic ones follow the glass, thruster ones the melting point, coils whether it is magnetic, heat pumps the thermal conductivity, masks how poorly it conducts, dispensers the corrosion resistance and winches the line's strength.
+- **Mechanism part**: one of nine kinds (Module Optic, Module Actuator, Module Thruster, Module Coil, Module Heat Pump, Module Mask, Module Dispenser, Module Winch, Module Gun Mount), cut from an ingot, plate or rod and tuned by one setting (focal length, stroke, bore, core length, flow, thickness, dose or drum). The material sets how strongly the upgrade works. Optic ones follow the glass, thruster ones the melting point, coils whether it is magnetic, heat pumps the thermal conductivity, masks how poorly it conducts, dispensers the corrosion resistance and winches the line's strength.
 - **Support parts**: some mechanisms need a **controller** (a circuit), a **power cell** (a [Battery](Battery.md)) or a **motor** (a [Dynamotor](Dynamotor.md)) set in the module, as the table below lists. A better circuit, a higher-capacity battery or a motor rated for more current makes the upgrade stronger. A mechanism whose support part is missing does not work.
 - **Thermal sensor**: a Module Optic can carry a run of conductive or clear fiber. Each cell lets the suit see heat farther.
 
@@ -148,6 +150,24 @@ Modules work whenever the suit is powered; some draw charge as they act.
 | Module Mask | circuit | **Chest:** Thermal mask. A thicker layer of a poorer conductor hides the wearer better. |
 | Module Dispenser | none | **Chest:** Dose. Tuned by dose (50 to 500 mB): a small dose is gentle and frugal, a large one is strong and drains the vial. A metal that resists corrosion works better. It draws a little charge. |
 | Module Winch | motor | **Chest:** Reel. A body lighter than you comes to you; a heavier one or a block brings you to it. The line's material sets the load and the reach; a big drum reels fast and pulls soft. |
+| Module Gun Mount | motor | **Chest, legs, glove:** Volley and Ripple; see [Gun mounts](#gun-mounts). |
+
+### Gun mounts
+
+A **Module Gun Mount** holds one gun whole in its mounted-gun slot, and needs a motor in the module. The gun must be a gun, electric gun, launcher or caster built with the [Mount Grip](Gun_Parts.md#grips-from-bone-and-wood) variant of its grip; it cannot be fired by hand. The mount is cut in one of six kinds, which set the piece it works on and the guns it takes by their receiver:
+
+| Kind | Piece | Takes |
+| --- | --- | --- |
+| Back | chestplate | handgun, long gun, squirt frame |
+| Arm | chestplate | handgun, long gun, machine gun, squirt frame, lance frame |
+| Shoulder | chestplate | any gun |
+| Chest | reactor chest only | electric handgun |
+| Hip | leggings | handgun |
+| Palm | [glove](Accessories.md#glove) | electric handgun |
+
+The module refuses a gun its kind does not take. A mount in the wrong piece does nothing.
+
+**Volley** fires every mount at once; **Ripple** fires them one after another. Both sit on the cast keys. A firearm reloads from loose rounds in your pack. An electric gun uses its own battery and a caster its own tank. The barrel heat of each shot goes into the suit's heat. A circuit in the module aims at the nearest hostile in sight: its gain sets the range and its noise the aiming error; without a circuit, or with no target, the gun fires along your look. Electric, caster and launcher shots leave from your eye, and a mount shows nothing on the worn model.
 
 ### Parts of the pieces
 

@@ -52,11 +52,19 @@ public final class SuitCasts {
             case FEET -> SuitModules.FEET;
             default -> -1;
         };
+        return mask(f, piece);
+    }
+
+    /** The cast bits of the modules fitted in a piece ({@link SuitModules#HEAD} .. {@link SuitModules#HANDS}), from its baked figures. */
+    public static int mask(ModularFigures f, int piece) {
         if (piece < 0)
             return 0;
         int mask = 0;
         for (int i = 0; i < Fig.ATTACHMENTS; i++) {
-            int fn = SuitModules.function(Math.round(f.get(Fig.att(i))), piece);
+            int mech = Math.round(f.get(Fig.att(i)));
+            int fn = SuitModules.function(mech, piece);
+            if (fn > 0 && mech == SuitModules.MOUNT && SuitMounts.pieceOf(Math.round(f.get(Fig.xtr(i)))) != piece)
+                continue;
             if (fn > 0 && f.get(Fig.pow(i)) > 0f)
                 mask |= SuitModules.casts(fn, Math.round(f.get(Fig.sup(i))));
         }
@@ -66,5 +74,10 @@ public final class SuitCasts {
     /** The technique ids a worn piece grants from its baked figures. */
     public static List<ResourceLocation> grantsOf(ModularFigures f, EquipmentSlot slot) {
         return SuitCast.grants(mask(f, slot));
+    }
+
+    /** The technique ids an exo glove grants from its baked figures. */
+    public static List<ResourceLocation> glove(ModularFigures f) {
+        return SuitCast.grants(mask(f, SuitModules.HANDS));
     }
 }

@@ -114,4 +114,20 @@ public final class SuitTuning {
     // --- sync -----------------------------------------------------------------------------------
     /** Ticks between writing the battery's drain and the suit's state back to the stacks (every change would resend the slot). */
     public static final int WRITE_TICKS = 20;
+
+    // --- gun mounts ---
+    /** Ticks a mount group rests after a volley or a ripple. */
+    public static final int MOUNT_COOLDOWN = 10;
+    /** Ticks between mounts in a ripple. */
+    public static final int RIPPLE_GAP = 4;
+    /** Eu a mount's folding motor draws to present the gun, per shot. */
+    public static final float MOUNT_FIRE_COST = 0.5f;
+    /** Share of a mounted barrel's heat that goes into the suit's heat. */
+    public static final float MOUNT_HEAT_SHARE = 1f;
+    /** Blocks a circuit's gain adds to a mount's acquisition range, as {@code gain/(gain+1)} of this. */
+    public static final float MOUNT_AIM_RANGE = 48f;
+    /** Base blocks a circuit-aimed mount acquires a target at with no gain. */
+    public static final float MOUNT_AIM_BASE = 16f;
+    /** Degrees of aim error a circuit's noise adds. */
+    public static final float MOUNT_AIM_NOISE_DEG = 6f;
 }

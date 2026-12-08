@@ -145,6 +145,9 @@
     "module_winch": {
       "kind": "worn_away_conductive"
     },
+    "module_mount": {
+      "kind": "worn_away_conductive"
+    },
     "thermo_wire": {
       "kind": "worn_away_conductive"
     },
@@ -331,6 +334,9 @@
       "kind": "worn_point_conductive"
     },
     "module_winch": {
+      "kind": "worn_point_conductive"
+    },
+    "module_mount": {
       "kind": "worn_point_conductive"
     },
     "thermo_wire": {

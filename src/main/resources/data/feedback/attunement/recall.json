@@ -137,6 +137,9 @@
     "module_winch": {
       "kind": "unmoved"
     },
+    "module_mount": {
+      "kind": "unmoved"
+    },
     "thermo_wire": {
       "kind": "unmoved"
     },
@@ -337,6 +340,10 @@
       "flaw": 1
     },
     "module_winch": {
+      "kind": "rewind",
+      "flaw": 1
+    },
+    "module_mount": {
       "kind": "rewind",
       "flaw": 1
     },

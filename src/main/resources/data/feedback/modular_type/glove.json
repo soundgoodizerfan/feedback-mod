@@ -44,6 +44,12 @@
         "mass",
         "magic.capacity",
         "magic.flow"
+      ],
+      "U": [
+        "mass"
+      ],
+      "V": [
+        "mass"
       ]
     }
   },
@@ -281,6 +287,32 @@
             "cells": 1.5
           }
         ]
+      }
+    },
+    "U": {
+      "name": "upgrade",
+      "school": "robotics:1",
+      "forms": [
+        "suit_module"
+      ],
+      "litres": 0.03,
+      "layer": 10,
+      "after": true,
+      "params": {
+        "slot": 1.0
+      }
+    },
+    "V": {
+      "name": "upgrade_2",
+      "school": "robotics:1",
+      "forms": [
+        "suit_module"
+      ],
+      "litres": 0.03,
+      "layer": 11,
+      "after": true,
+      "params": {
+        "slot": 2.0
       }
     }
   },

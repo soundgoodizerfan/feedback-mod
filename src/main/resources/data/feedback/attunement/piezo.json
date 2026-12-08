@@ -118,6 +118,9 @@
     "module_winch": {
       "kind": "arc"
     },
+    "module_mount": {
+      "kind": "arc"
+    },
     "thermo_wire": {
       "kind": "arc"
     },
@@ -277,6 +280,9 @@
       "kind": "stiffen"
     },
     "module_winch": {
+      "kind": "stiffen"
+    },
+    "module_mount": {
       "kind": "stiffen"
     },
     "thermo_wire": {

@@ -159,6 +159,9 @@
     "module_winch": {
       "kind": "worn_sprint"
     },
+    "module_mount": {
+      "kind": "worn_sprint"
+    },
     "thermo_wire": {
       "kind": "worn_sprint"
     },
@@ -346,6 +349,9 @@
       "kind": "worn_stance"
     },
     "module_winch": {
+      "kind": "worn_stance"
+    },
+    "module_mount": {
       "kind": "worn_stance"
     },
     "thermo_wire": {

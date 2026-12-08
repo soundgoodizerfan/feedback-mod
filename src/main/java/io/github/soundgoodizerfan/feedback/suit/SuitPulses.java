@@ -35,6 +35,7 @@ final class SuitPulses {
             case VENT -> SuitTuning.VENT_COOLDOWN;
             case BURST -> SuitTuning.BURST_COOLDOWN;
             case DASH, JET, REEL -> 0;
+            case VOLLEY, RIPPLE -> SuitTuning.MOUNT_COOLDOWN;
             default -> SuitTuning.EMP_COOLDOWN;
         };
     }
@@ -48,6 +49,7 @@ final class SuitPulses {
             case VENT -> SuitTuning.VENT_COST;
             case BURST -> SuitTuning.BURST_COST;
             case DASH, JET, REEL -> 0f;
+            case VOLLEY, RIPPLE -> 0f;
             default -> SuitTuning.EMP_COST;
         };
     }

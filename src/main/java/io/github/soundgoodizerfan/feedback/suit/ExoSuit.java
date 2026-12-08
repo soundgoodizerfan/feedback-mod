@@ -89,7 +89,7 @@ public final class ExoSuit {
         return stack.isEmpty() || ModularStacks.broken(stack) ? null : ModularStacks.figures(stack);
     }
 
-    private static float fig(ItemStack stack, Fig fig) {
+    static float fig(ItemStack stack, Fig fig) {
         ModularFigures f = figures(stack);
         return f == null ? 0f : f.get(fig);
     }
@@ -119,9 +119,9 @@ public final class ExoSuit {
         float sense = 0f;
         float gauge = 1f;
         boolean anyGauge = false;
-        ItemStack[] pieces = {head, chest, legs, feet};
-        float[] loss = new float[4];
-        for (int k = 0; k < 4; k++) {
+        ItemStack[] pieces = {head, chest, legs, feet, SuitMounts.glove(player)};
+        float[] loss = new float[5];
+        for (int k = 0; k < 5; k++) {
             float g = fig(pieces[k], Fig.SUIT_GAUGE);
             if (g > 0f) {
                 gauge = Math.min(gauge, g);
@@ -132,13 +132,19 @@ public final class ExoSuit {
         float[] mod = null;
         float wiringSum = 0f;
         int held = 0, available = 0, casts = 0;
-        for (int k = 0; k < 4; k++) {
+        for (int k = 0; k < 5; k++) {
             ItemStack s = pieces[k];
             for (int i = 0; i < Fig.ATTACHMENTS; i++) {
                 int mech = Math.round(fig(s, Fig.att(i)));
                 int f = mech > 0 ? SuitModules.function(mech, k) : 0;
                 if (f <= 0)
                     continue;
+                // a mount works only on the piece its kind sits on, and the chest mount only on a reactor chest
+                if (mech == SuitModules.MOUNT) {
+                    int kind = Math.round(fig(s, Fig.xtr(i)));
+                    if (SuitMounts.pieceOf(kind) != k || kind == 4 && fig(chest, Fig.REACTOR) <= 0f)
+                        continue;
+                }
                 if (mod == null)
                     mod = new float[SuitModules.SLOTS];
                 SuitModules.add(mod, f, fig(s, Fig.pow(i)), fig(s, Fig.arg(i)), Math.round(fig(s, Fig.sup(i))), fig(s, Fig.xtr(i)));

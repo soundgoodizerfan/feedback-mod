@@ -289,6 +289,7 @@ public record ModularType(Family family, Slot slot, List<Mine> mines, float stri
                 case SUIT_MODULE -> "suit_module";
                 case CELL -> "power_cell";
                 case MACHINE -> "motor";
+                case GUN, ELECTRIC_GUN, CASTER, AIR_GUN -> "mounted_gun";
                 default -> "";
             };
         }

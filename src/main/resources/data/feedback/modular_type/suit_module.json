@@ -47,6 +47,12 @@
       ],
       "X": [
         "suit.optic"
+      ],
+      "M": [
+        "mass"
+      ],
+      "G": [
+        "mass"
       ]
     }
   },
@@ -518,6 +524,66 @@
         "electric_conduction>=good",
         "transparent"
       ]
+    },
+    "M": {
+      "name": "module_mount",
+      "forms": [
+        "module_mount"
+      ],
+      "traits": [
+        "structural"
+      ],
+      "litres": 0.04,
+      "layer": 21,
+      "part": {
+        "item": "feedback:module_mount",
+        "cells": 6,
+        "stock": [
+          "ingot",
+          "plate",
+          "rod"
+        ],
+        "base": "shoulder_mount",
+        "variants": [
+          {
+            "name": "back_mount",
+            "cells": 5
+          },
+          {
+            "name": "arm_mount",
+            "cells": 3
+          },
+          {
+            "name": "shoulder_mount",
+            "cells": 6
+          },
+          {
+            "name": "chest_mount",
+            "cells": 4
+          },
+          {
+            "name": "hip_mount",
+            "cells": 2
+          },
+          {
+            "name": "palm_mount",
+            "cells": 1
+          }
+        ]
+      },
+      "params": {
+        "module": 9.0,
+        "competence": 4.0,
+        "needs_motor": 1.0
+      }
+    },
+    "G": {
+      "name": "mounted_gun",
+      "forms": [
+        "mounted_gun"
+      ],
+      "litres": 0.1,
+      "layer": 22
     }
   },
   "patterns": [
