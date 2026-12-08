@@ -36,6 +36,8 @@
    "exo_helm_visored": [
     "exo_visor_frame",
     "exo_visor_glass",
+    "exo_visor_chin",
+    "exo_visor_vents",
     "exo_suit_head_visored"
    ],
    "exo_helm_angular": [
@@ -129,6 +131,7 @@
    ],
    "exo_chest_plated": [
     "exo_plated_chest",
+    "exo_plated_belt",
     "exo_plated_pauldron_r",
     "exo_plated_pauldron_l",
     "exo_plated_vambrace_r",
@@ -375,6 +378,8 @@
   "exo_suit_head_sleek": "modular_var_exo_helm_sleek",
   "exo_visor_frame": "modular_var_exo_helm_visored",
   "exo_visor_glass": "modular_var_exo_helm_visored",
+  "exo_visor_chin": "modular_var_exo_helm_visored",
+  "exo_visor_vents": "modular_var_exo_helm_visored",
   "exo_suit_head_visored": "modular_var_exo_helm_visored",
   "exo_angular_crest": "modular_var_exo_helm_angular",
   "exo_angular_cheeks": "modular_var_exo_helm_angular",
@@ -432,6 +437,7 @@
   "exo_suit_chest_reactor_arm_r": "modular_var_exo_chest_reactor",
   "exo_suit_chest_reactor_arm_l": "modular_var_exo_chest_reactor",
   "exo_plated_chest": "modular_var_exo_chest_plated",
+  "exo_plated_belt": "modular_var_exo_chest_plated",
   "exo_plated_pauldron_r": "modular_var_exo_chest_plated",
   "exo_plated_pauldron_l": "modular_var_exo_chest_plated",
   "exo_plated_vambrace_r": "modular_var_exo_chest_plated",

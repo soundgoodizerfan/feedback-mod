@@ -22,7 +22,7 @@
      "parent": "head",
      "pivot": [
       0,
-      27.375,
+      25,
       -5.225
      ],
      "cubes": [
@@ -41,7 +41,6 @@
         50,
         0
        ],
-       "accent": "all",
        "surface": "glass",
        "hand": "x_exo_visor_glass_0",
        "grow": 0.0,

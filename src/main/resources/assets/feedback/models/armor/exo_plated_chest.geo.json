@@ -18,79 +18,26 @@
      "cubes": [
       {
        "origin": [
-        -4.25,
-        18,
-        -3.2
+        -4.6,
+        15.5,
+        -3.6
        ],
        "size": [
-        8.5,
-        5,
-        1.2
+        9.2,
+        7.5,
+        1.6
        ],
        "uv": [
-        48,
-        14
+        26,
+        23
        ],
        "tone": 1.08,
-       "accent": "rim",
        "surface": "plate",
        "hand": "x_exo_plated_chest_0",
        "grow": 0.0,
        "texels": [
         7,
-        4,
-        1
-       ]
-      },
-      {
-       "origin": [
-        -3.77,
-        15.23,
-        -3.02
-       ],
-       "size": [
-        7.54,
-        2.54,
-        1.04
-       ],
-       "uv": [
-        0,
-        22
-       ],
-       "tone": 0.95,
-       "accent": "hem",
-       "surface": "plate",
-       "hand": "x_exo_plated_chest_1",
-       "grow": 0.02,
-       "texels": [
         6,
-        2,
-        1
-       ]
-      },
-      {
-       "origin": [
-        -3.25,
-        13,
-        -2.9
-       ],
-       "size": [
-        6.5,
-        2,
-        0.9
-       ],
-       "uv": [
-        14,
-        22
-       ],
-       "tone": 0.88,
-       "accent": "hem",
-       "surface": "plate",
-       "hand": "x_exo_plated_chest_2",
-       "grow": 0.0,
-       "texels": [
-        5,
-        2,
         1
        ]
       }
