@@ -1,0 +1,76 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.exo_titan_forearm_r",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "right_arm",
+     "pivot": [
+      -5,
+      22,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -9.04,
+        12.16,
+        -3.04
+       ],
+       "size": [
+        6.08,
+        6.58,
+        6.08
+       ],
+       "uv": [
+        0,
+        14
+       ],
+       "tone": 1.05,
+       "accent": "rim",
+       "surface": "plate",
+       "hand": "x_exo_titan_forearm_r_0",
+       "grow": 0.04,
+       "texels": [
+        5,
+        5,
+        5
+       ]
+      },
+      {
+       "origin": [
+        -9.3,
+        18.2,
+        -3.3
+       ],
+       "size": [
+        6.6,
+        1.5,
+        6.6
+       ],
+       "uv": [
+        16,
+        24
+       ],
+       "tone": 1.1,
+       "accent": "all",
+       "surface": "plate",
+       "hand": "x_exo_titan_forearm_r_1",
+       "grow": 0.0,
+       "texels": [
+        5,
+        1,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

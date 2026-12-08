@@ -1,0 +1,75 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.exo_titan_shell",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.25,
+        24,
+        -5.25
+       ],
+       "size": [
+        10.5,
+        8,
+        10.5
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "accent": "hem",
+       "surface": "plate",
+       "hand": "x_exo_titan_shell_0",
+       "grow": 0.0,
+       "texels": [
+        8,
+        6,
+        8
+       ]
+      },
+      {
+       "origin": [
+        -4.5,
+        28.75,
+        -5.7
+       ],
+       "size": [
+        9,
+        1.5,
+        1.3
+       ],
+       "uv": [
+        10,
+        14
+       ],
+       "tone": 1.1,
+       "accent": "rim",
+       "surface": "plate",
+       "hand": "x_exo_titan_shell_1",
+       "grow": 0.0,
+       "texels": [
+        7,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

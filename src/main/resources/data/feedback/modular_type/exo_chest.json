@@ -146,6 +146,16 @@
               "pierce": 1.0,
               "seal": 1
             }
+          },
+          {
+            "name": "exo_chest_titan",
+            "cells": 12,
+            "mass": 2.2,
+            "section": 1.7,
+            "params": {
+              "pierce": 1.6,
+              "armour_mult": 1.5
+            }
           }
         ],
         "traits": [],
@@ -327,6 +337,41 @@
   "names": {
     "designations": [
       {
+        "name": "exo_chest_arcjet",
+        "is": {
+          "variant": "exo_chest_reactor",
+          "module_thruster": "fitted"
+        }
+      },
+      {
+        "name": "exo_chest_guardian",
+        "is": {
+          "variant": "exo_chest_plated",
+          "module_plating": "fitted"
+        }
+      },
+      {
+        "name": "exo_chest_vanguard",
+        "is": {
+          "variant": "exo_chest_angular",
+          "module_actuator": "fitted"
+        }
+      },
+      {
+        "name": "exo_chest_void",
+        "is": {
+          "variant": "exo_chest_hardshell",
+          "module_filter": "fitted"
+        }
+      },
+      {
+        "name": "exo_chest_bastion",
+        "is": {
+          "variant": "exo_chest_titan",
+          "module_actuator": "fitted"
+        }
+      },
+      {
         "name": "exo_chest_reactor",
         "is": {
           "variant": "exo_chest_reactor"
@@ -354,6 +399,12 @@
         "name": "exo_chest_hardshell",
         "is": {
           "variant": "exo_chest_hardshell"
+        }
+      },
+      {
+        "name": "exo_chest_titan",
+        "is": {
+          "variant": "exo_chest_titan"
         }
       }
     ]

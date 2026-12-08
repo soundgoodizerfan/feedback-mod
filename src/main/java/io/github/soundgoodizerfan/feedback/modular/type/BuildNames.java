@@ -73,6 +73,15 @@ public final class BuildNames {
             ModularType.Role r = type.roles().get(p.role());
             if (r != null && !p.role().equals(type.wearRole()))
                 facts.put(r.name(), FITTED);
+            // A finished upgrade module held in the piece: each attachment hung on it reads as a fitted role of its own name (module_thruster).
+            if (r != null && !p.sub().isEmpty()) {
+                ModularDesign held = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(p.sub());
+                ModularType heldType = held == null ? null : ModularTypes.known(held.type());
+                if (heldType != null)
+                    for (ModularDesign.Part a : held.parts())
+                        if (heldType.roles().get(a.role()) != null)
+                            facts.put(heldType.roles().get(a.role()).name(), FITTED);
+            }
             // A pulse gun's seat is named by its variant, its power tier by the band of its tier axis.
             if (r != null && r.name().equals(ElectricGunSpec.SEAT)) {
                 facts.put("seat", r.variant(p).map(ModularType.Variant::name).orElse(""));

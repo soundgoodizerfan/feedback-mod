@@ -1,0 +1,102 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.exo_titan_back",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4.52,
+        12.48,
+        1.98
+       ],
+       "size": [
+        9.04,
+        10.04,
+        3.04
+       ],
+       "uv": [
+        20,
+        14
+       ],
+       "tone": 0.95,
+       "accent": "hem",
+       "surface": "plate",
+       "hand": "x_exo_titan_back_0",
+       "grow": 0.02,
+       "texels": [
+        7,
+        8,
+        2
+       ]
+      },
+      {
+       "origin": [
+        -3.79,
+        21.46,
+        3.46
+       ],
+       "size": [
+        1.58,
+        3.58,
+        1.58
+       ],
+       "uv": [
+        36,
+        24
+       ],
+       "tone": 1.1,
+       "accent": "all",
+       "surface": "plate",
+       "hand": "x_exo_titan_back_1",
+       "grow": 0.04,
+       "texels": [
+        1,
+        3,
+        1
+       ]
+      },
+      {
+       "origin": [
+        2.21,
+        21.46,
+        3.46
+       ],
+       "size": [
+        1.58,
+        3.58,
+        1.58
+       ],
+       "uv": [
+        40,
+        24
+       ],
+       "tone": 1.1,
+       "accent": "all",
+       "surface": "plate",
+       "hand": "x_exo_titan_back_2",
+       "grow": 0.04,
+       "texels": [
+        1,
+        3,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

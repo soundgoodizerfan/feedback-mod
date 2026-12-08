@@ -139,6 +139,16 @@
               "climb": 0.12,
               "wear": 1
             }
+          },
+          {
+            "name": "exo_boots_titan",
+            "cells": 8,
+            "mass": 1.7,
+            "section": 1.5,
+            "params": {
+              "pierce": 1.3,
+              "armour_mult": 1.5
+            }
           }
         ],
         "base": "exo_boots_sleek",
@@ -244,6 +254,41 @@
   "names": {
     "designations": [
       {
+        "name": "exo_boots_arcjet",
+        "is": {
+          "variant": "exo_boots_sleek",
+          "module_thruster": "fitted"
+        }
+      },
+      {
+        "name": "exo_boots_guardian",
+        "is": {
+          "variant": "exo_boots_plated",
+          "module_plating": "fitted"
+        }
+      },
+      {
+        "name": "exo_boots_vanguard",
+        "is": {
+          "variant": "exo_boots_angular",
+          "module_actuator": "fitted"
+        }
+      },
+      {
+        "name": "exo_boots_void",
+        "is": {
+          "variant": "exo_boots_sealed_boot",
+          "module_filter": "fitted"
+        }
+      },
+      {
+        "name": "exo_boots_bastion",
+        "is": {
+          "variant": "exo_boots_titan",
+          "module_actuator": "fitted"
+        }
+      },
+      {
         "name": "exo_boots_sleek",
         "is": {
           "variant": "exo_boots_sleek"
@@ -271,6 +316,12 @@
         "name": "exo_boots_talon",
         "is": {
           "variant": "exo_boots_talon"
+        }
+      },
+      {
+        "name": "exo_boots_titan",
+        "is": {
+          "variant": "exo_boots_titan"
         }
       }
     ]
