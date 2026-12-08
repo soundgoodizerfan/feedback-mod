@@ -103,6 +103,9 @@
     "module_mount": {
       "kind": "worn_grow"
     },
+    "module_program": {
+      "kind": "worn_grow"
+    },
     "die": {
       "kind": "grow",
       "flaw": 1
@@ -241,6 +244,9 @@
       "kind": "worn_reap"
     },
     "module_mount": {
+      "kind": "worn_reap"
+    },
+    "module_program": {
       "kind": "worn_reap"
     },
     "die": {

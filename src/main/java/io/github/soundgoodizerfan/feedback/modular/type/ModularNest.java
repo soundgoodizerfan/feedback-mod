@@ -27,7 +27,7 @@ public final class ModularNest {
     }
 
     /** The forms of components a role reads the state of, as against a finished modular item held for what it is. */
-    public static final java.util.Set<String> COMPONENT_FORMS = java.util.Set.of("circuit", "power_cell", "motor", "spell_core", "mounted_gun");
+    public static final java.util.Set<String> COMPONENT_FORMS = java.util.Set.of("circuit", "power_cell", "motor", "spell_core", "mounted_gun", "punch_card");
 
     /** The nest form of {@code stack}, or empty if it is not a finished item that can be held. */
     public static String form(ItemStack stack) {
@@ -39,6 +39,9 @@ public final class ModularNest {
             return "circuit";
         if (stack.getItem() instanceof io.github.soundgoodizerfan.feedback.weapon.spell.SpellCoreItem)
             return "spell_core";
+        // a punch card is held for its printed program, read off the card itself
+        if (stack.is(io.github.soundgoodizerfan.feedback.registry.FTags.PUNCH_CARDS))
+            return "punch_card";
         ModularDesign design = ModularStacks.design(stack);
         if (design == null)
             return "";
@@ -57,7 +60,7 @@ public final class ModularNest {
         String form = form(stack);
         if (form.isEmpty())
             return Optional.empty();
-        if (form.equals("circuit") || form.equals("spell_core"))
+        if (form.equals("circuit") || form.equals("spell_core") || form.equals("punch_card"))
             return placeholder(materials).map(e -> new Material.Located(e.getKey(), e.getValue(), form));
         ModularDesign design = ModularStacks.design(stack);
         ModularType type = ModularTypes.known(design.type());

@@ -216,6 +216,10 @@
       "kind": "spill",
       "flaw": 1
     },
+    "module_program": {
+      "kind": "spill",
+      "flaw": 1
+    },
     "thermo_wire": {
       "kind": "spill",
       "flaw": 1
@@ -426,6 +430,9 @@
       "kind": "reserve"
     },
     "module_mount": {
+      "kind": "reserve"
+    },
+    "module_program": {
       "kind": "reserve"
     },
     "thermo_wire": {

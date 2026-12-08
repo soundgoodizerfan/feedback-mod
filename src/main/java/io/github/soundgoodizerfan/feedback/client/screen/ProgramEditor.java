@@ -976,6 +976,7 @@ public final class ProgramEditor {
                 case 0 -> () -> openPopup(kindChoices(kind -> replace(n.withKind(kind)), n.kind()));
                 case 1 -> () -> openPopup(colorChoices(color -> replace(n.withColor(color))));
                 case 2 -> RobotChannel.KIND.equals(n.kind()) ? () -> openPopup(robotActionChoices(n))
+                        : io.github.soundgoodizerfan.feedback.suit.WearerChannel.KIND.equals(n.kind()) ? () -> openPopup(wearerActionChoices(n))
                         : () -> replace(n.withChannel((n.channel() + 1) % ACTUATOR_INPUTS));
                 default -> null;
             };
@@ -1052,6 +1053,9 @@ public final class ProgramEditor {
         RobotChannel channel = id == null ? null : RobotChannel.ofSignal(id);
         if (channel != null)
             return Component.translatable(channel.langKey());
+        io.github.soundgoodizerfan.feedback.suit.WearerChannel wearer = id == null ? null : io.github.soundgoodizerfan.feedback.suit.WearerChannel.ofSignal(id);
+        if (wearer != null)
+            return Component.translatable(wearer.langKey());
         return id == null ? Component.translatable("feedback.programmer.pick")
                 : Component.translatableWithFallback("feedback.signal." + idKey(id), id.getPath());
     }
@@ -1079,13 +1083,16 @@ public final class ProgramEditor {
         for (RobotChannel channel : RobotChannel.values())
             if (!channel.actuator())
                 robot.add(channel.signal());
+        for (io.github.soundgoodizerfan.feedback.suit.WearerChannel channel : io.github.soundgoodizerfan.feedback.suit.WearerChannel.values())
+            if (!channel.actuator())
+                robot.add(channel.signal());
         // A picked kind puts the signals its blocks read unfitted first, the other quantities next, and the
         // robot's senses last (first for the robot kind); with no kind the list keeps its plain order.
         ResourceLocation kind = n.kind();
         if (kind != null) {
             Set<ResourceLocation> native_ = nativeReads(kind);
             signals.sort(java.util.Comparator.comparingInt(s -> native_.contains(s) ? 0 : 1));
-            if (RobotChannel.KIND.equals(kind))
+            if (RobotChannel.KIND.equals(kind) || io.github.soundgoodizerfan.feedback.suit.WearerChannel.KIND.equals(kind))
                 signals.addAll(0, robot);
             else
                 signals.addAll(robot);
@@ -1126,7 +1133,7 @@ public final class ProgramEditor {
         KIND_GROUPS.put("heat", List.of("furnace", "heater", "vessel"));
         KIND_GROUPS.put("motion", List.of("engine", "clutch", "transmission", "propeller", "jet", "flow", "ballast"));
         KIND_GROUPS.put("electric", List.of("controller", "breaker", "emitter", "receiver", "magnet", "lamp"));
-        KIND_GROUPS.put("machine", List.of("seat", "mast", "lathe", "voxel", "robot"));
+        KIND_GROUPS.put("machine", List.of("seat", "mast", "lathe", "voxel", "robot", "wearer"));
     }
 
     /** "any kind", then the kinds the tags declare and the robot's own, under a muted header per group. */
@@ -1135,6 +1142,7 @@ public final class ProgramEditor {
         out.add(new Choice(kindName(null), 0, () -> pick.accept(null)));
         java.util.Set<ResourceLocation> kinds = new java.util.TreeSet<>(DataSpec.allKinds());
         kinds.add(RobotChannel.KIND);
+        kinds.add(io.github.soundgoodizerfan.feedback.suit.WearerChannel.KIND);
         java.util.Set<ResourceLocation> left = new java.util.TreeSet<>(kinds);
         for (var group : KIND_GROUPS.entrySet()) {
             List<ResourceLocation> members = new ArrayList<>();
@@ -1167,6 +1175,15 @@ public final class ProgramEditor {
     private List<Choice> robotActionChoices(ActuatorNode n) {
         List<Choice> out = new ArrayList<>();
         for (RobotChannel channel : RobotChannel.values())
+            if (channel.actuator())
+                out.add(new Choice(Component.translatable(channel.langKey()), 0, () -> replace(n.withChannel(channel.ordinal()))));
+        return out;
+    }
+
+    /** A suit wearer action list, picked for an actuator card whose kind is the wearer. */
+    private List<Choice> wearerActionChoices(ActuatorNode n) {
+        List<Choice> out = new ArrayList<>();
+        for (io.github.soundgoodizerfan.feedback.suit.WearerChannel channel : io.github.soundgoodizerfan.feedback.suit.WearerChannel.values())
             if (channel.actuator())
                 out.add(new Choice(Component.translatable(channel.langKey()), 0, () -> replace(n.withChannel(channel.ordinal()))));
         return out;
@@ -1860,7 +1877,9 @@ public final class ProgramEditor {
                 graphics.drawString(font, kindName(n.kind()), 8, rowTextY(0), n.kind() == null ? COLOR_MUTED : COLOR_TEXT, false);
                 renderColorRow(graphics, n.color(), 1);
                 RobotChannel action = RobotChannel.KIND.equals(n.kind()) ? RobotChannel.of(n.channel()) : null;
+                io.github.soundgoodizerfan.feedback.suit.WearerChannel wearAction = io.github.soundgoodizerfan.feedback.suit.WearerChannel.KIND.equals(n.kind()) ? io.github.soundgoodizerfan.feedback.suit.WearerChannel.of(n.channel()) : null;
                 graphics.drawString(font, action != null ? Component.translatable(action.langKey())
+                        : wearAction != null ? Component.translatable(wearAction.langKey())
                         : Component.translatable("feedback.programmer.input", n.channel() + 1), 8, rowTextY(2), COLOR_MUTED, false);
             }
             case MathNode n -> {

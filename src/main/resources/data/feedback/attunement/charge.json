@@ -188,6 +188,10 @@
       "kind": "capacitor",
       "flaw": 1
     },
+    "module_program": {
+      "kind": "capacitor",
+      "flaw": 1
+    },
     "thermo_wire": {
       "kind": "capacitor",
       "flaw": 1
@@ -403,6 +407,9 @@
       "kind": "shunt"
     },
     "module_mount": {
+      "kind": "shunt"
+    },
+    "module_program": {
       "kind": "shunt"
     },
     "thermo_wire": {

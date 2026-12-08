@@ -49,7 +49,7 @@ public final class ModularMeasures {
             "gearbox.gears", "gearbox.low", "gearbox.top", "gearbox.wear",
             "prop.blades", "prop.diameter", "prop.pitch",
             "belt.grip", "belt.heat",
-            "suit.optic", "suit.actuator", "suit.thruster", "suit.coil", "suit.heatpump", "suit.mask", "suit.dispenser", "suit.winch", "suit.cost",
+            "suit.optic", "suit.actuator", "suit.thruster", "suit.coil", "suit.heatpump", "suit.mask", "suit.dispenser", "suit.winch", "suit.program", "suit.cost",
             "robot.speed", "robot.dig", "robot.lift", "robot.step", "robot.drift", "robot.cards", "robot.sense", "robot.places", "robot.leash",
             "pack.free", "pack.fire", "resp.airtime", "resp.filtertime", "bed.heal", "bed.nights",
             "dish.buffs", "dish.eat", "dish.seal", "dish.spill",

@@ -35,7 +35,7 @@ Right-click the Programmer. Put a blank Punch Card in its slot.
 
 The second input of *Greater Than* / *Less Than* can be left unwired and given a **number** instead. That's how you write "temperature less than 1380".
 
-A program can have up to **16** cards, more with Card Racks fitted to the Controller (see [Controller](Controller.md#memory-and-upgrades)). A [robot's](Robots.md#program-size) program and the program of a Controller [riding in a vehicle](Vehicles.md#autopilot) are sized by their circuit instead.
+A program can have up to **16** cards, more with Card Racks fitted to the Controller (see [Controller](Controller.md#memory-and-upgrades)). A [robot's](Robots.md#program-size) program and the program of a Controller [riding in a vehicle](Vehicles.md#autopilot) are sized by their circuit instead, as is the program of an [Exosuit program host](Exosuit.md#program-host).
 
 ## Variables
 
@@ -65,8 +65,8 @@ A card describes what it wants, and the [Controller](Controller.md#linked-nodes)
 
 An **Input** card has these rows:
 
-- **Signal**: what to read. A list of quantities such as temperature, current, speed or on or off, and a robot's senses.
-- **Kind**: a preferred kind of block, or *any kind*. The list groups the kinds under the headers *Heat*, *Motion*, *Electric*, *Machines* and *Other*. The kinds include Furnace, Vessel, Heater, Clutch, Valve or damper, Engine, Driver seat, Lathe, Breaker or fuse, Electromagnet, Lamp, Mast, Redstone emitter, Redstone receiver, Controller and Robot.
+- **Signal**: what to read. A list of quantities such as temperature, current, speed or on or off, a robot's senses, and the senses of a suit's wearer.
+- **Kind**: a preferred kind of block, or *any kind*. The list groups the kinds under the headers *Heat*, *Motion*, *Electric*, *Machines* and *Other*. The kinds include Furnace, Vessel, Heater, Clutch, Valve or damper, Engine, Driver seat, Lathe, Breaker or fuse, Electromagnet, Lamp, Mast, Redstone emitter, Redstone receiver, Controller, Robot and Suit wearer.
 - **Color**: the color of the link, or *any color*. It tells apart several blocks of one kind, for example two furnaces linked with different dyes.
 - **Reduction**: how several matches combine: *average of matches* (the default), *lowest of matches* or *highest of matches*.
 - **Input**: for a [Driver's Seat](Vehicles.md#the-drivers-seat), which key to read, 0 to 1 (default **W**). Click the row and press the key.
@@ -79,7 +79,7 @@ A **Switch** card has a **Kind**, an optional **Color** and, for blocks with sev
 
 When nothing matches, an Input card reads 0.
 
-A [Robot](Robots.md) carries its own channels. A [Radio Mast](Radio_Mast.md) paired with a robot, or another [Controller](Controller.md#reading-another-controllers-variables), offers its channels on the card's channel row: click it to pick one. A [Power Cutter](Power_Cutter.md#circuit) or [Auto Engineer](Auto_Engineer.md#circuit) with a circuit seated offers Progress, Condition and Output fill the same way.
+A [Robot](Robots.md) carries its own channels, and a suit's [program host](Exosuit.md#program-host) reads and drives the wearer's channels under the kind *Suit wearer*. A [Radio Mast](Radio_Mast.md) paired with a robot, or another [Controller](Controller.md#reading-another-controllers-variables), offers its channels on the card's channel row: click it to pick one. A [Power Cutter](Power_Cutter.md#circuit) or [Auto Engineer](Auto_Engineer.md#circuit) with a circuit seated offers Progress, Condition and Output fill the same way.
 
 ## Printing
 

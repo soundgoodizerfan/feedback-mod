@@ -130,6 +130,9 @@
     "module_mount": {
       "kind": "gamble_ward"
     },
+    "module_program": {
+      "kind": "gamble_ward"
+    },
     "thermo_wire": {
       "kind": "gamble_ward"
     },
@@ -301,6 +304,9 @@
       "kind": "hedge_ward"
     },
     "module_mount": {
+      "kind": "hedge_ward"
+    },
+    "module_program": {
       "kind": "hedge_ward"
     },
     "thermo_wire": {

@@ -138,6 +138,11 @@ public class ControllerCore implements Container, Fittable {
         float read(int channel, int argument);
 
         void write(int channel, boolean on);
+
+        /** Whether these channels are a suit wearer's ({@code WearerChannel}) rather than a robot's. */
+        default boolean wearer() {
+            return false;
+        }
     }
 
     public ControllerCore(BlockEntity host, BooleanSupplier powered, java.util.function.Predicate<ItemStack> takes) {
@@ -703,7 +708,11 @@ public class ControllerCore implements Container, Fittable {
     private float readSensor(SensorNode sensor) {
         if (level() == null || sensor.signal() == null)
             return 0f;
-        if (locals != null) {
+        if (locals != null && locals.wearer()) {
+            var wearer = io.github.soundgoodizerfan.feedback.suit.WearerChannel.ofSignal(sensor.signal());
+            if (wearer != null)
+                return locals.read(wearer.ordinal(), sensor.channel());
+        } else if (locals != null) {
             RobotChannel channel = RobotChannel.ofSignal(sensor.signal());
             if (channel != null)
                 return locals.read(channel.ordinal(), sensor.channel());
@@ -752,7 +761,7 @@ public class ControllerCore implements Container, Fittable {
     private void writeActuator(ActuatorNode card, Object value) {
         if (level() == null)
             return;
-        if (locals != null && RobotChannel.KIND.equals(card.kind())) {
+        if (locals != null && (locals.wearer() ? io.github.soundgoodizerfan.feedback.suit.WearerChannel.KIND : RobotChannel.KIND).equals(card.kind())) {
             if (value instanceof Boolean on)
                 locals.write(card.channel(), on);
             return;

@@ -482,6 +482,10 @@
       "kind": "fracture",
       "flaw": -1
     },
+    "module_program": {
+      "kind": "fracture",
+      "flaw": -1
+    },
     "objective_lens": {
       "kind": "soak"
     },
@@ -1035,6 +1039,10 @@
       "flaw": 1
     },
     "module_mount": {
+      "kind": "give",
+      "flaw": 1
+    },
+    "module_program": {
       "kind": "give",
       "flaw": 1
     },

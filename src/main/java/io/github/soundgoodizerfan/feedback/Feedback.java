@@ -56,6 +56,7 @@ public class Feedback {
     public Feedback(IEventBus modBus, ModContainer container) {
         io.github.soundgoodizerfan.feedback.core.EventTrigger.register(modBus);
         io.github.soundgoodizerfan.feedback.robot.RobotChannel.declareSignals();
+        io.github.soundgoodizerfan.feedback.suit.WearerChannel.declareSignals();
         FFluidTypes.register(modBus);
         FFluids.register(modBus);
         io.github.soundgoodizerfan.feedback.compat.lso.LsoCompat.init(modBus);

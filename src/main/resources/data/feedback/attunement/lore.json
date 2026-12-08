@@ -140,6 +140,10 @@
       "kind": "forget",
       "flaw": 1
     },
+    "module_program": {
+      "kind": "forget",
+      "flaw": 1
+    },
     "thermo_wire": {
       "kind": "forget",
       "flaw": 1
@@ -290,6 +294,9 @@
       "kind": "scavenge"
     },
     "module_mount": {
+      "kind": "scavenge"
+    },
+    "module_program": {
       "kind": "scavenge"
     },
     "thermo_wire": {

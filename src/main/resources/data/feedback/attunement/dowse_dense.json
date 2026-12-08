@@ -148,6 +148,9 @@
     "module_mount": {
       "kind": "worn_away_dense"
     },
+    "module_program": {
+      "kind": "worn_away_dense"
+    },
     "thermo_wire": {
       "kind": "worn_away_dense"
     },
@@ -337,6 +340,9 @@
       "kind": "worn_point_dense"
     },
     "module_mount": {
+      "kind": "worn_point_dense"
+    },
+    "module_program": {
       "kind": "worn_point_dense"
     },
     "thermo_wire": {

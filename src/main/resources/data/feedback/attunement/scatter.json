@@ -136,6 +136,9 @@
     "module_mount": {
       "kind": "worn_fling"
     },
+    "module_program": {
+      "kind": "worn_fling"
+    },
     "thermo_wire": {
       "kind": "worn_fling"
     },
@@ -313,6 +316,9 @@
       "kind": "worn_draw"
     },
     "module_mount": {
+      "kind": "worn_draw"
+    },
+    "module_program": {
       "kind": "worn_draw"
     },
     "thermo_wire": {

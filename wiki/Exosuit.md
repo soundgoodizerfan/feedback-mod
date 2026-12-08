@@ -130,7 +130,7 @@ feedback:suit_module
 
 - **Module Casing**: plate, 2 cells. Its material sets the module's weight.
 - **Module Wiring**: wire, 1 to 4 turns. The conductor sets how much of what the module draws is wasted as heat, and how much current it carries: a module wired for less than its mechanism wants runs at that share of its power.
-- **Mechanism part**: one of nine kinds (Module Optic, Module Actuator, Module Thruster, Module Coil, Module Heat Pump, Module Mask, Module Dispenser, Module Winch, Module Gun Mount), cut from an ingot, plate or rod and tuned by one setting (focal length, stroke, bore, core length, flow, thickness, dose or drum). The material sets how strongly the upgrade works. Optic ones follow the glass, thruster ones the melting point, coils whether it is magnetic, heat pumps the thermal conductivity, masks how poorly it conducts, dispensers the corrosion resistance and winches the line's strength.
+- **Mechanism part**: one of ten kinds (Module Optic, Module Actuator, Module Thruster, Module Coil, Module Heat Pump, Module Mask, Module Dispenser, Module Winch, Module Gun Mount, Module Program Host), cut from an ingot, plate or rod and tuned by one setting (focal length, stroke, bore, core length, flow, thickness, dose or drum). The material sets how strongly the upgrade works. Optic ones follow the glass, thruster ones the melting point, coils whether it is magnetic, heat pumps the thermal conductivity, masks how poorly it conducts, dispensers the corrosion resistance and winches the line's strength.
 - **Support parts**: some mechanisms need a **controller** (a circuit), a **power cell** (a [Battery](Battery.md)) or a **motor** (a [Dynamotor](Dynamotor.md)) set in the module, as the table below lists. A better circuit, a higher-capacity battery or a motor rated for more current makes the upgrade stronger. A mechanism whose support part is missing does not work.
 - **Thermal sensor**: a Module Optic can carry a run of conductive or clear fiber. Each cell lets the suit see heat farther.
 
@@ -151,6 +151,7 @@ Modules work whenever the suit is powered; some draw charge as they act.
 | Module Dispenser | none | **Chest:** Dose. Tuned by dose (50 to 500 mB): a small dose is gentle and frugal, a large one is strong and drains the vial. A metal that resists corrosion works better. It draws a little charge. |
 | Module Winch | motor | **Chest:** Reel. A body lighter than you comes to you; a heavier one or a block brings you to it. The line's material sets the load and the reach; a big drum reels fast and pulls soft. |
 | Module Gun Mount | motor | **Chest, legs, glove:** Volley and Ripple; see [Gun mounts](#gun-mounts). |
+| Module Program Host | circuit | **Chest:** runs a Punch Card on the suit; see [Program host](#program-host). |
 
 ### Gun mounts
 
@@ -168,6 +169,28 @@ A **Module Gun Mount** holds one gun whole in its mounted-gun slot, and needs a 
 The module refuses a gun its kind does not take. A mount in the wrong piece does nothing.
 
 **Volley** fires every mount at once; **Ripple** fires them one after another. Both sit on the cast keys. A firearm reloads from loose rounds in your pack. An electric gun uses its own battery and a caster its own tank. The barrel heat of each shot goes into the suit's heat. A circuit in the module aims at the nearest hostile in sight: its gain sets the range and its noise the aiming error; without a circuit, or with no target, the gun fires along your look. Electric, caster and launcher shots leave from your eye, and a mount shows nothing on the worn model.
+
+### Program host
+
+A **Module Program Host** in the chest holds one printed Punch Card (see [Controller](Controller.md)) whole in its program-card slot and needs a circuit in the module. The program runs on the wearer while the suit is powered. The circuit sets how fast it steps and how many cards the program may hold, as on a [Controller](Controller.md#memory-and-upgrades). A program that needs more than the circuit gives is refused. The module draws power and makes heat like any module. Program variables and delays are not kept across a relog; the program restarts when you log in.
+
+Write the card at the [Programmer](Programming.md); the editor's kind list has **Suit wearer** for these channels.
+
+Senses an Input card can read:
+
+- health, hunger and stamina, each as a share
+- the suit's heat (Tu) and charge (as a share)
+- falling speed
+- in water, on fire
+- from the last [Scan](#switches-and-casts): the number of hostiles and the nearest one's distance
+- the state of each of the suit's switches
+
+Actions a Switch card can drive:
+
+- each switch of the suit, on or off, if the suit can run it
+- the five cast keys. A signal turning on presses the key and fires whatever you have slotted there, a ring or bangle cast included, with every check a key press has (ready, rearm, stamina, charge). A held cast stays held while the signal stays on and is released when it turns off.
+
+Examples: Vent when the suit's heat passes a figure; fire a healing cast when health falls under a share; hold the Jet cast on a long fall; fire Scan every few seconds and switch Thermal mask on when a hostile is near.
 
 ### Parts of the pieces
 

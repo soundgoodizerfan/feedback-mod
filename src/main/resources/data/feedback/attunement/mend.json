@@ -464,6 +464,9 @@
     "module_mount": {
       "kind": "mend"
     },
+    "module_program": {
+      "kind": "mend"
+    },
     "objective_lens": {
       "kind": "mend"
     },
@@ -854,6 +857,9 @@
       "kind": "tithe"
     },
     "module_mount": {
+      "kind": "tithe"
+    },
+    "module_program": {
       "kind": "tithe"
     },
     "objective_lens": {
