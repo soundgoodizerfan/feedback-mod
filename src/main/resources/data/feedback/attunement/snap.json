@@ -167,6 +167,10 @@
       "kind": "hop",
       "flaw": 1
     },
+    "module_program": {
+      "kind": "hop",
+      "flaw": 1
+    },
     "thermo_wire": {
       "kind": "hop",
       "flaw": 1
@@ -377,6 +381,10 @@
       "flaw": 1
     },
     "module_mount": {
+      "kind": "coil",
+      "flaw": 1
+    },
+    "module_program": {
       "kind": "coil",
       "flaw": 1
     },

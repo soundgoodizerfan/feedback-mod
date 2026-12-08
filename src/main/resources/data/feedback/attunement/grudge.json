@@ -203,6 +203,10 @@
       "kind": "grudge",
       "flaw": 1
     },
+    "module_program": {
+      "kind": "grudge",
+      "flaw": 1
+    },
     "thermo_wire": {
       "kind": "grudge",
       "flaw": 1
@@ -419,6 +423,9 @@
       "kind": "calm"
     },
     "module_mount": {
+      "kind": "calm"
+    },
+    "module_program": {
       "kind": "calm"
     },
     "thermo_wire": {

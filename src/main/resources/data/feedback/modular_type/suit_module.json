@@ -10,6 +10,7 @@
       "suit.mask",
       "suit.dispenser",
       "suit.winch",
+      "suit.program",
       "suit.cost",
       "suit_wir_1",
       "mass"
@@ -52,6 +53,12 @@
         "mass"
       ],
       "G": [
+        "mass"
+      ],
+      "P": [
+        "suit.program"
+      ],
+      "Q": [
         "mass"
       ]
     }
@@ -584,6 +591,39 @@
       ],
       "litres": 0.1,
       "layer": 22
+    },
+    "P": {
+      "name": "module_program",
+      "forms": [
+        "module_program"
+      ],
+      "traits": [
+        "structural"
+      ],
+      "litres": 0.04,
+      "layer": 23,
+      "part": {
+        "item": "feedback:module_program",
+        "cells": 1,
+        "stock": [
+          "ingot",
+          "plate",
+          "rod"
+        ]
+      },
+      "params": {
+        "module": 10.0,
+        "electric": 0.6,
+        "needs_controller": 1.0
+      }
+    },
+    "Q": {
+      "name": "program_card",
+      "forms": [
+        "punch_card"
+      ],
+      "litres": 0.01,
+      "layer": 24
     }
   },
   "patterns": [

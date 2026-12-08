@@ -172,6 +172,9 @@
     "module_mount": {
       "kind": "worn_glow"
     },
+    "module_program": {
+      "kind": "worn_glow"
+    },
     "thermo_wire": {
       "kind": "worn_glow"
     },
@@ -391,6 +394,9 @@
       "kind": "worn_dim"
     },
     "module_mount": {
+      "kind": "worn_dim"
+    },
+    "module_program": {
       "kind": "worn_dim"
     },
     "thermo_wire": {

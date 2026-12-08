@@ -140,6 +140,9 @@
     "module_mount": {
       "kind": "unmoved"
     },
+    "module_program": {
+      "kind": "unmoved"
+    },
     "thermo_wire": {
       "kind": "unmoved"
     },
@@ -344,6 +347,10 @@
       "flaw": 1
     },
     "module_mount": {
+      "kind": "rewind",
+      "flaw": 1
+    },
+    "module_program": {
       "kind": "rewind",
       "flaw": 1
     },

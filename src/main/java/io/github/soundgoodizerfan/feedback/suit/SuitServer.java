@@ -82,6 +82,28 @@ public final class SuitServer {
         return true;
     }
 
+    /** Whether switch {@code a} is on for the wearer. */
+    static boolean switchOn(net.minecraft.world.entity.player.Player player, Ability a) {
+        Run r = RUNS.get(player.getUUID());
+        return r != null && (r.toggles & a.bit()) != 0;
+    }
+
+    /** The wearer's suit heat in Tu, 0 when it is not running. */
+    static float heatOf(net.minecraft.world.entity.player.Player player) {
+        Run r = RUNS.get(player.getUUID());
+        return r == null ? 0f : r.heat;
+    }
+
+    /** Sets switch {@code a} as a key on the diagnostic screen would, if the suit can run it (a program's actuator). */
+    static void setSwitch(ServerPlayer p, Ability a, boolean on) {
+        Run r = RUNS.get(p.getUUID());
+        if (r == null || !ExoSuit.of(p).can(a) || ((r.toggles & a.bit()) != 0) == on)
+            return;
+        r.toggles ^= a.bit();
+        flush(p.getItemBySlot(EquipmentSlot.CHEST), r);
+        r.fxSig = -1;
+    }
+
     /** Adds {@code tu} of heat to a wearer's suit (a mounted barrel's heat); nothing if the suit is not running. */
     static void addHeat(net.minecraft.world.entity.player.Player player, float tu) {
         Run r = RUNS.get(player.getUUID());
@@ -165,6 +187,10 @@ public final class SuitServer {
             r = run(p, rig);
         r.pas = rig.pas();
         SuitMounts.tick(p);
+        if (rig.mod() != null && rig.mod()[SuitModules.PROGRAM_FN] > 0f)
+            SuitPrograms.tick(p, rig.mod());
+        else
+            SuitPrograms.forget(p);
 
         CompoundTag bt = BatteryStack.state(ExoSuit.battery(chest));
         boolean ready = bt != null && BatteryStack.ready(bt);
@@ -626,6 +652,7 @@ public final class SuitServer {
         if (r.nv)
             dropNightSight(p);
         SuitMounts.forget(p.getUUID());
+        SuitPrograms.forget(p);
         RUNS.remove(p.getUUID());
         PacketDistributor.sendToPlayer(p, SuitSyncPayload.OFF);
     }

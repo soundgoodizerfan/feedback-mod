@@ -133,6 +133,9 @@
     "module_mount": {
       "kind": "echo_hit"
     },
+    "module_program": {
+      "kind": "echo_hit"
+    },
     "thermo_wire": {
       "kind": "echo_hit"
     },
@@ -307,6 +310,9 @@
       "kind": "lag_hit"
     },
     "module_mount": {
+      "kind": "lag_hit"
+    },
+    "module_program": {
       "kind": "lag_hit"
     },
     "thermo_wire": {

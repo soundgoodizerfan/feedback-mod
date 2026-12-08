@@ -158,6 +158,9 @@
     "module_mount": {
       "kind": "worn_lure"
     },
+    "module_program": {
+      "kind": "worn_lure"
+    },
     "thermo_wire": {
       "kind": "worn_lure"
     },
@@ -356,6 +359,9 @@
       "kind": "worn_scare"
     },
     "module_mount": {
+      "kind": "worn_scare"
+    },
+    "module_program": {
       "kind": "worn_scare"
     },
     "thermo_wire": {

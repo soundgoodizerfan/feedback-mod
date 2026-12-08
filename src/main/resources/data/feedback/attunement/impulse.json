@@ -202,6 +202,10 @@
       "kind": "reflect",
       "flaw": 1
     },
+    "module_program": {
+      "kind": "reflect",
+      "flaw": 1
+    },
     "thermo_wire": {
       "kind": "reflect",
       "flaw": 1
@@ -453,6 +457,9 @@
       "kind": "draw_in"
     },
     "module_mount": {
+      "kind": "draw_in"
+    },
+    "module_program": {
       "kind": "draw_in"
     },
     "thermo_wire": {

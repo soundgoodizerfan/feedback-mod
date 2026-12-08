@@ -97,6 +97,9 @@
     "module_mount": {
       "kind": "douse"
     },
+    "module_program": {
+      "kind": "douse"
+    },
     "die": {
       "kind": "douse"
     },
@@ -289,6 +292,10 @@
       "flaw": 1
     },
     "module_mount": {
+      "kind": "seal",
+      "flaw": 1
+    },
+    "module_program": {
       "kind": "seal",
       "flaw": 1
     },

@@ -48,6 +48,20 @@ public final class SuitScan {
     }
 
     private static final Map<UUID, Reading> SHARED = new HashMap<>();
+    /** Each wearer's last scan: hostile count and nearest distance (a program's senses). */
+    private static final Map<UUID, float[]> LAST = new HashMap<>();
+
+    /** Hostiles the wearer's last scan caught. */
+    static float lastHostile(net.minecraft.world.entity.player.Player p) {
+        float[] l = LAST.get(p.getUUID());
+        return l == null ? 0f : l[0];
+    }
+
+    /** Blocks to the nearest creature the wearer's last scan caught, 0 for none. */
+    static float lastNearest(net.minecraft.world.entity.player.Player p) {
+        float[] l = LAST.get(p.getUUID());
+        return l == null ? 0f : l[1];
+    }
 
     private SuitScan() {
     }
@@ -80,6 +94,7 @@ public final class SuitScan {
                 hostile++;
             nearest = Math.min(nearest, d);
         }
+        LAST.put(p.getUUID(), new float[] {hostile, nearest == Double.MAX_VALUE ? 0f : (float) nearest});
         level.playSound(null, p.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.7f, 1.8f);
         var pair = ExoSuit.state(p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST)).pair();
         if (pair.isPresent()) {

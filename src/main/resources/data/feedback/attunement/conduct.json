@@ -185,6 +185,10 @@
       "kind": "rod",
       "flaw": 1
     },
+    "module_program": {
+      "kind": "rod",
+      "flaw": 1
+    },
     "thermo_wire": {
       "kind": "rod",
       "flaw": 1
@@ -383,6 +387,10 @@
       "flaw": -1
     },
     "module_mount": {
+      "kind": "shed",
+      "flaw": -1
+    },
+    "module_program": {
       "kind": "shed",
       "flaw": -1
     },

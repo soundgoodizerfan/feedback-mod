@@ -183,6 +183,9 @@
     "module_mount": {
       "kind": "ignite_attacker"
     },
+    "module_program": {
+      "kind": "ignite_attacker"
+    },
     "thermo_wire": {
       "kind": "ignite_attacker"
     },
@@ -441,6 +444,9 @@
       "kind": "chill_attacker"
     },
     "module_mount": {
+      "kind": "chill_attacker"
+    },
+    "module_program": {
       "kind": "chill_attacker"
     },
     "ring_stone": {

@@ -121,6 +121,9 @@
     "module_mount": {
       "kind": "arc"
     },
+    "module_program": {
+      "kind": "arc"
+    },
     "thermo_wire": {
       "kind": "arc"
     },
@@ -283,6 +286,9 @@
       "kind": "stiffen"
     },
     "module_mount": {
+      "kind": "stiffen"
+    },
+    "module_program": {
       "kind": "stiffen"
     },
     "thermo_wire": {
