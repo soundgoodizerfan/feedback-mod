@@ -27,19 +27,19 @@ Four modular types, **Exo Helm**, **Exo Chest**, **Exo Legs** and **Exo Boots**,
 | Legs | Sleek, Plated, Angular, Strut, Stomper, Titan | none |
 | Boots | Sleek, Plated, Angular, Sealed Boot, Talon, Titan | Sealed Boot |
 
-Plated and Angular variants have a higher armor ceiling. Titan is the heaviest and best armored frame, with the highest armor ceiling of all and no seal; unpowered it is very slow, and servos and a battery are what move it. Sleek and Angular helms carry the **Hidden Eyes** trait: an enderman does not take your stare as one. Open frames such as Skullcap, Harness and Strut are light with less protection. Fishbowl has the best seal and no deflection.
+Plated and Angular variants have a higher armor ceiling. Titan is the heaviest and best armored frame, with the highest armor ceiling of all and no seal; unpowered it is very slow, and servos and a battery are what move it. The Titan frame looks like Fallout-style power armor: a helm with a V brow, goggle lenses, a round respirator, filters, side discs, a lamp and an antenna; a flat chest slab with big round pauldrons, twin tanks on the back and brown hoses down the chest; padding at the elbows and waist. Sleek and Angular helms carry the **Hidden Eyes** trait: an enderman does not take your stare as one. Open frames such as Skullcap, Harness and Strut are light with less protection. Fishbowl has the best seal and no deflection.
 
 ### Set names
 
-A piece that holds a matching upgrade module (see [Upgrade modules](#upgrade-modules)) takes its set's name in place of its variant name; a reactor chest with a Module Thruster reads **Arcjet Chest**. Without the module the piece keeps its variant name. The name changes nothing else.
+A piece that holds a matching upgrade module (see [Upgrade modules](#upgrade-modules)) takes its set's name in place of its variant name; a reactor chest with a Module Thruster reads **Stark Chest**. Without the module the piece keeps its variant name. The name changes nothing else. The Gapnaut's set has no legs name: legs keep their variant name.
 
 | Set | Helm | Chest | Legs | Boots | Module |
 | --- | --- | --- | --- | --- | --- |
-| Arcjet | Sleek | Reactor | Sleek | Sleek | Module Thruster |
-| Guardian | Visored | Plated | Plated | Plated | Module Plating |
-| Vanguard | Angular | Angular | Angular | Angular | Module Actuator |
-| Void | Fishbowl | Hardshell | none | Sealed Boot | Module Filter |
-| Bastion | Titan | Titan | Titan | Titan | Module Actuator |
+| Stark | Sleek | Reactor | Sleek | Sleek | Module Thruster |
+| Marine | Visored | Plated | Plated | Plated | Module Plating |
+| Mecha | Angular | Angular | Angular | Angular | Module Actuator |
+| Gapnaut's | Fishbowl | Hardshell | none | Sealed Boot | Module Filter |
+| Brotherhood | Titan | Titan | Titan | Titan | Module Actuator |
 
 ### Frame traits
 
@@ -67,6 +67,8 @@ A helm or chest frame can carry a **filter cartridge** or an **air cylinder**, t
 ### Worn look
 
 The dark cubes of the suit take the underlayer's color. Glass parts (the visor, the dome, the eyes) are see-through, in the Blueprint Table preview as well. The helm's glass takes the color of the fitted pane's material (glass is pale blue); with no pane it is pale blue.
+
+The Plated frames are drawn as a grey vented helmet with a wide visor and a mouth grille, a bulging chest plate, round shoulder pads, bare arms, a belt, trousers in the plate color with big round knee pads in the accent color, and tall boots with two strap plates on the shin. The arms are not armored; the suit's color shows through there.
 
 ## The battery
 
