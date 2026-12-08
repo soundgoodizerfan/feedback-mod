@@ -32,7 +32,6 @@
         14
        ],
        "tone": 1.05,
-       "accent": "rim",
        "surface": "plate",
        "hand": "x_exo_titan_forearm_r_0",
        "grow": 0.0,
@@ -54,8 +53,8 @@
         7
        ],
        "uv": [
-        0,
-        25
+        36,
+        14
        ],
        "tone": 1.1,
        "accent": "all",

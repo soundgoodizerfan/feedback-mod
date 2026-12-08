@@ -31,7 +31,6 @@
         0,
         0
        ],
-       "accent": "hem",
        "surface": "plate",
        "hand": "x_exo_titan_shell_0",
        "grow": 0.0,
@@ -57,7 +56,6 @@
         0
        ],
        "tone": 1.05,
-       "accent": "rim",
        "surface": "plate",
        "hand": "x_exo_titan_shell_1",
        "grow": 0.0,
