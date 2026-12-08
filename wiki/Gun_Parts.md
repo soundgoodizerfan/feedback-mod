@@ -52,6 +52,8 @@ The turned grip is a blank. A gun takes it as a **Gun Grip**, shaped at a bench 
 | **Finger-groove** | 2 | x1.2 |
 | **Palm-swell** | 4 | x1.4 |
 
+A fifth shape, the **Mount Grip**, is a lug with no hand in it. A [gun, electric gun, launcher or caster](Exosuit.md#gun-mounts) built with it cannot be fired by hand; it goes whole into a Gun Mount module of an exosuit.
+
 ## The stock
 
 A stock is made at a bench from a plate (any metal, polymer or organic material that comes as one) or from planks, in one of three shapes: **fixed**, **skeleton** or **folding**. It takes the kick into your shoulder while you are crouched and still, so the gun kicks less and groups tighter ([Guns](Guns.md#frames-barrels-traits-and-names)). It is optional, and fits any frame.

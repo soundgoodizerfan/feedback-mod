@@ -133,6 +133,9 @@
     "module_winch": {
       "kind": "worn_reserve"
     },
+    "module_mount": {
+      "kind": "worn_reserve"
+    },
     "thermo_wire": {
       "kind": "worn_reserve"
     },
@@ -307,6 +310,9 @@
       "kind": "worn_famine"
     },
     "module_winch": {
+      "kind": "worn_famine"
+    },
+    "module_mount": {
       "kind": "worn_famine"
     },
     "thermo_wire": {

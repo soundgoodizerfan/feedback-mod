@@ -155,6 +155,9 @@
     "module_winch": {
       "kind": "worn_ring"
     },
+    "module_mount": {
+      "kind": "worn_ring"
+    },
     "thermo_wire": {
       "kind": "worn_ring"
     },
@@ -347,6 +350,9 @@
       "kind": "worn_hush"
     },
     "module_winch": {
+      "kind": "worn_hush"
+    },
+    "module_mount": {
       "kind": "worn_hush"
     },
     "thermo_wire": {

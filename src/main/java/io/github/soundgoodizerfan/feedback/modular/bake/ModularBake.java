@@ -717,6 +717,16 @@ public final class ModularBake {
             float st = (line == null ? m : line).mechanical().yieldStrength().map(s -> s.value()).orElse(ModularTuning.GRAPPLE_FALLBACK_ST);
             out.put(Fig.SUIT_XTR_1, clamp(st * ModularTuning.GRAPPLE_RATING_PER_ST / ModularTuning.SUIT_LINE_REFERENCE, 0.2f, 1.5f));
         }
+        // a gun mount: which mount kind it is (its second figure), and the gun it holds must fit that kind by its receiver
+        if (module == io.github.soundgoodizerfan.feedback.suit.SuitModules.MOUNT) {
+            int kind = io.github.soundgoodizerfan.feedback.suit.SuitMounts.kindOf(mech.variant());
+            out.put(Fig.SUIT_XTR_1, (float) kind);
+            for (Part p : design.parts())
+                if (type.roles().get(p.role()).name().equals("mounted_gun") && !p.sub().isEmpty()
+                        && (!io.github.soundgoodizerfan.feedback.suit.SuitMounts.fits(kind, io.github.soundgoodizerfan.feedback.suit.SuitMounts.receiver(p.sub()))
+                        || io.github.soundgoodizerfan.feedback.suit.SuitMounts.beamOnly(kind) && !io.github.soundgoodizerfan.feedback.suit.SuitMounts.electric(p.sub())))
+                    return Optional.empty();
+        }
         return Optional.of(out);
     }
 
@@ -1217,8 +1227,14 @@ public final class ModularBake {
                     total += m;
                     if (p.role().equals(ModularGlove.PLATE))
                         plateMass += m;
+                    // an exo glove holds suit modules in its upgrade roles
+                    if (by.get(p.role()) != null)
+                        suitFitting(f, type, type.roles().get(p.role()), p, by.get(p.role()));
                 }
                 f.put(Fig.MASS, total);
+                long slots = type.roles().values().stream().filter(r -> r.name().startsWith("upgrade")).count();
+                if (slots > 0)
+                    f.put(Fig.SUIT_SLOTS, (float) slots);
                 // The metacarpal plate does it all; a bare glove has none. Hard and dense both hit harder: a light hard plate or a heavy soft one is half as good.
                 Material plate = by.get(ModularGlove.PLATE);
                 if (plate != null) {

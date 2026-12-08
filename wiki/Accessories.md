@@ -498,6 +498,8 @@ Worn in the hands slot, the body keeps warm work and weak shocks off the hand, a
 
 The body comes in four shapes. The **standard** body is the base. The **short** body is cut shorter and lets a little more heat through. The **cuffed** body has a long cuff and keeps the most heat off the hand. The **fingerless** body gives finer touch and lets twice the heat reach the hand.
 
+A glove has two upgrade slots for [suit modules](Exosuit.md#upgrade-modules), such as a palm [gun mount](Exosuit.md#gun-mounts).
+
 An optional **cuff** (plate or sheet stock, mounted on the body's wrist) adds armor and weight and does not strike. An optional **accent** (nugget, ingot or gem) changes only how the glove looks.
 
 A **metacarpal plate** (shaped from ingot or plate stock, laid over the back of the hand) turns the glove into a fighting glove. By its hardness and density it:

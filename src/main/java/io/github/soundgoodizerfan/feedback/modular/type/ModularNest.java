@@ -27,7 +27,7 @@ public final class ModularNest {
     }
 
     /** The forms of components a role reads the state of, as against a finished modular item held for what it is. */
-    public static final java.util.Set<String> COMPONENT_FORMS = java.util.Set.of("circuit", "power_cell", "motor", "spell_core");
+    public static final java.util.Set<String> COMPONENT_FORMS = java.util.Set.of("circuit", "power_cell", "motor", "spell_core", "mounted_gun");
 
     /** The nest form of {@code stack}, or empty if it is not a finished item that can be held. */
     public static String form(ItemStack stack) {
@@ -43,7 +43,9 @@ public final class ModularNest {
         if (design == null)
             return "";
         ModularType type = ModularTypes.known(design.type());
-        return type == null ? "" : type.family().nestForm();
+        String form = type == null ? "" : type.family().nestForm();
+        // a gun is held only if it was built for a mount
+        return form.equals("mounted_gun") && !io.github.soundgoodizerfan.feedback.suit.SuitMounts.gripped(stack) ? "" : form;
     }
 
     public static boolean holdable(ItemStack stack) {

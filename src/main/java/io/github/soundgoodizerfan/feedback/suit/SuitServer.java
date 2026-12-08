@@ -82,6 +82,13 @@ public final class SuitServer {
         return true;
     }
 
+    /** Adds {@code tu} of heat to a wearer's suit (a mounted barrel's heat); nothing if the suit is not running. */
+    static void addHeat(net.minecraft.world.entity.player.Player player, float tu) {
+        Run r = RUNS.get(player.getUUID());
+        if (r != null)
+            r.heat += tu;
+    }
+
     static float carryFactor(net.minecraft.world.entity.player.Player player) {
         Run r = RUNS.get(player.getUUID());
         return r == null ? 1f : r.carry;
@@ -157,6 +164,7 @@ public final class SuitServer {
         if (r == null)
             r = run(p, rig);
         r.pas = rig.pas();
+        SuitMounts.tick(p);
 
         CompoundTag bt = BatteryStack.state(ExoSuit.battery(chest));
         boolean ready = bt != null && BatteryStack.ready(bt);
@@ -353,6 +361,10 @@ public final class SuitServer {
             }
             case REEL -> {
                 return startReel(p, r, m);
+            }
+            case VOLLEY, RIPPLE -> {
+                if (!SuitMounts.fire(p, c == SuitCast.RIPPLE, m))
+                    return false;
             }
             case HEAL -> {
                 // the dispenser doses what the pack holds: no bottle, nothing fires and nothing is spent
@@ -613,6 +625,7 @@ public final class SuitServer {
         flush(p.getItemBySlot(EquipmentSlot.CHEST), r);
         if (r.nv)
             dropNightSight(p);
+        SuitMounts.forget(p.getUUID());
         RUNS.remove(p.getUUID());
         PacketDistributor.sendToPlayer(p, SuitSyncPayload.OFF);
     }

@@ -187,6 +187,10 @@
       "kind": "deflect",
       "flaw": 1
     },
+    "module_mount": {
+      "kind": "deflect",
+      "flaw": 1
+    },
     "thermo_wire": {
       "kind": "deflect",
       "flaw": 1
@@ -375,6 +379,9 @@
       "kind": "catch"
     },
     "module_winch": {
+      "kind": "catch"
+    },
+    "module_mount": {
       "kind": "catch"
     },
     "thermo_wire": {

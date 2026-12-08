@@ -15,7 +15,7 @@ import net.minecraft.resources.ResourceLocation;
  * technique. A {@link #held} cast is worked for as long as its key is down.
  */
 public enum SuitCast {
-    SCAN, RAM, DASH, JET, BURST, EMP, VENT, HEAL, REEL;
+    SCAN, RAM, DASH, JET, BURST, EMP, VENT, HEAL, REEL, VOLLEY, RIPPLE;
 
     public static final String PREFIX = "suit_";
 

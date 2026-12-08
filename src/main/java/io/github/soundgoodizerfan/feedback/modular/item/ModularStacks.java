@@ -433,6 +433,14 @@ public final class ModularStacks {
             default -> { }
         }
         stack.set(DataComponents.ATTRIBUTE_MODIFIERS, attrs.build());
+        if (type.family() == ModularType.Family.GLOVE && f.get(ModularFigures.Fig.SUIT_SLOTS) > 0f) {
+            // an exo glove grants the casts its modules give (the palm mount's volley and ripple)
+            List<ResourceLocation> suit = broken ? List.of() : io.github.soundgoodizerfan.feedback.suit.SuitCasts.glove(f);
+            if (suit.isEmpty())
+                stack.remove(FDataComponents.GRANTS.get());
+            else
+                stack.set(FDataComponents.GRANTS.get(), suit);
+        }
         if (type.family() == ModularType.Family.ARMOUR) {
             // an exo piece grants the casts its modules give, while whole
             List<ResourceLocation> suit = broken ? List.of() : io.github.soundgoodizerfan.feedback.suit.SuitCasts.grantsOf(f, type.slot().equipment());

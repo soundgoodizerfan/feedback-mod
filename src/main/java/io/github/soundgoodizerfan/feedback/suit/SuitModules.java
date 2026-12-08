@@ -44,9 +44,9 @@ public final class SuitModules {
     }
 
     // --- mechanisms: what a module holds (the figure a baked slot carries) ---------------------------
-    public static final int OPTIC = 1, ACTUATOR = 2, THRUSTER = 3, COIL = 4, HEATPUMP = 5, MASK = 6, DISPENSER = 7, WINCH = 8;
+    public static final int OPTIC = 1, ACTUATOR = 2, THRUSTER = 3, COIL = 4, HEATPUMP = 5, MASK = 6, DISPENSER = 7, WINCH = 8, MOUNT = 9;
     /** Mechanism ids are 1-based; index 0 is none. The name is also the lang key suffix. */
-    private static final String[] KEYS = {"", "optic", "actuator", "thruster", "coil", "heatpump", "mask", "dispenser", "winch"};
+    private static final String[] KEYS = {"", "optic", "actuator", "thruster", "coil", "heatpump", "mask", "dispenser", "winch", "mount"};
 
     /** The name key of mechanism {@code id} (translate {@code modular.feedback.variant.<key>}), or empty for none. */
     public static String key(int id) {
@@ -54,12 +54,12 @@ public final class SuitModules {
     }
 
     // --- pieces ---------------------------------------------------------------------------------------
-    public static final int HEAD = 0, CHEST = 1, LEGS = 2, FEET = 3;
+    public static final int HEAD = 0, CHEST = 1, LEGS = 2, FEET = 3, HANDS = 4;
 
     // --- functions: what a mechanism does on a piece ---------------------------------------------------
-    public static final int LENS = 1, STRENGTH = 2, STRIDE = 3, DASH = 4, JET = 5, MAGNET = 6, MAGBOOT = 7, PUMP = 8, CLOAK = 9, DOSE = 10, REEL = 11;
+    public static final int LENS = 1, STRENGTH = 2, STRIDE = 3, DASH = 4, JET = 5, MAGNET = 6, MAGBOOT = 7, PUMP = 8, CLOAK = 9, DOSE = 10, REEL = 11, MOUNT_FN = 12;
     /** Functions are 1-based; a module array holds each function's power at {@code [f]} and the rest in blocks of {@link #COUNT}. */
-    public static final int COUNT = 12;
+    public static final int COUNT = 13;
     /** A module array's length: five blocks of figures, then the held circuit's gain, noise and heater. */
     static final int SLOTS = 5 * COUNT + 3;
     private static final int GAIN = 5 * COUNT, NOISE = 5 * COUNT + 1, HEATER = 5 * COUNT + 2;
@@ -75,13 +75,14 @@ public final class SuitModules {
             case MASK -> piece == CHEST ? CLOAK : 0;
             case DISPENSER -> piece == CHEST ? DOSE : 0;
             case WINCH -> piece == CHEST ? REEL : 0;
+            case MOUNT -> piece == CHEST || piece == LEGS || piece == HANDS ? MOUNT_FN : 0;
             default -> 0;
         };
     }
 
     /** Whether a function adds up inside one piece (a force); the others take the best (a sense) or just count (a cast's charge). */
     private static boolean force(int f) {
-        return f == STRENGTH || f == STRIDE || f == DASH || f == JET || f == MAGNET || f == MAGBOOT || f == PUMP || f == DOSE || f == REEL;
+        return f == STRENGTH || f == STRIDE || f == DASH || f == JET || f == MAGNET || f == MAGBOOT || f == PUMP || f == DOSE || f == REEL || f == MOUNT_FN;
     }
 
     /** Adds one held module's figures to module array {@code m}: forces add (the axis weighted by power), senses take the best, every one counts. */
@@ -160,6 +161,11 @@ public final class SuitModules {
     static float reachGain(float[] m) {
         float g = m == null ? 0f : m[GAIN];
         return 1f + SuitTuning.CIRCUIT_REACH * g / (g + 1f);
+    }
+
+    /** Whether a live circuit is held in the module array. */
+    static boolean hasCircuit(float[] m) {
+        return m != null && (m[GAIN] > 0f || m[NOISE] > 0f || m[HEATER] > 0f);
     }
 
     /** The held circuit's noise, 0 to 1. */
@@ -246,6 +252,7 @@ public final class SuitModules {
             case PUMP -> SuitCast.VENT.bit();
             case DOSE -> SuitCast.HEAL.bit();
             case REEL -> SuitCast.REEL.bit();
+            case MOUNT_FN -> SuitCast.VOLLEY.bit() | SuitCast.RIPPLE.bit();
             default -> 0;
         };
     }
@@ -273,6 +280,7 @@ public final class SuitModules {
             case VENT -> PUMP;
             case HEAL -> DOSE;
             case REEL -> REEL;
+            case VOLLEY, RIPPLE -> MOUNT_FN;
         };
     }
 

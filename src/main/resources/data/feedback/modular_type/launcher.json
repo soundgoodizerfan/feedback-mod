@@ -38,6 +38,9 @@
       "P": [
         "velocity",
         "mass"
+      ],
+      "G": [
+        "mass"
       ]
     }
   },
@@ -58,7 +61,9 @@
       "forms": [
         "spring_gun_barrel"
       ],
-      "traits": ["load_bearing"],
+      "traits": [
+        "load_bearing"
+      ],
       "litres": 0.1,
       "layer": 0,
       "axes": {
@@ -124,7 +129,9 @@
       "forms": [
         "spring_gun_receiver"
       ],
-      "traits": ["load_bearing"],
+      "traits": [
+        "load_bearing"
+      ],
       "litres": 0.1,
       "layer": 1,
       "part": {
@@ -149,7 +156,9 @@
         "rod",
         "ingot"
       ],
-      "traits": ["load_bearing"],
+      "traits": [
+        "load_bearing"
+      ],
       "litres": 0.01,
       "layer": 2
     },
@@ -206,7 +215,72 @@
       "layer": 4,
       "mount": "receiver"
     },
-    "x": {"name": "spell_core", "forms": ["spell_core"], "litres": 0.05, "layer": 5, "mount": "receiver"}
+    "x": {
+      "name": "spell_core",
+      "forms": [
+        "spell_core"
+      ],
+      "litres": 0.05,
+      "layer": 5,
+      "mount": "receiver"
+    },
+    "G": {
+      "name": "grip",
+      "class": "mount",
+      "forms": [
+        "gun_grip"
+      ],
+      "traits": [
+        "structural"
+      ],
+      "litres": 0.12,
+      "layer": 9,
+      "part": {
+        "item": "feedback:gun_grip",
+        "cells": 1,
+        "stock": [
+          "grip"
+        ],
+        "base": "straight",
+        "variants": [
+          {
+            "name": "straight",
+            "params": {
+              "friction_mult": 1.0
+            }
+          },
+          {
+            "name": "pistol_grip",
+            "cells": 2,
+            "params": {
+              "friction_mult": 1.1
+            }
+          },
+          {
+            "name": "finger_groove",
+            "cells": 2,
+            "params": {
+              "friction_mult": 1.2
+            }
+          },
+          {
+            "name": "palm_swell",
+            "cells": 4,
+            "params": {
+              "friction_mult": 1.4
+            }
+          },
+          {
+            "name": "mount",
+            "cells": 3,
+            "params": {
+              "friction_mult": 0.9,
+              "mount": 1
+            }
+          }
+        ]
+      }
+    }
   },
   "patterns": [
     [

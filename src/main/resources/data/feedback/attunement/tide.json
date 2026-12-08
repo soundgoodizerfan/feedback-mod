@@ -94,6 +94,9 @@
     "module_winch": {
       "kind": "douse"
     },
+    "module_mount": {
+      "kind": "douse"
+    },
     "die": {
       "kind": "douse"
     },
@@ -282,6 +285,10 @@
       "flaw": 1
     },
     "module_winch": {
+      "kind": "seal",
+      "flaw": 1
+    },
+    "module_mount": {
       "kind": "seal",
       "flaw": 1
     },
