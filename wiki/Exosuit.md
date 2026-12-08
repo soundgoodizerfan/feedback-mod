@@ -27,7 +27,7 @@ Four modular types, **Exo Helm**, **Exo Chest**, **Exo Legs** and **Exo Boots**,
 | Legs | Sleek, Plated, Angular, Strut, Stomper, Titan | none |
 | Boots | Sleek, Plated, Angular, Sealed Boot, Talon, Titan | Sealed Boot |
 
-Plated and Angular variants have a higher armor ceiling. Titan is the heaviest and best armored frame, with the highest armor ceiling of all and no seal; unpowered it is very slow, and servos and a battery are what move it. The Titan frame looks like Fallout-style power armor: a helm with a V brow, goggle lenses, a round respirator, filters, side discs, a lamp and an antenna; a flat chest slab with big round pauldrons, twin tanks on the back and brown hoses down the chest; padding at the elbows and waist. Sleek and Angular helms carry the **Hidden Eyes** trait: an enderman does not take your stare as one. Open frames such as Skullcap, Harness and Strut are light with less protection. Fishbowl has the best seal and no deflection.
+Plated and Angular variants have a higher armor ceiling. Titan is the heaviest and best armored frame, with the highest armor ceiling of all and no seal; unpowered it is very slow, and servos and a battery are what move it. The Titan frame looks like Fallout-style power armor: a helm with a V brow, goggle lenses, a round respirator, filters, side discs, a lamp and an antenna; a flat chest slab with big round pauldrons, twin tanks on the back and a breathing hose on each side running from the back of the helm over the shoulder to the top of a tank (the trim color with a Trim Plate, otherwise the underlayer color); padding at the elbows and waist. Sleek and Angular helms carry the **Hidden Eyes** trait: an enderman does not take your stare as one. Open frames such as Skullcap, Harness and Strut are light with less protection. Fishbowl has the best seal and no deflection.
 
 ### Set names
 
@@ -44,6 +44,7 @@ A piece that holds a matching upgrade module (see [Upgrade modules](#upgrade-mod
 ### Frame traits
 
 - **Reactor** chest: the battery bay also seats a Nether Star, see [The battery](#the-battery).
+- The **Reactor** chest's glowing core is glass tinted by the material of the part in the battery bay; without a battery bay it is plain pale glass.
 - **Stomper** legs and **Sabatons** carry **Trample**: a landing from 3 or more blocks slams every creature within 1.5 blocks, throws a shockwave and halves the fall damage you take. Worn together they land one slam.
 - **Strut** legs carry **Stride**: you walk 10% faster and step up 0.4 blocks higher while they are worn.
 - **Talon** boots carry **Talons**: the grip of hobnails on ice, with audible claws. Sneaking against a wall in the air holds you there and stops the fall; pushing forward then climbs at about 2.4 blocks a second. A powered suit pays for the hold from its battery; with the suit off or unpowered, holding on wears the claws by 1 point a second.
@@ -66,9 +67,9 @@ A helm or chest frame can carry a **filter cartridge** or an **air cylinder**, t
 
 ### Worn look
 
-The dark cubes of the suit take the underlayer's color. Glass parts (the visor, the dome, the eyes) are see-through, in the Blueprint Table preview as well. The helm's glass takes the color of the fitted pane's material (glass is pale blue); with no pane it is pale blue.
+The dark cubes of the suit take the underlayer's color. Exo chests and their undersuit sleeves end at the wrist and leave the hand bare for a [glove](Accessories.md#glove). A worn [bracer](Accessories.md#bracer) with its Curios visibility on hides the chest's vambraces so the bracer shows. Glass parts (the visor, the dome, the eyes) are see-through, in the Blueprint Table preview as well. The helm's glass takes the color of the fitted pane's material (glass is pale blue); with no pane it is pale blue.
 
-An optional **accent** on any of the four frames is a [Trim Plate](Trim_Plate.md). Each pattern has a powered-frame reading. On the Sleek helm the trim is a faceplate with a different design per pattern, and on the Titan frame it is a paint job on the pauldrons, forearms, thighs and helm crown.
+An optional **accent** on any of the four frames is a [Trim Plate](Trim_Plate.md). Each pattern has a powered-frame reading. On the Sleek helm the trim is a faceplate with a different design per pattern, and on the Titan frame it is a paint job on the pauldrons, vambraces, thighs and helm crown, and a badge on the breastplate.
 
 The Plated frames are drawn as a grey vented helmet with a wide visor and a mouth grille, a bulging chest plate, round shoulder pads, bare arms, a belt, trousers in the plate color with big round knee pads in the accent color, and tall boots with two strap plates on the shin. The arms are not armored; the suit's color shows through there.
 

@@ -18,14 +18,14 @@
      "cubes": [
       {
        "origin": [
-        3.42,
-        11.67,
-        -2.58
+        3.46,
+        14.11,
+        -2.54
        ],
        "size": [
-        5.16,
-        12.66,
-        5.16
+        5.08,
+        10.08,
+        5.08
        ],
        "uv": [
         22,
@@ -35,10 +35,10 @@
        "surface": "suit",
        "hand": "x_exo_suit_chest_hardshell_arm_r_0",
        "mirror": true,
-       "grow": 0.08,
+       "grow": 0.04,
        "texels": [
         4,
-        10,
+        8,
         4
        ]
       }

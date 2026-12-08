@@ -3,7 +3,7 @@
  "minecraft:geometry": [
   {
    "description": {
-    "identifier": "geometry.feedback.exo_titan_hose",
+    "identifier": "geometry.feedback.exo_suit_titan_hose",
     "texture_width": 64,
     "texture_height": 64
    },
@@ -18,13 +18,13 @@
      "cubes": [
       {
        "origin": [
-        -6.5,
-        17.5,
-        -4.9
+        -10.0,
+        21.5,
+        4.7
        ],
        "size": [
-        6.25,
-        8.75,
+        7.5,
+        7.5,
         0.15
        ],
        "uv": [
@@ -32,35 +32,35 @@
         14
        ],
        "accent": "all",
-       "hand": "x_exo_titan_hose_0",
+       "hand": "x_exo_suit_titan_hose_0",
        "grow": 0.0,
        "texels": [
-        5,
-        7,
+        6,
+        6,
         1
        ]
       },
       {
        "origin": [
-        0.25,
-        17.5,
-        -4.9
+        2.5,
+        21.5,
+        4.7
        ],
        "size": [
-        6.25,
-        8.75,
+        7.5,
+        7.5,
         0.15
        ],
        "uv": [
-        52,
-        14
+        0,
+        24
        ],
        "accent": "all",
-       "hand": "x_exo_titan_hose_1",
+       "hand": "x_exo_suit_titan_hose_1",
        "grow": 0.0,
        "texels": [
-        5,
-        7,
+        6,
+        6,
         1
        ]
       }
