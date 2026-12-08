@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-06T19:51:54.773754185	Thaumaturge aspects
+// 1.21.1	2026-12-08T08:04:05.197168528	Thaumaturge aspects
 4bf3981e339cb74711b96015edef37e03114f8ff data/feedback/aspect_floors.json
 264b5c737cee3a8ae16eefd028f71b89460ebd76 data/thaumaturge/data_maps/entity_type/entity_aspects.json
-eb394d6b950daa4e289c6d7a87efbda5722dc15f data/thaumaturge/data_maps/item/base_aspects.json
+dfcedaf8066054f7e46242e3f5d98b3de2835489 data/thaumaturge/data_maps/item/base_aspects.json

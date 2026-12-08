@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-06T19:51:54.775744779	Tags for minecraft:item mod id feedback
+// 1.21.1	2026-12-08T08:04:05.197419392	Tags for minecraft:item mod id feedback
 3073a61ba898ee96262dfccbc399f1d5818039eb data/c/tags/item/birdshots/alnico.json
 574ad0a0f2ff288ea1128b7267ecde3cdd2af387 data/c/tags/item/birdshots/aluminium.json
 3b858b2b1f82950d60df7edc28f511d16bcaa4d0 data/c/tags/item/birdshots/aluminium_foam.json
@@ -2004,6 +2004,9 @@ db2ccb5ea484badeaf505325691949c595cacbaf data/c/tags/item/dusts/woods_metal.json
 4a6fcfe58b83778aa955d476ff538d5d463f8f58 data/c/tags/item/dusts/zanite.json
 0750408f26707b9116100a7883df13e9fb07c8db data/c/tags/item/dusts/zinc.json
 a6a915c86e8e60dcf986272f374d6259d696b6df data/c/tags/item/fibres/aramid.json
+94b11fcf919a48d10e073b38bc8e1a10969871f7 data/c/tags/item/fibres/basalt_fibre.json
+6a0a2775610af5fd724084f7095680b6c35670f1 data/c/tags/item/fibres/carbon_fibre.json
+59625c4871e7359c066e6da7e72f28187e958273 data/c/tags/item/fibres/fibreglass.json
 982e4e680528e2a36cbbb6408c5c6225b0035472 data/c/tags/item/fibres/natural_rubber.json
 aea2df15c88dfe4dfc97004fa781a198474b9597 data/c/tags/item/fibres/optical_glass.json
 11ea99c7343d68e9a55f1d1995c55e75baadcd01 data/c/tags/item/fibres/polyester.json
@@ -2012,6 +2015,7 @@ aea2df15c88dfe4dfc97004fa781a198474b9597 data/c/tags/item/fibres/optical_glass.j
 1897efa50408eb390e6501c2354ca8e1934062d4 data/c/tags/item/fibres/polytetrafluoroethylene.json
 0fd3aad25f05c9a594662f990a1dcda4c77d5758 data/c/tags/item/fibres/pvc.json
 51596f855832367940a840786f9b887d795953aa data/c/tags/item/fibres/quartz_glass.json
+0d9e0e2fa17caf1c41b92a7aa7c3432e75730ce1 data/c/tags/item/fibres/resonarium.json
 db2b550e03847262deb6f79d2c816c9e9be52c0d data/c/tags/item/fibres/silica_glass.json
 c4fa7f55912d0e8a3c497d85c4302695d1bfb714 data/c/tags/item/fibres/synthetic_rubber.json
 7f3119ced650fc0a8bc33aa7bbe59e4b0bad6efd data/c/tags/item/fine_wires/alnico.json
