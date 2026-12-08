@@ -361,13 +361,21 @@ public final class GearModels {
         Gear gear = of(stack);
         if (gear == null)
             return null;
+        ResourceLocation out;
         if (layer.contains("/" + FModular.ARMOUR_ACCENT_SHEET_LAYER + "_"))
-            return GearGeo.accent(gear.sheet(), gear.pattern);
-        if (layer.contains("/" + FModular.ARMOUR_ACCENT_LAYER + "_"))
-            return GearGeo.accent(gear.shell, gear.pattern);
-        if (layer.contains("/" + FModular.ARMOUR_SHEET_LAYER + "_"))
-            return gear.sheet();
-        return layer.contains("/" + FModular.ARMOUR_SHELL_LAYER + "_layer_") ? gear.shell : null;
+            out = GearGeo.accent(gear.sheet(), gear.pattern);
+        else if (layer.contains("/" + FModular.ARMOUR_ACCENT_LAYER + "_"))
+            out = GearGeo.accent(gear.shell, gear.pattern);
+        else if (layer.contains("/" + FModular.ARMOUR_SHEET_LAYER + "_"))
+            out = gear.sheet();
+        else
+            out = layer.contains("/" + FModular.ARMOUR_SHELL_LAYER + "_layer_") ? gear.shell : null;
+        // debug (trim lost on a helmet worn with a chestplate): which texture each piece's layer drew from
+        String line = (stack.getItem() instanceof ArmorItem a ? a.getEquipmentSlot().getName() : "?") + " " + layer + " -> " + out
+                + " pass=" + gear.pass + " accent=" + Integer.toHexString(gear.accent) + " pattern=" + gear.pattern + " shell=" + gear.shell;
+        if (logged.size() < 400 && logged.add(line))
+            Feedback.LOGGER.info("Worn layer: {}", line);
+        return out;
     }
 
     private static Gear of(ItemStack stack) {
@@ -400,6 +408,11 @@ public final class GearModels {
             };
             // A tint of 0 skips the layer, so the passes after a skipped last layer cover everything.
             gear.pass = colour == 0 ? EVERY_CUBE : layerIdx;
+            // debug (trim lost on a helmet worn with a chestplate): each piece's layer tints, 0 skips the layer
+            String line = (stack.getItem() instanceof ArmorItem a ? a.getEquipmentSlot().getName() : "?") + " layer " + layerIdx + " tint=" + Integer.toHexString(colour)
+                    + " bare=" + gear.bare + " shell=" + gear.shell + " sheet=" + gear.sheet();
+            if (logged.size() < 400 && logged.add(line))
+                Feedback.LOGGER.info("Worn tint: {}", line);
             return colour;
         }
 
