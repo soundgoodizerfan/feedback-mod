@@ -35,7 +35,9 @@
       "forms": [
         "circlet_band"
       ],
-      "traits": ["structural"],
+      "traits": [
+        "structural"
+      ],
       "litres": 0.05,
       "layer": 0,
       "part": {
@@ -78,7 +80,10 @@
           "default": 3,
           "step": 1,
           "scales": true,
-          "variants": ["tiara", "pointed_crown"]
+          "variants": [
+            "tiara",
+            "pointed_crown"
+          ]
         },
         "points": {
           "min": 3,
@@ -87,7 +92,9 @@
           "default": 5,
           "step": 1,
           "scales": false,
-          "variants": ["pointed_crown"]
+          "variants": [
+            "pointed_crown"
+          ]
         }
       }
     },
@@ -96,7 +103,9 @@
       "forms": [
         "@gem"
       ],
-      "traits": ["stone_setting"],
+      "traits": [
+        "stone_setting"
+      ],
       "litres": 0.01,
       "layer": 1,
       "axes": {
@@ -113,14 +122,97 @@
     "A": {
       "name": "circlet_accent",
       "forms": [
-        "@cord",
-        "@skin",
-        "nugget",
-        "ingot"
+        "armour_trim"
       ],
-      "traits": ["trim"],
+      "traits": [
+        "trim"
+      ],
       "litres": 0.006,
-      "layer": 2
+      "layer": 2,
+      "part": {
+        "item": "feedback:armour_trim",
+        "cells": 1,
+        "stock": [
+          "@cord",
+          "@skin",
+          "nugget",
+          "ingot"
+        ],
+        "variants": [
+          {
+            "name": "sentry",
+            "cells": 1.5
+          },
+          {
+            "name": "dune",
+            "cells": 1.75
+          },
+          {
+            "name": "coast",
+            "cells": 1.25
+          },
+          {
+            "name": "wild",
+            "cells": 1.5
+          },
+          {
+            "name": "ward",
+            "cells": 1.25
+          },
+          {
+            "name": "eye",
+            "cells": 1.75
+          },
+          {
+            "name": "vex",
+            "cells": 1.5
+          },
+          {
+            "name": "tide",
+            "cells": 1.75
+          },
+          {
+            "name": "snout",
+            "cells": 1.5
+          },
+          {
+            "name": "rib",
+            "cells": 1.25
+          },
+          {
+            "name": "spire",
+            "cells": 1.25
+          },
+          {
+            "name": "wayfinder",
+            "cells": 1.5
+          },
+          {
+            "name": "shaper",
+            "cells": 1.25
+          },
+          {
+            "name": "silence",
+            "cells": 2.25
+          },
+          {
+            "name": "raiser",
+            "cells": 1.25
+          },
+          {
+            "name": "host",
+            "cells": 1.25
+          },
+          {
+            "name": "flow",
+            "cells": 1.5
+          },
+          {
+            "name": "bolt",
+            "cells": 1.5
+          }
+        ]
+      }
     }
   },
   "patterns": [

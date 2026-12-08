@@ -71,7 +71,7 @@ final class MagicUses {
         for (ModularDesign.Part p : d.parts()) {
             ModularType.Role r = t.roles().get(p.role());
             Material m = mats.get(p.material());
-            if (r == null || m == null || !r.forms().contains("@gem"))
+            if (r == null || m == null || !r.stockForms().contains("@gem"))  // a trim plate cut from a gem still holds the stone
                 continue;
             capacity += AttunementField.manaCapacity(m, mats);
             flow += AttunementField.manaFlow(m, mats);

@@ -168,8 +168,19 @@ public final class GearGeo {
         if (sheet == null || pattern == null || pattern.isEmpty())
             return accent(sheet);
         ResourceLocation own = sheet.withPath(path -> path.replace(".png", "_accent_" + pattern + ".png"));
-        boolean drawn = PATTERNED.computeIfAbsent(own, id -> net.minecraft.client.Minecraft.getInstance().getResourceManager().getResource(id).isPresent());
-        return drawn ? own : accent(sheet);
+        return drawn(own) ? own : accent(sheet);
+    }
+
+    /** A curio sheet with its trim pieces stamped in a pattern ({@code <type>_<pattern>.png}), or the plain sheet where none is drawn. */
+    static ResourceLocation patterned(ResourceLocation sheet, String pattern) {
+        if (pattern == null || pattern.isEmpty())
+            return sheet;
+        ResourceLocation own = sheet.withPath(path -> path.replace(".png", "_" + pattern + ".png"));
+        return drawn(own) ? own : sheet;
+    }
+
+    private static boolean drawn(ResourceLocation id) {
+        return PATTERNED.computeIfAbsent(id, i -> net.minecraft.client.Minecraft.getInstance().getResourceManager().getResource(i).isPresent());
     }
 
     /** Whether a slot's plate variant is drawn by its extras alone, with no armour shell under them. */

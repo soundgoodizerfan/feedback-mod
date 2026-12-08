@@ -279,7 +279,9 @@ final class CurioGeo {
             int colour = Mth.floor(Mth.clamp(alpha, 0f, 1f) * 255f) << 24
                     | (filled == null ? MaterialColors.of(part) : MaterialColors.of(filled.material())) & 0xFFFFFF;
             // culled: a flat plane is a box of no depth, whose two faces would fight over the same pixels if both were drawn
-            var vc = buffer.getBuffer(p.translucent() ? RenderType.entityTranslucentCull(sheet) : RenderType.entityCutout(sheet));
+            // a trim piece draws from the sheet stamped in its plate's pattern
+            ResourceLocation tex = p.role().equals("A") ? GearGeo.patterned(sheet, part.variant()) : sheet;
+            var vc = buffer.getBuffer(p.translucent() ? RenderType.entityTranslucentCull(tex) : RenderType.entityCutout(tex));
             if (p.around() == null) {
                 p.root().render(pose, vc, light, OverlayTexture.NO_OVERLAY, colour);
                 pose.popPose();
