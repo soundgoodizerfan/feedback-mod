@@ -254,35 +254,35 @@
   "names": {
     "designations": [
       {
-        "name": "exo_boots_arcjet",
+        "name": "exo_boots_stark",
         "is": {
           "variant": "exo_boots_sleek",
           "module_thruster": "fitted"
         }
       },
       {
-        "name": "exo_boots_guardian",
+        "name": "exo_boots_marine",
         "is": {
           "variant": "exo_boots_plated",
           "module_plating": "fitted"
         }
       },
       {
-        "name": "exo_boots_vanguard",
+        "name": "exo_boots_mecha",
         "is": {
           "variant": "exo_boots_angular",
           "module_actuator": "fitted"
         }
       },
       {
-        "name": "exo_boots_void",
+        "name": "exo_boots_gapnaut",
         "is": {
           "variant": "exo_boots_sealed_boot",
           "module_filter": "fitted"
         }
       },
       {
-        "name": "exo_boots_bastion",
+        "name": "exo_boots_brotherhood",
         "is": {
           "variant": "exo_boots_titan",
           "module_actuator": "fitted"

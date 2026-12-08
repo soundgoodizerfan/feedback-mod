@@ -379,35 +379,35 @@
   "names": {
     "designations": [
       {
-        "name": "exo_helm_arcjet",
+        "name": "exo_helm_stark",
         "is": {
           "variant": "exo_helm_sleek",
           "module_thruster": "fitted"
         }
       },
       {
-        "name": "exo_helm_guardian",
+        "name": "exo_helm_marine",
         "is": {
           "variant": "exo_helm_visored",
           "module_plating": "fitted"
         }
       },
       {
-        "name": "exo_helm_vanguard",
+        "name": "exo_helm_mecha",
         "is": {
           "variant": "exo_helm_angular",
           "module_actuator": "fitted"
         }
       },
       {
-        "name": "exo_helm_void",
+        "name": "exo_helm_gapnaut",
         "is": {
           "variant": "exo_helm_fishbowl",
           "module_filter": "fitted"
         }
       },
       {
-        "name": "exo_helm_bastion",
+        "name": "exo_helm_brotherhood",
         "is": {
           "variant": "exo_helm_titan",
           "module_actuator": "fitted"
