@@ -48,7 +48,7 @@ final class ThermalScan {
         LAST.remove(id);
     }
 
-    static void scan(ServerPlayer p, float range) {
+    static void scan(ServerPlayer p, float range, float cosField) {
         ServerLevel level = p.serverLevel();
         float amb = AmbientTable.at(level).value();
         List<Entry> out = new ArrayList<>();
@@ -84,9 +84,10 @@ final class ThermalScan {
             if (Math.abs(tu - amb) >= MIN_DELTA)
                 out.add(new Entry((float) e.getX(), (float) (e.getY() + 0.15), (float) e.getZ(), tu, ThermalFeedPayload.ITEM, 0.3f, e.getId()));
         }
-        // 2. living things, by body-heat class
+        // 2. living things, by body-heat class (a long focal length sees a narrow cone, a short one all round)
+        net.minecraft.world.phys.Vec3 look = p.getLookAngle();
         for (Entity e : near) {
-            if (out.size() >= cap || e.distanceToSqr(p) > rr || !(e instanceof LivingEntity living) || living.isSpectator() || living instanceof net.minecraft.world.entity.player.Player other && SuitServer.cloaked(other) || living.isInvisible() && !living.isCurrentlyGlowing())
+            if (out.size() >= cap || e.distanceToSqr(p) > rr || e.distanceToSqr(p) > 9 && e.getBoundingBox().getCenter().subtract(p.getEyePosition()).normalize().dot(look) < cosField || !(e instanceof LivingEntity living) || living.isSpectator() || living instanceof net.minecraft.world.entity.player.Player other && SuitServer.cloaked(other) || living.isInvisible() && !living.isCurrentlyGlowing())
                 continue;
             out.add(new Entry((float) e.getX(), (float) (e.getY() + e.getBbHeight() * 0.5), (float) e.getZ(), MobHeat.get().tu(e), ThermalFeedPayload.MOB,
                     Math.max(e.getBbWidth(), e.getBbHeight() * 0.6f), e.getId()));

@@ -186,6 +186,18 @@
       "kind": "reflect",
       "flaw": 1
     },
+    "module_heatpump": {
+      "kind": "reflect",
+      "flaw": 1
+    },
+    "module_mask": {
+      "kind": "reflect",
+      "flaw": 1
+    },
+    "module_winch": {
+      "kind": "reflect",
+      "flaw": 1
+    },
     "thermo_wire": {
       "kind": "reflect",
       "flaw": 1
@@ -425,6 +437,15 @@
       "kind": "draw_in"
     },
     "module_dispenser": {
+      "kind": "draw_in"
+    },
+    "module_heatpump": {
+      "kind": "draw_in"
+    },
+    "module_mask": {
+      "kind": "draw_in"
+    },
+    "module_winch": {
       "kind": "draw_in"
     },
     "thermo_wire": {

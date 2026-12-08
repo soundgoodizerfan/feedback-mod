@@ -198,27 +198,31 @@ public record ModularFigures(List<Float> values, int step) {
         STORES,
         /** A bedroll's comfort: how soft its fill and sheet are; the share of health a night in it gives back. */
         COMFORT,
-        // --- a powered suit piece's (family ARMOUR), zero where no servo or fitting is on ---
-        /** Amps the servo winding carries: the winding conductor's ampacity times its cells of wire. The piece's muscle. */
-        SUIT_DRIVE,
-        /** 0 to 1: the share of the servo's drain that leaves as waste heat (the winding conductor's drop over its length). */
+        // --- a powered suit piece's (family ARMOUR), zero where no module or fitting is on ---
+        /** 0 to 1: the share of a held actuator's drain that leaves as waste heat (the motor held in the module falls short of its rating). */
         SUIT_LOSS,
         /** The step factor of the gauge lens on the piece (0.65 clearest, 1 none): how finely the suit's gauges read. 0 when there is no gauge. */
         SUIT_GAUGE,
-        /** Cells of fibre in the sensor head; 0 without one. Longer bundles see further. */
+        /** Cells of fibre in a held optic's thermal sensor; 0 without one. Longer bundles see further. */
         SUIT_SENSE,
         /** 1 when the piece has a battery bay (the plate that holds it), else 0. */
         SUIT_BAY,
-        /** The ids of the suit upgrades the piece's module carries (see {@code suit/SuitModules}), one figure per attachment, 0 for none. */
+        /** The mechanism id (see {@code suit/SuitModules}) of the module in each upgrade slot of the piece, 0 for an empty slot. */
         SUIT_ATT_1, SUIT_ATT_2, SUIT_ATT_3, SUIT_ATT_4,
-        /** How strongly each of those upgrades works, from the material its attachment is cut in (0.25 to 1.5), in the same order. */
+        /** How strongly each slot's mechanism works, from its material and what its wiring can feed (0.25 to 1.5), in slot order. */
         SUIT_POW_1, SUIT_POW_2, SUIT_POW_3, SUIT_POW_4,
-        /** A suit module's draw multiplier from its wiring: heavy conductor runs it cooler (below 1), thin wire wastes more (above 1). 0 where no module is held. */
-        SUIT_WIRING,
-        /** Where each attachment's tuned axis sits in its range, 0 to 1 (a lens's focal length, a spring's stroke), in attachment order; 0 for a part with none. */
+        /** Where each slot's tuned axis sits in its range, 0 to 1 (a lens's focal length, a stroke); 0 for a mechanism with none. */
         SUIT_ARG_1, SUIT_ARG_2, SUIT_ARG_3, SUIT_ARG_4,
-        /** The support parts the module holds, as bits of {@code SUP_CONTROLLER}, {@code SUP_CELL}, {@code SUP_MOTOR}, in attachment order: what lets an attachment act. */
+        /** The support parts each slot's module holds, as bits of {@code SUP_CONTROLLER}, {@code SUP_CELL}, {@code SUP_MOTOR}: what lets its mechanism act. */
         SUIT_SUP_1, SUIT_SUP_2, SUIT_SUP_3, SUIT_SUP_4,
+        /** Each slot's draw multiplier from its wiring: heavy conductor runs cooler (below 1), thin wire wastes more (above 1). */
+        SUIT_WIR_1, SUIT_WIR_2, SUIT_WIR_3, SUIT_WIR_4,
+        /** A second figure of each slot's mechanism: a winch line's strength, a mount's kind (see {@code SuitModules.extra}). */
+        SUIT_XTR_1, SUIT_XTR_2, SUIT_XTR_3, SUIT_XTR_4,
+        /** How many upgrade slots the piece's frame gives (its {@code upgrades} param); 0 for a piece with none. */
+        SUIT_SLOTS,
+        // --- a worn plate or spring on an exo piece (an addon, not a module): power and tuned-axis share of each ---
+        PLATE_POW, PLATE_ARG, PLATE_BIAS, PLATE_MASS, HEAT_POW, HEAT_ARG, SPRING_POW, SPRING_ARG, TREAD_POW, TREAD_ARG, BED_POW, BED_ARG,
         // --- an armour piece's, from the plate's axes ---
         /** 0 to {@code PIERCE_RESIST_MAX}: the share of pierce (projectile) damage the piece turns aside; worn pieces add by slot weight. */
         PIERCE_RESIST,
@@ -323,10 +327,20 @@ public record ModularFigures(List<Float> values, int step) {
         /** Share a glove's body adds to the heat that reaches the hand (1 is a standard glove; a fingerless one is above, a cuffed one below). */
         HEAT_LEAK;
 
-        /** Most attachments one module carries. */
+        /** Most upgrade slots one piece carries (the harness chest). */
         public static final int ATTACHMENTS = 4;
 
-        /** The attachment figure of attachment {@code i}, 0 to {@link #ATTACHMENTS} - 1. */
+        /** The wiring figure of slot {@code i}. */
+        public static Fig wir(int i) {
+            return values()[SUIT_WIR_1.ordinal() + i];
+        }
+
+        /** The second figure of slot {@code i}. */
+        public static Fig xtr(int i) {
+            return values()[SUIT_XTR_1.ordinal() + i];
+        }
+
+        /** The mechanism figure of upgrade slot {@code i}, 0 to {@link #ATTACHMENTS} - 1. */
         public static Fig att(int i) {
             return values()[SUIT_ATT_1.ordinal() + i];
         }

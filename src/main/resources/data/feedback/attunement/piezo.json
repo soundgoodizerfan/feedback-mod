@@ -109,6 +109,15 @@
     "module_dispenser": {
       "kind": "arc"
     },
+    "module_heatpump": {
+      "kind": "arc"
+    },
+    "module_mask": {
+      "kind": "arc"
+    },
+    "module_winch": {
+      "kind": "arc"
+    },
     "thermo_wire": {
       "kind": "arc"
     },
@@ -259,6 +268,15 @@
       "kind": "stiffen"
     },
     "module_dispenser": {
+      "kind": "stiffen"
+    },
+    "module_heatpump": {
+      "kind": "stiffen"
+    },
+    "module_mask": {
+      "kind": "stiffen"
+    },
+    "module_winch": {
       "kind": "stiffen"
     },
     "thermo_wire": {

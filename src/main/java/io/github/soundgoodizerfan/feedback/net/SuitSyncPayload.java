@@ -22,7 +22,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
  * @param draw      amps being drawn now
  */
 public record SuitSyncPayload(boolean worn, int available, int toggles, float charge, boolean battery, float heat, boolean cut,
-                              boolean overload, float gauge, float mass, float draw, float limit) implements CustomPacketPayload {
+                              boolean overload, float gauge, float mass, float draw, float limit, int casts) implements CustomPacketPayload {
 
     public static final Type<SuitSyncPayload> TYPE = new Type<>(Feedback.id("suit_sync"));
 
@@ -40,11 +40,12 @@ public record SuitSyncPayload(boolean worn, int available, int toggles, float ch
                 buf.writeFloat(p.mass());
                 buf.writeFloat(p.draw());
                 buf.writeFloat(p.limit());
+                buf.writeVarInt(p.casts());
             },
             buf -> new SuitSyncPayload(buf.readBoolean(), buf.readVarInt(), buf.readVarInt(), buf.readFloat(), buf.readBoolean(),
-                    buf.readFloat(), buf.readBoolean(), buf.readBoolean(), buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readFloat()));
+                    buf.readFloat(), buf.readBoolean(), buf.readBoolean(), buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readVarInt()));
 
-    public static final SuitSyncPayload OFF = new SuitSyncPayload(false, 0, 0, 0, false, 0, false, false, 0, 0, 0, 0);
+    public static final SuitSyncPayload OFF = new SuitSyncPayload(false, 0, 0, 0, false, 0, false, false, 0, 0, 0, 0, 0);
 
     @Override
     public Type<? extends CustomPacketPayload> type() {

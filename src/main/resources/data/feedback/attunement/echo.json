@@ -121,6 +121,15 @@
     "module_dispenser": {
       "kind": "echo_hit"
     },
+    "module_heatpump": {
+      "kind": "echo_hit"
+    },
+    "module_mask": {
+      "kind": "echo_hit"
+    },
+    "module_winch": {
+      "kind": "echo_hit"
+    },
     "thermo_wire": {
       "kind": "echo_hit"
     },
@@ -283,6 +292,15 @@
       "kind": "lag_hit"
     },
     "module_dispenser": {
+      "kind": "lag_hit"
+    },
+    "module_heatpump": {
+      "kind": "lag_hit"
+    },
+    "module_mask": {
+      "kind": "lag_hit"
+    },
+    "module_winch": {
       "kind": "lag_hit"
     },
     "thermo_wire": {

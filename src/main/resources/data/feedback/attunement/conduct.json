@@ -169,6 +169,18 @@
       "kind": "rod",
       "flaw": 1
     },
+    "module_heatpump": {
+      "kind": "rod",
+      "flaw": 1
+    },
+    "module_mask": {
+      "kind": "rod",
+      "flaw": 1
+    },
+    "module_winch": {
+      "kind": "rod",
+      "flaw": 1
+    },
     "thermo_wire": {
       "kind": "rod",
       "flaw": 1
@@ -351,6 +363,18 @@
       "flaw": -1
     },
     "module_dispenser": {
+      "kind": "shed",
+      "flaw": -1
+    },
+    "module_heatpump": {
+      "kind": "shed",
+      "flaw": -1
+    },
+    "module_mask": {
+      "kind": "shed",
+      "flaw": -1
+    },
+    "module_winch": {
       "kind": "shed",
       "flaw": -1
     },

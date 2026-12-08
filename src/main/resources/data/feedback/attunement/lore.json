@@ -124,6 +124,18 @@
       "kind": "forget",
       "flaw": 1
     },
+    "module_heatpump": {
+      "kind": "forget",
+      "flaw": 1
+    },
+    "module_mask": {
+      "kind": "forget",
+      "flaw": 1
+    },
+    "module_winch": {
+      "kind": "forget",
+      "flaw": 1
+    },
     "thermo_wire": {
       "kind": "forget",
       "flaw": 1
@@ -262,6 +274,15 @@
       "kind": "scavenge"
     },
     "module_dispenser": {
+      "kind": "scavenge"
+    },
+    "module_heatpump": {
+      "kind": "scavenge"
+    },
+    "module_mask": {
+      "kind": "scavenge"
+    },
+    "module_winch": {
       "kind": "scavenge"
     },
     "thermo_wire": {

@@ -25,7 +25,7 @@ public final class SuitHud {
 
     private static final GuiSkin SKIN = GuiSkin.SUIT;
     private static final int BASE_W = 104, BAR_H = 5;
-    private static final String[] TAG = { "ST", "JP", "PL", "NV", "TH", "CL", "JT", "SK", "SC", "EM", "MG", "SD", "SP", "RG", "LN", "HL", "VT", "BU", "TH" };
+    private static final String[] TAG = { "LN", "NV", "TH", "ST", "MG", "MB", "CL" };
 
     private static final GuiStyle.Slide SLIDE = new GuiStyle.Slide();
     private static final GuiStyle.Flash FLASH = new GuiStyle.Flash(2);
@@ -40,7 +40,7 @@ public final class SuitHud {
 
     private static void render(GuiGraphics g, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.options.hideGui || !SuitClient.worn() || mc.screen instanceof SuitWheelScreen) {
+        if (mc.player == null || mc.options.hideGui || !SuitClient.worn()) {
             charge = heat = -1;
             return;
         }
@@ -48,11 +48,11 @@ public final class SuitHud {
         double ct = SuitReadout.shown(s.charge(), s), ht = SuitReadout.shown(SuitReadout.heatShare(s), s);
         charge = charge < 0 ? ct : charge + (ct - charge) * 0.25;
         heat = heat < 0 ? ht : heat + (ht - heat) * 0.25;
-        // the five built-in lamps always, then a lamp for each module ability that is fitted
+        // a lamp for each switch a fitted module gives
         Ability[] all = Ability.values();
         java.util.List<Integer> lit = new java.util.ArrayList<>();
         for (int i = 0; i < all.length; i++)
-            if (all[i].builtIn() || SuitClient.can(all[i]))
+            if (SuitClient.can(all[i]))
                 lit.add(i);
         int W = Math.max(BASE_W, 10 + lit.size() * 19);
         int slide = SLIDE.offset(Boolean.TRUE, W + 14);

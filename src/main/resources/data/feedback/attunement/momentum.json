@@ -150,6 +150,15 @@
     "module_dispenser": {
       "kind": "worn_sprint"
     },
+    "module_heatpump": {
+      "kind": "worn_sprint"
+    },
+    "module_mask": {
+      "kind": "worn_sprint"
+    },
+    "module_winch": {
+      "kind": "worn_sprint"
+    },
     "thermo_wire": {
       "kind": "worn_sprint"
     },
@@ -328,6 +337,15 @@
       "kind": "worn_stance"
     },
     "module_dispenser": {
+      "kind": "worn_stance"
+    },
+    "module_heatpump": {
+      "kind": "worn_stance"
+    },
+    "module_mask": {
+      "kind": "worn_stance"
+    },
+    "module_winch": {
       "kind": "worn_stance"
     },
     "thermo_wire": {

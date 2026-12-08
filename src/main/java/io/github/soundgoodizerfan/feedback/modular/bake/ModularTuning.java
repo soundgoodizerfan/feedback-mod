@@ -516,7 +516,8 @@ public final class ModularTuning {
     /** A module's draw multiplier runs from thin wire to heavy conductor: {@code WIRING_WORST} down to {@code WIRING_BEST}, the wiring's ampacity over cells half-saturating at {@code WIRING_HALF_AMPS}. */
     public static final float WIRING_WORST = 1.3f, WIRING_BEST = 0.7f, WIRING_HALF_AMPS = 12f;
     /** Amps of wiring (ampacity times cells) per attachment a module can feed, at least one. */
-    public static final float WIRING_AMPS_PER_ATTACHMENT = 8f;
+    /** Amps of wiring a mechanism wants to run at full power (an underfed module runs at the share the wiring carries, never below {@code WIRING_FED_FLOOR}), and what a winch line's strength is measured against. */
+    public static final float MECHANISM_AMPS = 8f, WIRING_FED_FLOOR = 0.25f, SUIT_LINE_REFERENCE = 60f, BED_POROUS_REFERENCE = 0.4f;
     /** A suit module's support parts: the share of an upgrade's strength a worthless one still gives, and the capacity (Eu) and rating (amps) at which a cell or motor is half as good as it gets; placeholders. */
     public static final float SUPPORT_FLOOR = 0.5f, SUPPORT_CELL_HALF = 2000f, SUPPORT_MOTOR_HALF = 20f;
     /** The share of its strength an upgrade whose bore is cut far from the size it wants still has. */

@@ -146,6 +146,15 @@
     "module_dispenser": {
       "kind": "worn_ring"
     },
+    "module_heatpump": {
+      "kind": "worn_ring"
+    },
+    "module_mask": {
+      "kind": "worn_ring"
+    },
+    "module_winch": {
+      "kind": "worn_ring"
+    },
     "thermo_wire": {
       "kind": "worn_ring"
     },
@@ -329,6 +338,15 @@
       "kind": "worn_hush"
     },
     "module_dispenser": {
+      "kind": "worn_hush"
+    },
+    "module_heatpump": {
+      "kind": "worn_hush"
+    },
+    "module_mask": {
+      "kind": "worn_hush"
+    },
+    "module_winch": {
       "kind": "worn_hush"
     },
     "thermo_wire": {

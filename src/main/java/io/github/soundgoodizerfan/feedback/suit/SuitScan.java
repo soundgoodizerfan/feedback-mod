@@ -65,9 +65,14 @@ public final class SuitScan {
         int count = 0, hostile = 0;
         double nearest = Double.MAX_VALUE;
         List<LivingEntity> in = level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(r), x -> target(p, x));
+        // a short focal length catches what is close and all round, a long one only a narrow cone ahead
+        double cos = SuitModules.fieldCos(SuitModules.arg(mods, SuitModules.LENS));
+        Vec3 look = p.getLookAngle();
         for (LivingEntity e : in) {
             double d = Math.sqrt(p.distanceToSqr(e));
             if (d > r || p.getRandom().nextFloat() < SuitTuning.SCAN_MISS * noise)
+                continue;
+            if (d > 2.5 && e.getBoundingBox().getCenter().subtract(p.getEyePosition()).normalize().dot(look) < cos)
                 continue;
             e.addEffect(new MobEffectInstance(MobEffects.GLOWING, SuitTuning.SCAN_GLOW_TICKS, 0, true, false, false));
             count++;

@@ -85,6 +85,15 @@
     "module_dispenser": {
       "kind": "douse"
     },
+    "module_heatpump": {
+      "kind": "douse"
+    },
+    "module_mask": {
+      "kind": "douse"
+    },
+    "module_winch": {
+      "kind": "douse"
+    },
     "die": {
       "kind": "douse"
     },
@@ -261,6 +270,18 @@
       "flaw": 1
     },
     "module_dispenser": {
+      "kind": "seal",
+      "flaw": 1
+    },
+    "module_heatpump": {
+      "kind": "seal",
+      "flaw": 1
+    },
+    "module_mask": {
+      "kind": "seal",
+      "flaw": 1
+    },
+    "module_winch": {
       "kind": "seal",
       "flaw": 1
     },

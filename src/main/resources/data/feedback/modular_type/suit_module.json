@@ -2,34 +2,27 @@
   "family": "suit_module",
   "measures": {
     "show": [
-      "suit.feeds",
       "suit.optic",
-      "suit.filter",
-      "suit.thermal",
-      "suit.plate",
       "suit.actuator",
       "suit.thruster",
       "suit.coil",
-      "suit.spring",
-      "suit.tread",
+      "suit.heatpump",
+      "suit.mask",
       "suit.dispenser",
+      "suit.winch",
       "suit.cost",
-      "suit.abilities",
-      "suit_wiring",
+      "suit_wir_1",
       "mass"
     ],
     "roles": {
+      "H": [
+        "mass"
+      ],
+      "W": [
+        "suit_wir_1"
+      ],
       "O": [
         "suit.optic"
-      ],
-      "F": [
-        "suit.filter"
-      ],
-      "T": [
-        "suit.thermal"
-      ],
-      "P": [
-        "suit.plate"
       ],
       "A": [
         "suit.actuator"
@@ -40,30 +33,20 @@
       "C": [
         "suit.coil"
       ],
-      "S": [
-        "suit.spring"
+      "B": [
+        "suit.heatpump"
       ],
-      "G": [
-        "suit.tread"
+      "I": [
+        "suit.mask"
       ],
       "D": [
         "suit.dispenser"
       ],
-      "K": [
-        "suit.abilities"
+      "J": [
+        "suit.winch"
       ],
-      "E": [
-        "suit.abilities"
-      ],
-      "N": [
-        "suit.abilities"
-      ],
-      "H": [
-        "mass"
-      ],
-      "W": [
-        "suit_wiring",
-        "suit.feeds"
+      "X": [
+        "suit.optic"
       ]
     }
   },
@@ -82,7 +65,9 @@
       "forms": [
         "module_casing"
       ],
-      "traits": ["structural"],
+      "traits": [
+        "structural"
+      ],
       "litres": 0.05,
       "layer": 0,
       "part": {
@@ -98,7 +83,9 @@
       "forms": [
         "module_wiring"
       ],
-      "traits": ["electric_conduction>=good"],
+      "traits": [
+        "electric_conduction>=good"
+      ],
       "litres": 0.02,
       "layer": 1,
       "part": {
@@ -123,7 +110,9 @@
       "forms": [
         "module_optic"
       ],
-      "traits": ["structural"],
+      "traits": [
+        "structural"
+      ],
       "litres": 0.03,
       "layer": 2,
       "part": {
@@ -175,151 +164,15 @@
         "optic": 1.0
       }
     },
-    "F": {
-      "name": "module_filter",
-      "forms": [
-        "module_filter"
-      ],
-      "traits": ["structural"],
-      "litres": 0.03,
-      "layer": 3,
-      "part": {
-        "item": "feedback:module_filter",
-        "cells": 1,
-        "stock": [
-          "ingot",
-          "plate",
-          "rod"
-        ],
-        "slots": [
-          {
-            "name": "body",
-            "share": 3
-          },
-          {
-            "name": "media",
-            "forms": [
-              "@lump"
-            ],
-            "traits": [
-              "porous"
-            ],
-            "share": 1
-          }
-        ]
-      },
-      "params": {
-        "module": 5.0,
-        "porous": 0.4
-      },
-      "axes": {
-        "bed": {
-          "min": 1,
-          "max": 10,
-          "unit": "cm",
-          "default": 4,
-          "step": 1,
-          "bands": [
-            {
-              "name": "thin",
-              "max": 3
-            },
-            {
-              "name": "deep"
-            }
-          ]
-        }
-      }
-    },
-    "T": {
-      "name": "module_thermal",
-      "forms": [
-        "module_thermal"
-      ],
-      "litres": 0.03,
-      "layer": 4,
-      "part": {
-        "item": "feedback:module_thermal",
-        "cells": 1,
-        "stock": [
-          "ingot",
-          "plate",
-          "rod"
-        ],
-        "traits": [
-          "heat_conduction>=good"
-        ]
-      },
-      "params": {
-        "module": 6.0,
-        "thermal": 0.08
-      },
-      "axes": {
-        "thickness": {
-          "min": 1,
-          "max": 10,
-          "unit": "mm",
-          "default": 3,
-          "step": 1,
-          "bands": [
-            {
-              "name": "thin",
-              "max": 3
-            },
-            {
-              "name": "thick"
-            }
-          ]
-        }
-      }
-    },
-    "P": {
-      "name": "module_plating",
-      "forms": [
-        "module_plating"
-      ],
-      "traits": ["structural"],
-      "litres": 0.03,
-      "layer": 5,
-      "part": {
-        "item": "feedback:module_plating",
-        "cells": 1,
-        "stock": [
-          "ingot",
-          "plate",
-          "rod"
-        ]
-      },
-      "params": {
-        "module": 8.0,
-        "competence": 4.0
-      },
-      "axes": {
-        "thickness": {
-          "min": 1,
-          "max": 10,
-          "unit": "mm",
-          "default": 3,
-          "step": 1,
-          "bands": [
-            {
-              "name": "thin",
-              "max": 3
-            },
-            {
-              "name": "thick"
-            }
-          ]
-        }
-      }
-    },
     "A": {
       "name": "module_actuator",
       "class": "working_face",
       "forms": [
         "module_actuator"
       ],
-      "traits": ["structural"],
+      "traits": [
+        "structural"
+      ],
       "litres": 0.03,
       "layer": 6,
       "part": {
@@ -357,7 +210,7 @@
         }
       },
       "params": {
-        "module": 3.0,
+        "module": 2.0,
         "electric": 0.6,
         "needs_motor": 1.0,
         "bore_target": 16.0
@@ -369,7 +222,9 @@
       "forms": [
         "module_thruster"
       ],
-      "traits": ["structural"],
+      "traits": [
+        "structural"
+      ],
       "litres": 0.03,
       "layer": 7,
       "part": {
@@ -400,7 +255,7 @@
         }
       },
       "params": {
-        "module": 7.0,
+        "module": 3.0,
         "nozzle": 1300.0
       }
     },
@@ -425,7 +280,7 @@
         ]
       },
       "params": {
-        "module": 9.0,
+        "module": 4.0,
         "magnetic": 1.0
       },
       "axes": {
@@ -447,94 +302,14 @@
         }
       }
     },
-    "S": {
-      "name": "module_spring",
-      "forms": [
-        "module_spring"
-      ],
-      "traits": ["strength>=strong"],
-      "litres": 0.03,
-      "layer": 9,
-      "part": {
-        "item": "feedback:module_spring",
-        "cells": 1,
-        "stock": [
-          "rod",
-          "wire",
-          "ingot"
-        ]
-      },
-      "params": {
-        "module": 2.0,
-        "stiff": 5.0
-      },
-      "axes": {
-        "stroke": {
-          "min": 2,
-          "max": 20,
-          "unit": "cm",
-          "default": 8,
-          "step": 2,
-          "bands": [
-            {
-              "name": "short_stroke",
-              "max": 8
-            },
-            {
-              "name": "long_stroke"
-            }
-          ]
-        }
-      }
-    },
-    "G": {
-      "name": "module_tread",
-      "class": "working_face",
-      "forms": [
-        "module_tread"
-      ],
-      "traits": ["shell_body"],
-      "litres": 0.03,
-      "layer": 10,
-      "part": {
-        "item": "feedback:module_tread",
-        "cells": 1,
-        "stock": [
-          "@sheet",
-          "@skin",
-          "ingot"
-        ],
-        "traits": []
-      },
-      "params": {
-        "module": 4.0,
-        "grip": 1.0
-      },
-      "axes": {
-        "span": {
-          "min": 2,
-          "max": 20,
-          "unit": "cm",
-          "default": 6,
-          "step": 2,
-          "bands": [
-            {
-              "name": "narrow",
-              "max": 8
-            },
-            {
-              "name": "wide"
-            }
-          ]
-        }
-      }
-    },
     "D": {
       "name": "module_dispenser",
       "forms": [
         "module_dispenser"
       ],
-      "traits": ["structural"],
+      "traits": [
+        "structural"
+      ],
       "litres": 0.03,
       "layer": 11,
       "part": {
@@ -547,7 +322,7 @@
         ]
       },
       "params": {
-        "module": 10.0,
+        "module": 7.0,
         "inert": 0.6
       },
       "axes": {
@@ -593,6 +368,156 @@
       ],
       "litres": 0.03,
       "layer": 22
+    },
+    "B": {
+      "name": "module_heatpump",
+      "forms": [
+        "module_heatpump"
+      ],
+      "traits": [
+        "heat_conduction>=good"
+      ],
+      "litres": 0.03,
+      "layer": 16,
+      "part": {
+        "item": "feedback:module_heatpump",
+        "cells": 1,
+        "stock": [
+          "ingot",
+          "plate",
+          "rod"
+        ]
+      },
+      "params": {
+        "module": 5.0,
+        "thermal": 0.08,
+        "needs_motor": 1.0
+      },
+      "axes": {
+        "flow": {
+          "min": 1,
+          "max": 10,
+          "unit": "cm",
+          "default": 4,
+          "step": 1,
+          "bands": [
+            {
+              "name": "slow_flow",
+              "max": 4
+            },
+            {
+              "name": "fast_flow"
+            }
+          ]
+        }
+      },
+      "class": "working_face"
+    },
+    "I": {
+      "name": "module_mask",
+      "forms": [
+        "module_mask"
+      ],
+      "traits": [
+        "structural"
+      ],
+      "litres": 0.03,
+      "layer": 17,
+      "part": {
+        "item": "feedback:module_mask",
+        "cells": 1,
+        "stock": [
+          "ingot",
+          "plate",
+          "rod"
+        ]
+      },
+      "params": {
+        "module": 6.0,
+        "insulate": 0.02,
+        "needs_controller": 1.0
+      },
+      "axes": {
+        "thickness": {
+          "min": 1,
+          "max": 10,
+          "unit": "mm",
+          "default": 3,
+          "step": 1
+        }
+      }
+    },
+    "J": {
+      "name": "module_winch",
+      "forms": [
+        "module_winch"
+      ],
+      "traits": [
+        "structural"
+      ],
+      "litres": 0.03,
+      "layer": 18,
+      "part": {
+        "item": "feedback:module_winch",
+        "cells": 1,
+        "stock": [
+          "ingot",
+          "plate",
+          "rod"
+        ],
+        "slots": [
+          {
+            "name": "body",
+            "share": 3
+          },
+          {
+            "name": "line",
+            "forms": [
+              "@cord",
+              "wire"
+            ],
+            "share": 1
+          }
+        ]
+      },
+      "params": {
+        "module": 8.0,
+        "drum": 4.0,
+        "needs_motor": 1.0
+      },
+      "axes": {
+        "drum": {
+          "min": 2,
+          "max": 20,
+          "unit": "cm",
+          "default": 8,
+          "step": 2,
+          "bands": [
+            {
+              "name": "small_drum",
+              "max": 8
+            },
+            {
+              "name": "large_drum"
+            }
+          ]
+        }
+      },
+      "class": "working_face"
+    },
+    "X": {
+      "name": "thermal_sensor",
+      "forms": [
+        "@cord"
+      ],
+      "litres": 0.01,
+      "layer": 19,
+      "bulk": 2,
+      "traits": [],
+      "any_traits": [
+        "electric_conduction>=good",
+        "transparent"
+      ]
     }
   },
   "patterns": [

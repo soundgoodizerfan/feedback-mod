@@ -1,6 +1,6 @@
 # Blueprint Figures
 
-The figures the [Blueprint Table](Blueprint_Table.md#reading-the-figures) shows for each type of drawing, grouped by kind. Fitted attachments and chosen variants add figures of their own, such as the brace of a stock or bipod, or the drive and loss of an armor servo. **Part sizes** (length, width, head size, limb length, face size, bore) are plain lines set by the steppers.
+The figures the [Blueprint Table](Blueprint_Table.md#reading-the-figures) shows for each type of drawing, grouped by kind. Fitted attachments and chosen variants add figures of their own, such as the brace of a stock or bipod, or the loss of a suit module. **Part sizes** (length, width, head size, limb length, face size, bore) are plain lines set by the steppers.
 
 **Element lean** rows appear on every type with enchantable parts (parts an attunement acts on): Ember/Stasis, Brine/Oleum, Loam/Plastos, Zephyr/Desmos, Fulgur/Obex, Anima/Eidolon and Moros/Thelema. Each shows the mean lean of those parts from -10 (wholly the second element) to +10 (wholly the first), for example "Ember/Stasis: +1.5". A pair the materials take no part in is left out. The rows sort the material swatches like any other row. The lean of each material is on [Materials](Materials.md#attunement-capacity).
 

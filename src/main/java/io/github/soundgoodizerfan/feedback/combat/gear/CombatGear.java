@@ -171,6 +171,14 @@ public final class CombatGear {
                 inv.findCurios(s -> s.has(FDataComponents.GRANTS.get()) || s.getItem() instanceof ModularGlove
                         || s.getItem() instanceof ModularCurio)
                         .forEach(r -> out.add(r.stack())));
+        // worn armour grants what it grants too: an exo piece's modules give the suit's casts
+        for (net.minecraft.world.entity.EquipmentSlot slot : net.minecraft.world.entity.EquipmentSlot.values()) {
+            if (slot.getType() != net.minecraft.world.entity.EquipmentSlot.Type.HUMANOID_ARMOR)
+                continue;
+            ItemStack worn = who.getItemBySlot(slot);
+            if (worn.has(FDataComponents.GRANTS.get()))
+                out.add(worn);
+        }
         return out;
     }
 }

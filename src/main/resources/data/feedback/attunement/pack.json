@@ -167,6 +167,18 @@
       "kind": "pack_guard",
       "flaw": 0
     },
+    "module_heatpump": {
+      "kind": "pack_guard",
+      "flaw": 0
+    },
+    "module_mask": {
+      "kind": "pack_guard",
+      "flaw": 0
+    },
+    "module_winch": {
+      "kind": "pack_guard",
+      "flaw": 0
+    },
     "thermo_wire": {
       "kind": "pack_guard",
       "flaw": 0
@@ -380,6 +392,18 @@
       "flaw": 0
     },
     "module_dispenser": {
+      "kind": "lone_guard",
+      "flaw": 0
+    },
+    "module_heatpump": {
+      "kind": "lone_guard",
+      "flaw": 0
+    },
+    "module_mask": {
+      "kind": "lone_guard",
+      "flaw": 0
+    },
+    "module_winch": {
       "kind": "lone_guard",
       "flaw": 0
     },

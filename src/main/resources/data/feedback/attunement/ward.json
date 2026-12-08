@@ -466,6 +466,18 @@
       "kind": "fracture",
       "flaw": -1
     },
+    "module_heatpump": {
+      "kind": "fracture",
+      "flaw": -1
+    },
+    "module_mask": {
+      "kind": "fracture",
+      "flaw": -1
+    },
+    "module_winch": {
+      "kind": "fracture",
+      "flaw": -1
+    },
     "objective_lens": {
       "kind": "soak"
     },
@@ -1003,6 +1015,18 @@
       "flaw": 1
     },
     "module_dispenser": {
+      "kind": "give",
+      "flaw": 1
+    },
+    "module_heatpump": {
+      "kind": "give",
+      "flaw": 1
+    },
+    "module_mask": {
+      "kind": "give",
+      "flaw": 1
+    },
+    "module_winch": {
       "kind": "give",
       "flaw": 1
     },

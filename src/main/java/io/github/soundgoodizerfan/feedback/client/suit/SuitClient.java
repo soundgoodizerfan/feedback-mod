@@ -41,9 +41,9 @@ public final class SuitClient {
         return state.worn() && on(a) && can(a) && state.battery() && state.charge() > 0f && !state.cut();
     }
 
-    /** The wheel's segments: the five built-in ones always, then each module ability the suit has. */
+    /** The switches the suit has, in the order the diagnostic screen numbers them. */
     public static Ability[] shown() {
-        return java.util.Arrays.stream(Ability.values()).filter(a -> a.builtIn() || can(a)).toArray(Ability[]::new);
+        return java.util.Arrays.stream(Ability.values()).filter(SuitClient::can).toArray(Ability[]::new);
     }
 
     public static void clear() {

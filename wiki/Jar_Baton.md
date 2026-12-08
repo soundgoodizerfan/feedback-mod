@@ -20,7 +20,7 @@ How hard it hurts depends on what the victim is wearing and standing in, as for 
 
 ## In the exosuit
 
-A charged baton carried in your pack is emptied into the [Exosuit](Exosuit.md)'s EMP pulse (Module Coil with a cell), which then hits harder, reaches farther and lasts longer; a baton holding more Eu adds more, up to a limit. Only one baton is spent per pulse.
+A charged baton carried in your pack is emptied into the [Exosuit](Exosuit.md)'s EMP cast (Module Coil in the chest, with a cell), which then hits harder, reaches farther and lasts longer; a baton holding more Eu adds more, up to a limit. Only one baton is spent per pulse.
 
 ## Hazards
 

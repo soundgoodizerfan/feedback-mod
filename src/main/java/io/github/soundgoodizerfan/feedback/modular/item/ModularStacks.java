@@ -433,6 +433,14 @@ public final class ModularStacks {
             default -> { }
         }
         stack.set(DataComponents.ATTRIBUTE_MODIFIERS, attrs.build());
+        if (type.family() == ModularType.Family.ARMOUR) {
+            // an exo piece grants the casts its modules give, while whole
+            List<ResourceLocation> suit = broken ? List.of() : io.github.soundgoodizerfan.feedback.suit.SuitCasts.grantsOf(f, type.slot().equipment());
+            if (suit.isEmpty())
+                stack.remove(FDataComponents.GRANTS.get());
+            else
+                stack.set(FDataComponents.GRANTS.get(), suit);
+        }
         if (type.family() == ModularType.Family.ACCESSORY || type.family() == ModularType.Family.JEWEL || type.family() == ModularType.Family.ORNAMENT)
             grants(stack, design);
         Tool tool = broken ? null : tool(design, type, f);

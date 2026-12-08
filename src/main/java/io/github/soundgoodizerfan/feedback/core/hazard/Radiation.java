@@ -216,8 +216,14 @@ public final class Radiation {
         float total = 0f;
         for (ItemStack stack : player.getInventory().items)
             total += activity(stack, materials);
-        for (ItemStack stack : player.getInventory().armor)
+        for (ItemStack stack : player.getInventory().armor) {
             total += activity(stack, materials);
+            // a suit's bay holds what it holds (a fuel rod seats there and radiates while it does)
+            var bay = stack.get(net.minecraft.core.component.DataComponents.CONTAINER);
+            if (bay != null)
+                for (ItemStack held : bay.nonEmptyItems())
+                    total += activity(held, materials);
+        }
         for (ItemStack stack : player.getInventory().offhand)
             total += activity(stack, materials);
         return total + rateAt(level, player.blockPosition(), materials);

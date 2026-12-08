@@ -175,6 +175,18 @@
       "kind": "deflect",
       "flaw": 1
     },
+    "module_heatpump": {
+      "kind": "deflect",
+      "flaw": 1
+    },
+    "module_mask": {
+      "kind": "deflect",
+      "flaw": 1
+    },
+    "module_winch": {
+      "kind": "deflect",
+      "flaw": 1
+    },
     "thermo_wire": {
       "kind": "deflect",
       "flaw": 1
@@ -354,6 +366,15 @@
       "kind": "catch"
     },
     "module_dispenser": {
+      "kind": "catch"
+    },
+    "module_heatpump": {
+      "kind": "catch"
+    },
+    "module_mask": {
+      "kind": "catch"
+    },
+    "module_winch": {
       "kind": "catch"
     },
     "thermo_wire": {

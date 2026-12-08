@@ -45,13 +45,15 @@
       ],
       "K": [
         "durability"
+      ],
+      "X": [
+        "mass"
+      ],
+      "W": [
+        "mass"
       ]
     },
     "addons": {
-      "S": [
-        "suit_drive",
-        "suit_loss"
-      ],
       "G": [
         "suit_gauge"
       ]
@@ -77,7 +79,9 @@
       "forms": [
         "leggings_plate"
       ],
-      "traits": ["shell_body"],
+      "traits": [
+        "shell_body"
+      ],
       "litres": 0.125,
       "layer": 0,
       "factor": {
@@ -122,21 +126,51 @@
           },
           {
             "name": "quilted",
-            "takes": {"stock": ["@fabric", "@mat", "@skin", "@cord"], "traits": ["fibrous"]},
+            "takes": {
+              "stock": [
+                "@fabric",
+                "@mat",
+                "@skin",
+                "@cord"
+              ],
+              "traits": [
+                "fibrous"
+              ]
+            },
             "rhythm": "t.t.t.tt.t.t",
             "mass": 0.8,
             "section": 0.8
           },
           {
             "name": "sash_trousers",
-            "takes": {"stock": ["@fabric", "@mat", "@skin", "@cord"], "traits": ["fibrous"]},
+            "takes": {
+              "stock": [
+                "@fabric",
+                "@mat",
+                "@skin",
+                "@cord"
+              ],
+              "traits": [
+                "fibrous"
+              ]
+            },
             "rhythm": "t..t.t..t..t",
             "mass": 0.65,
             "section": 0.75
           },
           {
             "name": "long_skirt",
-            "takes": {"stock": ["@fabric", "@mat", "@skin", "@cord"], "traits": ["fibrous"]},
+            "takes": {
+              "stock": [
+                "@fabric",
+                "@mat",
+                "@skin",
+                "@cord"
+              ],
+              "traits": [
+                "fibrous"
+              ]
+            },
             "rhythm": "t...tt...tt.",
             "mass": 0.85,
             "section": 0.75
@@ -250,7 +284,9 @@
         "max": 3,
         "wear": 1
       },
-      "traits": ["trim"],
+      "traits": [
+        "trim"
+      ],
       "part": {
         "item": "feedback:armour_studs",
         "cells": 1,
@@ -270,16 +306,6 @@
           "inverse": true
         }
       }
-    },
-    "S": {
-      "name": "servo",
-      "school": "robotics:1",
-      "forms": [
-        "motor"
-      ],
-      "litres": 0.02,
-      "layer": 5,
-      "mount": "plate"
     },
     "G": {
       "name": "gauge",
@@ -323,7 +349,9 @@
         "stagger_mult": 0.5
       },
       "mount": "knee",
-      "traits": ["shell_body"]
+      "traits": [
+        "shell_body"
+      ]
     },
     "U": {
       "name": "underlayer",
@@ -431,6 +459,94 @@
           }
         ]
       }
+    },
+    "X": {
+      "name": "module_plating",
+      "forms": [
+        "module_plating"
+      ],
+      "traits": [
+        "structural"
+      ],
+      "litres": 0.03,
+      "layer": 14,
+      "part": {
+        "item": "feedback:module_plating",
+        "cells": 1,
+        "stock": [
+          "ingot",
+          "plate",
+          "rod"
+        ]
+      },
+      "params": {
+        "module": 8.0,
+        "competence": 4.0
+      },
+      "axes": {
+        "thickness": {
+          "min": 1,
+          "max": 10,
+          "unit": "mm",
+          "default": 3,
+          "step": 1,
+          "bands": [
+            {
+              "name": "thin",
+              "max": 3
+            },
+            {
+              "name": "thick"
+            }
+          ]
+        }
+      },
+      "mount": "plate",
+      "school": "robotics:1"
+    },
+    "W": {
+      "name": "module_thermal",
+      "forms": [
+        "module_thermal"
+      ],
+      "litres": 0.03,
+      "layer": 15,
+      "part": {
+        "item": "feedback:module_thermal",
+        "cells": 1,
+        "stock": [
+          "ingot",
+          "plate",
+          "rod"
+        ],
+        "traits": [
+          "heat_conduction>=good"
+        ]
+      },
+      "params": {
+        "module": 6.0,
+        "thermal": 0.08
+      },
+      "axes": {
+        "thickness": {
+          "min": 1,
+          "max": 10,
+          "unit": "mm",
+          "default": 3,
+          "step": 1,
+          "bands": [
+            {
+              "name": "thin",
+              "max": 3
+            },
+            {
+              "name": "thick"
+            }
+          ]
+        }
+      },
+      "mount": "plate",
+      "school": "robotics:1"
     }
   },
   "patterns": [

@@ -118,6 +118,15 @@
     "module_dispenser": {
       "kind": "gamble_ward"
     },
+    "module_heatpump": {
+      "kind": "gamble_ward"
+    },
+    "module_mask": {
+      "kind": "gamble_ward"
+    },
+    "module_winch": {
+      "kind": "gamble_ward"
+    },
     "thermo_wire": {
       "kind": "gamble_ward"
     },
@@ -277,6 +286,15 @@
       "kind": "hedge_ward"
     },
     "module_dispenser": {
+      "kind": "hedge_ward"
+    },
+    "module_heatpump": {
+      "kind": "hedge_ward"
+    },
+    "module_mask": {
+      "kind": "hedge_ward"
+    },
+    "module_winch": {
       "kind": "hedge_ward"
     },
     "thermo_wire": {

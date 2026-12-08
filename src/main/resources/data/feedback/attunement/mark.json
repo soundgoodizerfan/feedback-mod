@@ -162,6 +162,15 @@
     "module_dispenser": {
       "kind": "brand"
     },
+    "module_heatpump": {
+      "kind": "brand"
+    },
+    "module_mask": {
+      "kind": "brand"
+    },
+    "module_winch": {
+      "kind": "brand"
+    },
     "thermo_wire": {
       "kind": "brand"
     },
@@ -314,6 +323,18 @@
       "flaw": 2
     },
     "module_dispenser": {
+      "kind": "taunt",
+      "flaw": 2
+    },
+    "module_heatpump": {
+      "kind": "taunt",
+      "flaw": 2
+    },
+    "module_mask": {
+      "kind": "taunt",
+      "flaw": 2
+    },
+    "module_winch": {
       "kind": "taunt",
       "flaw": 2
     },

@@ -151,6 +151,18 @@
       "kind": "hop",
       "flaw": 1
     },
+    "module_heatpump": {
+      "kind": "hop",
+      "flaw": 1
+    },
+    "module_mask": {
+      "kind": "hop",
+      "flaw": 1
+    },
+    "module_winch": {
+      "kind": "hop",
+      "flaw": 1
+    },
     "thermo_wire": {
       "kind": "hop",
       "flaw": 1
@@ -345,6 +357,18 @@
       "flaw": 1
     },
     "module_dispenser": {
+      "kind": "coil",
+      "flaw": 1
+    },
+    "module_heatpump": {
+      "kind": "coil",
+      "flaw": 1
+    },
+    "module_mask": {
+      "kind": "coil",
+      "flaw": 1
+    },
+    "module_winch": {
       "kind": "coil",
       "flaw": 1
     },

@@ -200,7 +200,7 @@ Water, Nature, Wind and Lightning Ward have only the Flip side: written normally
 
 ## Powered suit
 
-A set of armor with servos, a sensor head and a battery bay fitted is an [Exosuit](Exosuit.md). Purpose-built [Exosuit frames](Exosuit.md#exosuit-frames) are drawn at the Blueprint Table as separate types.
+A set of armor with a battery bay and modules fitted is an [Exosuit](Exosuit.md). Purpose-built [Exosuit frames](Exosuit.md#exosuit-frames) are drawn at the Blueprint Table as separate types.
 
 ## Wearing out
 

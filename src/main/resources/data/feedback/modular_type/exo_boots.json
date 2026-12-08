@@ -32,13 +32,21 @@
       ],
       "A": [
         "mass"
-      ]
+      ],
+      "X": [
+        "mass"
+      ],
+      "Y": [
+        "mass"
+      ],
+      "Z": [
+        "mass"
+      ],
+      "N": [],
+      "O": [],
+      "Q": []
     },
     "addons": {
-      "S": [
-        "suit_drive",
-        "suit_loss"
-      ],
       "G": [
         "suit_gauge"
       ]
@@ -92,7 +100,8 @@
             "mass": 0.8,
             "section": 0.8,
             "params": {
-              "pierce": 0.8
+              "pierce": 0.8,
+              "upgrades": 2
             }
           },
           {
@@ -102,7 +111,8 @@
             "section": 1.2,
             "params": {
               "pierce": 1.1,
-              "armour_mult": 1.25
+              "armour_mult": 1.25,
+              "upgrades": 1
             }
           },
           {
@@ -112,7 +122,8 @@
             "section": 1.2,
             "params": {
               "pierce": 1.2,
-              "armour_mult": 1.25
+              "armour_mult": 1.25,
+              "upgrades": 1
             }
           },
           {
@@ -122,7 +133,8 @@
             "section": 1.2,
             "params": {
               "pierce": 1.0,
-              "seal": 1
+              "seal": 1,
+              "upgrades": 1
             }
           },
           {
@@ -137,7 +149,8 @@
               "grip_mult": 0.3,
               "visibility_mult": 1.15,
               "climb": 0.12,
-              "wear": 1
+              "wear": 1,
+              "upgrades": 1
             }
           },
           {
@@ -147,7 +160,8 @@
             "section": 1.5,
             "params": {
               "pierce": 1.3,
-              "armour_mult": 1.5
+              "armour_mult": 1.5,
+              "upgrades": 1
             }
           }
         ],
@@ -189,16 +203,6 @@
         }
       }
     },
-    "S": {
-      "name": "servo",
-      "school": "robotics:1",
-      "forms": [
-        "motor"
-      ],
-      "litres": 0.02,
-      "layer": 5,
-      "mount": "plate"
-    },
     "G": {
       "name": "gauge",
       "school": "robotics:1",
@@ -222,7 +226,10 @@
       "litres": 0.03,
       "layer": 9,
       "after": true,
-      "mount": "plate"
+      "mount": "plate",
+      "params": {
+        "slot": 1.0
+      }
     },
     "A": {
       "name": "accent",
@@ -318,6 +325,182 @@
           }
         ]
       }
+    },
+    "X": {
+      "name": "module_plating",
+      "forms": [
+        "module_plating"
+      ],
+      "traits": [
+        "structural"
+      ],
+      "litres": 0.03,
+      "layer": 14,
+      "part": {
+        "item": "feedback:module_plating",
+        "cells": 1,
+        "stock": [
+          "ingot",
+          "plate",
+          "rod"
+        ]
+      },
+      "params": {
+        "module": 8.0,
+        "competence": 4.0
+      },
+      "axes": {
+        "thickness": {
+          "min": 1,
+          "max": 10,
+          "unit": "mm",
+          "default": 3,
+          "step": 1,
+          "bands": [
+            {
+              "name": "thin",
+              "max": 3
+            },
+            {
+              "name": "thick"
+            }
+          ]
+        }
+      },
+      "mount": "plate",
+      "school": "robotics:1"
+    },
+    "Y": {
+      "name": "module_spring",
+      "forms": [
+        "module_spring"
+      ],
+      "traits": [
+        "strength>=strong"
+      ],
+      "litres": 0.03,
+      "layer": 12,
+      "part": {
+        "item": "feedback:module_spring",
+        "cells": 1,
+        "stock": [
+          "rod",
+          "wire",
+          "ingot"
+        ]
+      },
+      "params": {
+        "module": 2.0,
+        "stiff": 5.0
+      },
+      "axes": {
+        "stroke": {
+          "min": 2,
+          "max": 20,
+          "unit": "cm",
+          "default": 8,
+          "step": 2,
+          "bands": [
+            {
+              "name": "short_stroke",
+              "max": 8
+            },
+            {
+              "name": "long_stroke"
+            }
+          ]
+        }
+      },
+      "mount": "plate",
+      "school": "robotics:1"
+    },
+    "Z": {
+      "name": "module_tread",
+      "class": "working_face",
+      "forms": [
+        "module_tread"
+      ],
+      "traits": [
+        "shell_body"
+      ],
+      "litres": 0.03,
+      "layer": 13,
+      "part": {
+        "item": "feedback:module_tread",
+        "cells": 1,
+        "stock": [
+          "@sheet",
+          "@skin",
+          "ingot"
+        ],
+        "traits": []
+      },
+      "params": {
+        "module": 4.0,
+        "grip": 1.0
+      },
+      "axes": {
+        "span": {
+          "min": 2,
+          "max": 20,
+          "unit": "cm",
+          "default": 6,
+          "step": 2,
+          "bands": [
+            {
+              "name": "narrow",
+              "max": 8
+            },
+            {
+              "name": "wide"
+            }
+          ]
+        }
+      },
+      "mount": "plate",
+      "school": "robotics:1"
+    },
+    "N": {
+      "name": "upgrade_2",
+      "school": "robotics:1",
+      "forms": [
+        "suit_module"
+      ],
+      "litres": 0.03,
+      "layer": 32,
+      "after": true,
+      "mount": "plate",
+      "params": {
+        "slot": 2.0
+      }
+    },
+    "O": {
+      "name": "upgrade_3",
+      "school": "robotics:1",
+      "forms": [
+        "suit_module"
+      ],
+      "litres": 0.03,
+      "layer": 33,
+      "after": true,
+      "mount": "plate",
+      "params": {
+        "slot": 3.0
+      }
+    },
+    "Q": {
+      "name": "upgrade_4",
+      "school": "robotics:1",
+      "forms": [
+        "suit_module"
+      ],
+      "litres": 0.03,
+      "layer": 34,
+      "after": true,
+      "mount": "plate",
+      "params": {
+        "slot": 4.0
+      }
     }
   },
   "patterns": [
@@ -335,13 +518,6 @@
   "names": {
     "designations": [
       {
-        "name": "exo_boots_stark",
-        "is": {
-          "variant": "exo_boots_sleek",
-          "module_thruster": "fitted"
-        }
-      },
-      {
         "name": "exo_boots_marine",
         "is": {
           "variant": "exo_boots_plated",
@@ -349,24 +525,10 @@
         }
       },
       {
-        "name": "exo_boots_mecha",
-        "is": {
-          "variant": "exo_boots_angular",
-          "module_actuator": "fitted"
-        }
-      },
-      {
         "name": "exo_boots_gapnaut",
         "is": {
           "variant": "exo_boots_sealed_boot",
-          "module_filter": "fitted"
-        }
-      },
-      {
-        "name": "exo_boots_brotherhood",
-        "is": {
-          "variant": "exo_boots_titan",
-          "module_actuator": "fitted"
+          "filter": "fitted"
         }
       },
       {

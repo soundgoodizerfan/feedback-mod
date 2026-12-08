@@ -27,34 +27,36 @@ final class SuitPulses {
     }
 
     /** Ticks before {@code a} may fire again. */
-    static int cooldown(Ability a) {
+    static int cooldown(SuitCast a) {
         return switch (a) {
-            case SHOCK -> SuitTuning.SHOCK_COOLDOWN;
+            case RAM -> SuitTuning.SHOCK_COOLDOWN;
             case SCAN -> SuitTuning.SCAN_COOLDOWN;
             case HEAL -> SuitTuning.HEAL_COOLDOWN;
             case VENT -> SuitTuning.VENT_COOLDOWN;
             case BURST -> SuitTuning.BURST_COOLDOWN;
+            case DASH, JET, REEL -> 0;
             default -> SuitTuning.EMP_COOLDOWN;
         };
     }
 
     /** Eu {@code a} costs to fire. */
-    static float cost(Ability a) {
+    static float cost(SuitCast a) {
         return switch (a) {
-            case SHOCK -> SuitTuning.SHOCK_COST;
+            case RAM -> SuitTuning.SHOCK_COST;
             case SCAN -> SuitTuning.SCAN_COST;
             case HEAL -> SuitTuning.HEAL_COST;
             case VENT -> SuitTuning.VENT_COST;
             case BURST -> SuitTuning.BURST_COST;
+            case DASH, JET, REEL -> 0f;
             default -> SuitTuning.EMP_COST;
         };
     }
 
     /** Fires {@code a} at the wearer's feet with the module's {@code power}. */
-    static void fire(ServerPlayer p, Ability a, float power, float[] mods) {
+    static void fire(ServerPlayer p, SuitCast a, float power, float[] mods) {
         var level = p.serverLevel();
         switch (a) {
-            case SHOCK -> {
+            case RAM -> {
                 double r = SuitTuning.SHOCK_RADIUS * (0.6 + 0.4 * power);
                 for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(r), x -> target(p, x))) {
                     Vec3 away = e.position().subtract(p.position());
@@ -107,22 +109,13 @@ final class SuitPulses {
         }
     }
 
-    /**
-     * Doses the wearer from a bottle of brewed potion in the pack, the effect drinking it would give (a dud or a flat one gives nothing and is
-     * kept), its length scaled by {@code scale}: the dispenser meters a dose, but a bottle is spent whole. Returns whether one was dosed.
-     */
-    static boolean dose(ServerPlayer p, float scale) {
-        for (net.minecraft.world.item.ItemStack s : p.getInventory().items) {
-            if (!io.github.soundgoodizerfan.feedback.potion.PotionItem.dose(p, s, scale))
-                continue;
-            s.shrink(1);
-            net.minecraft.world.item.ItemStack bottle = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GLASS_BOTTLE);
-            if (!p.getInventory().add(bottle))
-                p.drop(bottle, false);
-            p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.BOTTLE_EMPTY, SoundSource.PLAYERS, 0.8f, 1.4f);
-            return true;
-        }
-        return false;
+    /** Heals the wearer from the pack's potion: the dispenser draws {@code mb} through {@code Vials} and lands it on the wearer, as every other cast that carries potion does. Returns whether any was dosed. */
+    static boolean heal(ServerPlayer p, int mb) {
+        var drawn = io.github.soundgoodizerfan.feedback.combat.cast.Vials.draw(p, mb);
+        if (drawn.isEmpty())
+            return false;
+        io.github.soundgoodizerfan.feedback.combat.cast.Vials.dose(p, p, drawn);
+        return true;
     }
 
     /** Held jet: lifts the wearer, thinned by the air, up to a climb rate. Returns the share of full thrust it gave (0 in no air). */

@@ -66,7 +66,7 @@ public final class ScopeThermal {
             return;
         }
         if (p.tickCount % SuitTuning.THERMAL_SCAN_TICKS == 0 && io.github.soundgoodizerfan.feedback.weapon.SightCell.charged(gun))
-            ThermalScan.scan(p, range(gun));
+            ThermalScan.scan(p, range(gun), -1f);
     }
 
     @SubscribeEvent

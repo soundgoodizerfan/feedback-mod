@@ -26,6 +26,8 @@ public final class SuitTuning {
     public static final float REACTOR_EU = 0.15f, REACTOR_HEAT = 0.1f;
     /** Invented. Ticks a seated star burns while the suit runs before it is spent: ten hours (roadmap 6.8, "decays very slowly"). */
     public static final int STAR_LIFE_TICKS = 720_000;
+    /** Invented. Ticks a fuel rod seated in a reactor chest burns while the suit runs before it turns into a spent rod (a rod has a life of its own, shorter than a star's). */
+    public static final int ROD_LIFE_TICKS = 480_000;
     /** Invented. Eu a tick the talon wall hold draws from a powered suit's battery. */
     public static final float TALON_HOLD_DRAW = 0.05f;
     public static final float COOL_RATE = 0.002f, COOL_WATER = 6f, COOL_RAIN = 2f, COOL_COLD = 1.5f;
@@ -100,6 +102,15 @@ public final class SuitTuning {
     public static final float CIRCUIT_REACH = 0.8f, SCAN_MISS = 0.6f, SCAN_JITTER = 0.5f;
     public static final int SCAN_SHARE_TICKS = 1200;
 
+    // --- the module rework ----------------------------------------------------------------------------
+    /** Amps of drive a unit of an actuator's power gives (the strength and stride it works at). */
+    public static final float ACT_DRIVE = 40f;
+    /** A heat pump's extra shed per unit power and flow share; the millilitres a heal draws at the smallest and largest dose. */
+    public static final float PUMP_AMPS = 0.4f, PUMP_GAIN = 2f, DOSE_MIN_MB = 50f, DOSE_MAX_MB = 500f;
+    /** Ticks a part-spent pool of casts (two modules giving the same cast) waits before it is full again. */
+    public static final int POOL_REFILL_TICKS = 200;
+    /** The winch: amps a tick while reeling, the reel speed (blocks a tick) at full power of a large drum, the pull (Mu of body moved at that speed) a small drum gives. */
+    public static final float REEL_AMPS = 0.8f, REEL_SPEED = 0.6f, REEL_PULL = 400f, REEL_RANGE = 24f;
     // --- sync -----------------------------------------------------------------------------------
     /** Ticks between writing the battery's drain and the suit's state back to the stacks (every change would resend the slot). */
     public static final int WRITE_TICKS = 20;
