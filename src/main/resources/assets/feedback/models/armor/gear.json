@@ -54,6 +54,12 @@
     "exo_bowl_ring",
     "exo_suit_head_fishbowl"
    ],
+   "exo_helm_titan": [
+    "exo_titan_shell",
+    "exo_titan_eyes",
+    "exo_titan_grille",
+    "exo_suit_head_titan"
+   ],
    "default": [
     "round_brim",
     "round_cap"
@@ -161,6 +167,17 @@
     "exo_suit_chest_hardshell_arm_r",
     "exo_suit_chest_hardshell_arm_l"
    ],
+   "exo_chest_titan": [
+    "exo_titan_chest",
+    "exo_titan_back",
+    "exo_titan_pauldron_r",
+    "exo_titan_pauldron_l",
+    "exo_titan_forearm_r",
+    "exo_titan_forearm_l",
+    "exo_suit_chest_titan",
+    "exo_suit_chest_titan_arm_r",
+    "exo_suit_chest_titan_arm_l"
+   ],
    "default": []
   },
   "legs": {
@@ -227,6 +244,13 @@
     "exo_suit_legs_stomper_r",
     "exo_suit_legs_stomper_l"
    ],
+   "exo_legs_titan": [
+    "exo_titan_thigh_r",
+    "exo_titan_thigh_l",
+    "exo_titan_belt",
+    "exo_suit_legs_titan_r",
+    "exo_suit_legs_titan_l"
+   ],
    "default": [
     "plain_belt"
    ]
@@ -285,6 +309,12 @@
     "exo_talon_toes_l",
     "exo_suit_feet_talon_r",
     "exo_suit_feet_talon_l"
+   ],
+   "exo_boots_titan": [
+    "exo_titan_boot_r",
+    "exo_titan_boot_l",
+    "exo_suit_feet_titan_r",
+    "exo_suit_feet_titan_l"
    ],
    "default": [
     "boot_sole_r",
@@ -354,6 +384,10 @@
   "exo_bowl_dome": "modular_var_exo_helm_fishbowl",
   "exo_bowl_ring": "modular_var_exo_helm_fishbowl",
   "exo_suit_head_fishbowl": "modular_var_exo_helm_fishbowl",
+  "exo_titan_shell": "modular_var_exo_helm_titan",
+  "exo_titan_eyes": "modular_var_exo_helm_titan",
+  "exo_titan_grille": "modular_var_exo_helm_titan",
+  "exo_suit_head_titan": "modular_var_exo_helm_titan",
   "brigandine_straps": "modular_var_brigandine",
   "brigandine_belt": "modular_var_brigandine",
   "breast_front": "modular_var_breastplate",
@@ -427,6 +461,15 @@
   "exo_suit_chest_hardshell": "modular_var_exo_chest_hardshell",
   "exo_suit_chest_hardshell_arm_r": "modular_var_exo_chest_hardshell",
   "exo_suit_chest_hardshell_arm_l": "modular_var_exo_chest_hardshell",
+  "exo_titan_chest": "modular_var_exo_chest_titan",
+  "exo_titan_back": "modular_var_exo_chest_titan",
+  "exo_titan_pauldron_r": "modular_var_exo_chest_titan",
+  "exo_titan_pauldron_l": "modular_var_exo_chest_titan",
+  "exo_titan_forearm_r": "modular_var_exo_chest_titan",
+  "exo_titan_forearm_l": "modular_var_exo_chest_titan",
+  "exo_suit_chest_titan": "modular_var_exo_chest_titan",
+  "exo_suit_chest_titan_arm_r": "modular_var_exo_chest_titan",
+  "exo_suit_chest_titan_arm_l": "modular_var_exo_chest_titan",
   "plain_belt": "modular_var_plain_leggings",
   "poleyn_cop_r": "modular_var_articulated",
   "poleyn_cop_l": "modular_var_articulated",
@@ -468,6 +511,11 @@
   "exo_stomp_belt": "modular_var_exo_legs_stomper",
   "exo_suit_legs_stomper_r": "modular_var_exo_legs_stomper",
   "exo_suit_legs_stomper_l": "modular_var_exo_legs_stomper",
+  "exo_titan_thigh_r": "modular_var_exo_legs_titan",
+  "exo_titan_thigh_l": "modular_var_exo_legs_titan",
+  "exo_titan_belt": "modular_var_exo_legs_titan",
+  "exo_suit_legs_titan_r": "modular_var_exo_legs_titan",
+  "exo_suit_legs_titan_l": "modular_var_exo_legs_titan",
   "boot_sole_r": "modular_var_plain_boots",
   "boot_sole_l": "modular_var_plain_boots",
   "sabaton_toe_r": "modular_var_sabatons",
@@ -501,7 +549,11 @@
   "exo_talon_toes_r": "modular_var_exo_boots_talon",
   "exo_talon_toes_l": "modular_var_exo_boots_talon",
   "exo_suit_feet_talon_r": "modular_var_exo_boots_talon",
-  "exo_suit_feet_talon_l": "modular_var_exo_boots_talon"
+  "exo_suit_feet_talon_l": "modular_var_exo_boots_talon",
+  "exo_titan_boot_r": "modular_var_exo_boots_titan",
+  "exo_titan_boot_l": "modular_var_exo_boots_titan",
+  "exo_suit_feet_titan_r": "modular_var_exo_boots_titan",
+  "exo_suit_feet_titan_l": "modular_var_exo_boots_titan"
  },
  "bare": {
   "head": [
@@ -549,7 +601,8 @@
    "exo_helm_visored",
    "exo_helm_angular",
    "exo_helm_skullcap",
-   "exo_helm_fishbowl"
+   "exo_helm_fishbowl",
+   "exo_helm_titan"
   ],
   "chest": [
    "brigandine",
@@ -565,7 +618,8 @@
    "exo_chest_plated",
    "exo_chest_angular",
    "exo_chest_harness",
-   "exo_chest_hardshell"
+   "exo_chest_hardshell",
+   "exo_chest_titan"
   ],
   "legs": [
    "plain_leggings",
@@ -578,7 +632,8 @@
    "exo_legs_plated",
    "exo_legs_angular",
    "exo_legs_strut",
-   "exo_legs_stomper"
+   "exo_legs_stomper",
+   "exo_legs_titan"
   ],
   "feet": [
    "plain_boots",
@@ -590,14 +645,16 @@
    "exo_boots_plated",
    "exo_boots_angular",
    "exo_boots_sealed_boot",
-   "exo_boots_talon"
+   "exo_boots_talon",
+   "exo_boots_titan"
   ]
  },
  "glass": [
   "exo_bowl_dome",
   "exo_sleek_eyes",
   "exo_skull_visor",
-  "exo_visor_glass"
+  "exo_visor_glass",
+  "exo_titan_eyes"
  ],
  "stretch": [
   {

@@ -138,6 +138,16 @@
               "radius": 1.5,
               "wear": 1
             }
+          },
+          {
+            "name": "exo_legs_titan",
+            "cells": 12,
+            "mass": 2.0,
+            "section": 1.6,
+            "params": {
+              "pierce": 1.4,
+              "armour_mult": 1.5
+            }
           }
         ],
         "base": "exo_legs_sleek",
@@ -243,6 +253,34 @@
   "names": {
     "designations": [
       {
+        "name": "exo_legs_arcjet",
+        "is": {
+          "variant": "exo_legs_sleek",
+          "module_thruster": "fitted"
+        }
+      },
+      {
+        "name": "exo_legs_guardian",
+        "is": {
+          "variant": "exo_legs_plated",
+          "module_plating": "fitted"
+        }
+      },
+      {
+        "name": "exo_legs_vanguard",
+        "is": {
+          "variant": "exo_legs_angular",
+          "module_actuator": "fitted"
+        }
+      },
+      {
+        "name": "exo_legs_bastion",
+        "is": {
+          "variant": "exo_legs_titan",
+          "module_actuator": "fitted"
+        }
+      },
+      {
         "name": "exo_legs_sleek",
         "is": {
           "variant": "exo_legs_sleek"
@@ -270,6 +308,12 @@
         "name": "exo_legs_stomper",
         "is": {
           "variant": "exo_legs_stomper"
+        }
+      },
+      {
+        "name": "exo_legs_titan",
+        "is": {
+          "variant": "exo_legs_titan"
         }
       }
     ]

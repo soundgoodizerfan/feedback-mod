@@ -18,16 +18,28 @@ A servo's drive and waste come from its motor's rated amps: a motor rated higher
 
 ## Exosuit frames
 
-Four modular types, **Exo Helm**, **Exo Chest**, **Exo Legs** and **Exo Boots**, are powered frames drawn on the [Blueprint Table](Blueprint_Table.md) like armor and offered only while you hold Robotics Treatise I ([Treatise](Treatise.md)). The drawing takes a **frame** (a Helm, Chest, Legs or Boots Frame, shaped from plate stock) and an **underlayer** lining, which starts as carbon fiber; a frame alone makes no item. The fittings in the table above go on at the Fit tab of the Engineering Table. An unpowered frame works but is heavy and slow; servos and a battery remove that. Pieces mix freely and there is no set bonus. The piece takes its name from its frame variant, such as Sleek Exo Helm.
+Four modular types, **Exo Helm**, **Exo Chest**, **Exo Legs** and **Exo Boots**, are powered frames drawn on the [Blueprint Table](Blueprint_Table.md) like armor and offered only while you hold Robotics Treatise I ([Treatise](Treatise.md)). The drawing takes a **frame** (a Helm, Chest, Legs or Boots Frame, shaped from plate stock) and an **underlayer** lining, which starts as carbon fiber; a frame alone makes no item. The fittings in the table above go on at the Fit tab of the Engineering Table. An unpowered frame works but is heavy and slow; servos and a battery remove that. Pieces mix freely. The piece takes its name from its frame variant, such as Sleek Exo Helm, or from a set name (see [Set names](#set-names)).
 
 | Slot | Frame variants | Sealed variants |
 | --- | --- | --- |
-| Helm | Sleek, Visored, Angular, Skullcap, Fishbowl | Visored, Fishbowl |
-| Chest | Reactor, Plated, Angular, Harness, Hardshell | Hardshell |
-| Legs | Sleek, Plated, Angular, Strut, Stomper | none |
-| Boots | Sleek, Plated, Angular, Sealed Boot, Talon | Sealed Boot |
+| Helm | Sleek, Visored, Angular, Skullcap, Fishbowl, Titan | Visored, Fishbowl |
+| Chest | Reactor, Plated, Angular, Harness, Hardshell, Titan | Hardshell |
+| Legs | Sleek, Plated, Angular, Strut, Stomper, Titan | none |
+| Boots | Sleek, Plated, Angular, Sealed Boot, Talon, Titan | Sealed Boot |
 
-Plated and Angular variants have a higher armor ceiling. Sleek and Angular helms carry the **Hidden Eyes** trait: an enderman does not take your stare as one. Open frames such as Skullcap, Harness and Strut are light with less protection. Fishbowl has the best seal and no deflection.
+Plated and Angular variants have a higher armor ceiling. Titan is the heaviest and best armored frame, with the highest armor ceiling of all and no seal; unpowered it is very slow, and servos and a battery are what move it. Sleek and Angular helms carry the **Hidden Eyes** trait: an enderman does not take your stare as one. Open frames such as Skullcap, Harness and Strut are light with less protection. Fishbowl has the best seal and no deflection.
+
+### Set names
+
+A piece that holds a matching upgrade module (see [Upgrade modules](#upgrade-modules)) takes its set's name in place of its variant name; a reactor chest with a Module Thruster reads **Arcjet Chest**. Without the module the piece keeps its variant name. The name changes nothing else.
+
+| Set | Helm | Chest | Legs | Boots | Module |
+| --- | --- | --- | --- | --- | --- |
+| Arcjet | Sleek | Reactor | Sleek | Sleek | Module Thruster |
+| Guardian | Visored | Plated | Plated | Plated | Module Plating |
+| Vanguard | Angular | Angular | Angular | Angular | Module Actuator |
+| Void | Fishbowl | Hardshell | none | Sealed Boot | Module Filter |
+| Bastion | Titan | Titan | Titan | Titan | Module Actuator |
 
 ### Frame traits
 
