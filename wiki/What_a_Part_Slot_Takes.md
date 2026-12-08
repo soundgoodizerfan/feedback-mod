@@ -72,7 +72,7 @@ Fibrous materials are wool, leather, hide, polyester, aramid and phantom ripstop
 - Nozzles, turbine blades, cylinder heads, burner nozzles and a boiler shell need heat-bearing structure.
 - Tool tips, dies and bits need a hard edge.
 - Windings, coils and leads need good electric conduction; a lamp filament conducts and survives heat.
-- Accents, clasps and studs take trim.
+- Accents (the [Trim Plate](Trim_Plate.md)), clasps and studs take trim.
 - Bamboo and nether wood planks fit every board slot.
 - A [heat exchanger](Heat_Exchanger.md) fin, a regen jacket, an intercooler and a [dynamotor](Dynamotor.md) cooling plate need good heat conduction.
 - A [battery](Battery.md) bay plate and a battery fitting plate on a [backpack](Backpack.md#fittings) need good electric conduction.
