@@ -124,6 +124,15 @@
     "module_dispenser": {
       "kind": "worn_reserve"
     },
+    "module_heatpump": {
+      "kind": "worn_reserve"
+    },
+    "module_mask": {
+      "kind": "worn_reserve"
+    },
+    "module_winch": {
+      "kind": "worn_reserve"
+    },
     "thermo_wire": {
       "kind": "worn_reserve"
     },
@@ -289,6 +298,15 @@
       "kind": "worn_famine"
     },
     "module_dispenser": {
+      "kind": "worn_famine"
+    },
+    "module_heatpump": {
+      "kind": "worn_famine"
+    },
+    "module_mask": {
+      "kind": "worn_famine"
+    },
+    "module_winch": {
       "kind": "worn_famine"
     },
     "thermo_wire": {

@@ -9,6 +9,7 @@ import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.net.SuitPayload;
 import io.github.soundgoodizerfan.feedback.net.SuitSyncPayload;
 import io.github.soundgoodizerfan.feedback.suit.Ability;
+import org.lwjgl.glfw.GLFW;
 import io.github.soundgoodizerfan.feedback.suit.ExoSuit;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiStyle;
@@ -82,7 +83,7 @@ final class SuitScreen extends Screen {
         Ability[] all = SuitClient.shown();
         for (int i = 0; i < all.length; i++) {
             final int a = all[i].ordinal();
-            addRenderableWidget(GuiStyle.button(SKIN, Component.translatable("gui.feedback.suit.ability." + all[i].key()),
+            addRenderableWidget(GuiStyle.button(SKIN, Component.literal((i + 1) + " ").append(Component.translatable("gui.feedback.suit.ability." + all[i].key())),
                     b -> PacketDistributor.sendToServer(new SuitPayload(SuitPayload.TOGGLE, a)), x + (i % 2) * (COL_W / 2 + 1), y + (i / 2) * 16, COL_W / 2 - 1, 14));
         }
         addRenderableWidget(GuiStyle.button(SKIN, Component.translatable("gui.feedback.suit.bay.take"),
@@ -91,7 +92,7 @@ final class SuitScreen extends Screen {
             var inv = minecraft.player.getInventory();
             for (int s = 0; s < inv.getContainerSize(); s++)
                 if (BatteryStack.is(inv.getItem(s)) && inv.getItem(s).getCount() == 1
-                        || inv.getItem(s).is(net.minecraft.world.item.Items.NETHER_STAR) && ExoSuit.seats(minecraft.player.getItemBySlot(EquipmentSlot.CHEST))) {
+                        || ExoSuit.fuel(inv.getItem(s)) && ExoSuit.seats(minecraft.player.getItemBySlot(EquipmentSlot.CHEST))) {
                     PacketDistributor.sendToServer(new SuitPayload(SuitPayload.BAY_PUT, s));
                     return;
                 }
@@ -196,8 +197,9 @@ final class SuitScreen extends Screen {
         Component line = switch (n.id) {
             case "bay" -> SuitReadout.charge(s);
             case "head" -> Component.translatable(abilityLine(Ability.NIGHT, Ability.THERMAL));
-            case "chest" -> Component.translatable(abilityLine(Ability.STRENGTH, Ability.PLATING));
-            default -> Component.translatable(abilityLine(Ability.JUMP_DASH, Ability.JUMP_DASH));
+            case "chest" -> Component.translatable(abilityLine(Ability.MAGNET, Ability.CLOAK));
+            case "legs" -> Component.translatable(abilityLine(Ability.STRIDE, Ability.STRIDE));
+            default -> Component.translatable(abilityLine(Ability.MAGBOOTS, Ability.MAGBOOTS));
         };
         g.drawString(font, line, n.x + 24, n.y + 17, SKIN.dim() | 0xFF000000, false);
     }
@@ -233,9 +235,12 @@ final class SuitScreen extends Screen {
         float dur = stack.isDamageableItem() ? 1f - stack.getDamageValue() / (float) stack.getMaxDamage() : 1f;
         line(g, tx, ty, "screen.feedback.suit.fig.condition", Component.literal(Math.round(shown(dur, s) * 100) + "%"));
         line(g, tx, ty + 11, "screen.feedback.suit.fig.mass", figure(f.get(Fig.MASS), "Mu", 8f, 20f));
-        float drive = f.get(Fig.SUIT_DRIVE);
-        line(g, tx, ty + 22, "screen.feedback.suit.fig.drive", drive > 0f ? figure(drive, "A", 11f, 33f) : Component.translatable("screen.feedback.suit.fig.none"));
-        if (drive > 0f)
+        int slots = Math.round(f.get(Fig.SUIT_SLOTS)), fitted = 0;
+        for (int i = 0; i < Fig.ATTACHMENTS; i++)
+            if (f.get(Fig.att(i)) > 0f)
+                fitted++;
+        line(g, tx, ty + 22, "screen.feedback.suit.fig.slots", Component.literal(fitted + " / " + Math.max(slots, 1)));
+        if (fitted > 0)
             line(g, tx, ty + 33, "screen.feedback.suit.fig.loss", Component.literal(Math.round(shown(f.get(Fig.SUIT_LOSS), s) * 100) + "%"));
         if (f.get(Fig.SUIT_GAUGE) > 0f)
             line(g, tx, ty + 44, "screen.feedback.suit.fig.gauge", Component.literal(Math.round(f.get(Fig.SUIT_GAUGE) * 100) + "%"));
@@ -333,6 +338,16 @@ final class SuitScreen extends Screen {
 
     @Override
     public boolean keyPressed(int key, int scan, int mods) {
+        // the number keys toggle the listed switches in order
+        if (key >= GLFW.GLFW_KEY_1 && key <= GLFW.GLFW_KEY_9 && opening.settled()) {
+            Ability[] all = SuitClient.shown();
+            int i = key - GLFW.GLFW_KEY_1;
+            if (i < all.length) {
+                PacketDistributor.sendToServer(new SuitPayload(SuitPayload.TOGGLE, all[i].ordinal()));
+                GuiSkin.play(SKIN.click(), 1.3f, 0.5f);
+                return true;
+            }
+        }
         if (SuitKeys.SCREEN.matches(key, scan) && !opening.closing()) {
             opening.close();
             return true;

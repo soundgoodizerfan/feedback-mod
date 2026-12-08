@@ -171,6 +171,15 @@
     "module_dispenser": {
       "kind": "ignite_attacker"
     },
+    "module_heatpump": {
+      "kind": "ignite_attacker"
+    },
+    "module_mask": {
+      "kind": "ignite_attacker"
+    },
+    "module_winch": {
+      "kind": "ignite_attacker"
+    },
     "thermo_wire": {
       "kind": "ignite_attacker"
     },
@@ -417,6 +426,15 @@
       "kind": "chill_attacker"
     },
     "module_dispenser": {
+      "kind": "chill_attacker"
+    },
+    "module_heatpump": {
+      "kind": "chill_attacker"
+    },
+    "module_mask": {
+      "kind": "chill_attacker"
+    },
+    "module_winch": {
       "kind": "chill_attacker"
     },
     "ring_stone": {

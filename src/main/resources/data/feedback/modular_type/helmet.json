@@ -43,18 +43,14 @@
       ],
       "C": [
         "pierce_resist"
+      ],
+      "X": [
+        "mass"
       ]
     },
     "addons": {
-      "S": [
-        "suit_drive",
-        "suit_loss"
-      ],
       "G": [
         "suit_gauge"
-      ],
-      "H": [
-        "suit_sense"
       ]
     }
   },
@@ -78,7 +74,9 @@
       "forms": [
         "helmet_plate"
       ],
-      "traits": ["shell_body"],
+      "traits": [
+        "shell_body"
+      ],
       "litres": 0.125,
       "layer": 0,
       "factor": {
@@ -124,14 +122,34 @@
           },
           {
             "name": "pointed_hat",
-            "takes": {"stock": ["@fabric", "@mat", "@skin", "@cord"], "traits": ["fibrous"]},
+            "takes": {
+              "stock": [
+                "@fabric",
+                "@mat",
+                "@skin",
+                "@cord"
+              ],
+              "traits": [
+                "fibrous"
+              ]
+            },
             "rhythm": "t...t...t.hh",
             "mass": 0.8,
             "section": 0.85
           },
           {
             "name": "hood",
-            "takes": {"stock": ["@fabric", "@mat", "@skin", "@cord"], "traits": ["fibrous"]},
+            "takes": {
+              "stock": [
+                "@fabric",
+                "@mat",
+                "@skin",
+                "@cord"
+              ],
+              "traits": [
+                "fibrous"
+              ]
+            },
             "rhythm": "t..t..t..t..",
             "mass": 0.7,
             "section": 0.85
@@ -148,7 +166,14 @@
           "default": 7,
           "step": 0.5,
           "scales": false,
-          "variants": ["round", "conical", "ridged", "tailed", "pointed_face", "hood"],
+          "variants": [
+            "round",
+            "conical",
+            "ridged",
+            "tailed",
+            "pointed_face",
+            "hood"
+          ],
           "bands": [
             {
               "name": "closed",
@@ -201,7 +226,9 @@
           "default": 8,
           "step": 1,
           "scales": true,
-          "variants": ["hood"],
+          "variants": [
+            "hood"
+          ],
           "bands": [
             {
               "name": "collar",
@@ -282,7 +309,9 @@
         "max": 3,
         "wear": 1
       },
-      "traits": ["trim"],
+      "traits": [
+        "trim"
+      ],
       "part": {
         "item": "feedback:armour_studs",
         "cells": 1,
@@ -303,16 +332,6 @@
         }
       }
     },
-    "S": {
-      "name": "servo",
-      "school": "robotics:1",
-      "forms": [
-        "motor"
-      ],
-      "litres": 0.02,
-      "layer": 5,
-      "mount": "plate"
-    },
     "G": {
       "name": "gauge",
       "school": "robotics:1",
@@ -324,22 +343,6 @@
       "layer": 6,
       "mount": "plate",
       "traits": [
-        "transparent"
-      ]
-    },
-    "H": {
-      "name": "sensor_head",
-      "school": "robotics:1",
-      "forms": [
-        "@cord"
-      ],
-      "litres": 0.01,
-      "layer": 7,
-      "bulk": 2,
-      "mount": "plate",
-      "traits": [],
-      "any_traits": [
-        "electric_conduction>=good",
         "transparent"
       ]
     },
@@ -371,7 +374,9 @@
         "flex_share": 0.2
       },
       "mount": "neck",
-      "traits": ["shell_body"]
+      "traits": [
+        "shell_body"
+      ]
     },
     "U": {
       "name": "underlayer",
@@ -479,6 +484,50 @@
           }
         ]
       }
+    },
+    "X": {
+      "name": "module_plating",
+      "forms": [
+        "module_plating"
+      ],
+      "traits": [
+        "structural"
+      ],
+      "litres": 0.03,
+      "layer": 14,
+      "part": {
+        "item": "feedback:module_plating",
+        "cells": 1,
+        "stock": [
+          "ingot",
+          "plate",
+          "rod"
+        ]
+      },
+      "params": {
+        "module": 8.0,
+        "competence": 4.0
+      },
+      "axes": {
+        "thickness": {
+          "min": 1,
+          "max": 10,
+          "unit": "mm",
+          "default": 3,
+          "step": 1,
+          "bands": [
+            {
+              "name": "thin",
+              "max": 3
+            },
+            {
+              "name": "thick"
+            }
+          ]
+        }
+      },
+      "mount": "plate",
+      "school": "robotics:1"
     }
   },
   "patterns": [

@@ -20,6 +20,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -51,18 +52,21 @@ public final class SuitServer {
     }
 
     private static final ResourceLocation SPEED = Feedback.id("suit_strength_speed"), DAMAGE = Feedback.id("suit_strength_damage"),
-            BREAK = Feedback.id("suit_strength_break"), JUMP = Feedback.id("suit_jump"), FALL = Feedback.id("suit_fall"),
-            ARMOUR = Feedback.id("suit_plating"), TOUGH = Feedback.id("suit_plating_toughness");
+            BREAK = Feedback.id("suit_strength_break"), JUMP = Feedback.id("suit_jump"), FALL = Feedback.id("suit_fall");
 
     /** One wearer's live state. */
     private static final class Run {
         float heat, pending, draw, carry = 1f, coldMult = 1f, lastSpeed, owed, owedCoolant;
         /** Ticks the seated star has burned since the chestplate was last written. */
         int starTicks;
-        boolean cut, dash, hopped, powered, plating, jumpOn, nv, asked, jet, cloak;
-        /** Ticks left before each pulse ability may fire again, by ability ordinal. */
-        final int[] cool = new int[Ability.values().length];
-        float[] mods;
+        boolean cut, dash, hopped, powered, striding, nv, asked, jet, cloak, reel;
+        /** Ticks left before each cast may fire again, by {@link SuitCast} ordinal; how many of its pooled charges are spent; the game time of the last spend. */
+        final int[] cool = new int[SuitCast.values().length], used = new int[SuitCast.values().length];
+        final long[] usedAt = new long[SuitCast.values().length];
+        /** What the winch holds a line to, if it is reeling: the body carrying the tether. */
+        java.util.UUID reeling;
+        int reelBody = -1;
+        float[] mods, pas;
         int toggles, sinceWrite, fxSig = -1, stun;
         SuitSyncPayload sent;
     }
@@ -89,10 +93,16 @@ public final class SuitServer {
         return r != null && r.cloak;
     }
 
-    /** The wearer's upgrade powers while the suit is powered, else null (index by {@link SuitModules} id). */
+    /** The wearer's module powers while the suit is powered, else null (index by {@link SuitModules} function). */
     static float[] mods(net.minecraft.world.entity.player.Player player) {
         Run r = RUNS.get(player.getUUID());
         return r == null ? null : r.mods;
+    }
+
+    /** The wearer's plain parts (plates, springs, treads, beds): physics that works whether or not the suit is powered. */
+    static float[] passives(net.minecraft.world.entity.player.Player player) {
+        Run r = RUNS.get(player.getUUID());
+        return r == null ? null : r.pas;
     }
 
     /** Adds Eu to the battery's pending draw (an event's cost). */
@@ -100,6 +110,12 @@ public final class SuitServer {
         Run r = RUNS.get(player.getUUID());
         if (r != null)
             r.pending += eu;
+    }
+
+    /** Whether the wearer's suit is powered now (a mounted gun's fire casts and a program's actuators read it). */
+    public static boolean powered(net.minecraft.world.entity.player.Player player) {
+        Run r = RUNS.get(player.getUUID());
+        return r != null && r.powered;
     }
 
     private static Run run(ServerPlayer p, ExoSuit.Rig rig) {
@@ -140,62 +156,85 @@ public final class SuitServer {
         }
         if (r == null)
             r = run(p, rig);
+        r.pas = rig.pas();
 
         CompoundTag bt = BatteryStack.state(ExoSuit.battery(chest));
         boolean ready = bt != null && BatteryStack.ready(bt);
         float left = ready ? BatteryStack.charge(bt) - r.pending : 0f;
         boolean powered = ready && left > 0f && !r.cut;
         int on = r.toggles & rig.available();
+        ExoSuit.Rig full = rig;
         rig = rig.gated(on);
-        for (int i = 0; i < r.cool.length; i++)
+        float[] m = rig.mod();
+        for (int i = 0; i < r.cool.length; i++) {
             if (r.cool[i] > 0)
                 r.cool[i]--;
-
-        if ((on & Ability.JUMP_DASH.bit()) == 0)
+            // a part-spent pool left alone fills again
+            if (r.used[i] > 0 && p.level().getGameTime() - r.usedAt[i] > SuitTuning.POOL_REFILL_TICKS)
+                r.used[i] = 0;
+        }
+        // a held cast ends when the suit stops being able to carry it
+        if (r.dash && (!powered || !rig.can(SuitCast.DASH)))
             r.dash = false;
-        if ((on & Ability.JET.bit()) == 0)
+        if (r.jet && (!powered || !rig.can(SuitCast.JET)))
             r.jet = false;
+        if (r.reel && (!powered || !rig.can(SuitCast.REEL)))
+            stopReel(p, r);
         float drawn = 0f, waste = 0f;
         if (powered) {
-            if ((on & Ability.STRENGTH.bit()) != 0) {
-                float d = SuitTuning.STRENGTH_DRAW * rig.driveChest();
+            // an actuator in the chest is always working: it cancels the frame's weight, and takes what it draws for as long as the suit is powered
+            if (m != null && m[SuitModules.STRENGTH] > 0f) {
+                float d = SuitTuning.STRENGTH_DRAW * rig.drive(SuitModules.STRENGTH);
                 drawn += d;
-                waste += d * rig.lossChest();
+                waste += d * rig.lossOf(SuitModules.CHEST);
             }
-            if ((on & Ability.JUMP_DASH.bit()) != 0) {
-                float drive = rig.driveLegs() + rig.driveFeet();
-                float d = SuitTuning.JUMP_IDLE_DRAW * drive;
-                if (r.dash)
-                    d += dash(p, r, drive, rig.driveLegs() > 0f, rig.mod());
+            if (m != null && m[SuitModules.STRIDE] > 0f) {
+                float d = SuitTuning.JUMP_IDLE_DRAW * rig.drive(SuitModules.STRIDE);
                 drawn += d;
-                waste += d * rig.lossLegs();
+                waste += d * rig.lossOf(SuitModules.LEGS);
+            }
+            if (r.dash && m != null && m[SuitModules.DASH] > 0f) {
+                float d = dash(p, r, m);
+                drawn += d;
+                waste += d * rig.lossOf(SuitModules.LEGS);
             }
             float sensor = ((on & Ability.NIGHT.bit()) != 0 ? SuitTuning.NIGHT_AMPS : 0f) + ((on & Ability.THERMAL.bit()) != 0 ? SuitTuning.THERMAL_AMPS : 0f);
             drawn += sensor;
-            waste += sensor * rig.lossChest();
-            if ((on & Ability.THERMAL.bit()) != 0 && p.tickCount % SuitTuning.THERMAL_SCAN_TICKS == 0)
-                ThermalScan.scan(p, Math.min(SuitTuning.THERMAL_MAX_RANGE * SuitModules.lens(rig.mod()),
-                        (SuitTuning.THERMAL_BASE_RANGE + SuitTuning.THERMAL_RANGE_PER_CELL * rig.sense()) * SuitModules.lens(rig.mod())));
-            if ((on & Ability.CLOAK.bit()) != 0) {
-                drawn += SuitTuning.CLOAK_AMPS;
-                waste += SuitTuning.CLOAK_AMPS * rig.lossChest();
+            waste += sensor * rig.lossOf(SuitModules.HEAD);
+            if ((on & Ability.THERMAL.bit()) != 0 && p.tickCount % SuitTuning.THERMAL_SCAN_TICKS == 0) {
+                float[] fm = full.mod();
+                float reachScale = SuitModules.lens(fm);
+                ThermalScan.scan(p, Math.min(SuitTuning.THERMAL_MAX_RANGE * reachScale,
+                        (SuitTuning.THERMAL_BASE_RANGE + SuitTuning.THERMAL_RANGE_PER_CELL * rig.sense()) * reachScale),
+                        SuitModules.fieldCos(SuitModules.arg(fm, SuitModules.LENS)));
             }
-            if (r.jet && (on & Ability.JET.bit()) != 0) {
-                float thrust = SuitPulses.jet(p, power(rig, Ability.JET) * SuitModules.throat(rig.mod()) * burn(p, r, FTuning.THRUSTER_FUEL_MB_PER_TICK * SuitModules.throat(rig.mod())),
+            if (m != null && m[SuitModules.CLOAK] > 0f) {
+                drawn += SuitTuning.CLOAK_AMPS;
+                waste += SuitTuning.CLOAK_AMPS * rig.lossOf(SuitModules.CHEST);
+            }
+            if (r.jet && m != null && m[SuitModules.JET] > 0f) {
+                float throat = SuitModules.throat(m, SuitModules.JET);
+                float thrust = SuitPulses.jet(p, SuitModules.power(m, SuitCast.JET) * throat * burn(p, r, FTuning.THRUSTER_FUEL_MB_PER_TICK * throat),
                         Math.min(1f, AirDensityTable.at(p.level(), p.getY()) / SuitTuning.REF_AIR_DENSITY));
                 drawn += SuitTuning.JET_AMPS * thrust;
-                waste += SuitTuning.JET_AMPS * thrust * rig.lossChest();
+                waste += SuitTuning.JET_AMPS * thrust * rig.lossOf(SuitModules.FEET);
             }
-            drawn += SuitModules.tick(p, rig.mod()) * rig.wiring();
+            if (r.reel) {
+                drawn += SuitTuning.REEL_AMPS;
+                waste += SuitTuning.REEL_AMPS * rig.lossOf(SuitModules.CHEST);
+            }
+            drawn += SuitModules.tick(p, m, r.pas) * rig.wiring();
             // a tubed circuit held in a module is kept at working warmth from the pack, as a robot's brain is
-            float heater = SuitModules.heater(rig.mod());
+            float heater = SuitModules.heater(m);
             drawn += heater;
-            waste += heater * rig.lossChest();
+            waste += heater * rig.lossOf(SuitModules.CHEST);
         } else {
             r.dash = false;
             r.jet = false;
+            if (r.reel)
+                stopReel(p, r);
         }
-        r.cloak = powered && (on & Ability.CLOAK.bit()) != 0;
+        r.cloak = powered && m != null && m[SuitModules.CLOAK] > 0f;
         r.pending += drawn;
         r.draw = drawn;
         // a seated star never stops: it feeds the battery whether or not the servos run, and its heat goes into the suit below
@@ -212,9 +251,15 @@ public final class SuitServer {
         if (p.tickCount % 20 == 0)
             r.coldMult = p.level().getBiome(p.blockPosition()).value().coldEnoughToSnow(p.blockPosition()) ? SuitTuning.COOL_COLD : 1f;
         float mult = p.isInWater() ? SuitTuning.COOL_WATER : p.isInWaterOrRain() ? SuitTuning.COOL_RAIN : r.coldMult;
-        float loop = SuitModules.loop(rig.mod());
+        // the coolant loop is the heat pump's: it needs the pump fitted and the suit powered
+        float loop = powered ? SuitModules.loop(full.mod(), r.pas) : 0f;
         float coolantGain = loop > 0f && heat > amb ? coolant(p, r, loop, (heat - amb) * SuitTuning.COOL_RATE * mult) : 0f;
-        heat -= (heat - amb) * SuitTuning.COOL_RATE * mult * (SuitModules.cooling(rig.mod()) + coolantGain) * (1f - SuitTuning.SEAL_SHED_CUT * Seal.mean(p));
+        if (coolantGain > 0f) {
+            float pump = SuitTuning.PUMP_AMPS * loop;
+            r.pending += pump;
+            heat += pump * rig.lossOf(SuitModules.CHEST) * SuitTuning.HEAT_PER_WASTE;
+        }
+        heat -= (heat - amb) * SuitTuning.COOL_RATE * mult * (SuitModules.cooling(full.mod(), r.pas) + coolantGain) * (1f - SuitTuning.SEAL_SHED_CUT * Seal.mean(p));
         float limit = SuitTuning.LIMIT_TU;
         if (!r.cut && heat > limit)
             r.cut = true;
@@ -231,7 +276,7 @@ public final class SuitServer {
             r.fxSig = sig;
         }
         r.powered = powered;
-        r.mods = powered ? rig.mod() : SuitModules.passive(rig.mod());
+        r.mods = powered ? m : null;
         boolean nv = powered && (on & Ability.NIGHT.bit()) != 0;
         if (nv && p.tickCount % 20 == 0)
             p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION, 260, 0, true, false, false));
@@ -246,43 +291,164 @@ public final class SuitServer {
         sync(p, r, rig, chest, bt, left, limit);
     }
 
-    /** How strongly the module that gives {@code a} works (0.25 to 1.5), or 0 when none is fitted. */
-    private static float power(ExoSuit.Rig rig, Ability a) {
-        return SuitModules.power(rig.mod(), a);
+    // --- casts ----------------------------------------------------------------------------------------
+
+    /** Ticks before cast {@code c} may fire for {@code p}; 0 when it is ready (the cast bar's wait). */
+    public static int wait(ServerPlayer p, SuitCast c) {
+        Run r = RUNS.get(p.getUUID());
+        return r == null ? 0 : r.cool[c.ordinal()];
     }
 
-    /** Fires a pulse ability if the suit is powered and it has cooled; the cost is drawn and a share of it heats the suit. */
-    private static void pulse(ServerPlayer p, Run r, ExoSuit.Rig rig, Ability a) {
-        float power = power(rig, a);
-        if (!r.powered || power <= 0f || r.cool[a.ordinal()] > 0)
+    /** Whether the wearer's suit is holding {@code c} now (a held cast's tick asks this). */
+    public static boolean holding(ServerPlayer p, SuitCast c) {
+        Run r = RUNS.get(p.getUUID());
+        return r != null && switch (c) {
+            case DASH -> r.dash;
+            case JET -> r.jet;
+            case REEL -> r.reel;
+            default -> false;
+        };
+    }
+
+    /** A held cast's key let go. */
+    public static void letGo(ServerPlayer p, SuitCast c) {
+        Run r = RUNS.get(p.getUUID());
+        if (r == null)
             return;
-        if (a == Ability.HEAL) {
-            // the dispenser doses what the pack holds: no bottle, nothing fires and nothing is spent
-            if (!SuitPulses.dose(p, power * (0.4f + 1.2f * SuitModules.arg(rig.mod(), SuitModules.DISPENSER))))
-                return;
-        } else if (a == Ability.BURST) {
-            // the burst is a lump of fuel burned at once; with none, or no air to burn it in, nothing fires and nothing is spent
-            float flame = burn(p, r, SuitTuning.BURST_MB * SuitModules.throat(rig.mod()));
-            if (flame <= 0f)
-                return;
-            power *= flame * SuitModules.throat(rig.mod());
+        switch (c) {
+            case DASH -> {
+                r.dash = false;
+                r.asked = false;
+            }
+            case JET -> r.jet = false;
+            case REEL -> stopReel(p, r);
+            default -> { }
         }
-        float cost = SuitPulses.cost(a) * rig.wiring();
-        if (a == Ability.HEAL) {
-            // dosed above
-        } else if (a == Ability.VENT) {
-            float amb = AmbientTable.at(p.level()).value();
-            r.heat = amb + Math.max(0f, r.heat - amb) * (1f - Math.min(0.9f, SuitTuning.VENT_SHARE * power));
-            if (r.cut && r.heat < SuitTuning.RESUME_TU)
-                r.cut = false;
-            p.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD, p.getX(), p.getY() + 1, p.getZ(), 20, 0.3, 0.5, 0.3, 0.05);
-            p.serverLevel().playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.FIRE_EXTINGUISH, net.minecraft.sounds.SoundSource.PLAYERS, 0.8f, 1f);
-        } else {
-            SuitPulses.fire(p, a, power, rig.mod());
+    }
+
+    /**
+     * A cast from wearing: the cast key pressed on a granted {@code suit_<cast>}. It fails costing nothing on an unpowered or cut-out suit,
+     * on a cooldown, or where the suit lacks what the cast needs (fuel, a bottle, a target). It pays charge and heat from the suit, no stamina.
+     */
+    public static boolean cast(ServerPlayer p, SuitCast c) {
+        Run r = RUNS.get(p.getUUID());
+        if (r == null || !r.powered || r.cut)
+            return false;
+        ExoSuit.Rig rig = ExoSuit.of(p);
+        if (!rig.worn() || !rig.can(c) || r.cool[c.ordinal()] > 0)
+            return false;
+        float[] m = rig.mod();
+        float power = SuitModules.power(m, c);
+        if (power <= 0f)
+            return false;
+        switch (c) {
+            case DASH -> {
+                r.asked = r.cut;
+                r.dash = true;
+                return true;
+            }
+            case JET -> {
+                r.jet = true;
+                return true;
+            }
+            case REEL -> {
+                return startReel(p, r, m);
+            }
+            case HEAL -> {
+                // the dispenser doses what the pack holds: no bottle, nothing fires and nothing is spent
+                if (!SuitPulses.heal(p, SuitModules.doseMb(SuitModules.arg(m, SuitModules.DOSE))))
+                    return false;
+            }
+            case BURST -> {
+                // the burst is a lump of fuel burned at once; with none, or no air to burn it in, nothing fires and nothing is spent
+                float throat = SuitModules.throat(m, SuitModules.JET);
+                float flame = burn(p, r, SuitTuning.BURST_MB * throat);
+                if (flame <= 0f)
+                    return false;
+                power *= flame * throat;
+            }
+            case VENT -> {
+                float amb = AmbientTable.at(p.level()).value();
+                r.heat = amb + Math.max(0f, r.heat - amb) * (1f - Math.min(0.9f, SuitTuning.VENT_SHARE * power));
+                if (r.cut && r.heat < SuitTuning.RESUME_TU)
+                    r.cut = false;
+                p.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD, p.getX(), p.getY() + 1, p.getZ(), 20, 0.3, 0.5, 0.3, 0.05);
+                p.serverLevel().playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.FIRE_EXTINGUISH, net.minecraft.sounds.SoundSource.PLAYERS, 0.8f, 1f);
+            }
+            default -> SuitPulses.fire(p, c, power, m);
         }
-        r.cool[a.ordinal()] = SuitPulses.cooldown(a);
+        spend(p, r, rig, c);
+        return true;
+    }
+
+    /** Pays a cast: its Eu through the wiring, its heat, and one charge of its pool (the cooldown starts when the last is gone). */
+    private static void spend(ServerPlayer p, Run r, ExoSuit.Rig rig, SuitCast c) {
+        float cost = SuitPulses.cost(c) * rig.wiring();
         r.pending += cost;
-        r.heat += cost * rig.lossChest() * SuitTuning.HEAT_PER_WASTE;
+        r.heat += cost * rig.lossOf(SuitModules.CHEST) * SuitTuning.HEAT_PER_WASTE;
+        int slot = c.ordinal(), n = Math.max(1, SuitModules.charges(rig.mod(), SuitModules.functionOf(c)));
+        r.used[slot]++;
+        r.usedAt[slot] = p.level().getGameTime();
+        if (r.used[slot] >= n) {
+            r.cool[slot] = SuitPulses.cooldown(c);
+            r.used[slot] = 0;
+        }
+    }
+
+    /**
+     * The winch: finds what the wearer aims at (a body within range, else a block) and puts a line on it. A body lighter than the wearer comes to
+     * them, a heavier one (or a block) brings the wearer to it; the speed is the drum's, the pull the drive against the mass moved.
+     */
+    private static boolean startReel(ServerPlayer p, Run r, float[] m) {
+        float power = m[SuitModules.REEL], drum = SuitModules.arg(m, SuitModules.REEL), line = Math.max(0.1f, SuitModules.extra(m, SuitModules.REEL));
+        double range = SuitTuning.REEL_RANGE * Math.min(1.5f, line);
+        net.minecraft.world.phys.Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
+        LivingEntity target = null;
+        double best = range * range;
+        for (LivingEntity e : p.level().getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(eye, eye.add(look.scale(range))).inflate(2),
+                e -> e != p && e.isAlive() && !e.isSpectator())) {
+            net.minecraft.world.phys.Vec3 to = e.getBoundingBox().getCenter().subtract(eye);
+            double d = to.lengthSqr();
+            if (d < best && to.normalize().dot(look) > 0.97) {
+                best = d;
+                target = e;
+            }
+        }
+        float speed = SuitTuning.REEL_SPEED * power * (0.3f + drum), force = SuitTuning.REEL_PULL * power * (1.2f - drum);
+        UUID src = p.getUUID();
+        int maxTicks = 20 * 20;
+        if (target != null) {
+            float mt = io.github.soundgoodizerfan.feedback.combat.tether.BodyMass.of(target) + io.github.soundgoodizerfan.feedback.combat.tether.BodyMass.armour(target);
+            float mp = io.github.soundgoodizerfan.feedback.combat.tether.BodyMass.of(p) + io.github.soundgoodizerfan.feedback.combat.tether.BodyMass.armour(p);
+            float dist = (float) Math.sqrt(best);
+            LivingEntity body = mt < mp ? target : p;
+            LivingEntity anchor = body == p ? target : p;
+            float rate = Math.min(speed, force / Math.max(1f, Math.min(mt, mp)));
+            io.github.soundgoodizerfan.feedback.combat.tether.Tethers.add(body, new io.github.soundgoodizerfan.feedback.combat.tether.Tether(src,
+                    new io.github.soundgoodizerfan.feedback.combat.tether.Tether.Anchor.OnEntity(anchor.getId()), dist + 2f, rate, 1f,
+                    new io.github.soundgoodizerfan.feedback.combat.tether.Tether.Release(1.8, maxTicks)));
+            r.reelBody = body.getId();
+        } else {
+            var hit = p.pick(range, 1f, false);
+            if (!(hit instanceof net.minecraft.world.phys.BlockHitResult bh) || bh.getType() == net.minecraft.world.phys.HitResult.Type.MISS)
+                return false;
+            float mp = io.github.soundgoodizerfan.feedback.combat.tether.BodyMass.of(p) + io.github.soundgoodizerfan.feedback.combat.tether.BodyMass.armour(p);
+            io.github.soundgoodizerfan.feedback.combat.tether.Tethers.add(p, new io.github.soundgoodizerfan.feedback.combat.tether.Tether(src,
+                    new io.github.soundgoodizerfan.feedback.combat.tether.Tether.Anchor.OnBlock(bh.getBlockPos()), (float) eye.distanceTo(bh.getLocation()) + 2f,
+                    Math.min(speed, force / Math.max(1f, mp)), 1f, new io.github.soundgoodizerfan.feedback.combat.tether.Tether.Release(1.8, maxTicks)));
+            r.reelBody = p.getId();
+        }
+        r.reel = true;
+        r.reeling = src;
+        return true;
+    }
+
+    private static void stopReel(ServerPlayer p, Run r) {
+        if (r.reeling != null && r.reelBody >= 0 && p.level().getEntity(r.reelBody) instanceof LivingEntity body)
+            io.github.soundgoodizerfan.feedback.combat.tether.Tethers.remove(body, r.reeling);
+        r.reel = false;
+        r.reeling = null;
+        r.reelBody = -1;
     }
 
     /**
@@ -353,22 +519,23 @@ public final class SuitServer {
         return 0f;
     }
 
-    /** Held thrust: forward along the look, thinned by the air, with a short hop off the ground. Returns the amps it draws. */
-    private static float dash(ServerPlayer p, Run r, float drive, boolean legs, float[] mod) {
+    /** Held thrust: forward along the look, thinned by the air, with a short hop off the ground; the nozzle burns fuel. Returns the amps it draws. */
+    private static float dash(ServerPlayer p, Run r, float[] m) {
+        float power = m[SuitModules.DASH], throat = SuitModules.throat(m, SuitModules.DASH);
         float density = Math.min(1f, AirDensityTable.at(p.level(), p.getY()) / SuitTuning.REF_AIR_DENSITY);
         Vec3 v = p.getDeltaMovement();
         double speed = Math.hypot(v.x, v.z);
+        float flame = burn(p, r, FTuning.THRUSTER_FUEL_MB_PER_TICK * throat);
         if (r.stun > 0) {
             r.stun--;
         } else if (p.horizontalCollision && r.lastSpeed > SuitTuning.DASH_WALL_SPEED) {
-            EquipmentSlot driver = legs ? EquipmentSlot.LEGS : EquipmentSlot.FEET;
-            p.getItemBySlot(driver).hurtAndBreak(1, p, driver);
+            p.getItemBySlot(EquipmentSlot.LEGS).hurtAndBreak(1, p, EquipmentSlot.LEGS);
             r.stun = 20;
-        } else if (density > 0.05f) {
+        } else if (density > 0.05f && flame > 0f) {
             Vec3 look = p.getLookAngle();
             double hx = look.x, hz = look.z, hl = Math.hypot(hx, hz);
             if (hl > 1e-4) {
-                double accel = SuitTuning.DASH_ACCEL * Math.min(1f, drive / SuitTuning.DASH_REF_AMPS) * density;
+                double accel = SuitTuning.DASH_ACCEL * Math.min(1.5f, power * throat) * Math.min(1.5f, flame) * density;
                 double top = SuitTuning.DASH_TOP_SPEED * density;
                 double nx = v.x + hx / hl * accel, nz = v.z + hz / hl * accel, ns = Math.hypot(nx, nz);
                 if (ns > Math.max(top, speed)) {
@@ -388,30 +555,28 @@ public final class SuitServer {
         if (p.onGround() && !r.dash)
             r.hopped = false;
         r.lastSpeed = (float) speed;
-        return SuitTuning.DASH_DRAW * drive;
+        return SuitTuning.DASH_DRAW * power * SuitTuning.ACT_DRIVE / 4f;
     }
 
     /** Puts the suit's effects on the wearer as transient modifiers, or takes them off. */
     private static void effects(ServerPlayer p, Run r, ExoSuit.Rig rig, boolean powered, int on) {
-        boolean str = powered && (on & Ability.STRENGTH.bit()) != 0, jump = powered && (on & Ability.JUMP_DASH.bit()) != 0,
-                plate = powered && (on & Ability.PLATING.bit()) != 0;
-        float dc = rig.driveChest(), legs = rig.driveLegs() + rig.driveFeet();
+        float[] m = rig.mod();
+        boolean str = powered && m != null && m[SuitModules.STRENGTH] > 0f, stride = powered && m != null && m[SuitModules.STRIDE] > 0f;
+        float dc = rig.drive(SuitModules.STRENGTH), legs = rig.drive(SuitModules.STRIDE);
+        // a short stroke is speed, a long one force and carry
+        float quick = 1.2f - SuitModules.arg(m, SuitModules.STRENGTH), force = 0.2f + SuitModules.arg(m, SuitModules.STRENGTH);
         mod(p, Attributes.MOVEMENT_SPEED, SPEED, str ? rig.slow() : 0f, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
-        mod(p, Attributes.ATTACK_DAMAGE, DAMAGE, str ? Math.min(SuitTuning.STRENGTH_DAMAGE_MAX, SuitTuning.STRENGTH_DAMAGE_PER_AMP * dc) : 0f,
+        mod(p, Attributes.ATTACK_DAMAGE, DAMAGE, str ? Math.min(SuitTuning.STRENGTH_DAMAGE_MAX, SuitTuning.STRENGTH_DAMAGE_PER_AMP * dc * quick) : 0f,
                 AttributeModifier.Operation.ADD_VALUE);
-        mod(p, Attributes.BLOCK_BREAK_SPEED, BREAK, str ? Math.min(SuitTuning.STRENGTH_BREAK_MAX, SuitTuning.STRENGTH_BREAK_PER_AMP * dc) : 0f,
+        mod(p, Attributes.BLOCK_BREAK_SPEED, BREAK, str ? Math.min(SuitTuning.STRENGTH_BREAK_MAX, SuitTuning.STRENGTH_BREAK_PER_AMP * dc * quick) : 0f,
                 AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
-        mod(p, Attributes.JUMP_STRENGTH, JUMP, jump ? Math.min(SuitTuning.JUMP_MAX, SuitTuning.JUMP_PER_AMP * legs) : 0f,
+        mod(p, Attributes.JUMP_STRENGTH, JUMP, stride ? Math.min(SuitTuning.JUMP_MAX, SuitTuning.JUMP_PER_AMP * legs) : 0f,
                 AttributeModifier.Operation.ADD_VALUE);
-        mod(p, Attributes.SAFE_FALL_DISTANCE, FALL, jump ? Math.min(SuitTuning.FALL_MAX, SuitTuning.FALL_PER_AMP * legs) : 0f,
+        mod(p, Attributes.SAFE_FALL_DISTANCE, FALL, stride ? Math.min(SuitTuning.FALL_MAX, SuitTuning.FALL_PER_AMP * legs) : 0f,
                 AttributeModifier.Operation.ADD_VALUE);
-        mod(p, Attributes.ARMOR, ARMOUR, plate ? Math.min(SuitTuning.PLATING_ARMOUR_MAX, SuitTuning.PLATING_ARMOUR_PER_AMP * dc) : 0f,
-                AttributeModifier.Operation.ADD_VALUE);
-        mod(p, Attributes.ARMOR_TOUGHNESS, TOUGH, plate ? SuitTuning.PLATING_TOUGHNESS : 0f, AttributeModifier.Operation.ADD_VALUE);
-        r.carry = (str ? 1f + Math.min(SuitTuning.STRENGTH_CARRY_MAX, SuitTuning.STRENGTH_CARRY_PER_AMP * dc) : 1f) + (powered ? SuitModules.carry(rig.mod()) : 0f);
-        SuitModules.attributes(p, powered ? rig.mod() : SuitModules.passive(rig.mod()));
-        r.plating = plate;
-        r.jumpOn = jump;
+        r.carry = str ? 1f + Math.min(SuitTuning.STRENGTH_CARRY_MAX, SuitTuning.STRENGTH_CARRY_PER_AMP * dc * force) : 1f;
+        SuitModules.attributes(p, powered ? m : null, rig.pas());
+        r.striding = stride;
     }
 
     static void mod(ServerPlayer p, Holder<Attribute> attribute, ResourceLocation id, float value, AttributeModifier.Operation op) {
@@ -430,9 +595,7 @@ public final class SuitServer {
         mod(p, Attributes.BLOCK_BREAK_SPEED, BREAK, 0f, AttributeModifier.Operation.ADD_VALUE);
         mod(p, Attributes.JUMP_STRENGTH, JUMP, 0f, AttributeModifier.Operation.ADD_VALUE);
         mod(p, Attributes.SAFE_FALL_DISTANCE, FALL, 0f, AttributeModifier.Operation.ADD_VALUE);
-        mod(p, Attributes.ARMOR, ARMOUR, 0f, AttributeModifier.Operation.ADD_VALUE);
-        mod(p, Attributes.ARMOR_TOUGHNESS, TOUGH, 0f, AttributeModifier.Operation.ADD_VALUE);
-        SuitModules.attributes(p, null);
+        SuitModules.attributes(p, null, null);
     }
 
     /** Takes off the night-vision the suit lent, leaving a longer or visible one (a potion's) alone. */
@@ -445,6 +608,8 @@ public final class SuitServer {
     /** The suit came off (or lost its bay): the effects go and the client is told. */
     private static void release(ServerPlayer p, Run r) {
         clear(p);
+        if (r.reel)
+            stopReel(p, r);
         flush(p.getItemBySlot(EquipmentSlot.CHEST), r);
         if (r.nv)
             dropNightSight(p);
@@ -479,7 +644,8 @@ public final class SuitServer {
     private static void sync(ServerPlayer p, Run r, ExoSuit.Rig rig, ItemStack chest, CompoundTag bt, float left, float limit) {
         float charge = bt == null || !BatteryStack.ready(bt) ? 0f : Math.max(0f, left) / Math.max(1e-3f, BatteryStack.effectiveCapacity(bt));
         SuitSyncPayload now = new SuitSyncPayload(true, rig.available(), r.toggles & rig.available(), Math.round(Math.min(1f, charge) * 64f) / 64f, bt != null,
-                Math.round(r.heat), r.cut, p.getPersistentData().getBoolean("feedback_pack_over"), rig.gauge(), Math.round(rig.mass() * 10f) / 10f, Math.round(r.draw * 10f) / 10f, limit);
+                Math.round(r.heat), r.cut, p.getPersistentData().getBoolean("feedback_pack_over"), rig.gauge(), Math.round(rig.mass() * 10f) / 10f, Math.round(r.draw * 10f) / 10f, limit,
+                rig.casts());
         if (!now.equals(r.sent)) {
             r.sent = now;
             PacketDistributor.sendToPlayer(p, now);
@@ -489,23 +655,11 @@ public final class SuitServer {
     // --- events -------------------------------------------------------------------------------------
 
     @SubscribeEvent
-    public static void onHurt(LivingDamageEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer p))
-            return;
-        Run r = RUNS.get(p.getUUID());
-        if (r == null || !r.plating)
-            return;
-        float amount = event.getNewDamage() * SuitTuning.PLATING_PER_DAMAGE;
-        r.pending += amount;
-        r.heat += event.getNewDamage() * SuitTuning.PLATING_WASTE * SuitTuning.HEAT_PER_WASTE;
-    }
-
-    @SubscribeEvent
     public static void onJump(LivingEvent.LivingJumpEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p))
             return;
         Run r = RUNS.get(p.getUUID());
-        if (r != null && r.jumpOn)
+        if (r != null && r.striding)
             r.pending += SuitTuning.JUMP_DRAW;
     }
 
@@ -520,19 +674,12 @@ public final class SuitServer {
         switch (action) {
             case SuitPayload.TOGGLE -> {
                 Ability a = Ability.of(arg);
-                if (a != null && rig.can(a) && a.pulse()) {
-                    pulse(p, r, rig, a);
-                } else if (a != null && rig.can(a)) {
+                if (a != null && rig.can(a)) {
                     r.toggles ^= a.bit();
                     flush(chest, r);
                     r.fxSig = -1;
                 }
             }
-            case SuitPayload.DASH -> {
-                r.asked = arg == 1 && r.cut;
-                r.dash = arg == 1 && r.powered && (r.toggles & Ability.JUMP_DASH.bit()) != 0 && rig.can(Ability.JUMP_DASH);
-            }
-            case SuitPayload.JET -> r.jet = arg == 1 && r.powered && (r.toggles & Ability.JET.bit()) != 0 && rig.can(Ability.JET);
             case SuitPayload.BAY_PUT -> {
                 if (arg < 0 || arg >= p.getInventory().getContainerSize())
                     return;
@@ -541,8 +688,7 @@ public final class SuitServer {
                     ExoSuit.setBattery(chest, from.copy());
                     p.getInventory().setItem(arg, ItemStack.EMPTY);
                     r.pending = 0f;
-                } else if (ExoSuit.star(chest).isEmpty() && from.is(net.minecraft.world.item.Items.NETHER_STAR)
-                        && ExoSuit.seats(chest)) {
+                } else if (ExoSuit.star(chest).isEmpty() && ExoSuit.fuel(from) && ExoSuit.seats(chest)) {
                     ExoSuit.setStar(chest, from.copyWithCount(1));
                     from.shrink(1);
                 }

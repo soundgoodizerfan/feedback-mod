@@ -146,6 +146,15 @@
     "module_dispenser": {
       "kind": "worn_lure"
     },
+    "module_heatpump": {
+      "kind": "worn_lure"
+    },
+    "module_mask": {
+      "kind": "worn_lure"
+    },
+    "module_winch": {
+      "kind": "worn_lure"
+    },
     "thermo_wire": {
       "kind": "worn_lure"
     },
@@ -332,6 +341,15 @@
       "kind": "worn_scare"
     },
     "module_dispenser": {
+      "kind": "worn_scare"
+    },
+    "module_heatpump": {
+      "kind": "worn_scare"
+    },
+    "module_mask": {
+      "kind": "worn_scare"
+    },
+    "module_winch": {
       "kind": "worn_scare"
     },
     "thermo_wire": {

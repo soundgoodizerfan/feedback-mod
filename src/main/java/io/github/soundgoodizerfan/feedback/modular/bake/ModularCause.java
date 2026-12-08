@@ -81,14 +81,20 @@ public final class ModularCause {
                 case CARRY -> ModularBackpack.CARRY_ROLES.contains(p.role()) || p.role().equals(ModularBackpack.PAD) || p.role().equals(ModularBackpack.BUCKLE);
                 case SLOTS, POINTS -> p.role().equals(ModularBackpack.SHELL) || p.role().equals(ModularBackpack.FRAME);
                 case STORES -> ModularBackpack.STORE_ROLES.contains(p.role());
-                case SUIT_DRIVE, SUIT_LOSS -> role.name().equals("servo");
+                case SUIT_LOSS -> role.name().equals("upgrade") || role.name().startsWith("upgrade_");
                 case SUIT_GAUGE -> role.name().equals("gauge");
-                case SUIT_SENSE -> role.name().equals("sensor_head");
+                case SUIT_SENSE -> role.name().equals("upgrade") || role.name().startsWith("upgrade_") || role.name().equals("thermal_sensor");
                 case SUIT_BAY -> role.name().equals("battery_bay");
                 case SUIT_ATT_1, SUIT_ATT_2, SUIT_ATT_3, SUIT_ATT_4, SUIT_POW_1, SUIT_POW_2, SUIT_POW_3, SUIT_POW_4,
-                        SUIT_ARG_1, SUIT_ARG_2, SUIT_ARG_3, SUIT_ARG_4, SUIT_SUP_1, SUIT_SUP_2, SUIT_SUP_3, SUIT_SUP_4 ->
-                        role.name().equals("upgrade") || role.name().startsWith("module_");
-                case SUIT_WIRING -> role.name().equals("wiring") || role.name().equals("upgrade");
+                        SUIT_ARG_1, SUIT_ARG_2, SUIT_ARG_3, SUIT_ARG_4, SUIT_SUP_1, SUIT_SUP_2, SUIT_SUP_3, SUIT_SUP_4,
+                        SUIT_WIR_1, SUIT_WIR_2, SUIT_WIR_3, SUIT_WIR_4, SUIT_XTR_1, SUIT_XTR_2, SUIT_XTR_3, SUIT_XTR_4 ->
+                        role.name().equals("upgrade") || role.name().startsWith("upgrade_") || role.name().startsWith("module_") || role.name().equals("wiring");
+                case SUIT_SLOTS -> p.role().equals(type.wearRole());
+                case PLATE_POW, PLATE_ARG, PLATE_BIAS, PLATE_MASS -> role.name().equals("module_plating");
+                case HEAT_POW, HEAT_ARG -> role.name().equals("module_thermal");
+                case SPRING_POW, SPRING_ARG -> role.name().equals("module_spring");
+                case TREAD_POW, TREAD_ARG -> role.name().equals("module_tread");
+                case BED_POW, BED_ARG -> role.name().equals("filter");
                 case CLIP, CLIP_FINE -> p.role().equals("B");
                 // the head sets the point and the edge; the haft behind it sets how well it thrusts
                 case STAB_FIT, SWING_FIT, HEAD_MASS, FACE_AREA, BENCH_KNIFE, BENCH_HAMMER -> p.role().equals(type.wearRole()) || (fig == Fig.STAB_FIT && role.rod());

@@ -1,6 +1,6 @@
 # Exosuit
 
-A powered suit built from ordinary modular [armor](Armor.md), or from purpose-built [Exosuit frames](#exosuit-frames), with fittings added at the [Engineering Table](Engineering_Table.md). A [Battery](Battery.md) in the chestplate runs five abilities (strength, jump and dash, plating, night sight and thermal view), and upgrade modules fitted to the pieces add more.
+A powered suit built from ordinary modular [armor](Armor.md), or from purpose-built [Exosuit frames](#exosuit-frames), with fittings added at the [Engineering Table](Engineering_Table.md). A [Battery](Battery.md) in the chestplate powers **modules**, each one mechanism that does a different job on each piece it is fitted to, and the plain parts of the suit (plating, springs, treads, heat plates) work without power.
 
 ## Building the suit
 
@@ -8,38 +8,36 @@ Make the pieces as described on [Armor](Armor.md), then add parts on the [Fit ta
 
 | Fitting | Made from | Goes on | What it does |
 | --- | --- | --- | --- |
-| **Servo** | a finished motor ([Dynamotor](Dynamotor.md)) held whole | any piece | Drives the abilities. |
 | **Gauge** | a lens | any piece | Without any gauge the suit reports in words; with one it reports in figures, finer with clearer glass. The full step needs hard clear glass; a soft glass scratches and loses some of it. It takes lens or gem stock. |
-| **Sensor head** | fiber, 2 cells | helmet | Night sight and thermal view. Its reach follows the lead's electrical conductivity: a better conductor reaches further per cell. It takes fiber, wire or fine wire. |
 | **Battery bay** | plates, 2 cells | chestplate | Holds the battery the whole suit runs on, and its plate adds a little armor. |
-| **Suit Module** | a finished module built from casing, wiring and attachments | any piece | One upgrade for that piece; see [Upgrade modules](#upgrade-modules). |
+| **Suit Module** | a finished module built from casing, wiring and a mechanism part | any piece, one per upgrade slot | One upgrade; see [Upgrade modules](#upgrade-modules). |
+| **Module Plating** | plate stock | any piece | An armored insert; see [Parts of the pieces](#parts-of-the-pieces). |
+| **Module Thermal** | plate stock | chestplate, leggings | A heat plate. |
+| **Module Spring**, **Module Tread** | rod or plate stock | boots | A spring and a tread. |
 
-A servo's drive and waste come from its motor's rated amps: a motor rated higher drives harder, and a motor short of its full rating wastes more of the power as heat.
+A plain armor piece has one upgrade slot. Exosuit frames carry one to four; the count is in the table below.
 
 ## Exosuit frames
 
-Four modular types, **Exo Helm**, **Exo Chest**, **Exo Legs** and **Exo Boots**, are powered frames drawn on the [Blueprint Table](Blueprint_Table.md) like armor and offered only while you hold Robotics Treatise I ([Treatise](Treatise.md)). The drawing takes a **frame** (a Helm, Chest, Legs or Boots Frame, shaped from plate stock) and an **underlayer** lining, which starts as carbon fiber; a frame alone makes no item. The fittings in the table above go on at the Fit tab of the Engineering Table. An unpowered frame works but is heavy and slow; servos and a battery remove that. Pieces mix freely. The piece takes its name from its frame variant, such as Sleek Exo Helm, or from a set name (see [Set names](#set-names)).
+Four modular types, **Exo Helm**, **Exo Chest**, **Exo Legs** and **Exo Boots**, are powered frames drawn on the [Blueprint Table](Blueprint_Table.md) like armor and offered only while you hold Robotics Treatise I ([Treatise](Treatise.md)). The drawing takes a **frame** (a Helm, Chest, Legs or Boots Frame, shaped from plate stock) and an **underlayer** lining, which starts as carbon fiber; a frame alone makes no item. The fittings in the table above go on at the Fit tab of the Engineering Table, and each frame variant holds a set number of upgrade slots (in brackets below). An unpowered frame works but is heavy and slow; strength and a battery remove that. Pieces mix freely. The piece takes its name from its frame variant, such as Sleek Exo Helm, or from a set name (see [Set names](#set-names)).
 
-| Slot | Frame variants | Sealed variants |
+| Slot | Frame variants (upgrade slots) | Sealed variants |
 | --- | --- | --- |
-| Helm | Sleek, Visored, Angular, Skullcap, Fishbowl, Titan | Visored, Fishbowl |
-| Chest | Reactor, Plated, Angular, Harness, Hardshell, Titan | Hardshell |
-| Legs | Sleek, Plated, Angular, Strut, Stomper, Titan | none |
-| Boots | Sleek, Plated, Angular, Sealed Boot, Talon, Titan | Sealed Boot |
+| Helm | Sleek (2), Visored (1), Angular (1), Skullcap (2), Fishbowl (1), Titan (2) | Visored, Fishbowl |
+| Chest | Reactor (3), Plated (1), Angular (2), Harness (4), Hardshell (1), Titan (3) | Hardshell |
+| Legs | Sleek (2), Plated (1), Angular (1), Strut (2), Stomper (1), Titan (2) | none |
+| Boots | Sleek (2), Plated (1), Angular (1), Sealed Boot (1), Talon (1), Titan (1) | Sealed Boot |
 
-Plated and Angular variants have a higher armor ceiling. Titan is the heaviest and best armored frame, with the highest armor ceiling of all and no seal; unpowered it is very slow, and servos and a battery are what move it. The Titan frame looks like Fallout-style power armor: a helm with a V brow, goggle lenses, a round respirator, filters, side discs, a lamp and an antenna; a flat chest slab with big round pauldrons, twin tanks on the back and a breathing hose on each side running from the back of the helm over the shoulder to the top of a tank (the trim color with a Trim Plate, otherwise the underlayer color); padding at the elbows and waist. Sleek and Angular helms carry the **Hidden Eyes** trait: an enderman does not take your stare as one. Open frames such as Skullcap, Harness and Strut are light with less protection. Fishbowl has the best seal and no deflection.
+Plated and Angular variants have a higher armor ceiling. Titan is the heaviest and best armored frame, with the highest armor ceiling of all and no seal; unpowered it is very slow, and a battery and strength are what move it. The Titan frame looks like Fallout-style power armor: a helm with a V brow, goggle lenses, a round respirator, filters, side discs, a lamp and an antenna; a flat chest slab with big round pauldrons, twin tanks on the back and a breathing hose on each side running from the back of the helm over the shoulder to the top of a tank (the trim color with a Trim Plate, otherwise the underlayer color); padding at the elbows and waist. Sleek and Angular helms carry the **Hidden Eyes** trait: an enderman does not take your stare as one. Open frames such as Skullcap, Harness and Strut are light with less protection. Fishbowl has the best seal and no deflection.
 
 ### Set names
 
-A piece that holds a matching upgrade module (see [Upgrade modules](#upgrade-modules)) takes its set's name in place of its variant name; a reactor chest with a Module Thruster reads **Stark Chest**. Without the module the piece keeps its variant name. The name changes nothing else. The Gapnaut's set has no legs name: legs keep their variant name.
+A piece that holds a matching part takes its set's name in place of its variant name. The Gapnaut's set has no legs name: legs keep their variant name.
 
-| Set | Helm | Chest | Legs | Boots | Module |
+| Set | Helm | Chest | Legs | Boots | Part |
 | --- | --- | --- | --- | --- | --- |
-| Stark | Sleek | Reactor | Sleek | Sleek | Module Thruster |
 | Marine | Visored | Plated | Plated | Plated | Module Plating |
-| Mecha | Angular | Angular | Angular | Angular | Module Actuator |
 | Gapnaut's | Fishbowl | Hardshell | none | Sealed Boot | Module Filter |
-| Brotherhood | Titan | Titan | Titan | Titan | Module Actuator |
 
 ### Frame traits
 
@@ -75,84 +73,97 @@ The Plated frames are drawn as a grey vented helmet with a wide visor and a mout
 
 ## The battery
 
-Open the **Suit diagnostic** screen (key `J`) and use **Fit battery** or **Take battery** to seat or remove a [Battery](Battery.md) from your inventory. The diagnostic shows each piece, the charge, the draw, the suit's mass, each servo's drive and loss, and the condition. Without a battery, or with it flat, the suit is dead weight and the plate is plain armor.
+Open the **Suit diagnostic** screen (key `J`) and use **Fit battery** or **Take battery** to seat or remove a [Battery](Battery.md) from your inventory. The diagnostic shows each piece, the charge, the draw, the suit's mass, each module's loss and the condition. Without a battery, or with it flat, the suit is dead weight and the plate is plain armor.
 
-The Reactor chest's bay can also seat a **Nether Star**: the screen's Fit button puts one in, and Take returns the battery first, then the star. A seated star burns whenever the suit is worn: it trickles charge into the bay battery and heats the suit, with no off switch. After about ten hours of wear it is spent and the bay is empty. A heat plate or a coolant loop carries the heat off; a sealed suit sheds it more slowly.
+The Reactor chest's bay also seats a **Nether Star**, a **Fuel Rod** or a **Thorium Fuel Rod**: the screen's Fit button puts one in, and Take returns the battery first, then the fuel. Seated fuel burns whenever the suit is worn: it trickles charge into the bay battery and heats the suit, with no off switch. A star is spent after about ten hours of wear and leaves the bay empty. A rod lasts about 6.7 hours of wear and becomes a Spent Fuel Rod, which gives no power. A seated rod is [radioactive](Radiation.md) to the wearer. A heat plate or a coolant loop carries the heat off; a sealed suit sheds it more slowly.
 
 Charge the battery by taking the suit's battery out and seating it in a [Charger](Charger.md), or by standing in a [Charging Gantry](Charger.md#charging-gantry) with the suit on.
 
 ## Controls
 
-- `V` (hold): the ability wheel, a ring of the five built-in segments plus one for each ability a fitted module gives. Release over a segment to switch that ability on or off, or to fire it if it is a pulse.
-- `B` (hold): dash thrust.
-- `G` (hold): jet thrust, once Thrust is switched on.
-- `J`: the Suit diagnostic screen.
+- `J`: the Suit diagnostic screen. It lists the suit's switches; the number keys `1` to `9` toggle them in the order listed.
+- The five **cast keys** fire the suit's casts, which sit in cast slots like any other technique ([Combat](Combat.md#casts-and-stamina)).
 
-## Abilities
+## Switches and casts
 
-| Ability | Needs | What it does |
+A **switch** stays on or off until you toggle it on the diagnostic screen. A **cast** is an act you fire once, or hold, with a cast key; a piece grants its casts while worn, they draw charge and heat from the suit, and a cast has a cooldown. Several modules that give the same cast add their charges together.
+
+| Switch | Given by | What it does |
 | --- | --- | --- |
-| **Strength** | servo in the chestplate | Cancels the suit's weight slowdown, raises what a [Backpack](Backpack.md) can carry before it slows you, adds attack damage and block-breaking speed. |
-| **Jump / dash** | servo in the leggings or boots | A higher jump and softer landings. Holding dash thrusts you along, mostly sideways, with a short hop off the ground. Thin air (the End) gives less thrust. Draws heavy charge. |
-| **Plating** | servo in the chestplate | Raises armor and toughness while on. Each hit it absorbs costs charge. |
-| **Night sight** | sensor head | Night vision with a phosphor look. |
-| **Thermal** | sensor head | A false-color view of true temperatures. |
-| **Thermal mask** | Module Thermal with a controller | A switch you leave on: other wearers' thermal view does not show you. Draws charge all the while. |
-| **Thrust** | Module Thruster | Switch it on, then hold `G` to lift on burning fuel from the pack. Thin air (the End) gives less lift. |
-| **Burst** | Module Thruster | A pulse: a single burst of thrust along the direction you look. |
-| **Ram** | Module Actuator | A pulse: a shockwave that knocks back and hurts everything near. |
-| **Scan** | Module Optic with a controller | A pulse: every living thing in a wide ring glows for a while. |
-| **EMP** | Module Coil with a cell | A pulse: nearby creatures are slowed, weakened and blinded. A charged [Jar Baton](Jar_Baton.md) in your pack makes it stronger. |
-| **Electromagnet** | Module Coil | A switch: pulls loose magnetic items to you while on. |
-| **Stride** | Module Actuator | A switch: a short stroke walks faster, a long stroke steps up higher, while on. |
-| **Optic** | Module Optic | A switch: a short focal length gives longer reach for blocks and attacks, a long one extends the thermal view, while on. |
-| **Dose** | Module Dispenser | A pulse: drinks the first potion bottle in your pack for you. |
-| **Vent** | Module Thermal with a motor | A pulse: vents most of the suit's heat at once, which can end a heat cut-out. |
+| **Optic** | Module Optic in the helm | A short focal length gives longer reach for blocks and attacks, a long one extends the thermal view. |
+| **Night sight** | Module Optic in the helm, with clear enough glass | Night vision with a phosphor look. |
+| **Thermal** | Module Optic in the helm with sensor fiber | A false-color view of true temperatures; see [Thermal view](#thermal-view). |
+| **Stride** | Module Actuator in the legs | A short stroke walks faster, a long stroke steps up higher. Draws charge while you move. |
+| **Electromagnet** | Module Coil in the chest | Pulls loose magnetic items to you. |
+| **Mag boots** | Module Coil in the boots | Holds you to magnetic blocks, on a floor, wall or ceiling. |
+| **Thermal mask** | Module Mask in the chest, with a circuit | Other wearers' thermal view does not show you. Draws charge all the while. |
 
-A stronger servo gives a larger effect and draws harder for it. A Module Optic's lens is a stock slot of its own that you choose ([Composed Parts](Composed_Parts.md)).
+| Cast | Given by | What it does |
+| --- | --- | --- |
+| **Scan** | Module Optic in the helm, with a circuit | Every living thing in the cone ahead glows for a while. |
+| **Ram** | Module Actuator in the chest | A shoulder charge: a shockwave that knocks back and hurts everything near. |
+| **Dash** (held) | Module Thruster in the legs | Thrusts you along while the key is down, burning fuel. Thin air (the End) gives less thrust. |
+| **Jet** (held) | Module Thruster in the boots | Lifts you while the key is down, burning fuel. Thin air gives less lift. |
+| **Burst** | Module Thruster in the boots | A single burst of thrust along the direction you look. |
+| **EMP** | Module Coil in the chest, with a cell | Nearby creatures are slowed, weakened and blinded. A charged [Jar Baton](Jar_Baton.md) in your pack makes it stronger. |
+| **Vent** | Module Heat Pump in the chest | Vents most of the suit's heat at once, which can end a heat cut-out. |
+| **Dose** | Module Dispenser in the chest | Takes a measured dose from a vial in your pack. |
+| **Reel** (held) | Module Winch in the chest | Reels a line to what you aim at while the key is down. |
 
-A segment whose fitting is missing shows hatched and does nothing. A pulse fires once when you release over it, then needs cooling before it fires again. A switch module works only while its segment is on.
+Strength is always on while the suit is powered and has no switch: a Module Actuator in the chest cancels the suit's weight slowdown, raises what a [Backpack](Backpack.md) can carry before it slows you, and adds attack damage and block-breaking speed.
+
+A module fitted to a piece where its mechanism does nothing gives nothing there, and the diagnostic screen lists it as idle.
 
 ### Thermal view
 
-Floor items, hot blocks and machines show at their real [Tu](Units.md), mobs by a body-heat class (warm-blooded, cold-blooded and so on), and lava. Walls block it. The reticle names the temperature of what is nearest the crosshair: a word, or a figure if the suit has a gauge. More fiber in the sensor head reaches farther.
+Floor items, hot blocks and machines show at their real [Tu](Units.md), mobs by a body-heat class (warm-blooded, cold-blooded and so on), and lava. Walls block it. The reticle names the temperature of what is nearest the crosshair: a word, or a figure if the suit has a gauge. More fiber in the optic's sensor reaches farther.
 
 ## Upgrade modules
 
-Each of the four pieces takes one **Suit Module**, a finished item built from a casing, wiring, attachments and support parts, shaped at a bench and assembled at the [Engineering Table](Engineering_Table.md) like any other complex item. A module has at most six parts: the casing, the wiring and four others. Modules need a treatise; see [Learning a module](#learning-a-module).
+A **Suit Module** is a finished item shaped at a bench and assembled at the [Engineering Table](Engineering_Table.md) like any other complex item. It is one **mechanism** built from a casing, wiring and one mechanism part, with a motor, circuit or cell where the mechanism needs one. A design with two mechanism parts is refused. Modules need a treatise; see [Learning a module](#learning-a-module).
+
+```recipe
+feedback:suit_module
+```
 
 - **Module Casing**: plate, 2 cells. Its material sets the module's weight.
-- **Module Wiring**: wire, 1, 2 or 4 cells. The conductor sets how much of what the module draws is wasted as heat, and how many attachments it can feed. Heavier wiring feeds more attachments, up to four, and wastes less.
-- **Attachments**: one to four, each is a part of one of ten kinds (Module Optic, Module Filter, Module Thermal, Module Plating, Module Actuator, Module Spring, Module Tread, Module Thruster, Module Coil, Module Dispenser), cut from an ingot, plate or rod and tuned by one setting (focal length, bed depth, thickness, stroke, span, bore, core length or dose). The material sets how strongly the upgrade works. Heat upgrades follow the material's thermal conductivity, sturdy ones its hardness and strength, optic ones its reflectivity, thruster ones its melting point, coils whether it is magnetic and dispensers its corrosion resistance.
-- **Support parts**: some upgrades need a **controller** (a circuit), a **power cell** (a [Battery](Battery.md)) or a **motor** (a [Dynamotor](Dynamotor.md)) set beside the attachments, as the table below lists. A better circuit, a higher-capacity battery or a motor rated for more current makes the upgrade stronger. An upgrade whose support part is missing does not work.
+- **Module Wiring**: wire, 1 to 4 turns. The conductor sets how much of what the module draws is wasted as heat, and how much current it carries: a module wired for less than its mechanism wants runs at that share of its power.
+- **Mechanism part**: one of eight kinds (Module Optic, Module Actuator, Module Thruster, Module Coil, Module Heat Pump, Module Mask, Module Dispenser, Module Winch), cut from an ingot, plate or rod and tuned by one setting (focal length, stroke, bore, core length, flow, thickness, dose or drum). The material sets how strongly the upgrade works. Optic ones follow the glass, thruster ones the melting point, coils whether it is magnetic, heat pumps the thermal conductivity, masks how poorly it conducts, dispensers the corrosion resistance and winches the line's strength.
+- **Support parts**: some mechanisms need a **controller** (a circuit), a **power cell** (a [Battery](Battery.md)) or a **motor** (a [Dynamotor](Dynamotor.md)) set in the module, as the table below lists. A better circuit, a higher-capacity battery or a motor rated for more current makes the upgrade stronger. A mechanism whose support part is missing does not work.
+- **Thermal sensor**: a Module Optic can carry a run of conductive or clear fiber. Each cell lets the suit see heat farther.
 
-A module fits any armor piece. To fit it, put the armor piece in the item slot of the Engineering Table's Fit tab and the module in an attachment slot; it goes into the piece's upgrade place, one per piece. Taking the piece apart on the Repair tab gives the module back whole. The Suit diagnostic screen (`J`) shows the upgrade each piece carries.
+To fit a module, put the armor piece in the item slot of the Engineering Table's Fit tab and the module in an attachment slot; it goes into one of the piece's upgrade slots. What it does depends on the piece it sits in (see [Switches and casts](#switches-and-casts)). Taking the piece apart on the Repair tab gives the modules back whole. The Suit diagnostic screen (`J`) shows the module in each slot.
 
 A Module Actuator has a **Bore** (in mm, up to 40) that you set on the drawing and cut with a drill. It wants a bore of about 16 mm: the closer the cut is to that size, the stronger the upgrade; far off, it works at about half strength. A part left uncut still works.
 
-Upgrades work whenever the suit is powered. Some upgrades draw charge as they act, as noted. Wheel segments appear only when a fitted part can act: a Module Optic (Optic, and Scan with a controller), Module Actuator (Stride and Ram), Module Thermal (Vent with a motor, Thermal mask with a controller), Module Thruster (Thrust and Burst), Module Coil (Electromagnet, and EMP with a cell) and Module Dispenser (Dose) each give theirs (see [Abilities](#abilities)). Their effects work only through the wheel. Springs, treads, filter breath, heat plates and armored inserts work without charge.
+Modules work whenever the suit is powered; some draw charge as they act.
 
-| Attachment | Needs | What it does |
+| Mechanism | Needs | On which piece, and what it does |
 | --- | --- | --- |
-| Module Optic | controller for the Scan pulse | One tuned part: a focal length of 20 cm or less gives longer reach for blocks and attacks, a longer one extends the thermal view, while switched on. Glass clarity sets the power; reflective glass clears blindness and darkness. With a live controller held, Scan is a pulse that makes nearby living things glow. |
-| Module Filter | none | A cartridge with a porous media slot (charcoal or brick) and a bed depth. A thin bed (3 cm or less) lengthens breath; a deep bed clears poison, nausea and hunger, only while the suit is powered. |
-| Module Thermal | none; motor for Vent; controller for Thermal mask | A heat exchanger plate, tuned by thickness. A thin plate (3 mm or less) sheds the suit's heat faster, and sheds more again while a coolant is carried (see below); a thick one cuts fire damage and, while the suit is powered, keeps frost off. The better the metal conducts heat, the harder it works. Held motor: Vent is a pulse that vents most of the suit's heat at once. Held controller: Thermal mask is a switch that hides the wearer from other wearers' thermal view, at a steady draw. |
-| Module Plating | none | An armored insert, tuned by thickness. A thin plate (3 mm or less) cuts projectile damage; a thick one cuts blast damage, resists knockback and lets a [Backpack](Backpack.md) carry more before it slows you. A harder, tougher metal works better. |
-| Module Actuator | motor | Stroke and bore are tuned. A short stroke (8 cm or less) speeds walking while switched on and draws charge while you move; a long one lifts you over steps. Ram is a pulse: a shockwave that knocks back and hurts everything near. |
-| Module Spring | none | Stroke is tuned; the stock must have yield strength. A short stroke kicks the jump higher; a long one adds safe fall and a landing rebound that hurts nearby mobs after a fall of 3 or more blocks. |
-| Module Tread | none | Span is tuned. Narrow grips soft ground and webs; wide swims better. |
-| Module Thruster | none | A nozzle tuned by bore (8 to 40 mm). It burns fuel drawn from the first fluid container in your pack whose fluid burns, such as a bucket of fuel; the hotter the flame, the harder it pushes. A wide bore pushes harder and burns faster; a nozzle metal with a higher melting point works better. It needs air or a fuel that carries its own oxygen, and with no fuel in the pack nothing fires. Thrust lifts you while `G` is held; Burst is a pulse: a single lump of fuel fired along your look. |
-| Module Coil | cell for EMP | An electromagnet tuned by core length. Electromagnet is a switch that pulls only magnetic loose items (iron, steel and the like) to you; an iron-like core carries the field best. A long core (over 8 cm) reaches farther, a short one pulls harder. With a power cell held, EMP is a pulse that slows, weakens and blinds nearby creatures. A charged [Jar Baton](Jar_Baton.md) carried in the pack is emptied into the pulse, which then hits harder, reaches farther and lasts longer; the baton is left empty. |
-| Module Dispenser | none | A dosing pump tuned by dose (50 to 500 mB). Dose is a pulse that drinks the first potion bottle in your pack for you and returns the empty bottle; a larger dose lasts longer. A metal that resists corrosion works better. It draws a little charge. |
+| Module Optic | circuit for Scan | **Helm:** Optic, Night sight, Thermal (with sensor fiber) and Scan. Glass clarity sets the power; a short focal length is a wide field and short reach, a long one is a narrow field that reaches farther. |
+| Module Actuator | motor | **Chest:** strength and Ram. **Legs:** Stride. A short stroke speeds walking, a long one lifts you over steps. |
+| Module Thruster | none | **Legs:** Dash. **Boots:** Jet and Burst. A nozzle tuned by bore (8 to 40 mm). It burns fuel drawn from the first fluid container in your pack whose fluid burns, such as a bucket of fuel; the hotter the flame, the harder it pushes. A wide bore pushes harder and burns faster; a nozzle metal with a higher melting point works better. It needs air or a fuel that carries its own oxygen, and with no fuel in the pack nothing fires. |
+| Module Coil | cell for EMP | **Chest:** Electromagnet and EMP. **Boots:** Mag boots. Tuned by core length: an iron-like core carries the field best; a long core (over 8 cm) reaches farther, a short one pulls harder. A charged [Jar Baton](Jar_Baton.md) carried in the pack is emptied into the EMP, which then hits harder, reaches farther and lasts longer; the baton is left empty. |
+| Module Heat Pump | motor | **Chest:** the coolant loop and Vent; see [Weight and heat](#weight-and-heat). A fast flow moves more coolant and more heat, and draws more current. |
+| Module Mask | circuit | **Chest:** Thermal mask. A thicker layer of a poorer conductor hides the wearer better. |
+| Module Dispenser | none | **Chest:** Dose. Tuned by dose (50 to 500 mB): a small dose is gentle and frugal, a large one is strong and drains the vial. A metal that resists corrosion works better. It draws a little charge. |
+| Module Winch | motor | **Chest:** Reel. A body lighter than you comes to you; a heavier one or a block brings you to it. The line's material sets the load and the reach; a big drum reels fast and pulls soft. |
+
+### Parts of the pieces
+
+Plating, springs, treads, heat plates and filter beds are parts of the suit pieces themselves, fitted at the Fit tab, and work without charge.
+
+| Part | Goes on | What it does |
+| --- | --- | --- |
+| Module Plating | any piece | An armored insert, tuned by thickness. A thin plate (3 mm or less) cuts projectile damage; a thick one cuts blast damage and resists knockback. A harder, tougher metal works better. |
+| Module Thermal | chestplate, leggings | A heat plate, tuned by thickness. A thin plate (3 mm or less) sheds the suit's heat faster; a thick one cuts fire damage and keeps frost off. The better the metal conducts heat, the harder it works. |
+| Module Spring | boots | Stroke is tuned; the stock must have yield strength. A short stroke kicks the jump higher; a long one adds safe fall and a landing rebound that hurts nearby mobs after a fall of 3 or more blocks. |
+| Module Tread | boots | Span is tuned. Narrow grips soft ground and webs; wide swims better. |
+| Module Filter | helm, chestplate | A cartridge with a porous media slot (charcoal or brick) and a bed depth. A thin bed (3 cm or less) lengthens breath; a deep bed clears poison, nausea and hunger, only while the suit is powered. |
 
 ### Reading a drawing
 
-A module drawing on the [Blueprint Table](Blueprint_Table.md) lists:
-
-- **Wiring feeds N of 4**: how many attachments the wiring can carry current to. Heavier wiring (more turns, a better conductor) feeds more.
-- **One line per attachment**, with its strength in percent and its headline: lens reach (blocks), spring fall cut, actuator speed, tread ground grip, filter breath, heat plate fire cut, thruster push, plate blast cut, magnet pull radius or dispenser dose (mB). Hover it for the attachment's trade-off (a short lens against sight with a long one, a stiff spring's jump, a wide tread's water speed, the plate's shot cut and knockback resistance) and, where it draws charge, its cost in Eu.
-- **Draws up to N Eu/t, N Mu**: the charge the working attachments draw, added up, and the module's whole mass.
-- **Wheel**: the [abilities](#abilities) the held circuit, motor and cell add to the suit's wheel.
+A module drawing on the [Blueprint Table](Blueprint_Table.md) lists the mechanism's strength in percent and one headline figure: lens reach, actuator stride, thruster push, magnet pull radius, heat pump flow, dose (mB) or winch pull. Hover it for what the module does on each piece and, where it draws charge, its cost in Eu. It also lists the draw in Eu/t and the module's whole mass.
 
 A drawing with a motor, controller or cell predicts power as if a middling one were fitted.
 
@@ -166,13 +177,13 @@ Blueprints come from:
 - Drawing it yourself at the Blueprint Table and printing it.
 - Measuring: take a module apart on the Treatise tab of the Engineering Table with blank paper in the blank slot, and the paper becomes a blueprint of that design.
 
-A module's casing, plating and wiring take [attunements](Enchanting_Table.md#on-a-suit-module) like armor.
+A module's casing, mechanism part and wiring take [attunements](Enchanting_Table.md#on-a-suit-module) like armor.
 
 ### The circuit in a module
 
-A module's controller is a [circuit](Basic_Electronic_Circuit.md), read at the warmth it has.
+A module's circuit is a [circuit](Basic_Electronic_Circuit.md), read at the warmth it has.
 
-- **Gain** widens the Scan pulse's reach and the thermal view's range; the more gain, the less each point adds.
+- **Gain** widens the Scan cast's reach and the thermal view's range; the more gain, the less each point adds.
 - **Noise** makes a scan miss some creatures and smears the distance a shared scan reports. A quiet circuit misses few.
 - **Heater.** A circuit with a [tube](Vacuum_Tube.md) draws its heater's current from the suit's battery every moment the suit is powered, which is how the suit keeps it warm. An unpowered suit stops the scan and the heater together; a cold tube gives no gain.
 - Without a circuit the thermal view works at its base range and there is no Scan.
@@ -185,20 +196,19 @@ Use an [Endernet Upgrade](Endernet_Upgrade.md) in the air while wearing the suit
 
 The suit's mass slows you like heavy armor; strength cancels the slowdown.
 
-The servos waste a share of what they draw as heat, and the suit warms. It sheds heat to the air, faster in water, rain and cold biomes, slower in the Nether. Above **110 Tu** the servos cut out until the suit falls under **80 Tu**; see [Heat](Heat.md).
+Modules waste a share of what they draw as heat, and the suit warms. It sheds heat to the air, faster in water, rain and cold biomes, slower in the Nether. Above **110 Tu** the modules cut out until the suit falls under **80 Tu**; see [Heat](Heat.md).
 
-A thin Module Thermal plate also runs a **coolant**: the first fluid container in your pack holding a cool fluid that has a specific heat (water, glycol, brine and the like) makes the suit shed heat faster, the more so the higher the fluid's specific heat. The fluid drains slowly, in proportion to the heat it carries off. Lava and molten metal do not work as coolant.
+A Module Heat Pump in the chest runs a **coolant**: the first fluid container in your pack holding a cool fluid that has a specific heat (water, glycol, brine and the like) makes the suit shed heat faster, the more so the higher the fluid's specific heat. The fluid drains slowly, in proportion to the heat it carries off. Lava and molten metal do not work as coolant. A thin heat plate sheds heat without a pump, and Vent dumps most of the heat at once.
 
 ## HUD
 
 The suit's diagnostic screen slides its parts in the first time it opens in a session; any click skips that. Every other opening shows everything at once.
 
-A card at the bottom left shows five lamps (ST, JP, PL, NV, TH) for the abilities, one more lamp for each fitted module ability, a charge bar and a heat bar. **PACK OVERLOAD** shows when the [Backpack](Backpack.md) is heavier than you can carry.
+A card at the bottom left shows a lamp for each switch the suit has, a charge bar and a heat bar. **PACK OVERLOAD** shows when the [Backpack](Backpack.md) is heavier than you can carry.
 
 ## Misuse and hazards
 
 Misuse is what wears the suit. See [Hazards](Hazards.md).
 
-- Holding the dash while the servos are cut out from heat wears the chestplate.
 - Dashing into a wall wears the leggings.
 - Charging from a line over the battery's case band wears the battery.

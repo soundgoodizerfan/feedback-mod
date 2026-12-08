@@ -128,6 +128,15 @@
     "module_dispenser": {
       "kind": "unmoved"
     },
+    "module_heatpump": {
+      "kind": "unmoved"
+    },
+    "module_mask": {
+      "kind": "unmoved"
+    },
+    "module_winch": {
+      "kind": "unmoved"
+    },
     "thermo_wire": {
       "kind": "unmoved"
     },
@@ -316,6 +325,18 @@
       "flaw": 1
     },
     "module_dispenser": {
+      "kind": "rewind",
+      "flaw": 1
+    },
+    "module_heatpump": {
+      "kind": "rewind",
+      "flaw": 1
+    },
+    "module_mask": {
+      "kind": "rewind",
+      "flaw": 1
+    },
+    "module_winch": {
       "kind": "rewind",
       "flaw": 1
     },

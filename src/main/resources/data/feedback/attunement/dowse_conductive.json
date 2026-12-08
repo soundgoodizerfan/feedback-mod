@@ -136,6 +136,15 @@
     "module_dispenser": {
       "kind": "worn_away_conductive"
     },
+    "module_heatpump": {
+      "kind": "worn_away_conductive"
+    },
+    "module_mask": {
+      "kind": "worn_away_conductive"
+    },
+    "module_winch": {
+      "kind": "worn_away_conductive"
+    },
     "thermo_wire": {
       "kind": "worn_away_conductive"
     },
@@ -313,6 +322,15 @@
       "kind": "worn_point_conductive"
     },
     "module_dispenser": {
+      "kind": "worn_point_conductive"
+    },
+    "module_heatpump": {
+      "kind": "worn_point_conductive"
+    },
+    "module_mask": {
+      "kind": "worn_point_conductive"
+    },
+    "module_winch": {
       "kind": "worn_point_conductive"
     },
     "thermo_wire": {

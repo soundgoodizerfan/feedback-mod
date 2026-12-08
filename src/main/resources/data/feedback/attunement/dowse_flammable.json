@@ -136,6 +136,15 @@
     "module_dispenser": {
       "kind": "worn_away_flammable"
     },
+    "module_heatpump": {
+      "kind": "worn_away_flammable"
+    },
+    "module_mask": {
+      "kind": "worn_away_flammable"
+    },
+    "module_winch": {
+      "kind": "worn_away_flammable"
+    },
     "thermo_wire": {
       "kind": "worn_away_flammable"
     },
@@ -313,6 +322,15 @@
       "kind": "worn_point_flammable"
     },
     "module_dispenser": {
+      "kind": "worn_point_flammable"
+    },
+    "module_heatpump": {
+      "kind": "worn_point_flammable"
+    },
+    "module_mask": {
+      "kind": "worn_point_flammable"
+    },
+    "module_winch": {
       "kind": "worn_point_flammable"
     },
     "thermo_wire": {

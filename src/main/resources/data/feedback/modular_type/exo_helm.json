@@ -33,6 +33,12 @@
       "A": [
         "mass"
       ],
+      "X": [
+        "mass"
+      ],
+      "N": [],
+      "O": [],
+      "Q": [],
       "V": [
         "armour",
         "pierce_resist",
@@ -40,15 +46,8 @@
       ]
     },
     "addons": {
-      "S": [
-        "suit_drive",
-        "suit_loss"
-      ],
       "G": [
         "suit_gauge"
-      ],
-      "H": [
-        "suit_sense"
       ],
       "F": [
         "breath_floor",
@@ -109,7 +108,8 @@
             "trait": "ender_mask",
             "params": {
               "pierce": 0.8,
-              "glass_area": 10
+              "glass_area": 10,
+              "upgrades": 2
             }
           },
           {
@@ -120,7 +120,8 @@
             "params": {
               "pierce": 1.0,
               "seal": 1,
-              "glass_area": 40
+              "glass_area": 40,
+              "upgrades": 1
             }
           },
           {
@@ -132,7 +133,8 @@
             "params": {
               "pierce": 1.4,
               "armour_mult": 1.25,
-              "glass_area": 15
+              "glass_area": 15,
+              "upgrades": 1
             }
           },
           {
@@ -142,7 +144,8 @@
             "section": 0.7,
             "params": {
               "pierce": 0.6,
-              "glass_area": 20
+              "glass_area": 20,
+              "upgrades": 2
             }
           },
           {
@@ -153,7 +156,8 @@
             "params": {
               "pierce": 0.3,
               "seal": 1,
-              "glass_area": 80
+              "glass_area": 80,
+              "upgrades": 1
             }
           },
           {
@@ -164,7 +168,8 @@
             "params": {
               "pierce": 1.5,
               "armour_mult": 1.5,
-              "glass_area": 12
+              "glass_area": 12,
+              "upgrades": 2
             }
           }
         ],
@@ -218,16 +223,6 @@
         }
       }
     },
-    "S": {
-      "name": "servo",
-      "school": "robotics:1",
-      "forms": [
-        "motor"
-      ],
-      "litres": 0.02,
-      "layer": 5,
-      "mount": "plate"
-    },
     "G": {
       "name": "gauge",
       "school": "robotics:1",
@@ -242,22 +237,6 @@
         "transparent"
       ]
     },
-    "H": {
-      "name": "sensor_head",
-      "school": "robotics:1",
-      "forms": [
-        "@cord"
-      ],
-      "litres": 0.01,
-      "layer": 7,
-      "bulk": 2,
-      "mount": "plate",
-      "traits": [],
-      "any_traits": [
-        "electric_conduction>=good",
-        "transparent"
-      ]
-    },
     "M": {
       "name": "upgrade",
       "school": "robotics:1",
@@ -267,7 +246,10 @@
       "litres": 0.03,
       "layer": 9,
       "after": true,
-      "mount": "plate"
+      "mount": "plate",
+      "params": {
+        "slot": 1.0
+      }
     },
     "A": {
       "name": "accent",
@@ -362,6 +344,92 @@
             "cells": 1.5
           }
         ]
+      }
+    },
+    "X": {
+      "name": "module_plating",
+      "forms": [
+        "module_plating"
+      ],
+      "traits": [
+        "structural"
+      ],
+      "litres": 0.03,
+      "layer": 14,
+      "part": {
+        "item": "feedback:module_plating",
+        "cells": 1,
+        "stock": [
+          "ingot",
+          "plate",
+          "rod"
+        ]
+      },
+      "params": {
+        "module": 8.0,
+        "competence": 4.0
+      },
+      "axes": {
+        "thickness": {
+          "min": 1,
+          "max": 10,
+          "unit": "mm",
+          "default": 3,
+          "step": 1,
+          "bands": [
+            {
+              "name": "thin",
+              "max": 3
+            },
+            {
+              "name": "thick"
+            }
+          ]
+        }
+      },
+      "mount": "plate",
+      "school": "robotics:1"
+    },
+    "N": {
+      "name": "upgrade_2",
+      "school": "robotics:1",
+      "forms": [
+        "suit_module"
+      ],
+      "litres": 0.03,
+      "layer": 32,
+      "after": true,
+      "mount": "plate",
+      "params": {
+        "slot": 2.0
+      }
+    },
+    "O": {
+      "name": "upgrade_3",
+      "school": "robotics:1",
+      "forms": [
+        "suit_module"
+      ],
+      "litres": 0.03,
+      "layer": 33,
+      "after": true,
+      "mount": "plate",
+      "params": {
+        "slot": 3.0
+      }
+    },
+    "Q": {
+      "name": "upgrade_4",
+      "school": "robotics:1",
+      "forms": [
+        "suit_module"
+      ],
+      "litres": 0.03,
+      "layer": 34,
+      "after": true,
+      "mount": "plate",
+      "params": {
+        "slot": 4.0
       }
     },
     "F": {
@@ -460,13 +528,6 @@
   "names": {
     "designations": [
       {
-        "name": "exo_helm_stark",
-        "is": {
-          "variant": "exo_helm_sleek",
-          "module_thruster": "fitted"
-        }
-      },
-      {
         "name": "exo_helm_marine",
         "is": {
           "variant": "exo_helm_visored",
@@ -474,24 +535,10 @@
         }
       },
       {
-        "name": "exo_helm_mecha",
-        "is": {
-          "variant": "exo_helm_angular",
-          "module_actuator": "fitted"
-        }
-      },
-      {
         "name": "exo_helm_gapnaut",
         "is": {
           "variant": "exo_helm_fishbowl",
-          "module_filter": "fitted"
-        }
-      },
-      {
-        "name": "exo_helm_brotherhood",
-        "is": {
-          "variant": "exo_helm_titan",
-          "module_actuator": "fitted"
+          "filter": "fitted"
         }
       },
       {

@@ -172,6 +172,18 @@
       "kind": "capacitor",
       "flaw": 1
     },
+    "module_heatpump": {
+      "kind": "capacitor",
+      "flaw": 1
+    },
+    "module_mask": {
+      "kind": "capacitor",
+      "flaw": 1
+    },
+    "module_winch": {
+      "kind": "capacitor",
+      "flaw": 1
+    },
     "thermo_wire": {
       "kind": "capacitor",
       "flaw": 1
@@ -375,6 +387,15 @@
       "kind": "shunt"
     },
     "module_dispenser": {
+      "kind": "shunt"
+    },
+    "module_heatpump": {
+      "kind": "shunt"
+    },
+    "module_mask": {
+      "kind": "shunt"
+    },
+    "module_winch": {
       "kind": "shunt"
     },
     "thermo_wire": {

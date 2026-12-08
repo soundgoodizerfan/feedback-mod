@@ -160,6 +160,15 @@
     "module_dispenser": {
       "kind": "worn_glow"
     },
+    "module_heatpump": {
+      "kind": "worn_glow"
+    },
+    "module_mask": {
+      "kind": "worn_glow"
+    },
+    "module_winch": {
+      "kind": "worn_glow"
+    },
     "thermo_wire": {
       "kind": "worn_glow"
     },
@@ -367,6 +376,15 @@
       "kind": "worn_dim"
     },
     "module_dispenser": {
+      "kind": "worn_dim"
+    },
+    "module_heatpump": {
+      "kind": "worn_dim"
+    },
+    "module_mask": {
+      "kind": "worn_dim"
+    },
+    "module_winch": {
       "kind": "worn_dim"
     },
     "thermo_wire": {

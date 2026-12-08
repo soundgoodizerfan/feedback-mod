@@ -158,10 +158,7 @@ final class MiscUses {
             return List.of();
         ModularFigures f = baked.get();
         List<BenchUses.Use> out = new ArrayList<>();
-        int feeds = ModularBake.suitFeeds(d, t, mats);
-        out.add(line("suit.feeds", feeds, key("suit.feeds", feeds, Fig.ATTACHMENTS), List.of(tip("suit.feeds.tip"))));
         float draw = 0f;
-        int wheel = 0;
         for (int i = 0; i < Fig.ATTACHMENTS; i++) {
             int id = Math.round(f.get(Fig.att(i)));
             String name = SuitModules.key(id);
@@ -169,80 +166,29 @@ final class MiscUses {
                 continue;
             float p = f.get(Fig.pow(i)), a = f.get(Fig.arg(i));
             draw += SuitModules.draw(id, p);
-            wheel |= SuitModules.gives(id, Math.round(f.get(Fig.sup(i))));
             out.add(attachment("suit." + name, id, p, a, t));
         }
         float mass = f.get(Fig.MASS);
         out.add(line("suit.cost", draw, key("suit.cost", n(draw), n(mass)), List.of(tip("suit.cost.tip"))));
-        if (wheel != 0) {
-            MutableComponent names = Component.empty();
-            boolean first = true;
-            for (Ability ab : Ability.values())
-                if ((wheel & ab.bit()) != 0) {
-                    if (!first)
-                        names.append(", ");
-                    first = false;
-                    names.append(Component.translatable("gui.feedback.suit.ability." + ab.key()));
-                }
-            out.add(line("suit.abilities", Integer.bitCount(wheel), key("suit.abilities", names), List.of(tip("suit.abilities.tip"))));
-        }
         return out;
     }
 
-    /**
-     * One attachment: its strength and the headline it buys at its tuned share {@code a}, with the other end of its trade-off and what it costs on hover.
-     * The formulas are {@link SuitModules}'s own.
-     */
+    /** One mechanism: its strength and the headline it buys at its tuned share {@code a}; what it draws on hover. What it does on each piece is the armour's. */
     private static BenchUses.Use attachment(String uid, int id, float p, float a, ModularType t) {
         String strength = pct(p);
-        Component head;
-        Component tip;
-        switch (id) {
-            case SuitModules.OPTIC -> {
-                head = key(uid, strength, n(SuitModules.reach(p, a)));
-                tip = tip(uid + ".tip", n(SuitModules.sight(p, a)), n(SuitModules.perUse(id)), yes(SuitModules.keepsGlare(p)));
-            }
-            case SuitModules.SPRING -> {
-                head = key(uid, strength, pct(SuitModules.fallCut(p, a)));
-                tip = tip(uid + ".tip", pct(SuitModules.jump(p, a)), n(SuitModules.stomp(p, a)));
-            }
-            case SuitModules.ACTUATOR -> {
-                head = key(uid, strength, pct(SuitModules.stride(p, a)));
-                tip = tip(uid + ".tip", n(SuitModules.step(p, a)), n(SuitModules.draw(id, p)));
-            }
-            case SuitModules.TREAD -> {
-                head = key(uid, strength, pct(SuitModules.groundGrip(p, a)));
-                tip = tip(uid + ".tip", pct(SuitModules.waterSpeed(p, a)));
-            }
-            case SuitModules.FILTER -> {
-                head = key(uid, strength, n(SuitModules.breath(p, a)));
-                tip = tip(uid + ".tip", yes(SuitModules.scrubs(p, a)), n(SuitModules.perUse(id)));
-            }
-            case SuitModules.THERMAL -> {
-                head = key(uid, strength, pct(SuitModules.fireCut(p, a)));
-                tip = tip(uid + ".tip", n(SuitModules.cooling(p, a)), yes(SuitModules.lines(p, a)), n(SuitModules.perUse(id)));
-            }
-            case SuitModules.THRUSTER -> {
-                head = key(uid, strength, n(SuitModules.throatOf(a)));
-                tip = tip(uid + ".tip", n(SuitModules.throatOf(a)));
-            }
-            case SuitModules.PLATE -> {
-                head = key(uid, strength, pct(SuitModules.blastCut(p, a)));
-                tip = tip(uid + ".tip", pct(SuitModules.shotCut(p, a)), pct(SuitModules.knockResist(p, a)));
-            }
-            case SuitModules.COIL -> {
-                head = key(uid, strength, n(SuitModules.magnetRadius(p, a)));
-                tip = tip(uid + ".tip", n(SuitModules.draw(id, p)));
-            }
-            default -> {
-                // the dispenser: the dose its tuned axis sets, read off the axis's range at the tuned share
+        Object headline = switch (id) {
+            case SuitModules.OPTIC -> n(SuitModules.reach(p, a));
+            case SuitModules.ACTUATOR -> pct(SuitModules.stride(p, a));
+            case SuitModules.THRUSTER -> n(SuitModules.throatOf(a));
+            case SuitModules.COIL -> n(SuitModules.magnetRadius(p, a));
+            case SuitModules.HEATPUMP -> n(SuitModules.flow(p, a));
+            case SuitModules.DISPENSER -> {
                 ModularType.Axis dose = t.roles().values().stream().map(r -> r.axes().get("dose")).filter(java.util.Objects::nonNull).findFirst().orElse(null);
-                float mb = dose == null ? 0f : dose.min() + a * (dose.max() - dose.min());
-                head = key(uid, strength, Math.round(mb));
-                tip = tip(uid + ".tip");
+                yield Math.round(dose == null ? 0f : dose.min() + a * (dose.max() - dose.min()));
             }
-        }
-        return line(uid, p, head, List.of(tip));
+            default -> pct(a);
+        };
+        return line(uid, p, key(uid, strength, headline), List.of(tip(uid + ".tip", n(SuitModules.draw(SuitModules.function(id, SuitModules.CHEST) == 0 ? SuitModules.LENS : SuitModules.function(id, SuitModules.CHEST), p)))));
     }
 
     // --- robot --------------------------------------------------------------------------------------------------

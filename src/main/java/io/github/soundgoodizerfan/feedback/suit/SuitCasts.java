@@ -1,0 +1,70 @@
+// Copyright (C) 2026 soundgoodizerfan
+// SPDX-License-Identifier: GPL-3.0-or-later
+package io.github.soundgoodizerfan.feedback.suit;
+
+import java.util.List;
+
+import io.github.soundgoodizerfan.feedback.combat.cast.Casts;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
+
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EquipmentSlot;
+
+/**
+ * The suit's casts as the cast keys see them. A worn exo piece bakes the casts its modules give into {@code feedback:grants} ({@link #grantsOf}),
+ * as a ring grants its jewel cast; {@code Casts.find} asks {@link #cast} for an id with the {@code suit_} prefix. A suit cast costs no stamina and
+ * has no skill-tree rearm: the suit pays charge and heat as {@code SuitServer.cast} does, and its cooldown is the suit's ({@link SuitServer#wait}).
+ */
+public final class SuitCasts {
+
+    private SuitCasts() {
+    }
+
+    private static final java.util.Map<String, Casts.Cast> CACHE = new java.util.HashMap<>();
+
+    /** Whether {@code id} names a suit cast. */
+    public static boolean is(String id) {
+        return id.startsWith(SuitCast.PREFIX);
+    }
+
+    /** The cast of suit technique {@code id}, or null. */
+    public static Casts.Cast cast(String id) {
+        SuitCast c = SuitCast.of(id);
+        if (c == null)
+            return null;
+        return CACHE.computeIfAbsent(id, k -> new Casts.Cast(k, 0, false, p -> SuitServer.cast(p, c),
+                c.held() ? new Casts.Hold(0, p -> SuitServer.holding(p, c), p -> SuitServer.letGo(p, c)) : null));
+    }
+
+    /** The cooldown {@code Casts} shows for {@code id} ({@link SuitServer#wait}): 0 when ready. */
+    public static int wait(net.minecraft.server.level.ServerPlayer p, String id) {
+        SuitCast c = SuitCast.of(id);
+        return c == null ? 0 : SuitServer.wait(p, c);
+    }
+
+    /** The cast bits the modules fitted in a piece's upgrade slots give on the piece worn in {@code slot}, from its baked figures. */
+    public static int mask(ModularFigures f, EquipmentSlot slot) {
+        int piece = switch (slot) {
+            case HEAD -> SuitModules.HEAD;
+            case CHEST -> SuitModules.CHEST;
+            case LEGS -> SuitModules.LEGS;
+            case FEET -> SuitModules.FEET;
+            default -> -1;
+        };
+        if (piece < 0)
+            return 0;
+        int mask = 0;
+        for (int i = 0; i < Fig.ATTACHMENTS; i++) {
+            int fn = SuitModules.function(Math.round(f.get(Fig.att(i))), piece);
+            if (fn > 0 && f.get(Fig.pow(i)) > 0f)
+                mask |= SuitModules.casts(fn, Math.round(f.get(Fig.sup(i))));
+        }
+        return mask;
+    }
+
+    /** The technique ids a worn piece grants from its baked figures. */
+    public static List<ResourceLocation> grantsOf(ModularFigures f, EquipmentSlot slot) {
+        return SuitCast.grants(mask(f, slot));
+    }
+}

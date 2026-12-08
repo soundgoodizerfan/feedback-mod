@@ -46,13 +46,18 @@
       ],
       "H": [
         "knockback_resistance"
+      ],
+      "X": [
+        "mass"
+      ],
+      "Y": [
+        "mass"
+      ],
+      "Z": [
+        "mass"
       ]
     },
     "addons": {
-      "S": [
-        "suit_drive",
-        "suit_loss"
-      ],
       "G": [
         "suit_gauge"
       ]
@@ -78,7 +83,9 @@
       "forms": [
         "boots_plate"
       ],
-      "traits": ["shell_body"],
+      "traits": [
+        "shell_body"
+      ],
       "litres": 0.125,
       "layer": 0,
       "factor": {
@@ -113,14 +120,34 @@
           },
           {
             "name": "wrapped_boot",
-            "takes": {"stock": ["@fabric", "@mat", "@skin", "@cord"], "traits": ["fibrous"]},
+            "takes": {
+              "stock": [
+                "@fabric",
+                "@mat",
+                "@skin",
+                "@cord"
+              ],
+              "traits": [
+                "fibrous"
+              ]
+            },
             "rhythm": "t.t..t.t..tt",
             "mass": 0.7,
             "section": 0.7
           },
           {
             "name": "folded_boot",
-            "takes": {"stock": ["@fabric", "@mat", "@skin", "@cord"], "traits": ["fibrous"]},
+            "takes": {
+              "stock": [
+                "@fabric",
+                "@mat",
+                "@skin",
+                "@cord"
+              ],
+              "traits": [
+                "fibrous"
+              ]
+            },
             "rhythm": "t.t.t..t..hh",
             "mass": 0.8,
             "section": 0.8
@@ -168,7 +195,10 @@
           "default": 10,
           "step": 1,
           "scales": true,
-          "variants": ["plain_boots", "sandals"],
+          "variants": [
+            "plain_boots",
+            "sandals"
+          ],
           "bands": [
             {
               "name": "thin",
@@ -245,7 +275,9 @@
         "max": 3,
         "wear": 1
       },
-      "traits": ["trim"],
+      "traits": [
+        "trim"
+      ],
       "part": {
         "item": "feedback:armour_studs",
         "cells": 1,
@@ -265,16 +297,6 @@
           "inverse": true
         }
       }
-    },
-    "S": {
-      "name": "servo",
-      "school": "robotics:1",
-      "forms": [
-        "motor"
-      ],
-      "litres": 0.02,
-      "layer": 5,
-      "mount": "plate"
     },
     "G": {
       "name": "gauge",
@@ -315,7 +337,9 @@
         "visibility_mult": 1.15
       },
       "mount": "foot",
-      "traits": ["trim"]
+      "traits": [
+        "trim"
+      ]
     },
     "H": {
       "name": "hobnails",
@@ -332,7 +356,9 @@
         "visibility_mult": 1.15
       },
       "mount": "foot",
-      "traits": ["trim"]
+      "traits": [
+        "trim"
+      ]
     },
     "U": {
       "name": "underlayer",
@@ -440,6 +466,140 @@
           }
         ]
       }
+    },
+    "X": {
+      "name": "module_plating",
+      "forms": [
+        "module_plating"
+      ],
+      "traits": [
+        "structural"
+      ],
+      "litres": 0.03,
+      "layer": 14,
+      "part": {
+        "item": "feedback:module_plating",
+        "cells": 1,
+        "stock": [
+          "ingot",
+          "plate",
+          "rod"
+        ]
+      },
+      "params": {
+        "module": 8.0,
+        "competence": 4.0
+      },
+      "axes": {
+        "thickness": {
+          "min": 1,
+          "max": 10,
+          "unit": "mm",
+          "default": 3,
+          "step": 1,
+          "bands": [
+            {
+              "name": "thin",
+              "max": 3
+            },
+            {
+              "name": "thick"
+            }
+          ]
+        }
+      },
+      "mount": "plate",
+      "school": "robotics:1"
+    },
+    "Y": {
+      "name": "module_spring",
+      "forms": [
+        "module_spring"
+      ],
+      "traits": [
+        "strength>=strong"
+      ],
+      "litres": 0.03,
+      "layer": 12,
+      "part": {
+        "item": "feedback:module_spring",
+        "cells": 1,
+        "stock": [
+          "rod",
+          "wire",
+          "ingot"
+        ]
+      },
+      "params": {
+        "module": 2.0,
+        "stiff": 5.0
+      },
+      "axes": {
+        "stroke": {
+          "min": 2,
+          "max": 20,
+          "unit": "cm",
+          "default": 8,
+          "step": 2,
+          "bands": [
+            {
+              "name": "short_stroke",
+              "max": 8
+            },
+            {
+              "name": "long_stroke"
+            }
+          ]
+        }
+      },
+      "mount": "plate",
+      "school": "robotics:1"
+    },
+    "Z": {
+      "name": "module_tread",
+      "class": "working_face",
+      "forms": [
+        "module_tread"
+      ],
+      "traits": [
+        "shell_body"
+      ],
+      "litres": 0.03,
+      "layer": 13,
+      "part": {
+        "item": "feedback:module_tread",
+        "cells": 1,
+        "stock": [
+          "@sheet",
+          "@skin",
+          "ingot"
+        ],
+        "traits": []
+      },
+      "params": {
+        "module": 4.0,
+        "grip": 1.0
+      },
+      "axes": {
+        "span": {
+          "min": 2,
+          "max": 20,
+          "unit": "cm",
+          "default": 6,
+          "step": 2,
+          "bands": [
+            {
+              "name": "narrow",
+              "max": 8
+            },
+            {
+              "name": "wide"
+            }
+          ]
+        }
+      },
+      "mount": "plate",
+      "school": "robotics:1"
     }
   },
   "patterns": [

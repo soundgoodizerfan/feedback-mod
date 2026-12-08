@@ -154,6 +154,9 @@ public final class Casts {
         // a ring's or bangle's cast is built from the attunement table, not listed
         if (JewelCasts.is(id))
             return JewelCasts.cast(id);
+        // a worn suit's casts are built from the modules it carries, not listed
+        if (io.github.soundgoodizerfan.feedback.suit.SuitCasts.is(id))
+            return io.github.soundgoodizerfan.feedback.suit.SuitCasts.cast(id);
         for (Cast c : ALL)
             if (c.id().equals(id))
                 return c;
@@ -193,6 +196,9 @@ public final class Casts {
         // Second Mark's second coin costs stamina but no rearm.
         boolean followUp = c.id().equals("coin_flip") && CoinShot.followUp(p);
         boolean jewel = JewelCasts.is(c.id());
+        boolean suit = io.github.soundgoodizerfan.feedback.suit.SuitCasts.is(c.id());
+        if (suit && io.github.soundgoodizerfan.feedback.suit.SuitCasts.wait(p, c.id()) > 0)
+            return;
         if (c.rearms() && !followUp && !(jewel ? JewelCasts.ready(p, c.id()) : Rearms.ready(p, c.id())))
             return;
         if (!c.act().test(p))
@@ -313,7 +319,9 @@ public final class Casts {
         List<Integer> waits = new ArrayList<>();
         for (String tech : st.slots()) {
             Cast c = find(tech);
-            waits.add(c == null ? 0 : !Skills.gearAllows(p, c.id()) || JewelCasts.is(c.id()) && !JewelCasts.owned(p).contains(c.id()) ? WRONG_GEAR
+            waits.add(c == null ? 0 : !Skills.gearAllows(p, c.id()) || JewelCasts.is(c.id()) && !JewelCasts.owned(p).contains(c.id())
+                    || io.github.soundgoodizerfan.feedback.suit.SuitCasts.is(c.id()) && !Skills.owned(p, c.id()) ? WRONG_GEAR
+                    : io.github.soundgoodizerfan.feedback.suit.SuitCasts.is(c.id()) ? io.github.soundgoodizerfan.feedback.suit.SuitCasts.wait(p, c.id())
                     : !c.rearms() || c.id().equals("coin_flip") && CoinShot.followUp(p) ? 0
                     : JewelCasts.is(c.id()) ? JewelCasts.wait(p, c.id()) : Rearms.wait(p, c.id()));
         }

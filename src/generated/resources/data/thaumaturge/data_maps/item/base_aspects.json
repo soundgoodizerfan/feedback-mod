@@ -34916,6 +34916,34 @@
         "aspect": "thaumaturge:potentia"
       }
     ],
+    "feedback:module_heatpump": [
+      {
+        "amount": 2,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:potentia"
+      }
+    ],
+    "feedback:module_mask": [
+      {
+        "amount": 5,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 3,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 1,
+        "aspect": "thaumaturge:potentia"
+      }
+    ],
     "feedback:module_optic": [
       {
         "amount": 6,
@@ -34997,6 +35025,20 @@
       },
       {
         "amount": 3,
+        "aspect": "thaumaturge:instrumentum"
+      },
+      {
+        "amount": 4,
+        "aspect": "thaumaturge:potentia"
+      }
+    ],
+    "feedback:module_winch": [
+      {
+        "amount": 6,
+        "aspect": "thaumaturge:machina"
+      },
+      {
+        "amount": 2,
         "aspect": "thaumaturge:instrumentum"
       },
       {

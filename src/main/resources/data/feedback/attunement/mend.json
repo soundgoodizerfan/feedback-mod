@@ -452,6 +452,15 @@
     "module_dispenser": {
       "kind": "mend"
     },
+    "module_heatpump": {
+      "kind": "mend"
+    },
+    "module_mask": {
+      "kind": "mend"
+    },
+    "module_winch": {
+      "kind": "mend"
+    },
     "objective_lens": {
       "kind": "mend"
     },
@@ -830,6 +839,15 @@
       "kind": "tithe"
     },
     "module_dispenser": {
+      "kind": "tithe"
+    },
+    "module_heatpump": {
+      "kind": "tithe"
+    },
+    "module_mask": {
+      "kind": "tithe"
+    },
+    "module_winch": {
       "kind": "tithe"
     },
     "objective_lens": {

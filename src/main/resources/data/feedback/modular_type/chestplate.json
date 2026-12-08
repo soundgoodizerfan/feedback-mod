@@ -49,13 +49,15 @@
       ],
       "D": [
         "armour_toughness"
+      ],
+      "X": [
+        "mass"
+      ],
+      "W": [
+        "mass"
       ]
     },
     "addons": {
-      "S": [
-        "suit_drive",
-        "suit_loss"
-      ],
       "G": [
         "suit_gauge"
       ],
@@ -84,7 +86,9 @@
       "forms": [
         "chestplate_plate"
       ],
-      "traits": ["shell_body"],
+      "traits": [
+        "shell_body"
+      ],
       "litres": 0.125,
       "layer": 0,
       "factor": {
@@ -155,21 +159,51 @@
           },
           {
             "name": "robe",
-            "takes": {"stock": ["@fabric", "@mat", "@skin", "@cord"], "traits": ["fibrous"]},
+            "takes": {
+              "stock": [
+                "@fabric",
+                "@mat",
+                "@skin",
+                "@cord"
+              ],
+              "traits": [
+                "fibrous"
+              ]
+            },
             "rhythm": "t..t..tt..t.",
             "mass": 0.8,
             "section": 0.75
           },
           {
             "name": "mantle",
-            "takes": {"stock": ["@fabric", "@mat", "@skin", "@cord"], "traits": ["fibrous"]},
+            "takes": {
+              "stock": [
+                "@fabric",
+                "@mat",
+                "@skin",
+                "@cord"
+              ],
+              "traits": [
+                "fibrous"
+              ]
+            },
             "rhythm": "t.t...t.t.hh",
             "mass": 0.75,
             "section": 0.85
           },
           {
             "name": "tabard",
-            "takes": {"stock": ["@fabric", "@mat", "@skin", "@cord"], "traits": ["fibrous"]},
+            "takes": {
+              "stock": [
+                "@fabric",
+                "@mat",
+                "@skin",
+                "@cord"
+              ],
+              "traits": [
+                "fibrous"
+              ]
+            },
             "rhythm": "tt...tt...t.",
             "mass": 0.65,
             "section": 0.75
@@ -281,7 +315,9 @@
         "max": 3,
         "wear": 1
       },
-      "traits": ["trim"],
+      "traits": [
+        "trim"
+      ],
       "part": {
         "item": "feedback:armour_studs",
         "cells": 1,
@@ -301,16 +337,6 @@
           "inverse": true
         }
       }
-    },
-    "S": {
-      "name": "servo",
-      "school": "robotics:1",
-      "forms": [
-        "motor"
-      ],
-      "litres": 0.02,
-      "layer": 5,
-      "mount": "plate"
     },
     "G": {
       "name": "gauge",
@@ -369,7 +395,9 @@
         "flex_share": 0.2
       },
       "mount": "neck",
-      "traits": ["shell_body"]
+      "traits": [
+        "shell_body"
+      ]
     },
     "D": {
       "name": "pauldron",
@@ -388,7 +416,9 @@
         "falling_mult": 0.6
       },
       "mount": "shoulder",
-      "traits": ["shell_body"]
+      "traits": [
+        "shell_body"
+      ]
     },
     "U": {
       "name": "underlayer",
@@ -496,6 +526,94 @@
           }
         ]
       }
+    },
+    "X": {
+      "name": "module_plating",
+      "forms": [
+        "module_plating"
+      ],
+      "traits": [
+        "structural"
+      ],
+      "litres": 0.03,
+      "layer": 14,
+      "part": {
+        "item": "feedback:module_plating",
+        "cells": 1,
+        "stock": [
+          "ingot",
+          "plate",
+          "rod"
+        ]
+      },
+      "params": {
+        "module": 8.0,
+        "competence": 4.0
+      },
+      "axes": {
+        "thickness": {
+          "min": 1,
+          "max": 10,
+          "unit": "mm",
+          "default": 3,
+          "step": 1,
+          "bands": [
+            {
+              "name": "thin",
+              "max": 3
+            },
+            {
+              "name": "thick"
+            }
+          ]
+        }
+      },
+      "mount": "plate",
+      "school": "robotics:1"
+    },
+    "W": {
+      "name": "module_thermal",
+      "forms": [
+        "module_thermal"
+      ],
+      "litres": 0.03,
+      "layer": 15,
+      "part": {
+        "item": "feedback:module_thermal",
+        "cells": 1,
+        "stock": [
+          "ingot",
+          "plate",
+          "rod"
+        ],
+        "traits": [
+          "heat_conduction>=good"
+        ]
+      },
+      "params": {
+        "module": 6.0,
+        "thermal": 0.08
+      },
+      "axes": {
+        "thickness": {
+          "min": 1,
+          "max": 10,
+          "unit": "mm",
+          "default": 3,
+          "step": 1,
+          "bands": [
+            {
+              "name": "thin",
+              "max": 3
+            },
+            {
+              "name": "thick"
+            }
+          ]
+        }
+      },
+      "mount": "plate",
+      "school": "robotics:1"
     }
   },
   "patterns": [

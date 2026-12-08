@@ -179,6 +179,18 @@
       "kind": "bane_ward",
       "flaw": 0
     },
+    "module_heatpump": {
+      "kind": "bane_ward",
+      "flaw": 0
+    },
+    "module_mask": {
+      "kind": "bane_ward",
+      "flaw": 0
+    },
+    "module_winch": {
+      "kind": "bane_ward",
+      "flaw": 0
+    },
     "thermo_wire": {
       "kind": "bane_ward",
       "flaw": 0
@@ -403,6 +415,18 @@
       "flaw": 0
     },
     "module_dispenser": {
+      "kind": "kin_hide",
+      "flaw": 0
+    },
+    "module_heatpump": {
+      "kind": "kin_hide",
+      "flaw": 0
+    },
+    "module_mask": {
+      "kind": "kin_hide",
+      "flaw": 0
+    },
+    "module_winch": {
       "kind": "kin_hide",
       "flaw": 0
     },

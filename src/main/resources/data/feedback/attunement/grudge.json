@@ -187,6 +187,18 @@
       "kind": "grudge",
       "flaw": 1
     },
+    "module_heatpump": {
+      "kind": "grudge",
+      "flaw": 1
+    },
+    "module_mask": {
+      "kind": "grudge",
+      "flaw": 1
+    },
+    "module_winch": {
+      "kind": "grudge",
+      "flaw": 1
+    },
     "thermo_wire": {
       "kind": "grudge",
       "flaw": 1
@@ -391,6 +403,15 @@
       "kind": "calm"
     },
     "module_dispenser": {
+      "kind": "calm"
+    },
+    "module_heatpump": {
+      "kind": "calm"
+    },
+    "module_mask": {
+      "kind": "calm"
+    },
+    "module_winch": {
       "kind": "calm"
     },
     "thermo_wire": {

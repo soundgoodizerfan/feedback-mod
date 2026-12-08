@@ -18,7 +18,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
  */
 public record SuitPayload(byte action, int arg) implements CustomPacketPayload {
 
-    public static final byte TOGGLE = 0, DASH = 1, BAY_PUT = 2, BAY_TAKE = 3, JET = 4;
+    public static final byte TOGGLE = 0, BAY_PUT = 2, BAY_TAKE = 3;
 
     public static final Type<SuitPayload> TYPE = new Type<>(Feedback.id("suit"));
 

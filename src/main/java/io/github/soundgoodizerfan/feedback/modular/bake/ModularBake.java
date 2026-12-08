@@ -254,8 +254,15 @@ public final class ModularBake {
             // a module's wiring must conduct; its casing and core take any material their shapes accept
             case SUIT_MODULE -> switch (type.roles().get(roleKey).name()) {
                 case "wiring" -> material.ampacity().isPresent();
-                // a spring is rated by what it stores: a material that states no yield strength cannot be one
+                // a pump's pipework and a mask's skin are read by their conductivity, a winch drum by what it holds
+                case "module_heatpump", "module_mask" -> material.thermal().conductivity().isPresent();
+                case "module_winch" -> material.mechanical().yieldStrength().isPresent();
+                default -> true;
+            };
+            // a spring on an exo boot is rated by what it stores, a heat plate and a mask by their conductivity
+            case ARMOUR -> switch (type.roles().get(roleKey).name()) {
                 case "module_spring" -> material.mechanical().yieldStrength().isPresent();
+                case "module_thermal" -> material.thermal().conductivity().isPresent();
                 default -> true;
             };
             // a shell holds pressure by its yield strength: a metal that states none cannot be rated
@@ -584,30 +591,23 @@ public final class ModularBake {
      */
     private static void suitFitting(Map<Fig, Float> f, ModularType type, ModularType.Role role, Part part, Material m) {
         switch (role.name()) {
-            case "servo" -> {
-                // The servo is a motor held whole (a nested item): its drive is how well rated it is, its loss what it falls short by.
-                float grade = part.sub().isEmpty() ? DRAWN_MOTOR_GRADE : supportGrade("motor", part.sub());
-                f.merge(Fig.SUIT_DRIVE, grade * ModularTuning.SUIT_DRIVE_PER_MOTOR_GRADE, Float::sum);
-                f.put(Fig.SUIT_LOSS, clamp(ModularTuning.SUIT_LOSS_FLOOR + (1f - grade) * ModularTuning.SUIT_LOSS_PER_GRADE_SHORT, 0f, ModularTuning.SUIT_LOSS_MAX));
-            }
             // the clearer the finer, and a soft glass scratches and loses some of the step
             case "gauge" -> f.put(Fig.SUIT_GAUGE, Math.min(1f, 0.5f + 5f * m.separation().reflectivity().orElse(0.2f))
                     * (1f - ModularTuning.GAUGE_SCRATCH_LOSS * soft(m)));
-            // the lead carries the signal: the better it conducts, the further each cell reaches (glass carries the base)
-            case "sensor_head" -> f.merge(Fig.SUIT_SENSE, part.count() * (ModularTuning.SENSE_BASE + ModularTuning.SENSE_PER_AMPACITY
-                    * GearTuning.saturate(m.ampacity().orElse(0f), ModularTuning.FITTING_AMPACITY_HALF)), Float::sum);
             case "battery_bay" -> f.put(Fig.SUIT_BAY, 1f);
-            // the held module's own baked figures: what it is and how strongly it works, and how well it is wired
-            case "upgrade" -> {
+            // the module held in an upgrade slot: its mechanism, how strongly it works, its tuned axis, supports, wiring and second figure, written under the slot's index
+            case "upgrade", "upgrade_2", "upgrade_3", "upgrade_4" -> {
                 ModularFigures held = ModularNest.figures(part);
+                int slot = Math.max(0, Math.min(Fig.ATTACHMENTS - 1, Math.round(role.params().getOrDefault("slot", 1f)) - 1));
                 if (held != null && held.get(Fig.SUIT_ATT_1) > 0f) {
-                    for (int i = 0; i < Fig.ATTACHMENTS; i++) {
-                        f.put(Fig.att(i), held.get(Fig.att(i)));
-                        f.put(Fig.pow(i), held.get(Fig.pow(i)));
-                        f.put(Fig.arg(i), held.get(Fig.arg(i)));
-                        f.put(Fig.sup(i), held.get(Fig.sup(i)));
-                    }
-                    f.put(Fig.SUIT_WIRING, held.get(Fig.SUIT_WIRING));
+                    f.put(Fig.att(slot), held.get(Fig.SUIT_ATT_1));
+                    f.put(Fig.pow(slot), held.get(Fig.SUIT_POW_1));
+                    f.put(Fig.arg(slot), held.get(Fig.SUIT_ARG_1));
+                    f.put(Fig.sup(slot), held.get(Fig.SUIT_SUP_1));
+                    f.put(Fig.wir(slot), held.get(Fig.SUIT_WIR_1));
+                    f.put(Fig.xtr(slot), held.get(Fig.SUIT_XTR_1));
+                    f.merge(Fig.SUIT_SENSE, held.get(Fig.SUIT_SENSE), Math::max);
+                    f.merge(Fig.SUIT_LOSS, held.get(Fig.SUIT_LOSS), Math::max);
                 }
             }
             default -> { }
@@ -616,17 +616,6 @@ public final class ModularBake {
 
     private static float wiringAmps(ModularType type, Map<String, Material> by, Part wiring) {
         return by.get("W").ampacity().orElse(0f) * stockCells(type.roles().get("W"), wiring);
-    }
-
-    private static int budget(float amps) {
-        return Math.min(Fig.ATTACHMENTS, Math.max(1, (int) (amps / ModularTuning.WIRING_AMPS_PER_ATTACHMENT)));
-    }
-
-    /** How many attachments the wiring of a suit module design can feed (1 to {@link Fig#ATTACHMENTS}); 0 for a design with no wiring. */
-    public static int suitFeeds(ModularDesign design, ModularType type, Map<ResourceLocation, Material> materials) {
-        Part wiring = design.part("W");
-        Material m = wiring == null ? null : materials.get(wiring.material());
-        return m == null || !type.roles().containsKey("W") ? 0 : budget(m.ampacity().orElse(0f) * stockCells(type.roles().get("W"), wiring));
     }
 
     private static final ThreadLocal<Boolean> DRAWING = ThreadLocal.withInitial(() -> false);
@@ -642,12 +631,11 @@ public final class ModularBake {
     }
 
     /**
-     * What a suit module is: its attachments (each a part of one mechanism class, tuned by its axis) and how hard each
-     * works. A variant names the upgrade ({@code module} param) and the property of the attachment's material that makes it work,
-     * with the figure that is full strength; the material's share of that figure is its power ({@code SUIT_POWER_MIN} to
-     * {@code SUIT_POWER_MAX}). The wiring's conductor, over its cells, sets how much of the module's draw becomes waste and how many
-     * attachments it can feed ({@code WIRING_AMPS_PER_ATTACHMENT}). Empty with no attachment, one that is not cut in an upgrade
-     * shape, or more than the wiring feeds.
+     * What a suit module is: <b>one mechanism</b> (a part of one kind, tuned by its axis) and how hard it works. The part's role params name the
+     * mechanism ({@code module}) and the property of its material that makes it work, with the figure that is full strength; the material's share of
+     * that figure is its power ({@code SUIT_POWER_MIN} to {@code SUIT_POWER_MAX}). The wiring caps it: its ampacity times cells, against what
+     * the mechanism draws ({@code MECHANISM_AMPS}), is the share of full power an underfed module runs at, and its conductor sets how much of what is
+     * drawn becomes waste ({@code SUIT_WIRING}). Empty with no mechanism part, or two (one module holds one mechanism).
      */
     private static Optional<Map<Fig, Float>> suitModule(ModularType type, Map<String, Material> by, ModularDesign design,
                                                          Map<ResourceLocation, Material> materials) {
@@ -655,92 +643,131 @@ public final class ModularBake {
         if (wiring == null || by.get("W") == null)
             return Optional.empty();
         float amps = wiringAmps(type, by, wiring);
-        int budget = budget(amps);
+        float fed = clamp(amps / ModularTuning.MECHANISM_AMPS, ModularTuning.WIRING_FED_FLOOR, 1f);
         // the support parts the module carries, each as a grade 0 to 1 read off the held item; an upgrade that needs one the module lacks is refused
         Map<String, Float> supports = new java.util.HashMap<>();
+        Part motor = null;
         for (Part p : design.parts()) {
             String name = type.roles().get(p.role()).name();
-            if (name.equals("controller") || name.equals("cell") || name.equals("motor"))
+            if (name.equals("controller") || name.equals("cell") || name.equals("motor")) {
                 // a drawing holds no item: a fitted support reads at the drawn grade, the same as one the drawing leaves out
                 supports.put(name, DRAWING.get() && p.sub().isEmpty() ? ModularTuning.DRAWN_SUPPORT_GRADE : supportGrade(name, p.sub()));
+                if (name.equals("motor"))
+                    motor = p;
+            }
         }
-        Map<Fig, Float> out = new EnumMap<>(Fig.class);
-        int n = 0;
+        Part mech = null;
         for (Part p : design.parts()) {
             ModularType.Role role = type.roles().get(p.role());
-            if (!role.name().startsWith("module_") || by.get(p.role()) == null)
+            if (!role.name().startsWith("module_") || by.get(p.role()) == null || role.params().getOrDefault("module", 0f) <= 0f
+                    && role.variant(p).map(v -> v.params().getOrDefault("module", 0f)).orElse(0f) <= 0f)
                 continue;
-            // An attachment's figures come off its role's params, which its variant's params override: a mechanism part (a lens, a spring)
-            // states its class on the role and is tuned by its axes; a part cut in a named shape states it on the variant.
-            Map<String, Float> k = new java.util.HashMap<>(role.params());
-            role.variant(p).ifPresent(v -> k.putAll(v.params()));
-            if (k.getOrDefault("module", 0f) <= 0f || n >= budget)
+            if (mech != null)
                 return Optional.empty();
-            float supported = 1f;
-            for (String need : new String[] {"controller", "cell", "motor"})
-                if (k.containsKey("needs_" + need)) {
-                    Float grade = supports.get(need);
-                    if (grade == null && DRAWING.get())
-                        grade = ModularTuning.DRAWN_SUPPORT_GRADE;
-                    if (grade == null)
-                        return Optional.empty();
-                    supported *= ModularTuning.SUPPORT_FLOOR + (1f - ModularTuning.SUPPORT_FLOOR) * grade;
-                }
-            Material m = by.get(p.role());
-            float power = 1f;
-            if (k.containsKey("thermal"))
-                power = m.thermal().conductivity().map(c -> c.workPerTickPerTu()).orElse(0f) / k.get("thermal");
-            else if (k.containsKey("electric"))
-                power = m.ampacity().orElse(0f) / k.get("electric");
-            else if (k.containsKey("magnetic"))
-                // an electromagnet's core: a ferromagnetic one carries the field, any other is a weak air-like core
-                power = net.minecraft.util.Mth.lerp(m.separation().magnetism(), ModularTuning.NONMAGNETIC_CORE, 1f);
-            else if (k.containsKey("inert"))
-                // a dispenser holds medicine against the metal: the better it resists corrosion, the cleaner the dose
-                power = m.corrosionResistance().orElse(0.2f) / k.get("inert");
-            else if (k.containsKey("nozzle"))
-                // a nozzle holds the flame it is lit with: its melting point against the reference flame the thruster burns at
-                power = m.thermal().meltingPoint().map(t -> t.value()).orElse(0f) / k.get("nozzle");
-            else if (k.containsKey("competence"))
-                power = competence(m) / k.get("competence");
-            else if (k.containsKey("optic")) {
-                // The glass reads: the lens set in the casing when there is one, else the part's own material. What it does not reflect it
-                // passes, so clarity is one minus its reflectivity (and what it turns back is the glare it keeps out).
-                Material lens = slotMaterial(role, p, "lens", materials);
-                power = (1f - (lens == null ? m : lens).separation().reflectivity().orElse(0.2f)) / k.get("optic");
-            } else if (k.containsKey("porous")) {
-                // A bed of loose, open media: the lighter it packs, the more surface the air crosses.
-                Material media = slotMaterial(role, p, "media", materials);
-                power = k.get("porous") / Math.max(1e-3f, (media == null ? m : media).density().muPerMb());
-            } else if (k.containsKey("stiff"))
-                // a spring stores what its stock's stiffness lets it, the same strength a weapon's spring reads (SpringPart)
-                power = strength(m) / k.get("stiff");
-            else if (k.containsKey("grip"))
-                power = m.mechanical().friction().orElse(0.5f) / k.get("grip");
-            // A bored part (a cylinder, a nozzle) works as well as its bore is cut to the size the upgrade wants: uncut or overbored, it still
-            // works, only worse. The cut comes off the part (a drill, per Wu), never a gate.
-            if (k.containsKey("bore_target") && role.axes().containsKey("bore")) {
-                float want = k.get("bore_target"), cut = p.axis("bore", role.axes().get("bore").def());
-                float closeness = Math.max(0f, 1f - Math.abs(cut - want) / want);
-                power *= ModularTuning.BORE_FLOOR + (1f - ModularTuning.BORE_FLOOR) * closeness;
-            }
-            float module = k.get("module");
-            // The part's tuned axis (a lens's focal length, a spring's stroke) as a share of its range: the suit reads what it trades.
-            String axis = io.github.soundgoodizerfan.feedback.suit.SuitModules.argAxis(Math.round(module));
-            ModularType.Axis tuned = axis.isEmpty() ? null : role.axesFor(p).get(axis);
-            if (tuned != null && tuned.max() > tuned.min())
-                out.put(Fig.arg(n), clamp((role.axis(p, axis) - tuned.min()) / (tuned.max() - tuned.min()), 0f, 1f));
-            int held = (supports.getOrDefault("controller", 0f) > 0f ? Fig.SUP_CONTROLLER : 0) | (supports.getOrDefault("cell", 0f) > 0f ? Fig.SUP_CELL : 0)
-                    | (supports.getOrDefault("motor", 0f) > 0f ? Fig.SUP_MOTOR : 0);
-            out.put(Fig.sup(n), (float) held);
-            out.put(Fig.att(n), module);
-            out.put(Fig.pow(n), clamp(power * supported, ModularTuning.SUIT_POWER_MIN, ModularTuning.SUIT_POWER_MAX));
-            n++;
+            mech = p;
         }
-        if (n == 0)
+        if (mech == null)
             return Optional.empty();
-        out.put(Fig.SUIT_WIRING, ModularTuning.WIRING_WORST + (ModularTuning.WIRING_BEST - ModularTuning.WIRING_WORST) * (amps / (amps + ModularTuning.WIRING_HALF_AMPS)));
+        ModularType.Role role = type.roles().get(mech.role());
+        // The part's figures come off its role's params, which its variant's params override.
+        Map<String, Float> k = new java.util.HashMap<>(role.params());
+        role.variant(mech).ifPresent(v -> k.putAll(v.params()));
+        if (k.getOrDefault("module", 0f) <= 0f)
+            return Optional.empty();
+        float supported = 1f;
+        for (String need : new String[] {"controller", "cell", "motor"})
+            if (k.containsKey("needs_" + need)) {
+                Float grade = supports.get(need);
+                if (grade == null && DRAWING.get())
+                    grade = ModularTuning.DRAWN_SUPPORT_GRADE;
+                if (grade == null)
+                    return Optional.empty();
+                supported *= ModularTuning.SUPPORT_FLOOR + (1f - ModularTuning.SUPPORT_FLOOR) * grade;
+            }
+        Material m = by.get(mech.role());
+        float power = partPower(k, m, role, mech, materials);
+        float module = k.get("module");
+        Map<Fig, Float> out = new EnumMap<>(Fig.class);
+        // The part's tuned axis (a lens's focal length, an actuator's stroke) as a share of its range: the suit reads what it trades.
+        String axis = io.github.soundgoodizerfan.feedback.suit.SuitModules.argAxis(Math.round(module));
+        ModularType.Axis tuned = axis.isEmpty() ? null : role.axesFor(mech).get(axis);
+        if (tuned != null && tuned.max() > tuned.min())
+            out.put(Fig.SUIT_ARG_1, clamp((role.axis(mech, axis) - tuned.min()) / (tuned.max() - tuned.min()), 0f, 1f));
+        int held = (supports.getOrDefault("controller", 0f) > 0f ? Fig.SUP_CONTROLLER : 0) | (supports.getOrDefault("cell", 0f) > 0f ? Fig.SUP_CELL : 0)
+                | (supports.getOrDefault("motor", 0f) > 0f ? Fig.SUP_MOTOR : 0);
+        out.put(Fig.SUIT_SUP_1, (float) held);
+        out.put(Fig.SUIT_ATT_1, module);
+        out.put(Fig.SUIT_POW_1, clamp(power * supported * fed, ModularTuning.SUIT_POWER_MIN, ModularTuning.SUIT_POWER_MAX));
+        out.put(Fig.SUIT_WIR_1, ModularTuning.WIRING_WORST + (ModularTuning.WIRING_BEST - ModularTuning.WIRING_WORST) * (amps / (amps + ModularTuning.WIRING_HALF_AMPS)));
+        // a motor held in the module falls short of its rating as waste heat; a module with none loses the floor
+        float grade = motor == null ? 1f : supports.getOrDefault("motor", 0f);
+        out.put(Fig.SUIT_LOSS, clamp(ModularTuning.SUIT_LOSS_FLOOR + (1f - grade) * ModularTuning.SUIT_LOSS_PER_GRADE_SHORT, 0f, ModularTuning.SUIT_LOSS_MAX));
+        // the optic's thermal sensor: fibre cells (the lens works without it), the lead carrying the signal further each cell
+        if (module == io.github.soundgoodizerfan.feedback.suit.SuitModules.OPTIC)
+            for (Part p : design.parts()) {
+                ModularType.Role r = type.roles().get(p.role());
+                Material pm = by.get(p.role());
+                if (r.name().equals("thermal_sensor") && pm != null)
+                    out.merge(Fig.SUIT_SENSE, p.count() * (ModularTuning.SENSE_BASE + ModularTuning.SENSE_PER_AMPACITY
+                            * GearTuning.saturate(pm.ampacity().orElse(0f), ModularTuning.FITTING_AMPACITY_HALF)), Float::sum);
+            }
+        // a winch's line: its material's strength sets how much load and how far it reels
+        if (module == io.github.soundgoodizerfan.feedback.suit.SuitModules.WINCH) {
+            Material line = slotMaterial(role, mech, "line", materials);
+            float st = (line == null ? m : line).mechanical().yieldStrength().map(s -> s.value()).orElse(ModularTuning.GRAPPLE_FALLBACK_ST);
+            out.put(Fig.SUIT_XTR_1, clamp(st * ModularTuning.GRAPPLE_RATING_PER_ST / ModularTuning.SUIT_LINE_REFERENCE, 0.2f, 1.5f));
+        }
         return Optional.of(out);
+    }
+
+    /**
+     * How strongly a mechanism part works, read off its material by the property its role's params name (the figure that is full strength),
+     * 1 when the role names none. A bored part (a cylinder, a nozzle) works as well as its bore is cut to the size the upgrade wants: uncut or
+     * overbored, it still works, only worse; the cut comes off the part (a drill, per Wu), never a gate. Shared by the modules and the plain parts.
+     */
+    private static float partPower(Map<String, Float> k, Material m, ModularType.Role role, Part p, Map<ResourceLocation, Material> materials) {
+        float power = 1f;
+        if (k.containsKey("thermal"))
+            power = m.thermal().conductivity().map(c -> c.workPerTickPerTu()).orElse(0f) / k.get("thermal");
+        else if (k.containsKey("insulate"))
+            // a mask hides heat: the worse the material conducts, the better it holds a body's heat in
+            power = k.get("insulate") / Math.max(0.01f, m.thermal().conductivity().map(c -> c.workPerTickPerTu()).orElse(1f));
+        else if (k.containsKey("electric"))
+            power = m.ampacity().orElse(0f) / k.get("electric");
+        else if (k.containsKey("magnetic"))
+            // an electromagnet's core: a ferromagnetic one carries the field, any other is a weak air-like core
+            power = net.minecraft.util.Mth.lerp(m.separation().magnetism(), ModularTuning.NONMAGNETIC_CORE, 1f);
+        else if (k.containsKey("inert"))
+            // a dispenser holds medicine against the metal: the better it resists corrosion, the cleaner the dose
+            power = m.corrosionResistance().orElse(0.2f) / k.get("inert");
+        else if (k.containsKey("nozzle"))
+            // a nozzle holds the flame it is lit with: its melting point against the reference flame the thruster burns at
+            power = m.thermal().meltingPoint().map(t -> t.value()).orElse(0f) / k.get("nozzle");
+        else if (k.containsKey("competence"))
+            power = competence(m) / k.get("competence");
+        else if (k.containsKey("drum"))
+            // a winch drum takes the line's pull: strength against the reference
+            power = strength(m) / k.get("drum");
+        else if (k.containsKey("optic")) {
+            // The glass reads: the lens set in the casing when there is one, else the part's own material. What it does not reflect it
+            // passes, so clarity is one minus its reflectivity (and what it turns back is the glare it keeps out).
+            Material lens = slotMaterial(role, p, "lens", materials);
+            power = (1f - (lens == null ? m : lens).separation().reflectivity().orElse(0.2f)) / k.get("optic");
+        } else if (k.containsKey("porous")) {
+            // A bed of loose, open media: the lighter it packs, the more surface the air crosses.
+            Material media = slotMaterial(role, p, "media", materials);
+            power = k.get("porous") / Math.max(1e-3f, (media == null ? m : media).density().muPerMb());
+        } else if (k.containsKey("stiff"))
+            // a spring stores what its stock's stiffness lets it, the same strength a weapon's spring reads (SpringPart)
+            power = strength(m) / k.get("stiff");
+        else if (k.containsKey("grip"))
+            power = m.mechanical().friction().orElse(0.5f) / k.get("grip");
+        if (k.containsKey("bore_target") && role.axes().containsKey("bore")) {
+            float want = k.get("bore_target"), cut = p.axis("bore", role.axes().get("bore").def());
+            float closeness = Math.max(0f, 1f - Math.abs(cut - want) / want);
+            power *= ModularTuning.BORE_FLOOR + (1f - ModularTuning.BORE_FLOOR) * closeness;
+        }
+        return power;
     }
 
     /**
@@ -1106,7 +1133,13 @@ public final class ModularBake {
                         default -> { }
                     }
                     suitFitting(f, type, r, p, pm);
+                    // an upgrade slot past the frame's count is refused; a frame with no count (ordinary armour) has the one
+                    if (r.name().startsWith("upgrade") && Math.round(r.params().getOrDefault("slot", 1f)) > Math.round(plateRole.paramOf(plate, "upgrades", 1f)))
+                        return Optional.empty();
+                    if (r.name().startsWith("module_") || r.name().equals("filter"))
+                        passivePart(f, r, p, pm, materials);
                 }
+                f.put(Fig.SUIT_SLOTS, plateRole.paramOf(plate, "upgrades", 1f));
                 f.put(Fig.DURABILITY, (float) Math.max(1, Math.round(f.get(Fig.DURABILITY) * (1f + durGain))));
                 f.put(Fig.MASS, total);
                 // a pane in the window holds the share of the face it covers as well as its own material does: glass takes the hit softer than the frame
@@ -1573,6 +1606,52 @@ public final class ModularBake {
             float wall = type.roles().get(ModularRespirator.CYLINDER).axis(cylinder, "wall");
             float rating = GearTuning.saturate(wall * strength(by.get(ModularRespirator.CYLINDER)), ModularTuning.RESPIRATOR_RATING_HALF);
             f.put(Fig.AIR_CAPACITY, ModularTuning.RESPIRATOR_AIR_MB_MAX * rating * worn);
+        }
+    }
+
+    /**
+     * A plain part on a suit piece (a spring, tread, armour plate, heat plate, or the filter bed): not a module, no power drawn. Its power
+     * and tuned-axis share are baked as the figures the suit reads; the armour plate also bakes how hard its metal is against how tough (which
+     * damage it is best against) and its mass (its knockback resistance).
+     */
+    private static void passivePart(Map<Fig, Float> f, ModularType.Role role, Part part, Material m, Map<ResourceLocation, Material> materials) {
+        String name = role.name();
+        Map<String, Float> k = new java.util.HashMap<>(role.params());
+        role.variant(part).ifPresent(v -> k.putAll(v.params()));
+        if (name.equals("filter"))
+            k.put("porous", ModularTuning.BED_POROUS_REFERENCE);
+        else if (k.getOrDefault("module", 0f) <= 0f && !k.containsKey("competence") && !k.containsKey("stiff") && !k.containsKey("grip") && !k.containsKey("thermal"))
+            return;
+        float power = clamp(partPower(k, m, role, part, materials), ModularTuning.SUIT_POWER_MIN, ModularTuning.SUIT_POWER_MAX);
+        String axis = name.equals("filter") ? "bed" : io.github.soundgoodizerfan.feedback.suit.SuitModules.passiveAxis(name);
+        ModularType.Axis tuned = axis.isEmpty() ? null : role.axesFor(part).get(axis);
+        float arg = tuned == null || tuned.max() <= tuned.min() ? 0f : clamp((role.axis(part, axis) - tuned.min()) / (tuned.max() - tuned.min()), 0f, 1f);
+        switch (name) {
+            case "filter" -> {
+                f.put(Fig.BED_POW, power);
+                f.put(Fig.BED_ARG, arg);
+            }
+            case "module_spring" -> {
+                f.put(Fig.SPRING_POW, power);
+                f.put(Fig.SPRING_ARG, arg);
+            }
+            case "module_tread" -> {
+                f.put(Fig.TREAD_POW, power);
+                f.put(Fig.TREAD_ARG, arg);
+            }
+            case "module_thermal" -> {
+                f.put(Fig.HEAT_POW, power);
+                f.put(Fig.HEAT_ARG, arg);
+            }
+            case "module_plating" -> {
+                f.put(Fig.PLATE_POW, power);
+                f.put(Fig.PLATE_ARG, arg);
+                // which damage it is best against comes from the material: hardness turns a shot, toughness soaks a blast
+                float hard = GearTuning.saturate(m.hardness().value(), GearTuning.HARDNESS_HALF), tough = GearTuning.saturate(toughness(m), GearTuning.TOUGHNESS_HALF);
+                f.put(Fig.PLATE_BIAS, hard / Math.max(1e-3f, hard + tough));
+                f.put(Fig.PLATE_MASS, mass(role, part, m));
+            }
+            default -> { }
         }
     }
 

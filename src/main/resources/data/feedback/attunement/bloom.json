@@ -91,6 +91,15 @@
     "module_dispenser": {
       "kind": "worn_grow"
     },
+    "module_heatpump": {
+      "kind": "worn_grow"
+    },
+    "module_mask": {
+      "kind": "worn_grow"
+    },
+    "module_winch": {
+      "kind": "worn_grow"
+    },
     "die": {
       "kind": "grow",
       "flaw": 1
@@ -217,6 +226,15 @@
       "kind": "worn_reap"
     },
     "module_dispenser": {
+      "kind": "worn_reap"
+    },
+    "module_heatpump": {
+      "kind": "worn_reap"
+    },
+    "module_mask": {
+      "kind": "worn_reap"
+    },
+    "module_winch": {
       "kind": "worn_reap"
     },
     "die": {
