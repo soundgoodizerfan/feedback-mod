@@ -28,11 +28,10 @@
         0.8
        ],
        "uv": [
-        0,
-        32
+        38,
+        25
        ],
        "tone": 0.9,
-       "accent": "hem",
        "surface": "plate",
        "hand": "x_exo_titan_back_0",
        "grow": 0.0,
@@ -54,10 +53,9 @@
         2.6
        ],
        "uv": [
-        34,
+        20,
         14
        ],
-       "accent": "rim",
        "surface": "plate",
        "hand": "x_exo_titan_back_1",
        "grow": 0.0,
@@ -79,10 +77,9 @@
         2.6
        ],
        "uv": [
-        42,
+        28,
         14
        ],
-       "accent": "rim",
        "surface": "plate",
        "hand": "x_exo_titan_back_2",
        "grow": 0.0,
@@ -104,8 +101,8 @@
         1.44
        ],
        "uv": [
-        16,
-        32
+        54,
+        25
        ],
        "tone": 1.05,
        "accent": "all",
@@ -130,7 +127,7 @@
         0.8
        ],
        "uv": [
-        32,
+        12,
         32
        ],
        "tone": 1.1,

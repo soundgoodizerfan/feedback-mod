@@ -32,7 +32,6 @@
         0
        ],
        "tone": 1.1,
-       "accent": "rim",
        "surface": "plate",
        "hand": "x_exo_titan_pauldron_r_0",
        "mirror": true,
@@ -59,7 +58,6 @@
         25
        ],
        "tone": 1.05,
-       "accent": "hem",
        "surface": "plate",
        "hand": "x_exo_titan_pauldron_r_1",
        "mirror": true,
