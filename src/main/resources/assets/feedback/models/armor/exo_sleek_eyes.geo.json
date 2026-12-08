@@ -41,7 +41,7 @@
        "rotation": [
         0,
         0,
-        14
+        6
        ],
        "grow": 0.0,
        "texels": [
@@ -75,7 +75,7 @@
        "rotation": [
         0,
         0,
-        -14
+        -6
        ],
        "grow": 0.0,
        "texels": [
