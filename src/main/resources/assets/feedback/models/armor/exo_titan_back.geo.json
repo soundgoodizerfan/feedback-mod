@@ -18,31 +18,6 @@
      "cubes": [
       {
        "origin": [
-        -4.4,
-        12.5,
-        1.8
-       ],
-       "size": [
-        8.8,
-        6,
-        0.8
-       ],
-       "uv": [
-        38,
-        23
-       ],
-       "tone": 0.9,
-       "surface": "plate",
-       "hand": "x_exo_titan_back_0",
-       "grow": 0.0,
-       "texels": [
-        7,
-        5,
-        1
-       ]
-      },
-      {
-       "origin": [
         -0.62,
         17.98,
         2.38
@@ -53,13 +28,13 @@
         1.44
        ],
        "uv": [
-        8,
-        30
+        16,
+        24
        ],
        "tone": 1.05,
        "accent": "all",
        "surface": "wired",
-       "hand": "x_exo_titan_back_1",
+       "hand": "x_exo_titan_back_0",
        "grow": 0.02,
        "texels": [
         1,
@@ -79,13 +54,13 @@
         0.8
        ],
        "uv": [
-        24,
-        30
+        20,
+        24
        ],
        "tone": 1.1,
        "accent": "all",
        "surface": "plate",
-       "hand": "x_exo_titan_back_2",
+       "hand": "x_exo_titan_back_1",
        "grow": 0.0,
        "texels": [
         3,

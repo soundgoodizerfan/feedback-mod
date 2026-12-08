@@ -28,8 +28,8 @@
         0.4
        ],
        "uv": [
-        54,
-        8
+        34,
+        17
        ],
        "surface": "glass",
        "hand": "x_exo_titan_eyes_0",
@@ -52,14 +52,38 @@
         0.4
        ],
        "uv": [
-        0,
-        14
+        40,
+        17
        ],
        "surface": "glass",
        "hand": "x_exo_titan_eyes_1",
        "grow": 0.0,
        "texels": [
         2,
+        1,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -6.8,
+        29.8,
+        -4.7
+       ],
+       "size": [
+        1.5,
+        1.6,
+        0.5
+       ],
+       "uv": [
+        46,
+        17
+       ],
+       "surface": "glass",
+       "hand": "x_exo_titan_eyes_2",
+       "grow": 0.0,
+       "texels": [
+        1,
         1,
         1
        ]
