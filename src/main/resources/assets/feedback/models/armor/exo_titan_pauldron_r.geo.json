@@ -43,31 +43,6 @@
       },
       {
        "origin": [
-        -10,
-        25.5,
-        -3.5
-       ],
-       "size": [
-        5.5,
-        0.8,
-        7
-       ],
-       "uv": [
-        0,
-        23
-       ],
-       "tone": 1.05,
-       "surface": "plate",
-       "hand": "x_exo_titan_pauldron_r_1",
-       "grow": 0.0,
-       "texels": [
-        4,
-        1,
-        6
-       ]
-      },
-      {
-       "origin": [
         -8.8,
         25.8,
         -0.5
@@ -78,43 +53,17 @@
         1.5
        ],
        "uv": [
-        56,
-        30
+        28,
+        24
        ],
        "tone": 1.1,
        "accent": "all",
        "surface": "plate",
-       "hand": "x_exo_titan_pauldron_r_2",
+       "hand": "x_exo_titan_pauldron_r_1",
        "grow": 0.0,
        "texels": [
         1,
         1,
-        1
-       ]
-      },
-      {
-       "origin": [
-        -9.8,
-        21.4,
-        -5.1
-       ],
-       "size": [
-        3.2,
-        3.2,
-        0.8
-       ],
-       "uv": [
-        32,
-        30
-       ],
-       "tone": 1.15,
-       "accent": "all",
-       "surface": "plate",
-       "hand": "x_exo_titan_pauldron_r_3",
-       "grow": 0.0,
-       "texels": [
-        3,
-        3,
         1
        ]
       }
