@@ -29,7 +29,7 @@
        ],
        "uv": [
         38,
-        25
+        23
        ],
        "tone": 0.9,
        "surface": "plate",
@@ -39,54 +39,6 @@
         7,
         5,
         1
-       ]
-      },
-      {
-       "origin": [
-        -3.9,
-        13,
-        2
-       ],
-       "size": [
-        3,
-        8.5,
-        2.6
-       ],
-       "uv": [
-        20,
-        14
-       ],
-       "surface": "plate",
-       "hand": "x_exo_titan_back_1",
-       "grow": 0.0,
-       "texels": [
-        2,
-        7,
-        2
-       ]
-      },
-      {
-       "origin": [
-        0.9,
-        13,
-        2
-       ],
-       "size": [
-        3,
-        8.5,
-        2.6
-       ],
-       "uv": [
-        28,
-        14
-       ],
-       "surface": "plate",
-       "hand": "x_exo_titan_back_2",
-       "grow": 0.0,
-       "texels": [
-        2,
-        7,
-        2
        ]
       },
       {
@@ -102,12 +54,12 @@
        ],
        "uv": [
         54,
-        25
+        23
        ],
        "tone": 1.05,
        "accent": "all",
-       "surface": "plate",
-       "hand": "x_exo_titan_back_3",
+       "surface": "wired",
+       "hand": "x_exo_titan_back_1",
        "grow": 0.02,
        "texels": [
         1,
@@ -128,12 +80,12 @@
        ],
        "uv": [
         12,
-        32
+        30
        ],
        "tone": 1.1,
        "accent": "all",
        "surface": "plate",
-       "hand": "x_exo_titan_back_4",
+       "hand": "x_exo_titan_back_2",
        "grow": 0.0,
        "texels": [
         3,

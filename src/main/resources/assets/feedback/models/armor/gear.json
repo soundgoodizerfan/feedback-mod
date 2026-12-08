@@ -170,6 +170,8 @@
    "exo_chest_titan": [
     "exo_titan_chest",
     "exo_titan_back",
+    "exo_suit_chest_titan_tanks",
+    "exo_titan_hose",
     "exo_titan_pauldron_r",
     "exo_titan_pauldron_l",
     "exo_titan_forearm_r",
@@ -463,6 +465,8 @@
   "exo_suit_chest_hardshell_arm_l": "modular_var_exo_chest_hardshell",
   "exo_titan_chest": "modular_var_exo_chest_titan",
   "exo_titan_back": "modular_var_exo_chest_titan",
+  "exo_suit_chest_titan_tanks": "modular_var_exo_chest_titan",
+  "exo_titan_hose": "modular_var_exo_chest_titan",
   "exo_titan_pauldron_r": "modular_var_exo_chest_titan",
   "exo_titan_pauldron_l": "modular_var_exo_chest_titan",
   "exo_titan_forearm_r": "modular_var_exo_chest_titan",

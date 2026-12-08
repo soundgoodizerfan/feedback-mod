@@ -1,0 +1,72 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.exo_suit_chest_titan_tanks",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.9,
+        13,
+        2
+       ],
+       "size": [
+        3,
+        8.5,
+        2.6
+       ],
+       "uv": [
+        20,
+        14
+       ],
+       "surface": "suit",
+       "hand": "x_exo_suit_chest_titan_tanks_0",
+       "grow": 0.0,
+       "texels": [
+        2,
+        7,
+        2
+       ]
+      },
+      {
+       "origin": [
+        0.9,
+        13,
+        2
+       ],
+       "size": [
+        3,
+        8.5,
+        2.6
+       ],
+       "uv": [
+        28,
+        14
+       ],
+       "surface": "suit",
+       "hand": "x_exo_suit_chest_titan_tanks_1",
+       "grow": 0.0,
+       "texels": [
+        2,
+        7,
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
