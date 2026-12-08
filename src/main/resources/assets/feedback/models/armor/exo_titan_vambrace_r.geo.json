@@ -3,7 +3,7 @@
  "minecraft:geometry": [
   {
    "description": {
-    "identifier": "geometry.feedback.exo_titan_forearm_r",
+    "identifier": "geometry.feedback.exo_titan_vambrace_r",
     "texture_width": 64,
     "texture_height": 64
    },
@@ -19,7 +19,7 @@
       {
        "origin": [
         -9.165,
-        11.935,
+        13.735,
         -3.165
        ],
        "size": [
@@ -33,7 +33,7 @@
        ],
        "tone": 1.05,
        "surface": "plate",
-       "hand": "x_exo_titan_forearm_r_0",
+       "hand": "x_exo_titan_vambrace_r_0",
        "grow": 0.04,
        "texels": [
         5,

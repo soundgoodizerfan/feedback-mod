@@ -58,7 +58,14 @@ public final class GearModels {
     /** The roles whose material colours an overlay. */
     private static final String STUDS = "studs", ACCENT = "accent", UNDERLAYER = "underlayer";
     /** The extras of an exosuit frame that are the suit under the plate take the underlayer's colour (this dark when there is none). */
-    private static final String SUIT = "exo_suit_";
+    private static final String SUIT = "exo_suit_", HOSE = "_hose", VAMBRACE = "_vambrace_";
+
+    /** Whether the wearer has a bracer curio on with its Curios render toggle on. */
+    private static boolean bracerShown(LivingEntity wearer) {
+        return top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(wearer)
+                .map(inv -> inv.findCurios(s -> s.is(FModular.curio("bracer"))).stream().anyMatch(r -> r.slotContext().visible()))
+                .orElse(false);
+    }
     private static final int DEFAULT_SUIT = 0xFF2A3040;
     /** The tint of see-through glass: pale blue at a little under half opacity. */
     private static final int GLASS_TINT = 0x66A8D8F0;
@@ -117,7 +124,7 @@ public final class GearModels {
             return on.stream().map(GearGeo::sheet).filter(Objects::nonNull).findFirst().orElse(null);
         }
 
-        void set(ItemStack stack, EquipmentSlot slot) {
+        void set(ItemStack stack, EquipmentSlot slot, LivingEntity wearer) {
             String slotName = slotName(slot);
             ModularDesign design = ModularStacks.design(stack);
             ModularDesign.Part plate = design == null ? null : design.part("P");
@@ -127,6 +134,12 @@ public final class GearModels {
             if (variant.isEmpty() && type != null && type.roles().get("P") != null)
                 variant = type.roles().get("P").part().map(p -> p.base()).orElse("");
             on = GearGeo.wears(slotName, variant);
+            // a bracer worn with its render toggle on covers the forearm, so the chest's vambraces step aside (user 2026-12-08)
+            if (slot == EquipmentSlot.CHEST && on.stream().anyMatch(n -> n.contains(VAMBRACE)) && bracerShown(wearer)) {
+                on = on.stream().filter(n -> !n.contains(VAMBRACE)).toList();
+                if (logged.size() < 400 && logged.add("vambraces hidden " + wearer.getStringUUID() + " " + variant))
+                    Feedback.LOGGER.info("Worn armour: {} vambraces hidden under a shown bracer ({})", variant, wearer.getName().getString());
+            }
             for (GearGeo.Stretch s : GearGeo.stretches())
                 for (ModelPart part : extra.getOrDefault(s.extra(), List.of()))
                     if (part.hasChild(s.bone())) {
@@ -164,6 +177,9 @@ public final class GearModels {
                     suitColour = colour;
                 if (role.name().equals("pane"))
                     glassTint = (colour & 0xFFFFFF) | 0x66000000;
+                // a chest's glass (the reactor core) shows the battery bay's metal, stronger than a pane so the colour reads (user 2026-12-08)
+                if (role.name().equals("battery_bay") && slot == EquipmentSlot.CHEST)
+                    glassTint = (colour & 0xFFFFFF) | 0xAA000000;
                 for (String name : GearGeo.fitted(slotName, role.name()))
                     fitted.put(name, colour);
             }
@@ -304,8 +320,13 @@ public final class GearModels {
             List<String> opaque = plain.stream().filter(n -> !suited.contains(n) && !glazed.contains(n)).toList();
             if (!opaque.isEmpty())
                 draw(opaque, true, pose, buffer, light, overlay, color);
-            if (!suited.isEmpty())
-                draw(suited, true, pose, buffer, light, overlay, suit);
+            // Suit hoses take the trim's colour when there is a trim (user 2026-12-08), else the underlayer's like the rest of the suit.
+            List<String> hosed = accent == 0 ? List.of() : suited.stream().filter(n -> n.endsWith(HOSE)).toList();
+            List<String> unhosed = suited.stream().filter(n -> !hosed.contains(n)).toList();
+            if (!unhosed.isEmpty())
+                draw(unhosed, true, pose, buffer, light, overlay, suit);
+            if (!hosed.isEmpty())
+                draw(hosed, true, pose, buffer, light, overlay, accent);
             if (!glazed.isEmpty() && glassSheet != null)
                 glaze(glazed, pose, light, overlay);
             if (!own)
@@ -429,7 +450,7 @@ public final class GearModels {
                     outer = g;
             }
             Gear gear = legs ? inner : outer;
-            gear.set(stack, slot);
+            gear.set(stack, slot, entity);
             return gear;
         }
 

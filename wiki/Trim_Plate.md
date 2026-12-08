@@ -6,10 +6,6 @@ The Trim Plate is the part that fills the accent slot of armor, exosuit frames a
 
 Shape it at the bench for its stock (see [Making the parts](Tools_and_Weapons.md#making-the-parts)). Stock is cord, skin, a nugget or an ingot. On the back plate, cloak, quiver, back ornament, belt, bracer, charm, head ornament, mask, scarf and the glove, a gem is also stock; the glove takes only nugget, ingot or gem. [What a Part Slot Takes](What_a_Part_Slot_Takes.md) explains the stock names.
 
-```recipe
-feedback:armour_trim
-```
-
 ## Shapes
 
 The standard shape is a plain band. The 18 pattern shapes are named after the vanilla smithing trims. Each costs its own number of cells of stock.
@@ -46,7 +42,7 @@ The standard shape is a plain band. The 18 pattern shapes are named after the va
 The trim's color is its material and the pattern is its shape.
 
 - **Armor:** bands run along hems and rims, and the pattern's emblem sits on the largest visible accent plate. Every pattern is mirrored left to right.
-- **Exosuit:** each pattern has a powered-frame reading, such as a xenomorph-like carapace for silence, a respirator grille for snout and a power-cell frame for bolt. On the sleek exo helm the trim is a faceplate, with a different design per pattern. On the Titan frame it is a paint job: the emblem on the sides of the pauldrons like a faction patch, and stripes, flames or bolts on the pauldron tops, forearms, thighs and helm crown.
+- **Exosuit:** each pattern has a powered-frame reading, such as a xenomorph-like carapace for silence, a respirator grille for snout and a power-cell frame for bolt. On the sleek exo helm the trim is a faceplate, with a different design per pattern. On the Titan frame it is a paint job: the emblem on the sides of the pauldrons like a faction patch, and stripes, flames or bolts on the pauldron tops, vambraces, thighs and helm crown, and a badge on the breastplate.
 - **Curios:** the pattern shows as light and shade worked into the trim pieces, such as bands on cuffs, belts and cloak hems. The circlet, glove, mask and spectacles trims are too small for a pattern and show the color only.
 
 The plate adds a little weight and no protection. A trim cut from a gem on a curio holds its stone and adds mana capacity and flow. It is separate from the armor trims applied at the [Smithing Table](Smithing_Table.md).
