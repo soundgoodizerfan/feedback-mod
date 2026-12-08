@@ -82,6 +82,8 @@ public final class GearModels {
         int studs;
         /** The accent material's colour, or 0 on a piece without one. */
         int accent;
+        /** The accent's trim pattern (its plate's shape), or empty for a plain band. */
+        String pattern = "";
         /** The colour of the suit's own cubes (the {@code exo_suit_} extras), the underlayer's material or a dark default; 0 when the variant has none. */
         int suit;
         /** The shell sheet of the plate's variant, or null. */
@@ -136,6 +138,7 @@ public final class GearModels {
             pass = EVERY_CUBE;
             studs = 0;
             accent = 0;
+            pattern = "";
             suit = 0;
             glassTint = GLASS_TINT;
             shell = plate == null ? null : GearGeo.shell(slotName, variant);
@@ -153,8 +156,10 @@ public final class GearModels {
                 int colour = 0xFF000000 | MaterialColors.of(part);
                 if (role.name().equals(STUDS) && !bare)
                     studs = colour;
-                if (role.name().equals(ACCENT))
+                if (role.name().equals(ACCENT)) {
                     accent = colour;
+                    pattern = part.variant();
+                }
                 if (role.name().equals(UNDERLAYER))
                     suitColour = colour;
                 if (role.name().equals("pane"))
@@ -357,9 +362,9 @@ public final class GearModels {
         if (gear == null)
             return null;
         if (layer.contains("/" + FModular.ARMOUR_ACCENT_SHEET_LAYER + "_"))
-            return GearGeo.accent(gear.sheet());
+            return GearGeo.accent(gear.sheet(), gear.pattern);
         if (layer.contains("/" + FModular.ARMOUR_ACCENT_LAYER + "_"))
-            return GearGeo.accent(gear.shell);
+            return GearGeo.accent(gear.shell, gear.pattern);
         if (layer.contains("/" + FModular.ARMOUR_SHEET_LAYER + "_"))
             return gear.sheet();
         return layer.contains("/" + FModular.ARMOUR_SHELL_LAYER + "_layer_") ? gear.shell : null;
