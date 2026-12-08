@@ -134,8 +134,6 @@
     "exo_plated_belt",
     "exo_plated_pauldron_r",
     "exo_plated_pauldron_l",
-    "exo_plated_vambrace_r",
-    "exo_plated_vambrace_l",
     "exo_suit_chest_plated",
     "exo_suit_chest_plated_arm_r",
     "exo_suit_chest_plated_arm_l"
@@ -440,8 +438,6 @@
   "exo_plated_belt": "modular_var_exo_chest_plated",
   "exo_plated_pauldron_r": "modular_var_exo_chest_plated",
   "exo_plated_pauldron_l": "modular_var_exo_chest_plated",
-  "exo_plated_vambrace_r": "modular_var_exo_chest_plated",
-  "exo_plated_vambrace_l": "modular_var_exo_chest_plated",
   "exo_suit_chest_plated": "modular_var_exo_chest_plated",
   "exo_suit_chest_plated_arm_r": "modular_var_exo_chest_plated",
   "exo_suit_chest_plated_arm_l": "modular_var_exo_chest_plated",
