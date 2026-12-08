@@ -18,23 +18,49 @@
      "cubes": [
       {
        "origin": [
-        2.98,
-        23.23,
-        -3.77
+        2.875,
+        23.125,
+        -3.75
        ],
        "size": [
-        6.04,
-        2.29,
-        7.54
+        6.25,
+        2.5,
+        7.5
        ],
        "uv": [
-        0,
+        30,
         0
        ],
        "tone": 1.1,
        "accent": "hem",
        "surface": "plate",
        "hand": "x_lames_r_0",
+       "mirror": true,
+       "grow": 0.0,
+       "texels": [
+        5,
+        2,
+        6
+       ]
+      },
+      {
+       "origin": [
+        3.855,
+        20.855,
+        -3.77
+       ],
+       "size": [
+        6.29,
+        2.54,
+        7.54
+       ],
+       "uv": [
+        0,
+        8
+       ],
+       "accent": "hem",
+       "surface": "plate",
+       "hand": "x_lames_r_1",
        "mirror": true,
        "grow": 0.02,
        "texels": [
@@ -45,44 +71,18 @@
       },
       {
        "origin": [
-        4.25,
-        21,
-        -3.5
-       ],
-       "size": [
         5.5,
-        2.25,
-        7
-       ],
-       "uv": [
-        22,
-        0
-       ],
-       "accent": "hem",
-       "surface": "plate",
-       "hand": "x_lames_r_1",
-       "mirror": true,
-       "grow": 0.0,
-       "texels": [
-        4,
-        2,
-        6
-       ]
-      },
-      {
-       "origin": [
-        5.75,
-        18.75,
-        -3.25
+        18.625,
+        -3.125
        ],
        "size": [
-        4.5,
-        2.25,
-        6.5
+        5.0,
+        2.5,
+        6.25
        ],
        "uv": [
         0,
-        15
+        16
        ],
        "tone": 0.9,
        "accent": "hem",
