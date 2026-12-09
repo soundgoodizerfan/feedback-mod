@@ -95,6 +95,8 @@ public final class GearGeo {
     private static Map<String, Extra> extras = Map.of();
     private static Map<String, Map<String, List<String>>> slots = Map.of();
     private static Map<String, Map<String, List<String>>> roles = Map.of();
+    private static Map<String, Map<String, List<String>>> looks = Map.of();
+    private static Map<String, Glow> glow = Map.of();
     private static List<Rule> rules = List.of();
     private static Map<String, String> sheets = Map.of();
     private static Map<String, List<String>> bare = Map.of();
@@ -134,6 +136,27 @@ public final class GearGeo {
             return List.of();
         var list = table.get(variant);
         return list != null ? list : table.getOrDefault("default", List.of());
+    }
+
+    /** A worn look that lights up: full bright in {@code tint} while switch {@code when} is on (null, from {@code powered}: while the suit has charge). */
+    record Glow(io.github.soundgoodizerfan.feedback.suit.Ability when, int tint) {
+    }
+
+    /** The sheet every worn module look is unwrapped on. */
+    static final ResourceLocation LOOKS = Feedback.id("textures/models/armor/suit_looks.png");
+
+    /**
+     * The worn looks a slot draws for key {@code key} ({@code module_thruster}, {@code module_mount.back_mount}, {@code battery_bay}); with
+     * {@code second} the copy a second module of one mechanism draws, where there is one. Empty if the key draws nothing.
+     */
+    static List<String> looks(String slot, String key, boolean second) {
+        List<String> names = looks.getOrDefault(slot, Map.of()).getOrDefault(key, List.of());
+        return second ? names.stream().map(n -> n + "_2").filter(extras::containsKey).toList() : names;
+    }
+
+    /** How a worn look glows, or null for one that does not. */
+    static Glow glow(String extra) {
+        return glow.get(extra);
     }
 
     /** The extras a fitted role of this slot adds, drawn in that role's material colour; empty if the role draws nothing. */
@@ -220,6 +243,8 @@ public final class GearGeo {
             Feedback.LOGGER.error("Armour table models/armor/gear.json did not load", e);
             slots = Map.of();
             roles = Map.of();
+            looks = Map.of();
+            glow = Map.of();
             rules = List.of();
             sheets = Map.of();
             bare = Map.of();
@@ -327,6 +352,15 @@ public final class GearGeo {
     private static void table(JsonObject json) {
         slots = lists(json.getAsJsonObject("slots"));
         roles = lists(json.getAsJsonObject("roles"));
+        looks = json.has("looks") ? lists(json.getAsJsonObject("looks")) : Map.of();
+        Map<String, Glow> lit = new HashMap<>();
+        if (json.has("glow"))
+            for (var e : json.getAsJsonObject("glow").entrySet()) {
+                JsonObject o = e.getValue().getAsJsonObject();
+                String when = o.get("when").getAsString();
+                lit.put(e.getKey(), new Glow(when.equals("powered") ? null : io.github.soundgoodizerfan.feedback.suit.Ability.valueOf(when.toUpperCase(java.util.Locale.ROOT)), 0xFF000000 | Integer.parseInt(o.get("tint").getAsString().substring(1), 16)));
+            }
+        glow = lit;
         Map<String, String> own = new HashMap<>();
         for (var e : json.getAsJsonObject("sheets").entrySet())
             own.put(e.getKey(), e.getValue().getAsString());

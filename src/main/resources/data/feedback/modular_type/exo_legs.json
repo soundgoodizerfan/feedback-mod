@@ -468,10 +468,31 @@
   "names": {
     "designations": [
       {
+        "name": "exo_legs_stark",
+        "is": {
+          "variant": "exo_legs_sleek",
+          "module_thruster": "fitted"
+        }
+      },
+      {
         "name": "exo_legs_marine",
         "is": {
           "variant": "exo_legs_plated",
           "module_plating": "fitted"
+        }
+      },
+      {
+        "name": "exo_legs_mecha",
+        "is": {
+          "variant": "exo_legs_angular",
+          "module_actuator": "fitted"
+        }
+      },
+      {
+        "name": "exo_legs_wastelander",
+        "is": {
+          "variant": "exo_legs_titan",
+          "module_actuator": "fitted"
         }
       },
       {

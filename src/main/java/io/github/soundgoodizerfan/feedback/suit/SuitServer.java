@@ -68,6 +68,8 @@ public final class SuitServer {
         int reelBody = -1;
         float[] mods, pas;
         int toggles, sinceWrite, fxSig = -1, stun;
+        /** The wearer's movement keys while jump is held ({@link SuitPayload#FLY} bits past the first): what the pack steers by. */
+        int steer;
         SuitSyncPayload sent;
     }
 
@@ -210,8 +212,6 @@ public final class SuitServer {
         // a held cast ends when the suit stops being able to carry it
         if (r.dash && (!powered || !rig.can(SuitCast.DASH)))
             r.dash = false;
-        if (r.jet && (!powered || !rig.can(SuitCast.JET)))
-            r.jet = false;
         if (r.reel && (!powered || !rig.can(SuitCast.REEL)))
             stopReel(p, r);
         float drawn = 0f, waste = 0f;
@@ -246,12 +246,22 @@ public final class SuitServer {
                 drawn += SuitTuning.CLOAK_AMPS;
                 waste += SuitTuning.CLOAK_AMPS * rig.lossOf(SuitModules.CHEST);
             }
-            if (r.jet && m != null && m[SuitModules.JET] > 0f) {
-                float throat = SuitModules.throat(m, SuitModules.JET);
-                float thrust = SuitPulses.jet(p, SuitModules.power(m, SuitCast.JET) * throat * burn(p, r, FTuning.THRUSTER_FUEL_MB_PER_TICK * throat),
+            // jump held in the air with the pack switch on flies on every lifting thruster: the boot bells and the chest pack pool their lift, the pack alone steers
+            if (r.jet && (on & Ability.PACK.bit()) != 0 && m != null && m[SuitModules.JET] + m[SuitModules.PACK] > 0f && !p.onGround()
+                    && !p.getAbilities().flying && !p.isFallFlying() && !p.isPassenger()) {
+                float boot = m[SuitModules.JET] > 0f ? SuitModules.throat(m, SuitModules.JET) : 0f;
+                float pack = m[SuitModules.PACK] > 0f ? SuitModules.throat(m, SuitModules.PACK) : 0f;
+                float flame = burn(p, r, FTuning.THRUSTER_FUEL_MB_PER_TICK * (boot + pack));
+                float lift = (m[SuitModules.JET] * boot + m[SuitModules.PACK] * pack) * flame;
+                float thrust = SuitPulses.jet(p, lift, m[SuitModules.PACK] * pack * flame, r.steer,
                         Math.min(1f, AirDensityTable.at(p.level(), p.getY()) / SuitTuning.REF_AIR_DENSITY));
-                drawn += SuitTuning.JET_AMPS * thrust;
-                waste += SuitTuning.JET_AMPS * thrust * rig.lossOf(SuitModules.FEET);
+                if (thrust > 0f) {
+                    float bootShare = (m[SuitModules.JET] * boot) / Math.max(1e-4f, m[SuitModules.JET] * boot + m[SuitModules.PACK] * pack);
+                    drawn += SuitTuning.JET_AMPS * thrust;
+                    waste += SuitTuning.JET_AMPS * thrust * (bootShare * rig.lossOf(SuitModules.FEET) + (1f - bootShare) * rig.lossOf(SuitModules.CHEST));
+                    if (p.tickCount % 2 == 0)
+                        SuitPulses.bellFlames(p, boot > 0f, pack > 0f);
+                }
             }
             if (r.reel) {
                 drawn += SuitTuning.REEL_AMPS;
@@ -264,7 +274,6 @@ public final class SuitServer {
             waste += heater * rig.lossOf(SuitModules.CHEST);
         } else {
             r.dash = false;
-            r.jet = false;
             if (r.reel)
                 stopReel(p, r);
         }
@@ -338,7 +347,6 @@ public final class SuitServer {
         Run r = RUNS.get(p.getUUID());
         return r != null && switch (c) {
             case DASH -> r.dash;
-            case JET -> r.jet;
             case REEL -> r.reel;
             default -> false;
         };
@@ -354,7 +362,6 @@ public final class SuitServer {
                 r.dash = false;
                 r.asked = false;
             }
-            case JET -> r.jet = false;
             case REEL -> stopReel(p, r);
             default -> { }
         }
@@ -379,10 +386,6 @@ public final class SuitServer {
             case DASH -> {
                 r.asked = r.cut;
                 r.dash = true;
-                return true;
-            }
-            case JET -> {
-                r.jet = true;
                 return true;
             }
             case REEL -> {
@@ -719,6 +722,12 @@ public final class SuitServer {
                     flush(chest, r);
                     r.fxSig = -1;
                 }
+            }
+            case SuitPayload.FLY -> {
+                // the client says when jump or a movement key changes; whether anything burns is decided each tick
+                r.jet = (arg & 1) != 0;
+                r.steer = (arg >> 1) & 0xF;
+                return;
             }
             case SuitPayload.BAY_PUT -> {
                 if (arg < 0 || arg >= p.getInventory().getContainerSize())

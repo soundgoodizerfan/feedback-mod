@@ -596,6 +596,174 @@
    ]
   }
  ],
+ "looks": {
+  "head": {
+   "module_optic": [
+    "look_optic",
+    "look_optic_lens"
+   ],
+   "module_optic.thermal_sensor": [
+    "look_optic_thermal"
+   ],
+   "module_program": [
+    "look_program",
+    "look_program_lamp"
+   ],
+   "module_program.program_card": [
+    "look_program_card"
+   ],
+   "module_plating": [
+    "look_plating_head"
+   ],
+   "module_thermal": [
+    "look_thermal_head"
+   ],
+   "filter": [
+    "look_filter_head"
+   ]
+  },
+  "chest": {
+   "module_actuator": [
+    "look_actuator_chest"
+   ],
+   "module_thruster": [
+    "look_thruster_chest"
+   ],
+   "module_coil": [
+    "look_coil_chest"
+   ],
+   "module_heatpump": [
+    "look_heatpump"
+   ],
+   "module_mask": [
+    "look_mask"
+   ],
+   "module_dispenser": [
+    "look_dispenser",
+    "look_dispenser_vials"
+   ],
+   "module_winch": [
+    "look_winch"
+   ],
+   "module_mount.back_mount": [
+    "look_mount_back"
+   ],
+   "module_mount.arm_mount": [
+    "look_mount_arm"
+   ],
+   "module_mount.shoulder_mount": [
+    "look_mount_shoulder"
+   ],
+   "module_mount.chest_mount": [
+    "look_mount_chest"
+   ],
+   "module_plating": [
+    "look_plating_chest"
+   ],
+   "module_thermal": [
+    "look_thermal_chest"
+   ],
+   "filter": [
+    "look_filter_chest"
+   ],
+   "battery_bay": [
+    "look_battery_bay"
+   ]
+  },
+  "legs": {
+   "module_actuator": [
+    "look_actuator_legs_r",
+    "look_actuator_legs_l"
+   ],
+   "module_thruster": [
+    "look_thruster_legs_r",
+    "look_thruster_legs_l"
+   ],
+   "module_mount.hip_mount": [
+    "look_mount_hip"
+   ],
+   "module_plating": [
+    "look_plating_legs_r",
+    "look_plating_legs_l"
+   ],
+   "module_thermal": [
+    "look_thermal_legs_r",
+    "look_thermal_legs_l"
+   ],
+   "module_spring": [
+    "look_spring_legs_r",
+    "look_spring_legs_l"
+   ]
+  },
+  "feet": {
+   "module_thruster": [
+    "look_thruster_feet_r",
+    "look_thruster_feet_l"
+   ],
+   "module_coil": [
+    "look_coil_feet_r",
+    "look_coil_feet_l"
+   ],
+   "module_plating": [
+    "look_plating_feet_r",
+    "look_plating_feet_l"
+   ],
+   "module_spring": [
+    "look_spring_feet_r",
+    "look_spring_feet_l"
+   ],
+   "module_tread": [
+    "look_tread_r",
+    "look_tread_l"
+   ]
+  }
+ },
+ "glow": {
+  "look_optic_lens": {
+   "when": "lens",
+   "tint": "#8FE6FF"
+  },
+  "look_program_lamp": {
+   "when": "powered",
+   "tint": "#7CFF6B"
+  },
+  "look_coil_chest": {
+   "when": "magnet",
+   "tint": "#FFB347"
+  },
+  "look_coil_feet_r": {
+   "when": "magboots",
+   "tint": "#FFB347"
+  },
+  "look_coil_feet_l": {
+   "when": "magboots",
+   "tint": "#FFB347"
+  },
+  "look_mask": {
+   "when": "cloak",
+   "tint": "#B48CFF"
+  },
+  "look_mount_chest": {
+   "when": "powered",
+   "tint": "#9FE8FF"
+  },
+  "look_optic_lens_2": {
+   "when": "lens",
+   "tint": "#8FE6FF"
+  },
+  "look_program_lamp_2": {
+   "when": "powered",
+   "tint": "#7CFF6B"
+  },
+  "look_coil_chest_2": {
+   "when": "magnet",
+   "tint": "#FFB347"
+  },
+  "look_mask_2": {
+   "when": "cloak",
+   "tint": "#B48CFF"
+  }
+ },
  "shells": {
   "head": [
    "round",

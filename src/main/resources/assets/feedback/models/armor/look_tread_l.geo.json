@@ -1,0 +1,99 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.look_tread_l",
+    "texture_width": 128,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "left_leg",
+     "pivot": [
+      1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.55,
+        -2.12,
+        -3.77
+       ],
+       "size": [
+        5.0,
+        1.25,
+        1.25
+       ],
+       "uv": [
+        14,
+        27
+       ],
+       "tone": 0.8,
+       "surface": "metal",
+       "hand": "x_look_tread_r_0",
+       "mirror": true,
+       "texels": [
+        4,
+        1,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -0.55,
+        -1.92,
+        -1.23
+       ],
+       "size": [
+        5.0,
+        1.25,
+        1.25
+       ],
+       "uv": [
+        24,
+        27
+       ],
+       "tone": 0.8,
+       "surface": "metal",
+       "hand": "x_look_tread_r_1",
+       "mirror": true,
+       "texels": [
+        4,
+        1,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -0.55,
+        -1.92,
+        1.27
+       ],
+       "size": [
+        5.0,
+        1.25,
+        1.25
+       ],
+       "uv": [
+        34,
+        27
+       ],
+       "tone": 0.8,
+       "surface": "metal",
+       "hand": "x_look_tread_r_2",
+       "mirror": true,
+       "texels": [
+        4,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

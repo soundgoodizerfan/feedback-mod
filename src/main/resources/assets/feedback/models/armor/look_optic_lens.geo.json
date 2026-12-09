@@ -1,0 +1,47 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.look_optic_lens",
+    "texture_width": 128,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        5.0,
+        27.0,
+        -7.5
+       ],
+       "size": [
+        2.5,
+        2.5,
+        1.25
+       ],
+       "uv": [
+        20,
+        24
+       ],
+       "surface": "glass",
+       "hand": "x_look_optic_lens_0",
+       "texels": [
+        2,
+        2,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

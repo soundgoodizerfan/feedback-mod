@@ -1,0 +1,71 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.look_winch_2",
+    "texture_width": 128,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        0.605,
+        12.15,
+        -6.3
+       ],
+       "size": [
+        3.75,
+        3.75,
+        3.75
+       ],
+       "uv": [
+        26,
+        9
+       ],
+       "surface": "metal",
+       "hand": "x_look_winch_0",
+       "texels": [
+        3,
+        3,
+        3
+       ]
+      },
+      {
+       "origin": [
+        0.625,
+        22.65,
+        -3.8
+       ],
+       "size": [
+        1.25,
+        1.25,
+        1.25
+       ],
+       "uv": [
+        16,
+        29
+       ],
+       "tone": 1.1,
+       "surface": "metal",
+       "hand": "x_look_winch_1",
+       "texels": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

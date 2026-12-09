@@ -83,6 +83,8 @@ public final class SuitTuning {
     public static final float CLOAK_AMPS = 1.2f;
     /** Jet: amps a tick to work the valve (the thrust itself is fuel burned), vertical acceleration (blocks per tick squared) at full power, the climb it tops out at, and the hold it gives against a fall. */
     public static final float JET_AMPS = 0.3f, JET_ACCEL = 0.08f, JET_TOP = 0.45f;
+    /** The chest pack's steer: its push along the movement keys against its lift, and the horizontal speed it holds to (a sprint). */
+    public static final float PACK_STEER = 0.5f, PACK_TOP = 0.3f;
     /** Pulses: Eu each costs, ticks before it can fire again, and its reach in blocks at full power. */
     public static final float BURST_MB = 30f, SHOCK_COST = 160f, SCAN_COST = 90f, EMP_COST = 220f, HEAL_COST = 60f, VENT_COST = 40f, BURST_COST = 120f;
     public static final int SHOCK_COOLDOWN = 100, SCAN_COOLDOWN = 60, EMP_COOLDOWN = 200, HEAL_COOLDOWN = 400, VENT_COOLDOWN = 300, BURST_COOLDOWN = 120;

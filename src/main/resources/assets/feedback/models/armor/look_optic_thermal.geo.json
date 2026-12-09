@@ -1,0 +1,48 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.look_optic_thermal",
+    "texture_width": 128,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        5.625,
+        30.105,
+        -5.0
+       ],
+       "size": [
+        1.25,
+        1.25,
+        3.75
+       ],
+       "uv": [
+        76,
+        15
+       ],
+       "tone": 0.85,
+       "surface": "metal",
+       "hand": "x_look_optic_thermal_0",
+       "texels": [
+        1,
+        1,
+        3
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

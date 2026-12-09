@@ -1,0 +1,48 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.look_program_2",
+    "texture_width": 128,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -6.25,
+        26.25,
+        2.5
+       ],
+       "size": [
+        1.25,
+        3.75,
+        2.5
+       ],
+       "uv": [
+        8,
+        15
+       ],
+       "tone": 0.9,
+       "surface": "plate",
+       "hand": "x_look_program_0",
+       "texels": [
+        1,
+        3,
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,300 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.look_mask",
+    "texture_width": 128,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.105,
+        16.25,
+        -4.0
+       ],
+       "size": [
+        1.25,
+        1.25,
+        1.25
+       ],
+       "uv": [
+        90,
+        27
+       ],
+       "surface": "glass",
+       "hand": "x_look_mask_0",
+       "texels": [
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -3.125,
+        18.75,
+        -4.0
+       ],
+       "size": [
+        1.25,
+        1.25,
+        1.25
+       ],
+       "uv": [
+        94,
+        27
+       ],
+       "surface": "glass",
+       "hand": "x_look_mask_1",
+       "texels": [
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -0.625,
+        16.25,
+        -4.0
+       ],
+       "size": [
+        1.25,
+        1.25,
+        1.25
+       ],
+       "uv": [
+        106,
+        27
+       ],
+       "surface": "glass",
+       "hand": "x_look_mask_2",
+       "texels": [
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -0.625,
+        18.75,
+        -3.98
+       ],
+       "size": [
+        1.25,
+        1.25,
+        1.25
+       ],
+       "uv": [
+        110,
+        27
+       ],
+       "surface": "glass",
+       "hand": "x_look_mask_3",
+       "texels": [
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "origin": [
+        1.895,
+        16.25,
+        -4.0
+       ],
+       "size": [
+        1.25,
+        1.25,
+        1.25
+       ],
+       "uv": [
+        114,
+        27
+       ],
+       "surface": "glass",
+       "hand": "x_look_mask_4",
+       "texels": [
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "origin": [
+        1.875,
+        18.75,
+        -4.0
+       ],
+       "size": [
+        1.25,
+        1.25,
+        1.25
+       ],
+       "uv": [
+        118,
+        27
+       ],
+       "surface": "glass",
+       "hand": "x_look_mask_5",
+       "texels": [
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -3.75,
+        24.4,
+        -1.875
+       ],
+       "size": [
+        1.25,
+        1.25,
+        1.25
+       ],
+       "uv": [
+        122,
+        27
+       ],
+       "surface": "glass",
+       "hand": "x_look_mask_6",
+       "texels": [
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -3.75,
+        24.4,
+        0.625
+       ],
+       "size": [
+        1.25,
+        1.25,
+        1.25
+       ],
+       "uv": [
+        0,
+        29
+       ],
+       "surface": "glass",
+       "hand": "x_look_mask_7",
+       "texels": [
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "origin": [
+        2.5,
+        24.4,
+        -1.875
+       ],
+       "size": [
+        1.25,
+        1.25,
+        1.25
+       ],
+       "uv": [
+        4,
+        29
+       ],
+       "surface": "glass",
+       "hand": "x_look_mask_8",
+       "texels": [
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "origin": [
+        2.5,
+        24.4,
+        0.625
+       ],
+       "size": [
+        1.25,
+        1.25,
+        1.25
+       ],
+       "uv": [
+        8,
+        29
+       ],
+       "surface": "glass",
+       "hand": "x_look_mask_9",
+       "texels": [
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -1.875,
+        20.0,
+        2.75
+       ],
+       "size": [
+        1.25,
+        1.25,
+        1.25
+       ],
+       "uv": [
+        98,
+        27
+       ],
+       "surface": "glass",
+       "hand": "x_look_mask_10",
+       "texels": [
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "origin": [
+        0.625,
+        20.0,
+        2.75
+       ],
+       "size": [
+        1.25,
+        1.25,
+        1.25
+       ],
+       "uv": [
+        102,
+        27
+       ],
+       "surface": "glass",
+       "hand": "x_look_mask_11",
+       "texels": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

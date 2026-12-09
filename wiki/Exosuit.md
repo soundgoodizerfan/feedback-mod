@@ -37,6 +37,9 @@ A piece that holds a matching part takes its set's name in place of its variant 
 | Set | Helm | Chest | Legs | Boots | Part |
 | --- | --- | --- | --- | --- | --- |
 | Marine | Visored | Plated | Plated | Plated | Module Plating |
+| Stark | Sleek | Reactor | Sleek | Sleek | Module Thruster |
+| Mecha | Angular | Angular | Angular | Angular | Module Actuator |
+| Wastelander's | Titan | Titan | Titan | Titan | Module Actuator |
 | Gapnaut's | Fishbowl | Hardshell | none | Sealed Boot | Module Filter |
 
 ### Frame traits
@@ -97,13 +100,13 @@ A **switch** stays on or off until you toggle it on the diagnostic screen. A **c
 | **Electromagnet** | Module Coil in the chest | Pulls loose magnetic items to you. |
 | **Mag boots** | Module Coil in the boots | Holds you to magnetic blocks, on a floor, wall or ceiling. |
 | **Thermal mask** | Module Mask in the chest, with a circuit | Other wearers' thermal view does not show you. Draws charge all the while. |
+| **Jet flight** | Module Thruster in the chest or the boots | Hold jump in the air to fly; see [Jet flight](#jet-flight). |
 
 | Cast | Given by | What it does |
 | --- | --- | --- |
 | **Scan** | Module Optic in the helm, with a circuit | Every living thing in the cone ahead glows for a while. |
 | **Ram** | Module Actuator in the chest | A shoulder charge: a shockwave that knocks back and hurts everything near. |
 | **Dash** (held) | Module Thruster in the legs | Thrusts you along while the key is down, burning fuel. Thin air (the End) gives less thrust. |
-| **Jet** (held) | Module Thruster in the boots | Lifts you while the key is down, burning fuel. Thin air gives less lift. |
 | **Burst** | Module Thruster in the boots | A single burst of thrust along the direction you look. |
 | **EMP** | Module Coil in the chest, with a cell | Nearby creatures are slowed, weakened and blinded. A charged [Jar Baton](Jar_Baton.md) in your pack makes it stronger. |
 | **Vent** | Module Heat Pump in the chest | Vents most of the suit's heat at once, which can end a heat cut-out. |
@@ -115,6 +118,10 @@ A **switch** stays on or off until you toggle it on the diagnostic screen. A **c
 Strength is always on while the suit is powered and has no switch: a Module Actuator in the chest cancels the suit's weight slowdown, raises what a [Backpack](Backpack.md) can carry before it slows you, and adds attack damage and block-breaking speed.
 
 A module fitted to a piece where its mechanism does nothing gives nothing there, and the diagnostic screen lists it as idle.
+
+### Jet flight
+
+With **Jet flight** on, holding jump in the air lifts you. Every lifting thruster, the chest's backpack jet and the boots' bells, adds its lift to one total. Only the backpack steers: the movement keys move you through the air, up to about sprint speed. Flight burns fuel from the first fluid container in your pack whose fluid burns, and charge. Flames and smoke come out of the bells. Thin air gives less lift.
 
 ### Thermal view
 
@@ -144,14 +151,14 @@ Modules work whenever the suit is powered; some draw charge as they act.
 | --- | --- | --- |
 | Module Optic | circuit for Scan | **Helm:** Optic, Night sight, Thermal (with sensor fiber) and Scan. Glass clarity sets the power; a short focal length is a wide field and short reach, a long one is a narrow field that reaches farther. |
 | Module Actuator | motor | **Chest:** strength and Ram. **Legs:** Stride. A short stroke speeds walking, a long one lifts you over steps. |
-| Module Thruster | none | **Legs:** Dash. **Boots:** Jet and Burst. A nozzle tuned by bore (8 to 40 mm). It burns fuel drawn from the first fluid container in your pack whose fluid burns, such as a bucket of fuel; the hotter the flame, the harder it pushes. A wide bore pushes harder and burns faster; a nozzle metal with a higher melting point works better. It needs air or a fuel that carries its own oxygen, and with no fuel in the pack nothing fires. |
+| Module Thruster | none | **Chest:** a backpack jet for Jet flight, which steers. **Legs:** Dash. **Boots:** heel bells for Jet flight, and Burst. A nozzle tuned by bore (8 to 40 mm). It burns fuel drawn from the first fluid container in your pack whose fluid burns, such as a bucket of fuel; the hotter the flame, the harder it pushes. A wide bore pushes harder and burns faster; a nozzle metal with a higher melting point works better. It needs air or a fuel that carries its own oxygen, and with no fuel in the pack nothing fires. |
 | Module Coil | cell for EMP | **Chest:** Electromagnet and EMP. **Boots:** Mag boots. Tuned by core length: an iron-like core carries the field best; a long core (over 8 cm) reaches farther, a short one pulls harder. A charged [Jar Baton](Jar_Baton.md) carried in the pack is emptied into the EMP, which then hits harder, reaches farther and lasts longer; the baton is left empty. |
 | Module Heat Pump | motor | **Chest:** the coolant loop and Vent; see [Weight and heat](#weight-and-heat). A fast flow moves more coolant and more heat, and draws more current. |
 | Module Mask | circuit | **Chest:** Thermal mask. A thicker layer of a poorer conductor hides the wearer better. |
 | Module Dispenser | none | **Chest:** Dose. Tuned by dose (50 to 500 mB): a small dose is gentle and frugal, a large one is strong and drains the vial. A metal that resists corrosion works better. It draws a little charge. |
 | Module Winch | motor | **Chest:** Reel. A body lighter than you comes to you; a heavier one or a block brings you to it. The line's material sets the load and the reach; a big drum reels fast and pulls soft. |
 | Module Gun Mount | motor | **Chest, legs, glove:** Volley and Ripple; see [Gun mounts](#gun-mounts). |
-| Module Program Host | circuit | **Chest:** runs a Punch Card on the suit; see [Program host](#program-host). |
+| Module Program Host | circuit | **Helm:** runs a Punch Card on the suit; see [Program host](#program-host). |
 
 ### Gun mounts
 
@@ -168,11 +175,11 @@ A **Module Gun Mount** holds one gun whole in its mounted-gun slot, and needs a 
 
 The module refuses a gun its kind does not take. A mount in the wrong piece does nothing.
 
-**Volley** fires every mount at once; **Ripple** fires them one after another. Both sit on the cast keys. A firearm reloads from loose rounds in your pack. An electric gun uses its own battery and a caster its own tank. The barrel heat of each shot goes into the suit's heat. A circuit in the module aims at the nearest hostile in sight: its gain sets the range and its noise the aiming error; without a circuit, or with no target, the gun fires along your look. Electric, caster and launcher shots leave from your eye, and a mount shows nothing on the worn model.
+**Volley** fires every mount at once; **Ripple** fires them one after another. Both sit on the cast keys. A firearm reloads from loose rounds in your pack. An electric gun uses its own battery and a caster its own tank. The barrel heat of each shot goes into the suit's heat. A circuit in the module aims at the nearest hostile in sight: its gain sets the range and its noise the aiming error; without a circuit, or with no target, the gun fires along your look. Electric, caster and launcher shots leave from your eye.
 
 ### Program host
 
-A **Module Program Host** in the chest holds one printed Punch Card (see [Controller](Controller.md)) whole in its program-card slot and needs a circuit in the module. The program runs on the wearer while the suit is powered. The circuit sets how fast it steps and how many cards the program may hold, as on a [Controller](Controller.md#memory-and-upgrades). A program that needs more than the circuit gives is refused. The module draws power and makes heat like any module. Program variables and delays are not kept across a relog; the program restarts when you log in.
+A **Module Program Host** in the helm holds one printed Punch Card (see [Controller](Controller.md)) whole in its program-card slot and needs a circuit in the module. The program runs on the wearer while the suit is powered. The circuit sets how fast it steps and how many cards the program may hold, as on a [Controller](Controller.md#memory-and-upgrades). A program that needs more than the circuit gives is refused. The module draws power and makes heat like any module. Program variables and delays are not kept across a relog; the program restarts when you log in.
 
 Write the card at the [Programmer](Programming.md); the editor's kind list has **Suit wearer** for these channels.
 
@@ -190,11 +197,28 @@ Actions a Switch card can drive:
 - each switch of the suit, on or off, if the suit can run it
 - the five cast keys. A signal turning on presses the key and fires whatever you have slotted there, a ring or bangle cast included, with every check a key press has (ready, rearm, stamina, charge). A held cast stays held while the signal stays on and is released when it turns off.
 
-Examples: Vent when the suit's heat passes a figure; fire a healing cast when health falls under a share; hold the Jet cast on a long fall; fire Scan every few seconds and switch Thermal mask on when a hostile is near.
+Examples: Vent when the suit's heat passes a figure; fire a healing cast when health falls under a share; switch Jet flight on when you fall fast; fire Scan every few seconds and switch Thermal mask on when a hostile is near.
+
+### How modules look
+
+A module in an upgrade slot shows on the worn suit in the color of its casing. A second module of the same kind on one piece shows a second copy beside the first.
+
+| Module | Piece | Look |
+| --- | --- | --- |
+| Optic | helm | barrel with a lens on the left temple; the lens lights while Optic is on |
+| Program Host | helm | card reader on the right with a status lamp, lit while the suit has charge; a held Punch Card sticks out |
+| Actuator | chest, legs | drums at the back of the shoulders and a spine rod on the chest; thigh pistons on the legs |
+| Thruster | chest, legs, boots | backpack jet with two nozzles and bells on the chest; calf pods on the legs; heel bells on the boots |
+| Coil | chest, boots | magnet hoop round the upper chest, lit while Electromagnet is on; sole plates on the boots, lit while Mag boots is on |
+| Heat Pump | chest | radiator on the back with fins and coolant lines |
+| Mask | chest | emitter studs, lit while Thermal mask is on |
+| Dispenser | chest | vial housing on the left chest |
+| Winch | chest | drum on the right hip front and a fairlead on the right shoulder |
+| Gun Mount | chest, legs | hardware by kind with the mounted gun drawn on it: back rails, right forearm hardpoint, right shoulder turret, reactor aperture lens, right hip holster |
 
 ### Parts of the pieces
 
-Plating, springs, treads, heat plates and filter beds are parts of the suit pieces themselves, fitted at the Fit tab, and work without charge.
+Plating, springs, treads, heat plates and filter beds are parts of the suit pieces themselves, fitted at the Fit tab, and work without charge. They show on the worn suit: armor plates, heat plates with fins, filter canisters (helm jaw and chest), springs (back of the knee and heel strut), treads under the boots, and a battery bay slab on the chest's back.
 
 | Part | Goes on | What it does |
 | --- | --- | --- |

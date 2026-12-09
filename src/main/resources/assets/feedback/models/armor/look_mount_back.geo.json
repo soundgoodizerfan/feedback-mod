@@ -1,0 +1,94 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.look_mount_back",
+    "texture_width": 128,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -2.5,
+        14.0,
+        2.77
+       ],
+       "size": [
+        1.25,
+        10.0,
+        1.25
+       ],
+       "uv": [
+        18,
+        0
+       ],
+       "surface": "metal",
+       "hand": "x_look_mount_back_0",
+       "texels": [
+        1,
+        8,
+        1
+       ]
+      },
+      {
+       "origin": [
+        1.25,
+        14.0,
+        2.77
+       ],
+       "size": [
+        1.25,
+        10.0,
+        1.25
+       ],
+       "uv": [
+        22,
+        0
+       ],
+       "surface": "metal",
+       "hand": "x_look_mount_back_1",
+       "texels": [
+        1,
+        8,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -1.25,
+        19.5,
+        4.0
+       ],
+       "size": [
+        2.5,
+        2.5,
+        2.5
+       ],
+       "uv": [
+        16,
+        20
+       ],
+       "tone": 0.9,
+       "surface": "plate",
+       "hand": "x_look_mount_back_2",
+       "texels": [
+        2,
+        2,
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

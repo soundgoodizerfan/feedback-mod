@@ -1,0 +1,143 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.look_thruster_chest_2",
+    "texture_width": 128,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.75,
+        14.0,
+        5.5
+       ],
+       "size": [
+        7.5,
+        5.0,
+        1.25
+       ],
+       "uv": [
+        66,
+        9
+       ],
+       "surface": "plate",
+       "hand": "x_look_thruster_chest_0",
+       "texels": [
+        6,
+        4,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -3.125,
+        10.23,
+        4.875
+       ],
+       "size": [
+        2.5,
+        3.75,
+        2.5
+       ],
+       "uv": [
+        100,
+        9
+       ],
+       "tone": 0.85,
+       "surface": "metal",
+       "hand": "x_look_thruster_chest_1",
+       "texels": [
+        2,
+        3,
+        2
+       ]
+      },
+      {
+       "origin": [
+        0.625,
+        10.23,
+        4.875
+       ],
+       "size": [
+        2.5,
+        3.75,
+        2.5
+       ],
+       "uv": [
+        108,
+        9
+       ],
+       "tone": 0.85,
+       "surface": "metal",
+       "hand": "x_look_thruster_chest_2",
+       "texels": [
+        2,
+        3,
+        2
+       ]
+      },
+      {
+       "origin": [
+        -3.75,
+        8.98,
+        4.25
+       ],
+       "size": [
+        3.75,
+        1.25,
+        3.75
+       ],
+       "uv": [
+        40,
+        15
+       ],
+       "tone": 0.75,
+       "surface": "metal",
+       "hand": "x_look_thruster_chest_3",
+       "texels": [
+        3,
+        1,
+        3
+       ]
+      },
+      {
+       "origin": [
+        0.0,
+        8.98,
+        4.25
+       ],
+       "size": [
+        3.75,
+        1.25,
+        3.75
+       ],
+       "uv": [
+        52,
+        15
+       ],
+       "tone": 0.75,
+       "surface": "metal",
+       "hand": "x_look_thruster_chest_4",
+       "texels": [
+        3,
+        1,
+        3
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

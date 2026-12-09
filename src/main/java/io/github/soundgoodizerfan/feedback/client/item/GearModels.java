@@ -82,6 +82,10 @@ public final class GearModels {
         private List<String> on = List.of();
         /** Extras of fitted roles, each with its own material's colour. */
         private final Map<String, Integer> fitted = new LinkedHashMap<>();
+        /** Worn looks of the modules and plain parts an exo piece holds, each in its casing's or material's colour (drawn from {@link GearGeo#LOOKS}). */
+        private final Map<String, Integer> looks = new LinkedHashMap<>();
+        /** The looks that glow now, with their glow colour: drawn full bright. */
+        private final Map<String, Integer> lit = new HashMap<>();
         /** Part scales from the plate's axes, applied after the wearer's pose is copied over. */
         private final Map<ModelPart, float[]> scales = new HashMap<>();
         int pass = EVERY_CUBE;
@@ -148,6 +152,8 @@ public final class GearModels {
                     }
             scales.clear();
             fitted.clear();
+            looks.clear();
+            lit.clear();
             pass = EVERY_CUBE;
             studs = 0;
             accent = 0;
@@ -185,11 +191,81 @@ public final class GearModels {
             }
             if (on.stream().anyMatch(n -> n.startsWith(SUIT)))
                 suit = suitColour;
+            if (design.type().getPath().startsWith("exo_"))
+                looks(design, type, slotName, wearer);
             String look = slotName + " variant=" + variant + " plate=" + on + " fitted=" + fitted.keySet()
                     + " suit=" + Integer.toHexString(suit) + " glass=" + on.stream().filter(GearGeo::glass).toList() + " studs=" + Integer.toHexString(studs) + " accent=" + Integer.toHexString(accent) + " shell=" + shell
                     + " scales=" + scales.values().stream().map(java.util.Arrays::toString).toList();
             if (logged.size() < 200 && logged.add(look))
                 Feedback.LOGGER.info("Worn armour: {}", look);
+        }
+
+        /**
+         * The worn looks of what an exo piece holds: each upgrade slot's module draws its mechanism (and, where the table has them, its
+         * mount's kind and its other filled roles, a program's card) in its casing's colour, a second module of one mechanism its offset copy;
+         * the piece's own plain parts and battery bay draw theirs in their material's. A glowing look is lit while its switch is on.
+         */
+        private void looks(ModularDesign design, ModularType type, String slotName, LivingEntity wearer) {
+            Map<String, Integer> seen = new HashMap<>();
+            for (ModularDesign.Part part : design.parts()) {
+                var role = type.roles().get(part.role());
+                if (role == null)
+                    continue;
+                if (!role.name().startsWith("upgrade")) {
+                    for (String n : GearGeo.looks(slotName, role.name(), false))
+                        looks.put(n, 0xFF000000 | MaterialColors.of(part));
+                    continue;
+                }
+                if (part.sub().isEmpty())
+                    continue;
+                ModularDesign md = ModularStacks.design(part.sub());
+                ModularType mt = md == null ? null : ModularTypes.known(md.type());
+                if (mt == null)
+                    continue;
+                String mech = null;
+                int casing = DEFAULT_SUIT;
+                List<String> keys = new ArrayList<>();
+                for (ModularDesign.Part mp : md.parts()) {
+                    var mr = mt.roles().get(mp.role());
+                    if (mr == null)
+                        continue;
+                    if (mr.name().equals("module_casing"))
+                        casing = 0xFF000000 | MaterialColors.of(mp);
+                    else if (mr.name().startsWith("module_") && !GearGeo.looks(slotName, mr.name(), false).isEmpty()) {
+                        mech = mr.name();
+                        if (!mp.variant().isEmpty())
+                            keys.add(mech + "." + mp.variant());
+                    } else if (!mr.name().equals("wiring"))
+                        keys.add("." + mr.name());
+                }
+                if (mech == null)
+                    continue;
+                boolean second = seen.merge(mech, 1, Integer::sum) == 2;
+                List<String> all = new ArrayList<>(List.of(mech));
+                for (String k : keys)
+                    all.add(k.startsWith(".") ? mech + k : k);
+                for (String k : all)
+                    for (String n : GearGeo.looks(slotName, k, second))
+                        looks.put(n, casing);
+            }
+            if (looks.isEmpty())
+                return;
+            ItemStack chest = wearer.getItemBySlot(EquipmentSlot.CHEST);
+            var state = io.github.soundgoodizerfan.feedback.suit.ExoSuit.state(chest);
+            boolean powered = !state.cut() && io.github.soundgoodizerfan.feedback.suit.ExoSuit.chargeShare(chest) > 0f;
+            for (String n : looks.keySet()) {
+                GearGeo.Glow g = GearGeo.glow(n);
+                if (g == null || !powered)
+                    continue;
+                if (g.when() == null || state.on(g.when()))
+                    lit.put(n, g.tint());
+            }
+            // debug (worn module looks): what each worn piece draws for its modules and parts, and what glows
+            if (logged.size() < 400) {
+                String line = slotName + " " + looks.keySet() + " lit=" + lit.keySet();
+                if (logged.add(line))
+                    Feedback.LOGGER.info("Worn looks: {}", line);
+            }
         }
 
         /**
@@ -332,6 +408,8 @@ public final class GearModels {
             if (!own)
                 for (int tint : new HashSet<>(fitted.values()))
                     draw(fitted.keySet().stream().filter(n -> fitted.get(n) == tint).toList(), true, pose, buffer, light, overlay, tint);
+            if (pass == GEAR_LAYER && !looks.isEmpty())
+                drawLooks(pose, light, overlay);
             // The last layer: the passes after it cover everything.
             if (pass == ACCENT_SHEET_LAYER)
                 pass = EVERY_CUBE;
@@ -347,6 +425,21 @@ public final class GearModels {
             var source = net.minecraft.client.Minecraft.getInstance().renderBuffers().bufferSource();
             var type = net.minecraft.client.renderer.RenderType.entityTranslucent(glassSheet);
             draw(names, true, pose, source.getBuffer(type), light, overlay, glassTint);
+            source.endBatch(type);
+        }
+
+        /**
+         * Draws the worn looks from their own sheet through a buffer of their own, flushed at once (as {@link #glaze} does), so no trim or
+         * accent pass covers them; a lit look is drawn full bright in its glow colour.
+         */
+        private void drawLooks(PoseStack pose, int light, int overlay) {
+            var source = net.minecraft.client.Minecraft.getInstance().renderBuffers().bufferSource();
+            var type = net.minecraft.client.renderer.RenderType.armorCutoutNoCull(GearGeo.LOOKS);
+            VertexConsumer buffer = source.getBuffer(type);
+            Map<Integer, List<String>> plain = new HashMap<>(), glowing = new HashMap<>();
+            looks.forEach((n, c) -> (lit.containsKey(n) ? glowing.computeIfAbsent(lit.get(n), k -> new ArrayList<>()) : plain.computeIfAbsent(c, k -> new ArrayList<>())).add(n));
+            plain.forEach((c, names) -> draw(names, true, pose, buffer, light, overlay, c));
+            glowing.forEach((c, names) -> draw(names, true, pose, buffer, net.minecraft.client.renderer.LightTexture.FULL_BRIGHT, overlay, c));
             source.endBatch(type);
         }
 

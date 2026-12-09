@@ -34,7 +34,7 @@ final class SuitPulses {
             case HEAL -> SuitTuning.HEAL_COOLDOWN;
             case VENT -> SuitTuning.VENT_COOLDOWN;
             case BURST -> SuitTuning.BURST_COOLDOWN;
-            case DASH, JET, REEL -> 0;
+            case DASH, REEL -> 0;
             case VOLLEY, RIPPLE -> SuitTuning.MOUNT_COOLDOWN;
             default -> SuitTuning.EMP_COOLDOWN;
         };
@@ -48,7 +48,7 @@ final class SuitPulses {
             case HEAL -> SuitTuning.HEAL_COST;
             case VENT -> SuitTuning.VENT_COST;
             case BURST -> SuitTuning.BURST_COST;
-            case DASH, JET, REEL -> 0f;
+            case DASH, REEL -> 0f;
             case VOLLEY, RIPPLE -> 0f;
             default -> SuitTuning.EMP_COST;
         };
@@ -120,16 +120,56 @@ final class SuitPulses {
         return true;
     }
 
-    /** Held jet: lifts the wearer, thinned by the air, up to a climb rate. Returns the share of full thrust it gave (0 in no air). */
-    static float jet(ServerPlayer p, float power, float density) {
-        if (density <= 0.05f)
+    /**
+     * Held jet: lifts the wearer, thinned by the air, up to a climb rate, and where a chest pack burns ({@code steer} its share of thrust) pushes
+     * along the movement keys ({@code keys}: {@link io.github.soundgoodizerfan.feedback.net.SuitPayload#FLY} bits past the first) up to a sprint.
+     * Returns the share of full thrust it gave (0 in no air or with nothing burning).
+     */
+    static float jet(ServerPlayer p, float power, float steer, int keys, float density) {
+        if (density <= 0.05f || power <= 0f)
             return 0f;
         Vec3 v = p.getDeltaMovement();
         double top = SuitTuning.JET_TOP * power;
         double ny = Math.min(Math.max(v.y, -0.2) + SuitTuning.JET_ACCEL * power * density, Math.max(top, v.y));
-        p.setDeltaMovement(v.x, ny, v.z);
+        double nx = v.x, nz = v.z;
+        int fwd = ((keys & 1) != 0 ? 1 : 0) - ((keys & 2) != 0 ? 1 : 0), side = ((keys & 4) != 0 ? 1 : 0) - ((keys & 8) != 0 ? 1 : 0);
+        if (steer > 0f && (fwd != 0 || side != 0)) {
+            float yaw = p.getYRot() * net.minecraft.util.Mth.DEG_TO_RAD;
+            double sin = net.minecraft.util.Mth.sin(yaw), cos = net.minecraft.util.Mth.cos(yaw);
+            // vanilla's own move frame: forward is -sin, +cos of the yaw; left is +cos, +sin
+            double dx = -sin * fwd + cos * side, dz = cos * fwd + sin * side, dl = Math.hypot(dx, dz);
+            double accel = SuitTuning.JET_ACCEL * SuitTuning.PACK_STEER * steer * density;
+            double speed = Math.hypot(v.x, v.z), cap = Math.max(SuitTuning.PACK_TOP * density, speed);
+            nx += dx / dl * accel;
+            nz += dz / dl * accel;
+            double ns = Math.hypot(nx, nz);
+            if (ns > cap) {
+                nx *= cap / ns;
+                nz *= cap / ns;
+            }
+        }
+        p.setDeltaMovement(nx, ny, nz);
         p.fallDistance = 0f;
         p.hurtMarked = true;
         return density;
+    }
+
+    /** Flame and smoke from the burning bells: one behind each heel for the boots, two low on the back for the chest pack (the worn looks' spots). */
+    static void bellFlames(ServerPlayer p, boolean boots, boolean pack) {
+        var level = p.serverLevel();
+        float yaw = p.yBodyRot * net.minecraft.util.Mth.DEG_TO_RAD;
+        double sin = net.minecraft.util.Mth.sin(yaw), cos = net.minecraft.util.Mth.cos(yaw);
+        // back is +sin, -cos of the body's yaw; right is -cos, -sin
+        if (boots)
+            for (int side = -1; side <= 1; side += 2)
+                bell(level, p.getX() + sin * 0.2 - cos * 0.12 * side, p.getY() + 0.05, p.getZ() - cos * 0.2 - sin * 0.12 * side);
+        if (pack)
+            for (int side = -1; side <= 1; side += 2)
+                bell(level, p.getX() + sin * 0.3 - cos * 0.12 * side, p.getY() + 0.75, p.getZ() - cos * 0.3 - sin * 0.12 * side);
+    }
+
+    private static void bell(net.minecraft.server.level.ServerLevel level, double x, double y, double z) {
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.FLAME, x, y, z, 1, 0.02, 0, 0.02, 0.01);
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.SMOKE, x, y - 0.1, z, 1, 0.03, 0.02, 0.03, 0.01);
     }
 }

@@ -8,7 +8,7 @@ package io.github.soundgoodizerfan.feedback.suit;
  * one-shot and held acts are casts ({@link SuitCast}), granted by wearing.
  */
 public enum Ability {
-    LENS, NIGHT, THERMAL, STRIDE, MAGNET, MAGBOOTS, CLOAK;
+    LENS, NIGHT, THERMAL, STRIDE, MAGNET, MAGBOOTS, CLOAK, PACK;
 
     public int bit() {
         return 1 << ordinal();
