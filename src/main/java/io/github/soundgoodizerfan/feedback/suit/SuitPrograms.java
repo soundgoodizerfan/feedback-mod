@@ -113,9 +113,9 @@ public final class SuitPrograms {
         core.tickServer();
     }
 
-    /** The stack held in role {@code roleName} of the first module worn on the chest that has one, or empty. */
+    /** The stack held in role {@code roleName} of the first module worn on the helm that has one, or empty. */
     private static ItemStack held(ServerPlayer p, String roleName) {
-        ItemStack piece = p.getItemBySlot(EquipmentSlot.CHEST);
+        ItemStack piece = p.getItemBySlot(EquipmentSlot.HEAD);
         ModularDesign d = piece.isEmpty() ? null : ModularStacks.design(piece);
         ModularType t = d == null ? null : ModularTypes.known(d.type());
         if (t == null)

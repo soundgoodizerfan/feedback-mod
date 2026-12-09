@@ -17,9 +17,9 @@ public enum WearerChannel {
     HEALTH(false, false), HUNGER(false, false), STAMINA(false, false), SUIT_HEAT(false, false), SUIT_CHARGE(false, false),
     FALL_SPEED(false, false), IN_WATER(false, true), ON_FIRE(false, true), SCAN_HOSTILES(false, false), SCAN_NEAREST(false, false),
     LENS_ON(false, true), NIGHT_ON(false, true), THERMAL_ON(false, true), STRIDE_ON(false, true), MAGNET_ON(false, true),
-    MAGBOOTS_ON(false, true), CLOAK_ON(false, true),
+    MAGBOOTS_ON(false, true), CLOAK_ON(false, true), PACK_ON(false, true),
     SWITCH_LENS(true, true), SWITCH_NIGHT(true, true), SWITCH_THERMAL(true, true), SWITCH_STRIDE(true, true), SWITCH_MAGNET(true, true),
-    SWITCH_MAGBOOTS(true, true), SWITCH_CLOAK(true, true),
+    SWITCH_MAGBOOTS(true, true), SWITCH_CLOAK(true, true), SWITCH_PACK(true, true),
     CAST_1(true, true), CAST_2(true, true), CAST_3(true, true), CAST_4(true, true), CAST_5(true, true);
 
     private final boolean actuator, bool;

@@ -1,0 +1,72 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.look_optic_2",
+    "texture_width": 128,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        5.0,
+        24.5,
+        -5.0
+       ],
+       "size": [
+        2.5,
+        2.5,
+        5.0
+       ],
+       "uv": [
+        14,
+        9
+       ],
+       "tone": 0.9,
+       "surface": "metal",
+       "hand": "x_look_optic_0",
+       "texels": [
+        2,
+        2,
+        4
+       ]
+      },
+      {
+       "origin": [
+        4.395,
+        23.875,
+        -6.23
+       ],
+       "size": [
+        3.75,
+        3.75,
+        1.25
+       ],
+       "uv": [
+        48,
+        20
+       ],
+       "tone": 1.1,
+       "surface": "plate",
+       "hand": "x_look_optic_1",
+       "texels": [
+        3,
+        3,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

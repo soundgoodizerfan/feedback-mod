@@ -1,0 +1,74 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.look_thruster_feet_l_2",
+    "texture_width": 128,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "left_leg",
+     "pivot": [
+      1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        0.63,
+        2.98,
+        3.6
+       ],
+       "size": [
+        2.5,
+        2.5,
+        2.5
+       ],
+       "uv": [
+        32,
+        20
+       ],
+       "tone": 0.9,
+       "surface": "metal",
+       "hand": "x_look_thruster_feet_r_0",
+       "mirror": true,
+       "texels": [
+        2,
+        2,
+        2
+       ]
+      },
+      {
+       "origin": [
+        0.045,
+        2.375,
+        6.1
+       ],
+       "size": [
+        3.75,
+        3.75,
+        1.25
+       ],
+       "uv": [
+        56,
+        20
+       ],
+       "tone": 0.75,
+       "surface": "metal",
+       "hand": "x_look_thruster_feet_r_1",
+       "mirror": true,
+       "texels": [
+        3,
+        3,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

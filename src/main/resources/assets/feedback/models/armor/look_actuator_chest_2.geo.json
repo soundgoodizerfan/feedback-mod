@@ -1,0 +1,94 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.look_actuator_chest_2",
+    "texture_width": 128,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        2.5,
+        18.5,
+        2.92
+       ],
+       "size": [
+        2.5,
+        2.5,
+        2.5
+       ],
+       "uv": [
+        100,
+        15
+       ],
+       "surface": "metal",
+       "hand": "x_look_actuator_chest_0",
+       "texels": [
+        2,
+        2,
+        2
+       ]
+      },
+      {
+       "origin": [
+        -5.0,
+        18.5,
+        2.92
+       ],
+       "size": [
+        2.5,
+        2.5,
+        2.5
+       ],
+       "uv": [
+        108,
+        15
+       ],
+       "surface": "metal",
+       "hand": "x_look_actuator_chest_1",
+       "texels": [
+        2,
+        2,
+        2
+       ]
+      },
+      {
+       "origin": [
+        -0.605,
+        11.5,
+        2.9
+       ],
+       "size": [
+        1.25,
+        6.25,
+        1.25
+       ],
+       "uv": [
+        44,
+        9
+       ],
+       "tone": 0.9,
+       "surface": "metal",
+       "hand": "x_look_actuator_chest_2",
+       "texels": [
+        1,
+        5,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

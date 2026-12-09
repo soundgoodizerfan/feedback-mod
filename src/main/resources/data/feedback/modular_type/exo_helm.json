@@ -528,6 +528,13 @@
   "names": {
     "designations": [
       {
+        "name": "exo_helm_stark",
+        "is": {
+          "variant": "exo_helm_sleek",
+          "module_thruster": "fitted"
+        }
+      },
+      {
         "name": "exo_helm_marine",
         "is": {
           "variant": "exo_helm_visored",
@@ -535,10 +542,24 @@
         }
       },
       {
+        "name": "exo_helm_mecha",
+        "is": {
+          "variant": "exo_helm_angular",
+          "module_actuator": "fitted"
+        }
+      },
+      {
         "name": "exo_helm_gapnaut",
         "is": {
           "variant": "exo_helm_fishbowl",
           "filter": "fitted"
+        }
+      },
+      {
+        "name": "exo_helm_wastelander",
+        "is": {
+          "variant": "exo_helm_titan",
+          "module_actuator": "fitted"
         }
       },
       {

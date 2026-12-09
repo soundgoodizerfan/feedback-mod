@@ -552,6 +552,13 @@
   "names": {
     "designations": [
       {
+        "name": "exo_chest_stark",
+        "is": {
+          "variant": "exo_chest_reactor",
+          "module_thruster": "fitted"
+        }
+      },
+      {
         "name": "exo_chest_marine",
         "is": {
           "variant": "exo_chest_plated",
@@ -559,10 +566,24 @@
         }
       },
       {
+        "name": "exo_chest_mecha",
+        "is": {
+          "variant": "exo_chest_angular",
+          "module_actuator": "fitted"
+        }
+      },
+      {
         "name": "exo_chest_gapnaut",
         "is": {
           "variant": "exo_chest_hardshell",
           "filter": "fitted"
+        }
+      },
+      {
+        "name": "exo_chest_wastelander",
+        "is": {
+          "variant": "exo_chest_titan",
+          "module_actuator": "fitted"
         }
       },
       {

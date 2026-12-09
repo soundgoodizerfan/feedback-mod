@@ -57,9 +57,9 @@ public final class SuitModules {
     public static final int HEAD = 0, CHEST = 1, LEGS = 2, FEET = 3, HANDS = 4;
 
     // --- functions: what a mechanism does on a piece ---------------------------------------------------
-    public static final int LENS = 1, STRENGTH = 2, STRIDE = 3, DASH = 4, JET = 5, MAGNET = 6, MAGBOOT = 7, PUMP = 8, CLOAK = 9, DOSE = 10, REEL = 11, MOUNT_FN = 12, PROGRAM_FN = 13;
+    public static final int LENS = 1, STRENGTH = 2, STRIDE = 3, DASH = 4, JET = 5, MAGNET = 6, MAGBOOT = 7, PUMP = 8, CLOAK = 9, DOSE = 10, REEL = 11, MOUNT_FN = 12, PROGRAM_FN = 13, PACK = 14;
     /** Functions are 1-based; a module array holds each function's power at {@code [f]} and the rest in blocks of {@link #COUNT}. */
-    public static final int COUNT = 14;
+    public static final int COUNT = 15;
     /** A module array's length: five blocks of figures, then the held circuit's gain, noise and heater. */
     static final int SLOTS = 5 * COUNT + 3;
     private static final int GAIN = 5 * COUNT, NOISE = 5 * COUNT + 1, HEATER = 5 * COUNT + 2;
@@ -69,13 +69,13 @@ public final class SuitModules {
         return switch (mech) {
             case OPTIC -> piece == HEAD ? LENS : 0;
             case ACTUATOR -> piece == CHEST ? STRENGTH : piece == LEGS ? STRIDE : 0;
-            case THRUSTER -> piece == LEGS ? DASH : piece == FEET ? JET : 0;
+            case THRUSTER -> piece == CHEST ? PACK : piece == LEGS ? DASH : piece == FEET ? JET : 0;
             case COIL -> piece == CHEST ? MAGNET : piece == FEET ? MAGBOOT : 0;
             case HEATPUMP -> piece == CHEST ? PUMP : 0;
             case MASK -> piece == CHEST ? CLOAK : 0;
             case DISPENSER -> piece == CHEST ? DOSE : 0;
             case WINCH -> piece == CHEST ? REEL : 0;
-            case PROGRAM -> piece == CHEST ? PROGRAM_FN : 0;
+            case PROGRAM -> piece == HEAD ? PROGRAM_FN : 0;
             case MOUNT -> piece == CHEST || piece == LEGS || piece == HANDS ? MOUNT_FN : 0;
             default -> 0;
         };
@@ -83,7 +83,7 @@ public final class SuitModules {
 
     /** Whether a function adds up inside one piece (a force); the others take the best (a sense) or just count (a cast's charge). */
     private static boolean force(int f) {
-        return f == STRENGTH || f == STRIDE || f == DASH || f == JET || f == MAGNET || f == MAGBOOT || f == PUMP || f == DOSE || f == REEL || f == MOUNT_FN || f == PROGRAM_FN;
+        return f == STRENGTH || f == STRIDE || f == DASH || f == JET || f == MAGNET || f == MAGBOOT || f == PUMP || f == DOSE || f == REEL || f == MOUNT_FN || f == PROGRAM_FN || f == PACK;
     }
 
     /** Adds one held module's figures to module array {@code m}: forces add (the axis weighted by power), senses take the best, every one counts. */
@@ -236,6 +236,8 @@ public final class SuitModules {
             case MAGNET -> Ability.MAGNET.bit();
             case MAGBOOT -> Ability.MAGBOOTS.bit();
             case CLOAK -> Ability.CLOAK.bit();
+            // any thruster that lifts (the chest pack, the boot bells) is flown by holding jump with this switch on
+            case PACK, JET -> Ability.PACK.bit();
             default -> 0;
         };
     }
@@ -248,7 +250,7 @@ public final class SuitModules {
             case LENS -> (sup & controller) != 0 ? SuitCast.SCAN.bit() : 0;
             case STRENGTH -> SuitCast.RAM.bit();
             case DASH -> SuitCast.DASH.bit();
-            case JET -> SuitCast.JET.bit() | SuitCast.BURST.bit();
+            case JET -> SuitCast.BURST.bit();
             case MAGNET -> (sup & cell) != 0 ? SuitCast.EMP.bit() : 0;
             case PUMP -> SuitCast.VENT.bit();
             case DOSE -> SuitCast.HEAL.bit();
@@ -276,7 +278,7 @@ public final class SuitModules {
             case SCAN -> LENS;
             case RAM -> STRENGTH;
             case DASH -> DASH;
-            case JET, BURST -> JET;
+            case BURST -> JET;
             case EMP -> MAGNET;
             case VENT -> PUMP;
             case HEAL -> DOSE;

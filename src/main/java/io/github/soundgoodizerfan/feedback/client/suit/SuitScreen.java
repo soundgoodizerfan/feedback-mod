@@ -197,16 +197,21 @@ final class SuitScreen extends Screen {
         Component line = switch (n.id) {
             case "bay" -> SuitReadout.charge(s);
             case "head" -> Component.translatable(abilityLine(Ability.NIGHT, Ability.THERMAL));
-            case "chest" -> Component.translatable(abilityLine(Ability.MAGNET, Ability.CLOAK));
-            case "legs" -> Component.translatable(abilityLine(Ability.STRIDE, Ability.STRIDE));
-            default -> Component.translatable(abilityLine(Ability.MAGBOOTS, Ability.MAGBOOTS));
+            case "chest" -> Component.translatable(abilityLine(Ability.MAGNET, Ability.CLOAK, Ability.PACK));
+            case "legs" -> Component.translatable(abilityLine(Ability.STRIDE));
+            default -> Component.translatable(abilityLine(Ability.MAGBOOTS, Ability.PACK));
         };
         g.drawString(font, line, n.x + 24, n.y + 17, SKIN.dim() | 0xFF000000, false);
     }
 
-    private static String abilityLine(Ability a, Ability b) {
-        boolean live = SuitClient.live(a) || SuitClient.live(b), can = SuitClient.can(a) || SuitClient.can(b);
-        return !can ? "gui.feedback.suit.state.none" : live ? "gui.feedback.suit.state.on" : SuitClient.on(a) || SuitClient.on(b) ? "gui.feedback.suit.state.starved" : "gui.feedback.suit.state.off";
+    private static String abilityLine(Ability... abilities) {
+        boolean live = false, can = false, on = false;
+        for (Ability a : abilities) {
+            live |= SuitClient.live(a);
+            can |= SuitClient.can(a);
+            on |= SuitClient.on(a);
+        }
+        return !can ? "gui.feedback.suit.state.none" : live ? "gui.feedback.suit.state.on" : on ? "gui.feedback.suit.state.starved" : "gui.feedback.suit.state.off";
     }
 
     /** The right-hand column: the picked node's figures, in words or numbers as the gauges allow. */

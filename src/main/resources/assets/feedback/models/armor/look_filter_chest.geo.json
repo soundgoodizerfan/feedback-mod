@@ -1,0 +1,47 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.look_filter_chest",
+    "texture_width": 128,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4.355,
+        18.5,
+        -3.98
+       ],
+       "size": [
+        2.5,
+        3.75,
+        1.25
+       ],
+       "uv": [
+        70,
+        20
+       ],
+       "surface": "metal",
+       "hand": "x_look_filter_chest_0",
+       "texels": [
+        2,
+        3,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

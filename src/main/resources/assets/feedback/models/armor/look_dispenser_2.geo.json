@@ -1,0 +1,72 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.look_dispenser_2",
+    "texture_width": 128,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        0.72,
+        11.05,
+        -4.09
+       ],
+       "size": [
+        3.75,
+        5.0,
+        1.25
+       ],
+       "uv": [
+        116,
+        9
+       ],
+       "tone": 0.9,
+       "surface": "plate",
+       "hand": "x_look_dispenser_0",
+       "texels": [
+        3,
+        4,
+        1
+       ]
+      },
+      {
+       "origin": [
+        1.92,
+        16.15,
+        -3.8
+       ],
+       "size": [
+        1.25,
+        2.5,
+        1.25
+       ],
+       "uv": [
+        26,
+        24
+       ],
+       "tone": 1.1,
+       "surface": "metal",
+       "hand": "x_look_dispenser_1",
+       "texels": [
+        1,
+        2,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

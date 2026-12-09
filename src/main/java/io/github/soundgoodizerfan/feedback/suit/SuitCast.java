@@ -15,7 +15,7 @@ import net.minecraft.resources.ResourceLocation;
  * technique. A {@link #held} cast is worked for as long as its key is down.
  */
 public enum SuitCast {
-    SCAN, RAM, DASH, JET, BURST, EMP, VENT, HEAL, REEL, VOLLEY, RIPPLE;
+    SCAN, RAM, DASH, BURST, EMP, VENT, HEAL, REEL, VOLLEY, RIPPLE;
 
     public static final String PREFIX = "suit_";
 
@@ -32,9 +32,9 @@ public enum SuitCast {
         return Feedback.id(id());
     }
 
-    /** Whether the key must stay down: the dash and the jet burn fuel for as long as it is held, the winch reels in. */
+    /** Whether the key must stay down: the dash burns fuel for as long as it is held, the winch reels in. */
     public boolean held() {
-        return this == DASH || this == JET || this == REEL;
+        return this == DASH || this == REEL;
     }
 
     /** The cast named by technique id {@code id}, or null. */
