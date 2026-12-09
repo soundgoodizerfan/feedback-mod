@@ -218,8 +218,10 @@ public final class GearModels {
                     // a plain part or addon draws under its role, a shaped one also under its shape, a banded axis under its band (a crest's height)
                     int colour = 0xFF000000 | MaterialColors.of(part);
                     plainLook(slotName, role.name(), colour);
-                    if (!part.variant().isEmpty())
-                        plainLook(slotName, role.name() + "." + part.variant(), colour);
+                    // a part in its base shape records no variant: it draws as the base (a round pauldron)
+                    String shape = part.variant().isEmpty() ? role.part().map(ModularType.Shaping::base).orElse("") : part.variant();
+                    if (!shape.isEmpty())
+                        plainLook(slotName, role.name() + "." + shape, colour);
                     for (var a : role.axesFor(part).entrySet()) {
                         ModularType.Band band = a.getValue().band(part.axis(a.getKey(), a.getValue().def()));
                         if (band != null)
