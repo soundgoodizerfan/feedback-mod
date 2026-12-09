@@ -1,0 +1,85 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.add_shin_guard",
+    "texture_width": 128,
+    "texture_height": 128
+   },
+   "bones": [
+    {
+     "name": "right_leg",
+     "pivot": [
+      -1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4.625,
+        1.125,
+        -3.8
+       ],
+       "size": [
+        3.75,
+        3.75,
+        0.9
+       ],
+       "uv": [
+        88,
+        62
+       ],
+       "tone": 0.95,
+       "accent": "rim",
+       "surface": "plate",
+       "hand": "x_exo_angular_skirt_r_2",
+       "texels": [
+        3,
+        3,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "left_leg",
+     "pivot": [
+      1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        0.875,
+        1.125,
+        -3.8
+       ],
+       "size": [
+        3.75,
+        3.75,
+        0.9
+       ],
+       "uv": [
+        88,
+        62
+       ],
+       "tone": 0.95,
+       "accent": "rim",
+       "surface": "plate",
+       "hand": "x_exo_angular_skirt_r_2",
+       "mirror": true,
+       "texels": [
+        3,
+        3,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

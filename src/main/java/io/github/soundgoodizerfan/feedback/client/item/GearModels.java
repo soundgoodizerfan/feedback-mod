@@ -58,7 +58,7 @@ public final class GearModels {
     /** The roles whose material colours an overlay. */
     private static final String STUDS = "studs", ACCENT = "accent", UNDERLAYER = "underlayer";
     /** The extras of an exosuit frame that are the suit under the plate take the underlayer's colour (this dark when there is none). */
-    private static final String SUIT = "exo_suit_", HOSE = "_hose", VAMBRACE = "_vambrace_";
+    private static final String SUIT = "exo_suit_", HOSE = "_hose", VAMBRACE = "_vambrace_", EXO_BRACER = "exo_bracer";
 
     /** Whether the wearer has a bracer curio on with its Curios render toggle on. */
     private static boolean bracerShown(LivingEntity wearer) {
@@ -212,8 +212,19 @@ public final class GearModels {
                 if (role == null)
                     continue;
                 if (!role.name().startsWith("upgrade")) {
-                    for (String n : GearGeo.looks(slotName, role.name(), false))
-                        looks.put(n, 0xFF000000 | MaterialColors.of(part));
+                    // an exo bracer steps aside under a shown bracer curio, as the frame's vambraces do
+                    if (role.name().equals(EXO_BRACER) && bracerShown(wearer))
+                        continue;
+                    // a plain part or addon draws under its role, a shaped one also under its shape, a banded axis under its band (a crest's height)
+                    int colour = 0xFF000000 | MaterialColors.of(part);
+                    plainLook(slotName, role.name(), colour);
+                    if (!part.variant().isEmpty())
+                        plainLook(slotName, role.name() + "." + part.variant(), colour);
+                    for (var a : role.axesFor(part).entrySet()) {
+                        ModularType.Band band = a.getValue().band(part.axis(a.getKey(), a.getValue().def()));
+                        if (band != null)
+                            plainLook(slotName, role.name() + "." + band.name(), colour);
+                    }
                     continue;
                 }
                 if (part.sub().isEmpty())
@@ -265,6 +276,15 @@ public final class GearModels {
                 String line = slotName + " " + looks.keySet() + " lit=" + lit.keySet();
                 if (logged.add(line))
                     Feedback.LOGGER.info("Worn looks: {}", line);
+            }
+        }
+
+        /** The looks a slot draws for a plain part's key, in its material's colour, less an addon's copy of cubes its frame already draws. */
+        private void plainLook(String slotName, String key, int colour) {
+            for (String n : GearGeo.looks(slotName, key, false)) {
+                String source = GearGeo.hiddenBy(n);
+                if (source == null || !on.contains(source))
+                    looks.put(n, colour);
             }
         }
 

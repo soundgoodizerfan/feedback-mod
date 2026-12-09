@@ -1,0 +1,49 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.add_neck_ring",
+    "texture_width": 128,
+    "texture_height": 128
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4.375,
+        23.375,
+        -2.5
+       ],
+       "size": [
+        8.75,
+        1.25,
+        5.0
+       ],
+       "uv": [
+        58,
+        47
+       ],
+       "tone": 1.05,
+       "accent": "rim",
+       "surface": "plate",
+       "hand": "x_exo_hard_neck_0",
+       "texels": [
+        7,
+        1,
+        4
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

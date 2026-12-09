@@ -5,7 +5,7 @@
    "description": {
     "identifier": "geometry.feedback.look_coil_chest",
     "texture_width": 128,
-    "texture_height": 64
+    "texture_height": 128
    },
    "bones": [
     {
@@ -28,8 +28,8 @@
         1.25
        ],
        "uv": [
-        50,
-        24
+        54,
+        70
        ],
        "surface": "metal",
        "hand": "x_look_coil_chest_0",
@@ -51,8 +51,8 @@
         1.25
        ],
        "uv": [
-        70,
-        24
+        74,
+        70
        ],
        "surface": "metal",
        "hand": "x_look_coil_chest_1",
@@ -74,8 +74,8 @@
         5.0
        ],
        "uv": [
-        80,
-        9
+        0,
+        53
        ],
        "surface": "metal",
        "hand": "x_look_coil_chest_2",
@@ -97,8 +97,8 @@
         5.0
        ],
        "uv": [
-        90,
-        9
+        10,
+        53
        ],
        "surface": "metal",
        "hand": "x_look_coil_chest_3",

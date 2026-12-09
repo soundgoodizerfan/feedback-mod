@@ -5,7 +5,7 @@
    "description": {
     "identifier": "geometry.feedback.look_program_2",
     "texture_width": 128,
-    "texture_height": 64
+    "texture_height": 128
    },
    "bones": [
     {
@@ -28,8 +28,8 @@
         2.5
        ],
        "uv": [
-        8,
-        15
+        70,
+        53
        ],
        "tone": 0.9,
        "surface": "plate",

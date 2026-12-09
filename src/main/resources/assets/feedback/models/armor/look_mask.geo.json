@@ -5,7 +5,7 @@
    "description": {
     "identifier": "geometry.feedback.look_mask",
     "texture_width": 128,
-    "texture_height": 64
+    "texture_height": 128
    },
    "bones": [
     {
@@ -28,8 +28,8 @@
         1.25
        ],
        "uv": [
-        90,
-        27
+        58,
+        75
        ],
        "surface": "glass",
        "hand": "x_look_mask_0",
@@ -51,8 +51,8 @@
         1.25
        ],
        "uv": [
-        94,
-        27
+        62,
+        75
        ],
        "surface": "glass",
        "hand": "x_look_mask_1",
@@ -74,8 +74,8 @@
         1.25
        ],
        "uv": [
-        106,
-        27
+        74,
+        75
        ],
        "surface": "glass",
        "hand": "x_look_mask_2",
@@ -97,8 +97,8 @@
         1.25
        ],
        "uv": [
-        110,
-        27
+        78,
+        75
        ],
        "surface": "glass",
        "hand": "x_look_mask_3",
@@ -120,8 +120,8 @@
         1.25
        ],
        "uv": [
-        114,
-        27
+        82,
+        75
        ],
        "surface": "glass",
        "hand": "x_look_mask_4",
@@ -143,8 +143,8 @@
         1.25
        ],
        "uv": [
-        118,
-        27
+        86,
+        75
        ],
        "surface": "glass",
        "hand": "x_look_mask_5",
@@ -166,8 +166,8 @@
         1.25
        ],
        "uv": [
-        122,
-        27
+        90,
+        75
        ],
        "surface": "glass",
        "hand": "x_look_mask_6",
@@ -189,8 +189,8 @@
         1.25
        ],
        "uv": [
-        0,
-        29
+        94,
+        75
        ],
        "surface": "glass",
        "hand": "x_look_mask_7",
@@ -212,8 +212,8 @@
         1.25
        ],
        "uv": [
-        4,
-        29
+        98,
+        75
        ],
        "surface": "glass",
        "hand": "x_look_mask_8",
@@ -235,8 +235,8 @@
         1.25
        ],
        "uv": [
-        8,
-        29
+        102,
+        75
        ],
        "surface": "glass",
        "hand": "x_look_mask_9",
@@ -258,8 +258,8 @@
         1.25
        ],
        "uv": [
-        98,
-        27
+        66,
+        75
        ],
        "surface": "glass",
        "hand": "x_look_mask_10",
@@ -281,8 +281,8 @@
         1.25
        ],
        "uv": [
-        102,
-        27
+        70,
+        75
        ],
        "surface": "glass",
        "hand": "x_look_mask_11",

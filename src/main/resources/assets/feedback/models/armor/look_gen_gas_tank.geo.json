@@ -5,7 +5,7 @@
    "description": {
     "identifier": "geometry.feedback.look_gen_gas_tank",
     "texture_width": 128,
-    "texture_height": 64
+    "texture_height": 128
    },
    "bones": [
     {
@@ -28,8 +28,8 @@
         2.5
        ],
        "uv": [
-        42,
-        0
+        116,
+        23
        ],
        "surface": "metal",
        "hand": "x_look_gen_gas_tank_0",
@@ -51,8 +51,8 @@
         2.5
        ],
        "uv": [
-        50,
-        0
+        0,
+        32
        ],
        "surface": "metal",
        "hand": "x_look_gen_gas_tank_1",
@@ -74,8 +74,8 @@
         2.5
        ],
        "uv": [
-        102,
-        20
+        52,
+        66
        ],
        "tone": 1.1,
        "surface": "plate",

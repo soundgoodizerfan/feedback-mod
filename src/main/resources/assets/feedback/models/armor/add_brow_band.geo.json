@@ -1,0 +1,49 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.add_brow_band",
+    "texture_width": 128,
+    "texture_height": 128
+   },
+   "bones": [
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.0,
+        28.5,
+        -5.8
+       ],
+       "size": [
+        10.0,
+        1.25,
+        1.2
+       ],
+       "uv": [
+        94,
+        70
+       ],
+       "tone": 0.95,
+       "accent": "rim",
+       "surface": "plate",
+       "hand": "x_exo_skull_visor_1",
+       "texels": [
+        8,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

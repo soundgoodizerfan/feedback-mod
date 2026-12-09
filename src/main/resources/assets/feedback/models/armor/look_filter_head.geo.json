@@ -5,7 +5,7 @@
    "description": {
     "identifier": "geometry.feedback.look_filter_head",
     "texture_width": 128,
-    "texture_height": 64
+    "texture_height": 128
    },
    "bones": [
     {
@@ -28,8 +28,8 @@
         2.5
        ],
        "uv": [
-        116,
-        15
+        32,
+        62
        ],
        "surface": "metal",
        "hand": "x_look_filter_head_0",
@@ -51,8 +51,8 @@
         2.5
        ],
        "uv": [
-        0,
-        20
+        40,
+        62
        ],
        "surface": "metal",
        "hand": "x_look_filter_head_1",

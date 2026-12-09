@@ -1,0 +1,134 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.add_hip_skirt",
+    "texture_width": 128,
+    "texture_height": 128
+   },
+   "bones": [
+    {
+     "name": "right_leg",
+     "pivot": [
+      -1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.925,
+        7.875,
+        -3.125
+       ],
+       "size": [
+        6.25,
+        3.75,
+        6.25
+       ],
+       "uv": [
+        80,
+        23
+       ],
+       "accent": "hem",
+       "surface": "plate",
+       "hand": "x_exo_angular_skirt_r_0",
+       "texels": [
+        5,
+        3,
+        5
+       ]
+      },
+      {
+       "origin": [
+        -5.9,
+        9.125,
+        -1.875
+       ],
+       "size": [
+        0.75,
+        2.5,
+        3.75
+       ],
+       "uv": [
+        30,
+        53
+       ],
+       "tone": 1.15,
+       "accent": "all",
+       "surface": "plate",
+       "hand": "x_exo_angular_skirt_r_1",
+       "texels": [
+        1,
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "name": "left_leg",
+     "pivot": [
+      1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.325,
+        7.875,
+        -3.125
+       ],
+       "size": [
+        6.25,
+        3.75,
+        6.25
+       ],
+       "uv": [
+        80,
+        23
+       ],
+       "accent": "hem",
+       "surface": "plate",
+       "hand": "x_exo_angular_skirt_r_0",
+       "mirror": true,
+       "texels": [
+        5,
+        3,
+        5
+       ]
+      },
+      {
+       "origin": [
+        5.15,
+        9.125,
+        -1.875
+       ],
+       "size": [
+        0.75,
+        2.5,
+        3.75
+       ],
+       "uv": [
+        30,
+        53
+       ],
+       "tone": 1.15,
+       "accent": "all",
+       "surface": "plate",
+       "hand": "x_exo_angular_skirt_r_1",
+       "mirror": true,
+       "texels": [
+        1,
+        2,
+        3
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

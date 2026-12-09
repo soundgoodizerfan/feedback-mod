@@ -1,0 +1,83 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.add_sole_plate",
+    "texture_width": 128,
+    "texture_height": 128
+   },
+   "bones": [
+    {
+     "name": "right_leg",
+     "pivot": [
+      -1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.15,
+        -0.5,
+        -3.65
+       ],
+       "size": [
+        5.0,
+        1.25,
+        7.5
+       ],
+       "uv": [
+        86,
+        32
+       ],
+       "tone": 0.6,
+       "surface": "plate",
+       "hand": "x_exo_sleek_toe_r_1",
+       "texels": [
+        4,
+        1,
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "name": "left_leg",
+     "pivot": [
+      1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        0.15,
+        -0.5,
+        -3.65
+       ],
+       "size": [
+        5.0,
+        1.25,
+        7.5
+       ],
+       "uv": [
+        86,
+        32
+       ],
+       "tone": 0.6,
+       "surface": "plate",
+       "hand": "x_exo_sleek_toe_r_1",
+       "mirror": true,
+       "texels": [
+        4,
+        1,
+        6
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

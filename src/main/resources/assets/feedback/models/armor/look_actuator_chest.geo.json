@@ -5,7 +5,7 @@
    "description": {
     "identifier": "geometry.feedback.look_actuator_chest",
     "texture_width": 128,
-    "texture_height": 64
+    "texture_height": 128
    },
    "bones": [
     {
@@ -28,8 +28,8 @@
         2.5
        ],
        "uv": [
-        100,
-        15
+        16,
+        62
        ],
        "surface": "metal",
        "hand": "x_look_actuator_chest_0",
@@ -51,8 +51,8 @@
         2.5
        ],
        "uv": [
-        108,
-        15
+        24,
+        62
        ],
        "surface": "metal",
        "hand": "x_look_actuator_chest_1",
@@ -74,8 +74,8 @@
         1.25
        ],
        "uv": [
-        44,
-        9
+        50,
+        47
        ],
        "tone": 0.9,
        "surface": "metal",

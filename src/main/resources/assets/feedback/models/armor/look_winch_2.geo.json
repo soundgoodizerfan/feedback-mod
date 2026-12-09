@@ -5,7 +5,7 @@
    "description": {
     "identifier": "geometry.feedback.look_winch_2",
     "texture_width": 128,
-    "texture_height": 64
+    "texture_height": 128
    },
    "bones": [
     {
@@ -28,8 +28,8 @@
         3.75
        ],
        "uv": [
-        26,
-        9
+        12,
+        47
        ],
        "surface": "metal",
        "hand": "x_look_winch_0",
@@ -51,8 +51,8 @@
         1.25
        ],
        "uv": [
-        16,
-        29
+        110,
+        75
        ],
        "tone": 1.1,
        "surface": "metal",

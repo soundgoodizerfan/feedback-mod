@@ -45,19 +45,20 @@ public final class ModularCause {
             boolean named = switch (fig) {
                 case HARDNESS, EDGE_TOUGHNESS, BITE, DURABILITY, ARMOUR_TOUGHNESS, CAPACITY -> wearing || (fig == Fig.DURABILITY && role.striker())
                         // fittings whose own metal moves it: a pauldron, a poleyn, a shield's rim, strap and boss, a pack's liner, bracket and bay
-                        || (fig == Fig.ARMOUR_TOUGHNESS && role.name().equals("pauldron"))
-                        || (fig == Fig.DURABILITY && "poleyn boss hard_liner lamp_bracket battery_fitting".contains(role.name()))
+                        || (fig == Fig.ARMOUR_TOUGHNESS && ModularBake.fitting(role).equals("pauldron"))
+                        || (fig == Fig.DURABILITY && "poleyn boss hard_liner lamp_bracket battery_fitting".contains(ModularBake.fitting(role)))
                         || (fig == Fig.CAPACITY && (role.name().equals("rim") || role.name().equals("strap")));
                 case HARDNESS_OFF, EDGE_TOUGHNESS_OFF, DIG_SPEED_OFF -> p.role().equals("J");
                 case HARDNESS_THIRD, EDGE_TOUGHNESS_THIRD, DIG_SPEED_THIRD -> p.role().equals("K");
                 case DURABILITY_B -> p.role().equals("J");
                 case DURABILITY_C -> p.role().equals("K");
                 case ARMOUR -> type.family() == ModularType.Family.GLOVE ? p.role().equals(ModularGlove.PLATE) || role.name().equals("cuff") || role.name().equals("lining")
-                        : wearing || role.name().equals("underlayer") || role.name().equals("battery_bay") || role.name().equals("pane");
-                case PIERCE_RESIST -> p.role().equals(type.wearRole()) || role.name().equals("collar") || role.name().equals("pane");
+                        : wearing || role.name().equals("underlayer") || role.name().equals("battery_bay") || role.name().equals("pane")
+                        || role.params().getOrDefault("armour_share", 0f) > 0f;
+                case PIERCE_RESIST -> p.role().equals(type.wearRole()) || ModularBake.fitting(role).equals("collar") || role.name().equals("pane");
                 case FIRE_CONDUCT -> p.role().equals(type.wearRole()) || role.name().equals("fire_patch");
                 case SEAL, REACTOR -> p.role().equals(type.wearRole());
-                case KNOCKBACK_RESISTANCE -> p.role().equals(type.wearRole()) || role.name().equals("spurs") || role.name().equals("hobnails");
+                case KNOCKBACK_RESISTANCE -> p.role().equals(type.wearRole()) || role.name().equals("spurs") || ModularBake.fitting(role).equals("hobnails");
                 case CORROSION -> p.role().equals(type.wearRole());
                 case REACH -> role.rod();
                 case DAMAGE, DIG_SPEED -> wearing || p.equals(heaviest(design, type, materials));

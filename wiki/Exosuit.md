@@ -74,6 +74,40 @@ An optional **accent** on any of the four frames is a [Trim Plate](Trim_Plate.md
 
 The Plated frames are drawn as a grey vented helmet with a wide visor and a mouth grille, a bulging chest plate, round shoulder pads, bare arms, a belt, trousers in the plate color with big round knee pads in the accent color, and tall boots with two strap plates on the shin. The arms are not armored; the suit's color shows through there.
 
+### Suit addons
+
+Every exo piece takes optional addon parts at the Blueprint Table, on any frame. An addon is drawn on the worn suit in its own material's color. An addon that repeats a shape the frame variant already draws is not drawn a second time. Most give a small armor share or only add weight; the rest add a fitting's effect (see [Armor](Armor.md#fittings)).
+
+Six addons are shaped parts, made at the part bench from plate, sheet or ingot stock:
+
+| Part | Piece | Variants |
+| --- | --- | --- |
+| **Exo Faceplate** | helm | jaw, brow |
+| **Exo Crest** | helm | one ridge with a **height** axis (20 to 100 mm) |
+| **Exo Pauldron** | chest | round, winged, slab |
+| **Exo Bracer** | chest | round, finned, ribbed, block |
+| **Exo Belt** | chest, legs | plain, wide, buckled |
+| **Exo Toe Cap** | boots | round, blunt, spike |
+
+The crest's height band (low, mid, tall) picks the crest's look; a taller crest weighs more. A bracer worn with its Curios visibility on hides the chest's drawn bracer. The belt also takes leather or cloth.
+
+| Piece | Addon | What it gives |
+| --- | --- | --- |
+| Helm | Ear pods, crown vents, grille, crest | Weight only. |
+| Helm | Cheek plates, brow band, faceplate | A small armor share. |
+| Helm | Chin guard | Works as a collar: a harder metal adds pierce resistance. |
+| Helm | Side lamp (lens, gem or glass pane) | Glows while the suit is powered. |
+| Chest | Pauldron | Works as a pauldron: a tougher metal adds armor toughness. |
+| Chest | Bracer, spine plate | A small armor share. |
+| Chest | Neck ring | Works as a collar. |
+| Chest, legs | Conduit (wire with good electrical conduction), belt | Weight only. |
+| Legs | Knee servo, greaves | Work as a poleyn: a more competent metal raises durability. |
+| Legs | Hip skirt, shin guard | A small armor share. |
+| Boots | Toe cap, sole plate, instep plate | A small armor share. |
+| Boots | Talons | The grip, slip resistance and wall climb of the Talon boots' [Talons](#frame-traits). |
+| Boots | Toe studs | Work as hobnails: a higher-friction metal adds knockback resistance. |
+| Boots | Ankle strap (strong material) | Weight only. |
+
 ## The battery
 
 Open the **Suit diagnostic** screen (key `J`) and use **Fit battery** or **Take battery** to seat or remove a [Battery](Battery.md) from your inventory. The diagnostic shows each piece, the charge, the draw, the suit's mass, each module's loss and the condition. Without a battery, or with it flat, the suit is dead weight and the plate is plain armor.

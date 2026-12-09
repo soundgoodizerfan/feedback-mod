@@ -44,7 +44,13 @@
       ],
       "N": [],
       "O": [],
-      "Q": []
+      "Q": [],
+      "B": ["armour", "mass"],
+      "C": ["armour", "mass"],
+      "D": ["armour", "mass"],
+      "E": ["mass"],
+      "F": ["knockback_resistance", "mass"],
+      "H": ["mass"]
     },
     "addons": {
       "G": [
@@ -501,7 +507,13 @@
       "params": {
         "slot": 4.0
       }
-    }
+    },
+    "B": {"name": "exo_toe_cap", "class": "housing", "forms": ["exo_toe_cap"], "litres": 0.03, "params": {"armour_share": 0.04}, "traits": ["shell_body"], "school": "robotics:1", "part": {"item": "feedback:exo_toe_cap", "cells": 1, "stock": ["plate", "@sheet", "ingot"], "variants": [{"name": "round", "cells": 1}, {"name": "blunt", "cells": 2}, {"name": "spike", "cells": 3}], "base": "round"}},
+    "C": {"name": "sole_plate", "class": "housing", "forms": ["ingot", "plate", "@sheet"], "litres": 0.015, "params": {"armour_share": 0.02}, "traits": ["shell_body"], "school": "robotics:1"},
+    "D": {"name": "instep_plate", "class": "housing", "forms": ["ingot", "plate", "@sheet"], "litres": 0.015, "params": {"armour_share": 0.03}, "traits": ["shell_body"], "school": "robotics:1"},
+    "E": {"name": "talons", "class": "housing", "forms": ["ingot", "plate"], "litres": 0.02, "trait": "talons", "params": {"slip_friction": 0.9, "grip_mult": 0.3, "visibility_mult": 1.15, "climb": 0.12, "wear": 1}, "traits": ["shell_body"], "school": "robotics:1"},
+    "F": {"name": "toe_studs", "class": "housing", "forms": ["nugget", "ingot", "@gem"], "litres": 0.005, "trait": "hobnails", "params": {"grip_mult": 0.3, "visibility_mult": 1.15}, "traits": ["shell_body"], "school": "robotics:1"},
+    "H": {"name": "ankle_strap", "class": "housing", "forms": ["@sheet", "@skin", "plate"], "litres": 0.01, "traits": ["strength>=strong"], "school": "robotics:1"}
   },
   "patterns": [
     [

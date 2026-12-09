@@ -5,7 +5,7 @@
    "description": {
     "identifier": "geometry.feedback.look_tread_r",
     "texture_width": 128,
-    "texture_height": 64
+    "texture_height": 128
    },
    "bones": [
     {
@@ -28,8 +28,8 @@
         1.25
        ],
        "uv": [
-        14,
-        27
+        62,
+        73
        ],
        "tone": 0.8,
        "surface": "metal",
@@ -52,8 +52,8 @@
         1.25
        ],
        "uv": [
-        24,
-        27
+        72,
+        73
        ],
        "tone": 0.8,
        "surface": "metal",
@@ -76,8 +76,8 @@
         1.25
        ],
        "uv": [
-        34,
-        27
+        82,
+        73
        ],
        "tone": 0.8,
        "surface": "metal",
