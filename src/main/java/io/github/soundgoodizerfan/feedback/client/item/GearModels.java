@@ -246,8 +246,9 @@ public final class GearModels {
                         casing = 0xFF000000 | MaterialColors.of(mp);
                     else if (mr.name().startsWith("module_") && !GearGeo.looks(slotName, mr.name(), false).isEmpty()) {
                         mech = mr.name();
-                        if (!mp.variant().isEmpty())
-                            keys.add(mech + "." + mp.variant());
+                        String shape = mp.variant().isEmpty() ? mr.part().map(ModularType.Shaping::base).orElse("") : mp.variant();
+                        if (!shape.isEmpty())
+                            keys.add(mech + "." + shape);
                     } else if (!mr.name().equals("wiring"))
                         keys.add("." + mr.name());
                 }

@@ -55,7 +55,8 @@ public final class BuildNames {
                 if (band != null)
                     facts.put(a.getKey(), band.name());
             }
-            facts.put("variant", plate.variant());
+            // a plate made in its base shape records no variant: it reads as the base (a sleek helm frame is sleek)
+            facts.put("variant", plate.variant().isEmpty() ? role.part().map(ModularType.Shaping::base).orElse("") : plate.variant());
             // A slot filled with another material than the part's own reads as a fitted layer (a bone back on a limb).
             plate.measures().slots().keySet().forEach(n -> facts.put(n, FITTED));
             if (role.striker())
