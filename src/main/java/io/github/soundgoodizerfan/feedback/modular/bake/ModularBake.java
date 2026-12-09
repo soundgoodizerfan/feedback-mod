@@ -110,6 +110,14 @@ public final class ModularBake {
                 (float) Math.sqrt(h * strength(body)), zone.wear() + (competence(edge) - zone.wear()) * share);
     }
 
+    /** The armour fittings a role's own metal works as, named by their trait wherever a role of another name carries one (an exo chin guard is a collar). */
+    private static final java.util.Set<String> FITTINGS = java.util.Set.of("collar", "pauldron", "poleyn", "hobnails");
+
+    /** Which armour fitting a role is: the fitting its trait names (an exo addon), else its own name (an analog collar, a battery bay). */
+    public static String fitting(ModularType.Role role) {
+        return FITTINGS.contains(role.trait()) ? role.trait() : role.name();
+    }
+
     /** The edge competence of a material: how hard it is and how well it holds that hardness. */
     public static float competence(Material m) {
         return (float) Math.sqrt(m.hardness().value() * strength(m));
@@ -1116,7 +1124,13 @@ public final class ModularBake {
                     ModularType.Role r = type.roles().get(p.role());
                     Material pm = by.get(p.role());
                     total += mass(r, p, pm);
-                    switch (r.name()) {
+                    // an exo plate addon (a faceplate, greaves, a toe cap) is armour over the frame, by its competence and its role's share
+                    float plateShare = r.params().getOrDefault("armour_share", 0f);
+                    if (plateShare > 0f) {
+                        float c = competence(pm);
+                        points += type.armourMax() * plateShare * c / (c + ModularTuning.ARMOUR_HALF_COMPETENCE);
+                    }
+                    switch (fitting(r)) {
                         case "underlayer" -> {
                             // A foam gives under a blow and absorbs it: its crush energy pads as well as a harder lining's competence would.
                             float c = Math.max(competence(pm), pm.mechanical().crushEnergy().map(e -> e / ModularTuning.CRUSH_ENERGY_PER_COMPETENCE).orElse(0f));

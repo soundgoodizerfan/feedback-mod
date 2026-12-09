@@ -620,6 +620,42 @@
    ],
    "filter": [
     "look_filter_head"
+   ],
+   "ear_pods": [
+    "add_ear_pods"
+   ],
+   "chin_guard": [
+    "add_chin_guard"
+   ],
+   "crown_vents": [
+    "add_crown_vents"
+   ],
+   "cheek_plates": [
+    "add_cheek_plates"
+   ],
+   "exo_faceplate.jaw": [
+    "add_exo_faceplate_jaw"
+   ],
+   "exo_faceplate.brow": [
+    "add_exo_faceplate_brow"
+   ],
+   "brow_band": [
+    "add_brow_band"
+   ],
+   "side_lamp": [
+    "add_side_lamp"
+   ],
+   "grille": [
+    "add_grille"
+   ],
+   "exo_crest.low": [
+    "add_exo_crest_low"
+   ],
+   "exo_crest.mid": [
+    "add_exo_crest_mid"
+   ],
+   "exo_crest.tall": [
+    "add_exo_crest_tall"
    ]
   },
   "chest": {
@@ -668,6 +704,45 @@
    ],
    "battery_bay": [
     "look_battery_bay"
+   ],
+   "exo_pauldron.round": [
+    "add_exo_pauldron_round"
+   ],
+   "exo_pauldron.winged": [
+    "add_exo_pauldron_winged"
+   ],
+   "exo_pauldron.slab": [
+    "add_exo_pauldron_slab"
+   ],
+   "exo_bracer.round": [
+    "add_exo_bracer_round"
+   ],
+   "exo_bracer.finned": [
+    "add_exo_bracer_finned"
+   ],
+   "exo_bracer.ribbed": [
+    "add_exo_bracer_ribbed"
+   ],
+   "exo_bracer.block": [
+    "add_exo_bracer_block"
+   ],
+   "neck_ring": [
+    "add_neck_ring"
+   ],
+   "spine_plate": [
+    "add_spine_plate"
+   ],
+   "conduit": [
+    "add_chest_conduit"
+   ],
+   "exo_belt.plain": [
+    "add_chest_exo_belt_plain"
+   ],
+   "exo_belt.wide": [
+    "add_chest_exo_belt_wide"
+   ],
+   "exo_belt.buckled": [
+    "add_chest_exo_belt_buckled"
    ]
   },
   "legs": {
@@ -693,6 +768,30 @@
    "module_spring": [
     "look_spring_legs_r",
     "look_spring_legs_l"
+   ],
+   "knee_servo": [
+    "add_knee_servo"
+   ],
+   "greaves": [
+    "add_greaves"
+   ],
+   "hip_skirt": [
+    "add_hip_skirt"
+   ],
+   "shin_guard": [
+    "add_shin_guard"
+   ],
+   "conduit": [
+    "add_legs_conduit"
+   ],
+   "exo_belt.plain": [
+    "add_legs_exo_belt_plain"
+   ],
+   "exo_belt.wide": [
+    "add_legs_exo_belt_wide"
+   ],
+   "exo_belt.buckled": [
+    "add_legs_exo_belt_buckled"
    ]
   },
   "feet": {
@@ -715,8 +814,73 @@
    "module_tread": [
     "look_tread_r",
     "look_tread_l"
+   ],
+   "exo_toe_cap.round": [
+    "add_exo_toe_cap_round"
+   ],
+   "exo_toe_cap.blunt": [
+    "add_exo_toe_cap_blunt"
+   ],
+   "exo_toe_cap.spike": [
+    "add_exo_toe_cap_spike"
+   ],
+   "sole_plate": [
+    "add_sole_plate"
+   ],
+   "instep_plate": [
+    "add_instep_plate"
+   ],
+   "talons": [
+    "add_talons"
+   ],
+   "toe_studs": [
+    "add_toe_studs"
+   ],
+   "ankle_strap": [
+    "add_ankle_strap"
    ]
   }
+ },
+ "hidden_by": {
+  "add_ear_pods": "exo_sleek_ears",
+  "add_chin_guard": "exo_visor_chin",
+  "add_crown_vents": "exo_visor_vents",
+  "add_cheek_plates": "exo_angular_cheeks",
+  "add_exo_faceplate_jaw": "exo_angular_face",
+  "add_exo_faceplate_brow": "exo_angular_face",
+  "add_brow_band": "exo_skull_visor",
+  "add_side_lamp": "exo_titan_eyes",
+  "add_grille": "exo_titan_grille",
+  "add_exo_pauldron_round": "exo_plated_pauldron_r",
+  "add_exo_pauldron_winged": "exo_angular_shoulder_r",
+  "add_exo_pauldron_slab": "exo_titan_pauldron_r",
+  "add_exo_bracer_round": "exo_reactor_vambrace_r",
+  "add_exo_bracer_finned": "exo_angular_vambrace_r",
+  "add_exo_bracer_ribbed": "exo_hard_vambrace_r",
+  "add_exo_bracer_block": "exo_titan_vambrace_r",
+  "add_neck_ring": "exo_hard_neck",
+  "add_spine_plate": "exo_titan_back",
+  "add_chest_conduit": "exo_harness_wires",
+  "add_chest_exo_belt_plain": "exo_plated_belt",
+  "add_chest_exo_belt_wide": "exo_stomp_belt",
+  "add_chest_exo_belt_buckled": "exo_titan_belt",
+  "add_knee_servo": "exo_sleek_servo_r",
+  "add_greaves": "exo_plated_greave_r",
+  "add_hip_skirt": "exo_angular_skirt_r",
+  "add_shin_guard": "exo_angular_skirt_r",
+  "add_legs_conduit": "exo_strut_wire_r",
+  "add_legs_exo_belt_plain": "exo_sleek_belt",
+  "add_legs_exo_belt_wide": "exo_stomp_belt",
+  "add_legs_exo_belt_buckled": "exo_titan_belt",
+  "add_exo_toe_cap_round": "exo_sleek_toe_r",
+  "add_exo_toe_cap_blunt": "exo_plated_toe_r",
+  "add_exo_toe_cap_spike": "exo_angular_toe_r",
+  "add_sole_plate": "exo_sleek_toe_r",
+  "add_instep_plate": "exo_plated_toe_r",
+  "add_talons": "exo_talon_toes_r",
+  "add_toe_studs": "exo_titan_boot_r",
+  "add_ankle_strap": "exo_titan_boot_r",
+  "add_exo_crest_mid": "exo_angular_crest"
  },
  "glow": {
   "look_optic_lens": {
@@ -762,6 +926,10 @@
   "look_mask_2": {
    "when": "cloak",
    "tint": "#B48CFF"
+  },
+  "add_side_lamp": {
+   "when": "powered",
+   "tint": "#FFD27A"
   }
  },
  "shells": {

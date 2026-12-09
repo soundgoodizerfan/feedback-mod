@@ -1,0 +1,47 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.add_legs_exo_belt_plain",
+    "texture_width": 128,
+    "texture_height": 128
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.0,
+        12.375,
+        -3.125
+       ],
+       "size": [
+        10.0,
+        1.25,
+        6.25
+       ],
+       "uv": [
+        40,
+        40
+       ],
+       "tone": 0.72,
+       "hand": "x_exo_sleek_belt_0",
+       "texels": [
+        8,
+        1,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

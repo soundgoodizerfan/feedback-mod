@@ -1,0 +1,81 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.add_exo_bracer_round",
+    "texture_width": 128,
+    "texture_height": 128
+   },
+   "bones": [
+    {
+     "name": "right_arm",
+     "pivot": [
+      -5,
+      22,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8.5,
+        13.875,
+        -2.5
+       ],
+       "size": [
+        5.0,
+        3.75,
+        5.0
+       ],
+       "uv": [
+        0,
+        40
+       ],
+       "surface": "plate",
+       "hand": "x_exo_reactor_vambrace_r_0",
+       "texels": [
+        4,
+        3,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "name": "left_arm",
+     "pivot": [
+      5,
+      22,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        3.5,
+        13.875,
+        -2.5
+       ],
+       "size": [
+        5.0,
+        3.75,
+        5.0
+       ],
+       "uv": [
+        0,
+        40
+       ],
+       "surface": "plate",
+       "hand": "x_exo_reactor_vambrace_r_0",
+       "mirror": true,
+       "texels": [
+        4,
+        3,
+        4
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

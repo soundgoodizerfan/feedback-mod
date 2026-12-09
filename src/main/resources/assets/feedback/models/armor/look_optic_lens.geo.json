@@ -5,7 +5,7 @@
    "description": {
     "identifier": "geometry.feedback.look_optic_lens",
     "texture_width": 128,
-    "texture_height": 64
+    "texture_height": 128
    },
    "bones": [
     {
@@ -28,8 +28,8 @@
         1.25
        ],
        "uv": [
-        20,
-        24
+        0,
+        70
        ],
        "surface": "glass",
        "hand": "x_look_optic_lens_0",

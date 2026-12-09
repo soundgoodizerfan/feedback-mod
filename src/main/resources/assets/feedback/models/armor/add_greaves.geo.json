@@ -1,0 +1,85 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.add_greaves",
+    "texture_width": 128,
+    "texture_height": 128
+   },
+   "bones": [
+    {
+     "name": "right_leg",
+     "pivot": [
+      -1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4.4,
+        3.5,
+        -3.825
+       ],
+       "size": [
+        5.0,
+        5.0,
+        1.25
+       ],
+       "uv": [
+        20,
+        53
+       ],
+       "tone": 1.08,
+       "accent": "all",
+       "surface": "plate",
+       "hand": "x_exo_plated_greave_r_0",
+       "texels": [
+        4,
+        4,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "left_leg",
+     "pivot": [
+      1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.6,
+        3.5,
+        -3.825
+       ],
+       "size": [
+        5.0,
+        5.0,
+        1.25
+       ],
+       "uv": [
+        20,
+        53
+       ],
+       "tone": 1.08,
+       "accent": "all",
+       "surface": "plate",
+       "hand": "x_exo_plated_greave_r_0",
+       "mirror": true,
+       "texels": [
+        4,
+        4,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

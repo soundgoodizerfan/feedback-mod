@@ -97,6 +97,7 @@ public final class GearGeo {
     private static Map<String, Map<String, List<String>>> roles = Map.of();
     private static Map<String, Map<String, List<String>>> looks = Map.of();
     private static Map<String, Glow> glow = Map.of();
+    private static Map<String, String> hiddenBy = Map.of();
     private static List<Rule> rules = List.of();
     private static Map<String, String> sheets = Map.of();
     private static Map<String, List<String>> bare = Map.of();
@@ -157,6 +158,14 @@ public final class GearGeo {
     /** How a worn look glows, or null for one that does not. */
     static Glow glow(String extra) {
         return glow.get(extra);
+    }
+
+    /**
+     * The variant extra an addon's look was cut from, or null: while the piece already draws that extra (the frame the addon was cut
+     * from), the addon's copy of the same cubes is not drawn.
+     */
+    static String hiddenBy(String look) {
+        return hiddenBy.get(look);
     }
 
     /** The extras a fitted role of this slot adds, drawn in that role's material colour; empty if the role draws nothing. */
@@ -361,6 +370,11 @@ public final class GearGeo {
                 lit.put(e.getKey(), new Glow(when.equals("powered") ? null : io.github.soundgoodizerfan.feedback.suit.Ability.valueOf(when.toUpperCase(java.util.Locale.ROOT)), 0xFF000000 | Integer.parseInt(o.get("tint").getAsString().substring(1), 16)));
             }
         glow = lit;
+        Map<String, String> hiding = new HashMap<>();
+        if (json.has("hidden_by"))
+            for (var e : json.getAsJsonObject("hidden_by").entrySet())
+                hiding.put(e.getKey(), e.getValue().getAsString());
+        hiddenBy = hiding;
         Map<String, String> own = new HashMap<>();
         for (var e : json.getAsJsonObject("sheets").entrySet())
             own.put(e.getKey(), e.getValue().getAsString());

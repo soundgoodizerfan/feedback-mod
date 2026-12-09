@@ -43,7 +43,16 @@
         "armour",
         "pierce_resist",
         "mass"
-      ]
+      ],
+      "B": ["mass"],
+      "C": ["pierce_resist", "mass"],
+      "D": ["mass"],
+      "E": ["armour", "mass"],
+      "H": ["armour", "mass"],
+      "I": ["armour", "mass"],
+      "J": ["mass"],
+      "K": ["mass"],
+      "R": ["mass"]
     },
     "addons": {
       "G": [
@@ -506,7 +515,16 @@
       ],
       "litres": 0.01,
       "layer": 2
-    }
+    },
+    "B": {"name": "ear_pods", "class": "housing", "forms": ["ingot", "plate", "@sheet"], "litres": 0.01, "traits": ["shell_body"], "school": "robotics:1"},
+    "C": {"name": "chin_guard", "class": "housing", "forms": ["ingot", "plate", "@sheet"], "litres": 0.015, "trait": "collar", "params": {"stiff_share": 0.5, "flex_share": 0.2}, "traits": ["shell_body"], "school": "robotics:1"},
+    "D": {"name": "crown_vents", "class": "housing", "forms": ["ingot", "plate", "@sheet"], "litres": 0.01, "traits": ["shell_body"], "school": "robotics:1"},
+    "E": {"name": "cheek_plates", "class": "housing", "forms": ["ingot", "plate", "@sheet"], "litres": 0.02, "params": {"armour_share": 0.04}, "traits": ["shell_body"], "school": "robotics:1"},
+    "H": {"name": "exo_faceplate", "class": "housing", "forms": ["exo_faceplate"], "litres": 0.03, "params": {"armour_share": 0.06}, "traits": ["shell_body"], "school": "robotics:1", "part": {"item": "feedback:exo_faceplate", "cells": 2, "stock": ["plate", "@sheet", "ingot"], "variants": [{"name": "jaw", "cells": 2}, {"name": "brow", "cells": 1}], "base": "jaw"}},
+    "I": {"name": "brow_band", "class": "housing", "forms": ["ingot", "plate", "@sheet"], "litres": 0.01, "params": {"armour_share": 0.03}, "traits": ["shell_body"], "school": "robotics:1"},
+    "J": {"name": "side_lamp", "class": "housing", "forms": ["lens", "@gem", "pane"], "litres": 0.005, "traits": ["transparent"], "school": "robotics:1"},
+    "K": {"name": "grille", "class": "housing", "forms": ["plate", "ingot", "wire"], "litres": 0.01, "traits": ["shell_body"], "school": "robotics:1"},
+    "R": {"name": "exo_crest", "class": "housing", "forms": ["exo_crest"], "litres": 0.02, "traits": ["shell_body"], "school": "robotics:1", "part": {"item": "feedback:exo_crest", "cells": 1, "stock": ["plate", "@sheet", "ingot"], "variants": [{"name": "ridge", "cells": 1}], "base": "ridge"}, "axes": {"height": {"min": 20, "max": 100, "unit": "mm", "default": 50, "step": 10, "scales": true, "bands": [{"name": "low", "max": 40}, {"name": "mid", "max": 70}, {"name": "tall"}]}}}
   },
   "patterns": [
     [

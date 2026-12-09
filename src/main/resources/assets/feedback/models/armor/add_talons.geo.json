@@ -1,0 +1,336 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.add_talons",
+    "texture_width": 128,
+    "texture_height": 128
+   },
+   "bones": [
+    {
+     "name": "right_leg",
+     "pivot": [
+      -1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4.825,
+        -0.5,
+        -6.875
+       ],
+       "size": [
+        1.25,
+        1.25,
+        3.75
+       ],
+       "uv": [
+        96,
+        58
+       ],
+       "tone": 1.05,
+       "accent": "all",
+       "surface": "plate",
+       "hand": "x_exo_talon_toes_r_0",
+       "texels": [
+        1,
+        1,
+        3
+       ]
+      },
+      {
+       "origin": [
+        -3.175,
+        -0.5,
+        -7.0
+       ],
+       "size": [
+        1.25,
+        1.25,
+        3.75
+       ],
+       "uv": [
+        104,
+        58
+       ],
+       "tone": 1.1,
+       "accent": "all",
+       "surface": "plate",
+       "hand": "x_exo_talon_toes_r_1",
+       "texels": [
+        1,
+        1,
+        3
+       ]
+      },
+      {
+       "origin": [
+        -1.675,
+        -0.5,
+        -6.875
+       ],
+       "size": [
+        1.25,
+        1.25,
+        3.75
+       ],
+       "uv": [
+        112,
+        58
+       ],
+       "tone": 1.05,
+       "accent": "all",
+       "surface": "plate",
+       "hand": "x_exo_talon_toes_r_2",
+       "texels": [
+        1,
+        1,
+        3
+       ]
+      },
+      {
+       "origin": [
+        -4.425,
+        -0.5,
+        -3.75
+       ],
+       "size": [
+        3.75,
+        1,
+        5.0
+       ],
+       "uv": [
+        80,
+        47
+       ],
+       "tone": 0.7,
+       "surface": "plate",
+       "hand": "x_exo_talon_toes_r_3",
+       "texels": [
+        3,
+        1,
+        4
+       ]
+      },
+      {
+       "origin": [
+        -3.375,
+        0.0,
+        3
+       ],
+       "size": [
+        1.25,
+        5.0,
+        1
+       ],
+       "uv": [
+        80,
+        53
+       ],
+       "tone": 0.95,
+       "accent": "rim",
+       "surface": "plate",
+       "hand": "x_exo_talon_toes_r_4",
+       "texels": [
+        1,
+        4,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -4.3,
+        1.0,
+        -2.6
+       ],
+       "size": [
+        0.5,
+        5.0,
+        0.5
+       ],
+       "uv": [
+        84,
+        53
+       ],
+       "accent": "all",
+       "surface": "plate",
+       "hand": "x_exo_talon_toes_r_5",
+       "texels": [
+        1,
+        4,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "left_leg",
+     "pivot": [
+      1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        3.575,
+        -0.5,
+        -6.875
+       ],
+       "size": [
+        1.25,
+        1.25,
+        3.75
+       ],
+       "uv": [
+        96,
+        58
+       ],
+       "tone": 1.05,
+       "accent": "all",
+       "surface": "plate",
+       "hand": "x_exo_talon_toes_r_0",
+       "mirror": true,
+       "texels": [
+        1,
+        1,
+        3
+       ]
+      },
+      {
+       "origin": [
+        1.925,
+        -0.5,
+        -7.0
+       ],
+       "size": [
+        1.25,
+        1.25,
+        3.75
+       ],
+       "uv": [
+        104,
+        58
+       ],
+       "tone": 1.1,
+       "accent": "all",
+       "surface": "plate",
+       "hand": "x_exo_talon_toes_r_1",
+       "mirror": true,
+       "texels": [
+        1,
+        1,
+        3
+       ]
+      },
+      {
+       "origin": [
+        0.425,
+        -0.5,
+        -6.875
+       ],
+       "size": [
+        1.25,
+        1.25,
+        3.75
+       ],
+       "uv": [
+        112,
+        58
+       ],
+       "tone": 1.05,
+       "accent": "all",
+       "surface": "plate",
+       "hand": "x_exo_talon_toes_r_2",
+       "mirror": true,
+       "texels": [
+        1,
+        1,
+        3
+       ]
+      },
+      {
+       "origin": [
+        0.675,
+        -0.5,
+        -3.75
+       ],
+       "size": [
+        3.75,
+        1,
+        5.0
+       ],
+       "uv": [
+        80,
+        47
+       ],
+       "tone": 0.7,
+       "surface": "plate",
+       "hand": "x_exo_talon_toes_r_3",
+       "mirror": true,
+       "texels": [
+        3,
+        1,
+        4
+       ]
+      },
+      {
+       "origin": [
+        2.125,
+        0.0,
+        3
+       ],
+       "size": [
+        1.25,
+        5.0,
+        1
+       ],
+       "uv": [
+        80,
+        53
+       ],
+       "tone": 0.95,
+       "accent": "rim",
+       "surface": "plate",
+       "hand": "x_exo_talon_toes_r_4",
+       "mirror": true,
+       "texels": [
+        1,
+        4,
+        1
+       ]
+      },
+      {
+       "origin": [
+        3.8,
+        1.0,
+        -2.6
+       ],
+       "size": [
+        0.5,
+        5.0,
+        0.5
+       ],
+       "uv": [
+        84,
+        53
+       ],
+       "accent": "all",
+       "surface": "plate",
+       "hand": "x_exo_talon_toes_r_5",
+       "mirror": true,
+       "texels": [
+        1,
+        4,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

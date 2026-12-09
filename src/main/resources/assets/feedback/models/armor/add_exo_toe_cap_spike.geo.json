@@ -1,0 +1,154 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.add_exo_toe_cap_spike",
+    "texture_width": 128,
+    "texture_height": 128
+   },
+   "bones": [
+    {
+     "name": "right_leg",
+     "pivot": [
+      -1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4.425,
+        1,
+        -5.5
+       ],
+       "size": [
+        3.75,
+        1,
+        2.5
+       ],
+       "uv": [
+        42,
+        66
+       ],
+       "tone": 1.12,
+       "accent": "rim",
+       "surface": "plate",
+       "hand": "x_exo_angular_toe_r_0",
+       "pivot": [
+        -2.55,
+        1.5,
+        -3
+       ],
+       "rotation": [
+        22,
+        0,
+        0
+       ],
+       "texels": [
+        3,
+        1,
+        2
+       ]
+      },
+      {
+       "origin": [
+        -4.425,
+        -0.375,
+        -4.125
+       ],
+       "size": [
+        3.75,
+        1.25,
+        1.25
+       ],
+       "uv": [
+        92,
+        73
+       ],
+       "tone": 0.9,
+       "surface": "plate",
+       "hand": "x_exo_angular_toe_r_1",
+       "texels": [
+        3,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "left_leg",
+     "pivot": [
+      1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        0.675,
+        1,
+        -5.5
+       ],
+       "size": [
+        3.75,
+        1,
+        2.5
+       ],
+       "uv": [
+        42,
+        66
+       ],
+       "tone": 1.12,
+       "accent": "rim",
+       "surface": "plate",
+       "hand": "x_exo_angular_toe_r_0",
+       "pivot": [
+        2.55,
+        1.5,
+        -3
+       ],
+       "rotation": [
+        22,
+        0,
+        0
+       ],
+       "mirror": true,
+       "texels": [
+        3,
+        1,
+        2
+       ]
+      },
+      {
+       "origin": [
+        0.675,
+        -0.375,
+        -4.125
+       ],
+       "size": [
+        3.75,
+        1.25,
+        1.25
+       ],
+       "uv": [
+        92,
+        73
+       ],
+       "tone": 0.9,
+       "surface": "plate",
+       "hand": "x_exo_angular_toe_r_1",
+       "mirror": true,
+       "texels": [
+        3,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

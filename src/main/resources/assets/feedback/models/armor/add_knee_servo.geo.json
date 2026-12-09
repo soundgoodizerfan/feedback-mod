@@ -1,0 +1,181 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.add_knee_servo",
+    "texture_width": 128,
+    "texture_height": 128
+   },
+   "bones": [
+    {
+     "name": "right_leg",
+     "pivot": [
+      -1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4.975,
+        6.5,
+        -3.125
+       ],
+       "size": [
+        1.25,
+        5.0,
+        6.25
+       ],
+       "uv": [
+        94,
+        13
+       ],
+       "tone": 0.9,
+       "surface": "plate",
+       "hand": "x_exo_sleek_servo_r_0",
+       "texels": [
+        1,
+        4,
+        5
+       ]
+      },
+      {
+       "origin": [
+        -4.075,
+        3.625,
+        -3.5
+       ],
+       "size": [
+        3.75,
+        3.75,
+        1.1
+       ],
+       "uv": [
+        96,
+        62
+       ],
+       "tone": 1.1,
+       "surface": "plate",
+       "hand": "x_exo_sleek_servo_r_1",
+       "texels": [
+        3,
+        3,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -4.9,
+        1.125,
+        -2.5
+       ],
+       "size": [
+        1.2,
+        3.75,
+        5.0
+       ],
+       "uv": [
+        30,
+        40
+       ],
+       "tone": 0.9,
+       "surface": "plate",
+       "hand": "x_exo_sleek_servo_r_2",
+       "texels": [
+        1,
+        3,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "name": "left_leg",
+     "pivot": [
+      1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        3.725,
+        6.5,
+        -3.125
+       ],
+       "size": [
+        1.25,
+        5.0,
+        6.25
+       ],
+       "uv": [
+        94,
+        13
+       ],
+       "tone": 0.9,
+       "surface": "plate",
+       "hand": "x_exo_sleek_servo_r_0",
+       "mirror": true,
+       "texels": [
+        1,
+        4,
+        5
+       ]
+      },
+      {
+       "origin": [
+        0.325,
+        3.625,
+        -3.5
+       ],
+       "size": [
+        3.75,
+        3.75,
+        1.1
+       ],
+       "uv": [
+        96,
+        62
+       ],
+       "tone": 1.1,
+       "surface": "plate",
+       "hand": "x_exo_sleek_servo_r_1",
+       "mirror": true,
+       "texels": [
+        3,
+        3,
+        1
+       ]
+      },
+      {
+       "origin": [
+        3.7,
+        1.125,
+        -2.5
+       ],
+       "size": [
+        1.2,
+        3.75,
+        5.0
+       ],
+       "uv": [
+        30,
+        40
+       ],
+       "tone": 0.9,
+       "surface": "plate",
+       "hand": "x_exo_sleek_servo_r_2",
+       "mirror": true,
+       "texels": [
+        1,
+        3,
+        4
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

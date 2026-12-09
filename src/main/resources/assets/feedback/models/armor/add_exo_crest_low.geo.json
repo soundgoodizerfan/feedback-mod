@@ -1,0 +1,73 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.add_exo_crest_low",
+    "texture_width": 128,
+    "texture_height": 128
+   },
+   "bones": [
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.625,
+        31.625,
+        -5.0
+       ],
+       "size": [
+        1.25,
+        2.5,
+        10.0
+       ],
+       "uv": [
+        108,
+        0
+       ],
+       "tone": 1.12,
+       "accent": "rim",
+       "surface": "plate",
+       "hand": "x_add_exo_crest_low_0",
+       "texels": [
+        1,
+        2,
+        8
+       ]
+      },
+      {
+       "origin": [
+        -0.625,
+        31.125,
+        -5.875
+       ],
+       "size": [
+        1.25,
+        1.25,
+        1.25
+       ],
+       "uv": [
+        26,
+        75
+       ],
+       "tone": 1.05,
+       "surface": "plate",
+       "hand": "x_exo_angular_crest_1",
+       "texels": [
+        1,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

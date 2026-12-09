@@ -5,7 +5,7 @@
    "description": {
     "identifier": "geometry.feedback.look_filter_chest",
     "texture_width": 128,
-    "texture_height": 64
+    "texture_height": 128
    },
    "bones": [
     {
@@ -28,8 +28,8 @@
         1.25
        ],
        "uv": [
-        70,
-        20
+        6,
+        66
        ],
        "surface": "metal",
        "hand": "x_look_filter_chest_0",

@@ -1,0 +1,72 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.add_exo_faceplate_jaw",
+    "texture_width": 128,
+    "texture_height": 128
+   },
+   "bones": [
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4.375,
+        23.875,
+        -5.2
+       ],
+       "size": [
+        8.75,
+        3.75,
+        1.2
+       ],
+       "uv": [
+        88,
+        53
+       ],
+       "tone": 0.98,
+       "accent": "hem",
+       "surface": "plate",
+       "hand": "x_exo_angular_face_0",
+       "texels": [
+        7,
+        3,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -1.875,
+        22.25,
+        -6.05
+       ],
+       "size": [
+        3.75,
+        2.5,
+        2.5
+       ],
+       "uv": [
+        86,
+        58
+       ],
+       "surface": "plate",
+       "hand": "x_exo_angular_face_2",
+       "texels": [
+        3,
+        2,
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -39,7 +39,13 @@
       ],
       "N": [],
       "O": [],
-      "Q": []
+      "Q": [],
+      "B": ["durability", "mass"],
+      "C": ["durability", "mass"],
+      "D": ["armour", "mass"],
+      "E": ["armour", "mass"],
+      "F": ["mass"],
+      "H": ["mass"]
     },
     "addons": {
       "G": [
@@ -451,7 +457,13 @@
       "params": {
         "slot": 4.0
       }
-    }
+    },
+    "B": {"name": "knee_servo", "class": "housing", "forms": ["ingot", "plate", "@sheet"], "litres": 0.02, "trait": "poleyn", "params": {"fall_mult": 0.75, "stagger_mult": 0.5}, "traits": ["shell_body"], "school": "robotics:1"},
+    "C": {"name": "greaves", "class": "housing", "forms": ["ingot", "plate", "@sheet"], "litres": 0.02, "trait": "poleyn", "params": {"fall_mult": 0.75, "stagger_mult": 0.5}, "traits": ["shell_body"], "school": "robotics:1"},
+    "D": {"name": "hip_skirt", "class": "housing", "forms": ["ingot", "plate", "@sheet"], "litres": 0.02, "params": {"armour_share": 0.05}, "traits": ["shell_body"], "school": "robotics:1"},
+    "E": {"name": "shin_guard", "class": "housing", "forms": ["ingot", "plate", "@sheet"], "litres": 0.015, "params": {"armour_share": 0.04}, "traits": ["shell_body"], "school": "robotics:1"},
+    "F": {"name": "conduit", "class": "housing", "forms": ["wire"], "litres": 0.005, "traits": ["electric_conduction>=good"], "school": "robotics:1"},
+    "H": {"name": "exo_belt", "class": "housing", "forms": ["exo_belt"], "litres": 0.02, "traits": ["shell_body"], "school": "robotics:1", "part": {"item": "feedback:exo_belt", "cells": 1, "stock": ["@sheet", "@skin", "plate", "ingot"], "variants": [{"name": "plain", "cells": 1}, {"name": "wide", "cells": 2}, {"name": "buckled", "cells": 3}], "base": "plain"}}
   },
   "patterns": [
     [

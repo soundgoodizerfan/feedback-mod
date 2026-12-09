@@ -5,7 +5,7 @@
    "description": {
     "identifier": "geometry.feedback.look_thruster_chest_2",
     "texture_width": 128,
-    "texture_height": 64
+    "texture_height": 128
    },
    "bones": [
     {
@@ -28,8 +28,8 @@
         1.25
        ],
        "uv": [
-        66,
-        9
+        108,
+        47
        ],
        "surface": "plate",
        "hand": "x_look_thruster_chest_0",
@@ -51,8 +51,8 @@
         2.5
        ],
        "uv": [
-        100,
-        9
+        38,
+        53
        ],
        "tone": 0.85,
        "surface": "metal",
@@ -75,8 +75,8 @@
         2.5
        ],
        "uv": [
-        108,
-        9
+        46,
+        53
        ],
        "tone": 0.85,
        "surface": "metal",
@@ -99,8 +99,8 @@
         3.75
        ],
        "uv": [
-        40,
-        15
+        26,
+        58
        ],
        "tone": 0.75,
        "surface": "metal",
@@ -123,8 +123,8 @@
         3.75
        ],
        "uv": [
-        52,
-        15
+        38,
+        58
        ],
        "tone": 0.75,
        "surface": "metal",

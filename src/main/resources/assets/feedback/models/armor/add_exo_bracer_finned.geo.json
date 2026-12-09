@@ -1,0 +1,134 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.add_exo_bracer_finned",
+    "texture_width": 128,
+    "texture_height": 128
+   },
+   "bones": [
+    {
+     "name": "right_arm",
+     "pivot": [
+      -5,
+      22,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -9.125,
+        14.0,
+        -3.125
+       ],
+       "size": [
+        6.25,
+        5.0,
+        6.25
+       ],
+       "uv": [
+        54,
+        13
+       ],
+       "accent": "hem",
+       "surface": "plate",
+       "hand": "x_exo_angular_vambrace_r_0",
+       "texels": [
+        5,
+        4,
+        5
+       ]
+      },
+      {
+       "origin": [
+        -9.4,
+        15.125,
+        -0.625
+       ],
+       "size": [
+        1,
+        3.75,
+        1.25
+       ],
+       "uv": [
+        30,
+        66
+       ],
+       "tone": 1.15,
+       "accent": "all",
+       "surface": "plate",
+       "hand": "x_exo_angular_vambrace_r_1",
+       "texels": [
+        1,
+        3,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "left_arm",
+     "pivot": [
+      5,
+      22,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        2.875,
+        14.0,
+        -3.125
+       ],
+       "size": [
+        6.25,
+        5.0,
+        6.25
+       ],
+       "uv": [
+        54,
+        13
+       ],
+       "accent": "hem",
+       "surface": "plate",
+       "hand": "x_exo_angular_vambrace_r_0",
+       "mirror": true,
+       "texels": [
+        5,
+        4,
+        5
+       ]
+      },
+      {
+       "origin": [
+        8.4,
+        15.125,
+        -0.625
+       ],
+       "size": [
+        1,
+        3.75,
+        1.25
+       ],
+       "uv": [
+        30,
+        66
+       ],
+       "tone": 1.15,
+       "accent": "all",
+       "surface": "plate",
+       "hand": "x_exo_angular_vambrace_r_1",
+       "mirror": true,
+       "texels": [
+        1,
+        3,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

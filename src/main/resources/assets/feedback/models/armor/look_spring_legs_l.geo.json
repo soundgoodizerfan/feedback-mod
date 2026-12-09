@@ -5,7 +5,7 @@
    "description": {
     "identifier": "geometry.feedback.look_spring_legs_l",
     "texture_width": 128,
-    "texture_height": 64
+    "texture_height": 128
    },
    "bones": [
     {
@@ -28,8 +28,8 @@
         1.25
        ],
        "uv": [
-        60,
-        27
+        8,
+        75
        ],
        "surface": "metal",
        "hand": "x_look_spring_legs_r_0",
@@ -52,8 +52,8 @@
         1.25
        ],
        "uv": [
-        66,
-        27
+        14,
+        75
        ],
        "surface": "metal",
        "hand": "x_look_spring_legs_r_1",
@@ -76,8 +76,8 @@
         1.25
        ],
        "uv": [
-        72,
-        27
+        20,
+        75
        ],
        "surface": "metal",
        "hand": "x_look_spring_legs_r_2",

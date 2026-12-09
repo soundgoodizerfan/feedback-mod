@@ -5,7 +5,7 @@
    "description": {
     "identifier": "geometry.feedback.look_thermal_legs_r",
     "texture_width": 128,
-    "texture_height": 64
+    "texture_height": 128
    },
    "bones": [
     {
@@ -28,8 +28,8 @@
         1.25
        ],
        "uv": [
-        88,
-        20
+        24,
+        66
        ],
        "tone": 0.9,
        "surface": "plate",
@@ -52,8 +52,8 @@
         1.25
        ],
        "uv": [
-        98,
-        20
+        38,
+        66
        ],
        "tone": 1.1,
        "surface": "metal",

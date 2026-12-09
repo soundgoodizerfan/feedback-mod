@@ -5,7 +5,7 @@
    "description": {
     "identifier": "geometry.feedback.look_optic_2",
     "texture_width": 128,
-    "texture_height": 64
+    "texture_height": 128
    },
    "bones": [
     {
@@ -28,8 +28,8 @@
         5.0
        ],
        "uv": [
-        14,
-        9
+        0,
+        47
        ],
        "tone": 0.9,
        "surface": "metal",
@@ -52,8 +52,8 @@
         1.25
        ],
        "uv": [
-        48,
-        20
+        112,
+        62
        ],
        "tone": 1.1,
        "surface": "plate",

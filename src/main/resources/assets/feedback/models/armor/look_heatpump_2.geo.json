@@ -5,7 +5,7 @@
    "description": {
     "identifier": "geometry.feedback.look_heatpump_2",
     "texture_width": 128,
-    "texture_height": 64
+    "texture_height": 128
    },
    "bones": [
     {
@@ -28,8 +28,8 @@
         1.25
        ],
        "uv": [
-        102,
-        0
+        16,
+        40
        ],
        "tone": 0.9,
        "surface": "plate",
@@ -52,8 +52,8 @@
         1.25
        ],
        "uv": [
-        90,
-        24
+        0,
+        73
        ],
        "tone": 1.1,
        "surface": "metal",
@@ -76,8 +76,8 @@
         1.25
        ],
        "uv": [
-        104,
-        24
+        14,
+        73
        ],
        "tone": 1.1,
        "surface": "metal",
@@ -100,8 +100,8 @@
         1.25
        ],
        "uv": [
-        0,
-        27
+        28,
+        73
        ],
        "tone": 1.1,
        "surface": "metal",
@@ -124,8 +124,8 @@
         1.25
        ],
        "uv": [
-        10,
-        0
+        12,
+        23
        ],
        "tone": 0.8,
        "surface": "metal",
@@ -148,8 +148,8 @@
         1.25
        ],
        "uv": [
-        14,
-        0
+        16,
+        23
        ],
        "tone": 0.8,
        "surface": "metal",

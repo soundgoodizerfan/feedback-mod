@@ -5,7 +5,7 @@
    "description": {
     "identifier": "geometry.feedback.look_mount_hip",
     "texture_width": 128,
-    "texture_height": 64
+    "texture_height": 128
    },
    "bones": [
     {
@@ -28,8 +28,8 @@
         2.5
        ],
        "uv": [
-        38,
-        9
+        40,
+        47
        ],
        "tone": 0.8,
        "surface": "plate",

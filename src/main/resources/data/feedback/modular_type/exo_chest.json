@@ -43,7 +43,13 @@
       ],
       "N": [],
       "O": [],
-      "Q": []
+      "Q": [],
+      "C": ["armour_toughness", "mass"],
+      "D": ["armour", "mass"],
+      "E": ["pierce_resist", "mass"],
+      "H": ["armour", "mass"],
+      "I": ["mass"],
+      "J": ["mass"]
     },
     "addons": {
       "G": [
@@ -535,7 +541,13 @@
       },
       "mount": "plate",
       "school": "robotics:1"
-    }
+    },
+    "C": {"name": "exo_pauldron", "class": "housing", "forms": ["exo_pauldron"], "litres": 0.03, "trait": "pauldron", "params": {"overhead_mult": 0.7, "falling_mult": 0.6}, "traits": ["shell_body"], "school": "robotics:1", "part": {"item": "feedback:exo_pauldron", "cells": 2, "stock": ["plate", "@sheet", "ingot"], "variants": [{"name": "round", "cells": 2}, {"name": "winged", "cells": 3}, {"name": "slab", "cells": 4}], "base": "round"}},
+    "D": {"name": "exo_bracer", "class": "housing", "forms": ["exo_bracer"], "litres": 0.03, "params": {"armour_share": 0.05}, "traits": ["shell_body"], "school": "robotics:1", "part": {"item": "feedback:exo_bracer", "cells": 1, "stock": ["plate", "@sheet", "ingot"], "variants": [{"name": "round", "cells": 1}, {"name": "finned", "cells": 2}, {"name": "ribbed", "cells": 3}, {"name": "block", "cells": 4}], "base": "round"}},
+    "E": {"name": "neck_ring", "class": "housing", "forms": ["ingot", "plate", "@sheet"], "litres": 0.02, "trait": "collar", "params": {"stiff_share": 0.5, "flex_share": 0.2}, "traits": ["shell_body"], "school": "robotics:1"},
+    "H": {"name": "spine_plate", "class": "housing", "forms": ["ingot", "plate", "@sheet"], "litres": 0.02, "params": {"armour_share": 0.04}, "traits": ["shell_body"], "school": "robotics:1"},
+    "I": {"name": "conduit", "class": "housing", "forms": ["wire"], "litres": 0.005, "traits": ["electric_conduction>=good"], "school": "robotics:1"},
+    "J": {"name": "exo_belt", "class": "housing", "forms": ["exo_belt"], "litres": 0.02, "traits": ["shell_body"], "school": "robotics:1", "part": {"item": "feedback:exo_belt", "cells": 1, "stock": ["@sheet", "@skin", "plate", "ingot"], "variants": [{"name": "plain", "cells": 1}, {"name": "wide", "cells": 2}, {"name": "buckled", "cells": 3}], "base": "plain"}}
   },
   "patterns": [
     [

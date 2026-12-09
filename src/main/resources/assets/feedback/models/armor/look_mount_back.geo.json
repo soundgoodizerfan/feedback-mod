@@ -5,7 +5,7 @@
    "description": {
     "identifier": "geometry.feedback.look_mount_back",
     "texture_width": 128,
-    "texture_height": 64
+    "texture_height": 128
    },
    "bones": [
     {
@@ -28,8 +28,8 @@
         1.25
        ],
        "uv": [
-        18,
-        0
+        20,
+        23
        ],
        "surface": "metal",
        "hand": "x_look_mount_back_0",
@@ -51,8 +51,8 @@
         1.25
        ],
        "uv": [
-        22,
-        0
+        24,
+        23
        ],
        "surface": "metal",
        "hand": "x_look_mount_back_1",
@@ -74,8 +74,8 @@
         2.5
        ],
        "uv": [
-        16,
-        20
+        56,
+        62
        ],
        "tone": 0.9,
        "surface": "plate",
