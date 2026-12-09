@@ -1,0 +1,49 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.exo_suit_head_full",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -2.58,
+        22.27,
+        -2.58
+       ],
+       "size": [
+        5.16,
+        2.66,
+        5.16
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "tone": 0.8,
+       "surface": "suit",
+       "hand": "x_exo_suit_head_full_0",
+       "grow": 0.08,
+       "texels": [
+        4,
+        2,
+        4
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

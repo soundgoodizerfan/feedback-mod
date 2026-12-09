@@ -485,6 +485,8 @@ public final class ModularTuning {
      * Lining shares only; plate points use {@link #armourShare}.
      */
     public static final float ARMOUR_HALF_COMPETENCE = 1.4f;
+    /** The share of the face an exo helm leaves bare with no view fitted: no armour or pierce there, and the helm cannot seal. */
+    public static final float OPEN_FACE_SHARE = 0.15f;
     /**
      * A plate's share of its piece's top points: no ceiling, a logarithm of competence, so a harder plate always
      * stops more and a doubling of competence is worth the same everywhere. Leather (competence 1) stands at

@@ -1,0 +1,72 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.exo_view_half_eyes",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.75,
+        27.0,
+        -5.7
+       ],
+       "size": [
+        2.5,
+        1.25,
+        0.5
+       ],
+       "uv": [
+        50,
+        9
+       ],
+       "surface": "glass",
+       "hand": "x_exo_view_half_eyes_0",
+       "grow": 0.0,
+       "texels": [
+        2,
+        1,
+        1
+       ]
+      },
+      {
+       "origin": [
+        1.25,
+        27.0,
+        -5.7
+       ],
+       "size": [
+        2.5,
+        1.25,
+        0.5
+       ],
+       "uv": [
+        56,
+        9
+       ],
+       "surface": "glass",
+       "hand": "x_exo_view_half_eyes_1",
+       "grow": 0.0,
+       "texels": [
+        2,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

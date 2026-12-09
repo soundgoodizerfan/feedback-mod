@@ -55,7 +55,7 @@ public final class BuildNames {
                 if (band != null)
                     facts.put(a.getKey(), band.name());
             }
-            // a plate made in its base shape records no variant: it reads as the base (a sleek helm frame is sleek)
+            // a plate made in its base shape records no variant: it reads as the base (a full helm frame is full)
             facts.put("variant", plate.variant().isEmpty() ? role.part().map(ModularType.Shaping::base).orElse("") : plate.variant());
             // A slot filled with another material than the part's own reads as a fitted layer (a bone back on a limb).
             plate.measures().slots().keySet().forEach(n -> facts.put(n, FITTED));
@@ -74,6 +74,9 @@ public final class BuildNames {
             ModularType.Role r = type.roles().get(p.role());
             if (r != null && !p.role().equals(type.wearRole()))
                 facts.put(r.name(), FITTED);
+            // An exo helm's view is named by its shape (eyes, visor), as a pulse gun's seat is below.
+            if (r != null && r.name().equals("view"))
+                facts.put("view", p.variant().isEmpty() ? r.part().map(ModularType.Shaping::base).orElse("") : p.variant());
             // A finished upgrade module held in the piece: each attachment hung on it reads as a fitted role of its own name (module_thruster).
             if (r != null && !p.sub().isEmpty()) {
                 ModularDesign held = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(p.sub());

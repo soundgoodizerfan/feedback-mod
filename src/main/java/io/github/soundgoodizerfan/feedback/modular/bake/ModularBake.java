@@ -1120,6 +1120,8 @@ public final class ModularBake {
                 // What a fitting's own metal adds: a hard collar stops a point, a tough pauldron takes the glancing blow, a poleyn
                 // outlasts the knee's knocks, spurs bite and hobnails grip the ground, a bay's plate is armour over the cells.
                 float pierce = 0, toughAdd = 0, durGain = 0, groundGrip = 0, paneArea = 0, paneHold = 0;
+                ModularType.Role viewRole = null;
+                Part viewPart = null;
                 for (Part p : design.parts()) {
                     ModularType.Role r = type.roles().get(p.role());
                     Material pm = by.get(p.role());
@@ -1141,8 +1143,10 @@ public final class ModularBake {
                             float pad = thick == null ? 1f : (float) Math.pow(r.axis(p, "thickness") / thick.def(), ModularTuning.LINING_THICKNESS_EXPONENT);
                             points += type.armourMax() * ModularTuning.LINING_SHARE * pad * c / (c + ModularTuning.ARMOUR_HALF_COMPETENCE);
                         }
-                        case "pane" -> {
+                        case "view" -> {
                             paneHold = competence(pm) / (competence(pm) + ModularTuning.ARMOUR_HALF_COMPETENCE);
+                            viewRole = r;
+                            viewPart = p;
                         }
                         case "studs" -> pierce += ModularTuning.STUD_PIERCE * io.github.soundgoodizerfan.feedback.modular.trait.Studded.count(r, p);
                         case "battery_bay" -> {
@@ -1166,14 +1170,25 @@ public final class ModularBake {
                 f.put(Fig.SUIT_SLOTS, plateRole.paramOf(plate, "upgrades", 1f));
                 f.put(Fig.DURABILITY, (float) Math.max(1, Math.round(f.get(Fig.DURABILITY) * (1f + durGain))));
                 f.put(Fig.MASS, total);
-                // a pane in the window holds the share of the face it covers as well as its own material does: glass takes the hit softer than the frame
-                // the window's share of the face: the visored frame's own axis, else the share its shape gives (a plate param)
-                paneArea = paneHold == 0f ? 0f : clamp((plateRole.axesFor(plate).containsKey("glass_area") ? plateRole.axis(plate, "glass_area")
-                        : plateRole.paramOf(plate, "glass_area", 0f)) / 100f, 0f, 1f);
+                // a view's glass holds the share of the face it covers as well as its own material does: glass takes the hit softer than the frame.
+                // The share is a dome's own (the fishbowl, a frame param), else the fitted view's shape (the visor's own axis); a helm that
+                // takes a view and has none is open-faced, that share of the face bare, and cannot seal.
+                boolean dome = plateRole.paramOf(plate, "glass_area", 0f) > 0f;
+                boolean takesView = type.roles().values().stream().anyMatch(x -> x.name().equals("view"));
+                if (dome)
+                    paneArea = paneHold == 0f ? 0f : clamp(plateRole.paramOf(plate, "glass_area", 0f) / 100f, 0f, 1f);
+                else if (viewPart != null)
+                    paneArea = clamp((viewRole.axesFor(viewPart).containsKey("glass_area") ? viewRole.axis(viewPart, "glass_area")
+                            : viewRole.paramOf(viewPart, "glass_area", 0f)) / 100f, 0f, 1f);
+                else if (takesView) {
+                    paneArea = ModularTuning.OPEN_FACE_SHARE;
+                    paneHold = 0f;
+                }
+                boolean sealable = dome || viewPart != null || !takesView;
                 float window = 1f - paneArea * (1f - paneHold);
                 points *= window;
                 f.put(Fig.PIERCE_RESIST, clamp(share * cover * window * param(plateRole, plate, "pierce") + pierce, 0f, ModularTuning.PIERCE_RESIST_MAX));
-                f.put(Fig.SEAL, plateRole.paramOf(plate, "seal", 0f));
+                f.put(Fig.SEAL, sealable ? plateRole.paramOf(plate, "seal", 0f) : 0f);
                 f.put(Fig.REACTOR, plateRole.paramOf(plate, "reactor", 0f));
                 respire(f, type, design, by, worn);
                 f.put(Fig.FIRE_CONDUCT, edge.thermal().conductivity().map(c -> c.workPerTickPerTu()).orElse(0f) * plateRole.volume(plate));

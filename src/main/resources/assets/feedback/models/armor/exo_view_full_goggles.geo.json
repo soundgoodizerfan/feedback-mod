@@ -1,0 +1,96 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.exo_view_full_goggles",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.79,
+        26.835,
+        -5.64
+       ],
+       "size": [
+        2.58,
+        2.58,
+        0.68
+       ],
+       "uv": [
+        34,
+        0
+       ],
+       "surface": "glass",
+       "hand": "x_exo_view_full_goggles_0",
+       "grow": 0.04,
+       "texels": [
+        2,
+        2,
+        1
+       ]
+      },
+      {
+       "origin": [
+        1.21,
+        26.835,
+        -5.64
+       ],
+       "size": [
+        2.58,
+        2.58,
+        0.68
+       ],
+       "uv": [
+        40,
+        0
+       ],
+       "surface": "glass",
+       "hand": "x_exo_view_full_goggles_1",
+       "grow": 0.04,
+       "texels": [
+        2,
+        2,
+        1
+       ]
+      },
+      {
+       "origin": [
+        -1.25,
+        27.5,
+        -5.4
+       ],
+       "size": [
+        2.5,
+        1.25,
+        0.4
+       ],
+       "uv": [
+        12,
+        6
+       ],
+       "surface": "glass",
+       "hand": "x_exo_view_full_goggles_2",
+       "grow": 0.0,
+       "texels": [
+        2,
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

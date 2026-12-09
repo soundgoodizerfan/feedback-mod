@@ -19,16 +19,16 @@ A plain armor piece has one upgrade slot. Exosuit frames carry one to four; the 
 
 ## Exosuit frames
 
-Four modular types, **Exo Helm**, **Exo Chest**, **Exo Legs** and **Exo Boots**, are powered frames drawn on the [Blueprint Table](Blueprint_Table.md) like armor and offered only while you hold Robotics Treatise I ([Treatise](Treatise.md)). The drawing takes a **frame** (a Helm, Chest, Legs or Boots Frame, shaped from plate stock) and an **underlayer** lining, which starts as carbon fiber; a frame alone makes no item. The fittings in the table above go on at the Fit tab of the Engineering Table, and each frame variant holds a set number of upgrade slots (in brackets below). An unpowered frame works but is heavy and slow; strength and a battery remove that. Pieces mix freely. The piece takes its name from its frame variant, such as Sleek Exo Helm, or from a set name (see [Set names](#set-names)).
+Four modular types, **Exo Helm**, **Exo Chest**, **Exo Legs** and **Exo Boots**, are powered frames drawn on the [Blueprint Table](Blueprint_Table.md) like armor and offered only while you hold Robotics Treatise I ([Treatise](Treatise.md)). The drawing takes a **frame** (a Helm, Chest, Legs or Boots Frame, shaped from plate stock) and an **underlayer** lining, which starts as carbon fiber; a frame alone makes no item. The fittings in the table above go on at the Fit tab of the Engineering Table, and each frame variant holds a set number of upgrade slots (in brackets below). An unpowered frame works but is heavy and slow; strength and a battery remove that. Pieces mix freely. The piece takes its name from its frame variant, such as Full Exo Helm, or from a set name (see [Set names](#set-names)).
 
 | Slot | Frame variants (upgrade slots) | Sealed variants |
 | --- | --- | --- |
-| Helm | Sleek (2), Visored (1), Angular (1), Skullcap (2), Fishbowl (1), Titan (2) | Visored, Fishbowl |
+| Helm | Full (2), Half (2), Fishbowl (1), Trapezoid (2) | Full, Fishbowl |
 | Chest | Reactor (3), Plated (1), Angular (2), Harness (4), Hardshell (1), Titan (3) | Hardshell |
 | Legs | Sleek (2), Plated (1), Angular (1), Strut (2), Stomper (1), Titan (2) | none |
 | Boots | Sleek (2), Plated (1), Angular (1), Sealed Boot (1), Talon (1), Titan (1) | Sealed Boot |
 
-Plated and Angular variants have a higher armor ceiling. Titan is the heaviest and best armored frame, with the highest armor ceiling of all and no seal; unpowered it is very slow, and a battery and strength are what move it. The Titan frame looks like Fallout-style power armor: a helm with a V brow, goggle lenses, a round respirator, filters, side discs, a lamp and an antenna; a flat chest slab with big round pauldrons, twin tanks on the back and a breathing hose on each side running from the back of the helm over the shoulder to the top of a tank (the trim color with a Trim Plate, otherwise the underlayer color); padding at the elbows and waist. Sleek and Angular helms carry the **Hidden Eyes** trait: an enderman does not take your stare as one. Open frames such as Skullcap, Harness and Strut are light with less protection. Fishbowl has the best seal and no deflection.
+Plated and Angular chest, legs and boots variants have a higher armor ceiling. On the helm, **Full** is the base profile: it seals once a view is fitted and carries the **Hidden Eyes** trait, so an enderman does not take your stare as one. **Half** is light and cannot seal. **Fishbowl** is a sealed glass dome with 1 upgrade slot and no deflection. **Trapezoid** is the heaviest and best armored helm, with armor multiplied by 1.5 and no seal; it looks like Fallout-style power armor, with a V brow, goggle lenses, a round respirator, filters, side discs, a lamp and an antenna. Open chest, legs and boots frames such as Harness and Strut are light with less protection. Fishbowl has the best seal.
 
 ### Set names
 
@@ -36,10 +36,10 @@ A piece that holds a matching part takes its set's name in place of its variant 
 
 | Set | Helm | Chest | Legs | Boots | Part |
 | --- | --- | --- | --- | --- | --- |
-| Marine | Visored | Plated | Plated | Plated | Module Plating |
-| Stark | Sleek | Reactor | Sleek | Sleek | Module Thruster |
-| Mecha | Angular | Angular | Angular | Angular | Module Actuator |
-| Wastelander's | Titan | Titan | Titan | Titan | Module Actuator |
+| Marine | Full | Plated | Plated | Plated | Visor view, chin guard, Module Plating |
+| Stark | Full | Reactor | Sleek | Sleek | Eyes view, Module Thruster |
+| Mecha | Full | Angular | Angular | Angular | Faceplate, cheek plates, Module Actuator |
+| Wastelander's | Trapezoid | Titan | Titan | Titan | Module Actuator |
 | Gapnaut's | Fishbowl | Hardshell | none | Sealed Boot | Module Filter |
 
 ### Frame traits
@@ -50,15 +50,28 @@ A piece that holds a matching part takes its set's name in place of its variant 
 - **Strut** legs carry **Stride**: you walk 10% faster and step up 0.4 blocks higher while they are worn.
 - **Talon** boots carry **Talons**: the grip of hobnails on ice, with audible claws. Sneaking against a wall in the air holds you there and stops the fall; pushing forward then climbs at about 2.4 blocks a second. A powered suit pays for the hold from its battery; with the suit off or unpowered, holding on wears the claws by 1 point a second.
 
-### Helm pane
+### Helm view
 
-All four helms take an optional **Pane** of glass (a glass pane, a glass block, a lens or a gem). The pane sets how the window's share of the face holds a hit: a tough glass holds, a weak glass is the thin place in the helm. With no pane the window does nothing.
+A Full, Half or Trapezoid helm takes an optional **Exo View**, a shaped part made at the part bench from glass stock (a glass pane, a lens or a gem) and fitted in the helm's view slot. The view sets how much of the face is glass:
 
-The window's size comes from the frame. Sleek and Angular helms have a small window, Skullcap a smaller one, Fishbowl a large one. The Visored Frame has a **Window** setting from 10 to 90% of the face, shown in the Shape tab under Visored Frame; the worn glass pane grows and shrinks with it, and a wider window is lighter.
+| Shape | Share of the face that is glass |
+| --- | --- |
+| Eyes | 10% |
+| Goggles | 15% |
+| T Visor | 20% |
+| Visor | 40%, set from 10 to 90% by its **Window** axis |
+
+The window holds only as well as its glass does: a tough glass holds a hit, a weak glass is the thin place in the helm. A wider window is lighter. The Fishbowl helm ignores the view; its dome, 80% glass, is the window.
+
+With no view the face is open: 15% of it is unarmored and the helm cannot seal, so there is no sealed suit and no respirator seal.
+
+```recipe
+feedback:exo_view
+```
 
 ### Sealing
 
-A sealed variant has a **Seal** figure on the Blueprint Table. You are **sealed** while both your head and your chest piece are sealed frames. A sealed wearer takes a twentieth of any gas or fume dose, cannot be choked by a smoke cloud, and under water breathes from an air cylinder fitted to the suit.
+A sealed variant has a **Seal** figure on the Blueprint Table. You are **sealed** while both your head and your chest piece are sealed frames; a Full helm counts as sealed only with a view fitted. A sealed wearer takes a twentieth of any gas or fume dose, cannot be choked by a smoke cloud, and under water breathes from an air cylinder fitted to the suit.
 
 A sealed suit sheds its waste heat more slowly, by the mean seal of the four pieces. A heat plate (Module Thermal) and a coolant loop (see [Weight and heat](#weight-and-heat)) offset it.
 
@@ -68,9 +81,9 @@ A helm or chest frame can carry a **filter cartridge** or an **air cylinder**, t
 
 ### Worn look
 
-The dark cubes of the suit take the underlayer's color. Exo chests and their undersuit sleeves end at the wrist and leave the hand bare for a [glove](Accessories.md#glove). A worn [bracer](Accessories.md#bracer) with its Curios visibility on hides the chest's vambraces so the bracer shows. Glass parts (the visor, the dome, the eyes) are see-through, in the Blueprint Table preview as well. The helm's glass takes the color of the fitted pane's material (glass is pale blue); with no pane it is pale blue.
+The dark cubes of the suit take the underlayer's color. Exo chests and their undersuit sleeves end at the wrist and leave the hand bare for a [glove](Accessories.md#glove). A worn [bracer](Accessories.md#bracer) with its Curios visibility on hides the chest's vambraces so the bracer shows. Glass parts (the visor, the dome, the eyes) are see-through, in the Blueprint Table preview as well. The helm's glass takes the color of the fitted view's material (glass is pale blue).
 
-An optional **accent** on any of the four frames is a [Trim Plate](Trim_Plate.md). Each pattern has a powered-frame reading. On the Sleek helm the trim is a faceplate with a different design per pattern, and on the Titan frame it is a paint job on the pauldrons, vambraces, thighs and helm crown, and a badge on the breastplate.
+An optional **accent** on any of the four frames is a [Trim Plate](Trim_Plate.md). Each pattern has a powered-frame reading. On the Full helm the trim is a faceplate with a different design per pattern, and on the Titan chest, legs and boots it is a paint job on the pauldrons, vambraces and thighs, and a badge on the breastplate.
 
 The Plated frames are drawn as a grey vented helmet with a wide visor and a mouth grille, a bulging chest plate, round shoulder pads, bare arms, a belt, trousers in the plate color with big round knee pads in the accent color, and tall boots with two strap plates on the shin. The arms are not armored; the suit's color shows through there.
 
@@ -94,7 +107,7 @@ The crest's height band (low, mid, tall) picks the crest's look; a taller crest 
 | Piece | Addon | What it gives |
 | --- | --- | --- |
 | Helm | Ear pods, crown vents, grille, crest | Weight only. |
-| Helm | Cheek plates, brow band, faceplate | A small armor share. |
+| Helm | Cheek plates, brow band, faceplate, visor frame (plate stock; frame plates around the face) | A small armor share. |
 | Helm | Chin guard | Works as a collar: a harder metal adds pierce resistance. |
 | Helm | Side lamp (lens, gem or glass pane) | Glows while the suit is powered. |
 | Chest | Pauldron | Works as a pauldron: a tougher metal adds armor toughness. |

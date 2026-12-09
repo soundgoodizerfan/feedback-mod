@@ -28,39 +28,21 @@
    "hood": [
     "hood"
    ],
-   "exo_helm_sleek": [
-    "exo_sleek_eyes",
-    "exo_sleek_ears",
-    "exo_suit_head_sleek"
+   "exo_helm_full": [
+    "exo_suit_head_full"
    ],
-   "exo_helm_visored": [
-    "exo_visor_frame",
-    "exo_visor_glass",
-    "exo_visor_chin",
-    "exo_visor_vents",
-    "exo_suit_head_visored"
-   ],
-   "exo_helm_angular": [
-    "exo_angular_crest",
-    "exo_angular_cheeks",
-    "exo_angular_face",
-    "exo_suit_head_angular"
-   ],
-   "exo_helm_skullcap": [
+   "exo_helm_half": [
     "exo_skull_band",
-    "exo_skull_visor",
-    "exo_suit_head_skullcap"
+    "exo_suit_head_half"
    ],
    "exo_helm_fishbowl": [
     "exo_bowl_dome",
     "exo_bowl_ring",
     "exo_suit_head_fishbowl"
    ],
-   "exo_helm_titan": [
+   "exo_helm_trapezoid": [
     "exo_titan_shell",
-    "exo_titan_eyes",
-    "exo_titan_grille",
-    "exo_suit_head_titan"
+    "exo_suit_head_trapezoid"
    ],
    "default": [
     "round_brim",
@@ -371,28 +353,26 @@
   "bascinet_snout": "modular_var_pointed_face",
   "hat": "modular_cloth_hat",
   "hood": "modular_cloth_hood",
-  "exo_sleek_eyes": "modular_var_exo_helm_sleek",
-  "exo_sleek_ears": "modular_var_exo_helm_sleek",
-  "exo_suit_head_sleek": "modular_var_exo_helm_sleek",
-  "exo_visor_frame": "modular_var_exo_helm_visored",
-  "exo_visor_glass": "modular_var_exo_helm_visored",
-  "exo_visor_chin": "modular_var_exo_helm_visored",
-  "exo_visor_vents": "modular_var_exo_helm_visored",
-  "exo_suit_head_visored": "modular_var_exo_helm_visored",
-  "exo_angular_crest": "modular_var_exo_helm_angular",
-  "exo_angular_cheeks": "modular_var_exo_helm_angular",
-  "exo_angular_face": "modular_var_exo_helm_angular",
-  "exo_suit_head_angular": "modular_var_exo_helm_angular",
-  "exo_skull_band": "modular_var_exo_helm_skullcap",
-  "exo_skull_visor": "modular_var_exo_helm_skullcap",
-  "exo_suit_head_skullcap": "modular_var_exo_helm_skullcap",
+  "exo_suit_head_full": "modular_var_exo_helm_full",
+  "exo_sleek_eyes": "modular_var_exo_helm_full",
+  "exo_visor_glass": "modular_var_exo_helm_full",
+  "exo_view_full_t_visor": "modular_var_exo_helm_full",
+  "exo_view_full_goggles": "modular_var_exo_helm_full",
+  "exo_skull_band": "modular_var_exo_helm_half",
+  "exo_suit_head_half": "modular_var_exo_helm_half",
+  "exo_view_half_eyes": "modular_var_exo_helm_half",
+  "exo_skull_visor": "modular_var_exo_helm_half",
+  "exo_view_half_t_visor": "modular_var_exo_helm_half",
+  "exo_view_half_goggles": "modular_var_exo_helm_half",
   "exo_bowl_dome": "modular_var_exo_helm_fishbowl",
   "exo_bowl_ring": "modular_var_exo_helm_fishbowl",
   "exo_suit_head_fishbowl": "modular_var_exo_helm_fishbowl",
-  "exo_titan_shell": "modular_var_exo_helm_titan",
-  "exo_titan_eyes": "modular_var_exo_helm_titan",
-  "exo_titan_grille": "modular_var_exo_helm_titan",
-  "exo_suit_head_titan": "modular_var_exo_helm_titan",
+  "exo_titan_shell": "modular_var_exo_helm_trapezoid",
+  "exo_suit_head_trapezoid": "modular_var_exo_helm_trapezoid",
+  "exo_titan_eyes": "modular_var_exo_helm_trapezoid",
+  "exo_view_trapezoid_visor": "modular_var_exo_helm_trapezoid",
+  "exo_view_trapezoid_t_visor": "modular_var_exo_helm_trapezoid",
+  "exo_view_trapezoid_goggles": "modular_var_exo_helm_trapezoid",
   "brigandine_straps": "modular_var_brigandine",
   "brigandine_belt": "modular_var_brigandine",
   "breast_front": "modular_var_breastplate",
@@ -648,6 +628,9 @@
    "grille": [
     "add_grille"
    ],
+   "visor_frame": [
+    "add_visor_frame"
+   ],
    "exo_crest.low": [
     "add_exo_crest_low"
    ],
@@ -842,15 +825,6 @@
   }
  },
  "hidden_by": {
-  "add_ear_pods": "exo_sleek_ears",
-  "add_chin_guard": "exo_visor_chin",
-  "add_crown_vents": "exo_visor_vents",
-  "add_cheek_plates": "exo_angular_cheeks",
-  "add_exo_faceplate_jaw": "exo_angular_face",
-  "add_exo_faceplate_brow": "exo_angular_face",
-  "add_brow_band": "exo_skull_visor",
-  "add_side_lamp": "exo_titan_eyes",
-  "add_grille": "exo_titan_grille",
   "add_exo_pauldron_round": "exo_plated_pauldron_r",
   "add_exo_pauldron_winged": "exo_angular_shoulder_r",
   "add_exo_pauldron_slab": "exo_titan_pauldron_r",
@@ -879,8 +853,7 @@
   "add_instep_plate": "exo_plated_toe_r",
   "add_talons": "exo_talon_toes_r",
   "add_toe_studs": "exo_titan_boot_r",
-  "add_ankle_strap": "exo_titan_boot_r",
-  "add_exo_crest_mid": "exo_angular_crest"
+  "add_ankle_strap": "exo_titan_boot_r"
  },
  "glow": {
   "look_optic_lens": {
@@ -932,6 +905,46 @@
    "tint": "#FFD27A"
   }
  },
+ "views": {
+  "head": {
+   "exo_helm_full.eyes": [
+    "exo_sleek_eyes"
+   ],
+   "exo_helm_full.visor": [
+    "exo_visor_glass"
+   ],
+   "exo_helm_full.t_visor": [
+    "exo_view_full_t_visor"
+   ],
+   "exo_helm_full.goggles": [
+    "exo_view_full_goggles"
+   ],
+   "exo_helm_half.eyes": [
+    "exo_view_half_eyes"
+   ],
+   "exo_helm_half.visor": [
+    "exo_skull_visor"
+   ],
+   "exo_helm_half.t_visor": [
+    "exo_view_half_t_visor"
+   ],
+   "exo_helm_half.goggles": [
+    "exo_view_half_goggles"
+   ],
+   "exo_helm_trapezoid.eyes": [
+    "exo_titan_eyes"
+   ],
+   "exo_helm_trapezoid.visor": [
+    "exo_view_trapezoid_visor"
+   ],
+   "exo_helm_trapezoid.t_visor": [
+    "exo_view_trapezoid_t_visor"
+   ],
+   "exo_helm_trapezoid.goggles": [
+    "exo_view_trapezoid_goggles"
+   ]
+  }
+ },
  "shells": {
   "head": [
    "round",
@@ -939,12 +952,10 @@
    "ridged",
    "tailed",
    "pointed_face",
-   "exo_helm_sleek",
-   "exo_helm_visored",
-   "exo_helm_angular",
-   "exo_helm_skullcap",
+   "exo_helm_full",
+   "exo_helm_half",
    "exo_helm_fishbowl",
-   "exo_helm_titan"
+   "exo_helm_trapezoid"
   ],
   "chest": [
    "brigandine",
@@ -993,11 +1004,19 @@
  },
  "glass": [
   "exo_bowl_dome",
+  "exo_reactor_core",
   "exo_sleek_eyes",
-  "exo_skull_visor",
   "exo_visor_glass",
+  "exo_view_full_t_visor",
+  "exo_view_full_goggles",
+  "exo_view_half_eyes",
+  "exo_skull_visor",
+  "exo_view_half_t_visor",
+  "exo_view_half_goggles",
   "exo_titan_eyes",
-  "exo_reactor_core"
+  "exo_view_trapezoid_visor",
+  "exo_view_trapezoid_t_visor",
+  "exo_view_trapezoid_goggles"
  ],
  "stretch": [
   {
