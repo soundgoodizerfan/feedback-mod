@@ -98,6 +98,7 @@ public final class GearGeo {
     private static Map<String, Map<String, List<String>>> looks = Map.of();
     private static Map<String, Glow> glow = Map.of();
     private static Map<String, String> hiddenBy = Map.of();
+    private static Map<String, Map<String, List<String>>> views = Map.of();
     private static List<Rule> rules = List.of();
     private static Map<String, String> sheets = Map.of();
     private static Map<String, List<String>> bare = Map.of();
@@ -166,6 +167,14 @@ public final class GearGeo {
      */
     static String hiddenBy(String look) {
         return hiddenBy.get(look);
+    }
+
+    /**
+     * The glass extras a helm view of shape {@code shape} draws on the profile {@code variant}, from the profile's own sheet (so glass
+     * keeps its see-through pass and the view's tint); empty where that profile takes no view look (the fishbowl's dome is its glass).
+     */
+    static List<String> views(String slot, String variant, String shape) {
+        return views.getOrDefault(slot, Map.of()).getOrDefault(variant + "." + shape, List.of());
     }
 
     /** The extras a fitted role of this slot adds, drawn in that role's material colour; empty if the role draws nothing. */
@@ -253,6 +262,7 @@ public final class GearGeo {
             slots = Map.of();
             roles = Map.of();
             looks = Map.of();
+            views = Map.of();
             glow = Map.of();
             rules = List.of();
             sheets = Map.of();
@@ -362,6 +372,7 @@ public final class GearGeo {
         slots = lists(json.getAsJsonObject("slots"));
         roles = lists(json.getAsJsonObject("roles"));
         looks = json.has("looks") ? lists(json.getAsJsonObject("looks")) : Map.of();
+        views = json.has("views") ? lists(json.getAsJsonObject("views")) : Map.of();
         Map<String, Glow> lit = new HashMap<>();
         if (json.has("glow"))
             for (var e : json.getAsJsonObject("glow").entrySet()) {

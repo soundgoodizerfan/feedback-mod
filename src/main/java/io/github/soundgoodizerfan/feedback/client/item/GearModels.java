@@ -58,7 +58,7 @@ public final class GearModels {
     /** The roles whose material colours an overlay. */
     private static final String STUDS = "studs", ACCENT = "accent", UNDERLAYER = "underlayer";
     /** The extras of an exosuit frame that are the suit under the plate take the underlayer's colour (this dark when there is none). */
-    private static final String SUIT = "exo_suit_", HOSE = "_hose", VAMBRACE = "_vambrace_", EXO_BRACER = "exo_bracer";
+    private static final String SUIT = "exo_suit_", HOSE = "_hose", VAMBRACE = "_vambrace_", EXO_BRACER = "exo_bracer", VIEW = "view";
 
     /** Whether the wearer has a bracer curio on with its Curios render toggle on. */
     private static boolean bracerShown(LivingEntity wearer) {
@@ -138,6 +138,19 @@ public final class GearModels {
             if (variant.isEmpty() && type != null && type.roles().get("P") != null)
                 variant = type.roles().get("P").part().map(p -> p.base()).orElse("");
             on = GearGeo.wears(slotName, variant);
+            // a fitted view's glass rides the profile's own sheet: one look per profile and shape (eyes on a full helm, a visor on a trapezoid)
+            if (design != null && type != null)
+                for (ModularDesign.Part part : design.parts()) {
+                    var r = type.roles().get(part.role());
+                    if (r == null || !r.name().equals(VIEW))
+                        continue;
+                    String shape = part.variant().isEmpty() ? r.part().map(ModularType.Shaping::base).orElse("") : part.variant();
+                    List<String> view = GearGeo.views(slotName, variant, shape);
+                    if (!view.isEmpty()) {
+                        on = new ArrayList<>(on);
+                        on.addAll(view);
+                    }
+                }
             // a bracer worn with its render toggle on covers the forearm, so the chest's vambraces step aside (user 2026-12-08)
             if (slot == EquipmentSlot.CHEST && on.stream().anyMatch(n -> n.contains(VAMBRACE)) && bracerShown(wearer)) {
                 on = on.stream().filter(n -> !n.contains(VAMBRACE)).toList();
@@ -167,7 +180,7 @@ public final class GearModels {
                 return;
             int suitColour = DEFAULT_SUIT;
             fit(type, plate, slot);
-            stretch(type, plate, slotName);
+            stretch(type, design, slotName);
             for (ModularDesign.Part part : design.parts()) {
                 var role = type.roles().get(part.role());
                 if (role == null)
@@ -181,7 +194,7 @@ public final class GearModels {
                 }
                 if (role.name().equals(UNDERLAYER))
                     suitColour = colour;
-                if (role.name().equals("pane"))
+                if (role.name().equals(VIEW))
                     glassTint = (colour & 0xFFFFFF) | 0x66000000;
                 // a chest's glass (the reactor core) shows the battery bay's metal, stronger than a pane so the colour reads (user 2026-12-08)
                 if (role.name().equals("battery_bay") && slot == EquipmentSlot.CHEST)
@@ -334,11 +347,20 @@ public final class GearModels {
         }
 
         /** The plate's axes stretch the bones of the extras it wears (a thicker sole), each along its own dimension. */
-        private void stretch(ModularType type, ModularDesign.Part plate, String slotName) {
-            var role = type.roles().get("P");
-            if (role == null)
-                return;
+        private void stretch(ModularType type, ModularDesign design, String slotName) {
             for (GearGeo.Stretch s : GearGeo.stretches()) {
+                // the axis is the plate's (a boot's sole), else another part's (a helm view's glass area)
+                ModularType.Role role = null;
+                ModularDesign.Part plate = null;
+                for (ModularDesign.Part p : design.parts()) {
+                    var r = type.roles().get(p.role());
+                    if (r != null && r.axes().containsKey(s.axis()) && (role == null || p.role().equals("P"))) {
+                        role = r;
+                        plate = p;
+                    }
+                }
+                if (role == null)
+                    continue;
                 ModularType.Axis a = role.axes().get(s.axis());
                 if (!s.slot().equals(slotName) || !on.contains(s.extra()) || a == null || a.max() <= a.min())
                     continue;

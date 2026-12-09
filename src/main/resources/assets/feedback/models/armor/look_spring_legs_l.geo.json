@@ -28,8 +28,8 @@
         1.25
        ],
        "uv": [
-        8,
-        75
+        80,
+        76
        ],
        "surface": "metal",
        "hand": "x_look_spring_legs_r_0",
@@ -52,8 +52,8 @@
         1.25
        ],
        "uv": [
-        14,
-        75
+        86,
+        76
        ],
        "surface": "metal",
        "hand": "x_look_spring_legs_r_1",
@@ -76,8 +76,8 @@
         1.25
        ],
        "uv": [
-        20,
-        75
+        92,
+        76
        ],
        "surface": "metal",
        "hand": "x_look_spring_legs_r_2",

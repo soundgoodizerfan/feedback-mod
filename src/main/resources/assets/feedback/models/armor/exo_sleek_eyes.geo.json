@@ -28,8 +28,8 @@
         0.3
        ],
        "uv": [
-        32,
-        0
+        0,
+        6
        ],
        "surface": "glass",
        "hand": "x_exo_sleek_eyes_0",
@@ -62,8 +62,8 @@
         0.3
        ],
        "uv": [
-        38,
-        0
+        6,
+        6
        ],
        "surface": "glass",
        "hand": "x_exo_sleek_eyes_1",

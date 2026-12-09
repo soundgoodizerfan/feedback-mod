@@ -18,14 +18,14 @@
      "cubes": [
       {
        "origin": [
-        -4.375,
-        26.25,
-        -5.7
+        -4.395,
+        26.23,
+        -5.72
        ],
        "size": [
-        8.75,
-        2.5,
-        1.1
+        8.79,
+        2.54,
+        1.14
        ],
        "uv": [
         48,
@@ -35,7 +35,7 @@
        "accent": "all",
        "surface": "glass",
        "hand": "x_exo_skull_visor_0",
-       "grow": 0.0,
+       "grow": 0.02,
        "texels": [
         7,
         2,
@@ -45,48 +45,22 @@
       {
        "origin": [
         -5.04,
-        28.46,
+        25.71,
         -5.84
        ],
        "size": [
         10.08,
-        1.33,
+        0.83,
         1.28
        ],
        "uv": [
-        0,
-        9
-       ],
-       "tone": 0.95,
-       "accent": "rim",
-       "surface": "plate",
-       "hand": "x_exo_skull_visor_1",
-       "grow": 0.04,
-       "texels": [
-        8,
-        1,
-        1
-       ]
-      },
-      {
-       "origin": [
-        -5.02,
-        25.73,
-        -5.82
-       ],
-       "size": [
-        10.04,
-        0.79,
-        1.24
-       ],
-       "uv": [
-        18,
+        16,
         9
        ],
        "tone": 0.85,
        "surface": "plate",
-       "hand": "x_exo_skull_visor_2",
-       "grow": 0.02,
+       "hand": "x_exo_skull_visor_1",
+       "grow": 0.04,
        "texels": [
         8,
         1,

@@ -28,8 +28,8 @@
         1.25
        ],
        "uv": [
-        54,
-        70
+        0,
+        74
        ],
        "surface": "metal",
        "hand": "x_look_coil_chest_0",
@@ -51,8 +51,8 @@
         1.25
        ],
        "uv": [
-        74,
-        70
+        20,
+        74
        ],
        "surface": "metal",
        "hand": "x_look_coil_chest_1",
@@ -74,7 +74,7 @@
         5.0
        ],
        "uv": [
-        0,
+        64,
         53
        ],
        "surface": "metal",
@@ -97,7 +97,7 @@
         5.0
        ],
        "uv": [
-        10,
+        74,
         53
        ],
        "surface": "metal",

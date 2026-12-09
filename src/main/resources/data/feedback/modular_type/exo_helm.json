@@ -44,6 +44,7 @@
         "pierce_resist",
         "mass"
       ],
+      "W": ["armour", "mass"],
       "B": ["mass"],
       "C": ["pierce_resist", "mass"],
       "D": ["mass"],
@@ -110,50 +111,24 @@
         ],
         "variants": [
           {
-            "name": "exo_helm_sleek",
-            "cells": 5,
-            "mass": 0.8,
-            "section": 0.9,
+            "name": "exo_helm_full",
+            "cells": 6,
+            "mass": 1.0,
+            "section": 1.1,
             "trait": "ender_mask",
             "params": {
-              "pierce": 0.8,
-              "glass_area": 10,
+              "pierce": 1.0,
+              "seal": 1,
               "upgrades": 2
             }
           },
           {
-            "name": "exo_helm_visored",
-            "cells": 6,
-            "mass": 1.0,
-            "section": 1.1,
-            "params": {
-              "pierce": 1.0,
-              "seal": 1,
-              "glass_area": 40,
-              "upgrades": 1
-            }
-          },
-          {
-            "name": "exo_helm_angular",
-            "cells": 6,
-            "mass": 1.2,
-            "section": 1.3,
-            "trait": "ender_mask",
-            "params": {
-              "pierce": 1.4,
-              "armour_mult": 1.25,
-              "glass_area": 15,
-              "upgrades": 1
-            }
-          },
-          {
-            "name": "exo_helm_skullcap",
+            "name": "exo_helm_half",
             "cells": 4,
             "mass": 0.6,
             "section": 0.7,
             "params": {
               "pierce": 0.6,
-              "glass_area": 20,
               "upgrades": 2
             }
           },
@@ -170,33 +145,19 @@
             }
           },
           {
-            "name": "exo_helm_titan",
+            "name": "exo_helm_trapezoid",
             "cells": 9,
             "mass": 1.8,
             "section": 1.5,
             "params": {
               "pierce": 1.5,
               "armour_mult": 1.5,
-              "glass_area": 12,
               "upgrades": 2
             }
           }
         ],
-        "base": "exo_helm_sleek",
+        "base": "exo_helm_full",
         "traits": []
-      },
-      "axes": {
-        "glass_area": {
-          "min": 10,
-          "max": 90,
-          "unit": "%",
-          "default": 40,
-          "step": 5,
-          "scales": false,
-          "variants": [
-            "exo_helm_visored"
-          ]
-        }
       }
     },
     "L": {
@@ -503,19 +464,22 @@
       "school": "robotics:1"
     },
     "V": {
-      "name": "pane",
+      "name": "view",
       "forms": [
-        "pane",
-        "block",
-        "lens",
-        "@gem"
+        "exo_view"
       ],
       "traits": [
         "transparent"
       ],
       "litres": 0.01,
-      "layer": 2
+      "layer": 2,
+      "school": "robotics:1",
+      "part": {"item": "feedback:exo_view", "cells": 1, "stock": ["pane", "lens", "@gem"],
+        "variants": [{"name": "eyes", "cells": 1, "params": {"glass_area": 10}}, {"name": "goggles", "cells": 2, "params": {"glass_area": 15}},
+          {"name": "t_visor", "cells": 3, "params": {"glass_area": 20}}, {"name": "visor", "cells": 4, "params": {"glass_area": 40}}], "base": "eyes"},
+      "axes": {"glass_area": {"min": 10, "max": 90, "unit": "%", "default": 40, "step": 5, "scales": false, "variants": ["visor"]}}
     },
+    "W": {"name": "visor_frame", "class": "housing", "forms": ["plate", "ingot", "@sheet"], "litres": 0.03, "params": {"armour_share": 0.05}, "traits": ["shell_body"], "school": "robotics:1"},
     "B": {"name": "ear_pods", "class": "housing", "forms": ["ingot", "plate", "@sheet"], "litres": 0.01, "traits": ["shell_body"], "school": "robotics:1"},
     "C": {"name": "chin_guard", "class": "housing", "forms": ["ingot", "plate", "@sheet"], "litres": 0.015, "trait": "collar", "params": {"stiff_share": 0.5, "flex_share": 0.2}, "traits": ["shell_body"], "school": "robotics:1"},
     "D": {"name": "crown_vents", "class": "housing", "forms": ["ingot", "plate", "@sheet"], "litres": 0.01, "traits": ["shell_body"], "school": "robotics:1"},
@@ -545,77 +509,15 @@
   "school": "robotics:1",
   "names": {
     "designations": [
-      {
-        "name": "exo_helm_stark",
-        "is": {
-          "variant": "exo_helm_sleek",
-          "module_thruster": "fitted"
-        }
-      },
-      {
-        "name": "exo_helm_marine",
-        "is": {
-          "variant": "exo_helm_visored",
-          "module_plating": "fitted"
-        }
-      },
-      {
-        "name": "exo_helm_mecha",
-        "is": {
-          "variant": "exo_helm_angular",
-          "module_actuator": "fitted"
-        }
-      },
-      {
-        "name": "exo_helm_gapnaut",
-        "is": {
-          "variant": "exo_helm_fishbowl",
-          "filter": "fitted"
-        }
-      },
-      {
-        "name": "exo_helm_wastelander",
-        "is": {
-          "variant": "exo_helm_titan",
-          "module_actuator": "fitted"
-        }
-      },
-      {
-        "name": "exo_helm_sleek",
-        "is": {
-          "variant": "exo_helm_sleek"
-        }
-      },
-      {
-        "name": "exo_helm_visored",
-        "is": {
-          "variant": "exo_helm_visored"
-        }
-      },
-      {
-        "name": "exo_helm_angular",
-        "is": {
-          "variant": "exo_helm_angular"
-        }
-      },
-      {
-        "name": "exo_helm_skullcap",
-        "is": {
-          "variant": "exo_helm_skullcap"
-        }
-      },
-      {
-        "name": "exo_helm_fishbowl",
-        "is": {
-          "variant": "exo_helm_fishbowl"
-        }
-      },
-      {
-        "name": "exo_helm_titan",
-        "is": {
-          "variant": "exo_helm_titan"
-        }
-      }
+      {"name": "exo_helm_stark", "is": {"variant": "exo_helm_full", "view": "eyes", "module_thruster": "fitted"}},
+      {"name": "exo_helm_marine", "is": {"variant": "exo_helm_full", "view": "visor", "chin_guard": "fitted", "module_plating": "fitted"}},
+      {"name": "exo_helm_mecha", "is": {"variant": "exo_helm_full", "exo_faceplate": "fitted", "cheek_plates": "fitted", "module_actuator": "fitted"}},
+      {"name": "exo_helm_gapnaut", "is": {"variant": "exo_helm_fishbowl", "filter": "fitted"}},
+      {"name": "exo_helm_wastelander", "is": {"variant": "exo_helm_trapezoid", "module_actuator": "fitted"}},
+      {"name": "exo_helm_full", "is": {"variant": "exo_helm_full"}},
+      {"name": "exo_helm_half", "is": {"variant": "exo_helm_half"}},
+      {"name": "exo_helm_fishbowl", "is": {"variant": "exo_helm_fishbowl"}},
+      {"name": "exo_helm_trapezoid", "is": {"variant": "exo_helm_trapezoid"}}
     ]
   }
 }
