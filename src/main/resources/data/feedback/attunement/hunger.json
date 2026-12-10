@@ -133,6 +133,9 @@
     "module_winch": {
       "kind": "worn_reserve"
     },
+    "module_blade": {
+      "kind": "worn_reserve"
+    },
     "module_mount": {
       "kind": "worn_reserve"
     },
@@ -313,6 +316,9 @@
       "kind": "worn_famine"
     },
     "module_winch": {
+      "kind": "worn_famine"
+    },
+    "module_blade": {
       "kind": "worn_famine"
     },
     "module_mount": {

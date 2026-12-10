@@ -265,6 +265,8 @@ public final class ModularBake {
                 // a pump's pipework and a mask's skin are read by their conductivity, a winch drum by what it holds
                 case "module_heatpump", "module_mask" -> material.thermal().conductivity().isPresent();
                 case "module_winch" -> material.mechanical().yieldStrength().isPresent();
+                // a blade housing takes the strain of every blow, so it needs a strength
+                case "module_blade" -> material.mechanical().yieldStrength().isPresent();
                 default -> true;
             };
             // a spring on an exo boot is rated by what it stores, a heat plate and a mask by their conductivity
@@ -724,6 +726,14 @@ public final class ModularBake {
             Material line = slotMaterial(role, mech, "line", materials);
             float st = (line == null ? m : line).mechanical().yieldStrength().map(s -> s.value()).orElse(ModularTuning.GRAPPLE_FALLBACK_ST);
             out.put(Fig.SUIT_XTR_1, clamp(st * ModularTuning.GRAPPLE_RATING_PER_ST / ModularTuning.SUIT_LINE_REFERENCE, 0.2f, 1.5f));
+        }
+        // a blade's edge: the harder its material, the more of a blow it carries (and the less it wears against armour)
+        if (module == io.github.soundgoodizerfan.feedback.suit.SuitModules.BLADE) {
+            Material edge = slotMaterial(role, mech, "edge", materials);
+            float h = (edge == null ? m : edge).hardness().value();
+            out.put(Fig.SUIT_XTR_1, io.github.soundgoodizerfan.feedback.suit.SuitTuning.BLADE_EDGE_SOFT
+                    + (io.github.soundgoodizerfan.feedback.suit.SuitTuning.BLADE_EDGE_HARD - io.github.soundgoodizerfan.feedback.suit.SuitTuning.BLADE_EDGE_SOFT)
+                    * GearTuning.saturate(h, ModularTuning.IRON_CLASS_HARDNESS));
         }
         // a gun mount: which mount kind it is (its second figure), and the gun it holds must fit that kind by its receiver
         if (module == io.github.soundgoodizerfan.feedback.suit.SuitModules.MOUNT) {

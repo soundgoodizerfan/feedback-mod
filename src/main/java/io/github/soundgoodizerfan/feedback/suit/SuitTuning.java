@@ -113,6 +113,22 @@ public final class SuitTuning {
     public static final int POOL_REFILL_TICKS = 200;
     /** The winch: amps a tick while reeling, the reel speed (blocks a tick) at full power of a large drum, the pull (Mu of body moved at that speed) a small drum gives. */
     public static final float REEL_AMPS = 0.8f, REEL_SPEED = 0.6f, REEL_PULL = 400f, REEL_RANGE = 24f;
+    // --- mantis blades ---
+    /**
+     * Blades: Eu the latch and slide draw to put them out (paid like any cast); amps the motor draws to hold them out; ticks after the last charge
+     * before they may be drawn again (a second blade module is a spare charge). Invented: a drawing is cheap, the hold cheaper.
+     */
+    public static final float BLADE_COST = 50f, BLADE_AMPS = 0.3f;
+    public static final int BLADE_COOLDOWN = 20;
+    /**
+     * A blow with the blades out on an empty hand: damage added from the short end of the length axis to the long, times the edge's factor
+     * ({@code BLADE_EDGE_SOFT} for a soft edge up to {@code BLADE_EDGE_HARD} at the hardest, against iron-class hardness as the half point);
+     * the reach they add; the share of swing speed the long end costs. Short ones are about an iron sword's stab, long ones above a diamond sword.
+     */
+    public static final float BLADE_DAMAGE_SHORT = 3f, BLADE_DAMAGE_LONG = 7f, BLADE_EDGE_SOFT = 0.6f, BLADE_EDGE_HARD = 1.2f,
+            BLADE_REACH_SHORT = 0.5f, BLADE_REACH_LONG = 1.5f, BLADE_SWING_LOSS = 0.3f;
+    /** Glove points a blade hit costs, and the extra per point of hardness the struck armour has over the edge. */
+    public static final float BLADE_WEAR = 1f, BLADE_WEAR_PER_HARDNESS = 0.5f;
     // --- sync -----------------------------------------------------------------------------------
     /** Ticks between writing the battery's drain and the suit's state back to the stacks (every change would resend the slot). */
     public static final int WRITE_TICKS = 20;

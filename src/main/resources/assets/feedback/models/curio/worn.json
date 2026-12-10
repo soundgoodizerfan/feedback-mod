@@ -6007,6 +6007,118 @@
   {
    "extra": "gx_spike_r",
    "role": "S"
+  },
+  {
+   "extra": "gx_blade_housing_l",
+   "role": "U",
+   "holds": "blade"
+  },
+  {
+   "extra": "gx_blade_housing_l",
+   "role": "V",
+   "holds": "blade"
+  },
+  {
+   "extra": "gx_blade_housing_r",
+   "role": "U",
+   "holds": "blade"
+  },
+  {
+   "extra": "gx_blade_housing_r",
+   "role": "V",
+   "holds": "blade"
+  },
+  {
+   "extra": "gx_blade_l",
+   "role": "U",
+   "holds": "blade",
+   "bones": [
+    {
+     "bone": "slide",
+     "op": "slide",
+     "dim": 1,
+     "axis": "blade_length",
+     "from": 0.5,
+     "to": 1.0
+    },
+    {
+     "bone": "slide",
+     "op": "deploy",
+     "dim": 0,
+     "axis": "blade_length",
+     "from": 180.0,
+     "to": 0.0
+    }
+   ]
+  },
+  {
+   "extra": "gx_blade_l",
+   "role": "V",
+   "holds": "blade",
+   "bones": [
+    {
+     "bone": "slide",
+     "op": "slide",
+     "dim": 1,
+     "axis": "blade_length",
+     "from": 0.5,
+     "to": 1.0
+    },
+    {
+     "bone": "slide",
+     "op": "deploy",
+     "dim": 0,
+     "axis": "blade_length",
+     "from": 180.0,
+     "to": 0.0
+    }
+   ]
+  },
+  {
+   "extra": "gx_blade_r",
+   "role": "U",
+   "holds": "blade",
+   "bones": [
+    {
+     "bone": "slide",
+     "op": "slide",
+     "dim": 1,
+     "axis": "blade_length",
+     "from": 0.5,
+     "to": 1.0
+    },
+    {
+     "bone": "slide",
+     "op": "deploy",
+     "dim": 0,
+     "axis": "blade_length",
+     "from": 180.0,
+     "to": 0.0
+    }
+   ]
+  },
+  {
+   "extra": "gx_blade_r",
+   "role": "V",
+   "holds": "blade",
+   "bones": [
+    {
+     "bone": "slide",
+     "op": "slide",
+     "dim": 1,
+     "axis": "blade_length",
+     "from": 0.5,
+     "to": 1.0
+    },
+    {
+     "bone": "slide",
+     "op": "deploy",
+     "dim": 0,
+     "axis": "blade_length",
+     "from": 180.0,
+     "to": 0.0
+    }
+   ]
   }
  ]
 }

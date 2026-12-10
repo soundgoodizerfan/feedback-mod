@@ -98,6 +98,13 @@ public final class FistStances {
             float charge = p.getAttackStrengthScale(0.5f);
             event.setAmount(event.getAmount() + fist * (0.2f + charge * charge * 0.8f));
         }
+        // Mantis blades out on the empty hand add their edge to the blow, at the same charge, and the glove wears by what they met.
+        var blades = io.github.soundgoodizerfan.feedback.suit.SuitBlades.striking(p);
+        if (!blades.isEmpty()) {
+            float charge = p.getAttackStrengthScale(0.5f);
+            event.setAmount(event.getAmount() + io.github.soundgoodizerfan.feedback.suit.SuitBlades.damage(blades) * (0.2f + charge * charge * 0.8f));
+            io.github.soundgoodizerfan.feedback.suit.SuitBlades.struck(p, blades, target);
+        }
         var glove = CombatGear.platedGlove(p);
         io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.wetUse(glove, p);
         var plate = ModularGlove.plateParams(glove);

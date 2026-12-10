@@ -271,6 +271,12 @@ public class FDataComponents {
                     .build());
 
     /** Set on a drop that came out of a dark cell's radiation kill: it gives off a little radiation until the stack is gone. */
+    /** An exo glove's mantis blades are out (set when the cast draws them, removed when they go back); not saved, so a reload finds them in. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> BLADES_OUT =
+            COMPONENTS.register("blades_out", () -> DataComponentType.<Boolean>builder()
+                    .networkSynchronized(ByteBufCodecs.BOOL)
+                    .build());
+
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> CONTAMINATED =
             COMPONENTS.register("contaminated", () -> DataComponentType.<Boolean>builder()
                     .persistent(Codec.BOOL)
