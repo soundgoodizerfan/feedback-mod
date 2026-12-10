@@ -33,7 +33,7 @@ import net.minecraft.util.ExtraCodecs;
  * @param carry      keys of the old model not yet placed in this one; shortcut: emptied as each reader is ported, then removed.
  */
 public record GearPart(List<String> answers, String item, float cells, float litres, Map<String, Material> materials, List<Variant> variants,
-                       Map<String, ModularType.Axis> axes, Map<String, Curve> quantities, List<String> features, Map<String, Float> params,
+                       Map<String, GearAxis> axes, Map<String, Curve> quantities, List<String> features, Map<String, Float> params,
                        List<String> requires, Optional<StockFill> stockFills, String school, Optional<JsonElement> carry) {
 
     public static final Codec<GearPart> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -43,7 +43,7 @@ public record GearPart(List<String> answers, String item, float cells, float lit
             Codec.FLOAT.optionalFieldOf("litres", 0f).forGetter(GearPart::litres),
             Codec.unboundedMap(Codec.STRING, Material.CODEC).fieldOf("materials").forGetter(GearPart::materials),
             Variant.CODEC.listOf().optionalFieldOf("variants", List.of()).forGetter(GearPart::variants),
-            Codec.unboundedMap(Codec.STRING, ModularType.Axis.CODEC).optionalFieldOf("axes", Map.of()).forGetter(GearPart::axes),
+            Codec.unboundedMap(Codec.STRING, GearAxis.CODEC).optionalFieldOf("axes", Map.of()).forGetter(GearPart::axes),
             Codec.unboundedMap(Codec.STRING, Curve.CODEC).optionalFieldOf("quantities", Map.of()).forGetter(GearPart::quantities),
             Codec.STRING.listOf().optionalFieldOf("features", List.of()).forGetter(GearPart::features),
             Codec.unboundedMap(Codec.STRING, Codec.FLOAT).optionalFieldOf("params", Map.of()).forGetter(GearPart::params),

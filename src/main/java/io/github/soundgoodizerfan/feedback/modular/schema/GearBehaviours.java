@@ -191,7 +191,7 @@ public final class GearBehaviours {
                 GearBake.View v = b.front().view();
                 float axisShare = 1f, axisExp = v.part().params().getOrDefault("axis_exp", 0f);
                 if (axisExp != 0f)
-                    for (Map.Entry<String, io.github.soundgoodizerfan.feedback.modular.type.ModularType.Axis> a : v.axes().entrySet())
+                    for (Map.Entry<String, GearAxis> a : v.axes().entrySet())
                         axisShare *= (float) Math.pow(v.axis(a.getKey()) / a.getValue().def(), axisExp);
                 f.put("strike_st", ModularTuning.HEAD_ST_PER_MU_COMPETENCE * total * b.zone().wear() * strike(type) * v.strike() * axisShare);
             }

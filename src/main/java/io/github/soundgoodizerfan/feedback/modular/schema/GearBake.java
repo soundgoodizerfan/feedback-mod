@@ -50,7 +50,7 @@ public final class GearBake {
      * part's shape is read here; a variant's own figures still ride in its carry ({@code mass}, {@code reach}, {@code centre},
      * {@code section}, {@code strike}, {@code nominal}).
      */
-    public record View(GearPart part, Optional<GearPart.Variant> variant, GearBuild.Fill fill, Map<String, ModularType.Axis> axes, JsonObject shape) {
+    public record View(GearPart part, Optional<GearPart.Variant> variant, GearBuild.Fill fill, Map<String, GearAxis> axes, JsonObject shape) {
 
         /** The view of {@code fill}; null when its part is unknown. */
         public static View of(GearBuild.Fill fill, GearData data) {
@@ -84,7 +84,7 @@ public final class GearBake {
         /** What the part's axes that scale volume make of it: the product of {@code value / default}. */
         public float volumeScale() {
             float scale = 1f;
-            for (Map.Entry<String, ModularType.Axis> e : axes.entrySet())
+            for (Map.Entry<String, GearAxis> e : axes.entrySet())
                 if (e.getValue().scales() && e.getValue().def() > 0f)
                     scale *= e.getValue().scaleAt(unsetOr(e.getKey(), e.getValue()));
             return scale;
@@ -148,7 +148,7 @@ public final class GearBake {
 
         /** The axis {@code name} as built, else its shape's nominal, else its variant's param, else its default; snapped to its step. */
         public float axis(String name) {
-            ModularType.Axis a = axes.get(name);
+            GearAxis a = axes.get(name);
             if (a == null)
                 return fill.axes().getOrDefault(name, 0f);
             float fallback = number(shape.getAsJsonObject("nominal"), name, variant.map(v -> v.params().get(name)).orElse(a.def()));
@@ -164,15 +164,15 @@ public final class GearBake {
 
         /** Metres the shape moves the part from the hand; a {@code length} axis adds its excess over the default, centimetres to metres. */
         public float reach() {
-            return number(shape, "reach", 0f) + lengthOver() + lengthAlong(ModularType.Axis::reach);
+            return number(shape, "reach", 0f) + lengthOver() + lengthAlong(GearAxis::reach);
         }
 
         /** Metres the shape moves its centre of mass from the hand; {@code length} moves it by a share of what it moves the tip. */
         public float centre() {
-            ModularType.Axis weight = axes.get("weight");
+            GearAxis weight = axes.get("weight");
             float heavier = weight == null ? 0f : weight.clamp(fill.axes().getOrDefault("weight", weight.def())) - weight.def();
             return number(shape, "centre", 0f) + lengthOver() * ModularTuning.AXIS_LENGTH_CENTRE_SHARE
-                    + lengthAlong(ModularType.Axis::centre) + heavier * ModularTuning.AXIS_WEIGHT_CENTRE_PER_UNIT;
+                    + lengthAlong(GearAxis::centre) + heavier * ModularTuning.AXIS_WEIGHT_CENTRE_PER_UNIT;
         }
 
         /** Thickness against the standard shape and as forged; a {@code thickness} axis multiplies it by {@code value / default}. */
@@ -186,23 +186,23 @@ public final class GearBake {
                     Math.max(ModularTuning.AXIS_WIDTH_STRIKE_MIN, (float) Math.sqrt(ratio("width"))));
         }
 
-        private float unsetOr(String name, ModularType.Axis a) {
+        private float unsetOr(String name, GearAxis a) {
             JsonObject nominal = shape.getAsJsonObject("nominal");
             return fill.axes().getOrDefault(name, number(nominal, name, a.def()));
         }
 
         private float ratio(String name) {
-            ModularType.Axis a = axes.get(name);
+            GearAxis a = axes.get(name);
             return a == null || a.def() <= 0f ? 1f : a.clamp(unsetOr(name, a)) / a.def();
         }
 
         private float lengthOver() {
-            ModularType.Axis a = axes.get("length");
+            GearAxis a = axes.get("length");
             return a == null || a.reach() > 0f ? 0f : (a.clamp(unsetOr("length", a)) - a.def()) * ModularTuning.AXIS_LENGTH_M_PER_UNIT;
         }
 
-        private float lengthAlong(java.util.function.Function<ModularType.Axis, Float> per) {
-            ModularType.Axis a = axes.get("length");
+        private float lengthAlong(java.util.function.Function<GearAxis, Float> per) {
+            GearAxis a = axes.get("length");
             return a == null ? 0f : a.clamp(unsetOr("length", a)) * per.apply(a);
         }
     }
@@ -227,12 +227,12 @@ public final class GearBake {
                         * ModularBake.strength(m) * wraps;
             });
 
-    /** The part's axes that apply to its variant, each ending where its first material ends it ({@link ModularType.Axis#limit}). */
-    public static Map<String, ModularType.Axis> axes(GearPart part, Optional<GearPart.Variant> v, GearBuild.Fill fill) {
+    /** The part's axes that apply to its variant, each ending where its first material ends it ({@link GearAxis#limit}). */
+    public static Map<String, GearAxis> axes(GearPart part, Optional<GearPart.Variant> v, GearBuild.Fill fill) {
         String name = v.map(GearPart.Variant::name).orElse("");
         boolean standard = !part.variants().isEmpty() && part.variants().getFirst().name().equals(name);
         ResourceLocation main = material(part, fill, part.materials().keySet().stream().findFirst().orElse(""));
-        Map<String, ModularType.Axis> out = new LinkedHashMap<>();
+        Map<String, GearAxis> out = new LinkedHashMap<>();
         part.axes().forEach((k, a) -> {
             // an axis kept to the standard shape may name it by the old empty name
             if (a.applies(name) || standard && a.applies(""))
