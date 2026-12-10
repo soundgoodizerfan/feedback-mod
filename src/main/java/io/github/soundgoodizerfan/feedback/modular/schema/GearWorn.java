@@ -158,15 +158,16 @@ public final class GearWorn {
     }
 
     /** The respirator's filter bed and air cylinder: how clean a breath, how long the bed lasts and how much air the cylinder holds. */
-    private static void respire(Map<String, Float> f, List<Placed> placed, float worn, Map<ResourceLocation, Material> table) {
+    static void respire(Map<String, Float> f, List<Placed> placed, float worn, Map<ResourceLocation, Material> table) {
         for (Placed p : placed) {
-            if (p.name().equals("filter")) {
+            List<String> answers = p.view().part().answers();
+            if (answers.contains("filter_cartridge")) {
                 float bed = p.view().axis("bed");
                 float depth = GearTuning.saturate(bed, ModularTuning.RESPIRATOR_BED_HALF_CM);
                 f.put("breath_floor", ModularTuning.RESPIRATOR_FLOOR_MIN + (1f - ModularTuning.RESPIRATOR_FLOOR_MIN) * (1f - depth));
                 f.put("filter_life", ModularTuning.RESPIRATOR_FILTER_TICKS_PER_CM * bed * worn);
                 f.put("breath_drag", Math.min(ModularTuning.RESPIRATOR_DRAG_MAX, ModularTuning.RESPIRATOR_DRAG_PER_CM * bed));
-            } else if (p.name().equals("cylinder")) {
+            } else if (answers.contains("air_cylinder")) {
                 float rating = GearTuning.saturate(p.view().axis("wall") * ModularBake.strength(p.body(table)), ModularTuning.RESPIRATOR_RATING_HALF);
                 f.put("air_capacity", ModularTuning.RESPIRATOR_AIR_MB_MAX * rating * worn);
             }
