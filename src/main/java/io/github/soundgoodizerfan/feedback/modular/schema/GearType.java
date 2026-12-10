@@ -38,6 +38,41 @@ public record GearType(String behaviour, String equip, String school, Map<String
             ExtraCodecs.JSON.optionalFieldOf("carry").forGetter(GearType::carry)
     ).apply(i, GearType::new));
 
+    /** The keys of the old model the type still carries, as an object (empty for none). */
+    public com.google.gson.JsonObject carried() {
+        return GearBake.carry(carry);
+    }
+
+    /** The socket the type is named by and shown as (its main part): {@code carry.primary}, else the wearing socket, else the first. */
+    public String primary() {
+        com.google.gson.JsonObject c = carried();
+        return c.has("primary") ? c.get("primary").getAsString() : wearing();
+    }
+
+    /** The socket that wears (the edge, the plate), else the first socket. */
+    public String wearing() {
+        return sockets.entrySet().stream().filter(e -> e.getValue().wears()).map(Map.Entry::getKey).findFirst()
+                .orElse(sockets.isEmpty() ? "" : sockets.keySet().iterator().next());
+    }
+
+    /** The equipment slot it is worn in or held in ({@code equip}; main hand when none). */
+    public net.minecraft.world.entity.EquipmentSlot slot() {
+        for (net.minecraft.world.entity.EquipmentSlot s : net.minecraft.world.entity.EquipmentSlot.values())
+            if (s.getName().equals(equip))
+                return s;
+        return net.minecraft.world.entity.EquipmentSlot.MAINHAND;
+    }
+
+    /** Whether it has an edge to grind: a swung tool or shears. */
+    public boolean edged() {
+        return behaviour.equals("swung") || behaviour.equals("shears");
+    }
+
+    /** The sockets that take a head (a hafted tool's faces), first head first. */
+    public List<String> heads() {
+        return sockets.entrySet().stream().filter(e -> "head".equals(e.getValue().wants().word())).map(Map.Entry::getKey).toList();
+    }
+
     /**
      * What a socket asks for: a word parts answer to, or a held finished item.
      *

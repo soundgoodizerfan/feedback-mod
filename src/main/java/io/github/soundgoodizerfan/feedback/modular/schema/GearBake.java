@@ -255,6 +255,14 @@ public final class GearBake {
     }
 
     /** What the part's material {@code name} was made of: as built, else its fixed material, else the first material's. */
+    /** The fill's main (first) material; null when its part is unknown and it names none. */
+    public static ResourceLocation main(GearBuild.Fill fill, GearData data) {
+        GearPart part = data.parts().get(fill.part());
+        if (part == null || part.materials().isEmpty())
+            return fill.materials().values().stream().findFirst().orElse(null);
+        return material(part, fill, part.materials().keySet().iterator().next());
+    }
+
     public static ResourceLocation material(GearPart part, GearBuild.Fill fill, String name) {
         ResourceLocation got = fill.materials().get(name);
         if (got != null)
