@@ -1,0 +1,26 @@
+{
+  "answers": [
+    "housing",
+    "palm_boss"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "plate"
+      ],
+      "needs": [
+        "shell_body"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "ingot",
+      "plate"
+    ],
+    "count": 1
+  },
+  "litres": 0.015
+}

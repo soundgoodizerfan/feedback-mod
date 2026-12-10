@@ -1,0 +1,64 @@
+{
+  "answers": [
+    "crossbow_prod",
+    "working_face"
+  ],
+  "item": "feedback:crossbow_prod",
+  "cells": 2,
+  "litres": 0.05,
+  "materials": {
+    "core": {
+      "takes": [
+        "@long"
+      ],
+      "needs": [
+        "toughness>=tough",
+        "strength>=fair"
+      ],
+      "share": 3
+    },
+    "back": {
+      "takes": [
+        "@long"
+      ],
+      "needs": [
+        "toughness>=tough"
+      ],
+      "share": 1,
+      "optional": true
+    }
+  },
+  "axes": {
+    "prod_length": {
+      "min": 20,
+      "max": 100,
+      "unit": "cm",
+      "default": 60,
+      "step": 5,
+      "scales": true,
+      "bands": [
+        {
+          "name": "short",
+          "max": 35
+        },
+        {
+          "name": "normal",
+          "max": 80
+        },
+        {
+          "name": "long"
+        }
+      ]
+    }
+  },
+  "features": [
+    "limb_handling"
+  ],
+  "params": {
+    "draw_exp": 1.0,
+    "velocity_exp": 0.5,
+    "damage_exp": 0.8,
+    "slow_per": 0.4,
+    "pierce_per": 3.0
+  }
+}

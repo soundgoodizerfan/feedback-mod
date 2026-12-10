@@ -1,0 +1,49 @@
+{
+  "answers": [
+    "glove_body",
+    "housing"
+  ],
+  "item": "feedback:glove_body",
+  "cells": 4,
+  "litres": 0.125,
+  "materials": {
+    "main": {
+      "takes": [
+        "@skin",
+        "@mat"
+      ],
+      "needs": [
+        "fabric"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "standard",
+      "params": {
+        "leak": 1
+      }
+    },
+    {
+      "name": "short",
+      "cells": 3,
+      "params": {
+        "leak": 1.3
+      }
+    },
+    {
+      "name": "cuffed",
+      "cells": 6,
+      "params": {
+        "leak": 0.8
+      }
+    },
+    {
+      "name": "fingerless",
+      "cells": 3,
+      "params": {
+        "leak": 2
+      }
+    }
+  ]
+}

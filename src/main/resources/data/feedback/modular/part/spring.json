@@ -1,0 +1,33 @@
+{
+  "answers": [
+    "spring"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "wire",
+        "rod"
+      ],
+      "needs": [
+        "strength>=fair"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "wire",
+      "rod"
+    ],
+    "count": 4
+  },
+  "litres": 0.025,
+  "features": [
+    "spring"
+  ],
+  "params": {
+    "reset": 30,
+    "rating": 12,
+    "throw_rating": 6
+  }
+}

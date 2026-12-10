@@ -1,0 +1,58 @@
+{
+  "behaviour": "ornament",
+  "sockets": {
+    "ornament_frame": {
+      "wants": "ornament_frame",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "ornament_cover": {
+      "wants": "ornament_cover",
+      "on": "ornament_frame",
+      "optional": true,
+      "carry": {
+        "layer": 1
+      }
+    },
+    "back_ornament_accent": {
+      "wants": "armour_trim",
+      "on": "ornament_frame",
+      "optional": true,
+      "carry": {
+        "layer": 2
+      }
+    }
+  },
+  "carry": {
+    "hide_absent": true,
+    "measures": {
+      "show": [
+        "durability",
+        "mass",
+        "magic.capacity",
+        "magic.flow"
+      ],
+      "roles": {
+        "ornament_frame": [
+          "durability",
+          "mass"
+        ],
+        "ornament_cover": [
+          "mass"
+        ],
+        "back_ornament_accent": [
+          "mass",
+          "magic.capacity",
+          "magic.flow"
+        ]
+      }
+    },
+    "wear_litres": 0.2,
+    "primary": "ornament_frame",
+    "defaults": {
+      "ornament_frame": "feedback:wrought_iron"
+    }
+  }
+}

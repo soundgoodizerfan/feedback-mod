@@ -1,0 +1,24 @@
+{
+  "answers": [
+    "core",
+    "working_face"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot"
+      ],
+      "needs": [
+        "magnetic"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "ingot"
+    ],
+    "count": 1
+  },
+  "litres": 0.125
+}

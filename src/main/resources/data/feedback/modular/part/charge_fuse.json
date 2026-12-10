@@ -1,0 +1,59 @@
+{
+  "answers": [
+    "charge_fuse"
+  ],
+  "item": "feedback:charge_fuse",
+  "cells": 1,
+  "litres": 0.01,
+  "materials": {
+    "main": {
+      "takes": [
+        "@loose",
+        "@skin",
+        "nugget"
+      ],
+      "needs": [
+        "flammable"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "standard"
+    },
+    {
+      "name": "impact_fuse",
+      "params": {
+        "ticks": 0.0,
+        "impact": 1.0
+      }
+    },
+    {
+      "name": "inertia_fuse",
+      "params": {
+        "ticks": 0.0,
+        "inertia": 1.0
+      }
+    },
+    {
+      "name": "proximity_fuse",
+      "params": {
+        "ticks": 0.0,
+        "proximity": 1.0
+      }
+    }
+  ],
+  "axes": {
+    "ticks": {
+      "min": 30,
+      "max": 120,
+      "default": 60,
+      "step": 15,
+      "variants": [
+        "",
+        "inertia_fuse",
+        "proximity_fuse"
+      ]
+    }
+  }
+}

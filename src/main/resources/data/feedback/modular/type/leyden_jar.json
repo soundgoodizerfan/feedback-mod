@@ -1,0 +1,46 @@
+{
+  "behaviour": "block",
+  "school": "electrical:1",
+  "sockets": {
+    "jar_glass": {
+      "wants": "jar_glass",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "foil": {
+      "wants": "foil",
+      "on": "jar_glass",
+      "optional": true,
+      "carry": {
+        "layer": 1
+      }
+    },
+    "outer_sleeve": {
+      "wants": "outer_sleeve",
+      "on": "jar_glass",
+      "optional": true,
+      "carry": {
+        "layer": 2
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "block.StoresEu",
+        "block.Band",
+        "block.BurstAmps",
+        "block.Holds",
+        "block.Charge"
+      ]
+    },
+    "wear_litres": 0.5,
+    "primary": "jar_glass",
+    "blueprint": true,
+    "defaults": {
+      "jar_glass": "feedback:glass"
+    }
+  }
+}

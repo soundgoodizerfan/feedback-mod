@@ -1,0 +1,58 @@
+{
+  "behaviour": "jewel",
+  "sockets": {
+    "circlet_band": {
+      "wants": "circlet_band",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "circlet_stone": {
+      "wants": "circlet_stone",
+      "on": "circlet_band",
+      "optional": true,
+      "carry": {
+        "layer": 1
+      }
+    },
+    "circlet_accent": {
+      "wants": "armour_trim",
+      "on": "circlet_band",
+      "optional": true,
+      "carry": {
+        "layer": 2
+      }
+    }
+  },
+  "carry": {
+    "hide_absent": true,
+    "measures": {
+      "show": [
+        "durability",
+        "mass",
+        "magic.capacity",
+        "magic.flow"
+      ],
+      "roles": {
+        "circlet_band": [
+          "durability",
+          "mass"
+        ],
+        "circlet_stone": [
+          "mass",
+          "magic.capacity",
+          "magic.flow"
+        ],
+        "circlet_accent": [
+          "mass"
+        ]
+      }
+    },
+    "wear_litres": 0.2,
+    "primary": "circlet_band",
+    "defaults": {
+      "circlet_band": "feedback:gold"
+    }
+  }
+}

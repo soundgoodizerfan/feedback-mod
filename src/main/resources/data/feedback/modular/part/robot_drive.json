@@ -1,0 +1,47 @@
+{
+  "answers": [
+    "housing",
+    "robot_drive"
+  ],
+  "item": "feedback:robot_drive",
+  "cells": 2,
+  "litres": 0.1,
+  "materials": {
+    "main": {
+      "takes": [
+        "plate"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "wheels",
+      "carry": {
+        "adjective": true
+      }
+    },
+    {
+      "name": "legs",
+      "cells": 3,
+      "carry": {
+        "adjective": true
+      }
+    },
+    {
+      "name": "rotor",
+      "carry": {
+        "adjective": true
+      }
+    },
+    {
+      "name": "gas_cell",
+      "cells": 3,
+      "carry": {
+        "adjective": true
+      }
+    }
+  ]
+}

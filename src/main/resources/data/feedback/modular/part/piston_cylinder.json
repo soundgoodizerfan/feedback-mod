@@ -1,0 +1,41 @@
+{
+  "answers": [
+    "housing",
+    "piston_cylinder"
+  ],
+  "item": "feedback:piston_cylinder",
+  "cells": 6,
+  "litres": 0.5,
+  "materials": {
+    "main": {
+      "takes": [
+        "plate"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "cylinder_plain"
+    }
+  ],
+  "axes": {
+    "bore": {
+      "min": 20,
+      "max": 80,
+      "unit": "mm",
+      "default": 40,
+      "step": 5,
+      "scales": true
+    },
+    "wall": {
+      "min": 2,
+      "max": 10,
+      "unit": "mm",
+      "default": 4,
+      "step": 1
+    }
+  }
+}

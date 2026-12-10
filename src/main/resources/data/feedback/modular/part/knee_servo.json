@@ -1,0 +1,35 @@
+{
+  "answers": [
+    "housing",
+    "knee_servo"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "plate",
+        "@sheet"
+      ],
+      "needs": [
+        "shell_body"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "ingot",
+      "plate",
+      "@sheet"
+    ],
+    "count": 1
+  },
+  "litres": 0.02,
+  "features": [
+    "poleyn"
+  ],
+  "params": {
+    "fall_mult": 0.75,
+    "stagger_mult": 0.5
+  }
+}

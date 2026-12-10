@@ -1,0 +1,37 @@
+{
+  "answers": [
+    "launcher_seat"
+  ],
+  "item": "feedback:launcher_seat",
+  "cells": 2,
+  "litres": 0.05,
+  "materials": {
+    "main": {
+      "takes": [
+        "wire",
+        "rod",
+        "ingot",
+        "plate"
+      ],
+      "needs": [
+        "strength>=fair"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "spring_seat"
+    },
+    {
+      "name": "reservoir_seat",
+      "cells": 3
+    },
+    {
+      "name": "solenoid_seat"
+    },
+    {
+      "name": "steam_seat",
+      "cells": 3
+    }
+  ]
+}

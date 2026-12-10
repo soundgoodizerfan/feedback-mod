@@ -1,0 +1,29 @@
+{
+  "behaviour": "block",
+  "school": "electrical:1",
+  "sockets": {
+    "cell_anode": {
+      "wants": "cell_anode",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "block.Supplies",
+        "block.Supply",
+        "block.Runs",
+        "block.AnodeEu"
+      ]
+    },
+    "wear_litres": 0.5,
+    "primary": "cell_anode",
+    "blueprint": true,
+    "defaults": {
+      "cell_anode": "feedback:zinc"
+    }
+  }
+}

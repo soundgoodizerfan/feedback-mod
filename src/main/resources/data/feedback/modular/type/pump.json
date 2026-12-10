@@ -1,0 +1,35 @@
+{
+  "behaviour": "block",
+  "sockets": {
+    "pump_impeller": {
+      "wants": "pump_impeller",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "volute": {
+      "wants": "volute",
+      "on": "pump_impeller",
+      "optional": true,
+      "carry": {
+        "layer": 1
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "block.MbPerRpm",
+        "block.Lift",
+        "block.Eaten"
+      ]
+    },
+    "wear_litres": 0.5,
+    "primary": "pump_impeller",
+    "blueprint": true,
+    "defaults": {
+      "pump_impeller": "feedback:steel"
+    }
+  }
+}

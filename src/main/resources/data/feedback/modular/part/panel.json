@@ -1,0 +1,23 @@
+{
+  "answers": [
+    "panel"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@mat"
+      ],
+      "needs": [
+        "cushioning"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@mat"
+    ],
+    "count": 2
+  },
+  "litres": 0.03
+}

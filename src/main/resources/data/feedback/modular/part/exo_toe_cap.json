@@ -1,0 +1,37 @@
+{
+  "answers": [
+    "exo_toe_cap",
+    "housing"
+  ],
+  "item": "feedback:exo_toe_cap",
+  "cells": 1,
+  "litres": 0.03,
+  "materials": {
+    "main": {
+      "takes": [
+        "plate",
+        "@sheet",
+        "ingot"
+      ],
+      "needs": [
+        "shell_body"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "round"
+    },
+    {
+      "name": "blunt",
+      "cells": 2
+    },
+    {
+      "name": "spike",
+      "cells": 3
+    }
+  ],
+  "params": {
+    "armour_share": 0.04
+  }
+}

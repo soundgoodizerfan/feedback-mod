@@ -1,0 +1,82 @@
+{
+  "behaviour": "jewel",
+  "sockets": {
+    "pendant_setting": {
+      "wants": "pendant_setting",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "pendant_chain": {
+      "wants": "pendant_chain",
+      "on": "pendant_setting",
+      "carry": {
+        "layer": 1
+      }
+    },
+    "pendant_stone": {
+      "wants": "pendant_stone",
+      "on": "pendant_setting",
+      "carry": {
+        "layer": 2
+      }
+    },
+    "pendant_accent": {
+      "wants": "armour_trim",
+      "on": "pendant_setting",
+      "optional": true,
+      "carry": {
+        "layer": 3
+      }
+    },
+    "pendant_locket": {
+      "wants": "pendant_locket",
+      "on": "pendant_setting",
+      "optional": true,
+      "carry": {
+        "layer": 4
+      }
+    }
+  },
+  "carry": {
+    "hide_absent": true,
+    "measures": {
+      "show": [
+        "durability",
+        "mass",
+        "magic.capacity",
+        "magic.flow"
+      ],
+      "roles": {
+        "pendant_setting": [
+          "durability",
+          "mass"
+        ],
+        "pendant_chain": [
+          "mass"
+        ],
+        "pendant_stone": [
+          "mass",
+          "magic.capacity",
+          "magic.flow"
+        ],
+        "pendant_accent": [
+          "mass"
+        ],
+        "pendant_locket": [
+          "mass",
+          "magic.capacity",
+          "magic.flow"
+        ]
+      }
+    },
+    "wear_litres": 0.2,
+    "primary": "pendant_setting",
+    "defaults": {
+      "pendant_setting": "feedback:gold",
+      "pendant_chain": "feedback:leather",
+      "pendant_stone": "feedback:amethyst"
+    }
+  }
+}

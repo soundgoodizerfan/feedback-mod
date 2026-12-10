@@ -1,0 +1,62 @@
+{
+  "answers": [
+    "obturator"
+  ],
+  "item": "feedback:obturator",
+  "cells": 1,
+  "litres": 0.05,
+  "materials": {
+    "main": {
+      "takes": [
+        "@skin",
+        "@loose"
+      ],
+      "needs": [
+        "hardness<=soft"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "flat_ring",
+      "features": [
+        "gun_obturator"
+      ],
+      "params": {
+        "soft_limit": 1.0,
+        "kick_cut": 0.25,
+        "spread_cut": 0.15,
+        "burnt_kick": 1.1,
+        "burnt_spread": 1.2
+      }
+    },
+    {
+      "name": "cup_seal",
+      "cells": 2,
+      "features": [
+        "gun_obturator"
+      ],
+      "params": {
+        "soft_limit": 1.0,
+        "kick_cut": 0.4,
+        "spread_cut": 0.05,
+        "burnt_kick": 1.2,
+        "burnt_spread": 1.1
+      }
+    },
+    {
+      "name": "double_ring",
+      "cells": 3,
+      "features": [
+        "gun_obturator"
+      ],
+      "params": {
+        "soft_limit": 1.0,
+        "kick_cut": 0.15,
+        "spread_cut": 0.25,
+        "burnt_kick": 1.05,
+        "burnt_spread": 1.3
+      }
+    }
+  ]
+}

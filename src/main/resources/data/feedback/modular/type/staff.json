@@ -1,0 +1,147 @@
+{
+  "behaviour": "staff",
+  "sockets": {
+    "rod": {
+      "wants": "staff_rod",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "focus": {
+      "wants": "staff_focus",
+      "on": "rod",
+      "optional": true,
+      "carry": {
+        "layer": 1
+      }
+    },
+    "grip": {
+      "wants": "staff_grip",
+      "on": "rod",
+      "carry": {
+        "layer": 2
+      }
+    },
+    "butt": {
+      "wants": "staff_butt",
+      "on": "rod",
+      "optional": true,
+      "carry": {
+        "layer": 3
+      }
+    }
+  },
+  "carry": {
+    "names": {
+      "designations": [
+        {
+          "name": "wand",
+          "is": {
+            "length": "wand"
+          }
+        },
+        {
+          "name": "greatstaff",
+          "is": {
+            "length": "greatstaff"
+          }
+        },
+        {
+          "name": "staff",
+          "is": {
+            "length": "staff"
+          }
+        }
+      ]
+    },
+    "measures": {
+      "show": [
+        "mass",
+        "durability",
+        "magic.damage",
+        "magic.swing",
+        "magic.reach"
+      ],
+      "roles": {
+        "rod": [
+          "axis.length",
+          "mass",
+          "durability",
+          "magic.reach",
+          "magic.cast",
+          "magic.cooldown",
+          "magic.damage",
+          "magic.fire",
+          "magic.ice",
+          "magic.lightning",
+          "magic.holy",
+          "magic.ender",
+          "magic.blood",
+          "magic.evocation",
+          "magic.nature",
+          "magic.eldritch",
+          "magic.nuclear"
+        ],
+        "focus": [
+          "mass",
+          "magic.mana",
+          "magic.regen",
+          "magic.cast",
+          "magic.damage",
+          "magic.fire",
+          "magic.ice",
+          "magic.lightning",
+          "magic.holy",
+          "magic.ender",
+          "magic.blood",
+          "magic.evocation",
+          "magic.nature",
+          "magic.eldritch",
+          "magic.nuclear"
+        ],
+        "grip": [
+          "mass",
+          "magic.damage"
+        ],
+        "butt": [
+          "mass",
+          "magic.damage",
+          "magic.swing"
+        ]
+      },
+      "addons": {
+        "B": [
+          "magic.damage",
+          "magic.swing"
+        ]
+      },
+      "variants": {
+        "cage_head": [
+          "magic.regen"
+        ],
+        "braced_head": [
+          "magic.regen"
+        ],
+        "pronged_head": [
+          "magic.damage",
+          "magic.mana"
+        ],
+        "fin_head": [
+          "magic.cast"
+        ],
+        "butt_weight": [
+          "magic.swing"
+        ]
+      }
+    },
+    "wear_litres": 0.4,
+    "primary": "rod",
+    "defaults": {
+      "rod": "feedback:cobalt",
+      "focus": "feedback:uranium_glass",
+      "grip": "feedback:oak",
+      "butt": "feedback:wrought_iron"
+    }
+  }
+}

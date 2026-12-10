@@ -1,0 +1,57 @@
+{
+  "answers": [
+    "caster_pump",
+    "working_face"
+  ],
+  "item": "feedback:caster_pump",
+  "cells": 2,
+  "litres": 0.08,
+  "materials": {
+    "main": {
+      "takes": [
+        "rod",
+        "plate"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "hand_pump",
+      "params": {
+        "electric": 0
+      }
+    },
+    {
+      "name": "electric_pump",
+      "cells": 3,
+      "params": {
+        "electric": 1
+      }
+    }
+  ],
+  "axes": {
+    "stroke": {
+      "min": 1,
+      "max": 6,
+      "unit": "cm",
+      "default": 3,
+      "step": 1,
+      "variants": [
+        "hand_pump"
+      ]
+    },
+    "motor": {
+      "min": 1,
+      "max": 8,
+      "unit": "",
+      "default": 3,
+      "step": 1,
+      "variants": [
+        "electric_pump"
+      ]
+    }
+  }
+}

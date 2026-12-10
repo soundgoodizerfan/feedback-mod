@@ -1,0 +1,23 @@
+{
+  "answers": [
+    "salt_fill"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@loose"
+      ],
+      "needs": [
+        "inert_fill"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@loose"
+    ],
+    "count": 4
+  },
+  "litres": 0.02
+}

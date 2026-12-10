@@ -1,0 +1,35 @@
+{
+  "behaviour": "block",
+  "sockets": {
+    "wheel_rim": {
+      "wants": "wheel_rim",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "rim_ring": {
+      "wants": "rim_ring",
+      "on": "wheel_rim",
+      "optional": true,
+      "carry": {
+        "layer": 1
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "block.Power",
+        "block.RpmPerFlow",
+        "block.Inertia"
+      ]
+    },
+    "wear_litres": 0.5,
+    "primary": "wheel_rim",
+    "blueprint": false,
+    "defaults": {
+      "wheel_rim": "feedback:oak"
+    }
+  }
+}

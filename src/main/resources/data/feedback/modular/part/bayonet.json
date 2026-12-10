@@ -1,0 +1,18 @@
+{
+  "answers": [
+    "bayonet"
+  ],
+  "item": "feedback:bayonet",
+  "cells": 1,
+  "litres": 0.05,
+  "materials": {
+    "main": {
+      "takes": [
+        "rod"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  }
+}

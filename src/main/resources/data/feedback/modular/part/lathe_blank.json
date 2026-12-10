@@ -1,0 +1,43 @@
+{
+  "answers": [
+    "lathe_blank",
+    "working_face"
+  ],
+  "item": "feedback:lathe_blank",
+  "cells": 1,
+  "litres": 0.05,
+  "materials": {
+    "body": {
+      "takes": [
+        "@lump",
+        "@gem"
+      ],
+      "needs": [
+        "hard_edge"
+      ],
+      "share": 3
+    },
+    "edge": {
+      "takes": [
+        "@lump",
+        "@gem"
+      ],
+      "share": 1,
+      "optional": true
+    }
+  },
+  "variants": [
+    {
+      "name": "negative_rake",
+      "carry": {
+        "strike": 1.2
+      }
+    },
+    {
+      "name": "positive_rake",
+      "carry": {
+        "strike": 0.8
+      }
+    }
+  ]
+}

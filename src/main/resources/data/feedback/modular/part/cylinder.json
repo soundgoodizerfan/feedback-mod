@@ -1,0 +1,28 @@
+{
+  "answers": [
+    "cylinder",
+    "cylinder_or_tube_or_belt_or_box_feed",
+    "housing"
+  ],
+  "item": "feedback:cylinder",
+  "cells": 1,
+  "litres": 0.1,
+  "materials": {
+    "main": {
+      "takes": [
+        "ground_ingot"
+      ],
+      "needs": [
+        "load_bearing"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "revolver",
+      "features": [
+        "open_gate"
+      ]
+    }
+  ]
+}

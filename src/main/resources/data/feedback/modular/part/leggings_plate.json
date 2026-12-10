@@ -1,0 +1,165 @@
+{
+  "answers": [
+    "housing",
+    "leggings_plate"
+  ],
+  "item": "feedback:leggings_plate",
+  "cells": 7,
+  "litres": 0.125,
+  "materials": {
+    "main": {
+      "takes": [
+        "@lump",
+        "@sheet",
+        "@skin",
+        "chain",
+        "string",
+        "@gem",
+        "@board"
+      ],
+      "needs": [
+        "shell_body"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "plain_leggings"
+    },
+    {
+      "name": "articulated",
+      "features": [
+        "push_through"
+      ],
+      "params": {
+        "max": 0.8,
+        "ref_mu": 200,
+        "exhaustion": 0.3,
+        "wear": 1,
+        "cooldown_ticks": 30
+      },
+      "carry": {
+        "rhythm": "t.h.t.h.t.h."
+      }
+    },
+    {
+      "name": "mail_chausses",
+      "features": [
+        "mail"
+      ],
+      "params": {
+        "slash_mult": 0.8,
+        "blunt_mult": 1.25
+      },
+      "carry": {
+        "rhythm": "tttt.tttt.tt"
+      }
+    },
+    {
+      "name": "quilted",
+      "carry": {
+        "takes": {
+          "stock": [
+            "@fabric",
+            "@mat",
+            "@skin",
+            "@cord"
+          ],
+          "traits": [
+            "fibrous"
+          ]
+        },
+        "rhythm": "t.t.t.tt.t.t",
+        "mass": 0.8,
+        "section": 0.8
+      }
+    },
+    {
+      "name": "sash_trousers",
+      "carry": {
+        "takes": {
+          "stock": [
+            "@fabric",
+            "@mat",
+            "@skin",
+            "@cord"
+          ],
+          "traits": [
+            "fibrous"
+          ]
+        },
+        "rhythm": "t..t.t..t..t",
+        "mass": 0.65,
+        "section": 0.75
+      }
+    },
+    {
+      "name": "long_skirt",
+      "carry": {
+        "takes": {
+          "stock": [
+            "@fabric",
+            "@mat",
+            "@skin",
+            "@cord"
+          ],
+          "traits": [
+            "fibrous"
+          ]
+        },
+        "rhythm": "t...tt...tt.",
+        "mass": 0.85,
+        "section": 0.75
+      }
+    }
+  ],
+  "axes": {
+    "length": {
+      "min": 40,
+      "max": 90,
+      "unit": "cm",
+      "default": 66,
+      "step": 1,
+      "scales": true,
+      "bands": [
+        {
+          "name": "short",
+          "max": 52
+        },
+        {
+          "name": "normal",
+          "max": 74
+        },
+        {
+          "name": "long",
+          "trait": "leg_drag",
+          "params": {
+            "sprint_exhaust": 0.01,
+            "water_mult": 0.85
+          }
+        }
+      ]
+    },
+    "width": {
+      "min": 14,
+      "max": 30,
+      "unit": "cm",
+      "default": 20,
+      "step": 1,
+      "scales": true,
+      "bands": [
+        {
+          "name": "slim",
+          "max": 17
+        },
+        {
+          "name": "normal",
+          "max": 24
+        },
+        {
+          "name": "wide"
+        }
+      ]
+    }
+  }
+}

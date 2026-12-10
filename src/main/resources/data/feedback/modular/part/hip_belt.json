@@ -1,0 +1,24 @@
+{
+  "answers": [
+    "hip_belt",
+    "mount"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@skin"
+      ],
+      "needs": [
+        "fabric"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@skin"
+    ],
+    "count": 3
+  },
+  "litres": 0.03
+}

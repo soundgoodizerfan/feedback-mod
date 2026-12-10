@@ -1,0 +1,28 @@
+{
+  "answers": [
+    "housing",
+    "lagging"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@mat",
+        "@cord",
+        "@loose"
+      ],
+      "needs": [
+        "insulating"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@mat",
+      "@cord",
+      "@loose"
+    ],
+    "count": 2
+  },
+  "litres": 0.02
+}

@@ -1,0 +1,121 @@
+{
+  "behaviour": "air_gun",
+  "school": "weapons:2",
+  "sockets": {
+    "barrel": {
+      "wants": "spring_gun_barrel",
+      "on": "receiver",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "receiver": {
+      "wants": "spring_gun_receiver",
+      "carry": {
+        "layer": 1
+      }
+    },
+    "piston": {
+      "wants": "piston",
+      "on": "receiver",
+      "carry": {
+        "layer": 2
+      }
+    },
+    "launcher_seat": {
+      "wants": "launcher_seat",
+      "on": "receiver",
+      "count": [
+        1,
+        6
+      ],
+      "carry": {
+        "layer": 3
+      }
+    },
+    "fuse_control": {
+      "wants": {
+        "item": "circuit"
+      },
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 4
+      }
+    },
+    "spell_core": {
+      "wants": {
+        "item": "spell_core"
+      },
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 5
+      }
+    },
+    "grip": {
+      "wants": "gun_grip",
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 9
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "velocity",
+        "spring_energy",
+        "air_efficiency",
+        "draw",
+        "joint",
+        "mass",
+        "spring.damage",
+        "axis.barrel_length",
+        "axis.bore"
+      ],
+      "sort": [
+        "velocity",
+        "spring_energy",
+        "draw",
+        "joint",
+        "mass",
+        "spring.damage"
+      ],
+      "roles": {
+        "barrel": [
+          "velocity",
+          "spring.damage",
+          "mass"
+        ],
+        "receiver": [
+          "joint",
+          "mass"
+        ],
+        "launcher_seat": [
+          "spring_energy",
+          "draw",
+          "joint"
+        ],
+        "piston": [
+          "velocity",
+          "mass"
+        ],
+        "grip": [
+          "mass"
+        ]
+      }
+    },
+    "blueprint": true,
+    "wear_litres": 0.4,
+    "primary": "receiver",
+    "defaults": {
+      "barrel": "feedback:wrought_iron",
+      "receiver": "feedback:oak",
+      "piston": "feedback:wrought_iron",
+      "launcher_seat": "feedback:steel"
+    }
+  }
+}

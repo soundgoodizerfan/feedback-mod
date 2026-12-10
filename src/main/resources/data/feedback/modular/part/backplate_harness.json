@@ -1,0 +1,25 @@
+{
+  "answers": [
+    "backplate_harness"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@skin",
+        "@cord"
+      ],
+      "needs": [
+        "cordage"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@skin",
+      "@cord"
+    ],
+    "count": 1
+  },
+  "litres": 0.03
+}

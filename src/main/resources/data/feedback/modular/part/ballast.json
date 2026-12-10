@@ -1,0 +1,23 @@
+{
+  "answers": [
+    "ballast"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "nugget"
+      ],
+      "needs": [
+        "weight>=medium"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "nugget"
+    ],
+    "count": 2
+  },
+  "litres": 0.01
+}

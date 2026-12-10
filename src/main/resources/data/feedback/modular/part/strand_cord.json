@@ -1,0 +1,25 @@
+{
+  "answers": [
+    "strand_cord"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@cord",
+        "@skin"
+      ],
+      "needs": [
+        "cordage"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@cord",
+      "@skin"
+    ],
+    "count": 1
+  },
+  "litres": 0.008
+}

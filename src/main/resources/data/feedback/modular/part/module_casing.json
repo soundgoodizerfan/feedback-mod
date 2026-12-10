@@ -1,0 +1,19 @@
+{
+  "answers": [
+    "housing",
+    "module_casing"
+  ],
+  "item": "feedback:module_casing",
+  "cells": 2,
+  "litres": 0.05,
+  "materials": {
+    "main": {
+      "takes": [
+        "plate"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  }
+}

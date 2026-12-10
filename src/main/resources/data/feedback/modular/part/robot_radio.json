@@ -1,0 +1,19 @@
+{
+  "answers": [
+    "housing",
+    "robot_radio"
+  ],
+  "item": "feedback:robot_radio",
+  "cells": 2,
+  "litres": 0.02,
+  "materials": {
+    "main": {
+      "takes": [
+        "plate"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  }
+}

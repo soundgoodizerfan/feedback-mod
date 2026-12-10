@@ -1,0 +1,35 @@
+{
+  "answers": [
+    "chin_guard",
+    "housing"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "plate",
+        "@sheet"
+      ],
+      "needs": [
+        "shell_body"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "ingot",
+      "plate",
+      "@sheet"
+    ],
+    "count": 1
+  },
+  "litres": 0.015,
+  "features": [
+    "collar"
+  ],
+  "params": {
+    "stiff_share": 0.5,
+    "flex_share": 0.2
+  }
+}

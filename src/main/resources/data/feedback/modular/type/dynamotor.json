@@ -1,0 +1,87 @@
+{
+  "behaviour": "machine",
+  "school": "mechanical:1",
+  "sockets": {
+    "frame": {
+      "wants": "machine_frame",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "machine_winding": {
+      "wants": "machine_winding",
+      "on": "frame",
+      "carry": {
+        "layer": 1
+      }
+    },
+    "core": {
+      "wants": "core",
+      "on": "frame",
+      "carry": {
+        "layer": 2
+      }
+    },
+    "housing": {
+      "wants": "machine_housing",
+      "on": "frame",
+      "carry": {
+        "layer": 3
+      }
+    },
+    "bearing": {
+      "wants": "machine_bearing",
+      "on": "frame",
+      "optional": true,
+      "carry": {
+        "layer": 4
+      }
+    },
+    "cooling": {
+      "wants": "cooling",
+      "on": "frame",
+      "optional": true
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "machine.frame",
+        "machine.amps",
+        "machine.band",
+        "machine.rpm",
+        "machine.loss",
+        "machine.heat",
+        "machine.shed",
+        "mass",
+        "machine.winding"
+      ]
+    },
+    "minigame": "feedback:fitting",
+    "wear_litres": 0.125,
+    "primary": "frame",
+    "defaults": {
+      "frame": "feedback:wrought_iron",
+      "machine_winding": "feedback:copper",
+      "core": "feedback:wrought_iron",
+      "housing": "feedback:wrought_iron"
+    },
+    "board": {
+      "layout": {
+        "B": [
+          2,
+          0.5
+        ]
+      }
+    },
+    "letters": {
+      "F": "frame",
+      "W": "machine_winding",
+      "C": "core",
+      "H": "housing",
+      "B": "bearing",
+      "K": "cooling"
+    }
+  }
+}

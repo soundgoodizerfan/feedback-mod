@@ -1,0 +1,119 @@
+{
+  "answers": [
+    "file_head",
+    "head",
+    "working_face"
+  ],
+  "item": "feedback:file_head",
+  "cells": 2,
+  "litres": 0.1,
+  "materials": {
+    "body": {
+      "takes": [
+        "plate",
+        "ingot"
+      ],
+      "needs": [
+        "structural"
+      ],
+      "share": 3
+    },
+    "edge": {
+      "takes": [
+        "@lump",
+        "@gem"
+      ],
+      "share": 1,
+      "optional": true
+    }
+  },
+  "variants": [
+    {
+      "name": "second_cut",
+      "params": {
+        "grains": 1,
+        "marks": 0.15
+      }
+    },
+    {
+      "name": "bastard_cut",
+      "params": {
+        "grains": 2,
+        "marks": 0.4
+      },
+      "carry": {
+        "adjective": true
+      }
+    },
+    {
+      "name": "smooth_cut",
+      "params": {
+        "grains": 0.5,
+        "marks": -0.5
+      },
+      "carry": {
+        "adjective": true
+      }
+    }
+  ],
+  "axes": {
+    "length": {
+      "min": 10,
+      "max": 35,
+      "unit": "cm",
+      "default": 20,
+      "step": 1,
+      "scales": true,
+      "bands": [
+        {
+          "name": "short",
+          "max": 15
+        },
+        {
+          "name": "normal",
+          "max": 26
+        },
+        {
+          "name": "long"
+        }
+      ]
+    }
+  },
+  "carry": {
+    "face": {
+      "family": "hand",
+      "strike": 0.0,
+      "wear_litres": 0.4,
+      "measures": {
+        "show": [
+          "hardness",
+          "edge_toughness",
+          "durability",
+          "joint",
+          "mass",
+          "corrosion",
+          "file.cut",
+          "file.finish",
+          "axis.length"
+        ],
+        "roles": {
+          "H": [
+            "hardness",
+            "edge_toughness",
+            "durability",
+            "corrosion"
+          ],
+          "S": [
+            "mass",
+            "joint"
+          ]
+        }
+      },
+      "defaults": {
+        "H": "feedback:wrought_iron",
+        "S": "feedback:wood",
+        "B": "feedback:leather"
+      }
+    }
+  }
+}

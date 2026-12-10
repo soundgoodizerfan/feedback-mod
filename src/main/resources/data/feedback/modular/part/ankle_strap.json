@@ -1,0 +1,28 @@
+{
+  "answers": [
+    "ankle_strap",
+    "housing"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@sheet",
+        "@skin",
+        "plate"
+      ],
+      "needs": [
+        "strength>=strong"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@sheet",
+      "@skin",
+      "plate"
+    ],
+    "count": 1
+  },
+  "litres": 0.01
+}

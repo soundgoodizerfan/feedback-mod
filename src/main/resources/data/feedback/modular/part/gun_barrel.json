@@ -1,0 +1,71 @@
+{
+  "answers": [
+    "gun_barrel",
+    "working_face"
+  ],
+  "item": "feedback:gun_barrel",
+  "cells": 1,
+  "litres": 0.3,
+  "materials": {
+    "liner": {
+      "takes": [
+        "turned_rod"
+      ],
+      "needs": [
+        "load_bearing"
+      ],
+      "share": 3
+    },
+    "jacket": {
+      "takes": [
+        "plate"
+      ],
+      "share": 1,
+      "optional": true
+    }
+  },
+  "variants": [
+    {
+      "name": "smoothbore",
+      "params": {
+        "bore": 9,
+        "outer": 14,
+        "length": 0.2
+      }
+    },
+    {
+      "name": "rifled",
+      "cells": 2,
+      "features": [
+        "gun_rifling"
+      ],
+      "params": {
+        "bore": 9,
+        "outer": 14,
+        "length": 0.2,
+        "spread_mult": 0.6
+      }
+    }
+  ],
+  "axes": {
+    "bore": {
+      "min": 6.25,
+      "max": 18.75,
+      "step": 3.125,
+      "unit": "mm",
+      "default": 9.375
+    },
+    "outer": {
+      "min": 5,
+      "max": 40,
+      "unit": "mm",
+      "default": 15
+    },
+    "length": {
+      "min": 0.05,
+      "max": 0.8,
+      "unit": "m",
+      "default": 0.2
+    }
+  }
+}

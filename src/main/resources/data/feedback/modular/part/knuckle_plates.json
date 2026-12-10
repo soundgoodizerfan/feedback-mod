@@ -1,0 +1,28 @@
+{
+  "answers": [
+    "housing",
+    "knuckle_plates"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "plate",
+        "nugget"
+      ],
+      "needs": [
+        "shell_body"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "ingot",
+      "plate",
+      "nugget"
+    ],
+    "count": 1
+  },
+  "litres": 0.015
+}

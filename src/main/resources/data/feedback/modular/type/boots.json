@@ -1,0 +1,284 @@
+{
+  "behaviour": "armour",
+  "equip": "feet",
+  "sockets": {
+    "plate": {
+      "wants": "boots_plate",
+      "wears": true,
+      "carry": {
+        "layer": 0,
+        "factor": {
+          "chain": 0.75
+        }
+      }
+    },
+    "underlayer": {
+      "wants": "armour_lining",
+      "on": "plate",
+      "optional": true,
+      "carry": {
+        "layer": 1
+      }
+    },
+    "studs": {
+      "wants": "armour_studs",
+      "on": "plate",
+      "optional": true,
+      "count": [
+        1,
+        2
+      ],
+      "carry": {
+        "set": true
+      }
+    },
+    "gauge": {
+      "wants": "gauge",
+      "on": "plate",
+      "optional": true,
+      "school": "robotics:1",
+      "carry": {
+        "layer": 6
+      }
+    },
+    "upgrade": {
+      "wants": {
+        "item": "suit_module"
+      },
+      "on": "plate",
+      "optional": true,
+      "school": "robotics:1",
+      "carry": {
+        "layer": 9
+      }
+    },
+    "spurs": {
+      "wants": "spurs",
+      "on": "plate",
+      "optional": true
+    },
+    "hobnails": {
+      "wants": "hobnails",
+      "on": "plate",
+      "optional": true
+    },
+    "underlayer_2": {
+      "wants": "underlayer",
+      "on": "plate",
+      "optional": true,
+      "carry": {
+        "layer": 1
+      }
+    },
+    "accent": {
+      "wants": "armour_trim",
+      "on": "plate",
+      "optional": true,
+      "carry": {
+        "layer": 3
+      }
+    },
+    "module_plating": {
+      "wants": "module_plating",
+      "on": "plate",
+      "optional": true,
+      "school": "robotics:1",
+      "carry": {
+        "layer": 14
+      }
+    },
+    "module_spring": {
+      "wants": "module_spring",
+      "on": "plate",
+      "optional": true,
+      "school": "robotics:1",
+      "carry": {
+        "layer": 12
+      }
+    },
+    "module_tread": {
+      "wants": "module_tread",
+      "on": "plate",
+      "optional": true,
+      "school": "robotics:1",
+      "carry": {
+        "layer": 13
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "armour",
+        "armour_toughness",
+        "pierce_resist",
+        "durability",
+        "slow",
+        "knockback_resistance",
+        "mass",
+        "corrosion",
+        "fire_conduct",
+        "axis.shaft",
+        "axis.sole"
+      ],
+      "roles": {
+        "plate": [
+          "armour",
+          "armour_toughness",
+          "pierce_resist",
+          "knockback_resistance",
+          "slow",
+          "mass",
+          "durability",
+          "corrosion",
+          "fire_conduct"
+        ],
+        "underlayer": [
+          "armour",
+          "mass"
+        ],
+        "underlayer_2": [
+          "armour",
+          "mass"
+        ],
+        "accent": [
+          "mass"
+        ],
+        "studs": [
+          "armour",
+          "durability"
+        ],
+        "spurs": [
+          "knockback_resistance"
+        ],
+        "hobnails": [
+          "knockback_resistance"
+        ],
+        "module_plating": [
+          "mass"
+        ],
+        "module_spring": [
+          "mass"
+        ],
+        "module_tread": [
+          "mass"
+        ]
+      },
+      "addons": {
+        "G": [
+          "suit_gauge"
+        ]
+      }
+    },
+    "minigame": "feedback:fitting",
+    "fit_order": [
+      "underlayer",
+      "underlayer_2"
+    ],
+    "armour_max": 3,
+    "wear_litres": 0.24,
+    "primary": "plate",
+    "defaults": {
+      "plate": "feedback:wrought_iron"
+    },
+    "vanilla": {
+      "boots": "ingot",
+      "chainmail_boots": "chain"
+    },
+    "names": {
+      "designations": [
+        {
+          "name": "spurred_sabatons",
+          "is": {
+            "variant": "sabatons",
+            "spurs": "fitted"
+          }
+        },
+        {
+          "name": "ballet_slippers",
+          "is": {
+            "variant": "wrapped_boot",
+            "shaft": "ankle",
+            "sole": "thin"
+          }
+        },
+        {
+          "name": "clogs",
+          "is": {
+            "shaft": "ankle",
+            "sole": "thick"
+          }
+        },
+        {
+          "name": "jackboots",
+          "is": {
+            "shaft": "high",
+            "hobnails": "fitted"
+          }
+        },
+        {
+          "name": "hobnail_boots",
+          "is": {
+            "hobnails": "fitted"
+          }
+        },
+        {
+          "name": "cowboy_boots",
+          "is": {
+            "variant": "plain_boots",
+            "spurs": "fitted",
+            "shaft": "high"
+          }
+        },
+        {
+          "name": "seven_league_boots",
+          "is": {
+            "servo": "fitted",
+            "shaft": "high"
+          }
+        },
+        {
+          "name": "sabatons",
+          "is": {
+            "variant": "sabatons"
+          }
+        },
+        {
+          "name": "riding_boots",
+          "is": {
+            "variant": "plain_boots",
+            "spurs": "fitted"
+          }
+        },
+        {
+          "name": "moccasins",
+          "is": {
+            "shaft": "ankle",
+            "sole": "thin"
+          }
+        },
+        {
+          "name": "hiking_boots",
+          "is": {
+            "shaft": "normal",
+            "sole": "thick"
+          }
+        },
+        {
+          "name": "thigh_boots",
+          "is": {
+            "shaft": "high",
+            "sole": "normal"
+          }
+        },
+        {
+          "name": "waders",
+          "is": {
+            "shaft": "high",
+            "sole": "thick"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "answers": [
+    "thermo_leg",
+    "working_face"
+  ],
+  "item": "feedback:thermo_leg",
+  "cells": 6,
+  "litres": 0.4,
+  "materials": {
+    "positive": {
+      "takes": [
+        "@lump",
+        "@long"
+      ],
+      "needs": [
+        "electric_conduction>=good"
+      ],
+      "share": 1
+    },
+    "negative": {
+      "takes": [
+        "@lump",
+        "@long"
+      ],
+      "share": 1,
+      "optional": true
+    }
+  },
+  "variants": [
+    {
+      "name": "stubby_legs",
+      "params": {
+        "amps": 1.4,
+        "hold": 0.7
+      }
+    },
+    {
+      "name": "slender_legs",
+      "params": {
+        "amps": 0.8,
+        "hold": 1.2
+      },
+      "carry": {
+        "adjective": true
+      }
+    }
+  ],
+  "axes": {
+    "section": {
+      "min": 20,
+      "max": 100,
+      "unit": "%",
+      "default": 50,
+      "step": 10
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "answers": [
+    "beam_lens"
+  ],
+  "item": "feedback:beam_lens",
+  "cells": 1,
+  "litres": 0.05,
+  "materials": {
+    "lens": {
+      "takes": [
+        "lens",
+        "@sheet",
+        "@gem",
+        "ingot",
+        "rod"
+      ],
+      "kinds": [
+        "glass",
+        "crystal"
+      ],
+      "share": 3
+    },
+    "housing": {
+      "takes": [
+        "plate"
+      ],
+      "share": 1,
+      "fixed": "feedback:steel"
+    }
+  },
+  "variants": [
+    {
+      "name": "beam_splitter",
+      "cells": 2,
+      "params": {
+        "splitter": 1
+      }
+    },
+    {
+      "name": "arc_fork",
+      "cells": 2,
+      "params": {
+        "fork": 1
+      }
+    },
+    {
+      "name": "coherence_lens",
+      "cells": 3,
+      "params": {
+        "coherence": 1
+      }
+    },
+    {
+      "name": "malefic_lens",
+      "cells": 3,
+      "params": {
+        "malefic": 1
+      }
+    },
+    {
+      "name": "laser_rod",
+      "cells": 3,
+      "params": {
+        "laser": 1
+      }
+    }
+  ],
+  "axes": {
+    "beams": {
+      "min": 3,
+      "max": 7,
+      "unit": "",
+      "default": 3,
+      "step": 1,
+      "when": "splitter",
+      "at_least": 1
+    },
+    "rod_length": {
+      "min": 20,
+      "max": 120,
+      "unit": "mm",
+      "default": 60,
+      "step": 10,
+      "when": "laser",
+      "at_least": 1
+    }
+  }
+}

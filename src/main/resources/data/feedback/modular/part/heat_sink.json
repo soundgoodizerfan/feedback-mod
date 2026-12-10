@@ -1,0 +1,21 @@
+{
+  "answers": [
+    "heat_sink",
+    "housing"
+  ],
+  "item": "feedback:heat_sink",
+  "cells": 2,
+  "litres": 0.12,
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "plate"
+      ],
+      "needs": [
+        "hot_structural",
+        "electric_conduction>=good"
+      ]
+    }
+  }
+}

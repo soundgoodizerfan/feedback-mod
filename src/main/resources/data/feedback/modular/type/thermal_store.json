@@ -1,0 +1,43 @@
+{
+  "behaviour": "block",
+  "sockets": {
+    "store_core": {
+      "wants": "store_core",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "lagging": {
+      "wants": "lagging",
+      "on": "store_core",
+      "optional": true,
+      "carry": {
+        "layer": 1
+      }
+    },
+    "salt_fill": {
+      "wants": "salt_fill",
+      "on": "store_core",
+      "optional": true,
+      "carry": {
+        "layer": 2
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "block.Mass",
+        "block.Leak",
+        "block.Hold"
+      ]
+    },
+    "wear_litres": 0.5,
+    "primary": "store_core",
+    "blueprint": true,
+    "defaults": {
+      "store_core": "feedback:brick"
+    }
+  }
+}

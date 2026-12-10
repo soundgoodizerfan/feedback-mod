@@ -1,0 +1,95 @@
+{
+  "answers": [
+    "ornament_crest"
+  ],
+  "item": "feedback:ornament_crest",
+  "cells": 3,
+  "litres": 0.05,
+  "materials": {
+    "pin": {
+      "takes": [
+        "@board",
+        "@skin",
+        "@mat",
+        "ingot",
+        "@gem"
+      ],
+      "needs": [
+        "trim"
+      ],
+      "share": 1,
+      "variants": [
+        "flower_pin"
+      ]
+    },
+    "bloom": {
+      "takes": [
+        "raw"
+      ],
+      "kinds": [
+        "flower"
+      ],
+      "share": 1,
+      "variants": [
+        "flower_pin"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "horns"
+    },
+    {
+      "name": "antlers",
+      "cells": 5
+    },
+    {
+      "name": "animal_ears",
+      "cells": 2
+    },
+    {
+      "name": "feather_crest",
+      "cells": 4
+    },
+    {
+      "name": "ribbon",
+      "cells": 2
+    },
+    {
+      "name": "flower_pin",
+      "cells": 2
+    }
+  ],
+  "axes": {
+    "crest_length": {
+      "min": 3,
+      "max": 20,
+      "unit": "cm",
+      "default": 8,
+      "step": 1,
+      "scales": true
+    },
+    "spread": {
+      "min": 0,
+      "max": 60,
+      "unit": "",
+      "default": 25,
+      "step": 5,
+      "scales": false
+    },
+    "curl": {
+      "min": 0,
+      "max": 10,
+      "unit": "",
+      "default": 3,
+      "step": 1,
+      "scales": false,
+      "variants": [
+        "horns",
+        "antlers",
+        "animal_ears",
+        "feather_crest"
+      ]
+    }
+  }
+}

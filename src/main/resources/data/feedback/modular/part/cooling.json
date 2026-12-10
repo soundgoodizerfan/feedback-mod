@@ -1,0 +1,25 @@
+{
+  "answers": [
+    "cooling"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "plate",
+        "pipe"
+      ],
+      "needs": [
+        "heat_conduction>=good"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "plate",
+      "pipe"
+    ],
+    "count": 2
+  },
+  "litres": 0.02
+}

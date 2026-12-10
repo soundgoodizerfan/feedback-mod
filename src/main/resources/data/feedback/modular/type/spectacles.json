@@ -1,0 +1,57 @@
+{
+  "behaviour": "accessory",
+  "sockets": {
+    "spectacle_frame": {
+      "wants": "spectacle_frame",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "spectacle_lens": {
+      "wants": "spectacle_lens",
+      "on": "spectacle_frame",
+      "carry": {
+        "layer": 1
+      }
+    },
+    "spectacles_accent": {
+      "wants": "armour_trim",
+      "on": "spectacle_frame",
+      "optional": true,
+      "carry": {
+        "layer": 2
+      }
+    }
+  },
+  "carry": {
+    "hide_absent": true,
+    "measures": {
+      "show": [
+        "magnification",
+        "durability",
+        "mass"
+      ],
+      "roles": {
+        "spectacle_frame": [
+          "magnification",
+          "durability",
+          "mass"
+        ],
+        "spectacle_lens": [
+          "mass",
+          "magnification"
+        ],
+        "spectacles_accent": [
+          "mass"
+        ]
+      }
+    },
+    "wear_litres": 0.2,
+    "primary": "spectacle_frame",
+    "defaults": {
+      "spectacle_frame": "feedback:copper",
+      "spectacle_lens": "feedback:glass"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "answers": [
+    "resonance_weight"
+  ],
+  "item": "feedback:resonance_weight",
+  "cells": 2,
+  "litres": 0.05,
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "axes": {
+    "position": {
+      "min": 20,
+      "max": 90,
+      "step": 10,
+      "unit": "%",
+      "default": 50
+    }
+  },
+  "features": [
+    "resonance"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "answers": [
+    "foregrip",
+    "mount"
+  ],
+  "item": "feedback:foregrip",
+  "cells": 1,
+  "litres": 0.1,
+  "materials": {
+    "main": {
+      "takes": [
+        "grip"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "vertical_grip",
+      "features": [
+        "gun_foregrip"
+      ],
+      "params": {
+        "leverage": 1.0
+      }
+    },
+    {
+      "name": "angled_grip",
+      "cells": 2,
+      "features": [
+        "gun_foregrip"
+      ],
+      "params": {
+        "leverage": 1.15
+      }
+    },
+    {
+      "name": "hand_stop",
+      "features": [
+        "gun_foregrip"
+      ],
+      "params": {
+        "leverage": 0.5
+      }
+    },
+    {
+      "name": "folding_grip",
+      "cells": 2,
+      "features": [
+        "gun_foregrip"
+      ],
+      "params": {
+        "leverage": 0.8
+      }
+    }
+  ]
+}

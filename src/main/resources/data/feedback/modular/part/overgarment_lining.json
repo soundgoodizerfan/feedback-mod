@@ -1,0 +1,29 @@
+{
+  "answers": [
+    "overgarment_lining"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@loose",
+        "@cord",
+        "@mat",
+        "@skin"
+      ],
+      "needs": [
+        "stuffing"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@loose",
+      "@cord",
+      "@mat",
+      "@skin"
+    ],
+    "count": 1
+  },
+  "litres": 0.06
+}

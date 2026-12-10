@@ -1,0 +1,26 @@
+{
+  "answers": [
+    "spark_plug"
+  ],
+  "item": "feedback:spark_plug",
+  "cells": 1,
+  "litres": 0.03125,
+  "materials": {
+    "electrode": {
+      "takes": [
+        "ingot"
+      ],
+      "needs": [
+        "hot_structural"
+      ],
+      "share": 3
+    },
+    "insulator": {
+      "takes": [
+        "ingot"
+      ],
+      "share": 1,
+      "fixed": "feedback:ceramic"
+    }
+  }
+}

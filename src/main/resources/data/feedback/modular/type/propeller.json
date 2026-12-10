@@ -1,0 +1,45 @@
+{
+  "behaviour": "propeller",
+  "school": "aerospace:1",
+  "sockets": {
+    "prop_hub": {
+      "wants": "prop_hub",
+      "on": "prop_blades",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "prop_blades": {
+      "wants": "prop_blades",
+      "carry": {
+        "layer": 1
+      }
+    },
+    "pitch_linkage": {
+      "wants": "pitch_linkage",
+      "on": "prop_blades",
+      "optional": true
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "prop.diameter",
+        "prop.blades",
+        "prop.pitch",
+        "prop.rpm",
+        "prop.servo",
+        "mass"
+      ]
+    },
+    "wear_litres": 0.25,
+    "primary": "prop_blades",
+    "blueprint": true,
+    "defaults": {
+      "prop_hub": "feedback:steel",
+      "prop_blades": "feedback:aluminium",
+      "pitch_linkage": "feedback:steel"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "answers": [
+    "magnetic_sear"
+  ],
+  "item": "feedback:magnetic_sear",
+  "cells": 1,
+  "litres": 0.05,
+  "materials": {
+    "main": {
+      "takes": [
+        "nugget"
+      ],
+      "needs": [
+        "magnetic"
+      ]
+    }
+  }
+}

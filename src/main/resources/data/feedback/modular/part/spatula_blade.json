@@ -1,0 +1,33 @@
+{
+  "answers": [
+    "spatula_blade",
+    "working_face"
+  ],
+  "item": "feedback:spatula_blade",
+  "cells": 1,
+  "litres": 0.125,
+  "materials": {
+    "main": {
+      "takes": [
+        "plate",
+        "@board",
+        "@lump"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "turner"
+    },
+    {
+      "name": "slotted_turner",
+      "cells": 2,
+      "params": {
+        "drain": 0.1
+      }
+    }
+  ]
+}

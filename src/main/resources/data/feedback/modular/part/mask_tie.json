@@ -1,0 +1,25 @@
+{
+  "answers": [
+    "mask_tie"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@skin",
+        "@cord"
+      ],
+      "needs": [
+        "strap"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@skin",
+      "@cord"
+    ],
+    "count": 1
+  },
+  "litres": 0.01
+}

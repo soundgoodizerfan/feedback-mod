@@ -1,0 +1,75 @@
+{
+  "answers": [
+    "head",
+    "pry_head",
+    "working_face"
+  ],
+  "item": "feedback:pry_head",
+  "cells": 2,
+  "litres": 0.15,
+  "materials": {
+    "body": {
+      "takes": [
+        "plate",
+        "ingot"
+      ],
+      "needs": [
+        "hard_edge"
+      ],
+      "share": 3
+    },
+    "edge": {
+      "takes": [
+        "@lump",
+        "@gem"
+      ],
+      "share": 1,
+      "optional": true
+    }
+  },
+  "axes": {
+    "length": {
+      "min": 15,
+      "max": 60,
+      "default": 30,
+      "step": 1,
+      "scales": true,
+      "unit": "cm"
+    }
+  },
+  "carry": {
+    "face": {
+      "family": "hand",
+      "strike": 0.0,
+      "wear_litres": 0.4,
+      "measures": {
+        "show": [
+          "hardness",
+          "edge_toughness",
+          "durability",
+          "joint",
+          "mass",
+          "corrosion",
+          "axis.length"
+        ],
+        "roles": {
+          "H": [
+            "hardness",
+            "edge_toughness",
+            "durability",
+            "corrosion"
+          ],
+          "S": [
+            "mass",
+            "joint"
+          ]
+        }
+      },
+      "defaults": {
+        "H": "feedback:iron",
+        "S": "feedback:wood",
+        "B": "feedback:leather"
+      }
+    }
+  }
+}

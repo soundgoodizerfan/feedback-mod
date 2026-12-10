@@ -1,0 +1,31 @@
+{
+  "answers": [
+    "housing",
+    "visor_frame"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "plate",
+        "ingot",
+        "@sheet"
+      ],
+      "needs": [
+        "shell_body"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "plate",
+      "ingot",
+      "@sheet"
+    ],
+    "count": 1
+  },
+  "litres": 0.03,
+  "params": {
+    "armour_share": 0.05
+  }
+}

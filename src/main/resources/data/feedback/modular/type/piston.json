@@ -1,0 +1,58 @@
+{
+  "behaviour": "block",
+  "sockets": {
+    "piston_cylinder": {
+      "wants": "piston_cylinder",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "piston_rod": {
+      "wants": "piston_rod",
+      "on": "piston_cylinder",
+      "carry": {
+        "layer": 1
+      }
+    },
+    "piston_seal": {
+      "wants": "piston_seal",
+      "on": "piston_cylinder",
+      "carry": {
+        "layer": 2
+      }
+    },
+    "sticky_face": {
+      "wants": "sticky_face",
+      "on": "piston_cylinder",
+      "optional": true,
+      "carry": {
+        "layer": 3
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "block.Area",
+        "block.Reach",
+        "block.Danger",
+        "block.Slip",
+        "block.Sticky"
+      ],
+      "addons": {
+        "F": [
+          "block.Sticky"
+        ]
+      }
+    },
+    "wear_litres": 0.6,
+    "primary": "piston_cylinder",
+    "blueprint": true,
+    "defaults": {
+      "piston_cylinder": "feedback:iron",
+      "piston_rod": "feedback:iron",
+      "piston_seal": "feedback:leather"
+    }
+  }
+}

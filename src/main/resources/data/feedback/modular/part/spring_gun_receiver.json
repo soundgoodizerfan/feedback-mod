@@ -1,0 +1,21 @@
+{
+  "answers": [
+    "housing",
+    "spring_gun_receiver"
+  ],
+  "item": "feedback:spring_gun_receiver",
+  "cells": 2,
+  "litres": 0.1,
+  "materials": {
+    "main": {
+      "takes": [
+        "@lump",
+        "@sheet",
+        "@board"
+      ],
+      "needs": [
+        "load_bearing"
+      ]
+    }
+  }
+}

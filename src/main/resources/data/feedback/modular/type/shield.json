@@ -1,0 +1,161 @@
+{
+  "behaviour": "shield",
+  "sockets": {
+    "face": {
+      "wants": "shield_face",
+      "count": [
+        5,
+        6
+      ],
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "rim": {
+      "wants": "shield_rim",
+      "on": "face",
+      "carry": {
+        "layer": 1
+      }
+    },
+    "grip": {
+      "wants": "shield_grip",
+      "on": "face",
+      "optional": true,
+      "carry": {
+        "layer": 2
+      }
+    },
+    "boss": {
+      "wants": "boss",
+      "on": "face",
+      "optional": true
+    },
+    "strap": {
+      "wants": "shield_strap",
+      "on": "grip",
+      "optional": true
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "capacity",
+        "durability",
+        "mass",
+        "hardness",
+        "edge_toughness",
+        "corrosion",
+        "shield.slow",
+        "shield.hot",
+        "shield.wear",
+        "shield.chip",
+        "axis.face_size",
+        "axis.rim_width"
+      ],
+      "roles": {
+        "face": [
+          "capacity",
+          "shield.hot",
+          "shield.wear",
+          "shield.chip",
+          "mass",
+          "durability"
+        ],
+        "rim": [
+          "capacity",
+          "mass"
+        ],
+        "grip": [
+          "mass"
+        ],
+        "boss": [
+          "capacity",
+          "mass"
+        ],
+        "strap": [
+          "capacity"
+        ]
+      }
+    },
+    "minigame": "feedback:fitting",
+    "wear_litres": 2.9,
+    "primary": "face",
+    "defaults": {
+      "face": "feedback:oak",
+      "rim": "feedback:wrought_iron"
+    },
+    "vanilla": {
+      "shield": "planks"
+    },
+    "names": {
+      "designations": [
+        {
+          "name": "swashbuckler",
+          "is": {
+            "face_size": "small",
+            "boss": "fitted",
+            "rim": "fitted"
+          }
+        },
+        {
+          "name": "targe",
+          "is": {
+            "face_size": "normal",
+            "boss": "fitted"
+          }
+        },
+        {
+          "name": "heater_shield",
+          "is": {
+            "variant": "heater",
+            "face_size": "normal",
+            "rim_width": "narrow"
+          }
+        },
+        {
+          "name": "knights_shield",
+          "is": {
+            "variant": "heater",
+            "rim_width": "normal|wide"
+          }
+        },
+        {
+          "name": "norman_shield",
+          "is": {
+            "variant": "kite",
+            "boss": "fitted"
+          }
+        },
+        {
+          "name": "siege_shield",
+          "is": {
+            "face_size": "large",
+            "variant": "rectangular",
+            "boss": "fitted"
+          }
+        },
+        {
+          "name": "tower_shield",
+          "is": {
+            "face_size": "large",
+            "variant": "rectangular"
+          }
+        },
+        {
+          "name": "kite_shield",
+          "is": {
+            "variant": "kite"
+          }
+        },
+        {
+          "name": "buckler",
+          "is": {
+            "face_size": "small"
+          }
+        }
+      ]
+    }
+  }
+}

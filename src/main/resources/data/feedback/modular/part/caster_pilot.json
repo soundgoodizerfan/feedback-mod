@@ -1,0 +1,44 @@
+{
+  "answers": [
+    "caster_pilot",
+    "working_face"
+  ],
+  "item": "feedback:caster_pilot",
+  "cells": 1,
+  "litres": 0.02,
+  "materials": {
+    "main": {
+      "takes": [
+        "rod",
+        "turned_rod"
+      ],
+      "needs": [
+        "hot_structural"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "pilot",
+      "params": {
+        "reach": 0.4
+      }
+    },
+    {
+      "name": "torch",
+      "cells": 2,
+      "params": {
+        "reach": 1.2
+      }
+    }
+  ],
+  "axes": {
+    "orifice": {
+      "min": 1,
+      "max": 4,
+      "unit": "mm",
+      "default": 2,
+      "step": 1
+    }
+  }
+}

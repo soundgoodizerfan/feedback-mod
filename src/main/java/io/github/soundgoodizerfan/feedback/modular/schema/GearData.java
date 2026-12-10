@@ -1,0 +1,171 @@
+// Copyright (C) 2026 soundgoodizerfan
+// SPDX-License-Identifier: GPL-3.0-or-later
+package io.github.soundgoodizerfan.feedback.modular.schema;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+
+import com.google.gson.JsonElement;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.JsonOps;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.github.soundgoodizerfan.feedback.Feedback;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
+import net.minecraft.util.profiling.ProfilerFiller;
+
+/**
+ * Loads the new modular model from {@code data/<ns>/modular/}: {@code type/}, {@code part/} and {@code quantity/} in one listener, so
+ * the audit sees all three at once. Nothing reads it yet: the old model ({@code modular_type/}, {@code ModularTypes}) runs the game until
+ * the bake and stations are ported (spec {@code specs/modular_refactor.md}, private docs). The data is converted from the old folder by
+ * {@code scripts/modular_convert.py}.
+ */
+public class GearData extends SimpleJsonResourceReloadListener {
+
+    public static final String DIRECTORY = "modular";
+
+    private static final GearData INSTANCE = new GearData();
+
+    private Map<ResourceLocation, GearType> types = Map.of();
+    private Map<ResourceLocation, GearPart> parts = Map.of();
+    private Map<String, Quantity> quantities = Map.of();
+
+    private GearData() {
+        super(new com.google.gson.GsonBuilder().create(), DIRECTORY);
+    }
+
+    public static GearData get() {
+        return INSTANCE;
+    }
+
+    public Map<ResourceLocation, GearType> types() {
+        return types;
+    }
+
+    public Map<ResourceLocation, GearPart> parts() {
+        return parts;
+    }
+
+    /** Every quantity a part may carry and a type may read, by name. */
+    public Map<String, Quantity> quantities() {
+        return quantities;
+    }
+
+    /**
+     * A named physical number a part carries: the interface between parts and types.
+     *
+     * @param unit lang key tail for its unit ({@code modular.feedback.unit.<unit>}).
+     */
+    public record Quantity(String unit) {
+        public static final Codec<Quantity> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codec.STRING.optionalFieldOf("unit", "").forGetter(Quantity::unit)).apply(i, Quantity::new));
+    }
+
+    @Override
+    protected void apply(Map<ResourceLocation, JsonElement> json, ResourceManager resources, ProfilerFiller profiler) {
+        Map<ResourceLocation, GearType> t = new TreeMap<>();
+        Map<ResourceLocation, GearPart> p = new TreeMap<>();
+        Map<String, Quantity> q = new TreeMap<>();
+        json.forEach((id, element) -> {
+            String path = id.getPath();
+            int slash = path.indexOf('/');
+            String folder = slash < 0 ? "" : path.substring(0, slash);
+            ResourceLocation own = ResourceLocation.fromNamespaceAndPath(id.getNamespace(), path.substring(slash + 1));
+            switch (folder) {
+                case "type" -> GearType.CODEC.parse(JsonOps.INSTANCE, element)
+                        .resultOrPartial(e -> Feedback.LOGGER.error("Bad modular type {}: {}", own, e)).ifPresent(v -> t.put(own, v));
+                case "part" -> GearPart.CODEC.parse(JsonOps.INSTANCE, element)
+                        .resultOrPartial(e -> Feedback.LOGGER.error("Bad modular part {}: {}", own, e)).ifPresent(v -> p.put(own, v));
+                case "quantity" -> Codec.unboundedMap(Codec.STRING, Quantity.CODEC).parse(JsonOps.INSTANCE, element)
+                        .resultOrPartial(e -> Feedback.LOGGER.error("Bad modular quantity list {}: {}", own, e)).ifPresent(q::putAll);
+                default -> Feedback.LOGGER.error("Modular data {} is in no known folder (type, part, quantity)", id);
+            }
+        });
+        types = Map.copyOf(t);
+        parts = Map.copyOf(p);
+        quantities = Map.copyOf(q);
+        audit(types, parts, quantities).forEach(problem -> Feedback.LOGGER.error("Modular model: {}", problem));
+        Feedback.LOGGER.info("Loaded the new modular model: {} types, {} parts, {} quantities", types.size(), parts.size(), quantities.size());
+    }
+
+    /** Every reference the files make that does not resolve: a word no part answers, a socket hung on nothing, a quantity not declared. */
+    static List<String> audit(Map<ResourceLocation, GearType> types, Map<ResourceLocation, GearPart> parts, Map<String, Quantity> quantities) {
+        List<String> out = new ArrayList<>();
+        Set<String> words = new HashSet<>();
+        parts.values().forEach(part -> words.addAll(part.answers()));
+        parts.forEach((id, part) -> {
+            if (!part.item().isEmpty() && !BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(part.item())))
+                out.add("part " + id + " names a missing item " + part.item());
+            if (part.item().isEmpty() && part.stockFills().isEmpty())
+                out.add("part " + id + " has no item and no stock_fills: nothing can fill it");
+            part.requires().stream().filter(w -> !words.contains(w)).forEach(w -> out.add("part " + id + " requires '" + w + "', which no part answers to"));
+            part.quantities().forEach((name, curve) -> {
+                if (!quantities.containsKey(name))
+                    out.add("part " + id + " carries undeclared quantity '" + name + "'");
+                if (!GearPart.Curve.SHAPES.contains(curve.curve()))
+                    out.add("part " + id + " quantity '" + name + "' has unknown curve '" + curve.curve() + "'");
+            });
+        });
+        types.forEach((id, type) -> {
+            int roots = 0, wears = 0;
+            for (var e : type.sockets().entrySet()) {
+                String name = e.getKey();
+                GearType.Socket s = e.getValue();
+                if (s.on().isEmpty())
+                    roots++;
+                else if (!type.sockets().containsKey(s.on()))
+                    out.add("type " + id + " socket '" + name + "' hangs on missing socket '" + s.on() + "'");
+                if (s.wears())
+                    wears++;
+                if (!s.wants().held() && !words.contains(s.wants().word()))
+                    out.add("type " + id + " socket '" + name + "' wants '" + s.wants().word() + "', which no part answers to");
+                if (!s.requiredWhen().isEmpty() && !words.contains(s.requiredWhen()))
+                    out.add("type " + id + " socket '" + name + "' is required when '" + s.requiredWhen() + "', which no part answers to");
+                if (s.min() > s.max() || s.max() < 1)
+                    out.add("type " + id + " socket '" + name + "' has count " + s.min() + " to " + s.max());
+                s.reads().keySet().stream().filter(k -> !quantities.containsKey(k))
+                        .forEach(k -> out.add("type " + id + " socket '" + name + "' reads undeclared quantity '" + k + "'"));
+                if (!s.variants().isEmpty() && !s.wants().held()) {
+                    Set<String> shapes = new HashSet<>();
+                    parts.values().stream().filter(part -> part.answers().contains(s.wants().word()))
+                            .forEach(part -> part.variants().forEach(v -> shapes.add(v.name())));
+                    s.variants().stream().filter(v -> !shapes.contains(v))
+                            .forEach(v -> out.add("type " + id + " socket '" + name + "' allows shape '" + v + "', which no part it wants has"));
+                }
+                if (cycles(type, name))
+                    out.add("type " + id + " socket '" + name + "' hangs on itself through its parents");
+            }
+            if (roots != 1)
+                out.add("type " + id + " has " + roots + " root sockets (sockets with no 'on'); it needs exactly one");
+            if (wears != 1)
+                out.add("type " + id + " has " + wears + " wearing sockets; it needs exactly one");
+            type.stats().forEach((stat, s) -> s.add().forEach(c -> {
+                int dot = c.of().indexOf('.');
+                String socket = dot < 0 ? c.of() : c.of().substring(0, dot);
+                if (!type.sockets().containsKey(socket))
+                    out.add("type " + id + " stat '" + stat + "' reads missing socket '" + socket + "'");
+                if (dot < 0 || !quantities.containsKey(c.of().substring(dot + 1)))
+                    out.add("type " + id + " stat '" + stat + "' reads undeclared quantity in '" + c.of() + "'");
+            }));
+        });
+        return out;
+    }
+
+    private static boolean cycles(GearType type, String start) {
+        Set<String> seen = new HashSet<>();
+        String at = start;
+        while (at != null && !at.isEmpty()) {
+            if (!seen.add(at))
+                return true;
+            GearType.Socket s = type.sockets().get(at);
+            at = s == null ? null : s.on();
+        }
+        return false;
+    }
+}

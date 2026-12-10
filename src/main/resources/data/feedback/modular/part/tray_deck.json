@@ -1,0 +1,61 @@
+{
+  "answers": [
+    "tray_deck",
+    "working_face"
+  ],
+  "item": "feedback:tray_deck",
+  "cells": 3,
+  "litres": 0.3,
+  "materials": {
+    "main": {
+      "takes": [
+        "@sheet"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "tray_sieve",
+      "params": {
+        "efficiency": 0.8,
+        "flow": 40,
+        "foul": 1.5
+      }
+    },
+    {
+      "name": "tray_bubble_cap",
+      "params": {
+        "efficiency": 0.92,
+        "flow": 20,
+        "foul": 1.0
+      }
+    },
+    {
+      "name": "tray_packed",
+      "params": {
+        "efficiency": 0.7,
+        "flow": 60,
+        "foul": 0.6
+      }
+    }
+  ],
+  "axes": {
+    "hole": {
+      "min": 5,
+      "max": 30,
+      "unit": "mm",
+      "default": 15,
+      "step": 1
+    },
+    "pitch": {
+      "min": 20,
+      "max": 80,
+      "unit": "mm",
+      "default": 40,
+      "step": 5
+    }
+  }
+}

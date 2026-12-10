@@ -1,0 +1,70 @@
+{
+  "answers": [
+    "waist_band"
+  ],
+  "item": "feedback:waist_band",
+  "cells": 3,
+  "litres": 0.06,
+  "materials": {
+    "main": {
+      "takes": [
+        "@fabric",
+        "@skin",
+        "@mat",
+        "@cord"
+      ],
+      "needs": [
+        "woven"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "plain_band"
+    },
+    {
+      "name": "wide_band",
+      "cells": 5,
+      "params": {
+        "recovery": 1.3
+      }
+    },
+    {
+      "name": "double_band",
+      "cells": 5,
+      "params": {
+        "recovery": 1.15,
+        "distance": 1.1
+      }
+    },
+    {
+      "name": "knotted_sash",
+      "cells": 4,
+      "params": {
+        "distance": 1.15,
+        "recovery": 0.85
+      }
+    }
+  ],
+  "axes": {
+    "band_width": {
+      "min": 3,
+      "max": 15,
+      "unit": "cm",
+      "default": 6,
+      "step": 1,
+      "scales": true
+    },
+    "tail": {
+      "min": 0,
+      "max": 40,
+      "unit": "cm",
+      "default": 10,
+      "step": 5,
+      "scales": true,
+      "variants": [
+        "knotted_sash"
+      ]
+    }
+  }
+}

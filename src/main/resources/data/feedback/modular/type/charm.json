@@ -1,0 +1,58 @@
+{
+  "behaviour": "jewel",
+  "sockets": {
+    "charm_body": {
+      "wants": "charm_body",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "charm_cord": {
+      "wants": "charm_cord",
+      "on": "charm_body",
+      "carry": {
+        "layer": 1
+      }
+    },
+    "charm_accent": {
+      "wants": "armour_trim",
+      "on": "charm_body",
+      "optional": true,
+      "carry": {
+        "layer": 2
+      }
+    }
+  },
+  "carry": {
+    "hide_absent": true,
+    "measures": {
+      "show": [
+        "durability",
+        "mass",
+        "magic.capacity",
+        "magic.flow"
+      ],
+      "roles": {
+        "charm_body": [
+          "durability",
+          "mass"
+        ],
+        "charm_cord": [
+          "mass"
+        ],
+        "charm_accent": [
+          "mass",
+          "magic.capacity",
+          "magic.flow"
+        ]
+      }
+    },
+    "wear_litres": 0.2,
+    "primary": "charm_body",
+    "defaults": {
+      "charm_body": "feedback:amethyst",
+      "charm_cord": "feedback:leather"
+    }
+  }
+}

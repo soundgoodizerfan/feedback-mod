@@ -1,0 +1,23 @@
+{
+  "answers": [
+    "warm_liner"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@mat"
+      ],
+      "needs": [
+        "cushioning"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@mat"
+    ],
+    "count": 3
+  },
+  "litres": 0.04
+}

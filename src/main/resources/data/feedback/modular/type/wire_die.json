@@ -1,0 +1,33 @@
+{
+  "behaviour": "head",
+  "school": "materials:1",
+  "sockets": {
+    "die": {
+      "wants": "die_blank",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "strike_st",
+        "hardness",
+        "head.wear",
+        "edge_toughness",
+        "durability",
+        "mass",
+        "corrosion"
+      ]
+    },
+    "strike": 5.6,
+    "wear_litres": 0.15,
+    "primary": "die",
+    "blueprint": true,
+    "defaults": {
+      "die": "feedback:iron"
+    }
+  }
+}

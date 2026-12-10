@@ -1,0 +1,31 @@
+{
+  "answers": [
+    "cowl_clasp"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "nugget",
+        "@gem",
+        "@board",
+        "@cord"
+      ],
+      "needs": [
+        "trim"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "ingot",
+      "nugget",
+      "@gem",
+      "@board",
+      "@cord"
+    ],
+    "count": 1
+  },
+  "litres": 0.01
+}

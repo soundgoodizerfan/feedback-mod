@@ -1,0 +1,42 @@
+{
+  "answers": [
+    "crank_arm",
+    "mount"
+  ],
+  "item": "feedback:crank_arm",
+  "cells": 6,
+  "litres": 0.5,
+  "materials": {
+    "main": {
+      "takes": [
+        "@long"
+      ],
+      "needs": [
+        "toughness>=tough",
+        "strength>=fair"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "standard"
+    },
+    {
+      "name": "crank_offset",
+      "cells": 8,
+      "params": {
+        "lever": 1.3,
+        "rpm": 0.9
+      }
+    }
+  ],
+  "axes": {
+    "arm_length": {
+      "min": 4,
+      "max": 8,
+      "default": 6,
+      "step": 1,
+      "scales": true
+    }
+  }
+}

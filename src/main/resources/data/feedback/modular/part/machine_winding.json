@@ -1,0 +1,50 @@
+{
+  "answers": [
+    "machine_winding",
+    "working_face"
+  ],
+  "item": "feedback:machine_winding",
+  "cells": 1,
+  "litres": 0.125,
+  "materials": {
+    "core": {
+      "takes": [
+        "wire"
+      ],
+      "needs": [
+        "electric_conduction>=good"
+      ],
+      "share": 3
+    },
+    "surface": {
+      "takes": [
+        "wire"
+      ],
+      "share": 1,
+      "fixed": "feedback:iron"
+    }
+  },
+  "variants": [
+    {
+      "name": "right_wound",
+      "params": {
+        "reverse": 0
+      }
+    },
+    {
+      "name": "left_wound",
+      "params": {
+        "reverse": 1
+      }
+    }
+  ],
+  "axes": {
+    "turns": {
+      "min": 1,
+      "max": 8,
+      "default": 1,
+      "step": 1,
+      "scales": true
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "answers": [
+    "sticky_face",
+    "working_face"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "ball"
+      ],
+      "needs": [
+        "sticky"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "ball"
+    ],
+    "count": 1
+  },
+  "litres": 0.02
+}

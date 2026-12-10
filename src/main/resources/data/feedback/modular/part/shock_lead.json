@@ -1,0 +1,48 @@
+{
+  "answers": [
+    "shock_lead"
+  ],
+  "item": "feedback:shock_lead",
+  "cells": 1,
+  "litres": 0.05,
+  "materials": {
+    "reel": {
+      "takes": [
+        "rod"
+      ],
+      "needs": [
+        "electric_conduction>=good"
+      ],
+      "share": 3
+    },
+    "line": {
+      "takes": [
+        "wire"
+      ],
+      "share": 1,
+      "optional": true
+    }
+  },
+  "axes": {
+    "line_length": {
+      "min": 3,
+      "max": 16,
+      "unit": "m",
+      "default": 8,
+      "step": 1,
+      "bands": [
+        {
+          "name": "short",
+          "max": 6
+        },
+        {
+          "name": "normal",
+          "max": 11
+        },
+        {
+          "name": "long"
+        }
+      ]
+    }
+  }
+}

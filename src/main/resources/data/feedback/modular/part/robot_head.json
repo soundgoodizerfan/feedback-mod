@@ -1,0 +1,19 @@
+{
+  "answers": [
+    "robot_head",
+    "working_face"
+  ],
+  "item": "feedback:robot_head",
+  "cells": 2,
+  "litres": 0.08,
+  "materials": {
+    "main": {
+      "takes": [
+        "plate"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  }
+}

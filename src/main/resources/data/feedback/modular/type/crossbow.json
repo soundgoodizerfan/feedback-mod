@@ -1,0 +1,149 @@
+{
+  "behaviour": "crossbow",
+  "school": "weapons:2",
+  "sockets": {
+    "prod": {
+      "wants": "crossbow_prod",
+      "count": [
+        2,
+        2
+      ],
+      "carry": {
+        "layer": 0
+      }
+    },
+    "string": {
+      "wants": "string",
+      "on": "prod",
+      "carry": {
+        "layer": 1
+      }
+    },
+    "stock": {
+      "wants": "stock",
+      "on": "prod",
+      "count": [
+        3,
+        3
+      ],
+      "carry": {
+        "layer": 2
+      }
+    },
+    "lock": {
+      "wants": "lock",
+      "on": "prod",
+      "wears": true,
+      "carry": {
+        "layer": 3
+      }
+    },
+    "magazine": {
+      "wants": "magazine",
+      "on": "lock",
+      "optional": true
+    },
+    "binding": {
+      "wants": "tool_binding",
+      "on": "prod",
+      "optional": true,
+      "carry": {
+        "at": 0.3
+      }
+    },
+    "rest": {
+      "wants": "rest",
+      "on": "prod",
+      "optional": true
+    },
+    "stabiliser": {
+      "wants": "stabiliser",
+      "on": "prod",
+      "optional": true
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "bow.speed",
+        "bow.draw",
+        "bow.damage",
+        "bow.spread",
+        "bow.pierce",
+        "bow.slow",
+        "joint",
+        "mass",
+        "durability",
+        "corrosion",
+        "axis.prod_length"
+      ],
+      "roles": {
+        "prod": [
+          "bow.speed",
+          "bow.draw",
+          "bow.damage",
+          "bow.pierce",
+          "joint",
+          "mass",
+          "durability"
+        ],
+        "string": [
+          "joint",
+          "bow.speed"
+        ],
+        "stock": [
+          "mass"
+        ],
+        "lock": [
+          "mass"
+        ],
+        "magazine": [
+          "bow.damage",
+          "bow.spread",
+          "bow.draw",
+          "mass"
+        ],
+        "binding": [
+          "joint"
+        ],
+        "rest": [
+          "bow.spread",
+          "mass"
+        ],
+        "stabiliser": [
+          "bow.spread",
+          "bow.draw",
+          "mass"
+        ]
+      }
+    },
+    "blueprint": true,
+    "wear_litres": 0.7,
+    "primary": "prod",
+    "defaults": {
+      "prod": "feedback:wood",
+      "string": "feedback:wool",
+      "stock": "feedback:wood",
+      "lock": "feedback:wrought_iron"
+    },
+    "vanilla": {
+      "crossbow": "stick"
+    },
+    "names": {
+      "designations": [
+        {
+          "name": "arbalest",
+          "is": {
+            "prod_length": "long"
+          }
+        },
+        {
+          "name": "pistol_crossbow",
+          "is": {
+            "prod_length": "short"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "answers": [
+    "spoon_bowl"
+  ],
+  "item": "feedback:spoon_bowl",
+  "cells": 1,
+  "litres": 0.125,
+  "materials": {
+    "main": {
+      "takes": [
+        "plate",
+        "@board",
+        "@lump"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "short_spoon",
+      "params": {
+        "stir": 1,
+        "scoop": 1,
+        "reach": 1
+      }
+    },
+    {
+      "name": "ladle",
+      "cells": 1.5,
+      "params": {
+        "stir": 0.6,
+        "scoop": 1.4,
+        "reach": 1.6
+      }
+    }
+  ],
+  "axes": {
+    "depth": {
+      "min": 1,
+      "max": 6,
+      "unit": "cm",
+      "default": 3,
+      "step": 0.5,
+      "scales": true,
+      "bands": [
+        {
+          "name": "shallow",
+          "max": 2
+        },
+        {
+          "name": "normal",
+          "max": 4
+        },
+        {
+          "name": "deep"
+        }
+      ]
+    }
+  }
+}

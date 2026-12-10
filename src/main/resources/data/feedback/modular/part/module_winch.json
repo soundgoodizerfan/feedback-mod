@@ -1,0 +1,53 @@
+{
+  "answers": [
+    "module_winch",
+    "working_face"
+  ],
+  "item": "feedback:module_winch",
+  "cells": 1,
+  "litres": 0.03,
+  "materials": {
+    "body": {
+      "takes": [
+        "ingot",
+        "plate",
+        "rod"
+      ],
+      "needs": [
+        "structural"
+      ],
+      "share": 3
+    },
+    "line": {
+      "takes": [
+        "@cord",
+        "wire"
+      ],
+      "share": 1,
+      "optional": true
+    }
+  },
+  "axes": {
+    "drum": {
+      "min": 2,
+      "max": 20,
+      "unit": "cm",
+      "default": 8,
+      "step": 2,
+      "bands": [
+        {
+          "name": "small_drum",
+          "max": 8
+        },
+        {
+          "name": "large_drum"
+        }
+      ]
+    }
+  },
+  "params": {
+    "module": 8.0,
+    "drum": 4.0,
+    "needs_motor": 1.0
+  }
+}

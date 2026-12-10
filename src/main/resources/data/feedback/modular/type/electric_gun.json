@@ -1,0 +1,576 @@
+{
+  "behaviour": "electric_gun",
+  "school": "weapons:3",
+  "sockets": {
+    "receiver": {
+      "wants": "receiver",
+      "carry": {
+        "layer": 1
+      }
+    },
+    "barrel": {
+      "wants": "electric_gun_barrel",
+      "on": "receiver",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "trigger": {
+      "wants": "trigger_group",
+      "on": "receiver",
+      "carry": {
+        "layer": 3
+      }
+    },
+    "grip": {
+      "wants": "gun_grip",
+      "on": "receiver",
+      "carry": {
+        "layer": 4
+      }
+    },
+    "stock": {
+      "wants": "gun_stock",
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 4
+      }
+    },
+    "sight": {
+      "wants": "sight",
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 6
+      }
+    },
+    "lit_reticle": {
+      "wants": "lit_reticle",
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 6
+      }
+    },
+    "suppressor": {
+      "wants": "suppressor",
+      "on": "barrel",
+      "optional": true,
+      "carry": {
+        "layer": 7
+      }
+    },
+    "muzzle_brake": {
+      "wants": "muzzle_brake",
+      "on": "barrel",
+      "optional": true,
+      "carry": {
+        "layer": 7
+      }
+    },
+    "thermal_sleeve": {
+      "wants": "thermal_sleeve",
+      "on": "barrel",
+      "optional": true,
+      "carry": {
+        "layer": 12
+      }
+    },
+    "counterweight": {
+      "wants": "counterweight",
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 12
+      }
+    },
+    "bipod": {
+      "wants": "bipod",
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 12
+      }
+    },
+    "bayonet": {
+      "wants": "bayonet",
+      "on": "barrel",
+      "optional": true,
+      "carry": {
+        "layer": 12
+      }
+    },
+    "shroud": {
+      "wants": "barrel_shroud",
+      "on": "barrel",
+      "optional": true,
+      "carry": {
+        "layer": 9
+      }
+    },
+    "resonance": {
+      "wants": "resonance_weight",
+      "on": "barrel",
+      "optional": true,
+      "carry": {
+        "layer": 12
+      }
+    },
+    "heat_governor": {
+      "wants": "heat_governor",
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 8
+      }
+    },
+    "hold_charge": {
+      "wants": "hold_trigger",
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 3
+      }
+    },
+    "pump_charge": {
+      "wants": "pump_charge",
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 4
+      }
+    },
+    "beam_lens": {
+      "wants": "beam_lens",
+      "on": "barrel",
+      "optional": true,
+      "carry": {
+        "layer": 7
+      }
+    },
+    "zoom_charge": {
+      "wants": "zoom_coil",
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 6
+      }
+    },
+    "seat": {
+      "wants": "pulse_seat",
+      "on": "receiver",
+      "carry": {
+        "layer": 2
+      }
+    },
+    "heat_gauge": {
+      "wants": "heat_gauge",
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 12
+      }
+    },
+    "shock_lead": {
+      "wants": "shock_lead",
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 4
+      }
+    },
+    "tether_lead": {
+      "wants": "tether_lead",
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 4
+      }
+    },
+    "heat_sink": {
+      "wants": "heat_sink",
+      "on": "barrel",
+      "optional": true,
+      "carry": {
+        "layer": 9
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "shot_energy",
+        "muzzle_energy",
+        "cycle",
+        "spread",
+        "kick",
+        "fitting_limit",
+        "mass",
+        "egun.band",
+        "egun.loss",
+        "egun.charge",
+        "egun.shots",
+        "egun.sight"
+      ],
+      "addons": {
+        "h": [
+          "egun.hold"
+        ],
+        "p": [
+          "egun.pump"
+        ],
+        "z": [
+          "egun.zoom"
+        ],
+        "u": [
+          "egun.gauge"
+        ],
+        "g": [
+          "egun.sense"
+        ],
+        "l": [
+          "egun.fork",
+          "egun.lining",
+          "egun.bounces"
+        ],
+        "k": [
+          "egun.sink"
+        ],
+        "j": [
+          "egun.lead"
+        ],
+        "t": [
+          "egun.shots"
+        ],
+        "i": [
+          "brace_kick",
+          "brace_spread"
+        ],
+        "I": [
+          "brace_kick",
+          "brace_spread"
+        ]
+      }
+    },
+    "blueprint": true,
+    "wear_litres": 0.4,
+    "primary": "receiver",
+    "defaults": {
+      "receiver": "feedback:oak",
+      "barrel": "feedback:copper",
+      "trigger": "feedback:steel",
+      "grip": "feedback:wood",
+      "stock": "feedback:oak",
+      "seat": "feedback:copper"
+    },
+    "names": {
+      "designations": [
+        {
+          "name": "rotary_slinger",
+          "is": {
+            "seat": "cylinder"
+          }
+        },
+        {
+          "name": "railcannon",
+          "is": {
+            "seat": "capacitor_bank"
+          }
+        },
+        {
+          "name": "core_breech",
+          "is": {
+            "seat": "core_breech"
+          }
+        },
+        {
+          "name": "triplet",
+          "is": {
+            "seat": "burst_bank"
+          }
+        },
+        {
+          "name": "spinner",
+          "is": {
+            "seat": "flywheel"
+          }
+        },
+        {
+          "name": "hotshot",
+          "is": {
+            "seat": "thermopile"
+          }
+        },
+        {
+          "name": "flux_cycler",
+          "is": {
+            "seat": "flux_cycler"
+          }
+        },
+        {
+          "name": "pulse_hand_cannon",
+          "is": {
+            "seat": "recoil_dynamo",
+            "frame": "handgun",
+            "bore": "wide"
+          }
+        },
+        {
+          "name": "pulse_pistol",
+          "is": {
+            "seat": "recoil_dynamo",
+            "frame": "handgun"
+          }
+        },
+        {
+          "name": "pulse_cannon",
+          "is": {
+            "seat": "recoil_dynamo",
+            "frame": "long_gun",
+            "bore": "wide"
+          }
+        },
+        {
+          "name": "pulse_sniper_rifle",
+          "is": {
+            "seat": "recoil_dynamo",
+            "frame": "long_gun",
+            "barrel_length": "long",
+            "sight": "fitted"
+          }
+        },
+        {
+          "name": "pulse_marksman_rifle",
+          "is": {
+            "seat": "recoil_dynamo",
+            "frame": "long_gun",
+            "barrel_length": "long"
+          }
+        },
+        {
+          "name": "pulse_carbine",
+          "is": {
+            "seat": "recoil_dynamo",
+            "frame": "long_gun",
+            "barrel_length": "short"
+          }
+        },
+        {
+          "name": "pulse_rifle",
+          "is": {
+            "seat": "recoil_dynamo",
+            "frame": "long_gun"
+          }
+        },
+        {
+          "name": "pulse_machine_gun",
+          "is": {
+            "seat": "recoil_dynamo",
+            "frame": "machine_gun"
+          }
+        },
+        {
+          "name": "pulse_gun",
+          "is": {
+            "seat": "recoil_dynamo"
+          }
+        }
+      ]
+    },
+    "board": {
+      "layout": {
+        "S": [
+          3,
+          -1
+        ],
+        "e": [
+          4,
+          -1
+        ],
+        "M": [
+          1,
+          1
+        ],
+        "N": [
+          2,
+          1
+        ],
+        "a": [
+          3,
+          1
+        ],
+        "H": [
+          2,
+          2
+        ],
+        "Z": [
+          3,
+          2
+        ],
+        "C": [
+          0,
+          -2
+        ],
+        "I": [
+          1,
+          -2
+        ],
+        "P": [
+          4,
+          -2
+        ],
+        "i": [
+          5,
+          1
+        ],
+        "l": [
+          0,
+          1
+        ],
+        "g": [
+          4,
+          2
+        ],
+        "h": [
+          5,
+          2
+        ],
+        "p": [
+          5,
+          -2
+        ],
+        "z": [
+          5,
+          -1
+        ],
+        "u": [
+          2,
+          -2
+        ],
+        "j": [
+          0,
+          2
+        ],
+        "k": [
+          1,
+          2
+        ],
+        "t": [
+          0,
+          3
+        ]
+      },
+      "joins": [
+        [
+          "S",
+          "R"
+        ],
+        [
+          "e",
+          "S"
+        ],
+        [
+          "M",
+          "B"
+        ],
+        [
+          "N",
+          "B"
+        ],
+        [
+          "a",
+          "B"
+        ],
+        [
+          "H",
+          "B"
+        ],
+        [
+          "Z",
+          "B"
+        ],
+        [
+          "C",
+          "R"
+        ],
+        [
+          "I",
+          "B"
+        ],
+        [
+          "P",
+          "B"
+        ],
+        [
+          "i",
+          "R"
+        ],
+        [
+          "l",
+          "B"
+        ],
+        [
+          "g",
+          "R"
+        ],
+        [
+          "h",
+          "R"
+        ],
+        [
+          "p",
+          "R"
+        ],
+        [
+          "z",
+          "S"
+        ],
+        [
+          "u",
+          "R"
+        ],
+        [
+          "j",
+          "R"
+        ],
+        [
+          "k",
+          "B"
+        ],
+        [
+          "t",
+          "R"
+        ]
+      ]
+    },
+    "letters": {
+      "R": "receiver",
+      "B": "barrel",
+      "T": "trigger",
+      "G": "grip",
+      "i": "stock",
+      "S": "sight",
+      "e": "lit_reticle",
+      "M": "suppressor",
+      "N": "muzzle_brake",
+      "Z": "thermal_sleeve",
+      "C": "counterweight",
+      "I": "bipod",
+      "a": "bayonet",
+      "H": "shroud",
+      "P": "resonance",
+      "g": "heat_governor",
+      "h": "hold_charge",
+      "p": "pump_charge",
+      "l": "beam_lens",
+      "z": "zoom_charge",
+      "s": "seat",
+      "u": "heat_gauge",
+      "j": "shock_lead",
+      "t": "tether_lead",
+      "k": "heat_sink"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "answers": [
+    "pump_charge"
+  ],
+  "item": "feedback:pump_charge",
+  "cells": 1,
+  "litres": 0.04,
+  "materials": {
+    "lever": {
+      "takes": [
+        "rod"
+      ],
+      "needs": [
+        "structural"
+      ],
+      "share": 3
+    },
+    "winding": {
+      "takes": [
+        "wire"
+      ],
+      "share": 1,
+      "optional": true
+    }
+  }
+}

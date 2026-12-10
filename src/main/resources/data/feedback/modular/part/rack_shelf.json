@@ -1,0 +1,19 @@
+{
+  "answers": [
+    "housing",
+    "rack_shelf"
+  ],
+  "item": "feedback:rack_shelf",
+  "cells": 4,
+  "litres": 0.25,
+  "materials": {
+    "main": {
+      "takes": [
+        "plate"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  }
+}

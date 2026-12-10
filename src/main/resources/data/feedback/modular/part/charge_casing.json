@@ -1,0 +1,47 @@
+{
+  "answers": [
+    "charge_casing",
+    "housing"
+  ],
+  "item": "feedback:charge_casing",
+  "cells": 1,
+  "litres": 0.1,
+  "materials": {
+    "wall": {
+      "takes": [
+        "plate"
+      ],
+      "needs": [
+        "structural"
+      ],
+      "share": 3
+    },
+    "lining": {
+      "takes": [
+        "plate"
+      ],
+      "share": 1,
+      "fixed": "feedback:ceramic"
+    }
+  },
+  "variants": [
+    {
+      "name": "standard"
+    },
+    {
+      "name": "shaped_casing",
+      "params": {
+        "shaped": 1.0
+      }
+    }
+  ],
+  "axes": {
+    "scoring": {
+      "min": 0,
+      "max": 100,
+      "step": 25,
+      "unit": "%",
+      "default": 50
+    }
+  }
+}

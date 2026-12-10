@@ -1,0 +1,31 @@
+{
+  "answers": [
+    "overgarment_belt"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@skin",
+        "@cord",
+        "@fabric",
+        "ingot",
+        "nugget"
+      ],
+      "needs": [
+        "trim"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@skin",
+      "@cord",
+      "@fabric",
+      "ingot",
+      "nugget"
+    ],
+    "count": 1
+  },
+  "litres": 0.02
+}

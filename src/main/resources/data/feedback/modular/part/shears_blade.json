@@ -1,0 +1,74 @@
+{
+  "answers": [
+    "shears_blade",
+    "working_face"
+  ],
+  "item": "feedback:shears_blade",
+  "cells": 2,
+  "litres": 0.125,
+  "materials": {
+    "body": {
+      "takes": [
+        "@lump",
+        "@gem"
+      ],
+      "needs": [
+        "structural"
+      ],
+      "share": 3
+    },
+    "edge": {
+      "takes": [
+        "@lump",
+        "@gem"
+      ],
+      "share": 1,
+      "optional": true
+    }
+  },
+  "variants": [
+    {
+      "name": "pivot_scissor",
+      "params": {
+        "snap": 1.0,
+        "hold": 1.0,
+        "pivoted": 1
+      }
+    },
+    {
+      "name": "spring_bow",
+      "cells": 1.5,
+      "params": {
+        "snap": 1.5,
+        "hold": 0.5,
+        "pivoted": 0
+      },
+      "carry": {
+        "adjective": true
+      }
+    }
+  ],
+  "axes": {
+    "length": {
+      "min": 6,
+      "max": 24,
+      "unit": "cm",
+      "default": 10,
+      "step": 1,
+      "scales": true,
+      "bands": [
+        {
+          "name": "short",
+          "max": 8
+        },
+        {
+          "name": "normal",
+          "max": 14
+        },
+        {
+          "name": "long"
+        }
+      ]
+    }
+  }
+}

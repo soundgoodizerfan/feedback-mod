@@ -1,0 +1,18 @@
+{
+  "answers": [
+    "selector_switch"
+  ],
+  "item": "feedback:selector_switch",
+  "cells": 1,
+  "litres": 0.05,
+  "materials": {
+    "main": {
+      "takes": [
+        "nugget"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  }
+}

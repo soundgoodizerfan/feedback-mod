@@ -1,0 +1,28 @@
+{
+  "answers": [
+    "mount",
+    "pivot"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "nugget",
+        "rod",
+        "wire"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "nugget",
+      "rod",
+      "wire"
+    ],
+    "count": 1
+  },
+  "litres": 0.01
+}

@@ -1,0 +1,25 @@
+{
+  "answers": [
+    "mask_paint"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@lump",
+        "@loose"
+      ],
+      "needs": [
+        "trim"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@lump",
+      "@loose"
+    ],
+    "count": 1
+  },
+  "litres": 0.004
+}

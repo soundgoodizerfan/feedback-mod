@@ -1,0 +1,40 @@
+{
+  "answers": [
+    "belt_buckle"
+  ],
+  "item": "feedback:belt_buckle",
+  "cells": 2,
+  "litres": 0.03,
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "plate",
+        "@gem",
+        "@board"
+      ],
+      "needs": [
+        "trim"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "frame_buckle"
+    },
+    {
+      "name": "plate_buckle",
+      "cells": 3
+    },
+    {
+      "name": "ring_buckle",
+      "carry": {
+        "mass": 0.8
+      }
+    },
+    {
+      "name": "toggle_buckle",
+      "cells": 1
+    }
+  ]
+}

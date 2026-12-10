@@ -1,0 +1,25 @@
+{
+  "answers": [
+    "mount",
+    "pack_frame"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@long"
+      ],
+      "needs": [
+        "toughness>=tough",
+        "strength>=fair"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@long"
+    ],
+    "count": 4
+  },
+  "litres": 0.02
+}

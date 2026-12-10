@@ -1,0 +1,46 @@
+{
+  "behaviour": "gearbox",
+  "school": "mechanical:2",
+  "sockets": {
+    "gear_set": {
+      "wants": "gear_set",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "synchro": {
+      "wants": "synchro_ring",
+      "on": "gear_set",
+      "carry": {
+        "layer": 1
+      }
+    },
+    "gearbox_case": {
+      "wants": "gearbox_case",
+      "on": "gear_set",
+      "carry": {
+        "layer": 2
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "gearbox.low",
+        "gearbox.top",
+        "gearbox.ratios",
+        "gearbox.wear",
+        "mass"
+      ]
+    },
+    "wear_litres": 0.25,
+    "primary": "gear_set",
+    "blueprint": true,
+    "defaults": {
+      "gear_set": "feedback:steel",
+      "synchro": "feedback:steel",
+      "gearbox_case": "feedback:steel"
+    }
+  }
+}
