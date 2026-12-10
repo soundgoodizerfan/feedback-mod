@@ -174,11 +174,19 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
     private final Int2ObjectOpenHashMap<io.github.soundgoodizerfan.feedback.vehicle.spring.SpringEnd> springEnds = new Int2ObjectOpenHashMap<>();
 
     /** A voxel as the place a spring ends: its centre. */
-    private final class SpringHost implements io.github.soundgoodizerfan.feedback.vehicle.spring.SpringEnd.Host {
+    public final class SpringHost implements io.github.soundgoodizerfan.feedback.vehicle.spring.SpringEnd.Host {
         private final int index;
 
         SpringHost(int index) {
             this.index = index;
+        }
+
+        public MicroCellBlockEntity cell() {
+            return MicroCellBlockEntity.this;
+        }
+
+        public int index() {
+            return index;
         }
 
         @Override
@@ -994,8 +1002,13 @@ public class MicroCellBlockEntity extends BlockEntity implements BlockEntitySubL
         if (cell.flywheels != 0 && !level.isClientSide)
             cell.strainFlywheels();
         if (!cell.springEnds.isEmpty())
-            for (var end : cell.springEnds.values())
-                end.tick();
+            for (var e : cell.springEnds.int2ObjectEntrySet()) {
+                e.getValue().tick();
+                // A drive shaft's rod (not a coil spring) carries rotation between the two voxels.
+                if (level instanceof net.minecraft.server.level.ServerLevel server && !e.getValue().spring().isEmpty()
+                        && io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveJointBlockEntity.rodMetal(e.getValue().spring()) != null)
+                    io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveShafts.tickMicro(server, cell, e.getIntKey(), e.getValue());
+            }
         if (cell.pulleys != 0 && !cell.belts.isEmpty() && !level.isClientSide)
             for (int i : cell.belts.keySet().toIntArray())
                 MicroBelts.step(level, cell, i);

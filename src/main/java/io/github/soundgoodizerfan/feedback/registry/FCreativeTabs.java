@@ -220,7 +220,7 @@ public class FCreativeTabs {
     /** Joints: fixed, then free to move. */
     private static final List<DeferredItem<?>> JOINTS = of(FItems.LOCKED_JOINT, FItems.BALL_JOINT,
             FItems.SLIDER_JOINT, FItems.PISTON_JOINT, FItems.CRANK_LINKAGE, FItems.JOINT_LINK,
-            FItems.WELD_TOOL, FItems.SPRING_MOUNT, FItems.PHYSICS_WAND);
+            FItems.WELD_TOOL, FItems.SPRING_MOUNT, FItems.DRIVE_JOINT, FItems.PHYSICS_WAND);
 
     /** Machine tooling and linings: what wears or shields inside a machine. */
     private static final List<DeferredItem<?>> TOOLING = of(FItems.GRINDING_WHEEL,

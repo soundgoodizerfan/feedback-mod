@@ -201,6 +201,9 @@ public final class MicroWheels {
         share = Math.min(share, carried);
         double damping = Math.min(2 * FTuning.TIRE_DAMPING_RATIO * omegaN * dt, 1) * carried * v.dot(normal) / dt; // the spring bears the car's share, so the damper damps that mass: damping the wheel body alone left it bouncing
         double load = (carried * omegaN * omegaN * compression - damping) * bearing;
+        // The car's share pushed on a lighter wheel body overshot in one step: the tire bounced and threw the vehicle (playtest
+        // 2026-12-08). Never push the contact out faster than the spring itself could release it (omegaN times the compression).
+        load = Math.min(load, share * (omegaN * compression - v.dot(normal)) / dt);
         if (load <= 0)
             return 0;
         out[0] = load;
@@ -211,8 +214,14 @@ public final class MicroWheels {
         Vector3d vt = new Vector3d(v).fma(spin, axis.cross(lever, new Vector3d()));
         Vector3d slip = new Vector3d(vt);
         slip.fma(-slip.dot(normal), normal);
-        Vector3d friction = new Vector3d(slip).mul(-share * VehicleTuning.TIRE_SLIP_RESPONSE);
         Vector3d roll = axis.cross(lever, new Vector3d());
+        // A hub (slack > 0) whose shaft stands still rolls free, as Simulated's wheel mount does: it grips only sideways.
+        if (slack > 0 && Math.abs(spin) < 1e-3 && roll.lengthSquared() > 1e-18) {
+            Vector3d r = new Vector3d(roll).fma(-roll.dot(normal), normal);
+            if (r.lengthSquared() > 1e-18)
+                slip.fma(-slip.dot(r.normalize()), r);
+        }
+        Vector3d friction = new Vector3d(slip).mul(-share * VehicleTuning.TIRE_SLIP_RESPONSE);
         double treadLength = roll.length();
         if (treadLength > 1e-9) {
             roll.div(treadLength);
