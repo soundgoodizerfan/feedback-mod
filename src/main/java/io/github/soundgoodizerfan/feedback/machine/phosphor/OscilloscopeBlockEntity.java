@@ -21,15 +21,14 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * An oscilloscope: a block that watches the current in a cable beside it and shows
- * it on a phosphor screen beside it. It is an {@link Instrument} for {@link Quantity#CURRENT} at
+ * An oscilloscope: a block that watches the current in a cable beside it and draws
+ * it on its own screen ({@code OscilloscopeTraceRenderer}). It is an {@link Instrument} for {@link Quantity#CURRENT} at
  * {@link ElectricMachineTuning#SCOPE_RESOLUTION_AMPS}. It is not an {@code ElectricMember}, so it joins no run;
  * it only reads the node it touches, as a galvanometer does.
  *
  * <h2>Overrun</h2>
  * Current past {@link ElectricMachineTuning#SCOPE_FULL_SCALE_AMPS} pegs the trace at the top, exact and wrong,
- * like the mass probe; the screen then sits at full glow, which is what burns it in. A scope never
- * feeds back into the line.
+ * like the mass probe. A scope never feeds back into the line.
  *
  * <h2>Sense and stop</h2>
  * Sense: the adjacent cable's current. Stop: passive; take it away from the cable.
@@ -38,10 +37,12 @@ public class OscilloscopeBlockEntity extends BlockEntity implements Instrument {
 
     private final float[] history = new float[ElectricMachineTuning.SCOPE_HISTORY];
     private int head;
-    /** The row as last sent, and where and when (never saved): what makes a send happen only on change. */
+    /** The row as last sent, and when (never saved): what makes a send happen only on change. */
     private final float[] row = new float[ElectricMachineTuning.SCOPE_HISTORY];
-    private BlockPos sentTo;
+    private boolean sent;
     private long sentAt;
+    /** The row as the client last heard it (never saved, never read by the server): oldest first, shares of full scale. */
+    private final float[] trace = new float[ElectricMachineTuning.SCOPE_HISTORY];
 
     public OscilloscopeBlockEntity(BlockPos pos, BlockState state) {
         super(FBlockEntities.OSCILLOSCOPE.get(), pos, state);
@@ -66,36 +67,25 @@ public class OscilloscopeBlockEntity extends BlockEntity implements Instrument {
         if (level == null || level.getGameTime() % ElectricMachineTuning.SCOPE_SAMPLE_TICKS != 0)
             return;
         ElectricNode line = null;
-        PhosphorScreenBlockEntity screen = null;
-        for (Direction side : Direction.values()) {
-            BlockEntity next = level.getBlockEntity(worldPosition.relative(side));
-            if (next instanceof ElectricNode node && line == null)
+        for (Direction side : Direction.values())
+            if (level.getBlockEntity(worldPosition.relative(side)) instanceof ElectricNode node) {
                 line = node;
-            else if (next instanceof PhosphorScreenBlockEntity s && screen == null)
-                screen = s;
-        }
+                break;
+            }
         float amps = line == null ? 0f : Math.min(ElectricMachineTuning.SCOPE_FULL_SCALE_AMPS, Math.max(0f, line.getAmps()));
         history[head] = amps;
         head = (head + 1) % history.length;
-        if (screen != null) {
-            screen.land(Math.round(amps / ElectricMachineTuning.SCOPE_FULL_SCALE_AMPS * 3f));
-            sendTrace(screen.getBlockPos());
-        } else if (sentTo != null) {
-            // The screen this scope drove is no longer beside it (or gone): blank its trace once so it does not keep a stale line.
-            if (level instanceof ServerLevel server)
-                PacketDistributor.sendToPlayersTrackingChunk(server, new ChunkPos(sentTo), new ScopeTracePayload(sentTo, new float[history.length]));
-            sentTo = null;
-        }
+        sendTrace();
     }
 
     /**
-     * Send the row to the screen it drives, to players tracking its chunk: only when the row changed (or the screen is a new one), and
-     * otherwise as a slow keepalive so a viewer who arrives late gets it. No allocation unless something is sent.
+     * Send the row to players tracking this scope's chunk: only when the row changed (or was never sent), and otherwise as a slow
+     * keepalive so a viewer who arrives late gets it. No allocation unless something is sent.
      */
-    private void sendTrace(BlockPos screen) {
+    private void sendTrace() {
         if (!(level instanceof ServerLevel server))
             return;
-        boolean changed = !screen.equals(sentTo);
+        boolean changed = !sent;
         for (int i = 0; i < history.length; i++) {
             float share = Instruments.quantise(history[(head + i) % history.length], ElectricMachineTuning.SCOPE_RESOLUTION_AMPS)
                     / ElectricMachineTuning.SCOPE_FULL_SCALE_AMPS;
@@ -106,9 +96,17 @@ public class OscilloscopeBlockEntity extends BlockEntity implements Instrument {
         }
         if (!changed && server.getGameTime() - sentAt < ElectricMachineTuning.SCOPE_TRACE_KEEPALIVE_TICKS)
             return;
-        sentTo = screen.immutable();
+        sent = true;
         sentAt = server.getGameTime();
-        PacketDistributor.sendToPlayersTrackingChunk(server, new ChunkPos(screen), new ScopeTracePayload(sentTo, row.clone()));
+        PacketDistributor.sendToPlayersTrackingChunk(server, new ChunkPos(worldPosition), new ScopeTracePayload(worldPosition, row.clone()));
+    }
+
+    public void setTrace(float[] samples) {
+        System.arraycopy(samples, 0, trace, 0, Math.min(samples.length, trace.length));
+    }
+
+    public float[] clientTrace() {
+        return trace;
     }
 
     /** The history as a row of bars, oldest first, each quantised to this scope's step. */

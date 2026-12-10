@@ -402,7 +402,7 @@ public final class FModular {
                             .noOcclusion().requiresCorrectToolForDrops()));
     public static final DeferredItem<net.minecraft.world.item.BlockItem> ENCHANTING_TABLE_ITEM = ITEMS.registerSimpleBlockItem(ENCHANTING_TABLE);
 
-    /** The Raven Enchanting Table: three dials instead of shelves for the room's stats; exists only with Apothic Enchanting (hidden by Interop otherwise). */
+    /** The Enchanting Table of the Raven: three dials instead of shelves for the room's stats; exists only with Apothic Enchanting (hidden by Interop otherwise). */
     public static final net.neoforged.neoforge.registries.DeferredBlock<io.github.soundgoodizerfan.feedback.modular.enchant.RavenEnchantingTableBlock> RAVEN_ENCHANTING_TABLE =
             BLOCKS.register("raven_enchanting_table", () -> new io.github.soundgoodizerfan.feedback.modular.enchant.RavenEnchantingTableBlock(
                     net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()

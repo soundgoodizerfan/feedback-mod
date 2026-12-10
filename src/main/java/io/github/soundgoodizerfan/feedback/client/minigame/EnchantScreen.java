@@ -215,7 +215,7 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
                         if (i != (menu.infusing() ? 1 : 0) && !playing)
                             minecraft.gameMode.handleInventoryButtonClick(menu.containerId, i);
                     }));
-        // A Raven Enchanting Table: three dials for the room, left of the inventory, each sent to the server when moved.
+        // An Enchanting Table of the Raven: three dials for the room, left of the inventory, each sent to the server when moved.
         if (menu.library().room().raven()) {
             var room = menu.library().room();
             dials[0] = room.eterna();

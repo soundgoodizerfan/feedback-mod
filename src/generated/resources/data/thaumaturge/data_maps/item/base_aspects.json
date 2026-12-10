@@ -4880,7 +4880,7 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
-    "feedback:basic_electronic_circuit": [
+    "feedback:electronic_circuit": [
       {
         "amount": 4,
         "aspect": "thaumaturge:potentia"
