@@ -55,5 +55,11 @@
         "leverage": 0.8
       }
     }
-  ]
+  ],
+  "quantities": {
+    "brace": {
+      "curve": "fn",
+      "fn": "foregrip_brace"
+    }
+  }
 }

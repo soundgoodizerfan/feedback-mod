@@ -1,5 +1,6 @@
 {
   "answers": [
+    "barrel",
     "gun_barrel",
     "working_face"
   ],
@@ -9,7 +10,10 @@
   "materials": {
     "liner": {
       "takes": [
-        "turned_rod"
+        "turned_rod",
+        "rod",
+        "ingot",
+        "wire"
       ],
       "needs": [
         "load_bearing"
@@ -53,7 +57,20 @@
       "max": 18.75,
       "step": 3.125,
       "unit": "mm",
-      "default": 9.375
+      "default": 9.375,
+      "bands": [
+        {
+          "name": "narrow",
+          "max": 8
+        },
+        {
+          "name": "normal",
+          "max": 14
+        },
+        {
+          "name": "wide"
+        }
+      ]
     },
     "outer": {
       "min": 5,
@@ -63,9 +80,36 @@
     },
     "length": {
       "min": 0.05,
-      "max": 0.8,
+      "max": 1.2,
       "unit": "m",
-      "default": 0.2
+      "default": 0.2,
+      "step": 0.01,
+      "bands": [
+        {
+          "name": "short",
+          "max": 0.25
+        },
+        {
+          "name": "normal",
+          "max": 0.6
+        },
+        {
+          "name": "long"
+        }
+      ]
     }
+  },
+  "quantities": {
+    "burst_pressure": {
+      "curve": "fn",
+      "fn": "barrel_rating"
+    },
+    "conductive_loss": {
+      "curve": "fn",
+      "fn": "barrel_conductive_loss"
+    }
+  },
+  "carry": {
+    "review": "merged with electric_gun_barrel (2026-12-10): the pulse gun had length 0.1-1.2 m, default 0.4, scaling volume, 2 cells"
   }
 }

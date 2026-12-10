@@ -98,7 +98,10 @@ public class GearData extends SimpleJsonResourceReloadListener {
     static List<String> audit(Map<ResourceLocation, GearType> types, Map<ResourceLocation, GearPart> parts, Map<String, Quantity> quantities) {
         List<String> out = new ArrayList<>();
         Set<String> words = new HashSet<>();
-        parts.values().forEach(part -> words.addAll(part.answers()));
+        parts.values().forEach(part -> {
+            words.addAll(part.answers());
+            part.variants().forEach(v -> words.addAll(v.answers()));
+        });
         parts.forEach((id, part) -> {
             if (!part.item().isEmpty() && !BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(part.item())))
                 out.add("part " + id + " names a missing item " + part.item());
@@ -125,8 +128,10 @@ public class GearData extends SimpleJsonResourceReloadListener {
                     wears++;
                 if (!s.wants().held() && !words.contains(s.wants().word()))
                     out.add("type " + id + " socket '" + name + "' wants '" + s.wants().word() + "', which no part answers to");
-                if (!s.requiredWhen().isEmpty() && !words.contains(s.requiredWhen()))
-                    out.add("type " + id + " socket '" + name + "' is required when '" + s.requiredWhen() + "', which no part answers to");
+                if (!s.when().isEmpty() && !words.contains(s.when()))
+                    out.add("type " + id + " socket '" + name + "' exists when '" + s.when() + "', which no part answers to");
+                if (!s.when().isEmpty() && s.on().isEmpty())
+                    out.add("type " + id + " socket '" + name + "' has a 'when' but no parent to ask");
                 if (s.min() > s.max() || s.max() < 1)
                     out.add("type " + id + " socket '" + name + "' has count " + s.min() + " to " + s.max());
                 s.reads().keySet().stream().filter(k -> !quantities.containsKey(k))

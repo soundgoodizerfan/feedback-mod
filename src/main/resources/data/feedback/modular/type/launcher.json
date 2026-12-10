@@ -1,13 +1,16 @@
 {
-  "behaviour": "air_gun",
+  "behaviour": "ranged",
   "school": "weapons:2",
   "sockets": {
     "barrel": {
-      "wants": "spring_gun_barrel",
+      "wants": "light_barrel",
       "on": "receiver",
       "wears": true,
       "carry": {
         "layer": 0
+      },
+      "reads": {
+        "burst_pressure": 0
       }
     },
     "receiver": {
@@ -23,8 +26,8 @@
         "layer": 2
       }
     },
-    "launcher_seat": {
-      "wants": "launcher_seat",
+    "seat": {
+      "wants": "stored_seat",
       "on": "receiver",
       "count": [
         1,
@@ -32,6 +35,9 @@
       ],
       "carry": {
         "layer": 3
+      },
+      "reads": {
+        "shot_energy": 0
       }
     },
     "fuse_control": {
@@ -55,11 +61,14 @@
       }
     },
     "grip": {
-      "wants": "gun_grip",
+      "wants": "grip",
       "on": "receiver",
       "optional": true,
       "carry": {
         "layer": 9
+      },
+      "reads": {
+        "grip_strength": 0
       }
     }
   },
@@ -94,7 +103,7 @@
           "joint",
           "mass"
         ],
-        "launcher_seat": [
+        "seat": [
           "spring_energy",
           "draw",
           "joint"
@@ -115,7 +124,7 @@
       "barrel": "feedback:wrought_iron",
       "receiver": "feedback:oak",
       "piston": "feedback:wrought_iron",
-      "launcher_seat": "feedback:steel"
+      "seat": "feedback:steel"
     }
   }
 }

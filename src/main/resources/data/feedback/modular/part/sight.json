@@ -95,5 +95,12 @@
         "scope"
       ]
     }
+  },
+  "quantities": {
+    "zoom": {
+      "curve": "linear",
+      "of": "axis.zoom",
+      "k": 1
+    }
   }
 }

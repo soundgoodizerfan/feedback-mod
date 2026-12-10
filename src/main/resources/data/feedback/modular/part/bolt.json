@@ -1,7 +1,7 @@
 {
   "answers": [
+    "action",
     "bolt",
-    "slide_or_bolt",
     "working_face"
   ],
   "item": "feedback:bolt",
@@ -95,7 +95,10 @@
       ],
       "params": {
         "rating_mult": 0.6
-      }
+      },
+      "answers": [
+        "break_action"
+      ]
     },
     {
       "name": "self_loading",

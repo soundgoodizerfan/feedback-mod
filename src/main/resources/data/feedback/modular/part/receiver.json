@@ -10,7 +10,8 @@
     "main": {
       "takes": [
         "@lump",
-        "@sheet"
+        "@sheet",
+        "@board"
       ],
       "needs": [
         "load_bearing"
@@ -20,6 +21,9 @@
   "variants": [
     {
       "name": "handgun",
+      "features": [
+        "off_hand"
+      ],
       "params": {
         "max_cells": 2,
         "heat_mult": 1.0
@@ -36,7 +40,11 @@
     {
       "name": "machine_gun",
       "cells": 3,
+      "features": [
+        "open_bolt"
+      ],
       "params": {
+        "first_shot_spread": 2.0,
         "max_cells": 8,
         "heat_mult": 0.6
       }

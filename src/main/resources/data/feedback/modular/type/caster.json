@@ -1,5 +1,5 @@
 {
-  "behaviour": "caster",
+  "behaviour": "ranged",
   "school": "weapons:2",
   "sockets": {
     "tank": {
@@ -47,11 +47,14 @@
       }
     },
     "grip": {
-      "wants": "gun_grip",
+      "wants": "grip",
       "on": "receiver",
       "optional": true,
       "carry": {
         "layer": 9
+      },
+      "reads": {
+        "grip_strength": 0
       }
     }
   },

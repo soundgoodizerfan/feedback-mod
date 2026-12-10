@@ -20,5 +20,11 @@
     ],
     "count": 1
   },
-  "litres": 0.12
+  "litres": 0.12,
+  "quantities": {
+    "grip_strength": {
+      "curve": "fn",
+      "fn": "grip_hold"
+    }
+  }
 }
