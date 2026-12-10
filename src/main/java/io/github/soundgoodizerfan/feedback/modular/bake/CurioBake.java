@@ -41,7 +41,12 @@ final class CurioBake {
                     * CurioTuning.BACKPLATE_REF_PLATES * main.material().density().muPerMb()
                     * main.role().volumeScale(main.part()) * main.role().kept(main.part())));
             }
-            case "cloak_cloth" -> cloak(design, type, by, f, main, total, worn);
+            case "cloak_cloth" -> garment(design, type, by, f, main, total, worn, "cloak_length", "flare", "cloak_lining",
+                    CurioTuning.CLOAK_HEAT, CurioTuning.CLOAK_LINING, CurioTuning.CLOAK_HEAT_MAX, CurioTuning.CLOAK_FALL, CurioTuning.CLOAK_LONG_SLOW);
+            case "cowl_cloth" -> garment(design, type, by, f, main, total, worn, "neck", null, "cowl_lining",
+                    CurioTuning.COWL_HEAT, CurioTuning.COWL_LINING, CurioTuning.COWL_HEAT_MAX, 0f, 0f);
+            case "overgarment_cloth" -> garment(design, type, by, f, main, total, worn, "garment_length", null, "overgarment_lining",
+                    CurioTuning.OVERGARMENT_HEAT, CurioTuning.OVERGARMENT_LINING, CurioTuning.OVERGARMENT_HEAT_MAX, 0f, CurioTuning.OVERGARMENT_LONG_SLOW);
             case "scarf_cloth" -> {
                 float length = main.share("scarf_length");
                 float weave = main.axis("weave");
@@ -121,17 +126,26 @@ final class CurioBake {
         f.put(Fig.ROLL_RECOVERY, -CurioTuning.BRACER_FLARE_SNAG * flare);
     }
 
-    private static void cloak(ModularDesign design, ModularType type, Map<String, Material> by, Map<Fig, Float> f, Made cloth,
-                              float total, float worn) {
-        float length = cloth.share("cloak_length");
-        float flare = cloth.share("flare");
+    /**
+     * A hung cloth garment (cloak, cowl, overgarment): heat kept from the cloth's insulation, cover and length plus its lining's and a
+     * cloak hood's; a fall softened by its flare ({@code fall} 0 for none); walking speed from its length and mass; weight when wet and
+     * a flame risk from the cloth.
+     */
+    private static void garment(ModularDesign design, ModularType type, Map<String, Material> by, Map<Fig, Float> f, Made cloth,
+                                float total, float worn, String lengthAxis, String flareAxis, String liningRole,
+                                float heat, float liningHeat, float heatMax, float fall, float longSlow) {
+        float length = cloth.share(lengthAxis);
+        float flare = flareAxis == null ? 0f : cloth.share(flareAxis);
         float cover = cloth.param("cover", 1f);
-        Made lining = named(design, type, by, "cloak_lining");
-        float kept = CurioTuning.CLOAK_HEAT * insulation(cloth.material()) * cover * (0.5f + length)
-                + (lining == null ? 0f : CurioTuning.CLOAK_LINING * insulation(lining.material()) * cover);
-        f.put(Fig.HEAT_KEPT, Math.min(CurioTuning.CLOAK_HEAT_MAX, kept) * worn);
-        f.put(Fig.FALL_SOFTEN, CurioTuning.CLOAK_FALL * flare * (0.5f + 0.5f * length) * Math.min(1f, cover) * worn);
-        f.put(Fig.SLOW, Math.min(CurioTuning.CLOAK_SLOW_MAX, CurioTuning.CLOAK_LONG_SLOW * length + CurioTuning.CLOAK_SLOW_PER_MU * total));
+        Made lining = named(design, type, by, liningRole);
+        Made hood = named(design, type, by, "cloak_hood");
+        float kept = heat * insulation(cloth.material()) * cover * (0.5f + length)
+                + (lining == null ? 0f : liningHeat * insulation(lining.material()) * cover)
+                + (hood == null ? 0f : CurioTuning.CLOAK_HOOD * insulation(hood.material()));
+        f.put(Fig.HEAT_KEPT, Math.min(heatMax, kept) * worn);
+        if (fall > 0f)
+            f.put(Fig.FALL_SOFTEN, fall * flare * (0.5f + 0.5f * length) * Math.min(1f, cover) * worn);
+        f.put(Fig.SLOW, Math.min(CurioTuning.CLOAK_SLOW_MAX, longSlow * length + CurioTuning.CLOAK_SLOW_PER_MU * total));
         // Cloth that takes up water (porous, or fibrous at 0.6) is heavier wet; one that burns carries a flame risk; waxed hide and the like shed rain.
         float absorbs = cloth.material().traits().contains(Material.Trait.POROUS) ? 1f : cloth.material().traits().contains(Material.Trait.FIBROUS) ? 0.6f : 0f;
         f.put(Fig.WET_WEIGHT, CurioTuning.CLOAK_WET * (0.5f + length) * absorbs);

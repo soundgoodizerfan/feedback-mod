@@ -1,6 +1,6 @@
 # Accessories and Jewelry
 
-Modular pieces worn in [Curios](Mod_Curios.md) slots: belts, bracers, cloaks, quivers, instruments, jewelry and ornaments. What a piece looks like, and for many of them what it does, comes from its parts, shapes and materials. The [glove](#glove) is covered here too.
+Modular pieces worn in [Curios](Mod_Curios.md) slots: belts, bracers, cloaks, cowls, overgarments, quivers, instruments, jewelry and ornaments. What a piece looks like, and for many of them what it does, comes from its parts, shapes and materials. The [glove](#glove) is covered here too.
 
 ## Slots
 
@@ -9,6 +9,8 @@ Modular pieces worn in [Curios](Mod_Curios.md) slots: belts, bracers, cloaks, qu
 | Head | 1 | [circlet](#circlet), [head ornament](#head-ornament) |
 | Face | 1 | [spectacles](#spectacles), [mask](#mask), [Respirator](Respirator.md) |
 | Necklace | 1 | [scarf](#scarf), [pendant](#pendant), [amulet](#amulet) |
+| Cowl | 1 | [cowl](#cowl) |
+| Overgarment | 1 | [overgarment](#overgarment) |
 | Body | 1 | [cloak](#cloak) |
 | Back | 1 | [back plate](#back-plate), [quiver](#quiver), [back ornament](#back-ornament), [Backpack](Backpack.md) |
 | Belt | 1 | [waist belt](#waist-belt) |
@@ -23,11 +25,11 @@ Modular pieces worn in [Curios](Mod_Curios.md) slots: belts, bracers, cloaks, qu
 
 Each piece is put together like a [modular tool](Tools_and_Weapons.md#putting-one-together). Shape its shaped parts at the [bench for their stock](Tools_and_Weapons.md#making-the-parts), then lay them with the other parts in a crafting grid. A [Blueprint Table](Blueprint_Table.md) drawing sets shapes and measures. [What a Part Slot Takes](What_a_Part_Slot_Takes.md) explains the stock names below.
 
-Most pieces take an optional **accent**, a [Trim Plate](Trim_Plate.md) in the color of its stock. Its shape draws a pattern as light and shade on the trim pieces: bands on cuffs, belts and cloak hems. Rings take none. Circlet, glove, mask and spectacles trims are too small for a pattern and show the color only. A trim cut from a gem keeps its stone and adds mana capacity and flow.
+Most pieces take an optional **accent**, a [Trim Plate](Trim_Plate.md) in the color of its stock. Its shape draws a pattern as light and shade on the trim pieces: bands on cuffs, belts and cloak hems; on an overgarment it is the livery. Rings take none. Circlet, glove, mask and spectacles trims are too small for a pattern and show the color only. A trim cut from a gem keeps its stone and adds mana capacity and flow.
 
 ## Using a piece
 
-Put it in its slot. It is drawn on your body, tinted by the materials of its parts. In a pair of slots, the piece in the first one is drawn on the left. A circlet, head ornament, mask or spectacles worn with a helmet is drawn outside it. A circlet or head ornament rises with a tall helmet crown. Under a hood, only horns, antlers, ears and feathers show. A cloak stands off a worn [Backpack](Backpack.md).
+Put it in its slot. It is drawn on your body, tinted by the materials of its parts. In a pair of slots, the piece in the first one is drawn on the left. A circlet, head ornament, mask or spectacles worn with a helmet is drawn outside it. A circlet or head ornament rises with a tall helmet crown. Under a worn [cowl](#cowl), only horns, antlers, ears and feathers show. A cloak stands off a worn [Backpack](Backpack.md).
 
 For the figures below, a better material gives more, and each effect has a cap. A piece loses wear when what it gives is used, such as a parry, a roll, a fall or a burn. At its last point it gives nothing. See [mending](Tools_and_Weapons.md#when-it-breaks-mending-and-swapping-parts).
 
@@ -120,8 +122,9 @@ feedback:cloak
 - **Clasp** (ingot, nugget, gem, board or cord).
 - **Lining** (optional; loose fill, cord, mat or hide).
 - **Accent** (optional; cord, hide, nugget, ingot or gem).
+- **Hood** (optional; fabric, skin, mat or cord stock sewn on).
 
-Each cloth shape has its own drawing, and length and flare stretch it. The clasp shows as two studs joined by a chain on the chest. The lining tints the inside face against your back. The accent is a band along the hem that follows the length and flare. The drape swings backward when you move and leans when you crouch. It stands out far enough to clear a worn chestplate.
+Each cloth shape has its own drawing, and length and flare stretch it. The clasp shows as two studs joined by a chain on the chest. The lining tints the inside face against your back. The accent is a band along the hem that follows the length and flare. A hood makes the cloak a little warmer and mobs see you a little less (0.9 as visible); it stays folded and hidden while a cowl is worn. The drape swings backward when you move and leans when you crouch. It stands out far enough to clear a worn chestplate.
 
 | Effect | Maximum | What raises it |
 | --- | --- | --- |
@@ -134,6 +137,38 @@ Cloth that takes up water is heavy when wet: in water or rain it slows you by up
 The Full Cloak covers the most and the Half Cape the least, with the Split Cape and Ragged Cape between a Half Cape and a Cape.
 
 All worn pieces together cut at most half of fire and freezing damage.
+
+## Cowl
+
+A cloth hood worn in the cowl slot over any helmet, analog or exo. It keeps heat and cold off. A cowl hides head ornaments and circlets.
+
+```recipe
+feedback:cowl
+```
+
+- **Cowl cloth** (fabric, skin, mat or cord): Hood or Cowl. The Cowl adds a drape over the shoulders and is warmer and heavier. Measure: **neck** (4 to 20 cm).
+- **Clasp** (ingot, nugget, gem, board or cord).
+- **Lining** (optional; loose fill, cord, mat or hide).
+- **Accent** (optional; a [Trim Plate](Trim_Plate.md)). It shows as a band along the brow.
+
+The neck measure sets a band: a **collar** up to 8 cm has no trait, a **hood** up to 14 cm makes mobs judge you 0.9 as visible, and a **cowl** over 14 cm makes them judge you 0.75 as visible and costs 3% walking speed. The trait counts once however many pieces carry it. A better insulating cloth and a lining keep more heat and cold off.
+
+While a cowl is worn, a [cloak's](#cloak) hood stays folded and is not shown.
+
+## Overgarment
+
+A tabard or surcoat worn in the overgarment slot over any chest piece and under a cloak. It keeps a little heat in.
+
+```recipe
+feedback:overgarment
+```
+
+- **Overgarment cloth** (fabric, skin, mat or cord): Tabard or Surcoat. The Tabard is front and back panels with open sides and is the lightest. The Surcoat is a long closed belted tunic, warmer and heavier. Measure: **length** (40 to 110 cm).
+- **Belt** (leather, cord, fabric, ingot or nugget).
+- **Lining** (optional; loose fill, cord, mat or hide).
+- **Accent** (optional; a [Trim Plate](Trim_Plate.md)). It is the livery: an emblem on the chest and on the hem, in the plate's pattern.
+
+A longer garment keeps more heat in and slows your walk a little. Cloth that takes up water is heavier when wet, and cloth that burns keeps you alight longer.
 
 ## Scarf
 

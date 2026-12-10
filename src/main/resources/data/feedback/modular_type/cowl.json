@@ -1,0 +1,267 @@
+{
+  "family": "accessory",
+  "hide_absent": true,
+  "measures": {
+    "show": [
+      "heat_kept",
+      "slow",
+      "durability",
+      "mass",
+      "magic.capacity",
+      "magic.flow"
+    ],
+    "roles": {
+      "C": [
+        "heat_kept",
+        "slow",
+        "durability",
+        "mass"
+      ],
+      "K": [
+        "mass",
+        "slow",
+        "magic.capacity",
+        "magic.flow"
+      ],
+      "L": [
+        "mass",
+        "heat_kept",
+        "slow"
+      ],
+      "A": [
+        "mass",
+        "slow",
+        "magic.capacity",
+        "magic.flow"
+      ]
+    }
+  },
+  "required": [
+    "C",
+    "K"
+  ],
+  "wear_litres": 0.12,
+  "wear_role": "C",
+  "primary": "C",
+  "roles": {
+    "C": {
+      "name": "cowl_cloth",
+      "forms": [
+        "cowl_cloth"
+      ],
+      "traits": [
+        "woven"
+      ],
+      "litres": 0.2,
+      "layer": 0,
+      "part": {
+        "item": "feedback:cowl_cloth",
+        "cells": 4,
+        "stock": [
+          "@fabric",
+          "@skin",
+          "@mat",
+          "@cord"
+        ],
+        "base": "hood",
+        "variants": [
+          {
+            "name": "hood"
+          },
+          {
+            "name": "cowl",
+            "cells": 6,
+            "mass": 1.4,
+            "params": {
+              "cover": 1.4
+            }
+          }
+        ]
+      },
+      "axes": {
+        "neck": {
+          "min": 4,
+          "max": 20,
+          "unit": "cm",
+          "default": 12,
+          "step": 1,
+          "scales": true,
+          "bands": [
+            {
+              "name": "collar",
+              "max": 8
+            },
+            {
+              "name": "hood",
+              "max": 14,
+              "trait": "cowl",
+              "params": {
+                "visibility_mult": 0.9
+              }
+            },
+            {
+              "name": "cowl",
+              "trait": "cowl",
+              "params": {
+                "visibility_mult": 0.75,
+                "speed_mult": 0.97
+              }
+            }
+          ]
+        }
+      }
+    },
+    "K": {
+      "name": "cowl_clasp",
+      "forms": [
+        "ingot",
+        "nugget",
+        "@gem",
+        "@board",
+        "@cord"
+      ],
+      "traits": [
+        "trim"
+      ],
+      "litres": 0.01,
+      "layer": 1
+    },
+    "L": {
+      "name": "cowl_lining",
+      "forms": [
+        "@loose",
+        "@cord",
+        "@mat",
+        "@skin"
+      ],
+      "litres": 0.05,
+      "layer": 2,
+      "traits": [
+        "stuffing"
+      ]
+    },
+    "A": {
+      "name": "cowl_accent",
+      "forms": [
+        "armour_trim"
+      ],
+      "traits": [
+        "trim"
+      ],
+      "litres": 0.004,
+      "layer": 3,
+      "part": {
+        "item": "feedback:armour_trim",
+        "cells": 1,
+        "stock": [
+          "@cord",
+          "@skin",
+          "nugget",
+          "ingot",
+          "@gem"
+        ],
+        "variants": [
+          {
+            "name": "sentry",
+            "cells": 1.5
+          },
+          {
+            "name": "dune",
+            "cells": 1.75
+          },
+          {
+            "name": "coast",
+            "cells": 1.25
+          },
+          {
+            "name": "wild",
+            "cells": 1.5
+          },
+          {
+            "name": "ward",
+            "cells": 1.25
+          },
+          {
+            "name": "eye",
+            "cells": 1.75
+          },
+          {
+            "name": "vex",
+            "cells": 1.5
+          },
+          {
+            "name": "tide",
+            "cells": 1.75
+          },
+          {
+            "name": "snout",
+            "cells": 1.5
+          },
+          {
+            "name": "rib",
+            "cells": 1.25
+          },
+          {
+            "name": "spire",
+            "cells": 1.25
+          },
+          {
+            "name": "wayfinder",
+            "cells": 1.5
+          },
+          {
+            "name": "shaper",
+            "cells": 1.25
+          },
+          {
+            "name": "silence",
+            "cells": 2.25
+          },
+          {
+            "name": "raiser",
+            "cells": 1.25
+          },
+          {
+            "name": "host",
+            "cells": 1.25
+          },
+          {
+            "name": "flow",
+            "cells": 1.5
+          },
+          {
+            "name": "bolt",
+            "cells": 1.5
+          }
+        ]
+      }
+    }
+  },
+  "patterns": [
+    [
+      "C",
+      "K"
+    ],
+    [
+      "C",
+      "K",
+      "L"
+    ],
+    [
+      "C",
+      "K",
+      "A"
+    ],
+    [
+      "C",
+      "K",
+      "L",
+      "A"
+    ]
+  ],
+  "defaults": {
+    "C": "feedback:leather",
+    "K": "feedback:wrought_iron"
+  },
+  "vanilla": {}
+}

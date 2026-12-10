@@ -4,9 +4,11 @@
   ],
   "slots": [
     "head",
+    "cowl",
     "face",
     "necklace",
     "body",
+    "overgarment",
     "back",
     "belt",
     "bracer",

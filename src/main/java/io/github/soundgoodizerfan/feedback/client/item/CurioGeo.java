@@ -72,22 +72,35 @@ final class CurioGeo {
     /** Model pixels a cloak stands out from the back when a backpack is worn under it. */
     private static final float OVER_PACK = 3f;
 
-    /** Head ornaments that stand clear of a hood (the rest hide under it). */
+    /** Model pixels a cloak stands out from the back when an overgarment is worn under it, so its lining clears the back panel. */
+    private static final float OVER_GARMENT = 0.5f;
+
+    /** Head ornaments that stand clear of a worn cowl (the rest hide under it). */
     private static final java.util.Set<String> UNDER_HOOD_SHOWS = java.util.Set.of("crest_horns", "crest_antlers", "crest_ears", "crest_feathers", "crest_accent_horns", "crest_accent_antlers", "crest_accent_animal_ears", "crest_accent_feather_crest");
 
-    /** The helmet's crown (cm over the default) and whether it is a hood, read off the worn helmet's design; {0, 0} for none. */
-    private static float[] helmetShape(LivingEntity wearer) {
+    /** The cloak's hood addon role, folded away (not drawn) while a cowl is worn. */
+    private static final String CLOAK_HOOD = "H";
+
+    /** The worn helmet's crown in cm over the default, read off its design; 0 for none. */
+    private static float crownRise(LivingEntity wearer) {
         var stack = wearer.getItemBySlot(EquipmentSlot.HEAD);
         ModularDesign hd = stack.isEmpty() ? null : io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(stack);
         ModularType ht = hd == null ? null : io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known(hd.type());
         if (ht == null || !hd.type().getPath().equals("helmet"))
-            return new float[] { 0f, 0f };
+            return 0f;
         ModularDesign.Part plate = hd.part("P");
         ModularType.Role role = ht.roles().get("P");
-        if (plate == null || role == null)
-            return new float[] { 0f, 0f };
-        boolean hood = role.variant(plate).map(v -> v.name().equals("hood")).orElse(false);
-        return new float[] { Math.max(0f, role.axis(plate, "crown") - 14f), hood ? 1f : 0f };
+        return plate == null || role == null ? 0f : Math.max(0f, role.axis(plate, "crown") - 14f);
+    }
+
+    private static final Map<String, net.minecraft.world.item.Item> CURIO_ITEMS = new HashMap<>();
+
+    /** Whether the wearer has the modular curio of type {@code id} in a curio slot, unbroken. */
+    private static boolean wears(LivingEntity wearer, String id) {
+        var item = CURIO_ITEMS.computeIfAbsent(id, io.github.soundgoodizerfan.feedback.registry.FModular::curio);
+        return top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(wearer)
+                .map(inv -> inv.isEquipped(s -> s.getItem() == item && !io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.broken(s)))
+                .orElse(false);
     }
 
     /** The bone a hung piece swings from, named as in the geo file. */
@@ -218,17 +231,19 @@ final class CurioGeo {
         float[] swing = null;
         String kind = design.type().getPath();
         boolean headWear = kind.equals("circlet") || kind.equals("head_ornament");
-        float[] helmet = headWear ? helmetShape(wearer) : new float[] { 0f, 0f };
+        float crown = headWear || kind.equals("cowl") ? crownRise(wearer) : 0f;
+        // under a cowl only what sticks out of it shows, and a cloak's hood stays folded
+        boolean cowled = (headWear || kind.equals("cloak")) && wears(wearer, "cowl");
         boolean packed = kind.equals("cloak") && wearer instanceof net.minecraft.world.entity.player.Player pl
                 && !io.github.soundgoodizerfan.feedback.modular.part.ModularBackpack.wornStack(pl).isEmpty();
+        boolean overGarment = kind.equals("cloak") && !packed && wears(wearer, "overgarment");
         for (Piece p : pieces) {
             ModularDesign.Part part = design.part(p.role());
             if (part == null || p.side() >= 0 && p.side() != (first ? 0 : 1))
                 continue;
             if (!p.variants().isEmpty() && !p.variants().contains(shapeOf(design, type, p.variantOf().isEmpty() ? type.primary() : p.variantOf())))
                 continue;
-            // under a hood only what sticks out shows
-            if (helmet[1] > 0f && !UNDER_HOOD_SHOWS.contains(p.name()))
+            if (cowled && (headWear ? !UNDER_HOOD_SHOWS.contains(p.name()) : p.role().equals(CLOAK_HOOD)))
                 continue;
             pose.pushPose();
             switch (p.host()) {
@@ -240,8 +255,8 @@ final class CurioGeo {
                         pose.translate(0f, -HEAD_MIDDLE / 16f, 0f);
                     }
                     // a tall crown lifts what sits on it
-                    if (helmet[0] > 0f)
-                        pose.translate(0f, -helmet[0] * CROWN_RISE / 16f, 0f);
+                    if (crown > 0f)
+                        pose.translate(0f, -crown * CROWN_RISE / 16f, 0f);
                 }
                 case "right_arm", "left_arm" -> {
                     boolean right = p.host().equals("right_arm");
@@ -268,6 +283,8 @@ final class CurioGeo {
                     }
                     if (packed)
                         pose.translate(0f, 0f, OVER_PACK / 16f);
+                    else if (overGarment)
+                        pose.translate(0f, 0f, OVER_GARMENT / 16f);
                     if (swing == null)
                         swing = swing(wearer, partialTick);
                 }

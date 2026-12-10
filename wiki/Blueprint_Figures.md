@@ -65,6 +65,7 @@ The figures the [Blueprint Table](Blueprint_Table.md#reading-the-figures) shows 
 | [Bracer](Accessories.md#bracer) | Parry window, share taken off the weapon's joint, armor, durability and mass. |
 | [Back plate](Accessories.md#back-plate) | Carried mass, durability and mass. |
 | [Cloak](Accessories.md#cloak) | Heat kept off, fall softening, slowness, durability and mass. |
+| [Cowl](Accessories.md#cowl), [overgarment](Accessories.md#overgarment) | Heat kept off, slowness, durability and mass. |
 | [Scarf](Accessories.md#scarf) | Heat kept off, fume cut, breath cost, durability and mass. |
 | [Spectacles](Accessories.md#spectacles) | Magnification, durability and mass. |
 | [Quiver](Accessories.md#quiver) | Slots, slowness, durability and mass. |

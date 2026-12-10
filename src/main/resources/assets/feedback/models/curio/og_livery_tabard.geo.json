@@ -1,0 +1,77 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.og_livery_tabard",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -2.5,
+        15.0,
+        -2.95
+       ],
+       "size": [
+        5,
+        6,
+        0.25
+       ],
+       "uv": [
+        32,
+        40
+       ],
+       "texels": [
+        5,
+        6,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "hang",
+     "parent": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.35,
+        8.0,
+        -2.95
+       ],
+       "size": [
+        6.7,
+        1.5,
+        0.25
+       ],
+       "uv": [
+        0,
+        54
+       ],
+       "texels": [
+        7,
+        2,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

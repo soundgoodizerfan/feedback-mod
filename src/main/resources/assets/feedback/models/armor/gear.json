@@ -25,9 +25,6 @@
    "pointed_hat": [
     "hat"
    ],
-   "hood": [
-    "hood"
-   ],
    "exo_helm_full": [
     "exo_suit_head_full"
    ],
@@ -88,18 +85,6 @@
     "robe_sleeve_l",
     "robe_collar",
     "robe_sash"
-   ],
-   "mantle": [
-    "mantle_wing_r",
-    "mantle_wing_l",
-    "mantle_cape",
-    "mantle_belt"
-   ],
-   "tabard": [
-    "tabard_panel",
-    "tabard_tail_r",
-    "tabard_tail_l",
-    "tabard_sash"
    ],
    "exo_chest_slim": [
     "exo_suit_chest_slim",
@@ -290,7 +275,6 @@
   "bascinet_face": "modular_var_pointed_face",
   "bascinet_snout": "modular_var_pointed_face",
   "hat": "modular_cloth_hat",
-  "hood": "modular_cloth_hood",
   "exo_suit_head_full": "modular_var_exo_helm_full",
   "exo_sleek_eyes": "modular_var_exo_helm_full",
   "exo_visor_glass": "modular_var_exo_helm_full",
@@ -336,14 +320,6 @@
   "robe_sleeve_l": "modular_var_robe",
   "robe_collar": "modular_var_robe",
   "robe_sash": "modular_var_robe",
-  "mantle_wing_r": "modular_var_mantle",
-  "mantle_wing_l": "modular_var_mantle",
-  "mantle_cape": "modular_var_mantle",
-  "mantle_belt": "modular_var_mantle",
-  "tabard_panel": "modular_var_tabard",
-  "tabard_tail_r": "modular_var_tabard",
-  "tabard_tail_l": "modular_var_tabard",
-  "tabard_sash": "modular_var_tabard",
   "exo_suit_chest_slim": "modular_var_exo_chest_slim",
   "exo_suit_chest_slim_arm_r": "modular_var_exo_chest_slim",
   "exo_suit_chest_slim_arm_l": "modular_var_exo_chest_slim",
@@ -429,8 +405,7 @@
  },
  "bare": {
   "head": [
-   "pointed_hat",
-   "hood"
+   "pointed_hat"
   ]
  },
  "fit": [
@@ -829,8 +804,6 @@
    "lamellar",
    "segmented",
    "robe",
-   "mantle",
-   "tabard",
    "exo_chest_slim",
    "exo_chest_plate",
    "exo_chest_tiered",
@@ -913,24 +886,6 @@
    "dim": 1,
    "from": 0.6,
    "to": 2.0
-  },
-  {
-   "extra": "hood",
-   "bone": "neck",
-   "slot": "head",
-   "axis": "neck",
-   "dim": 1,
-   "from": 0.8,
-   "to": 1.4
-  },
-  {
-   "extra": "hood",
-   "bone": "brow",
-   "slot": "head",
-   "axis": "face_opening",
-   "dim": 1,
-   "from": 2.4,
-   "to": 0.4
   },
   {
    "extra": "exo_visor_glass",

@@ -136,23 +136,6 @@
             "rhythm": "t...t...t.hh",
             "mass": 0.8,
             "section": 0.85
-          },
-          {
-            "name": "hood",
-            "takes": {
-              "stock": [
-                "@fabric",
-                "@mat",
-                "@skin",
-                "@cord"
-              ],
-              "traits": [
-                "fibrous"
-              ]
-            },
-            "rhythm": "t..t..t..t..",
-            "mass": 0.7,
-            "section": 0.85
           }
         ],
         "base": "round",
@@ -171,8 +154,7 @@
             "conical",
             "ridged",
             "tailed",
-            "pointed_face",
-            "hood"
+            "pointed_face"
           ],
           "bands": [
             {
@@ -215,39 +197,6 @@
               "trait": "crown_lever",
               "params": {
                 "knock_mult": 1.25
-              }
-            }
-          ]
-        },
-        "neck": {
-          "min": 4,
-          "max": 20,
-          "unit": "cm",
-          "default": 8,
-          "step": 1,
-          "scales": true,
-          "variants": [
-            "hood"
-          ],
-          "bands": [
-            {
-              "name": "collar",
-              "max": 8
-            },
-            {
-              "name": "hood",
-              "max": 14,
-              "trait": "cowl",
-              "params": {
-                "visibility_mult": 0.9
-              }
-            },
-            {
-              "name": "cowl",
-              "trait": "cowl",
-              "params": {
-                "visibility_mult": 0.75,
-                "speed_mult": 0.97
               }
             }
           ]
@@ -570,12 +519,6 @@
         "name": "wizard_hat",
         "is": {
           "variant": "pointed_hat"
-        }
-      },
-      {
-        "name": "hood",
-        "is": {
-          "variant": "hood"
         }
       },
       {
