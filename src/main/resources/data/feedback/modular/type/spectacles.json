@@ -16,7 +16,7 @@
       }
     },
     "spectacles_accent": {
-      "wants": "armour_trim",
+      "wants": "trim",
       "on": "spectacle_frame",
       "optional": true,
       "carry": {

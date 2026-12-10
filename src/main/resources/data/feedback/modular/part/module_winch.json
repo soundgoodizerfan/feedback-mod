@@ -1,6 +1,8 @@
 {
   "answers": [
+    "mechanism",
     "module_winch",
+    "needs_motor",
     "working_face"
   ],
   "item": "feedback:module_winch",
@@ -46,8 +48,6 @@
     }
   },
   "params": {
-    "module": 8.0,
-    "drum": 4.0,
-    "needs_motor": 1.0
+    "drum": 4.0
   }
 }

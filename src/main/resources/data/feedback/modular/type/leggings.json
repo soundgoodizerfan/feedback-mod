@@ -13,7 +13,7 @@
       }
     },
     "underlayer": {
-      "wants": "armour_lining",
+      "wants": "lining",
       "on": "plate",
       "optional": true,
       "carry": {
@@ -66,7 +66,7 @@
       }
     },
     "accent": {
-      "wants": "armour_trim",
+      "wants": "trim",
       "on": "plate",
       "optional": true,
       "carry": {

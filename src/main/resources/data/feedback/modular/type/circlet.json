@@ -17,7 +17,7 @@
       }
     },
     "circlet_accent": {
-      "wants": "armour_trim",
+      "wants": "trim",
       "on": "circlet_band",
       "optional": true,
       "carry": {

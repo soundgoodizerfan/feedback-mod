@@ -1,6 +1,8 @@
 {
   "answers": [
+    "mechanism",
     "module_actuator",
+    "needs_motor",
     "working_face"
   ],
   "item": "feedback:module_actuator",
@@ -44,9 +46,7 @@
     }
   },
   "params": {
-    "module": 2.0,
     "electric": 0.6,
-    "needs_motor": 1.0,
     "bore_target": 16.0
   }
 }

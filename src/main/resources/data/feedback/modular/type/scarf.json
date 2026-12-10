@@ -9,7 +9,7 @@
       }
     },
     "scarf_accent": {
-      "wants": "armour_trim",
+      "wants": "trim",
       "on": "scarf_cloth",
       "optional": true,
       "carry": {

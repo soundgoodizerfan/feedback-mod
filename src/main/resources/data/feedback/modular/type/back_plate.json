@@ -16,7 +16,7 @@
       }
     },
     "back_plate_accent": {
-      "wants": "armour_trim",
+      "wants": "trim",
       "on": "backplate_slab",
       "optional": true,
       "carry": {

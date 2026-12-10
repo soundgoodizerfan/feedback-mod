@@ -1,6 +1,9 @@
 {
   "answers": [
-    "module_mount"
+    "gun_mount",
+    "mechanism",
+    "module_mount",
+    "needs_motor"
   ],
   "item": "feedback:module_mount",
   "cells": 6,
@@ -43,8 +46,6 @@
     }
   ],
   "params": {
-    "module": 9.0,
-    "competence": 4.0,
-    "needs_motor": 1.0
+    "competence": 4.0
   }
 }

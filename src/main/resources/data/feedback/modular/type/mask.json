@@ -24,7 +24,7 @@
       }
     },
     "mask_accent": {
-      "wants": "armour_trim",
+      "wants": "trim",
       "on": "mask_shell",
       "optional": true,
       "carry": {

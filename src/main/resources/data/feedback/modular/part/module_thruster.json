@@ -1,5 +1,6 @@
 {
   "answers": [
+    "mechanism",
     "module_thruster",
     "working_face"
   ],
@@ -37,7 +38,6 @@
     }
   },
   "params": {
-    "module": 3.0,
     "nozzle": 1300.0
   }
 }

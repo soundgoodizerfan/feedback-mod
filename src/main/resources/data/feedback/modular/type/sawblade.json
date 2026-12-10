@@ -11,13 +11,16 @@
       }
     },
     "tip": {
-      "wants": "tool_tip",
+      "wants": "tip",
       "on": "blade",
       "optional": true,
       "carry": {
         "at": 0.05,
         "rides": true,
         "set": true
+      },
+      "reads": {
+        "tip_hardness": 0
       }
     }
   },

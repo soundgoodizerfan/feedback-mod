@@ -16,7 +16,7 @@
       }
     },
     "quiver_accent": {
-      "wants": "armour_trim",
+      "wants": "trim",
       "on": "quiver_case",
       "optional": true,
       "carry": {

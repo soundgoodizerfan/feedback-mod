@@ -77,5 +77,15 @@
         "B": "feedback:leather"
       }
     }
+  },
+  "quantities": {
+    "edge_hardness": {
+      "curve": "fn",
+      "fn": "edge_hardness"
+    },
+    "edge_toughness": {
+      "curve": "fn",
+      "fn": "edge_toughness"
+    }
   }
 }

@@ -1,5 +1,6 @@
 {
   "answers": [
+    "mechanism",
     "module_optic"
   ],
   "item": "feedback:module_optic",
@@ -48,7 +49,6 @@
     }
   },
   "params": {
-    "module": 1.0,
     "optic": 1.0
   }
 }
