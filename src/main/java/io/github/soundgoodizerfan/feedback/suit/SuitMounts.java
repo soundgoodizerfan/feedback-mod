@@ -44,6 +44,17 @@ public final class SuitMounts {
     private static final String[] KINDS = {"", "back", "arm", "shoulder", "chest", "hip", "palm"};
 
     /** Kind index of a mount variant name ({@code back_mount} and so on), 0 for none. */
+    /** The shape a part is cut to: its variant, or the role's base shape when it is cut to that (a base part stores no variant name). */
+    public static String shape(ModularType.Role role, ModularDesign.Part part) {
+        return role.variant(part).map(ModularType.Variant::name).filter(n -> !n.isEmpty())
+                .orElseGet(() -> role.part().map(ModularType.Shaping::base).orElse(""));
+    }
+
+    /** The mount kind of a mount part, base shape included. */
+    public static int kindOf(ModularType.Role role, ModularDesign.Part part) {
+        return kindOf(shape(role, part));
+    }
+
     public static int kindOf(String variant) {
         for (int i = 1; i < KINDS.length; i++)
             if (variant.equals(KINDS[i] + "_mount"))
@@ -102,8 +113,9 @@ public final class SuitMounts {
             return "launcher";
         for (ModularDesign.Part p : d.parts()) {
             var role = t.roles().get(p.role());
+            // a receiver cut to the role's base shape stores no variant name: it is the base (a handgun)
             if (role != null && role.name().equals("receiver"))
-                return p.variant();
+                return shape(role, p);
         }
         return "";
     }
@@ -155,7 +167,7 @@ public final class SuitMounts {
                     if (mr == null)
                         continue;
                     if (mr.name().equals("module_mount"))
-                        kind = kindOf(mp.variant());
+                        kind = kindOf(mr, mp);
                     else if (mr.name().equals("mounted_gun"))
                         gun = mp.sub();
                 }

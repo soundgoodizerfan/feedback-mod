@@ -71,12 +71,17 @@ public final class HandWork {
      */
     @Nullable
     public static ItemStack stroke(ItemStack tool, ItemStack workpiece, Level level, float wobble, ItemStack die) {
+        return stroke(tool, workpiece, level, wobble, die, 1f);
+    }
+
+    /** As above, the stroke's St times {@code force}: a powered grip actuator drives the hand harder (1 for a bare one). */
+    public static ItemStack stroke(ItemStack tool, ItemStack workpiece, Level level, float wobble, ItemStack die, float force) {
         if (!(tool.getItem() instanceof HandTool handTool) || workpiece.isEmpty() || level == null)
             return null;
         if (!io.github.soundgoodizerfan.feedback.process.Dies.holds(die, workpiece, level))
             return null;
         String family = io.github.soundgoodizerfan.feedback.process.Dies.family(die, level);
-        float held = Math.max(0f, 1f - wobble);
+        float held = Math.max(0f, 1f - wobble) * force;
         // A hand file or drill removes material: the same cut a machine makes, with the tool's own edge hardness as the gate.
         var op = handTool.getOperation(tool);
         if (op.removesMaterial()) {
@@ -167,12 +172,14 @@ public final class HandWork {
         return UseAnim.BRUSH;
     }
 
-    /** Each use tick: every {@link ItemTuning#HAND_STROKE_TICKS}th lands a stroke, on the server only. */
+    /** Each use tick: every {@link ItemTuning#HAND_STROKE_TICKS}th (sooner with a grip actuator) lands a stroke, on the server only. */
     public static void tick(Level level, LivingEntity user, ItemStack tool, int remaining) {
         if (level.isClientSide || !(user instanceof Player player) || !working(tool))
             return;
         int used = useDuration() - remaining;
-        if (used <= 0 || used % ItemTuning.HAND_STROKE_TICKS != 0)
+        // a powered grip actuator worked to the short end of its stroke lands strokes sooner
+        int every = Math.max(1, Math.round(ItemTuning.HAND_STROKE_TICKS / io.github.soundgoodizerfan.feedback.suit.SuitServer.handSpeed(player)));
+        if (used <= 0 || used % every != 0)
             return;
         BlockPos vicePos = tool.get(FDataComponents.HAND_VICE);
         ViceBlockEntity vice = null;
@@ -202,7 +209,8 @@ public final class HandWork {
         if (vicePos == null)
             wobble *= 1f - io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.PAD_STEADY
                     * Math.min(1f, io.github.soundgoodizerfan.feedback.combat.gear.CombatGear.glove(player, io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig.PAD));
-        ItemStack next = stroke(tool, piece, level, wobble, vice == null ? ItemStack.EMPTY : vice.getDie());
+        ItemStack next = stroke(tool, piece, level, wobble, vice == null ? ItemStack.EMPTY : vice.getDie(),
+                io.github.soundgoodizerfan.feedback.suit.SuitServer.handForce(player));
         if (next == null) {
             player.stopUsingItem();
             return;

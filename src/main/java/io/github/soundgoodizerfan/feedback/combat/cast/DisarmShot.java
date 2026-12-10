@@ -45,7 +45,7 @@ final class DisarmShot {
             net.minecraft.world.entity.item.ItemEntity item = t.spawnAtLocation(dropped);
             if (item != null) {
                 float grip = Math.min(1f, io.github.soundgoodizerfan.feedback.combat.gear.CombatGear.glove(t,
-                        io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig.GRIP));
+                        io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig.GRIP) + io.github.soundgoodizerfan.feedback.suit.SuitServer.handGrip(t));
                 item.setPickUpDelay(Math.round(io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.DISARM_PICKUP_TICKS * (1f - grip)));
             }
             Disorder.note(p, t, Disorder.Kind.STRIPPED);

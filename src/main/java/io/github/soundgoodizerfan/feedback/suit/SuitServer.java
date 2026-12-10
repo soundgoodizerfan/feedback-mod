@@ -57,6 +57,8 @@ public final class SuitServer {
     /** One wearer's live state. */
     private static final class Run {
         float heat, pending, draw, carry = 1f, coldMult = 1f, lastSpeed, owed, owedCoolant;
+        /** A powered grip actuator's gains: St per hand-work stroke and stroke rate (multipliers), grip added to the glove's. */
+        float handForce = 1f, handSpeed = 1f, handGrip;
         /** Ticks the seated star has burned since the chestplate was last written. */
         int starTicks;
         boolean cut, dash, hopped, powered, striding, nv, asked, jet, cloak, reel, blade;
@@ -111,6 +113,24 @@ public final class SuitServer {
         Run r = RUNS.get(player.getUUID());
         if (r != null)
             r.heat += tu;
+    }
+
+    /** A powered grip actuator's St multiplier on a hand-work stroke (1 with none). */
+    public static float handForce(net.minecraft.world.entity.player.Player player) {
+        Run r = RUNS.get(player.getUUID());
+        return r == null ? 1f : r.handForce;
+    }
+
+    /** A powered grip actuator's rate multiplier on hand-work strokes (1 with none). */
+    public static float handSpeed(net.minecraft.world.entity.player.Player player) {
+        Run r = RUNS.get(player.getUUID());
+        return r == null ? 1f : r.handSpeed;
+    }
+
+    /** Grip a powered grip actuator adds to the worn glove's (0 with none). */
+    public static float handGrip(net.minecraft.world.entity.LivingEntity who) {
+        Run r = RUNS.get(who.getUUID());
+        return r == null ? 0f : r.handGrip;
     }
 
     static float carryFactor(net.minecraft.world.entity.player.Player player) {
@@ -268,6 +288,12 @@ public final class SuitServer {
             if (r.reel) {
                 drawn += SuitTuning.REEL_AMPS;
                 waste += SuitTuning.REEL_AMPS * rig.lossOf(SuitModules.CHEST);
+            }
+            // a grip actuator holds its servos ready while the suit is powered
+            if (m != null && m[SuitModules.GRIP_FN] > 0f) {
+                float d = SuitTuning.GRIP_AMPS * Math.min(1f, m[SuitModules.GRIP_FN]);
+                drawn += d;
+                waste += d * rig.lossOf(SuitModules.HANDS);
             }
             // drawn blades are held out by the glove's motor
             if (r.blade) {
@@ -639,6 +665,12 @@ public final class SuitServer {
         mod(p, Attributes.SAFE_FALL_DISTANCE, FALL, stride ? Math.min(SuitTuning.FALL_MAX, SuitTuning.FALL_PER_AMP * legs) : 0f,
                 AttributeModifier.Operation.ADD_VALUE);
         r.carry = str ? 1f + Math.min(SuitTuning.STRENGTH_CARRY_MAX, SuitTuning.STRENGTH_CARRY_PER_AMP * dc * force) : 1f;
+        // an actuator in the glove: a long stroke closes the hand hard (blows, grip, carry), a short one works it fast (strokes, digging)
+        float grip = powered && m != null ? Math.min(1f, m[SuitModules.GRIP_FN]) : 0f, reachArm = SuitModules.arg(m, SuitModules.GRIP_FN);
+        r.handForce = 1f + SuitTuning.GRIP_ST_GAIN * grip * reachArm;
+        r.handGrip = SuitTuning.GRIP_HOLD * grip * reachArm;
+        r.carry += SuitTuning.GRIP_CARRY * grip * reachArm;
+        r.handSpeed = 1f + SuitTuning.GRIP_STROKE_SPEED * grip * (1f - reachArm);
         SuitModules.attributes(p, powered ? m : null, rig.pas());
         r.striding = stride;
     }

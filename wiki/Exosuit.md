@@ -144,7 +144,7 @@ feedback:exo_gloves
 | Gauntlet | 1 | Armored to the forearm; the most armor and the heaviest. |
 | Claw | 1 | Long finger blades; a barehanded hit opens a bleed (1 damage a second for 5 seconds), as the glove's claw plate does. |
 
-The palm [gun mount](#gun-mounts) and the [Module Blade](#blades) go in an upgrade slot of these gloves. Grip, padding and heat protection work as on a [glove](Accessories.md#grip-and-padding).
+The palm [gun mount](#gun-mounts), the [Module Blade](#blades) and the Module Actuator's [Grip](#grip) go in an upgrade slot of these gloves. Grip, padding and heat protection work as on a [glove](Accessories.md#grip-and-padding).
 
 ## The battery
 
@@ -200,7 +200,7 @@ Floor items, hot blocks and machines show at their real [Tu](Units.md), mobs by 
 
 ## Upgrade modules
 
-A **Suit Module** is a finished item shaped at a bench and assembled at the [Engineering Table](Engineering_Table.md) like any other complex item. It is one **mechanism** built from a casing, wiring and one mechanism part, with a motor, circuit or cell where the mechanism needs one. A design with two mechanism parts is refused. Modules need a treatise; see [Learning a module](#learning-a-module).
+A **Suit Module** is a finished item shaped at a bench and assembled at the [Engineering Table](Engineering_Table.md) like any other complex item. It is one **mechanism** built from a casing, wiring and one mechanism part, with a Dynamotor, circuit or cell where the mechanism needs one. A design with two mechanism parts is refused. Modules need a treatise; see [Learning a module](#learning-a-module).
 
 ```recipe
 feedback:suit_module
@@ -209,7 +209,7 @@ feedback:suit_module
 - **Module Casing**: plate, 2 cells. Its material sets the module's weight.
 - **Module Wiring**: wire, 1 to 4 turns. The conductor sets how much of what the module draws is wasted as heat, and how much current it carries: a module wired for less than its mechanism wants runs at that share of its power.
 - **Mechanism part**: one of eleven kinds (Module Optic, Module Actuator, Module Thruster, Module Coil, Module Heat Pump, Module Mask, Module Dispenser, Module Winch, Module Gun Mount, Module Program Host, Module Blade), cut from an ingot, plate or rod and tuned by one setting (focal length, stroke, bore, core length, flow, thickness, dose, drum or blade length). The material sets how strongly the upgrade works. Optic ones follow the glass, thruster ones the melting point, coils whether it is magnetic, heat pumps the thermal conductivity, masks how poorly it conducts, dispensers the corrosion resistance, winches the line's strength and blades the hardness of the edge.
-- **Support parts**: some mechanisms need a **controller** (a circuit), a **power cell** (a [Battery](Battery.md)) or a **motor** (a [Dynamotor](Dynamotor.md)) set in the module, as the table below lists. A better circuit, a higher-capacity battery or a motor rated for more current makes the upgrade stronger. A mechanism whose support part is missing does not work.
+- **Support parts**: some mechanisms need a **controller** (a circuit), a **power cell** (a [Battery](Battery.md)) or a **motor** set in the module's motor slot, which takes a [Dynamotor](Dynamotor.md), as the table below lists. A better circuit, a higher-capacity battery or a Dynamotor rated for more current makes the upgrade stronger. A mechanism whose support part is missing does not work.
 - **Thermal sensor**: a Module Optic can carry a run of conductive or clear fiber. Each cell lets the suit see heat farther.
 
 To fit a module, put the armor piece in the item slot of the Engineering Table's Fit tab and the module in an attachment slot; it goes into one of the piece's upgrade slots. What it does depends on the piece it sits in (see [Switches and casts](#switches-and-casts)). Taking the piece apart on the Repair tab gives the modules back whole. The Suit diagnostic screen (`J`) shows the module in each slot.
@@ -221,20 +221,20 @@ Modules work whenever the suit is powered; some draw charge as they act.
 | Mechanism | Needs | On which piece, and what it does |
 | --- | --- | --- |
 | Module Optic | circuit for Scan | **Helm:** Optic, Night sight, Thermal (with sensor fiber) and Scan. Glass clarity sets the power; a short focal length is a wide field and short reach, a long one is a narrow field that reaches farther. |
-| Module Actuator | motor | **Chest:** strength and Ram. **Legs:** Stride. A short stroke speeds walking, a long one lifts you over steps. |
+| Module Actuator | Dynamotor in the motor slot | **Chest:** strength and Ram. **Legs:** Stride. A short stroke speeds walking, a long one lifts you over steps. **Exo Gloves:** Grip; see [Grip](#grip). |
 | Module Thruster | none | **Chest:** a backpack jet for Jet flight, which steers. **Legs:** Dash. **Boots:** heel bells for Jet flight, and Burst. A nozzle tuned by bore (8 to 40 mm). It burns fuel drawn from the first fluid container in your pack whose fluid burns, such as a bucket of fuel; the hotter the flame, the harder it pushes. A wide bore pushes harder and burns faster; a nozzle metal with a higher melting point works better. It needs air or a fuel that carries its own oxygen, and with no fuel in the pack nothing fires. |
 | Module Coil | cell for EMP | **Chest:** Electromagnet and EMP. **Boots:** Mag boots. Tuned by core length: an iron-like core carries the field best; a long core (over 8 cm) reaches farther, a short one pulls harder. A charged [Jar Baton](Jar_Baton.md) carried in the pack is emptied into the EMP, which then hits harder, reaches farther and lasts longer; the baton is left empty. |
-| Module Heat Pump | motor | **Chest:** the coolant loop and Vent; see [Weight and heat](#weight-and-heat). A fast flow moves more coolant and more heat, and draws more current. |
+| Module Heat Pump | Dynamotor in the motor slot | **Chest:** the coolant loop and Vent; see [Weight and heat](#weight-and-heat). A fast flow moves more coolant and more heat, and draws more current. |
 | Module Mask | circuit | **Chest:** Thermal mask. A thicker layer of a poorer conductor hides the wearer better. |
 | Module Dispenser | none | **Chest:** Dose. Tuned by dose (50 to 500 mB): a small dose is gentle and frugal, a large one is strong and drains the vial. A metal that resists corrosion works better. It draws a little charge. |
-| Module Winch | motor | **Chest:** Reel. A body lighter than you comes to you; a heavier one or a block brings you to it. The line's material sets the load and the reach; a big drum reels fast and pulls soft. |
-| Module Gun Mount | motor | **Chest, legs, Exo Gloves:** Volley and Ripple; see [Gun mounts](#gun-mounts). |
+| Module Winch | Dynamotor in the motor slot | **Chest:** Reel. A body lighter than you comes to you; a heavier one or a block brings you to it. The line's material sets the load and the reach; a big drum reels fast and pulls soft. |
+| Module Gun Mount | Dynamotor in the motor slot | **Chest, legs, Exo Gloves:** Volley and Ripple; see [Gun mounts](#gun-mounts). |
 | Module Program Host | circuit | **Helm:** runs a Punch Card on the suit; see [Program host](#program-host). |
-| Module Blade | motor | **Exo Gloves:** Blades; see [Blades](#blades). Blade length runs from 20 to 60 cm. |
+| Module Blade | Dynamotor in the motor slot | **Exo Gloves:** Blades; see [Blades](#blades). Blade length runs from 20 to 60 cm. |
 
 ### Gun mounts
 
-A **Module Gun Mount** holds one gun whole in its mounted-gun slot, and needs a motor in the module. The gun must be a gun, electric gun, launcher or caster built with the [Mount Grip](Gun_Parts.md#grips-from-bone-and-wood) variant of its grip; it cannot be fired by hand. The mount is cut in one of six kinds, which set the piece it works on and the guns it takes by their receiver:
+A **Module Gun Mount** holds one gun whole in its mounted-gun slot, and needs a Dynamotor in the module's motor slot. The gun must be a gun, electric gun, launcher or caster built with the [Mount Grip](Gun_Parts.md#grips-from-bone-and-wood) variant of its grip; it cannot be fired by hand. The mount is cut in one of six kinds, which set the piece it works on and the guns it takes by their receiver:
 
 | Kind | Piece | Takes |
 | --- | --- | --- |
@@ -273,7 +273,7 @@ Examples: Vent when the suit's heat passes a figure; fire a healing cast when he
 
 ### Blades
 
-A **Module Blade** works only in an upgrade slot of an [Exo Glove](#exo-gloves) and needs a motor in the module. It is built from a body (ingot, plate or rod) and an edge (plate or ingot). Its length sets the band: up to 35 cm is a short blade, longer a long blade.
+A **Module Blade** works only in an upgrade slot of an [Exo Glove](#exo-gloves) and needs a Dynamotor in the module's motor slot. It is built from a body (ingot, plate or rod) and an edge (plate or ingot). Its length sets the band: up to 35 cm is a short blade, longer a long blade.
 
 Holding the **Blades** cast key swings a pair of blades out from the forearms. Swinging them out costs charge and heat and uses one charge of the cast; a second Module Blade is a spare charge, and the cast rests a moment after the last charge. While they are out the suit draws a small steady current and makes a little heat. Letting go of the key, losing power or a heat cut-out puts them back.
 
@@ -285,6 +285,13 @@ With the blades out and an empty main hand:
 
 Holding anything makes the blades do nothing. Each blade hit wears the glove by one point, and more when the target's armor is harder than the edge; each block cut wears it by one point. On the worn suit the housings sit on the back of the forearm and a broad blade unfolds past the fist.
 
+### Grip
+
+A **Module Actuator** in an upgrade slot of an [Exo Glove](#exo-gloves) works the hand while the suit is powered, with no switch, and draws a small steady current. It needs a Dynamotor in its motor slot. Two actuators in one glove add.
+
+- **Long stroke (force):** strokes of [hand work](Hand_Tools.md) (a hammer, file or drill on a held piece, in [Tongs](Hazards.md#clamping-a-piece) or in a [Vice](Vice.md)) land harder. It adds to the glove's [grip](Accessories.md#grip-and-padding): a weapon dropped by a disarming shot can be picked up sooner, and the hand holds a loaded [grapple](Grapple.md) line without burning. It also raises what a [Backpack](Backpack.md#overloading) can carry before it slows you, adding to a chest actuator.
+- **Short stroke (speed):** strokes of hand work land faster, and bare-hand digging is faster.
+
 ### How modules look
 
 A module in an upgrade slot shows on the worn suit in the color of its casing. A second module of the same kind on one piece shows a second copy beside the first.
@@ -293,7 +300,7 @@ A module in an upgrade slot shows on the worn suit in the color of its casing. A
 | --- | --- | --- |
 | Optic | helm | barrel with a lens on the left temple; the lens lights while Optic is on |
 | Program Host | helm | card reader on the right with a status lamp, lit while the suit has charge; a held Punch Card sticks out |
-| Actuator | chest, legs | drums at the back of the shoulders and a spine rod on the chest; thigh pistons on the legs |
+| Actuator | chest, legs, Exo Gloves | drums at the back of the shoulders and a spine rod on the chest; thigh pistons on the legs; a servo drum on the front of the wrist with tendon rods on the gloves |
 | Thruster | chest, legs, boots | backpack jet with two nozzles and bells on the chest; calf pods on the legs; heel bells on the boots |
 | Coil | chest, boots | magnet hoop round the upper chest, lit while Electromagnet is on; sole plates on the boots, lit while Mag boots is on |
 | Heat Pump | chest | radiator on the back with fins and coolant lines |
@@ -318,7 +325,7 @@ Plating, springs, treads, heat plates and filter beds are parts of the suit piec
 
 A module drawing on the [Blueprint Table](Blueprint_Table.md) lists the mechanism's strength in percent and one headline figure: lens reach, actuator stride, thruster push, magnet pull radius, heat pump flow, dose (mB) or winch pull. Hover it for what the module does on each piece and, where it draws charge, its cost in Eu. It also lists the draw in Eu/t and the module's whole mass.
 
-A drawing with a motor, controller or cell predicts power as if a middling one were fitted.
+A drawing with a Dynamotor, controller or cell predicts power as if a middling one were fitted.
 
 ### Learning a module
 

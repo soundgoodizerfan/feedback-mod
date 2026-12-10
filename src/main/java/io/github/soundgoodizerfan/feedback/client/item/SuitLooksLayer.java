@@ -80,7 +80,7 @@ public final class SuitLooksLayer extends RenderLayer<AbstractClientPlayer, Play
                 if (mr == null)
                     continue;
                 if (mr.name().equals("module_mount"))
-                    kind = SuitMounts.kindOf(mp.variant());
+                    kind = SuitMounts.kindOf(mr, mp);
                 else if (mr.name().equals("mounted_gun"))
                     gun = mp.sub();
             }
