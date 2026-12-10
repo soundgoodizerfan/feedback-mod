@@ -29,7 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * @param mass     {@code Mu} on the foot, 0 bare
  * @param hardness {@code St} between the foot and what it strikes
  */
-record Boot(float mass, float hardness) {
+public record Boot(float mass, float hardness) {
 
     static Boot of(LivingEntity wearer) {
         ItemStack stack = wearer.getItemBySlot(EquipmentSlot.FEET);
@@ -64,7 +64,7 @@ record Boot(float mass, float hardness) {
     }
 
     /** How hard {@code target} is where a kick lands: its raised shield, else its leg and chest armour, else its own body. */
-    static float struck(LivingEntity target) {
+    public static float struck(LivingEntity target) {
         float hardness = target.getType().is(FTags.HARD_BODIED) ? KickTuning.HARD_BODY_HARDNESS : 0f;
         if (target.isBlocking())
             return Math.max(hardness, plate(modular(target.getUseItem())));

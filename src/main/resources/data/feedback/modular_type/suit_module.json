@@ -10,6 +10,7 @@
       "suit.mask",
       "suit.dispenser",
       "suit.winch",
+      "suit.blade",
       "suit.program",
       "suit.cost",
       "suit_wir_1",
@@ -60,6 +61,9 @@
       ],
       "Q": [
         "mass"
+      ],
+      "L": [
+        "suit.blade"
       ]
     }
   },
@@ -512,6 +516,63 @@
             },
             {
               "name": "large_drum"
+            }
+          ]
+        }
+      },
+      "class": "working_face"
+    },
+    "L": {
+      "name": "module_blade",
+      "forms": [
+        "module_blade"
+      ],
+      "traits": [
+        "structural"
+      ],
+      "litres": 0.03,
+      "layer": 25,
+      "part": {
+        "item": "feedback:module_blade",
+        "cells": 1,
+        "stock": [
+          "ingot",
+          "plate",
+          "rod"
+        ],
+        "slots": [
+          {
+            "name": "body",
+            "share": 2
+          },
+          {
+            "name": "edge",
+            "forms": [
+              "plate",
+              "ingot"
+            ],
+            "share": 1
+          }
+        ]
+      },
+      "params": {
+        "module": 11.0,
+        "needs_motor": 1.0
+      },
+      "axes": {
+        "blade_length": {
+          "min": 20,
+          "max": 60,
+          "unit": "cm",
+          "default": 30,
+          "step": 5,
+          "bands": [
+            {
+              "name": "short_blade",
+              "max": 35
+            },
+            {
+              "name": "long_blade"
             }
           ]
         }

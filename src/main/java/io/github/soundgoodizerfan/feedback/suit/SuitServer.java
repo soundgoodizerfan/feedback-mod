@@ -59,7 +59,7 @@ public final class SuitServer {
         float heat, pending, draw, carry = 1f, coldMult = 1f, lastSpeed, owed, owedCoolant;
         /** Ticks the seated star has burned since the chestplate was last written. */
         int starTicks;
-        boolean cut, dash, hopped, powered, striding, nv, asked, jet, cloak, reel;
+        boolean cut, dash, hopped, powered, striding, nv, asked, jet, cloak, reel, blade;
         /** Ticks left before each cast may fire again, by {@link SuitCast} ordinal; how many of its pooled charges are spent; the game time of the last spend. */
         final int[] cool = new int[SuitCast.values().length], used = new int[SuitCast.values().length];
         final long[] usedAt = new long[SuitCast.values().length];
@@ -214,6 +214,8 @@ public final class SuitServer {
             r.dash = false;
         if (r.reel && (!powered || !rig.can(SuitCast.REEL)))
             stopReel(p, r);
+        if (r.blade && (!powered || !rig.can(SuitCast.BLADE)))
+            stopBlade(p, r);
         float drawn = 0f, waste = 0f;
         if (powered) {
             // an actuator in the chest is always working: it cancels the frame's weight, and takes what it draws for as long as the suit is powered
@@ -267,6 +269,12 @@ public final class SuitServer {
                 drawn += SuitTuning.REEL_AMPS;
                 waste += SuitTuning.REEL_AMPS * rig.lossOf(SuitModules.CHEST);
             }
+            // drawn blades are held out by the glove's motor
+            if (r.blade) {
+                drawn += SuitTuning.BLADE_AMPS;
+                waste += SuitTuning.BLADE_AMPS * rig.lossOf(SuitModules.HANDS);
+                SuitBlades.hold(p);
+            }
             drawn += SuitModules.tick(p, m, r.pas) * rig.wiring();
             // a tubed circuit held in a module is kept at working warmth from the pack, as a robot's brain is
             float heater = SuitModules.heater(m);
@@ -276,6 +284,8 @@ public final class SuitServer {
             r.dash = false;
             if (r.reel)
                 stopReel(p, r);
+            if (r.blade)
+                stopBlade(p, r);
         }
         r.cloak = powered && m != null && m[SuitModules.CLOAK] > 0f;
         r.pending += drawn;
@@ -348,6 +358,7 @@ public final class SuitServer {
         return r != null && switch (c) {
             case DASH -> r.dash;
             case REEL -> r.reel;
+            case BLADE -> r.blade;
             default -> false;
         };
     }
@@ -363,6 +374,7 @@ public final class SuitServer {
                 r.asked = false;
             }
             case REEL -> stopReel(p, r);
+            case BLADE -> stopBlade(p, r);
             default -> { }
         }
     }
@@ -390,6 +402,11 @@ public final class SuitServer {
             }
             case REEL -> {
                 return startReel(p, r, m);
+            }
+            case BLADE -> {
+                if (r.blade || !SuitBlades.extend(p))
+                    return false;
+                r.blade = true;
             }
             case VOLLEY, RIPPLE -> {
                 if (!SuitMounts.fire(p, c == SuitCast.RIPPLE, m))
@@ -482,6 +499,12 @@ public final class SuitServer {
         r.reel = true;
         r.reeling = src;
         return true;
+    }
+
+    /** The blades go back into their housings. */
+    private static void stopBlade(ServerPlayer p, Run r) {
+        r.blade = false;
+        SuitBlades.retract(p);
     }
 
     private static void stopReel(ServerPlayer p, Run r) {
@@ -651,6 +674,8 @@ public final class SuitServer {
         clear(p);
         if (r.reel)
             stopReel(p, r);
+        if (r.blade)
+            stopBlade(p, r);
         flush(p.getItemBySlot(EquipmentSlot.CHEST), r);
         if (r.nv)
             dropNightSight(p);

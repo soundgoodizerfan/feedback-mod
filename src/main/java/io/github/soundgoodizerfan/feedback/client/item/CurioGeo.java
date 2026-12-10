@@ -118,7 +118,7 @@ final class CurioGeo {
      * ({@code side} 0 the first, 1 the second, -1 either) and how it is placed.
      */
     private record Piece(String host, ModelPart root, List<ModelPart> bones, String role, String slot, List<String> variants, List<Op> ops, String around,
-            float radius, Fade fade, boolean translucent, String variantOf, int side, String name) {}
+            float radius, Fade fade, boolean translucent, String variantOf, int side, String name, String holds) {}
 
     private record Fade(String role, String axis, float from, float to) {}
 
@@ -193,7 +193,8 @@ final class CurioGeo {
                         fade.get("from").getAsFloat(), fade.get("to").getAsFloat()),
                 entry.has("translucent") && entry.get("translucent").getAsBoolean(),
                 entry.has("variant_of") ? entry.get("variant_of").getAsString() : "",
-                !entry.has("side") ? -1 : entry.get("side").getAsString().equals("first") ? 0 : 1, name);
+                !entry.has("side") ? -1 : entry.get("side").getAsString().equals("first") ? 0 : 1, name,
+                entry.has("holds") ? entry.get("holds").getAsString() : "");
     }
 
     /** The child names leading from {@code from} down to the bone {@code name}, or null. */
@@ -219,6 +220,17 @@ final class CurioGeo {
 
     static void render(ModularDesign design, ModularType type, LivingEntity wearer, HumanoidModel<?> model, PoseStack pose,
             MultiBufferSource buffer, int light, float partialTick, boolean first) {
+        render(design, type, wearer, model, pose, buffer, light, partialTick, first, 0f);
+    }
+
+    /**
+     * As above, with {@code slide} (0 to 1) how far a held mechanism's moving part is out: a piece with {@code holds} shows only where its role
+     * holds a module of that mechanism, and its {@code slide} ops scale a bone out along {@code dim} from its pivot: {@code from} at the module's
+     * shortest tune, {@code to} at its longest, times {@code slide}; its {@code deploy} ops turn a bone from {@code from} degrees (in) to
+     * {@code to} (out) with {@code slide}. A sliding piece with nothing out is not drawn (the mantis blades).
+     */
+    static void render(ModularDesign design, ModularType type, LivingEntity wearer, HumanoidModel<?> model, PoseStack pose,
+            MultiBufferSource buffer, int light, float partialTick, boolean first, float slide) {
         List<Piece> pieces = types.get(design.type().getPath());
         ModularDesign.Part main = design.part(type.primary());
         ModularType.Role primary = type.roles().get(type.primary());
@@ -240,6 +252,9 @@ final class CurioGeo {
         for (Piece p : pieces) {
             ModularDesign.Part part = design.part(p.role());
             if (part == null || p.side() >= 0 && p.side() != (first ? 0 : 1))
+                continue;
+            float held = p.holds().isEmpty() ? 0f : heldShare(part, p.holds());
+            if (Float.isNaN(held) || !p.holds().isEmpty() && slide < 0.02f && p.ops().stream().anyMatch(o -> o.kind().equals("slide")))
                 continue;
             if (!p.variants().isEmpty() && !p.variants().contains(shapeOf(design, type, p.variantOf().isEmpty() ? type.primary() : p.variantOf())))
                 continue;
@@ -289,7 +304,7 @@ final class CurioGeo {
                         swing = swing(wearer, partialTick);
                 }
             }
-            pose(p, design, type, swing);
+            pose(p, design, type, swing, held, slide);
             float alpha = p.fade() == null ? 1f
                     : lerp(design, type, p.fade().role(), p.fade().axis(), p.fade().from(), p.fade().to(), 1f);
             var filled = part.measures().slots().get(p.slot());
@@ -359,6 +374,20 @@ final class CurioGeo {
         return out;
     }
 
+    /**
+     * The tuned share (0 to 1) of the module of mechanism {@code key} the part holds (a suit module in an upgrade role), or NaN when it holds
+     * none: read from the held module's baked figures, so a drawn glove shows exactly what it carries.
+     */
+    private static float heldShare(ModularDesign.Part part, String key) {
+        var f = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.figures(part.sub());
+        if (part.sub().isEmpty() || f == null)
+            return Float.NaN;
+        for (int i = 0; i < io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig.ATTACHMENTS; i++)
+            if (io.github.soundgoodizerfan.feedback.suit.SuitModules.key(Math.round(f.get(io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig.att(i)))).equals(key))
+                return f.get(io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig.arg(i));
+        return Float.NaN;
+    }
+
     /** The name of the variant a role's part is, or the role's base shape with none chosen. */
     private static String shapeOf(ModularDesign design, ModularType type, String key) {
         ModularDesign.Part part = design.part(key);
@@ -370,7 +399,7 @@ final class CurioGeo {
     }
 
     /** Sets a piece's bones to where this design's axes put them; the baked parts are shared, so each is reset first. */
-    private static void pose(Piece p, ModularDesign design, ModularType type, float[] swing) {
+    private static void pose(Piece p, ModularDesign design, ModularType type, float[] swing, float held, float slide) {
         for (ModelPart bone : p.bones()) {
             bone.resetPose();
             bone.xScale = bone.yScale = bone.zScale = 1f;
@@ -382,12 +411,16 @@ final class CurioGeo {
         }
         for (int i = 0; i < p.ops().size(); i++) {
             Op op = p.ops().get(i);
-            float v = lerp(design, type, op.role(), op.axis(), op.from(), op.to(), Float.NaN);
+            // a slide is as long as the held module is tuned, times how far it is out
+            // a deploy turns from its folded angle to its working one as it comes out
+            float v = op.kind().equals("slide") ? Mth.lerp(held, op.from(), op.to()) * slide
+                    : op.kind().equals("deploy") ? Mth.lerp(slide, op.from(), op.to())
+                    : lerp(design, type, op.role(), op.axis(), op.from(), op.to(), Float.NaN);
             if (Float.isNaN(v))
                 continue;
             ModelPart bone = p.bones().get(i);
             switch (op.kind()) {
-                case "scale" -> {
+                case "scale", "slide" -> {
                     if (op.dim() == 0)
                         bone.xScale *= v;
                     else if (op.dim() == 1)

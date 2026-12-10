@@ -372,6 +372,8 @@ public class FeedbackJeiPlugin implements IModPlugin {
         registration.addIngredientInfo(io.github.soundgoodizerfan.feedback.registry.FModular.RITE.get(), Component.translatable("feedback.jei.info.rite"));
         registration.addIngredientInfo(io.github.soundgoodizerfan.feedback.registry.FModular.BLUEPRINT_BOOK.get(), Component.translatable("feedback.jei.info.blueprint_book"));
         registration.addIngredientInfo(io.github.soundgoodizerfan.feedback.registry.FModular.SUIT_MODULE.get(), Component.translatable("feedback.jei.info.suit_module"));
+        io.github.soundgoodizerfan.feedback.registry.FModular.PARTS.stream().filter(d -> d.getId().getPath().equals("module_blade")).findFirst()
+                .ifPresent(d -> registration.addIngredientInfo(d.get(), Component.translatable("feedback.jei.info.module_blade")));
         registration.addIngredientInfo(io.github.soundgoodizerfan.feedback.registry.FModular.ROBOT.get(), Component.translatable("feedback.jei.info.robot"));
         registration.addIngredientInfo(io.github.soundgoodizerfan.feedback.registry.FModular.LAUNCHER.get(), Component.translatable("feedback.jei.info.launcher"));
         registration.addIngredientInfo(io.github.soundgoodizerfan.feedback.registry.FModular.ELECTRIC_GUN.get(), Component.translatable("feedback.jei.info.electric_gun"));

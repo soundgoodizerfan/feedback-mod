@@ -169,6 +169,9 @@
     "module_winch": {
       "kind": "worn_glow"
     },
+    "module_blade": {
+      "kind": "worn_glow"
+    },
     "module_mount": {
       "kind": "worn_glow"
     },
@@ -391,6 +394,9 @@
       "kind": "worn_dim"
     },
     "module_winch": {
+      "kind": "worn_dim"
+    },
+    "module_blade": {
       "kind": "worn_dim"
     },
     "module_mount": {

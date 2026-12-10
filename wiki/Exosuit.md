@@ -144,7 +144,7 @@ feedback:exo_gloves
 | Gauntlet | 1 | Armored to the forearm; the most armor and the heaviest. |
 | Claw | 1 | Long finger blades; a barehanded hit opens a bleed (1 damage a second for 5 seconds), as the glove's claw plate does. |
 
-The palm [gun mount](#gun-mounts) goes in an upgrade slot of these gloves. Grip, padding and heat protection work as on a [glove](Accessories.md#grip-and-padding).
+The palm [gun mount](#gun-mounts) and the [Module Blade](#blades) go in an upgrade slot of these gloves. Grip, padding and heat protection work as on a [glove](Accessories.md#grip-and-padding).
 
 ## The battery
 
@@ -184,6 +184,7 @@ A **switch** stays on or off until you toggle it on the diagnostic screen. A **c
 | **Reel** (held) | Module Winch in the chest | Reels a line to what you aim at while the key is down. |
 | **Volley** | Module Gun Mount | Every mounted gun fires at once; see [Gun mounts](#gun-mounts). Adds a large step of heat. |
 | **Ripple** | Module Gun Mount | The mounted guns fire one after another. |
+| **Blades** (held) | Module Blade in an Exo Glove | Swings a pair of blades out from the forearms while the key is down; see [Blades](#blades). |
 
 Strength is always on while the suit is powered and has no switch: a Module Actuator in the chest cancels the suit's weight slowdown, raises what a [Backpack](Backpack.md) can carry before it slows you, and adds attack damage and block-breaking speed.
 
@@ -207,7 +208,7 @@ feedback:suit_module
 
 - **Module Casing**: plate, 2 cells. Its material sets the module's weight.
 - **Module Wiring**: wire, 1 to 4 turns. The conductor sets how much of what the module draws is wasted as heat, and how much current it carries: a module wired for less than its mechanism wants runs at that share of its power.
-- **Mechanism part**: one of ten kinds (Module Optic, Module Actuator, Module Thruster, Module Coil, Module Heat Pump, Module Mask, Module Dispenser, Module Winch, Module Gun Mount, Module Program Host), cut from an ingot, plate or rod and tuned by one setting (focal length, stroke, bore, core length, flow, thickness, dose or drum). The material sets how strongly the upgrade works. Optic ones follow the glass, thruster ones the melting point, coils whether it is magnetic, heat pumps the thermal conductivity, masks how poorly it conducts, dispensers the corrosion resistance and winches the line's strength.
+- **Mechanism part**: one of eleven kinds (Module Optic, Module Actuator, Module Thruster, Module Coil, Module Heat Pump, Module Mask, Module Dispenser, Module Winch, Module Gun Mount, Module Program Host, Module Blade), cut from an ingot, plate or rod and tuned by one setting (focal length, stroke, bore, core length, flow, thickness, dose, drum or blade length). The material sets how strongly the upgrade works. Optic ones follow the glass, thruster ones the melting point, coils whether it is magnetic, heat pumps the thermal conductivity, masks how poorly it conducts, dispensers the corrosion resistance, winches the line's strength and blades the hardness of the edge.
 - **Support parts**: some mechanisms need a **controller** (a circuit), a **power cell** (a [Battery](Battery.md)) or a **motor** (a [Dynamotor](Dynamotor.md)) set in the module, as the table below lists. A better circuit, a higher-capacity battery or a motor rated for more current makes the upgrade stronger. A mechanism whose support part is missing does not work.
 - **Thermal sensor**: a Module Optic can carry a run of conductive or clear fiber. Each cell lets the suit see heat farther.
 
@@ -229,6 +230,7 @@ Modules work whenever the suit is powered; some draw charge as they act.
 | Module Winch | motor | **Chest:** Reel. A body lighter than you comes to you; a heavier one or a block brings you to it. The line's material sets the load and the reach; a big drum reels fast and pulls soft. |
 | Module Gun Mount | motor | **Chest, legs, Exo Gloves:** Volley and Ripple; see [Gun mounts](#gun-mounts). |
 | Module Program Host | circuit | **Helm:** runs a Punch Card on the suit; see [Program host](#program-host). |
+| Module Blade | motor | **Exo Gloves:** Blades; see [Blades](#blades). Blade length runs from 20 to 60 cm. |
 
 ### Gun mounts
 
@@ -268,6 +270,20 @@ Actions a Switch card can drive:
 - the five cast keys. A signal turning on presses the key and fires whatever you have slotted there, a ring or bangle cast included, with every check a key press has (ready, rearm, stamina, charge). A held cast stays held while the signal stays on and is released when it turns off.
 
 Examples: Vent when the suit's heat passes a figure; fire a healing cast when health falls under a share; switch Jet flight on when you fall fast; fire Scan every few seconds and switch Thermal mask on when a hostile is near.
+
+### Blades
+
+A **Module Blade** works only in an upgrade slot of an [Exo Glove](#exo-gloves) and needs a motor in the module. It is built from a body (ingot, plate or rod) and an edge (plate or ingot). Its length sets the band: up to 35 cm is a short blade, longer a long blade.
+
+Holding the **Blades** cast key swings a pair of blades out from the forearms. Swinging them out costs charge and heat and uses one charge of the cast; a second Module Blade is a spare charge, and the cast rests a moment after the last charge. While they are out the suit draws a small steady current and makes a little heat. Letting go of the key, losing power or a heat cut-out puts them back.
+
+With the blades out and an empty main hand:
+
+- Each blow hits harder, more with a longer blade and a harder edge (a steel edge beats copper). The blows count as slash, and fist skills still apply.
+- Reach grows with the blade's length, and a long blade swings slower than a short one.
+- They cut what a sword cuts (cobweb, leaves, bamboo and the like) at sword speed, and cobwebs drop string.
+
+Holding anything makes the blades do nothing. Each blade hit wears the glove by one point, and more when the target's armor is harder than the edge; each block cut wears it by one point. On the worn suit the housings sit on the back of the forearm and a broad blade unfolds past the fist.
 
 ### How modules look
 

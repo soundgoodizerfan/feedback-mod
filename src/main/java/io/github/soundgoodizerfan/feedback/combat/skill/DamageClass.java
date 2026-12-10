@@ -56,7 +56,7 @@ public final class DamageClass {
             return null;
         ItemStack hand = Stances.mainHand(p);
         if (hand.isEmpty())
-            return ModularGlove.claws(CombatGear.platedGlove(p)) ? Kind.SLASH : Kind.BLUNT;
+            return ModularGlove.claws(CombatGear.platedGlove(p)) || !io.github.soundgoodizerfan.feedback.suit.SuitBlades.striking(p).isEmpty() ? Kind.SLASH : Kind.BLUNT;
         if (hand.getItem() instanceof GunItem)
             return Kind.BLUNT;
         var design = ModularStacks.design(hand);

@@ -448,7 +448,8 @@ public final class CurioRenderers {
             // The table in models/curio/worn.json draws the glove's own pieces, a pair for each arm; the boxes below are the fallback.
             var type = design == null ? null : io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known(design.type());
             if (type != null && CurioGeo.draws(design.type())) {
-                CurioGeo.render(design, type, slot.entity(), m, pose, buffer, light, partialTicks, true);
+                CurioGeo.render(design, type, slot.entity(), m, pose, buffer, light, partialTicks, true,
+                        BladeSlide.of(slot.entity(), io.github.soundgoodizerfan.feedback.suit.SuitBlades.out(stack), ageInTicks));
                 return;
             }
             var plate = design == null ? null : design.part(io.github.soundgoodizerfan.feedback.modular.item.ModularGlove.PLATE);
