@@ -56,7 +56,7 @@ public final class ModelEquivalence {
             Map.entry("cowl cowl_accent", "one trim of 0.006 l; the cowl's had 0.004"));
 
     /** The behaviours whose whole bake is ported: every figure of their builds is compared too. */
-    private static final Set<String> BEHAVIOURS = Set.of("swung", "shears", "armour");
+    private static final Set<String> BEHAVIOURS = Set.copyOf(GearBehaviours.KNOWN);
 
     /** Relative difference past which two figures disagree. */
     private static final float TOLERANCE = 1e-4f;
@@ -216,7 +216,7 @@ public final class ModelEquivalence {
         }
         Optional<io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures> old = ModularBake.bake(d, type, mats, 0);
         GearBuild nb = new GearBuild(id, sockets);
-        Map<String, Float> now = nt.behaviour().equals("armour") ? GearWorn.bake(nb, data, mats, 0) : GearSwung.bake(nb, data, mats, 0, d.edge());
+        Map<String, Float> now = GearBehaviours.bake(nb, data, mats, 0, d.edge());
         if (old.isEmpty())
             return now.isEmpty() ? List.of() : List.of("bakes old nothing new " + now.size() + " figures");
         String what = d.parts().stream().map(p -> viewed.roles().get(p.role()).name() + "=" + p.material().getPath()

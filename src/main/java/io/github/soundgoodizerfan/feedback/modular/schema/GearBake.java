@@ -70,6 +70,11 @@ public final class GearBake {
             return variant.map(GearPart.Variant::cells).filter(c -> c > 0f).orElse(part.cells());
         }
 
+        /** The stock it is cut from, in whole cells: cells times count times what its scaling axes make of it, at least 1. */
+        public int stock() {
+            return Math.max(1, Math.round(cells() * fill.count() * volumeScale()));
+        }
+
         /** Litres: cells (its variant's, else its own) times litres per cell, times what its scaling axes make of it, times count. */
         public float volume() {
             float cells = variant.map(GearPart.Variant::cells).filter(c -> c > 0f).orElse(part.cells());
