@@ -136,7 +136,7 @@ public final class ModularBake {
     }
 
     /** 1 for a material that gives under the hand, falling to 0 as it hardens. */
-    private static float soft(Material m) {
+    public static float soft(Material m) {
         return 1f - GearTuning.saturate(m.hardness().value(), GearTuning.HARDNESS_HALF);
     }
 

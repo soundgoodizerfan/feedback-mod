@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.schema;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -32,21 +31,6 @@ public final class GearSwung {
     private GearSwung() {
     }
 
-    /** One filled place: the socket's name and definition and the part in it. */
-    private record Placed(String name, GearType.Socket socket, GearBake.View view) {
-        JsonObject carry() {
-            return GearBake.carry(socket.carry());
-        }
-
-        String word() {
-            return socket.wants().word();
-        }
-
-        float read(String quantity, float fallback, Map<ResourceLocation, Material> table) {
-            return view.quantity(quantity, socket.reads().getOrDefault(quantity, fallback), table);
-        }
-    }
-
     /**
      * The stats of {@code build}, by name, or an empty map when it is not a swung build (no wearing part). {@code step} is how worn it is
      * ({@link ModularTuning#WEAR_FACTOR}); {@code edge} how it was ground.
@@ -56,14 +40,9 @@ public final class GearSwung {
         GearType type = data.types().get(build.type());
         if (type == null)
             return f;
-        List<Placed> placed = new ArrayList<>();
-        for (Map.Entry<String, GearType.Socket> s : type.sockets().entrySet())
-            for (GearBuild.Fill fill : build.sockets().getOrDefault(s.getKey(), List.of())) {
-                GearBake.View v = GearBake.View.of(fill, data);
-                if (v == null || v.body(table) == null)
-                    return f;
-                placed.add(new Placed(s.getKey(), s.getValue(), v));
-            }
+        List<Placed> placed = Placed.all(build, type, data, table);
+        if (placed == null)
+            return f;
         Placed front = placed.stream().filter(p -> p.socket().wears()).findFirst().orElse(null);
         if (front == null)
             return f;
