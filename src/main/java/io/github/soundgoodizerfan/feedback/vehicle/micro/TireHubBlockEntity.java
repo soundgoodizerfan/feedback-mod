@@ -45,9 +45,10 @@ public class TireHubBlockEntity extends RotationNode {
     private volatile MicroWheels.Shape shape;
     private volatile Set<SubLevel> vehicle = Set.of();
     private volatile double carried = 1;
-    /** The road's torque impulse on the tire since the last game tick, about the positive axis. */
-    private double roadImpulse;
     private final double[] contact = new double[7];
+    /** Client only: the turn a free-rolling tire took from the road (degrees, and degrees per tick), drawn on top of the shaft's own. */
+    private float rollAngle, rollRate;
+    private Vector3d lastCentre;
 
     public TireHubBlockEntity(BlockPos pos, BlockState state) {
         super(FVehicles.TIRE_HUB_ENTITY.get(), pos, state);
@@ -77,6 +78,47 @@ public class TireHubBlockEntity extends RotationNode {
         super.onChunkUnloaded();
     }
 
+    /**
+     * An unpowered tire rolls with the road while its shaft reads 0 RPM, as Simulated's wheel mount does: the turn is worked out
+     * from how far the hub moved along the ground this tick, and is only drawn. A shaft that turns draws its own speed instead.
+     */
+    @Override
+    public void tickClient() {
+        super.tickClient();
+        rollAngle = (rollAngle + rollRate) % 360f;
+        MicroWheels.Shape wheel = MicroWheels.shapeOf(getBlockState(), false);
+        var body = level == null ? null : dev.ryanhcode.sable.companion.SableCompanion.INSTANCE.getContaining(level, net.minecraft.world.phys.Vec3.atCenterOf(worldPosition));
+        if (wheel == null || body == null || Math.abs(getRpm().value()) >= 0.01f) {
+            rollRate = 0;
+            lastCentre = null;
+            return;
+        }
+        Vector3d centre = body.logicalPose().transformPosition(new Vector3d(worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5));
+        Vector3d axis = body.logicalPose().transformNormal(switch (getBlockState().getValue(TireHubBlock.AXIS)) {
+            case X -> new Vector3d(1, 0, 0);
+            case Y -> new Vector3d(0, 1, 0);
+            default -> new Vector3d(0, 0, 1);
+        });
+        // On the ground (a block within the spring's reach below, its own body ignored) the tire rolls with the road; in the air it coasts down.
+        double reach = wheel.radius() + SLACK + 0.25;
+        var from = new net.minecraft.world.phys.Vec3(centre.x, centre.y, centre.z);
+        var ray = new net.minecraft.world.level.ClipContext(from, from.add(0, -reach, 0), net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                net.minecraft.world.level.ClipContext.Fluid.NONE, net.minecraft.world.phys.shapes.CollisionContext.empty());
+        ((dev.ryanhcode.sable.mixinterface.clip_overwrite.ClipContextExtension) ray).sable$setSubLevelIgnoring(s -> s == body);
+        boolean grounded = level.clip(ray).getType() != net.minecraft.world.phys.HitResult.Type.MISS;
+        Vector3d along = axis.cross(new Vector3d(0, -1, 0), new Vector3d());
+        if (grounded && lastCentre != null && along.lengthSquared() > 0.01)
+            rollRate = (float) Math.toDegrees(-centre.sub(lastCentre, new Vector3d()).dot(along.normalize()) / wheel.radius());
+        else if (!grounded)
+            rollRate *= 0.97f;
+        lastCentre = centre;
+    }
+
+    @Override
+    public float getVisualAngle(float partialTick) {
+        return super.getVisualAngle(partialTick) + rollAngle + rollRate * partialTick;
+    }
+
     /** Once a game tick: the road's push reaches the run, and the vehicle's bodies and this wheel's share of its weight are looked up now and then. */
     public void tickServer() {
         if (!(level instanceof ServerLevel server))
@@ -100,13 +142,6 @@ public class TireHubBlockEntity extends RotationNode {
                     worldPosition, getBlockState().getValue(TireHubBlock.AXIS), contact[6], shape.radius(), getRpm().value(), contact[0], contact[2], contact[3], contact[4], carried,
                     dev.ryanhcode.sable.api.physics.handle.RigidBodyHandle.of(body).getLinearVelocity(new Vector3d()).length(),
                     dev.ryanhcode.sable.api.physics.handle.RigidBodyHandle.of(body).getAngularVelocity(new Vector3d()).length(), vehicle.size(), centreY(server, body), groundBelow(server, body));
-        double impulse;
-        synchronized (this) {
-            impulse = roadImpulse;
-            roadImpulse = 0;
-        }
-        if (impulse != 0 && getNetwork() != null)
-            getNetwork().driveExternally(new Su((float) (impulse / 0.05 * Units.SU_PER_KPG_TORQUE)), new Drag(0f), new Inertia(0f));
     }
 
     /** Diagnostic: the hub's height in the world, and the distance down to the first block of anything outside the vehicle (-1: none within 30). */
@@ -145,10 +180,8 @@ public class TireHubBlockEntity extends RotationNode {
         Vector3d axis = body.logicalPose().transformNormal(positive);
         Vector3d centre = body.logicalPose().transformPosition(new Vector3d(worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5));
         double spin = getRpm().value() * 2 * Math.PI / 60;
-        double road = MicroWheels.step(server, body, vehicle, centre, axis, wheel, carried, 0, 1, spin, SLACK, contact, dt);
-        if (road != 0)
-            synchronized (this) {
-                roadImpulse += road * dt;
-            }
+        // shortcut: the road's torque is not fed back to the shaft, as in Simulated's wheel mount. The network takes an assisting push
+        // unbounded (RotationNetwork#driveExternally), which ran a hub's shaft to a million RPM. Bring it back as a bounded load if the motor must feel the road.
+        MicroWheels.step(server, body, vehicle, centre, axis, wheel, carried, 0, 1, spin, SLACK, contact, dt);
     }
 }
