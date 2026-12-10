@@ -26,10 +26,14 @@ public final class GearBehaviours {
 
     /** The behaviours {@link #bake} knows. */
     public static final List<String> KNOWN = List.of("swung", "shears", "armour", "bow", "crossbow", "shield", "hand", "respirator",
-            "telescope", "backpack", "bed", "head", "robot", "spellbook", "staff", "glove", "accessory", "jewel", "ornament");
+            "telescope", "backpack", "bed", "head", "robot", "spellbook", "staff", "glove", "accessory", "jewel", "ornament", "held_module");
 
-    /** The stats of {@code build}, by name; empty when the build is not one its behaviour can make, or its behaviour is not ported. */
-    public static Map<String, Float> bake(GearBuild build, GearData data, Map<ResourceLocation, Material> table, int step, Edge edge) {
+    /**
+     * The stats of {@code build}, by name; empty when the build is not one its behaviour can make, or its behaviour is not ported.
+     * {@code drawing} is a blueprint's prediction, which holds no components: a support a part needs reads at a drawn grade.
+     */
+    public static Map<String, Float> bake(GearBuild build, GearData data, Map<ResourceLocation, Material> table, int step, Edge edge,
+                                          boolean drawing) {
         GearType type = data.types().get(build.type());
         if (type == null)
             return Map.of();
@@ -40,7 +44,7 @@ public final class GearBehaviours {
                 List<Placed> placed = Placed.all(build, type, data, table);
                 Map<String, Float> f = new LinkedHashMap<>();
                 Base b = placed == null ? null : base(type, placed, table, step, f);
-                if (b == null || !small(type, placed, b, table, f))
+                if (b == null || !small(type, placed, b, table, f, drawing))
                     yield Map.of();
                 yield f;
             }
@@ -104,7 +108,8 @@ public final class GearBehaviours {
     }
 
     /** The behaviours with no more than a few lines of physics each. False when the build is refused. */
-    private static boolean small(GearType type, List<Placed> placed, Base b, Map<ResourceLocation, Material> table, Map<String, Float> f) {
+    private static boolean small(GearType type, List<Placed> placed, Base b, Map<ResourceLocation, Material> table, Map<String, Float> f,
+                                 boolean drawing) {
         float total = 0;
         for (Placed p : placed)
             total += p.view().mass(p.socket(), table);
@@ -157,6 +162,9 @@ public final class GearBehaviours {
             case "bed" -> bed(placed, worn, table, f);
             case "accessory", "jewel", "ornament" -> {
                 return GearCurio.bake(type, placed, table, f, worn);
+            }
+            case "held_module" -> {
+                return GearModule.bake(placed, table, f, drawing);
             }
             case "glove" -> {
                 return glove(type, placed, worn, table, f);

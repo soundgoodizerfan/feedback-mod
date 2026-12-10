@@ -216,7 +216,7 @@ public final class ModelEquivalence {
         }
         Optional<io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures> old = ModularBake.bake(d, type, mats, 0);
         GearBuild nb = new GearBuild(id, sockets);
-        Map<String, Float> now = GearBehaviours.bake(nb, data, mats, 0, d.edge());
+        Map<String, Float> now = GearBehaviours.bake(nb, data, mats, 0, d.edge(), true);
         if (old.isEmpty())
             return now.isEmpty() ? List.of() : List.of("bakes old nothing new " + now.size() + " figures");
         String what = d.parts().stream().map(p -> viewed.roles().get(p.role()).name() + "=" + p.material().getPath()
