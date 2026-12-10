@@ -1,0 +1,29 @@
+{
+  "answers": [
+    "pendant_locket"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@gem",
+        "@lump",
+        "nugget",
+        "@cord"
+      ],
+      "needs": [
+        "trim"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@gem",
+      "@lump",
+      "nugget",
+      "@cord"
+    ],
+    "count": 1
+  },
+  "litres": 0.004
+}

@@ -1,0 +1,53 @@
+{
+  "answers": [
+    "wheel_blank",
+    "working_face"
+  ],
+  "item": "feedback:wheel_blank",
+  "cells": 4,
+  "litres": 0.3,
+  "materials": {
+    "body": {
+      "takes": [
+        "@lump",
+        "@gem"
+      ],
+      "needs": [
+        "hard_edge"
+      ],
+      "share": 3
+    },
+    "edge": {
+      "takes": [
+        "@lump",
+        "@gem"
+      ],
+      "share": 1,
+      "optional": true
+    }
+  },
+  "variants": [
+    {
+      "name": "straight_wheel"
+    },
+    {
+      "name": "cup_wheel",
+      "cells": 3,
+      "carry": {
+        "strike": 1.2
+      }
+    }
+  ],
+  "axes": {
+    "grit": {
+      "min": 10,
+      "max": 90,
+      "unit": "%",
+      "default": 30,
+      "step": 5
+    }
+  },
+  "params": {
+    "axis_exp": -0.9
+  }
+}

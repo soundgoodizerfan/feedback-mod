@@ -1,0 +1,30 @@
+{
+  "answers": [
+    "stabiliser"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@lump"
+      ],
+      "needs": [
+        "weight>=heavy"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@lump"
+    ],
+    "count": 1
+  },
+  "litres": 0.05,
+  "features": [
+    "stabiliser"
+  ],
+  "params": {
+    "spread_mult": 0.85,
+    "draw_mult": 1.2
+  }
+}

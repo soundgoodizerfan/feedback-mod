@@ -1,0 +1,42 @@
+{
+  "answers": [
+    "module_dispenser"
+  ],
+  "item": "feedback:module_dispenser",
+  "cells": 1,
+  "litres": 0.03,
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "plate",
+        "rod"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "axes": {
+    "dose": {
+      "min": 50,
+      "max": 500,
+      "unit": "mB",
+      "default": 250,
+      "step": 50,
+      "bands": [
+        {
+          "name": "small_dose",
+          "max": 150
+        },
+        {
+          "name": "large_dose"
+        }
+      ]
+    }
+  },
+  "params": {
+    "module": 7.0,
+    "inert": 0.6
+  }
+}

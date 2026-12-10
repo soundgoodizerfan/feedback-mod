@@ -1,0 +1,28 @@
+{
+  "answers": [
+    "housing",
+    "side_lamp"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "lens",
+        "@gem",
+        "pane"
+      ],
+      "needs": [
+        "transparent"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "lens",
+      "@gem",
+      "pane"
+    ],
+    "count": 1
+  },
+  "litres": 0.005
+}

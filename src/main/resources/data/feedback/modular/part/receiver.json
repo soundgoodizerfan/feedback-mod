@@ -1,0 +1,45 @@
+{
+  "answers": [
+    "housing",
+    "receiver"
+  ],
+  "item": "feedback:receiver",
+  "cells": 1,
+  "litres": 0.3,
+  "materials": {
+    "main": {
+      "takes": [
+        "@lump",
+        "@sheet"
+      ],
+      "needs": [
+        "load_bearing"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "handgun",
+      "params": {
+        "max_cells": 2,
+        "heat_mult": 1.0
+      }
+    },
+    {
+      "name": "long_gun",
+      "cells": 2,
+      "params": {
+        "max_cells": 4,
+        "heat_mult": 0.8
+      }
+    },
+    {
+      "name": "machine_gun",
+      "cells": 3,
+      "params": {
+        "max_cells": 8,
+        "heat_mult": 0.6
+      }
+    }
+  ]
+}

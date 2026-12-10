@@ -1,0 +1,81 @@
+{
+  "answers": [
+    "drill_tip",
+    "head",
+    "working_face"
+  ],
+  "item": "feedback:drill_tip",
+  "cells": 1,
+  "litres": 0.06,
+  "materials": {
+    "body": {
+      "takes": [
+        "rod",
+        "ingot"
+      ],
+      "needs": [
+        "hard_edge"
+      ],
+      "share": 3
+    },
+    "edge": {
+      "takes": [
+        "@lump",
+        "@gem"
+      ],
+      "share": 1,
+      "optional": true
+    }
+  },
+  "variants": [
+    {
+      "name": "twist_flute",
+      "params": {
+        "bite": 1.0
+      }
+    },
+    {
+      "name": "spade_flute",
+      "params": {
+        "bite": 0.6
+      },
+      "carry": {
+        "adjective": true
+      }
+    }
+  ],
+  "carry": {
+    "face": {
+      "family": "hand",
+      "strike": 0.0,
+      "wear_litres": 0.4,
+      "measures": {
+        "show": [
+          "hardness",
+          "edge_toughness",
+          "durability",
+          "joint",
+          "mass",
+          "corrosion"
+        ],
+        "roles": {
+          "H": [
+            "hardness",
+            "edge_toughness",
+            "durability",
+            "corrosion"
+          ],
+          "S": [
+            "mass",
+            "joint"
+          ]
+        }
+      },
+      "defaults": {
+        "H": "feedback:iron",
+        "S": "feedback:wood",
+        "B": "feedback:leather"
+      }
+    }
+  }
+}

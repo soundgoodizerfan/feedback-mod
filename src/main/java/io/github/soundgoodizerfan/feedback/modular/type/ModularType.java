@@ -775,7 +775,7 @@ public record ModularType(Family family, Slot slot, List<Mine> mines, float stri
      */
     public record Axis(float min, float max, String unit, float def, float step, String when, float atLeast, boolean scales, List<Band> bands,
                        List<String> variants, boolean inverse, float reach, float centre, String maxBy) {
-        static final Codec<Axis> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+        public static final Codec<Axis> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 Codec.FLOAT.fieldOf("min").forGetter(Axis::min),
                 Codec.FLOAT.fieldOf("max").forGetter(Axis::max),
                 Codec.STRING.optionalFieldOf("unit", "").forGetter(Axis::unit),

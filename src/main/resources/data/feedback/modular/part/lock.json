@@ -1,0 +1,25 @@
+{
+  "answers": [
+    "lock"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "trigger_group"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "ingot",
+      "trigger_group"
+    ],
+    "count": 1
+  },
+  "litres": 0.04
+}

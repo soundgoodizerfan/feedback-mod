@@ -1,0 +1,43 @@
+{
+  "answers": [
+    "slide",
+    "slide_or_bolt",
+    "working_face"
+  ],
+  "item": "feedback:slide",
+  "cells": 1,
+  "litres": 0.15,
+  "materials": {
+    "main": {
+      "takes": [
+        "plate"
+      ],
+      "needs": [
+        "load_bearing"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "self_loading",
+      "features": [
+        "blowback",
+        "closed_bolt"
+      ],
+      "params": {
+        "pressure_limit": 1.2
+      }
+    },
+    {
+      "name": "automatic",
+      "cells": 2,
+      "features": [
+        "blowback",
+        "closed_bolt"
+      ],
+      "params": {
+        "pressure_limit": 1.2
+      }
+    }
+  ]
+}

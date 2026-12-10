@@ -1,0 +1,25 @@
+{
+  "answers": [
+    "gauge"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "lens",
+        "@gem"
+      ],
+      "needs": [
+        "transparent"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "lens",
+      "@gem"
+    ],
+    "count": 1
+  },
+  "litres": 0.005
+}

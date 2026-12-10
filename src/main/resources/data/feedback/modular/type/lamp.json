@@ -1,0 +1,36 @@
+{
+  "behaviour": "block",
+  "sockets": {
+    "lamp_filament": {
+      "wants": "lamp_filament",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "ballast": {
+      "wants": "ballast",
+      "on": "lamp_filament",
+      "optional": true,
+      "carry": {
+        "layer": 1
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "block.Amps",
+        "block.Ampacity",
+        "block.Burnout",
+        "block.Light"
+      ]
+    },
+    "wear_litres": 0.5,
+    "primary": "lamp_filament",
+    "blueprint": true,
+    "defaults": {
+      "lamp_filament": "feedback:copper"
+    }
+  }
+}

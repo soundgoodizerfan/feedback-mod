@@ -1,0 +1,49 @@
+{
+  "answers": [
+    "quiver_case"
+  ],
+  "item": "feedback:quiver_case",
+  "cells": 4,
+  "litres": 0.25,
+  "materials": {
+    "main": {
+      "takes": [
+        "@skin",
+        "@board",
+        "@sheet"
+      ],
+      "needs": [
+        "shell_body"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "back_tube"
+    },
+    {
+      "name": "hip_bag",
+      "cells": 3,
+      "params": {
+        "room": 0.75
+      }
+    },
+    {
+      "name": "bolt_box",
+      "cells": 5,
+      "params": {
+        "room": 1.25
+      }
+    }
+  ],
+  "axes": {
+    "quiver_capacity": {
+      "min": 2,
+      "max": 9,
+      "unit": "",
+      "default": 4,
+      "step": 1,
+      "scales": true
+    }
+  }
+}

@@ -214,6 +214,7 @@ public class Feedback {
         event.addListener(io.github.soundgoodizerfan.feedback.worldgen.OreDimensionTable.get());
         event.addListener(io.github.soundgoodizerfan.feedback.geology.BasinTable.get());
         event.addListener(io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.get());
+        event.addListener(io.github.soundgoodizerfan.feedback.modular.schema.GearData.get());
         event.addListener(io.github.soundgoodizerfan.feedback.weapon.GunOptions.get());
         event.addListener(io.github.soundgoodizerfan.feedback.modular.attunement.Attunements.get());
         event.addListener(io.github.soundgoodizerfan.feedback.modular.research.ResearchPlans.get());

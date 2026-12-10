@@ -1,0 +1,26 @@
+{
+  "answers": [
+    "heat_gauge"
+  ],
+  "item": "feedback:heat_gauge",
+  "cells": 1,
+  "litres": 0.05,
+  "materials": {
+    "case": {
+      "takes": [
+        "plate"
+      ],
+      "needs": [
+        "structural"
+      ],
+      "share": 3
+    },
+    "coil": {
+      "takes": [
+        "wire"
+      ],
+      "share": 1,
+      "optional": true
+    }
+  }
+}

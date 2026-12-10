@@ -1,0 +1,25 @@
+{
+  "answers": [
+    "module_program"
+  ],
+  "item": "feedback:module_program",
+  "cells": 1,
+  "litres": 0.04,
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "plate",
+        "rod"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "params": {
+    "module": 10.0,
+    "electric": 0.6,
+    "needs_controller": 1.0
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "answers": [
+    "exo_belt",
+    "housing"
+  ],
+  "item": "feedback:exo_belt",
+  "cells": 1,
+  "litres": 0.02,
+  "materials": {
+    "main": {
+      "takes": [
+        "@sheet",
+        "@skin",
+        "plate",
+        "ingot"
+      ],
+      "needs": [
+        "shell_body"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "plain"
+    },
+    {
+      "name": "wide",
+      "cells": 2
+    },
+    {
+      "name": "buckled",
+      "cells": 3
+    }
+  ]
+}

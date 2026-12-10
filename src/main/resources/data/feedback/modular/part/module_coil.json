@@ -1,0 +1,43 @@
+{
+  "answers": [
+    "module_coil",
+    "working_face"
+  ],
+  "item": "feedback:module_coil",
+  "cells": 1,
+  "litres": 0.03,
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "plate",
+        "rod"
+      ],
+      "needs": [
+        "electric_conduction>=good"
+      ]
+    }
+  },
+  "axes": {
+    "core": {
+      "min": 2,
+      "max": 20,
+      "unit": "cm",
+      "default": 8,
+      "step": 2,
+      "bands": [
+        {
+          "name": "short_core",
+          "max": 8
+        },
+        {
+          "name": "long_core"
+        }
+      ]
+    }
+  },
+  "params": {
+    "module": 4.0,
+    "magnetic": 1.0
+  }
+}

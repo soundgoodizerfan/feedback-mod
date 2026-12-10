@@ -1,0 +1,43 @@
+{
+  "behaviour": "element",
+  "school": "electrical:3",
+  "sockets": {
+    "lattice_body": {
+      "wants": "lattice_body",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "lattice_frame": {
+      "wants": "lattice_frame",
+      "on": "lattice_body",
+      "carry": {
+        "layer": 1
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "mass"
+      ],
+      "roles": {
+        "lattice_body": [
+          "axis.cells",
+          "axis.mesh"
+        ]
+      }
+    },
+    "wear_litres": 0.02,
+    "primary": "lattice_body",
+    "defaults": {
+      "lattice_body": "feedback:sculk",
+      "lattice_frame": "feedback:glass"
+    },
+    "fasteners": {
+      "count": 0,
+      "floor": 1
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "answers": [
+    "bolt",
+    "slide_or_bolt",
+    "working_face"
+  ],
+  "item": "feedback:bolt",
+  "cells": 1,
+  "litres": 0.15,
+  "materials": {
+    "main": {
+      "takes": [
+        "rod",
+        "ingot"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "flintlock",
+      "features": [
+        "hammer",
+        "manual_cycle"
+      ]
+    },
+    {
+      "name": "bolt",
+      "features": [
+        "lockup",
+        "manual_cycle",
+        "closed_bolt"
+      ],
+      "params": {
+        "rating_mult": 1.25,
+        "spread_mult": 0.8
+      }
+    },
+    {
+      "name": "lever",
+      "cells": 2,
+      "features": [
+        "lockup",
+        "hammer",
+        "manual_cycle",
+        "closed_bolt"
+      ],
+      "params": {
+        "rating_mult": 0.75
+      }
+    },
+    {
+      "name": "pump",
+      "cells": 2,
+      "features": [
+        "hammer",
+        "manual_cycle",
+        "closed_bolt"
+      ]
+    },
+    {
+      "name": "single_action",
+      "cells": 2,
+      "features": [
+        "lockup",
+        "hammer",
+        "manual_cycle"
+      ],
+      "params": {
+        "rating_mult": 1.0,
+        "spread_mult": 0.85
+      }
+    },
+    {
+      "name": "double_action",
+      "cells": 3,
+      "features": [
+        "lockup",
+        "hammer"
+      ],
+      "params": {
+        "rating_mult": 0.9,
+        "spread_mult": 1.2
+      }
+    },
+    {
+      "name": "break",
+      "cells": 3,
+      "features": [
+        "lockup",
+        "hammer",
+        "manual_cycle"
+      ],
+      "params": {
+        "rating_mult": 0.6
+      }
+    },
+    {
+      "name": "self_loading",
+      "cells": 3,
+      "features": [
+        "gas_operated",
+        "closed_bolt"
+      ]
+    },
+    {
+      "name": "automatic",
+      "cells": 4,
+      "features": [
+        "gas_operated",
+        "closed_bolt"
+      ]
+    }
+  ]
+}

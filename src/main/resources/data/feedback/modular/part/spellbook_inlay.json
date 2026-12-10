@@ -1,0 +1,21 @@
+{
+  "answers": [
+    "spellbook_inlay"
+  ],
+  "item": "feedback:spellbook_inlay",
+  "cells": 1,
+  "litres": 0.02,
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "wire",
+        "plate",
+        "@gem"
+      ],
+      "needs": [
+        "trim"
+      ]
+    }
+  }
+}

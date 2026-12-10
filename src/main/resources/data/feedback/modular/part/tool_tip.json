@@ -1,0 +1,40 @@
+{
+  "answers": [
+    "tool_tip",
+    "working_face"
+  ],
+  "item": "feedback:tool_tip",
+  "cells": 1,
+  "litres": 0.01,
+  "materials": {
+    "metal": {
+      "takes": [
+        "nugget",
+        "@gem",
+        "@lump"
+      ],
+      "needs": [
+        "hard_edge"
+      ],
+      "share": 3
+    },
+    "wrap": {
+      "takes": [
+        "nugget",
+        "@gem",
+        "@lump"
+      ],
+      "share": 1,
+      "fixed": "feedback:leather"
+    }
+  },
+  "axes": {
+    "thickness": {
+      "min": 0.75,
+      "max": 1.35,
+      "default": 1.0,
+      "step": 0.05,
+      "scales": true
+    }
+  }
+}

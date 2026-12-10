@@ -1,0 +1,51 @@
+{
+  "answers": [
+    "flywheel_disc",
+    "working_face"
+  ],
+  "item": "feedback:flywheel_disc",
+  "cells": 6,
+  "litres": 0.5,
+  "materials": {
+    "core": {
+      "takes": [
+        "plate",
+        "ingot"
+      ],
+      "needs": [
+        "structural"
+      ],
+      "share": 3
+    },
+    "surface": {
+      "takes": [
+        "plate",
+        "ingot"
+      ],
+      "share": 1,
+      "fixed": "feedback:iron"
+    }
+  },
+  "axes": {
+    "radius": {
+      "min": 30,
+      "max": 100,
+      "unit": "cm",
+      "default": 50,
+      "step": 5
+    },
+    "thickness": {
+      "min": 5,
+      "max": 30,
+      "unit": "cm",
+      "default": 10,
+      "step": 5
+    },
+    "rim_mass": {
+      "min": 0,
+      "max": 2,
+      "default": 1,
+      "step": 0.25
+    }
+  }
+}

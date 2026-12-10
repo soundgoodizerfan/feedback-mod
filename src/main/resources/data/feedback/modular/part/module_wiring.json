@@ -1,0 +1,27 @@
+{
+  "answers": [
+    "module_wiring"
+  ],
+  "item": "feedback:module_wiring",
+  "cells": 1,
+  "litres": 0.02,
+  "materials": {
+    "main": {
+      "takes": [
+        "wire"
+      ],
+      "needs": [
+        "electric_conduction>=good"
+      ]
+    }
+  },
+  "axes": {
+    "turns": {
+      "min": 1,
+      "max": 4,
+      "default": 1,
+      "step": 1,
+      "scales": true
+    }
+  }
+}

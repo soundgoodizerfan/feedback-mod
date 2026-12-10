@@ -1,0 +1,168 @@
+{
+  "behaviour": "spellbook",
+  "sockets": {
+    "cover": {
+      "wants": "spellbook_cover",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "pages": {
+      "wants": "spellbook_pages",
+      "on": "cover",
+      "carry": {
+        "layer": 1
+      }
+    },
+    "clasp": {
+      "wants": "spellbook_clasp",
+      "on": "cover",
+      "optional": true,
+      "carry": {
+        "layer": 2
+      }
+    },
+    "ribbons": {
+      "wants": "spellbook_ribbons",
+      "on": "cover",
+      "optional": true,
+      "carry": {
+        "layer": 3
+      }
+    },
+    "inlay": {
+      "wants": "spellbook_inlay",
+      "on": "cover",
+      "optional": true,
+      "carry": {
+        "layer": 4
+      }
+    }
+  },
+  "carry": {
+    "hide_absent": true,
+    "measures": {
+      "show": [
+        "mass",
+        "magic.slots",
+        "magic.mana"
+      ],
+      "roles": {
+        "cover": [
+          "mass",
+          "magic.mana",
+          "magic.resist",
+          "magic.walk",
+          "magic.fire",
+          "magic.ice",
+          "magic.lightning",
+          "magic.holy",
+          "magic.ender",
+          "magic.blood",
+          "magic.evocation",
+          "magic.nature",
+          "magic.eldritch",
+          "magic.nuclear"
+        ],
+        "pages": [
+          "mass",
+          "magic.slots",
+          "magic.most",
+          "magic.power",
+          "magic.cast",
+          "magic.cooldown",
+          "magic.regen",
+          "magic.mana",
+          "magic.summon"
+        ],
+        "clasp": [
+          "mass",
+          "magic.regen"
+        ],
+        "ribbons": [
+          "mass",
+          "magic.cooldown",
+          "magic.mana"
+        ],
+        "inlay": [
+          "mass",
+          "magic.focus",
+          "magic.power",
+          "magic.fire",
+          "magic.ice",
+          "magic.lightning",
+          "magic.holy",
+          "magic.ender",
+          "magic.blood",
+          "magic.evocation",
+          "magic.nature",
+          "magic.eldritch",
+          "magic.nuclear"
+        ]
+      },
+      "addons": {
+        "K": [
+          "magic.regen"
+        ],
+        "M": [
+          "magic.cooldown",
+          "magic.mana"
+        ],
+        "I": [
+          "magic.focus",
+          "magic.power",
+          "magic.fire",
+          "magic.ice",
+          "magic.lightning",
+          "magic.holy",
+          "magic.ender",
+          "magic.blood",
+          "magic.evocation",
+          "magic.nature",
+          "magic.eldritch",
+          "magic.nuclear"
+        ]
+      },
+      "variants": {
+        "limp_wrap": [
+          "magic.walk",
+          "magic.resist"
+        ],
+        "box_case": [
+          "magic.resist",
+          "magic.walk"
+        ],
+        "grimoire": [
+          "magic.power",
+          "magic.cast"
+        ],
+        "primer": [
+          "magic.cast",
+          "magic.power"
+        ],
+        "concordance": [
+          "magic.cooldown",
+          "magic.mana"
+        ],
+        "breviary": [
+          "magic.regen",
+          "magic.cooldown"
+        ],
+        "bestiary": [
+          "magic.summon",
+          "magic.power"
+        ]
+      }
+    },
+    "wear_litres": 0.3,
+    "primary": "cover",
+    "defaults": {
+      "cover": "feedback:lead",
+      "pages": "feedback:paper",
+      "clasp": "feedback:gold",
+      "ribbons": "feedback:cloth",
+      "inlay": "feedback:gold"
+    }
+  }
+}

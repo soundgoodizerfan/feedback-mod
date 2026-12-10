@@ -1,0 +1,27 @@
+{
+  "answers": [
+    "mount",
+    "shield_strap"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@cord"
+      ],
+      "needs": [
+        "cordage"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@cord"
+    ],
+    "count": 2
+  },
+  "litres": 0.01,
+  "params": {
+    "capacity_mult": 1.1
+  }
+}

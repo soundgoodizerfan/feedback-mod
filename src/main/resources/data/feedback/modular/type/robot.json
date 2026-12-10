@@ -1,0 +1,102 @@
+{
+  "behaviour": "robot",
+  "school": "robotics:2",
+  "sockets": {
+    "robot_chassis": {
+      "wants": "robot_chassis",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "robot_drive": {
+      "wants": "robot_drive",
+      "on": "robot_chassis",
+      "carry": {
+        "layer": 1
+      }
+    },
+    "robot_head": {
+      "wants": "robot_head",
+      "on": "robot_chassis",
+      "carry": {
+        "layer": 2,
+        "strike": 1.0
+      }
+    },
+    "robot_sensor": {
+      "wants": "robot_sensor",
+      "on": "robot_chassis",
+      "optional": true,
+      "carry": {
+        "layer": 3
+      }
+    },
+    "robot_loader": {
+      "wants": "robot_loader",
+      "on": "robot_chassis",
+      "optional": true,
+      "carry": {
+        "layer": 4
+      }
+    },
+    "controller": {
+      "wants": {
+        "item": "circuit"
+      },
+      "on": "robot_chassis",
+      "optional": true,
+      "carry": {
+        "layer": 20
+      }
+    },
+    "robot_radio": {
+      "wants": "robot_radio",
+      "on": "robot_chassis",
+      "optional": true,
+      "carry": {
+        "layer": 5
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "robot.speed",
+        "robot.dig",
+        "robot.lift",
+        "robot.step",
+        "robot.sensor",
+        "robot.drift",
+        "robot.cards",
+        "robot.sense",
+        "robot.places",
+        "robot.leash",
+        "mass"
+      ],
+      "roles": {
+        "robot_drive": [
+          "robot.speed",
+          "robot.lift",
+          "robot.step"
+        ],
+        "robot_head": [
+          "robot.dig"
+        ],
+        "robot_sensor": [
+          "robot.sensor",
+          "robot.drift"
+        ],
+        "controller": [
+          "robot.cards",
+          "robot.sense",
+          "robot.places",
+          "robot.leash"
+        ]
+      }
+    },
+    "wear_litres": 0.05,
+    "primary": "robot_chassis",
+    "blueprint": true
+  }
+}

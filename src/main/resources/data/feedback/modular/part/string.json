@@ -1,0 +1,24 @@
+{
+  "answers": [
+    "string",
+    "working_face"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@cord"
+      ],
+      "needs": [
+        "cordage"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@cord"
+    ],
+    "count": 1
+  },
+  "litres": 0.01
+}

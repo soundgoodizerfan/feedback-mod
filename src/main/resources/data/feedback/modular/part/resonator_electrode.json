@@ -1,0 +1,20 @@
+{
+  "answers": [
+    "housing",
+    "resonator_electrode"
+  ],
+  "item": "feedback:resonator_electrode",
+  "cells": 1,
+  "litres": 0.0078125,
+  "materials": {
+    "main": {
+      "takes": [
+        "foil",
+        "fine_wire"
+      ],
+      "needs": [
+        "electric_conduction>=good"
+      ]
+    }
+  }
+}

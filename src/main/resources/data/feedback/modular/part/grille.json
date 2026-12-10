@@ -1,0 +1,28 @@
+{
+  "answers": [
+    "grille",
+    "housing"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "plate",
+        "ingot",
+        "wire"
+      ],
+      "needs": [
+        "shell_body"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "plate",
+      "ingot",
+      "wire"
+    ],
+    "count": 1
+  },
+  "litres": 0.01
+}

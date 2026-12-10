@@ -1,0 +1,23 @@
+{
+  "answers": [
+    "relief_valve"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "nugget"
+      ],
+      "needs": [
+        "load_bearing"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "nugget"
+    ],
+    "count": 2
+  },
+  "litres": 0.01
+}

@@ -1,0 +1,38 @@
+{
+  "answers": [
+    "crankshaft",
+    "mount"
+  ],
+  "item": "feedback:crankshaft",
+  "cells": 2,
+  "litres": 0.125,
+  "materials": {
+    "core": {
+      "takes": [
+        "@lump",
+        "@long"
+      ],
+      "needs": [
+        "load_bearing"
+      ],
+      "share": 3
+    },
+    "surface": {
+      "takes": [
+        "@lump",
+        "@long"
+      ],
+      "share": 1,
+      "fixed": "feedback:iron"
+    }
+  },
+  "axes": {
+    "stroke": {
+      "min": 40,
+      "max": 120,
+      "unit": "mm",
+      "default": 80,
+      "step": 5
+    }
+  }
+}

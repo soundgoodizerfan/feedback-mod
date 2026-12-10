@@ -1,0 +1,128 @@
+{
+  "behaviour": "caster",
+  "school": "weapons:2",
+  "sockets": {
+    "tank": {
+      "wants": "caster_tank",
+      "on": "receiver",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "nozzle": {
+      "wants": "caster_nozzle",
+      "on": "receiver",
+      "carry": {
+        "layer": 1
+      }
+    },
+    "receiver": {
+      "wants": "caster_receiver",
+      "carry": {
+        "layer": 2
+      }
+    },
+    "valve": {
+      "wants": "caster_valve",
+      "on": "receiver",
+      "carry": {
+        "layer": 3
+      }
+    },
+    "drive": {
+      "wants": "caster_pump",
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 4
+      }
+    },
+    "pilot": {
+      "wants": "caster_pilot",
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 5
+      }
+    },
+    "grip": {
+      "wants": "gun_grip",
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 9
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "caster_capacity",
+        "caster_rating",
+        "caster_head",
+        "caster_reach",
+        "caster_flow",
+        "spread",
+        "caster_resist",
+        "caster_service",
+        "caster_pump_load",
+        "mass",
+        "axis.bore"
+      ],
+      "sort": [
+        "caster_reach",
+        "caster_flow",
+        "caster_capacity",
+        "caster_rating",
+        "mass"
+      ],
+      "roles": {
+        "tank": [
+          "caster_capacity",
+          "caster_rating",
+          "caster_resist",
+          "caster_service",
+          "mass"
+        ],
+        "nozzle": [
+          "spread",
+          "caster_resist",
+          "caster_reach",
+          "caster_flow",
+          "mass"
+        ],
+        "receiver": [
+          "mass"
+        ],
+        "valve": [
+          "mass"
+        ],
+        "drive": [
+          "caster_head",
+          "caster_pump_load",
+          "caster_drive",
+          "caster_reach",
+          "mass"
+        ],
+        "pilot": [
+          "mass"
+        ],
+        "grip": [
+          "mass"
+        ]
+      }
+    },
+    "blueprint": true,
+    "wear_litres": 0.4,
+    "primary": "receiver",
+    "defaults": {
+      "tank": "feedback:steel",
+      "nozzle": "feedback:brass",
+      "receiver": "feedback:oak",
+      "valve": "feedback:brass",
+      "drive": "feedback:wrought_iron",
+      "pilot": "feedback:copper"
+    }
+  }
+}

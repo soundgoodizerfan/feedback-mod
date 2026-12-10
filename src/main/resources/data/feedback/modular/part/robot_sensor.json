@@ -1,0 +1,39 @@
+{
+  "answers": [
+    "housing",
+    "robot_sensor"
+  ],
+  "item": "feedback:robot_sensor",
+  "cells": 2,
+  "litres": 0.02,
+  "materials": {
+    "main": {
+      "takes": [
+        "plate"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "probe",
+      "carry": {
+        "adjective": true
+      }
+    },
+    {
+      "name": "rangefinder",
+      "carry": {
+        "adjective": true
+      }
+    },
+    {
+      "name": "inertial",
+      "carry": {
+        "adjective": true
+      }
+    }
+  ]
+}

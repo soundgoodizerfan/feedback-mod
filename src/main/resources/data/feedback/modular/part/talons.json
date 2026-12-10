@@ -1,0 +1,36 @@
+{
+  "answers": [
+    "housing",
+    "talons"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "plate"
+      ],
+      "needs": [
+        "shell_body"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "ingot",
+      "plate"
+    ],
+    "count": 1
+  },
+  "litres": 0.02,
+  "features": [
+    "talons"
+  ],
+  "params": {
+    "slip_friction": 0.9,
+    "grip_mult": 0.3,
+    "visibility_mult": 1.15,
+    "climb": 0.12,
+    "wear": 1
+  }
+}

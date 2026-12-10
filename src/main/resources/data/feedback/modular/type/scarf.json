@@ -1,0 +1,53 @@
+{
+  "behaviour": "accessory",
+  "sockets": {
+    "scarf_cloth": {
+      "wants": "scarf_cloth",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "scarf_accent": {
+      "wants": "armour_trim",
+      "on": "scarf_cloth",
+      "optional": true,
+      "carry": {
+        "layer": 1
+      }
+    }
+  },
+  "carry": {
+    "hide_absent": true,
+    "measures": {
+      "show": [
+        "heat_kept",
+        "fume_cut",
+        "breath_drag",
+        "durability",
+        "mass",
+        "magic.capacity",
+        "magic.flow"
+      ],
+      "roles": {
+        "scarf_cloth": [
+          "heat_kept",
+          "fume_cut",
+          "breath_drag",
+          "durability",
+          "mass"
+        ],
+        "scarf_accent": [
+          "mass",
+          "magic.capacity",
+          "magic.flow"
+        ]
+      }
+    },
+    "wear_litres": 0.2,
+    "primary": "scarf_cloth",
+    "defaults": {
+      "scarf_cloth": "feedback:leather"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "answers": [
+    "exo_crest",
+    "housing"
+  ],
+  "item": "feedback:exo_crest",
+  "cells": 1,
+  "litres": 0.02,
+  "materials": {
+    "main": {
+      "takes": [
+        "plate",
+        "@sheet",
+        "ingot"
+      ],
+      "needs": [
+        "shell_body"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "ridge"
+    }
+  ],
+  "axes": {
+    "height": {
+      "min": 20,
+      "max": 100,
+      "unit": "mm",
+      "default": 50,
+      "step": 10,
+      "scales": true,
+      "bands": [
+        {
+          "name": "low",
+          "max": 40
+        },
+        {
+          "name": "mid",
+          "max": 70
+        },
+        {
+          "name": "tall"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "answers": [
+    "mount",
+    "sight"
+  ],
+  "item": "feedback:sight",
+  "cells": 1,
+  "litres": 0.05,
+  "materials": {
+    "frame": {
+      "takes": [
+        "plate"
+      ],
+      "needs": [
+        "structural"
+      ],
+      "share": 3
+    },
+    "lens": {
+      "takes": [
+        "lens",
+        "@sheet",
+        "@gem",
+        "ingot"
+      ],
+      "needs": [
+        "transparent"
+      ],
+      "share": 1,
+      "optional": true
+    }
+  },
+  "variants": [
+    {
+      "name": "reflex"
+    },
+    {
+      "name": "scope",
+      "cells": 2
+    },
+    {
+      "name": "rangefinder",
+      "features": [
+        "gun_rangefinder"
+      ],
+      "params": {
+        "draw_eu": 2
+      },
+      "carry": {
+        "adjective": true
+      }
+    },
+    {
+      "name": "laser",
+      "features": [
+        "gun_laser"
+      ],
+      "params": {
+        "draw_eu": 5
+      },
+      "carry": {
+        "adjective": true
+      }
+    }
+  ],
+  "axes": {
+    "zoom": {
+      "min": 1.5,
+      "max": 6,
+      "unit": "x",
+      "default": 2.5,
+      "step": 0.5,
+      "variants": [
+        "scope"
+      ]
+    },
+    "tube_diameter": {
+      "min": 20,
+      "max": 46,
+      "unit": "mm",
+      "default": 32,
+      "step": 2,
+      "scales": true,
+      "variants": [
+        "scope"
+      ]
+    },
+    "eye_relief": {
+      "min": 70,
+      "max": 140,
+      "unit": "mm",
+      "default": 80,
+      "step": 5,
+      "variants": [
+        "scope"
+      ]
+    }
+  }
+}

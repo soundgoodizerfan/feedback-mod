@@ -1,0 +1,28 @@
+{
+  "answers": [
+    "forearm_spike",
+    "housing"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "nugget",
+        "@gem"
+      ],
+      "needs": [
+        "shell_body"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "ingot",
+      "nugget",
+      "@gem"
+    ],
+    "count": 1
+  },
+  "litres": 0.01
+}

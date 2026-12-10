@@ -1,0 +1,52 @@
+{
+  "answers": [
+    "module_actuator",
+    "working_face"
+  ],
+  "item": "feedback:module_actuator",
+  "cells": 1,
+  "litres": 0.03,
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "plate",
+        "rod"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "axes": {
+    "bore": {
+      "min": 0,
+      "max": 40,
+      "unit": "mm",
+      "default": 0,
+      "step": 1
+    },
+    "stroke": {
+      "min": 2,
+      "max": 20,
+      "unit": "cm",
+      "default": 8,
+      "step": 2,
+      "bands": [
+        {
+          "name": "short_stroke",
+          "max": 8
+        },
+        {
+          "name": "long_stroke"
+        }
+      ]
+    }
+  },
+  "params": {
+    "module": 2.0,
+    "electric": 0.6,
+    "needs_motor": 1.0,
+    "bore_target": 16.0
+  }
+}

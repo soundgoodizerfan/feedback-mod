@@ -1,0 +1,148 @@
+{
+  "answers": [
+    "head",
+    "hoe_head",
+    "working_face"
+  ],
+  "item": "feedback:hoe_head",
+  "cells": 2,
+  "litres": 0.125,
+  "materials": {
+    "body": {
+      "takes": [
+        "@lump",
+        "@gem",
+        "@board"
+      ],
+      "needs": [
+        "structural"
+      ],
+      "share": 3
+    },
+    "edge": {
+      "takes": [
+        "@lump",
+        "@gem"
+      ],
+      "share": 1,
+      "optional": true
+    }
+  },
+  "variants": [
+    {
+      "name": "standard"
+    },
+    {
+      "name": "rake",
+      "features": [
+        "rake"
+      ],
+      "params": {
+        "radius": 4,
+        "wear_per_stack": 1
+      },
+      "carry": {
+        "rhythm": "t.t.t.t.t.t.",
+        "reach": 0.0,
+        "centre": -0.02,
+        "section": 0.9,
+        "strike": 0.8,
+        "mass": 0.85
+      }
+    }
+  ],
+  "axes": {
+    "edge_length": {
+      "min": 8,
+      "max": 28,
+      "unit": "cm",
+      "default": 16,
+      "step": 1,
+      "scales": true,
+      "bands": [
+        {
+          "name": "short",
+          "max": 12.0
+        },
+        {
+          "name": "normal",
+          "max": 20.0
+        },
+        {
+          "name": "long"
+        }
+      ]
+    },
+    "head_size": {
+      "min": 8,
+      "max": 24,
+      "unit": "cm",
+      "default": 14,
+      "step": 1,
+      "scales": true,
+      "bands": [
+        {
+          "name": "small",
+          "max": 10.5
+        },
+        {
+          "name": "normal",
+          "max": 17.5
+        },
+        {
+          "name": "large"
+        }
+      ]
+    }
+  },
+  "carry": {
+    "face": {
+      "family": "dig",
+      "strike": 0.3,
+      "wear_litres": 0.375,
+      "mines": [
+        {
+          "tag": "minecraft:mineable/hoe"
+        }
+      ],
+      "actions": [
+        "till"
+      ],
+      "measures": {
+        "show": [
+          "damage",
+          "impact",
+          "bite",
+          "attack_speed",
+          "reach",
+          "dig_speed",
+          "hardness",
+          "chip.limit",
+          "durability",
+          "balance",
+          "joint",
+          "mass",
+          "corrosion",
+          "axis.edge_length",
+          "axis.head_size"
+        ]
+      },
+      "vanilla": {
+        "hoe": "ingot"
+      },
+      "defaults": {
+        "H": "feedback:wrought_iron",
+        "S": "feedback:wood",
+        "B": "feedback:leather"
+      },
+      "board": {
+        "layout": {
+          "T": [
+            1,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

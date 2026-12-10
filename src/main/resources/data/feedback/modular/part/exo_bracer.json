@@ -1,0 +1,41 @@
+{
+  "answers": [
+    "exo_bracer",
+    "housing"
+  ],
+  "item": "feedback:exo_bracer",
+  "cells": 1,
+  "litres": 0.03,
+  "materials": {
+    "main": {
+      "takes": [
+        "plate",
+        "@sheet",
+        "ingot"
+      ],
+      "needs": [
+        "shell_body"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "round"
+    },
+    {
+      "name": "finned",
+      "cells": 2
+    },
+    {
+      "name": "ribbed",
+      "cells": 3
+    },
+    {
+      "name": "block",
+      "cells": 4
+    }
+  ],
+  "params": {
+    "armour_share": 0.05
+  }
+}

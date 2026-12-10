@@ -1,0 +1,80 @@
+{
+  "answers": [
+    "cloak_cloth"
+  ],
+  "item": "feedback:cloak_cloth",
+  "cells": 6,
+  "litres": 0.35,
+  "materials": {
+    "main": {
+      "takes": [
+        "@fabric",
+        "@skin",
+        "@mat",
+        "@cord"
+      ],
+      "needs": [
+        "woven"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "cape"
+    },
+    {
+      "name": "full_cloak",
+      "cells": 9,
+      "params": {
+        "cover": 1.5
+      },
+      "carry": {
+        "mass": 1.5
+      }
+    },
+    {
+      "name": "half_cape",
+      "cells": 3,
+      "params": {
+        "cover": 0.5
+      },
+      "carry": {
+        "mass": 0.5
+      }
+    },
+    {
+      "name": "split_cape",
+      "params": {
+        "cover": 0.85
+      }
+    },
+    {
+      "name": "ragged_cape",
+      "cells": 5,
+      "params": {
+        "cover": 0.75
+      },
+      "carry": {
+        "mass": 0.8
+      }
+    }
+  ],
+  "axes": {
+    "cloak_length": {
+      "min": 40,
+      "max": 130,
+      "unit": "cm",
+      "default": 90,
+      "step": 5,
+      "scales": true
+    },
+    "flare": {
+      "min": 30,
+      "max": 120,
+      "unit": "cm",
+      "default": 60,
+      "step": 5,
+      "scales": true
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "behaviour": "block",
+  "school": "electrical:2",
+  "sockets": {
+    "thermo_wire": {
+      "wants": "thermo_wire",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "block.Gap",
+        "block.ServiceTu"
+      ]
+    },
+    "wear_litres": 0.1,
+    "primary": "thermo_wire",
+    "blueprint": true,
+    "defaults": {
+      "thermo_wire": "feedback:copper"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "answers": [
+    "prop_blades",
+    "working_face"
+  ],
+  "item": "feedback:prop_blades",
+  "cells": 2,
+  "litres": 0.125,
+  "materials": {
+    "core": {
+      "takes": [
+        "plate"
+      ],
+      "needs": [
+        "structural"
+      ],
+      "share": 3
+    },
+    "surface": {
+      "takes": [
+        "plate"
+      ],
+      "share": 1,
+      "fixed": "feedback:iron"
+    }
+  },
+  "axes": {
+    "diameter": {
+      "min": 80,
+      "max": 600,
+      "unit": "cm",
+      "default": 200,
+      "step": 10
+    },
+    "pitch": {
+      "min": 0,
+      "max": 2,
+      "default": 1,
+      "step": 1
+    }
+  }
+}

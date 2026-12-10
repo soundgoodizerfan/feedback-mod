@@ -1,0 +1,19 @@
+{
+  "answers": [
+    "housing",
+    "rack_frame"
+  ],
+  "item": "feedback:rack_frame",
+  "cells": 4,
+  "litres": 0.25,
+  "materials": {
+    "main": {
+      "takes": [
+        "rod"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  }
+}

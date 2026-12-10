@@ -1,0 +1,29 @@
+{
+  "behaviour": "block",
+  "school": "nuclear:1",
+  "sockets": {
+    "centrifuge_rotor": {
+      "wants": "centrifuge_rotor",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "block.Load",
+        "block.MinRpm",
+        "block.TearRpm",
+        "block.Headroom"
+      ]
+    },
+    "wear_litres": 0.5,
+    "primary": "centrifuge_rotor",
+    "blueprint": true,
+    "defaults": {
+      "centrifuge_rotor": "feedback:stainless_steel"
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "behaviour": "accessory",
+  "sockets": {
+    "cowl_cloth": {
+      "wants": "cowl_cloth",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "cowl_clasp": {
+      "wants": "cowl_clasp",
+      "on": "cowl_cloth",
+      "carry": {
+        "layer": 1
+      }
+    },
+    "cowl_lining": {
+      "wants": "cowl_lining",
+      "on": "cowl_cloth",
+      "optional": true,
+      "carry": {
+        "layer": 2
+      }
+    },
+    "cowl_accent": {
+      "wants": "armour_trim",
+      "on": "cowl_cloth",
+      "optional": true,
+      "carry": {
+        "layer": 3
+      }
+    }
+  },
+  "carry": {
+    "hide_absent": true,
+    "measures": {
+      "show": [
+        "heat_kept",
+        "slow",
+        "durability",
+        "mass",
+        "magic.capacity",
+        "magic.flow"
+      ],
+      "roles": {
+        "cowl_cloth": [
+          "heat_kept",
+          "slow",
+          "durability",
+          "mass"
+        ],
+        "cowl_clasp": [
+          "mass",
+          "slow",
+          "magic.capacity",
+          "magic.flow"
+        ],
+        "cowl_lining": [
+          "mass",
+          "heat_kept",
+          "slow"
+        ],
+        "cowl_accent": [
+          "mass",
+          "slow",
+          "magic.capacity",
+          "magic.flow"
+        ]
+      }
+    },
+    "wear_litres": 0.12,
+    "primary": "cowl_cloth",
+    "defaults": {
+      "cowl_cloth": "feedback:leather",
+      "cowl_clasp": "feedback:wrought_iron"
+    }
+  }
+}

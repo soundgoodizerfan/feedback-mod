@@ -1,0 +1,39 @@
+{
+  "behaviour": "block",
+  "sockets": {
+    "crank_arm": {
+      "wants": "crank_arm",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "crank_flywheel": {
+      "wants": "crank_flywheel",
+      "on": "crank_arm",
+      "optional": true,
+      "carry": {
+        "layer": 1
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "block.Power",
+        "block.Rpm"
+      ],
+      "addons": {
+        "G": [
+          "block.Inertia"
+        ]
+      }
+    },
+    "wear_litres": 0.5,
+    "primary": "crank_arm",
+    "blueprint": false,
+    "defaults": {
+      "crank_arm": "feedback:wood"
+    }
+  }
+}

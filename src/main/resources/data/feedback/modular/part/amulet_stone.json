@@ -1,0 +1,33 @@
+{
+  "answers": [
+    "amulet_stone"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@gem"
+      ],
+      "needs": [
+        "stone_setting"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@gem"
+    ],
+    "count": 1
+  },
+  "litres": 0.01,
+  "axes": {
+    "stone_size": {
+      "min": 2,
+      "max": 20,
+      "unit": "mm",
+      "default": 8,
+      "step": 1,
+      "scales": true
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "answers": [
+    "ornament_cover"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@fabric",
+        "@mat",
+        "@skin",
+        "@cord"
+      ],
+      "needs": [
+        "woven"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@fabric",
+      "@mat",
+      "@skin",
+      "@cord"
+    ],
+    "count": 1
+  },
+  "litres": 0.1
+}

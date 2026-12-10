@@ -1,0 +1,24 @@
+{
+  "answers": [
+    "fin_stack",
+    "working_face"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "plate"
+      ],
+      "needs": [
+        "heat_conduction>=good"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "plate"
+    ],
+    "count": 2
+  },
+  "litres": 0.02
+}

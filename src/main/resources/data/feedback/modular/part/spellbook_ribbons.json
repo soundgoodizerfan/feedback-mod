@@ -1,0 +1,24 @@
+{
+  "answers": [
+    "spellbook_ribbons"
+  ],
+  "item": "feedback:spellbook_ribbons",
+  "cells": 1,
+  "litres": 0.01,
+  "materials": {
+    "main": {
+      "takes": [
+        "@cord",
+        "@skin",
+        "sheet"
+      ],
+      "needs": [
+        "strap"
+      ]
+    }
+  },
+  "params": {
+    "cooldown": 0.08,
+    "mana": -20
+  }
+}

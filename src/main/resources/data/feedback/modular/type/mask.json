@@ -1,0 +1,69 @@
+{
+  "behaviour": "jewel",
+  "sockets": {
+    "mask_shell": {
+      "wants": "mask_shell",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "mask_tie": {
+      "wants": "mask_tie",
+      "on": "mask_shell",
+      "carry": {
+        "layer": 1
+      }
+    },
+    "mask_paint": {
+      "wants": "mask_paint",
+      "on": "mask_shell",
+      "optional": true,
+      "carry": {
+        "layer": 2
+      }
+    },
+    "mask_accent": {
+      "wants": "armour_trim",
+      "on": "mask_shell",
+      "optional": true,
+      "carry": {
+        "layer": 3
+      }
+    }
+  },
+  "carry": {
+    "hide_absent": true,
+    "measures": {
+      "show": [
+        "durability",
+        "mass",
+        "magic.capacity",
+        "magic.flow"
+      ],
+      "roles": {
+        "mask_shell": [
+          "durability",
+          "mass"
+        ],
+        "mask_tie": [
+          "mass"
+        ],
+        "mask_paint": [
+          "mass"
+        ],
+        "mask_accent": [
+          "mass",
+          "magic.capacity",
+          "magic.flow"
+        ]
+      }
+    },
+    "wear_litres": 0.2,
+    "primary": "mask_shell",
+    "defaults": {
+      "mask_shell": "feedback:leather",
+      "mask_tie": "feedback:leather"
+    }
+  }
+}

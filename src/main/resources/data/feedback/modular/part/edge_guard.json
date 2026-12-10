@@ -1,0 +1,23 @@
+{
+  "answers": [
+    "edge_guard"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "plate"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "plate"
+    ],
+    "count": 1
+  },
+  "litres": 0.03
+}

@@ -1,0 +1,68 @@
+{
+  "answers": [
+    "circlet_band"
+  ],
+  "item": "feedback:circlet_band",
+  "cells": 3,
+  "litres": 0.05,
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "@cord",
+        "@board"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "plain_circlet"
+    },
+    {
+      "name": "tiara",
+      "cells": 4
+    },
+    {
+      "name": "pointed_crown",
+      "cells": 5
+    },
+    {
+      "name": "laurel",
+      "cells": 4
+    },
+    {
+      "name": "floating_halo",
+      "carry": {
+        "mass": 0.8
+      }
+    }
+  ],
+  "axes": {
+    "crown_height": {
+      "min": 1,
+      "max": 12,
+      "unit": "cm",
+      "default": 3,
+      "step": 1,
+      "scales": true,
+      "variants": [
+        "tiara",
+        "pointed_crown"
+      ]
+    },
+    "points": {
+      "min": 3,
+      "max": 9,
+      "unit": "",
+      "default": 5,
+      "step": 1,
+      "scales": false,
+      "variants": [
+        "pointed_crown"
+      ]
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "behaviour": "hand",
+  "sockets": {
+    "bowl": {
+      "wants": "spoon_bowl",
+      "wears": true,
+      "carry": {
+        "at": 0.05,
+        "rides": true,
+        "layer": 0
+      }
+    },
+    "handle": {
+      "wants": "spoon_handle",
+      "on": "bowl",
+      "carry": {
+        "length": 0.12,
+        "layer": 1
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "spoon.stir",
+        "spoon.skim",
+        "spoon.hold",
+        "axis.depth",
+        "durability",
+        "corrosion"
+      ],
+      "roles": {
+        "bowl": [
+          "spoon.stir",
+          "spoon.skim",
+          "durability"
+        ],
+        "handle": [
+          "spoon.hold",
+          "durability"
+        ]
+      }
+    },
+    "strike": 0.0,
+    "wear_litres": 0.3,
+    "primary": "bowl",
+    "defaults": {
+      "bowl": "feedback:wrought_iron",
+      "handle": "feedback:wood"
+    }
+  }
+}

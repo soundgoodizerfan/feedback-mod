@@ -1,0 +1,50 @@
+{
+  "answers": [
+    "module_mount"
+  ],
+  "item": "feedback:module_mount",
+  "cells": 6,
+  "litres": 0.04,
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "plate",
+        "rod"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "shoulder_mount"
+    },
+    {
+      "name": "back_mount",
+      "cells": 5
+    },
+    {
+      "name": "arm_mount",
+      "cells": 3
+    },
+    {
+      "name": "chest_mount",
+      "cells": 4
+    },
+    {
+      "name": "hip_mount",
+      "cells": 2
+    },
+    {
+      "name": "palm_mount",
+      "cells": 1
+    }
+  ],
+  "params": {
+    "module": 9.0,
+    "competence": 4.0,
+    "needs_motor": 1.0
+  }
+}

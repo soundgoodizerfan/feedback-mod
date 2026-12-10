@@ -1,0 +1,27 @@
+{
+  "behaviour": "block",
+  "sockets": {
+    "tray_deck": {
+      "wants": "tray_deck",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "block.Efficiency",
+        "block.Flow",
+        "block.Foul"
+      ]
+    },
+    "wear_litres": 0.3,
+    "primary": "tray_deck",
+    "blueprint": true,
+    "defaults": {
+      "tray_deck": "feedback:steel"
+    }
+  }
+}

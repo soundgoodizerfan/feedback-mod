@@ -1,0 +1,34 @@
+{
+  "answers": [
+    "module_mask"
+  ],
+  "item": "feedback:module_mask",
+  "cells": 1,
+  "litres": 0.03,
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "plate",
+        "rod"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "axes": {
+    "thickness": {
+      "min": 1,
+      "max": 10,
+      "unit": "mm",
+      "default": 3,
+      "step": 1
+    }
+  },
+  "params": {
+    "module": 6.0,
+    "insulate": 0.02,
+    "needs_controller": 1.0
+  }
+}

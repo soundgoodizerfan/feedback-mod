@@ -1,0 +1,29 @@
+{
+  "answers": [
+    "rest"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@skin"
+      ],
+      "needs": [
+        "fabric"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@skin"
+    ],
+    "count": 2
+  },
+  "litres": 0.02,
+  "features": [
+    "steady"
+  ],
+  "params": {
+    "spread_mult": 0.8
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "answers": [
+    "housing",
+    "reinforcing_bands"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "rod"
+      ],
+      "needs": [
+        "load_bearing"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "rod"
+    ],
+    "count": 4
+  },
+  "litres": 0.02
+}

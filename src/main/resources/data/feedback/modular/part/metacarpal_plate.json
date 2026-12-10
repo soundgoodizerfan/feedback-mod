@@ -1,0 +1,60 @@
+{
+  "answers": [
+    "metacarpal_plate"
+  ],
+  "item": "feedback:metacarpal_plate",
+  "cells": 4,
+  "litres": 0.125,
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "plate"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "standard"
+    },
+    {
+      "name": "knuckles",
+      "params": {
+        "armour": 0.3,
+        "attune": 0.5
+      },
+      "carry": {
+        "strike": 1.4
+      }
+    },
+    {
+      "name": "claws",
+      "cells": 6,
+      "params": {
+        "armour": 0.2,
+        "attune": 0.5,
+        "bleed_damage": 1,
+        "bleed_seconds": 5
+      },
+      "carry": {
+        "strike": 0.9,
+        "mass": 0.6
+      }
+    },
+    {
+      "name": "gauntlet",
+      "cells": 10,
+      "params": {
+        "armour": 0.9,
+        "attune": 1
+      },
+      "carry": {
+        "strike": 1.1,
+        "mass": 1.2
+      }
+    }
+  ]
+}

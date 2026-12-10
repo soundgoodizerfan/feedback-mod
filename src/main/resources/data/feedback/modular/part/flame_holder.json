@@ -1,0 +1,23 @@
+{
+  "answers": [
+    "flame_holder"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "nugget"
+      ],
+      "needs": [
+        "heat_limit>=moderate"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "nugget"
+    ],
+    "count": 2
+  },
+  "litres": 0.01
+}

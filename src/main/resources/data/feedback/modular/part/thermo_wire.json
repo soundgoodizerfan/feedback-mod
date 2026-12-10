@@ -1,0 +1,29 @@
+{
+  "answers": [
+    "thermo_wire",
+    "working_face"
+  ],
+  "item": "feedback:thermo_wire",
+  "cells": 2,
+  "litres": 0.1,
+  "materials": {
+    "positive": {
+      "takes": [
+        "@lump",
+        "@long"
+      ],
+      "needs": [
+        "electric_conduction>=good"
+      ],
+      "share": 1
+    },
+    "negative": {
+      "takes": [
+        "@lump",
+        "@long"
+      ],
+      "share": 1,
+      "optional": true
+    }
+  }
+}

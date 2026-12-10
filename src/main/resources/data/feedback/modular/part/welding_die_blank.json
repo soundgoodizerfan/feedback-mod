@@ -1,0 +1,53 @@
+{
+  "answers": [
+    "welding_die_blank",
+    "working_face"
+  ],
+  "item": "feedback:welding_die_blank",
+  "cells": 2,
+  "litres": 0.15,
+  "materials": {
+    "body": {
+      "takes": [
+        "@lump",
+        "@gem"
+      ],
+      "needs": [
+        "hard_edge"
+      ],
+      "share": 3
+    },
+    "edge": {
+      "takes": [
+        "@lump",
+        "@gem"
+      ],
+      "share": 1,
+      "optional": true
+    }
+  },
+  "variants": [
+    {
+      "name": "short_bearing"
+    },
+    {
+      "name": "long_bearing",
+      "cells": 3,
+      "carry": {
+        "strike": 1.3
+      }
+    }
+  ],
+  "axes": {
+    "aperture": {
+      "min": 20,
+      "max": 80,
+      "unit": "%",
+      "default": 50,
+      "step": 5
+    }
+  },
+  "params": {
+    "axis_exp": -0.5
+  }
+}

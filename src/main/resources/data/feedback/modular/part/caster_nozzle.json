@@ -1,0 +1,61 @@
+{
+  "answers": [
+    "caster_nozzle",
+    "working_face"
+  ],
+  "item": "feedback:caster_nozzle",
+  "cells": 1,
+  "litres": 0.05,
+  "materials": {
+    "main": {
+      "takes": [
+        "rod",
+        "turned_rod",
+        "ingot"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "jet",
+      "params": {
+        "spread": 1,
+        "atomise": 0
+      }
+    },
+    {
+      "name": "fan",
+      "params": {
+        "spread": 9,
+        "atomise": 0
+      }
+    },
+    {
+      "name": "mist",
+      "params": {
+        "spread": 20,
+        "atomise": 0
+      }
+    },
+    {
+      "name": "atomiser",
+      "cells": 2,
+      "params": {
+        "spread": 14,
+        "atomise": 1
+      }
+    }
+  ],
+  "axes": {
+    "bore": {
+      "min": 2,
+      "max": 12,
+      "unit": "mm",
+      "default": 4,
+      "step": 1
+    }
+  }
+}

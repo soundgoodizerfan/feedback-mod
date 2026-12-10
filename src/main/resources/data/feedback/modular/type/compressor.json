@@ -1,0 +1,37 @@
+{
+  "behaviour": "block",
+  "school": "chemical:2",
+  "sockets": {
+    "compressor_rotor": {
+      "wants": "compressor_rotor",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "intercooler": {
+      "wants": "intercooler",
+      "on": "compressor_rotor",
+      "optional": true,
+      "carry": {
+        "layer": 1
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "block.MbPerRpm",
+        "block.Load",
+        "block.Heat",
+        "block.Eaten"
+      ]
+    },
+    "wear_litres": 0.5,
+    "primary": "compressor_rotor",
+    "blueprint": true,
+    "defaults": {
+      "compressor_rotor": "feedback:steel"
+    }
+  }
+}

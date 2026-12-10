@@ -1,0 +1,102 @@
+{
+  "answers": [
+    "exo_chest_frame",
+    "housing"
+  ],
+  "item": "feedback:exo_chest_frame",
+  "cells": 8,
+  "litres": 0.125,
+  "materials": {
+    "main": {
+      "takes": [
+        "@lump",
+        "@sheet",
+        "@skin",
+        "chain",
+        "string",
+        "@gem",
+        "@board"
+      ],
+      "needs": [
+        "shell_body"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "exo_chest_slim",
+      "cells": 7,
+      "params": {
+        "pierce": 0.8,
+        "upgrades": 3
+      },
+      "carry": {
+        "mass": 0.8,
+        "section": 0.75
+      }
+    },
+    {
+      "name": "exo_chest_plate",
+      "cells": 9,
+      "params": {
+        "pierce": 1.2,
+        "armour_mult": 1.25,
+        "upgrades": 1
+      },
+      "carry": {
+        "mass": 1.1,
+        "section": 1.2
+      }
+    },
+    {
+      "name": "exo_chest_tiered",
+      "params": {
+        "pierce": 1.4,
+        "armour_mult": 1.25,
+        "upgrades": 2
+      },
+      "carry": {
+        "mass": 1.0,
+        "section": 1.15
+      }
+    },
+    {
+      "name": "exo_chest_rig",
+      "cells": 6,
+      "params": {
+        "pierce": 0.5,
+        "upgrades": 4
+      },
+      "carry": {
+        "mass": 0.7,
+        "section": 0.6
+      }
+    },
+    {
+      "name": "exo_chest_shell",
+      "cells": 10,
+      "params": {
+        "pierce": 1.0,
+        "seal": 1,
+        "upgrades": 1
+      },
+      "carry": {
+        "mass": 1.25,
+        "section": 1.1
+      }
+    },
+    {
+      "name": "exo_chest_slab",
+      "cells": 10,
+      "params": {
+        "pierce": 1.6,
+        "armour_mult": 1.5,
+        "upgrades": 3
+      },
+      "carry": {
+        "mass": 1.8,
+        "section": 1.5
+      }
+    }
+  ]
+}

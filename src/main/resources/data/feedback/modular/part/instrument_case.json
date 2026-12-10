@@ -1,0 +1,37 @@
+{
+  "answers": [
+    "instrument_case"
+  ],
+  "item": "feedback:instrument_case",
+  "cells": 2,
+  "litres": 0.02,
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "plate",
+        "@gem"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "round_case"
+    },
+    {
+      "name": "square_case",
+      "carry": {
+        "mass": 1.2
+      }
+    },
+    {
+      "name": "hanging_case",
+      "carry": {
+        "mass": 0.8
+      }
+    }
+  ]
+}

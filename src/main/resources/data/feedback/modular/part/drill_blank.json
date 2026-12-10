@@ -1,0 +1,55 @@
+{
+  "answers": [
+    "drill_blank",
+    "working_face"
+  ],
+  "item": "feedback:drill_blank",
+  "cells": 1,
+  "litres": 0.05,
+  "materials": {
+    "body": {
+      "takes": [
+        "@lump",
+        "@gem"
+      ],
+      "needs": [
+        "hard_edge"
+      ],
+      "share": 3
+    },
+    "edge": {
+      "takes": [
+        "@lump",
+        "@gem"
+      ],
+      "share": 1,
+      "optional": true
+    }
+  },
+  "variants": [
+    {
+      "name": "twist_flute",
+      "carry": {
+        "strike": 1.0
+      }
+    },
+    {
+      "name": "spade_flute",
+      "carry": {
+        "strike": 0.75
+      }
+    }
+  ],
+  "axes": {
+    "flute": {
+      "min": 20,
+      "max": 80,
+      "unit": "%",
+      "default": 50,
+      "step": 5
+    }
+  },
+  "params": {
+    "axis_exp": -0.4
+  }
+}

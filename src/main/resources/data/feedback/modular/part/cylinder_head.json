@@ -1,0 +1,35 @@
+{
+  "answers": [
+    "cylinder_head",
+    "housing"
+  ],
+  "item": "feedback:cylinder_head",
+  "cells": 2,
+  "litres": 0.125,
+  "materials": {
+    "head": {
+      "takes": [
+        "plate"
+      ],
+      "needs": [
+        "hot_structural"
+      ],
+      "share": 3
+    },
+    "valves": {
+      "takes": [
+        "plate"
+      ],
+      "share": 1,
+      "fixed": "feedback:hardened_steel"
+    }
+  },
+  "axes": {
+    "compression": {
+      "min": 0,
+      "max": 2,
+      "default": 1,
+      "step": 1
+    }
+  }
+}

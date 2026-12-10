@@ -1,0 +1,30 @@
+{
+  "answers": [
+    "housing",
+    "tube_plate"
+  ],
+  "item": "feedback:tube_plate",
+  "cells": 1,
+  "litres": 0.03125,
+  "materials": {
+    "main": {
+      "takes": [
+        "plate",
+        "foil"
+      ],
+      "needs": [
+        "electric_conduction>=good"
+      ]
+    }
+  },
+  "axes": {
+    "area": {
+      "min": 20,
+      "max": 100,
+      "unit": "%",
+      "default": 50,
+      "step": 10,
+      "scales": true
+    }
+  }
+}

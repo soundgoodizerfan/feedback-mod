@@ -1,0 +1,20 @@
+{
+  "answers": [
+    "housing",
+    "lattice_frame"
+  ],
+  "item": "feedback:lattice_frame",
+  "cells": 1,
+  "litres": 0.015625,
+  "materials": {
+    "main": {
+      "takes": [
+        "plate",
+        "foil"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  }
+}

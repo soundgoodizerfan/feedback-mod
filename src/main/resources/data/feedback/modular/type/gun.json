@@ -1,0 +1,977 @@
+{
+  "behaviour": "gun",
+  "school": "weapons:2",
+  "sockets": {
+    "receiver": {
+      "wants": "receiver",
+      "carry": {
+        "layer": 1
+      }
+    },
+    "barrel": {
+      "wants": "gun_barrel",
+      "on": "receiver",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "second_barrel": {
+      "wants": "gun_barrel",
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 0,
+        "alt": "B"
+      }
+    },
+    "slide_or_bolt": {
+      "wants": "slide_or_bolt",
+      "on": "receiver",
+      "carry": {
+        "layer": 2
+      }
+    },
+    "trigger": {
+      "wants": "trigger_group",
+      "on": "receiver",
+      "carry": {
+        "layer": 3
+      }
+    },
+    "grip": {
+      "wants": "gun_grip",
+      "on": "receiver",
+      "carry": {
+        "layer": 4
+      }
+    },
+    "cylinder_or_tube_or_belt_or_box_feed": {
+      "wants": "cylinder_or_tube_or_belt_or_box_feed",
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 5
+      }
+    },
+    "sight": {
+      "wants": "sight",
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 6
+      }
+    },
+    "suppressor": {
+      "wants": "suppressor",
+      "on": "barrel",
+      "optional": true,
+      "carry": {
+        "layer": 7
+      }
+    },
+    "muzzle_brake": {
+      "wants": "muzzle_brake",
+      "on": "barrel",
+      "optional": true,
+      "carry": {
+        "layer": 7
+      }
+    },
+    "eddy_sleeve": {
+      "wants": "eddy_sleeve",
+      "on": "barrel",
+      "optional": true,
+      "carry": {
+        "layer": 7
+      }
+    },
+    "thermal_sleeve": {
+      "wants": "thermal_sleeve",
+      "on": "barrel",
+      "optional": true,
+      "carry": {
+        "layer": 12
+      }
+    },
+    "counterweight": {
+      "wants": "counterweight",
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 12
+      }
+    },
+    "bipod": {
+      "wants": "bipod",
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 12
+      }
+    },
+    "bayonet": {
+      "wants": "bayonet",
+      "on": "barrel",
+      "optional": true,
+      "carry": {
+        "layer": 12
+      }
+    },
+    "selector": {
+      "wants": "selector_switch",
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 12
+      }
+    },
+    "resonance": {
+      "wants": "resonance_weight",
+      "on": "barrel",
+      "optional": true,
+      "carry": {
+        "layer": 12
+      }
+    },
+    "vent": {
+      "wants": "relief_vent",
+      "on": "barrel",
+      "optional": true,
+      "carry": {
+        "layer": 8
+      }
+    },
+    "shroud": {
+      "wants": "barrel_shroud",
+      "on": "barrel",
+      "optional": true,
+      "carry": {
+        "layer": 9
+      }
+    },
+    "obturator": {
+      "wants": "obturator",
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 12
+      }
+    },
+    "hydraulic_buffer": {
+      "wants": "hydraulic_buffer",
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 12
+      }
+    },
+    "lit_reticle": {
+      "wants": "lit_reticle",
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 6
+      }
+    },
+    "magnetic_sear": {
+      "wants": "magnetic_sear",
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 12
+      }
+    },
+    "stock": {
+      "wants": "gun_stock",
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 4
+      }
+    },
+    "foregrip": {
+      "wants": "foregrip",
+      "on": "barrel",
+      "optional": true,
+      "carry": {
+        "layer": 12
+      }
+    },
+    "thermal_fitting": {
+      "wants": {
+        "item": "circuit"
+      },
+      "on": "sight",
+      "optional": true,
+      "carry": {
+        "layer": 7
+      }
+    },
+    "fire_control": {
+      "wants": {
+        "item": "circuit"
+      },
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 8
+      }
+    },
+    "spell_core": {
+      "wants": {
+        "item": "spell_core"
+      },
+      "on": "receiver",
+      "optional": true,
+      "carry": {
+        "layer": 13
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "muzzle_energy",
+        "muzzle_speed",
+        "cycle",
+        "spread",
+        "kick",
+        "report",
+        "overpressure",
+        "chamber_rating",
+        "heat_factor",
+        "shed_factor",
+        "fitting_limit",
+        "fitting_wear",
+        "mass",
+        "gun.rounds",
+        "gun.heat",
+        "gun.cool",
+        "gun.wear",
+        "gun.fire",
+        "gun.seal",
+        "gun.sear",
+        "gun.sleeve",
+        "gun.reticle",
+        "axis.bore",
+        "axis.length"
+      ],
+      "roles": {
+        "receiver": [
+          "chamber_rating",
+          "overpressure",
+          "spread",
+          "mass"
+        ],
+        "barrel": [
+          "overpressure",
+          "chamber_rating",
+          "mass",
+          "gun.heat",
+          "gun.cool",
+          "gun.wear"
+        ],
+        "second_barrel": [
+          "overpressure",
+          "chamber_rating",
+          "mass",
+          "gun.heat",
+          "gun.cool",
+          "gun.wear"
+        ],
+        "trigger": [
+          "spread",
+          "mass"
+        ],
+        "grip": [
+          "kick",
+          "mass"
+        ],
+        "slide_or_bolt": [
+          "cycle",
+          "mass"
+        ],
+        "cylinder_or_tube_or_belt_or_box_feed": [
+          "mass"
+        ],
+        "sight": [
+          "gun.aim"
+        ],
+        "suppressor": [
+          "report",
+          "heat_factor",
+          "mass"
+        ],
+        "muzzle_brake": [
+          "kick",
+          "report",
+          "fitting_wear"
+        ],
+        "eddy_sleeve": [
+          "muzzle_energy",
+          "heat_factor"
+        ],
+        "thermal_sleeve": [
+          "gun.sleeve"
+        ],
+        "shroud": [
+          "shed_factor",
+          "mass"
+        ],
+        "vent": [
+          "overpressure"
+        ],
+        "counterweight": [
+          "kick",
+          "mass"
+        ],
+        "bipod": [
+          "brace_kick",
+          "brace_spread",
+          "mass"
+        ],
+        "bayonet": [
+          "mass"
+        ],
+        "selector": [
+          "mass"
+        ],
+        "resonance": [
+          "mass"
+        ],
+        "obturator": [
+          "gun.seal"
+        ],
+        "lit_reticle": [
+          "gun.reticle"
+        ],
+        "magnetic_sear": [
+          "gun.sear"
+        ],
+        "thermal_fitting": [
+          "spread",
+          "mass"
+        ],
+        "stock": [
+          "brace_kick",
+          "brace_spread"
+        ],
+        "foregrip": [
+          "kick",
+          "spread"
+        ]
+      },
+      "addons": {
+        "i": [
+          "brace_kick",
+          "brace_spread"
+        ],
+        "I": [
+          "brace_kick",
+          "brace_spread"
+        ],
+        "S": [
+          "gun.aim",
+          "axis.zoom"
+        ]
+      }
+    },
+    "blueprint": true,
+    "primary": "receiver",
+    "defaults": {
+      "receiver": "feedback:steel",
+      "barrel": "feedback:steel",
+      "slide_or_bolt": "feedback:steel",
+      "trigger": "feedback:steel",
+      "grip": "feedback:wood",
+      "stock": "feedback:oak"
+    },
+    "names": {
+      "designations": [
+        {
+          "name": "derringer",
+          "is": {
+            "variant": "handgun"
+          },
+          "traits": [
+            "double_barrel"
+          ]
+        },
+        {
+          "name": "big_iron",
+          "is": {
+            "variant": "handgun",
+            "feed": "cylinder",
+            "length": "80"
+          }
+        },
+        {
+          "name": "long_ass_gun",
+          "is": {
+            "variant": "handgun",
+            "feed": "barrels|tube|single|box|belt",
+            "length": "80"
+          }
+        },
+        {
+          "name": "pepperbox",
+          "is": {
+            "variant": "handgun",
+            "feed": "barrels"
+          }
+        },
+        {
+          "name": "shot_revolver",
+          "is": {
+            "variant": "handgun",
+            "feed": "cylinder",
+            "finish": "smooth",
+            "gauge": "wide"
+          }
+        },
+        {
+          "name": "shot_pistol",
+          "is": {
+            "variant": "handgun",
+            "finish": "smooth",
+            "gauge": "wide"
+          }
+        },
+        {
+          "name": "magnum_revolver",
+          "is": {
+            "variant": "handgun",
+            "feed": "cylinder",
+            "calibre": "calibre_magnum"
+          }
+        },
+        {
+          "name": "zip_gun",
+          "is": {
+            "variant": "handgun",
+            "feed": "single",
+            "finish": "smooth",
+            "calibre": "calibre_rimfire"
+          }
+        },
+        {
+          "name": "revolver",
+          "is": {
+            "variant": "handgun",
+            "feed": "cylinder"
+          }
+        },
+        {
+          "name": "machine_pistol",
+          "is": {
+            "variant": "handgun"
+          },
+          "traits": [
+            "select_fire"
+          ]
+        },
+        {
+          "name": "hand_cannon",
+          "is": {
+            "variant": "handgun",
+            "calibre": "calibre_magnum"
+          }
+        },
+        {
+          "name": "pistol",
+          "is": {
+            "variant": "handgun"
+          }
+        },
+        {
+          "name": "sawn_off",
+          "is": {
+            "variant": "long_gun",
+            "finish": "smooth",
+            "gauge": "wide",
+            "barrel": "short"
+          },
+          "traits": [
+            "double_barrel"
+          ]
+        },
+        {
+          "name": "coach_gun",
+          "is": {
+            "variant": "long_gun",
+            "finish": "smooth",
+            "gauge": "wide",
+            "action": "break",
+            "barrel": "medium|long"
+          },
+          "traits": [
+            "double_barrel"
+          ]
+        },
+        {
+          "name": "double_shotgun",
+          "is": {
+            "variant": "long_gun",
+            "finish": "smooth",
+            "gauge": "wide"
+          },
+          "traits": [
+            "double_barrel"
+          ]
+        },
+        {
+          "name": "riot_shotgun",
+          "is": {
+            "variant": "long_gun",
+            "finish": "smooth",
+            "gauge": "wide",
+            "action": "pump",
+            "barrel": "short"
+          }
+        },
+        {
+          "name": "pump_shotgun",
+          "is": {
+            "variant": "long_gun",
+            "finish": "smooth",
+            "gauge": "wide",
+            "action": "pump"
+          }
+        },
+        {
+          "name": "punt_gun",
+          "is": {
+            "variant": "long_gun",
+            "finish": "smooth",
+            "gauge": "wide",
+            "barrel": "long",
+            "feed": "single"
+          }
+        },
+        {
+          "name": "combat_shotgun",
+          "is": {
+            "variant": "long_gun",
+            "finish": "smooth",
+            "gauge": "wide",
+            "action": "self_loading|automatic"
+          }
+        },
+        {
+          "name": "lever_shotgun",
+          "is": {
+            "variant": "long_gun",
+            "finish": "smooth",
+            "gauge": "wide",
+            "action": "lever"
+          }
+        },
+        {
+          "name": "shotgun",
+          "is": {
+            "variant": "long_gun",
+            "finish": "smooth",
+            "gauge": "wide"
+          }
+        },
+        {
+          "name": "musket",
+          "is": {
+            "variant": "long_gun",
+            "finish": "smooth"
+          }
+        },
+        {
+          "name": "slug_gun",
+          "is": {
+            "variant": "long_gun",
+            "finish": "rifled",
+            "gauge": "wide"
+          }
+        },
+        {
+          "name": "heavy_machine_gun",
+          "is": {
+            "variant": "machine_gun",
+            "calibre": "calibre_magnum"
+          }
+        },
+        {
+          "name": "squad_automatic_weapon",
+          "is": {
+            "variant": "machine_gun",
+            "calibre": "calibre_intermediate"
+          }
+        },
+        {
+          "name": "general_purpose_machine_gun",
+          "is": {
+            "variant": "machine_gun"
+          },
+          "traits": [
+            "belt_fed"
+          ]
+        },
+        {
+          "name": "gatling_gun",
+          "is": {
+            "variant": "machine_gun",
+            "feed": "barrels"
+          }
+        },
+        {
+          "name": "light_machine_gun",
+          "is": {
+            "variant": "machine_gun"
+          }
+        },
+        {
+          "name": "personal_defense_weapon",
+          "is": {
+            "variant": "long_gun",
+            "calibre": "calibre_pistol",
+            "barrel": "short"
+          },
+          "traits": [
+            "select_fire"
+          ]
+        },
+        {
+          "name": "submachine_gun",
+          "is": {
+            "variant": "long_gun",
+            "calibre": "calibre_rimfire|calibre_pistol"
+          },
+          "traits": [
+            "select_fire"
+          ]
+        },
+        {
+          "name": "assault_rifle",
+          "is": {
+            "variant": "long_gun",
+            "calibre": "calibre_intermediate|calibre_magnum"
+          },
+          "traits": [
+            "select_fire"
+          ]
+        },
+        {
+          "name": "anti_materiel_rifle",
+          "is": {
+            "variant": "long_gun",
+            "calibre": "calibre_magnum",
+            "barrel": "long",
+            "sight": "scope",
+            "feed": "single"
+          }
+        },
+        {
+          "name": "sniper_rifle",
+          "is": {
+            "variant": "long_gun",
+            "barrel": "long",
+            "sight": "scope",
+            "action": "bolt|self_loading"
+          }
+        },
+        {
+          "name": "marksman_rifle",
+          "is": {
+            "variant": "long_gun",
+            "barrel": "medium",
+            "sight": "scope",
+            "action": "bolt|self_loading"
+          }
+        },
+        {
+          "name": "battle_rifle",
+          "is": {
+            "variant": "long_gun",
+            "calibre": "calibre_magnum",
+            "action": "self_loading"
+          }
+        },
+        {
+          "name": "carbine",
+          "is": {
+            "variant": "long_gun",
+            "barrel": "short"
+          }
+        },
+        {
+          "name": "lever_action_rifle",
+          "is": {
+            "variant": "long_gun",
+            "action": "lever"
+          }
+        },
+        {
+          "name": "bolt_action_rifle",
+          "is": {
+            "variant": "long_gun",
+            "action": "bolt"
+          }
+        },
+        {
+          "name": "double_rifle",
+          "is": {
+            "variant": "long_gun",
+            "finish": "rifled",
+            "action": "break"
+          },
+          "traits": [
+            "double_barrel"
+          ]
+        },
+        {
+          "name": "elephant_gun",
+          "is": {
+            "variant": "long_gun",
+            "calibre": "calibre_magnum",
+            "action": "break|bolt"
+          }
+        },
+        {
+          "name": "rifle",
+          "is": {
+            "variant": "long_gun"
+          }
+        }
+      ]
+    },
+    "board": {
+      "layout": {
+        "x": [
+          4,
+          1
+        ],
+        "D": [
+          1,
+          -1
+        ],
+        "S": [
+          3,
+          -1
+        ],
+        "e": [
+          4,
+          -1
+        ],
+        "Q": [
+          0,
+          1
+        ],
+        "M": [
+          1,
+          1
+        ],
+        "N": [
+          2,
+          1
+        ],
+        "a": [
+          3,
+          1
+        ],
+        "c": [
+          0,
+          2
+        ],
+        "V": [
+          1,
+          2
+        ],
+        "H": [
+          2,
+          2
+        ],
+        "Z": [
+          3,
+          2
+        ],
+        "J": [
+          4,
+          2
+        ],
+        "C": [
+          0,
+          -2
+        ],
+        "I": [
+          1,
+          -2
+        ],
+        "L": [
+          2,
+          -2
+        ],
+        "f": [
+          3,
+          -2
+        ],
+        "P": [
+          4,
+          -2
+        ],
+        "d": [
+          5,
+          -2
+        ],
+        "i": [
+          5,
+          1
+        ],
+        "W": [
+          5,
+          2
+        ]
+      },
+      "joins": [
+        [
+          "x",
+          "R"
+        ],
+        [
+          "S",
+          "R"
+        ],
+        [
+          "e",
+          "S"
+        ],
+        [
+          "D",
+          "B"
+        ],
+        [
+          "M",
+          "B"
+        ],
+        [
+          "N",
+          "B"
+        ],
+        [
+          "Q",
+          "B"
+        ],
+        [
+          "a",
+          "B"
+        ],
+        [
+          "c",
+          "B"
+        ],
+        [
+          "V",
+          "B"
+        ],
+        [
+          "H",
+          "B"
+        ],
+        [
+          "Z",
+          "B"
+        ],
+        [
+          "J",
+          "B"
+        ],
+        [
+          "C",
+          "R"
+        ],
+        [
+          "I",
+          "B"
+        ],
+        [
+          "L",
+          "T"
+        ],
+        [
+          "f",
+          "T"
+        ],
+        [
+          "P",
+          "B"
+        ],
+        [
+          "d",
+          "R"
+        ],
+        [
+          "A",
+          "R"
+        ],
+        [
+          "K",
+          "R"
+        ],
+        [
+          "F",
+          "R"
+        ],
+        [
+          "E",
+          "R"
+        ],
+        [
+          "Y",
+          "R"
+        ],
+        [
+          "b",
+          "R"
+        ],
+        [
+          "i",
+          "R"
+        ],
+        [
+          "W",
+          "B"
+        ]
+      ]
+    },
+    "letters": {
+      "R": "receiver",
+      "B": "barrel",
+      "D": "second_barrel",
+      "A": "slide_or_bolt",
+      "K": "slide_or_bolt",
+      "T": "trigger",
+      "G": "grip",
+      "F": "cylinder_or_tube_or_belt_or_box_feed",
+      "E": "cylinder_or_tube_or_belt_or_box_feed",
+      "Y": "cylinder_or_tube_or_belt_or_box_feed",
+      "b": "cylinder_or_tube_or_belt_or_box_feed",
+      "S": "sight",
+      "M": "suppressor",
+      "N": "muzzle_brake",
+      "Q": "eddy_sleeve",
+      "Z": "thermal_sleeve",
+      "C": "counterweight",
+      "I": "bipod",
+      "a": "bayonet",
+      "L": "selector",
+      "P": "resonance",
+      "V": "vent",
+      "H": "shroud",
+      "c": "obturator",
+      "d": "hydraulic_buffer",
+      "e": "lit_reticle",
+      "f": "magnetic_sear",
+      "i": "stock",
+      "W": "foregrip",
+      "g": "thermal_fitting",
+      "h": "fire_control",
+      "x": "spell_core"
+    }
+  }
+}

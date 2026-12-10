@@ -1,0 +1,37 @@
+{
+  "answers": [
+    "crucible_shell",
+    "working_face"
+  ],
+  "item": "feedback:crucible_shell",
+  "cells": 4,
+  "litres": 1.0,
+  "materials": {
+    "main": {
+      "takes": [
+        "@lump",
+        "plate"
+      ],
+      "needs": [
+        "heat_limit>=moderate"
+      ]
+    }
+  },
+  "axes": {
+    "slots": {
+      "min": 2,
+      "max": 8,
+      "unit": "",
+      "default": 2,
+      "step": 1,
+      "scales": true
+    },
+    "wall": {
+      "min": 10,
+      "max": 60,
+      "unit": "mm",
+      "default": 30,
+      "step": 5
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "answers": [
+    "module_blade",
+    "working_face"
+  ],
+  "item": "feedback:module_blade",
+  "cells": 1,
+  "litres": 0.03,
+  "materials": {
+    "body": {
+      "takes": [
+        "ingot",
+        "plate",
+        "rod"
+      ],
+      "needs": [
+        "structural"
+      ],
+      "share": 2
+    },
+    "edge": {
+      "takes": [
+        "plate",
+        "ingot"
+      ],
+      "share": 1,
+      "optional": true
+    }
+  },
+  "axes": {
+    "blade_length": {
+      "min": 20,
+      "max": 60,
+      "unit": "cm",
+      "default": 30,
+      "step": 5,
+      "bands": [
+        {
+          "name": "short_blade",
+          "max": 35
+        },
+        {
+          "name": "long_blade"
+        }
+      ]
+    }
+  },
+  "params": {
+    "module": 11.0,
+    "needs_motor": 1.0
+  }
+}
