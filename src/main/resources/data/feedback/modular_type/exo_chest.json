@@ -5,7 +5,6 @@
       "armour",
       "armour_toughness",
       "pierce_resist",
-      "reactor",
       "seal",
       "durability",
       "slow",
@@ -25,8 +24,7 @@
         "durability",
         "corrosion",
         "fire_conduct",
-        "seal",
-        "reactor"
+        "seal"
       ],
       "L": [
         "armour",
@@ -110,21 +108,20 @@
         ],
         "variants": [
           {
-            "name": "exo_chest_reactor",
-            "cells": 8,
-            "mass": 0.9,
-            "section": 0.8,
+            "name": "exo_chest_slim",
+            "cells": 7,
+            "mass": 0.8,
+            "section": 0.75,
             "params": {
               "pierce": 0.8,
-              "reactor": 1,
               "upgrades": 3
             }
           },
           {
-            "name": "exo_chest_plated",
-            "cells": 11,
-            "mass": 1.3,
-            "section": 1.4,
+            "name": "exo_chest_plate",
+            "cells": 9,
+            "mass": 1.1,
+            "section": 1.2,
             "params": {
               "pierce": 1.2,
               "armour_mult": 1.25,
@@ -132,10 +129,10 @@
             }
           },
           {
-            "name": "exo_chest_angular",
-            "cells": 10,
-            "mass": 1.15,
-            "section": 1.3,
+            "name": "exo_chest_tiered",
+            "cells": 8,
+            "mass": 1.0,
+            "section": 1.15,
             "params": {
               "pierce": 1.4,
               "armour_mult": 1.25,
@@ -143,7 +140,7 @@
             }
           },
           {
-            "name": "exo_chest_harness",
+            "name": "exo_chest_rig",
             "cells": 6,
             "mass": 0.7,
             "section": 0.6,
@@ -153,10 +150,10 @@
             }
           },
           {
-            "name": "exo_chest_hardshell",
-            "cells": 11,
-            "mass": 1.4,
-            "section": 1.2,
+            "name": "exo_chest_shell",
+            "cells": 10,
+            "mass": 1.25,
+            "section": 1.1,
             "params": {
               "pierce": 1.0,
               "seal": 1,
@@ -164,10 +161,10 @@
             }
           },
           {
-            "name": "exo_chest_titan",
-            "cells": 12,
-            "mass": 2.2,
-            "section": 1.7,
+            "name": "exo_chest_slab",
+            "cells": 10,
+            "mass": 1.8,
+            "section": 1.5,
             "params": {
               "pierce": 1.6,
               "armour_mult": 1.5,
@@ -176,7 +173,7 @@
           }
         ],
         "traits": [],
-        "base": "exo_chest_reactor"
+        "base": "exo_chest_slim"
       },
       "axes": {}
     },
@@ -566,72 +563,79 @@
       {
         "name": "exo_chest_stark",
         "is": {
-          "variant": "exo_chest_reactor",
+          "variant": "exo_chest_slim",
+          "exo_bracer": "fitted",
           "module_thruster": "fitted"
         }
       },
       {
         "name": "exo_chest_marine",
         "is": {
-          "variant": "exo_chest_plated",
+          "variant": "exo_chest_plate",
+          "exo_pauldron": "fitted",
+          "exo_belt": "fitted",
           "module_plating": "fitted"
         }
       },
       {
         "name": "exo_chest_mecha",
         "is": {
-          "variant": "exo_chest_angular",
+          "variant": "exo_chest_tiered",
+          "exo_pauldron": "fitted",
+          "exo_bracer": "fitted",
           "module_actuator": "fitted"
         }
       },
       {
         "name": "exo_chest_gapnaut",
         "is": {
-          "variant": "exo_chest_hardshell",
+          "variant": "exo_chest_shell",
+          "neck_ring": "fitted",
           "filter": "fitted"
         }
       },
       {
         "name": "exo_chest_wastelander",
         "is": {
-          "variant": "exo_chest_titan",
+          "variant": "exo_chest_slab",
+          "exo_pauldron": "fitted",
           "module_actuator": "fitted"
         }
       },
       {
-        "name": "exo_chest_reactor",
+        "name": "exo_chest_slim",
         "is": {
-          "variant": "exo_chest_reactor"
+          "variant": "exo_chest_slim"
         }
       },
       {
-        "name": "exo_chest_plated",
+        "name": "exo_chest_plate",
         "is": {
-          "variant": "exo_chest_plated"
+          "variant": "exo_chest_plate"
         }
       },
       {
-        "name": "exo_chest_angular",
+        "name": "exo_chest_tiered",
         "is": {
-          "variant": "exo_chest_angular"
+          "variant": "exo_chest_tiered"
         }
       },
       {
-        "name": "exo_chest_harness",
+        "name": "exo_chest_rig",
         "is": {
-          "variant": "exo_chest_harness"
+          "variant": "exo_chest_rig"
         }
       },
       {
-        "name": "exo_chest_hardshell",
+        "name": "exo_chest_shell",
         "is": {
-          "variant": "exo_chest_hardshell"
+          "variant": "exo_chest_shell"
         }
       },
       {
-        "name": "exo_chest_titan",
+        "name": "exo_chest_slab",
         "is": {
-          "variant": "exo_chest_titan"
+          "variant": "exo_chest_slab"
         }
       }
     ]

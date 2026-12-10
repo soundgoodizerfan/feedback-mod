@@ -19,16 +19,18 @@ A plain armor piece has one upgrade slot. Exosuit frames carry one to four; the 
 
 ## Exosuit frames
 
-Four modular types, **Exo Helm**, **Exo Chest**, **Exo Legs** and **Exo Boots**, are powered frames drawn on the [Blueprint Table](Blueprint_Table.md) like armor and offered only while you hold Robotics Treatise I ([Treatise](Treatise.md)). The drawing takes a **frame** (a Helm, Chest, Legs or Boots Frame, shaped from plate stock) and an **underlayer** lining, which starts as carbon fiber; a frame alone makes no item. The fittings in the table above go on at the Fit tab of the Engineering Table, and each frame variant holds a set number of upgrade slots (in brackets below). An unpowered frame works but is heavy and slow; strength and a battery remove that. Pieces mix freely. The piece takes its name from its frame variant, such as Full Exo Helm, or from a set name (see [Set names](#set-names)).
+Four modular types, **Exo Helm**, **Exo Chest**, **Exo Legs** and **Exo Boots**, are powered frames drawn on the [Blueprint Table](Blueprint_Table.md) like armor and offered only while you hold Robotics Treatise I ([Treatise](Treatise.md)). The drawing takes a **frame** (a Helm, Chest, Legs or Boots Frame, shaped from plate stock) and an **underlayer** lining, which starts as carbon fiber; a frame alone makes no item. Each frame is a **profile** that sets the body's shape, weight, armor and upgrade slots (in brackets below); [addons](#suit-addons) dress it. The fittings in the table above go on at the Fit tab of the Engineering Table. An unpowered frame works but is heavy and slow; strength and a battery remove that. Pieces mix freely. The piece takes its name from its frame variant, such as Full Exo Helm, or from a set name (see [Set names](#set-names)).
 
 | Slot | Frame variants (upgrade slots) | Sealed variants |
 | --- | --- | --- |
 | Helm | Full (2), Half (2), Fishbowl (1), Trapezoid (2) | Full, Fishbowl |
-| Chest | Reactor (3), Plated (1), Angular (2), Harness (4), Hardshell (1), Titan (3) | Hardshell |
-| Legs | Sleek (2), Plated (1), Angular (1), Strut (2), Stomper (1), Titan (2) | none |
-| Boots | Sleek (2), Plated (1), Angular (1), Sealed Boot (1), Talon (1), Titan (1) | Sealed Boot |
+| Chest | Slim (3), Plate (1), Tiered (2), Rig (4), Shell (1), Slab (3) | Shell |
+| Legs | Slim (2), Strut (2), Heavy (1), Slab (2) | none |
+| Boots | Boot (2), Sealed (1), Heavy (1) | Sealed |
 
-Plated and Angular chest, legs and boots variants have a higher armor ceiling. On the helm, **Full** is the base profile: it seals once a view is fitted and carries the **Hidden Eyes** trait, so an enderman does not take your stare as one. **Half** is light and cannot seal. **Fishbowl** is a sealed glass dome with 1 upgrade slot and no deflection. **Trapezoid** is the heaviest and best armored helm, with armor multiplied by 1.5 and no seal; it looks like Fallout-style power armor, with a V brow, goggle lenses, a round respirator, filters, side discs, a lamp and an antenna. Open chest, legs and boots frames such as Harness and Strut are light with less protection. Fishbowl has the best seal.
+On the helm, **Full** is the base profile: it seals once a view is fitted and carries the **Hidden Eyes** trait, so an enderman does not take your stare as one. **Half** is light and cannot seal. **Fishbowl** is a sealed glass dome with 1 upgrade slot and no deflection. **Trapezoid** is the heaviest and best armored helm, with armor multiplied by 1.5 and no seal; it looks like Fallout-style power armor, with a V brow, goggle lenses, a round respirator, filters, side discs, a lamp and an antenna. Fishbowl has the best seal.
+
+The chest, legs and boots share the same pattern. **Slim** chest and legs and the **Boot** are the base profiles, light and lightly armored. The **Plate** chest has a front breastplate and **Tiered** layered shells, each with armor multiplied by 1.25. The **Rig** is an open harness with the most slots and no seal, and the **Shell** is sealed with a box on the back. **Slab** chest and legs and the **Heavy** boot are the heaviest, with armor multiplied by 1.5. **Strut** legs are open and light. **Sealed** boots seal.
 
 ### Set names
 
@@ -36,19 +38,17 @@ A piece that holds a matching part takes its set's name in place of its variant 
 
 | Set | Helm | Chest | Legs | Boots | Part |
 | --- | --- | --- | --- | --- | --- |
-| Marine | Full | Plated | Plated | Plated | Visor view, chin guard, Module Plating |
-| Stark | Full | Reactor | Sleek | Sleek | Eyes view, Module Thruster |
-| Mecha | Full | Angular | Angular | Angular | Faceplate, cheek plates, Module Actuator |
-| Wastelander's | Trapezoid | Titan | Titan | Titan | Module Actuator |
-| Gapnaut's | Fishbowl | Hardshell | none | Sealed Boot | Module Filter |
+| Marine | Full | Plate | Slim | Boot | Visor view, chin guard; pauldron and belt on the chest, greaves on the legs, instep plate on the boots; Module Plating on each |
+| Stark | Full | Slim | Slim | Boot | Eyes view; bracer on the chest, knee servo on the legs, toe cap on the boots; Module Thruster on each |
+| Mecha | Full | Tiered | Slim | Boot | Faceplate, cheek plates; pauldron and bracer on the chest, hip skirt on the legs, toe cap on the boots; Module Actuator on each |
+| Wastelander's | Trapezoid | Slab | Slab | Heavy | Pauldron on the chest, belt on the legs, toe studs on the boots; Module Actuator on each |
+| Gapnaut's | Fishbowl | Shell | none | Sealed | Neck ring and Module Filter on the chest; Module Plating on the boots |
 
 ### Frame traits
 
-- **Reactor** chest: the battery bay also seats a Nether Star, see [The battery](#the-battery).
-- The **Reactor** chest's glowing core is glass tinted by the material of the part in the battery bay; without a battery bay it is plain pale glass.
-- **Stomper** legs and **Sabatons** carry **Trample**: a landing from 3 or more blocks slams every creature within 1.5 blocks, throws a shockwave and halves the fall damage you take. Worn together they land one slam.
+- **Heavy** legs and **Sabatons** carry **Trample**: a landing from 3 or more blocks slams every creature within 1.5 blocks, throws a shockwave and halves the fall damage you take. Worn together they land one slam.
 - **Strut** legs carry **Stride**: you walk 10% faster and step up 0.4 blocks higher while they are worn.
-- **Talon** boots carry **Talons**: the grip of hobnails on ice, with audible claws. Sneaking against a wall in the air holds you there and stops the fall; pushing forward then climbs at about 2.4 blocks a second. A powered suit pays for the hold from its battery; with the suit off or unpowered, holding on wears the claws by 1 point a second.
+- The **Talons** addon, fitted on any boot, carries the grip of hobnails on ice, with audible claws. Sneaking against a wall in the air holds you there and stops the fall; pushing forward then climbs at about 2.4 blocks a second. A powered suit pays for the hold from its battery; with the suit off or unpowered, holding on wears the claws by 1 point a second.
 
 ### Helm view
 
@@ -83,13 +83,13 @@ A helm or chest frame can carry a **filter cartridge** or an **air cylinder**, t
 
 The dark cubes of the suit take the underlayer's color. Exo chests and their undersuit sleeves end at the wrist and leave the hand bare for a [glove](Accessories.md#glove). A worn [bracer](Accessories.md#bracer) with its Curios visibility on hides the chest's vambraces so the bracer shows. Glass parts (the visor, the dome, the eyes) are see-through, in the Blueprint Table preview as well. The helm's glass takes the color of the fitted view's material (glass is pale blue).
 
-An optional **accent** on any of the four frames is a [Trim Plate](Trim_Plate.md). Each pattern has a powered-frame reading. On the Full helm the trim is a faceplate with a different design per pattern, and on the Titan chest, legs and boots it is a paint job on the pauldrons, vambraces and thighs, and a badge on the breastplate.
+An optional **accent** on any of the four frames is a [Trim Plate](Trim_Plate.md). Each pattern has a powered-frame reading. On the Full helm the trim is a faceplate with a different design per pattern, and on the Slab chest, legs and boots it is a paint job on the vambraces and thighs, and a badge on the breastplate. A fitted pauldron takes the chest's trim pattern, and the slab pauldron shows the painted livery.
 
-The Plated frames are drawn as a grey vented helmet with a wide visor and a mouth grille, a bulging chest plate, round shoulder pads, bare arms, a belt, trousers in the plate color with big round knee pads in the accent color, and tall boots with two strap plates on the shin. The arms are not armored; the suit's color shows through there.
+An air cylinder fitted on the chest shows back tanks with hoses.
 
 ### Suit addons
 
-Every exo piece takes optional addon parts at the Blueprint Table, on any frame. An addon is drawn on the worn suit in its own material's color. An addon that repeats a shape the frame variant already draws is not drawn a second time. Most give a small armor share or only add weight; the rest add a fitting's effect (see [Armor](Armor.md#fittings)).
+Every exo piece takes optional addon parts at the Blueprint Table, on any profile. An addon is drawn on the worn suit in its own material's color. An addon that repeats a shape the frame variant already draws is not drawn a second time. Most give a small armor share or only add weight; the rest add a fitting's effect (see [Armor](Armor.md#fittings)).
 
 Six addons are shaped parts, made at the part bench from plate, sheet or ingot stock:
 
@@ -114,18 +114,17 @@ The crest's height band (low, mid, tall) picks the crest's look; a taller crest 
 | Chest | Bracer, spine plate | A small armor share. |
 | Chest | Neck ring | Works as a collar. |
 | Chest, legs | Conduit (wire with good electrical conduction), belt | Weight only. |
-| Legs | Knee servo, greaves | Work as a poleyn: a more competent metal raises durability. |
+| Legs | Knee servo | Works as a poleyn: a more competent metal raises durability. |
+| Legs | Greaves | Work as a poleyn: a more competent metal raises durability, and they add a little armor. |
 | Legs | Hip skirt, shin guard | A small armor share. |
 | Boots | Toe cap, sole plate, instep plate | A small armor share. |
-| Boots | Talons | The grip, slip resistance and wall climb of the Talon boots' [Talons](#frame-traits). |
+| Boots | Talons | The grip, slip resistance and wall climb described under [Frame traits](#frame-traits). |
 | Boots | Toe studs | Work as hobnails: a higher-friction metal adds knockback resistance. |
 | Boots | Ankle strap (strong material) | Weight only. |
 
 ## The battery
 
 Open the **Suit diagnostic** screen (key `J`) and use **Fit battery** or **Take battery** to seat or remove a [Battery](Battery.md) from your inventory. The diagnostic shows each piece, the charge, the draw, the suit's mass, each module's loss and the condition. Without a battery, or with it flat, the suit is dead weight and the plate is plain armor.
-
-The Reactor chest's bay also seats a **Nether Star**, a **Fuel Rod** or a **Thorium Fuel Rod**: the screen's Fit button puts one in, and Take returns the battery first, then the fuel. Seated fuel burns whenever the suit is worn: it trickles charge into the bay battery and heats the suit, with no off switch. A star is spent after about ten hours of wear and leaves the bay empty. A rod lasts about 6.7 hours of wear and becomes a Spent Fuel Rod, which gives no power. A seated rod is [radioactive](Radiation.md) to the wearer. A heat plate or a coolant loop carries the heat off; a sealed suit sheds it more slowly.
 
 Charge the battery by taking the suit's battery out and seating it in a [Charger](Charger.md), or by standing in a [Charging Gantry](Charger.md#charging-gantry) with the suit on.
 
@@ -216,7 +215,7 @@ A **Module Gun Mount** holds one gun whole in its mounted-gun slot, and needs a 
 | Back | chestplate | handgun, long gun, squirt frame |
 | Arm | chestplate | handgun, long gun, machine gun, squirt frame, lance frame |
 | Shoulder | chestplate | any gun |
-| Chest | reactor chest only | electric handgun |
+| Chest | chestplate | electric handgun |
 | Hip | leggings | handgun |
 | Palm | [glove](Accessories.md#glove) | electric handgun |
 
@@ -261,7 +260,7 @@ A module in an upgrade slot shows on the worn suit in the color of its casing. A
 | Mask | chest | emitter studs, lit while Thermal mask is on |
 | Dispenser | chest | vial housing on the left chest |
 | Winch | chest | drum on the right hip front and a fairlead on the right shoulder |
-| Gun Mount | chest, legs | hardware by kind with the mounted gun drawn on it: back rails, right forearm hardpoint, right shoulder turret, reactor aperture lens, right hip holster |
+| Gun Mount | chest, legs | hardware by kind with the mounted gun drawn on it: back rails, right forearm hardpoint, right shoulder turret, chest aperture lens, right hip holster |
 
 ### Parts of the pieces
 

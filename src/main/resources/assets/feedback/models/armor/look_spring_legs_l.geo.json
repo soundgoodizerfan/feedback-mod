@@ -20,7 +20,7 @@
        "origin": [
         0.4,
         5.1,
-        2.6
+        2.62
        ],
        "size": [
         2.5,
@@ -28,8 +28,8 @@
         1.25
        ],
        "uv": [
-        80,
-        76
+        104,
+        79
        ],
        "surface": "metal",
        "hand": "x_look_spring_legs_r_0",
@@ -52,8 +52,8 @@
         1.25
        ],
        "uv": [
-        86,
-        76
+        110,
+        79
        ],
        "surface": "metal",
        "hand": "x_look_spring_legs_r_1",
@@ -76,8 +76,8 @@
         1.25
        ],
        "uv": [
-        92,
-        76
+        116,
+        79
        ],
        "surface": "metal",
        "hand": "x_look_spring_legs_r_2",

@@ -32,6 +32,7 @@
         0
        ],
        "tone": 1.1,
+       "accent": "rim",
        "surface": "plate",
        "hand": "x_exo_titan_pauldron_r_0",
        "texels": [
@@ -52,8 +53,8 @@
         1.25
        ],
        "uv": [
-        114,
-        76
+        12,
+        81
        ],
        "tone": 1.1,
        "accent": "all",
@@ -91,6 +92,7 @@
         0
        ],
        "tone": 1.1,
+       "accent": "rim",
        "surface": "plate",
        "hand": "x_exo_titan_pauldron_r_0",
        "mirror": true,
@@ -112,8 +114,8 @@
         1.25
        ],
        "uv": [
-        114,
-        76
+        12,
+        81
        ],
        "tone": 1.1,
        "accent": "all",

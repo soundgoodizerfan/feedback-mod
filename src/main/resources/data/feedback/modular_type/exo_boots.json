@@ -101,39 +101,17 @@
         ],
         "variants": [
           {
-            "name": "exo_boots_sleek",
-            "cells": 5,
-            "mass": 0.8,
-            "section": 0.8,
+            "name": "exo_boots_boot",
+            "cells": 4,
+            "mass": 0.7,
+            "section": 0.7,
             "params": {
               "pierce": 0.8,
               "upgrades": 2
             }
           },
           {
-            "name": "exo_boots_plated",
-            "cells": 6,
-            "mass": 1.2,
-            "section": 1.2,
-            "params": {
-              "pierce": 1.1,
-              "armour_mult": 1.25,
-              "upgrades": 1
-            }
-          },
-          {
-            "name": "exo_boots_angular",
-            "cells": 6,
-            "mass": 1.1,
-            "section": 1.2,
-            "params": {
-              "pierce": 1.2,
-              "armour_mult": 1.25,
-              "upgrades": 1
-            }
-          },
-          {
-            "name": "exo_boots_sealed_boot",
+            "name": "exo_boots_sealed",
             "cells": 7,
             "mass": 1.3,
             "section": 1.2,
@@ -144,26 +122,10 @@
             }
           },
           {
-            "name": "exo_boots_talon",
-            "cells": 5,
-            "mass": 0.7,
-            "section": 0.7,
-            "trait": "talons",
-            "params": {
-              "pierce": 0.6,
-              "slip_friction": 0.9,
-              "grip_mult": 0.3,
-              "visibility_mult": 1.15,
-              "climb": 0.12,
-              "wear": 1,
-              "upgrades": 1
-            }
-          },
-          {
-            "name": "exo_boots_titan",
-            "cells": 8,
-            "mass": 1.7,
-            "section": 1.5,
+            "name": "exo_boots_heavy",
+            "cells": 7,
+            "mass": 1.6,
+            "section": 1.4,
             "params": {
               "pierce": 1.3,
               "armour_mult": 1.5,
@@ -171,7 +133,7 @@
             }
           }
         ],
-        "base": "exo_boots_sleek",
+        "base": "exo_boots_boot",
         "traits": []
       },
       "axes": {}
@@ -532,72 +494,58 @@
       {
         "name": "exo_boots_stark",
         "is": {
-          "variant": "exo_boots_sleek",
+          "variant": "exo_boots_boot",
+          "exo_toe_cap": "fitted",
           "module_thruster": "fitted"
         }
       },
       {
         "name": "exo_boots_marine",
         "is": {
-          "variant": "exo_boots_plated",
+          "variant": "exo_boots_boot",
+          "instep_plate": "fitted",
           "module_plating": "fitted"
         }
       },
       {
         "name": "exo_boots_mecha",
         "is": {
-          "variant": "exo_boots_angular",
+          "variant": "exo_boots_boot",
+          "exo_toe_cap": "fitted",
           "module_actuator": "fitted"
         }
       },
       {
         "name": "exo_boots_gapnaut",
         "is": {
-          "variant": "exo_boots_sealed_boot",
-          "filter": "fitted"
+          "variant": "exo_boots_sealed",
+          "module_plating": "fitted"
         }
       },
       {
         "name": "exo_boots_wastelander",
         "is": {
-          "variant": "exo_boots_titan",
+          "variant": "exo_boots_heavy",
+          "toe_studs": "fitted",
           "module_actuator": "fitted"
         }
       },
       {
-        "name": "exo_boots_sleek",
+        "name": "exo_boots_boot",
         "is": {
-          "variant": "exo_boots_sleek"
+          "variant": "exo_boots_boot"
         }
       },
       {
-        "name": "exo_boots_plated",
+        "name": "exo_boots_sealed",
         "is": {
-          "variant": "exo_boots_plated"
+          "variant": "exo_boots_sealed"
         }
       },
       {
-        "name": "exo_boots_angular",
+        "name": "exo_boots_heavy",
         "is": {
-          "variant": "exo_boots_angular"
-        }
-      },
-      {
-        "name": "exo_boots_sealed_boot",
-        "is": {
-          "variant": "exo_boots_sealed_boot"
-        }
-      },
-      {
-        "name": "exo_boots_talon",
-        "is": {
-          "variant": "exo_boots_talon"
-        }
-      },
-      {
-        "name": "exo_boots_titan",
-        "is": {
-          "variant": "exo_boots_titan"
+          "variant": "exo_boots_heavy"
         }
       }
     ]

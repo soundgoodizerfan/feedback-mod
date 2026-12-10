@@ -486,6 +486,13 @@ public final class GearModels {
             plain.forEach((c, names) -> draw(names, true, pose, buffer, light, overlay, c));
             glowing.forEach((c, names) -> draw(names, true, pose, buffer, net.minecraft.client.renderer.LightTexture.FULL_BRIGHT, overlay, c));
             source.endBatch(type);
+            // A trimmed look (a pauldron) takes the piece's trim over it: the looks sheet's accent overlay in the trim's pattern and colour.
+            List<String> trimmed = accent == 0 ? List.of() : looks.keySet().stream().filter(GearGeo::trimmed).toList();
+            if (!trimmed.isEmpty()) {
+                var trim = net.minecraft.client.renderer.RenderType.armorCutoutNoCull(GearGeo.accent(GearGeo.LOOKS, pattern));
+                draw(trimmed, true, pose, source.getBuffer(trim), light, overlay, accent);
+                source.endBatch(trim);
+            }
         }
 
         /** Draws the named extras, with or without vanilla's own cubes on the parts the slot shows. */

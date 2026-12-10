@@ -1,0 +1,50 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.exo_suit_legs_slab_l",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "left_leg",
+     "pivot": [
+      1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.64,
+        -0.14,
+        -2.54
+       ],
+       "size": [
+        5.08,
+        12.58,
+        5.08
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "tone": 0.85,
+       "surface": "suit",
+       "hand": "x_exo_suit_legs_slab_r_0",
+       "mirror": true,
+       "grow": 0.04,
+       "texels": [
+        4,
+        10,
+        4
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

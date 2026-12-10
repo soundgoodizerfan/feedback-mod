@@ -32,6 +32,7 @@
         0
        ],
        "tone": 1.1,
+       "accent": "rim",
        "surface": "plate",
        "hand": "x_exo_plated_pauldron_r_0",
        "texels": [
@@ -90,6 +91,7 @@
         0
        ],
        "tone": 1.1,
+       "accent": "rim",
        "surface": "plate",
        "hand": "x_exo_plated_pauldron_r_0",
        "mirror": true,

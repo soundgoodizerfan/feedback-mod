@@ -1,0 +1,49 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.feedback.exo_suit_chest_shell",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4.575,
+        11.55,
+        -2.7
+       ],
+       "size": [
+        9.15,
+        12.9,
+        5.4
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "tone": 0.9,
+       "surface": "suit",
+       "hand": "x_exo_suit_chest_shell_0",
+       "grow": 0.2,
+       "texels": [
+        7,
+        10,
+        4
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

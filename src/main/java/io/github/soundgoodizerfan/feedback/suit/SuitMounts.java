@@ -132,7 +132,6 @@ public final class SuitMounts {
         List<Mount> out = new ArrayList<>();
         ItemStack[] pieces = {p.getItemBySlot(EquipmentSlot.HEAD), p.getItemBySlot(EquipmentSlot.CHEST), p.getItemBySlot(EquipmentSlot.LEGS),
                 p.getItemBySlot(EquipmentSlot.FEET), glove(p)};
-        boolean reactor = ExoSuit.fig(pieces[SuitModules.CHEST], io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig.REACTOR) > 0f;
         for (int k = 0; k < pieces.length; k++) {
             ItemStack piece = pieces[k];
             ModularDesign d = piece.isEmpty() ? null : ModularStacks.design(piece);
@@ -160,7 +159,7 @@ public final class SuitMounts {
                     else if (mr.name().equals("mounted_gun"))
                         gun = mp.sub();
                 }
-                if (kind == 0 || gun.isEmpty() || pieceOf(kind) != k || kind == 4 && !reactor)
+                if (kind == 0 || gun.isEmpty() || pieceOf(kind) != k)
                     continue;
                 out.add(new Mount(piece, i, kind, k, slot.sub(), gun));
             }

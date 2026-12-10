@@ -139,12 +139,9 @@ public final class ExoSuit {
                 int f = mech > 0 ? SuitModules.function(mech, k) : 0;
                 if (f <= 0)
                     continue;
-                // a mount works only on the piece its kind sits on, and the chest mount only on a reactor chest
-                if (mech == SuitModules.MOUNT) {
-                    int kind = Math.round(fig(s, Fig.xtr(i)));
-                    if (SuitMounts.pieceOf(kind) != k || kind == 4 && fig(chest, Fig.REACTOR) <= 0f)
-                        continue;
-                }
+                // a mount works only on the piece its kind sits on
+                if (mech == SuitModules.MOUNT && SuitMounts.pieceOf(Math.round(fig(s, Fig.xtr(i)))) != k)
+                    continue;
                 if (mod == null)
                     mod = new float[SuitModules.SLOTS];
                 SuitModules.add(mod, f, fig(s, Fig.pow(i)), fig(s, Fig.arg(i)), Math.round(fig(s, Fig.sup(i))), fig(s, Fig.xtr(i)));
@@ -227,13 +224,13 @@ public final class ExoSuit {
         seat(chest, battery, star(chest));
     }
 
-    /** Whether {@code stack} is something a reactor chest's bay burns: a Nether star, or a fission fuel rod. */
+    /** Whether {@code stack} is something the star bay (a chest with a {@code reactor} figure; none until the nuclear core) burns: a Nether star, or a fission fuel rod. */
     public static boolean fuel(ItemStack stack) {
         return stack.is(Items.NETHER_STAR) || stack.is(io.github.soundgoodizerfan.feedback.registry.FItems.FUEL_ROD.get())
                 || stack.is(io.github.soundgoodizerfan.feedback.registry.FItems.THORIUM_FUEL_ROD.get());
     }
 
-    /** The fuel seated in a reactor chest's bay (a Nether star, a fuel rod, or the spent rod one leaves), or empty. Like the star seat block, a star is never consumed. */
+    /** The fuel seated in the star bay (a Nether star, a fuel rod, or the spent rod one leaves), or empty. Like the star seat block, a star is never consumed. */
     public static ItemStack star(ItemStack chest) {
         ItemContainerContents c = chest.get(DataComponents.CONTAINER);
         if (c == null)

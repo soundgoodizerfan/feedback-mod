@@ -26,7 +26,7 @@ public final class SuitTuning {
     public static final float REACTOR_EU = 0.15f, REACTOR_HEAT = 0.1f;
     /** Invented. Ticks a seated star burns while the suit runs before it is spent: ten hours (roadmap 6.8, "decays very slowly"). */
     public static final int STAR_LIFE_TICKS = 720_000;
-    /** Invented. Ticks a fuel rod seated in a reactor chest burns while the suit runs before it turns into a spent rod (a rod has a life of its own, shorter than a star's). */
+    /** Invented. Ticks a fuel rod seated in the star bay burns while the suit runs before it turns into a spent rod (a rod has a life of its own, shorter than a star's). */
     public static final int ROD_LIFE_TICKS = 480_000;
     /** Invented. Eu a tick the talon wall hold draws from a powered suit's battery. */
     public static final float TALON_HOLD_DRAW = 0.05f;
