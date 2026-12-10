@@ -82,9 +82,15 @@ public final class BuildNames {
                 ModularDesign held = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(p.sub());
                 ModularType heldType = held == null ? null : ModularTypes.known(held.type());
                 if (heldType != null)
-                    for (ModularDesign.Part a : held.parts())
-                        if (heldType.roles().get(a.role()) != null)
-                            facts.put(heldType.roles().get(a.role()).name(), FITTED);
+                    for (ModularDesign.Part a : held.parts()) {
+                        ModularType.Role ar = heldType.roles().get(a.role());
+                        if (ar == null)
+                            continue;
+                        facts.put(ar.name(), FITTED);
+                        // A held gun mount is named by its kind too (shoulder_mount, hip_mount), as a view is by its shape.
+                        if (ar.name().equals("module_mount"))
+                            facts.put("mount", a.variant().isEmpty() ? ar.part().map(ModularType.Shaping::base).orElse("") : a.variant());
+                    }
             }
             // A pulse gun's seat is named by its variant, its power tier by the band of its tier axis.
             if (r != null && r.name().equals(ElectricGunSpec.SEAT)) {

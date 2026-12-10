@@ -509,11 +509,13 @@
   "school": "robotics:1",
   "names": {
     "designations": [
-      {"name": "exo_helm_stark", "is": {"variant": "exo_helm_full", "view": "eyes", "module_thruster": "fitted"}},
+      {"name": "exo_helm_mecha", "is": {"variant": "exo_helm_full", "exo_faceplate": "fitted", "cheek_plates": "fitted", "module_optic": "fitted", "module_program": "fitted"}},
+      {"name": "exo_helm_stark", "is": {"variant": "exo_helm_full", "view": "eyes", "module_optic": "fitted", "module_program": "fitted"}},
       {"name": "exo_helm_marine", "is": {"variant": "exo_helm_full", "view": "visor", "chin_guard": "fitted", "module_plating": "fitted"}},
-      {"name": "exo_helm_mecha", "is": {"variant": "exo_helm_full", "exo_faceplate": "fitted", "cheek_plates": "fitted", "module_actuator": "fitted"}},
-      {"name": "exo_helm_gapnaut", "is": {"variant": "exo_helm_fishbowl", "filter": "fitted"}},
-      {"name": "exo_helm_wastelander", "is": {"variant": "exo_helm_trapezoid", "module_actuator": "fitted"}},
+      {"name": "exo_helm_bounty", "is": {"variant": "exo_helm_full", "view": "t_visor", "module_optic": "fitted"}},
+      {"name": "exo_helm_stalker", "is": {"variant": "exo_helm_half", "view": "eyes", "module_optic": "fitted"}},
+      {"name": "exo_helm_gapnaut", "is": {"variant": "exo_helm_fishbowl", "filter": "fitted", "module_optic": "fitted"}},
+      {"name": "exo_helm_wastelander", "is": {"variant": "exo_helm_trapezoid", "module_optic": "fitted", "filter": "fitted"}},
       {"name": "exo_helm_full", "is": {"variant": "exo_helm_full"}},
       {"name": "exo_helm_half", "is": {"variant": "exo_helm_half"}},
       {"name": "exo_helm_fishbowl", "is": {"variant": "exo_helm_fishbowl"}},

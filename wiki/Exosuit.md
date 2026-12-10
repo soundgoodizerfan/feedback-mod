@@ -34,15 +34,17 @@ The chest, legs and boots share the same pattern. **Slim** chest and legs and th
 
 ### Set names
 
-A piece that holds a matching part takes its set's name in place of its variant name. The Gapnaut's set has no legs name: legs keep their variant name.
+A piece that holds a matching profile and parts takes its set's name in place of its variant name. A set that lacks a slot leaves that piece with its variant name. Modules count when held in an upgrade slot; a mount is a gun mount module of the named kind.
 
-| Set | Helm | Chest | Legs | Boots | Part |
-| --- | --- | --- | --- | --- | --- |
-| Marine | Full | Plate | Slim | Boot | Visor view, chin guard; pauldron and belt on the chest, greaves on the legs, instep plate on the boots; Module Plating on each |
-| Stark | Full | Slim | Slim | Boot | Eyes view; bracer on the chest, knee servo on the legs, toe cap on the boots; Module Thruster on each |
-| Mecha | Full | Tiered | Slim | Boot | Faceplate, cheek plates; pauldron and bracer on the chest, hip skirt on the legs, toe cap on the boots; Module Actuator on each |
-| Wastelander's | Trapezoid | Slab | Slab | Heavy | Pauldron on the chest, belt on the legs, toe studs on the boots; Module Actuator on each |
-| Gapnaut's | Fishbowl | Shell | none | Sealed | Neck ring and Module Filter on the chest; Module Plating on the boots |
+| Set | Helm | Chest | Legs | Boots |
+| --- | --- | --- | --- | --- |
+| Stark | Full; Eyes view, Module Optic, Module Program Host | Slim; bracer, Module Thruster, any mount | Slim; knee servo, Module Actuator, Module Thruster | Boot; toe cap, Module Thruster, Module Spring |
+| Marine | Full; Visor view, chin guard, Module Plating | Plate; pauldron, belt, Module Plating | Slim; greaves, Module Plating | Boot; instep plate, Module Plating |
+| Mecha | Full; faceplate, cheek plates, Module Optic, Module Program Host | Tiered; pauldron, bracer, Module Actuator | Slim; hip skirt, Module Actuator | Boot; toe cap, Module Actuator |
+| Gapnaut's | Fishbowl; Module Filter, Module Optic | Shell; Module Filter, Module Heat Pump, Module Dispenser, heat plate | Strut; heat plate, conduit | Sealed; Module Coil, Module Tread |
+| Wastelander's | Trapezoid; Module Optic, Module Filter | Slab; pauldron, Module Dispenser, Module Plating | Slab; Module Actuator, Module Plating | Heavy; Module Tread, Module Spring |
+| Bounty Hunter's | Full; T Visor view, Module Optic | Plate; pauldron, Module Thruster, Module Winch, any mount | Slim; hip mount, Module Thruster | none |
+| Stalker's | Half; Eyes view, Module Optic | Rig; cloak mask, shoulder mount | none | Boot; talons, toe studs |
 
 ### Frame traits
 

@@ -496,7 +496,16 @@
         "is": {
           "variant": "exo_boots_boot",
           "exo_toe_cap": "fitted",
-          "module_thruster": "fitted"
+          "module_thruster": "fitted",
+          "module_spring": "fitted"
+        }
+      },
+      {
+        "name": "exo_boots_stalker",
+        "is": {
+          "variant": "exo_boots_boot",
+          "talons": "fitted",
+          "toe_studs": "fitted"
         }
       },
       {
@@ -519,15 +528,16 @@
         "name": "exo_boots_gapnaut",
         "is": {
           "variant": "exo_boots_sealed",
-          "module_plating": "fitted"
+          "module_coil": "fitted",
+          "module_tread": "fitted"
         }
       },
       {
         "name": "exo_boots_wastelander",
         "is": {
           "variant": "exo_boots_heavy",
-          "toe_studs": "fitted",
-          "module_actuator": "fitted"
+          "module_tread": "fitted",
+          "module_spring": "fitted"
         }
       },
       {

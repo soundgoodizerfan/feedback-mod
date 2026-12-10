@@ -462,7 +462,24 @@
         "is": {
           "variant": "exo_legs_slim",
           "knee_servo": "fitted",
+          "module_actuator": "fitted",
           "module_thruster": "fitted"
+        }
+      },
+      {
+        "name": "exo_legs_bounty",
+        "is": {
+          "variant": "exo_legs_slim",
+          "mount": "hip_mount",
+          "module_thruster": "fitted"
+        }
+      },
+      {
+        "name": "exo_legs_gapnaut",
+        "is": {
+          "variant": "exo_legs_strut",
+          "module_thermal": "fitted",
+          "conduit": "fitted"
         }
       },
       {
@@ -485,8 +502,8 @@
         "name": "exo_legs_wastelander",
         "is": {
           "variant": "exo_legs_slab",
-          "exo_belt": "fitted",
-          "module_actuator": "fitted"
+          "module_actuator": "fitted",
+          "module_plating": "fitted"
         }
       },
       {
