@@ -28,8 +28,8 @@
         1.25
        ],
        "uv": [
-        104,
-        47
+        22,
+        53
        ],
        "tone": 0.9,
        "surface": "metal",
@@ -53,8 +53,8 @@
         2.5
        ],
        "uv": [
-        72,
-        67
+        96,
+        68
        ],
        "surface": "metal",
        "hand": "x_look_actuator_legs_r_1",

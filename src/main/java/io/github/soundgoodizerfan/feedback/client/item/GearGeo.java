@@ -131,6 +131,13 @@ public final class GearGeo {
         return glass.contains(extra);
     }
 
+    private static java.util.Set<String> trimmed = java.util.Set.of();
+
+    /** Whether a worn look takes the piece's trim over it (a pauldron addon: user 2026-12-09), from the looks sheet's accent overlay. */
+    static boolean trimmed(String look) {
+        return trimmed.contains(look);
+    }
+
     /** The extras a slot's plate variant wears ("default" when the variant has no line of its own). */
     static List<String> wears(String slot, String variant) {
         var table = slots.get(slot);
@@ -416,6 +423,7 @@ public final class GearGeo {
             }
         stretches = List.copyOf(s);
         glass = json.has("glass") ? java.util.Set.copyOf(names(json.get("glass"))) : java.util.Set.of();
+        trimmed = json.has("trimmed") ? java.util.Set.copyOf(names(json.get("trimmed"))) : java.util.Set.of();
     }
 
     private static List<String> names(JsonElement array) {

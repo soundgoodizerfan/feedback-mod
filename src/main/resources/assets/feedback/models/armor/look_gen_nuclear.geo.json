@@ -28,8 +28,8 @@
         2.5
        ],
        "uv": [
-        100,
-        23
+        0,
+        32
        ],
        "tone": 0.9,
        "surface": "plate",
@@ -52,8 +52,8 @@
         1.25
        ],
        "uv": [
-        62,
-        71
+        84,
+        72
        ],
        "surface": "glass",
        "hand": "x_look_gen_nuclear_1",
