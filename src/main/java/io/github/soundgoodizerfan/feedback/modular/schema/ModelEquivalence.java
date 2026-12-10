@@ -282,6 +282,6 @@ public final class ModelEquivalence {
         // an old part with no variant is its role's base shape; a part two types share may list another type's base first
         String variant = !p.variant().isEmpty() ? p.variant() : role.variant(p).map(ModularType.Variant::name)
                 .orElse(part.variants().stream().findFirst().map(GearPart.Variant::name).orElse(""));
-        return new GearBuild.Fill(pid, variant, materials, p.form(), made ? 1 : p.count(), axes, p.built(), p.flaw());
+        return new GearBuild.Fill(pid, variant, materials, p.form(), made ? 1 : p.count(), axes, p.measures().work(), p.flaw());
     }
 }
