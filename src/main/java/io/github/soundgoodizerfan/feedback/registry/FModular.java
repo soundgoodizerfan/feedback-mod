@@ -31,18 +31,25 @@ public final class FModular {
     public static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS =
             DeferredRegister.create(Registries.RECIPE_SERIALIZER, Feedback.MOD_ID);
 
-    /** What the item was put together as -- parts and edge, nothing derived. */
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<ModularDesign>> DESIGN =
-            COMPONENTS.register("modular_design", () -> DataComponentType.<ModularDesign>builder()
-                    .persistent(ModularDesign.CODEC)
-                    .networkSynchronized(ModularDesign.STREAM_CODEC)
+    /** What the item was put together as: its type and the part in each socket, nothing derived. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.modular.schema.GearBuild>> BUILD =
+            COMPONENTS.register("gear_build", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.modular.schema.GearBuild>builder()
+                    .persistent(io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.CODEC)
+                    .networkSynchronized(io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.STREAM_CODEC)
                     .build());
 
-    /** The other drafts pinned beside a blueprint's own design when it was printed (at most {@code BlueprintTableMenu.MAX_VARIANTS}); the Blueprint Table puts them back as pins. */
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<java.util.List<ModularDesign>>> VARIANTS =
-            COMPONENTS.register("blueprint_variants", () -> DataComponentType.<java.util.List<ModularDesign>>builder()
-                    .persistent(ModularDesign.CODEC.listOf())
-                    .networkSynchronized(ModularDesign.STREAM_CODEC.apply(net.minecraft.network.codec.ByteBufCodecs.list()))
+    /** What a part item is: one fill, its part, materials, shape and what was done to it. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill>> FILL =
+            COMPONENTS.register("gear_fill", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill>builder()
+                    .persistent(io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill.CODEC)
+                    .networkSynchronized(io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill.STREAM_CODEC)
+                    .build());
+
+    /** The other drafts pinned beside a blueprint's own build when it was printed (at most {@code BlueprintTableMenu.MAX_VARIANTS}); the Blueprint Table puts them back as pins. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<java.util.List<io.github.soundgoodizerfan.feedback.modular.schema.GearBuild>>> VARIANTS =
+            COMPONENTS.register("blueprint_variants", () -> DataComponentType.<java.util.List<io.github.soundgoodizerfan.feedback.modular.schema.GearBuild>>builder()
+                    .persistent(io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.CODEC.listOf())
+                    .networkSynchronized(io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.STREAM_CODEC.apply(net.minecraft.network.codec.ByteBufCodecs.list()))
                     .build());
 
     /** A blueprint's title and designer; an item made to a blueprint carries it too (see {@code BlueprintCredit}). */

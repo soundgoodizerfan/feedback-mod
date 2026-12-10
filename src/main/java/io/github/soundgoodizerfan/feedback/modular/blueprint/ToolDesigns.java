@@ -640,7 +640,7 @@ public final class ToolDesigns {
         Optional<ModularFigures> f = safeBake(d, type, materials);
         if (f.isEmpty())
             return null;
-        StringBuilder sb = new StringBuilder(f.get().values().toString());
+        StringBuilder sb = new StringBuilder(new java.util.TreeMap<>(f.get().stats()).toString());
         // what a trait does on top of the figures (a stock's kick cut, a bipod's spread cut) lives in the modifiers, not the figures
         sb.append('|');
         try {
