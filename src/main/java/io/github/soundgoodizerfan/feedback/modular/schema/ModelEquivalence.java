@@ -32,14 +32,23 @@ public final class ModelEquivalence {
     private static final Map<ResourceLocation, ResourceLocation> MERGED = Map.of(
             ResourceLocation.parse("feedback:electric_gun_barrel"), ResourceLocation.parse("feedback:gun_barrel"));
 
-    /** Differences the new model makes on purpose, by type path and old role name: listed once as KNOWN, not counted against it. */
-    private static final Map<String, String> KNOWN = Map.of(
-            "electric_gun barrel", "one barrel for both guns; the pulse gun's length axis (default 0.4 m, scaling) gave way to the powder gun's",
-            "chestplate accent", "one trim of 0.006 l; the chest and leg pieces had 0.008",
-            "leggings accent", "one trim of 0.006 l; the chest and leg pieces had 0.008",
-            "exo_chest accent", "one trim of 0.006 l; the chest and leg pieces had 0.008",
-            "exo_legs accent", "one trim of 0.006 l; the chest and leg pieces had 0.008",
-            "cowl cowl_accent", "one trim of 0.006 l; the cowl's had 0.004");
+    /**
+     * Differences the new model makes on purpose, by type path and old role name (every figure) or by those and a figure: listed once
+     * as KNOWN, not counted against it.
+     */
+    private static final Map<String, String> KNOWN = Map.ofEntries(
+            Map.entry("gun receiver param.max_cells", "one receiver for both guns: the pulse gun's cell and heat params ride on it, unread by the powder gun"),
+            Map.entry("gun receiver param.heat_mult", "one receiver for both guns: the pulse gun's cell and heat params ride on it, unread by the powder gun"),
+            Map.entry("flintlock receiver param.max_cells", "one receiver for both guns: the pulse gun's cell and heat params ride on it, unread by the powder gun"),
+            Map.entry("flintlock receiver param.heat_mult", "one receiver for both guns: the pulse gun's cell and heat params ride on it, unread by the powder gun"),
+            Map.entry("electric_gun receiver param.first_shot_spread", "one receiver for both guns: the machine-gun receiver brings open_bolt (and the handgun off_hand) to the pulse gun too; decide at its port"),
+            Map.entry("launcher barrel param.length", "the launcher barrel's barrel_length axis is the shared length axis now"),
+            Map.entry("electric_gun barrel", "one barrel for both guns; the pulse gun's length axis (default 0.4 m, scaling) gave way to the powder gun's"),
+            Map.entry("chestplate accent", "one trim of 0.006 l; the chest and leg pieces had 0.008"),
+            Map.entry("leggings accent", "one trim of 0.006 l; the chest and leg pieces had 0.008"),
+            Map.entry("exo_chest accent", "one trim of 0.006 l; the chest and leg pieces had 0.008"),
+            Map.entry("exo_legs accent", "one trim of 0.006 l; the chest and leg pieces had 0.008"),
+            Map.entry("cowl cowl_accent", "one trim of 0.006 l; the cowl's had 0.004"));
 
     /** Relative difference past which two figures disagree. */
     private static final float TOLERANCE = 1e-4f;
@@ -51,6 +60,7 @@ public final class ModelEquivalence {
         List<String> out = new ArrayList<>();
         Set<String> said = new LinkedHashSet<>();
         int checked = 0, failed = 0, refused = 0;
+        Map<String, Integer> byFigure = new java.util.TreeMap<>();
         ModularBake.drawing(true);
         try {
             for (ResourceLocation id : types.keySet().stream().sorted().toList()) {
@@ -76,21 +86,29 @@ public final class ModelEquivalence {
                             ModularType.Role role = viewed.roles().get(p.role());
                             if (role == null || role.component() || !p.sub().isEmpty())
                                 continue;
-                            String why = mass(id, role, p, nt, data, mats);
-                            if (why == REFUSED) {
+                            List<String> wrong = compare(id, role, p, nt, data, mats);
+                            if (wrong == null) {
                                 refused++;
                                 continue;
                             }
                             checked++;
                             String where = id.getPath() + " " + role.name();
-                            if (why != null && KNOWN.containsKey(where)) {
-                                if (said.add(where))
-                                    out.add("KNOWN " + where + ": " + KNOWN.get(where));
-                            } else if (why != null) {
-                                failed++;
-                                if (said.add(id.getPath() + " " + role.name() + " " + why.substring(0, why.indexOf(':'))))
-                                    out.add("FAIL " + id.getPath() + " " + role.name() + " " + why);
+                            boolean bad = false;
+                            for (String why : wrong) {
+                                String figure = why.substring(0, why.indexOf(' '));
+                                String known = KNOWN.containsKey(where) ? where : where + " " + figure;
+                                if (KNOWN.containsKey(known)) {
+                                    if (said.add(known))
+                                        out.add("KNOWN " + known + ": " + KNOWN.get(known));
+                                    continue;
+                                }
+                                byFigure.merge(figure, 1, Integer::sum);
+                                bad = true;
+                                if (said.add(where + " " + why.substring(0, why.indexOf(':'))))
+                                    out.add("FAIL " + where + " " + why);
                             }
+                            if (bad)
+                                failed++;
                         }
                     }
                 }
@@ -98,31 +116,44 @@ public final class ModelEquivalence {
         } finally {
             ModularBake.drawing(false);
         }
-        out.add("mass: " + checked + " parts weighed, " + failed + " disagree; " + refused + " in a variant the new socket refuses");
+        out.add(checked + " parts compared, " + failed + " disagree outside the KNOWN lines " + byFigure + "; " + refused + " in a variant the new socket refuses");
         return out;
     }
 
-    /** What {@link #mass} says of a part in a variant its new socket does not take: the new model would not build it. */
-    private static final String REFUSED = "refused";
-
-    /** Null when both bakes weigh {@code p} alike; else what the new part was and the two masses. */
-    private static String mass(ResourceLocation id, ModularType.Role role, ModularDesign.Part p, GearType nt, GearData data,
-                               Map<ResourceLocation, Material> mats) {
+    /**
+     * Each figure of the part's shape on which the two bakes disagree, as {@code "<figure> <part>/<variant>: ..., old x new y"}; empty
+     * when they agree; null when the part is in a variant its new socket refuses (the new model would not build it).
+     */
+    private static List<String> compare(ResourceLocation id, ModularType.Role role, ModularDesign.Part p, GearType nt, GearData data,
+                                        Map<ResourceLocation, Material> mats) {
         ResourceLocation pid = partId(id, role, p, data);
         GearPart part = data.parts().get(pid);
         if (part == null)
-            return pid.getPath() + ": no new part";
+            return List.of("part " + pid.getPath() + ": no new part");
         String socket = socket(nt, role, pid, data);
         GearType.Socket s = socket == null ? null : nt.sockets().get(socket);
         GearBuild.Fill fill = fill(role, p, pid, part);
         if (s != null && !s.variants().isEmpty() && !s.variants().contains(fill.variant()))
-            return REFUSED;
-        float old = ModularBake.partMass(role, p, mats);
-        float now = GearBake.mass(fill, s, data, mats);
-        if (Math.abs(old - now) <= TOLERANCE * Math.max(1f, Math.abs(old)))
             return null;
-        return pid.getPath() + "/" + (p.variant().isEmpty() ? "-" : p.variant()) + ": " + p.material() + " " + p.form() + " x" + p.count()
-                + " in " + socket + ", old " + old + " new " + now;
+        GearBake.View v = GearBake.View.of(fill, data);
+        Map<String, float[]> figures = new LinkedHashMap<>();
+        figures.put("mass", new float[]{ModularBake.partMass(role, p, mats), v.mass(s, mats)});
+        figures.put("reach", new float[]{role.reach(p), v.reach()});
+        figures.put("centre", new float[]{role.centre(p), v.centre()});
+        figures.put("section", new float[]{role.section(p), v.section()});
+        figures.put("strike", new float[]{role.strike(p), v.strike()});
+        Set<String> params = new java.util.TreeSet<>(part.params().keySet());
+        params.addAll(v.axes().keySet());
+        v.variant().ifPresent(x -> params.addAll(x.params().keySet()));
+        for (String n : params)
+            figures.put("param." + n, new float[]{role.paramOf(p, n, 1f), v.param(n, 1f)});
+        List<String> wrong = new ArrayList<>();
+        figures.forEach((name, f) -> {
+            if (Math.abs(f[0] - f[1]) > TOLERANCE * Math.max(1f, Math.abs(f[0])))
+                wrong.add(name + " " + pid.getPath() + "/" + (p.variant().isEmpty() ? "-" : p.variant()) + ": " + p.material() + " " + p.form()
+                        + " x" + p.count() + " in " + socket + ", old " + f[0] + " new " + f[1]);
+        });
+        return wrong;
     }
 
     /** The new part an old one is: a head's kind, a shaped part's item, else the raw stock part named after the role (and type, on a clash). */
