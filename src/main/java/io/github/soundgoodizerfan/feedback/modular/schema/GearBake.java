@@ -65,6 +65,11 @@ public final class GearBake {
             return volume() * density(part, fill, table) * formShare(socket, fill.form()) * number(shape, "mass", 1f) * fill.built();
         }
 
+        /** Its size in stock cells: its variant's, else its own. */
+        public float cells() {
+            return variant.map(GearPart.Variant::cells).filter(c -> c > 0f).orElse(part.cells());
+        }
+
         /** Litres: cells (its variant's, else its own) times litres per cell, times what its scaling axes make of it, times count. */
         public float volume() {
             float cells = variant.map(GearPart.Variant::cells).filter(c -> c > 0f).orElse(part.cells());

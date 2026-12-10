@@ -41,10 +41,12 @@ public final class ModelEquivalence {
             Map.entry("gun receiver param.heat_mult", "one receiver for both guns: the pulse gun's cell and heat params ride on it, unread by the powder gun"),
             Map.entry("flintlock receiver param.max_cells", "one receiver for both guns: the pulse gun's cell and heat params ride on it, unread by the powder gun"),
             Map.entry("flintlock receiver param.heat_mult", "one receiver for both guns: the pulse gun's cell and heat params ride on it, unread by the powder gun"),
-            Map.entry("electric_gun receiver param.first_shot_spread", "one receiver for both guns: the machine-gun receiver brings open_bolt (and the handgun off_hand) to the pulse gun too; decide at its port"),
+            Map.entry("electric_gun receiver param.first_shot_spread", "one receiver for both guns: the machine-gun receiver brings open_bolt (and the handgun off_hand) to the pulse gun too; ruled yes 2026-12-10"),
             Map.entry("gun lit_reticle mass", "the gun-line review gave the reticle a fixed iron frame, a quarter of it"),
             Map.entry("electric_gun lit_reticle mass", "the gun-line review gave the reticle a fixed iron frame, a quarter of it"),
-            Map.entry("electric_gun sight param.draw_eu", "one sight for both guns: its rangefinder and laser draw power on the pulse gun too; decide at its port"),
+            Map.entry("electric_gun sight param.draw_eu", "one sight for both guns: its rangefinder and laser draw power on the pulse gun too; ruled yes 2026-12-10"),
+            Map.entry("exo_boots breath_floor", "the old bake read the respirator by role letter F in any armour: the boots' F part wrote a stray breath floor no boot reads"),
+            Map.entry("exo_legs breath_floor", "the old bake read the respirator by role letter F in any armour: the legs' F part wrote a stray breath floor no leg piece reads"),
             Map.entry("launcher barrel param.length", "the launcher barrel's barrel_length axis is the shared length axis now"),
             Map.entry("electric_gun barrel", "one barrel for both guns; the pulse gun's length axis (default 0.4 m, scaling) gave way to the powder gun's"),
             Map.entry("chestplate accent", "one trim of 0.006 l; the chest and leg pieces had 0.008"),
@@ -54,7 +56,7 @@ public final class ModelEquivalence {
             Map.entry("cowl cowl_accent", "one trim of 0.006 l; the cowl's had 0.004"));
 
     /** The behaviours whose whole bake is ported: every figure of their builds is compared too. */
-    private static final Set<String> BEHAVIOURS = Set.of("swung", "shears");
+    private static final Set<String> BEHAVIOURS = Set.of("swung", "shears", "armour");
 
     /** Relative difference past which two figures disagree. */
     private static final float TOLERANCE = 1e-4f;
@@ -96,6 +98,11 @@ public final class ModelEquivalence {
                             for (String why : wrongs == null ? List.<String>of() : wrongs) {
                                 String figure = why.substring(0, why.indexOf(' '));
                                 String known = KNOWN.containsKey(id.getPath() + " " + figure) ? id.getPath() + " " + figure : null;
+                                // a part known to weigh otherwise moves the build's mass and what mass alone sets
+                                if (known == null && (figure.equals("mass") || figure.equals("slow")))
+                                    for (ModularDesign.Part p : d.parts())
+                                        if (KNOWN.containsKey(id.getPath() + " " + viewed.roles().get(p.role()).name()))
+                                            known = id.getPath() + " " + viewed.roles().get(p.role()).name();
                                 if (known != null) {
                                     if (said.add(known))
                                         out.add("KNOWN " + known + ": " + KNOWN.get(known));
@@ -201,10 +208,15 @@ public final class ModelEquivalence {
             GearType.Socket s = nt.sockets().get(socket);
             if (!s.variants().isEmpty() && !s.variants().contains(fill.variant()))
                 return null;
-            sockets.computeIfAbsent(socket, k -> new ArrayList<>()).add(fill);
+            // the old design counts a made part in pattern cells: two one-cell sets of studs are two parts in a socket
+            GearBake.View fv = GearBake.View.of(fill, data);
+            int n = role.striker() || role.part().isPresent() ? Math.max(1, Math.round(p.count() / Math.max(1f, (float) Math.ceil(fv.cells())))) : 1;
+            for (int i = 0; i < n; i++)
+                sockets.computeIfAbsent(socket, k -> new ArrayList<>()).add(fill);
         }
         Optional<io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures> old = ModularBake.bake(d, type, mats, 0);
-        Map<String, Float> now = GearSwung.bake(new GearBuild(id, sockets), data, mats, 0, d.edge());
+        GearBuild nb = new GearBuild(id, sockets);
+        Map<String, Float> now = nt.behaviour().equals("armour") ? GearWorn.bake(nb, data, mats, 0) : GearSwung.bake(nb, data, mats, 0, d.edge());
         if (old.isEmpty())
             return now.isEmpty() ? List.of() : List.of("bakes old nothing new " + now.size() + " figures");
         String what = d.parts().stream().map(p -> viewed.roles().get(p.role()).name() + "=" + p.material().getPath()
