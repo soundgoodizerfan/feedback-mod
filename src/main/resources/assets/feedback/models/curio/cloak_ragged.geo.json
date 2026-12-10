@@ -5,7 +5,7 @@
    "description": {
     "identifier": "geometry.feedback.cloak_ragged",
     "texture_width": 64,
-    "texture_height": 128
+    "texture_height": 256
    },
    "bones": [
     {
@@ -28,8 +28,8 @@
         1
        ],
        "uv": [
-        4,
-        102
+        0,
+        157
        ],
        "texels": [
         10,
@@ -49,8 +49,8 @@
         5
        ],
        "uv": [
-        14,
-        84
+        42,
+        125
        ],
        "texels": [
         2,
@@ -70,8 +70,8 @@
         0
        ],
        "uv": [
-        26,
-        102
+        22,
+        157
        ],
        "texels": [
         2,
@@ -91,8 +91,8 @@
         5
        ],
        "uv": [
-        28,
-        84
+        0,
+        131
        ],
        "texels": [
         2,
@@ -112,8 +112,8 @@
         0
        ],
        "uv": [
-        30,
-        102
+        26,
+        157
        ],
        "texels": [
         2,
@@ -145,7 +145,7 @@
        ],
        "uv": [
         26,
-        18
+        36
        ],
        "texels": [
         12,

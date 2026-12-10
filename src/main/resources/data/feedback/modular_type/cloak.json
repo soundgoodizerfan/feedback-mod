@@ -35,6 +35,11 @@
         "slow",
         "magic.capacity",
         "magic.flow"
+      ],
+      "H": [
+        "mass",
+        "heat_kept",
+        "slow"
       ]
     }
   },
@@ -245,6 +250,24 @@
           }
         ]
       }
+    },
+    "H": {
+      "name": "cloak_hood",
+      "forms": [
+        "@fabric",
+        "@skin",
+        "@mat",
+        "@cord"
+      ],
+      "traits": [
+        "woven"
+      ],
+      "litres": 0.06,
+      "layer": 4,
+      "trait": "cowl",
+      "params": {
+        "visibility_mult": 0.9
+      }
     }
   },
   "patterns": [
@@ -255,18 +278,42 @@
     [
       "C",
       "K",
+      "H"
+    ],
+    [
+      "C",
+      "K",
       "L"
     ],
     [
       "C",
       "K",
+      "L",
+      "H"
+    ],
+    [
+      "C",
+      "K",
       "A"
+    ],
+    [
+      "C",
+      "K",
+      "A",
+      "H"
     ],
     [
       "C",
       "K",
       "L",
       "A"
+    ],
+    [
+      "C",
+      "K",
+      "L",
+      "A",
+      "H"
     ]
   ],
   "defaults": {

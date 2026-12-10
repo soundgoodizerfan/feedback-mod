@@ -5,7 +5,7 @@
    "description": {
     "identifier": "geometry.feedback.cloak_clasp",
     "texture_width": 64,
-    "texture_height": 128
+    "texture_height": 256
    },
    "bones": [
     {
@@ -28,8 +28,8 @@
         1
        ],
        "uv": [
-        28,
-        96
+        24,
+        151
        ],
        "texels": [
         2,
@@ -49,8 +49,8 @@
         1
        ],
        "uv": [
-        34,
-        96
+        30,
+        151
        ],
        "texels": [
         2,
@@ -71,7 +71,7 @@
        ],
        "uv": [
         30,
-        106
+        157
        ],
        "texels": [
         4,

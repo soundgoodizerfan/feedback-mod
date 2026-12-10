@@ -5,7 +5,7 @@
    "description": {
     "identifier": "geometry.feedback.cloak_lining_full",
     "texture_width": 64,
-    "texture_height": 128
+    "texture_height": 256
    },
    "bones": [
     {
@@ -39,7 +39,7 @@
        ],
        "uv": [
         0,
-        35
+        53
        ],
        "texels": [
         14,

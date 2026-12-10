@@ -5,7 +5,7 @@
    "description": {
     "identifier": "geometry.feedback.cloak_split",
     "texture_width": 64,
-    "texture_height": 128
+    "texture_height": 256
    },
    "bones": [
     {
@@ -28,8 +28,8 @@
         1
        ],
        "uv": [
-        38,
-        100
+        34,
+        155
        ],
        "texels": [
         10,
@@ -49,8 +49,8 @@
         5
        ],
        "uv": [
-        42,
-        78
+        14,
+        125
        ],
        "texels": [
         2,
@@ -70,8 +70,8 @@
         0
        ],
        "uv": [
-        60,
-        100
+        56,
+        155
        ],
        "texels": [
         2,
@@ -91,8 +91,8 @@
         5
        ],
        "uv": [
-        0,
-        84
+        28,
+        125
        ],
        "texels": [
         2,
@@ -112,8 +112,8 @@
         0
        ],
        "uv": [
-        0,
-        102
+        60,
+        155
        ],
        "texels": [
         2,
@@ -145,7 +145,7 @@
        ],
        "uv": [
         0,
-        18
+        36
        ],
        "texels": [
         12,

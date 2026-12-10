@@ -25,6 +25,12 @@ public final class CurioTuning {
     public static final float CLOAK_HEAT = 0.25f, CLOAK_LINING = 0.15f, CLOAK_HEAT_MAX = 0.4f;
     /** Cloak: share of fall damage the widest, longest cloak takes off, and the share of walking speed its length and mass may cost. */
     public static final float CLOAK_FALL = 0.2f, CLOAK_LONG_SLOW = 0.04f, CLOAK_SLOW_PER_MU = 0.01f, CLOAK_SLOW_MAX = 0.1f;
+    /** Cloak hood addon: heat and cold share a perfectly insulating hood keeps off, on top of the cloak's. */
+    public static final float CLOAK_HOOD = 0.04f;
+    /** Cowl: heat and cold share a perfectly insulating hood of the default depth keeps off; the lining's share on top; the most. */
+    public static final float COWL_HEAT = 0.1f, COWL_LINING = 0.06f, COWL_HEAT_MAX = 0.18f;
+    /** Overgarment: heat and cold share a perfectly insulating tabard of the default length keeps off; the lining's share; the most; the walking speed its length may cost. */
+    public static final float OVERGARMENT_HEAT = 0.1f, OVERGARMENT_LINING = 0.08f, OVERGARMENT_HEAT_MAX = 0.2f, OVERGARMENT_LONG_SLOW = 0.015f;
 
     /** Scarf: heat and cold share a perfect insulator of the default length keeps off; fume share the closest weave cuts; breath it costs. */
     public static final float SCARF_HEAT = 0.12f, SCARF_FUME = 0.3f, SCARF_DRAG = 0.04f;

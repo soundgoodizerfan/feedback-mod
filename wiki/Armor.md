@@ -15,7 +15,7 @@ Shape the plate at the bench for its stock: the [Smithing Table](Smithing_Table.
 
 Four variant shapes cost a different amount: a tailed helmet 6, a brigandine 7, a breastplate 9 and sabatons 6.
 
-Two helmet plates are cloth-style head covers, the **Pointed Hat Form** (a [Wizard Hat](Designations.md#armor)) and the **Hood Form** (a Hood). Both cost 5 stock, and both are lighter and thinner than a round shell, the hood more so in weight.
+The **Pointed Hat Form** is a cloth-style head cover (a [Wizard Hat](Designations.md#armor)). It costs 5 stock and is lighter and thinner than a round shell.
 
 Stock is ingots, plates, leather, gems or chain, all the same material; the [cloth shapes](#cloth-shapes) take soft stock only. A metal with a hot-working window (steel) has to be hot to shape, as under any hammer.
 
@@ -27,8 +27,8 @@ These plates take only soft, fibrous stock: cloth, wool, carpets and other mats,
 
 | Piece | Cloth shapes |
 | --- | --- |
-| **Helmet** | Pointed hat, Hood |
-| **Chestplate** | Robe, Mantle, Tabard |
+| **Helmet** | Pointed hat |
+| **Chestplate** | Robe |
 | **Leggings** | Quilted, Sash trousers, Long skirt |
 | **Boots** | Wrapped, Folded boot |
 
@@ -46,9 +46,8 @@ Each plate shape looks different when worn, in the color of the plate. The last 
 | Tailed | sallet with a peak and a stepped neck guard | standard |
 | Pointed-face | bascinet with a snout | slightly heavy, thick |
 | Pointed hat | wide brim, buckled band and bent pointed crown | light, thin |
-| Hood | deep hood with lapels and a peak | light, thin |
 
-A helmet with an open face opening shows no visor or snout, and a round helmet's brim drops. On a hood, a closed face opening lets the brow hang lower and an open one makes it thinner. A pointed hat or hood is drawn as its cloth shape alone, without a helmet shell, visor or studs.
+A helmet with an open face opening shows no visor or snout, and a round helmet's brim drops. A pointed hat is drawn as its cloth shape alone, without a helmet shell, visor or studs.
 
 ### Chestplates
 
@@ -62,8 +61,6 @@ A helmet with an open face opening shows no visor or snout, and a round helmet's
 | Lamellar | shoulder boards, a belt and tassets | slightly thin |
 | Segmented | lames on the shoulders and waist | heavy, thick |
 | Robe | long open coat with deep cuffs, a collar, a sash and a split skirt | light, thin |
-| Mantle | belted tunic under a caped shoulder mantle | light, thin |
-| Tabard | sleeves under hanging front and back panels, with a sash | the lightest of these, thin |
 
 ### Leggings
 
@@ -128,9 +125,9 @@ An accent is a [Trim Plate](Trim_Plate.md) on a helmet, chestplate, leggings or 
 
 ## Axes, aiming and names
 
-Each plate has **axes**: continuous measures you aim at the bench before you make it. A chestplate has **width** and **torso length**, a helmet **face opening** (not on the pointed hat), **crown height** and, on the hood only, **neck** (4 to 20 cm, aimed at 8), leggings **length** and **width**, boots **shaft height** and **sole thickness** (Plain boots and Sandals; a thicker sole is drawn taller). The axes also shape the piece you wear: crown height, the hood's neck (its back, sides and hem lengthen from a short collar to a deep cowl), chest width, torso length and leggings width and length change its size, a closed face opening shows a tall visor with an eye slit and a nose bar, and a boot shaft longer than the **ankle** band shows a cuff. Pick the plate's shape in the fan, then use the strip that appears (minus and plus, or drag the plate preview) to set each axis, and click the shape again to make it. More material means more cover and more weight, and more stock. How well the work goes sets how close the made part is to what you aimed at: a little over or under by chance, and a poor forging misses by more.
+Each plate has **axes**: continuous measures you aim at the bench before you make it. A chestplate has **width** and **torso length**, a helmet **face opening** (not on the pointed hat), **crown height**, leggings **length** and **width**, boots **shaft height** and **sole thickness** (Plain boots and Sandals; a thicker sole is drawn taller). The axes also shape the piece you wear: crown height, chest width, torso length and leggings width and length change its size, a closed face opening shows a tall visor with an eye slit and a nose bar, and a boot shaft longer than the **ankle** band shows a cuff. Pick the plate's shape in the fan, then use the strip that appears (minus and plus, or drag the plate preview) to set each axis, and click the shape again to make it. More material means more cover and more weight, and more stock. How well the work goes sets how close the made part is to what you aimed at: a little over or under by chance, and a poor forging misses by more.
 
-A word for the range an axis sits in (narrow, wide, short, long, closed, open, thin, thick...) is a **band**. Some bands carry a trait: a long torso is cramped to crouch in, a tall crown is a lever for blows to the head, long leggings tire a sprint and drag in water, a high boot shaft keeps water and powder snow out, a thick sole cuts fall damage, a closed face is a closed visor and an open one sees well. On a hood, the **hood** neck band makes mobs judge the wearer 0.9 as visible, and the **cowl** band 0.75 and also costs 3% movement speed; the collar band has no trait.
+A word for the range an axis sits in (narrow, wide, short, long, closed, open, thin, thick...) is a **band**. Some bands carry a trait: a long torso is cramped to crouch in, a tall crown is a lever for blows to the head, long leggings tire a sprint and drag in water, a high boot shaft keeps water and powder snow out, a thick sole cuts fall damage, a closed face is a closed visor and an open one sees well.
 
 ### Names
 

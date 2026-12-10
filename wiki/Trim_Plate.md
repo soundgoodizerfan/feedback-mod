@@ -35,7 +35,7 @@ The standard shape is a plain band. The 18 pattern shapes are named after the va
 
 - **Armor:** helmet, chestplate, leggings and boots.
 - **Exosuit:** exo helm, exo chest, exo legs and exo boots.
-- **Curios:** amulet, back ornament, back plate, bangle, bracer, charm, circlet, cloak, glove, head ornament, mask, pendant, quiver, scarf, spectacles and waist belt. Rings take no trim.
+- **Curios:** amulet, back ornament, back plate, bangle, bracer, charm, circlet, cloak, cowl, glove, head ornament, mask, overgarment, pendant, quiver, scarf, spectacles and waist belt. Rings take no trim.
 
 ## How it looks
 
