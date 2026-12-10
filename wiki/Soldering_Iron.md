@@ -20,7 +20,7 @@ Go too fast and a pad stays **dull**: a cold joint. Linger and it goes **dark**:
 
 ## Reworking a circuit
 
-A finished [Basic Electronic Circuit](Basic_Electronic_Circuit.md) remembers the board it was soldered from, so a part can be lifted back out with a [Wick](#wick). A pasted board with parts mounted can be reworked the same way, lifting parts out of paste that has not set.
+A finished [Electronic Circuit](Electronic_Circuit.md) remembers the board it was soldered from, so a part can be lifted back out with a [Wick](#wick). A pasted board with parts mounted can be reworked the same way, lifting parts out of paste that has not set.
 
 1. Hold the iron in one hand and the circuit (or the pasted board) in the other, with a wick anywhere in your pack, and **right-click**. The soldering screen opens in lifting mode. Without a wick the iron does nothing.
 2. **Hold and drag along the pads** as when soldering. Pads held in the good window melt their joints and soak into the wick.

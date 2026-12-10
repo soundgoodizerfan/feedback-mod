@@ -52,7 +52,7 @@ The drawer is a **30 Su** load.
 
 ## Circuit
 
-A [circuit](Basic_Electronic_Circuit.md) is optional; the drawer works without one. **Right-click the drawer with a circuit** to seat it. Taking it out with an empty hand gives the die first, then the circuit. A quiet circuit lowers the chance that a fast draw snaps the wire; a noisy one helps little. The drawer has no heater, so a tube in the circuit runs cold.
+A [circuit](Electronic_Circuit.md) is optional; the drawer works without one. **Right-click the drawer with a circuit** to seat it. Taking it out with an empty hand gives the die first, then the circuit. A quiet circuit lowers the chance that a fast draw snaps the wire; a noisy one helps little. The drawer has no heater, so a tube in the circuit runs cold.
 
 ## Wear
 

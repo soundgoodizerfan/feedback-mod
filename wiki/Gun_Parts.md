@@ -181,7 +181,7 @@ Add a fitting to a finished gun on the [Fit tab](Engineering_Table.md#fit-tab) o
 
 ### Fire control
 
-A finished, live [circuit](Basic_Electronic_Circuit.md) clipped onto the receiver is a **fire control** fitting. It is optional.
+A finished, live [circuit](Electronic_Circuit.md) clipped onto the receiver is a **fire control** fitting. It is optional.
 
 - **Spread.** A quiet circuit tightens the group by up to 45%; a noisy one tightens it less, and a dead circuit not at all.
 - **The range card.** While the gun is held, a card on the [HUD](Guns.md#the-hud) shows **Range**, **Lead** and **Drop** to what the crosshair is on, in meters, or *No target in range*. Lead is how far ahead of a moving target to aim and drop how far below the line of sight the shot falls; neither counts drag. A noisy circuit gives coarser figures.

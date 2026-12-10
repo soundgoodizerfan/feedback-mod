@@ -48,7 +48,7 @@ A shell with no fuse bursts on its first hit.
 
 ## Fuse control
 
-A finished, live [circuit](Basic_Electronic_Circuit.md) clipped onto the launcher is its **fuse control**. Without one the round keeps the fuse it was pressed with. With one, **sneak and tap the Gun option key** (**V**) to step what fuses the round, shown on the HUD as *Fuse*:
+A finished, live [circuit](Electronic_Circuit.md) clipped onto the launcher is its **fuse control**. Without one the round keeps the fuse it was pressed with. With one, **sneak and tap the Gun option key** (**V**) to step what fuses the round, shown on the HUD as *Fuse*:
 
 - **round**: the round's own fuse.
 - **proximity**: the round bursts when a body or block comes near its path. The sensing radius widens with the circuit's gain and wavers with its noise.

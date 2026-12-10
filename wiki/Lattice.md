@@ -1,6 +1,6 @@
 # Lattice
 
-A mesh in an insulating frame. Soldered to a [circuit](Basic_Electronic_Circuit.md) as an element, it gives a host extra program variables, lets it learn repeated readings, and gives a [robot's brain](Robots.md#remembered-places) places to remember.
+A mesh in an insulating frame. Soldered to a [circuit](Electronic_Circuit.md) as an element, it gives a host extra program variables, lets it learn repeated readings, and gives a [robot's brain](Robots.md#remembered-places) places to remember.
 
 ## Crafting
 
@@ -15,7 +15,7 @@ Drawing and assembling a lattice take Electrical Treatise III: Circuits ([Treati
 feedback:lattice
 ```
 
-Then solder the Lattice to a [Trace Board](Trace_Board.md) as one of its parts, as in [Making one](Basic_Electronic_Circuit.md#making-one). It counts as one of the board's four parts and adds a little noise of its own.
+Then solder the Lattice to a [Trace Board](Trace_Board.md) as one of its parts, as in [Making one](Electronic_Circuit.md#making-one). It counts as one of the board's four parts and adds a little noise of its own.
 
 ## What it gives the circuit
 

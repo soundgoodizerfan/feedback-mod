@@ -30,8 +30,7 @@ Every reading has a limit, shown in the last column. Sorted by what they measure
 | [Photocell](Light_Meter.md#photocell) | Light, coarsely | 3 levels |
 | [Photomultiplier](Light_Meter.md#photomultiplier) | Light, finely | 0.1 level |
 | [Hydrometer](#hydrometer) | Charge of a battery | 5% steps |
-| [Oscilloscope](#oscilloscope) | Current in a cable over time, on a screen | 0.25 A steps, 10 samples a second, pegs above 4 A |
-| [Phosphor Screen](Phosphor_Screen.md) | Shows the Oscilloscope's signal | Four brightness levels |
+| [Oscilloscope](#oscilloscope) | Current in a cable over time, drawn on its own screen | 0.25 A steps, 10 samples a second, pegs above 4 A |
 | [Component Tester](#component-tester) | Response and condition of a placed electronic part | 5% steps |
 | [Dosimeter](#dosimeter) | Radiation dose your body has taken | Nearest 10 Ru s |
 | [Flux Meter](#flux-meter) | Neutron flux of a reactor core | 5% steps |
@@ -46,7 +45,7 @@ Every reading has a limit, shown in the last column. Sorted by what they measure
 | [Mass Probe](#mass-probe) | Metal the Electrolytic Cell plates onto it | Depends on the cut: 0.009 to 0.09 Qu |
 | [Flight Sensor](#flight-sensor) | Altitude, airspeed, pitch, roll, vertical speed and air density of a vehicle | Nearest block, 0.5 block/s, 2 degrees; forces 0.5 Fu, mass 10 Mu |
 
-The [Phosphor Screen](Phosphor_Screen.md) is a block with its own sealing and burn-in rules and has its own page. The [Instrument Bag](#instrument-bag) holds instruments in one slot. Instruments that send a Controller a share or a yes/no are listed on [Sensors](Sensors.md).
+The [Phosphor Screen](Phosphor_Screen.md) is a crafting part with its own sealing rules and has its own page. The [Instrument Bag](#instrument-bag) holds instruments in one slot. Instruments that send a Controller a share or a yes/no are listed on [Sensors](Sensors.md).
 
 ## Mounting an instrument
 
@@ -354,15 +353,13 @@ feedback:hydrometer
 
 ## Oscilloscope
 
-Watches the current in a cable and shows it on a [Phosphor Screen](Phosphor_Screen.md).
+Watches the current in a cable and draws it as a trace on its own screen.
 
 ```recipe
 feedback:oscilloscope
 ```
 
-Put it **against a cable** and **against a screen**. It reads the cable without joining the line. Every tenth of a second it samples the cable and drives the screen to match (four levels). **Right-click** it to see the last 32 samples as a row of bars, to the nearest 0.25 A. The same 32 samples are drawn on the glass of a lit screen (see [Phosphor Screen](Phosphor_Screen.md#the-trace)).
-
-Above 4 A the trace sits pegged at the top. A pegged screen is also at full brightness, which is what [burns it in](Phosphor_Screen.md#overrun).
+Put it **against a cable**. It reads the cable without joining the line. Every tenth of a second it samples the cable and draws the last 32 samples as a green trace on its screen, oldest at the left, the older ones fainter. **Right-click** it to see the last 32 samples as a row of bars, to the nearest 0.25 A. Above 4 A the trace sits pegged at the top.
 
 ## Component Tester
 
@@ -380,7 +377,7 @@ feedback:component_tester
 
 **Right-click in the air with a [Trace Board](Trace_Board.md) in your other hand** to read its traces, substrate and joints.
 
-**Right-click in the air with a [circuit](Basic_Electronic_Circuit.md) in your other hand** to read its figures: speed, noise, joints, and where it has them **gain** (a tube), **stability**, **channels** and **bandwidth** (a [Resonator](Resonator.md)), and **memory**, **adaptation** and whether it holds (a [Lattice](Lattice.md)).
+**Right-click in the air with a [circuit](Electronic_Circuit.md) in your other hand** to read its figures: speed, noise, joints, and where it has them **gain** (a tube), **stability**, **channels** and **bandwidth** (a [Resonator](Resonator.md)), and **memory**, **adaptation** and whether it holds (a [Lattice](Lattice.md)).
 
 ## Dosimeter
 
@@ -536,7 +533,7 @@ The [Computer](Electric_Controller.md#built-in-apps)'s **Diagram** app shows the
 
 ## Fitting a circuit
 
-The Thermometer, Pressure Gauge, Electroscope, Galvanometer, [Light Meter](Light_Meter.md), Dosimeter, Geiger Counter, Survey Meter, Flux Meter, Pyrometer and Component Tester can carry a circuit. Fit a live [Basic Electronic Circuit](Basic_Electronic_Circuit.md) to the instrument in a crafting grid: the instrument comes out carrying the circuit and reads in finer steps than the usual figure in the table. A quiet circuit takes the step down to about half; a noisy one, such as a cold joint, helps little; a dead one cannot be fitted. A fitted instrument still reads in steps. Its tooltip says how fine it reads, and its signature on readings says it is circuit-fitted.
+The Thermometer, Pressure Gauge, Electroscope, Galvanometer, [Light Meter](Light_Meter.md), Dosimeter, Geiger Counter, Survey Meter, Flux Meter, Pyrometer and Component Tester can carry a circuit. Fit a live [Electronic Circuit](Electronic_Circuit.md) to the instrument in a crafting grid: the instrument comes out carrying the circuit and reads in finer steps than the usual figure in the table. A quiet circuit takes the step down to about half; a noisy one, such as a cold joint, helps little; a dead one cannot be fitted. A fitted instrument still reads in steps. Its tooltip says how fine it reads, and its signature on readings says it is circuit-fitted.
 
 ## Instrument Bag
 
