@@ -136,6 +136,10 @@ final class WeaponUses {
             out.add(word("file.cut", cut, new String[] {"coarse", "medium", "fine"}[cut]));
             out.add(word("file.finish", marks < 0f ? 1 : 0, marks < 0f ? "polishes" : "marks"));
         }
+        // a drill bites as hard as the arm bears on it, scaled by its flute
+        ToolAbilities.Face drill = ToolAbilities.face(d, plan, "drill_tip");
+        if (drill != null)
+            out.add(fixed("drill.feed", io.github.soundgoodizerfan.feedback.core.FTuning.HAND_DRILL_ST.value() * drill.param("bite", 1f), "%.1f St"));
         ToolAbilities.Face bit = ToolAbilities.face(d, plan, "driver_bit");
         if (bit != null) {
             String best = "none";

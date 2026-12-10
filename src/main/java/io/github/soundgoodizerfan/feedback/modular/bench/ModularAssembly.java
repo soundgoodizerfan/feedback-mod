@@ -410,7 +410,7 @@ public final class ModularAssembly {
         }
         for (Map.Entry<ResourceLocation, GearPart> p : data.parts().entrySet()) {
             GearPart gp = p.getValue();
-            if (gp.stockFills().isEmpty() || !socket.wants().answeredBy(gp) || !gp.stockFills().get().forms().contains(what.form()))
+            if (gp.stockFills().isEmpty() || !socket.wants().answeredBy(gp) || !ModularType.fits(gp.stockFills().get().forms(), what.form()))
                 continue;
             GearPart.Material main = gp.materials().values().iterator().next();
             if (!ModularType.fits(main.takes(), what.form()) && !main.takes().isEmpty() || !MaterialNeeds.hasAll(what.material(), main.needs()))

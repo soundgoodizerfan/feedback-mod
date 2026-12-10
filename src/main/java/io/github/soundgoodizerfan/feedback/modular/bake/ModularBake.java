@@ -247,7 +247,7 @@ public final class ModularBake {
     /** The socket names of the old role letters of the engine, propeller, pressure vessel, gearbox and dynamotor. */
     public static final String S_ENGINE_BLOCK = "engine_block", S_ENGINE_PISTONS = "pistons", S_ENGINE_CRANK = "crankshaft",
             S_ENGINE_HEAD = "cylinder_head", S_ENGINE_PLUG = "spark_plug", S_PROP_HUB = "prop_hub", S_PROP_BLADES = "prop_blades",
-            S_PROP_SERVO = "pitch_linkage", S_TANK_SHELL = "vessel_shell", S_TANK_BANDS = "reinforcing_bands", S_TANK_VALVE = "relief_valve",
+            S_PROP_SERVO = "pitch_linkage", S_TANK_BANDS = "reinforcing_bands", S_TANK_VALVE = "relief_valve",
             S_GEAR_SET = "gear_set", S_GEAR_SYNCHRO = "synchro", S_GEAR_CASE = "gearbox_case", S_MACHINE_FRAME = "frame",
             S_MACHINE_WINDING = "machine_winding", S_MACHINE_CORE = "core", S_MACHINE_HOUSING = "housing", S_MACHINE_BEARING = "bearing",
             S_MACHINE_COOLING = "cooling";
@@ -501,11 +501,15 @@ public final class ModularBake {
     /** The pressure vessel a build makes: see the design overload. */
     public static Optional<TankSpec> tank(GearBuild build, GearData data, Map<ResourceLocation, Material> materials) {
         GearType type = data.types().get(build.type());
-        GearBuild.Fill shell = build.fill(S_TANK_SHELL);
+        if (type == null)
+            return Optional.empty();
+        // the shell is the type's primary socket: vessel_shell, tank_shell or boiler_shell
+        String shellSocket = type.primary();
+        GearBuild.Fill shell = build.fill(shellSocket);
         if (shell == null)
             return Optional.empty();
         Material m = mat(shell, data, materials);
-        if (m == null || !suits(type, S_TANK_SHELL, m))
+        if (m == null || !suits(type, shellSocket, m))
             return Optional.empty();
         float wall = view(shell, data).axis("wall");
         float inner = Math.max(1f, ModularTuning.TANK_HALF_CM - wall);

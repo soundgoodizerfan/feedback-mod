@@ -224,12 +224,11 @@ public class EnchantMenu extends AbstractContainerMenu {
 
     /**
      * The parts plain stock of {@code form} fills as it is, by part id.
-     * shortcut: a stock shape class ({@code @lump}) is not expanded, only a form named outright; fix with the plain-item resolver.
      */
     private static java.util.List<net.minecraft.resources.ResourceLocation> stockParts(String form) {
         java.util.List<net.minecraft.resources.ResourceLocation> out = new java.util.ArrayList<>();
         GearData.known().parts().forEach((id, part) -> {
-            if (part.stockFills().isPresent() && part.stockFills().get().forms().contains(form))
+            if (part.stockFills().isPresent() && io.github.soundgoodizerfan.feedback.modular.type.ModularType.fits(part.stockFills().get().forms(), form))
                 out.add(id);
         });
         return out;

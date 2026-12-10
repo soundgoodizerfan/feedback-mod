@@ -149,13 +149,40 @@ public final class ToolDesigns {
 
     private static List<Material.Located> scanMaterials(GearType.Socket socket, PartBenchShaping.Option shape, Map<ResourceLocation, Material> materials) {
         if (shape == null) {
-            List<String> forms = stockOf(socket).stream().flatMap(p -> p.getValue().stockFills().get().forms().stream()).distinct().toList();
-            return scan(materials, form -> ModularType.fits(forms, form), l -> true);
+            List<GearPart> stock = stockOf(socket).stream().map(Map.Entry::getValue).toList();
+            List<String> forms = stock.stream().flatMap(p -> p.stockFills().get().forms().stream()).distinct().toList();
+            // a stock part takes a material its form fits and its main slot's needs allow (a chain is cordage)
+            return scan(materials, form -> ModularType.fits(forms, form), l -> stock.stream().anyMatch(p -> ModularType.fits(p.stockFills().get().forms(), l.form())
+                    && stockAdmits(p, l.material())));
         }
         int stockMb = shape.stockMb(1f);
         return scan(materials, form -> ModularType.fits(shape.stock(), form) && stockMb % io.github.soundgoodizerfan.feedback.registry.FormItems.volume(form) == 0,
                 l -> shape.admits(l.material())
                         && (shape.main().kinds().isEmpty() || l.material().kind().map(k -> k.name().toLowerCase(java.util.Locale.ROOT)).filter(shape.main().kinds()::contains).isPresent()));
+    }
+
+    /** Whether plain stock of {@code material} meets what stock part {@code part}'s main slot needs. */
+    public static boolean stockAdmits(GearPart part, Material material) {
+        if (part.materials().isEmpty())
+            return true;
+        GearPart.Material main = part.materials().values().iterator().next();
+        return MaterialNeeds.hasAll(material, main.needs())
+                && (main.anyNeeds().isEmpty() || main.anyNeeds().stream().anyMatch(n -> MaterialNeeds.hasAll(material, List.of(n))))
+                && (main.kinds().isEmpty() || material.kind().map(k -> k.name().toLowerCase(java.util.Locale.ROOT)).filter(main.kinds()::contains).isPresent());
+    }
+
+    /** The needs of the stock parts that fill {@code socket}, for the part-limit audit. */
+    public static Set<String> stockNeeds(GearType.Socket socket) {
+        Set<String> out = new java.util.LinkedHashSet<>();
+        for (Map.Entry<ResourceLocation, GearPart> p : stockOf(socket)) {
+            if (p.getValue().materials().isEmpty())
+                continue;
+            GearPart.Material main = p.getValue().materials().values().iterator().next();
+            out.addAll(main.needs());
+            out.addAll(main.anyNeeds());
+            main.kinds().forEach(k -> out.add("kind:" + k));
+        }
+        return out;
     }
 
     /** The materials a part's {@code slot} can be drawn in: the smallest piece of each that the slot's forms and traits take. */
@@ -250,7 +277,7 @@ public final class ToolDesigns {
         if (shape != null)
             return new GearBuild.Fill(shape.partId(), shape.variant().name(), slots(shape.part(), material.id()), material.form(), shape.cells(), Map.of(), 1f, 0);
         for (Map.Entry<ResourceLocation, GearPart> p : stockOf(socket))
-            if (p.getValue().stockFills().get().forms().contains(material.form())) {
+            if (ModularType.fits(p.getValue().stockFills().get().forms(), material.form())) {
                 GearPart part = p.getValue();
                 String variant = part.variants().isEmpty() ? "" : part.variants().get(0).name();
                 return new GearBuild.Fill(p.getKey(), variant, slots(part, material.id()), material.form(), count, Map.of(), 1f, 0);
@@ -318,7 +345,10 @@ public final class ToolDesigns {
         GearType type = data.types().get(id);
         if (type == null)
             return Optional.empty();
-        Optional<GearBuild> built = plain(id, data.types(), counts(type, Set.of()), true, materials);
+        // the starter fits the optional parts its type names a default for (a belt's buckle), as the old first pattern did
+        com.google.gson.JsonObject carried = type.carried();
+        Set<String> extras = carried.has("defaults") ? carried.getAsJsonObject("defaults").keySet() : Set.of();
+        Optional<GearBuild> built = plain(id, data.types(), counts(type, extras), true, materials);
         // The plain hammer is the hand's: a small head, which is what the bench and a machine head take.
         if (id.equals(io.github.soundgoodizerfan.feedback.Feedback.id("hammer")) && !type.heads().isEmpty()) {
             String head = type.heads().get(0);
