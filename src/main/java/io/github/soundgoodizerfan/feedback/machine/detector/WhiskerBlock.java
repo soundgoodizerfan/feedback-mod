@@ -25,7 +25,7 @@ import net.minecraft.world.phys.BlockHitResult;
 /**
  * A cat's-whisker detector. Right-click with a rectifying crystal seats it; empty hand steps the
  * whisker to the next spot and reports a noisy band; sneak with an empty hand takes the crystal out,
- * then the circuit. A Basic Electronic Circuit right-clicked on it is fitted on the contact.
+ * then the circuit. A Electronic Circuit right-clicked on it is fitted on the contact.
  */
 public class WhiskerBlock extends Block implements EntityBlock {
 

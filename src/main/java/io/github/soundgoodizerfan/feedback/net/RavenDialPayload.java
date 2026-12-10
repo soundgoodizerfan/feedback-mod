@@ -12,7 +12,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-/** The player moved a dial of the Raven Enchanting Table they have open ({@link EnchantMenu#setDials}). */
+/** The player moved a dial of the Enchanting Table of the Raven they have open ({@link EnchantMenu#setDials}). */
 public record RavenDialPayload(int container, int eterna, int quanta, int arcana) implements CustomPacketPayload {
 
     public static final Type<RavenDialPayload> TYPE = new Type<>(Feedback.id("raven_dial"));

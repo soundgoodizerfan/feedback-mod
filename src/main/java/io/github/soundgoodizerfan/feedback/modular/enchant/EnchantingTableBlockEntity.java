@@ -23,7 +23,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public class EnchantingTableBlockEntity extends BlockEntity implements Container {
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(1, ItemStack.EMPTY);
-    /** The Raven Enchanting Table's three dials: Eterna, Quanta, Arcana, 0 to 100 each; unused by the plain table. */
+    /** The Enchanting Table of the Raven's three dials: Eterna, Quanta, Arcana, 0 to 100 each; unused by the plain table. */
     private final int[] dials = new int[3];
 
     public int dial(int i) {

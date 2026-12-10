@@ -38,7 +38,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * untouched; re-seating the crystal draws fresh ones. Wear only from that misuse.
  *
  * <h2>A circuit on the contact</h2>
- * Seat a Basic Electronic Circuit and the whisker reads its figures ({@code process/Circuit}), none of
+ * Seat an Electronic Circuit and the whisker reads its figures ({@code process/Circuit}), none of
  * which gates anything: <b>noise</b> multiplies the spread of the hunt band (a quiet stage makes the
  * best spot easier to tell), <b>elements</b> add reach per element (and hear stray arcs further),
  * <b>speed</b> shortens the hold (a crisper pulse). Over its trace rating the closed contact fuses an

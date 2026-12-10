@@ -30,7 +30,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** An oscilloscope. Put it against a cable and a phosphor screen; right-click prints the trace. See {@link OscilloscopeBlockEntity}. */
+/** An oscilloscope. Put it against a cable; its screen draws the current, and right-click prints the trace. See {@link OscilloscopeBlockEntity}. */
 public class OscilloscopeBlock extends BaseEntityBlock {
 
     public static final MapCodec<OscilloscopeBlock> CODEC = simpleCodec(OscilloscopeBlock::new);

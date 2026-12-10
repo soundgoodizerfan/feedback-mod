@@ -2,7 +2,7 @@
   "parent": "feedback:electronics/board",
   "display": {
     "icon": {
-      "id": "feedback:basic_electronic_circuit"
+      "id": "feedback:electronic_circuit"
     },
     "title": {
       "translate": "advancement.feedback.electronics.circuit.title"
@@ -20,7 +20,7 @@
       "conditions": {
         "items": [
           {
-            "items": "feedback:basic_electronic_circuit"
+            "items": "feedback:electronic_circuit"
           }
         ]
       }
