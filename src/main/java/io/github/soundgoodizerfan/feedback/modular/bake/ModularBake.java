@@ -1261,9 +1261,17 @@ public final class ModularBake {
                         suitFitting(f, type, type.roles().get(p.role()), p, by.get(p.role()));
                 }
                 f.put(Fig.MASS, total);
+                // an exo frame says how many of its upgrade slots work (as an exo armour frame does); a module past them is refused
                 long slots = type.roles().values().stream().filter(r -> r.name().startsWith("upgrade")).count();
-                if (slots > 0)
-                    f.put(Fig.SUIT_SLOTS, (float) slots);
+                Part frameOn = design.part(ModularGlove.PLATE);
+                float frameSlots = frameOn == null ? 0f : type.roles().get(ModularGlove.PLATE).paramOf(frameOn, "upgrades", (float) slots);
+                for (Part p : design.parts()) {
+                    ModularType.Role r = type.roles().get(p.role());
+                    if (r.name().startsWith("upgrade") && Math.round(r.params().getOrDefault("slot", 1f)) > Math.round(frameSlots))
+                        return Optional.empty();
+                }
+                if (slots > 0 && frameSlots > 0f)
+                    f.put(Fig.SUIT_SLOTS, Math.min((float) slots, frameSlots));
                 // The metacarpal plate does it all; a bare glove has none. Hard and dense both hit harder: a light hard plate or a heavy soft one is half as good.
                 Material plate = by.get(ModularGlove.PLATE);
                 if (plate != null) {
@@ -1276,7 +1284,7 @@ public final class ModularBake {
                     f.put(Fig.ARMOUR, GearTuning.GLOVE_ARMOUR * worn * cover * hard);
                     f.put(Fig.SWING_DRAG, Math.min(GearTuning.GLOVE_DRAG_MAX, plateMass * GearTuning.GLOVE_DRAG_PER_MU));
                     // The weather reaches the plate as well as the body: each resists for its share of the glove's volume.
-                    Part body = design.part(type.wearRole());
+                    Part body = design.part(ModularGlove.BODY);
                     if (body != null) {
                         float shell = type.roles().get(body.role()).volume(body), set = plateRole.volume(plateMade);
                         if (shell + set > 0)
@@ -1285,6 +1293,7 @@ public final class ModularBake {
                 }
                 // A lining pads the blow by its competence (as armour's underlayer does); a forearm cuff is armour and weight beside the plate.
                 float pad = 0f;
+                boolean fingers = false;
                 for (Part p : design.parts()) {
                     Material pm = by.get(p.role());
                     switch (type.roles().get(p.role()).name()) {
@@ -1293,23 +1302,38 @@ public final class ModularBake {
                                     * competence(pm) / (competence(pm) + ModularTuning.ARMOUR_HALF_COMPETENCE) * worn, Float::sum);
                             pad = GearTuning.GLOVE_PAD_SOFT * soft(pm);
                         }
-                        case "cuff" -> {
+                        case "cuff", "wrist_cuff" -> {
                             float cuffMass = mass(type.roles().get(p.role()), p, pm);
                             float hard = GearTuning.saturate(pm.hardness().value(), GearTuning.HARDNESS_HALF);
                             f.merge(Fig.ARMOUR, GearTuning.GLOVE_ARMOUR * worn * hard * Math.min(1f, cuffMass * GearTuning.GLOVE_CUFF_ARMOUR_PER_MU), Float::sum);
                             f.put(Fig.SWING_DRAG, Math.min(GearTuning.GLOVE_DRAG_MAX,
                                     f.getOrDefault(Fig.SWING_DRAG, 0f) + cuffMass * GearTuning.GLOVE_DRAG_PER_MU * GearTuning.GLOVE_CUFF_DRAG_SHARE));
                         }
+                        // the exo glove's addons: plates over the knuckles and fingers, a seat in the palm, a fixed spike on the forearm
+                        case "knuckle_plates" -> f.merge(Fig.FIST, GearTuning.GLOVE_FIST * ModularTuning.KNUCKLE_PLATES_FIST
+                                * GearTuning.saturate(pm.hardness().value(), GearTuning.HARDNESS_HALF) * worn, Float::sum);
+                        case "forearm_spike" -> f.merge(Fig.FIST, GearTuning.GLOVE_FIST * ModularTuning.FOREARM_SPIKE_FIST
+                                * GearTuning.saturate(pm.hardness().value(), GearTuning.HARDNESS_HALF) * worn, Float::sum);
+                        case "finger_plates" -> {
+                            f.merge(Fig.ARMOUR, GearTuning.GLOVE_ARMOUR * ModularTuning.FINGER_PLATES_ARMOUR
+                                    * GearTuning.saturate(pm.hardness().value(), GearTuning.HARDNESS_HALF) * worn, Float::sum);
+                            fingers = true;
+                        }
+                        case "palm_boss" -> f.merge(Fig.ARMOUR, GearTuning.GLOVE_ARMOUR * ModularTuning.PALM_BOSS_ARMOUR
+                                * GearTuning.saturate(pm.hardness().value(), GearTuning.HARDNESS_HALF) * worn, Float::sum);
                         default -> { }
                     }
                 }
                 // Grip is the body's friction, a lining's on top; a plate's weight takes the padding's steadiness back.
-                Material bodyMade = by.get(type.wearRole());
+                Material bodyMade = by.get(ModularGlove.BODY);
                 if (bodyMade != null) {
                     float grip = gripOf(bodyMade);
                     for (Part p : design.parts())
                         if (type.roles().get(p.role()).name().equals("lining"))
                             grip = grip * (1f - GearTuning.GLOVE_LINING_GRIP_SHARE) + gripOf(by.get(p.role())) * GearTuning.GLOVE_LINING_GRIP_SHARE;
+                    // plates over the fingers stiffen the hold
+                    if (fingers)
+                        grip *= 1f - ModularTuning.FINGER_PLATES_GRIP_LOSS;
                     f.put(Fig.GRIP, grip * worn);
                 }
                 f.put(Fig.PAD, Math.max(0f, pad - f.getOrDefault(Fig.SWING_DRAG, 0f) * GearTuning.GLOVE_PAD_DRAG_TAKEN) * worn);
@@ -1317,7 +1341,7 @@ public final class ModularBake {
                 Part plateOn = design.part(ModularGlove.PLATE);
                 if (plateOn != null)
                     f.put(Fig.ATTUNE, type.roles().get(ModularGlove.PLATE).variant(plateOn).map(v -> v.params().getOrDefault("attune", 1f)).orElse(1f));
-                Part bodyOn = design.part(type.wearRole());
+                Part bodyOn = design.part(ModularGlove.BODY);
                 f.put(Fig.HEAT_LEAK, bodyOn == null ? 1f
                         : type.roles().get(bodyOn.role()).variant(bodyOn).map(v -> v.params().getOrDefault("leak", 1f)).orElse(1f));
             }

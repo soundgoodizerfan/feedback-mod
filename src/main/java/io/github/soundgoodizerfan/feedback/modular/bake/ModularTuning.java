@@ -565,6 +565,10 @@ public final class ModularTuning {
     public static final float MAGAZINE_DRAW_PER_FRICTION = 0.3f;
     /** Glove: armour share a lining adds by its competence (as {@link #LINING_SHARE}). */
     public static final float GLOVE_LINING_ARMOUR_SHARE = 0.25f;
+    /** Exo glove addons, as shares of the plate's fist or armour at full hardness: knuckle plates and a forearm spike hit harder, finger plates and a palm boss cover. */
+    public static final float KNUCKLE_PLATES_FIST = 0.3f, FOREARM_SPIKE_FIST = 0.15f, FINGER_PLATES_ARMOUR = 0.25f, PALM_BOSS_ARMOUR = 0.1f;
+    /** Exo glove: share of grip finger plates take (they stiffen the hold). */
+    public static final float FINGER_PLATES_GRIP_LOSS = 0.15f;
     /** Backpack: carry per unit of strength a rigid back pad spreads; share the buckle's weakness takes off the carry at worst; durability share a hard liner adds, and a hot lamp bracket takes. */
     public static final float PACK_PAD_CARRY = 1f, PACK_BUCKLE_SPAN = 0.2f, PACK_LINER_DURABILITY = 0.3f, PACK_BRACKET_HEAT = 0.2f;
     /** Backpack fire patch: the heat conductance (the patch's conductivity times its volume) at which half a scorch gets through. */

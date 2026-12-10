@@ -87,6 +87,7 @@ public final class CurioRenderers {
             for (var curio : io.github.soundgoodizerfan.feedback.registry.FModular.CURIOS)
                 reg(curio.get(), curio.getId().getPath().equals("bracer") ? Bracer::new : ModularCurioRenderer::new);
             reg(io.github.soundgoodizerfan.feedback.registry.FModular.GLOVE.get(), Gloves::new);
+            reg(io.github.soundgoodizerfan.feedback.registry.FModular.EXO_GLOVES.get(), Gloves::new);
             reg(io.github.soundgoodizerfan.feedback.registry.FModular.RESPIRATOR.get(), Mask::new);
             reg(io.github.soundgoodizerfan.feedback.registry.FModular.BACKPACK.get(), Packs::new);
             reg(io.github.soundgoodizerfan.feedback.registry.FModular.SPELLBOOK.get(), WornBook::new);

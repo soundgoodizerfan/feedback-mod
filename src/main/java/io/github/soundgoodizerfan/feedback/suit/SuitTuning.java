@@ -132,4 +132,6 @@ public final class SuitTuning {
     public static final float MOUNT_AIM_BASE = 16f;
     /** Degrees of aim error a circuit's noise adds. */
     public static final float MOUNT_AIM_NOISE_DEG = 6f;
+    /** Palm boss (exo glove addon): share of a circuit's aim error, and of the barrel heat passed into the suit, left on a palm mount. */
+    public static final float PALM_BOSS_STEADY = 0.5f, PALM_BOSS_HEAT = 0.6f;
 }

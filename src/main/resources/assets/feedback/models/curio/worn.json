@@ -5902,5 +5902,111 @@
    "extra": "og_belt",
    "role": "B"
   }
+ ],
+ "exo_gloves": [
+  {
+   "extra": "gx_underglove_l",
+   "role": "B"
+  },
+  {
+   "extra": "gx_underglove_r",
+   "role": "B"
+  },
+  {
+   "extra": "gx_frame_slim_l",
+   "role": "M",
+   "variant": [
+    "exo_gloves_slim"
+   ],
+   "variant_of": "M"
+  },
+  {
+   "extra": "gx_frame_slim_r",
+   "role": "M",
+   "variant": [
+    "exo_gloves_slim"
+   ],
+   "variant_of": "M"
+  },
+  {
+   "extra": "gx_frame_gauntlet_l",
+   "role": "M",
+   "variant": [
+    "exo_gloves_gauntlet"
+   ],
+   "variant_of": "M"
+  },
+  {
+   "extra": "gx_frame_gauntlet_r",
+   "role": "M",
+   "variant": [
+    "exo_gloves_gauntlet"
+   ],
+   "variant_of": "M"
+  },
+  {
+   "extra": "gx_frame_claw_l",
+   "role": "M",
+   "variant": [
+    "exo_gloves_claw"
+   ],
+   "variant_of": "M"
+  },
+  {
+   "extra": "gx_frame_claw_r",
+   "role": "M",
+   "variant": [
+    "exo_gloves_claw"
+   ],
+   "variant_of": "M"
+  },
+  {
+   "extra": "gx_cuff_l",
+   "role": "C"
+  },
+  {
+   "extra": "gx_cuff_r",
+   "role": "C"
+  },
+  {
+   "extra": "gx_accent_l",
+   "role": "A"
+  },
+  {
+   "extra": "gx_accent_r",
+   "role": "A"
+  },
+  {
+   "extra": "gx_knuckles_l",
+   "role": "K"
+  },
+  {
+   "extra": "gx_knuckles_r",
+   "role": "K"
+  },
+  {
+   "extra": "gx_fingers_l",
+   "role": "F"
+  },
+  {
+   "extra": "gx_fingers_r",
+   "role": "F"
+  },
+  {
+   "extra": "gx_palm_boss_l",
+   "role": "O"
+  },
+  {
+   "extra": "gx_palm_boss_r",
+   "role": "O"
+  },
+  {
+   "extra": "gx_spike_l",
+   "role": "S"
+  },
+  {
+   "extra": "gx_spike_r",
+   "role": "S"
+  }
  ]
 }

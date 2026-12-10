@@ -441,6 +441,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         registration.addIngredientInfo(io.github.soundgoodizerfan.feedback.registry.FModular.BACKPACK.get(), Component.translatable("feedback.jei.info.backpack"));
         registration.addIngredientInfo(io.github.soundgoodizerfan.feedback.registry.FModular.BED.get(), Component.translatable("feedback.jei.info.bed"));
         registration.addIngredientInfo(io.github.soundgoodizerfan.feedback.registry.FModular.GLOVE.get(), Component.translatable("feedback.jei.info.gloves"));
+        registration.addIngredientInfo(io.github.soundgoodizerfan.feedback.registry.FModular.EXO_GLOVES.get(), Component.translatable("feedback.jei.info.exo_gloves"));
         // Basic electronics: machines with no recipe, and the items an operation turns out.
         info(registration, FItems.COHERER.get(), "coherer");
         info(registration, FItems.DATA_CONNECTOR.get(), "data_connector");
