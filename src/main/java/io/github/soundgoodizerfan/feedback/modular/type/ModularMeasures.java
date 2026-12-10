@@ -121,6 +121,64 @@ public final class ModularMeasures {
         return ModularType.Measures.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, c.get("measures")).result().orElse(ModularType.Measures.NONE);
     }
 
+    /**
+     * What a built type shows: a hafted tool's own list with each live head's face measures merged in (a file head brings its cut, a
+     * driver bit its fit); any other type's own list. A face's roles and addons are keyed by the plan's letters, read through {@code letters}.
+     */
+    public static ModularType.Measures of(GearType type, GearBuild build) {
+        ModularType.Measures plan = of(type);
+        if (build == null || type.heads().isEmpty())
+            return plan;
+        io.github.soundgoodizerfan.feedback.modular.schema.GearData data = io.github.soundgoodizerfan.feedback.modular.schema.GearData.known();
+        Set<String> show = new LinkedHashSet<>(), sort = new LinkedHashSet<>();
+        Map<String, Set<String>> roles = new java.util.LinkedHashMap<>(), variants = new java.util.LinkedHashMap<>();
+        Map<String, List<String>> addons = new java.util.LinkedHashMap<>(plan.addons());
+        Map<String, List<String>> planRoles = new java.util.LinkedHashMap<>(plan.roles());
+        boolean any = false;
+        for (String head : type.heads()) {
+            GearBuild.Fill p = build.fill(head);
+            var part = p == null ? null : data.parts().get(p.part());
+            if (part == null || p.state(io.github.soundgoodizerfan.feedback.modular.schema.GearHead.SPENT, 0f) > 0f)
+                continue;
+            var carry = io.github.soundgoodizerfan.feedback.modular.schema.GearBake.carry(part.carry());
+            if (!carry.has("face") || !carry.getAsJsonObject("face").has("measures"))
+                continue;
+            ModularType.Measures own = ModularType.Measures.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE,
+                    carry.getAsJsonObject("face").get("measures")).result().orElse(ModularType.Measures.NONE);
+            if (own.show().isEmpty())
+                continue;
+            any = true;
+            show.addAll(own.show());
+            sort.addAll(own.sort());
+            own.roles().forEach((k, v) -> roles.computeIfAbsent(socketOf(type, k), x -> new LinkedHashSet<>()).addAll(v));
+            own.variants().forEach((k, v) -> variants.computeIfAbsent(k, x -> new LinkedHashSet<>()).addAll(v));
+            // a second or third face's addon figures are the figures of its own kind: drop those it does not list
+            if (!head.equals(type.heads().get(0))) {
+                addons.replaceAll((letter, v) -> socketOf(type, letter).equals(head) ? v.stream().filter(id -> own.show().contains(addonBase(id))).toList() : v);
+                planRoles.computeIfPresent(head, (k, v) -> v.stream().filter(id -> own.show().contains(addonBase(id))).toList());
+            }
+        }
+        if (!any)
+            return plan;
+        Map<String, List<String>> outRoles = new java.util.LinkedHashMap<>(planRoles);
+        roles.forEach((k, v) -> outRoles.put(k, List.copyOf(v)));
+        Map<String, List<String>> outVariants = new java.util.LinkedHashMap<>(plan.variants());
+        variants.forEach((k, v) -> outVariants.merge(k, List.copyOf(v), (a, b) -> {
+            Set<String> both = new LinkedHashSet<>(a);
+            both.addAll(b);
+            return List.copyOf(both);
+        }));
+        return new ModularType.Measures(List.copyOf(show), sort.isEmpty() ? plan.sort() : List.copyOf(sort), outRoles, addons, outVariants);
+    }
+
+    /** The figure a second or third face's addon figure is the twin of: {@code dig_speed_off} is {@code dig_speed}, {@code durability_b} is {@code durability}. */
+    private static String addonBase(String id) {
+        for (String suffix : List.of("_off", "_third", "_b", "_c"))
+            if (id.endsWith(suffix))
+                return id.substring(0, id.length() - suffix.length());
+        return id;
+    }
+
     /** The socket an addon's old role letter names: the type's {@code carry.letters}, else the letter as it stands. */
     private static String socketOf(GearType type, String letter) {
         com.google.gson.JsonObject letters = type.carried().has("letters") ? type.carried().getAsJsonObject("letters") : new com.google.gson.JsonObject();
@@ -139,7 +197,7 @@ public final class ModularMeasures {
     public static List<String> show(GearType type, String socket, GearBuild build) {
         if (!declared(type))
             return List.of();
-        ModularType.Measures m = of(type);
+        ModularType.Measures m = of(type, build);
         Set<String> out = new LinkedHashSet<>();
         if (socket != null)
             out.addAll(m.roles().getOrDefault(socket, List.of()));
@@ -153,7 +211,7 @@ public final class ModularMeasures {
     public static List<String> added(GearType type, GearBuild build) {
         if (type == null || build == null)
             return List.of();
-        ModularType.Measures m = of(type);
+        ModularType.Measures m = of(type, build);
         List<String> out = new ArrayList<>();
         for (Map.Entry<String, List<GearBuild.Fill>> e : build.sockets().entrySet())
             for (GearBuild.Fill p : e.getValue()) {
@@ -175,7 +233,7 @@ public final class ModularMeasures {
     public static Set<String> sortKeys(GearType type, String socket, GearBuild build) {
         if (!declared(type))
             return null;
-        ModularType.Measures m = of(type);
+        ModularType.Measures m = of(type, build);
         Set<String> out = new LinkedHashSet<>(added(type, build));
         List<String> own = socket == null ? List.of() : m.roles().getOrDefault(socket, List.of());
         if (!own.isEmpty())

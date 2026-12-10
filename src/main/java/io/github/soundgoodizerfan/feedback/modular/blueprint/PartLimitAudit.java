@@ -48,7 +48,7 @@ public final class PartLimitAudit {
                 String id = e.getKey().getPath() + "." + key;
                 List<PartBenchShaping.Option> shapes = ToolDesigns.shapes(socket, data.types());
                 if (shapes.isEmpty()) {
-                    report(out, id, "", ToolDesigns.materials(type, key, (PartBenchShaping.Option) null, materials), Set.of());
+                    report(out, id, "", ToolDesigns.materials(type, key, (PartBenchShaping.Option) null, materials), ToolDesigns.stockNeeds(socket));
                     continue;
                 }
                 for (PartBenchShaping.Option shape : shapes)

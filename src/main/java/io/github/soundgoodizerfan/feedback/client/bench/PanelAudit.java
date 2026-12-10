@@ -96,6 +96,12 @@ public final class PanelAudit {
     // shortcut: the claim and idle checks need the old per-part measures lists and the pattern assemblies, which types no longer carry; add when types list rows per socket.
     private static void audit(ResourceLocation id, GearType type, GearData data, Map<ResourceLocation, Material> mats, List<String> out) {
         Optional<GearBuild> start = draw(id, type, Map.of(), data, mats);
+        // some builds need one optional part to work at all (a belt shuts with a buckle unless it is a knotted sash)
+        for (String extra : ToolDesigns.optionals(type)) {
+            if (start.isPresent())
+                break;
+            start = draw(id, type, ToolDesigns.counts(type, Set.of(extra)), data, mats);
+        }
         if (start.isEmpty()) {
             out.add("WARN " + id.getPath() + ": no drawing bakes, not audited");
             return;
@@ -118,24 +124,28 @@ public final class PanelAudit {
     /** {@code base}, then {@code base} with each other socket's part in a few other materials: one build may sit on a cap or under a floor. */
     public static List<GearBuild> varied(GearType type, String key, GearBuild base, GearData data, Map<ResourceLocation, Material> mats) {
         List<GearBuild> out = new ArrayList<>(List.of(base));
-        for (var socket : base.sockets().entrySet()) {
-            if (socket.getKey().equals(key) || socket.getValue().isEmpty())
+        for (var entry : base.sockets().entrySet()) {
+            String other = entry.getKey();
+            GearType.Socket socket = type.sockets().get(other);
+            if (other.equals(key) || entry.getValue().isEmpty() || socket == null || socket.wants().held())
                 continue;
-            GearBuild.Fill p = socket.getValue().get(0);
-            List<ResourceLocation> choices = sample(mats);
+            GearBuild.Fill p = entry.getValue().get(0);
+            ResourceLocation was = GearBake.main(p, data);
+            PartBenchShaping.Option standard = ToolDesigns.shaped(socket) ? ToolDesigns.standard(socket, data.types()) : null;
+            // each other shape of the neighbour, in its own material where the shape takes it
+            for (PartBenchShaping.Option shape : ToolDesigns.shapes(socket, data.types()))
+                ToolDesigns.materials(type, other, shape, mats).stream()
+                        .sorted(Comparator.comparing((Material.Located c) -> !c.id().equals(was)))
+                        .map(l -> base.with(other, List.of(ToolDesigns.part(other, socket, l, shape, p.count()))))
+                        .filter(d -> bake(d, data, mats).isPresent()).findFirst().ifPresent(out::add);
+            List<Material.Located> choices = sample(ToolDesigns.materials(type, other, standard, mats));
             for (int i = 0; i < OTHERS && i < choices.size(); i++) {
-                GearBuild d = base.with(socket.getKey(), List.of(inMaterial(p, choices.get(i * choices.size() / Math.min(OTHERS, choices.size())))));
+                GearBuild d = base.with(other, List.of(ToolDesigns.part(other, socket, choices.get(i * choices.size() / Math.min(OTHERS, choices.size())), standard, p.count())));
                 if (bake(d, data, mats).isPresent())
                     out.add(d);
             }
         }
         return out;
-    }
-
-    private static GearBuild.Fill inMaterial(GearBuild.Fill p, ResourceLocation material) {
-        Map<String, ResourceLocation> m = new LinkedHashMap<>();
-        p.materials().keySet().forEach(k -> m.put(k, material));
-        return p.withMaterials(m);
     }
 
     private static boolean settled(Seen seen) {
@@ -163,18 +173,59 @@ public final class PanelAudit {
 
     /** The type drawn plainly: its starter build (each socket its default part and material) that bakes. */
     public static Optional<GearBuild> draw(ResourceLocation id, GearType type, Map<String, Integer> counts, GearData data, Map<ResourceLocation, Material> mats) {
-        Optional<GearBuild> d = ToolDesigns.starter(id, data, mats);
-        return d.isPresent() && bake(d.get(), data, mats).isPresent() ? d : Optional.empty();
+        Map<String, Integer> want = counts.isEmpty() ? ToolDesigns.counts(type, Set.of()) : counts;
+        com.google.gson.JsonObject carried = type.carried();
+        com.google.gson.JsonObject defaults = carried.has("defaults") ? carried.getAsJsonObject("defaults") : new com.google.gson.JsonObject();
+        Map<String, List<GearBuild.Fill>> sockets = new LinkedHashMap<>();
+        for (Map.Entry<String, Integer> r : want.entrySet()) {
+            GearType.Socket socket = type.sockets().get(r.getKey());
+            if (socket == null)
+                return Optional.empty();
+            if (socket.wants().held())
+                continue;
+            PartBenchShaping.Option shape = ToolDesigns.shaped(socket) ? ToolDesigns.standard(socket, data.types()) : null;
+            if (ToolDesigns.shaped(socket) && shape == null)
+                return Optional.empty();
+            List<Material.Located> choices = ToolDesigns.materials(type, r.getKey(), shape, mats);
+            String wanted = defaults.has(r.getKey()) ? defaults.get(r.getKey()).getAsString() : "";
+            // the type's default where it can be drawn, else the first material that fits: the audit needs a build, not the starter
+            Optional<Material.Located> pick = choices.stream().filter(c -> c.id().toString().equals(wanted)).findFirst().or(() -> choices.stream().findFirst());
+            if (pick.isEmpty())
+                return Optional.empty();
+            sockets.put(r.getKey(), List.of(ToolDesigns.part(r.getKey(), socket, pick.get(), shape, shape == null ? r.getValue() : 1)));
+        }
+        GearBuild d = new GearBuild(id, sockets);
+        return bake(d, data, mats).isPresent() ? Optional.of(d) : Optional.empty();
     }
 
     private static void part(GearType type, GearBuild base, String key, GearData data, Map<ResourceLocation, Material> mats, Seen seen) {
         GearBuild.Fill was = base.fill(key);
+        GearType.Socket socket = type.sockets().get(key);
+        PartBenchShaping.Option standard = ToolDesigns.shaped(socket) ? ToolDesigns.standard(socket, data.types()) : null;
         Set<String> listed = seen.listed, moved = seen.moved;
         listed.addAll(listed(type, key, base, mats));
         List<GearBuild> others = new ArrayList<>();
-        for (ResourceLocation l : sample(mats))
-            others.add(base.with(key, List.of(inMaterial(was, l))));
+        // the part in the other materials its standard shape takes, keeping what was done to it
+        for (Material.Located l : sample(ToolDesigns.materials(type, key, standard, mats))) {
+            GearBuild.Fill f = ToolDesigns.part(key, socket, l, standard, was.count());
+            others.add(base.with(key, List.of(f.withAxes(was.axes()).withAimed(was.aimed()).withWork(was.work()).withFlaw(was.flaw()))));
+        }
         GearBake.View view = GearBake.View.of(was, data);
+        // each slot the builder picks after the main one, in the materials it takes
+        boolean first = true;
+        for (Map.Entry<String, GearPart.Material> slot : view.part().materials().entrySet()) {
+            if (first) {
+                first = false;
+                continue;
+            }
+            if (!slot.getValue().fixed().isEmpty())
+                continue;
+            for (Material.Located l : sample(ToolDesigns.slotMaterials(slot.getValue(), mats))) {
+                Map<String, ResourceLocation> m = new LinkedHashMap<>(was.materials());
+                m.put(slot.getKey(), l.id());
+                others.add(base.with(key, List.of(was.withMaterials(m))));
+            }
+        }
         view.axes().forEach((name, axis) -> {
             for (float v : new float[] {axis.min(), axis.max()}) {
                 Map<String, Float> axes = new java.util.HashMap<>(was.axes());
@@ -188,19 +239,32 @@ public final class PanelAudit {
                 was.aimed(), was.work(), was.flaw(), was.attuned(), was.state(), was.dye(), was.held()))));
         for (GearBuild other : others)
             compare(type, key, base, other, data, mats, listed, moved);
-        for (GearPart.Variant v : view.part().variants()) {
-            if (v.name().isEmpty() || v.name().equals(was.variant()))
+        ResourceLocation wasMaterial = GearBake.main(was, data);
+        List<PartBenchShaping.Option> shapes = ToolDesigns.shapes(socket, data.types());
+        for (PartBenchShaping.Option shape : shapes) {
+            String name = shape.variant().name();
+            // a shape is measured against its own part's first shape (a socket such as a haft's head takes many parts)
+            PartBenchShaping.Option own = shapes.stream().filter(s -> s.partId().equals(shape.partId())).findFirst().orElse(shape);
+            if (name.isEmpty() || PartBenchShaping.key(shape).equals(PartBenchShaping.key(own)))
                 continue;
-            GearBuild other = base.with(key, List.of(new GearBuild.Fill(was.part(), v.name(), was.materials(), was.form(), was.count(), was.axes(),
-                    was.aimed(), was.work(), was.flaw(), was.attuned(), was.state(), was.dye(), was.held())));
-            if (bake(other, data, mats).isEmpty())
-                continue;
-            seen.tried.add(v.name());
             Set<String> shapeMoved = new LinkedHashSet<>();
-            compare(type, key, base, other, data, mats, listed, shapeMoved);
+            // the same material in both shapes where one takes it, so what differs is the shape
+            for (Material.Located l : ToolDesigns.materials(type, key, shape, mats).stream()
+                    .sorted(Comparator.comparing((Material.Located c) -> !c.id().equals(wasMaterial))).limit(SAMPLE).toList()) {
+                GearBuild other = base.with(key, List.of(ToolDesigns.part(key, socket, l, shape, was.count())));
+                if (bake(other, data, mats).isEmpty())
+                    continue;
+                GearBuild from = ToolDesigns.located(socket, own, l.id(), mats)
+                        .map(s -> base.with(key, List.of(ToolDesigns.part(key, socket, s, own, was.count())))).orElse(base);
+                seen.tried.add(name);
+                compare(type, key, from, other, data, mats, listed, shapeMoved);
+                // a shape can do nothing in one material (a ring too hard to seal): try on until it shows
+                if (!shapeMoved.isEmpty())
+                    break;
+            }
             moved.addAll(shapeMoved);
             if (!shapeMoved.isEmpty())
-                seen.shaped.add(v.name());
+                seen.shaped.add(name);
         }
         if (gemRole(type, key, data, base))
             seen.gem = true;
@@ -266,11 +330,11 @@ public final class PanelAudit {
         }
     }
 
-    private static List<ResourceLocation> sample(Map<ResourceLocation, Material> all) {
-        List<ResourceLocation> sorted = all.keySet().stream().sorted(Comparator.comparing(ResourceLocation::toString)).toList();
+    private static List<Material.Located> sample(List<Material.Located> all) {
+        List<Material.Located> sorted = all.stream().sorted(Comparator.comparing(l -> l.id().toString())).toList();
         if (sorted.size() <= SAMPLE)
             return sorted;
-        List<ResourceLocation> out = new ArrayList<>();
+        List<Material.Located> out = new ArrayList<>();
         for (int i = 0; i < SAMPLE; i++)
             out.add(sorted.get(i * sorted.size() / SAMPLE));
         return out;

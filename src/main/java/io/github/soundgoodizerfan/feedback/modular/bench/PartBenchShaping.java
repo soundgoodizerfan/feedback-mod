@@ -91,7 +91,8 @@ public final class PartBenchShaping {
 
         /** Whether {@code material} has every trait the part's main slot asks for. */
         public boolean admits(Material material) {
-            return MaterialNeeds.hasAll(material, main().needs());
+            return MaterialNeeds.hasAll(material, main().needs())
+                    && (main().anyNeeds().isEmpty() || main().anyNeeds().stream().anyMatch(n -> MaterialNeeds.hasAll(material, List.of(n))));
         }
 
         /** The notes this variant is forged to, or empty for a shape made as soon as the stock is in. */
@@ -165,7 +166,10 @@ public final class PartBenchShaping {
                 for (Map.Entry<ResourceLocation, GearPart> p : data.parts().entrySet()) {
                     if (p.getValue().item().isEmpty() || p.getValue().materials().isEmpty() || !socket.wants().answeredBy(p.getValue()))
                         continue;
-                    for (GearPart.Variant v : p.getValue().variants())
+                    // a part with no variants is made one way: the plain shape, named ""
+                    List<GearPart.Variant> variants = p.getValue().variants().isEmpty()
+                            ? List.of(new GearPart.Variant("", 0f, List.of(), List.of(), "", Map.of(), Optional.empty())) : p.getValue().variants();
+                    for (GearPart.Variant v : variants)
                         if (seen.add(p.getKey() + "/" + v.name()))
                             out.add(new Option(e.getKey(), p.getKey(), p.getValue(), v));
                 }

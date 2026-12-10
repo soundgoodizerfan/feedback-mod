@@ -33,7 +33,7 @@ public final class BlockFigures {
 
     /** Whether {@code material} can fill the role of a {@code BLOCK} type and still bake. */
     public static boolean suits(GearType type, String roleKey, Material material) {
-        if (!roleKey.equals(type.wearing()))
+        if (!roleKey.equals(type.primary()))
             return switch (idOf(type) + "/" + roleKey) {
                 case "heat_exchanger/fin_stack" -> material.thermal().conductivity().isPresent();
                 case "water_wheel/rim_ring", "pump/volute", "compressor/intercooler", "burner/flame_holder", "thruster/regen_jacket", "hand_crank/crank_flywheel", "electromagnet/yoke", "boiler/reinforcing_bands", "flywheel/rim_band", "flywheel/flywheel_bearing", "lamp/ballast" -> material.density().muPerMb() > 0;
@@ -115,11 +115,11 @@ public final class BlockFigures {
     /** The figures a design of a {@code BLOCK} type makes, by name, or empty if it cannot be built. */
     public static Optional<CompoundTag> of(GearBuild design, GearData data, Map<ResourceLocation, Material> materials) {
         GearType type = data.types().get(design.type());
-        GearBuild.Fill part = type == null ? null : design.fill(type.wearing());
+        GearBuild.Fill part = type == null ? null : design.fill(type.primary());
         if (part == null)
             return Optional.empty();
         Material m = mat(part, data, materials);
-        if (m == null || !suits(type, type.wearing(), m))
+        if (m == null || !suits(type, type.primary(), m))
             return Optional.empty();
         GearBake.View role = GearBake.View.of(part, data);
         CompoundTag out = new CompoundTag();
@@ -416,7 +416,7 @@ float leak = ModularBake.param(type, part, "leak", 1f) * ModularTuning.JAR_LEAK 
             // the legs' section sets the current, stubby legs carry more and hold less of the temperature difference than slender ones, and the weaker leg's
             // service temperature is the hottest the pair stands.
             case "thermoelectric_generator" -> {
-                Material pos = ModularBake.slotMaterial(type.wearing(), part, "positive", materials), neg = ModularBake.slotMaterial(type.wearing(), part, "negative", materials);
+                Material pos = ModularBake.slotMaterial(type.primary(), part, "positive", materials), neg = ModularBake.slotMaterial(type.primary(), part, "negative", materials);
                 if (pos == null || neg == null)
                     return Optional.empty();
                 out.putFloat("Gap", Math.abs(pos.electrical().seebeckOrEstimate() - neg.electrical().seebeckOrEstimate()));
@@ -426,7 +426,7 @@ float leak = ModularBake.param(type, part, "leak", 1f) * ModularTuning.JAR_LEAK 
             }
             // A probe's pair: the Seebeck gap is how finely it reads, the weaker wire's service temperature is the top of its scale.
             case "thermocouple_probe" -> {
-                Material pos = ModularBake.slotMaterial(type.wearing(), part, "positive", materials), neg = ModularBake.slotMaterial(type.wearing(), part, "negative", materials);
+                Material pos = ModularBake.slotMaterial(type.primary(), part, "positive", materials), neg = ModularBake.slotMaterial(type.primary(), part, "negative", materials);
                 if (pos == null || neg == null)
                     return Optional.empty();
                 out.putFloat("Gap", Math.abs(pos.electrical().seebeckOrEstimate() - neg.electrical().seebeckOrEstimate()));
@@ -474,7 +474,7 @@ float leak = ModularBake.param(type, part, "leak", 1f) * ModularTuning.JAR_LEAK 
         }
         // A lining (the inside of a shell) or a surface (the skin over a core) is what a corrosive liquid meets: the figure is how well it resists.
         for (String skin : new String[] {"lining", "surface"}) {
-            Material sm = ModularBake.slotMaterial(type.wearing(), part, skin, materials);
+            Material sm = ModularBake.slotMaterial(type.primary(), part, skin, materials);
             if (sm != null && role.part().materials().containsKey(skin)) {
                 float own = m.corrosionResistance().orElse(0f), cover = sm.corrosionResistance().orElse(0f);
                 out.putFloat("Resists", skin.equals("lining") ? cover : 1f - (1f - own) * (1f - cover));
@@ -490,9 +490,9 @@ float leak = ModularBake.param(type, part, "leak", 1f) * ModularTuning.JAR_LEAK 
      */
     public static Optional<VoltageBand> galvanicBand(GearBuild design, GearData data, Map<ResourceLocation, Material> materials) {
         GearType type = data.types().get(design.type());
-        GearBuild.Fill part = type == null ? null : design.fill(type.wearing());
+        GearBuild.Fill part = type == null ? null : design.fill(type.primary());
         Material anode = mat(part, data, materials);
-        Material cathode = part == null ? null : ModularBake.slotMaterial(type.wearing(), part, "cathode", materials);
+        Material cathode = part == null ? null : ModularBake.slotMaterial(type.primary(), part, "cathode", materials);
         if (anode == null || cathode == null || anode.electrical().electrodePotential().isEmpty() || cathode.electrical().electrodePotential().isEmpty())
             return Optional.empty();
         float gap = Math.abs(cathode.electrical().electrodePotential().get() - anode.electrical().electrodePotential().get());
@@ -540,8 +540,8 @@ float leak = ModularBake.param(type, part, "leak", 1f) * ModularTuning.JAR_LEAK 
     /** A cell's voltage is the gap between its electrodes' potentials: a cathode further above the anode draws more current. */
     private static float cathode(GearBuild design, GearData data, Map<ResourceLocation, Material> materials, Material anode) {
         GearType type = data.types().get(design.type());
-        GearBuild.Fill part = design.fill(type.wearing());
-        Material c = part == null ? null : ModularBake.slotMaterial(type.wearing(), part, "cathode", materials);
+        GearBuild.Fill part = design.fill(type.primary());
+        Material c = part == null ? null : ModularBake.slotMaterial(type.primary(), part, "cathode", materials);
         if (c == null)
             return 1f;
         float gap = c.electrical().electrodePotential().orElse(0f) - anode.electrical().electrodePotential().orElse(0f);

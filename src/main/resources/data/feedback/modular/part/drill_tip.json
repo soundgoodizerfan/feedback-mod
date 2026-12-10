@@ -56,7 +56,8 @@
           "durability",
           "joint",
           "mass",
-          "corrosion"
+          "corrosion",
+          "drill.feed"
         ],
         "roles": {
           "H": [
