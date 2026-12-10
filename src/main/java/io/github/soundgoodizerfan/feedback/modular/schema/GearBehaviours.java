@@ -26,7 +26,8 @@ public final class GearBehaviours {
 
     /** The behaviours {@link #bake} knows. */
     public static final List<String> KNOWN = List.of("swung", "shears", "armour", "bow", "crossbow", "shield", "hand", "respirator",
-            "telescope", "backpack", "bed", "head", "robot", "spellbook", "staff", "glove", "accessory", "jewel", "ornament", "held_module");
+            "telescope", "backpack", "bed", "head", "robot", "spellbook", "staff", "glove", "accessory", "jewel", "ornament", "held_module",
+            "cell", "machine", "element", "tube", "belt", "vessel", "engine", "gearbox", "propeller", "pressure", "block");
 
     /**
      * The stats of {@code build}, by name; empty when the build is not one its behaviour can make, or its behaviour is not ported.
@@ -179,9 +180,47 @@ public final class GearBehaviours {
                         axisShare *= (float) Math.pow(v.axis(a.getKey()) / a.getValue().def(), axisExp);
                 f.put("strike_st", ModularTuning.HEAD_ST_PER_MU_COMPETENCE * total * b.zone().wear() * strike(type) * v.strike() * axisShare);
             }
+            // An engine, gearbox or propeller weighs what its design weighs, one formula each, so the bar and the vehicle carry the same number.
+            // shortcut: these and the other machine behaviours (cell, machine, block, pressure, element, tube, belt, vessel) do not refuse a
+            // build their runtime design would; the bench step ports those refusals.
+            case "engine" -> {
+                Placed block = at(placed, "engine_block"), pistons = at(placed, "pistons"), crank = at(placed, "crankshaft"),
+                        head = at(placed, "cylinder_head");
+                if (block == null || pistons == null || crank == null || head == null)
+                    return false;
+                f.put("mass", io.github.soundgoodizerfan.feedback.vehicle.engine.EngineDesign.massMu(Math.round(pistons.view().param("cylinders", 4f)),
+                        Math.round(pistons.view().axis("bore")), Math.round(crank.view().axis("stroke")),
+                        meanDensity(table, block, crank, head), block.view().param("mass", 1f)));
+            }
+            case "propeller" -> {
+                Placed hub = at(placed, "prop_hub"), blades = at(placed, "prop_blades");
+                if (hub == null || blades == null)
+                    return false;
+                int count = Math.round(hub.view().param("blades", 3f));
+                f.put("mass", io.github.soundgoodizerfan.feedback.vehicle.air.PropDesign.massMu(count, Math.round(blades.view().axis("diameter")),
+                        meanDensity(table, hub, blades), 1f + ModularTuning.PROP_HUB_MASS_PER_BLADE * (count - ModularTuning.PROP_HUB_MASS_REF_BLADES)));
+            }
+            case "gearbox" -> {
+                Placed gears = at(placed, "gear_set"), synchro = at(placed, "synchro"), box = at(placed, "gearbox_case");
+                if (gears == null || synchro == null || box == null)
+                    return false;
+                f.put("mass", io.github.soundgoodizerfan.feedback.vehicle.transmission.TransmissionDesign.massMu(Math.round(gears.view().param("gears", 4f)),
+                        meanDensity(table, gears, synchro, box), synchro.view().param("mass", 1f) * box.view().param("mass", 1f)));
+            }
             default -> { }
         }
         return true;
+    }
+
+    /** The density of {@code parts} together, each by its stock cells. */
+    private static float meanDensity(Map<ResourceLocation, Material> table, Placed... parts) {
+        float have = 0, cells = 0;
+        for (Placed p : parts) {
+            int c = p.view().stock();
+            have += c * GearBake.density(p.view().part(), p.view().fill(), table);
+            cells += c;
+        }
+        return cells == 0 ? 0f : have / cells;
     }
 
     private static void bow(List<Placed> placed, Base b, float total, Map<ResourceLocation, Material> table, Map<String, Float> f, GearType type) {
