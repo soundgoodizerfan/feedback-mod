@@ -141,7 +141,7 @@ public final class ModularBake {
     }
 
     /** Toughness, else the strength it would have stood on. */
-    private static float toughness(Material m) {
+    public static float toughness(Material m) {
         return m.mechanical().toughness().map(t -> t.value()).orElse(strength(m));
     }
 
@@ -165,7 +165,7 @@ public final class ModularBake {
      * @param bite     the competence its bite reads, hardness against the strength behind it.
      * @param wear     the competence its durability reads.
      */
-    record Zone(float hardness, float toughness, float bite, float wear) {}
+    public record Zone(float hardness, float toughness, float bite, float wear) {}
 
     /**
      * The wearing zone of {@code body}, with {@code set} -- a tip or studs -- set into it if it is
@@ -174,13 +174,13 @@ public final class ModularBake {
      * without being brittle like it: the diamond saw blade and the carbide insert. The piece
      * lends only {@code mixShare} of the zone's toughness and wear, because most of it is body.
      */
-    static Zone zone(Material body, Material set, float hardnessShare, float mixShare) {
+    public static Zone zone(Material body, Material set, float hardnessShare, float mixShare) {
         return mix(new Zone(body.hardness().value(), toughness(body), competence(body), competence(body) * fracture(body)),
                 body, set, hardnessShare, mixShare);
     }
 
     /** {@code zone} with a harder {@code set} mixed in, its bite still resting on {@code body}'s strength. */
-    private static Zone mix(Zone zone, Material body, Material set, float hardnessShare, float mixShare) {
+    public static Zone mix(Zone zone, Material body, Material set, float hardnessShare, float mixShare) {
         if (set == null || set.hardness().value() <= zone.hardness())
             return zone;
         float h = zone.hardness() + (set.hardness().value() - zone.hardness()) * hardnessShare;
@@ -1773,7 +1773,7 @@ public final class ModularBake {
      * {@code zone} as the part was made: a section {@code thickness} times the standard (thin bites,
      * thick resists chipping), and a forging flaw, each step of which costs toughness.
      */
-    private static Zone section(Zone zone, float thickness, int flaw) {
+    public static Zone section(Zone zone, float thickness, int flaw) {
         if (thickness == 1f && flaw == 0)
             return zone;
         return new Zone(zone.hardness(), zone.toughness() * thickness * (1f - ModularTuning.FLAW_TOUGHNESS_LOSS * flaw),

@@ -10,5 +10,8 @@
   },
   "tip_hardness": {
     "unit": "hardness"
+  },
+  "seat": {
+    "unit": "m"
   }
 }

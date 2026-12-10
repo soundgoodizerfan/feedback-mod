@@ -10,6 +10,7 @@ import java.util.Optional;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
+import io.github.soundgoodizerfan.feedback.modular.bake.ModularBake;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 import io.github.soundgoodizerfan.feedback.process.Material;
@@ -67,11 +68,72 @@ public final class GearBake {
         /** Litres: cells (its variant's, else its own) times litres per cell, times what its scaling axes make of it, times count. */
         public float volume() {
             float cells = variant.map(GearPart.Variant::cells).filter(c -> c > 0f).orElse(part.cells());
+            return part.litres() * cells * fill.count() * volumeScale();
+        }
+
+        /** What the part's axes that scale volume make of it: the product of {@code value / default}. */
+        public float volumeScale() {
             float scale = 1f;
             for (Map.Entry<String, ModularType.Axis> e : axes.entrySet())
                 if (e.getValue().scales() && e.getValue().def() > 0f)
                     scale *= e.getValue().scaleAt(unsetOr(e.getKey(), e.getValue()));
-            return part.litres() * cells * fill.count() * scale;
+            return scale;
+        }
+
+        /** Its first material: what it is mostly made of. */
+        public Material body(Map<ResourceLocation, Material> table) {
+            return table.get(material(part, fill, part.materials().keySet().stream().findFirst().orElse("")));
+        }
+
+        /** The quantity {@code name} it carries ({@link GearPart#quantities}), else {@code fallback}: the socket's default. */
+        public float quantity(String name, float fallback, Map<ResourceLocation, Material> table) {
+            GearPart.Curve c = part.quantities().get(name);
+            if (c == null)
+                return fallback;
+            if (c.curve().equals("fn")) {
+                Fn f = FUNCTIONS.get(c.fn());
+                return f == null ? fallback : f.of(this, table);
+            }
+            float x = input(c.of());
+            return switch (c.curve()) {
+                case "saturate" -> c.k() * x / (x + c.half());
+                case "power" -> c.k() * (float) Math.pow(x, c.exp());
+                case "threshold" -> x >= c.half() ? c.k() : 0f;
+                default -> c.k() * x;
+            };
+        }
+
+        /** A curve's input: 1 for none (the curve is its {@code k}), an axis, or a shape param. */
+        private float input(String of) {
+            if (of.isEmpty())
+                return 1f;
+            if (of.startsWith("axis."))
+                return axis(of.substring(5));
+            if (of.startsWith("param."))
+                return param(of.substring(6), 0f);
+            // shortcut: a material property input is not read yet; add when the first part curve over one is ported.
+            throw new IllegalStateException("curve input '" + of + "' is not read yet");
+        }
+
+        /**
+         * The edge zone of the part alone ({@link ModularBake#zone} of its body), with its {@code edge} material inlaid if that is
+         * another material: the edge sets the hardness it bites with and its share of the toughness and wear, the body's strength
+         * behind it (a katana's trick).
+         */
+        public ModularBake.Zone edgeZone(Map<ResourceLocation, Material> table) {
+            Material body = body(table);
+            ModularBake.Zone zone = ModularBake.zone(body, null, 1f, 1f);
+            GearPart.Material slot = part.materials().get("edge");
+            Material edge = slot == null ? null : table.get(material(part, fill, "edge"));
+            if (edge == null || edge == body)
+                return zone;
+            float total = 0f;
+            for (GearPart.Material m : part.materials().values())
+                total += m.share();
+            float share = slot.share() / total;
+            float h = zone.hardness() + (edge.hardness().value() - zone.hardness()) * ModularTuning.EDGE_SLOT_HARDNESS_SHARE;
+            return new ModularBake.Zone(h, zone.toughness() + (ModularBake.toughness(edge) - zone.toughness()) * share,
+                    (float) Math.sqrt(h * ModularBake.strength(body)), zone.wear() + (ModularBake.competence(edge) - zone.wear()) * share);
         }
 
         /** The axis {@code name} as built, else its shape's nominal, else its variant's param, else its default; snapped to its step. */
@@ -134,6 +196,26 @@ public final class GearBake {
             return a == null ? 0f : a.clamp(unsetOr("length", a)) * per.apply(a);
         }
     }
+
+    /** A quantity worked out in Java ({@code "curve": "fn"}): physics a curve cannot say. */
+    @FunctionalInterface
+    public interface Fn {
+        float of(View part, Map<ResourceLocation, Material> table);
+    }
+
+    /** The named quantity functions parts reference, by name. */
+    public static final Map<String, Fn> FUNCTIONS = Map.of(
+            "edge_hardness", (v, t) -> v.edgeZone(t).hardness(),
+            "edge_toughness", (v, t) -> v.edgeZone(t).toughness(),
+            "tip_hardness", (v, t) -> v.body(t).hardness().value(),
+            // A binding holds by its share of its own strength, pinned (metal) or wrapped, times its wraps.
+            "binding_joint", (v, t) -> {
+                Material m = v.body(t);
+                float wraps = v.axes().containsKey("wraps") ? 1f + ModularTuning.BINDING_JOINT_PER_WRAP * (v.axis("wraps") - 1f)
+                        : v.param("joint_mult", 1f);
+                return (m.kind().filter(k -> k == Material.Kind.METAL).isPresent() ? ModularTuning.PINNED_SHARE : ModularTuning.WRAPPED_SHARE)
+                        * ModularBake.strength(m) * wraps;
+            });
 
     /** The part's axes that apply to its variant, each ending where its first material ends it ({@link ModularType.Axis#limit}). */
     public static Map<String, ModularType.Axis> axes(GearPart part, Optional<GearPart.Variant> v, GearBuild.Fill fill) {
