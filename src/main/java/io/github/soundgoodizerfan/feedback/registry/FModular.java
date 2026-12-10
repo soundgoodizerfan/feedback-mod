@@ -46,7 +46,7 @@ public final class FModular {
                     .build());
 
     /** A dish's design on the old schema: dishes stay out of the modular refactor until gear works on the new model (ruled 2026-12-09). */
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.modular.type.ModularDesign>> DISH =
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.modular.type.ModularDesign>> DISH_DESIGN =
             COMPONENTS.register("dish_design", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.modular.type.ModularDesign>builder()
                     .persistent(io.github.soundgoodizerfan.feedback.modular.type.ModularDesign.CODEC)
                     .networkSynchronized(io.github.soundgoodizerfan.feedback.modular.type.ModularDesign.STREAM_CODEC)
