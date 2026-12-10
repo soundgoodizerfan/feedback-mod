@@ -1,7 +1,7 @@
 {
   "answers": [
+    "action",
     "slide",
-    "slide_or_bolt",
     "working_face"
   ],
   "item": "feedback:slide",

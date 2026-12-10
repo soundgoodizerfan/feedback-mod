@@ -67,12 +67,13 @@ public record GearType(String behaviour, String equip, String school, Map<String
      * @param max          the most it takes.
      * @param wears        whether this socket's part sets the item's wear.
      * @param school       the treatise volume that gates it; empty for none.
-     * @param requiredWhen a word: the socket is required when its parent's part answers to it (a motor on a mechanism that needs one).
+     * @param when         a word: the socket exists only when its parent's part answers to it, required or optional as {@code optional}
+     *                     says (a motor on a mechanism that answers {@code needs_motor}; a second barrel on a {@code break_action}); empty for always.
      * @param reads        the quantities the type reads from what fills it, each with the value a part lacking it gives.
      * @param variants     the shapes of the filling part this socket allows; empty for all.
      * @param carry        keys of the old model not yet placed; shortcut: emptied as each reader is ported, then removed.
      */
-    public record Socket(Want wants, String on, boolean optional, int min, int max, boolean wears, String school, String requiredWhen,
+    public record Socket(Want wants, String on, boolean optional, int min, int max, boolean wears, String school, String when,
                          Map<String, Float> reads, List<String> variants, Optional<JsonElement> carry) {
         private static final Codec<List<Integer>> COUNT = Codec.either(Codec.INT, Codec.INT.listOf()).xmap(
                 e -> e.map(n -> List.of(n, n), l -> l.size() == 1 ? List.of(l.get(0), l.get(0)) : l),
@@ -85,7 +86,7 @@ public record GearType(String behaviour, String equip, String school, Map<String
                 COUNT.optionalFieldOf("count", List.of(1, 1)).forGetter(s -> List.of(s.min, s.max)),
                 Codec.BOOL.optionalFieldOf("wears", false).forGetter(Socket::wears),
                 Codec.STRING.optionalFieldOf("school", "").forGetter(Socket::school),
-                Codec.STRING.optionalFieldOf("required_when", "").forGetter(Socket::requiredWhen),
+                Codec.STRING.optionalFieldOf("when", "").forGetter(Socket::when),
                 Codec.unboundedMap(Codec.STRING, Codec.FLOAT).optionalFieldOf("reads", Map.of()).forGetter(Socket::reads),
                 Codec.STRING.listOf().optionalFieldOf("variants", List.of()).forGetter(Socket::variants),
                 ExtraCodecs.JSON.optionalFieldOf("carry").forGetter(Socket::carry)

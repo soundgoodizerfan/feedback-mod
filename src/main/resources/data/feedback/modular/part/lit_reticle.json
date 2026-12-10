@@ -6,16 +6,23 @@
   "cells": 1,
   "litres": 0.05,
   "materials": {
-    "main": {
+    "mineral": {
       "takes": [
         "@loose",
         "@lump",
         "rod"
       ],
       "needs": [
-        "luminous",
         "luminous"
-      ]
+      ],
+      "share": 3
+    },
+    "frame": {
+      "takes": [
+        "plate"
+      ],
+      "share": 1,
+      "fixed": "feedback:iron"
     }
   },
   "variants": [

@@ -1,5 +1,5 @@
 {
-  "behaviour": "gun",
+  "behaviour": "ranged",
   "sockets": {
     "receiver": {
       "wants": "receiver",
@@ -12,11 +12,17 @@
       }
     },
     "barrel": {
-      "wants": "gun_barrel",
+      "wants": "barrel",
       "on": "receiver",
       "wears": true,
       "carry": {
         "layer": 0
+      },
+      "variants": [
+        "smoothbore"
+      ],
+      "reads": {
+        "burst_pressure": 0
       }
     },
     "trigger": {
@@ -31,14 +37,20 @@
       "on": "receiver",
       "carry": {
         "layer": 4
+      },
+      "reads": {
+        "grip_strength": 0
       }
     },
-    "lock": {
-      "wants": "bolt",
+    "action": {
+      "wants": "action",
       "on": "receiver",
       "carry": {
         "layer": 2
-      }
+      },
+      "variants": [
+        "flintlock"
+      ]
     },
     "stock": {
       "wants": "gun_stock",
@@ -46,6 +58,9 @@
       "optional": true,
       "carry": {
         "layer": 4
+      },
+      "reads": {
+        "brace": 0
       }
     },
     "spell_core": {
@@ -93,7 +108,7 @@
           "kick",
           "mass"
         ],
-        "lock": [
+        "action": [
           "cycle",
           "mass"
         ],
@@ -116,7 +131,7 @@
       "barrel": "feedback:wrought_iron",
       "trigger": "feedback:wrought_iron",
       "grip": "feedback:wood",
-      "lock": "feedback:wrought_iron"
+      "action": "feedback:wrought_iron"
     },
     "names": {
       "designations": [

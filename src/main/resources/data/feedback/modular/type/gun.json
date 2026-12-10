@@ -1,5 +1,5 @@
 {
-  "behaviour": "gun",
+  "behaviour": "ranged",
   "school": "weapons:2",
   "sockets": {
     "receiver": {
@@ -9,24 +9,33 @@
       }
     },
     "barrel": {
-      "wants": "gun_barrel",
+      "wants": "barrel",
       "on": "receiver",
       "wears": true,
       "carry": {
         "layer": 0
+      },
+      "reads": {
+        "burst_pressure": 0
       }
     },
     "second_barrel": {
-      "wants": "gun_barrel",
-      "on": "receiver",
+      "wants": "barrel",
+      "on": "action",
+      "when": "break_action",
       "optional": true,
+      "reads": {
+        "burst_pressure": 0
+      },
       "carry": {
-        "layer": 0,
-        "alt": "B"
+        "features": [
+          "double_barrel"
+        ],
+        "note": "a filled second barrel brings double_barrel"
       }
     },
-    "slide_or_bolt": {
-      "wants": "slide_or_bolt",
+    "action": {
+      "wants": "action",
       "on": "receiver",
       "carry": {
         "layer": 2
@@ -40,14 +49,17 @@
       }
     },
     "grip": {
-      "wants": "gun_grip",
+      "wants": "grip",
       "on": "receiver",
       "carry": {
         "layer": 4
+      },
+      "reads": {
+        "grip_strength": 0
       }
     },
-    "cylinder_or_tube_or_belt_or_box_feed": {
-      "wants": "cylinder_or_tube_or_belt_or_box_feed",
+    "feed": {
+      "wants": "feed",
       "on": "receiver",
       "optional": true,
       "carry": {
@@ -60,6 +72,9 @@
       "optional": true,
       "carry": {
         "layer": 6
+      },
+      "reads": {
+        "zoom": 1
       }
     },
     "suppressor": {
@@ -188,6 +203,9 @@
       "optional": true,
       "carry": {
         "layer": 4
+      },
+      "reads": {
+        "brace": 0
       }
     },
     "foregrip": {
@@ -196,6 +214,9 @@
       "optional": true,
       "carry": {
         "layer": 12
+      },
+      "reads": {
+        "brace": 0
       }
     },
     "thermal_fitting": {
@@ -288,11 +309,11 @@
           "kick",
           "mass"
         ],
-        "slide_or_bolt": [
+        "action": [
           "cycle",
           "mass"
         ],
-        "cylinder_or_tube_or_belt_or_box_feed": [
+        "feed": [
           "mass"
         ],
         "sight": [
@@ -382,7 +403,7 @@
     "defaults": {
       "receiver": "feedback:steel",
       "barrel": "feedback:steel",
-      "slide_or_bolt": "feedback:steel",
+      "action": "feedback:steel",
       "trigger": "feedback:steel",
       "grip": "feedback:wood",
       "stock": "feedback:oak"
@@ -943,14 +964,14 @@
       "R": "receiver",
       "B": "barrel",
       "D": "second_barrel",
-      "A": "slide_or_bolt",
-      "K": "slide_or_bolt",
+      "A": "action",
+      "K": "action",
       "T": "trigger",
       "G": "grip",
-      "F": "cylinder_or_tube_or_belt_or_box_feed",
-      "E": "cylinder_or_tube_or_belt_or_box_feed",
-      "Y": "cylinder_or_tube_or_belt_or_box_feed",
-      "b": "cylinder_or_tube_or_belt_or_box_feed",
+      "F": "feed",
+      "E": "feed",
+      "Y": "feed",
+      "b": "feed",
       "S": "sight",
       "M": "suppressor",
       "N": "muzzle_brake",

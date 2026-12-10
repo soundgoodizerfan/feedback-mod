@@ -1,5 +1,6 @@
 {
   "answers": [
+    "grip",
     "gun_grip",
     "mount"
   ],
@@ -60,5 +61,11 @@
         "mount": 1
       }
     }
-  ]
+  ],
+  "quantities": {
+    "grip_strength": {
+      "curve": "fn",
+      "fn": "grip_hold"
+    }
+  }
 }

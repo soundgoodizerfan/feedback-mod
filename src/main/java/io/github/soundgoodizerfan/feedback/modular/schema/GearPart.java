@@ -88,16 +88,18 @@ public record GearPart(List<String> answers, String item, float cells, float lit
      * One named arrangement of a part. It may change curve numbers and add features; it never adds materials.
      *
      * @param cells    its size in stock cells, or 0 for the part's own.
+     * @param answers  words it answers to on top of the part's own (a bolt's {@code break} answers {@code break_action}).
      * @param features behaviours it adds, by trait id.
      * @param school   the treatise volume that gates it; empty for none.
      * @param params   numbers it sets for the part's features and curves.
      * @param carry    keys of the old model not yet placed; shortcut: emptied as each reader is ported, then removed.
      */
-    public record Variant(String name, float cells, List<String> features, String school, Map<String, Float> params,
+    public record Variant(String name, float cells, List<String> answers, List<String> features, String school, Map<String, Float> params,
                           Optional<JsonElement> carry) {
         public static final Codec<Variant> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.fieldOf("name").forGetter(Variant::name),
                 Codec.FLOAT.optionalFieldOf("cells", 0f).forGetter(Variant::cells),
+                Codec.STRING.listOf().optionalFieldOf("answers", List.of()).forGetter(Variant::answers),
                 Codec.STRING.listOf().optionalFieldOf("features", List.of()).forGetter(Variant::features),
                 Codec.STRING.optionalFieldOf("school", "").forGetter(Variant::school),
                 Codec.unboundedMap(Codec.STRING, Codec.FLOAT).optionalFieldOf("params", Map.of()).forGetter(Variant::params),
