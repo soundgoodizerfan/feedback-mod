@@ -38,8 +38,8 @@ import top.theillusivec4.curios.api.event.CurioAttributeModifierEvent;
 @EventBusSubscriber(modid = Feedback.MOD_ID)
 public class ModularGlove extends ModularItem implements Insulator {
 
-    /** The body role's letter in the type file. */
-    private static final String BODY = "B";
+    /** The body role's letter in the type file (an exo glove's underglove). */
+    public static final String BODY = "B";
     /** The metacarpal plate role's letter in the type file. */
     public static final String PLATE = "M";
 

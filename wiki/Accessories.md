@@ -16,7 +16,7 @@ Modular pieces worn in [Curios](Mod_Curios.md) slots: belts, bracers, cloaks, co
 | Belt | 1 | [waist belt](#waist-belt) |
 | Bracer | 1 | [bracer](#bracer) |
 | Bracelet | 2 | [bangle](#bangle), [bead strand](#bead-strand), [instrument](#instrument) |
-| Hands | 1 | [glove](#glove) |
+| Hands | 1 | [glove](#glove), [Exo Gloves](Exosuit.md#exo-gloves) |
 | Ring | 2 | [ring](#ring) |
 | Charm | 2 | [charm](#charm), [instrument](#instrument), [XP Container](Experience.md#containers) |
 | Spellbook | 1 | [Spellbook](Spellbook.md) |
@@ -533,7 +533,7 @@ Worn in the hands slot, the body keeps warm work and weak shocks off the hand, a
 
 The body comes in four shapes. The **standard** body is the base. The **short** body is cut shorter and lets a little more heat through. The **cuffed** body has a long cuff and keeps the most heat off the hand. The **fingerless** body gives finer touch and lets twice the heat reach the hand.
 
-A glove has two upgrade slots for [suit modules](Exosuit.md#upgrade-modules), such as a palm [gun mount](Exosuit.md#gun-mounts).
+Suit modules on the hands go in [Exo Gloves](Exosuit.md#exo-gloves).
 
 An optional **cuff** (plate or sheet stock, mounted on the body's wrist) adds armor and weight and does not strike. An optional **accent** (nugget, ingot or gem) changes only how the glove looks.
 

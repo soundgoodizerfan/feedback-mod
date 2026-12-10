@@ -266,7 +266,8 @@ public final class SuitMounts {
                 Vec3 to = target.getBoundingBox().getCenter().subtract(origin);
                 yaw = (float) (Mth.atan2(to.z, to.x) * Mth.RAD_TO_DEG) - 90f;
                 pitch = (float) -(Mth.atan2(to.y, Math.hypot(to.x, to.z)) * Mth.RAD_TO_DEG);
-                float err = SuitTuning.MOUNT_AIM_NOISE_DEG * noise;
+                // a palm boss seats a palm-mounted gun against the hand: it wanders less off the aim
+                float err = SuitTuning.MOUNT_AIM_NOISE_DEG * noise * (m.kind == 6 && palmBoss(m.piece) ? SuitTuning.PALM_BOSS_STEADY : 1f);
                 yaw += (p.getRandom().nextFloat() - 0.5f) * 2f * err;
                 pitch += (p.getRandom().nextFloat() - 0.5f) * 2f * err;
             }
@@ -283,11 +284,27 @@ public final class SuitMounts {
             return false;
         // the barrel sits against the suit: its heat goes into the suit's, and the gun stays at the heat it had
         Tu after = ItemHeat.get(gun, p.level());
-        SuitServer.addHeat(p, Math.max(0f, after.value() - before.value()) * SuitTuning.MOUNT_HEAT_SHARE);
+        // a palm boss is a block of metal between barrel and hand: it takes part of that heat off the suit
+        SuitServer.addHeat(p, Math.max(0f, after.value() - before.value()) * SuitTuning.MOUNT_HEAT_SHARE
+                * (m.kind == 6 && palmBoss(m.piece) ? SuitTuning.PALM_BOSS_HEAT : 1f));
         ItemHeat.set(gun, before, p.level());
         SuitServer.draw(p, SuitTuning.MOUNT_FIRE_COST);
         writeBack(m, gun);
         return true;
+    }
+
+    /** Whether the glove {@code piece} carries a palm boss addon. */
+    private static boolean palmBoss(ItemStack piece) {
+        ModularDesign d = ModularStacks.design(piece);
+        ModularType t = d == null ? null : ModularTypes.known(d.type());
+        if (t == null)
+            return false;
+        for (ModularDesign.Part p : d.parts()) {
+            var role = t.roles().get(p.role());
+            if (role != null && role.name().equals("palm_boss"))
+                return true;
+        }
+        return false;
     }
 
     /** Puts the fired gun back in its module and the module back in its piece, so what it spent stays spent. */

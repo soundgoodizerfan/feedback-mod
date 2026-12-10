@@ -15,7 +15,7 @@ Make the pieces as described on [Armor](Armor.md), then add parts on the [Fit ta
 | **Module Thermal** | plate stock | chestplate, leggings | A heat plate. |
 | **Module Spring**, **Module Tread** | rod or plate stock | boots | A spring and a tread. |
 
-A plain armor piece has one upgrade slot. Exosuit frames carry one to four; the count is in the table below. A glove has two.
+A plain armor piece has one upgrade slot. Exosuit frames carry one to four; the count is in the table below. [Exo Gloves](#exo-gloves) carry one or two.
 
 ## Exosuit frames
 
@@ -83,7 +83,7 @@ A helm or chest frame can carry a **filter cartridge** or an **air cylinder**, t
 
 ### Worn look
 
-The dark cubes of the suit take the underlayer's color. Exo chests and their undersuit sleeves end at the wrist and leave the hand bare for a [glove](Accessories.md#glove). A worn [bracer](Accessories.md#bracer) with its Curios visibility on hides the chest's vambraces so the bracer shows. Glass parts (the visor, the dome, the eyes) are see-through, in the Blueprint Table preview as well. The helm's glass takes the color of the fitted view's material (glass is pale blue).
+The dark cubes of the suit take the underlayer's color. Exo chests and their undersuit sleeves end at the wrist and leave the hand bare for a [glove](Accessories.md#glove) or [Exo Gloves](#exo-gloves). A worn [bracer](Accessories.md#bracer) with its Curios visibility on hides the chest's vambraces so the bracer shows. Glass parts (the visor, the dome, the eyes) are see-through, in the Blueprint Table preview as well. The helm's glass takes the color of the fitted view's material (glass is pale blue).
 
 An optional **accent** on any of the four frames is a [Trim Plate](Trim_Plate.md). Each pattern has a powered-frame reading. On the Full helm the trim is a faceplate with a different design per pattern, and on the Slab chest, legs and boots it is a paint job on the vambraces and thighs, and a badge on the breastplate. A fitted pauldron takes the chest's trim pattern, and the slab pauldron shows the painted livery.
 
@@ -123,6 +123,28 @@ The crest's height band (low, mid, tall) picks the crest's look; a taller crest 
 | Boots | Talons | The grip, slip resistance and wall climb described under [Frame traits](#frame-traits). |
 | Boots | Toe studs | Work as hobnails: a higher-friction metal adds knockback resistance. |
 | Boots | Ankle strap (strong material) | Weight only. |
+
+### Exo Gloves
+
+**Exo Gloves** are the suit's hands, worn in the Curios hands slot and assembled at the [Engineering Table](Engineering_Table.md) (Robotics Treatise I, see [Treatise](Treatise.md)). They hit, armor and share attunements like a plated [glove](Accessories.md#glove), and their upgrade slots hold [suit modules](#upgrade-modules); a plain glove has no upgrade slots.
+
+```recipe
+feedback:exo_gloves
+```
+
+- **Frame** (required; a Gloves Frame shaped from ingot or plate stock): gives barehanded hit damage, armor and attunement share.
+- **Underglove** (required; hide, mat or cloth): sets the grip and how much heat stays off the hand.
+- **Lining** (optional), **wrist cuff** (optional; plate or sheet: armor, and a little swing speed lost to its weight) and **accent** (optional; a [Trim Plate](Trim_Plate.md)).
+- **Upgrade slots**: suit modules, as many as the frame powers.
+- **Addons** (optional): knuckle plates (ingot, plate or nugget) make punches harder; finger plates (plate or sheet) add armor and make the grip stiffer and less sure; a palm boss (ingot or plate) adds a little armor, and a palm-mounted gun aimed by a circuit wanders less off its aim and passes less barrel heat into the suit; a forearm spike (ingot, nugget or gem) makes punches a little harder. Harder metal gives more of each.
+
+| Frame | Upgrade slots | Notes |
+| --- | --- | --- |
+| Slim | 2 | Light; close over the back of the hand. |
+| Gauntlet | 1 | Armored to the forearm; the most armor and the heaviest. |
+| Claw | 1 | Long finger blades; a barehanded hit opens a bleed (1 damage a second for 5 seconds), as the glove's claw plate does. |
+
+The palm [gun mount](#gun-mounts) goes in an upgrade slot of these gloves. Grip, padding and heat protection work as on a [glove](Accessories.md#grip-and-padding).
 
 ## The battery
 
@@ -205,7 +227,7 @@ Modules work whenever the suit is powered; some draw charge as they act.
 | Module Mask | circuit | **Chest:** Thermal mask. A thicker layer of a poorer conductor hides the wearer better. |
 | Module Dispenser | none | **Chest:** Dose. Tuned by dose (50 to 500 mB): a small dose is gentle and frugal, a large one is strong and drains the vial. A metal that resists corrosion works better. It draws a little charge. |
 | Module Winch | motor | **Chest:** Reel. A body lighter than you comes to you; a heavier one or a block brings you to it. The line's material sets the load and the reach; a big drum reels fast and pulls soft. |
-| Module Gun Mount | motor | **Chest, legs, glove:** Volley and Ripple; see [Gun mounts](#gun-mounts). |
+| Module Gun Mount | motor | **Chest, legs, Exo Gloves:** Volley and Ripple; see [Gun mounts](#gun-mounts). |
 | Module Program Host | circuit | **Helm:** runs a Punch Card on the suit; see [Program host](#program-host). |
 
 ### Gun mounts
@@ -219,7 +241,7 @@ A **Module Gun Mount** holds one gun whole in its mounted-gun slot, and needs a 
 | Shoulder | chestplate | any gun |
 | Chest | chestplate | electric handgun |
 | Hip | leggings | handgun |
-| Palm | [glove](Accessories.md#glove) | electric handgun |
+| Palm | [Exo Gloves](#exo-gloves) | electric handgun |
 
 The module refuses a gun its kind does not take. A mount in the wrong piece does nothing.
 

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "feedback:glove"
+    "feedback:glove",
+    "feedback:exo_gloves"
   ]
 }
