@@ -27,7 +27,7 @@ What an item weighs:
 
 ## Overloading
 
-With the load over the rating you are **30% slower** and **cannot sprint**, and the strap wears one point every second. At its last point the strap lets go: the pack drops off you with everything in it. Mend the strap on the Repair tab (see [mending](Tools_and_Weapons.md#when-it-breaks-mending-and-swapping-parts)).
+A [Module Actuator](Exosuit.md#grip) in the chest or an Exo Glove raises the rating. With the load over the rating you are **30% slower** and **cannot sprint**, and the strap wears one point every second. At its last point the strap lets go: the pack drops off you with everything in it. Mend the strap on the Repair tab (see [mending](Tools_and_Weapons.md#when-it-breaks-mending-and-swapping-parts)).
 
 ## Fittings
 

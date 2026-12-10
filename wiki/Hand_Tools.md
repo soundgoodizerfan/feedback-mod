@@ -16,7 +16,7 @@ The hand tools are the ones you carry and use yourself: a hammer, a file and a d
 
 ## Working in your hands
 
-The hammer, file and drill all work a piece the same way: the tool in one hand, the piece in the other (or clamped in [Tongs](Hazards.md#clamping-a-piece)), **hold right-click**. In first person the piece is shown in front of your view while you work, since your other hand is empty. It dips and tilts on every stroke, and glows by its temperature when it is hot. With reduce motion on, it does not dip. The piece is not shown when you work at a vice (the vice shows its own piece) or in third person.
+The hammer, file and drill all work a piece the same way: the tool in one hand, the piece in the other (or clamped in [Tongs](Hazards.md#clamping-a-piece)), **hold right-click**. A powered [Module Actuator](Exosuit.md#grip) in an Exo Glove makes each stroke land harder (long stroke) or sooner (short stroke). In first person the piece is shown in front of your view while you work, since your other hand is empty. It dips and tilts on every stroke, and glows by its temperature when it is hot. With reduce motion on, it does not dip. The piece is not shown when you work at a vice (the vice shows its own piece) or in third person.
 
 ## File
 

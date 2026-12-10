@@ -113,6 +113,13 @@ public final class SuitTuning {
     public static final int POOL_REFILL_TICKS = 200;
     /** The winch: amps a tick while reeling, the reel speed (blocks a tick) at full power of a large drum, the pull (Mu of body moved at that speed) a small drum gives. */
     public static final float REEL_AMPS = 0.8f, REEL_SPEED = 0.6f, REEL_PULL = 400f, REEL_RANGE = 24f;
+    // --- grip actuator (an actuator on the hands) ---
+    /**
+     * At full grip power ({@code min(1, power)}), all the way to the long (force) end of the stroke: St a hand-work stroke gains, grip added to the
+     * glove's, carry added to the suit's; all the way to the short (speed) end: how much faster hand-work strokes land and bare-hand digging goes.
+     * Amps drawn at full power. Invented: half a good glove's grip again, a quarter of the chest actuator's carry.
+     */
+    public static final float GRIP_ST_GAIN = 0.75f, GRIP_HOLD = 0.5f, GRIP_CARRY = 0.5f, GRIP_STROKE_SPEED = 0.75f, GRIP_DIG = 1f, GRIP_AMPS = 0.1f;
     // --- mantis blades ---
     /**
      * Blades: Eu the latch and slide draw to put them out (paid like any cast); amps the motor draws to hold them out; ticks after the last charge

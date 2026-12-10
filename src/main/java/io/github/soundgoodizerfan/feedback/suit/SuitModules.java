@@ -57,9 +57,9 @@ public final class SuitModules {
     public static final int HEAD = 0, CHEST = 1, LEGS = 2, FEET = 3, HANDS = 4;
 
     // --- functions: what a mechanism does on a piece ---------------------------------------------------
-    public static final int LENS = 1, STRENGTH = 2, STRIDE = 3, DASH = 4, JET = 5, MAGNET = 6, MAGBOOT = 7, PUMP = 8, CLOAK = 9, DOSE = 10, REEL = 11, MOUNT_FN = 12, PROGRAM_FN = 13, PACK = 14, BLADE_FN = 15;
+    public static final int LENS = 1, STRENGTH = 2, STRIDE = 3, DASH = 4, JET = 5, MAGNET = 6, MAGBOOT = 7, PUMP = 8, CLOAK = 9, DOSE = 10, REEL = 11, MOUNT_FN = 12, PROGRAM_FN = 13, PACK = 14, BLADE_FN = 15, GRIP_FN = 16;
     /** Functions are 1-based; a module array holds each function's power at {@code [f]} and the rest in blocks of {@link #COUNT}. */
-    public static final int COUNT = 16;
+    public static final int COUNT = 17;
     /** A module array's length: five blocks of figures, then the held circuit's gain, noise and heater. */
     static final int SLOTS = 5 * COUNT + 3;
     private static final int GAIN = 5 * COUNT, NOISE = 5 * COUNT + 1, HEATER = 5 * COUNT + 2;
@@ -68,7 +68,7 @@ public final class SuitModules {
     public static int function(int mech, int piece) {
         return switch (mech) {
             case OPTIC -> piece == HEAD ? LENS : 0;
-            case ACTUATOR -> piece == CHEST ? STRENGTH : piece == LEGS ? STRIDE : 0;
+            case ACTUATOR -> piece == CHEST ? STRENGTH : piece == LEGS ? STRIDE : piece == HANDS ? GRIP_FN : 0;
             case THRUSTER -> piece == CHEST ? PACK : piece == LEGS ? DASH : piece == FEET ? JET : 0;
             case COIL -> piece == CHEST ? MAGNET : piece == FEET ? MAGBOOT : 0;
             case HEATPUMP -> piece == CHEST ? PUMP : 0;
@@ -85,7 +85,7 @@ public final class SuitModules {
 
     /** Whether a function adds up inside one piece (a force); the others take the best (a sense) or just count (a cast's charge). */
     private static boolean force(int f) {
-        return f == STRENGTH || f == STRIDE || f == DASH || f == JET || f == MAGNET || f == MAGBOOT || f == PUMP || f == DOSE || f == REEL || f == MOUNT_FN || f == PROGRAM_FN || f == PACK;
+        return f == STRENGTH || f == STRIDE || f == DASH || f == JET || f == MAGNET || f == MAGBOOT || f == PUMP || f == DOSE || f == REEL || f == MOUNT_FN || f == PROGRAM_FN || f == PACK || f == GRIP_FN;
     }
 
     /** Adds one held module's figures to module array {@code m}: forces add (the axis weighted by power), senses take the best, every one counts. */
@@ -101,6 +101,23 @@ public final class SuitModules {
         m[2 * COUNT + f] += 1f;
         m[3 * COUNT + f] = (int) m[3 * COUNT + f] | sup;
         m[4 * COUNT + f] = Math.max(m[4 * COUNT + f], extra);
+    }
+
+    /** A powered grip actuator worked to the short end of its stroke digs faster with the bare hand. */
+    @net.neoforged.bus.api.SubscribeEvent
+    public static void onBareDig(net.neoforged.neoforge.event.entity.player.PlayerEvent.BreakSpeed event) {
+        // read from the worn stacks, not the server's run: the client breaks blocks by its own count, so both sides must agree
+        net.minecraft.world.entity.player.Player p = event.getEntity();
+        if (!p.getMainHandItem().isEmpty())
+            return;
+        ExoSuit.Rig rig = ExoSuit.of(p);
+        float[] m = rig.mod();
+        if (!rig.worn() || m == null || m[GRIP_FN] <= 0f)
+            return;
+        net.minecraft.world.item.ItemStack chest = p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST);
+        if (ExoSuit.chargeShare(chest) <= 0f || ExoSuit.state(chest).cut())
+            return;
+        event.setNewSpeed(event.getNewSpeed() * (1f + SuitTuning.GRIP_DIG * Math.min(1f, m[GRIP_FN]) * (1f - arg(m, GRIP_FN))));
     }
 
     // --- the plain parts on a piece (addons, not modules) -------------------------------------------------

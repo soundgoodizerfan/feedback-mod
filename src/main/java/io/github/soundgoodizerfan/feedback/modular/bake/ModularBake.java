@@ -737,7 +737,7 @@ public final class ModularBake {
         }
         // a gun mount: which mount kind it is (its second figure), and the gun it holds must fit that kind by its receiver
         if (module == io.github.soundgoodizerfan.feedback.suit.SuitModules.MOUNT) {
-            int kind = io.github.soundgoodizerfan.feedback.suit.SuitMounts.kindOf(mech.variant());
+            int kind = io.github.soundgoodizerfan.feedback.suit.SuitMounts.kindOf(role, mech);
             out.put(Fig.SUIT_XTR_1, (float) kind);
             for (Part p : design.parts())
                 if (type.roles().get(p.role()).name().equals("mounted_gun") && !p.sub().isEmpty()

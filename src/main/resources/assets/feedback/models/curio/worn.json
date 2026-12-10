@@ -6029,6 +6029,26 @@
    "holds": "blade"
   },
   {
+   "extra": "gx_grip_servo_l",
+   "role": "U",
+   "holds": "actuator"
+  },
+  {
+   "extra": "gx_grip_servo_l",
+   "role": "V",
+   "holds": "actuator"
+  },
+  {
+   "extra": "gx_grip_servo_r",
+   "role": "U",
+   "holds": "actuator"
+  },
+  {
+   "extra": "gx_grip_servo_r",
+   "role": "V",
+   "holds": "actuator"
+  },
+  {
    "extra": "gx_blade_l",
    "role": "U",
    "holds": "blade",
