@@ -109,6 +109,25 @@ public record GearBuild(ResourceLocation type, Map<String, List<Fill>> sockets, 
             this(part, variant, materials, form, count, axes, Map.of(), work, flaw, Map.of(), Map.of(), UNDYED, ItemStack.EMPTY);
         }
 
+        /** One material in a shape, no part data: a skillet's plate, a mold's ingot, part stock. The part id is {@code feedback:<stock>}, the material sits in {@code body}. */
+        public static Fill stock(ResourceLocation material, String stock, int count) {
+            return stock(material, stock, count, "", 0);
+        }
+
+        public static Fill stock(ResourceLocation material, String stock, int count, String variant, int flaw) {
+            return new Fill(io.github.soundgoodizerfan.feedback.Feedback.id(stock), variant, Map.of("body", material), stock, count, Map.of(), 1f, flaw);
+        }
+
+        /** The first material without the part data: exact for one-material stock; a gear part reads {@link GearBake#main} instead. */
+        public ResourceLocation material() {
+            return materials.isEmpty() ? null : materials.values().iterator().next();
+        }
+
+        /** The old stock name: the part id's path. */
+        public String stock() {
+            return part.getPath();
+        }
+
         /** Thickness and mass against the drawing: short work is thick and heavy, overrun thin and light. */
         public float built() {
             return 1f / work;
