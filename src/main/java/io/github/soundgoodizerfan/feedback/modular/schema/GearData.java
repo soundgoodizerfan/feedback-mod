@@ -44,6 +44,41 @@ public class GearData extends SimpleJsonResourceReloadListener {
         return INSTANCE;
     }
 
+    /** The client's copy, synced from the server ({@code GearDataSyncPayload}); null until one arrives. */
+    private static GearData client;
+    private static int generation;
+
+    /** The model this JVM knows: the client's copy when it has one, else the server's. */
+    public static GearData known() {
+        return client == null ? INSTANCE : client;
+    }
+
+    /** The model as {@code level}'s side knows it. */
+    public static GearData on(net.minecraft.world.level.Level level) {
+        return level.isClientSide && client != null ? client : INSTANCE;
+    }
+
+    /** Bumped on every load, so a cache over the model knows it is stale. */
+    public static int generation() {
+        return generation;
+    }
+
+    /** Every file as loaded, by id with its folder: what the server sends a client. */
+    private Map<ResourceLocation, String> raw = Map.of();
+
+    public Map<ResourceLocation, String> raw() {
+        return raw;
+    }
+
+    /** Takes the server's files on a client. */
+    public static void setClient(Map<ResourceLocation, String> files) {
+        GearData copy = new GearData();
+        Map<ResourceLocation, JsonElement> json = new java.util.HashMap<>();
+        files.forEach((id, text) -> json.put(id, com.google.gson.JsonParser.parseString(text)));
+        copy.load(json, false);
+        client = copy;
+    }
+
     public Map<ResourceLocation, GearType> types() {
         return types;
     }
@@ -69,6 +104,14 @@ public class GearData extends SimpleJsonResourceReloadListener {
 
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> json, ResourceManager resources, ProfilerFiller profiler) {
+        load(json, true);
+    }
+
+    private void load(Map<ResourceLocation, JsonElement> json, boolean server) {
+        generation++;
+        Map<ResourceLocation, String> files = new TreeMap<>();
+        json.forEach((id, element) -> files.put(id, element.toString()));
+        raw = Map.copyOf(files);
         Map<ResourceLocation, GearType> t = new TreeMap<>();
         Map<ResourceLocation, GearPart> p = new TreeMap<>();
         Map<String, Quantity> q = new TreeMap<>();
@@ -90,6 +133,8 @@ public class GearData extends SimpleJsonResourceReloadListener {
         types = Map.copyOf(t);
         parts = Map.copyOf(p);
         quantities = Map.copyOf(q);
+        if (!server)
+            return;
         audit(types, parts, quantities).forEach(problem -> Feedback.LOGGER.error("Modular model: {}", problem));
         Feedback.LOGGER.info("Loaded the new modular model: {} types, {} parts, {} quantities", types.size(), parts.size(), quantities.size());
     }
