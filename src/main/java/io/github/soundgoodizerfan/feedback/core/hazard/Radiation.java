@@ -2,12 +2,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.core.hazard;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import java.util.HashMap;
 import java.util.Map;
 
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
+
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.registry.FormItems;
@@ -78,16 +79,16 @@ public final class Radiation {
         if (stack.isEmpty())
             return 0f;
         float each = sources(materials).of(stack.getItem());
-        MadeOf made = stack.get(FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = stack.get(FModular.FILL.get());
         if (made != null) {
             Material m = materials.get(made.material());
             if (m != null)
-                each += m.radioactivity().map(ru -> ru.value() * made.cells()).orElse(0f);
+                each += m.radioactivity().map(ru -> ru.value() * made.count()).orElse(0f);
         }
-        ModularDesign design = ModularStacks.design(stack);
+        GearBuild design = ModularStacks.build(stack);
         if (design != null)
-            for (ModularDesign.Part part : design.parts()) {
-                Material m = materials.get(part.material());
+            for (GearBuild.Fill part : design.fills()) {
+                Material m = materials.get(io.github.soundgoodizerfan.feedback.modular.schema.GearBake.main(part, io.github.soundgoodizerfan.feedback.modular.schema.GearData.known()));
                 if (m != null)
                     each += m.radioactivity().map(ru -> ru.value() * part.count() * FormItems.volume(part.form()) / 144f).orElse(0f);
             }
@@ -231,12 +232,12 @@ public final class Radiation {
 
     /** The density a modular piece's radiation-weave linings add to its shielding. */
     private static float linings(ItemStack worn, Map<ResourceLocation, Material> materials) {
-        var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(worn);
+        var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.build(worn);
         if (design == null)
             return 0f;
         float density = 0f;
-        for (var part : design.parts()) {
-            Material m = materials.get(part.material());
+        for (var part : design.fills()) {
+            Material m = materials.get(io.github.soundgoodizerfan.feedback.modular.schema.GearBake.main(part, io.github.soundgoodizerfan.feedback.modular.schema.GearData.known()));
             if (m != null && m.perks().containsKey(Material.Perk.NUCLEAR_WEAVE))
                 density += m.density().muPerMb();
         }

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.column;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 import org.jetbrains.annotations.Nullable;
 
 import io.github.soundgoodizerfan.feedback.core.multiblock.Multiblocks;
@@ -61,7 +62,7 @@ public class TrayBlockEntity extends BlockEntity implements Part, io.github.soun
     protected void applyImplicitComponents(DataComponentInput input) {
         super.applyImplicitComponents(input);
         figures.set(input.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.BLOCK_FIGURES.get()),
-                input.get(io.github.soundgoodizerfan.feedback.registry.FModular.DESIGN.get()), input.get(io.github.soundgoodizerfan.feedback.registry.FModular.FIGURES.get()));
+                input.get(io.github.soundgoodizerfan.feedback.registry.FModular.BUILD.get()), input.get(io.github.soundgoodizerfan.feedback.registry.FModular.FIGURES.get()));
     }
 
     @Override

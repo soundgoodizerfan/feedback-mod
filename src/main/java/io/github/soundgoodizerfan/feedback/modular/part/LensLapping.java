@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.part;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -10,7 +12,6 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.process.Lapping;
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
@@ -43,8 +44,8 @@ public final class LensLapping {
 
     /** The lens's polish: what a hand made of it, else the ground-to-shape figure. */
     public static float polish(ItemStack lens) {
-        MadeOf made = lens.get(FDataComponents.MADE_OF.get());
-        return made == null ? Lapping.RAW_POLISH : made.measures().state().getOrDefault("polish", Lapping.RAW_POLISH);
+        GearBuild.Fill made = lens.get(FModular.FILL.get());
+        return made == null ? Lapping.RAW_POLISH : made.state("polish", Lapping.RAW_POLISH);
     }
 
     private static Map<ResourceLocation, Material> table(Level level) {
@@ -53,7 +54,7 @@ public final class LensLapping {
 
     /** The grit in the other hand's bite on this lens, or empty with no lens material or no abrasive in that hand. */
     public static Optional<Float> bite(Level level, ItemStack lens, ItemStack grit) {
-        MadeOf made = lens.get(FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = lens.get(FModular.FILL.get());
         if (made == null || grit.isEmpty())
             return Optional.empty();
         Material lensMaterial = table(level).get(made.material());
@@ -106,9 +107,7 @@ public final class LensLapping {
         float bite = bite(level, lens, grit).get();
         float after = Lapping.polish(polish(lens), dwell, bite);
         ItemStack one = lens.split(1);
-        MadeOf made = one.get(FDataComponents.MADE_OF.get());
-        one.set(FDataComponents.MADE_OF.get(), new MadeOf(made.material(), made.stock(), made.cells(), made.variant(), made.flaw(),
-                made.measures().withState("polish", after)));
+        one.set(FModular.FILL.get(), one.get(FModular.FILL.get()).withState("polish", after));
         if (!player.getAbilities().instabuild)
             grit.shrink(1);
         if (lens.isEmpty())

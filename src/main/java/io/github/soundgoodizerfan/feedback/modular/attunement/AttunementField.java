@@ -13,9 +13,12 @@ import java.util.concurrent.ConcurrentHashMap;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.core.unit.Unit;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialIngredient;
 
@@ -80,7 +83,7 @@ public final class AttunementField {
         }
     }
 
-    private static final Map<ModularDesign, Field> CACHE = new ConcurrentHashMap<>();
+    private static final Map<GearBuild, Field> CACHE = new ConcurrentHashMap<>();
 
     /** Forget every resolved design: the materials, types or effects it was worked out from have been reloaded or synced. */
     public static void clear() {
@@ -92,8 +95,8 @@ public final class AttunementField {
     }
 
     /** {@code design} resolved, cached by its value. */
-    public static Field of(ModularDesign design) {
-        if (design == null || design.parts().stream().allMatch(p -> p.measures().attuned().isEmpty()))
+    public static Field of(GearBuild design) {
+        if (design == null || design.fills().stream().allMatch(p -> p.attuned().isEmpty()))
             return Field.NONE;
         Field field = CACHE.get(design);
         if (field == null) {
@@ -111,32 +114,41 @@ public final class AttunementField {
         return attuned.isEmpty() || material == null ? Resolved.NONE : resolve(written(attuned), material, materials);
     }
 
-    private static Field compute(ModularDesign design, Map<ResourceLocation, Material> materials) {
-        ModularType type = ModularTypes.known(design.type());
+    private static Field compute(GearBuild design, Map<ResourceLocation, Material> materials) {
+        GearData data = GearData.known();
+        GearType type = data.types().get(design.type());
         if (type == null)
             return Field.NONE;
-        List<ModularDesign.Part> parts = design.parts();
+        List<String> sockets = new ArrayList<>();
+        List<GearBuild.Fill> parts = new ArrayList<>();
+        design.sockets().forEach((socket, fills) -> fills.forEach(f -> {
+            sockets.add(socket);
+            parts.add(f);
+        }));
         int n = parts.size();
         Material[] stuff = new Material[n];
-        ModularType.Role[] roles = new ModularType.Role[n];
+        // The socket name and the class (a word the part answers to) a part is read under; null where the part is not part-built.
+        String[] roles = new String[n], classes = new String[n];
         List<Map<Attunements.Effect, Integer>> written = new ArrayList<>(n), incoming = new ArrayList<>(n);
         for (int i = 0; i < n; i++) {
-            ModularDesign.Part p = parts.get(i);
-            // A held sub-item is its own design: nothing leaks into or out of it.
-            if (p.sub().isEmpty()) {
-                stuff[i] = materials.get(p.material());
-                roles[i] = type.roles().get(p.role());
+            GearBuild.Fill p = parts.get(i);
+            GearPart part = data.parts().get(p.part());
+            // A held sub-item is its own build: nothing leaks into or out of it.
+            if (p.held().isEmpty() && part != null) {
+                stuff[i] = materials.get(GearBake.main(p, data));
+                roles[i] = sockets.get(i);
+                classes[i] = Attunements.classOf(part);
             }
-            written.add(stuff[i] == null || roles[i] == null ? Map.of() : written(p.measures().attuned()));
+            written.add(stuff[i] == null || roles[i] == null ? Map.of() : written(p.attuned()));
             incoming.add(new LinkedHashMap<>());
         }
         List<Leak> raw = new ArrayList<>();
-        if (type.family() != ModularType.Family.DISH) {
+        if (!type.behaviour().equals("dish")) {
             Set<String> touching = touching(type);
             for (int from = 0; from < n; from++)
                 for (int to = 0; to < n; to++) {
                     if (from == to || stuff[to] == null || roles[to] == null || written.get(from).isEmpty()
-                            || !touching.contains(parts.get(from).role() + "|" + parts.get(to).role()))
+                            || !touching.contains(sockets.get(from) + "|" + sockets.get(to)))
                         continue;
                     for (Map.Entry<Attunements.Effect, Integer> e : written.get(from).entrySet()) {
                         AttunementElement element = e.getKey().element();
@@ -163,8 +175,8 @@ public final class AttunementField {
                 int own = combined.getOrDefault(effect, 0);
                 int sum = clamp(own + e.getValue());
                 // A leak counts only where the effect does something on this role on the side the total lands; a total of nothing, where it does anything here.
-                boolean counts = sum == 0 ? effect.acts(roles[i].name(), roles[i].cls())
-                        : effect.on(roles[i].name(), roles[i].cls(), sum < 0) != null;
+                boolean counts = sum == 0 ? effect.acts(roles[i], classes[i])
+                        : effect.on(roles[i], classes[i], sum < 0) != null;
                 if (!counts)
                     continue;
                 if (sum == 0)
@@ -547,36 +559,18 @@ public final class AttunementField {
         };
     }
 
-    /** Role letter pairs ({@code "H|S"}, both ways) that touch: the type's {@code touches}, else its patterns, board joins and orphans on the primary. */
-    private static Set<String> touching(ModularType type) {
+    /**
+     * Socket name pairs ({@code "head|haft"}, both ways) that touch: a socket and the one it hangs on.
+     * shortcut: the old model also read the drawn patterns and the board's joins; the hang is the declared contact until a type states more.
+     */
+    private static Set<String> touching(GearType type) {
         Set<String> out = new HashSet<>();
-        if (type.touches().isPresent()) {
-            for (List<String> pair : type.touches().get())
-                link(out, pair);
-            return out;
-        }
-        Set<String> placed = new HashSet<>();
-        for (List<String> pattern : type.patterns())
-            for (int y = 0; y < pattern.size(); y++) {
-                String row = pattern.get(y);
-                for (int x = 0; x < row.length(); x++) {
-                    if (row.charAt(x) == ' ')
-                        continue;
-                    String here = String.valueOf(row.charAt(x));
-                    placed.add(here);
-                    if (x + 1 < row.length() && row.charAt(x + 1) != ' ')
-                        link(out, List.of(here, String.valueOf(row.charAt(x + 1))));
-                    if (y + 1 < pattern.size() && x < pattern.get(y + 1).length() && pattern.get(y + 1).charAt(x) != ' ')
-                        link(out, List.of(here, String.valueOf(pattern.get(y + 1).charAt(x))));
-                }
+        type.sockets().forEach((name, socket) -> {
+            if (!socket.on().isEmpty()) {
+                out.add(name + "|" + socket.on());
+                out.add(socket.on() + "|" + name);
             }
-        for (List<String> join : type.board().joins()) {
-            link(out, join);
-            placed.addAll(join);
-        }
-        for (String letter : type.roles().keySet())
-            if (!placed.contains(letter))
-                link(out, List.of(letter, type.primary()));
+        });
         return out;
     }
 

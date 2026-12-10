@@ -64,12 +64,12 @@ final class ForgePanel implements WorkPanel {
             flash--;
         // The metronome: a click every step from the start, higher on the first of each four, so the
         // count-in is four clicks and the tempo is in the player's ear before a note is due.
-        if (ticks % step == 0 && ticks <= ForgeRhythm.end(chosen.variant().rhythm(), step)) {
+        if (ticks % step == 0 && ticks <= ForgeRhythm.end(rhythm(chosen), step)) {
             int beat = ticks / step;
             GuiSkin.play(SoundEvents.NOTE_BLOCK_HAT.value(), beat % ForgeRhythm.COUNT_IN == 0 ? 1.6f : 1.1f);
         }
         ticks++;
-        if (ticks > ForgeRhythm.end(chosen.variant().rhythm(), step) + 2 * step)
+        if (ticks > ForgeRhythm.end(rhythm(chosen), step) + 2 * step)
             finish();
     }
 
@@ -132,7 +132,7 @@ final class ForgePanel implements WorkPanel {
         var stock = PartBenchShaping.check(host.menu().station(), option, host.menu().stock(), ClientMaterials.on(level), level,
                 index == host.menu().picked() ? host.menu().aimScale(option) : 1f);
         if (stock.isEmpty() || !ForgeRhythm.workable(stock.get().what().material(), stock.get().coldest(), host.menu().hold())
-                || !ForgeRhythm.movable(option.variant().rhythm(), host.menu().strikes(), stock.get().what().material()))
+                || !ForgeRhythm.movable(rhythm(option), host.menu().strikes(), stock.get().what().material()))
             return false;
         if (host.menu().machine()) {
             host.press(PartBenchMenu.BTN_PICK + index);
@@ -157,7 +157,7 @@ final class ForgePanel implements WorkPanel {
     }
 
     private void finish() {
-        String rhythm = chosen.variant().rhythm();
+        String rhythm = rhythm(chosen);
         result = ForgeRhythm.judge(rhythm, step, hits, live, ForgeRhythm.noiseFor(hits));
         if (result.perfect()) {
             Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(FSounds.FORGE_FANFARE.get(), 1f));
@@ -222,7 +222,7 @@ final class ForgePanel implements WorkPanel {
 
     /** What the blow just struck would score, shown on its lane for a moment: the client's guess, the server decides. */
     private void grade(int tick, boolean heavy) {
-        String rhythm = chosen.variant().rhythm();
+        String rhythm = rhythm(chosen);
         int best = Integer.MAX_VALUE;
         for (int i = 0; i < rhythm.length(); i++) {
             char c = rhythm.charAt(i);
@@ -276,7 +276,7 @@ final class ForgePanel implements WorkPanel {
 
     /** The part this shape makes, for the picture and for the message: one of its own stock, as a stand-in. */
     private ItemStack partStack() {
-        return BuiltInRegistries.ITEM.getOptional(chosen.shaping().item()).map(ItemStack::new).orElse(ItemStack.EMPTY);
+        return BuiltInRegistries.ITEM.getOptional(chosen.item()).map(ItemStack::new).orElse(ItemStack.EMPTY);
     }
 
     /** A filled disc, drawn a scanline at a time. */
@@ -313,7 +313,7 @@ final class ForgePanel implements WorkPanel {
     }
 
     private void track(GuiGraphics g, int cx, int cy) {
-        String rhythm = chosen.variant().rhythm();
+        String rhythm = rhythm(chosen);
         int tapX = cx - GAP - LANE_W, heavyX = cx + GAP;
         int line = cy + 2, top = line - TRACK_H;
         int tapC = tapX + LANE_W / 2, heavyC = heavyX + LANE_W / 2;
@@ -395,5 +395,11 @@ final class ForgePanel implements WorkPanel {
                 g.fill(x, ly + 2, x + 6, ly + 8, colours[c]);
                 x += 8;
             }
+    }
+
+    /** The strike pattern of an option's variant: {@code carry.rhythm}, empty for none. */
+    private static String rhythm(PartBenchShaping.Option o) {
+        var carry = io.github.soundgoodizerfan.feedback.modular.schema.GearBake.carry(o.variant().carry());
+        return carry.has("rhythm") ? carry.get("rhythm").getAsString() : "";
     }
 }

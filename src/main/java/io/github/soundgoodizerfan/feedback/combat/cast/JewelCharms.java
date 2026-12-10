@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -11,9 +13,7 @@ import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularCurio;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -41,10 +41,9 @@ final class JewelCharms {
 
     static final String TALISMAN = "talisman", FOOT = "lucky_foot", FANG = "fang", KNOT = "knot";
 
-    private static String variantOf(ModularDesign design, ModularType type) {
-        ModularDesign.Part body = design.part("B");
-        ModularType.Role role = type.roles().get("B");
-        return body == null || role == null ? null : role.variant(body).map(ModularType.Variant::name).orElse(null);
+    private static String variantOf(GearBuild design, GearType type) {
+        GearBuild.Fill body = design.fill("charm_body");
+        return body == null || body.variant().isEmpty() ? null : body.variant();
     }
 
     /** Fires every group of worn charms that share {@code trigger}. */
@@ -54,8 +53,8 @@ final class JewelCharms {
         Map<String, List<ItemStack>> groups = new LinkedHashMap<>();
         Map<String, JewelCasts.Spec> specs = new LinkedHashMap<>();
         CuriosApi.getCuriosInventory(p).ifPresent(inv -> inv.findCurios(s -> s.getItem() instanceof ModularCurio && !ModularStacks.broken(s)).forEach(f -> {
-            ModularDesign design = ModularStacks.design(f.stack());
-            ModularType type = design == null ? null : ModularTypes.known(design.type());
+            GearBuild design = ModularStacks.build(f.stack());
+            GearType type = design == null ? null : GearData.known().types().get(design.type());
             if (type == null || !design.type().getPath().equals("charm") || !trigger.equals(variantOf(design, type)))
                 return;
             MaterialPerks.Attunement best = null;

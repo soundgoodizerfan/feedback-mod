@@ -11,7 +11,6 @@ import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.compat.HostMaterials;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularArmor;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
 
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -28,6 +27,9 @@ import net.neoforged.neoforge.capabilities.ItemCapability;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
 
 /**
  * Botania's armour sets, honoured on a Feedback piece made of the set's metal. A modular helmet, chestplate, leggings or boots whose plate part
@@ -68,13 +70,14 @@ public final class BotaniaArmor {
     public static String setOf(ItemStack stack) {
         if (!(stack.getItem() instanceof ModularArmor))
             return null;
-        ModularDesign design = ModularStacks.design(stack);
-        if (design == null)
+        GearBuild build = ModularStacks.build(stack);
+        if (build == null)
             return null;
-        for (String role : new String[]{"plate", "lining"}) {
-            ModularDesign.Part part = design.part(role);
-            if (part != null && HostMaterials.of(part, "botania") && DISCOUNT.containsKey(part.material().getPath()))
-                return part.material().getPath();
+        for (String socket : new String[]{"plate", "underlayer"}) {
+            GearBuild.Fill part = build.fill(socket);
+            ResourceLocation material = part == null ? null : GearBake.main(part, GearData.known());
+            if (HostMaterials.of(part, "botania") && DISCOUNT.containsKey(material.getPath()))
+                return material.getPath();
         }
         return null;
     }

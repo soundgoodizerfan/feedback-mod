@@ -44,40 +44,45 @@ public final class ToolAbilities {
         };
     }
 
-    /** A live face of a hafted tool and its role: the figures its shape (variant) and axes give. */
-    public record Face(io.github.soundgoodizerfan.feedback.modular.type.ModularDesign.Part part, io.github.soundgoodizerfan.feedback.modular.type.ModularType.Role role) {
+    /** A live face of a hafted tool: the figures its shape (variant) and axes give. */
+    public record Face(io.github.soundgoodizerfan.feedback.modular.schema.GearBake.View view) {
+
+        /** The head fill this face is. */
+        public io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill part() {
+            return view.fill();
+        }
 
         /** A figure of the face's shape by name: its axis of that name, else its variant's param, else {@code fallback}. */
         public float param(String name, float fallback) {
-            return role.paramOf(part, name, fallback);
+            return view.param(name, fallback);
         }
 
         /** The axis {@code name} as a multiple of its default; 1 when the face has no such axis. */
         public float ratio(String name) {
-            var axis = role.axesFor(part).get(name);
-            return axis == null || axis.def() <= 0f ? 1f : role.axis(part, name) / axis.def();
+            var axis = view.axes().get(name);
+            return axis == null || axis.def() <= 0f ? 1f : view.axis(name) / axis.def();
         }
     }
 
     /** The live face of head kind {@code kind} ({@code file_head}, {@code driver_bit}) on {@code tool}, or null when it has none. */
     @Nullable
     public static Face face(ItemStack tool, String kind) {
-        var design = ModularStacks.design(tool);
-        var type = design == null ? null : io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known(design.type());
-        return type == null ? null : face(design, type, kind);
+        var build = ModularStacks.build(tool);
+        var type = build == null ? null : io.github.soundgoodizerfan.feedback.modular.schema.GearData.known().types().get(build.type());
+        return type == null ? null : face(build, type, kind);
     }
 
-    /** As {@link #face(ItemStack, String)} for a design and its type (the Blueprint Table reads a drawing through this). */
+    /** As {@link #face(ItemStack, String)} for a build and its type (the Blueprint Table reads a drawing through this). */
     @Nullable
-    public static Face face(io.github.soundgoodizerfan.feedback.modular.type.ModularDesign design,
-                            io.github.soundgoodizerfan.feedback.modular.type.ModularType type, String kind) {
-        if (type.family() != io.github.soundgoodizerfan.feedback.modular.type.ModularType.Family.HAFTED)
-            return null;
-        for (var p : io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.faces(design)) {
-            var role = type.roles().get(p.role());
-            if (role != null && !io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.spent(p)
-                    && io.github.soundgoodizerfan.feedback.modular.type.ModularHeads.kindOf(p, role).equals(kind))
-                return new Face(p, role);
+    public static Face face(io.github.soundgoodizerfan.feedback.modular.schema.GearBuild build,
+                            io.github.soundgoodizerfan.feedback.modular.schema.GearType type, String kind) {
+        var data = io.github.soundgoodizerfan.feedback.modular.schema.GearData.known();
+        for (var head : io.github.soundgoodizerfan.feedback.modular.schema.GearHead.of(build, data)) {
+            if (head.spent() || !head.kind().equals(kind))
+                continue;
+            var view = io.github.soundgoodizerfan.feedback.modular.schema.GearBake.View.of(build.fill(head.socket()), data);
+            if (view != null)
+                return new Face(view);
         }
         return null;
     }
@@ -108,16 +113,16 @@ public final class ToolAbilities {
      * (a plain screwdriver is regripped every pull). The torque game takes it to hold torque between pulls and to slip under a hard pull.
      */
     public static float ratchet(ItemStack driver) {
-        var design = ModularStacks.design(driver);
-        var type = design == null ? null : io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known(design.type());
-        return type == null ? 0f : ratchet(design, type, io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials());
+        var build = ModularStacks.build(driver);
+        var type = build == null ? null : io.github.soundgoodizerfan.feedback.modular.schema.GearData.known().types().get(build.type());
+        return type == null ? 0f : ratchet(build, type, io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials());
     }
 
-    /** As {@link #ratchet(ItemStack)} for a design and its type, over the materials of the side asking. */
-    public static float ratchet(io.github.soundgoodizerfan.feedback.modular.type.ModularDesign design,
-                                io.github.soundgoodizerfan.feedback.modular.type.ModularType type,
+    /** As {@link #ratchet(ItemStack)} for a build and its type, over the materials of the side asking. */
+    public static float ratchet(io.github.soundgoodizerfan.feedback.modular.schema.GearBuild build,
+                                io.github.soundgoodizerfan.feedback.modular.schema.GearType type,
                                 java.util.Map<ResourceLocation, io.github.soundgoodizerfan.feedback.process.Material> materials) {
-        var part = face(design, type, "driver_bit") == null ? null : design.part("W");
+        var part = face(build, type, "driver_bit") == null ? null : build.fill("ratchet");
         var material = part == null ? null : materials.get(part.material());
         if (material == null)
             return 0f;

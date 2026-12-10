@@ -14,15 +14,11 @@ import com.mojang.logging.LogUtils;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.machine.battery.BatteryStack;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularHeads;
 import io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.bench.Station;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping;
 import net.minecraft.core.registries.BuiltInRegistries;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 import io.github.soundgoodizerfan.feedback.registry.FWeapons;
@@ -49,6 +45,10 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
 
 /**
  * Test commands, op only: items that carry data no recipe browser can hand out -- a gun built
@@ -200,10 +200,10 @@ public final class FCommands {
     /** Standard-shape part names: the part item's path (hammer_head), and its short form (hammer) where it ends in _head. */
     private static List<String> partNames() {
         List<String> out = new ArrayList<>();
-        for (var o : PartBenchShaping.options(ModularTypes.known())) {
-            if (!o.variant().name().isEmpty() || !(BuiltInRegistries.ITEM.get(o.shaping().item()) instanceof ModularPartItem))
+        for (var o : PartBenchShaping.options(GearData.known().types())) {
+            if (!o.variant().name().isEmpty() || !(BuiltInRegistries.ITEM.get(o.item()) instanceof ModularPartItem))
                 continue;
-            String path = o.shaping().item().getPath();
+            String path = o.partId().getPath();
             out.add(path);
             if (path.endsWith("_head"))
                 out.add(path.substring(0, path.length() - 5));
@@ -218,8 +218,8 @@ public final class FCommands {
         ResourceLocation id = ResourceLocationArgument.getId(c, "material");
         Material m = MaterialTable.get().materials().get(id);
         var level = c.getSource().getLevel();
-        for (var o : PartBenchShaping.options(ModularTypes.on(level))) {
-            String path = o.shaping().item().getPath();
+        for (var o : PartBenchShaping.options(GearData.on(level).types())) {
+            String path = o.partId().getPath();
             if (!o.variant().name().isEmpty() || !(path.equals(name) || path.equals(name + "_head")))
                 continue;
             for (String form : o.stock()) {
@@ -323,7 +323,7 @@ public final class FCommands {
 
     private static ItemStack held(ServerPlayer player) throws CommandSyntaxException {
         ItemStack held = player.getMainHandItem();
-        if (!held.is(io.github.soundgoodizerfan.feedback.registry.FModular.BLUEPRINT.get()) || ModularStacks.design(held) == null)
+        if (!held.is(io.github.soundgoodizerfan.feedback.registry.FModular.BLUEPRINT.get()) || ModularStacks.build(held) == null)
             throw NO_BLUEPRINT.create();
         return held;
     }
@@ -344,12 +344,12 @@ public final class FCommands {
     private static int blueprintOf(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         ServerPlayer player = c.getSource().getPlayerOrException();
         ItemStack held = player.getMainHandItem();
-        ModularDesign design = ModularStacks.design(held);
+        GearBuild design = ModularStacks.build(held);
         if (design == null || held.is(io.github.soundgoodizerfan.feedback.registry.FModular.BLUEPRINT.get()))
             throw NO_MODULAR.create();
         ItemStack out = new ItemStack(io.github.soundgoodizerfan.feedback.registry.FModular.BLUEPRINT.get());
-        out.set(io.github.soundgoodizerfan.feedback.registry.FModular.DESIGN.get(), design);
-        var figures = io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.predict(design, ModularTypes.get().types(), MaterialTable.get().materials());
+        out.set(io.github.soundgoodizerfan.feedback.registry.FModular.BUILD.get(), design);
+        var figures = io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.predict(design, GearData.get(), MaterialTable.get().materials());
         figures.ifPresent(f -> out.set(io.github.soundgoodizerfan.feedback.registry.FModular.FIGURES.get(), f));
         var named = held.get(net.minecraft.core.component.DataComponents.CUSTOM_NAME);
         if (named != null)
@@ -361,10 +361,10 @@ public final class FCommands {
 
     /** A modular item built exactly to {@code blueprint}'s design, figures baked, under its name. */
     public static ItemStack toolFor(ItemStack blueprint) throws CommandSyntaxException {
-        ModularDesign design = ModularStacks.design(blueprint);
+        GearBuild design = ModularStacks.build(blueprint);
         // The item the Tool Table makes from this design's parts: the blueprint and the table cannot disagree.
         ItemStack out = design == null ? ItemStack.EMPTY
-                : io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.build(design, ModularTypes.get().types(), MaterialTable.get().materials()).orElse(ItemStack.EMPTY);
+                : io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.build(design, GearData.get(), MaterialTable.get().materials()).orElse(ItemStack.EMPTY);
         if (out.isEmpty())
             throw NO_BLUEPRINT.create();
         var named = blueprint.get(net.minecraft.core.component.DataComponents.CUSTOM_NAME);
@@ -374,25 +374,24 @@ public final class FCommands {
     }
 
     /** The parts a modular design assembles from: a shaped part carries what it is made of, raw stock is its cells. */
-    public static List<ItemStack> toolPartsFor(ModularDesign design) throws CommandSyntaxException {
-        ModularType type = ModularTypes.get().types().get(design.type());
+    public static List<ItemStack> toolPartsFor(GearBuild design) throws CommandSyntaxException {
+        GearData data = GearData.get();
+        GearType type = data.types().get(design.type());
         var materials = MaterialTable.get().materials();
         List<ItemStack> out = new ArrayList<>();
         if (type == null)
             throw NO_BLUEPRINT.create();
-        for (ModularDesign.Part p : design.parts()) {
-            ModularType.Role role = type.roles().get(p.role());
-            Material m = materials.get(p.material());
-            if (role == null || m == null)
+        for (GearBuild.Fill p : design.fills()) {
+            ResourceLocation main = GearBake.main(p, data);
+            Material m = main == null ? null : materials.get(main);
+            if (m == null)
                 throw NO_BLUEPRINT.create();
-            if (role.part().isPresent() || role.striker()) {
-                String kind = role.striker() ? ModularHeads.kindOf(p, role) : role.part().get().item().getPath();
-                ItemStack part = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(Feedback.id(kind)));
-                part.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get(),
-                        new io.github.soundgoodizerfan.feedback.process.MadeOf(p.material(), p.form(), p.count(), p.variant(), p.flaw(), p.measures()));
+            if (data.parts().containsKey(p.part()) && net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(p.part())) {
+                ItemStack part = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(p.part()));
+                part.set(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get(), p);
                 out.add(part);
             } else {
-                ItemStack stock = m.stack(p.material(), p.form()).orElseThrow(NO_MATERIAL::create);
+                ItemStack stock = m.stack(main, p.form()).orElseThrow(NO_MATERIAL::create);
                 for (int k = 0; k < p.count(); k++)
                     out.add(stock.copy());
             }
@@ -403,7 +402,7 @@ public final class FCommands {
     /** Every part the held blueprint lists, in its planned materials. */
     /** Dev: writes {@code material_audit.txt} in the run directory, one line per part or slot saying whether its material changes any figure. */
     private static int auditMaterials(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
-        List<String> lines = io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.materialAudit(ModularTypes.get().types(), MaterialTable.get().materials());
+        List<String> lines = io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.materialAudit(GearData.get(), MaterialTable.get().materials());
         try {
             java.nio.file.Files.write(java.nio.file.Path.of("material_audit.txt"), lines);
         } catch (java.io.IOException e) {
@@ -417,7 +416,7 @@ public final class FCommands {
     private static int parts(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         ServerPlayer player = c.getSource().getPlayerOrException();
         ItemStack blueprint = held(player);
-        List<ItemStack> out = toolPartsFor(ModularStacks.design(blueprint));
+        List<ItemStack> out = toolPartsFor(ModularStacks.build(blueprint));
         out.forEach(s -> GunAmmo.give(player, s));
         c.getSource().sendSuccess(() -> Component.translatable("commands.feedback.parts", out.size()), false);
         return out.size();
@@ -428,8 +427,8 @@ public final class FCommands {
         ResourceLocation metal = ResourceLocationArgument.getId(c, "material");
         float bore = FloatArgumentType.getFloat(c, "bore"), wall = FloatArgumentType.getFloat(c, "wall");
         ItemStack barrel = form(MaterialTable.get().materials(), metal, "gun_barrel");
-        barrel.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get(), io.github.soundgoodizerfan.feedback.process.Machining.withGeometry(
-                barrel.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get()),
+        barrel.set(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get(), io.github.soundgoodizerfan.feedback.process.Machining.withGeometry(
+                barrel.get(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get()),
                 new BarrelGeometry(bore, bore + 2 * wall, FloatArgumentType.getFloat(c, "length"))));
         GunAmmo.give(player, barrel);
         c.getSource().sendSuccess(() -> Component.translatable("commands.feedback.barrel"), false);

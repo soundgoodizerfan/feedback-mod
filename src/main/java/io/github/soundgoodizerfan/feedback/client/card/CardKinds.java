@@ -48,7 +48,7 @@ public final class CardKinds {
             Map.entry("feedback:ore_vein", () -> wrap(ClientTable.ORE_VEINS.get(), OreVeinCard::new)),
             Map.entry("feedback:basin", () -> wrap(ClientTable.BASINS.get(), BasinCard::new)),
             Map.entry("feedback:tool_table_part", () -> wrap(io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping.options(
-                    io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known()), PartBenchPartCard::new)),
+                    io.github.soundgoodizerfan.feedback.modular.schema.GearData.known()), PartBenchPartCard::new)),
             Map.entry("feedback:tool_table_tool", CardKinds::tools));
 
     private static <T> List<CardView> wrap(List<T> data, java.util.function.Function<T, ? extends CardView> card) {
@@ -68,10 +68,7 @@ public final class CardKinds {
     /** One tool card per pattern of each modular type. */
     private static List<CardView> tools() {
         List<CardView> out = new java.util.ArrayList<>();
-        io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known().forEach((id, type) -> {
-            if (!type.face())
-                out.add(new PartBenchToolCard(id));
-        });
+        io.github.soundgoodizerfan.feedback.modular.schema.GearData.known().types().keySet().forEach(id -> out.add(new PartBenchToolCard(id)));
         return out;
     }
 
@@ -82,7 +79,7 @@ public final class CardKinds {
         if (level != null)
             for (var holder : level.getRecipeManager().getAllRecipesFor(io.github.soundgoodizerfan.feedback.registry.FEngineering.TYPE.get()))
                 out.add(EngineeringCard.of(holder.id(), holder.value()));
-        out.addAll(EngineeringCard.generated(io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known()));
+        out.addAll(EngineeringCard.generated(io.github.soundgoodizerfan.feedback.modular.schema.GearData.known().types()));
         return out;
     }
 

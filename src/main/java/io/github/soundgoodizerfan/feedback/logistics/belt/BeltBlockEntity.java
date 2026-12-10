@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.logistics.belt;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 
 import java.util.List;
@@ -51,7 +53,7 @@ public class BeltBlockEntity extends ElectricNode implements Wearing, io.github.
     private float condition = 1f;
     /** The modular build this cell was made from, kept so its parts' attunements act while it is placed. */
     @org.jetbrains.annotations.Nullable
-    private io.github.soundgoodizerfan.feedback.modular.type.ModularDesign build;
+    private io.github.soundgoodizerfan.feedback.modular.schema.GearBuild build;
     private BeltModule module;
     private Direction face = Direction.NORTH;
     private Band band = Band.BRIGHT;
@@ -453,7 +455,7 @@ public class BeltBlockEntity extends ElectricNode implements Wearing, io.github.
         super.saveAdditional(tag, registries);
         writeState(tag);
         if (build != null)
-            io.github.soundgoodizerfan.feedback.modular.type.ModularDesign.CODEC.encodeStart(net.minecraft.nbt.NbtOps.INSTANCE, build).ifSuccess(t -> tag.put("Build", t));
+            io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.CODEC.encodeStart(net.minecraft.nbt.NbtOps.INSTANCE, build).ifSuccess(t -> tag.put("Build", t));
         List<Object[]> over = level == null || level.isClientSide ? pending : BeltRuns.of(level).savedOver(worldPosition);
         if (over.isEmpty())
             over = pending;
@@ -467,7 +469,7 @@ public class BeltBlockEntity extends ElectricNode implements Wearing, io.github.
         spec = BeltSpec.read(tag);
         condition = tag.contains("Condition") ? tag.getFloat("Condition") : 1f;
         if (tag.contains("Build"))
-            build = io.github.soundgoodizerfan.feedback.modular.type.ModularDesign.CODEC.parse(net.minecraft.nbt.NbtOps.INSTANCE, tag.get("Build")).result().orElse(null);
+            build = io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.CODEC.parse(net.minecraft.nbt.NbtOps.INSTANCE, tag.get("Build")).result().orElse(null);
         module = tag.contains("Module") ? BeltModule.byOrdinal(tag.getInt("Module")) : null;
         face = Direction.from3DDataValue(tag.getInt("Face"));
         band = Band.byOrdinal(tag.getInt("Band"));
@@ -494,7 +496,7 @@ public class BeltBlockEntity extends ElectricNode implements Wearing, io.github.
     @Override
     protected void applyImplicitComponents(DataComponentInput input) {
         super.applyImplicitComponents(input);
-        build = input.get(io.github.soundgoodizerfan.feedback.registry.FModular.DESIGN.get());
+        build = input.get(io.github.soundgoodizerfan.feedback.registry.FModular.BUILD.get());
         CompoundTag tag = input.get(FDataComponents.BELT.get());
         if (tag != null) {
             spec = BeltSpec.read(tag);
@@ -510,7 +512,7 @@ public class BeltBlockEntity extends ElectricNode implements Wearing, io.github.
         tag.putFloat("Condition", condition);
         components.set(FDataComponents.BELT.get(), tag);
         if (build != null)
-            components.set(io.github.soundgoodizerfan.feedback.registry.FModular.DESIGN.get(), build);
+            components.set(io.github.soundgoodizerfan.feedback.registry.FModular.BUILD.get(), build);
     }
 
     @Override

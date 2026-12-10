@@ -124,7 +124,7 @@ public final class FoodNames extends SimpleJsonResourceReloadListener {
      * (a tie lets every leader's rules try, in file order); a rule's {@code args} are the roles whose material names fill its pattern.
      */
     private static Optional<Named> dish(ItemStack stack) {
-        ModularDesign design = ModularStacks.design(stack);
+        ModularDesign design = io.github.soundgoodizerfan.feedback.modular.prep.DishBake.designOf(stack);
         ModularType type = design == null ? null : ModularTypes.known(design.type());
         if (type == null)
             return Optional.empty();

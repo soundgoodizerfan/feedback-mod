@@ -6,8 +6,6 @@ import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.combat.hit.Stances;
 import io.github.soundgoodizerfan.feedback.combat.hit.WeaponProfile;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.modular.combat.StrikeSource;
 
 import net.minecraft.server.level.ServerLevel;
@@ -204,8 +202,8 @@ public final class SkillEarning {
     }
 
     /** The baked family of a modular stack, or null for anything else. */
-    public static ModularType.Family family(ItemStack stack) {
-        return io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.combat(stack);
+    public static String family(ItemStack stack) {
+        return io.github.soundgoodizerfan.feedback.combat.hit.WeaponProfile.combat(stack);
     }
 
     /** The attacker's uuid, or the damage type's name when nothing struck. */

@@ -23,8 +23,7 @@ import io.github.soundgoodizerfan.feedback.logistics.store.ShuttleHeadBlock;
 import io.github.soundgoodizerfan.feedback.logistics.store.ShuttleHeadBlockEntity;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -138,18 +137,18 @@ public final class FStore {
         ResourceLocation type = Feedback.id("pallet_rack");
         List<ItemStack> out = new ArrayList<>();
         var materials = FormItems.materials();
-        var types = ModularTypes.known();
-        var starter = ToolDesigns.starter(type, types, materials);
+        var starter = ToolDesigns.starter(type, io.github.soundgoodizerfan.feedback.modular.schema.GearData.known(), materials);
         if (starter.isEmpty())
             return out;
         materials.forEach((id, m) -> {
             if (m.item(id, "rod").isEmpty() || m.item(id, "plate").isEmpty())
                 return;
-            List<ModularDesign.Part> parts = new ArrayList<>();
-            for (ModularDesign.Part p : starter.get().parts())
-                parts.add(new ModularDesign.Part(p.role(), id, p.form(), p.count(), p.kind(), p.variant(), p.flaw(), p.measures()));
+            GearBuild build = starter.get();
+            for (var e : starter.get().sockets().entrySet())
+                build = build.with(e.getKey(), e.getValue().stream().map(p -> p.withMaterials(
+                        java.util.stream.Stream.of(p.materials().keySet().toArray(String[]::new)).collect(java.util.stream.Collectors.toMap(k -> k, k -> id)))).toList());
             ItemStack stack = new ItemStack(BuiltInRegistries.ITEM.get(type));
-            if (ModularStacks.assemble(stack, new ModularDesign(type, parts, starter.get().edge()), materials, types))
+            if (ModularStacks.assemble(stack, build, materials))
                 out.add(stack);
         });
         return out;

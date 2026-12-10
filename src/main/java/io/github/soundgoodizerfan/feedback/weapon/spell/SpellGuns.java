@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
@@ -134,12 +134,12 @@ public final class SpellGuns {
 
     /** The core clipped into {@code weapon}, or empty. */
     public static ItemStack core(ItemStack weapon) {
-        ModularDesign design = ModularStacks.design(weapon);
+        GearBuild design = ModularStacks.build(weapon);
         if (design == null)
             return ItemStack.EMPTY;
-        for (ModularDesign.Part part : design.parts())
-            if (part.sub().getItem() instanceof SpellCoreItem)
-                return part.sub();
+        for (GearBuild.Fill part : design.fills())
+            if (part.held().getItem() instanceof SpellCoreItem)
+                return part.held();
         return ItemStack.EMPTY;
     }
 

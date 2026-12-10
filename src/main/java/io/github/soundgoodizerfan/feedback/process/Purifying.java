@@ -2,9 +2,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.process;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.item.BloomItem;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -36,8 +38,8 @@ public final class Purifying {
         int grades = Math.round(Material.find(MaterialTable.get().materials(), held.getItem()).map(l -> l.material().additiveOrNone().purify()).orElse(0f));
         if (grades <= 0)
             return;
-        MadeOf made = other.get(FDataComponents.MADE_OF.get());
-        other.set(FDataComponents.MADE_OF.get(), new MadeOf(made.material(), made.stock(), made.cells(), made.variant(), Math.max(0, made.flaw() - grades), made.measures()));
+        GearBuild.Fill made = other.get(FModular.FILL.get());
+        other.set(FModular.FILL.get(), made.withFlaw(Math.max(0, made.flaw() - grades)));
         held.shrink(1);
         event.getLevel().playSound(null, event.getEntity().blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.8f, 1.2f);
         event.setCanceled(true);

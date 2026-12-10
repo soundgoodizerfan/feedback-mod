@@ -2,9 +2,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.arc;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import java.util.List;
 
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
+
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
@@ -33,26 +35,26 @@ public class ElectrodeItem extends Item {
 
     public static ItemStack of(ResourceLocation material) {
         ItemStack stack = new ItemStack(FItems.ARC_ELECTRODE.get());
-        stack.set(FDataComponents.MADE_OF.get(), new MadeOf(material, "rod", 1));
+        stack.set(FModular.FILL.get(), GearBuild.Fill.stock(material, "rod", 1));
         return stack;
     }
 
     /** The material this electrode is made of, or null if it carries none. */
     public static Material material(ItemStack stack) {
-        MadeOf made = stack.get(FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = stack.get(FModular.FILL.get());
         return made == null ? null : MaterialTable.get().materials().get(made.material());
     }
 
     /** One new electrode of {@code material} with a tip of {@code tip} (another material, usually a harder one) on it. */
     public static ItemStack tipped(ResourceLocation material, ResourceLocation tip) {
         ItemStack stack = new ItemStack(FItems.ARC_ELECTRODE.get());
-        stack.set(FDataComponents.MADE_OF.get(), new MadeOf(material, "rod", 1, tip.toString()));
+        stack.set(FModular.FILL.get(), GearBuild.Fill.stock(material, "rod", 1, tip.toString(), 0));
         return stack;
     }
 
     /** The material of the tip, or null for a plain electrode. */
     public static Material tip(ItemStack stack) {
-        MadeOf made = stack.get(FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = stack.get(FModular.FILL.get());
         if (made == null || made.variant().isEmpty())
             return null;
         ResourceLocation id = ResourceLocation.tryParse(made.variant());
@@ -76,10 +78,10 @@ public class ElectrodeItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        MadeOf made = stack.get(FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = stack.get(FModular.FILL.get());
         if (made != null)
             tooltip.add(Component.translatable("material." + made.material().getNamespace() + "." + made.material().getPath()));
-        MadeOf tipMade = made != null && !made.variant().isEmpty() ? made : null;
+        GearBuild.Fill tipMade = made != null && !made.variant().isEmpty() ? made : null;
         if (tipMade != null) {
             ResourceLocation tipId = ResourceLocation.tryParse(tipMade.variant());
             if (tipId != null)

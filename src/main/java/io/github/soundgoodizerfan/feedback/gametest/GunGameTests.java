@@ -9,12 +9,8 @@ import java.util.Map;
 import java.util.Optional;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
-import io.github.soundgoodizerfan.feedback.modular.bake.ModularBake;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 import io.github.soundgoodizerfan.feedback.registry.FWeapons;
@@ -33,6 +29,8 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 
 /**
  * A gun is a modular item like a pick: its figures come out of its
@@ -45,44 +43,47 @@ public class GunGameTests {
     private static final ResourceLocation GUN = Feedback.id("gun");
 
     /** The gun type's starter design in steel: a 9 mm self-loading handgun, medium barrel, standard wall. */
-    public static ModularDesign steel() {
-        return ToolDesigns.starter(GUN, ModularTypes.get().types(), MaterialTable.get().materials()).orElseThrow();
+    public static GearBuild steel() {
+        return ToolDesigns.starter(GUN, GearData.get(), MaterialTable.get().materials()).orElseThrow();
     }
 
-    /** {@code design} with {@code part} in its role, added if the design had none; roles kept in the type's order. */
-    public static ModularDesign with(ModularDesign design, ModularDesign.Part part) {
-        List<ModularDesign.Part> parts = new ArrayList<>(design.parts().stream().filter(p -> !p.role().equals(part.role())).toList());
-        parts.add(part);
-        List<String> order = ModularTypes.get().types().get(GUN).order();
-        parts.sort(Comparator.comparingInt(p -> order.indexOf(p.role())));
-        return new ModularDesign(design.type(), parts, design.edge());
+    /** {@code design} with {@code part} in {@code socket}, added if the design had none; sockets kept in the type's order. */
+    public static GearBuild with(GearBuild design, String socket, GearBuild.Fill part) {
+        return design.with(socket, List.of(part));
     }
 
-    public static ModularDesign.Part part(String role, String material, String form, int count, String kind, String variant,
-                                          Map<String, Float> axes) {
-        return new ModularDesign.Part(role, Feedback.id(material), form, count, kind, variant, 0, io.github.soundgoodizerfan.feedback.process.Measures.ofAxes(axes));
+    /** {@code design} without {@code socket}. */
+    public static GearBuild without(GearBuild design, String socket) {
+        return design.with(socket, List.of());
+    }
+
+    /** A part of {@code partId} ({@code gun_barrel}, {@code cylinder}) in {@code material}, as {@code form} stock. */
+    public static GearBuild.Fill part(String material, String form, int count, String partId, String variant, Map<String, Float> axes) {
+        var part = GearData.get().parts().get(Feedback.id(partId));
+        String name = part == null || part.materials().isEmpty() ? "body" : part.materials().keySet().iterator().next();
+        return new GearBuild.Fill(Feedback.id(partId), variant, Map.of(name, Feedback.id(material)), form, count, axes, 1f, 0);
     }
 
     /** The barrel as the lathe left it: a bore, an outside and a length. */
-    public static ModularDesign barrel(ModularDesign d, String material, float bore, float wall, float length) {
-        return with(d, part("B", material, "ingot", 1, "gun_barrel", "", Map.of("bore", bore, "outer", bore + 2 * wall, "length", length)));
+    public static GearBuild barrel(GearBuild d, String material, float bore, float wall, float length) {
+        return with(d, "barrel", part(material, "ingot", 1, "gun_barrel", "", Map.of("bore", bore, "outer", bore + 2 * wall, "length", length)));
     }
 
-    public static GunSpec spec(ModularDesign d) {
-        return GunSpec.of(d, ModularTypes.get().types().get(GUN), MaterialTable.get().materials()).orElseThrow(() -> new AssertionError("a gun: " + d));
+    public static GunSpec spec(GearBuild d) {
+        return GunSpec.of(d, GearData.get().types().get(GUN), MaterialTable.get().materials()).orElseThrow(() -> new AssertionError("a gun: " + d));
     }
 
-    public static GunFigures bake(ModularDesign d) {
+    public static GunFigures bake(GearBuild d) {
         return spec(d).bake(MaterialTable.get().materials()).orElseThrow();
     }
 
-    private static boolean legal(ModularDesign d) {
-        return GunSpec.of(d, ModularTypes.get().types().get(GUN), MaterialTable.get().materials()).isPresent();
+    private static boolean legal(GearBuild d) {
+        return GunSpec.of(d, GearData.get().types().get(GUN), MaterialTable.get().materials()).isPresent();
     }
 
     @GameTest(template = "empty")
     public static void figuresComeOutOfThePartsAndTheMetal(GameTestHelper helper) {
-        ModularDesign base = steel();
+        GearBuild base = steel();
         GunFigures steel = bake(base);
         float speed = steel.muzzleSpeed() * 20;
         helper.assertTrue(speed > 150 && speed < 500, "a 9 mm medium barrel is a pistol's speed, got " + speed + " m/s");
@@ -111,15 +112,15 @@ public class GunGameTests {
     /** The table reads the parts back as a gun, and its stack's figures are the reference bake of the same parts. */
     @GameTest(template = "empty")
     public static void theTableMakesTheGunTheParts(GameTestHelper helper) {
-        var types = ModularTypes.get().types();
+        var types = GearData.get();
         var materials = MaterialTable.get().materials();
-        for (ModularDesign d : List.of(steel(), barrel(steel(), "steel", 12, 3, 0.4f))) {
+        for (GearBuild d : List.of(steel(), barrel(steel(), "steel", 12, 3, 0.4f))) {
             Optional<ItemStack> built = ToolDesigns.build(d, types, materials);
-            helper.assertTrue(built.isPresent() && built.get().is(FWeapons.GUN.get()), "the Tool Table logic makes a gun of " + d.parts());
+            helper.assertTrue(built.isPresent() && built.get().is(FWeapons.GUN.get()), "the Tool Table logic makes a gun of " + d.fills());
             GunFigures stacked = GunFigures.of(ModularStacks.figures(built.get()));
-            GunFigures direct = bake(ModularStacks.design(built.get()));
+            GunFigures direct = bake(ModularStacks.build(built.get()));
             helper.assertTrue(stacked != null && stacked.equals(direct), "the stack carries the reference bake of its parts");
-            helper.assertTrue(ModularBake.bake(ModularStacks.design(built.get()), types.get(GUN), materials, 0).map(f -> f.get(Fig.MASS)).orElse(0f) > 0,
+            helper.assertTrue(io.github.soundgoodizerfan.feedback.modular.schema.GearBehaviours.bake(ModularStacks.build(built.get()), types, materials, 0, io.github.soundgoodizerfan.feedback.modular.bench.Edge.STANDARD, false).getOrDefault("mass", 0f) > 0,
                     "the gun's mass is the core's MASS figure");
         }
         helper.succeed();
@@ -128,16 +129,14 @@ public class GunGameTests {
     /** An action works only with a feed that suits it, and a second barrel only on a break action. */
     @GameTest(template = "empty")
     public static void theActionAndTheFeedHaveToWork(GameTestHelper helper) {
-        ModularDesign d = steel();
-        ModularDesign.Part cylinder = part("F", "steel", "ground_ingot", 1, "cylinder", "", Map.of());
-        helper.assertFalse(legal(with(d, cylinder)), "a self-loading slide is striker-fired: no hammer for a cylinder");
-        ModularDesign bolt = new ModularDesign(d.type(), d.parts().stream().filter(p -> !p.role().equals("A")).toList(), d.edge());
-        bolt = with(bolt, part("K", "steel", "rod", 1, "bolt", "", Map.of()));
-        helper.assertTrue(legal(bolt) && !legal(with(bolt, cylinder)), "a bolt action has no hammer for a cylinder");
-        ModularDesign lever = with(new ModularDesign(bolt.type(), bolt.parts().stream().filter(p -> !p.role().equals("K")).toList(), bolt.edge()),
-                part("K", "steel", "rod", 1, "bolt", "lever", Map.of()));
-        helper.assertTrue(legal(with(lever, cylinder)), "a lever action does");
-        ModularDesign second = with(d, part("D", "steel", "turned_rod", 1, "gun_barrel", "", Map.of()));
+        GearBuild d = steel();
+        GearBuild.Fill cylinder = part("steel", "ground_ingot", 1, "cylinder", "", Map.of());
+        helper.assertFalse(legal(with(d, "feed", cylinder)), "a self-loading slide is striker-fired: no hammer for a cylinder");
+        GearBuild bolt = with(without(d, "action"), "action", part("steel", "rod", 1, "bolt", "", Map.of()));
+        helper.assertTrue(legal(bolt) && !legal(with(bolt, "feed", cylinder)), "a bolt action has no hammer for a cylinder");
+        GearBuild lever = with(without(bolt, "action"), "action", part("steel", "rod", 1, "bolt", "lever", Map.of()));
+        helper.assertTrue(legal(with(lever, "feed", cylinder)), "a lever action does");
+        GearBuild second = with(d, "second_barrel", part("steel", "turned_rod", 1, "gun_barrel", "", Map.of()));
         helper.assertFalse(legal(second), "a second barrel needs a break action");
         helper.succeed();
     }
@@ -148,7 +147,7 @@ public class GunGameTests {
         Vec3 feet = helper.absoluteVec(new Vec3(1.5, 1.0, 2.2));
         player.setPos(feet.x, feet.y, feet.z);
         var level = helper.getLevel();
-        ItemStack gun = ToolDesigns.build(steel(), ModularTypes.get().types(), MaterialTable.get().materials()).orElseThrow();
+        ItemStack gun = ToolDesigns.build(steel(), GearData.get(), MaterialTable.get().materials()).orElseThrow();
         gun.set(FWeapons.CHAMBER.get(), Cartridge.reference(9));
         gun.set(FWeapons.MAGAZINE.get(), new Magazine(java.util.List.of(Cartridge.reference(9))));
         helper.assertFalse(GunShots.cookOff(level, player, gun, 5_000_000L), "a cold barrel does not cook off");

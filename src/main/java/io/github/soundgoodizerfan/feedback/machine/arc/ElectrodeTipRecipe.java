@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.arc;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialIngredient;
 import io.github.soundgoodizerfan.feedback.registry.FRecipes;
@@ -44,7 +45,7 @@ public class ElectrodeTipRecipe extends CustomRecipe {
         if (!(rod.getItem() instanceof ElectrodeItem) || ElectrodeItem.tip(rod) != null)
             return null;
         var bar = Material.find(MaterialIngredient.materialsNow(), input.getItem(0, 0));
-        var base = rod.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get());
+        var base = rod.get(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get());
         if (bar.isEmpty() || base == null || !ElectrodeItem.STOCK.contains(bar.get().form())
                 || bar.get().material().electrodeLimit().isEmpty())
             return null;

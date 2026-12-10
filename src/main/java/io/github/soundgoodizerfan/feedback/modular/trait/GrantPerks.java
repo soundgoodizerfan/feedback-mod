@@ -2,13 +2,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.trait;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import java.util.EnumMap;
 import java.util.Map;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularArmor;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.Material.Perk;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
@@ -46,12 +48,12 @@ public final class GrantPerks {
 
     /** The highest level of {@code perk} among the materials of {@code stack}'s parts, 0 for none. */
     public static int level(ItemStack stack, Perk perk) {
-        ModularDesign design = ModularStacks.design(stack);
+        GearBuild design = ModularStacks.build(stack);
         if (design == null)
             return 0;
         int out = 0;
-        for (ModularDesign.Part part : design.parts()) {
-            Material m = MaterialTable.get().materials().get(part.material());
+        for (GearBuild.Fill part : design.fills()) {
+            Material m = MaterialTable.get().materials().get(GearBake.main(part, GearData.known()));
             if (m != null)
                 out = Math.max(out, m.perks().getOrDefault(perk, 0));
         }
@@ -66,7 +68,7 @@ public final class GrantPerks {
     @SubscribeEvent
     public static void attributes(ItemAttributeModifierEvent event) {
         ItemStack stack = event.getItemStack();
-        if (ModularStacks.design(stack) == null || ModularStacks.broken(stack))
+        if (ModularStacks.build(stack) == null || ModularStacks.broken(stack))
             return;
         var slot = stack.getItem() instanceof ModularArmor armor ? EquipmentSlotGroup.bySlot(armor.getType().getSlot()) : EquipmentSlotGroup.MAINHAND;
         String piece = stack.getItem() instanceof ModularArmor armor ? armor.getType().getName() : "held";

@@ -4,7 +4,7 @@ package io.github.soundgoodizerfan.feedback.modular.bake;
 
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentMap;
@@ -22,7 +22,7 @@ import net.minecraft.resources.RegistryOps;
 public final class FigureStore {
 
     private CompoundTag figs = new CompoundTag();
-    private ModularDesign design;
+    private GearBuild design;
     private ModularFigures figures;
 
     /** The figure called {@code key}, or {@code fallback} when the block was not built from a design. */
@@ -36,7 +36,7 @@ public final class FigureStore {
     }
 
     /** The design the block was built from, or null. */
-    public ModularDesign design() {
+    public GearBuild design() {
         return design;
     }
 
@@ -46,7 +46,7 @@ public final class FigureStore {
     }
 
     /** Takes the figures an item carried (any may be null). */
-    public void set(CompoundTag tag, ModularDesign design, ModularFigures figures) {
+    public void set(CompoundTag tag, GearBuild design, ModularFigures figures) {
         this.figs = tag == null ? new CompoundTag() : tag.copy();
         this.design = design;
         this.figures = figures;
@@ -57,7 +57,7 @@ public final class FigureStore {
         if (!figs.isEmpty())
             components.set(FDataComponents.BLOCK_FIGURES.get(), figs.copy());
         if (design != null)
-            components.set(FModular.DESIGN.get(), design);
+            components.set(FModular.BUILD.get(), design);
         if (figures != null)
             components.set(FModular.FIGURES.get(), figures);
     }
@@ -66,7 +66,7 @@ public final class FigureStore {
         tag.put("BlockFigures", figs.copy());
         RegistryOps<Tag> ops = registries.createSerializationContext(NbtOps.INSTANCE);
         if (design != null)
-            ModularDesign.CODEC.encodeStart(ops, design).result().ifPresent(t -> tag.put("Design", t));
+            GearBuild.CODEC.encodeStart(ops, design).result().ifPresent(t -> tag.put("Design", t));
         if (figures != null)
             ModularFigures.CODEC.encodeStart(ops, figures).result().ifPresent(t -> tag.put("Figures", t));
     }
@@ -74,7 +74,7 @@ public final class FigureStore {
     public void load(CompoundTag tag, HolderLookup.Provider registries) {
         figs = tag.contains("BlockFigures") ? tag.getCompound("BlockFigures") : new CompoundTag();
         RegistryOps<Tag> ops = registries.createSerializationContext(NbtOps.INSTANCE);
-        design = tag.contains("Design") ? ModularDesign.CODEC.parse(ops, tag.get("Design")).result().orElse(null) : null;
+        design = tag.contains("Design") ? GearBuild.CODEC.parse(ops, tag.get("Design")).result().orElse(null) : null;
         figures = tag.contains("Figures") ? ModularFigures.CODEC.parse(ops, tag.get("Figures")).result().orElse(null) : null;
     }
 }

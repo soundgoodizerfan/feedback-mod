@@ -14,9 +14,6 @@ import io.github.soundgoodizerfan.feedback.modular.bake.CurioTuning;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
@@ -33,6 +30,10 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import top.theillusivec4.curios.api.CuriosApi;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
 
 /**
  * What worn curios do to the wearer's own view: a dark lens dims the world, and a worn instrument reads out in the top left corner.
@@ -93,14 +94,14 @@ public final class CurioClient {
 
     /** One instrument's line, quantised to what its dial's metal holds. */
     private static void reading(Minecraft mc, ItemStack stack, List<Component> lines) {
-        ModularDesign design = ModularStacks.design(stack);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
-        ModularDesign.Part dial = design == null ? null : design.part("D");
-        if (type == null || dial == null)
+        GearBuild design = ModularStacks.build(stack);
+        GearData data = GearData.known();
+        GearBuild.Fill dial = design == null ? null : design.fill("instrument_dial");
+        if (dial == null)
             return;
-        Material metal = ClientMaterials.get().get(dial.material());
+        Material metal = ClientMaterials.get().get(GearBake.main(dial, data));
         float fine = 1f - DIAL_GAIN * (metal == null ? 0f : GearTuning.saturate(metal.hardness().value(), GearTuning.HARDNESS_HALF));
-        String shape = type.roles().get("D").variant(dial).map(ModularType.Variant::name).orElse("");
+        String shape = GearBake.variant(data.parts().get(dial.part()), dial.variant()).map(GearPart.Variant::name).orElse("");
         switch (shape) {
             case "compass_dial" -> {
                 // 0 is north, turning clockwise

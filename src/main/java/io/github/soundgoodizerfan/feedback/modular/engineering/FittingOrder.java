@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Map;
 
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 
 /**
  * The fitting minigame's pure model, shared by the screen (which draws it) and any test: which order the parts of an assembly seat in, and how
@@ -36,21 +36,13 @@ public final class FittingOrder {
      * The seating rank of each piece, whose role letter is {@code roles[i]}: 0 seats first, equal ranks seat in either order.
      * A letter {@code type} does not know is ranked after all others.
      */
-    public static int[] ranks(ModularType type, String[] roles) {
-        float maxLitres = 0f;
-        for (ModularType.Role r : type.roles().values())
-            if (!r.set())
-                maxLitres = Math.max(maxLitres, r.litres());
-        Map<String, float[]> keys = new HashMap<>();
-        for (String letter : roles) {
-            if (letter == null || keys.containsKey(letter))
-                continue;
-            keys.put(letter, key(type, letter, maxLitres));
-        }
+    public static int[] ranks(GearType type, String[] roles) {
+        List<String> order = new ArrayList<>(type.sockets().keySet());
         Integer[] idx = new Integer[roles.length];
         for (int i = 0; i < idx.length; i++)
             idx[i] = i;
-        Comparator<Integer> byKey = (a, b) -> compare(keys.get(roles[a]), keys.get(roles[b]));
+        // shortcut: sockets seat in their listed order, not by size and placement; fix when a socket carries where it sits on the tool.
+        Comparator<Integer> byKey = (a, b) -> compare(key(type, order, roles[a]), key(type, order, roles[b]));
         java.util.Arrays.sort(idx, byKey);
         int[] out = new int[roles.length];
         int rank = 0;
@@ -73,24 +65,14 @@ public final class FittingOrder {
         return 0;
     }
 
-    /** The sort key of a role: tier, then two size and placement figures, then the layer. */
-    private static float[] key(ModularType type, String letter, float maxLitres) {
-        ModularType.Role r = type.roles().get(letter);
-        if (r == null)
+    /** The sort key of a socket: the type's own fit order first, then the order the type lists its sockets in. */
+    private static float[] key(GearType type, List<String> order, String socket) {
+        if (socket == null || !type.sockets().containsKey(socket))
             return new float[] {99f, 0f, 0f, 0f};
-        int listed = type.fitOrder().indexOf(letter);
+        int listed = type.fitOrder().indexOf(socket);
         if (listed >= 0)
             return new float[] {-1f, listed, 0f, 0f};
-        boolean placed = r.at() != 0f || r.rides();
-        if (r.set())
-            return new float[] {5f, 0f, 0f, r.layer()};
-        if (r.rod())
-            return new float[] {0f, 0f, 0f, r.layer()};
-        if (placed && r.litres() <= maxLitres * 0.1f)
-            return new float[] {4f, 0f, 0f, r.layer()};
-        if (placed)
-            return new float[] {1f, -r.litres(), -r.at(), r.layer()};
-        return new float[] {2f, r.layer(), 0f, 0f};
+        return new float[] {2f, order.indexOf(socket), 0f, 0f};
     }
 
     /**

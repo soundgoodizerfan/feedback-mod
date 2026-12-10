@@ -8,7 +8,7 @@ import java.lang.invoke.MethodType;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularItem;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
@@ -34,7 +34,7 @@ public final class IronsGear {
             try {
                 Class<?> builds = Class.forName("io.github.soundgoodizerfan.feedback.compat.irons.api.IronsBuilds");
                 Class<?> api = Class.forName("io.github.soundgoodizerfan.feedback.compat.irons.api.IronsRelics");
-                imbue = MethodHandles.publicLookup().findStatic(builds, "written", MethodType.methodType(void.class, ItemStack.class, ModularDesign.class));
+                imbue = MethodHandles.publicLookup().findStatic(builds, "written", MethodType.methodType(void.class, ItemStack.class, GearBuild.class));
                 spear = MethodHandles.publicLookup().findStatic(api, "throwSpear", MethodType.methodType(void.class, ServerPlayer.class, ItemStack.class));
             } catch (ReflectiveOperationException | LinkageError e) {
                 Feedback.LOGGER.warn("irons: the relic bridge could not be reached ({})", e.toString());
@@ -44,11 +44,11 @@ public final class IronsGear {
     }
 
     /** Called whenever a build is written: its relic spell, its imbue slot, a spellbook's slots ({@code api/IronsBuilds}). */
-    public static void apply(ItemStack stack, ModularDesign design) {
+    public static void apply(ItemStack stack, GearBuild build) {
         if (!present())
             return;
         try {
-            imbue.invoke(stack, design);
+            imbue.invoke(stack, build);
         } catch (Throwable t) {
             Feedback.LOGGER.warn("irons: a build's spells could not be set ({})", t.toString());
         }

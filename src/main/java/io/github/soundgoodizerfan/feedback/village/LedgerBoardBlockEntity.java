@@ -14,7 +14,6 @@ import org.jetbrains.annotations.Nullable;
 import com.mojang.serialization.DataResult;
 
 import io.github.soundgoodizerfan.feedback.modular.prep.DishProfile;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
@@ -34,6 +33,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.core.registries.BuiltInRegistries;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 
 /**
  * The village's notice board. It holds what contracts need to be remembered (pieces delivered and the grades so far, keyed by the contract's
@@ -92,17 +92,17 @@ public class LedgerBoardBlockEntity extends BlockEntity {
      */
     public Delivered deliver(ServerLevel level, ItemStack item, @Nullable UUID who) {
         long today = level.getGameTime() / VillageTuning.DAY_TICKS;
-        ModularDesign design = ModularStacks.design(item);
+        GearBuild design = ModularStacks.build(item);
         ModularFigures figures = DishProfile.read(item, level);
-        if (design == null || figures == null)
+        if (figures == null || design == null && !DishProfile.is(item))
             return Delivered.UNWANTED;
         int tier = who == null ? 0 : VillageStanding.read(level, worldPosition, who).tier();
         boolean asked = false;
         int worst = -1;
         for (Contract c : Contracts.open(worldPosition, today, tier)) {
             int[] st = state(c.id());
-            ModularDesign ordered = io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.forOrder(design, c.order().type(), c.order().variant());
-            if (st[0] >= c.count() || ordered == null)
+            GearBuild ordered = CommissionJudge.forOrder(design, c.order().type(), c.order().variant());
+            if (st[0] >= c.count() || !CommissionJudge.answers(item, c.order().type(), c.order().variant()))
                 continue;
             asked = true;
             CommissionJudge.Result r = CommissionJudge.judge(c.order(), figures, ordered, MaterialTable.get().materials());

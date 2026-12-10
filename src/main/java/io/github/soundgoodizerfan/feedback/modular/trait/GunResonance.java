@@ -26,11 +26,11 @@ public class GunResonance implements ModularTrait {
 
     /** Muzzle speed (m/s) the weight is tuned to: the further toward the muzzle it sits (axis {@code position}, percent of the barrel from the breech), the faster the round it suits. */
     static float tunedMs(ItemStack gun) {
-        var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(gun);
+        var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.build(gun);
         if (design == null)
             return 0f;
-        for (var part : design.parts())
-            if (part.kind().equals("resonance_weight"))
+        for (var part : design.fills())
+            if (part.part().getPath().equals("resonance_weight"))
                 return TUNED_BASE_MS + TUNED_MS_PER_PERCENT * part.axis("position", 50f);
         return 0f;
     }

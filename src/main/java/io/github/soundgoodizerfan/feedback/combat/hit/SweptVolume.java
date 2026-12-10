@@ -9,8 +9,6 @@ import java.util.Optional;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -43,15 +41,15 @@ public final class SweptVolume {
         if (!ModularTuning.MELEE_SWEEP)
             return Optional.empty();
         ItemStack weapon = player.getMainHandItem();
-        var design = ModularStacks.design(weapon);
+        var design = ModularStacks.build(weapon);
         var figures = ModularStacks.figures(weapon);
         if (design == null || figures == null || ModularStacks.broken(weapon))
             return Optional.empty();
-        ModularType.Family family = io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.combat(weapon);
-        if (family != ModularType.Family.BLADE && family != ModularType.Family.HAMMER && family != ModularType.Family.STAFF)
+        String family = WeaponProfile.combat(weapon);
+        if (!"blade".equals(family) && !"hammer".equals(family) && !"staff".equals(family))
             return Optional.empty();
         // A staff bakes no balance figure and sweeps with either end: it takes the widest volume.
-        float balance = family == ModularType.Family.STAFF ? 1f : Math.max(0f, Math.min(1f, figures.get(Fig.BALANCE)));
+        float balance = "staff".equals(family) ? 1f : Math.max(0f, Math.min(1f, figures.get(Fig.BALANCE)));
         return Optional.of(ModularTuning.SWEEP_HALF_WIDTH_MIN + ModularTuning.SWEEP_HALF_WIDTH_BALANCE * balance);
     }
 

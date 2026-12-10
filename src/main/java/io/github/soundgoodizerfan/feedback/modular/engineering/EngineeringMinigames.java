@@ -43,7 +43,7 @@ public final class EngineeringMinigames {
      * The game a modular assembly plays: the type's own {@code minigame} when it names a known one, else torque when the assembly spends
      * fasteners, else none (empty).
      */
-    public static String forType(io.github.soundgoodizerfan.feedback.modular.type.ModularType type, int fasteners) {
+    public static String forType(io.github.soundgoodizerfan.feedback.modular.schema.GearType type, int fasteners) {
         if (known(type.minigame()))
             return type.minigame();
         if (fasteners <= 0)

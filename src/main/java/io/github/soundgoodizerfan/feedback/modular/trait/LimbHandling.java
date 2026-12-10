@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.trait;
 
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -20,15 +19,15 @@ public final class LimbHandling {
     private LimbHandling() {
     }
 
-    /** The trait's params for {@code part} of {@code role}: the exponents applied to its length axis, as {@link Handling} reads them. */
-    public static ModularTrait.Params derive(ModularType.Role role, ModularDesign.Part part) {
-        Map<String, Float> base = role.params();
+    /** The trait's params for a limb part: the exponents applied to its length axis, as {@link Handling} reads them. */
+    public static ModularTrait.Params derive(GearBake.View view) {
+        Map<String, Float> base = view.part().params();
         Map<String, Float> out = new HashMap<>();
-        var axes = role.axesFor(part);
+        var axes = view.axes();
         if (axes.isEmpty())
             return new ModularTrait.Params(out);
         String name = axes.keySet().iterator().next();
-        float r = role.axis(part, name) / axes.get(name).def();
+        float r = view.axis(name) / axes.get(name).def();
         out.put("draw_mult", (float) Math.pow(r, base.getOrDefault("draw_exp", 1f)));
         out.put("velocity_mult", (float) Math.pow(r, base.getOrDefault("velocity_exp", 0.5f)));
         out.put("damage_mult", (float) Math.pow(r, base.getOrDefault("damage_exp", 0f)));

@@ -9,7 +9,8 @@ import java.util.Map;
 import java.util.Set;
 
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialNeeds;
 
@@ -34,40 +35,37 @@ public final class PartLimitAudit {
     private PartLimitAudit() {
     }
 
-    public static List<String> run(Map<ResourceLocation, ModularType> types, Map<ResourceLocation, Material> materials) {
+    public static List<String> run(GearData data, Map<ResourceLocation, Material> materials) {
         List<String> out = new ArrayList<>();
-        for (Map.Entry<ResourceLocation, ModularType> e : types.entrySet()) {
-            ModularType type = e.getValue();
-            for (String key : type.order()) {
-                ModularType.Role role = type.roles().get(key);
+        for (Map.Entry<ResourceLocation, GearType> e : data.types().entrySet()) {
+            GearType type = e.getValue();
+            for (Map.Entry<String, GearType.Socket> r : type.sockets().entrySet()) {
+                String key = r.getKey();
+                GearType.Socket socket = r.getValue();
                 // a suit's upgrade slot takes a finished module, as a motor or circuit slot takes theirs
-                if (role.component() || role.forms().equals(List.of("suit_module")))
+                if (socket.wants().held())
                     continue;
-                String id = e.getKey().getPath() + "." + key + " " + role.name();
-                List<PartBenchShaping.Option> shapes = ToolDesigns.shapes(role, types);
+                String id = e.getKey().getPath() + "." + key;
+                List<PartBenchShaping.Option> shapes = ToolDesigns.shapes(socket, data.types());
                 if (shapes.isEmpty()) {
-                    report(out, id, "", role, null, ToolDesigns.materials(type, key, null, materials), needs(role, null));
+                    report(out, id, "", ToolDesigns.materials(type, key, (PartBenchShaping.Option) null, materials), Set.of());
                     continue;
                 }
                 for (PartBenchShaping.Option shape : shapes)
-                    report(out, id, shape.variant().name(), role, shape, ToolDesigns.materials(type, key, shape, materials), needs(role, shape));
+                    report(out, id, shape.variant().name(), ToolDesigns.materials(type, key, shape, materials), needs(shape));
             }
         }
         return out;
     }
 
-    private static Set<String> needs(ModularType.Role role, PartBenchShaping.Option shape) {
-        Set<String> out = new LinkedHashSet<>(role.traits());
-        out.addAll(role.anyTraits());
-        if (shape != null) {
-            out.addAll(shape.shaping().traits());
-            out.addAll(shape.variant().takes().traits());
-            shape.shaping().kinds().forEach(k -> out.add("kind:" + k.getSerializedName()));
-        }
+    private static Set<String> needs(PartBenchShaping.Option shape) {
+        Set<String> out = new LinkedHashSet<>(shape.main().needs());
+        out.addAll(shape.main().anyNeeds());
+        shape.main().kinds().forEach(k -> out.add("kind:" + k));
         return out;
     }
 
-    private static void report(List<String> out, String id, String variant, ModularType.Role role, PartBenchShaping.Option shape, List<Material.Located> found, Set<String> needs) {
+    private static void report(List<String> out, String id, String variant, List<Material.Located> found, Set<String> needs) {
         int n = found.size();
         String at = id + (variant.isEmpty() ? "" : " /" + variant);
         for (String need : needs)

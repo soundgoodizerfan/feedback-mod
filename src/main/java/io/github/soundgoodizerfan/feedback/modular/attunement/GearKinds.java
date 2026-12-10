@@ -9,7 +9,7 @@ import io.github.soundgoodizerfan.feedback.modular.bake.CurioTuning;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularCurio;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.part.ModularBackpack;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -52,7 +52,7 @@ public final class GearKinds {
 
     /** Whether the stack is a passive jewel: a pendant, circlet or mask. */
     public static boolean isJewel(ItemStack stack) {
-        ModularDesign design = ModularStacks.design(stack);
+        GearBuild design = ModularStacks.build(stack);
         return design != null && CurioTuning.PASSIVE_JEWELS.contains(design.type().getPath());
     }
 

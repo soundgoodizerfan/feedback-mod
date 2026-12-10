@@ -19,9 +19,7 @@ import io.github.soundgoodizerfan.feedback.data.AspectData;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem;
 import io.github.soundgoodizerfan.feedback.modular.type.Modular;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.process.FormType;
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
@@ -41,6 +39,10 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.TagsUpdatedEvent;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 
 /**
  * What a modular item scans as: the aspects of the materials it is built from, by how much of each went in, so an iron-headed and a
@@ -161,17 +163,18 @@ public final class ThaumaturgeModularAspects {
     private static void gather(ItemStack stack, Map<String, Float> sum, int depth) {
         if (depth > 4)
             return;
-        MadeOf made = stack.get(FDataComponents.MADE_OF.get());
+        GearData data = GearData.known();
+        GearBuild.Fill made = stack.get(FModular.FILL.get());
         if (made != null)
-            add(sum, made.material(), made.stock(), made.cells());
-        ModularDesign design = ModularStacks.design(stack);
+            add(sum, GearBake.main(made, data), made.stock(), made.count());
+        GearBuild design = ModularStacks.build(stack);
         if (design == null)
             return;
-        for (ModularDesign.Part part : design.parts()) {
-            if (part.sub() != null && !part.sub().isEmpty())
-                gather(part.sub(), sum, depth + 1);
+        for (GearBuild.Fill part : design.fills()) {
+            if (!part.held().isEmpty())
+                gather(part.held(), sum, depth + 1);
             else
-                add(sum, part.material(), part.form(), part.count());
+                add(sum, GearBake.main(part, data), part.form(), part.count());
         }
     }
 

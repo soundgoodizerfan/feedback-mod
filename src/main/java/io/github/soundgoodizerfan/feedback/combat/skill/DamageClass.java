@@ -7,8 +7,6 @@ import io.github.soundgoodizerfan.feedback.combat.hit.Stances;
 import io.github.soundgoodizerfan.feedback.core.hazard.Hazards;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularGlove;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.weapon.GunItem;
 
 import net.minecraft.tags.DamageTypeTags;
@@ -59,13 +57,13 @@ public final class DamageClass {
             return ModularGlove.claws(CombatGear.platedGlove(p)) || !io.github.soundgoodizerfan.feedback.suit.SuitBlades.striking(p).isEmpty() ? Kind.SLASH : Kind.BLUNT;
         if (hand.getItem() instanceof GunItem)
             return Kind.BLUNT;
-        var design = ModularStacks.design(hand);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
-        if (type == null)
+        var design = ModularStacks.build(hand);
+        String shape = design == null ? null : io.github.soundgoodizerfan.feedback.combat.hit.WeaponProfile.shape(design, io.github.soundgoodizerfan.feedback.modular.schema.GearData.known());
+        if (shape == null)
             return null;
-        return switch (io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.shape(design, type)) {
-            case BLADE -> io.github.soundgoodizerfan.feedback.combat.hit.Strike.stabs(p, hand) ? Kind.PIERCE : Kind.SLASH;
-            case HAMMER, DIG -> Kind.BLUNT;
+        return switch (shape) {
+            case "blade" -> io.github.soundgoodizerfan.feedback.combat.hit.Strike.stabs(p, hand) ? Kind.PIERCE : Kind.SLASH;
+            case "hammer", "dig" -> Kind.BLUNT;
             default -> null;
         };
     }

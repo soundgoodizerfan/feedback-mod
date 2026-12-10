@@ -4,7 +4,7 @@ package io.github.soundgoodizerfan.feedback.robot;
 
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 
@@ -38,29 +38,29 @@ public record RobotSpec(float mass, float speed, float headSt, String sensor, St
     public static final RobotSpec NONE = new RobotSpec(0f, 0f, 0f, "", WHEELS, false, false, 0f);
 
     public static RobotSpec of(ItemStack stack) {
-        return of(ModularStacks.design(stack), ModularStacks.figures(stack), MaterialTable.get().materials());
+        return of(ModularStacks.build(stack), ModularStacks.figures(stack), MaterialTable.get().materials());
     }
 
     /** From a design and its baked figures: what the stack overload reads, and what the Blueprint Table predicts for a drawing. */
-    public static RobotSpec of(ModularDesign design, io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures figures,
+    public static RobotSpec of(GearBuild design, io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures figures,
                                java.util.Map<net.minecraft.resources.ResourceLocation, Material> materials) {
         if (design == null || figures == null)
             return NONE;
         float mass = figures.get(Fig.MASS);
-        ModularDesign.Part driveGear = design.part("D");
+        GearBuild.Fill driveGear = design.fill("robot_drive");
         String drive = driveGear == null || driveGear.variant() == null || driveGear.variant().isEmpty() ? WHEELS : driveGear.variant();
         float factor = drive.equals(LEGS) ? RobotTuning.LEGS_SPEED : drive.equals(GAS_CELL) ? RobotTuning.GAS_CELL_SPEED : drive.equals(ROTOR) ? RobotTuning.ROTOR_SPEED : 1f;
         // a rotor too heavy to lift has nothing to roll on: it stays where it was set down
         float speed = (drive.equals(ROTOR) || drive.equals(GAS_CELL)) && mass > liftOf(drive) ? 0f
                 : RobotTuning.SPEED_MAX * factor * RobotTuning.SPEED_HALF_MASS / (RobotTuning.SPEED_HALF_MASS + mass);
-        ModularDesign.Part head = design.part("T");
-        Material m = head == null ? null : materials.get(head.material());
+        GearBuild.Fill head = design.fill("robot_head");
+        Material m = head == null ? null : materials.get(io.github.soundgoodizerfan.feedback.modular.schema.GearBake.main(head, io.github.soundgoodizerfan.feedback.modular.schema.GearData.known()));
         float st = m == null ? 0f : m.mechanical().yieldStrength().map(s -> s.value()).orElse(0f);
-        ModularDesign.Part sensor = design.part("S");
-        ModularDesign.Part brain = design.part("K");
+        GearBuild.Fill sensor = design.fill("robot_sensor");
+        GearBuild.Fill brain = design.fill("controller");
         return new RobotSpec(mass, speed, st, sensor == null ? "" : sensor.variant() == null || sensor.variant().isEmpty() ? PROBE : sensor.variant(), drive,
-                design.part("L") != null, design.part("R") != null, brain == null ? 0f : dexterity(brain.sub()),
-                brain == null ? io.github.soundgoodizerfan.feedback.process.Circuit.NONE : io.github.soundgoodizerfan.feedback.process.Circuit.of(brain.sub()));
+                design.fill("robot_loader") != null, design.fill("robot_radio") != null, brain == null ? 0f : dexterity(brain.held()),
+                brain == null ? io.github.soundgoodizerfan.feedback.process.Circuit.NONE : io.github.soundgoodizerfan.feedback.process.Circuit.of(brain.held()));
     }
 
     /** How steadily a hand lands, from a circuit: its speed times how quiet it is, halved by a cold joint; a dead or missing one reads 0. */

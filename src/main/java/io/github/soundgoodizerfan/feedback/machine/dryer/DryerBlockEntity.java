@@ -23,7 +23,6 @@ import io.github.soundgoodizerfan.feedback.registry.FItems;
 import io.github.soundgoodizerfan.feedback.modular.bake.TubeDesign;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularTube;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 
 import net.minecraft.core.BlockPos;
@@ -185,9 +184,9 @@ public class DryerBlockEntity extends RotationNode implements ThermalBody, Press
 
     /** What a tube stack is before its seal, read on whichever side asks; empty if it is not a buildable design. */
     private static java.util.Optional<TubeDesign.Build> tubeBuild(ItemStack stack, net.minecraft.world.level.Level level) {
-        var design = ModularStacks.design(stack);
-        var type = design == null ? null : ModularTypes.known(design.type());
-        return type == null ? java.util.Optional.empty() : TubeDesign.of(design, type, ClientMaterials.on(level));
+        var design = ModularStacks.build(stack);
+        var type = design == null ? null : io.github.soundgoodizerfan.feedback.modular.schema.GearData.on(level).types().get(design.type());
+        return type == null ? java.util.Optional.empty() : TubeDesign.of(design, io.github.soundgoodizerfan.feedback.modular.schema.GearData.on(level), ClientMaterials.on(level));
     }
 
     /** The tube comes out sealed: the chamber's depth now, its heat now and the envelope's tightness decide the vacuum. */

@@ -62,6 +62,10 @@ public record GearBuild(ResourceLocation type, Map<String, List<Fill>> sockets, 
         return new GearBuild(type, sockets, e, colour, fine);
     }
 
+    public GearBuild withColour(int c) {
+        return new GearBuild(type, sockets, edge, c, fine);
+    }
+
     public GearBuild withFine(boolean f) {
         return new GearBuild(type, sockets, edge, colour, f);
     }
@@ -147,6 +151,10 @@ public record GearBuild(ResourceLocation type, Map<String, List<Fill>> sockets, 
 
         public Fill withAxes(Map<String, Float> a) {
             return new Fill(part, variant, materials, form, count, a, aimed, work, flaw, attuned, state, dye, held);
+        }
+
+        public Fill withAxis(String name, float value) {
+            return withAxes(put(axes, name, value));
         }
 
         public Fill withAimed(Map<String, Float> a) {

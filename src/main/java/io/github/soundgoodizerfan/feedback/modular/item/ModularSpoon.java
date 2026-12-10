@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.item;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import io.github.soundgoodizerfan.feedback.core.hazard.Grip;
@@ -10,9 +13,6 @@ import io.github.soundgoodizerfan.feedback.core.unit.Tu;
 import io.github.soundgoodizerfan.feedback.machine.stockpot.StockpotBlockEntity;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.prep.DishProfile;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -54,21 +54,20 @@ public class ModularSpoon extends ModularItem {
 
     /** A figure of the bowl's shape by name ({@code stir}, {@code scoop}, {@code reach}: the variant's) and its depth axis; 1 for an unreadable design. */
     private static float shape(ItemStack stack, String name) {
-        return shape(ModularStacks.design(stack), name);
+        return shape(ModularStacks.build(stack), name);
     }
 
     /** A figure of the bowl of {@code design} by name, as {@link #shape(ItemStack, String)}; the Blueprint Table reads it off a drawing. */
-    public static float shape(ModularDesign design, String name) {
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
-        var bowl = design == null ? null : design.part("B");
-        if (type == null || bowl == null)
+    public static float shape(GearBuild design, String name) {
+        var bowl = design == null ? null : design.fill("bowl");
+        var view = bowl == null ? null : GearBake.View.of(bowl, GearData.known());
+        if (view == null)
             return 1f;
-        ModularType.Role role = type.roles().get("B");
-        float v = role.paramOf(bowl, name, 1f);
-        ModularType.Axis depth = role.axesFor(bowl).get("depth");
+        float v = view.param(name, 1f);
+        var depth = view.axes().get("depth");
         if (depth == null || depth.def() <= 0f || name.equals("reach"))
             return v;
-        float ratio = role.axis(bowl, "depth") / depth.def();
+        float ratio = view.axis("depth") / depth.def();
         // A deep bowl holds what it lifts and a shallow one pushes the pot about: depth is scoop against stir.
         return v * (float) Math.pow(ratio, name.equals("scoop") ? ModularTuning.SPOON_DEPTH_EXPONENT : -ModularTuning.SPOON_DEPTH_EXPONENT);
     }
@@ -125,8 +124,8 @@ public class ModularSpoon extends ModularItem {
         io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures f = DishProfile.read(dish, level);
         if (f == null)
             return InteractionResultHolder.pass(spoon);
-        ModularDesign design = ModularStacks.design(spoon);
-        var handle = design == null ? null : design.part("S");
+        GearBuild design = ModularStacks.build(spoon);
+        var handle = design == null ? null : design.fill("handle");
         float stands = handle == null ? ThermalTuning.CONTACT_PAIN_TU.value() : holdsTo(level, handle.material(), shape(spoon, "reach"));
         float warm = io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat.get(dish, level).value();
         if (warm > stands)
@@ -165,8 +164,8 @@ public class ModularSpoon extends ModularItem {
             return;
         pot.stir(stir(stack));
         if (held % 20 == 0) {
-            ModularDesign design = ModularStacks.design(stack);
-            var handle = design == null ? null : design.part("S");
+            GearBuild design = ModularStacks.build(stack);
+            var handle = design == null ? null : design.fill("handle");
             float stands = handle == null ? ThermalTuning.CONTACT_PAIN_TU.value() : holdsTo(level, handle.material(), shape(stack, "reach"));
             if (pot.temperature() > stands)
                 HotContact.burn(player, new Tu(pot.temperature()));

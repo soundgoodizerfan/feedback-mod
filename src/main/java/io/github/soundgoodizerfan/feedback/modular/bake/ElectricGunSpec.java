@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.bake;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 
 import io.github.soundgoodizerfan.feedback.combat.gear.GearTuning;
@@ -19,8 +21,6 @@ import io.github.soundgoodizerfan.feedback.core.unit.VoltageBand;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.weapon.FireMode;
 import io.github.soundgoodizerfan.feedback.weapon.GunFigures;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 
 /**
  * The physics of a pulse gun, read from its design. A shot is a pulse of electrical energy, not a solid: the <b>seat</b> (its variant is
@@ -137,12 +137,12 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
     public static final String BARREL = "barrel", RECEIVER = "receiver", SEAT = "seat";
 
     /** The spec of {@code design}, or empty if it lacks a barrel, receiver, trigger or seat, a material is unknown, or the build is refused ({@link #fault}). */
-    public static Optional<ElectricGunSpec> of(ModularDesign design, ModularType type, Map<ResourceLocation, Material> materials) {
+    public static Optional<ElectricGunSpec> of(GearBuild design, GearType type, Map<ResourceLocation, Material> materials) {
         List<SpecPart> parts = SpecPart.of(design, type, materials);
         return parts == null ? Optional.empty() : of(parts, MaterialPerks.attunements(design));
     }
 
-    /** As {@link #of(ModularDesign, ModularType, Map)} for parts and the attunements on them. */
+    /** As {@link #of(GearBuild, GearType, Map)} for parts and the attunements on them. */
     public static Optional<ElectricGunSpec> of(List<SpecPart> parts, List<MaterialPerks.Attunement> attunements) {
         float bore = 0, length = 0, loss = 0, mass = 0, seatAmp = 0, seatDensity = 0;
         int tier = 2, dielectric = 0, maxCells = 2, beams = 0;
@@ -356,17 +356,16 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
      * or machine gun frame; a hold-charge trigger and a pump charge need a seat that fires one shot a pull; the reload key works one fitting
      * (a pump charge, a hold-charge trigger, a surge shunt or a shock lead); a thermopile needs a heat sink on the barrel.
      */
-    public static String fault(ModularDesign design, ModularType type) {
+    public static String fault(GearBuild design, GearType type) {
         List<Map.Entry<String, String>> parts = new java.util.ArrayList<>();
-        for (ModularDesign.Part p : design.parts()) {
-            ModularType.Role role = type.roles().get(p.role());
-            if (role != null)
-                parts.add(Map.entry(role.name(), role.variant(p).map(ModularType.Variant::name).orElse("")));
-        }
+        for (Map.Entry<String, List<GearBuild.Fill>> e : design.sockets().entrySet())
+            for (GearBuild.Fill p : e.getValue())
+                if (type.sockets().containsKey(e.getKey()))
+                    parts.add(Map.entry(e.getKey(), p.variant()));
         return fault(parts);
     }
 
-    /** As {@link #fault(ModularDesign, ModularType)} for each part's role name and variant name (empty for none). */
+    /** As {@link #fault(GearBuild, GearType)} for each part's role name and variant name (empty for none). */
     public static String fault(List<Map.Entry<String, String>> parts) {
         String frame = "", seat = "";
         boolean charge = false, sink = false;

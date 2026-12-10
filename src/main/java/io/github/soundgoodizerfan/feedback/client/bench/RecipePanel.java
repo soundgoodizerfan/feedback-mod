@@ -9,7 +9,6 @@ import java.util.Optional;
 
 import io.github.soundgoodizerfan.feedback.modular.blueprint.BlueprintCredit;
 import io.github.soundgoodizerfan.feedback.modular.type.MaterialColors;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchMenu;
 import io.github.soundgoodizerfan.feedback.net.ModularBlueprintPayload;
@@ -26,6 +25,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 
 /**
  * The Prep Table's Recipe tab: a vertical, ordered list of steps. The first step is the container; each step after it is an ingredient (base,
@@ -89,19 +89,22 @@ final class RecipePanel implements BlueprintBoard.Host {
     }
 
     /** The drawing with the chosen options written onto its parts as targets. */
-    private Optional<ModularDesign> drawing() {
-        Optional<ModularDesign> base = board.drawing();
+    private Optional<GearBuild> drawing() {
+        Optional<GearBuild> base = board.drawing();
         if (base.isEmpty())
             return base;
-        ModularDesign design = base.get();
-        for (ModularDesign.Part part : design.parts()) {
-            int[] c = chosen.get(part.role());
+        GearBuild design = base.get();
+        for (var socket : base.get().sockets().entrySet()) {
+            int[] c = chosen.get(socket.getKey());
             if (c == null)
                 continue;
-            var m = part.measures();
-            for (int i = 0; i < KEYS.length; i++)
-                m = m.withState(KEYS[i], c[i]);
-            design = design.withPart(part.withMeasures(m));
+            List<GearBuild.Fill> fills = new java.util.ArrayList<>();
+            for (GearBuild.Fill part : socket.getValue()) {
+                for (int i = 0; i < KEYS.length; i++)
+                    part = part.withState(KEYS[i], c[i]);
+                fills.add(part);
+            }
+            design = design.with(socket.getKey(), fills);
         }
         return Optional.of(design);
     }
@@ -111,18 +114,22 @@ final class RecipePanel implements BlueprintBoard.Host {
         ItemStack paper = menu.paper();
         if (!ItemStack.isSameItemSameComponents(paper, lastPaper)) {
             lastPaper = paper.copy();
-            ModularDesign design = ModularStacks.design(paper);
+            GearBuild design = ModularStacks.build(paper);
             if (design != null) {
                 chosen.clear();
-                for (ModularDesign.Part part : design.parts()) {
+                for (var socket : design.sockets().entrySet()) {
+                    // shortcut: one target per socket, read off its first fill, as the old one-part-per-role did.
+                    GearBuild.Fill part = socket.getValue().isEmpty() ? null : socket.getValue().get(0);
+                    if (part == null)
+                        continue;
                     int[] c = new int[KEYS.length];
                     boolean any = false;
                     for (int i = 0; i < KEYS.length; i++) {
-                        c[i] = Math.round(part.measures().state(KEYS[i], 0f));
+                        c[i] = Math.round(part.state(KEYS[i], 0f));
                         any |= c[i] != 0;
                     }
                     if (any)
-                        chosen.put(part.role(), c);
+                        chosen.put(socket.getKey(), c);
                 }
                 BlueprintCredit credit = BlueprintCredit.of(paper);
                 name.setLength(0);

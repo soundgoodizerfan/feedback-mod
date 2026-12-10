@@ -6,13 +6,13 @@ import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 
 /**
  * A gun drawn in a screen, bare (no hands), turning slowly; drag with the left button to turn it by hand, scroll to zoom, drag with the right button to move the camera. The
@@ -20,7 +20,7 @@ import net.minecraft.world.item.ItemStack;
  */
 public final class GunPreview {
 
-    private ModularDesign shown;
+    private GearBuild shown;
     private ItemStack stack = ItemStack.EMPTY;
     private float yaw = 90f, pitch = 10f;
     private boolean dragging;
@@ -108,7 +108,7 @@ public final class GunPreview {
      * A tab on the panel's left edge ({@code panelLeft}) pops a blueprint-skinned drawer out to its left holding the
      * gun. {@code design} null, or no room beside the panel, draws nothing.
      */
-    public void draw(GuiGraphics g, io.github.soundgoodizerfan.feedback.client.gui.GuiSkin skin, ModularDesign design, int panelLeft, int panelTop) {
+    public void draw(GuiGraphics g, io.github.soundgoodizerfan.feedback.client.gui.GuiSkin skin, GearBuild design, int panelLeft, int panelTop) {
         int dw = Math.min(DRAWER_W, panelLeft - TAB_W);
         tw = bw = 0;
         if (design == null || dw < 60) {
@@ -159,15 +159,15 @@ public final class GunPreview {
         g.disableScissor();
     }
 
-    private static final java.util.Map<ModularDesign, ItemStack> BUILT = new java.util.HashMap<>();
+    private static final java.util.Map<GearBuild, ItemStack> BUILT = new java.util.HashMap<>();
 
     /** The item {@code design} bakes to, kept: a tooltip asks every frame. Empty if the table cannot bake it. */
-    public static ItemStack stackOf(ModularDesign design) {
+    public static ItemStack stackOf(GearBuild design) {
         if (BUILT.size() > 8)
             BUILT.clear();
         return BUILT.computeIfAbsent(design, d -> {
             ItemStack s = ModularStacks.blank(d.type()).orElse(ItemStack.EMPTY);
-            return !s.isEmpty() && ModularStacks.assemble(s, d, ClientMaterials.get(), ModularTypes.known()) ? s : ItemStack.EMPTY;
+            return !s.isEmpty() && ModularStacks.assemble(s, d, ClientMaterials.get()) ? s : ItemStack.EMPTY;
         });
     }
 
@@ -198,17 +198,17 @@ public final class GunPreview {
      * Puts {@code stack} on the mannequin (the player's own skin, nothing else worn) as armour or in a curio slot it fits, so it
      * draws as it looks worn; null if it has no worn model or there is no world to hold a mannequin.
      */
-    private static Framing dress(ItemStack stack, ModularType type) {
+    private static Framing dress(ItemStack stack, GearType type) {
         var mc = net.minecraft.client.Minecraft.getInstance();
         if (mc.level == null || mc.player == null)
             return null;
-        boolean armour = type.family() == ModularType.Family.ARMOUR;
+        boolean armour = type.behaviour().equals("armour");
         if (!armour && top.theillusivec4.curios.api.client.CuriosRendererRegistry.getRenderer(stack.getItem()).isEmpty())
             return null;
         if (mannequin == null || mannequin.level() != mc.level)
             mannequin = new net.minecraft.client.player.RemotePlayer(mc.level, mc.player.getGameProfile());
         for (net.minecraft.world.entity.EquipmentSlot s : net.minecraft.world.entity.EquipmentSlot.values())
-            mannequin.setItemSlot(s, armour && s == type.slot().equipment() ? stack : ItemStack.EMPTY);
+            mannequin.setItemSlot(s, armour && s == type.slot() ? stack : ItemStack.EMPTY);
         var curios = top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(mannequin).orElse(null);
         String slot = armour || curios == null ? null
                 : top.theillusivec4.curios.api.CuriosApi.getItemStackSlots(stack, mannequin).keySet().stream()
@@ -239,8 +239,8 @@ public final class GunPreview {
     public static void drawStack(GuiGraphics g, ItemStack stack, float cx, float cy, float size, float yaw, float pitch, float z) {
         if (stack.isEmpty())
             return;
-        ModularDesign design = ModularStacks.design(stack);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
+        GearBuild design = ModularStacks.build(stack);
+        GearType type = design == null ? null : GearData.known().types().get(design.type());
         Framing framing = type == null ? null : dress(stack, type);
         if (framing != null) {
             var turn = new org.joml.Quaternionf().rotationZ((float) Math.PI)
@@ -259,8 +259,7 @@ public final class GunPreview {
         PoseStack pose = g.pose();
         pose.pushPose();
         pose.translate(cx, cy, z);
-        if (type != null && (type.family() == ModularType.Family.GUN || type.family() == ModularType.Family.ELECTRIC_GUN
-                || type.family() == ModularType.Family.AIR_GUN || type.family() == ModularType.Family.CASTER)) {
+        if (type != null && type.behaviour().equals("ranged")) {
             GunView view = GunView.of(stack);
             if (view.pulse() != null) {
                 // The table's rig shows the seat working: the cylinder indexes a chamber about twice a second and refills, the flywheel spins.

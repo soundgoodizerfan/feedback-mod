@@ -148,8 +148,9 @@ public final class MachinePartsRenderer {
             FittingRenderer.draw(node, pose, buffers, light, overlay);
             // The rotor's own metal, as FigureTint colours the body: copper for a block built from no design.
             var design = node instanceof FigureHolder holder ? holder.figures().design() : null;
-            var part = design == null ? null : design.part("S");
-            int rgb = MaterialColors.of(part == null ? Feedback.id("copper") : part.material());
+            // shortcut: the first socket is the rotor body ("S" before); name it when a rotor type has more.
+            var part = design == null || design.fills().isEmpty() ? null : design.fills().get(0);
+            int rgb = part == null ? MaterialColors.of(Feedback.id("copper")) : MaterialColors.of(part);
             parts(pose, buffers, node.getBlockState(), node.getVisualAngle(partialTick), rgb, light, overlay, null);
         }
     }

@@ -5,6 +5,7 @@ package io.github.soundgoodizerfan.feedback.modular.prep;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -17,6 +18,7 @@ import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 
 import net.minecraft.core.component.DataComponents;
@@ -115,6 +117,13 @@ public final class DishBake {
                 p.state(TOXIN, f.toxin()), p.state(CHARRED, f.charred()), p.state(ROT, f.rot()), 0L, f.envTu(), p.state(SMOKE, 0f), p.state(SALT, 0f));
     }
 
+    /** The same read off a loose piece (a fill). */
+    public static FoodState stateOf(io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill p, Material.Food food) {
+        FoodState f = fresh(food, p.form());
+        return new FoodState(p.state(COOK, f.cook()), p.state(MOISTURE, f.moisture()), p.state(PATHOGEN, f.pathogen()),
+                p.state(TOXIN, f.toxin()), p.state(CHARRED, f.charred()), p.state(ROT, f.rot()), 0L, f.envTu(), p.state(SMOKE, 0f), p.state(SALT, 0f));
+    }
+
     /** How the knead scales a dough part, as {@link Cooking#apply} scales a loaf: its class, or the unskilled floor for dough nobody kneaded; 1 for anything else. */
     private static float kneaded(Part p, Material m) {
         if (!m.traits().contains(Material.Trait.KNEADABLE))
@@ -149,6 +158,47 @@ public final class DishBake {
                 soaked[lo] = true;
         }
         return out;
+    }
+
+    /** The dish design on {@code stack} (old schema, ruled for dishes): {@link FModular#DISH_DESIGN}, else the stack's build read through {@link #design}; null for a stack that is no dish. */
+    public static ModularDesign designOf(net.minecraft.world.item.ItemStack stack) {
+        ModularDesign held = stack.get(io.github.soundgoodizerfan.feedback.registry.FModular.DISH_DESIGN.get());
+        if (held != null)
+            return held;
+        io.github.soundgoodizerfan.feedback.modular.schema.GearBuild build = ModularStacks.build(stack);
+        return build == null || ModularTypes.known(build.type()) == null ? null : design(build);
+    }
+
+    /**
+     * The dish boundary: a build whose type is an old-schema dish type, as the {@link ModularDesign} the dish code reads. Each old role
+     * is the socket of its name; the first fill of a socket becomes the part, its other materials the part's slots.
+     * shortcut: a socket holding several fills keeps only the first, until a dish role takes more than one part.
+     */
+    public static ModularDesign design(io.github.soundgoodizerfan.feedback.modular.schema.GearBuild build) {
+        ModularType type = ModularTypes.known(build.type());
+        List<Part> parts = new java.util.ArrayList<>();
+        if (type != null)
+            for (var e : type.roles().entrySet()) {
+                var f = build.fill(e.getValue().name());
+                if (f == null)
+                    continue;
+                java.util.Map<String, io.github.soundgoodizerfan.feedback.process.Measures.Slot> slots = new HashMap<>();
+                f.materials().forEach((slotName, id) -> {
+                    if (!id.equals(f.material()))
+                        slots.put(slotName, new io.github.soundgoodizerfan.feedback.process.Measures.Slot(id, ""));
+                });
+                var m = new io.github.soundgoodizerfan.feedback.process.Measures(f.axes(), f.work(), f.attuned(), f.state(), slots, f.aimed(), f.dye());
+                String kind = f.form().equals(f.part().getPath()) ? "" : f.part().getPath();
+                parts.add(new Part(e.getKey(), f.material(), f.form(), f.count(), kind, f.variant(), f.flaw(), m, f.held()));
+            }
+        return new ModularDesign(build.type(), parts, build.edge(), build.colour(), build.fine());
+    }
+
+    /** The dish a build makes: the build read through {@link #design}, baked by the old dish type. */
+    public static Optional<Dish> of(io.github.soundgoodizerfan.feedback.modular.schema.GearBuild build,
+                                    io.github.soundgoodizerfan.feedback.modular.schema.GearData data, Map<ResourceLocation, Material> materials) {
+        ModularType type = ModularTypes.known(build.type());
+        return type == null ? Optional.empty() : of(design(build), type, materials);
     }
 
     /** The dish {@code design} makes, or empty with no container or no food, or a food part with no {@code food} block. */
@@ -320,6 +370,7 @@ public final class DishBake {
             return;
         stack.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.DISH_FIGURES.get(),
                 new DishFigures(f.hunger(), f.saturation(), f.eatSeconds(), f.moisture(), lost, f.overflow(), f.seal()));
+        // shortcut: a dish stack holds no build to rebake, so the spill shows from its figures only; rebake once dish stacks carry a build.
         ModularStacks.rebake(stack);
     }
 }

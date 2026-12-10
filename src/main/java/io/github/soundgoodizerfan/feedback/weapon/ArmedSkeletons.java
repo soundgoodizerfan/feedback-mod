@@ -3,7 +3,6 @@
 package io.github.soundgoodizerfan.feedback.weapon;
 
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 import io.github.soundgoodizerfan.feedback.registry.FWeapons;
@@ -86,7 +85,7 @@ public final class ArmedSkeletons {
 
     /** Arm {@code skeleton} with {@code entry} (no chance roll): the spawn event and {@code /feedback summon gunskeleton} share this. */
     public static boolean equip(AbstractSkeleton skeleton, java.util.Optional<GunBlueprintPool.Entry> picked) {
-        var types = ModularTypes.get().types();
+        var types = io.github.soundgoodizerfan.feedback.modular.schema.GearData.known();
         var materials = MaterialTable.get().materials();
         return picked.map(entry -> {
             ItemStack gun = ToolDesigns.build(entry.design(), types, materials).orElse(ItemStack.EMPTY);
@@ -111,12 +110,15 @@ public final class ArmedSkeletons {
      * tier. Its cell counts as always charged ({@code ElectricMechanism#triggerMob}), so it carries nothing to spend.
      */
     public static boolean equipPulse(AbstractSkeleton skeleton) {
-        var types = ModularTypes.get().types();
+        var types = io.github.soundgoodizerfan.feedback.modular.schema.GearData.known();
         var materials = MaterialTable.get().materials();
         var id = io.github.soundgoodizerfan.feedback.Feedback.id("electric_gun");
         return ToolDesigns.starter(id, types, materials).map(design -> {
-            var seat = design.part("s");
-            var light = seat == null ? design : design.withPart(seat.withMeasures(seat.measures().withAxis("tier", 1f)));
+            var seat = design.fill("seat");
+            var tier = seat == null ? null : new java.util.HashMap<>(seat.axes());
+            if (tier != null)
+                tier.put("tier", 1f);
+            var light = seat == null ? design : design.with("seat", java.util.List.of(seat.withAxes(tier)));
             ItemStack gun = ToolDesigns.build(light, types, materials).orElse(ItemStack.EMPTY);
             if (gun.isEmpty())
                 return false;

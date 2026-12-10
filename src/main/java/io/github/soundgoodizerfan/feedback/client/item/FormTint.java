@@ -12,7 +12,6 @@ import java.util.Set;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.machine.cable.CableBlockEntity;
 import io.github.soundgoodizerfan.feedback.modular.type.MaterialColors;
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
 import io.github.soundgoodizerfan.feedback.registry.FBlocks;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.registry.FItems;
@@ -34,6 +33,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 
 /**
  * Every material in a form is one greyscale sprite per form ({@code textures/item/form/<form>.png})
@@ -198,8 +198,8 @@ public final class FormTint {
         }
         // A cable's metal rides on the stack, so its tint cannot be fixed per item.
         event.register((stack, layer) -> {
-            MadeOf made = stack.get(FDataComponents.MADE_OF.get());
-            return layer == 0 && made != null ? 0xFF000000 | MaterialColors.of(made.material()) : 0xFFFFFFFF;
+            GearBuild.Fill made = stack.get(FModular.FILL.get());
+            return layer == 0 && made != null ? 0xFF000000 | MaterialColors.of(made) : 0xFFFFFFFF;
         }, FItems.CABLE.get(), FItems.FENCE.get(), FItems.XP_WIRE.get(), FItems.LEVITATION_PLATE.get(), FItems.LEVITATION_SLEEVE.get(), FItems.COUPLING_SLEEVE.get(), FItems.PYRO_PLATE.get());
     }
 
@@ -221,14 +221,14 @@ public final class FormTint {
         event.register((state, level, pos, tintIndex) -> {
             if (level == null || pos == null || !(level.getBlockEntity(pos) instanceof io.github.soundgoodizerfan.feedback.modular.part.ModularBedBlockEntity bed))
                 return 0xFFFFFFFF;
-            var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(bed.bed());
-            var part = design == null ? null : design.part(tintIndex == 0
+            var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.build(bed.bed());
+            var part = design == null ? null : design.fill(tintIndex == 0
                     ? io.github.soundgoodizerfan.feedback.modular.part.ModularBed.MATTRESS : io.github.soundgoodizerfan.feedback.modular.part.ModularBed.FRAME);
             if (part == null)
                 return 0xFFFFFFFF;
             int rgb = MaterialColors.of(part);
             // The cover keeps the dye a converted vanilla bed was: the colour is multiplied over the cloth.
-            if (tintIndex == 0 && design.colour() != io.github.soundgoodizerfan.feedback.modular.type.ModularDesign.DEFAULT_COLOUR) {
+            if (tintIndex == 0 && design.colour() != GearBuild.DEFAULT_COLOUR) {
                 int d = design.colour();
                 rgb = ((rgb >> 16 & 255) * (d >> 16 & 255) / 255 << 16) | ((rgb >> 8 & 255) * (d >> 8 & 255) / 255 << 8) | (rgb & 255) * (d & 255) / 255;
             }

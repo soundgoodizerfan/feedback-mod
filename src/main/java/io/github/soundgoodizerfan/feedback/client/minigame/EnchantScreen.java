@@ -23,7 +23,6 @@ import io.github.soundgoodizerfan.feedback.modular.enchant.Sigil;
 import io.github.soundgoodizerfan.feedback.net.EnchantBeginPayload;
 import io.github.soundgoodizerfan.feedback.net.EnchantFinishPayload;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.registry.FSounds;
@@ -45,6 +44,11 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.neoforge.network.PacketDistributor;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 
 /**
  * The Enchanting Table ({@code docs/specs/feedback_enchanting_spec.md} 7). Left: the part's socket (a marching gold ring when
@@ -271,7 +275,7 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
 
     /** The effect's entries: its side's groups first, then the mirror's. Cached until the types or the seated part change. */
     private List<Entry> entries(Attunements.Effect e) {
-        var types = ModularTypes.known();
+        var types = GearData.known();
         if (types != entryTypes || !menu.roles().equals(entryPart)) {
             entryCache.clear();
             entryTypes = types;
@@ -356,27 +360,31 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
 
     /** Where a role sits: the group of types it is a role of, for telling a worn plate from a machine housing. Worn and pack share a body. */
     private static String bucket(String role) {
-        var types = ModularTypes.known();
+        var types = GearData.known();
         if (bucketsFor != types) {
             bucketsFor = types;
             BUCKET_CACHE.clear();
         }
         return BUCKET_CACHE.computeIfAbsent(role, r -> {
             java.util.Set<String> seen = new java.util.HashSet<>();
-            types.values().forEach(t -> {
-                if (t.roles().values().stream().noneMatch(x -> x.name().equals(r)))
+            types.types().values().forEach(t -> {
+                if (!t.sockets().containsKey(r))
                     return;
-                seen.add(switch (t.family()) {
-                    case ARMOUR, SUIT_MODULE, GLOVE -> "worn";
-                    case BACKPACK -> "pack";
-                    case BED -> "bed";
-                    case DISH -> "meal";
-                    case VESSEL -> "vessel";
-                    case CHARGE -> "charge";
-                    case CELL, BELT, ENGINE, GEARBOX, PROPELLER, PRESSURE, BLOCK, TUBE, ELEMENT, MACHINE, HEAD -> "machine";
+                seen.add(switch (t.behaviour()) {
+                    case "armour", "held_module", "glove" -> "worn";
+                    case "backpack" -> "pack";
+                    case "bed" -> "bed";
+                    case "vessel" -> "vessel";
+                    case "charge" -> "charge";
+                    case "cell", "belt", "engine", "gearbox", "propeller", "pressure", "block", "tube", "element", "machine", "head" -> "machine";
                     default -> "held";
                 });
             });
+            // dishes stay on the old schema: their roles are the meal's
+            if (io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known().values().stream()
+                    .anyMatch(t -> t.family() == io.github.soundgoodizerfan.feedback.modular.type.ModularType.Family.DISH
+                            && t.roles().values().stream().anyMatch(x -> x.name().equals(r))))
+                seen.add("meal");
             return BUCKETS.stream().filter(seen::contains).findFirst().orElse("held");
         });
     }
@@ -384,29 +392,40 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
     private static final List<String> GROUPS = List.of("jewel", "weapon", "tool", "armor", "machine", "vehicle", "container", "electrical", "bed", "meal");
 
     /** What a modular type is: from its family, and for placed blocks from the figures it shows (current: electrical; thrust: vehicle). */
-    private static String groupOf(ModularType t) {
-        List<String> show = t.measures().show();
+    private static String groupOf(GearType t) {
+        List<String> show = new ArrayList<>();
+        if (t.carried().has("measures") && t.carried().getAsJsonObject("measures").has("show"))
+            t.carried().getAsJsonObject("measures").getAsJsonArray("show").forEach(x -> show.add(x.getAsString()));
         boolean amps = show.stream().anyMatch(x -> x.equals("block.Amps") || x.equals("block.Ampacity") || x.equals("block.StoresEu") || x.equals("block.AnodeEu"));
         boolean thrust = show.stream().anyMatch(x -> x.equals("block.Force") || x.equals("block.TipLimit"));
-        return switch (t.family()) {
-            case JEWEL, ORNAMENT, ACCESSORY -> "jewel";
-            case BLADE, HAMMER, BOW, CROSSBOW, GUN, AIR_GUN, ELECTRIC_GUN, CASTER, STAFF, CHARGE -> "weapon";
-            case ARMOUR, SHIELD, GLOVE, RESPIRATOR, SUIT_MODULE -> "armor";
-            case BACKPACK, VESSEL -> "container";
-            case PROPELLER -> "vehicle";
-            case CELL, MACHINE -> "electrical";
-            case BED -> "bed";
-            case DISH -> "meal";
-            case BELT, ENGINE, GEARBOX, PRESSURE, BLOCK, TUBE, ELEMENT, ROBOT, HEAD -> thrust ? "vehicle" : amps ? "electrical" : "machine";
+        return switch (t.behaviour()) {
+            case "jewel", "ornament", "accessory" -> "jewel";
+            case "bow", "crossbow", "ranged", "staff", "charge" -> "weapon";
+            case "armour", "shield", "glove", "respirator", "held_module" -> "armor";
+            case "backpack", "vessel" -> "container";
+            case "propeller" -> "vehicle";
+            case "cell", "machine" -> "electrical";
+            case "bed" -> "bed";
+            case "belt", "engine", "gearbox", "pressure", "block", "tube", "element", "robot", "head" -> thrust ? "vehicle" : amps ? "electrical" : "machine";
             default -> "tool";
         };
+    }
+
+    /** The attunement class of a socket ({@code working_face}, {@code housing}, {@code mount}): the class word its parts answer to, or empty. */
+    private static String cls(GearType.Socket socket) {
+        for (String c : Attunements.CLASSES)
+            for (GearPart part : GearData.known().parts().values())
+                if (part.answers().contains(socket.wants().word()) && part.answers().contains(c))
+                    return c;
+        return "";
     }
 
     /** The group a set of roles is mostly in: every role of every type that is one of the set votes for the type's group; a tie goes to the earlier group. */
     private static String group(java.util.Collection<String> names) {
         java.util.Map<String, Integer> votes = new java.util.HashMap<>();
-        ModularTypes.known().values().forEach(t -> t.roles().values().forEach(r -> {
-            if (names.contains(r.name()) || (!r.cls().isEmpty() && names.contains(Attunements.CLASS_KEY + r.cls())))
+        GearData.known().types().values().forEach(t -> t.sockets().forEach((name, r) -> {
+            String cls = cls(r);
+            if (names.contains(name) || (!cls.isEmpty() && names.contains(Attunements.CLASS_KEY + cls)))
                 votes.merge(groupOf(t), 1, Integer::sum);
         }));
         return GROUPS.stream().max(Comparator.comparingInt((String g) -> votes.getOrDefault(g, 0)).thenComparing(g -> -GROUPS.indexOf(g))).orElse("tool");
@@ -443,13 +462,14 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
             // A row key `class:<c>` stands for every role declaring that class: it counts as covering them and prints as the class.
             java.util.Set<String> all = new java.util.HashSet<>();
             java.util.Set<String> covered = new java.util.HashSet<>(names);
-            ModularTypes.known().values().stream().filter(type -> type.family() != ModularType.Family.GUN)
-                    .forEach(type -> type.roles().values().forEach(r -> {
-                        boolean byClass = !r.cls().isEmpty() && names.contains(Attunements.CLASS_KEY + r.cls());
+            GearData.known().types().values().stream().filter(type -> !(type.behaviour().equals("ranged") && type.sockets().containsKey("barrel")))
+                    .forEach(type -> type.sockets().forEach((rName, r) -> {
+                        String rCls = cls(r);
+                        boolean byClass = !rCls.isEmpty() && names.contains(Attunements.CLASS_KEY + rCls);
                         if (byClass)
-                            covered.add(r.name());
-                        if (byClass || names.contains(r.name()))
-                            type.roles().values().forEach(o -> all.add(o.name()));
+                            covered.add(rName);
+                        if (byClass || names.contains(rName))
+                            type.sockets().keySet().forEach(all::add);
                     }));
             java.util.List<String> missing = all.stream().filter(n -> !covered.contains(n)).sorted().toList();
             java.util.function.Function<java.util.Collection<String>, String> joined = c -> c.stream()
@@ -495,13 +515,13 @@ public class EnchantScreen extends SkinnedScreen<EnchantMenu> {
         return null;
     }
 
-    private MadeOf made() {
-        return menu.part().get(FDataComponents.MADE_OF.get());
+    private GearBuild.Fill made() {
+        return menu.part().get(FModular.FILL.get());
     }
 
     private boolean owned(Attunements.Effect e) {
-        MadeOf m = made();
-        return m != null && m.measures().attuned().containsKey(e.key());
+        GearBuild.Fill m = made();
+        return m != null && m.attuned().containsKey(e.key());
     }
 
     private Material.Attuning attuning() {

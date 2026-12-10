@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.turbine;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 import org.jetbrains.annotations.Nullable;
 
 import io.github.soundgoodizerfan.feedback.core.rotation.Rotatable;
@@ -56,7 +57,7 @@ public class GasTurbineBlock extends Block implements EntityBlock, Rotatable {
             Level level, BlockPos pos, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand,
             net.minecraft.world.phys.BlockHitResult hit) {
         if (level.getBlockEntity(pos) instanceof GasTurbineBlockEntity turbine && !turbine.hasBlades()) {
-            if (!level.isClientSide ? turbine.insertBlades(stack) : stack.has(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get()))
+            if (!level.isClientSide ? turbine.insertBlades(stack) : stack.has(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get()))
                 return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
         return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;

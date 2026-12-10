@@ -8,11 +8,8 @@ import java.util.Optional;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.prep.DishProfile;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.net.VillagerStatePayload;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
@@ -44,6 +41,10 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.neoforged.neoforge.network.PacketDistributor;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
 
 /**
  * The server half of the villager screen: opens it, works out what it shows, and settles a
@@ -135,17 +136,16 @@ public final class VillageEconomy {
     static ItemStack blueprint(ResourceLocation id) {
         return io.github.soundgoodizerfan.feedback.weapon.GunBlueprintPool.get().design(id)
                 .or(() -> io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.starter(id,
-                        io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known(), MaterialTable.get().materials()))
+                        GearData.known(), MaterialTable.get().materials()))
                 .map(io.github.soundgoodizerfan.feedback.weapon.GunBlueprintPool::blueprint).orElse(ItemStack.EMPTY);
     }
 
     /** A finished item of the named modular type put together from its starter design; empty if the type has none. */
     static ItemStack built(ResourceLocation type) {
-        var types = io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known();
         var materials = MaterialTable.get().materials();
-        return io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.starter(type, types, materials)
+        return io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.starter(type, GearData.known(), materials)
                 .flatMap(d -> io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.blank(d.type())
-                        .filter(s -> io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.assemble(s, d, materials, types)))
+                        .filter(s -> io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.assemble(s, d, materials)))
                 .orElse(ItemStack.EMPTY);
     }
 
@@ -274,10 +274,9 @@ public final class VillageEconomy {
             return;
         }
         ItemStack item = menu.delivered();
-        ModularDesign design = ModularStacks.design(item);
+        GearBuild design = CommissionJudge.forOrder(ModularStacks.build(item), order.type(), order.variant());
         ModularFigures figures = DishProfile.read(item, v.level());
-        design = io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.forOrder(design, order.type(), order.variant());
-        if (design == null || figures == null) {
+        if (figures == null || !CommissionJudge.answers(item, order.type(), order.variant())) {
             send(p, menu, view(p, v).withResult(VillagerView.WRONG, -1, false, 0));
             return;
         }
@@ -318,12 +317,13 @@ public final class VillageEconomy {
     }
 
     /** The saturation bin of a delivery: the type and the kind of its primary part's material. */
-    static String binKey(ResourceLocation type, ModularDesign design) {
+    static String binKey(ResourceLocation type, GearBuild design) {
         String kind = "";
         if (design != null) {
-            ModularType t = ModularTypes.known(type);
-            ModularDesign.Part part = t == null ? null : design.part(t.primary());
-            Material m = part == null ? null : MaterialTable.get().materials().get(part.material());
+            GearType t = GearData.known().types().get(design.type());
+            GearBuild.Fill part = t == null ? null : design.fill(t.primary());
+            ResourceLocation id = part == null ? null : GearBake.main(part, GearData.known());
+            Material m = id == null ? null : MaterialTable.get().materials().get(id);
             if (m != null)
                 kind = m.kind().map(Enum::name).orElse("");
         }
@@ -379,15 +379,15 @@ public final class VillageEconomy {
     public static Handed handOver(Villager v, ItemStack item) {
         long day = today(v);
         Ledger ledger = v.getData(FVillage.LEDGER).on(day);
-        ModularDesign design = ModularStacks.design(item);
+        GearBuild design = ModularStacks.build(item);
         ModularFigures figures = DishProfile.read(item, v.level());
-        if (design != null && figures != null) {
+        if ((design != null || DishProfile.is(item)) && figures != null) {
             List<Order> orders = Guilds.ordersOf(v, day);
             boolean asked = false;
             for (int i = 0; i < orders.size(); i++) {
                 Order order = orders.get(i);
-                ModularDesign ordered = io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.forOrder(design, order.type(), order.variant());
-                if (ledger.done(i) || ordered == null)
+                GearBuild ordered = CommissionJudge.forOrder(design, order.type(), order.variant());
+                if (ledger.done(i) || !CommissionJudge.answers(item, order.type(), order.variant()))
                     continue;
                 asked = true;
                 CommissionJudge.Result r = CommissionJudge.judge(order, figures, ordered, MaterialTable.get().materials());

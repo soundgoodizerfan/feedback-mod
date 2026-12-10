@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.part;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.item.FormBlock;
 import io.github.soundgoodizerfan.feedback.process.MadeOf;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
@@ -37,7 +40,7 @@ public class ModularPartItem extends Item {
 
     @Override
     public Component getName(ItemStack stack) {
-        MadeOf made = stack.get(FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = stack.get(FModular.FILL.get());
         if (made == null)
             return super.getName(stack);
         Component name = made.variant().isEmpty()
@@ -54,24 +57,27 @@ public class ModularPartItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, java.util.List<Component> tooltip,
                                 net.minecraft.world.item.TooltipFlag flag) {
-        MadeOf made = stack.get(FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = stack.get(FModular.FILL.get());
         if (made != null && flaw(made) > 0)
             tooltip.add(Component.translatable("tooltip.feedback.part.flaw", flaw(made), ForgeRhythm.MAX_FLAW)
                     .withStyle(net.minecraft.ChatFormatting.GRAY));
         if (made != null)
-            made.measures().slots().forEach((name, slot) -> tooltip.add(Component.translatable("tooltip.feedback.part.slot",
-                    Component.translatable("modular.feedback.slot." + name),
-                    Component.translatable("material." + slot.material().getNamespace() + "." + slot.material().getPath()))
-                    .withStyle(net.minecraft.ChatFormatting.GRAY)));
+            made.materials().forEach((name, id) -> {
+                if (!id.equals(made.material()))
+                    tooltip.add(Component.translatable("tooltip.feedback.part.slot",
+                            Component.translatable("modular.feedback.slot." + name),
+                            Component.translatable("material." + id.getNamespace() + "." + id.getPath()))
+                            .withStyle(net.minecraft.ChatFormatting.GRAY));
+            });
         if (made != null)
             aimed(made, tooltip);
         if (made != null)
             attuned(made, tooltip);
-        if (made != null && made.measures().work() != 1f
+        if (made != null && made.work() != 1f
                 && io.github.soundgoodizerfan.feedback.client.tooltip.Readout.exact(io.github.soundgoodizerfan.feedback.instrument.Quantity.FIGURE))
             tooltip.add(Component.translatable("tooltip.feedback.part.worked",
                     io.github.soundgoodizerfan.feedback.client.tooltip.Readout.figure(
-                            io.github.soundgoodizerfan.feedback.instrument.Quantity.FIGURE, made.measures().work() * 100f))
+                            io.github.soundgoodizerfan.feedback.instrument.Quantity.FIGURE, made.work() * 100f))
                     .withStyle(net.minecraft.ChatFormatting.GRAY));
     }
 
@@ -79,13 +85,10 @@ public class ModularPartItem extends Item {
      * What the maker cut it to, if a hand did: they remember the figure they set, never how the cut came out (that is the as-built axes, read
      * with an instrument). A machined part has none. The unit and the figure's step come from the role's axis.
      */
-    private void aimed(MadeOf made, java.util.List<Component> tooltip) {
-        made.measures().aimed().entrySet().stream().sorted(java.util.Map.Entry.comparingByKey()).forEach(e -> {
-            io.github.soundgoodizerfan.feedback.modular.type.ModularType.Axis axis = null;
-            for (var type : io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known().values())
-                for (var role : type.roles().values())
-                    if (axis == null && role.part().isPresent() && role.part().get().item().equals(BuiltInRegistries.ITEM.getKey(this)))
-                        axis = role.axes().get(e.getKey());
+    private void aimed(GearBuild.Fill made, java.util.List<Component> tooltip) {
+        io.github.soundgoodizerfan.feedback.modular.schema.GearPart gp = GearData.known().parts().get(made.part());
+        made.aimed().entrySet().stream().sorted(java.util.Map.Entry.comparingByKey()).forEach(e -> {
+            io.github.soundgoodizerfan.feedback.modular.schema.GearAxis axis = gp == null ? null : gp.axes().get(e.getKey());
             Component unit = axis == null || axis.unit().isEmpty() ? Component.empty()
                     : Component.literal(" ").append(Component.translatableWithFallback("modular.feedback.unit." + axis.unit(), axis.unit()));
             String figure = axis != null && axis.grain() < 1f ? String.format(java.util.Locale.ROOT, "%.2f", e.getValue()) : String.valueOf(Math.round(e.getValue()));
@@ -96,25 +99,26 @@ public class ModularPartItem extends Item {
 
     /**
      * The flaw a lone part shows: what its making left, plus what its attunements add to it (overload past its capacity, and each
-     * behaviour's own in a role it could fill). The stamp keeps only the former.
+     * behaviour's own in a socket it could fill). The stamp keeps only the former.
      */
-    private int flaw(MadeOf made) {
-        if (made.measures().attuned().isEmpty())
+    private int flaw(GearBuild.Fill made) {
+        if (made.attuned().isEmpty())
             return made.flaw();
         var materials = io.github.soundgoodizerfan.feedback.process.MaterialIngredient.materialsNow();
-        var part = AttunementField.single(made.measures().attuned(), materials.get(made.material()), materials);
-        net.minecraft.resources.ResourceLocation item = BuiltInRegistries.ITEM.getKey(this);
-        for (var type : io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known().values())
-            for (var role : type.roles().values())
-                if (role.part().isPresent() && role.part().get().item().equals(item))
-                    return Math.max(0, Math.min(ForgeRhythm.MAX_FLAW, made.flaw() + part.flaw(role.name(), role.cls())));
+        var part = AttunementField.single(made.attuned(), materials.get(made.material()), materials);
+        io.github.soundgoodizerfan.feedback.modular.schema.GearPart gp = GearData.known().parts().get(made.part());
+        if (gp != null)
+            for (var type : GearData.known().types().values())
+                for (var socket : type.sockets().entrySet())
+                    if (socket.getValue().wants().answeredBy(gp))
+                        return Math.max(0, Math.min(ForgeRhythm.MAX_FLAW, made.flaw() + part.flaw(socket.getKey(), socket.getValue().wants().word())));
         return Math.max(0, Math.min(ForgeRhythm.MAX_FLAW, made.flaw() + part.overload()));
     }
 
     /** The attunement lines of a lone part (shaped, a cutter head, or raw stock the enchanting table stamped), at their acting levels. */
-    public static void attuned(MadeOf made, java.util.List<Component> tooltip) {
+    public static void attuned(GearBuild.Fill made, java.util.List<Component> tooltip) {
         var materials = io.github.soundgoodizerfan.feedback.process.MaterialIngredient.materialsNow();
-        var resolved = AttunementField.single(made.measures().attuned(), materials.get(made.material()), materials);
+        var resolved = AttunementField.single(made.attuned(), materials.get(made.material()), materials);
         resolved.acting().forEach((effect, level) -> {
             var line = Component.translatable("tooltip.feedback.part.attuned",
                     Component.translatable("attunement.feedback." + effect.id().getPath() + (level < 0 ? ".mirror" : "")), Math.abs(level))

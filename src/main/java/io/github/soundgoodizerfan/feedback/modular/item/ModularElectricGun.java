@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.item;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 
 import io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat;
@@ -43,9 +46,6 @@ import io.github.soundgoodizerfan.feedback.modular.bake.ElectricMechanism;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTooltip;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.part.ModularBackpack;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 
 /**
  * A pulse gun ({@link ElectricGunSpec}): a seat that shapes a pulse of electrical energy out of a battery carried in the item (or, for a
@@ -511,15 +511,15 @@ public class ModularElectricGun extends GunItem {
     }
 
     public static Optional<ElectricGunSpec> spec(ItemStack gun) {
-        ModularDesign design = ModularStacks.design(gun);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
+        GearBuild design = ModularStacks.build(gun);
+        GearType type = design == null ? null : GearData.known().types().get(design.type());
         return type == null ? Optional.empty() : ElectricGunSpec.of(design, type, MaterialTable.get().materials());
     }
 
     /** The beam colour the drawing was given. */
     public static int colourOf(ItemStack gun) {
-        ModularDesign design = ModularStacks.design(gun);
-        return design == null ? ModularDesign.DEFAULT_COLOUR : design.colour();
+        GearBuild design = ModularStacks.build(gun);
+        return design == null ? GearBuild.DEFAULT_COLOUR : design.colour();
     }
 
     // --- what a mistake costs ----------------------------------------------------------------------

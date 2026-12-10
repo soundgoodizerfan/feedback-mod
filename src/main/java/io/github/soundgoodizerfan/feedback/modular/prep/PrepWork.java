@@ -13,7 +13,6 @@ import io.github.soundgoodizerfan.feedback.modular.bake.ModularBake;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.bench.Edge;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 
 import net.minecraft.util.Mth;
 
@@ -66,24 +65,22 @@ public final class PrepWork {
 
         /** The edge of the knife in hand: its blade's variant, else plain. */
         public static Edge of(net.minecraft.world.item.ItemStack knife) {
-            var design = ModularStacks.design(knife);
-            var type = design == null ? null : ModularTypes.known(design.type());
+            var design = ModularStacks.build(knife);
+            var type = design == null ? null : io.github.soundgoodizerfan.feedback.modular.schema.GearData.known().types().get(design.type());
             return type == null ? PLAIN : of(design, type);
         }
 
-        /** As {@link #of(net.minecraft.world.item.ItemStack)} for a design and its type. */
-        public static Edge of(io.github.soundgoodizerfan.feedback.modular.type.ModularDesign design,
-                              io.github.soundgoodizerfan.feedback.modular.type.ModularType type) {
-            type = io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.view(type, design);
-            var blade = design.part(type.primary());
-            if (blade == null)
-                return PLAIN;
+        /** As {@link #of(net.minecraft.world.item.ItemStack)} for a build and its type. */
+        public static Edge of(io.github.soundgoodizerfan.feedback.modular.schema.GearBuild design,
+                              io.github.soundgoodizerfan.feedback.modular.schema.GearType type) {
+            var blade = design.fill(type.primary());
+            var view = blade == null ? null : io.github.soundgoodizerfan.feedback.modular.schema.GearBake.View.of(blade, io.github.soundgoodizerfan.feedback.modular.schema.GearData.known());
             // The blade's length is what decides it: a short boning blade pulls to the grain and skids little on fat, a long slicer the reverse.
-            var role = type.roles().get(type.primary());
-            if (!role.axesFor(blade).containsKey("length"))
+            if (view == null || !view.axes().containsKey("length"))
                 return PLAIN;
-            float length = role.axis(blade, "length");
-            Material metal = io.github.soundgoodizerfan.feedback.process.ClientMaterials.known().get(blade.material());
+            float length = view.axis("length");
+            Material metal = io.github.soundgoodizerfan.feedback.process.ClientMaterials.known()
+                    .get(io.github.soundgoodizerfan.feedback.modular.schema.GearBake.main(blade, io.github.soundgoodizerfan.feedback.modular.schema.GearData.known()));
             float hardness = metal == null ? ModularTuning.KNIFE_HARDNESS[1] : metal.hardness().value();
             // Past a knife's length the blade is clumsy at the board: the cut pulls and skids the more.
             float clumsy = 1f + Mth.clamp((length - ModularTuning.KNIFE_FULL_CM) / (ModularTuning.KNIFE_NONE_CM - ModularTuning.KNIFE_FULL_CM), 0f, 1f);

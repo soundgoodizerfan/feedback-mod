@@ -18,7 +18,11 @@ import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularBake;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
-import io.github.soundgoodizerfan.feedback.modular.blueprint.BlueprintCredit;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearAxis;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -66,14 +70,17 @@ public final class ModularFit {
         }
     }
 
-    /** The spec of each part of a drawing, by role. Parts holding a finished item (a held component) have none. */
-    public static Map<String, Spec> specs(ModularDesign drawn, Map<ResourceLocation, Material> materials) {
+    /** The spec of each part of a drawing, by socket. Parts holding a finished item (a held component) have none. */
+    public static Map<String, Spec> specs(GearBuild drawn, Map<ResourceLocation, Material> materials) {
         Map<String, Spec> out = new LinkedHashMap<>();
-        for (ModularDesign.Part p : drawn.parts()) {
-            Material m = p.sub().isEmpty() ? materials.get(p.material()) : null;
-            if (m != null)
-                out.put(p.role(), Spec.of(m));
-        }
+        GearData data = GearData.known();
+        drawn.sockets().forEach((socket, fills) -> {
+            for (GearBuild.Fill p : fills) {
+                Material m = p.held().isEmpty() ? materials.get(GearBake.main(p, data)) : null;
+                if (m != null && !out.containsKey(socket))
+                    out.put(socket, Spec.of(m));
+            }
+        });
         return out;
     }
 
@@ -87,7 +94,7 @@ public final class ModularFit {
      * @param blueprint   a sheet was the yardstick (the tolerance was the blueprint's).
      * @param drawn       the sheet's design judged against, if any.
      */
-    public record Result(boolean structural, boolean off, float flaw, int axes, int inTolerance, boolean blueprint, Optional<ModularDesign> drawn) {
+    public record Result(boolean structural, boolean off, float flaw, int axes, int inTolerance, boolean blueprint, Optional<GearBuild> drawn) {
 
         /** The share of judged axes outside tolerance, 0 when none were judged. */
         public float outShare() {
@@ -103,70 +110,71 @@ public final class ModularFit {
     private static final Result NOTHING = new Result(false, false, 0f, 0, 0, false, Optional.empty());
 
     /** Judges {@code made} against the sheet {@code drawn}: materials by spec, axes by the blueprint tolerance. */
-    public static Result against(ModularDesign drawn, ModularDesign made, ModularType type, Map<ResourceLocation, Material> materials) {
+    public static Result against(GearBuild drawn, GearBuild made, GearType type, Map<ResourceLocation, Material> materials) {
         if (!drawn.type().equals(made.type()))
             return NOTHING;
-        if (drawn.parts().stream().filter(p -> p.sub().isEmpty()).count() != made.parts().stream().filter(p -> p.sub().isEmpty()).count())
+        if (drawn.fills().stream().filter(p -> p.held().isEmpty()).count() != made.fills().stream().filter(p -> p.held().isEmpty()).count())
             return NOTHING;
+        GearData data = GearData.known();
         boolean off = false;
         float flaw = 0f;
         int axes = 0, inside = 0;
-        for (ModularDesign.Part want : drawn.parts()) {
-            if (!want.sub().isEmpty())
-                continue;
-            ModularDesign.Part got = made.part(want.role());
-            if (got == null || !got.sub().isEmpty() || !got.kind().equals(want.kind()) || got.count() != want.count())
-                return NOTHING;
-            if (!got.material().equals(want.material())) {
-                Material dm = materials.get(want.material()), mm = materials.get(got.material());
-                if (dm == null || mm == null || !Spec.of(dm).admits(mm))
-                    off = true;
-            }
-            // A drawing pins each slot's material as it pins the part's: the slot made of another that the drawing's does not admit is off-drawing.
-            for (Map.Entry<String, io.github.soundgoodizerfan.feedback.process.Measures.Slot> sl : want.measures().slots().entrySet()) {
-                net.minecraft.resources.ResourceLocation have = got.measures().slot(sl.getKey()).map(io.github.soundgoodizerfan.feedback.process.Measures.Slot::material).orElse(got.material());
-                Material dm = materials.get(sl.getValue().material()), mm = materials.get(have);
-                if (!have.equals(sl.getValue().material()) && (dm == null || mm == null || !Spec.of(dm).admits(mm)))
-                    off = true;
-            }
-            ModularType.Role role = type.roles().get(want.role());
-            if (role == null)
-                continue;
-            for (Map.Entry<String, ModularType.Axis> a : role.axesFor(want).entrySet()) {
-                float range = a.getValue().max() - a.getValue().min();
-                if (range <= 0f)
+        for (Map.Entry<String, List<GearBuild.Fill>> e : drawn.sockets().entrySet()) {
+            for (int i = 0; i < e.getValue().size(); i++) {
+                GearBuild.Fill want = e.getValue().get(i);
+                if (!want.held().isEmpty())
                     continue;
-                float target = role.axis(want, a.getKey()), built = role.axis(got, a.getKey());
-                float over = Math.abs(built - target) / range - ModularTuning.FIT_TOLERANCE_BLUEPRINT;
-                axes++;
-                if (over <= 0f)
-                    inside++;
-                else
-                    flaw += Math.min(1f, over / ModularTuning.FIT_FLAW_FULL_OVERSHOOT);
+                List<GearBuild.Fill> gots = made.sockets().get(e.getKey());
+                GearBuild.Fill got = gots == null || gots.size() <= i ? null : gots.get(i);
+                if (got == null || !got.held().isEmpty() || !got.part().equals(want.part()) || got.count() != want.count())
+                    return NOTHING;
+                // A drawing pins each material of a part as it pins the part's main: one made of another that the drawing's does not admit is off-drawing.
+                for (Map.Entry<String, ResourceLocation> sl : want.materials().entrySet()) {
+                    ResourceLocation have = got.materials().getOrDefault(sl.getKey(), sl.getValue());
+                    Material dm = materials.get(sl.getValue()), mm = materials.get(have);
+                    if (!have.equals(sl.getValue()) && (dm == null || mm == null || !Spec.of(dm).admits(mm)))
+                        off = true;
+                }
+                GearBake.View wv = GearBake.View.of(want, data), gv = GearBake.View.of(got, data);
+                if (wv == null || gv == null)
+                    continue;
+                for (Map.Entry<String, GearAxis> a : wv.axes().entrySet()) {
+                    float range = a.getValue().max() - a.getValue().min();
+                    if (range <= 0f)
+                        continue;
+                    float target = wv.axis(a.getKey()), built = gv.axis(a.getKey());
+                    float over = Math.abs(built - target) / range - ModularTuning.FIT_TOLERANCE_BLUEPRINT;
+                    axes++;
+                    if (over <= 0f)
+                        inside++;
+                    else
+                        flaw += Math.min(1f, over / ModularTuning.FIT_FLAW_FULL_OVERSHOOT);
+                }
             }
         }
         return new Result(true, off, Math.min(1f, flaw), axes, inside, true, Optional.of(drawn));
     }
 
     /** Whether {@code made} still shows what {@code drawn} specifies, parts in spec: the test for a sheet's credit. */
-    public static boolean drawnTo(ModularDesign drawn, ModularDesign made, ModularType type, Map<ResourceLocation, Material> materials) {
+    public static boolean drawnTo(GearBuild drawn, GearBuild made, GearType type, Map<ResourceLocation, Material> materials) {
         Result r = against(drawn, made, type, materials);
         return r.structural() && !r.off();
     }
 
     /**
-     * Judges {@code made} without a sheet: each axis that two or more roles share is compared between them at the hand tolerance
+     * Judges {@code made} without a sheet: each axis that two or more sockets share is compared between them at the hand tolerance
      * (a barrel's bore against the cylinder it feeds from). Never off-drawing.
      */
-    public static Result handFit(ModularDesign made, ModularType type) {
+    public static Result handFit(GearBuild made, GearType type) {
         Map<String, List<Float>> shared = new LinkedHashMap<>();
         Map<String, Float> ranges = new LinkedHashMap<>();
-        for (ModularDesign.Part p : made.parts()) {
-            ModularType.Role role = type.roles().get(p.role());
-            if (role == null || !p.sub().isEmpty())
+        GearData data = GearData.known();
+        for (GearBuild.Fill p : made.fills()) {
+            GearBake.View v = p.held().isEmpty() ? GearBake.View.of(p, data) : null;
+            if (v == null)
                 continue;
-            for (Map.Entry<String, ModularType.Axis> a : role.axesFor(p).entrySet()) {
-                shared.computeIfAbsent(a.getKey(), k -> new ArrayList<>()).add(role.axis(p, a.getKey()));
+            for (Map.Entry<String, GearAxis> a : v.axes().entrySet()) {
+                shared.computeIfAbsent(a.getKey(), k -> new ArrayList<>()).add(v.axis(a.getKey()));
                 ranges.putIfAbsent(a.getKey(), a.getValue().max() - a.getValue().min());
             }
         }
@@ -192,9 +200,9 @@ public final class ModularFit {
      * The best judgement of {@code made} among {@code sheets}: a sheet of its type it is structurally drawn to, clean ones first;
      * else the hand fit.
      */
-    public static Result judge(List<ModularDesign> sheets, ModularDesign made, ModularType type, Map<ResourceLocation, Material> materials) {
+    public static Result judge(List<GearBuild> sheets, GearBuild made, GearType type, Map<ResourceLocation, Material> materials) {
         Result best = null;
-        for (ModularDesign s : sheets) {
+        for (GearBuild s : sheets) {
             Result r = against(s, made, type, materials);
             if (r.structural() && (best == null || (!r.off() && best.off())))
                 best = r;
@@ -272,8 +280,8 @@ public final class ModularFit {
      * A built machine (a dynamotor, a cell) starts at a condition its minigame score sets, from {@link ModularTuning#START_MACHINE_LOW} to
      * {@link ModularTuning#START_MACHINE_HIGH}; the placed block takes it from the item. No score (hand assembly, a prediction) leaves it new.
      */
-    public static void machineStart(ItemStack machine, ModularType type, Start start) {
-        if (start.minigame() >= 0f && (type.family() == ModularType.Family.MACHINE || type.family() == ModularType.Family.CELL))
+    public static void machineStart(ItemStack machine, GearType type, Start start) {
+        if (start.minigame() >= 0f && (type.behaviour().equals("machine") || type.behaviour().equals("cell")))
             machine.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.TOOL_CONDITION.get(), ModularTuning.START_MACHINE_LOW
                     + Math.min(1f, start.minigame()) * (ModularTuning.START_MACHINE_HIGH - ModularTuning.START_MACHINE_LOW));
     }

@@ -126,20 +126,22 @@ public class DemolitionChargeBlockEntity extends BlockEntity {
 
     /** Take the filler and casing a charge item was made with: what it was designed as is what is packed. */
     public void pack(ItemStack made) {
-        var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(made);
-        var type = design == null ? null : io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known(design.type());
+        var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.build(made);
+        var type = design == null ? null : io.github.soundgoodizerfan.feedback.modular.schema.GearData.known().types().get(design.type());
         if (type == null)
             return;
         filler.clear();
         casing = null;
         this.made = Blast.packed(made).orElse(null);
         fuseLength = this.made == null || this.made.impact() ? GunTuning.DEMO_FUSE_TICKS : this.made.fuseTicks();
-        for (var part : design.parts()) {
-            if (part.role().equals(type.wearRole()))
-                casing = part.material();
-            else if (Blast.isFiller(type, part.role()))
-                filler.add(new Cartridge.Charge(part.material(), part.count()));
-        }
+        for (var socket : design.sockets().entrySet())
+            for (var part : socket.getValue()) {
+                var material = io.github.soundgoodizerfan.feedback.modular.schema.GearBake.main(part, io.github.soundgoodizerfan.feedback.modular.schema.GearData.known());
+                if (socket.getKey().equals(type.wearing()))
+                    casing = material;
+                else if (Blast.isFiller(type, socket.getKey()))
+                    filler.add(new Cartridge.Charge(material, part.count()));
+            }
         setChanged();
     }
 

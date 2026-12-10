@@ -162,7 +162,7 @@ public final class Cooking {
         DishFigures figures = stack.get(FDataComponents.DISH_FIGURES.get());
         if (figures == null)
             return find(level, stack);
-        ModularDesign design = ModularStacks.design(stack);
+        ModularDesign design = io.github.soundgoodizerfan.feedback.modular.prep.DishBake.designOf(stack);
         ModularType type = design == null ? null : ModularTypes.known(design.type());
         return type != null && type.bakes() && stack.has(FDataComponents.FOOD_STATE.get()) ? Optional.of(dishEntry(figures)) : Optional.empty();
     }

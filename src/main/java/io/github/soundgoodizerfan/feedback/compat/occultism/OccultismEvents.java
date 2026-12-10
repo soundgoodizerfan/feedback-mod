@@ -5,9 +5,8 @@ package io.github.soundgoodizerfan.feedback.compat.occultism;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.compat.HostMaterials;
 import io.github.soundgoodizerfan.feedback.compat.Interop;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularFaces;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearFaces;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -27,6 +26,7 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 
 /**
  * Two things Occultism (klikli-dev, MIT; read in its loot handler) does only for its own item ids, done here for a modular build with a
@@ -44,8 +44,8 @@ public final class OccultismEvents {
     }
 
     private static boolean host(ItemStack stack) {
-        ModularDesign design = ModularStacks.design(stack);
-        return design != null && !ModularStacks.broken(stack) && design.parts().stream().anyMatch(p -> HostMaterials.of(p, Interop.OCCULTISM));
+        GearBuild design = ModularStacks.build(stack);
+        return design != null && !ModularStacks.broken(stack) && design.fills().stream().anyMatch(p -> HostMaterials.of(p, Interop.OCCULTISM));
     }
 
     @SubscribeEvent
@@ -71,7 +71,7 @@ public final class OccultismEvents {
                 || !(event.getSource().getEntity() instanceof LivingEntity killer))
             return;
         ItemStack weapon = killer.getWeaponItem();
-        if (!ModularFaces.benchKnife(weapon) || !host(weapon))
+        if (!GearFaces.benchKnife(weapon) || !host(weapon))
             return;
         ItemStack head = new ItemStack(Items.PLAYER_HEAD);
         head.set(DataComponents.PROFILE, new ResolvableProfile(victim.getGameProfile()));

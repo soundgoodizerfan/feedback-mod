@@ -9,7 +9,7 @@ import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularCurio;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -39,7 +39,7 @@ final class JewelRiders {
         if (riding)
             return out;
         CuriosApi.getCuriosInventory(p).ifPresent(inv -> inv.findCurios(s -> s.getItem() instanceof ModularCurio && !ModularStacks.broken(s)).forEach(f -> {
-            ModularDesign design = ModularStacks.design(f.stack());
+            GearBuild design = ModularStacks.build(f.stack());
             if (design == null || !design.type().getPath().equals("bead_strand"))
                 return;
             for (MaterialPerks.Attunement a : MaterialPerks.attunements(f.stack())) {

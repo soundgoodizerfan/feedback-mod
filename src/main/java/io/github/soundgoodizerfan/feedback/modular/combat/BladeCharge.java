@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.combat;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.combat.hit.Strike;
 import io.github.soundgoodizerfan.feedback.modular.bake.SpringPart;
 import io.github.soundgoodizerfan.feedback.modular.trait.ModularTrait.Params;
@@ -16,14 +18,11 @@ import java.util.Set;
 import java.util.UUID;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularFaces;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.net.ChargeStagePayload;
 
 import net.minecraft.util.Mth;
@@ -139,25 +138,28 @@ public final class BladeCharge {
     }
 
     /** The spear head part of {@code weapon}, the front face of it that is one. */
-    private static ModularDesign.Part head(ItemStack weapon) {
-        ModularDesign design = ModularStacks.design(weapon);
-        if (design == null)
+    private static GearBuild.Fill head(ItemStack weapon) {
+        GearBuild design = ModularStacks.build(weapon);
+        var type = design == null ? null : GearData.known().types().get(design.type());
+        if (type == null)
             return null;
-        for (ModularDesign.Part face : io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.faces(design))
-            if (face.kind().equals("blade"))
+        for (String socket : type.heads()) {
+            GearBuild.Fill face = design.fill(socket);
+            if (face != null && face.part().getPath().equals("blade"))
                 return face;
+        }
         return null;
     }
 
     /** The head's tine count (1 for a plain spear). */
     public static float tines(ItemStack weapon) {
-        ModularDesign.Part head = head(weapon);
+        GearBuild.Fill head = head(weapon);
         return head == null ? 1f : Math.max(1f, head.axis("tines", 1f));
     }
 
     /** The head's barb, 0 for none. */
     public static float barb(ItemStack weapon) {
-        ModularDesign.Part head = head(weapon);
+        GearBuild.Fill head = head(weapon);
         return head == null ? 0f : Math.max(0f, head.axis("barb", 0f));
     }
 
@@ -327,10 +329,13 @@ public final class BladeCharge {
 
     /** The charge's damage for a relative speed (blocks a second): the formula in the class javadoc. */
     private static float damage(ItemStack weapon, float speed, Params params) {
-        ModularDesign design = ModularStacks.design(weapon);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
+        GearBuild design = ModularStacks.build(weapon);
+        var type = design == null ? null : GearData.known().types().get(design.type());
         ModularFigures figures = ModularStacks.figures(weapon);
-        float strike = type == null ? 1f : ModularFaces.view(type, design).strike();
+        // The front head's own strike; a build with no head reads 1.
+        var front = type == null || type.heads().isEmpty() ? null : design.fill(type.heads().get(0));
+        var frontView = front == null ? null : GearBake.View.of(front, GearData.known());
+        float strike = frontView == null ? 1f : frontView.strike();
         float mass = figures == null ? params.get("ref_mass", 2f) : figures.get(Fig.MASS);
         float fit = figures == null ? 0f : Mth.clamp(figures.get(Fig.STAB_FIT) / ModularTuning.CHARGE_REFERENCE_FIT,
                 ModularTuning.CHARGE_FIT_MIN, ModularTuning.CHARGE_FIT_MAX);

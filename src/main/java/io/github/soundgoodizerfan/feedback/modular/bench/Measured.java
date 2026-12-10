@@ -7,7 +7,6 @@ import java.util.Map;
 
 import com.mojang.serialization.Codec;
 
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign.Part;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
@@ -22,10 +21,7 @@ import io.github.soundgoodizerfan.feedback.weapon.GunFigures;
 import io.github.soundgoodizerfan.feedback.weapon.GunSpec;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularFit;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -79,7 +75,7 @@ public final class Measured {
     public static Map<String, Float> read(Kind kind, ItemStack item) {
         Map<String, Float> out = new HashMap<>();
         ModularFigures f = ModularStacks.figures(item);
-        ModularDesign design = ModularStacks.design(item);
+        io.github.soundgoodizerfan.feedback.modular.schema.GearBuild design = ModularStacks.build(item);
         if (design == null)
             return out;
         if (kind == Kind.CALIPERS && (item.has(FVehicles.ENGINE_DESIGN.get()) || item.has(FVehicles.TRANSMISSION_DESIGN.get())))
@@ -138,13 +134,10 @@ public final class Measured {
                     out.put("hardness", f.get(Fig.HARDNESS));
             }
             case CALIPERS -> {
-                ModularType type = ModularTypes.known(design.type());
-                for (Part p : design.parts()) {
-                    if (type == null || !type.roles().containsKey(p.role()))
-                        continue;
-                    // Keyed by the role id (the roles map key, unique per type); Role.name() is a display name two roles can share.
-                    p.measures().axes().forEach((name, v) -> out.put("axis." + p.role() + "." + name, v));
-                }
+                // Keyed by the socket name (unique per type), then the axis name.
+                for (var e : design.sockets().entrySet())
+                    for (var p : e.getValue())
+                        p.axes().forEach((name, v) -> out.put("axis." + e.getKey() + "." + name, v));
                 ModularFit.Fit fit = ModularFit.of(item);
                 if (fit != null)
                     out.put("fit", fit.fit());

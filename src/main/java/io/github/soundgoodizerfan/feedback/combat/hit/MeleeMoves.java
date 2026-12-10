@@ -15,7 +15,6 @@ import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatPhase;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatState;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatTicker;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -55,8 +54,8 @@ public final class MeleeMoves {
                 || !source.is(DamageTypes.PLAYER_ATTACK) || event.getNewDamage() <= 0f)
             return;
         LivingEntity target = event.getEntity();
-        ModularType.Family shape = io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.shape(player.getMainHandItem());
-        if (shape == ModularType.Family.BLADE && Skills.unlocked(player, "blade_flourish")) {
+        String shape = WeaponProfile.shape(player.getMainHandItem());
+        if ("blade".equals(shape) && Skills.unlocked(player, "blade_flourish")) {
             CombatState s = CombatState.of(player);
             if (s.phase() == CombatPhase.IDLE && s.ticksLeft() > 0)
                 CombatState.set(player, new CombatState(CombatPhase.IDLE, Math.max(0, s.ticksLeft() - MeleeTuning.FLOURISH_SHAVE), 0, s.iFrames()));

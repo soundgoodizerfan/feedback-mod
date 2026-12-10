@@ -2,10 +2,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.attunement;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import java.util.Map;
 
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
+
 import io.github.soundgoodizerfan.feedback.process.MaterialIngredient;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 
@@ -35,7 +37,7 @@ public final class AttunedTint {
     public static int of(ItemStack stack) {
         if (stack.isEmpty())
             return 0;
-        var design = ModularStacks.design(stack);
+        var design = ModularStacks.build(stack);
         if (design != null) {
             Memo m = memo;
             if (m.key() == design)
@@ -47,12 +49,12 @@ public final class AttunedTint {
             memo = new Memo(design, tint);
             return tint;
         }
-        MadeOf made = stack.get(FDataComponents.MADE_OF.get());
-        if (made == null || made.measures().attuned().isEmpty())
+        GearBuild.Fill made = stack.get(FModular.FILL.get());
+        if (made == null || made.attuned().isEmpty())
             return 0;
         var materials = MaterialIngredient.materialsNow();
         long[] sum = new long[4];
-        add(sum, AttunementField.single(made.measures().attuned(), materials.get(made.material()), materials).acting());
+        add(sum, AttunementField.single(made.attuned(), materials.get(made.material()), materials).acting());
         return colour(sum);
     }
 

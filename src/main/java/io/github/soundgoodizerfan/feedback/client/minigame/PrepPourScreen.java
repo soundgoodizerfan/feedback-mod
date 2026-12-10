@@ -106,7 +106,7 @@ public class PrepPourScreen extends Screen {
     public static void open(Screen parent, PartBenchMenu menu) {
         var level = Minecraft.getInstance().level;
         ItemStack seasoning = menu.season().copyWithCount(1);
-        ModularDesign design = ModularStacks.design(menu.work());
+        ModularDesign design = menu.work().get(io.github.soundgoodizerfan.feedback.registry.FModular.DISH_DESIGN.get());
         ModularType type = design == null ? null : ModularTypes.known(design.type());
         Optional<Material.Located> what = Material.find(ClientMaterials.on(level), seasoning);
         if (what.isEmpty() || type == null)

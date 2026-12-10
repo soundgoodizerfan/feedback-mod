@@ -3,7 +3,7 @@
 package io.github.soundgoodizerfan.feedback.modular.bench;
 
 import io.github.soundgoodizerfan.feedback.modular.item.ModularHandTool;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularFaces;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearFaces;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -50,7 +50,7 @@ public abstract class PartBenchBlockEntity extends BlockEntity implements Contai
 
     /** Whether {@code stack} is something the Prep Table's tool slot takes: a hand knife. */
     public static boolean isKnife(ItemStack stack) {
-        return ModularFaces.benchKnife(stack);
+        return GearFaces.benchKnife(stack);
     }
 
     /** Whether {@code stack} is something the stonecutter's tool slot takes: a sawblade. */

@@ -7,7 +7,7 @@ import io.github.soundgoodizerfan.feedback.core.rotation.RotationNode;
 import io.github.soundgoodizerfan.feedback.client.item.FigureTint;
 import io.github.soundgoodizerfan.feedback.machine.shaft.FlywheelBlock;
 import io.github.soundgoodizerfan.feedback.modular.bake.FigureHolder;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 
 import java.util.function.Consumer;
 
@@ -53,7 +53,7 @@ public class RotatingVisual extends AbstractBlockEntityVisual<RotationNode> impl
     private final TransformedInstance[] instances;
     private final Direction.Axis axis;
     /** The design the instances were last coloured from; it may arrive after the visual is made. */
-    private ModularDesign colouredFor;
+    private GearBuild colouredFor;
     private boolean coloured;
 
     public RotatingVisual(VisualizationContext context, RotationNode node, float partialTick) {
@@ -102,7 +102,7 @@ public class RotatingVisual extends AbstractBlockEntityVisual<RotationNode> impl
     private void applyColours() {
         if (instances.length == 1 || !(blockEntity instanceof FigureHolder holder))
             return;
-        ModularDesign design = holder.figures().design();
+        GearBuild design = holder.figures().design();
         if (coloured && design == colouredFor)
             return;
         coloured = true;

@@ -8,7 +8,6 @@ import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.core.hazard.HazardTuning;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularArmor;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
@@ -20,6 +19,9 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
 import sfiomn.legendarysurvivaloverhaul.registry.AttributeRegistry;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
 
 /**
  * Worn modular armour insulates by what it is made of. Each part's material scores 1 at no conductivity down to 0 at the
@@ -47,7 +49,7 @@ final class LsoInsulation {
         };
         if (share <= 0f)
             return;
-        float score = score(ModularStacks.design(stack));
+        float score = score(ModularStacks.build(stack));
         if (score <= 0f)
             return;
         event.addModifier(AttributeRegistry.THERMAL_RESISTANCE,
@@ -56,7 +58,7 @@ final class LsoInsulation {
                 EquipmentSlotGroup.bySlot(slot));
     }
 
-    private static float score(ModularDesign design) {
+    private static float score(GearBuild design) {
         if (design == null)
             return 0f;
         Map<ResourceLocation, Material> table = MaterialTable.get().materials();
@@ -64,9 +66,9 @@ final class LsoInsulation {
             table = ClientMaterials.get();
         float sum = 0f;
         int count = 0;
-        for (ModularDesign.Part part : design.parts()) {
+        for (GearBuild.Fill part : design.fills()) {
             int n = Math.max(1, part.count());
-            Material material = table.get(part.material());
+            Material material = table.get(GearBake.main(part, GearData.known()));
             sum += n * (material == null ? 0f : insulation(material));
             count += n;
         }

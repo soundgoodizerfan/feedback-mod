@@ -92,7 +92,7 @@ public final class MachineAura {
                 return Map.of();
             // A placed bed keeps its stack, not a design component.
             var design = b instanceof io.github.soundgoodizerfan.feedback.modular.part.ModularBedBlockEntity bed
-                    ? io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(bed.bed()) : b.collectComponents().get(FModular.DESIGN.get());
+                    ? io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.build(bed.bed()) : b.collectComponents().get(FModular.BUILD.get());
             return design == null ? Map.of() : MachineKinds.levels(design);
         });
     }

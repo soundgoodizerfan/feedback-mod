@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.xp;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.core.xp.XpTuning;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -11,8 +12,7 @@ import io.github.soundgoodizerfan.feedback.core.xp.XpNode;
 import io.github.soundgoodizerfan.feedback.modular.attunement.Attunements;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
+
 import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 
@@ -47,34 +47,39 @@ public class DisenchantStoneBlock extends Block {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
             InteractionHand hand, BlockHitResult hit) {
-        MadeOf made = stack.get(FDataComponents.MADE_OF.get());
-        String key = made == null ? null : made.measures().attuned().keySet().stream()
+        GearBuild.Fill made = stack.get(FModular.FILL.get());
+        String key = made == null ? null : made.attuned().keySet().stream()
                 .min(Comparator.naturalOrder()).orElse(null);
         // An assembled tool: the lowest-named attunement across its parts goes, from the first part carrying it.
-        ModularDesign design = key == null ? ModularStacks.design(stack) : null;
-        ModularDesign.Part holder = null;
+        GearBuild design = key == null ? ModularStacks.build(stack) : null;
+        GearBuild.Fill holder = null;
+        String holderSocket = null;
         if (design != null) {
-            for (ModularDesign.Part p : design.parts())
-                for (String k : p.measures().attuned().keySet())
-                    if (key == null || k.compareTo(key) < 0) {
-                        key = k;
-                        holder = p;
-                    }
+            for (var e : design.sockets().entrySet())
+                for (GearBuild.Fill p : e.getValue())
+                    for (String k : p.attuned().keySet())
+                        if (key == null || k.compareTo(key) < 0) {
+                            key = k;
+                            holder = p;
+                            holderSocket = e.getKey();
+                        }
         }
         if (key == null)
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide)
             return ItemInteractionResult.SUCCESS;
         if (holder != null) {
-            Map<String, Float> kept = new HashMap<>(holder.measures().attuned());
+            Map<String, Float> kept = new HashMap<>(holder.attuned());
             kept.remove(key);
-            stack.set(FModular.DESIGN.get(), design.withPart(holder.withMeasures(holder.measures().withAttuned(kept))));
+            final GearBuild.Fill held = holder;
+            stack.set(FModular.BUILD.get(), design.with(holderSocket, design.sockets().get(holderSocket).stream()
+                    .map(p -> p == held ? held.withAttuned(kept) : p).toList()));
             ModularStacks.rebake(stack);
         } else {
-            Map<String, Float> kept = new HashMap<>(made.measures().attuned());
+            Map<String, Float> kept = new HashMap<>(made.attuned());
             kept.remove(key);
             ItemStack one = stack.copyWithCount(1);
-            one.set(FDataComponents.MADE_OF.get(), new MadeOf(made.material(), made.stock(), made.cells(), made.variant(), made.flaw(), made.measures().withAttuned(kept)));
+            one.set(FModular.FILL.get(), made.withAttuned(kept));
             stack.shrink(1);
             if (stack.isEmpty())
                 player.setItemInHand(hand, one);

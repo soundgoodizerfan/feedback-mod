@@ -242,7 +242,7 @@ public final class GearBake {
     }
 
     /** Density of a part: its one material's, or the share-weighted mean of its materials'. */
-    static float density(GearPart part, GearBuild.Fill fill, Map<ResourceLocation, Material> table) {
+    public static float density(GearPart part, GearBuild.Fill fill, Map<ResourceLocation, Material> table) {
         float total = 0f, sum = 0f;
         for (Map.Entry<String, GearPart.Material> m : part.materials().entrySet())
             total += m.getValue().share();
@@ -288,11 +288,11 @@ public final class GearBake {
         return number(carry(socket.carry()).getAsJsonObject("factor"), form, 1f);
     }
 
-    static JsonObject carry(Optional<JsonElement> carry) {
+    public static JsonObject carry(Optional<JsonElement> carry) {
         return carry.filter(JsonElement::isJsonObject).map(JsonElement::getAsJsonObject).orElseGet(JsonObject::new);
     }
 
-    static float number(JsonObject o, String key, float fallback) {
+    public static float number(JsonObject o, String key, float fallback) {
         return o != null && o.has(key) && o.get(key).isJsonPrimitive() ? o.get(key).getAsFloat() : fallback;
     }
 }

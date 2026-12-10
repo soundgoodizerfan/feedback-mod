@@ -10,10 +10,11 @@ import io.github.soundgoodizerfan.feedback.core.unit.Tu;
 import io.github.soundgoodizerfan.feedback.process.Casting;
 import io.github.soundgoodizerfan.feedback.process.CastingTable;
 import io.github.soundgoodizerfan.feedback.process.Impression;
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 import io.github.soundgoodizerfan.feedback.process.MoltenVessel;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -37,7 +38,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  * into a clay blank at the casting table ({@code CastingTableBlockEntity}) or set round a pattern in metal.
  *
  * <h2>Clay and metal</h2>
- * A clay mold breaks on every pour. A metal mold carries its metal ({@link MadeOf}) and lasts while its own melting point is above the
+ * A clay mold breaks on every pour. A metal mold carries its metal ({@link GearBuild.Fill}) and lasts while its own melting point is above the
  * melt's; poured with a melt as hot or hotter it melts into the pour and is lost, never refused ({@link #fill}).
  *
  * <h2>It is a workpiece, not a second heat system</h2>
@@ -92,7 +93,7 @@ public class MoldItem extends Item {
     public static boolean outlasts(ItemStack mold, CastingTable.Melt melt) {
         if (!(mold.getItem() instanceof MoldItem item) || !item.metal)
             return false;
-        MadeOf made = mold.get(FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = mold.get(FModular.FILL.get());
         if (made == null)
             return false;
         var own = MaterialTable.get().materials().get(made.material());
@@ -194,7 +195,7 @@ public class MoldItem extends Item {
         Optional<Impression> impression = impressionOf(stack);
         if (impression.isEmpty())
             return super.getName(stack);
-        MadeOf made = stack.get(FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = stack.get(FModular.FILL.get());
         if (metal && made != null)
             return Component.translatable("item.feedback.metal_mold.named",
                     Component.translatable("material." + made.material().getNamespace() + "." + made.material().getPath()),
