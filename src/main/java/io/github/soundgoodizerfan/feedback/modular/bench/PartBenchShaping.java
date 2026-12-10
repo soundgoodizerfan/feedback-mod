@@ -11,7 +11,13 @@ import java.util.Set;
 
 import io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat;
 import io.github.soundgoodizerfan.feedback.core.unit.Tu;
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearAxis;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.WorkLedger;
 import io.github.soundgoodizerfan.feedback.process.MaterialNeeds;
@@ -22,9 +28,7 @@ import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularRework;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -60,27 +64,50 @@ public final class PartBenchShaping {
     private PartBenchShaping() {
     }
 
-    /** One entry in the shape list: a shape of a part of some type. */
-    public record Option(ResourceLocation type, ModularType.Shaping shaping, ModularType.Variant variant) {
+    /**
+     * One entry in the shape list: a shape of a part of some type.
+     *
+     * @param type   a type that uses the part.
+     * @param partId the part's id.
+     * @param part   the part.
+     * @param variant the shape, one of the part's variants.
+     */
+    public record Option(ResourceLocation type, ResourceLocation partId, GearPart part, GearPart.Variant variant) {
 
-        /** The stock forms this shape is made from: its own where it states them, else the part's. */
-        public List<String> stock() {
-            return variant.takes().stock().isEmpty() ? shaping.stock() : variant.takes().stock();
+        /** The part item this makes: the part's {@code item}, in the mod's namespace when none is named. */
+        public ResourceLocation item() {
+            return part.item().contains(":") ? ResourceLocation.parse(part.item()) : io.github.soundgoodizerfan.feedback.Feedback.id(part.item());
         }
 
-        /** Whether {@code material} has every trait the part and this shape of it ask for. */
+        /** The main slot of the part: the first named material. */
+        public GearPart.Material main() {
+            return part.materials().values().iterator().next();
+        }
+
+        /** The stock forms this shape is made from: the main slot's {@code takes}. */
+        public List<String> stock() {
+            return main().takes();
+        }
+
+        /** Whether {@code material} has every trait the part's main slot asks for. */
         public boolean admits(Material material) {
-            return MaterialNeeds.hasAll(material, shaping.traits()) && MaterialNeeds.hasAll(material, variant.takes().traits());
+            return MaterialNeeds.hasAll(material, main().needs());
+        }
+
+        /** The notes this variant is forged to, or empty for a shape made as soon as the stock is in. */
+        public String rhythm() {
+            var r = GearBake.carry(variant.carry());
+            return r.has("rhythm") && r.get("rhythm").isJsonPrimitive() ? r.get("rhythm").getAsString() : "";
         }
 
         /** Whether it is played on the anvil rather than made as soon as the stock is in. */
         public boolean forged() {
-            return variant.cells() <= 0f && !variant.rhythm().isEmpty();
+            return variant.cells() <= 0f && GearBake.carry(variant.carry()).has("rhythm");
         }
 
-        /** Its size in cells of stock at default axes: its own if it states one, else the standard shape's (every forged one). */
+        /** Its size in cells of stock at default axes: its own if it states one, else the part's. */
         public float size() {
-            return variant.cells() > 0f ? variant.cells() : shaping.cells();
+            return variant.cells() > 0f ? variant.cells() : part.cells();
         }
 
         /** Whole cells of stock it takes at default axes, rounded up: what a part item records and a tooltip counts. */
@@ -94,38 +121,60 @@ public final class PartBenchShaping {
             return Math.max(1, nuggets) * ModularTuning.NUGGET_MB;
         }
 
+        /** The slots of the part's materials after the main one that the builder picks (not fixed, not the first), in order. */
+        public List<Map.Entry<String, GearPart.Material>> choices() {
+            List<Map.Entry<String, GearPart.Material>> out = new ArrayList<>();
+            boolean first = true;
+            for (Map.Entry<String, GearPart.Material> e : part.materials().entrySet()) {
+                if (!first && e.getValue().fixed().isEmpty() && (e.getValue().variants().isEmpty() || e.getValue().variants().contains(variant.name())))
+                    out.add(e);
+                first = false;
+            }
+            return out;
+        }
+
+        /** The share of the part's stock that slot {@code name} takes. */
+        public float shareOf(String name) {
+            float total = 0f;
+            for (GearPart.Material m : part.materials().values())
+                total += m.share();
+            GearPart.Material m = part.materials().get(name);
+            return total <= 0f || m == null ? 0f : m.share() / total;
+        }
+
         /** The name the list shows: the part, and the shape if it is not the standard one. */
         public Component label() {
-            Component part = Component.translatable("item." + shaping.item().getNamespace() + "." + shaping.item().getPath());
-            // A standard shape that is itself a named kind (a receiver's is a handgun) shows its name.
-            String name = variant.name().isEmpty() ? shaping.base() : variant.name();
-            return name.isEmpty() ? part : Component.translatable("modular.feedback.variant." + name);
+            ResourceLocation item = item();
+            Component name = Component.translatable("item." + item.getNamespace() + "." + item.getPath());
+            return variant.name().isEmpty() || variant.equals(part.variants().isEmpty() ? null : part.variants().get(0))
+                    ? name : Component.translatable("modular.feedback.variant." + variant.name());
         }
     }
 
-    /** Every shape the types can make, in type order, each part once: the standard, the laid, then the forged. */
-    public static List<Option> options(Map<ResourceLocation, ModularType> types) {
+    /** Every shape the types can make, in type order, each part once: the standard, then the laid and forged variants. */
+    public static List<Option> options(GearData data) {
+        return options(data.types());
+    }
+
+    public static List<Option> options(Map<ResourceLocation, GearType> types) {
         List<Option> out = new ArrayList<>();
         Set<String> seen = new HashSet<>();
-        for (Map.Entry<ResourceLocation, ModularType> e : types.entrySet()) {
-            List<ModularType.Shaping> shapings = new ArrayList<>();
-            for (String key : e.getValue().order())
-                e.getValue().roles().get(key).part().ifPresent(shapings::add);
-            shapings.addAll(e.getValue().shapes());
-            for (ModularType.Shaping shaping : shapings) {
-                List<ModularType.Variant> all = new ArrayList<>(shaping.laid());
-                all.addAll(shaping.forged());
-                for (ModularType.Variant v : all)
-                    if (seen.add(shaping.item() + "/" + v.name()))
-                        out.add(new Option(e.getKey(), shaping.forVariant(v.name()), v));
-            }
-        }
+        GearData data = GearData.known();
+        for (Map.Entry<ResourceLocation, GearType> e : types.entrySet())
+            for (GearType.Socket socket : e.getValue().sockets().values())
+                for (Map.Entry<ResourceLocation, GearPart> p : data.parts().entrySet()) {
+                    if (p.getValue().item().isEmpty() || p.getValue().materials().isEmpty() || !socket.wants().answeredBy(p.getValue()))
+                        continue;
+                    for (GearPart.Variant v : p.getValue().variants())
+                        if (seen.add(p.getKey() + "/" + v.name()))
+                            out.add(new Option(e.getKey(), p.getKey(), p.getValue(), v));
+                }
         return out;
     }
 
-    /** The key a shape goes by in {@link #drawable}: its part item and variant. */
+    /** The key a shape goes by in {@link #drawable}: its part and variant. */
     public static String key(Option option) {
-        return option.shaping().item() + "/" + option.variant().name();
+        return option.partId() + "/" + option.variant().name();
     }
 
     /**
@@ -133,29 +182,18 @@ public final class PartBenchShaping {
      * lets a player make: every shape of every type they may draw, so a plate a gun also uses stays on the list while the gun's own
      * parts wait for its treatise.
      */
-    public static Set<String> drawable(Map<ResourceLocation, ModularType> types, int mask) {
+    public static Set<String> drawable(Map<ResourceLocation, GearType> types, int mask) {
         Set<String> out = new HashSet<>();
-        for (ModularType type : types.values()) {
-            if (!io.github.soundgoodizerfan.feedback.modular.treatise.Treatises.draws(mask, type))
-                continue;
-            List<ModularType.Shaping> shapings = new ArrayList<>();
-            for (String key : type.order())
-                type.roles().get(key).part().ifPresent(shapings::add);
-            shapings.addAll(type.shapes());
-            for (ModularType.Shaping shaping : shapings) {
-                for (ModularType.Variant v : shaping.laid())
-                    out.add(shaping.item() + "/" + v.name());
-                for (ModularType.Variant v : shaping.forged())
-                    out.add(shaping.item() + "/" + v.name());
-            }
-        }
+        for (Option o : options(types))
+            if (io.github.soundgoodizerfan.feedback.modular.treatise.Treatises.draws(mask, types.get(o.type())))
+                out.add(key(o));
         return out;
     }
 
     /** The words a search matches against: the label, the part, the type, the variant and the base shape, lower case. */
     public static String words(Option option) {
-        return (option.label().getString() + ' ' + option.shaping().item().getPath() + ' ' + option.type().getPath() + ' '
-                + option.variant().name() + ' ' + option.shaping().base()).replace('_', ' ').toLowerCase(java.util.Locale.ROOT);
+        return (option.label().getString() + ' ' + option.item().getPath() + ' ' + option.type().getPath() + ' '
+                + option.variant().name()).replace('_', ' ').toLowerCase(java.util.Locale.ROOT);
     }
 
     /**
@@ -167,26 +205,28 @@ public final class PartBenchShaping {
         return (!option.forged() || station.forges()) && station.accepts(what.material())
                 && ModularType.fits(option.stock(), what.form())
                 && option.admits(what.material())
-                && (option.shaping().kinds().isEmpty() || what.material().kind().filter(option.shaping().kinds()::contains).isPresent())
+                && (option.main().kinds().isEmpty() || what.material().kind().map(k -> k.name().toLowerCase(java.util.Locale.ROOT)).filter(option.main().kinds()::contains).isPresent())
                 && holdsExperience(option, what);
     }
 
     /** A vial body of a material that holds no experience bakes into nothing, so the bench does not offer it. */
     private static boolean holdsExperience(Option option, Material.Located what) {
-        ModularType type = ModularTypes.known(option.type());
-        if (type != null && type.family() == ModularType.Family.CELL)
+        GearData data = GearData.known();
+        GearType type = data.types().get(option.type());
+        if (type == null)
+            return true;
+        String b = type.behaviour();
+        if (b.equals("cell"))
             return ModularBake.isElectrode(what.material());
-        if (type != null && type.family() == ModularType.Family.BELT)
-            return type.roles().entrySet().stream()
-                    .filter(r -> r.getValue().part().filter(s -> s.item().equals(option.shaping().item())).isPresent())
-                    .allMatch(r -> ModularBake.suits(type, r.getKey(), what.material()));
-        if (type != null && (type.family() == ModularType.Family.MACHINE || type.family() == ModularType.Family.ENGINE
-                || type.family() == ModularType.Family.GEARBOX || type.family() == ModularType.Family.PRESSURE || type.family() == ModularType.Family.BLOCK
-                || type.family() == ModularType.Family.PROPELLER || type.family() == ModularType.Family.TUBE || type.family() == ModularType.Family.ELEMENT))
-            return type.roles().entrySet().stream()
-                    .filter(r -> r.getValue().part().filter(s -> s.item().equals(option.shaping().item())).isPresent())
-                    .allMatch(r -> ModularBake.suits(type, r.getKey(), what.material()));
-        return type == null || type.family() != ModularType.Family.VESSEL || what.material().xpStore().isPresent();
+        if (b.equals("vessel"))
+            return what.material().xpStore().isPresent();
+        if (!java.util.Set.of("belt", "machine", "engine", "gearbox", "pressure", "block", "propeller", "tube", "element").contains(b))
+            return true;
+        for (Map.Entry<String, GearType.Socket> e : type.sockets().entrySet()) {
+            if (e.getValue().wants().answeredBy(option.part()) && !ModularBake.suits(type, e.getKey(), what.material()))
+                return false;
+        }
+        return true;
     }
 
     /**
@@ -236,18 +276,21 @@ public final class PartBenchShaping {
         return check(station, option, contents, materials, level, false, scale);
     }
 
-    /** The role of {@code option}'s type whose part is the one this option makes, if it has one. */
-    public static Optional<ModularType.Role> roleOf(Option option) {
-        ModularType type = ModularTypes.known(option.type());
+    /** The socket of {@code option}'s type whose part is the one this option makes, if it has one. */
+    public static Optional<String> socketOf(Option option) {
+        GearType type = GearData.known().types().get(option.type());
         if (type == null)
             return Optional.empty();
-        return type.roles().values().stream()
-                .filter(r -> r.part().filter(s -> s.item().equals(option.shaping().item())).isPresent()).findFirst();
+        return type.sockets().entrySet().stream().filter(e -> e.getValue().wants().answeredBy(option.part())).map(Map.Entry::getKey).findFirst();
     }
 
     /** The axes the bench lets the player aim for {@code option}'s part, in the order the menu indexes them; empty for a part that declares none. */
-    public static List<Map.Entry<String, ModularType.Axis>> aimable(Option option) {
-        return roleOf(option).map(r -> r.sortedAxes(option.variant().name())).orElse(List.of());
+    public static List<Map.Entry<String, GearAxis>> aimable(Option option) {
+        List<Map.Entry<String, GearAxis>> out = new ArrayList<>();
+        for (Map.Entry<String, GearAxis> a : option.part().axes().entrySet())
+            if (a.getValue().applies(option.variant().name()))
+                out.add(a);
+        return out;
     }
 
     /**
@@ -278,8 +321,8 @@ public final class PartBenchShaping {
     public static Map<String, Float> asBuilt(Option option, Map<String, Float> aim, float spread, int along, net.minecraft.util.RandomSource random) {
         Map<String, Float> out = new java.util.HashMap<>();
         int i = 0;
-        for (Map.Entry<String, ModularType.Axis> a : aimable(option)) {
-            ModularType.Axis ax = a.getValue();
+        for (Map.Entry<String, GearAxis> a : aimable(option)) {
+            GearAxis ax = a.getValue();
             float bias = along < 0 ? 1f : i == along ? ModularTuning.ALONG_SPREAD : ModularTuning.ACROSS_SPREAD;
             i++;
             float noise = (random.nextFloat() * 2f - 1f) * spread * bias * (ax.max() - ax.min());
@@ -311,34 +354,40 @@ public final class PartBenchShaping {
                                          Map<ResourceLocation, Material> materials, Level level, boolean exact, float scale) {
         if (option.forged() && !station.forges())
             return Optional.empty();
-        List<ModularType.PartSlot> slots = option.shaping().slots();
         List<Stock.Extra> more = new ArrayList<>();
         int need = option.stockMb(scale);
         int mainNeed = need;
-        List<ModularType.PartSlot> choices = option.shaping().choices();
+        List<Map.Entry<String, GearPart.Material>> choices = option.choices();
         for (int j = 0; j < choices.size() && j < extras.size(); j++) {
-            int i = slots.indexOf(choices.get(j));
+            GearPart.Material slot = choices.get(j).getValue();
             ItemStack s = extras.get(j);
             if (s.isEmpty())
                 continue;
-            if (s.has(FDataComponents.MADE_OF.get()))
+            if (s.has(FModular.FILL.get()))
                 return Optional.empty();
             Optional<Material.Located> l = Material.find(materials, s);
-            int share = Math.max(1, (int) Math.ceil(need * option.shaping().shareOf(i) / ModularTuning.NUGGET_MB - 1e-3f)) * ModularTuning.NUGGET_MB;
+            int share = Math.max(1, (int) Math.ceil(need * option.shareOf(choices.get(j).getKey()) / ModularTuning.NUGGET_MB - 1e-3f)) * ModularTuning.NUGGET_MB;
             int mb = s.getCount() * (l.isEmpty() ? 0 : FormItems.volume(l.get().form()));
-            if (l.isEmpty() || !station.accepts(l.get().material()) || !slots.get(i).accepts(l.get(), option.stock()) || mb < share)
+            if (l.isEmpty() || !station.accepts(l.get().material()) || !accepts(slot, l.get()) || mb < share)
                 return Optional.empty();
             float heat = ItemHeat.get(s, level).value();
             Material em = l.get().material();
             if (!station.coldWork() && em.minTemperature().value() > 0 && (heat <em.minTemperature().value() || heat > em.maxTemperature().value()))
                 return Optional.empty();
-            more.add(new Stock.Extra(slots.get(i).name(), j, l.get(), share, heat, mb));
+            more.add(new Stock.Extra(choices.get(j).getKey(), j, l.get(), share, heat, mb));
             mainNeed -= share;
         }
         if (mainNeed < ModularTuning.NUGGET_MB)
             return Optional.empty();
         Optional<Stock> main = checkMain(station, option, contents, materials, level, exact, mainNeed);
         return main.map(m -> more.isEmpty() ? m : new Stock(m.what(), m.cells(), m.spent(), m.coldest(), m.mb(), more, m.work()));
+    }
+
+    /** Whether a slot of a part takes this stuff in this form: a form it is cut from, the traits it needs, the kind it is limited to. */
+    private static boolean accepts(GearPart.Material slot, Material.Located l) {
+        return ModularType.fits(slot.takes(), l.form()) && MaterialNeeds.hasAll(l.material(), slot.needs())
+                && (slot.anyNeeds().isEmpty() || slot.anyNeeds().stream().anyMatch(n -> MaterialNeeds.hasAll(l.material(), List.of(n))))
+                && (slot.kinds().isEmpty() || l.material().kind().map(k -> k.name().toLowerCase(java.util.Locale.ROOT)).filter(slot.kinds()::contains).isPresent());
     }
 
     private static Optional<Stock> checkMain(Station station, Option option, List<ItemStack> contents, Map<ResourceLocation, Material> materials, Level level,
@@ -354,7 +403,7 @@ public final class PartBenchShaping {
                 continue;
             ledger += WorkLedger.of(s) * s.getCount();
             pieces += s.getCount();
-            if (s.has(FDataComponents.MADE_OF.get()))
+            if (s.has(FModular.FILL.get()))
                 return Optional.empty();
             Optional<Material.Located> l = Material.find(materials, s);
             if (l.isEmpty() || (what != null && (!what.id().equals(l.get().id()) || !what.form().equals(l.get().form()))))
@@ -367,9 +416,6 @@ public final class PartBenchShaping {
             return Optional.empty();
         Material m = what.material();
         if (!station.coldWork() && m.minTemperature().value() > 0 && (coldest <m.minTemperature().value() || coldest > m.maxTemperature().value()))
-            return Optional.empty();
-        if (!option.shaping().slots().isEmpty() && !option.shaping().slots().get(0).traits().isEmpty()
-                && !MaterialNeeds.hasAll(what.material(), option.shaping().slots().get(0).traits()))
             return Optional.empty();
         return Optional.of(new Stock(what, option.cells(), need, coldest, mb, pieces == 0 ? 1f : ledger / pieces));
     }
@@ -399,7 +445,7 @@ public final class PartBenchShaping {
         for (ItemStack s : contents) {
             if (s.isEmpty())
                 continue;
-            Optional<Material.Located> l = s.has(FDataComponents.MADE_OF.get()) ? Optional.empty() : Material.find(materials, s);
+            Optional<Material.Located> l = s.has(FModular.FILL.get()) ? Optional.empty() : Material.find(materials, s);
             if (l.isEmpty() || (what != null && (!what.id().equals(l.get().id()) || !what.form().equals(l.get().form()))))
                 return "wrong_stock";
             what = l.get();
@@ -443,54 +489,23 @@ public final class PartBenchShaping {
         // shortcut: the axes' noise (spread) still reads the forge's ratio alone, not the stock's ledger; widen it if a pressed plate should come out rougher.
         float fromStock = stock.work();
         // a slot of its own kind (a pin's bloom) has no stand-in: no part until its pile is in
-        if (option.shaping().choices().stream().anyMatch(s -> s.required() && stock.more().stream().noneMatch(e -> e.slot().equals(s.name()))))
+        if (option.choices().stream().anyMatch(s -> !s.getValue().optional() && stock.more().stream().noneMatch(e -> e.slot().equals(s.getKey()))))
             return Optional.empty();
-        return BuiltInRegistries.ITEM.getOptional(option.shaping().item()).map(item -> {
+        return BuiltInRegistries.ITEM.getOptional(option.item()).map(item -> {
             float work = Math.max(ForgeRhythm.MIN_WORK, Math.min(ForgeRhythm.MAX_WORK, workDone * fromStock));
             ItemStack out = new ItemStack(item);
-            MadeOf made = new MadeOf(stock.what().id(), stock.what().form(), stock.cells(), option.variant().name(), flaw);
-            if (work != 1f)
-                made = made.withMeasures(made.measures().withWork(work));
-            if (!axes.isEmpty())
-                made = made.withMeasures(made.measures().withAxes(axes));
-            if (!stock.more().isEmpty()) {
-                Map<String, io.github.soundgoodizerfan.feedback.process.Measures.Slot> slots = new java.util.HashMap<>();
-                for (Stock.Extra e : stock.more())
-                    if (!e.what().id().equals(stock.what().id()))
-                        slots.put(e.slot(), new io.github.soundgoodizerfan.feedback.process.Measures.Slot(e.what().id(), e.what().form()));
-                made = made.withMeasures(made.measures().withSlots(slots));
-            }
-            out.set(FDataComponents.MADE_OF.get(), made);
+            Map<String, ResourceLocation> materials = new java.util.LinkedHashMap<>();
+            for (String name : option.part().materials().keySet())
+                materials.put(name, stock.what().id());
+            for (Stock.Extra e : stock.more())
+                materials.put(e.slot(), e.what().id());
+            Map<String, Float> aimedAxes = axes.isEmpty() ? Map.of() : axes;
+            out.set(FModular.FILL.get(), new GearBuild.Fill(option.partId(), option.variant().name(), materials, stock.what().form(), stock.cells(),
+                    aimedAxes, work, flaw));
             if (stock.coldest() > 0 && stock.what().material().minTemperature().value() > 0)
                 ItemHeat.set(out, new Tu(stock.coldest()), level);
             return out;
         });
-    }
-
-    /**
-     * A food shape ({@link ModularType#shapes}): the stock reshaped, one food per piece, so volume and the food's state
-     * (its {@code FoodState}, knead, heat) carry over -- dough rolled thin is the same dough, not a fresh one.
-     */
-    private static ItemStack food(Option option, List<ItemStack> contents, Map<ResourceLocation, Material> materials, Level level) {
-        if (check(Station.TOOL, option, contents, materials, level, true, 1f).isEmpty())
-            return ItemStack.EMPTY;
-        // shortcut: the first piece's state stands for the pile; pieces of differing age would want the worst kept.
-        ItemStack first = contents.stream().filter(s -> !s.isEmpty()).findFirst().orElseThrow();
-        int count = contents.stream().mapToInt(ItemStack::getCount).sum();
-        ItemStack out = first.transmuteCopy(BuiltInRegistries.ITEM.get(option.shaping().item()), count);
-        // A named shape (loaf, flat, roll) rides the dough as a choice, not as another item: the dish reads it as the part's variant.
-        String shape = option.variant().name().isEmpty() ? option.shaping().base() : option.variant().name();
-        if (shape.isEmpty())
-            out.remove(FDataComponents.FOOD_SHAPE.get());
-        else
-            out.set(FDataComponents.FOOD_SHAPE.get(), shape);
-        // Each laid shape draws its own model: the item's custom_model_data is the variant's place in the shaping (0, the standard, has none).
-        int model = option.shaping().variants().indexOf(option.variant()) + 1;
-        if (model > 0 && !option.variant().name().isEmpty() && !option.variant().name().equals(option.shaping().base()))
-            out.set(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA, new net.minecraft.world.item.component.CustomModelData(model));
-        else
-            out.remove(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA);
-        return out;
     }
 
     /** The part {@code contents} makes in a shape that is not forged: no flaws, out as soon as the stock is in. */
@@ -513,8 +528,9 @@ public final class PartBenchShaping {
                                  Level level, float scale, Map<String, Float> axes) {
         if (option.forged() && !station.instant())
             return ItemStack.EMPTY;
-        if (!(BuiltInRegistries.ITEM.get(option.shaping().item()) instanceof ModularPartItem))
-            return food(option, contents, materials, level);
+        // shortcut: a food shape (dough, a loaf) is not an Option of the new model; the Prep Table shapes food itself. Move it here if the Tool Table should too.
+        if (!(BuiltInRegistries.ITEM.get(option.item()) instanceof ModularPartItem))
+            return ItemStack.EMPTY;
         return check(station, option, contents, extras, materials, level, scale).flatMap(s -> part(option, s, 0, 1f, axes, level).map(p -> {
                     // A coat rolled onto the plate (roll cladding) rides onto the part.
                     contents.stream().map(c -> c.get(FDataComponents.PLATING.get())).filter(java.util.Objects::nonNull).findFirst()
@@ -531,20 +547,18 @@ public final class PartBenchShaping {
      * fitted to it afterwards ({@link ModularRework}). Heat and flaws ride over from the part.
      */
     public static ItemStack finished(Option option, Stock stock, ItemStack part, Map<ResourceLocation, Material> materials, Level level) {
-        ModularType type = ModularTypes.on(level).get(option.type());
-        if (type == null || (type.family() != ModularType.Family.ARMOUR && type.family() != ModularType.Family.VESSEL
-                && type.family() != ModularType.Family.GLOVE)
-                || !option.shaping().item().equals(
-                type.roles().get(type.primary()).part().map(ModularType.Shaping::item).orElse(null)))
+        GearData data = GearData.on(level);
+        GearType type = data.types().get(option.type());
+        if (type == null || !(type.behaviour().equals("armour") || type.behaviour().equals("vessel") || type.behaviour().equals("glove"))
+                || !type.sockets().get(type.primary()).wants().answeredBy(option.part()))
             return part;
-        ModularDesign design = new ModularDesign(option.type(),
-                List.of(ModularAssembly.part(type.primary(), stock.what(), part, 1)), Edge.STANDARD);
+        GearBuild design = new GearBuild(option.type(), Map.of(type.primary(), List.of(part.get(FModular.FILL.get()))));
         ItemStack tool = ModularStacks.blank(option.type()).orElse(ItemStack.EMPTY);
         if (tool.isEmpty())
             return part;
         if (part.has(FDataComponents.PLATING.get()))
             tool.set(FDataComponents.PLATING.get(), part.get(FDataComponents.PLATING.get()));
-        if (!ModularStacks.assemble(tool, design, materials, ModularTypes.on(level)))
+        if (!ModularStacks.assemble(tool, design, materials))
             return part;
         if (stock.coldest() > 0 && stock.what().material().minTemperature().value() > 0)
             ItemHeat.set(tool, new Tu(stock.coldest()), level);

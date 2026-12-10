@@ -8,8 +8,6 @@ import io.github.soundgoodizerfan.feedback.combat.skill.Skills;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatTicker;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.modular.combat.StrikeSource;
 import io.github.soundgoodizerfan.feedback.modular.trait.WielderState;
 
@@ -57,11 +55,11 @@ public final class OffhandStrike {
 
     /** Whether {@code stack} is an unbroken modular blade, mace or spear: what a hand may strike with here. */
     public static boolean strikes(ItemStack stack) {
-        var design = ModularStacks.design(stack);
+        var design = ModularStacks.build(stack);
         if (design == null || ModularStacks.broken(stack))
             return false;
-        ModularType.Family family = io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.combat(stack);
-        return family == ModularType.Family.BLADE || family == ModularType.Family.HAMMER;
+        String family = WeaponProfile.combat(stack);
+        return "blade".equals(family) || "hammer".equals(family);
     }
 
     /** A fist strikes: in barehanded mode either hand punches, whatever it holds. */

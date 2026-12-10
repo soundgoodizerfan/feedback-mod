@@ -18,14 +18,15 @@ import io.github.soundgoodizerfan.feedback.machine.vessel.VesselTuning;
 import io.github.soundgoodizerfan.feedback.modular.bake.BlockFigures;
 import io.github.soundgoodizerfan.feedback.modular.bake.HeadWear;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularBake;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularMeasures;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.vehicle.VehicleTuning;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 
 /**
  * The derived numbers the Blueprint Table prints for machine parts: what a block's, engine's, gearbox's, propeller's, belt's,
@@ -40,44 +41,46 @@ final class MachineUses {
     }
 
     /** {@code base} with this class's lines for the design added (a line of the same id replaced). */
-    static List<Use> refine(ModularDesign d, ModularType t, Map<ResourceLocation, Material> mats, List<Use> base) {
-        List<Use> extra = switch (t.family()) {
-            case BLOCK -> block(d.type().getPath(), d, t, mats, base);
-            case PRESSURE -> ModularBake.tank(d, t, mats).<List<Use>>map(v -> {
+    static List<Use> refine(GearBuild d, GearType t, Map<ResourceLocation, Material> mats, List<Use> base) {
+        GearData data = GearData.known();
+        String kind = t.behaviour();
+        List<Use> extra = switch (kind) {
+            case "block" -> block(d.type().getPath(), d, t, mats, base);
+            case "pressure" -> ModularBake.tank(d, data, mats).<List<Use>>map(v -> {
                 List<Use> out = new ArrayList<>();
                 out.add(plain("tank.air", v.volumeMb() * v.dangerPu(), "%s"));
                 if (v.reliefMb() > 0f)
                     out.add(plain("tank.relief", v.reliefMb(), "%s"));
                 return out;
             }).orElse(List.of());
-            case ENGINE -> engine(d, t, mats);
-            case GEARBOX -> ModularBake.gearbox(d, t, mats).<List<Use>>map(g -> {
+            case "engine" -> engine(d, data, mats);
+            case "gearbox" -> ModularBake.gearbox(d, data, mats).<List<Use>>map(g -> {
                 StringBuilder sb = new StringBuilder();
                 for (int i = 1; i <= g.gears(); i++)
                     sb.append(i > 1 ? ", " : "").append(String.format(Locale.ROOT, "%.2f", g.ratio(i)));
                 return List.of(new Use("gearbox.ratios", Component.translatable(ModularMeasures.langKey("gearbox.ratios"), sb.toString()), g.gears()));
             }).orElse(List.of());
-            case PROPELLER -> ModularBake.propeller(d, t, mats).<List<Use>>map(p -> propeller(p, mats)).orElse(List.of());
-            case BELT -> ModularBake.belt(d, t, mats).<List<Use>>map(b -> {
+            case "propeller" -> ModularBake.propeller(d, data, mats).<List<Use>>map(p -> propeller(p, mats)).orElse(List.of());
+            case "belt" -> ModularBake.belt(d, data, mats).<List<Use>>map(b -> {
                 float dry = b.friction() > 0f ? LogisticsTuning.INCLINE_TAN / b.friction() : 99f;
                 float wet = dry / LogisticsTuning.WET_GRIP;
                 return List.of(new Use("belt.slope", Component.translatable(ModularMeasures.langKey("belt.slope"), fmt(dry), fmt(wet)), -dry));
             }).orElse(List.of());
-            case MACHINE -> ModularBake.machine(d, t, mats).<List<Use>>map(m -> {
+            case "machine" -> ModularBake.machine(d, data, mats).<List<Use>>map(m -> {
                 float loss = m.coreLoss() + m.ratedAmps() * m.windingDrop() / ElectricRules.packetEu(m.band());
                 return List.of(plain("machine.loss", -loss * 100f, fmt(loss * 100f)), plain("machine.shed", m.leak(), fmt(m.leak())));
             }).orElse(List.of());
-            case CELL -> ModularBake.cell(d, t, mats).<List<Use>>map(c -> List.of(
+            case "cell" -> ModularBake.cell(d, data, mats).<List<Use>>map(c -> List.of(
                     plain("cell.amps", c.capacity() / ElectricMachineTuning.BATTERY_DISCHARGE_TICKS / ElectricRules.packetEu(c.caseBand()),
                             fmt(c.capacity() / ElectricMachineTuning.BATTERY_DISCHARGE_TICKS / ElectricRules.packetEu(c.caseBand()))),
                     plain("cell.efficiency", c.plates().chargeEfficiency(), fmt(c.plates().chargeEfficiency() * 100f)),
                     plain("cell.cold", c.plates().coldFactor(), fmt(c.plates().coldFactor() * 100f)))).orElse(List.of());
-            case HEAD, HAFTED -> !HeadWear.machineHead(d, t) ? List.<Use>of() : HeadWear.of(d, t, mats).<List<Use>>map(w -> List.of(
+            case "head", "swung" -> !HeadWear.machineHead(d, t) ? List.<Use>of() : HeadWear.of(d, t, mats).<List<Use>>map(w -> List.of(
                     new Use("head.wear", Component.translatable(ModularMeasures.langKey("head.wear"), fmt(w.perUnit() * 1000f * 100f),
                             Component.translatable(w.wheel() ? "gui.feedback.blueprint_table.head.wear.wu" : "gui.feedback.blueprint_table.head.wear.st")), -w.perUnit()))).orElse(List.of());
             default -> List.of();
         };
-        if (extra.isEmpty() && t.family() != ModularType.Family.BLOCK && t.family() != ModularType.Family.PROPELLER)
+        if (extra.isEmpty() && !kind.equals("block") && !kind.equals("propeller"))
             return fix(t, base);
         List<Use> out = new ArrayList<>();
         for (Use u : fix(t, base))
@@ -88,8 +91,8 @@ final class MachineUses {
     }
 
     /** Lines a family already prints, said better: a propeller's pitch by its name, an engine's torque in the order it is read. */
-    private static List<Use> fix(ModularType t, List<Use> base) {
-        if (t.family() != ModularType.Family.PROPELLER)
+    private static List<Use> fix(GearType t, List<Use> base) {
+        if (!t.behaviour().equals("propeller"))
             return base;
         List<Use> out = new ArrayList<>();
         for (Use u : base)
@@ -104,7 +107,7 @@ final class MachineUses {
 
     // --- engine, propeller --------------------------------------------------------------------
 
-    private static List<Use> engine(ModularDesign d, ModularType t, Map<ResourceLocation, Material> mats) {
+    private static List<Use> engine(GearBuild d, GearData t, Map<ResourceLocation, Material> mats) {
         return ModularBake.engine(d, t, mats).<List<Use>>map(e -> {
             var c = e.compression();
             String window = c.knockBelow <= 0f ? "under " + fmt(c.misfireAbove) : c.misfireAbove >= Float.MAX_VALUE / 2f ? "over " + fmt(c.knockBelow)
@@ -134,7 +137,7 @@ final class MachineUses {
 
     // --- block family ------------------------------------------------------------------------
 
-    private static List<Use> block(String id, ModularDesign d, ModularType t, Map<ResourceLocation, Material> mats, List<Use> base) {
+    private static List<Use> block(String id, GearBuild d, GearType t, Map<ResourceLocation, Material> mats, List<Use> base) {
         List<Use> out = new ArrayList<>();
         switch (id) {
             case "boiler" -> {
@@ -171,7 +174,7 @@ final class MachineUses {
             }
             case "thruster" -> out.add(block("Economy", v(base, "Burn") > 0f ? v(base, "Force") / v(base, "Burn") : 0f));
             case "galvanic_cell" -> {
-                var band = BlockFigures.galvanicBand(d, t, mats);
+                var band = BlockFigures.galvanicBand(d, GearData.known(), mats);
                 float packet = ElectricRules.packetEu(band.orElse(VoltageBand.LV));
                 band.ifPresent(b -> out.add(new Use("block.Supplies", Component.translatable(ModularMeasures.langKey("block.Supplies"),
                         Component.translatable(b.key())), b.ordinal())));

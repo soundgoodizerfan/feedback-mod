@@ -8,7 +8,7 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 import io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 
 import net.minecraft.core.BlockPos;
@@ -24,7 +24,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * What an attunement does on a part of a placed machine. A machine reads the attunements through the design it was built
- * from ({@link MaterialPerks#attunements(ModularDesign)}), the same kinds a tool's parts carry; what differs is the quantity
+ * from ({@link MaterialPerks#attunements(GearBuild)}), the same kinds a tool's parts carry; what differs is the quantity
  * the kind acts on. Three consumers:
  * <ul>
  * <li>{@link #shape}: at bake, a kind scales named figures of the machine's baked tag (heat shed, flow, drag, charge held),
@@ -116,7 +116,7 @@ public final class MachineKinds {
     }
 
     /** The levels of every kind on the machine's parts, summed. */
-    public static Map<String, Integer> levels(ModularDesign design) {
+    public static Map<String, Integer> levels(GearBuild design) {
         Map<String, Integer> out = new HashMap<>();
         if (design != null)
             for (MaterialPerks.Attunement a : MaterialPerks.attunements(design))
@@ -132,7 +132,7 @@ public final class MachineKinds {
         return out;
     }
 
-    public static int level(ModularDesign design, String kind) {
+    public static int level(GearBuild design, String kind) {
         return levels(design).getOrDefault(kind, 0);
     }
 
@@ -142,7 +142,7 @@ public final class MachineKinds {
             FDataComponents.PRESSURE_VESSEL::get, FDataComponents.BELT::get);
 
     /** Scales the figures of a freshly baked machine stack by what its attuned parts do. Run after the bake, once per bake. */
-    public static void shape(ItemStack stack, ModularDesign design) {
+    public static void shape(ItemStack stack, GearBuild design) {
         Map<String, Integer> levels = levels(design);
         if (levels.isEmpty())
             return;
@@ -168,7 +168,7 @@ public final class MachineKinds {
      * The share of a machine's misuse wear that gets through: soak turns some away (1 / (levels + 1)), slip turns some into slipping.
      * {@code design} is what the machine was built from (null: none).
      */
-    public static float wearShare(ModularDesign design) {
+    public static float wearShare(GearBuild design) {
         return WardKinds.wearShare(design) / (1f + SLIP_WEAR_PER_LEVEL * level(design, "slip"));
     }
 
@@ -191,7 +191,7 @@ public final class MachineKinds {
     }
 
     /** The share of a vessel's burst that gets through its damping shell. */
-    public static float blastShare(ModularDesign design) {
+    public static float blastShare(GearBuild design) {
         // blow_out, damp's flip, lets the burst through stronger: the shell flings what it holds.
         return 1f - Math.min(DAMP_CAP, level(design, "damp") * DAMP_PER_LEVEL) + level(design, "blow_out") * DAMP_PER_LEVEL;
     }
@@ -255,7 +255,7 @@ public final class MachineKinds {
      * pressure ({@link #lines}). Mend closes the wear at the cost of experience from whoever stands near; tithe pays experience out of the wear
      * the shell takes. {@code danger} and {@code critical} are the lines as they stand now.
      */
-    public static float vessel(Level level, BlockPos pos, ModularDesign design, float condition, float pressure, float danger, float critical) {
+    public static float vessel(Level level, BlockPos pos, GearBuild design, float condition, float pressure, float danger, float critical) {
         float before = condition;
         if (pressure > danger) {
             float span = critical - danger;

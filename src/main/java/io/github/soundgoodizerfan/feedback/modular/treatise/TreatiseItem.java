@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.treatise;
 
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.registry.FEngineering;
 
 import java.util.List;
@@ -63,22 +61,21 @@ public class TreatiseItem extends Item {
      */
     private List<String> listing(TooltipContext context) {
         java.util.Set<String> names = new java.util.TreeSet<>();
-        for (var e : ModularTypes.known().entrySet()) {
-            ModularType type = e.getValue();
+        io.github.soundgoodizerfan.feedback.modular.schema.GearData data = io.github.soundgoodizerfan.feedback.modular.schema.GearData.known();
+        for (var e : data.types().entrySet()) {
+            io.github.soundgoodizerfan.feedback.modular.schema.GearType type = e.getValue();
             String path = e.getKey().getPath();
             String typeName = Component.translatableWithFallback("item." + e.getKey().getNamespace() + "." + path, path.replace('_', ' ')).getString();
             if (names(type.school()))
                 names.add(typeName);
-            for (ModularType.Role role : type.roles().values()) {
-                if (role.part().isPresent())
-                    for (ModularType.Variant v : role.part().get().variants())
-                        if (names(v.school()))
-                            names.add(Component.translatableWithFallback("modular.feedback.archetype." + v.name(), v.name().replace('_', ' ')).getString()
-                                    + " (" + typeName + ")");
-                if (names(role.school()))
-                    names.add(Component.translatableWithFallback("modular.feedback.role." + role.name(), role.name()).getString() + " (" + typeName + ")");
-            }
+            for (var socket : type.sockets().entrySet())
+                if (names(socket.getValue().school()))
+                    names.add(Component.translatableWithFallback("modular.feedback.role." + socket.getKey(), socket.getKey()).getString() + " (" + typeName + ")");
         }
+        for (var part : data.parts().values())
+            for (var v : part.variants())
+                if (names(v.school()))
+                    names.add(Component.translatableWithFallback("modular.feedback.archetype." + v.name(), v.name().replace('_', ' ')).getString());
         if (context.level() != null)
             for (var holder : context.level().getRecipeManager().getAllRecipesFor(FEngineering.TYPE.get())) {
                 if (!names(holder.value().school()))

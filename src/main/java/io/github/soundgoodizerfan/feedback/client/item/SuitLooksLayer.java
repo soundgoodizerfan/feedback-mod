@@ -10,9 +10,6 @@ import com.mojang.math.Axis;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.suit.SuitMounts;
 
 import net.minecraft.client.model.PlayerModel;
@@ -29,6 +26,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 
 /**
  * The gun a worn mount module holds, drawn with its own item model on the mount's hardware (the hardware itself is a worn look,
@@ -58,35 +56,32 @@ public final class SuitLooksLayer extends RenderLayer<AbstractClientPlayer, Play
     }
 
     private void mounts(ItemStack piece, PoseStack pose, MultiBufferSource buffer, int light, AbstractClientPlayer player) {
-        ModularDesign d = piece.isEmpty() ? null : ModularStacks.design(piece);
+        GearBuild d = piece.isEmpty() ? null : ModularStacks.build(piece);
         if (d == null || !d.type().getPath().startsWith("exo_"))
             return;
-        ModularType t = ModularTypes.known(d.type());
-        if (t == null)
-            return;
         int drawn = 0;
-        for (ModularDesign.Part slot : d.parts()) {
-            var role = t.roles().get(slot.role());
-            if (role == null || !role.name().startsWith("upgrade") || slot.sub().isEmpty())
+        for (var socket : d.sockets().entrySet()) {
+            if (!socket.getKey().startsWith("upgrade"))
                 continue;
-            ModularDesign md = ModularStacks.design(slot.sub());
-            ModularType mt = md == null ? null : ModularTypes.known(md.type());
-            if (mt == null)
-                continue;
-            int kind = 0;
-            ItemStack gun = ItemStack.EMPTY;
-            for (ModularDesign.Part mp : md.parts()) {
-                var mr = mt.roles().get(mp.role());
-                if (mr == null)
+            for (GearBuild.Fill slot : socket.getValue()) {
+                if (slot.held().isEmpty())
                     continue;
-                if (mr.name().equals("module_mount"))
-                    kind = SuitMounts.kindOf(mr, mp);
-                else if (mr.name().equals("mounted_gun"))
-                    gun = mp.sub();
+                GearBuild md = ModularStacks.build(slot.held());
+                if (md == null)
+                    continue;
+                int kind = 0;
+                ItemStack gun = ItemStack.EMPTY;
+                // the module's mount kind rides on its mechanism part; the mounted gun is the item held in its own socket
+                GearBuild.Fill mount = md.fill("mechanism");
+                if (mount != null)
+                    kind = SuitMounts.kindOf(mount);
+                GearBuild.Fill mounted = md.fill("mounted_gun");
+                if (mounted != null)
+                    gun = mounted.held();
+                if (kind == 0 || kind == 4 || gun.isEmpty())
+                    continue;
+                draw(kind, drawn++, gun, pose, buffer, light, player);
             }
-            if (kind == 0 || kind == 4 || gun.isEmpty())
-                continue;
-            draw(kind, drawn++, gun, pose, buffer, light, player);
         }
     }
 

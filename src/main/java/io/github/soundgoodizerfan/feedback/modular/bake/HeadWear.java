@@ -2,6 +2,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.bake;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBehaviours;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearHead;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -13,10 +18,6 @@ import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularHafted;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularMachineHead;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularFaces;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 
@@ -40,16 +41,16 @@ import net.minecraft.world.item.ItemStack;
 public record HeadWear(float factor, float perUnit, boolean wheel) {
 
     /**
-     * Whether a design is a head a machine takes: a machine head type, or a hafted tool with a bench tool's striking face (the hammer head
+     * Whether a build is a head a machine takes: a machine head type, or a hafted tool with a bench tool's striking face (the hammer head
      * seated in a Hammer or Press, with or without its haft).
      */
-    public static boolean machineHead(ModularDesign design, ModularType type) {
-        if (type.family() == ModularType.Family.HEAD)
+    public static boolean machineHead(GearBuild design, GearType type) {
+        if (type.behaviour().equals("head"))
             return true;
-        if (type.family() != ModularType.Family.HAFTED)
+        if (type.heads().isEmpty())
             return false;
-        for (ModularDesign.Part p : ModularFaces.faces(design))
-            if (!ModularFaces.spent(p) && ModularFaces.kind(p, type).filter(h -> h.combat() == ModularType.Family.HAND && h.strike() > 0f).isPresent())
+        for (GearHead h : GearHead.of(design, GearData.known()))
+            if (!h.spent() && h.family().equals("hammer"))
                 return true;
         return false;
     }
@@ -57,9 +58,14 @@ public record HeadWear(float factor, float perUnit, boolean wheel) {
     /** The type id of the abrasive wheel, whose wear runs per Wu ground. */
     public static final String WHEEL = "abrasive_wheel";
 
+    private static Optional<ModularFigures> bake(GearBuild design, Map<ResourceLocation, Material> materials) {
+        Map<String, Float> stats = GearBehaviours.bake(design, GearData.known(), materials, 0, design.edge(), false);
+        return stats.isEmpty() ? Optional.empty() : Optional.of(new ModularFigures(stats, 0));
+    }
+
     /** Wear per unit of the head a design makes, or empty if it cannot be baked. */
-    public static Optional<HeadWear> of(ModularDesign design, ModularType type, Map<ResourceLocation, Material> materials) {
-        Optional<ModularFigures> own = ModularBake.bake(design, type, materials, 0);
+    public static Optional<HeadWear> of(GearBuild design, GearType type, Map<ResourceLocation, Material> materials) {
+        Optional<ModularFigures> own = bake(design, materials);
         if (own.isEmpty())
             return Optional.empty();
         float factor = factor(own.get(), reference(design, type, materials));
@@ -71,10 +77,10 @@ public record HeadWear(float factor, float perUnit, boolean wheel) {
     public static float factor(ItemStack head) {
         if (!(head.getItem() instanceof ModularMachineHead || head.getItem() instanceof ModularHafted))
             return 1f;
-        ModularDesign design = ModularStacks.design(head);
+        GearBuild design = ModularStacks.build(head);
         if (design == null)
             return 1f;
-        ModularType type = ModularTypes.known().get(design.type());
+        GearType type = GearData.known().types().get(design.type());
         if (type == null || !machineHead(design, type))
             return 1f;
         int generation = MaterialTable.generation();
@@ -85,24 +91,34 @@ public record HeadWear(float factor, float perUnit, boolean wheel) {
         return CACHE.computeIfAbsent(design, d -> of(d, type, MaterialTable.get().materials()).map(w -> w.factor).orElse(1f));
     }
 
-    private static final Map<ModularDesign, Float> CACHE = new ConcurrentHashMap<>();
+    private static final Map<GearBuild, Float> CACHE = new ConcurrentHashMap<>();
     private static volatile int cacheGeneration = -1;
 
     /** The same head cut from the reference metal, or empty if there is none to measure against. */
-    private static Optional<ModularFigures> reference(ModularDesign design, ModularType type, Map<ResourceLocation, Material> materials) {
+    private static Optional<ModularFigures> reference(GearBuild design, GearType type, Map<ResourceLocation, Material> materials) {
         ResourceLocation iron = ResourceLocation.parse(ModularTuning.HEAD_WEAR_REFERENCE);
         if (!materials.containsKey(iron))
             return Optional.empty();
+        GearData data = GearData.known();
         // A head set on a haft is judged on its own faces: the haft stays what it is.
-        java.util.Set<String> faces = new java.util.HashSet<>();
-        if (type.family() == ModularType.Family.HAFTED)
-            for (ModularDesign.Part p : ModularFaces.faces(design))
-                faces.add(p.role());
-        List<ModularDesign.Part> parts = new ArrayList<>();
-        for (ModularDesign.Part p : design.parts())
-            parts.add(type.family() == ModularType.Family.HAFTED && !faces.contains(p.role()) ? p
-                    : new ModularDesign.Part(p.role(), iron, p.form(), p.count(), p.kind(), p.variant(), p.flaw(), p.measures(), p.sub()));
-        return ModularBake.bake(design.withParts(parts), type, materials, 0);
+        java.util.Set<String> faces = new java.util.HashSet<>(type.heads());
+        GearBuild out = design;
+        for (Map.Entry<String, java.util.List<GearBuild.Fill>> e : design.sockets().entrySet()) {
+            if (!type.heads().isEmpty() && !faces.contains(e.getKey()))
+                continue;
+            List<GearBuild.Fill> cut = new ArrayList<>();
+            for (GearBuild.Fill p : e.getValue()) {
+                var part = data.parts().get(p.part());
+                Map<String, ResourceLocation> all = new java.util.HashMap<>();
+                if (part != null)
+                    part.materials().keySet().forEach(n -> all.put(n, iron));
+                else
+                    all.put("body", iron);
+                cut.add(p.withMaterials(all));
+            }
+            out = out.with(e.getKey(), cut);
+        }
+        return bake(out, materials);
     }
 
     private static float factor(ModularFigures own, Optional<ModularFigures> iron) {

@@ -2,17 +2,21 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.bench;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearAxis;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -43,39 +47,32 @@ public final class Filing {
         }
     }
 
-    /** The role a made part is the part of, in any type. */
-    public static Optional<ModularType.Role> roleOf(ItemStack part, Map<ResourceLocation, ModularType> types) {
-        if (!(part.getItem() instanceof ModularPartItem) || !part.has(FDataComponents.MADE_OF.get()))
-            return Optional.empty();
-        ResourceLocation item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(part.getItem());
-        for (ModularType type : types.values())
-            for (ModularType.Role role : type.roles().values())
-                if (!role.axes().isEmpty() && role.part().filter(s -> s.item().equals(item)).isPresent())
-                    return Optional.of(role);
-        return Optional.empty();
-    }
-
     /** The axes of {@code part} a file can work, in the order the bench indexes them; empty for a part that declares none. */
-    public static List<Map.Entry<String, ModularType.Axis>> axes(ItemStack part, Map<ResourceLocation, ModularType> types) {
-        MadeOf made = part.get(FDataComponents.MADE_OF.get());
-        if (made == null || made.measures().axes().isEmpty())
+    public static List<Map.Entry<String, GearAxis>> axes(ItemStack part, GearData data) {
+        GearBuild.Fill made = part.get(FModular.FILL.get());
+        if (!(part.getItem() instanceof ModularPartItem) || made == null || made.axes().isEmpty())
             return List.of();
-        return roleOf(part, types).map(r -> r.sortedAxes(made.variant())).orElse(List.of());
+        GearPart gp = data.parts().get(made.part());
+        if (gp == null)
+            return List.of();
+        List<Map.Entry<String, GearAxis>> out = new java.util.ArrayList<>();
+        for (Map.Entry<String, GearAxis> a : gp.axes().entrySet())
+            if (a.getValue().applies(made.variant()))
+                out.add(a);
+        return out;
     }
 
     /** The as-built value of an axis of {@code part}. */
-    public static float value(ItemStack part, Map.Entry<String, ModularType.Axis> axis) {
-        MadeOf made = part.get(FDataComponents.MADE_OF.get());
-        return made == null ? axis.getValue().def() : made.measures().axis(axis.getKey(), axis.getValue().def());
+    public static float value(ItemStack part, Map.Entry<String, GearAxis> axis) {
+        GearBuild.Fill made = part.get(FModular.FILL.get());
+        return made == null ? axis.getValue().def() : made.axis(axis.getKey(), axis.getValue().def());
     }
 
     /** The volume of stock {@code part} holds, in mB: its cells of stock scaled by its volume-scaling axes. */
-    public static float volumeMb(ItemStack part, Map<ResourceLocation, ModularType> types) {
-        MadeOf made = part.get(FDataComponents.MADE_OF.get());
-        if (made == null)
-            return 0f;
-        float scale = roleOf(part, types).map(r -> r.volumeScaleOf(made.measures().axes(), made.variant())).orElse(1f);
-        return made.cells() * ModularTuning.CELL_MB * scale;
+    public static float volumeMb(ItemStack part, GearData data) {
+        GearBuild.Fill made = part.get(FModular.FILL.get());
+        GearBake.View view = made == null ? null : GearBake.View.of(made, data);
+        return view == null ? 0f : view.cells() * ModularTuning.CELL_MB * view.volumeScale();
     }
 
     /** State key: tool marks a coarse file left on the part, 0 smooth to 1 gouged; a smooth file burnishes them away, and enough of them is a flaw ({@link ModularTuning#FILE_MARKS_FLAW_AT}). */
@@ -88,46 +85,48 @@ public final class Filing {
      * takes (a bastard two, a smooth file half a grain a stroke) and what it leaves behind or polishes off ({@link #MARKS}); a longer file takes
      * more per stroke and wanders more.
      */
-    public static Stroke stroke(ItemStack part, int index, Map<ResourceLocation, ModularType> types,
+    public static Stroke stroke(ItemStack part, int index, GearData types,
                                 Map<ResourceLocation, Material> materials, ItemStack file) {
-        List<Map.Entry<String, ModularType.Axis>> axes = axes(part, types);
-        MadeOf made = part.get(FDataComponents.MADE_OF.get());
+        List<Map.Entry<String, GearAxis>> axes = axes(part, types);
+        GearBuild.Fill made = part.get(FModular.FILL.get());
         if (made == null || index < 0 || index >= axes.size())
             return refuse(part, "nothing");
         if (part.getCount() != 1)
             return refuse(part, "one_part");
-        Map.Entry<String, ModularType.Axis> axis = axes.get(index);
+        Map.Entry<String, GearAxis> axis = axes.get(index);
         float now = value(part, axis);
         if (now <= axis.getValue().min() + 1e-4f)
             return refuse(part, "at_minimum");
-        ModularType.Role role = roleOf(part, types).orElseThrow();
         io.github.soundgoodizerfan.feedback.modular.engineering.ToolAbilities.Face cut =
                 io.github.soundgoodizerfan.feedback.modular.engineering.ToolAbilities.face(file, "file_head");
         float reach = cut == null ? 1f : cut.ratio("length");
         float grains = (cut == null ? 1f : cut.param("grains", 1f)) * reach;
-        float marksNow = made.measures().state(MARKS, 0f);
+        float marksNow = made.state(MARKS, 0f);
         float marks = Math.max(0f, Math.min(1f, marksNow + (cut == null ? 0.15f : cut.param("marks", 0.15f) * (cut != null && cut.param("marks", 0f) > 0f ? reach : 1f))));
-        float owed = made.measures().state(CUT, 0f) + grains;
+        float owed = made.state(CUT, 0f) + grains;
         int whole = (int) owed;
         float next = Math.max(axis.getValue().min(), now - whole * axis.getValue().grain());
-        Map<String, Float> was = new HashMap<>(made.measures().axes());
-        Map<String, Float> to = new HashMap<>(was);
+        Map<String, Float> to = new HashMap<>(made.axes());
         to.put(axis.getKey(), next);
-        float removed = made.cells() * ModularTuning.CELL_MB * Math.max(0f, role.volumeScaleOf(was, made.variant()) - role.volumeScaleOf(to, made.variant()));
-        Optional<net.minecraft.world.item.Item> swarf = made.cells() > 0 ? materials.get(made.material()) == null ? Optional.empty()
-                : materials.get(made.material()).item(made.material(), "swarf") : Optional.empty();
-        float held = made.measures().state(FILED_MB, 0f) + (swarf.isPresent() ? removed : 0f);
+        GearBake.View before = GearBake.View.of(made, types);
+        GearBake.View after = GearBake.View.of(made.withAxes(to), types);
+        float removed = before == null || after == null ? 0f : before.cells() * ModularTuning.CELL_MB * Math.max(0f, before.volumeScale() - after.volumeScale());
+        ResourceLocation stuff = made.material();
+        Optional<net.minecraft.world.item.Item> swarf = stuff == null || materials.get(stuff) == null ? Optional.empty() : materials.get(stuff).item(stuff, "swarf");
+        float held = made.state(FILED_MB, 0f) + (swarf.isPresent() ? removed : 0f);
         int each = io.github.soundgoodizerfan.feedback.registry.FormItems.volume("swarf");
         int items = each > 0 && swarf.isPresent() ? (int) (held / each) : 0;
         if (items > 0)
             held -= items * each;
-        float strokes = made.measures().state(STROKES, 0f) + 1f;
+        float strokes = made.state(STROKES, 0f) + 1f;
         boolean wear = strokes % ModularTuning.FILE_STROKES_PER_WEAR == 0f;
-        io.github.soundgoodizerfan.feedback.process.Measures m = made.measures().withAxes(to)
-                .withState(FILED_MB, swarf.isPresent() ? held : 0f).withState(STROKES, strokes)
-                .withState(MARKS, marks).withState(CUT, owed - whole);
+        Map<String, Float> state = new HashMap<>(made.state());
+        state.put(FILED_MB, swarf.isPresent() ? held : 0f);
+        state.put(STROKES, strokes);
+        state.put(MARKS, marks);
+        state.put(CUT, owed - whole);
         ItemStack out = part.copy();
-        out.set(FDataComponents.MADE_OF.get(), made.withMeasures(m));
+        out.set(FModular.FILL.get(), made.withAxes(to).withState(state));
         return new Stroke(out, items > 0 ? new ItemStack(swarf.get(), items) : ItemStack.EMPTY, wear, "");
     }
 

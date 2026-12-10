@@ -150,11 +150,10 @@ public class HazardGameTests {
                 .get(io.github.soundgoodizerfan.feedback.Feedback.id("copper")).thermal().meltingPoint().orElseThrow().value();
         helper.assertTrue(copper <= copperMelt, "copper arms give out at copper's melt " + copperMelt + ": " + copper);
 
-        var wool = io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.build(new io.github.soundgoodizerfan.feedback.modular.type.ModularDesign(
-                io.github.soundgoodizerfan.feedback.Feedback.id("glove"), java.util.List.of(
-                        new io.github.soundgoodizerfan.feedback.modular.type.ModularDesign.Part("B", io.github.soundgoodizerfan.feedback.Feedback.id("wool"), "white_carpet", 4)),
-                io.github.soundgoodizerfan.feedback.modular.bench.Edge.STANDARD),
-                io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known(), io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials()).orElseThrow();
+        var wool = io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.build(new io.github.soundgoodizerfan.feedback.modular.schema.GearBuild(
+                io.github.soundgoodizerfan.feedback.Feedback.id("glove"), java.util.Map.of("body", java.util.List.of(
+                        io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill.stock(io.github.soundgoodizerfan.feedback.Feedback.id("wool"), "white_carpet", 4)))),
+                io.github.soundgoodizerfan.feedback.modular.schema.GearData.known(), io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials()).orElseThrow();
         var gauntlet = (io.github.soundgoodizerfan.feedback.modular.item.ModularGlove) wool.getItem();
         float glove = gauntlet.handlesUpToTu(wool, level);
         helper.assertTrue(glove > wood,

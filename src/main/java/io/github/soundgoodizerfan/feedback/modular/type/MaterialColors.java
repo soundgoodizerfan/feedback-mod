@@ -10,9 +10,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
 import io.github.soundgoodizerfan.feedback.process.Material;
-import io.github.soundgoodizerfan.feedback.process.Measures;
 
 import net.minecraft.resources.ResourceLocation;
 
@@ -59,13 +57,12 @@ public final class MaterialColors {
     }
 
     /** The colour of a part: its dye when it was dyed ({@code Dyeing}), else its material's. */
-    public static int of(ModularDesign.Part part) {
-        return part.measures().dye() != Measures.UNDYED ? part.measures().dye() : of(part.material());
-    }
-
-    /** The colour of a loose part item, as {@link #of(ModularDesign.Part)}. */
-    public static int of(MadeOf made) {
-        return made.measures().dye() != Measures.UNDYED ? made.measures().dye() : of(made.material());
+    public static int of(io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill fill) {
+        if (fill.dye() != io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.UNDYED)
+            return fill.dye();
+        ResourceLocation main = io.github.soundgoodizerfan.feedback.modular.schema.GearBake.main(fill,
+                io.github.soundgoodizerfan.feedback.modular.schema.GearData.known());
+        return main == null ? KIND_FALLBACK : of(main);
     }
 
     private static final int KIND_FALLBACK = 0xC0C0C0;

@@ -2,9 +2,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.levitation;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.fitting.Fittable;
 import io.github.soundgoodizerfan.feedback.fitting.upgrade.LevitationSleeveFitting;
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
+
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.registry.FItems;
 
@@ -32,13 +34,13 @@ public class LevitationSleeveItem extends Item {
 
     public static ItemStack of(ResourceLocation material) {
         ItemStack stack = new ItemStack(FItems.LEVITATION_SLEEVE.get());
-        stack.set(FDataComponents.MADE_OF.get(), new MadeOf(material, FORM, 1));
+        stack.set(FModular.FILL.get(), GearBuild.Fill.stock(material, FORM, 1));
         return stack;
     }
 
     @Override
     public Component getName(ItemStack stack) {
-        MadeOf made = stack.get(FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = stack.get(FModular.FILL.get());
         return made == null ? super.getName(stack) : io.github.soundgoodizerfan.feedback.item.FormBlock.name(made.material(), FORM);
     }
 
@@ -46,7 +48,7 @@ public class LevitationSleeveItem extends Item {
     public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
         Level level = context.getLevel();
         BlockEntity be = level.getBlockEntity(context.getClickedPos());
-        MadeOf made = stack.get(FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = stack.get(FModular.FILL.get());
         if (made == null || !(be instanceof Fittable fittable))
             return InteractionResult.PASS;
         LevitationSleeveFitting fitting = new LevitationSleeveFitting(made.material());

@@ -31,7 +31,7 @@ import net.neoforged.neoforge.common.Tags;
 import io.github.soundgoodizerfan.feedback.core.hazard.Hazards;
 import io.github.soundgoodizerfan.feedback.core.hazard.Protection;
 import io.github.soundgoodizerfan.feedback.modular.bake.ElectricGunSpec;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.trait.ModularTraits;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
@@ -304,10 +304,10 @@ public final class PulseShot {
         for (ItemStack piece : body.getArmorSlots()) {
             if (piece.isEmpty())
                 continue;
-            ModularDesign design = ModularStacks.design(piece);
+            GearBuild design = ModularStacks.build(piece);
             if (design != null) {
-                for (ModularDesign.Part p : design.parts()) {
-                    Material m = materials.get(p.material());
+                for (GearBuild.Fill p : design.fills()) {
+                    Material m = materials.get(io.github.soundgoodizerfan.feedback.modular.schema.GearBake.main(p, io.github.soundgoodizerfan.feedback.modular.schema.GearData.known()));
                     if (m != null && m.ampacity().isPresent() && m.kind().orElse(null) == Material.Kind.METAL)
                         return true;
                 }

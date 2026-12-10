@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.weapon;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.process.Material;
 
@@ -48,12 +49,12 @@ public final class Blast {
         return blend.burned() < FTuning.DEMO_FIRE_BELOW_BURNED;
     }
 
-    /** The role letters of a charge's optional parts; the casing is the type's wear role. */
-    public static final String FUSE_ROLE = "W", PRIMER_ROLE = "R", PAYLOAD_ROLE = "P";
+    /** The sockets of a charge's optional parts; the casing is the type's wearing socket. */
+    public static final String FUSE_ROLE = "fuse", PRIMER_ROLE = "primer", PAYLOAD_ROLE = "payload";
 
     /** Whether {@code role} of a charge holds propellant filler (not the casing, fuse, primer or payload). */
-    public static boolean isFiller(io.github.soundgoodizerfan.feedback.modular.type.ModularType type, String role) {
-        return !role.equals(type.wearRole()) && !role.equals(FUSE_ROLE) && !role.equals(PRIMER_ROLE) && !role.equals(PAYLOAD_ROLE);
+    public static boolean isFiller(io.github.soundgoodizerfan.feedback.modular.schema.GearType type, String role) {
+        return !role.equals(type.wearing()) && !role.equals(FUSE_ROLE) && !role.equals(PRIMER_ROLE) && !role.equals(PAYLOAD_ROLE);
     }
 
     /**
@@ -67,8 +68,8 @@ public final class Blast {
 
     /** A charge item read as the placed block reads its contents. Empty for an item that is not a charge. */
     public static java.util.Optional<Packed> packed(net.minecraft.world.item.ItemStack made) {
-        var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(made);
-        var type = design == null ? null : io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known(design.type());
+        var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.build(made);
+        var type = design == null ? null : io.github.soundgoodizerfan.feedback.modular.schema.GearData.known().types().get(design.type());
         if (type == null)
             return java.util.Optional.empty();
         return read(design, type, io.github.soundgoodizerfan.feedback.process.ClientMaterials.known());
@@ -79,19 +80,21 @@ public final class Blast {
      * Options are the casing's scoring axis (cut deeper: less confinement, more fragments), the fuse ({@code ticks}, {@code impact}) and
      * the primer ({@code burn_add}, {@code fire}); the payload is raw stock counted by item.
      */
-    public static java.util.Optional<Packed> read(io.github.soundgoodizerfan.feedback.modular.type.ModularDesign design,
-                                                  io.github.soundgoodizerfan.feedback.modular.type.ModularType type,
+    public static java.util.Optional<Packed> read(io.github.soundgoodizerfan.feedback.modular.schema.GearBuild design,
+                                                  io.github.soundgoodizerfan.feedback.modular.schema.GearType type,
                                                   java.util.Map<net.minecraft.resources.ResourceLocation, Material> materials) {
         java.util.List<Piece> pieces = new java.util.ArrayList<>();
-        for (var part : design.parts()) {
-            var role = type.roles().get(part.role());
-            var params = role == null ? java.util.Map.<String, Float>of()
-                    : role.variant(part).map(io.github.soundgoodizerfan.feedback.modular.type.ModularType.Variant::params).orElse(java.util.Map.of());
-            String job = part.role().equals(type.wearRole()) ? CASING : part.role().equals(FUSE_ROLE) ? FUSE : part.role().equals(PRIMER_ROLE) ? PRIMER
-                    : part.role().equals(PAYLOAD_ROLE) ? PAYLOAD : FILLER;
-            pieces.add(new Piece(job, part.material(), part.count(), params, role == null ? 50f : role.axis(part, "scoring"),
-                    role == null ? GunTuning.DEMO_FUSE_TICKS : role.paramOf(part, "ticks", (float) GunTuning.DEMO_FUSE_TICKS)));
-        }
+        var data = io.github.soundgoodizerfan.feedback.modular.schema.GearData.known();
+        for (var socket : design.sockets().entrySet())
+            for (var part : socket.getValue()) {
+                var view = io.github.soundgoodizerfan.feedback.modular.schema.GearBake.View.of(part, data);
+                var params = view == null ? java.util.Map.<String, Float>of() : view.variant().map(io.github.soundgoodizerfan.feedback.modular.schema.GearPart.Variant::params).orElse(java.util.Map.of());
+                String name = socket.getKey();
+                String job = name.equals(type.wearing()) ? CASING : name.equals(FUSE_ROLE) ? FUSE : name.equals(PRIMER_ROLE) ? PRIMER
+                        : name.equals(PAYLOAD_ROLE) ? PAYLOAD : FILLER;
+                pieces.add(new Piece(job, io.github.soundgoodizerfan.feedback.modular.schema.GearBake.main(part, data), part.count(), params, view == null ? 50f : view.axis("scoring"),
+                        view == null ? GunTuning.DEMO_FUSE_TICKS : view.param("ticks", (float) GunTuning.DEMO_FUSE_TICKS)));
+            }
         return read(pieces, io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks.attunements(design), materials);
     }
 
@@ -108,7 +111,7 @@ public final class Blast {
     public record Piece(String job, net.minecraft.resources.ResourceLocation material, int count, java.util.Map<String, Float> params, float scoring, float ticks) {
     }
 
-    /** As {@link #read(io.github.soundgoodizerfan.feedback.modular.type.ModularDesign, io.github.soundgoodizerfan.feedback.modular.type.ModularType, java.util.Map)} for pieces and the attunements on them. */
+    /** As {@link #read(io.github.soundgoodizerfan.feedback.modular.schema.GearBuild, io.github.soundgoodizerfan.feedback.modular.schema.GearType, java.util.Map)} for pieces and the attunements on them. */
     public static java.util.Optional<Packed> read(java.util.List<Piece> pieces, java.util.List<io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks.Attunement> attunements,
                                                   java.util.Map<net.minecraft.resources.ResourceLocation, Material> materials) {
         java.util.List<Cartridge.Charge> filler = new java.util.ArrayList<>();

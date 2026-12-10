@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.process;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.mojang.serialization.Codec;
@@ -10,6 +11,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.core.unit.St;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.weapon.BarrelGeometry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -99,7 +101,7 @@ public class Machining extends SimpleJsonResourceReloadListener {
      * per item and flushed when the material table reloads: finding a material by item walks it.
      */
     public Optional<Material.Located> part(ItemStack stack) {
-        if (stack.has(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get()))
+        if (stack.has(FModular.FILL.get()))
             return Material.find(MaterialTable.get().materials(), stack).filter(this::machined);
         Item item = stack.getItem();
         if (partsGeneration != MaterialTable.generation()) {
@@ -118,25 +120,25 @@ public class Machining extends SimpleJsonResourceReloadListener {
      * something to say. Untouched if it is not a machined part.
      */
     public ItemStack stamp(ItemStack stack) {
-        MadeOf made = stack.get(FDataComponents.MADE_OF.get());
-        if (made != null && part(stack).isPresent() && made.measures().axes().isEmpty())
-            stack.set(FDataComponents.MADE_OF.get(), withGeometry(made, BarrelGeometry.STOCK));
+        GearBuild.Fill made = stack.get(FModular.FILL.get());
+        if (made != null && part(stack).isPresent() && made.axes().isEmpty())
+            stack.set(FModular.FILL.get(), withGeometry(made, BarrelGeometry.STOCK));
         return stack;
     }
 
     /** The barrel's real shape on its part: the three measures the barrel role declares as {@code axes}. */
-    public static MadeOf withGeometry(MadeOf made, BarrelGeometry g) {
+    public static GearBuild.Fill withGeometry(GearBuild.Fill made, BarrelGeometry g) {
         return made.withAxis(BarrelGeometry.BORE, g.boreMm()).withAxis(BarrelGeometry.OUTER, g.outerMm())
                 .withAxis(BarrelGeometry.LENGTH, g.lengthM());
     }
 
     /** The barrel's real shape on its part: what a machine left on it, else fresh from the drill. */
-    public static BarrelGeometry geometry(MadeOf made) {
-        if (made == null || made.measures().axes().isEmpty())
+    public static BarrelGeometry geometry(GearBuild.Fill made) {
+        if (made == null || made.axes().isEmpty())
             return BarrelGeometry.STOCK;
-        return new BarrelGeometry(made.measures().axes().getOrDefault(BarrelGeometry.BORE, BarrelGeometry.STOCK.boreMm()),
-                made.measures().axes().getOrDefault(BarrelGeometry.OUTER, BarrelGeometry.STOCK.outerMm()),
-                made.measures().axes().getOrDefault(BarrelGeometry.LENGTH, BarrelGeometry.STOCK.lengthM()));
+        return new BarrelGeometry(made.axes().getOrDefault(BarrelGeometry.BORE, BarrelGeometry.STOCK.boreMm()),
+                made.axes().getOrDefault(BarrelGeometry.OUTER, BarrelGeometry.STOCK.outerMm()),
+                made.axes().getOrDefault(BarrelGeometry.LENGTH, BarrelGeometry.STOCK.lengthM()));
     }
 
     /**
@@ -156,7 +158,7 @@ public class Machining extends SimpleJsonResourceReloadListener {
         if (toolHardness.value() <= material.hardness().value())
             return Optional.of(new Removing.Cut(workpiece, Removing.Outcome.WRONG_TOOL, 0f, 0f, swarf));
         float fu = driveForce.value() / material.hardness().value() * passes;
-        MadeOf made = workpiece.get(FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = workpiece.get(FModular.FILL.get());
         BarrelGeometry g = geometry(made);
         float d = step.get().perFu() * fu;
         BarrelGeometry cut = switch (step.get().dimension()) {
@@ -168,7 +170,7 @@ public class Machining extends SimpleJsonResourceReloadListener {
         if (cut.whole()) {
             result = workpiece.copy();
             if (made != null)
-                result.set(FDataComponents.MADE_OF.get(), withGeometry(made, cut));
+                result.set(FModular.FILL.get(), withGeometry(made, cut));
         } else // cut through: nothing left that is a barrel
             result = swarf.copy();
         return Optional.of(new Removing.Cut(result, Removing.Outcome.WORKED, fu, 0f, swarf));

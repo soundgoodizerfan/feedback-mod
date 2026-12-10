@@ -3,7 +3,7 @@
 package io.github.soundgoodizerfan.feedback.weapon;
 
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
@@ -55,7 +55,7 @@ public final class FittingHeat {
      */
     public static List<GunOption> melt(ItemStack gun, Level level) {
         var spec = GunSpec.of(gun);
-        ModularDesign design = ModularStacks.design(gun);
+        GearBuild design = ModularStacks.build(gun);
         if (spec.isEmpty() || design == null || spec.get().fittings().isEmpty())
             return List.of();
         Map<ResourceLocation, Material> materials = io.github.soundgoodizerfan.feedback.process.ClientMaterials.known();
@@ -66,7 +66,10 @@ public final class FittingHeat {
                 GunOptions.find(e.getKey()).ifPresent(o -> lost.add(o));
         if (lost.isEmpty())
             return lost;
-        gun.set(FModular.DESIGN.get(), design.withParts(design.parts().stream().filter(p -> lost.stream().noneMatch(o -> o.form().equals(p.kind()))).toList()));
+        GearBuild kept = design;
+        for (var socket : design.sockets().entrySet())
+            kept = kept.with(socket.getKey(), socket.getValue().stream().filter(p -> lost.stream().noneMatch(o -> o.form().equals(p.part().getPath()))).toList());
+        gun.set(FModular.BUILD.get(), kept);
         ModularStacks.rebake(gun);
         return lost;
     }

@@ -3,6 +3,7 @@
 package io.github.soundgoodizerfan.feedback.modular.blueprint;
 
 import java.util.List;
+import java.util.Map;
 
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.process.Material;
@@ -13,10 +14,9 @@ import io.github.soundgoodizerfan.feedback.registry.FTags;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.treatise.School;
 import io.github.soundgoodizerfan.feedback.modular.treatise.Treatises;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularFaces;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
@@ -112,7 +112,7 @@ public class BlueprintTableMenu extends AbstractContainerMenu {
         addSlot(new Slot(source, 0, SOURCE_X, SOURCE_Y) {
             @Override
             public boolean mayPlace(ItemStack stack) {
-                return stack.getItem() instanceof ModularBlueprintItem && ModularStacks.design(stack) != null;
+                return stack.getItem() instanceof ModularBlueprintItem && ModularStacks.build(stack) != null;
             }
 
             @Override
@@ -182,33 +182,39 @@ public class BlueprintTableMenu extends AbstractContainerMenu {
     }
 
     /** The screen's Print: bake {@code design} here, where the tables are trusted, and write it onto the paper. */
-    public void print(ModularDesign design, List<ModularDesign> variants, String title, Player player) {
+    public void print(GearBuild design, List<GearBuild> variants, String title, Player player) {
         if (paper.getItem(0).isEmpty()) {
             send(player, Component.translatable("message.feedback.blueprint_table.no_paper"));
             return;
         }
         // A type of a school is drawn only by someone holding that school's treatise (in the inventory, a binder, or a shelf beside the table).
-        ModularType drawn = ModularTypes.get().types().get(design.type());
-        // A hafted build holding a gated face (a spear's head) is gated by that face's school.
-        String gate = drawn == null ? "" : drawn.family() == ModularType.Family.HAFTED ? ModularFaces.school(design, drawn) : drawn.school();
+        GearData data = GearData.known();
+        GearType drawn = data.types().get(design.type());
         int held = Treatises.mask(player, access);
-        School.Need lacking = School.missing(held, gate);
-        if (lacking != null) {
-            send(player, Component.translatable("message.feedback.blueprint_table.no_treatise", Component.translatable(lacking.school().itemKey(lacking.volume()))));
-            return;
-        }
-        // An addon whose role asks for a volume (servos on armour: robotics) is refused the same way.
-        if (drawn != null)
-            for (ModularDesign.Part part : design.parts()) {
-                ModularType.Role role = drawn.roles().get(part.role());
-                String needs = role == null ? "" : !role.school().isEmpty() ? role.school()
-                        : role.variant(part).map(ModularType.Variant::school).orElse("");
-                School.Need roleLacking = School.missing(held, needs);
-                if (roleLacking != null) {
-                    send(player, Component.translatable("message.feedback.blueprint_table.no_treatise", Component.translatable(roleLacking.school().itemKey(roleLacking.volume()))));
-                    return;
+        // A type of a school, a part of a school (a gated head, a servo on armour: robotics), is drawn only with that treatise held.
+        List<String> gates = new java.util.ArrayList<>();
+        if (drawn != null) {
+            gates.add(drawn.school());
+            for (Map.Entry<String, List<GearBuild.Fill>> e : design.sockets().entrySet()) {
+                GearType.Socket socket = drawn.sockets().get(e.getKey());
+                if (socket != null)
+                    gates.add(socket.school());
+                for (GearBuild.Fill fill : e.getValue()) {
+                    var part = data.parts().get(fill.part());
+                    if (part == null)
+                        continue;
+                    gates.add(part.school());
+                    part.variant(fill.variant()).ifPresent(v -> gates.add(v.school()));
                 }
             }
+        }
+        for (String gate : gates) {
+            School.Need lacking = School.missing(held, gate);
+            if (lacking != null) {
+                send(player, Component.translatable("message.feedback.blueprint_table.no_treatise", Component.translatable(lacking.school().itemKey(lacking.volume()))));
+                return;
+            }
+        }
         if (write(paper, design, variants, title, player))
             broadcastChanges();
     }
@@ -218,37 +224,37 @@ public class BlueprintTableMenu extends AbstractContainerMenu {
      * of the same type ride along). Says why on the player's HUD when it cannot; true when it wrote. The Prep Table's Blueprint tab prints
      * through here too, so the two cannot disagree about what a sheet holds.
      */
-    public static boolean write(Container paper, ModularDesign design, List<ModularDesign> variants, Player player) {
+    public static boolean write(Container paper, GearBuild design, List<GearBuild> variants, Player player) {
         return write(paper, design, variants, "", player);
     }
 
     /** As above, titled {@code title}; the credit's name is the printing player's, taken here and never from the client. */
-    public static boolean write(Container paper, ModularDesign design, List<ModularDesign> variants, String title, Player player) {
+    public static boolean write(Container paper, GearBuild design, List<GearBuild> variants, String title, Player player) {
         // A fine drawing is for a type a cell hosts; the client's word is not taken for it.
         return write0(paper, sane(design), variants.stream().map(BlueprintTableMenu::sane).toList(), title, player);
     }
 
-    private static ModularDesign sane(ModularDesign d) {
+    private static GearBuild sane(GearBuild d) {
         return d.withFine(d.fine() && io.github.soundgoodizerfan.feedback.vehicle.micro.FineHosts.hostableType(d.type()));
     }
 
-    private static boolean write0(Container paper, ModularDesign design, List<ModularDesign> variants, String title, Player player) {
+    private static boolean write0(Container paper, GearBuild design, List<GearBuild> variants, String title, Player player) {
         if (paper.getItem(0).isEmpty()) {
             send(player, Component.translatable("message.feedback.blueprint_table.no_paper"));
             return false;
         }
-        var figures = ToolDesigns.predict(design, ModularTypes.get().types(), MaterialTable.get().materials());
+        var figures = ToolDesigns.predict(design, GearData.known().types(), MaterialTable.get().materials());
         if (figures.isEmpty()) {
             send(player, Component.translatable("message.feedback.blueprint_table.cannot_print"));
             return false;
         }
         ItemStack blueprint = new ItemStack(FModular.BLUEPRINT.get());
-        blueprint.set(FModular.DESIGN.get(), design);
+        blueprint.set(FModular.BUILD.get(), design);
         blueprint.set(FModular.FIGURES.get(), figures.get());
         blueprint.set(FModular.CREDIT.get(), new BlueprintCredit(BlueprintCredit.clean(title), player.getGameProfile().getName(), java.util.Optional.empty()));
         // Pinned drafts ride on the paper when they are of the same type and make something here too.
-        List<ModularDesign> kept = variants.stream().limit(MAX_VARIANTS).filter(v -> v.type().equals(design.type())
-                && ToolDesigns.predict(v, ModularTypes.get().types(), MaterialTable.get().materials()).isPresent()).toList();
+        List<GearBuild> kept = variants.stream().limit(MAX_VARIANTS).filter(v -> v.type().equals(design.type())
+                && ToolDesigns.predict(v, GearData.known().types(), MaterialTable.get().materials()).isPresent()).toList();
         if (!kept.isEmpty())
             blueprint.set(FModular.VARIANTS.get(), kept);
         paper.setItem(0, blueprint);

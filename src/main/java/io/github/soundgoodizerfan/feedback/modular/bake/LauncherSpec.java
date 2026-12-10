@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.bake;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 
 import java.util.List;
@@ -11,8 +13,6 @@ import java.util.Optional;
 import net.minecraft.resources.ResourceLocation;
 
 import io.github.soundgoodizerfan.feedback.process.Material;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 
 /**
  * The physics of a spring-piston air gun, read from its design. A spring stores energy (its volume times its stock's yield
@@ -61,12 +61,12 @@ public record LauncherSpec(float energy, float pistonMass, float boreMm, float l
     }
 
     /** The spec of {@code design}, or empty if it lacks a spring, a piston, a barrel or a receiver, or a material is unknown. */
-    public static Optional<LauncherSpec> of(ModularDesign design, ModularType type, Map<ResourceLocation, Material> materials) {
+    public static Optional<LauncherSpec> of(GearBuild design, GearType type, Map<ResourceLocation, Material> materials) {
         List<SpecPart> parts = SpecPart.of(design, type, materials);
         return parts == null ? Optional.empty() : of(parts, MaterialPerks.attunements(design));
     }
 
-    /** As {@link #of(ModularDesign, ModularType, Map)} for parts and the attunements on them. */
+    /** As {@link #of(GearBuild, GearType, Map)} for parts and the attunements on them. */
     public static Optional<LauncherSpec> of(List<SpecPart> parts, List<MaterialPerks.Attunement> attunements) {
         float energy = 0, rating = 0, piston = 0, bore = 0, length = 0;
         boolean spring = false, pist = false, barrel = false, receiver = false;

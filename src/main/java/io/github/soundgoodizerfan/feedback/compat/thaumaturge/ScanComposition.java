@@ -10,11 +10,13 @@ import java.util.UUID;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem;
 import io.github.soundgoodizerfan.feedback.modular.type.Modular;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 
 /**
  * The research key a built thing is scanned under. Thaumaturge records a scanned item by its id, but one modular id covers every
@@ -51,16 +53,18 @@ public final class ScanComposition {
     private static void gather(ItemStack stack, String path, Set<String> out, int depth) {
         if (depth > 4)
             return;
-        MadeOf own = stack.get(FDataComponents.MADE_OF.get());
+        GearData data = GearData.known();
+        GearBuild.Fill own = stack.get(FModular.FILL.get());
         if (own != null)
-            out.add(path + "=" + own.material() + "::" + own.variant());
-        ModularDesign design = ModularStacks.design(stack);
+            out.add(path + "=" + GearBake.main(own, data) + "::" + own.variant());
+        GearBuild design = ModularStacks.build(stack);
         if (design == null)
             return;
-        for (ModularDesign.Part part : design.parts()) {
-            out.add(path + part.role() + "=" + part.material() + ":" + part.kind() + ":" + part.variant());
-            if (!part.sub().isEmpty())
-                gather(part.sub(), path + part.role() + "/", out, depth + 1);
-        }
+        for (var socket : design.sockets().entrySet())
+            for (GearBuild.Fill part : socket.getValue()) {
+                out.add(path + socket.getKey() + "=" + GearBake.main(part, data) + ":" + part.part().getPath() + ":" + part.variant());
+                if (!part.held().isEmpty())
+                    gather(part.held(), path + socket.getKey() + "/", out, depth + 1);
+            }
     }
 }

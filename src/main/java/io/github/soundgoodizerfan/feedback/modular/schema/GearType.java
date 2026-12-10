@@ -43,6 +43,37 @@ public record GearType(String behaviour, String equip, String school, Map<String
         return GearBake.carry(carry);
     }
 
+    /** Whether the type is drawn on a blueprint before it is built: {@code carry.blueprint}, or a school gate. */
+    public boolean needsBlueprint() {
+        com.google.gson.JsonObject c = carried();
+        return !school.isEmpty() || c.has("blueprint") && c.get("blueprint").getAsBoolean();
+    }
+
+    /** What an assembly spends in fasteners: {@code carry.fasteners}, else two of quality 1 for a blueprint type and none otherwise. */
+    public io.github.soundgoodizerfan.feedback.modular.engineering.Fasteners.Need fasteners() {
+        com.google.gson.JsonObject c = carried();
+        if (c.has("fasteners"))
+            return io.github.soundgoodizerfan.feedback.modular.engineering.Fasteners.Need.CODEC
+                    .parse(com.mojang.serialization.JsonOps.INSTANCE, c.get("fasteners")).result().orElse(io.github.soundgoodizerfan.feedback.modular.engineering.Fasteners.Need.DEFAULT);
+        return needsBlueprint() ? io.github.soundgoodizerfan.feedback.modular.engineering.Fasteners.Need.DEFAULT
+                : new io.github.soundgoodizerfan.feedback.modular.engineering.Fasteners.Need(0, 1);
+    }
+
+    /** The hand-work game the Engineering Table plays for it ({@code carry.minigame}), or empty for the default. */
+    public String minigame() {
+        com.google.gson.JsonObject c = carried();
+        return c.has("minigame") ? c.get("minigame").getAsString() : "";
+    }
+
+    /** The sockets that seat before all others when it is fitted ({@code carry.fit_order}). */
+    public List<String> fitOrder() {
+        com.google.gson.JsonObject c = carried();
+        List<String> out = new java.util.ArrayList<>();
+        if (c.has("fit_order"))
+            c.getAsJsonArray("fit_order").forEach(x -> out.add(x.getAsString()));
+        return out;
+    }
+
     /** The socket the type is named by and shown as (its main part): {@code carry.primary}, else the wearing socket, else the first. */
     public String primary() {
         com.google.gson.JsonObject c = carried();
@@ -80,6 +111,11 @@ public record GearType(String behaviour, String equip, String school, Map<String
      * @param item the held item: a nest form ({@code circuit}, {@code suit_module}) or an item tag ({@code #ns:path}); empty for a word.
      */
     public record Want(String word, String item) {
+        /** Whether a part is what the socket asks for: it answers the word (its own id is among its answers). */
+        public boolean answeredBy(GearPart part) {
+            return !word.isEmpty() && part.answers().contains(word);
+        }
+
         private static final Codec<String> ITEM = RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.fieldOf("item").forGetter(s -> s)).apply(i, s -> s));
 

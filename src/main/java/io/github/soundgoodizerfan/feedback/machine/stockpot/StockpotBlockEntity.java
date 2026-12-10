@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.stockpot;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import io.github.soundgoodizerfan.feedback.machine.MachineTuning;
@@ -37,7 +39,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 import io.github.soundgoodizerfan.feedback.process.CookwareSwing;
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
+
 
 import org.jetbrains.annotations.Nullable;
 
@@ -516,7 +518,7 @@ public class StockpotBlockEntity extends BlockEntity {
     @Override
     protected void applyImplicitComponents(DataComponentInput input) {
         super.applyImplicitComponents(input);
-        MadeOf made = input.get(FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = input.get(FModular.FILL.get());
         if (made != null)
             material = made.material();
         relax = 0f;
@@ -526,7 +528,7 @@ public class StockpotBlockEntity extends BlockEntity {
     protected void collectImplicitComponents(DataComponentMap.Builder components) {
         super.collectImplicitComponents(components);
         if (material != null)
-            components.set(FDataComponents.MADE_OF.get(), new MadeOf(material, "plate", 5));
+            components.set(FModular.FILL.get(), GearBuild.Fill.stock(material, "plate", 5));
     }
 
     @Override

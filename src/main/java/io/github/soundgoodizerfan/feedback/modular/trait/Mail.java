@@ -3,8 +3,6 @@
 package io.github.soundgoodizerfan.feedback.modular.trait;
 
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.LivingEntity;
@@ -28,11 +26,11 @@ public final class Mail implements ModularTrait {
         if (!(event.getSource().getDirectEntity() instanceof LivingEntity attacker))
             return;
         ItemStack weapon = io.github.soundgoodizerfan.feedback.modular.combat.StrikeSource.weapon(attacker, event.getSource());
-        ModularType.Family family = io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.shape(weapon);
-        boolean edged = family == ModularType.Family.BLADE;
+        String family = io.github.soundgoodizerfan.feedback.combat.hit.WeaponProfile.shape(weapon);
+        boolean edged = "blade".equals(family);
         if (edged && io.github.soundgoodizerfan.feedback.combat.hit.Strike.stabs(attacker, weapon))
             Billhook.open(wearer, attacker, params.get("pierce_bleed_seconds", 4f), params.get("pierce_bleed_damage", 1f));
-        else if (family == ModularType.Family.HAMMER || (family == null && weapon.is(ItemTags.MACE_ENCHANTABLE)))
+        else if ("hammer".equals(family) || (family == null && weapon.is(ItemTags.MACE_ENCHANTABLE)))
             event.setAmount(event.getAmount() * bluntMult(params));
         else if (edged || (family == null && (weapon.is(ItemTags.SWORDS) || weapon.is(ItemTags.AXES))))
             event.setAmount(event.getAmount() * slashMult(params));

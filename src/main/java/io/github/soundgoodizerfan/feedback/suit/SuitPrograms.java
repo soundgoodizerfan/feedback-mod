@@ -10,9 +10,7 @@ import io.github.soundgoodizerfan.feedback.combat.cast.Casts;
 import io.github.soundgoodizerfan.feedback.combat.cast.Stamina;
 import io.github.soundgoodizerfan.feedback.control.controller.ControllerCore;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.registry.FTags;
 
 import net.minecraft.server.level.ServerPlayer;
@@ -116,21 +114,20 @@ public final class SuitPrograms {
     /** The stack held in role {@code roleName} of the first module worn on the helm that has one, or empty. */
     private static ItemStack held(ServerPlayer p, String roleName) {
         ItemStack piece = p.getItemBySlot(EquipmentSlot.HEAD);
-        ModularDesign d = piece.isEmpty() ? null : ModularStacks.design(piece);
-        ModularType t = d == null ? null : ModularTypes.known(d.type());
-        if (t == null)
+        GearBuild d = piece.isEmpty() ? null : ModularStacks.build(piece);
+        if (d == null)
             return ItemStack.EMPTY;
-        for (ModularDesign.Part slot : d.parts()) {
-            var role = t.roles().get(slot.role());
-            if (role == null || !role.name().startsWith("upgrade") || slot.sub().isEmpty() || ModularStacks.broken(slot.sub()))
+        for (var socket : d.sockets().entrySet()) {
+            if (!socket.getKey().startsWith("upgrade"))
                 continue;
-            ModularDesign md = ModularStacks.design(slot.sub());
-            ModularType mt = md == null ? null : ModularTypes.known(md.type());
-            if (mt == null)
-                continue;
-            for (ModularDesign.Part mp : md.parts())
-                if (mt.roles().get(mp.role()).name().equals(roleName) && !mp.sub().isEmpty())
-                    return mp.sub();
+            for (GearBuild.Fill slot : socket.getValue()) {
+                if (slot.held().isEmpty() || ModularStacks.broken(slot.held()))
+                    continue;
+                GearBuild md = ModularStacks.build(slot.held());
+                GearBuild.Fill mp = md == null ? null : md.fill(roleName);
+                if (mp != null && !mp.held().isEmpty())
+                    return mp.held();
+            }
         }
         return ItemStack.EMPTY;
     }

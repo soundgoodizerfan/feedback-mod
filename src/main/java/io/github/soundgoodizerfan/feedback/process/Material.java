@@ -1359,19 +1359,19 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
     }
 
     /**
-     * What {@code stack} is: a shaped part by its {@link MadeOf} (in the form named by the part's
+     * What {@code stack} is: a shaped part by its {@link io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill} (in the form named by the part's
      * item, {@code pickaxe_head}), anything else by its item.
      */
     public static Optional<Located> find(Map<ResourceLocation, Material> materials, net.minecraft.world.item.ItemStack stack) {
         // A thing another item holds whole (a suit module, a live circuit, a spell core) is found by its nest form.
-        if (stack.has(io.github.soundgoodizerfan.feedback.registry.FModular.DESIGN.get())
+        if (stack.has(io.github.soundgoodizerfan.feedback.registry.FModular.BUILD.get())
                 || stack.has(io.github.soundgoodizerfan.feedback.registry.FDataComponents.CIRCUIT.get())
                 || stack.getItem() instanceof io.github.soundgoodizerfan.feedback.weapon.spell.SpellCoreItem) {
             Optional<Located> held = io.github.soundgoodizerfan.feedback.modular.type.ModularNest.locate(materials, stack);
             if (held.isPresent())
                 return held;
         }
-        MadeOf made = stack.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get());
+        io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill made = stack.get(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get());
         // Raw stock the enchanting table stamped (a rod, a grip) is still found by its item: the stamp only carries the attunement.
         if (made == null || !(stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem)) {
             for (Keyed k : index(materials).keyed().getOrDefault(stack.getItem(), List.of()))
@@ -1400,13 +1400,13 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
 
     /**
      * One piece of {@code form} as a stack: the form's item, and for a shaped part the
-     * {@link MadeOf} that makes it this material's. What a form step produces.
+     * fill that makes it this material's. What a form step produces.
      */
     public java.util.Optional<net.minecraft.world.item.ItemStack> stack(ResourceLocation id, String form) {
         return item(id, form).map(i -> {
             net.minecraft.world.item.ItemStack stack = new net.minecraft.world.item.ItemStack(i);
             if (i instanceof io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem)
-                stack.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get(), new MadeOf(id, PART_STOCK, 1));
+                stack.set(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get(), io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill.stock(id, PART_STOCK, 1));
             return stack;
         });
     }
@@ -1415,7 +1415,7 @@ public record Material(St hardness, Tu minTemperature, Tu maxTemperature,
     public java.util.Optional<net.minecraft.world.item.crafting.Ingredient> ingredient(ResourceLocation id, String form) {
         var own = item(id, form).map(i -> i instanceof io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem
                 ? net.neoforged.neoforge.common.crafting.DataComponentIngredient.of(false,
-                io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get(), new MadeOf(id, PART_STOCK, 1), i)
+                io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get(), io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill.stock(id, PART_STOCK, 1), i)
                 : net.minecraft.world.item.crafting.Ingredient.of(i));
         // A form that is only another mod's component-told item (an essentia crystal) is asked for by material and form.
         if (own.isPresent() || !componentForm(form))

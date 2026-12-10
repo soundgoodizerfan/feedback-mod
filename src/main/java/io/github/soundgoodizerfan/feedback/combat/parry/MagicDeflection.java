@@ -9,7 +9,7 @@ import io.github.soundgoodizerfan.feedback.modular.attunement.AttunementField;
 import io.github.soundgoodizerfan.feedback.modular.attunement.ElementWard;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 import io.github.soundgoodizerfan.feedback.weapon.spell.SpellSide;
@@ -32,9 +32,9 @@ public final class MagicDeflection {
 
     /** The shell of a deflector bracer stack, or null when it has none. */
     private static Material shell(ItemStack bracer) {
-        ModularDesign design = ModularStacks.design(bracer);
-        ModularDesign.Part part = design == null ? null : design.part("S");
-        return part == null ? null : MaterialTable.get().materials().get(part.material());
+        GearBuild design = ModularStacks.build(bracer);
+        GearBuild.Fill part = design == null ? null : design.fill("bracer_shell");
+        return part == null ? null : MaterialTable.get().materials().get(io.github.soundgoodizerfan.feedback.modular.schema.GearBake.main(part, io.github.soundgoodizerfan.feedback.modular.schema.GearData.known()));
     }
 
     /** How much of the full window this shell gives against {@code source}, 0 to 1; 0 for mundane damage. */

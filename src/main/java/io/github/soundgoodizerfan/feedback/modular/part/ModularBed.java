@@ -38,12 +38,12 @@ import net.minecraft.world.phys.AABB;
 public class ModularBed extends ModularItem {
 
     /** The mattress and the frame roles' letters in the type file; the mattress's slots are {@code cover}, {@code padding} and {@code shell}. */
-    public static final String MATTRESS = "C", FRAME = "F";
+    public static final String MATTRESS = "mattress", FRAME = "bed_frame";
 
     /** Whether {@code stack} is a bed built with no frame: a bedroll, light enough to lash on a pack. */
     public static boolean frameless(ItemStack stack) {
-        var design = ModularStacks.design(stack);
-        return stack.getItem() instanceof ModularBed && design != null && design.part(FRAME) == null;
+        var design = ModularStacks.build(stack);
+        return stack.getItem() instanceof ModularBed && design != null && design.fill(FRAME) == null;
     }
 
     /**
@@ -51,13 +51,13 @@ public class ModularBed extends ModularItem {
      * in its padding. Server only; nothing for any other item.
      */
     public static void made(Player player, ItemStack stack) {
-        var design = ModularStacks.design(stack);
+        var design = ModularStacks.build(stack);
         if (!(player instanceof net.minecraft.server.level.ServerPlayer) || !(stack.getItem() instanceof ModularBed) || design == null)
             return;
-        io.github.soundgoodizerfan.feedback.core.Awards.give(player, design.part(FRAME) == null ? "progress/survival/bedroll" : "progress/survival/bed");
-        var mattress = design.part(MATTRESS);
-        if (mattress != null && mattress.measures().slot("padding")
-                .map(s -> io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials().get(s.material()))
+        io.github.soundgoodizerfan.feedback.core.Awards.give(player, design.fill(FRAME) == null ? "progress/survival/bedroll" : "progress/survival/bed");
+        var mattress = design.fill(MATTRESS);
+        if (mattress != null && java.util.Optional.ofNullable(mattress.materials().get("padding"))
+                .map(s -> io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials().get(s))
                 .flatMap(m -> m == null ? java.util.Optional.<io.github.soundgoodizerfan.feedback.process.Material.Kind>empty() : m.kind())
                 .filter(k -> k == io.github.soundgoodizerfan.feedback.process.Material.Kind.FLOWER).isPresent())
             io.github.soundgoodizerfan.feedback.core.Awards.give(player, "progress/survival/bed_of_roses");

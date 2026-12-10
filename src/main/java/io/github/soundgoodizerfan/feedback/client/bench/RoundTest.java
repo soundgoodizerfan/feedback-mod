@@ -9,9 +9,6 @@ import java.util.Optional;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.registry.FWeapons;
 import io.github.soundgoodizerfan.feedback.weapon.Cartridge;
 import io.github.soundgoodizerfan.feedback.weapon.GunFigures;
@@ -22,6 +19,9 @@ import io.github.soundgoodizerfan.feedback.weapon.GunTuning;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 
 /**
  * The Blueprint Table's round test: a drawn gun read against a cartridge on paper. Nothing is fired and nothing is measured: it is the
@@ -33,12 +33,12 @@ final class RoundTest {
     private RoundTest() {}
 
     /** The lines of the test, or empty when the sheet is not a gun or no round is seated. */
-    static List<Component> lines(Optional<ModularDesign> design, ItemStack round) {
+    static List<Component> lines(Optional<GearBuild> design, ItemStack round) {
         Cartridge cartridge = round.get(FWeapons.CARTRIDGE.get());
         if (design.isEmpty() || cartridge == null)
             return List.of();
-        ModularType type = ModularTypes.known(design.get().type());
-        if (type == null || type.family() != ModularType.Family.GUN)
+        GearType type = GearData.known().types().get(design.get().type());
+        if (type == null || !"ranged".equals(type.behaviour()) || type.sockets().containsKey("tank") || type.sockets().containsKey("piston") || type.sockets().containsKey("seat"))
             return List.of();
         var materials = ClientMaterials.get();
         Optional<GunSpec> spec = GunSpec.of(design.get(), type, materials);

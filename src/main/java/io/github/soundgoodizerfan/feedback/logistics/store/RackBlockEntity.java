@@ -141,9 +141,9 @@ public class RackBlockEntity extends BlockEntity implements io.github.soundgoodi
     /** Whether the frame burns. */
     boolean burns() {
         var design = figures.design();
-        var frame = design == null ? null : design.part(io.github.soundgoodizerfan.feedback.modular.bake.BlockFigures.ROLE);
+        var frame = design == null ? null : design.fill("rack_frame");
         var m = frame == null ? null
-                : io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials().get(frame.material());
+                : io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials().get(io.github.soundgoodizerfan.feedback.modular.schema.GearBake.main(frame, io.github.soundgoodizerfan.feedback.modular.schema.GearData.known()));
         return m != null && (m.combustion().isPresent()
                 || m.traits().contains(io.github.soundgoodizerfan.feedback.process.Material.Trait.FLAMMABLE));
     }
@@ -234,7 +234,7 @@ public class RackBlockEntity extends BlockEntity implements io.github.soundgoodi
     @Override
     protected void applyImplicitComponents(DataComponentInput input) {
         super.applyImplicitComponents(input);
-        figures.set(input.get(FDataComponents.BLOCK_FIGURES.get()), input.get(FModular.DESIGN.get()), input.get(FModular.FIGURES.get()));
+        figures.set(input.get(FDataComponents.BLOCK_FIGURES.get()), input.get(FModular.BUILD.get()), input.get(FModular.FIGURES.get()));
         CompoundTag stock = input.get(FDataComponents.RACK_STOCK.get());
         if (stock != null && level != null) {
             readBays(stock.getList(RackStock.BAYS, Tag.TAG_COMPOUND), level.registryAccess());

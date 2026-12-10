@@ -4,7 +4,6 @@ package io.github.soundgoodizerfan.feedback.suit;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -34,17 +33,16 @@ public final class ScopeThermal {
 
     /** Whether {@code gun} is a built gun carrying a thermal fitting. */
     public static boolean fitted(ItemStack gun) {
-        var design = ModularStacks.design(gun);
-        return design != null && design.part("g") != null && design.type().getPath().equals("gun");
+        var design = ModularStacks.build(gun);
+        return design != null && design.fill("thermal_fitting") != null && design.type().getPath().equals("gun");
     }
 
     /** How far, in blocks, the fitted scope sees heat: the base range times the sight's zoom against its default. */
     public static float range(ItemStack gun) {
-        var design = ModularStacks.design(gun);
-        var type = design == null ? null : ModularTypes.known(design.type());
-        var sight = design == null ? null : design.part("S");
-        var role = type == null ? null : type.roles().get("S");
-        float zoom = role == null || sight == null ? REF_ZOOM : role.axis(sight, "zoom");
+        var design = ModularStacks.build(gun);
+        var sight = design == null ? null : design.fill("sight");
+        var view = sight == null ? null : io.github.soundgoodizerfan.feedback.modular.schema.GearBake.View.of(sight, io.github.soundgoodizerfan.feedback.modular.schema.GearData.known());
+        float zoom = view == null ? REF_ZOOM : view.axis("zoom");
         return Math.min(SuitTuning.THERMAL_MAX_RANGE * 2f, SuitTuning.THERMAL_BASE_RANGE * Math.max(1f, zoom / REF_ZOOM));
     }
 

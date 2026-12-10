@@ -48,7 +48,6 @@ neoForge {
             systemProperty 'neoforge.enabledGameTestNamespaces', 'feedback_audit'
             systemProperty 'feedback.panelAudit', layout.buildDirectory.file('panel_audit.txt').get().asFile.absolutePath
             systemProperty 'feedback.partLimits', layout.buildDirectory.file('part_limits.txt').get().asFile.absolutePath
-            systemProperty 'feedback.modelEquivalence', layout.buildDirectory.file('model_equivalence.txt').get().asFile.absolutePath
         }
         configureEach {
             systemProperty 'forge.logging.markers', 'REGISTRIES'

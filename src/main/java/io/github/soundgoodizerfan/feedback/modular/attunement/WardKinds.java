@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.attunement;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
@@ -66,7 +67,7 @@ public final class WardKinds {
      * for wear that is a fraction of condition and not whole points. {@code design} is what the machine was built from (null: none).
      * Misuse still wears; this only turns some of it away.
      */
-    public static float wearShare(io.github.soundgoodizerfan.feedback.modular.type.ModularDesign design) {
+    public static float wearShare(io.github.soundgoodizerfan.feedback.modular.schema.GearBuild design) {
         int n = 0;
         for (MaterialPerks.Attunement a : MaterialPerks.attunements(design))
             if (a.kind().equals("soak"))

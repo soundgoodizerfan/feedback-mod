@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.levitation;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import dev.ryanhcode.sable.api.block.BlockEntitySubLevelActor;
 import dev.ryanhcode.sable.api.physics.force.ForceTotal;
 import dev.ryanhcode.sable.api.physics.handle.RigidBodyHandle;
@@ -9,7 +11,7 @@ import dev.ryanhcode.sable.sublevel.ServerSubLevel;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.machine.electromagnet.Diamagnetism;
 import io.github.soundgoodizerfan.feedback.machine.electromagnet.MagnetField;
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
+
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 import io.github.soundgoodizerfan.feedback.registry.FBlockEntities;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
@@ -125,7 +127,7 @@ public class LevitationPlateBlockEntity extends BlockEntity implements BlockEnti
     @Override
     protected void applyImplicitComponents(DataComponentInput input) {
         super.applyImplicitComponents(input);
-        MadeOf made = input.get(FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = input.get(FModular.FILL.get());
         if (made != null)
             material = made.material();
         diamagnetism = -1f;
@@ -136,7 +138,7 @@ public class LevitationPlateBlockEntity extends BlockEntity implements BlockEnti
     protected void collectImplicitComponents(DataComponentMap.Builder components) {
         super.collectImplicitComponents(components);
         if (material != null)
-            components.set(FDataComponents.MADE_OF.get(), new MadeOf(material, LevitationPlateItem.FORM, 1));
+            components.set(FModular.FILL.get(), GearBuild.Fill.stock(material, LevitationPlateItem.FORM, 1));
     }
 
     @Override

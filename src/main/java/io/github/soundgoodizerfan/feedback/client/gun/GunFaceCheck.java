@@ -15,6 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import io.github.soundgoodizerfan.feedback.weapon.GunLayout;
 import io.github.soundgoodizerfan.feedback.weapon.MagazineSize;
+import java.util.Optional;
 
 /**
  * Dev check, run offline by {@code scripts/check_gun_faces.sh}: draws a sweep of synthetic guns through

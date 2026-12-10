@@ -2,20 +2,21 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.bake;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 import io.github.soundgoodizerfan.feedback.process.Material;
 
 import net.minecraft.resources.ResourceLocation;
 
 /**
  * One built part as a ranged spec ({@link LauncherSpec}, {@link CasterSpec}, {@link ElectricGunSpec}) reads it, so the same physics
- * reads a design of the old model and a build of the new one. shortcut: the old model's reader goes when the old model does.
+ * reads a build.
  */
 public interface SpecPart {
 
@@ -46,56 +47,15 @@ public interface SpecPart {
     /** The material of the part's named material {@code name}, or null when the part has none by that name. */
     Material slot(String name);
 
-    /** The parts of an old design, or null when a part's role or material is unknown. */
-    static List<SpecPart> of(ModularDesign design, ModularType type, Map<ResourceLocation, Material> materials) {
+    /** The parts of a build, or null when a part's socket or material is unknown. */
+    static List<SpecPart> of(GearBuild build, GearType type, Map<ResourceLocation, Material> materials) {
+        List<io.github.soundgoodizerfan.feedback.modular.schema.Placed> placed =
+                io.github.soundgoodizerfan.feedback.modular.schema.Placed.all(build, type, GearData.known(), materials);
+        if (placed == null)
+            return null;
         List<SpecPart> out = new ArrayList<>();
-        for (ModularDesign.Part p : design.parts()) {
-            ModularType.Role role = type.roles().get(p.role());
-            Material m = materials.get(p.material());
-            if (role == null || m == null)
-                return null;
-            out.add(new SpecPart() {
-                public String name() {
-                    return role.name();
-                }
-
-                public String form() {
-                    return p.kind();
-                }
-
-                public Material material() {
-                    return m;
-                }
-
-                public Optional<String> variant() {
-                    return role.variant(p).map(ModularType.Variant::name);
-                }
-
-                public Optional<Map<String, Float>> variantParams() {
-                    return role.variant(p).map(ModularType.Variant::params);
-                }
-
-                public float axis(String name) {
-                    return role.axis(p, name);
-                }
-
-                public float param(String name, float fallback) {
-                    return role.paramOf(p, name, fallback);
-                }
-
-                public float mass() {
-                    return ModularBake.mass(role, p, m);
-                }
-
-                public float volume() {
-                    return role.volume(p);
-                }
-
-                public Material slot(String name) {
-                    return ModularBake.slotMaterial(role, p, name, materials);
-                }
-            });
-        }
+        for (io.github.soundgoodizerfan.feedback.modular.schema.Placed p : placed)
+            out.add(p.spec(p.name(), materials));
         return out;
     }
 }

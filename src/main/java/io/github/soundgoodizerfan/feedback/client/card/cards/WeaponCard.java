@@ -14,9 +14,6 @@ import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularFaces;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import java.util.ArrayList;
@@ -29,6 +26,8 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 /**
  * The Weapon tab: one card per material, a sword of that material in the default build (the build the Engineering Table makes with no
  * blueprint). Four figures, each a {@link CardScale} against the swords of the vanilla anchors (wood, stone, iron, diamond) and the
@@ -38,7 +37,7 @@ import net.minecraft.world.item.ItemStack;
 public record WeaponCard(ResourceLocation id, Material material, ItemStack sword, float damage, float swing, float edge, float parry, int window)
         implements CardView {
 
-    private static final ResourceLocation BLADE = Feedback.id("blade");
+    private static final ResourceLocation BLADE = Feedback.id("blade"), HAFTED = Feedback.id("hafted_tool");
     private static final int WIDTH = 176, HEIGHT = 92, ROW = 18, TOP = 20, BAR_X = 22, BAR_W = 70;
     private static final int TITLE_COLOUR = 0xFF3F3F3F;
     private static final List<String> ANCHORS = List.of("oak", "stone", "iron", "diamond");
@@ -52,14 +51,16 @@ public record WeaponCard(ResourceLocation id, Material material, ItemStack sword
     }
 
     /** A sword of {@code material} in the default build, or empty when the material cannot be made into one. */
-    private static java.util.Optional<WeaponCard> of(ResourceLocation id, Material material, Map<ResourceLocation, ModularType> types,
+    private static java.util.Optional<WeaponCard> of(ResourceLocation id, Material material, GearData types,
                                                      Map<ResourceLocation, Material> materials) {
-        ModularType type = types.get(BLADE);
-        if (type == null)
+        if (!types.types().containsKey(HAFTED) || !types.parts().containsKey(BLADE))
             return java.util.Optional.empty();
         try {
-            return ToolDesigns.specimen(BLADE, id, types, materials)
-                    .map(d -> ModularFaces.toPlan(d, type))
+            // shortcut: a sword is the hafted type with a blade in its head socket, in the blade's own first shape.
+            return ToolDesigns.specimen(HAFTED, id, types, materials)
+                    .map(d -> d.with("head", List.of(new GearBuild.Fill(BLADE, types.parts().get(BLADE).variants().isEmpty() ? ""
+                            : types.parts().get(BLADE).variants().getFirst().name(),
+                            Map.of(types.parts().get(BLADE).materials().keySet().iterator().next(), id), "ingot", 1, Map.of(), 1f, 0))))
                     .flatMap(d -> ToolDesigns.build(d, types, materials))
                     .filter(s -> ModularStacks.figures(s) != null)
                     .map(s -> {
@@ -78,7 +79,7 @@ public record WeaponCard(ResourceLocation id, Material material, ItemStack sword
 
     /** One card per material that makes a sword; built once per material table, since each is a bake. */
     public static List<WeaponCard> cards(Map<ResourceLocation, Material> materials) {
-        var types = ModularTypes.known();
+        var types = GearData.known();
         if (allFor == materials && !all.isEmpty())
             return all;
         List<WeaponCard> out = new ArrayList<>();

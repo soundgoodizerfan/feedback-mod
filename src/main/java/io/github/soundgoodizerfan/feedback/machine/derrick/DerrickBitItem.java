@@ -2,11 +2,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.derrick;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.core.unit.Tu;
 import io.github.soundgoodizerfan.feedback.machine.column.PetrochemTuning;
 import java.util.List;
 
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
+
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
@@ -29,14 +31,14 @@ public class DerrickBitItem extends Item {
 
     /** The bit's hardness: its material's, or steel's if nothing is stamped. */
     public static float hardness(ItemStack bit) {
-        MadeOf made = bit.get(FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = bit.get(FModular.FILL.get());
         Material m = made == null ? null : MaterialTable.get().materials().get(made.material());
         return m == null ? PetrochemTuning.DERRICK_BIT_DEFAULT_HARDNESS : m.hardness().value();
     }
 
     /** The hottest the bit may run before it wears: its material's service temperature, or a default. */
     public static Tu serviceTemperature(ItemStack bit) {
-        MadeOf made = bit.get(FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = bit.get(FModular.FILL.get());
         Material m = made == null ? null : MaterialTable.get().materials().get(made.material());
         return new Tu(m == null ? PetrochemTuning.MAGMA_BIT_SERVICE_DEFAULT_TU
                 : m.thermal().serviceTemperature().map(t -> t.value()).orElse(PetrochemTuning.MAGMA_BIT_SERVICE_DEFAULT_TU));
@@ -48,7 +50,7 @@ public class DerrickBitItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        MadeOf made = stack.get(FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = stack.get(FModular.FILL.get());
         if (made != null)
             tooltip.add(Component.translatable("material." + made.material().getNamespace() + "." + made.material().getPath()));
         tooltip.add(Component.translatable("tooltip.feedback.derrick_bit", Math.round(hardness(stack)),

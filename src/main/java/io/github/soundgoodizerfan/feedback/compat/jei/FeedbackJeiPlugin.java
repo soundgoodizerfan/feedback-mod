@@ -178,7 +178,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         io.github.soundgoodizerfan.feedback.registry.FormItems.all().stream()
                 .filter(g -> g.form().equals("crystal_plate") && g.block() == null)
                 .forEach(g -> registration.registerSubtypeInterpreter(g.item().get(), cut));
-        registration.registerSubtypeInterpreter(FModular.HAFTED_TOOL.get(), component(FModular.DESIGN.get()));
+        registration.registerSubtypeInterpreter(FModular.HAFTED_TOOL.get(), component(FModular.BUILD.get()));
         registration.registerSubtypeInterpreter(FItems.TRACE_BOARD.get(), component(io.github.soundgoodizerfan.feedback.registry.FDataComponents.BOARD.get()));
         registration.registerSubtypeInterpreter(FItems.CIRCUIT.get(), component(io.github.soundgoodizerfan.feedback.registry.FDataComponents.CIRCUIT.get()));
         registration.registerSubtypeInterpreter(FModular.VACUUM_TUBE.get(), component(io.github.soundgoodizerfan.feedback.registry.FDataComponents.TUBE.get()));
@@ -886,39 +886,38 @@ public class FeedbackJeiPlugin implements IModPlugin {
             return;
         List<ItemStack> parts = FModular.PARTS.stream().map(p -> {
             ItemStack s = new ItemStack(p.get());
-            s.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get(),
-                    new io.github.soundgoodizerfan.feedback.process.MadeOf(stock.get().getKey(), "ingot", 1));
+            s.set(FModular.FILL.get(),
+                    io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill.stock(stock.get().getKey(), "ingot", 1));
             return s;
         }).toList();
         runtime.getIngredientManager().addIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK, parts);
         runtime.getIngredientManager().addIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK, slotParts(stock.get().getKey()));
     }
 
-    /** A composed part once per material of each slot after its first, so every slot material is findable in the ingredient list. */
+    /** A composed part once per material of each named material after its first, so every one is findable in the ingredient list. */
     private static List<ItemStack> slotParts(net.minecraft.resources.ResourceLocation main) {
         List<ItemStack> out = new java.util.ArrayList<>();
-        java.util.Set<String> seen = new java.util.HashSet<>();
-        for (io.github.soundgoodizerfan.feedback.modular.type.ModularType t : io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known().values())
-            for (io.github.soundgoodizerfan.feedback.modular.type.ModularType.Role r : t.roles().values()) {
-                if (r.part().isEmpty() || r.part().get().choices().isEmpty() || !seen.add(r.part().get().item().toString()))
-                    continue;
-                io.github.soundgoodizerfan.feedback.modular.type.ModularType.Shaping sh = r.part().get();
-                net.minecraft.world.item.Item item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(sh.item());
-                for (io.github.soundgoodizerfan.feedback.modular.type.ModularType.PartSlot slot : sh.choices()) {
-                    // a slot only some variants have is listed on the first of them
-                    String shape = slot.variants().isEmpty() ? "" : slot.variants().get(0);
-                    float cells = sh.variant(shape).map(io.github.soundgoodizerfan.feedback.modular.type.ModularType.Variant::cells).filter(c -> c > 0f).orElse(sh.cells());
-                    for (io.github.soundgoodizerfan.feedback.process.Material.Located l : io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns
-                            .slotMaterials(slot, sh, io.github.soundgoodizerfan.feedback.process.ClientMaterials.get())) {
-                        ItemStack s = new ItemStack(item);
-                        s.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get(),
-                                new io.github.soundgoodizerfan.feedback.process.MadeOf(main, "ingot", (int) Math.ceil(cells), shape, 0)
-                                        .withMeasures(io.github.soundgoodizerfan.feedback.process.Measures.NONE.withSlots(java.util.Map.of(slot.name(),
-                                                new io.github.soundgoodizerfan.feedback.process.Measures.Slot(l.id(), l.form())))));
-                        out.add(s);
-                    }
+        io.github.soundgoodizerfan.feedback.modular.schema.GearData.known().parts().forEach((id, part) -> {
+            if (part.materials().size() < 2 || !net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(id))
+                return;
+            net.minecraft.world.item.Item item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id);
+            List<String> names = List.copyOf(part.materials().keySet());
+            for (int i = 1; i < names.size(); i++) {
+                // a slot only some variants have is listed on the first of them
+                String shape = part.variants().isEmpty() ? "" : part.variants().get(0).name();
+                float cells = part.variants().stream().filter(v -> v.name().equals(shape)).map(v -> v.cells()).filter(c -> c > 0f).findFirst().orElse(part.cells());
+                for (io.github.soundgoodizerfan.feedback.process.Material.Located l : io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns
+                        .slotMaterials(part.materials().get(names.get(i)), io.github.soundgoodizerfan.feedback.process.ClientMaterials.get())) {
+                    ItemStack s = new ItemStack(item);
+                    java.util.Map<String, net.minecraft.resources.ResourceLocation> mats = new java.util.LinkedHashMap<>();
+                    mats.put(names.get(0), main);
+                    mats.put(names.get(i), l.id());
+                    s.set(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get(), new io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill(
+                            id, shape, mats, "ingot", (int) Math.ceil(cells), java.util.Map.of(), 1f, 0));
+                    out.add(s);
                 }
             }
+        });
         return out;
     }
 
@@ -929,16 +928,12 @@ public class FeedbackJeiPlugin implements IModPlugin {
 
             /** One tool card per pattern of each modular type and one part card per shape the Tool Table can make. */
     private static void registerModular(IRecipeRegistration registration) {
-        var types = io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known();
+        var types = io.github.soundgoodizerfan.feedback.modular.schema.GearData.known();
         List<PartBenchToolCard> tools = new ArrayList<>();
-        types.forEach((id, type) -> {
-            if (type.face())
-                return;
-            tools.add(new PartBenchToolCard(id));
-        });
+        types.types().forEach((id, type) -> tools.add(new PartBenchToolCard(id)));
         registration.addRecipes(PartBenchToolCategory.TYPE, tools);
-        registration.addRecipes(EngineeringCategory.TYPE, EngineeringCategory.generated(types));
-        registration.addRecipes(PartBenchPartCategory.TYPE, io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping.options(types));
+        registration.addRecipes(EngineeringCategory.TYPE, EngineeringCategory.generated(types.types()));
+        registration.addRecipes(PartBenchPartCategory.TYPE, io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping.options(types.types()));
     }
 
             }

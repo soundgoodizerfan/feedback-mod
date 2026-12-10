@@ -76,7 +76,7 @@ public final class DishProfile {
 
     /** Whether this stack is a dish. */
     public static boolean is(ItemStack stack) {
-        ModularDesign design = ModularStacks.design(stack);
+        ModularDesign design = DishBake.designOf(stack);
         ModularType type = design == null ? null : ModularTypes.known(design.type());
         return type != null && type.family() == ModularType.Family.DISH;
     }
@@ -103,7 +103,7 @@ public final class DishProfile {
             out.put(Fig.TOXIN, Math.max(baked.get(Fig.TOXIN), s.toxin()));
         }
         out.put(Fig.DISH_WARMTH, ItemHeat.get(stack, level).value());
-        composition(ModularStacks.design(stack), out);
+        composition(DishBake.designOf(stack), out);
         return ModularFigures.of(out, baked.step());
     }
 

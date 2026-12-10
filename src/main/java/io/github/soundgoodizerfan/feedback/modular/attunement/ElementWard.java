@@ -2,12 +2,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.attunement;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import java.util.Map;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialIngredient;
 
@@ -82,19 +85,18 @@ public final class ElementWard {
         float total = 0f;
         for (EquipmentSlot slot : ARMOUR) {
             ItemStack stack = wearer.getItemBySlot(slot);
-            ModularDesign design = ModularStacks.design(stack);
-            ModularDesign.Part plate = design == null ? null : design.part("P");
-            Material material = plate == null ? null : materials.get(plate.material());
+            GearBuild design = ModularStacks.build(stack);
+            GearBuild.Fill plate = design == null ? null : design.fill("plate");
+            Material material = plate == null ? null : materials.get(GearBake.main(plate, GearData.known()));
             if (material != null && AttunementField.isNull(material, element, materials))
                 total += ModularTuning.WARD_PER_PIECE;
         }
         // a worn jewel whose main part is null to the element wards at half a piece of armour: jewellery is no second set
         for (ItemStack jewel : GearKinds.jewels(wearer)) {
-            ModularDesign design = ModularStacks.design(jewel);
-            io.github.soundgoodizerfan.feedback.modular.type.ModularType type = design == null
-                    ? null : io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known(design.type());
-            ModularDesign.Part main = type == null ? null : design.part(type.primary());
-            Material material = main == null ? null : materials.get(main.material());
+            GearBuild design = ModularStacks.build(jewel);
+            GearType type = design == null ? null : GearData.known().types().get(design.type());
+            GearBuild.Fill main = type == null ? null : design.fill(type.primary());
+            Material material = main == null ? null : materials.get(GearBake.main(main, GearData.known()));
             if (material != null && AttunementField.isNull(material, element, materials))
                 total += ModularTuning.WARD_PER_PIECE / 2f;
         }

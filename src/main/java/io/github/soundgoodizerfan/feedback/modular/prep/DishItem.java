@@ -47,7 +47,7 @@ public class DishItem extends ModularItem implements io.github.soundgoodizerfan.
         // A dish rule's name (FoodNames#stamp, written on the server) replaces the structural one.
         if (stack.has(net.minecraft.core.component.DataComponents.ITEM_NAME))
             return super.getName(stack);
-        ModularDesign design = ModularStacks.design(stack);
+        ModularDesign design = DishBake.designOf(stack);
         ModularType type = design == null ? null : ModularTypes.known(design.type());
         if (type == null)
             return super.getName(stack);
@@ -86,7 +86,7 @@ public class DishItem extends ModularItem implements io.github.soundgoodizerfan.
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, context, tooltip, flag);
         // How the finish was poured; the spoilage and the live-organism lines are the food tooltip's.
-        ModularDesign design = ModularStacks.design(stack);
+        ModularDesign design = DishBake.designOf(stack);
         ModularType type = design == null ? null : ModularTypes.known(design.type());
         Part finish = type == null || type.afterRole() == null ? null : design.part(type.afterRole());
         if (finish != null)

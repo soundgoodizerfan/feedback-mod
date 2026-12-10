@@ -2,14 +2,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.process;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import java.util.Optional;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
 import io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.registry.FormItems;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -59,7 +62,7 @@ public record Impression(ItemStack pattern, boolean forming) {
     }
 
     public boolean isPart() {
-        return pattern.getItem() instanceof ModularPartItem && pattern.has(FDataComponents.MADE_OF.get());
+        return pattern.getItem() instanceof ModularPartItem && pattern.has(FModular.FILL.get());
     }
 
     private Optional<Material.Located> located() {
@@ -84,8 +87,8 @@ public record Impression(ItemStack pattern, boolean forming) {
     /** The melt the cavity takes, in mB: the stock a part is made of times its cells, or the plain form's own volume times how many a pour makes. */
     public int volume() {
         if (isPart()) {
-            MadeOf made = pattern.get(FDataComponents.MADE_OF.get());
-            return Math.max(1, made.cells()) * formMb(made.stock());
+            GearBuild.Fill made = pattern.get(FModular.FILL.get());
+            return Math.max(1, made.count()) * formMb(made.stock());
         }
         return count() * formMb(form());
     }
@@ -105,12 +108,13 @@ public record Impression(ItemStack pattern, boolean forming) {
         if (isPart()) {
             if (melt.kind().filter(k -> k == Material.Kind.METAL).isEmpty() || !melt.items(meltId).containsKey("ingot"))
                 return Optional.empty();
-            MadeOf made = pattern.get(FDataComponents.MADE_OF.get());
+            GearBuild.Fill made = pattern.get(FModular.FILL.get());
             if (!shapeAdmits(made.variant(), melt))
                 return Optional.empty();
             ItemStack out = new ItemStack(pattern.getItem(), 1);
-            out.set(FDataComponents.MADE_OF.get(), new MadeOf(meltId, made.stock(), made.cells(), made.variant(), 0,
-                    Measures.ofAxes(made.measures().axes())));
+            java.util.Map<String, ResourceLocation> cast = new java.util.HashMap<>();
+            made.materials().keySet().forEach(n -> cast.put(n, meltId));
+            out.set(FModular.FILL.get(), new GearBuild.Fill(made.part(), made.variant(), cast, made.form(), made.count(), made.axes(), 1f, 0));
             return Optional.of(out);
         }
         var item = melt.items(meltId).get(form());
@@ -119,11 +123,19 @@ public record Impression(ItemStack pattern, boolean forming) {
 
     /** Whether the shape this part pattern was made in takes the melt: a cloth shape's impression cannot be cast in metal, nor one with a slot the melt cannot fill. */
     private boolean shapeAdmits(String variant, Material melt) {
-        var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(pattern.getItem());
-        return ModularTypes.known().values().stream().flatMap(t -> t.roles().values().stream())
-                .flatMap(r -> r.part().stream()).filter(s -> s.item().equals(item))
-                .allMatch(s -> s.forVariant(variant).choices().stream().noneMatch(slot -> slot.required())
-                        && s.variant(variant.isEmpty() ? s.base() : variant).map(v -> MaterialNeeds.hasAll(melt, v.takes().traits())).orElse(true));
+        String item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(pattern.getItem()).toString();
+        for (GearPart part : GearData.known().parts().values()) {
+            if (!part.item().equals(item) && !part.item().equals(item.substring(item.indexOf(':') + 1)))
+                continue;
+            for (GearPart.Material m : part.materials().values()) {
+                if (!m.variants().isEmpty() && !m.variants().contains(variant))
+                    continue;
+                boolean kind = m.kinds().isEmpty() || melt.kind().filter(k -> m.kinds().contains(k.name().toLowerCase(java.util.Locale.ROOT))).isPresent();
+                if (!kind || !m.fixed().isEmpty() || !MaterialNeeds.hasAll(melt, m.needs()))
+                    return false;
+            }
+        }
+        return true;
     }
 
     public Impression forming(boolean f) {

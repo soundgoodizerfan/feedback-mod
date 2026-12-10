@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.type;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -67,15 +69,16 @@ public final class ModularMeasures {
     /** The lean-on-a-pair rows ({@code magic.pair.<element>}): a part an attunement acts on lists them, whatever its type declares, so what a material leans to is always on show. */
     public static final String PAIR = "magic.pair.";
 
-    /** Whether some attunement acts on {@code role} of {@code type}: the part can be enchanted. */
-    public static boolean attunable(ModularType type, String role) {
-        ModularType.Role r = type.roles().get(role);
-        return r != null && io.github.soundgoodizerfan.feedback.modular.attunement.Attunements.known().values().stream().anyMatch(e -> e.acts(r.name(), r.cls()));
+    /** Whether some attunement acts on {@code socket} of {@code type}: the part can be enchanted. */
+    public static boolean attunable(GearType type, String socket) {
+        // shortcut: the part class (working_face, housing, mount) is not on the socket; match by the socket name alone, until attunements key on words.
+        return type.sockets().containsKey(socket)
+                && io.github.soundgoodizerfan.feedback.modular.attunement.Attunements.known().values().stream().anyMatch(e -> e.acts(socket, ""));
     }
 
-    /** The pair rows for the picked part (every enchantable part of the type when {@code role} is null). */
-    private static List<String> pairs(ModularType type, String role) {
-        boolean any = role != null ? attunable(type, role) : type.roles().keySet().stream().anyMatch(k -> attunable(type, k));
+    /** The pair rows for the picked part (every enchantable part of the type when {@code socket} is null). */
+    private static List<String> pairs(GearType type, String socket) {
+        boolean any = socket != null ? attunable(type, socket) : type.sockets().keySet().stream().anyMatch(k -> attunable(type, k));
         return !any ? List.of() : java.util.Arrays.stream(io.github.soundgoodizerfan.feedback.modular.attunement.AttunementElement.values())
                 .map(e -> PAIR + e.getSerializedName()).toList();
     }
@@ -110,63 +113,76 @@ public final class ModularMeasures {
         return fig(id).isPresent() || USES.contains(id) || MACHINE_USES.contains(id) || id.startsWith(BLOCK) && id.length() > BLOCK.length() || id.startsWith(AXIS) && id.length() > AXIS.length();
     }
 
-    /** The measures of {@code type} as {@code design} builds it: a hafted plan's carry its faces' ({@link ModularFaces#measuresOf}), any other type's are its own. */
-    private static ModularType.Measures of(ModularType type, ModularDesign design) {
-        return type.family() == ModularType.Family.HAFTED ? ModularFaces.measuresOf(type, design) : type.measures();
+    /** The measures a type declares (its {@code carry.measures}); none for a type that declares none. */
+    public static ModularType.Measures of(GearType type) {
+        com.google.gson.JsonObject c = type.carried();
+        if (!c.has("measures"))
+            return ModularType.Measures.NONE;
+        return ModularType.Measures.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, c.get("measures")).result().orElse(ModularType.Measures.NONE);
+    }
+
+    /** The socket an addon's old role letter names: the type's {@code carry.letters}, else the letter as it stands. */
+    private static String socketOf(GearType type, String letter) {
+        com.google.gson.JsonObject letters = type.carried().has("letters") ? type.carried().getAsJsonObject("letters") : new com.google.gson.JsonObject();
+        return letters.has(letter) ? letters.get(letter).getAsString() : letter;
     }
 
     /** Whether the type states what matters. A type that does not shows everything it bakes. */
-    public static boolean declared(ModularType type) {
-        return type != null && !type.measures().show().isEmpty();
+    public static boolean declared(GearType type) {
+        return type != null && !of(type).show().isEmpty();
     }
 
     /**
-     * The ids the figure panel lists for {@code type} while part {@code role} is the one picked (null for none), in order: the part's
+     * The ids the figure panel lists for {@code type} while part {@code socket} is the one picked (null for none), in order: the part's
      * own measures first, then the rest of the type's. Empty when the type declares none.
      */
-    public static List<String> show(ModularType type, String role, ModularDesign design) {
+    public static List<String> show(GearType type, String socket, GearBuild build) {
         if (!declared(type))
             return List.of();
-        ModularType.Measures m = of(type, design);
+        ModularType.Measures m = of(type);
         Set<String> out = new LinkedHashSet<>();
-        if (role != null)
-            out.addAll(m.roles().getOrDefault(role, List.of()));
+        if (socket != null)
+            out.addAll(m.roles().getOrDefault(socket, List.of()));
         out.addAll(m.show());
         out.addAll(pairs(type, null));
-        out.addAll(added(type, design));
+        out.addAll(added(type, build));
         return List.copyOf(out);
     }
 
-    /** What the fitted addons and chosen variants of {@code design} add: each fitted addon's, then each held variant's, in part order. */
-    public static List<String> added(ModularType type, ModularDesign design) {
-        if (type == null || design == null)
+    /** What the fitted addons and chosen variants of {@code build} add: each fitted addon's, then each held variant's, in part order. */
+    public static List<String> added(GearType type, GearBuild build) {
+        if (type == null || build == null)
             return List.of();
-        ModularType.Measures m = of(type, design);
+        ModularType.Measures m = of(type);
         List<String> out = new ArrayList<>();
-        for (ModularDesign.Part p : design.parts()) {
-            out.addAll(m.addons().getOrDefault(p.role(), List.of()));
-            if (p.variant() != null && !p.variant().isEmpty())
-                out.addAll(m.variants().getOrDefault(p.variant(), List.of()));
-        }
+        for (Map.Entry<String, List<GearBuild.Fill>> e : build.sockets().entrySet())
+            for (GearBuild.Fill p : e.getValue()) {
+                m.addons().forEach((letter, ids) -> {
+                    if (socketOf(type, letter).equals(e.getKey()))
+                        out.addAll(ids);
+                });
+                if (p.variant() != null && !p.variant().isEmpty())
+                    out.addAll(m.variants().getOrDefault(p.variant(), List.of()));
+            }
         return out;
     }
 
     /**
-     * The ids the swatches of part {@code role} may be sorted by: the part's own, else the type's {@code sort}, else everything it shows.
+     * The ids the swatches of part {@code socket} may be sorted by: the part's own, else the type's {@code sort}, else everything it shows.
      * Never an axis: a part's measure is the same for every swatch of it, so sorting by one sorts nothing. Null when the type
      * declares none (every listed figure sorts).
      */
-    public static Set<String> sortKeys(ModularType type, String role, ModularDesign design) {
+    public static Set<String> sortKeys(GearType type, String socket, GearBuild build) {
         if (!declared(type))
             return null;
-        ModularType.Measures m = of(type, design);
-        Set<String> out = new LinkedHashSet<>(added(type, design));
-        List<String> own = role == null ? List.of() : m.roles().getOrDefault(role, List.of());
+        ModularType.Measures m = of(type);
+        Set<String> out = new LinkedHashSet<>(added(type, build));
+        List<String> own = socket == null ? List.of() : m.roles().getOrDefault(socket, List.of());
         if (!own.isEmpty())
             out.addAll(own);
         else
             out.addAll(m.sort().isEmpty() ? m.show() : m.sort());
-        out.addAll(pairs(type, role));
+        out.addAll(pairs(type, socket));
         out.removeIf(id -> id.startsWith(AXIS));
         return out;
     }
@@ -175,9 +191,9 @@ public final class ModularMeasures {
      * The figures to list for a build with {@code figures}: those the type names, in its order (with the picked part's first), that the
      * build has; every figure it has when the type names none, or none of the named is baked, so the list is never blank.
      */
-    public static List<Fig> figs(ModularType type, String role, ModularDesign design, ModularFigures figures) {
+    public static List<Fig> figs(GearType type, String socket, GearBuild build, ModularFigures figures) {
         List<Fig> out = new ArrayList<>();
-        for (String id : show(type, role, design))
+        for (String id : show(type, socket, build))
             fig(id).filter(f -> figures.get(f) != 0).ifPresent(out::add);
         if (out.isEmpty() && !hasUses(type))
             for (Fig f : Fig.values())
@@ -187,7 +203,7 @@ public final class ModularMeasures {
     }
 
     /** Whether the type names any measure that is not a figure: a type that lists only numbers is not given every figure as well. */
-    private static boolean hasUses(ModularType type) {
+    private static boolean hasUses(GearType type) {
         return show(type, null, null).stream().anyMatch(id -> fig(id).isEmpty());
     }
 
@@ -197,7 +213,7 @@ public final class ModularMeasures {
      */
     public static List<String> problems(Map<ResourceLocation, ModularType> types) {
         List<String> out = new ArrayList<>();
-        ModularType plan = types.get(ModularFaces.PLAN);
+        ModularType plan = types.get(io.github.soundgoodizerfan.feedback.Feedback.id("hafted_tool"));
         Set<String> faceVariants = new java.util.HashSet<>();
         for (ModularType f : types.values())
             if (f.face())

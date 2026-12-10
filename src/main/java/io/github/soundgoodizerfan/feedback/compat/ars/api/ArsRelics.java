@@ -21,7 +21,6 @@ import com.hollingsworth.arsnouveau.setup.registry.ItemsRegistry;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.type.Modular;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -33,6 +32,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.EntityHitResult;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
 
 /**
  * The Enchanter's Sword converted or crafted: a build with the blade relic is scribed at a Scribe's Table, and keeps the spell scribed on it (the {@code ars_nouveau:spell_caster} component rides
@@ -65,8 +67,8 @@ final class ArsRelics {
         if (event.hand != InteractionHand.MAIN_HAND || !(held.getItem() instanceof SpellBook || held.getItem() instanceof SpellParchment
                 || held.getItem() == ItemsRegistry.MANIPULATION_ESSENCE.asItem()))
             return;
-        ModularDesign design = table.getItem() instanceof Modular ? ModularStacks.design(table) : null;
-        if (design == null || design.parts().stream().noneMatch(part -> BLADE.equals(part.material())))
+        GearBuild design = table.getItem() instanceof Modular ? ModularStacks.build(table) : null;
+        if (design == null || design.fills().stream().noneMatch(part -> BLADE.equals(GearBake.main(part, GearData.known()))))
             return;
         if (!event.level.isClientSide) {
             if (!table.has(DataComponentRegistry.SPELL_CASTER))

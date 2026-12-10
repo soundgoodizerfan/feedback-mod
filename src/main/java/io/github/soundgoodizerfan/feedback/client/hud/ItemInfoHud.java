@@ -18,7 +18,6 @@ import io.github.soundgoodizerfan.feedback.item.MassProbeItem;
 import io.github.soundgoodizerfan.feedback.modular.bench.ForgeRhythm;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
 import io.github.soundgoodizerfan.feedback.process.Plating;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.registry.FWeapons;
@@ -48,6 +47,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 
 /**
  * What the instruments the player carries can read off the stack in each hand, top-left: heat,
@@ -140,10 +141,10 @@ public final class ItemInfoHud {
                 : stack.get(FDataComponents.TOOL_CONDITION.get());
         if (wear != null && Readout.exact(Quantity.CONDITION))
             list.add(Readout.conditionReading(wear));
-        MadeOf made = stack.get(FDataComponents.MADE_OF.get());
-        if (made != null && made.measures().work() != 1f && Readout.exact(Quantity.FIGURE))
+        GearBuild.Fill made = stack.get(FModular.FILL.get());
+        if (made != null && made.work() != 1f && Readout.exact(Quantity.FIGURE))
             list.add(Readout.reading(Quantity.FIGURE, "tooltip.feedback.part.worked",
-                    Readout.figure(Quantity.FIGURE, made.measures().work() * 100f)));
+                    Readout.figure(Quantity.FIGURE, made.work() * 100f)));
         list.addAll(FoodTooltip.readings(stack, player.level()));
         ModularFigures figures = ModularStacks.figures(stack);
         if (figures != null)

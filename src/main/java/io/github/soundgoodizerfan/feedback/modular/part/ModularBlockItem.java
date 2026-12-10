@@ -29,7 +29,7 @@ public class ModularBlockItem extends BlockItem implements Modular {
 
     /** Whether {@code stack} is a fine build: made from a quarter of the parts, a machine for finespace only. */
     public static boolean fine(ItemStack stack) {
-        var design = ModularStacks.design(stack);
+        var design = ModularStacks.build(stack);
         return design != null && design.fine();
     }
 

@@ -2,8 +2,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.trait;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 
@@ -28,11 +30,12 @@ public final class Flex implements ModularTrait {
 
     /** The share of a blow of {@code weapon} that bends past {@code defender}'s guard. */
     public static float through(LivingEntity defender, LivingEntity attacker, ItemStack weapon, Params params) {
-        ModularDesign design = ModularStacks.design(weapon);
-        var faces = design == null ? null : io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.faces(design);
-        if (faces == null || faces.isEmpty())
+        GearBuild design = ModularStacks.build(weapon);
+        var type = design == null ? null : GearData.known().types().get(design.type());
+        GearBuild.Fill face = type == null || type.heads().isEmpty() ? null : design.fill(type.heads().get(0));
+        if (face == null)
             return 0f;
-        Material metal = MaterialTable.get().materials().get(faces.get(0).material());
+        Material metal = MaterialTable.get().materials().get(GearBake.main(face, GearData.known()));
         float strength = metal == null ? 0f : io.github.soundgoodizerfan.feedback.modular.bake.ModularBake.strength(metal);
         float spring = Mth.clamp(strength / params.get("ref_yield", 20f), 0.25f, 1.25f);
         Vec3 to = attacker.position().subtract(defender.position()).multiply(1, 0, 1).normalize();

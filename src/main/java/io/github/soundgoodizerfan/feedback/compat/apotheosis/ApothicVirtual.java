@@ -10,9 +10,6 @@ import io.github.soundgoodizerfan.feedback.modular.attunement.Rites;
 import io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialIngredient;
 
@@ -21,6 +18,11 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
+import java.util.Map;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
 
 /**
  * Virtual enchantment levels from Apotheosis affixes and gems, as attunement effects on modular gear. Apotheosis grants those levels through
@@ -42,8 +44,9 @@ public final class ApothicVirtual {
         if (stack.isEmpty() || ASKING.get() || !ApothicCarry.loaded() || !carries(stack))
             return base;
         var server = ServerLifecycleHooks.getCurrentServer();
-        ModularDesign design = ModularStacks.design(stack);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
+        GearBuild build = ModularStacks.build(stack);
+        GearData data = GearData.known();
+        GearType type = build == null ? null : data.types().get(build.type());
         if (server == null || type == null)
             return base;
         ASKING.set(true);
@@ -60,19 +63,22 @@ public final class ApothicVirtual {
                 int bestScore = Integer.MIN_VALUE;
                 Attunements.Behaviour best = null;
                 Material bestMaterial = null;
-                for (ModularDesign.Part p : design.parts()) {
-                    ModularType.Role role = type.roles().get(p.role());
-                    Material m = MaterialIngredient.materialsNow().get(p.material());
-                    if (role == null || m == null)
-                        continue;
-                    Attunements.Behaviour b = effect.on(role.name(), role.cls(), mirrored);
-                    if (b == null || b.kind().isEmpty())
-                        continue;
-                    int score = -10 * b.flaw() + ("working_face".equals(role.cls()) ? 5 : 0);
-                    if (score > bestScore) {
-                        bestScore = score;
-                        best = b;
-                        bestMaterial = m;
+                for (Map.Entry<String, List<GearBuild.Fill>> socket : build.sockets().entrySet()) {
+                    // shortcut: the new sockets carry no attunement class; the wearing socket stands in for working_face, fix when sockets name one.
+                    String cls = socket.getKey().equals(type.wearing()) ? "working_face" : "";
+                    for (GearBuild.Fill p : socket.getValue()) {
+                        Material m = MaterialIngredient.materialsNow().get(GearBake.main(p, data));
+                        if (m == null)
+                            continue;
+                        Attunements.Behaviour b = effect.on(socket.getKey(), cls, mirrored);
+                        if (b == null || b.kind().isEmpty())
+                            continue;
+                        int score = -10 * b.flaw() + ("working_face".equals(cls) ? 5 : 0);
+                        if (score > bestScore) {
+                            bestScore = score;
+                            best = b;
+                            bestMaterial = m;
+                        }
                     }
                 }
                 if (best != null)

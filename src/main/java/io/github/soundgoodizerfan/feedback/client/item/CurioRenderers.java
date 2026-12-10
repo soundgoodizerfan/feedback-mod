@@ -323,6 +323,26 @@ public final class CurioRenderers {
 
         private static final String ROLES = "FHBAWRPCQXK";
 
+        /** The socket a pack piece's role letter stands for. */
+        private static String socket(String letter) {
+            return switch (letter) {
+                case "S" -> "shell";
+                case "T" -> "strap";
+                case "F" -> "pack_frame";
+                case "H" -> "holster";
+                case "B" -> "bottle_loops";
+                case "A" -> "bandolier";
+                case "W" -> "hip_belt";
+                case "R" -> "lashing";
+                case "P" -> "panel";
+                case "C" -> "pad";
+                case "Q" -> "buckle";
+                case "X" -> "fire_patch";
+                case "K" -> "lamp_bracket";
+                default -> letter;
+            };
+        }
+
         private static java.util.List<Piece> build(int slots, int mask, boolean roll) {
             float w = slots <= 9 ? 4 : slots >= 27 ? 8 : 6, h = slots <= 9 ? 4 : slots >= 27 ? 10 : 7, d = slots <= 9 ? 2 : slots >= 27 ? 4 : 3;
             float x = -w / 2, y = slots <= 9 ? 6 : slots >= 27 ? 0 : 3;
@@ -370,16 +390,16 @@ public final class CurioRenderers {
                 float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
             if (!(parent.getModel() instanceof HumanoidModel<?> m))
                 return;
-            var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(stack);
+            var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.build(stack);
             var figures = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.figures(stack);
             float slots = figures == null ? 18f : figures.get(io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig.SLOTS);
             int mask = 0;
             boolean roll = false;
             if (design != null) {
                 for (int i = 0; i < Packs.ROLES.length(); i++)
-                    if (design.part(String.valueOf(Packs.ROLES.charAt(i))) != null)
+                    if (design.fill(socket(String.valueOf(Packs.ROLES.charAt(i)))) != null)
                         mask |= 1 << i;
-                roll = design.part(io.github.soundgoodizerfan.feedback.modular.part.ModularBackpack.LASHING) != null
+                roll = design.fill("lashing") != null
                         && stack.getOrDefault(net.minecraft.core.component.DataComponents.CONTAINER,
                                 net.minecraft.world.item.component.ItemContainerContents.EMPTY).stream()
                                 .anyMatch(s -> s.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.part.ModularBed);
@@ -389,7 +409,7 @@ public final class CurioRenderers {
             final boolean fr = roll;
             var pieces = cache.computeIfAbsent(key, k -> build((int) slots, fm, fr));
             for (Piece p : pieces) {
-                var part = design == null ? null : design.part(p.role());
+                var part = design == null ? null : design.fill(socket(p.role()));
                 int rgb = part == null ? LEATHER : io.github.soundgoodizerfan.feedback.modular.type.MaterialColors.of(part);
                 if (p.role().equals("R"))
                     rgb = 0xB9A58A;
@@ -444,17 +464,17 @@ public final class CurioRenderers {
                 right = box(-3.3f, 7f, -2.3f, 4.6f, 3.3f, 4.6f);
                 left = box(-1.3f, 7f, -2.3f, 4.6f, 3.3f, 4.6f);
             }
-            var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(stack);
+            var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.build(stack);
             // The table in models/curio/worn.json draws the glove's own pieces, a pair for each arm; the boxes below are the fallback.
-            var type = design == null ? null : io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known(design.type());
+            var type = design == null ? null : io.github.soundgoodizerfan.feedback.modular.schema.GearData.known().types().get(design.type());
             if (type != null && CurioGeo.draws(design.type())) {
                 CurioGeo.render(design, type, slot.entity(), m, pose, buffer, light, partialTicks, true,
                         BladeSlide.of(slot.entity(), io.github.soundgoodizerfan.feedback.suit.SuitBlades.out(stack), ageInTicks));
                 return;
             }
-            var plate = design == null ? null : design.part(io.github.soundgoodizerfan.feedback.modular.item.ModularGlove.PLATE);
+            var plate = design == null ? null : design.fill("metacarpal");
             if (plate == null && design != null)
-                plate = design.part("B");
+                plate = design.fill("body");
             int rgb = plate == null ? LEATHER : io.github.soundgoodizerfan.feedback.modular.type.MaterialColors.of(plate);
             draw(right, m.rightArm, pose, buffer, light, rgb);
             draw(left, m.leftArm, pose, buffer, light, rgb);
@@ -473,8 +493,8 @@ public final class CurioRenderers {
                 return;
             if (box == null)
                 box = box(-3f, -3f, -5f, 6f, 3f, 1.5f);
-            var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(stack);
-            var face = design == null ? null : design.part(io.github.soundgoodizerfan.feedback.modular.item.ModularRespirator.FACE);
+            var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.build(stack);
+            var face = design == null ? null : design.fill("face_piece");
             int rgb = face == null ? LEATHER : io.github.soundgoodizerfan.feedback.modular.type.MaterialColors.of(face);
             draw(box, m.head, pose, buffer, light, rgb);
         }

@@ -2,14 +2,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.bake;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
 import net.minecraft.resources.ResourceLocation;
 
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.weapon.CasterTuning;
 
@@ -44,12 +44,12 @@ public record CasterSpec(float capacityMb, float danger, float critical, float b
     public static final String TANK = "tank", NOZZLE = "nozzle", RECEIVER = "receiver", VALVE = "valve", DRIVE = "drive", PILOT = "pilot";
 
     /** The spec of {@code design}, or empty if it lacks a tank, a nozzle, a receiver or a valve, or a metal is unknown or states no yield. */
-    public static Optional<CasterSpec> of(ModularDesign design, ModularType type, Map<ResourceLocation, Material> materials) {
+    public static Optional<CasterSpec> of(GearBuild design, GearType type, Map<ResourceLocation, Material> materials) {
         List<SpecPart> parts = SpecPart.of(design, type, materials);
         return parts == null ? Optional.empty() : of(parts);
     }
 
-    /** As {@link #of(ModularDesign, ModularType, Map)} for parts. */
+    /** As {@link #of(GearBuild, GearType, Map)} for parts. */
     public static Optional<CasterSpec> of(List<SpecPart> parts) {
         float capacity = 0, danger = 0, bore = 0, spread = 0, pumpPu = 0, stroke = 0, mass = 0;
         float pilotReach = 0, pilotBleed = 0, pilotService = Float.MAX_VALUE, tankR = 1f, valveR = 1f, nozzleR = 1f, service = Float.MAX_VALUE, melt = Float.MAX_VALUE;

@@ -2,6 +2,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.bake;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import net.minecraft.resources.ResourceLocation;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.weapon.CasterTuning;
 import io.github.soundgoodizerfan.feedback.weapon.GunTuning;
@@ -22,10 +28,6 @@ import io.github.soundgoodizerfan.feedback.modular.bench.Edge;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.trait.ModularTraits;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularFaces;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 
 import net.minecraft.ChatFormatting;
 import io.github.soundgoodizerfan.feedback.process.Material;
@@ -86,13 +88,13 @@ public final class ModularModifiers {
 
     /** Every modifier of {@code stack}; empty when it is not a modular item. */
     public static List<Modifier> of(ItemStack stack) {
-        ModularDesign design = ModularStacks.design(stack);
+        GearBuild design = ModularStacks.build(stack);
         ModularFigures f = ModularStacks.figures(stack);
         if (design == null || f == null)
             return List.of();
-        ModularType type = ModularTypes.known(design.type());
+        GearType type = GearData.known().types().get(design.type());
         List<Modifier> out = of(design, type, f);
-        if (type == null || type.family() != ModularType.Family.DISH)
+        if (type == null || !type.behaviour().equals("dish"))
             return out;
         out = new ArrayList<>(out);
         out.addAll(dishAdjectives(stack, f));
@@ -130,34 +132,32 @@ public final class ModularModifiers {
     }
 
     /** Adjectives, then the trait; the shape stays off an item (see below). {@code type} may be null (unknown to this pack). */
-    public static List<Modifier> of(ModularDesign design, @Nullable ModularType type, ModularFigures f) {
-        if (type != null)
-            type = ModularFaces.view(type, design);
+    public static List<Modifier> of(GearBuild design, @Nullable GearType type, ModularFigures f) {
         List<Modifier> out = new ArrayList<>(adjectives(design, type, f));
-        if (type == null || type.family() == ModularType.Family.DISH)
+        if (type == null || type.behaviour().equals("dish"))
             return out;
-        if (type.family() == ModularType.Family.ELECTRIC_GUN) {
+        if (design.type().getPath().equals("electric_gun")) {
             hazards(design, type, out);
             return out;
         }
         // A gun has a trait for every mechanism its parts show (spec 8.4), not one signature: all of them, each once.
-        if (type.family() == ModularType.Family.GUN) {
+        if (isGun(type)) {
             for (ModularTraits.Active a : ModularTraits.allOf(design, type))
                 trait(a.id(), a.params().values(), gunArgs(a.id(), a.params().values(), design, type)).ifPresent(out::add);
             return out;
         }
-        Optional<ModularType.Variant> variant = ModularTraits.traitVariant(design, type);
+        Optional<GearPart.Variant> variant = ModularTraits.traitVariant(design, type);
         if (variant.isEmpty()) {
-            ModularDesign.Part main = design.part(type.primary());
-            ModularType.Role role = type.roles().get(type.primary());
-            variant = main == null || role == null ? Optional.empty() : role.variant(main);
+            GearBuild.Fill main = design.fill(type.primary());
+            GearBake.View view = main == null ? null : GearBake.View.of(main, GearData.known());
+            variant = view == null ? Optional.empty() : view.variant();
         }
         if (variant.isPresent())
             // The shape is the part's name already (the item's name and its parts line), so a finished
             // item lists only the trait; the shape's description is read where the part is chosen.
             forVariant(type, variant.get()).stream().filter(m -> m.kind() != Kind.SHAPE).forEach(out::add);
         else
-            trait(type.trait(), type.traitParams()).ifPresent(out::add);
+            typeTrait(type).ifPresent(out::add);
         // The traits the bands of its axes grant (a long blade swings overhead), each once.
         for (ModularTraits.Active a : ModularTraits.bands(design, type))
             if (out.stream().noneMatch(m -> m.kind() == Kind.TRAIT && m.id().equals(a.id())))
@@ -165,8 +165,24 @@ public final class ModularModifiers {
         return out;
     }
 
+    /** A powder gun: the ranged type with neither a seat, a tank nor a piston. */
+    private static boolean isGun(GearType type) {
+        return type.behaviour().equals("ranged") && !type.sockets().containsKey("tank") && !type.sockets().containsKey("piston")
+                && !type.sockets().containsKey("seat");
+    }
+
+    /** The trait a type gives by itself ({@code carry.trait}, its numbers in {@code carry.trait_params}), if any. */
+    private static Optional<Modifier> typeTrait(GearType type) {
+        com.google.gson.JsonObject c = type.carried();
+        String id = c.has("trait") ? c.get("trait").getAsString() : "";
+        Map<String, Float> params = new java.util.HashMap<>();
+        if (c.has("trait_params"))
+            c.getAsJsonObject("trait_params").entrySet().forEach(e -> params.put(e.getKey(), e.getValue().getAsFloat()));
+        return trait(id, params);
+    }
+
     /** A pulse gun's ways of hurting its wielder, read from the build: heat with no governor, a cell over the receiver's band, firing wet, a core that locks hot. */
-    private static void hazards(ModularDesign design, ModularType type, List<Modifier> out) {
+    private static void hazards(GearBuild design, GearType type, List<Modifier> out) {
         var spec = io.github.soundgoodizerfan.feedback.modular.bake.ElectricGunSpec.of(design, type,
                 io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials());
         if (spec.isEmpty())
@@ -189,12 +205,12 @@ public final class ModularModifiers {
     }
 
     /** The trait a part made in {@code v} gives (its own, else {@code type}'s), then the shape's name. */
-    public static List<Modifier> forVariant(ModularType type, ModularType.Variant v) {
+    public static List<Modifier> forVariant(GearType type, GearPart.Variant v) {
         List<Modifier> out = new ArrayList<>();
-        if (v.trait().isEmpty())
-            trait(type.trait(), type.traitParams()).ifPresent(out::add);
+        if (v.features().isEmpty())
+            typeTrait(type).ifPresent(out::add);
         else
-            for (String id : v.trait().split(","))
+            for (String id : String.join(",", v.features()).split(","))
                 trait(id.trim(), v.params()).ifPresent(out::add);
         if (!v.name().isEmpty())
             out.add(new Modifier(Kind.SHAPE, v.name(), name(Kind.SHAPE, v.name()),
@@ -207,17 +223,8 @@ public final class ModularModifiers {
      * the part (the spear head shows the charge); for a variant, as {@link #forVariant}.
      */
     public static List<Modifier> forPart(PartBenchShaping.Option o) {
-        ModularType type = ModularTypes.known(o.type());
-        if (type == null)
-            return List.of();
-        if (o.variant().name().isEmpty() && !o.shaping().base().isEmpty())
-            return o.shaping().variant(o.shaping().base()).map(v -> forVariant(type, v)).orElse(List.of());
-        if (!o.variant().name().isEmpty() || !type.trait().isEmpty())
-            return forVariant(type, o.variant());
-        for (ModularType t : ModularTypes.known().values())
-            if (!t.trait().isEmpty() && t.roles().values().stream().anyMatch(r -> r.part().filter(s -> s.item().equals(o.shaping().item())).isPresent()))
-                return forVariant(t, o.variant());
-        return List.of();
+        GearType type = GearData.known().types().get(o.type());
+        return type == null ? List.of() : forVariant(type, o.variant());
     }
 
     /** The compact tooltip line: the names, comma separated, each in its kind's colour; null when none. */
@@ -239,7 +246,7 @@ public final class ModularModifiers {
 
     // --- adjectives -----------------------------------------------------------------------------
 
-    private static List<Modifier> adjectives(ModularDesign design, @Nullable ModularType type, ModularFigures f) {
+    private static List<Modifier> adjectives(GearBuild design, @Nullable GearType type, ModularFigures f) {
         List<Modifier> out = new ArrayList<>();
         if (type != null && isMelee(type)) {
             if (f.get(Fig.BALANCE) > ModularTooltip.HEAD_HEAVY)
@@ -260,9 +267,9 @@ public final class ModularModifiers {
                 out.add(adjective("blunt", null, n(Edge.BLUNT.bite()), n(Edge.BLUNT.chip())));
         }
         // A dish has no edge to be brittle or soft; its own adjectives (soggy, rich) come from its stack in of(ItemStack).
-        if (type != null && type.family() == ModularType.Family.DISH)
+        if (type != null && type.behaviour().equals("dish"))
             return out;
-        if (type != null && type.family() == ModularType.Family.CASTER) {
+        if (type != null && type.sockets().containsKey("nozzle")) {
             // A caster has no edge; what its figures can say is what keeps it from casting, or from casting what it is fed.
             if (f.get(Fig.CASTER_HEAD) < CasterTuning.MIN_PRESSURE)
                 out.add(adjective("feeble", Fig.CASTER_HEAD, n(CasterTuning.MIN_PRESSURE)));
@@ -276,7 +283,7 @@ public final class ModularModifiers {
                 out.add(adjective("corrodible", Fig.CASTER_RESIST, n(CasterTuning.CORRODIBLE_BELOW)));
             return out;
         }
-        if (type != null && type.family() == ModularType.Family.GUN) {
+        if (type != null && isGun(type)) {
             // A gun has no edge to be brittle or soft; what its figures can say is that its chamber is asked too much.
             if (f.get(Fig.OVERPRESSURE) > 1)
                 out.add(adjective("overstressed", Fig.OVERPRESSURE));
@@ -291,11 +298,8 @@ public final class ModularModifiers {
         return out;
     }
 
-    private static boolean isMelee(ModularType type) {
-        return switch (type.family()) {
-            case DIG, BLADE, HAMMER, HAFTED -> true;
-            default -> false;
-        };
+    private static boolean isMelee(GearType type) {
+        return type.behaviour().equals("swung");
     }
 
     private static Modifier adjective(String id, @Nullable Fig fig, Object... args) {
@@ -315,14 +319,17 @@ public final class ModularModifiers {
      * counterweight's mass, a belt's feed way), so the Blueprint Table shows what the build will do, not a fixed number; null for a
      * trait that states its own.
      */
-    private static @Nullable Object[] gunArgs(String id, Map<String, Float> v, ModularDesign design, ModularType type) {
+    private static @Nullable Object[] gunArgs(String id, Map<String, Float> v, GearBuild design, GearType type) {
         var materials = io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials();
+        GearData data = GearData.known();
+        // The material of the slot called name in the part of this form: forms are part ids, as the old kinds were.
         java.util.function.BiFunction<String, String, Material> slot = (form, name) -> {
-            for (ModularDesign.Part p : design.parts())
-                if (p.kind().equals(form)) {
-                    var role = type.roles().get(p.role());
-                    Material m = role == null ? null : ModularBake.slotMaterial(role, p, name, materials);
-                    return m != null ? m : materials.get(p.material());
+            for (GearBuild.Fill p : design.fills())
+                if (p.part().getPath().equals(form)) {
+                    GearPart gp = data.parts().get(p.part());
+                    ResourceLocation id2 = gp == null ? null : GearBake.material(gp, p, name);
+                    Material m = id2 == null ? null : materials.get(id2);
+                    return m != null ? m : materials.get(GearBake.main(p, data));
                 }
             return null;
         };
@@ -372,8 +379,8 @@ public final class ModularModifiers {
                 return new Object[]{n((1f - p(v, "kick_floor", 0.5f)) * thick * 100), n(p(v, "cycle_slow", 0.3f) * thick * 100)};
             }
             case "jacket_damping" -> {
-                ModularDesign.Part barrel = design.part(type.wearRole());
-                Material m = barrel == null ? null : ModularBake.slotMaterial(type.roles().get(barrel.role()), barrel, "jacket", materials);
+                GearBuild.Fill barrel = design.fill(type.wearing());
+                Material m = barrel == null ? null : ModularBake.slotMaterial(type.wearing(), barrel, "jacket", materials);
                 var d = m == null ? null : m.mechanical().damping().orElse(null);
                 return new Object[]{n(d == null ? 0 : (1f - d.coldSpread()) * 100)};
             }

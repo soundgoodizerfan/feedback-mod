@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.turbine;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.machine.column.PetrochemTuning;
 import io.github.soundgoodizerfan.feedback.core.rotation.RotationNode;
@@ -65,7 +66,7 @@ public class GasTurbineBlockEntity extends RotationNode implements HeatedTanks {
     }
 
     public boolean insertBlades(net.minecraft.world.item.ItemStack stack) {
-        if (!blades.isEmpty() || stack.isEmpty() || !stack.has(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get()))
+        if (!blades.isEmpty() || stack.isEmpty() || !stack.has(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get()))
             return false;
         blades = stack.split(1);
         setChanged();
@@ -93,7 +94,7 @@ public class GasTurbineBlockEntity extends RotationNode implements HeatedTanks {
 
     /** The blade material's service temperature: the hottest flame it takes without wearing. */
     private float bladeServiceTu() {
-        var made = blades.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get());
+        var made = blades.get(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get());
         Material m = made == null ? null : MaterialTable.get().materials().get(made.material());
         return m == null ? 0f : m.thermal().serviceTemperature().map(t -> t.value()).orElse(0f);
     }
@@ -132,7 +133,7 @@ public class GasTurbineBlockEntity extends RotationNode implements HeatedTanks {
         if (burning) {
             float service = bladeServiceTu();
             float derate = 1f - Math.min(1f, Math.max(0f, (flame - service) / Math.max(1f, service)));
-            var made = blades.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get());
+            var made = blades.get(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get());
             Material blade = made == null ? null : MaterialTable.get().materials().get(made.material());
             if (blade != null && hasBlades()) {
                 // Held against what the material takes at this speed and this heat; over it the blades wear.

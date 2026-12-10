@@ -98,9 +98,9 @@ public final class GunBludgeon {
 
     /** Bayonet Drill's blow: the bayonet part's own material hardness sets it, within bounds. */
     private static float bayonetDamage(ItemStack gun, GunFigures f) {
-        var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(gun);
-        var part = design == null ? null : design.part("a");
-        var mat = part == null ? null : io.github.soundgoodizerfan.feedback.process.ClientMaterials.known().get(part.material());
+        var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.build(gun);
+        var part = design == null ? null : design.fill("bayonet");
+        var mat = part == null ? null : io.github.soundgoodizerfan.feedback.process.ClientMaterials.known().get(io.github.soundgoodizerfan.feedback.modular.schema.GearBake.main(part, io.github.soundgoodizerfan.feedback.modular.schema.GearData.known()));
         float hard = mat == null ? 1f : mat.hardness().value();
         // Edge on the bayonet: a keener point cuts deeper, a padded one (the mirror) does less.
         float keen = 1f + GunFuTuning.BAYONET_EDGE_PER_LEVEL * (io.github.soundgoodizerfan.feedback.modular.attunement.TideKinds.level(gun, "bayonet_edge")

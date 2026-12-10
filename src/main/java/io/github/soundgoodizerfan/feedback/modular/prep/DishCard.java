@@ -66,7 +66,7 @@ public record DishCard(ResourceLocation type, List<Slot> slots, Map<String, Floa
      * the cuisine it leans to. Null when the stack is no dish or has no food part.
      */
     public static DishCard from(net.minecraft.world.item.ItemStack dish, Level level, String title) {
-        ModularDesign design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(dish);
+        ModularDesign design = DishBake.designOf(dish);
         ModularType type = design == null ? null : ModularTypes.known(design.type());
         ModularFigures figures = DishProfile.read(dish, level);
         if (type == null || figures == null || !DishProfile.is(dish))

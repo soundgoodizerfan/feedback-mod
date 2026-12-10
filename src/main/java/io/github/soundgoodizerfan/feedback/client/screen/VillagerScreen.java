@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.net.VillagerActionPayload;
 import io.github.soundgoodizerfan.feedback.village.Order;
 import io.github.soundgoodizerfan.feedback.village.CommissionJudge;
@@ -348,12 +347,11 @@ public class VillagerScreen extends SkinnedScreen<VillagerMenu> {
 
     /** "blade: bronze" or "blade: any metal": the part by the type's own name for it, then the material or its class. */
     private static Component ask(OrderView o, Order.Ask a) {
-        var type = ModularTypes.known(o.type());
-        var role = type == null ? null : type.roles().get(a.role());
+        var role = a.role();
         Component what = a.material() != null
                 ? Component.translatable("material." + a.material().getNamespace() + "." + a.material().getPath())
                 : Component.translatable("village.feedback.ask.class", Component.translatable("feedback.jei.kind." + a.kind().name().toLowerCase(Locale.ROOT)).getString().toLowerCase(Locale.ROOT));
-        return Component.translatable("village.feedback.ask", role == null ? a.role() : role.name(), what);
+        return Component.translatable("village.feedback.ask", role, what);
     }
 
     private static final int BAR_W = 28;
@@ -387,10 +385,9 @@ public class VillagerScreen extends SkinnedScreen<VillagerMenu> {
             var o = order < v.orders().size() ? v.orders().get(order) : null;
             int i = v.fig() - Fig.values().length;
             if (o != null && i < o.asks().size()) {
-                var type = ModularTypes.known(o.type());
-                var role = type == null ? null : type.roles().get(o.asks().get(i).role());
+                var role = o.asks().get(i).role();
                 said = Component.empty().append(said).append(" ").append(Component.translatable("village.feedback.complaint.part",
-                        role == null ? o.asks().get(i).role() : role.name()));
+                        role));
             }
         } else if (v.fig() >= 0) {
             Fig f = Fig.values()[v.fig()];

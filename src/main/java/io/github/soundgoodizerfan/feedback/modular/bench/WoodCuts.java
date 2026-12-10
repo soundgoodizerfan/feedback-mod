@@ -108,13 +108,16 @@ public final class WoodCuts {
      * thinner blade wastes less wood and bends more; 0 for a saw that has no blade or no thickness.
      */
     public static int kerfShavings(ItemStack saw, ItemStack in, int inputs, Level level) {
-        var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(saw);
-        var type = design == null ? null : io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known(design.type());
-        var part = design == null ? null : design.part("B");
-        var role = type == null ? null : type.roles().get("B");
-        if (part == null || role == null)
+        var build = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.build(saw);
+        if (build == null)
             return 0;
-        return Math.round(role.axis(part, "thickness") * io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.SAW_SHAVINGS_PER_KERF * inputs);
+        var data = io.github.soundgoodizerfan.feedback.modular.schema.GearData.on(level);
+        for (var fill : build.fills()) {
+            var view = io.github.soundgoodizerfan.feedback.modular.schema.GearBake.View.of(fill, data);
+            if (view != null && view.axes().containsKey("thickness"))
+                return Math.round(view.axis("thickness") * io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.SAW_SHAVINGS_PER_KERF * inputs);
+        }
+        return 0;
     }
 
     /** The shavings of the wood {@code in} is: its own species' if it is a timber material, else the generic wood's. */

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.core.thermal;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.core.unit.Tu;
 import io.github.soundgoodizerfan.feedback.core.unit.TuRate;
@@ -100,7 +101,7 @@ public final class ItemHeat {
 
     private static void stamp(ItemStack stack, Tu tu, Level level) {
         // A two-metal join is worked by the swing, so it hears where the stack was before this stamp.
-        if (!level.isClientSide && stack.has(io.github.soundgoodizerfan.feedback.registry.FModular.DESIGN.get()))
+        if (!level.isClientSide && stack.has(io.github.soundgoodizerfan.feedback.registry.FModular.BUILD.get()))
             io.github.soundgoodizerfan.feedback.modular.item.BondStrain.heated(stack,
                     stack.has(FDataComponents.TEMPERATURE.get()) ? get(stack, level).value() : AmbientTable.at(level).value(), tu.value());
         if (tu.value() <= ThermalTuning.WARM_TU.value()) {

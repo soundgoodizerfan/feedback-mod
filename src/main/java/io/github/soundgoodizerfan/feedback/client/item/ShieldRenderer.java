@@ -6,10 +6,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import io.github.soundgoodizerfan.feedback.modular.type.MaterialColors;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.ShieldModel;
@@ -28,6 +25,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearAxis;
 
 /**
  * A modular shield drawn on vanilla's shield model: the plate and handle are vanilla's own cubes (stretched to the face
@@ -56,7 +57,7 @@ public final class ShieldRenderer extends BlockEntityWithoutLevelRenderer {
     }
 
     /** Vanilla's plate is 12 by 22; a face variant gives it its outline and the face's {@code face_size} axis scales it. */
-    private static float[] size(ModularDesign design, ModularDesign.Part face) {
+    private static float[] size(GearBuild design, GearBuild.Fill face) {
         if (face == null)
             return new float[]{1f, 1f};
         float[] shape = switch (face.variant()) {
@@ -65,10 +66,9 @@ public final class ShieldRenderer extends BlockEntityWithoutLevelRenderer {
             case "rectangular" -> new float[]{0.95f, 1.2f};
             default -> new float[]{1f, 1f};
         };
-        ModularType type = ModularTypes.known(design.type());
-        ModularType.Role role = type == null ? null : type.roles().get("F");
-        ModularType.Axis axis = role == null ? null : role.axes().get("face_size");
-        float scale = axis == null ? 1f : Math.max(0.6f, Math.min(1.6f, axis.clamp(face.axis("face_size", axis.def())) / axis.def()));
+        var view = GearBake.View.of(face, GearData.known());
+        GearAxis axis = view == null ? null : view.axes().get("face_size");
+        float scale = axis == null ? 1f : Math.max(0.6f, Math.min(1.6f, axis.clamp(view.axis("face_size")) / axis.def()));
         return new float[]{shape[0] * scale, shape[1] * scale};
     }
 
@@ -90,9 +90,9 @@ public final class ShieldRenderer extends BlockEntityWithoutLevelRenderer {
                              int light, int overlay) {
         if (model == null)
             model = new ShieldModel(Minecraft.getInstance().getEntityModels().bakeLayer(ModelLayers.SHIELD));
-        ModularDesign design = ModularStacks.design(stack);
-        ModularDesign.Part face = design == null ? null : design.part("F"), rim = design == null ? null : design.part("R"),
-                grip = design == null ? null : design.part("G");
+        GearBuild design = ModularStacks.build(stack);
+        GearBuild.Fill face = design == null ? null : design.fill("face"), rim = design == null ? null : design.fill("rim"),
+                grip = design == null ? null : design.fill("grip");
         int faceColour = face == null ? 0xFFFFFFFF : 0xFF000000 | MaterialColors.of(face);
         int rimColour = rim == null ? faceColour : 0xFF000000 | MaterialColors.of(rim);
         int gripColour = grip == null ? faceColour : 0xFF000000 | MaterialColors.of(grip);

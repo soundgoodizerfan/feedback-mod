@@ -3,7 +3,7 @@
 package io.github.soundgoodizerfan.feedback.modular.trait;
 
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.entity.PlantedShield;
 
 import net.minecraft.world.InteractionHand;
@@ -40,11 +40,11 @@ public final class Plant implements ModularTrait {
     }
 
     private static boolean tall(ItemStack shield, Params params) {
-        ModularDesign design = ModularStacks.design(shield);
+        GearBuild design = ModularStacks.build(shield);
         if (design == null)
             return false;
-        for (ModularDesign.Part p : design.parts())
-            if (p.measures().axes().containsKey("face_size"))
+        for (GearBuild.Fill p : design.fills())
+            if (p.axes().containsKey("face_size"))
                 return p.axis("face_size", 0f) >= params.get("min_size", 0f);
         return false;
     }

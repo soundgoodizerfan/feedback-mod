@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.part;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -11,7 +12,6 @@ import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
 
 import net.minecraft.core.component.DataComponents;
@@ -42,7 +42,7 @@ public final class Quiver {
     }
 
     public static boolean is(ItemStack stack) {
-        ModularDesign d = ModularStacks.design(stack);
+        GearBuild d = ModularStacks.build(stack);
         return d != null && d.type().equals(FModular.curio("quiver").builtInRegistryHolder().key().location());
     }
 

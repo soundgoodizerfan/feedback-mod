@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.trait;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularBake;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.weapon.GunCondition;
@@ -28,13 +28,13 @@ public class GunJacket implements ModularTrait {
 
     @Override
     public GunFigures gunAimed(Player shooter, ItemStack gun, GunFigures f, Params p) {
-        ModularDesign design = ModularStacks.design(gun);
-        var type = design == null ? null : ModularTypes.known(design.type());
+        GearBuild design = ModularStacks.build(gun);
+        var type = design == null ? null : GearData.known().types().get(design.type());
         if (type == null)
             return f;
-        ModularDesign.Part barrel = design.part(type.wearRole());
-        Material jacket = barrel == null ? null
-                : ModularBake.slotMaterial(type.roles().get(barrel.role()), barrel, "jacket", ClientMaterials.on(shooter.level()));
+        GearBuild.Fill barrel = design.fill(type.wearing());
+        var jacketId = barrel == null ? null : barrel.materials().get("jacket");
+        Material jacket = jacketId == null ? null : ClientMaterials.on(shooter.level()).get(jacketId);
         Material.Mechanical.Damping d = jacket == null ? null : jacket.mechanical().damping().orElse(null);
         if (d == null)
             return f;

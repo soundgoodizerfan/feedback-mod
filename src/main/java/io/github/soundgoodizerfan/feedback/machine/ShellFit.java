@@ -7,7 +7,7 @@ import org.jetbrains.annotations.Nullable;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.item.BondStrain;
 import io.github.soundgoodizerfan.feedback.modular.item.ShrinkFits;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.process.HeatCycle;
 import io.github.soundgoodizerfan.feedback.process.ShrinkFit;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
@@ -30,7 +30,7 @@ public final class ShellFit {
     private float last = Float.NaN;
 
     /** What the pressure lines are multiplied by with the shell at {@code tu}. */
-    public float lines(@Nullable ModularDesign design, float tu) {
+    public float lines(@Nullable GearBuild design, float tu) {
         return 1f + ModularTuning.SHRINK_LINES_GAIN * ShrinkFits.grip(fit, design, tu);
     }
 
@@ -38,7 +38,7 @@ public final class ShellFit {
      * The condition the shell loses over this second: a loose hoop under pressure (a share {@code load} of the danger line), and
      * its bonded parts worked by a temperature swing.
      */
-    public float work(@Nullable ModularDesign design, float tu, float load) {
+    public float work(@Nullable GearBuild design, float tu, float load) {
         float lost = 0f;
         if (load > ModularTuning.SHRINK_LOOSE_LOAD)
             lost += ModularTuning.SHRINK_LOOSE_WEAR_PER_SECOND * ShrinkFits.looseness(fit, design, tu) * load;

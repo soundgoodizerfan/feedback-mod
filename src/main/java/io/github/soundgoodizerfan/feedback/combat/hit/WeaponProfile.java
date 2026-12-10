@@ -8,9 +8,10 @@ import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularGlove;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularFaces;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearHead;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.weapon.GunFigures;
 import io.github.soundgoodizerfan.feedback.weapon.GunItem;
 
@@ -42,13 +43,43 @@ public record WeaponProfile(float burst, float tempo, float precision, float ste
             return bare(CombatGear.platedGlove(who));
         if (hand.getItem() instanceof GunItem)
             return NONE;
-        var design = ModularStacks.design(hand);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
-        boolean strikes = type != null && switch (io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.combat(design, type)) {
-            case BLADE, HAMMER, DIG -> true;
-            default -> false;
-        };
+        var design = ModularStacks.build(hand);
+        String family = design == null ? null : combat(design, GearData.known());
+        boolean strikes = family != null && (family.equals("blade") || family.equals("hammer") || family.equals("dig"));
         return strikes ? of(hand) : NONE;
+    }
+
+    /**
+     * The family a swing of {@code d} is judged as: the front live head's ({@code blade}, {@code hammer}, {@code dig}) on a hafted tool, else
+     * the behaviour ({@code staff}, {@code shield}, {@code bow}...); null when the type is unknown.
+     */
+    public static String combat(GearBuild d, GearData data) {
+        GearType type = data.types().get(d.type());
+        if (type == null)
+            return null;
+        if (type.heads().isEmpty())
+            return type.behaviour();
+        for (GearHead h : GearHead.of(d, data))
+            if (!h.spent())
+                return h.family();
+        return "dig";
+    }
+
+    /** As {@link #combat}, for a stack; null if it is not a modular item. */
+    public static String combat(ItemStack stack) {
+        GearBuild d = ModularStacks.build(stack);
+        return d == null ? null : combat(d, GearData.known());
+    }
+
+    /** What a fight handles the build as: {@link #combat}, except that a dig head that strips (an axe) swings and parries as a blade. */
+    public static String shape(GearBuild d, GearData data) {
+        String family = combat(d, data);
+        return "dig".equals(family) && GearHead.of(d, data).stream().anyMatch(h -> !h.spent() && h.actions().contains("strip")) ? "blade" : family;
+    }
+
+    public static String shape(ItemStack stack) {
+        GearBuild d = ModularStacks.build(stack);
+        return d == null ? null : shape(d, GearData.known());
     }
 
     /** The profile of what {@code who} strikes or shoots with: the main hand, or the bare hand and its worn plated glove. */
@@ -71,14 +102,13 @@ public record WeaponProfile(float burst, float tempo, float precision, float ste
         GunFigures gun = stack.getItem() instanceof GunItem ? GunItem.figures(stack) : null;
         if (gun != null)
             return gun(gun);
-        var design = ModularStacks.design(stack);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
-        if (type == null)
+        var design = ModularStacks.build(stack);
+        String family = design == null ? null : combat(design, GearData.known());
+        if (family == null)
             return NONE;
-        type = ModularFaces.view(type, design); // a hafted plan fights as its front face
-        return switch (type.family()) {
-            case BOW, CROSSBOW -> bow(f);
-            case BLADE, HAMMER, DIG -> melee(f);
+        return switch (family) {
+            case "bow", "crossbow" -> bow(f);
+            case "blade", "hammer", "dig" -> melee(f);
             default -> NONE;
         };
     }

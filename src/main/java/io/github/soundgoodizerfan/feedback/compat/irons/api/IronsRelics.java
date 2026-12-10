@@ -7,7 +7,6 @@ import java.util.Map;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.trait.GrantPerks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.Material.Perk;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
@@ -26,6 +25,9 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
 
 /**
  * Iron's Spells relic builds act through Iron's own code: a part whose material carries a spell perk gives the stack Iron's spell container
@@ -60,11 +62,12 @@ public final class IronsRelics {
     }
 
     /** A build holding a spell part gets that spell if its stack has no container yet. A found item's own container stays. */
-    public static void imbue(ItemStack stack, ModularDesign design) {
+    public static void imbue(ItemStack stack, GearBuild build) {
         if (ISpellContainer.isSpellContainer(stack))
             return;
-        for (ModularDesign.Part part : design.parts()) {
-            Material m = MaterialTable.get().materials().get(part.material());
+        GearData data = GearData.known();
+        for (GearBuild.Fill part : build.fills()) {
+            Material m = MaterialTable.get().materials().get(GearBake.main(part, data));
             if (m == null)
                 continue;
             for (var e : SPELLS.entrySet()) {

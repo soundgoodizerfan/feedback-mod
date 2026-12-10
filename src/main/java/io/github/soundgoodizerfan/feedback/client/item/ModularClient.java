@@ -6,10 +6,7 @@ import java.util.List;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.type.MaterialColors;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.client.combat.ChargeClient;
 
@@ -18,6 +15,11 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearHead;
 
 /** Tints each layer of a modular item by the material of the part it draws (layer n is the type's nth role), and a shaped part by its own. */
 @EventBusSubscriber(modid = Feedback.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
@@ -30,8 +32,7 @@ public final class ModularClient {
     public static void registerColors(RegisterColorHandlersEvent.Item event) {
         event.register(ModularClient::tint, FModular.items().toArray(net.minecraft.world.item.Item[]::new));
         event.register((stack, layer) -> {
-            io.github.soundgoodizerfan.feedback.process.MadeOf made =
-                    stack.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get());
+            GearBuild.Fill made = stack.get(FModular.FILL.get());
             return made == null || layer != 0 ? 0xFFFFFFFF : 0xFF000000 | MaterialColors.of(made);
         }, FModular.PARTS.stream().map(p -> (net.minecraft.world.item.Item) p.get()).toArray(net.minecraft.world.item.Item[]::new));
     }
@@ -77,9 +78,9 @@ public final class ModularClient {
             // 1 once the type's second role is fitted (the antenna's loading coil), so a model can draw that layer only then.
             FModular.items().forEach(item -> net.minecraft.client.renderer.item.ItemProperties.register(
                     item, Feedback.id("fitted"), (stack, level, entity, seed) -> {
-                        ModularDesign d = ModularStacks.design(stack);
-                        ModularType t = d == null ? null : ModularTypes.known(d.type());
-                        return t != null && t.order().size() > 1 && d.part(t.order().get(1)) != null ? 1f : 0f;
+                        GearBuild d = ModularStacks.build(stack);
+                        GearType t = d == null ? null : GearData.known().types().get(d.type());
+                        return t != null && order(t).size() > 1 && d.fill(order(t).get(1)) != null ? 1f : 0f;
                     }));
             // A shaped part's icon follows its variant too (the bedroll and the flat mattress, the bedstead and the cot).
             FModular.PARTS.forEach(part -> net.minecraft.client.renderer.item.ItemProperties.register(
@@ -120,33 +121,42 @@ public final class ModularClient {
                         .contains(net.minecraft.world.item.Items.FIREWORK_ROCKET) ? 1f : 0f);
     }
 
+    /** The head kinds in the order the item model's {@code feedback:face} overrides list them: the property is 1 plus a kind's place here. */
+    private static final List<String> HEAD_KINDS = List.of("pickaxe_head", "axe_head", "shovel_head", "hoe_head", "hammer_head", "sickle_head",
+            "blade", "file_head", "driver_bit", "drill_tip", "pry_head");
+
     private static float face(ItemStack stack) {
-        ModularDesign design = ModularStacks.design(stack);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
-        if (type == null || type.family() != ModularType.Family.HAFTED)
+        GearBuild build = ModularStacks.build(stack);
+        if (build == null)
             return 0;
-        for (ModularDesign.Part part : io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.faces(design))
-            if (!io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.spent(part))
-                return 1 + io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.KINDS.indexOf(
-                        io.github.soundgoodizerfan.feedback.modular.type.ModularHeads.kindOf(part, type.roles().get(part.role())));
+        for (GearHead head : GearHead.of(build, GearData.known()))
+            if (!head.spent())
+                return 1 + HEAD_KINDS.indexOf(head.kind());
         return 0;
     }
 
-    /** One plus the place of a part stack's variant among the variants of the role whose part item it is; 0 for the base or none. */
+    /** The sockets of {@code type} in order. */
+    private static List<String> order(GearType type) {
+        return List.copyOf(type.sockets().keySet());
+    }
+
+    /** The sprite layer a socket draws on; 9 for none. */
+    private static int layer(GearType.Socket socket) {
+        var carry = socket.carry().filter(com.google.gson.JsonElement::isJsonObject).map(com.google.gson.JsonElement::getAsJsonObject);
+        return carry.isPresent() && carry.get().has("layer") ? carry.get().get("layer").getAsInt() : 9;
+    }
+
+    /** One plus the place of a part stack's variant among the variants of its part; 0 for the base or none. */
     private static float partVariant(ItemStack stack) {
-        var made = stack.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get());
+        var made = stack.get(FModular.FILL.get());
         if (made == null || made.variant().isEmpty())
             return 0;
-        var id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());
-        for (ModularType type : ModularTypes.known().values())
-            for (ModularType.Role role : type.roles().values()) {
-                var shaping = role.part().orElse(null);
-                if (shaping == null || !shaping.item().equals(id))
-                    continue;
-                for (int i = 0; i < shaping.variants().size(); i++)
-                    if (shaping.variants().get(i).name().equals(made.variant()))
-                        return i + 1;
-            }
+        GearPart part = GearData.known().parts().get(made.part());
+        if (part == null)
+            return 0;
+        for (int i = 0; i < part.variants().size(); i++)
+            if (part.variants().get(i).name().equals(made.variant()))
+                return i + 1;
         return 0;
     }
 
@@ -155,19 +165,16 @@ public final class ModularClient {
     }
 
     private static float variant(ItemStack stack, int layer) {
-        ModularDesign design = stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.type.Modular
-                ? ModularStacks.design(stack) : null;
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
-        if (type == null || layer >= type.order().size())
+        GearBuild design = stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.type.Modular
+                ? ModularStacks.build(stack) : null;
+        GearType type = design == null ? null : GearData.known().types().get(design.type());
+        if (type == null || layer >= order(type).size())
             return 0;
-        String role = type.order().get(layer);
-        ModularDesign.Part part = design.part(role);
+        GearBuild.Fill part = design.fill(order(type).get(layer));
         if (part == null || part.variant().isEmpty())
             return 0;
-        List<ModularType.Variant> variants = type.family() == ModularType.Family.HAFTED
-                ? io.github.soundgoodizerfan.feedback.modular.type.ModularHeads.of(io.github.soundgoodizerfan.feedback.modular.type.ModularHeads.kindOf(part, type.roles().get(role)))
-                        .map(h -> h.shaping().variants()).orElse(List.of())
-                : type.roles().get(role).part().map(ModularType.Shaping::variants).orElse(List.of());
+        GearPart shape = GearData.known().parts().get(part.part());
+        List<GearPart.Variant> variants = shape == null ? List.of() : shape.variants();
         for (int i = 0; i < variants.size(); i++)
             if (variants.get(i).name().equals(part.variant()))
                 return i + 1;
@@ -175,19 +182,19 @@ public final class ModularClient {
     }
 
     private static int tint(ItemStack stack, int layer) {
-        ModularDesign design = stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.type.Modular
-                ? ModularStacks.design(stack) : null; // a blueprint carries a design and is paper, not parts
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
+        GearBuild design = stack.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.type.Modular
+                ? ModularStacks.build(stack) : null; // a blueprint carries a build and is paper, not parts
+        GearType type = design == null ? null : GearData.known().types().get(design.type());
         if (type == null)
             return 0xFFFFFFFF;
-        List<String> order = type.order();
+        List<String> order = order(type);
         // An optional layer of a type that hides absent parts (a book with no clasp) is not seen at all.
-        if (type.hideAbsent() && layer < order.size() && design.part(order.get(layer)) == null)
+        if (type.carried().has("hide_absent") && layer < order.size() && design.fill(order.get(layer)) == null)
             return 0x00FFFFFF;
-        // A role with no sprite layer (layer 9) is not drawn, so a layer past the drawn roles (a nocked arrow) stays untinted.
-        // A hafted tool's model (HaftedModel) tints by the role's place in the order, and its binding, tip, edge guard and spring have no layer number, so they are tinted all the same.
-        boolean drawn = type.family() == ModularType.Family.HAFTED || (layer < order.size() && type.roles().get(order.get(layer)).layer() < 9);
-        ModularDesign.Part part = layer < order.size() && drawn ? design.part(order.get(layer)) : null;
+        // A socket with no sprite layer (layer 9) is not drawn, so a layer past the drawn sockets (a nocked arrow) stays untinted.
+        // A hafted tool's model (HaftedModel) tints by the socket's place in the order, and its binding, tip, edge guard and spring have no layer number, so they are tinted all the same.
+        boolean drawn = !type.heads().isEmpty() || (layer < order.size() && layer(type.sockets().get(order.get(layer))) < 9);
+        GearBuild.Fill part = layer < order.size() && drawn ? design.fill(order.get(layer)) : null;
         return part == null ? 0xFFFFFFFF : 0xFF000000 | MaterialColors.of(part);
     }
 }
