@@ -1,6 +1,6 @@
 # Trace Board
 
-A flat ceramic or polymer sheet with traces on it, the raw stuff of a circuit. The [Component Tester](Instruments.md#component-tester) reads it, and mounting parts on it makes a [Basic Electronic Circuit](Basic_Electronic_Circuit.md), which reads how well it was made.
+A flat ceramic or polymer sheet with traces on it, the raw stuff of a circuit. The [Component Tester](Instruments.md#component-tester) reads it, and mounting parts on it makes a [Electronic Circuit](Electronic_Circuit.md), which reads how well it was made.
 
 ## Making one
 
@@ -8,7 +8,7 @@ A flat ceramic or polymer sheet with traces on it, the raw stuff of a circuit. T
 2. **Lay traces**, in a crafting grid, one of two ways:
    - **Etched**: a substrate and **two fine wires of one metal** (from the [Wire Drawer](Wire_Drawer.md)). Fine, and it can carry power.
    - **Printed**: a substrate and a **dust that sets as a trace** (redstone dust). The cheapest route, and the one for a first circuit: no wire machines. Lossy and for signals only, and the paste scorches at a lower heat than a wire.
-3. **Mount parts** (optional): board plus one part in the grid, before pasting. A rectifying crystal such as Galena or Pyrite is a switching part. See [Basic Electronic Circuit](Basic_Electronic_Circuit.md).
+3. **Mount parts** (optional): board plus one part in the grid, before pasting. A rectifying crystal such as Galena or Pyrite is a switching part. See [Electronic Circuit](Electronic_Circuit.md).
 4. **Paste**: a board and a **solder ingot** in the grid; a plain Tin Ingot works. Pasting uses up the solder, however the soldering turns out.
 
 ## Soldering it
@@ -23,4 +23,4 @@ The traces lift at the lowest heat that either the substrate or the trace metal 
 
 ## The way to a first circuit
 
-The [Electronic circuit page in JEI](Basic_Electronic_Circuit.md#first-circuit) lays the whole chain out with every item clickable. A short advancement trail under *Electronics* hints at the next step as you go.
+The [Electronic circuit page in JEI](Electronic_Circuit.md#first-circuit) lays the whole chain out with every item clickable. A short advancement trail under *Electronics* hints at the next step as you go.

@@ -34,7 +34,7 @@ A machine is *rated* for a band; feed it a higher band and it wears and warms, f
 | [Redstone Coherer](Redstone_Coherer.md) | Closed by a nearby spark, opened by a tap. |
 | [Cat's Whisker Detector](Cats_Whisker_Detector.md) | Closes briefly on a nearby spark, if you found a good spot. |
 | [Relay](Relay.md) | A small current in an electromagnet switches another line. |
-| [Oscilloscope](Instruments.md#oscilloscope) | Shows a cable's current on a [Phosphor Screen](Phosphor_Screen.md). |
+| [Oscilloscope](Instruments.md#oscilloscope) | Draws a cable's current as a trace on its own screen. |
 | **Machines** | |
 | [Electromagnet](Electromagnet.md) | Pulls dropped items of a magnetic metal toward itself. |
 | [Dynamotor](Dynamotor.md) | Electricity in, shaft out, as a motor. |

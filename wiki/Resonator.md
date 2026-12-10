@@ -1,6 +1,6 @@
 # Resonator
 
-A crystal that rings between two electrodes. Soldered to a [circuit](Basic_Electronic_Circuit.md) as an element, it steadies the clock and the readings of a host that holds the circuit, and gives an [endernet](Data_Port.md#endernet) link more channels and a [Data Port](Data_Port.md) more bandwidth.
+A crystal that rings between two electrodes. Soldered to a [circuit](Electronic_Circuit.md) as an element, it steadies the clock and the readings of a host that holds the circuit, and gives an [endernet](Data_Port.md#endernet) link more channels and a [Data Port](Data_Port.md) more bandwidth.
 
 ## Crafting
 
@@ -15,7 +15,7 @@ Drawing and assembling a resonator take Electrical Treatise III: Circuits ([Trea
 feedback:resonator
 ```
 
-Then solder the Resonator to a [Trace Board](Trace_Board.md) as one of its parts, as in [Making one](Basic_Electronic_Circuit.md#making-one): mount it on the board in a crafting grid, then paste and solder. It counts as one of the board's four parts and adds a little noise of its own.
+Then solder the Resonator to a [Trace Board](Trace_Board.md) as one of its parts, as in [Making one](Electronic_Circuit.md#making-one): mount it on the board in a crafting grid, then paste and solder. It counts as one of the board's four parts and adds a little noise of its own.
 
 ## What it gives the circuit
 

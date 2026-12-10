@@ -1,6 +1,6 @@
 # Redstone Coherer
 
-A glass tube of loose magnetite grains. It starts **open**. A nearby **spark** welds the grains together and it turns into a piece of wire, and it **stays** one until you tap it. It listens for [sparks](#what-a-spark-is) with no wire running to what it watches. It also mounts on a [Basic Electronic Circuit](Basic_Electronic_Circuit.md).
+A glass tube of loose magnetite grains. It starts **open**. A nearby **spark** welds the grains together and it turns into a piece of wire, and it **stays** one until you tap it. It listens for [sparks](#what-a-spark-is) with no wire running to what it watches. It also mounts on a [Electronic Circuit](Electronic_Circuit.md).
 
 ## Crafting
 

@@ -102,12 +102,12 @@ A printed Punch Card is **read-only**: *"Printed -- read only."* To change a pro
 
 Each host takes its own media. The mechanical Controller and Programmer take the Punch Card only. The [Electric Controller and Electric Programmer](Electric_Controller.md) take the Memory Board and the Floppy Disk. The [Computer's](Electric_Controller.md#computer) drive bays, running slot and editor take the Floppy Disk, and the USB Drive once a [USB Port](Electric_Controller.md#usb-port) is fitted. A Computer takes neither a Punch Card nor a Memory Board.
 
-A Memory Board, Floppy Disk or USB Drive holds the variables of a bare Controller, **4**. A [circuit](Basic_Electronic_Circuit.md) built into a USB Drive adds its memory on top: a circuit with a [Lattice](Lattice.md) gives extra variables, up to 8 more, and a circuit without one adds none. Print refuses a program that declares more variables than the medium holds and says why. A Punch Card is not limited this way; the Controller checks it against its fitted Memory Drums.
+A Memory Board, Floppy Disk or USB Drive holds the variables of a bare Controller, **4**. A [circuit](Electronic_Circuit.md) built into a USB Drive adds its memory on top: a circuit with a [Lattice](Lattice.md) gives extra variables, up to 8 more, and a circuit without one adds none. Print refuses a program that declares more variables than the medium holds and says why. A Punch Card is not limited this way; the Controller checks it against its fitted Memory Drums.
 
 - **Punch Card**: written once. Mechanical hosts only.
 - **Memory Board**: rewritable: press **Erase** at an electric Programmer to bring the program back into the editor, then print the next one onto the same board.
 - **Floppy Disk**: put a printed disk in the Programmer and press **Erase**: the program comes back into the editor, the disk is blank, and Print writes the next program onto the same disk.
-- **USB Drive**: the [circuit](Basic_Electronic_Circuit.md) it is crafted with is consumed into the drive and sets how many variables it holds. Rewritten the same way as a Floppy Disk. It goes only into a Computer fitted with a [USB Port](Electric_Controller.md#usb-port).
+- **USB Drive**: the [circuit](Electronic_Circuit.md) it is crafted with is consumed into the drive and sets how many variables it holds. Rewritten the same way as a Floppy Disk. It goes only into a Computer fitted with a [USB Port](Electric_Controller.md#usb-port).
 
 ```recipe
 feedback:memory_board

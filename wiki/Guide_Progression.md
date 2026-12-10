@@ -73,7 +73,7 @@ A running machine does not stop by itself. Timers, sensors and controllers make 
 
 ## 7. Control
 
-Start with simple stops: a [Timer](Timer.md), a [Bimetallic Strip](Bimetallic_Strip.md), a [Breaker](Breaker.md), a [Fuse](Fuse.md) and a [Relay](Relay.md). [Instruments](Instruments.md) read a machine's real state. A [Controller](Controller.md) runs a program you write with cards, and a [Data Connector](Data_Connector.md) joins it to what it reads and drives. A [Redstone Coherer](Redstone_Coherer.md) and [Cat's Whisker Detector](Cats_Whisker_Detector.md) bring redstone signals into the line. On a [Trace Board](Trace_Board.md), a [Soldering Iron](Soldering_Iron.md) and a [Reflow Oven](Reflow_Oven.md) build a [Basic Electronic Circuit](Basic_Electronic_Circuit.md).
+Start with simple stops: a [Timer](Timer.md), a [Bimetallic Strip](Bimetallic_Strip.md), a [Breaker](Breaker.md), a [Fuse](Fuse.md) and a [Relay](Relay.md). [Instruments](Instruments.md) read a machine's real state. A [Controller](Controller.md) runs a program you write with cards, and a [Data Connector](Data_Connector.md) joins it to what it reads and drives. A [Redstone Coherer](Redstone_Coherer.md) and [Cat's Whisker Detector](Cats_Whisker_Detector.md) bring redstone signals into the line. On a [Trace Board](Trace_Board.md), a [Soldering Iron](Soldering_Iron.md) and a [Reflow Oven](Reflow_Oven.md) build a [Electronic Circuit](Electronic_Circuit.md).
 
 Read: [Programming](Programming.md), [Controller](Controller.md), [Instruments](Instruments.md).
 

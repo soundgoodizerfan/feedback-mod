@@ -110,7 +110,7 @@ Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progre
 
 **Electricity / Wiring and protection:** [Copper Cable](Copper_Cable.md) · [Fuse](Fuse.md) · [Breaker](Breaker.md) · [Relay](Relay.md) · [Solid-State Converter](Converter.md) · [Substation](Substation.md)
 
-**Electricity / Electronics:** [Basic Electronic Circuit](Basic_Electronic_Circuit.md) · [Trace Board](Trace_Board.md) · [Soldering Iron](Soldering_Iron.md) · [Reflow Oven](Reflow_Oven.md) · [Rectifier](Rectifier.md) · [Redstone Coherer](Redstone_Coherer.md) · [Cat's Whisker Detector](Cats_Whisker_Detector.md) · [Vacuum Tube](Vacuum_Tube.md) · [Resonator](Resonator.md) · [Lattice](Lattice.md)
+**Electricity / Electronics:** [Electronic Circuit](Electronic_Circuit.md) · [Trace Board](Trace_Board.md) · [Soldering Iron](Soldering_Iron.md) · [Reflow Oven](Reflow_Oven.md) · [Rectifier](Rectifier.md) · [Redstone Coherer](Redstone_Coherer.md) · [Cat's Whisker Detector](Cats_Whisker_Detector.md) · [Vacuum Tube](Vacuum_Tube.md) · [Resonator](Resonator.md) · [Lattice](Lattice.md)
 
 **Electricity / Powered devices:** [Glowstone Lamp](Lamp.md) · [Electromagnet](Electromagnet.md) · [Levitation](Levitation.md) · [Electrolytic Cell](Electrolytic_Cell.md) · [Power Cutter](Power_Cutter.md) · [Electrified Fence](Electrified_Fence.md) · [Jar Baton](Jar_Baton.md)
 
