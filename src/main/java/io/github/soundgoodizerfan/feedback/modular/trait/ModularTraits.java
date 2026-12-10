@@ -404,7 +404,8 @@ public final class ModularTraits {
         return type == null ? List.of() : allOf(design, type);
     }
 
-    private static void add(Map<String, Active> out, String ids, Map<String, Float> params) {
+    /** Adds each trait of {@code ids} (comma-separated) the registry knows, with {@code params}, unless {@code out} already holds it. */
+    public static void add(Map<String, Active> out, String ids, Map<String, Float> params) {
         for (String id : ids.split(","))
             if (REGISTRY.containsKey(id.trim()))
                 out.putIfAbsent(id.trim(), new Active(id.trim(), REGISTRY.get(id.trim()), new ModularTrait.Params(params)));

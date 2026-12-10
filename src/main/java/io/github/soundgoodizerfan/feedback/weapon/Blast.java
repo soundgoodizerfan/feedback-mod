@@ -82,10 +82,39 @@ public final class Blast {
     public static java.util.Optional<Packed> read(io.github.soundgoodizerfan.feedback.modular.type.ModularDesign design,
                                                   io.github.soundgoodizerfan.feedback.modular.type.ModularType type,
                                                   java.util.Map<net.minecraft.resources.ResourceLocation, Material> materials) {
+        java.util.List<Piece> pieces = new java.util.ArrayList<>();
+        for (var part : design.parts()) {
+            var role = type.roles().get(part.role());
+            var params = role == null ? java.util.Map.<String, Float>of()
+                    : role.variant(part).map(io.github.soundgoodizerfan.feedback.modular.type.ModularType.Variant::params).orElse(java.util.Map.of());
+            String job = part.role().equals(type.wearRole()) ? CASING : part.role().equals(FUSE_ROLE) ? FUSE : part.role().equals(PRIMER_ROLE) ? PRIMER
+                    : part.role().equals(PAYLOAD_ROLE) ? PAYLOAD : FILLER;
+            pieces.add(new Piece(job, part.material(), part.count(), params, role == null ? 50f : role.axis(part, "scoring"),
+                    role == null ? GunTuning.DEMO_FUSE_TICKS : role.paramOf(part, "ticks", (float) GunTuning.DEMO_FUSE_TICKS)));
+        }
+        return read(pieces, io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks.attunements(design), materials);
+    }
+
+    /** What a charge's part does in it: the casing, the fuse, the primer, the payload, or filler. */
+    public static final String CASING = "casing", FUSE = "fuse", PRIMER = "primer", PAYLOAD = "payload", FILLER = "filler";
+
+    /**
+     * One part of a charge as {@link #read(java.util.List, java.util.List, java.util.Map)} reads it.
+     *
+     * @param job     what it does ({@link #CASING} and the rest).
+     * @param scoring the casing's scoring axis, percent.
+     * @param ticks   the fuse's ticks.
+     */
+    public record Piece(String job, net.minecraft.resources.ResourceLocation material, int count, java.util.Map<String, Float> params, float scoring, float ticks) {
+    }
+
+    /** As {@link #read(io.github.soundgoodizerfan.feedback.modular.type.ModularDesign, io.github.soundgoodizerfan.feedback.modular.type.ModularType, java.util.Map)} for pieces and the attunements on them. */
+    public static java.util.Optional<Packed> read(java.util.List<Piece> pieces, java.util.List<io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks.Attunement> attunements,
+                                                  java.util.Map<net.minecraft.resources.ResourceLocation, Material> materials) {
         java.util.List<Cartridge.Charge> filler = new java.util.ArrayList<>();
         float shoved = 0f;
         int arcs = 0, holds = 0;
-        for (var a : io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks.attunements(design))
+        for (var a : attunements)
             if (a.kind().equals("blast_arc"))
                 arcs += a.level();
             else if (a.kind().equals("blast_dry"))
@@ -94,36 +123,40 @@ public final class Blast {
                 holds += a.level();
             else if (a.kind().equals("blast_vent"))
                 holds -= a.level();
-        for (var a : io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks.attunements(design))
+        for (var a : attunements)
             shoved += (a.kind().equals("blast_shove") ? 1 : a.kind().equals("blast_pull") ? -1 : 0) * a.level();
         float shove = shoved * GunTuning.BLAST_SHOVE_PER_LEVEL;
         Material casing = null;
         int ticks = GunTuning.DEMO_FUSE_TICKS;
         boolean impact = false, forceFire = false, flash = false, shapedCase = false;
         float confine = 1f, frag = 1f, burnAdd = 0f, payloadFrag = 0f;
-        for (var part : design.parts()) {
-            var role = type.roles().get(part.role());
-            var v = role == null ? java.util.Optional.<io.github.soundgoodizerfan.feedback.modular.type.ModularType.Variant>empty() : role.variant(part);
+        for (Piece part : pieces) {
+            var v = part.params();
             Material m = materials.get(part.material());
-            if (part.role().equals(type.wearRole())) {
-                casing = m;
-                float scored = role == null ? 0.5f : role.axis(part, "scoring") / 100f;
-                confine = GunTuning.CASING_CONFINE_UNSCORED - GunTuning.CASING_CONFINE_LOSS * scored;
-                frag = GunTuning.CASING_FRAG_UNSCORED + GunTuning.CASING_FRAG_GAIN * scored;
-                shapedCase = v.map(x -> x.params().getOrDefault("shaped", 0f) > 0f).orElse(false);
-            } else if (part.role().equals(FUSE_ROLE)) {
-                ticks = role == null ? ticks : Math.round(role.paramOf(part, "ticks", (float) GunTuning.DEMO_FUSE_TICKS));
-                impact = v.map(x -> x.params().getOrDefault("impact", 0f) > 0f).orElse(false);
-            } else if (part.role().equals(PRIMER_ROLE)) {
-                burnAdd = v.map(x -> x.params().getOrDefault("burn_add", 0f)).orElse(0f);
-                forceFire = v.map(x -> x.params().getOrDefault("fire", 0f) > 0f).orElse(false);
-            } else if (part.role().equals(PAYLOAD_ROLE)) {
-                if (m != null) {
-                    payloadFrag += m.hardness().value() * part.count() * GunTuning.GRENADE_PAYLOAD_FRAG;
-                    flash |= m.traits().contains(Material.Trait.LUMINOUS);
+            switch (part.job()) {
+                case CASING -> {
+                    casing = m;
+                    float scored = part.scoring() / 100f;
+                    confine = GunTuning.CASING_CONFINE_UNSCORED - GunTuning.CASING_CONFINE_LOSS * scored;
+                    frag = GunTuning.CASING_FRAG_UNSCORED + GunTuning.CASING_FRAG_GAIN * scored;
+                    shapedCase = v.getOrDefault("shaped", 0f) > 0f;
                 }
-            } else
-                filler.add(new Cartridge.Charge(part.material(), part.count()));
+                case FUSE -> {
+                    ticks = Math.round(part.ticks());
+                    impact = v.getOrDefault("impact", 0f) > 0f;
+                }
+                case PRIMER -> {
+                    burnAdd = v.getOrDefault("burn_add", 0f);
+                    forceFire = v.getOrDefault("fire", 0f) > 0f;
+                }
+                case PAYLOAD -> {
+                    if (m != null) {
+                        payloadFrag += m.hardness().value() * part.count() * GunTuning.GRENADE_PAYLOAD_FRAG;
+                        flash |= m.traits().contains(Material.Trait.LUMINOUS);
+                    }
+                }
+                default -> filler.add(new Cartridge.Charge(part.material(), part.count()));
+            }
         }
         Material cased = casing;
         // A dry casing carries no charge and quenches the charge other casings carry: never below none.

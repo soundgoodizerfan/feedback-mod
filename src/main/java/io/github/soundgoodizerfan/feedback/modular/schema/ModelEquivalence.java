@@ -98,8 +98,8 @@ public final class ModelEquivalence {
                             for (String why : wrongs == null ? List.<String>of() : wrongs) {
                                 String figure = why.substring(0, why.indexOf(' '));
                                 String known = KNOWN.containsKey(id.getPath() + " " + figure) ? id.getPath() + " " + figure : null;
-                                // a part known to weigh otherwise moves the build's mass and what mass alone sets
-                                if (known == null && (figure.equals("mass") || figure.equals("slow")))
+                                // a part known to weigh otherwise moves the build's mass and what mass alone sets (slow, a gun's kick)
+                                if (known == null && (figure.equals("mass") || figure.equals("slow") || figure.equals("kick")))
                                     for (ModularDesign.Part p : d.parts())
                                         if (KNOWN.containsKey(id.getPath() + " " + viewed.roles().get(p.role()).name()))
                                             known = id.getPath() + " " + viewed.roles().get(p.role()).name();
@@ -271,12 +271,17 @@ public final class ModelEquivalence {
         }
         Map<String, Float> axes = new LinkedHashMap<>();
         for (String name : part.axes().keySet()) {
-            float v = p.axis(name, Float.NaN);
+            // the launcher's and the pulse gun's barrel_length is the shared barrel's length
+            String was = name.equals("length") && !role.striker() && !role.axesFor(p).containsKey(name) ? "barrel_length" : name;
+            // the old part's axis as it was built, its role's default when unset: a merged part may default otherwise
+            float v = !role.striker() && role.axesFor(p).containsKey(was) ? role.axis(p, was) : p.axis(name, Float.NaN);
             if (!Float.isNaN(v))
                 axes.put(name, v);
         }
         boolean made = role.striker() || role.part().isPresent();
-        String variant = p.variant().isEmpty() ? part.variants().stream().findFirst().map(GearPart.Variant::name).orElse("") : p.variant();
+        // an old part with no variant is its role's base shape; a part two types share may list another type's base first
+        String variant = !p.variant().isEmpty() ? p.variant() : role.variant(p).map(ModularType.Variant::name)
+                .orElse(part.variants().stream().findFirst().map(GearPart.Variant::name).orElse(""));
         return new GearBuild.Fill(pid, variant, materials, p.form(), made ? 1 : p.count(), axes, p.built(), p.flaw());
     }
 }

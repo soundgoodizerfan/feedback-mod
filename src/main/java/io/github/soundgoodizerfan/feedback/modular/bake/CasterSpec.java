@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.bake;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -44,22 +45,25 @@ public record CasterSpec(float capacityMb, float danger, float critical, float b
 
     /** The spec of {@code design}, or empty if it lacks a tank, a nozzle, a receiver or a valve, or a metal is unknown or states no yield. */
     public static Optional<CasterSpec> of(ModularDesign design, ModularType type, Map<ResourceLocation, Material> materials) {
+        List<SpecPart> parts = SpecPart.of(design, type, materials);
+        return parts == null ? Optional.empty() : of(parts);
+    }
+
+    /** As {@link #of(ModularDesign, ModularType, Map)} for parts. */
+    public static Optional<CasterSpec> of(List<SpecPart> parts) {
         float capacity = 0, danger = 0, bore = 0, spread = 0, pumpPu = 0, stroke = 0, mass = 0;
         float pilotReach = 0, pilotBleed = 0, pilotService = Float.MAX_VALUE, tankR = 1f, valveR = 1f, nozzleR = 1f, service = Float.MAX_VALUE, melt = Float.MAX_VALUE;
         float reachMult = 1f, spreadMult = 1f, capacityMult = 1f, line = 1f;
         boolean electric = false;
         boolean tank = false, nozzle = false, receiver = false, valve = false, atomise = false, pump = false;
-        for (ModularDesign.Part p : design.parts()) {
-            ModularType.Role role = type.roles().get(p.role());
-            Material m = materials.get(p.material());
-            if (role == null || m == null)
-                return Optional.empty();
-            mass += ModularBake.mass(role, p, m);
-            switch (role.name()) {
+        for (SpecPart p : parts) {
+            Material m = p.material();
+            mass += p.mass();
+            switch (p.name()) {
                 case TANK -> {
                     if (m.mechanical().yieldStrength().isEmpty())
                         return Optional.empty();
-                    float wall = role.axis(p, "wall"), length = role.axis(p, "length");
+                    float wall = p.axis("wall"), length = p.axis("length");
                     danger = ModularTuning.TANK_PU_PER_STRESS * m.mechanical().yieldStrength().get().value() * wall / CasterTuning.TANK_INNER_MM;
                     capacity = CasterTuning.TANK_MB_PER_CM * length;
                     tankR = m.corrosionResistance().orElse(0.5f);
@@ -68,18 +72,18 @@ public record CasterSpec(float capacityMb, float danger, float critical, float b
                     tank = true;
                 }
                 case NOZZLE -> {
-                    bore = role.axis(p, "bore");
-                    spread = role.paramOf(p, "spread", 1f);
-                    atomise = role.paramOf(p, "atomise", 0f) > 0.5f;
+                    bore = p.axis("bore");
+                    spread = p.param("spread", 1f);
+                    atomise = p.param("atomise", 0f) > 0.5f;
                     nozzleR = m.corrosionResistance().orElse(0.5f);
                     nozzle = true;
                 }
                 case RECEIVER -> {
                     // The frame: how it carries the tank and holds the pipe (variant params).
-                    reachMult = role.paramOf(p, "reach", 1f);
-                    spreadMult = role.paramOf(p, "spread", 1f);
-                    capacityMult = role.paramOf(p, "capacity", 1f);
-                    line = role.paramOf(p, "line", 1f);
+                    reachMult = p.param("reach", 1f);
+                    spreadMult = p.param("spread", 1f);
+                    capacityMult = p.param("capacity", 1f);
+                    line = p.param("line", 1f);
                     receiver = true;
                 }
                 case VALVE -> {
@@ -87,18 +91,18 @@ public record CasterSpec(float capacityMb, float danger, float critical, float b
                     valve = true;
                 }
                 case DRIVE -> {
-                    electric = role.paramOf(p, "electric", 0f) > 0.5f;
+                    electric = p.param("electric", 0f) > 0.5f;
                     if (electric) // a motor's head is its size times its metal's strength; it needs no stroke
-                        pumpPu = CasterTuning.MOTOR_PU_PER_SIZE_STRENGTH * role.axis(p, "motor") * ModularBake.strength(m);
+                        pumpPu = CasterTuning.MOTOR_PU_PER_SIZE_STRENGTH * p.axis("motor") * ModularBake.strength(m);
                     else {
-                        stroke = CasterTuning.PRIME_TICKS_PER_CM * role.axis(p, "stroke");
+                        stroke = CasterTuning.PRIME_TICKS_PER_CM * p.axis("stroke");
                         pumpPu = CasterTuning.PUMP_PU_PER_STRENGTH * ModularBake.strength(m);
                     }
                     pump = true;
                 }
                 case PILOT -> {
-                    float orifice = role.axis(p, "orifice");
-                    pilotReach = role.paramOf(p, "reach", 0.4f);
+                    float orifice = p.axis("orifice");
+                    pilotReach = p.param("reach", 0.4f);
                     pilotBleed = CasterTuning.PILOT_BLEED_PER_MM2 * orifice * orifice;
                     pilotService = m.thermal().serviceTemperature().map(t -> t.value()).orElse(Float.MAX_VALUE);
                 }
