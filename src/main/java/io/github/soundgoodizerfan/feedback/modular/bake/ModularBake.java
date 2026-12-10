@@ -1746,6 +1746,17 @@ public final class ModularBake {
         return role.volume(part) * density(role, part, m) * role.factor(part.form()) * role.kept(part);
     }
 
+    /** {@link #mass} of one part outside a bake, its slots weighed against {@code materials}: what the new model's bake is checked against. */
+    public static float partMass(ModularType.Role role, Part part, Map<ResourceLocation, Material> materials) {
+        Map<ResourceLocation, Material> was = TABLE.get();
+        TABLE.set(materials);
+        try {
+            return mass(role, part, materials.get(part.material()));
+        } finally {
+            TABLE.set(was);
+        }
+    }
+
     /** The materials of the bake in progress, so a part's slots can be weighed by their own density (set by {@link #bake}, per thread). */
     private static final ThreadLocal<Map<ResourceLocation, Material>> TABLE = new ThreadLocal<>();
 

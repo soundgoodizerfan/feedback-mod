@@ -156,7 +156,7 @@ public final class PanelAudit {
     }
 
     /** {@code base}, then {@code base} with each other part in a few other shapes and materials: one build may sit on a cap or under a floor. */
-    private static List<ModularDesign> varied(ModularType type, String key, ModularDesign base, Map<ResourceLocation, ModularType> types,
+    public static List<ModularDesign> varied(ModularType type, String key, ModularDesign base, Map<ResourceLocation, ModularType> types,
                                               Map<ResourceLocation, Material> mats) {
         List<ModularDesign> out = new ArrayList<>(List.of(base));
         for (ModularDesign.Part p : base.parts()) {
@@ -213,7 +213,7 @@ public final class PanelAudit {
     }
 
     /** The assembly drawn plainly: each role its default material (else the first that bakes with the rest), standard shape. */
-    private static Optional<ModularDesign> draw(ResourceLocation id, ModularType type, Map<String, Integer> counts,
+    public static Optional<ModularDesign> draw(ResourceLocation id, ModularType type, Map<String, Integer> counts,
                                                 Map<ResourceLocation, ModularType> types, Map<ResourceLocation, Material> mats) {
         List<ModularDesign.Part> parts = new ArrayList<>();
         for (Map.Entry<String, Integer> r : counts.entrySet()) {

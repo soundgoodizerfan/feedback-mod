@@ -38,4 +38,13 @@ public class PanelAuditGameTest {
         Files.write(Path.of(System.getProperty("feedback.partLimits", "part_limits.txt")), lines);
         helper.succeed();
     }
+
+    /** Old bake against new, part by part ({@code ModelEquivalence}); the report says how many disagree and how. */
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void modelEquivalence(GameTestHelper helper) throws IOException {
+        List<String> lines = io.github.soundgoodizerfan.feedback.modular.schema.ModelEquivalence.run(ModularTypes.get().types(),
+                MaterialTable.get().materials(), io.github.soundgoodizerfan.feedback.modular.schema.GearData.get());
+        Files.write(Path.of(System.getProperty("feedback.modelEquivalence", "model_equivalence.txt")), lines);
+        helper.succeed();
+    }
 }
