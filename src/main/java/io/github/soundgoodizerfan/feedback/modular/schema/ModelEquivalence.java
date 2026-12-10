@@ -42,6 +42,9 @@ public final class ModelEquivalence {
             Map.entry("flintlock receiver param.max_cells", "one receiver for both guns: the pulse gun's cell and heat params ride on it, unread by the powder gun"),
             Map.entry("flintlock receiver param.heat_mult", "one receiver for both guns: the pulse gun's cell and heat params ride on it, unread by the powder gun"),
             Map.entry("electric_gun receiver param.first_shot_spread", "one receiver for both guns: the machine-gun receiver brings open_bolt (and the handgun off_hand) to the pulse gun too; decide at its port"),
+            Map.entry("gun lit_reticle mass", "the gun-line review gave the reticle a fixed iron frame, a quarter of it"),
+            Map.entry("electric_gun lit_reticle mass", "the gun-line review gave the reticle a fixed iron frame, a quarter of it"),
+            Map.entry("electric_gun sight param.draw_eu", "one sight for both guns: its rangefinder and laser draw power on the pulse gun too; decide at its port"),
             Map.entry("launcher barrel param.length", "the launcher barrel's barrel_length axis is the shared length axis now"),
             Map.entry("electric_gun barrel", "one barrel for both guns; the pulse gun's length axis (default 0.4 m, scaling) gave way to the powder gun's"),
             Map.entry("chestplate accent", "one trim of 0.006 l; the chest and leg pieces had 0.008"),
@@ -49,6 +52,9 @@ public final class ModelEquivalence {
             Map.entry("exo_chest accent", "one trim of 0.006 l; the chest and leg pieces had 0.008"),
             Map.entry("exo_legs accent", "one trim of 0.006 l; the chest and leg pieces had 0.008"),
             Map.entry("cowl cowl_accent", "one trim of 0.006 l; the cowl's had 0.004"));
+
+    /** The behaviours whose whole bake is ported: every figure of their builds is compared too. */
+    private static final Set<String> BEHAVIOURS = Set.of("swung", "shears");
 
     /** Relative difference past which two figures disagree. */
     private static final float TOLERANCE = 1e-4f;
@@ -60,7 +66,8 @@ public final class ModelEquivalence {
         List<String> out = new ArrayList<>();
         Set<String> said = new LinkedHashSet<>();
         int checked = 0, failed = 0, refused = 0;
-        Map<String, Integer> byFigure = new java.util.TreeMap<>();
+        Map<String, Integer> byFigure = new java.util.TreeMap<>(), buildFigures = new java.util.TreeMap<>();
+        Map<String, Integer> builds = new java.util.TreeMap<>();
         ModularBake.drawing(true);
         try {
             for (ResourceLocation id : types.keySet().stream().sorted().toList()) {
@@ -72,16 +79,33 @@ public final class ModelEquivalence {
                     out.add("FAIL " + id.getPath() + ": no new type");
                     continue;
                 }
-                List<ModularType.Assembly> assemblies = new ArrayList<>(type.assembliesUpTo(Math.min(1, type.extras().size())));
+                List<ModularType.Assembly> assemblies = new ArrayList<>(type.assembliesUpTo(Math.min(2, type.extras().size())));
                 assemblies.removeIf(a -> a.counts().keySet().stream().anyMatch(k -> type.roles().get(k).component()));
                 assemblies.sort(Comparator.comparingInt(a -> a.counts().size()));
-                for (ModularType.Assembly a : assemblies.subList(0, Math.min(4, assemblies.size()))) {
+                for (ModularType.Assembly a : assemblies.subList(0, Math.min(12, assemblies.size()))) {
                     Optional<ModularDesign> base = PanelAudit.draw(id, type, new LinkedHashMap<>(a.counts()), types, mats);
                     if (base.isEmpty())
                         continue;
                     for (ModularDesign d : PanelAudit.varied(type, "", base.get(), types, mats)) {
                         // the type as the bake sees this build: a hafted tool's head role is its face's
                         ModularType viewed = ModularFaces.view(type, d);
+                        if (BEHAVIOURS.contains(nt.behaviour())) {
+                            List<String> wrongs = build(id, type, viewed, d, nt, data, mats);
+                            if (wrongs != null)
+                                builds.merge(id.getPath(), 1, Integer::sum);
+                            for (String why : wrongs == null ? List.<String>of() : wrongs) {
+                                String figure = why.substring(0, why.indexOf(' '));
+                                String known = KNOWN.containsKey(id.getPath() + " " + figure) ? id.getPath() + " " + figure : null;
+                                if (known != null) {
+                                    if (said.add(known))
+                                        out.add("KNOWN " + known + ": " + KNOWN.get(known));
+                                    continue;
+                                }
+                                buildFigures.merge(figure, 1, Integer::sum);
+                                if (said.add(id.getPath() + " build " + figure))
+                                    out.add("FAIL " + id.getPath() + " build " + why);
+                            }
+                        }
                         for (ModularDesign.Part p : d.parts()) {
                             ModularType.Role role = viewed.roles().get(p.role());
                             if (role == null || role.component() || !p.sub().isEmpty())
@@ -116,6 +140,7 @@ public final class ModelEquivalence {
         } finally {
             ModularBake.drawing(false);
         }
+        out.add("builds of a ported behaviour " + BEHAVIOURS + " baked both ways, by type: " + builds + "; figures that disagree, by count: " + buildFigures);
         out.add(checked + " parts compared, " + failed + " disagree outside the KNOWN lines " + byFigure + "; " + refused + " in a variant the new socket refuses");
         return out;
     }
@@ -153,6 +178,47 @@ public final class ModelEquivalence {
                 wrong.add(name + " " + pid.getPath() + "/" + (p.variant().isEmpty() ? "-" : p.variant()) + ": " + p.material() + " " + p.form()
                         + " x" + p.count() + " in " + socket + ", old " + f[0] + " new " + f[1]);
         });
+        return wrong;
+    }
+
+    /**
+     * Each figure on which the old bake of {@code d} and the new behaviour's disagree, as {@code "<figure> old x new y (<what>)"}; a figure
+     * one side has and the other lacks counts as 0 there. Null when the build has a part the new model refuses or cannot place.
+     */
+    private static List<String> build(ResourceLocation id, ModularType type, ModularType viewed, ModularDesign d, GearType nt, GearData data,
+                                      Map<ResourceLocation, Material> mats) {
+        Map<String, List<GearBuild.Fill>> sockets = new LinkedHashMap<>();
+        for (ModularDesign.Part p : d.parts()) {
+            ModularType.Role role = viewed.roles().get(p.role());
+            if (role == null)
+                return null;
+            ResourceLocation pid = partId(id, role, p, data);
+            GearPart part = data.parts().get(pid);
+            String socket = part == null ? null : socket(nt, role, pid, data);
+            if (socket == null)
+                return null;
+            GearBuild.Fill fill = fill(role, p, pid, part);
+            GearType.Socket s = nt.sockets().get(socket);
+            if (!s.variants().isEmpty() && !s.variants().contains(fill.variant()))
+                return null;
+            sockets.computeIfAbsent(socket, k -> new ArrayList<>()).add(fill);
+        }
+        Optional<io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures> old = ModularBake.bake(d, type, mats, 0);
+        Map<String, Float> now = GearSwung.bake(new GearBuild(id, sockets), data, mats, 0, d.edge());
+        if (old.isEmpty())
+            return now.isEmpty() ? List.of() : List.of("bakes old nothing new " + now.size() + " figures");
+        String what = d.parts().stream().map(p -> viewed.roles().get(p.role()).name() + "=" + p.material().getPath()
+                + (p.kind().isEmpty() ? "" : "/" + p.kind()) + (p.variant().isEmpty() ? "" : "/" + p.variant())).toList().toString();
+        List<String> wrong = new ArrayList<>();
+        for (io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig fig : io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig.values()) {
+            String name = fig.name().toLowerCase(java.util.Locale.ROOT);
+            float a = old.get().get(fig), b = now.getOrDefault(name, 0f);
+            if (Math.abs(a - b) > TOLERANCE * Math.max(1f, Math.abs(a)))
+                wrong.add(name + " old " + a + " new " + b + " " + what);
+        }
+        for (String name : now.keySet())
+            if (java.util.Arrays.stream(io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig.values()).noneMatch(x -> x.name().equalsIgnoreCase(name)))
+                wrong.add(name + " is no old figure");
         return wrong;
     }
 

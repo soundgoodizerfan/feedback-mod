@@ -447,6 +447,9 @@
     "edge_toughness": {
       "curve": "fn",
       "fn": "edge_toughness"
+    },
+    "seat": {
+      "k": 0.0
     }
   }
 }

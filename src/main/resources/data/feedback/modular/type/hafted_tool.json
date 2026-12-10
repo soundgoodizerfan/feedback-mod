@@ -5,13 +5,13 @@
       "wants": "head",
       "wears": true,
       "carry": {
-        "at": 0.08,
         "rides": true,
         "layer": 0
       },
       "reads": {
         "edge_hardness": 0,
-        "edge_toughness": 0
+        "edge_toughness": 0,
+        "seat": 0.08
       }
     },
     "haft": {
@@ -22,8 +22,8 @@
         4
       ],
       "carry": {
-        "length": 0.35,
-        "layer": 1
+        "layer": 1,
+        "length": 0.35
       }
     },
     "guard": {
@@ -49,13 +49,13 @@
       "on": "haft",
       "optional": true,
       "carry": {
-        "at": 0.08,
         "rides": true,
         "layer": 5
       },
       "reads": {
         "edge_hardness": 0,
-        "edge_toughness": 0
+        "edge_toughness": 0,
+        "seat": 0.08
       }
     },
     "third_head": {
@@ -63,13 +63,13 @@
       "on": "second_head",
       "optional": true,
       "carry": {
-        "at": 0.08,
         "rides": true,
         "layer": 6
       },
       "reads": {
         "edge_hardness": 0,
-        "edge_toughness": 0
+        "edge_toughness": 0,
+        "seat": 0.08
       }
     },
     "binding": {
@@ -108,7 +108,10 @@
     "edge_guard": {
       "wants": "edge_guard",
       "on": "head",
-      "optional": true
+      "optional": true,
+      "reads": {
+        "joint_rating": 0
+      }
     },
     "ratchet": {
       "wants": "ratchet",

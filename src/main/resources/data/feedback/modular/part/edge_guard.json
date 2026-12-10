@@ -19,5 +19,11 @@
     ],
     "count": 1
   },
-  "litres": 0.03
+  "litres": 0.03,
+  "quantities": {
+    "joint_rating": {
+      "curve": "fn",
+      "fn": "binding_joint"
+    }
+  }
 }
