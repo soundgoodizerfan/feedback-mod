@@ -24,7 +24,7 @@
       }
     },
     "cowl_accent": {
-      "wants": "armour_trim",
+      "wants": "trim",
       "on": "cowl_cloth",
       "optional": true,
       "carry": {

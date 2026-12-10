@@ -17,7 +17,7 @@
       }
     },
     "bangle_accent": {
-      "wants": "armour_trim",
+      "wants": "trim",
       "on": "bangle_band",
       "optional": true,
       "carry": {

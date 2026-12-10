@@ -1,5 +1,6 @@
 {
   "answers": [
+    "mechanism",
     "module_coil",
     "working_face"
   ],
@@ -37,7 +38,6 @@
     }
   },
   "params": {
-    "module": 4.0,
     "magnetic": 1.0
   }
 }

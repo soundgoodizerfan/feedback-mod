@@ -14,7 +14,7 @@
       }
     },
     "underlayer": {
-      "wants": "armour_lining",
+      "wants": "lining",
       "on": "frame",
       "carry": {
         "layer": 1
@@ -41,7 +41,7 @@
       }
     },
     "accent": {
-      "wants": "armour_trim",
+      "wants": "trim",
       "on": "frame",
       "optional": true,
       "carry": {

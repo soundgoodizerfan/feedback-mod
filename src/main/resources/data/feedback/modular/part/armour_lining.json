@@ -1,7 +1,8 @@
 {
   "answers": [
     "armour_lining",
-    "housing"
+    "housing",
+    "lining"
   ],
   "item": "feedback:armour_lining",
   "cells": 1,

@@ -16,7 +16,7 @@
       }
     },
     "charm_accent": {
-      "wants": "armour_trim",
+      "wants": "trim",
       "on": "charm_body",
       "optional": true,
       "carry": {

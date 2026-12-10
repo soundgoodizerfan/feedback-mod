@@ -1,6 +1,8 @@
 {
   "answers": [
+    "mechanism",
     "module_blade",
+    "needs_motor",
     "working_face"
   ],
   "item": "feedback:module_blade",
@@ -44,9 +46,5 @@
         }
       ]
     }
-  },
-  "params": {
-    "module": 11.0,
-    "needs_motor": 1.0
   }
 }

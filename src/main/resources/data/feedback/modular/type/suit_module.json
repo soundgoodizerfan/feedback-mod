@@ -1,5 +1,5 @@
 {
-  "behaviour": "suit_module",
+  "behaviour": "held_module",
   "school": "robotics:1",
   "sockets": {
     "module_casing": {
@@ -16,55 +16,29 @@
         "layer": 1
       }
     },
-    "module_optic": {
-      "wants": "module_optic",
-      "on": "module_casing",
-      "optional": true,
-      "carry": {
-        "layer": 2
-      }
+    "mechanism": {
+      "wants": "mechanism",
+      "on": "module_casing"
     },
-    "module_actuator": {
-      "wants": "module_actuator",
-      "on": "module_casing",
-      "optional": true,
+    "motor": {
+      "wants": {
+        "item": "motor"
+      },
+      "on": "mechanism",
       "carry": {
-        "layer": 6
-      }
-    },
-    "module_thruster": {
-      "wants": "module_thruster",
-      "on": "module_casing",
-      "optional": true,
-      "carry": {
-        "layer": 7
-      }
-    },
-    "module_coil": {
-      "wants": "module_coil",
-      "on": "module_casing",
-      "optional": true,
-      "carry": {
-        "layer": 8
-      }
-    },
-    "module_dispenser": {
-      "wants": "module_dispenser",
-      "on": "module_casing",
-      "optional": true,
-      "carry": {
-        "layer": 11
-      }
+        "layer": 22
+      },
+      "when": "needs_motor"
     },
     "controller": {
       "wants": {
         "item": "circuit"
       },
-      "on": "module_casing",
-      "optional": true,
+      "on": "mechanism",
       "carry": {
         "layer": 20
-      }
+      },
+      "when": "needs_controller"
     },
     "cell": {
       "wants": {
@@ -76,48 +50,6 @@
         "layer": 21
       }
     },
-    "motor": {
-      "wants": {
-        "item": "motor"
-      },
-      "on": "module_casing",
-      "optional": true,
-      "carry": {
-        "layer": 22
-      }
-    },
-    "module_heatpump": {
-      "wants": "module_heatpump",
-      "on": "module_casing",
-      "optional": true,
-      "carry": {
-        "layer": 16
-      }
-    },
-    "module_mask": {
-      "wants": "module_mask",
-      "on": "module_casing",
-      "optional": true,
-      "carry": {
-        "layer": 17
-      }
-    },
-    "module_winch": {
-      "wants": "module_winch",
-      "on": "module_casing",
-      "optional": true,
-      "carry": {
-        "layer": 18
-      }
-    },
-    "module_blade": {
-      "wants": "module_blade",
-      "on": "module_casing",
-      "optional": true,
-      "carry": {
-        "layer": 25
-      }
-    },
     "thermal_sensor": {
       "wants": "thermal_sensor",
       "on": "module_casing",
@@ -126,41 +58,25 @@
         "layer": 19
       }
     },
-    "module_mount": {
-      "wants": "module_mount",
-      "on": "module_casing",
-      "optional": true,
-      "carry": {
-        "layer": 21
-      }
-    },
     "mounted_gun": {
       "wants": {
         "item": "mounted_gun"
       },
-      "on": "module_casing",
-      "optional": true,
+      "on": "mechanism",
       "carry": {
         "layer": 22
-      }
-    },
-    "module_program": {
-      "wants": "module_program",
-      "on": "module_casing",
-      "optional": true,
-      "carry": {
-        "layer": 23
-      }
+      },
+      "when": "gun_mount"
     },
     "program_card": {
       "wants": {
         "item": "punch_card"
       },
-      "on": "module_casing",
-      "optional": true,
+      "on": "mechanism",
       "carry": {
         "layer": 24
-      }
+      },
+      "when": "takes_card"
     }
   },
   "carry": {
@@ -187,52 +103,32 @@
         "wiring": [
           "suit_wir_1"
         ],
-        "module_optic": [
-          "suit.optic"
-        ],
-        "module_actuator": [
-          "suit.actuator"
-        ],
-        "module_thruster": [
-          "suit.thruster"
-        ],
-        "module_coil": [
-          "suit.coil"
-        ],
-        "module_heatpump": [
-          "suit.heatpump"
-        ],
-        "module_mask": [
-          "suit.mask"
-        ],
-        "module_dispenser": [
-          "suit.dispenser"
-        ],
-        "module_winch": [
-          "suit.winch"
+        "mechanism": [
+          "suit.optic",
+          "suit.actuator",
+          "suit.thruster",
+          "suit.coil",
+          "suit.heatpump",
+          "suit.mask",
+          "suit.dispenser",
+          "suit.winch",
+          "suit.blade",
+          "suit.program"
         ],
         "thermal_sensor": [
           "suit.optic"
         ],
-        "module_mount": [
-          "mass"
-        ],
         "mounted_gun": [
           "mass"
         ],
-        "module_program": [
-          "suit.program"
-        ],
         "program_card": [
           "mass"
-        ],
-        "module_blade": [
-          "suit.blade"
         ]
       }
     },
     "wear_litres": 0.05,
     "primary": "module_casing",
-    "blueprint": true
+    "blueprint": true,
+    "review": "mechanism roles folded into one mechanism socket (2026-12-10); their old layers: {\"module_optic\": 2, \"module_actuator\": 6, \"module_thruster\": 7, \"module_coil\": 8, \"module_dispenser\": 11, \"module_heatpump\": 16, \"module_mask\": 17, \"module_winch\": 18, \"module_blade\": 25, \"module_mount\": 21, \"module_program\": 23}"
   }
 }

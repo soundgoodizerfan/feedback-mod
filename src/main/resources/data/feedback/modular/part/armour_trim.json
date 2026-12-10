@@ -1,6 +1,7 @@
 {
   "answers": [
-    "armour_trim"
+    "armour_trim",
+    "trim"
   ],
   "item": "feedback:armour_trim",
   "cells": 1,

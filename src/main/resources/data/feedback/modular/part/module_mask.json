@@ -1,6 +1,8 @@
 {
   "answers": [
-    "module_mask"
+    "mechanism",
+    "module_mask",
+    "needs_controller"
   ],
   "item": "feedback:module_mask",
   "cells": 1,
@@ -27,8 +29,6 @@
     }
   },
   "params": {
-    "module": 6.0,
-    "insulate": 0.02,
-    "needs_controller": 1.0
+    "insulate": 0.02
   }
 }

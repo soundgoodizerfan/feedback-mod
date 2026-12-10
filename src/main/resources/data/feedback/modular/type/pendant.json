@@ -23,7 +23,7 @@
       }
     },
     "pendant_accent": {
-      "wants": "armour_trim",
+      "wants": "trim",
       "on": "pendant_setting",
       "optional": true,
       "carry": {

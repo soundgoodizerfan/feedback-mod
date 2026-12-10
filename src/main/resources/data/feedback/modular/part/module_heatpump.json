@@ -1,6 +1,8 @@
 {
   "answers": [
+    "mechanism",
     "module_heatpump",
+    "needs_motor",
     "working_face"
   ],
   "item": "feedback:module_heatpump",
@@ -37,8 +39,6 @@
     }
   },
   "params": {
-    "module": 5.0,
-    "thermal": 0.08,
-    "needs_motor": 1.0
+    "thermal": 0.08
   }
 }

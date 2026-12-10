@@ -1,5 +1,6 @@
 {
   "answers": [
+    "mechanism",
     "module_dispenser"
   ],
   "item": "feedback:module_dispenser",
@@ -36,7 +37,6 @@
     }
   },
   "params": {
-    "module": 7.0,
     "inert": 0.6
   }
 }

@@ -33,7 +33,7 @@
       }
     },
     "glove_accent": {
-      "wants": "armour_trim",
+      "wants": "trim",
       "on": "body",
       "optional": true,
       "carry": {

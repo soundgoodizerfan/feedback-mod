@@ -1,5 +1,5 @@
 {
-  "behaviour": "hafted",
+  "behaviour": "swung",
   "sockets": {
     "head": {
       "wants": "head",
@@ -8,10 +8,14 @@
         "at": 0.08,
         "rides": true,
         "layer": 0
+      },
+      "reads": {
+        "edge_hardness": 0,
+        "edge_toughness": 0
       }
     },
-    "handle": {
-      "wants": "handle",
+    "haft": {
+      "wants": "haft",
       "on": "head",
       "count": [
         1,
@@ -23,8 +27,8 @@
       }
     },
     "guard": {
-      "wants": "sword_guard",
-      "on": "handle",
+      "wants": "guard",
+      "on": "haft",
       "optional": true,
       "carry": {
         "at": 0.15,
@@ -32,8 +36,8 @@
       }
     },
     "pommel": {
-      "wants": "tool_pommel",
-      "on": "handle",
+      "wants": "pommel",
+      "on": "haft",
       "optional": true,
       "carry": {
         "at": -0.08,
@@ -42,12 +46,16 @@
     },
     "second_head": {
       "wants": "head",
-      "on": "head",
+      "on": "haft",
       "optional": true,
       "carry": {
         "at": 0.08,
         "rides": true,
         "layer": 5
+      },
+      "reads": {
+        "edge_hardness": 0,
+        "edge_toughness": 0
       }
     },
     "third_head": {
@@ -58,43 +66,53 @@
         "at": 0.08,
         "rides": true,
         "layer": 6
+      },
+      "reads": {
+        "edge_hardness": 0,
+        "edge_toughness": 0
       }
     },
     "binding": {
-      "wants": "tool_binding",
-      "on": "handle",
+      "wants": "binding",
+      "on": "head",
       "carry": {
         "at": 0.3
+      },
+      "reads": {
+        "joint_rating": 0
       }
     },
     "tip": {
-      "wants": "tool_tip",
+      "wants": "tip",
       "on": "head",
       "optional": true,
       "carry": {
         "at": 0.08,
         "rides": true,
         "set": true
+      },
+      "reads": {
+        "tip_hardness": 0
       }
     },
     "spring": {
       "wants": "spring",
-      "on": "handle",
+      "on": "head",
       "optional": true
     },
     "lanyard": {
       "wants": "lanyard",
-      "on": "handle",
+      "on": "haft",
       "optional": true
     },
     "edge_guard": {
       "wants": "edge_guard",
-      "on": "handle",
+      "on": "head",
       "optional": true
     },
     "ratchet": {
       "wants": "ratchet",
-      "on": "handle",
+      "on": "haft",
       "optional": true
     }
   },
@@ -126,7 +144,7 @@
           "durability",
           "corrosion"
         ],
-        "handle": [
+        "haft": [
           "balance",
           "attack_speed",
           "mass",
@@ -198,7 +216,7 @@
     "primary": "head",
     "defaults": {
       "head": "feedback:wrought_iron",
-      "handle": "feedback:wood",
+      "haft": "feedback:wood",
       "binding": "feedback:leather"
     },
     "names": {
@@ -806,7 +824,7 @@
     "minigame": "feedback:fitting",
     "letters": {
       "H": "head",
-      "S": "handle",
+      "S": "haft",
       "G": "guard",
       "P": "pommel",
       "J": "second_head",

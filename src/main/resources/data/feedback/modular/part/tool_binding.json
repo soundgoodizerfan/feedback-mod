@@ -1,5 +1,6 @@
 {
   "answers": [
+    "binding",
     "mount",
     "tool_binding"
   ],
@@ -33,6 +34,12 @@
       "default": 1,
       "step": 1,
       "scales": true
+    }
+  },
+  "quantities": {
+    "joint_rating": {
+      "curve": "fn",
+      "fn": "binding_joint"
     }
   }
 }

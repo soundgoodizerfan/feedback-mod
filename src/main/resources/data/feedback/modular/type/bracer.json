@@ -16,7 +16,7 @@
       }
     },
     "bracer_accent": {
-      "wants": "armour_trim",
+      "wants": "trim",
       "on": "bracer_shell",
       "optional": true,
       "carry": {

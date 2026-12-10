@@ -1,6 +1,9 @@
 {
   "answers": [
-    "module_program"
+    "mechanism",
+    "module_program",
+    "needs_controller",
+    "takes_card"
   ],
   "item": "feedback:module_program",
   "cells": 1,
@@ -18,8 +21,6 @@
     }
   },
   "params": {
-    "module": 10.0,
-    "electric": 0.6,
-    "needs_controller": 1.0
+    "electric": 0.6
   }
 }

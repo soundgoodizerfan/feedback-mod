@@ -23,7 +23,7 @@
       }
     },
     "amulet_accent": {
-      "wants": "armour_trim",
+      "wants": "trim",
       "on": "amulet_setting",
       "optional": true,
       "carry": {

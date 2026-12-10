@@ -24,7 +24,7 @@
       }
     },
     "overgarment_accent": {
-      "wants": "armour_trim",
+      "wants": "trim",
       "on": "overgarment_cloth",
       "optional": true,
       "carry": {

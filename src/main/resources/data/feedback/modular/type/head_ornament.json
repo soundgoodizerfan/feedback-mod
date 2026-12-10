@@ -9,7 +9,7 @@
       }
     },
     "head_ornament_accent": {
-      "wants": "armour_trim",
+      "wants": "trim",
       "on": "ornament_crest",
       "optional": true,
       "carry": {

@@ -24,7 +24,7 @@
       }
     },
     "cloak_accent": {
-      "wants": "armour_trim",
+      "wants": "trim",
       "on": "cloak_cloth",
       "optional": true,
       "carry": {

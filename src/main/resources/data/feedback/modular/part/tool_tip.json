@@ -1,5 +1,6 @@
 {
   "answers": [
+    "tip",
     "tool_tip",
     "working_face"
   ],
@@ -35,6 +36,12 @@
       "default": 1.0,
       "step": 0.05,
       "scales": true
+    }
+  },
+  "quantities": {
+    "tip_hardness": {
+      "curve": "fn",
+      "fn": "tip_hardness"
     }
   }
 }
