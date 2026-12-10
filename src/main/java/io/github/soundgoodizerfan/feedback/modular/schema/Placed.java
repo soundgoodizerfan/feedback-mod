@@ -44,4 +44,51 @@ record Placed(String name, GearType.Socket socket, GearBake.View view) {
     Material body(Map<ResourceLocation, Material> table) {
         return view.body(table);
     }
+
+    /** This part as a ranged spec reads it, under the name {@code as}. */
+    io.github.soundgoodizerfan.feedback.modular.bake.SpecPart spec(String as, Map<ResourceLocation, Material> table) {
+        Placed p = this;
+        return new io.github.soundgoodizerfan.feedback.modular.bake.SpecPart() {
+            public String name() {
+                return as;
+            }
+
+            public String form() {
+                return view.fill().part().getPath();
+            }
+
+            public Material material() {
+                return view.body(table);
+            }
+
+            public java.util.Optional<String> variant() {
+                return view.variant().map(GearPart.Variant::name);
+            }
+
+            public java.util.Optional<Map<String, Float>> variantParams() {
+                return view.variant().map(GearPart.Variant::params);
+            }
+
+            public float axis(String name) {
+                // shortcut: the shared barrel calls its length `length`; the specs say `barrel_length` until the old model is gone
+                return view.axis(name.equals("barrel_length") && !view.axes().containsKey(name) ? "length" : name);
+            }
+
+            public float param(String name, float fallback) {
+                return view.param(name, fallback);
+            }
+
+            public float mass() {
+                return view.mass(p.socket(), table);
+            }
+
+            public float volume() {
+                return view.volume();
+            }
+
+            public Material slot(String name) {
+                return view.part().materials().containsKey(name) ? table.get(GearBake.material(view.part(), view.fill(), name)) : null;
+            }
+        };
+    }
 }

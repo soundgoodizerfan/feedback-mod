@@ -6,6 +6,7 @@ import io.github.soundgoodizerfan.feedback.core.FTuning;
 
 import io.github.soundgoodizerfan.feedback.combat.gear.GearTuning;
 import io.github.soundgoodizerfan.feedback.weapon.GunTuning;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -137,6 +138,12 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
 
     /** The spec of {@code design}, or empty if it lacks a barrel, receiver, trigger or seat, a material is unknown, or the build is refused ({@link #fault}). */
     public static Optional<ElectricGunSpec> of(ModularDesign design, ModularType type, Map<ResourceLocation, Material> materials) {
+        List<SpecPart> parts = SpecPart.of(design, type, materials);
+        return parts == null ? Optional.empty() : of(parts, MaterialPerks.attunements(design));
+    }
+
+    /** As {@link #of(ModularDesign, ModularType, Map)} for parts and the attunements on them. */
+    public static Optional<ElectricGunSpec> of(List<SpecPart> parts, List<MaterialPerks.Attunement> attunements) {
         float bore = 0, length = 0, loss = 0, mass = 0, seatAmp = 0, seatDensity = 0;
         int tier = 2, dielectric = 0, maxCells = 2, beams = 0;
         Seat seat = null;
@@ -152,31 +159,28 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
         float seatSize = 1f, tetherLoss = 0f;
         float lining = 0f, shuntTicks = 0f, leadAmp = 0f, leadLength = 0f, pileGap = 0f, sinkK = 0f;
         float limitTu = ModularTuning.EGUN_LIMIT_TU, serviceTu = ModularTuning.EGUN_LIMIT_TU, gripFriction = GunTuning.GUN_KICK_REFERENCE_FRICTION, lensPass = 1f;
-        for (MaterialPerks.Attunement a : MaterialPerks.attunements(design))
+        for (MaterialPerks.Attunement a : attunements)
             if (a.kind().equals("pulse_bank"))
                 bank += a.level();
             else if (a.kind().equals("pulse_drain"))
                 bank -= a.level();
-        for (ModularDesign.Part p : design.parts()) {
-            ModularType.Role role = type.roles().get(p.role());
-            Material m = materials.get(p.material());
-            if (role == null || m == null)
-                return Optional.empty();
-            switch (role.name()) {
+        for (SpecPart p : parts) {
+            Material m = p.material();
+            switch (p.name()) {
                 case BARREL -> {
-                    bore = role.axis(p, "bore");
-                    length = role.axis(p, "barrel_length");
+                    bore = p.axis("bore");
+                    length = p.axis("barrel_length");
                     loss = Mth.clamp(m.ampacity().orElse(0f) * ModularTuning.EGUN_BARREL_LOSS_PER_AMPACITY, 0f, ModularTuning.EGUN_BARREL_LOSS_MAX);
-                    mass = ModularBake.mass(role, p, m);
+                    mass = p.mass();
                     serviceTu = m.thermal().serviceTemperature().map(v -> v.value()).orElse(ModularTuning.EGUN_LIMIT_TU);
                     limitTu = Math.min(serviceTu, io.github.soundgoodizerfan.feedback.core.hazard.HazardTuning.CONTACT_BURN_TU.value());
                     barrel = true;
                 }
                 case RECEIVER -> {
                     band = m.electrical().insulation().orElse(VoltageBand.LV);
-                    var v = role.variant(p);
-                    maxCells = Math.round(v.map(x -> x.params().getOrDefault("max_cells", 2f)).orElse(2f));
-                    heatMult = v.map(x -> x.params().getOrDefault("heat_mult", 1f)).orElse(1f);
+                    var v = p.variantParams();
+                    maxCells = Math.round(v.map(x -> x.getOrDefault("max_cells", 2f)).orElse(2f));
+                    heatMult = v.map(x -> x.getOrDefault("heat_mult", 1f)).orElse(1f);
                     spreadMult *= 1f + GunTuning.GUN_FRAME_FLEX_SPREAD * (1f - io.github.soundgoodizerfan.feedback.weapon.HandlingPhysics.rigidity(m));
                     receiver = true;
                 }
@@ -187,21 +191,21 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
                 }
                 case "grip" -> {
                     // the wrap is what the hand holds
-                    Material wrap = ModularBake.slotMaterial(role, p, "wrap", materials);
+                    Material wrap = p.slot("wrap");
                     gripFriction = (wrap == null ? m : wrap).mechanical().friction().orElse(GunTuning.GUN_KICK_REFERENCE_FRICTION);
                 }
                 case SEAT -> {
-                    seat = Seat.of(role.variant(p).map(ModularType.Variant::name).orElse("cylinder"));
-                    tier = Mth.clamp(Math.round(role.axis(p, "tier")), 1, 3);
+                    seat = Seat.of(p.variant().orElse("cylinder"));
+                    tier = Mth.clamp(Math.round(p.axis("tier")), 1, 3);
                     seatSize = switch (seat) {
-                        case CYLINDER -> role.axis(p, "chambers");
-                        case CAPACITOR_BANK, BURST_BANK -> role.axis(p, "capacitance");
-                        case FLYWHEEL -> role.axis(p, "flywheel_mass") / 100f;
+                        case CYLINDER -> p.axis("chambers");
+                        case CAPACITOR_BANK, BURST_BANK -> p.axis("capacitance");
+                        case FLYWHEEL -> p.axis("flywheel_mass") / 100f;
                         default -> 1f;
                     };
                     seatAmp = m.ampacity().orElse(0f);
                     seatDensity = m.density().muPerMb();
-                    Material dm = ModularBake.slotMaterial(role, p, "dielectric", materials);
+                    Material dm = p.slot("dielectric");
                     dielectric = (dm == null ? m : dm).electrical().insulation().orElse(VoltageBand.LV).ordinal();
                     // A thermopile's two legs are the seat's conductor and its second slot: the gap between their Seebeck figures is what a kelvin of difference returns.
                     if (seat == Seat.THERMOPILE)
@@ -209,24 +213,24 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
                 }
                 case "heat_sink" -> {
                     float cp = m.thermal().specificHeat().map(c -> c.workPerMuPerTu()).orElse(ModularTuning.EGUN_PILE_SINK_REF);
-                    sinkK = Mth.clamp(ModularBake.mass(role, p, m) * cp / ModularTuning.EGUN_PILE_SINK_REF, 0.2f, 3f);
+                    sinkK = Mth.clamp(p.mass() * cp / ModularTuning.EGUN_PILE_SINK_REF, 0.2f, 3f);
                 }
                 case "shock_lead" -> {
                     lead = true;
-                    leadLength = role.axis(p, "line_length") * ModularTuning.EGUN_LEAD_PER_M;
-                    Material ln = ModularBake.slotMaterial(role, p, "line", materials);
+                    leadLength = p.axis("line_length") * ModularTuning.EGUN_LEAD_PER_M;
+                    Material ln = p.slot("line");
                     leadAmp = ln == null ? 0f : ln.ampacity().orElse(0f);
                 }
                 case "tether_lead" -> {
                     // Resistance of the lead: a poorer conductor, or a thinner one that carries less, loses a bigger share of each shot on the way.
-                    Material cb = ModularBake.slotMaterial(role, p, "cable", materials);
+                    Material cb = p.slot("cable");
                     Material cm = cb == null ? m : cb;
                     float conduct = cm.electrical().conductivity().orElse(0f) * cm.ampacity().orElse(0f);
                     tetherLoss = conduct <= 0f ? ModularTuning.EGUN_TETHER_LOSS_MAX
                             : Mth.clamp(ModularTuning.EGUN_TETHER_LOSS / conduct, ModularTuning.EGUN_TETHER_LOSS_MIN, ModularTuning.EGUN_TETHER_LOSS_MAX);
                 }
                 case "heat_governor" -> {
-                    governor = switch (role.variant(p).map(ModularType.Variant::name).orElse("fire_rate_throttle")) {
+                    governor = switch (p.variant().orElse("fire_rate_throttle")) {
                         case "forced_vent" -> Governor.VENT;
                         case "dead_man_cutoff" -> Governor.CUTOFF;
                         case "surge_shunt" -> Governor.SHUNT;
@@ -234,47 +238,47 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
                     };
                     if (governor == Governor.SHUNT) {
                         // The contact metal sets the window: one that welds or softens at a lower temperature shortens it.
-                        Material ct = ModularBake.slotMaterial(role, p, "contacts", materials);
+                        Material ct = p.slot("contacts");
                         float service = ct == null ? ModularTuning.EGUN_SHUNT_REF_TU : ct.thermal().serviceTemperature().map(v -> v.value()).orElse(ModularTuning.EGUN_SHUNT_REF_TU);
                         shuntTicks = ModularTuning.EGUN_SHUNT_WINDOW_TICKS * Mth.clamp(service / ModularTuning.EGUN_SHUNT_REF_TU,
                                 ModularTuning.EGUN_SHUNT_WINDOW_MIN, ModularTuning.EGUN_SHUNT_WINDOW_MAX);
                     }
                     // The element (a bimetal strip, a thermistor bead) follows the barrel as fast as it conducts heat.
-                    Material el = ModularBake.slotMaterial(role, p, "element", materials);
+                    Material el = p.slot("element");
                     float k = el == null ? 0f : el.thermal().conductivity().map(c -> c.workPerTickPerTu()).orElse(0f);
                     sense = Mth.clamp(GearTuning.saturate(k, ModularTuning.EGUN_SENSE_HALF_K), ModularTuning.EGUN_SENSE_MIN, 1f);
                     // The housing carries the barrel's heat to the element: a poor conductor reads late too.
-                    Material hs = ModularBake.slotMaterial(role, p, "housing", materials);
+                    Material hs = p.slot("housing");
                     float hk = hs == null ? 0f : hs.thermal().conductivity().map(c -> c.workPerTickPerTu()).orElse(0f);
                     sense *= ModularTuning.EGUN_HOUSING_FLOOR + (1f - ModularTuning.EGUN_HOUSING_FLOOR) * GearTuning.saturate(hk, io.github.soundgoodizerfan.feedback.weapon.GunTuning.FIT_K_HALF);
                 }
                 case "hold_charge" -> {
                     hold = true;
                     // The spring stores the charge: a stiffer metal holds more of it; a flexing lever lets the release wander.
-                    Material sp = ModularBake.slotMaterial(role, p, "spring", materials);
+                    Material sp = p.slot("spring");
                     holdGain = Mth.clamp((ModularTuning.EGUN_HOLD_SPRING_FLOOR + (1f - ModularTuning.EGUN_HOLD_SPRING_FLOOR) * io.github.soundgoodizerfan.feedback.weapon.HandlingPhysics.rigidity(sp))
                             / (ModularTuning.EGUN_HOLD_SPRING_FLOOR + (1f - ModularTuning.EGUN_HOLD_SPRING_FLOOR) * ModularTuning.EGUN_HOLD_SPRING_REF), 0.5f, 1.4f);
-                    spreadMult *= 1f + ModularTuning.EGUN_LEVER_FLEX_SPREAD * (1f - io.github.soundgoodizerfan.feedback.weapon.HandlingPhysics.rigidity(ModularBake.slotMaterial(role, p, "lever", materials)));
+                    spreadMult *= 1f + ModularTuning.EGUN_LEVER_FLEX_SPREAD * (1f - io.github.soundgoodizerfan.feedback.weapon.HandlingPhysics.rigidity(p.slot("lever")));
                 }
                 case "pump_charge" -> {
                     pump = true;
                     // The magneto winding sets the energy of a pump; the lever's metal sets how hard it can be driven before it bends.
-                    Material wd = ModularBake.slotMaterial(role, p, "winding", materials);
+                    Material wd = p.slot("winding");
                     float wamp = wd == null ? 0f : wd.ampacity().orElse(0f);
                     pumpGain = Mth.clamp(GearTuning.saturate(wamp, ModularTuning.EGUN_ZOOM_AMP_HALF) / GearTuning.saturate(1f, ModularTuning.EGUN_ZOOM_AMP_HALF),
                             ModularTuning.EGUN_ZOOM_GAIN_MIN, ModularTuning.EGUN_ZOOM_GAIN_MAX);
-                    pumpLever = io.github.soundgoodizerfan.feedback.weapon.HandlingPhysics.rigidity(ModularBake.slotMaterial(role, p, "lever", materials));
+                    pumpLever = io.github.soundgoodizerfan.feedback.weapon.HandlingPhysics.rigidity(p.slot("lever"));
                 }
                 case "beam_lens" -> {
                     // the lens passes what it does not reflect: a clear one loses little of the pulse, a dull one a lot
                     lensPass = 1f - Mth.clamp(m.separation().reflectivity().orElse(ModularTuning.LENS_DEFAULT_LOSS), 0f, 0.9f);
-                    String v = role.variant(p).map(ModularType.Variant::name).orElse("beam_splitter");
+                    String v = p.variant().orElse("beam_splitter");
                     if (v.equals("arc_fork"))
                         fork = true;
                     else if (v.equals("coherence_lens")) {
                         // The tube's lining sets how many bounces the pulse survives.
                         coherence = true;
-                        Material lm = ModularBake.slotMaterial(role, p, "lens", materials);
+                        Material lm = p.slot("lens");
                         lining = Mth.clamp(lm == null ? ModularTuning.EGUN_COHERENCE_DEFAULT_LINING
                                 : lm.separation().reflectivity().orElse(ModularTuning.EGUN_COHERENCE_DEFAULT_LINING), 0f, 1f);
                     } else if (v.equals("malefic_lens"))
@@ -282,20 +286,20 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
                     else if (v.equals("laser_rod")) {
                         // A rod of a material that lases (ruby: chromium in corundum) turns the pulse into a narrower beam: the clearer
                         // the stuff and the longer the rod, the tighter the cone. Glass or a gem that does not lase is only a lens.
-                        Material lm = ModularBake.slotMaterial(role, p, "lens", materials);
+                        Material lm = p.slot("lens");
                         if (lm != null && lm.phosphor())
                             spreadMult *= 1f - ModularTuning.EGUN_LASER_MAX_SPREAD_CUT
                                     * (1f - Mth.clamp(lm.separation().reflectivity().orElse(ModularTuning.LENS_DEFAULT_LOSS), 0f, 1f))
-                                    * Mth.clamp(role.axis(p, "rod_length") / ModularTuning.EGUN_LASER_ROD_REF_MM, 0f, 1f);
+                                    * Mth.clamp(p.axis("rod_length") / ModularTuning.EGUN_LASER_ROD_REF_MM, 0f, 1f);
                     } else
-                        beams = Mth.clamp(Math.round(role.axis(p, "beams")), 3, 7);
+                        beams = Mth.clamp(Math.round(p.axis("beams")), 3, 7);
                 }
                 case "zoom_charge" -> {
                     zoom = true;
                     // The winding's conductor sets the field a turn builds.
-                    Material w = ModularBake.slotMaterial(role, p, "winding", materials);
+                    Material w = p.slot("winding");
                     float amp = w == null ? 0f : w.ampacity().orElse(0f);
-                    Material zc = ModularBake.slotMaterial(role, p, "core", materials);
+                    Material zc = p.slot("core");
                     float coreGain = Mth.lerp(zc == null ? 0f : zc.separation().magnetism(), ModularTuning.EGUN_ZOOM_NONMAGNETIC_CORE, 1f);
                     zoomGain = coreGain * Mth.clamp(GearTuning.saturate(amp, ModularTuning.EGUN_ZOOM_AMP_HALF) / GearTuning.saturate(1f, ModularTuning.EGUN_ZOOM_AMP_HALF),
                             ModularTuning.EGUN_ZOOM_GAIN_MIN, ModularTuning.EGUN_ZOOM_GAIN_MAX);
@@ -303,34 +307,34 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
                 case "heat_gauge" -> {
                     gauge = true;
                     // The coil's conductor sets how finely the needle can be read.
-                    Material gc = ModularBake.slotMaterial(role, p, "coil", materials);
+                    Material gc = p.slot("coil");
                     gaugeRes = gc == null ? 0.5f : Mth.clamp(GearTuning.saturate(gc.ampacity().orElse(0f), ModularTuning.EGUN_ZOOM_AMP_HALF) / GearTuning.saturate(1f, ModularTuning.EGUN_ZOOM_AMP_HALF), 0.2f, 1f);
                 }
                 case "sight" -> {
                     sight = true;
-                    if ("scope".equals(role.variant(p).map(ModularType.Variant::name).orElse(""))) {
-                        Material lens = ModularBake.slotMaterial(role, p, "lens", materials);
+                    if ("scope".equals(p.variant().orElse(""))) {
+                        Material lens = p.slot("lens");
                         float lensLoss = lens == null ? 0f : lens.separation().reflectivity().orElse(ModularTuning.LENS_DEFAULT_LOSS);
-                        var scope = io.github.soundgoodizerfan.feedback.weapon.GunSpec.Sight.scope(role.axis(p, "zoom"), 1f - lensLoss,
-                                role.axis(p, "tube_diameter"), role.axis(p, "eye_relief"));
+                        var scope = io.github.soundgoodizerfan.feedback.weapon.GunSpec.Sight.scope(p.axis("zoom"), 1f - lensLoss,
+                                p.axis("tube_diameter"), p.axis("eye_relief"));
                         sightFov = scope.fov();
                         scopeRaise = scope.raiseMs() / (float) GunTuning.GUN_SIGHT_MS_SCOPE;
                     }
-                    spreadMult *= role.variant(p).map(x -> x.params().getOrDefault("spread_mult", 1f)).orElse(1f);
+                    spreadMult *= p.variantParams().map(x -> x.getOrDefault("spread_mult", 1f)).orElse(1f);
                 }
                 default -> {
                     // A stock's variant steadies the aim; a lit reticle cuts spread in the dark.
-                    var v = role.variant(p);
-                    spreadMult *= v.map(x -> x.params().getOrDefault("spread_mult", 1f)).orElse(1f);
-                    if (v.isPresent() && v.get().params().containsKey("dark_at")) {
-                        darkAt = v.get().params().get("dark_at");
-                        darkCut = v.get().params().getOrDefault("spread_cut", 0f);
+                    var v = p.variantParams();
+                    spreadMult *= v.map(x -> x.getOrDefault("spread_mult", 1f)).orElse(1f);
+                    if (v.isPresent() && v.get().containsKey("dark_at")) {
+                        darkAt = v.get().get("dark_at");
+                        darkCut = v.get().getOrDefault("spread_cut", 0f);
                     }
                 }
             }
             // A fitted attachment (a gun option, by the part's form): the figures it owns that mean something here.
-            var option = p.kind().isEmpty() ? java.util.Optional.<io.github.soundgoodizerfan.feedback.weapon.GunOption>empty()
-                    : io.github.soundgoodizerfan.feedback.weapon.GunOptions.ofForm(p.kind());
+            var option = p.form().isEmpty() ? java.util.Optional.<io.github.soundgoodizerfan.feedback.weapon.GunOption>empty()
+                    : io.github.soundgoodizerfan.feedback.weapon.GunOptions.ofForm(p.form());
             if (option.isPresent()) {
                 var fp = io.github.soundgoodizerfan.feedback.weapon.FittingPhysics.of(option.get(), m);
                 report *= fp.blast();
@@ -344,7 +348,7 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
                 heatMult, report, heatGain, shed, spreadMult, darkAt, darkCut, governor, hold, pump, beams, fork, zoom, gauge, sight, sightFov, scopeRaise, bank, limitTu, serviceTu, sense, zoomGain, pumpGain, pumpLever, holdGain, gaugeRes,
                 coherence, lining, malefic, shuntTicks, lead, leadAmp, leadLength,
                 seat == Seat.THERMOPILE ? Math.min(ModularTuning.EGUN_PILE_CAP * tier / 3f, pileGap * ModularTuning.EGUN_PILE_RETURN_PER_UV) : 0f, sinkK, gripFriction, lensPass, seatSize, tetherLoss);
-        return fault(design, type) == null ? Optional.of(spec) : Optional.empty();
+        return fault(parts.stream().map(x -> Map.entry(x.name(), x.variant().orElse(""))).toList()) == null ? Optional.of(spec) : Optional.empty();
     }
 
     /**
@@ -353,23 +357,31 @@ public record ElectricGunSpec(Seat seat, int tier, float boreMm, float lengthM, 
      * (a pump charge, a hold-charge trigger, a surge shunt or a shock lead); a thermopile needs a heat sink on the barrel.
      */
     public static String fault(ModularDesign design, ModularType type) {
+        List<Map.Entry<String, String>> parts = new java.util.ArrayList<>();
+        for (ModularDesign.Part p : design.parts()) {
+            ModularType.Role role = type.roles().get(p.role());
+            if (role != null)
+                parts.add(Map.entry(role.name(), role.variant(p).map(ModularType.Variant::name).orElse("")));
+        }
+        return fault(parts);
+    }
+
+    /** As {@link #fault(ModularDesign, ModularType)} for each part's role name and variant name (empty for none). */
+    public static String fault(List<Map.Entry<String, String>> parts) {
         String frame = "", seat = "";
         boolean charge = false, sink = false;
         int reloadKey = 0;
-        for (ModularDesign.Part p : design.parts()) {
-            ModularType.Role role = type.roles().get(p.role());
-            if (role == null)
-                continue;
-            switch (role.name()) {
-                case RECEIVER -> frame = role.variant(p).map(ModularType.Variant::name).orElse("handgun");
-                case SEAT -> seat = role.variant(p).map(ModularType.Variant::name).orElse("cylinder");
+        for (Map.Entry<String, String> p : parts) {
+            switch (p.getKey()) {
+                case RECEIVER -> frame = p.getValue().isEmpty() ? "handgun" : p.getValue();
+                case SEAT -> seat = p.getValue().isEmpty() ? "cylinder" : p.getValue();
                 case "hold_charge", "pump_charge" -> {
                     charge = true;
                     reloadKey++;
                 }
                 case "shock_lead" -> reloadKey++;
                 case "heat_governor" -> {
-                    if ("surge_shunt".equals(role.variant(p).map(ModularType.Variant::name).orElse("")))
+                    if ("surge_shunt".equals(p.getValue()))
                         reloadKey++;
                 }
                 case "heat_sink" -> sink = true;

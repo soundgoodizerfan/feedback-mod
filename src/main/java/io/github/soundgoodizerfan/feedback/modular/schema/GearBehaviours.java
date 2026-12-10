@@ -26,7 +26,7 @@ public final class GearBehaviours {
 
     /** The behaviours {@link #bake} knows. */
     public static final List<String> KNOWN = List.of("swung", "shears", "armour", "bow", "crossbow", "shield", "hand", "respirator",
-            "telescope", "backpack", "bed", "head", "robot", "spellbook", "staff", "glove", "accessory", "jewel", "ornament", "held_module",
+            "telescope", "backpack", "bed", "head", "robot", "spellbook", "staff", "glove", "accessory", "jewel", "ornament", "held_module", "ranged", "charge",
             "cell", "machine", "element", "tube", "belt", "vessel", "engine", "gearbox", "propeller", "pressure", "block");
 
     /**
@@ -41,6 +41,21 @@ public final class GearBehaviours {
         return switch (type.behaviour()) {
             case "swung", "shears" -> GearSwung.bake(build, data, table, step, edge);
             case "armour" -> GearWorn.bake(build, data, table, step);
+            // a powder gun's figures are all its physics' own; a launcher, caster or electric gun (a seat or a tank) wears like any tool too
+            case "ranged" -> {
+                List<Placed> placed = Placed.all(build, type, data, table);
+                if (placed == null)
+                    yield Map.of();
+                if (!type.sockets().containsKey("seat") && !type.sockets().containsKey("tank"))
+                    yield GearRanged.bake(type, placed, table);
+                Map<String, Float> f = new LinkedHashMap<>();
+                Base b = base(type, placed, table, step, f);
+                yield b != null && GearRanged.spec(type, placed, b.worn(), table, f) ? f : Map.of();
+            }
+            case "charge" -> {
+                List<Placed> placed = Placed.all(build, type, data, table);
+                yield placed == null ? Map.of() : charge(placed, table);
+            }
             default -> {
                 List<Placed> placed = Placed.all(build, type, data, table);
                 Map<String, Float> f = new LinkedHashMap<>();
@@ -210,6 +225,42 @@ public final class GearBehaviours {
             default -> { }
         }
         return true;
+    }
+
+    /**
+     * A charge: its filler a blend of propellants by count, its casing holding the gas, read by {@link io.github.soundgoodizerfan.feedback.weapon.Blast}.
+     * Empty when the filler is no propellant or more than a charge holds, so the bench refuses a charge of sugar.
+     * shortcut: attunements on the casing (arc, hold, shove) are stack state a GearBuild does not carry yet; add with the stack data.
+     */
+    private static Map<String, Float> charge(List<Placed> placed, Map<ResourceLocation, Material> table) {
+        List<io.github.soundgoodizerfan.feedback.weapon.Blast.Piece> pieces = new java.util.ArrayList<>();
+        List<io.github.soundgoodizerfan.feedback.weapon.Cartridge.Charge> filler = new java.util.ArrayList<>();
+        float mass = 0;
+        for (Placed p : placed) {
+            GearBake.View v = p.view();
+            String job = p.socket().wears() ? io.github.soundgoodizerfan.feedback.weapon.Blast.CASING
+                    : switch (p.name()) {
+                        case "fuse", "primer", "payload" -> p.name();
+                        default -> io.github.soundgoodizerfan.feedback.weapon.Blast.FILLER;
+                    };
+            ResourceLocation material = GearBake.material(v.part(), v.fill(), v.part().materials().keySet().iterator().next());
+            pieces.add(new io.github.soundgoodizerfan.feedback.weapon.Blast.Piece(job, material, v.fill().count(),
+                    v.variant().map(GearPart.Variant::params).orElse(Map.of()), v.axes().containsKey("scoring") ? v.axis("scoring") : 50f,
+                    v.param("ticks", (float) io.github.soundgoodizerfan.feedback.weapon.GunTuning.DEMO_FUSE_TICKS)));
+            if (job.equals(io.github.soundgoodizerfan.feedback.weapon.Blast.FILLER))
+                filler.add(new io.github.soundgoodizerfan.feedback.weapon.Cartridge.Charge(material, v.fill().count()));
+            mass += v.mass(p.socket(), table);
+        }
+        var read = io.github.soundgoodizerfan.feedback.weapon.Blast.read(pieces, List.of(), table);
+        var blend = io.github.soundgoodizerfan.feedback.weapon.Cartridge.Blend.of(table, filler);
+        if (read.isEmpty() || blend.isEmpty() || blend.get().total() > io.github.soundgoodizerfan.feedback.weapon.GunTuning.DEMO_FILLER_MAX)
+            return Map.of();
+        Map<String, Float> f = new LinkedHashMap<>();
+        f.put("blast", read.get().power());
+        f.put("burned", blend.get().burned());
+        f.put("packed", (float) blend.get().total());
+        f.put("mass", mass);
+        return f;
     }
 
     /** The density of {@code parts} together, each by its stock cells. */
