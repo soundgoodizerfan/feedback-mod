@@ -26,7 +26,7 @@ public final class GearBehaviours {
 
     /** The behaviours {@link #bake} knows. */
     public static final List<String> KNOWN = List.of("swung", "shears", "armour", "bow", "crossbow", "shield", "hand", "respirator",
-            "telescope", "backpack", "bed", "head", "robot", "spellbook", "staff");
+            "telescope", "backpack", "bed", "head", "robot", "spellbook", "staff", "glove", "accessory", "jewel", "ornament");
 
     /** The stats of {@code build}, by name; empty when the build is not one its behaviour can make, or its behaviour is not ported. */
     public static Map<String, Float> bake(GearBuild build, GearData data, Map<ResourceLocation, Material> table, int step, Edge edge) {
@@ -155,6 +155,12 @@ public final class GearBehaviours {
                 return backpack(placed, worn, table, f);
             }
             case "bed" -> bed(placed, worn, table, f);
+            case "accessory", "jewel", "ornament" -> {
+                return GearCurio.bake(type, placed, table, f, worn);
+            }
+            case "glove" -> {
+                return glove(type, placed, worn, table, f);
+            }
             case "head" -> {
                 // The type's scale sets what a blow of the head's stock is worth to its machine, a variant's strike trades it, and the
                 // head's axes move it as its `axis_exp` says (a wider roll carries more, a wider die bore leaves a thinner wall).
@@ -314,6 +320,89 @@ public final class GearBehaviours {
                 : padding.thermal().conductivity().map(c -> c.workPerTickPerTu()).orElse(ModularTuning.BED_WARM_HALF_CONDUCTIVITY * 10f);
         float keeps = ModularTuning.BED_WARM_HALF_CONDUCTIVITY / (ModularTuning.BED_WARM_HALF_CONDUCTIVITY + pass);
         f.put("warmth", clamp(worn * keeps * (float) Math.sqrt(thick) * (1f + ModularTuning.BED_LIFT_COMFORT * lift), 0f, 1f));
+    }
+
+    /**
+     * A glove: the metacarpal plate (an exo glove's frame) hits and guards, the body (an exo underglove) grips and keeps the weather out,
+     * a lining pads, a cuff guards the wrist, and an exo glove's addons add fist and armour and hold suit modules in its upgrade sockets.
+     */
+    private static boolean glove(GearType type, List<Placed> placed, float worn, Map<ResourceLocation, Material> table, Map<String, Float> f) {
+        Placed plateOn = at(placed, "metacarpal") != null ? at(placed, "metacarpal") : at(placed, "frame");
+        Placed bodyOn = at(placed, "body") != null ? at(placed, "body") : at(placed, "underglove");
+        float plateMass = plateOn == null ? 0f : plateOn.view().mass(plateOn.socket(), table);
+        // an exo frame says how many of its upgrade sockets work; a module past them is refused
+        List<String> upgrades = type.sockets().keySet().stream().filter(n -> n.startsWith("upgrade")).toList();
+        float frameSlots = plateOn == null ? 0f : plateOn.view().param("upgrades", upgrades.size());
+        for (Placed p : placed)
+            if (upgrades.indexOf(p.name()) + 1 > Math.round(frameSlots))
+                return false;
+        // shortcut: a held suit module's figures are not read until nested items are in a GearBuild (the stack data step).
+        if (!upgrades.isEmpty() && frameSlots > 0f)
+            f.put("suit_slots", Math.min((float) upgrades.size(), frameSlots));
+        // The metacarpal plate does it all; a bare glove has none. Hard and dense both hit harder: a light hard plate or a heavy soft one is half as good.
+        if (plateOn != null) {
+            Material plate = plateOn.body(table);
+            float hard = GearTuning.saturate(plate.hardness().value(), GearTuning.HARDNESS_HALF);
+            float cover = plateOn.view().variant().map(v -> v.params().get("armour")).orElse(1f);
+            f.put("fist", GearTuning.GLOVE_FIST * worn * plateOn.view().strike() * (hard + GearTuning.saturate(plate.density().muPerMb(), GearTuning.DENSITY_HALF)) / 2f);
+            f.put("armour", GearTuning.GLOVE_ARMOUR * worn * cover * hard);
+            f.put("swing_drag", Math.min(GearTuning.GLOVE_DRAG_MAX, plateMass * GearTuning.GLOVE_DRAG_PER_MU));
+            // The weather reaches the plate as well as the body: each resists for its share of the glove's volume.
+            if (bodyOn != null) {
+                float shell = bodyOn.view().volume(), set = plateOn.view().volume();
+                if (shell + set > 0)
+                    f.put("corrosion", (f.getOrDefault("corrosion", 0f) * shell + plate.corrosionResistance().orElse(0f) * set) / (shell + set));
+            }
+        }
+        // A lining pads the blow by its competence (as armour's underlayer does); a forearm cuff is armour and weight beside the plate.
+        float pad = 0f;
+        boolean fingers = false;
+        for (Placed p : placed) {
+            Material pm = p.body(table);
+            float hard = GearTuning.saturate(pm.hardness().value(), GearTuning.HARDNESS_HALF);
+            switch (p.name()) {
+                case "lining" -> {
+                    f.merge("armour", GearTuning.GLOVE_ARMOUR * ModularTuning.GLOVE_LINING_ARMOUR_SHARE * held(ModularBake.competence(pm)) * worn, Float::sum);
+                    pad = GearTuning.GLOVE_PAD_SOFT * ModularBake.soft(pm);
+                }
+                case "cuff", "wrist_cuff" -> {
+                    float cuffMass = p.view().mass(p.socket(), table);
+                    f.merge("armour", GearTuning.GLOVE_ARMOUR * worn * hard * Math.min(1f, cuffMass * GearTuning.GLOVE_CUFF_ARMOUR_PER_MU), Float::sum);
+                    f.put("swing_drag", Math.min(GearTuning.GLOVE_DRAG_MAX,
+                            f.getOrDefault("swing_drag", 0f) + cuffMass * GearTuning.GLOVE_DRAG_PER_MU * GearTuning.GLOVE_CUFF_DRAG_SHARE));
+                }
+                // the exo glove's addons: plates over the knuckles and fingers, a seat in the palm, a fixed spike on the forearm
+                case "knuckle_plates" -> f.merge("fist", GearTuning.GLOVE_FIST * ModularTuning.KNUCKLE_PLATES_FIST * hard * worn, Float::sum);
+                case "forearm_spike" -> f.merge("fist", GearTuning.GLOVE_FIST * ModularTuning.FOREARM_SPIKE_FIST * hard * worn, Float::sum);
+                case "finger_plates" -> {
+                    f.merge("armour", GearTuning.GLOVE_ARMOUR * ModularTuning.FINGER_PLATES_ARMOUR * hard * worn, Float::sum);
+                    fingers = true;
+                }
+                case "palm_boss" -> f.merge("armour", GearTuning.GLOVE_ARMOUR * ModularTuning.PALM_BOSS_ARMOUR * hard * worn, Float::sum);
+                default -> { }
+            }
+        }
+        // Grip is the body's friction, a lining's on top; plates over the fingers stiffen the hold.
+        if (bodyOn != null) {
+            float grip = gripOf(bodyOn.body(table));
+            for (Placed p : placed)
+                if (p.name().equals("lining"))
+                    grip = grip * (1f - GearTuning.GLOVE_LINING_GRIP_SHARE) + gripOf(p.body(table)) * GearTuning.GLOVE_LINING_GRIP_SHARE;
+            if (fingers)
+                grip *= 1f - ModularTuning.FINGER_PLATES_GRIP_LOSS;
+            f.put("grip", grip * worn);
+        }
+        f.put("pad", Math.max(0f, pad - f.getOrDefault("swing_drag", 0f) * GearTuning.GLOVE_PAD_DRAG_TAKEN) * worn);
+        // The plate's variant says how much of its attunement a blow carries; the body's how much heat leaks past it.
+        if (plateOn != null)
+            f.put("attune", plateOn.view().variant().map(v -> v.params().getOrDefault("attune", 1f)).orElse(1f));
+        f.put("heat_leak", bodyOn == null ? 1f : bodyOn.view().variant().map(v -> v.params().getOrDefault("leak", 1f)).orElse(1f));
+        return true;
+    }
+
+    /** A material's hold on a hand, 0 to 1: its sliding friction. */
+    private static float gripOf(Material m) {
+        return GearTuning.saturate(m.mechanical().friction().orElse(GearTuning.GLOVE_GRIP_FRICTION_FALLBACK), GearTuning.GLOVE_GRIP_FRICTION_HALF);
     }
 
     private static Material body(Placed p, Map<ResourceLocation, Material> table) {
