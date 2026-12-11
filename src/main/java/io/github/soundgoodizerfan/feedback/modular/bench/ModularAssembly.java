@@ -160,7 +160,8 @@ public final class ModularAssembly {
         used.sort(java.util.Comparator.comparing((Integer i) -> sortKey(merged.get(i))));
         GearData data = GearData.known();
         List<GearBuild> sheets = ModularBlueprints.designs(plan);
-        for (Map.Entry<ResourceLocation, GearType> e : types.entrySet()) {
+        // By id, so the same parts always make the same type when two types take them (a flintlock's parts also make a gun).
+        for (Map.Entry<ResourceLocation, GearType> e : types.entrySet().stream().sorted(Map.Entry.comparingByKey()).toList()) {
             GearType type = e.getValue();
             if (!may.test(type))
                 continue;
@@ -424,8 +425,11 @@ public final class ModularAssembly {
             int need = gp.stockFills().get().count();
             if (fine)
                 need = io.github.soundgoodizerfan.feedback.vehicle.micro.FineHosts.fineCounts(Map.of("x", need)).get("x");
-            if (spare ? stack.getCount() < need : stack.getCount() != need)
+            // A stack of whole parts' worth (three string for a bow's three) is one fill of all of it, up to what the socket holds; spare lends one part's worth.
+            int whole = spare ? need : stack.getCount();
+            if (stack.getCount() < need || whole % need != 0 || whole > Math.max(need, socket.max()))
                 continue;
+            need = whole;
             String variant = gp.variants().isEmpty() ? "" : gp.variants().get(0).name();
             if (stamped != null && !stamped.variant().isEmpty())
                 variant = stamped.variant();

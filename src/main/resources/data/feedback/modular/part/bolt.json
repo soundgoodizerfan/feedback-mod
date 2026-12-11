@@ -20,13 +20,6 @@
   },
   "variants": [
     {
-      "name": "flintlock",
-      "features": [
-        "hammer",
-        "manual_cycle"
-      ]
-    },
-    {
       "name": "bolt",
       "features": [
         "lockup",
@@ -37,6 +30,13 @@
         "rating_mult": 1.25,
         "spread_mult": 0.8
       }
+    },
+    {
+      "name": "flintlock",
+      "features": [
+        "hammer",
+        "manual_cycle"
+      ]
     },
     {
       "name": "lever",
