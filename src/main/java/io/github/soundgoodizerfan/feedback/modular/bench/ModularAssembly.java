@@ -340,13 +340,15 @@ public final class ModularAssembly {
             GearBuild.Fill fill = fillFor(socket, data, stack, l, spare, fine, cost);
             if (fill == null)
                 continue;
-            filled.merge(name, 1, Integer::sum);
+            // A socket's count is in the units its fill carries (a bow's limbs are three cells, one part), so a fill adds its own count.
+            int added = Math.max(1, fill.count());
+            filled.merge(name, added, Integer::sum);
             chosen[i] = name;
             fills[i] = fill;
             spent[i] = cost[0];
             if (assign(type, data, merged, used, what, i + 1, names, filled, chosen, spent, fills, spare, fine))
                 return true;
-            filled.merge(name, -1, Integer::sum);
+            filled.merge(name, -added, Integer::sum);
             chosen[i] = null;
         }
         return false;

@@ -173,7 +173,8 @@ public final class HaftedModel {
 
         BakedModel bake(List<HaftedLayers.Placement> layers, GearType type) {
             List<String> order = List.copyOf(type.sockets().keySet());
-            return bake(layers, role -> Math.max(0, order.indexOf(role)));
+            // Layer roles are the old mount letters (H, S, B...): the tint index is the place of the socket a letter names.
+            return bake(layers, role -> Math.max(0, order.indexOf(HaftedLayers.socketOf(type, role))));
         }
 
         /** The layers as one model; {@code tintOf} gives a role's tint index. */

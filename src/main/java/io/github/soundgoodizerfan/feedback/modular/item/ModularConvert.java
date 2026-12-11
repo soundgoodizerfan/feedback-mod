@@ -97,16 +97,10 @@ public final class ModularConvert {
     }
 
     /**
-     * A vanilla form's hafted face: the part its head is and the stock vanilla made it in.
-     * shortcut: a table here, as the part data does not name the vanilla form it replaces; move it to a {@code vanilla} key on the part carry.
+     * The type a vanilla form becomes: its id, the type, the hafted face's part path (null for a type of its own), the stock the primary
+     * part is, and the face's {@code carry.face} (its {@code defaults} and {@code vanilla_haft}; empty for a type of its own).
      */
-    private static final Map<String, String[]> FACES = Map.of(
-            "axe", new String[] {"axe_head", "ingot"}, "pickaxe", new String[] {"pickaxe_head", "ingot"}, "hoe", new String[] {"hoe_head", "ingot"},
-            "shovel", new String[] {"shovel_head", "ingot"}, "scythe", new String[] {"sickle_head", "ingot"}, "sword", new String[] {"blade", "ingot"},
-            "trident", new String[] {"blade", "shard"}, "mace", new String[] {"hammer_head", "heavy_core"});
-
-    /** The type a vanilla form becomes: its id, the type, the hafted face's part path (null for a type of its own) and the stock the primary part is. */
-    private record Hit(ResourceLocation id, GearType type, String face, String stock) {
+    private record Hit(ResourceLocation id, GearType type, String face, String stock, com.google.gson.JsonObject faceCarry) {
     }
 
     private static Hit typeFor(Material.Located located) {
@@ -114,12 +108,19 @@ public final class ModularConvert {
         for (Map.Entry<ResourceLocation, GearType> e : data.types().entrySet()) {
             com.google.gson.JsonObject vanilla = e.getValue().carried().has("vanilla") ? e.getValue().carried().getAsJsonObject("vanilla") : null;
             if (vanilla != null && vanilla.has(located.form()) && BuiltInRegistries.ITEM.containsKey(e.getKey()))
-                return new Hit(e.getKey(), e.getValue(), null, vanilla.get(located.form()).getAsString());
+                return new Hit(e.getKey(), e.getValue(), null, vanilla.get(located.form()).getAsString(), new com.google.gson.JsonObject());
         }
-        String[] face = FACES.get(located.form());
         GearType hafted = data.types().get(Feedback.id("hafted_tool"));
-        if (face != null && hafted != null && data.parts().containsKey(Feedback.id(face[0])))
-            return new Hit(Feedback.id("hafted_tool"), hafted, face[0], face[1]);
+        if (hafted == null)
+            return null;
+        // A hafted head part names the vanilla forms it replaces in its own carry.face.vanilla.
+        for (Map.Entry<ResourceLocation, GearPart> p : data.parts().entrySet()) {
+            com.google.gson.JsonObject carry = io.github.soundgoodizerfan.feedback.modular.schema.GearBake.carry(p.getValue().carry());
+            com.google.gson.JsonObject face = carry.has("face") ? carry.getAsJsonObject("face") : null;
+            if (face != null && face.has("vanilla") && face.getAsJsonObject("vanilla").has(located.form()))
+                return new Hit(Feedback.id("hafted_tool"), hafted, p.getKey().getPath(),
+                        face.getAsJsonObject("vanilla").get(located.form()).getAsString(), face);
+        }
         return null;
     }
 
@@ -164,10 +165,16 @@ public final class ModularConvert {
         // A crystal cannot be forged into a head or a plate (diamond is not a metal): what vanilla
         // made of it is the body of the type's default metal with the crystal set in it.
         boolean set = located.material().kind().filter(k -> k == Material.Kind.CRYSTAL).isPresent();
-        com.google.gson.JsonObject defaults = type.carried().has("defaults") ? type.carried().getAsJsonObject("defaults") : new com.google.gson.JsonObject();
+        // The type's defaults, with the head's own on top (a sword's guard, a mace's breeze-rod haft).
+        com.google.gson.JsonObject defaults = type.carried().has("defaults") ? type.carried().getAsJsonObject("defaults").deepCopy() : new com.google.gson.JsonObject();
+        if (hit.faceCarry().has("defaults"))
+            hit.faceCarry().getAsJsonObject("defaults").entrySet().forEach(e -> defaults.add(e.getKey(), e.getValue()));
         java.util.Set<String> extras = new java.util.LinkedHashSet<>();
         if (set && type.sockets().containsKey("studs"))
             extras.add("studs");
+        // A hafted tool's crystal is a tip set in the steel head.
+        if (set && hit.face() != null && type.sockets().containsKey("tip"))
+            extras.add("tip");
         defaults.keySet().forEach(k -> {
             if (k.startsWith(located.form() + ":"))
                 extras.add(k.substring(k.indexOf(':') + 1));
@@ -177,8 +184,10 @@ public final class ModularConvert {
         if (trident && type.sockets().containsKey("pommel"))
             extras.add("pommel");
         Map<String, Integer> counts = new java.util.LinkedHashMap<>(ToolDesigns.counts(type, extras));
-        if (trident && counts.containsKey("haft"))
-            counts.put("haft", 2);
+        // Vanilla made these on two sticks: the face's vanilla_haft says how many lengths of haft the form has.
+        com.google.gson.JsonObject hafts = hit.faceCarry().has("vanilla_haft") ? hit.faceCarry().getAsJsonObject("vanilla_haft") : null;
+        if (hafts != null && hafts.has(located.form()) && counts.containsKey("haft"))
+            counts.put("haft", hafts.get(located.form()).getAsInt());
         if (set && counts.containsKey("studs"))
             counts.put("studs", Math.min(ModularTuning.CONVERT_STUDS, type.sockets().get("studs").max()));
         float carried = vanilla.isDamageableItem() ? vanilla.getDamageValue() / (float) vanilla.getMaxDamage() : 0f;
@@ -186,7 +195,7 @@ public final class ModularConvert {
             String role = c.getKey();
             GearType.Socket r = type.sockets().get(role);
             boolean primary = role.equals(type.primary());
-            boolean studs = set && role.equals("studs");
+            boolean studs = set && (role.equals("studs") || role.equals("tip"));
             String own = defaults.has(located.form() + ":" + role) ? defaults.get(located.form() + ":" + role).getAsString()
                     : defaults.has(role) ? defaults.get(role).getAsString() : null;
             // A default keyed "<vanilla form>:<socket>" beats the socket's own.
@@ -203,8 +212,11 @@ public final class ModularConvert {
             if (same)
                 material = set ? located.material().setIn().orElse(ModularTuning.CRYSTAL_BODY) : located.id();
             Material m = material == null ? null : materials.get(material);
-            if (m == null)
+            if (m == null) {
+                if (r.optional())
+                    continue;
                 return vanilla;
+            }
             PartBenchShaping.Option base = shape;
             if (roll && shape != null && (same || primary)) {
                 List<PartBenchShaping.Option> family = onFace.stream().filter(o -> o.item().equals(base.item())).toList();
@@ -221,8 +233,12 @@ public final class ModularConvert {
             }
             if (l.isEmpty() && same && own != null && !SAME.toString().equals(own))
                 l = ToolDesigns.located(r, shape, ResourceLocation.parse(own), materials);
-            if (l.isEmpty())
+            if (l.isEmpty()) {
+                // an extra the stock cannot make (a guard of a material that is no structure) is left off, not a reason to leave the item vanilla
+                if (r.optional())
+                    continue;
                 return vanilla;
+            }
             GearBuild.Fill made = ToolDesigns.part(role, r, l.get(), shape, c.getValue());
             // A trident is three-tined and a thrown weapon: a short slim blade with three tines and a counterweight, so it balances for the hand.
             if (trident && primary)

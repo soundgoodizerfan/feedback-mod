@@ -189,7 +189,7 @@ public final class HaftedLayers {
     public static final List<String> LETTERS = List.of("H", "J", "K");
 
     /** The socket of an old role letter: the type's {@code carry.letters}, else the letter. */
-    private static String socketOf(GearType type, String letter) {
+    public static String socketOf(GearType type, String letter) {
         com.google.gson.JsonObject c = type.carried();
         com.google.gson.JsonObject letters = c.has("letters") ? c.getAsJsonObject("letters") : new com.google.gson.JsonObject();
         return letters.has(letter) ? letters.get(letter).getAsString() : letter;
