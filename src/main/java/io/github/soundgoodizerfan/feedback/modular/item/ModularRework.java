@@ -199,14 +199,13 @@ public final class ModularRework {
         GearBuild d = ModularStacks.build(tool);
         if (d == null)
             return Optional.empty();
-        ItemStack lot = stock.get(0).copyWithCount(stock.size());
         String bestSocket = null;
         float bestWorn = 0f;
         for (String socket : type.heads()) {
             GearBuild.Fill p = d.fill(socket);
             float worn = p == null ? 0f : p.state("worn", 0f);
-            if (p != null && p.material().equals(what.id()) && worn > bestWorn
-                    && ModularAssembly.fillFor(type.sockets().get(socket), data, lot, what, true, false, new int[1]) != null) {
+            // A head is a shaped part no raw stock fills whole, so the stock is judged on its form: the face's own material, in a form it is made from.
+            if (p != null && p.material().equals(what.id()) && worn > bestWorn && madeFrom(p, what, data)) {
                 bestSocket = socket;
                 bestWorn = worn;
             }
@@ -236,6 +235,15 @@ public final class ModularRework {
         out.setDamageValue(allSpent ? max - 1 : Math.min(max - 2, Math.round(worst * max)));
         ModularStacks.rebake(out);
         return Optional.of(out);
+    }
+
+    /** Whether {@code face}'s main material is taken in the form {@code what} is (an ingot for a head made of lumps, say). */
+    private static boolean madeFrom(GearBuild.Fill face, Material.Located what, GearData data) {
+        var part = data.parts().get(face.part());
+        if (part == null || part.materials().isEmpty())
+            return false;
+        var takes = part.materials().values().iterator().next().takes();
+        return takes.isEmpty() || io.github.soundgoodizerfan.feedback.process.FormShape.fitsAny(takes, what.form());
     }
 
     /** The outcome of {@link #addAll}: the fitted item and the pieces each group used, or why it was refused ({@code failed} is the group that did not fit). */

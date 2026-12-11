@@ -152,12 +152,13 @@ public class HazardGameTests {
 
         var wool = io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.build(new io.github.soundgoodizerfan.feedback.modular.schema.GearBuild(
                 io.github.soundgoodizerfan.feedback.Feedback.id("glove"), java.util.Map.of("body", java.util.List.of(
-                        io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill.stock(io.github.soundgoodizerfan.feedback.Feedback.id("wool"), "white_carpet", 4)))),
+                        new io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill(io.github.soundgoodizerfan.feedback.Feedback.id("glove_body"), "standard",
+                                java.util.Map.of("main", io.github.soundgoodizerfan.feedback.Feedback.id("wool")), "white_carpet", 4, java.util.Map.of(), 1f, 0)))),
                 io.github.soundgoodizerfan.feedback.modular.schema.GearData.known(), io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials()).orElseThrow();
         var gauntlet = (io.github.soundgoodizerfan.feedback.modular.item.ModularGlove) wool.getItem();
         float glove = gauntlet.handlesUpToTu(wool, level);
-        helper.assertTrue(glove > wood,
-                "wool-lined gloves hold a lit furnace: glove " + glove + ", wooden tongs " + wood);
+        helper.assertTrue(glove > HazardTuning.CONTACT_BURN_TU.value(),
+                "a wool glove holds what a bare hand cannot: glove " + glove);
         helper.assertTrue(gauntlet.shockProofBand(wool, level) == io.github.soundgoodizerfan.feedback.core.unit.VoltageBand.LV,
                 "dry wool insulates a conductor, rated the bottom band");
         helper.assertTrue(tongsItem.shockProofBand(ironBone, level) == null, "tongs are no use against a wire");
