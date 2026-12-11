@@ -3256,6 +3256,8 @@
   "gui.feedback.tool_table.tip.round": "A loaded round. Nothing is spent.",
   "gui.feedback.blueprint_table.search": "Search by name",
   "gui.feedback.blueprint_table.pick_type": "Choose a type",
+  "gui.feedback.blueprint_table.types": "Types",
+  "gui.feedback.blueprint_table.assemble": "Assemble",
   "gui.feedback.blueprint_table.pin": "Pin",
   "gui.feedback.blueprint_table.fine": "Finespace",
   "tooltip.feedback.blueprint.fine": "Fine: a quarter of the parts, for finespace",

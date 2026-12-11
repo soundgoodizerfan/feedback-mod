@@ -45,6 +45,7 @@ public class BlueprintTableScreen extends SkinnedScreen<BlueprintTableMenu> impl
         inventoryLabelY = 10_000; // only the hotbar is shown
         titleLabelY = 10_000; // the type's name is drawn on the canvas
         board = new BlueprintBoard(this, skin);
+        board.resize(BlueprintTableMenu.W, BlueprintTableMenu.H - 46);
         strip = new ShelfStrip(menu.shelf(), 2);
     }
 

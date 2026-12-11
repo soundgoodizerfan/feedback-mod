@@ -38,9 +38,9 @@ import io.github.soundgoodizerfan.feedback.registry.FWeapons;
  */
 public class BlueprintTableMenu extends AbstractContainerMenu {
 
-    public static final int PAPER_X = 294, PAPER_Y = 294, HOTBAR_X = 8, HOTBAR_Y = 294, W = 360, H = 338;
+    public static final int PAPER_X = 430, PAPER_Y = 294, HOTBAR_X = 8, HOTBAR_Y = 294, W = 496, H = 338;
     /** The title field's place on the panel (the screen builds it). */
-    public static final int TITLE_X = 8, TITLE_Y = 317, TITLE_W = 344;
+    public static final int TITLE_X = 8, TITLE_Y = 317, TITLE_W = 480;
     /** Sample slots: one, for the part selected on the sheet. */
     public static final int ROLE_SLOTS = 1;
     /** Most pinned drafts a printed blueprint keeps beside its own design. */
@@ -49,7 +49,7 @@ public class BlueprintTableMenu extends AbstractContainerMenu {
     public static final int BTN_CLEAR = 1;
     /** Button: copy the blueprint in the source slot onto the blank paper. */
     public static final int BTN_COPY = 2;
-    public static final int SOURCE_X = 240, SOURCE_Y = 294;
+    public static final int SOURCE_X = 350, SOURCE_Y = 294;
     public static final int SAMPLE_X = 186, SAMPLE_Y = 294, SAMPLE_STEP = 0;
     /** The test round: a cartridge the drawn gun is read against on paper. */
     public static final int ROUND_X = 214, ROUND_Y = 294;
