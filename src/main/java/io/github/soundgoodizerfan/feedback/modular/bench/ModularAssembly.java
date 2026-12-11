@@ -329,7 +329,7 @@ public final class ModularAssembly {
                                   List<String> names, Map<String, Integer> filled, String[] chosen, int[] spent, GearBuild.Fill[] fills,
                                   boolean spare, boolean fine) {
         if (i == used.size())
-            return complete(type, filled);
+            return complete(type, data, filled, chosen, fills);
         ItemStack stack = merged.get(used.get(i));
         Material.Located l = what.get(used.get(i));
         for (String name : names) {
@@ -354,12 +354,28 @@ public final class ModularAssembly {
         return false;
     }
 
-    /** Whether every required socket has its fills and no socket is part-filled, and a socket on another has that one. */
-    private static boolean complete(GearType type, Map<String, Integer> filled) {
+    /**
+     * Whether every required socket has its fills and no socket is part-filled, a socket on another has that one, and a socket that exists
+     * only {@link GearType.Socket#when} its parent answers a word is empty unless it does. A drawing holds no finished items, so a held
+     * socket is never required of one; the item is fitted when it is made.
+     */
+    private static boolean complete(GearType type, GearData data, Map<String, Integer> filled, String[] chosen, GearBuild.Fill[] fills) {
+        java.util.function.Function<String, GearBuild.Fill> fillOf = socket -> {
+            for (int k = 0; k < chosen.length; k++)
+                if (socket.equals(chosen[k]))
+                    return fills[k];
+            return null;
+        };
         for (Map.Entry<String, GearType.Socket> e : type.sockets().entrySet()) {
             int n = filled.getOrDefault(e.getKey(), 0);
             GearType.Socket s = e.getValue();
-            if (!s.optional() && s.min() > 0 ? n < s.min() : n > 0 && n < s.min())
+            if (!type.exists(e.getKey(), fillOf, data.parts())) {
+                if (n > 0)
+                    return false;
+                continue;
+            }
+            boolean required = !s.optional() && s.min() > 0 && !(s.wants().held() && io.github.soundgoodizerfan.feedback.modular.bake.ModularBake.drawing());
+            if (required ? n < s.min() : n > 0 && n < s.min())
                 return false;
             if (n > 0 && !s.on().isEmpty() && filled.getOrDefault(s.on(), 0) == 0)
                 return false;
