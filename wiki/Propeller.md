@@ -10,7 +10,7 @@ Draw the propeller at the [Blueprint Table](Blueprint_Table.md) (pick *Propeller
 | --- | --- | --- |
 | **Prop Hub** | **blades** axis, 2 to 4 | The number of blades. More blades pull harder for the same diameter and weigh more. Made from ingots. |
 | **Prop Blades** | **pitch** axis: fine, medium or coarse | The blade angle. Made from plate. |
-| **Pitch linkage** (optional addon) | A rod in the hub that turns the blades. A [Controller](Controller.md) card then sets the pitch; see [Pitch control](#pitch-control). |
+| **Pitch linkage** (optional addon) | A rod in the hub that turns the blades. A [Controller](Controller.md) program then sets the pitch; see [Pitch control](#pitch-control). |
 
 The **diameter** is set on the blades, from 80 to 600 cm. The blades' metal needs a measured yield strength: it sets the tip speed the blades survive. The propeller's weight follows the blade metal's density, the hub and the length of each blade. On a vehicle it weighs what the Blueprint Table's mass bar shows, and a heavy propeller is slow to spin up and to slow down.
 
@@ -36,7 +36,7 @@ Thrust grows with the shaft's turns, the disc diameter, the blade count, the pit
 
 ## Pitch control
 
-With a pitch linkage, a [Controller](Controller.md) card sets the pitch as an analog level on the *Pitch* channel. From 0 to 0.2 the blades are in **reverse pitch**, fading to feathered at 0.2. Above that the pitch runs continuously from fine to coarse. Without a card the blades keep their built pitch.
+With a pitch linkage, a [Controller](Controller.md) program sets the pitch as an analog level on the *Pitch* channel with `level`. From 0 to 0.2 the blades are in **reverse pitch**, fading to feathered at 0.2. Above that the pitch runs continuously from fine to coarse. Without a program the blades keep their built pitch.
 
 ## Rotors
 

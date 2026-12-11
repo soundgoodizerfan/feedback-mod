@@ -33,4 +33,4 @@ The figure is for a full bundle of 8 items; a part-full bundle absorbs in propor
 
 Any item whose material absorbs neutrons works ([Materials](Materials.md#neutrons)).
 
-A [Controller](Controller.md) Switch card aimed at an assembly offers three channels: the plain switch (all the way in or out), **step in** and **step out**. A step channel moves the rod one position each time its input turns true; an input held true moves it once, so a program walks a rod by pulsing it.
+A [Controller](Controller.md) program aimed at an assembly has three channels: the plain switch (all the way in or out), **step in** and **step out**. A step channel moves the rod one position each time `pulse` is called with `true`, so a program walks a rod by pulsing it.

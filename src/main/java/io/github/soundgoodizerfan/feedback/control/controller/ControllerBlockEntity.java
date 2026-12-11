@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class ControllerBlockEntity extends RotationNode implements ControllerHost, io.github.soundgoodizerfan.feedback.control.data.DataNode {
 
-    private final ControllerCore core = new ControllerCore(this, this::powered, stack -> stack.is(FTags.MECHANICAL_CARDS)).withCircuitSlot(false);
+    private final ControllerCore core = new ControllerCore(this, this::powered, stack -> stack.is(FTags.MECHANICAL_CARDS)).withCircuitSlot(false).mechanical();
 
     public ControllerBlockEntity(BlockPos pos, BlockState state) {
         this(FBlockEntities.CONTROLLER.get(), pos, state);

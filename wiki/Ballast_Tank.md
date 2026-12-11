@@ -12,7 +12,7 @@ feedback:ballast_tank
 
 - The tank holds **4000 mB** of water. Fill it with a bucket or a [Pipe](Pipe.md).
 - **Right-click** with an empty hand to switch dumping on or off. The message says *Dumping ballast* or *Holding ballast* with the amount aboard.
-- A [Controller](Controller.md) card can drive it through the analog channel **Ballast dump**.
+- A [Controller](Controller.md) program can drive it through the analog channel **Ballast dump**.
 - With [Jade](https://modrinth.com/mod/jade) the tank reads **No ballast**, **Little ballast**, **Half ballasted** or **Heavily ballasted**.
 
 A full tank is a large share of a small ship's weight. Ballast trims the craft too, according to where the tank sits.

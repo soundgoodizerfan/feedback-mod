@@ -19,13 +19,13 @@ A data node is any block that offers a reading or can be switched: a face with a
 1. **Right-click** the node. You see *"Node selected."* For a mounted instrument, click **the face it is on**.
 2. **Right-click** the [Controller](Controller.md), [Electric Controller](Electric_Controller.md) or [Computer](Electric_Controller.md#computer). The node is linked to it.
 
-The Controller's program finds a node by its kind and link color: see [Programming](Programming.md#the-cards). A Controller binds **8** nodes, and **4** more for each [Card Rack](Controller.md#memory-and-upgrades) fitted.
+The Controller's program reaches each linked node by a name such as `furnace_1`, and can search the links by kind, signal, dimension and link color: see [Devices](Feedtape_Language.md#devices). A Controller binds **8** nodes, and **4** more for each [Card Rack](Controller.md#memory-and-upgrades) fitted.
 
-To color the link, hold a **dye in the other hand** while you make the second click: the link takes that dye's color (16 dyes). With nothing in the other hand the link has no color. A card can ask for a link color, so colors sort several nodes of one kind into groups.
+To color the link, hold a **dye in the other hand** while you make the second click: the link takes that dye's color (16 dyes). With nothing in the other hand the link has no color. A program can filter its links by color, so colors sort several nodes of one kind into groups.
 
-Look at any node with Jade and the tooltip lists its kinds as *Data kind: ...*, one line each, and *Link color: ...* when a Controller linked it with a dye. This shows which card a node answers to without opening the Programmer.
+Look at any node with Jade and the tooltip lists its kinds as *Data kind: ...*, one line each, and *Link color: ...* when a Controller linked it with a dye. This shows what a program can ask of a node.
 
-On [finespace](Finespace.md), the connector picks the single joint voxel you aim at. A card then reads or sets that voxel: a [Piston Joint](Joints.md#piston-joint)'s **Piston level**, a hinge's **Angle** or **Brake** (see [Rotary Bearing](Rotary_Bearing.md#roles)), a [Clutch](Clutch.md#fine-clutch)'s **Engaged**. With the connector in hand, the voxels a card can set (pistons, hinges, clutches) are outlined in the block.
+On [finespace](Finespace.md), the connector picks the single joint voxel you aim at. A program then reads or sets that voxel: a [Piston Joint](Joints.md#piston-joint)'s **Piston level**, a hinge's **Angle** or **Brake** (see [Rotary Bearing](Rotary_Bearing.md#roles)), a [Clutch](Clutch.md#fine-clutch)'s **Engaged**. With the connector in hand, the voxels a program can set (pistons, hinges, clutches) are outlined in the block.
 
 ## Modes
 

@@ -149,7 +149,7 @@ public class ControllerCore implements Container, Fittable {
 
     /**
      * Gives this host the circuit slot: its work a tick then follows its circuit's clock rate (the base rate with none) and it reads
-     * sensors through its noise. A host with no slot (a robot, the arm, the mechanical Controller) works at the mechanical rate and reads
+     * sensors through its noise. A host with no slot (a robot, the arm) and the mechanical Controller ({@link #mechanical}) work at the mechanical rate; one with no slot reads
      * true. {@code heater}: the host has power for a tube's heater and warms the circuit it holds with it, which it pays for ({@link #heaterAmps}).
      */
     public ControllerCore withCircuitSlot(boolean heater) {
@@ -162,6 +162,14 @@ public class ControllerCore implements Container, Fittable {
      * The circuit is built into the host by its engineering recipe ({@code circuit_stack} on the item) and cannot be fitted or taken by hand;
      * the host does not run without a live one. Call after {@link #withCircuitSlot}.
      */
+    /** The shaft-driven Controller: its work a tick is the mechanical rate (doubled by an Escapement) whatever circuit it reads through (spec §12). */
+    public ControllerCore mechanical() {
+        mechanical = true;
+        return this;
+    }
+
+    private boolean mechanical;
+
     public ControllerCore builtInCircuit() {
         circuitBuiltIn = true;
         return this;
@@ -389,7 +397,7 @@ public class ControllerCore implements Container, Fittable {
     /** Work a tick and memory cells (spec §12). */
     public Runtime.Limits limits() {
         int ops;
-        if (circuitSlot)
+        if (circuitSlot && !mechanical)
             ops = Math.round(clockRate() * ControlTuning.OPS_PER_CLOCK_STEP);
         else
             ops = count(EscapementFitting.class) > 0 ? ControlTuning.ESCAPEMENT_OPS : ControlTuning.MECHANICAL_OPS;

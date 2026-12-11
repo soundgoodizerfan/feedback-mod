@@ -92,8 +92,8 @@ Failure points:
 
 1. Click a stock line on the dock screen, then a [watch slot](Warehouse_Dock.md#watching-stock).
 2. Link the dock to a [Controller](Controller.md) with the Data Connector.
-3. Read a watched count with an [Input card](Programming.md#input-and-switch-cards) on that slot's [channel](Warehouse_Dock.md#control).
-4. Fetch a stack with a Switch card on the same channel, turned off and on again for each stack.
+3. Read a watched count from a [Feedtape](Feedtape_Language.md#devices) program, with that slot's [channel](Warehouse_Dock.md#control) as the reading's channel.
+4. Fetch a stack by switching the same channel on and off again for each stack.
 5. Use channel 0 to hold and release retrievals.
 
 Failure point: a pulse that arrives while the queue is full is lost.

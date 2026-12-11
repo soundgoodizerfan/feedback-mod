@@ -171,7 +171,7 @@ feedback:belt_module_thermo
 
 ### Belt Counter
 
-Counts what passes and reports to a linked [Controller](Controller.md) (see [Data Connector](Data_Connector.md)). Link it to the Controller and read it with an Input card: key **C** reads the count, any other key the rate.
+Counts what passes and reports to a linked [Controller](Controller.md) (see [Data Connector](Data_Connector.md)). Link it to the Controller and read it from a [Feedtape](Feedtape_Language.md#devices) program: key **C** reads the count, any other key the rate.
 
 ```recipe
 feedback:belt_module_counter

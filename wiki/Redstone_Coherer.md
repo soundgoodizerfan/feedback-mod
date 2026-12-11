@@ -15,7 +15,7 @@ Place it in a line like a [cable](Copper_Cable.md). Open, it splits the line in 
 - **Right-click with an empty hand** to tap it: *"Coherer tapped: grains loose, open"*.
 - **Right-click with a conducting dust** (redstone, say) to shake in fresh grains: one dust gives full [condition](#wear-and-fusing), and the coherer is loose and open again.
 - A [Coherer Clapper](#coherer-clapper) seated on it taps it for you.
-- A [Controller](Controller.md) can tap it with a *Switch* card by switching it off. Only a spark switches it on.
+- A [Controller](Controller.md) can tap it from a program by switching it off. Only a spark switches it on.
 
 ## What a spark is
 

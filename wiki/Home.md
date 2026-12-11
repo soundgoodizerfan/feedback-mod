@@ -82,7 +82,7 @@ Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progre
 
 **Logistics and storage / Ender transport:** [Ender Port](Ender_Port.md) · [Data Port](Data_Port.md) · [Liquid Teleportant](Liquid_Teleportant.md) · [Synthetic Pearl](Synthetic_Pearl.md) · [Tuned Eye](Tuned_Eye.md)
 
-**Control / Controllers and programs:** [Timer](Timer.md) · [Controller](Controller.md) · [Electric Controller](Electric_Controller.md) · [Programming](Programming.md) · [Data Connector](Data_Connector.md) · [Endernet Upgrade](Endernet_Upgrade.md)
+**Control / Controllers and programs:** [Timer](Timer.md) · [Controller](Controller.md) · [Electric Controller](Electric_Controller.md) · [Programming](Programming.md) · [Feedtape Language](Feedtape_Language.md) · [Phosphor Display](Phosphor_Display.md) · [Data Connector](Data_Connector.md) · [Endernet Upgrade](Endernet_Upgrade.md)
 
 **Control / Sensors and signals:** [Sensors](Sensors.md) · [Machine Casing](Machine_Casing.md) · [Membrane Sensor](Membrane_Sensor.md) · [Redstone Bridges](Redstone_Bridges.md) · [Bimetallic Strip](Bimetallic_Strip.md) · [Laser](Laser.md) · [Optical Terminal](Optical_Terminal.md)
 
@@ -114,7 +114,7 @@ Start with [Metalworking](Metalworking.md), then [Heat](Heat.md). [Guide: Progre
 
 **Electricity / Powered devices:** [Glowstone Lamp](Lamp.md) · [Electromagnet](Electromagnet.md) · [Levitation](Levitation.md) · [Electrolytic Cell](Electrolytic_Cell.md) · [Power Cutter](Power_Cutter.md) · [Electrified Fence](Electrified_Fence.md) · [Jar Baton](Jar_Baton.md)
 
-**Measuring:** [Instruments](Instruments.md) · [Pyrometer](Optics.md#pyrometer) · [Light Meter](Light_Meter.md) · [Interferometer](Interferometer.md) · [Reach Probe](Reach_Probe.md) · [Phosphor Screen](Phosphor_Screen.md) · [Pyroelectric Plate](Pyroelectric_Plate.md) · [Thermocouple Probe](Thermocouple_Probe.md)
+**Measuring:** [Instruments](Instruments.md) · [Pyrometer](Optics.md#pyrometer) · [Light Meter](Light_Meter.md) · [Interferometer](Interferometer.md) · [Reach Probe](Reach_Probe.md) · [Pyroelectric Plate](Pyroelectric_Plate.md) · [Thermocouple Probe](Thermocouple_Probe.md)
 
 **Food and farming:** [Crops](Crops.md) · [Food](Food.md) · [Fertilizer](Fertilizer.md) · [Threshing Machine](Threshing_Machine.md) · [Creeper Pen](Creeper_Pen.md) · [Prep Table](Prep_Table.md) · [Dough](Dough.md) · [Churn](Churn.md) · [Skillet](Skillet.md) · [Stockpot](Stockpot.md) · [Lidded Pot](Lidded_Pot.md) · [Drying Rack](Drying_Rack.md) · [Ice Box](Ice_Box.md) · [Cold Room](Cold_Room.md) · [Refrigeration Unit](Refrigeration_Unit.md)
 

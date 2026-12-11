@@ -15,7 +15,7 @@ A vehicle is a build of [finespace](Finespace.md) and full-size blocks that a [L
 | **[Spring Mount](Spring_Mount.md)** | Ends of a metal suspension spring. |
 | **[Engine](Engine.md)** | Power. Drawn at the Blueprint Table, built at the [Engineering Table](Engineering_Table.md). |
 | **[Transmission](Transmission.md)** | Gears and a clutch. Drawn at the Blueprint Table, built at the [Engineering Table](Engineering_Table.md). |
-| **[Clutch](Clutch.md)** | Can be a voxel of finespace that a card switches. |
+| **[Clutch](Clutch.md)** | Can be a voxel of finespace that a program switches. |
 | **[Thruster](Thruster.md)** | Pushes the whole body along its facing; burns liquid fuel. |
 | **[Propeller](Propeller.md)** | Pulls the whole body along its facing from a turning shaft. |
 | **[Gas Cell](Gas_Cell.md)** | Holds a lift gas; an [Airship](Airship.md) floats on a block of them. |
@@ -42,7 +42,7 @@ It is a broad light-gray housing with a mounting block at each corner, a verdigr
 4. **Sneak-right-click at the bottom** (step 0) to put the vehicle back into the world as ordinary blocks, where it stands: *"Back in the world as blocks."* Every hanging body is put back into the main body (the one no joint holds) first, the outermost first, each at the nearest quarter turn, and then the finespace and blocks return. If anything is in the way you get *"Something is in the way..."* and nothing moves.
 5. **Break the lift** to drop the vehicle into the world, where gravity takes over. A [Wrench](Wrench.md) takes a lift apart quickly.
 
-While the vehicle is raised, the platform and its brackets rise with the vehicle, joined to the cylinder by a bronze ram. A lift that is part of a vehicle itself cannot lift anything. A [Controller](Controller.md) card that targets a block of the vehicle follows that block when the vehicle is lifted or lowered.
+While the vehicle is raised, the platform and its brackets rise with the vehicle, joined to the cylinder by a bronze ram. A lift that is part of a vehicle itself cannot lift anything. A [Controller](Controller.md) program that reaches a block of the vehicle follows that block when the vehicle is lifted or lowered.
 
 ### Carrying a creation
 
@@ -62,13 +62,13 @@ A joint is a block you place against a block or in finespace, with its **front**
 
 | Joint | The body |
 | --- | --- |
-| [Rotary Bearing](Rotary_Bearing.md) | Turns about its axis. Its role sets whether the shaft turns it, a card steers it, or a card sets it as a roll, pitch or yaw surface. |
+| [Rotary Bearing](Rotary_Bearing.md) | Turns about its axis. Its role sets whether the shaft turns it, a program steers it, or a program sets it as a roll, pitch or yaw surface. |
 | [Ring Gear](Ring_Gear.md) | Turns about its axis, driven from the side by a cog. |
 | [Large Ring Gear](Ring_Gear.md#large-ring-gear) | Turns about its axis, driven from the side by a cog with a large cog's teeth. |
 | [Ball Joint](Joints.md#ball-joint) | Swings inside a cone. |
-| [Locked Joint](Joints.md#locked-joint) | Holds two bodies as one rigid piece; can anchor to a world block or dock a craft to another body; a controller card can release it to drop a stage. |
+| [Locked Joint](Joints.md#locked-joint) | Holds two bodies as one rigid piece; can anchor to a world block or dock a craft to another body; a controller program can release it to drop a stage. |
 | [Slider Joint](Joints.md#slider-joint) | Slides along its front axis against a spring: suspension. |
-| [Piston Joint](Joints.md#piston-joint) | Slides to a level a card sets. |
+| [Piston Joint](Joints.md#piston-joint) | Slides to a level a program sets. |
 
 The [Ball](Joints.md#ball-joint), [Locked](Joints.md#locked-joint), [Slider](Joints.md#slider-joint) and [Piston](Joints.md#piston-joint) Joints work the same as full-size blocks and as voxels. A joint can sit on a body that another joint turned, so an arm can carry a wheel. Put the outermost body back first.
 
@@ -76,7 +76,7 @@ Breaking an assembled bearing, as a voxel of finespace or as a full-size block, 
 
 Full-size blocks touching an arm in finespace join it when its bearing is inside a body. Putting such an arm back lands them only at turns that put them on the grid; otherwise the message says to turn it back first.
 
-A [Data Connector](Data_Connector.md) picks a single joint voxel, so a [Controller](Controller.md) card can brake or steer a bearing, set a piston's level or switch a [Clutch](Clutch.md#fine-clutch) in finespace.
+A [Data Connector](Data_Connector.md) picks a single joint voxel, so a [Controller](Controller.md) program can brake or steer a bearing, set a piston's level or switch a [Clutch](Clutch.md#fine-clutch) in finespace.
 
 ## Floating on a magnet
 
@@ -99,7 +99,7 @@ The tire has no collision box of its own; the wheel rides on the ground below it
 Finespace wheels also have these:
 
 - **Tire wear.** A tire wears by distance rolled on the ground, and faster while it skids past its grip. A softer tire material wears faster. Grip falls with the wear, to a floor of 30% of a new tire's. Sneak and right-click the wheel's hinge to read the tire's condition, with the joint and brake pad. Use a [tire](Tire.md) on the hinge to replace the tire, which resets the wear.
-- **Brake.** A card brakes the wheel through the bearing's **Brake** channel.
+- **Brake.** A program brakes the wheel through the bearing's **Brake** channel.
 
 ## Wear
 
@@ -127,7 +127,7 @@ Build a wing sheet in front of a [Rotary Bearing](Rotary_Bearing.md) voxel and s
 - **Pitch surface** (elevator)
 - **Yaw surface** (rudder)
 
-Then use the bearing with an empty hand to assemble the sheet as the turning part. A [Controller](Controller.md) card sets the bearing's **Angle**: link the bearing voxel to the Controller with a [Data Connector](Data_Connector.md), add a *Switch* card for it, and feed the card from the [Driver's Seat](#the-drivers-seat) keys, a sensor or any program.
+Then use the bearing with an empty hand to assemble the sheet as the turning part. A [Controller](Controller.md) program sets the bearing's **Angle**: link the bearing voxel to the Controller with a [Data Connector](Data_Connector.md) and call `level` on it, with a value taken from the [Driver's Seat](#the-drivers-seat) keys, a sensor or any calculation.
 
 ## Air drag
 
@@ -160,24 +160,34 @@ Place it on the vehicle and right-click it to sit. **While you're seated, the ke
 To drive with the seat, link it to a [Controller](Controller.md):
 
 1. Link the seat to the Controller with a [Data Connector](Data_Connector.md).
-2. On the [Programmer](Programming.md), add an *Input* card with signal *Control key* and kind *Driver seat*. Its key row says which key it reads (*"key: W"*); click it and press a key to change it.
-3. Wire that to a *Switch* card of kind *Engine*. A number sets the engine's **throttle**.
+2. On the [Programmer](Programming.md), write a program that reads the seat's `control` signal with the key's code as the channel (W is 87, A 65, S 83, D 68).
+3. Pass the reading to `level` on the engine. A number from 0 to 1 sets the engine's **throttle**.
 
-Use *Math* cards in between to scale or combine keys (two keys and a subtract make a steering level: `D - A`).
+```
+seat = link("seat_1")
+engine = link("engine_1")
 
-A card that points at a part of a vehicle (an engine, a seat, a joint voxel) follows that block when the vehicle is lifted or lowered, so the same program works wherever the vehicle stands.
+while true do
+    engine.level(0, seat.control(87))
+    sleep(1t)
+end
+```
+
+Calculations combine keys: two keys and a subtraction make a steering level, `seat.control(68) - seat.control(65)`.
+
+A program that reaches a part of a vehicle (an engine, a seat, a joint voxel) follows that block when the vehicle is lifted or lowered, so the same program works wherever the vehicle stands.
 
 ### Steering and surfaces
 
-Link a *Switch* card to a [Rotary Bearing](Rotary_Bearing.md#roles) voxel and a number sets its angle: a steering bearing turns the front wheels, a control surface deflects for roll, pitch or yaw. A piston takes a level and a wheel's bearing takes the brake.
+Link a [Rotary Bearing](Rotary_Bearing.md#roles) voxel to the Controller and `level` sets its angle: a steering bearing turns the front wheels, a control surface deflects for roll, pitch or yaw. A piston takes a level and a wheel's bearing takes the brake.
 
 ## Autopilot
 
-An autopilot is a program you write, running on an [Electric Controller](Electric_Controller.md) or a [Computer](Electric_Controller.md#computer) that sits in the vehicle. Link the [Flight Sensor](Instruments.md#flight-sensor), the engines, bearings and surfaces to the Controller, as for the Driver's Seat, and ask for them with Input and Switch cards; write it in cards or in the Computer's [text view](Programming.md#text-form). Holding a heading or a height takes a program.
+An autopilot is a program you write, running on an [Electric Controller](Electric_Controller.md) or a [Computer](Electric_Controller.md#computer) that sits in the vehicle. Link the [Flight Sensor](Instruments.md#flight-sensor), the engines, bearings and surfaces to the Controller, as for the Driver's Seat, and reach them by name from the program ([Devices](Feedtape_Language.md#devices)). Holding a heading or a height takes a program.
 
-- **Program size.** A Controller riding in a vehicle runs a program of **6 cards** with no circuit, and **5 more for each element on its [circuit](Electronic_Circuit.md)**, up to 40. Card Racks do not count on a vehicle; a Controller on the ground keeps them.
+- **Program size.** A Controller riding in a vehicle runs a program of up to **256** operations with no circuit, and **64 more for each element on its [circuit](Electronic_Circuit.md)**. Card Racks do not count on a vehicle; a Controller on the ground keeps them.
 - **Circuit.** Its speed sets how often the program steps and its noise how much readings wobble; a [Resonator](Resonator.md) steadies both. A circuit with a [tube](Vacuum_Tube.md) draws its heater from the vehicle's own line.
-- **Waypoints.** A [Lattice](Lattice.md) adds variables. Write the Flight Sensor's *position east* and *position south* readings into two variables when a trigger turns yes, and compare the readings against them to know where you have been.
+- **Waypoints.** A [Lattice](Lattice.md) adds memory. Store the Flight Sensor's *position east* and *position south* readings in two variables when a `when` handler fires, and compare later readings against them to know where you have been.
 
 ## Shove and carry
 

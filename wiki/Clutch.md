@@ -18,7 +18,7 @@ Put it inline on a shaft. The side you place it **against** is the **driving** s
 
 You can see the state. Engaged, the copper pressure plate presses against the disc and both halves turn together. Disengaged, the output half slides away, leaving a gap, and turns only with whatever is downstream as it coasts, or stands still.
 
-A [Timer](Timer.md) touching it, or a [Controller](Controller.md) with a *Switch* card, can switch it for you.
+A [Timer](Timer.md) touching it, or a [Controller](Controller.md) program, can switch it for you.
 
 ## Disengaging
 
@@ -28,7 +28,7 @@ The disengaged clutch stays part of the driving side, so the power source keeps 
 
 ## Fine clutch
 
-A Clutch can be a voxel of [finespace](Finespace.md). A [Controller](Controller.md) card switches a fine clutch, engaged or not. Link the clutch voxel to the Controller with a [Data Connector](Data_Connector.md) and add a card on its **Engaged** channel.
+A Clutch can be a voxel of [finespace](Finespace.md). A [Controller](Controller.md) program switches a fine clutch, engaged or not. Link the clutch voxel to the Controller with a [Data Connector](Data_Connector.md) and switch it with `on()` and `off()`.
 
 ## Uses
 
@@ -65,7 +65,7 @@ Place it inline on a shaft exactly like a clutch. The side you place it against 
 It **stays open** until someone resets it:
 
 - **Right-click** it to close it again, or
-- have a [Controller](Controller.md) flip it with a *Switch* card.
+- have a [Controller](Controller.md) flip it from a program.
 
 If the shaft is still spinning too fast when you reset it, it trips again immediately.
 

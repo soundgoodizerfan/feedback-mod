@@ -20,7 +20,7 @@ Place it with its back to the input shaft and its front to the output. **Right c
 
 ## The clutch
 
-A transmission also has a **clutch** input, channel 1 (the shifter is channel 0). Pressed past halfway it parts the link, so the input shaft coasts free of the output, and a shift made while it is pressed does not grind. Link a *Switch* card to the transmission and send it a key to use it; let it go and the gears couple again at once.
+A transmission also has a **clutch** input, channel 1 (the shifter is channel 0). Pressed past halfway it parts the link, so the input shaft coasts free of the output, and a shift made while it is pressed does not grind. Link the transmission to a Controller and send channel 1 a key to use it; let it go and the gears couple again at once.
 
 ## Wear
 
