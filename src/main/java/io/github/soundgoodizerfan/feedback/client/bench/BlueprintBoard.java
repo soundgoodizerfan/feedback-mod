@@ -2626,7 +2626,8 @@ public final class BlueprintBoard {
     /** The figures {@code role} in material {@code mat} and shape {@code shape} would give the drawing, worked out once per edit. */
     private Optional<ModularFigures> ghostOf(String role, ResourceLocation mat, int shape) {
         return ghosts.computeIfAbsent(role + "|" + mat + "|" + shape, k -> design(role, mat, shape)
-                .flatMap(d -> ToolDesigns.predict(d, GearData.known(), ClientMaterials.get())));
+                .flatMap(d -> ToolDesigns.figuresOf(d, GearData.known(), ClientMaterials.get())
+                        .or(() -> ToolDesigns.predict(d, GearData.known(), ClientMaterials.get()))));
     }
 
     /** Draws the board and its controls; the host has drawn whatever it stands on. */

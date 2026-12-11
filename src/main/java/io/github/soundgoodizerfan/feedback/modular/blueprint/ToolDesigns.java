@@ -525,6 +525,26 @@ public final class ToolDesigns {
         return build(design, types, materials).map(ModularStacks::figures);
     }
 
+    /**
+     * The figures {@code design} bakes to, worked out straight from the drawing: no item is made, so it costs a fifth to a tenth of
+     * {@link #predict}. For ranking many candidates (the board's material sort); a build the behaviour cannot bake is empty. The
+     * {@code ToolDesigns} game test holds it equal to {@link #predict} for every type's starter.
+     */
+    public static Optional<ModularFigures> figuresOf(GearBuild design, GearData data, Map<ResourceLocation, Material> materials) {
+        GearType type = data.any(design.type());
+        // a dish's figures are its meal's, which the assembled item settles (food state, serving): predict stays its path
+        if (type == null || type.behaviour().equals(GearType.DISH))
+            return Optional.empty();
+        boolean was = ModularBake.drawing();
+        ModularBake.drawing(true);
+        try {
+            Map<String, Float> stats = io.github.soundgoodizerfan.feedback.modular.schema.GearBehaviours.bake(design, data, materials, 0, design.edge(), true);
+            return stats.isEmpty() ? Optional.empty() : Optional.of(new ModularFigures(stats, 0));
+        } finally {
+            ModularBake.drawing(was);
+        }
+    }
+
     // --- reading a design back onto the sheet ---------------------------------------------------
 
     /** Which optional sockets a design has on, and how many fills each socket holds. */

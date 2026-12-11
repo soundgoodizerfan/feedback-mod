@@ -84,6 +84,28 @@ public class ModularGameTests {
         return craft(helper, List.of(h, s, s, binding(helper)));
     }
 
+    /** The ranking shortcut (figures baked straight from the drawing) reads what the full prediction reads, for every type's starter. */
+    @GameTest(template = "empty")
+    public static void figuresOfMatchesPredict(GameTestHelper helper) {
+        var mats = io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials();
+        GearData data = GearData.get();
+        List<String> off = new ArrayList<>();
+        for (var id : data.all().keySet()) {
+            var d = io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.starter(id, data, mats);
+            if (d.isEmpty())
+                continue;
+            var full = io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.predict(d.get(), data, mats);
+            var quick = io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.figuresOf(d.get(), data, mats);
+            if (full.isEmpty() || quick.isEmpty())
+                continue; // no shortcut for this type: the board falls back to predict
+            for (Fig f : Fig.values())
+                if (Math.abs(full.get().get(f) - quick.get().get(f)) > 1e-4f * Math.max(1f, Math.abs(full.get().get(f))))
+                    off.add(id.getPath() + " " + f + " " + full.get().get(f) + "/" + quick.get().get(f));
+        }
+        helper.assertTrue(off.isEmpty(), "figuresOf differs from predict: " + off);
+        helper.succeed();
+    }
+
     /** A ring band and a gem make a ring with the gem as its stone (a gem once went to the accent, then to no ring at all). */
     @GameTest(template = "empty")
     public static void ringTakesGemAsStone(GameTestHelper helper) {
