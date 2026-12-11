@@ -102,6 +102,22 @@ public record GearType(String behaviour, String equip, String school, Map<String
         return behaviour.equals("swung") || behaviour.equals("shears");
     }
 
+    /**
+     * Whether socket {@code name} exists in a build whose first fill per socket {@code fillOf} gives: always, or for one with a
+     * {@link Socket#when}, only while the part in its parent answers that word (its own or its variant's). The one reading of {@code when}.
+     */
+    public boolean exists(String name, java.util.function.Function<String, GearBuild.Fill> fillOf, Map<net.minecraft.resources.ResourceLocation, GearPart> parts) {
+        Socket s = sockets.get(name);
+        if (s == null)
+            return false;
+        if (s.when().isEmpty())
+            return true;
+        GearBuild.Fill parent = fillOf.apply(s.on());
+        GearPart part = parent == null ? null : parts.get(parent.part());
+        return part != null && (part.answers().contains(s.when())
+                || part.variant(parent.variant()).map(v -> v.answers().contains(s.when())).orElse(false));
+    }
+
     /** The sockets that take a head (a hafted tool's faces), first head first. */
     public List<String> heads() {
         return sockets.entrySet().stream().filter(e -> "head".equals(e.getValue().wants().word())).map(Map.Entry::getKey).toList();

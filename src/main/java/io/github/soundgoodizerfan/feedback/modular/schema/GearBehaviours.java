@@ -31,10 +31,12 @@ public final class GearBehaviours {
 
     /**
      * The stats of {@code build}, by name; empty when the build is not one its behaviour can make, or its behaviour is not ported.
-     * {@code drawing} is a blueprint's prediction, which holds no components: a support a part needs reads at a drawn grade.
+     * {@code drawing} is a blueprint's prediction, which holds no components: a support a part needs reads at a drawn grade. A thread baking a
+     * drawing ({@link io.github.soundgoodizerfan.feedback.modular.bake.ModularBake#drawing()}) bakes one whatever its caller passed.
      */
     public static Map<String, Float> bake(GearBuild build, GearData data, Map<ResourceLocation, Material> table, int step, Edge edge,
                                           boolean drawing) {
+        drawing |= io.github.soundgoodizerfan.feedback.modular.bake.ModularBake.drawing();
         GearType type = data.any(build.type());
         if (type == null)
             return Map.of();
