@@ -1,50 +1,65 @@
 {
   "type": "feedback:gun",
-  "parts": [
-    {
-      "role": "R",
-      "material": "feedback:steel",
-      "form": "ingot",
-      "count": 1,
-      "kind": "receiver"
-    },
-    {
-      "role": "B",
-      "material": "feedback:steel",
-      "form": "turned_rod",
-      "count": 1,
-      "kind": "gun_barrel",
-      "variant": "rifled",
-      "measures": {
+  "sockets": {
+    "receiver": [
+      {
+        "part": "feedback:receiver",
+        "materials": {
+          "main": "feedback:steel"
+        },
+        "form": "ingot",
+        "count": 1
+      }
+    ],
+    "barrel": [
+      {
+        "part": "feedback:gun_barrel",
+        "materials": {
+          "liner": "feedback:steel",
+          "jacket": "feedback:steel"
+        },
+        "form": "turned_rod",
+        "count": 1,
+        "variant": "rifled",
         "axes": {
-          "bore": 9,
-          "outer": 15,
+          "bore": 9.0,
+          "outer": 15.0,
           "length": 0.25
         }
       }
-    },
-    {
-      "role": "K",
-      "material": "feedback:steel",
-      "form": "rod",
-      "count": 3,
-      "kind": "bolt",
-      "variant": "break"
-    },
-    {
-      "role": "T",
-      "material": "feedback:steel",
-      "form": "drilled_plate",
-      "count": 1,
-      "kind": "trigger_group"
-    },
-    {
-      "role": "G",
-      "material": "feedback:wood",
-      "form": "grip",
-      "count": 1,
-      "kind": "gun_grip",
-      "variant": "straight"
-    }
-  ]
+    ],
+    "action": [
+      {
+        "part": "feedback:bolt",
+        "materials": {
+          "main": "feedback:steel"
+        },
+        "form": "rod",
+        "count": 1,
+        "variant": "break"
+      }
+    ],
+    "trigger": [
+      {
+        "part": "feedback:trigger_group",
+        "materials": {
+          "main": "feedback:steel"
+        },
+        "form": "drilled_plate",
+        "count": 1
+      }
+    ],
+    "grip": [
+      {
+        "part": "feedback:gun_grip",
+        "materials": {
+          "core": "feedback:wood",
+          "wrap": "feedback:wood"
+        },
+        "form": "grip",
+        "count": 1,
+        "variant": "straight"
+      }
+    ]
+  }
 }
