@@ -24,7 +24,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 /**
- * The whole way to a first Basic Electronic Circuit on one page: grind, lay traces, mount and paste,
+ * The whole way to a first Electronic Circuit on one page: grind, lay traces, mount and paste,
  * solder. Every slot is a real JEI ingredient, so a click on any item opens that item's own recipes
  * (the grinding card, the coherer's craft, the alloy card). The cheapest route is the one drawn: a
  * printed board, a coherer, the narrowest solder. Built from the loaded materials, like

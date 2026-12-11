@@ -14,11 +14,11 @@ Right-click with a medium to put it in; right-click with an empty hand to take i
 
 ## Circuit slot
 
-The [circuit](Basic_Electronic_Circuit.md) the controller was crafted with is built in and cannot be taken out or swapped. Without one the controller does not run. The program steps at the circuit's clock rate, as with the mechanical [Controller](Controller.md#circuit-slot): a fast circuit takes it up to 20 times a second, a slow one stays near the bottom, and a circuit's noise makes sensor readings wobble. A placed controller keeps its circuit, and so does the item it drops when broken. The [Engineering Table's Repair tab](Engineering_Table.md#repair-tab) takes it apart and returns the circuit.
+The [circuit](Electronic_Circuit.md) the controller was crafted with is built in and cannot be taken out or swapped. Without one the controller does not run. The program steps at the circuit's clock rate, as with the mechanical [Controller](Controller.md#circuit-slot): a fast circuit takes it up to 20 times a second, a slow one stays near the bottom, and a circuit's noise makes sensor readings wobble. A placed controller keeps its circuit, and so does the item it drops when broken. The [Engineering Table's Repair tab](Engineering_Table.md#repair-tab) takes it apart and returns the circuit.
 
 A circuit with a [Resonator](Resonator.md) steadies the clock and the readings. A circuit with a [Lattice](Lattice.md) adds up to 8 program variables, learns repeated readings and, unless its lattice [holds](Lattice.md#power-loss), forgets the extra variables after a long time without power. A circuit with gain lengthens a [Data Connector](Data_Connector.md#linking-nodes) link that ends at the controller. The Computer's circuit works the same way.
 
-A powered Electric Controller warms a circuit with a [tube](Vacuum_Tube.md) with its heater, and the heater's current is added to what the controller wants from the line. See [Warming up](Basic_Electronic_Circuit.md#warming-up).
+A powered Electric Controller warms a circuit with a [tube](Vacuum_Tube.md) with its heater, and the heater's current is added to what the controller wants from the line. See [Warming up](Electronic_Circuit.md#warming-up).
 
 ## Endernet upgrade
 

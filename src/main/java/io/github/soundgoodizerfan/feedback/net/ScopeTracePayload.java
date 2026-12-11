@@ -13,17 +13,17 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /**
- * An oscilloscope's last {@link ElectricMachineTuning#SCOPE_HISTORY} samples for the phosphor screen it drives, oldest first, each as a
- * share of full scale (0 to 1). Sent to players tracking the chunk, and only when the row changed (or as a slow keepalive); the screen
- * never saves it.
+ * An oscilloscope's last {@link ElectricMachineTuning#SCOPE_HISTORY} samples for its own screen, oldest first, each as a
+ * share of full scale (0 to 1). Sent to players tracking the chunk, and only when the row changed (or as a slow keepalive); the scope
+ * never saves them.
  */
-public record ScopeTracePayload(BlockPos screen, float[] samples) implements CustomPacketPayload {
+public record ScopeTracePayload(BlockPos scope, float[] samples) implements CustomPacketPayload {
 
     public static final Type<ScopeTracePayload> TYPE = new Type<>(Feedback.id("scope_trace"));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, ScopeTracePayload> STREAM_CODEC = StreamCodec.of(
             (buf, p) -> {
-                buf.writeBlockPos(p.screen);
+                buf.writeBlockPos(p.scope);
                 for (int i = 0; i < ElectricMachineTuning.SCOPE_HISTORY; i++)
                     buf.writeFloat(p.samples[i]);
             },

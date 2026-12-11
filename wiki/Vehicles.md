@@ -175,7 +175,7 @@ Link a *Switch* card to a [Rotary Bearing](Rotary_Bearing.md#roles) voxel and a 
 
 An autopilot is a program you write, running on an [Electric Controller](Electric_Controller.md) or a [Computer](Electric_Controller.md#computer) that sits in the vehicle. Link the [Flight Sensor](Instruments.md#flight-sensor), the engines, bearings and surfaces to the Controller, as for the Driver's Seat, and ask for them with Input and Switch cards; write it in cards or in the Computer's [text view](Programming.md#text-form). Holding a heading or a height takes a program.
 
-- **Program size.** A Controller riding in a vehicle runs a program of **6 cards** with no circuit, and **5 more for each element on its [circuit](Basic_Electronic_Circuit.md)**, up to 40. Card Racks do not count on a vehicle; a Controller on the ground keeps them.
+- **Program size.** A Controller riding in a vehicle runs a program of **6 cards** with no circuit, and **5 more for each element on its [circuit](Electronic_Circuit.md)**, up to 40. Card Racks do not count on a vehicle; a Controller on the ground keeps them.
 - **Circuit.** Its speed sets how often the program steps and its noise how much readings wobble; a [Resonator](Resonator.md) steadies both. A circuit with a [tube](Vacuum_Tube.md) draws its heater from the vehicle's own line.
 - **Waypoints.** A [Lattice](Lattice.md) adds variables. Write the Flight Sensor's *position east* and *position south* readings into two variables when a trigger turns yes, and compare the readings against them to know where you have been.
 

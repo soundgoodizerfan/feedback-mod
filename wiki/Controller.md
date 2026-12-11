@@ -21,7 +21,7 @@ If the shaft stops, the controller stops making decisions, and everything it con
 
 ## Circuit slot
 
-A [circuit](Basic_Electronic_Circuit.md) is optional. **Right-click the Controller with a circuit** to seat it; an empty hand takes out the card first, then the circuit.
+A [circuit](Electronic_Circuit.md) is optional. **Right-click the Controller with a circuit** to seat it; an empty hand takes out the card first, then the circuit.
 
 - **Pace.** A Controller with no circuit steps its program about **4 times a second**. A fast circuit raises that, up to **20 a second**; a slow, cold or dead one stays near the bottom.
 - **Reading.** A circuit's noise makes the numbers an Input card reads wobble by a few percent; a quiet circuit reads steadily, and with none the reading is as noisy as a circuit can be. Yes/no readings are exact.
@@ -31,7 +31,7 @@ A [circuit](Basic_Electronic_Circuit.md) is optional. **Right-click the Controll
 - **Forgetting.** After a long time with the shaft stopped, the extra variables go back to zero or false unless the lattice [holds](Lattice.md#power-loss). The variables of Memory Drums are kept.
 - **Longer links.** A circuit with gain lengthens a [Data Connector](Data_Connector.md#linking-nodes) link that ends at the Controller.
 
-The Controller does not heat a [tubed](Vacuum_Tube.md) circuit; see [Warming up](Basic_Electronic_Circuit.md#warming-up).
+The Controller does not heat a [tubed](Vacuum_Tube.md) circuit; see [Warming up](Electronic_Circuit.md#warming-up).
 
 ## What it can read
 

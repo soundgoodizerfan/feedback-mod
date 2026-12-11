@@ -2,7 +2,7 @@
 
 **Optional.** Apotheosis, Apothic Enchanting, Apothic Attributes and Apothic Spawners each add to the [Enchanting Table](Enchanting_Table.md), [Anvil](Anvil.md) and [Brewing Stand](Brewing_Stand.md) when installed.
 
-Apotheosis's guide book, the *Chronicle of Shadows*, has pages on enchanting and potions as they work with Feedback, including one on the Raven Enchanting Table.
+Apotheosis's guide book, the *Chronicle of Shadows*, has pages on enchanting and potions as they work with Feedback, including one on the Enchanting Table of the Raven.
 
 ## The enchanting table
 
@@ -15,7 +15,7 @@ With Apothic Enchanting installed, the Feedback Enchanting Table replaces Apothi
 
 The screen prints the room's Eterna, Quanta, Arcana and Clues in its lower right corner. With 2 Clues it also shows the aim of the chosen effect, with 3 the level it can reach in that room.
 
-The **Raven Enchanting Table** takes its room from three dials on its screen (Eterna, Quanta and Arcana) and takes rites from shelves as the table does.
+The **Enchanting Table of the Raven** takes its room from three dials on its screen (Eterna, Quanta and Arcana) and takes rites from shelves as the table does.
 
 It is crafted from an Enchanting Table, two Apotheosis God-Fused Pearls, an Apotheosis Gem-Fused Slate and three obsidian, with the slate on top, the pearls either side of the table and the obsidian in the bottom row. The recipe exists only with Apotheosis installed.
 

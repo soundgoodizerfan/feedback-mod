@@ -8,7 +8,7 @@ A stick that records one cut from the [Stonecutter](Stonecutter.md) so a [Power 
 feedback:data_stick
 ```
 
-Any [circuit](Basic_Electronic_Circuit.md) fits, and it is built into the stick.
+Any [circuit](Electronic_Circuit.md) fits, and it is built into the stick.
 
 ## Using it
 

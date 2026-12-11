@@ -1,6 +1,6 @@
 # Vacuum Tube
 
-A glass bulb with a heated cathode, a plate and any number of grids, pumped empty and sealed. Mounted on a [trace board](Trace_Board.md) it is a switching element that amplifies, and a [circuit](Basic_Electronic_Circuit.md) that carries one works at its best only once a heater has warmed it.
+A glass bulb with a heated cathode, a plate and any number of grids, pumped empty and sealed. Mounted on a [trace board](Trace_Board.md) it is a switching element that amplifies, and a [circuit](Electronic_Circuit.md) that carries one works at its best only once a heater has warmed it.
 
 ## Parts
 
@@ -54,12 +54,12 @@ The tube's character follows from its grids and how well it was sealed.
 
 ## On a board
 
-Mount a sealed tube in a crafting grid like any other part (see [Making one](Basic_Electronic_Circuit.md#making-one)). A board with a tube gives the circuit:
+Mount a sealed tube in a crafting grid like any other part (see [Making one](Electronic_Circuit.md#making-one)). A board with a tube gives the circuit:
 
 - **Gain**, which a [Component Tester](Instruments.md#component-tester) reads. It is the sum over the tubes; a circuit with none has no gain.
 - **Speed** from the tube's geometry, and **noise** added to the circuit's.
-- A **heater**: the tube takes standing power from whatever host holds the circuit. See [Warming up](Basic_Electronic_Circuit.md#warming-up).
+- A **heater**: the tube takes standing power from whatever host holds the circuit. See [Warming up](Electronic_Circuit.md#warming-up).
 
 ## Misuse and hazards
 
-A chamber hotter than the glass stands gives a gassy tube. A board carrying a tube lifts its traces under heat like any other circuit ([Overrun](Basic_Electronic_Circuit.md#overrun)); the heater alone stays below that limit.
+A chamber hotter than the glass stands gives a gassy tube. A board carrying a tube lifts its traces under heat like any other circuit ([Overrun](Electronic_Circuit.md#overrun)); the heater alone stays below that limit.

@@ -18,7 +18,7 @@ Place it in a line like a [cable](Copper_Cable.md).
 
 - **Right-click with a crystal** to seat it. Any crystal with a rectifying spot works: **Galena** (best), **Pyrite**, and **Quartz** (poor).
 - **Right-click with an empty hand** to move the whisker to the next of 8 spots. It tells you what it hears: *dead, faint, clear* or *sharp*. The report is noisy: step round, and come back to the one you liked.
-- **Right-click with a [Basic Electronic Circuit](Basic_Electronic_Circuit.md)** to fit it on the contact. It is optional: it quiets the report, extends reach and shortens the hold.
+- **Right-click with a [Electronic Circuit](Electronic_Circuit.md)** to fit it on the contact. It is optional: it quiets the report, extends reach and shortens the hold.
 - **Sneak-right-click with an empty hand** to take the crystal out, then the circuit.
 
 A better spot hears sparks from further (up to 16 blocks) and so also hears every stray arc further. Sparks are described on the [Redstone Coherer](Redstone_Coherer.md#what-a-spark-is) page.

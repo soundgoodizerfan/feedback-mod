@@ -44,4 +44,4 @@ feedback:observer
 feedback:tension_gauge
 ```
 
-The Fill Gauge, Ripeness Probe and Tension Gauge keep the [circuit](Basic_Electronic_Circuit.md) they were crafted with. The other sensors have their recipes on their own pages.
+The Fill Gauge, Ripeness Probe and Tension Gauge keep the [circuit](Electronic_Circuit.md) they were crafted with. The other sensors have their recipes on their own pages.
