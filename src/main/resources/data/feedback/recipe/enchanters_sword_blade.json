@@ -29,10 +29,13 @@
     "count": 1,
     "id": "feedback:blade",
     "components": {
-      "feedback:made_of": {
-        "material": "feedback:enchanters_sword",
-        "stock": "ingot",
-        "cells": 1
+      "feedback:gear_fill": {
+        "part": "feedback:ingot",
+        "materials": {
+          "body": "feedback:enchanters_sword"
+        },
+        "form": "ingot",
+        "count": 1
       }
     }
   },

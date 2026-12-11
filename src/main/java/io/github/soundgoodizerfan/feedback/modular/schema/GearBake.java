@@ -263,14 +263,15 @@ public final class GearBake {
     }
 
     public static ResourceLocation material(GearPart part, GearBuild.Fill fill, String name) {
-        ResourceLocation got = fill.materials().get(name);
+        // the bench sheet asks before anything is built: no fill, so only the part's fixed material
+        ResourceLocation got = fill == null ? null : fill.materials().get(name);
         if (got != null)
             return got;
         GearPart.Material m = part.materials().get(name);
         if (m != null && !m.fixed().isEmpty())
             return ResourceLocation.parse(m.fixed());
         String first = part.materials().keySet().stream().findFirst().orElse("");
-        return name.equals(first) ? null : fill.materials().get(first);
+        return name.equals(first) || fill == null ? null : fill.materials().get(first);
     }
 
     /** The variant {@code name} of {@code part}; the first (standard) one for an empty name. */

@@ -16,10 +16,13 @@
     "count": 1,
     "id": "feedback:saw_head",
     "components": {
-      "feedback:made_of": {
-        "material": "feedback:tungsten_carbide",
-        "stock": "plate",
-        "cells": 1
+      "feedback:gear_fill": {
+        "part": "feedback:plate",
+        "materials": {
+          "body": "feedback:tungsten_carbide"
+        },
+        "form": "plate",
+        "count": 1
       }
     }
   },

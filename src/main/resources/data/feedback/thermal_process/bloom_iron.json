@@ -26,10 +26,13 @@
     "id": "feedback:iron_bloom",
     "count": 1,
     "components": {
-      "feedback:made_of": {
-        "material": "feedback:iron_bloom",
-        "stock": "bloom",
-        "cells": 1,
+      "feedback:gear_fill": {
+        "part": "feedback:bloom",
+        "materials": {
+          "body": "feedback:iron_bloom"
+        },
+        "form": "bloom",
+        "count": 1,
         "flaw": 3
       }
     }

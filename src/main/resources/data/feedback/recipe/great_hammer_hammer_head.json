@@ -25,10 +25,13 @@
     "count": 1,
     "id": "feedback:hammer_head",
     "components": {
-      "feedback:made_of": {
-        "material": "feedback:great_hammer",
-        "stock": "ingot",
-        "cells": 1
+      "feedback:gear_fill": {
+        "part": "feedback:ingot",
+        "materials": {
+          "body": "feedback:great_hammer"
+        },
+        "form": "ingot",
+        "count": 1
       }
     }
   },

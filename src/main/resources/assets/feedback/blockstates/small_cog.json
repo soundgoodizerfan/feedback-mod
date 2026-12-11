@@ -23,6 +23,42 @@
       "model": "feedback:block/small_cog_t12",
       "x": 90,
       "y": 90
+    },
+    "axis=y,teeth=t16": {
+      "model": "feedback:block/large_cog_t16"
+    },
+    "axis=z,teeth=t16": {
+      "model": "feedback:block/large_cog_t16",
+      "x": 90
+    },
+    "axis=x,teeth=t16": {
+      "model": "feedback:block/large_cog_t16",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,teeth=t24": {
+      "model": "feedback:block/large_cog_t24"
+    },
+    "axis=z,teeth=t24": {
+      "model": "feedback:block/large_cog_t24",
+      "x": 90
+    },
+    "axis=x,teeth=t24": {
+      "model": "feedback:block/large_cog_t24",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,teeth=t32": {
+      "model": "feedback:block/large_cog_t32"
+    },
+    "axis=z,teeth=t32": {
+      "model": "feedback:block/large_cog_t32",
+      "x": 90
+    },
+    "axis=x,teeth=t32": {
+      "model": "feedback:block/large_cog_t32",
+      "x": 90,
+      "y": 90
     }
   }
 }
