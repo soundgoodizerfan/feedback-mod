@@ -27,7 +27,7 @@ Tin melts at a low heat and is very soft: a tin edge is too soft to mine iron or
 ## What it is used in
 
 - **Bronze.** About 9 parts copper to 1 part tin ([Bronze](Bronze.md)). Pewter, babbitt, bell metal and galinstan also take tin ([Casting](Casting.md#alloys)).
-- **Solder.** A Tin Ingot pastes a [Trace Board](Trace_Board.md) or a [Basic Electronic Circuit](Basic_Electronic_Circuit.md); solders are on [Metals](Metals.md#solders).
+- **Solder.** A Tin Ingot pastes a [Trace Board](Trace_Board.md) or a [Electronic Circuit](Electronic_Circuit.md); solders are on [Metals](Metals.md#solders).
 - **Fuse wire.** Tin blows near 2.8 A, which protects standard copper cable ([Fuse](Fuse.md)).
 - **Hot dipping.** A finished tool or armor piece dipped in molten tin, kept at 240 Tu or more, takes a tin coat that adds its corrosion resistance ([Casting](Casting.md#hot-dipping)).
 - **Fasteners.** Quality 1 ([Fasteners](Fasteners.md)).

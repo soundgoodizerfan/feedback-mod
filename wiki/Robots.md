@@ -66,7 +66,7 @@ A **Robot Radio** is the robot's end of a link to a [Radio Mast](Radio_Mast.md).
 
 ## The brain
 
-A live [circuit](Basic_Electronic_Circuit.md) seated in a robot when it is assembled at the [Engineering Table](Engineering_Table.md) is its brain. A robot with no circuit still works, with a short program, a clumsy hand and noisy senses. A [Robot Arm](Robots.md#robot-arm) takes a circuit by hand and uses it the same way.
+A live [circuit](Electronic_Circuit.md) seated in a robot when it is assembled at the [Engineering Table](Engineering_Table.md) is its brain. A robot with no circuit still works, with a short program, a clumsy hand and noisy senses. A [Robot Arm](Robots.md#robot-arm) takes a circuit by hand and uses it the same way.
 
 - **Dexterity.** A faster, quieter circuit is better, and a cold joint halves it. Dexterity decides how steadily the hand lands when the robot uses a held item (see *Use held item ahead* below).
 - **Heater.** A circuit with a [tube](Vacuum_Tube.md) draws its heater's current from the robot's battery, which is how a robot keeps it warm; a cold tube gives less speed and gain.

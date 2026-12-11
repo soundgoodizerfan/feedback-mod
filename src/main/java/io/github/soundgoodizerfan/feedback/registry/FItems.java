@@ -369,7 +369,7 @@ public class FItems {
     public static final DeferredItem<Item> TRACE_BOARD = ITEMS.registerItem("trace_board",
             io.github.soundgoodizerfan.feedback.item.BoardItem::new, new Item.Properties());
     /** A soldered board of mounted parts, carrying its properties. See {@code process/Circuit}. */
-    public static final DeferredItem<Item> CIRCUIT = ITEMS.registerItem("basic_electronic_circuit",
+    public static final DeferredItem<Item> CIRCUIT = ITEMS.registerItem("electronic_circuit",
             io.github.soundgoodizerfan.feedback.item.CircuitItem::new, new Item.Properties());
     /** Held on a pasted board for a joint; heated at any fire. */
     public static final DeferredItem<Item> SOLDERING_IRON = ITEMS.registerItem("soldering_iron",

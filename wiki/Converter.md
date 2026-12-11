@@ -10,7 +10,7 @@ feedback:converter_tap
 feedback:heatsink
 ```
 
-The finished converter keeps its [Basic Electronic Circuit](Basic_Electronic_Circuit.md).
+The finished converter keeps its [Electronic Circuit](Electronic_Circuit.md).
 
 ## Using it
 
@@ -28,7 +28,7 @@ With a full-speed circuit about 5 percent of the power is lost, and the loss is 
 
 ### The circuit
 
-The converter's [circuit](Basic_Electronic_Circuit.md) is built in and cannot be taken out. Its speed sets the efficiency: about 95 percent with a circuit at full speed, down to about 85.5 percent with a speed-0 circuit. Its traces set the amps the converter passes: printed traces carry little, etched traces more, and a converter with no circuit passes nothing. A placed converter keeps its circuit, and so does the item it drops when broken. The [Engineering Table's Repair tab](Engineering_Table.md#repair-tab) takes it apart and returns the circuit.
+The converter's [circuit](Electronic_Circuit.md) is built in and cannot be taken out. Its speed sets the efficiency: about 95 percent with a circuit at full speed, down to about 85.5 percent with a speed-0 circuit. Its traces set the amps the converter passes: printed traces carry little, etched traces more, and a converter with no circuit passes nothing. A placed converter keeps its circuit, and so does the item it drops when broken. The [Engineering Table's Repair tab](Engineering_Table.md#repair-tab) takes it apart and returns the circuit.
 
 ### Heatsinks
 

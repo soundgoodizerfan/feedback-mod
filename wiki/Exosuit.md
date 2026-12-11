@@ -341,7 +341,7 @@ A module's casing, mechanism part and wiring take [attunements](Enchanting_Table
 
 ### The circuit in a module
 
-A module's circuit is a [circuit](Basic_Electronic_Circuit.md), read at the warmth it has.
+A module's circuit is a [circuit](Electronic_Circuit.md), read at the warmth it has.
 
 - **Gain** widens the Scan cast's reach and the thermal view's range; the more gain, the less each point adds.
 - **Noise** makes a scan miss some creatures and smears the distance a shared scan reports. A quiet circuit misses few.

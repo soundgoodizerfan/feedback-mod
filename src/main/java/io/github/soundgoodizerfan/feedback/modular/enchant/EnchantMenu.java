@@ -196,7 +196,7 @@ public class EnchantMenu extends AbstractContainerMenu {
         return library;
     }
 
-    /** Sets the Raven Enchanting Table's dials (server side; a plain table ignores it). */
+    /** Sets the Enchanting Table of the Raven's dials (server side; a plain table ignores it). */
     public void setDials(int eterna, int quanta, int arcana) {
         access.execute((level, pos) -> {
             if (level.getBlockState(pos).getBlock() instanceof RavenEnchantingTableBlock && level.getBlockEntity(pos) instanceof EnchantingTableBlockEntity table)

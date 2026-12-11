@@ -8,7 +8,7 @@
       "type": "patchouli:spotlight",
       "item": "feedback:raven_enchanting_table",
       "link_recipe": true,
-      "text": "The $(9)Raven Enchanting Table$() needs no room full of shelves. Three dials on its screen set $(eterna), $(quanta) and $(arcana). Rites still come from shelves."
+      "text": "The $(9)Enchanting Table of the Raven$() needs no room full of shelves. Three dials on its screen set $(eterna), $(quanta) and $(arcana). Rites still come from shelves."
     }
   ]
 }

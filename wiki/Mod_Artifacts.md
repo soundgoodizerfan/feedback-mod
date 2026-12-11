@@ -16,7 +16,7 @@ Every recipe needs one [treatise](Treatise.md) volume held:
 | Experience II | Charm of Shrinking, Chorus Totem, Crystal Heart, Eternal Steak, Scarf of Invisibility, Vampiric Glove, Withered Bracelet |
 | Experience III | Everlasting Beef, Warp Drive |
 
-Night Vision Goggles, the Universal Attractor, the Helium Flamingo and the Warp Drive each also take a [circuit](Basic_Electronic_Circuit.md). The Eternal Steak is built from an Everlasting Beef.
+Night Vision Goggles, the Universal Attractor, the Helium Flamingo and the Warp Drive each also take a [circuit](Electronic_Circuit.md). The Eternal Steak is built from an Everlasting Beef.
 
 ## Pickaxe Heater
 

@@ -95,7 +95,7 @@ A [Mass Probe](Instruments.md#mass-probe) hung on a side reads how much the cell
 
 ## Circuit
 
-A [circuit](Basic_Electronic_Circuit.md) is optional; the cell works without one. **Right-click the cell with a circuit** to seat it. Sneak-right-click with an empty hand takes it out once the anode is out.
+A [circuit](Electronic_Circuit.md) is optional; the cell works without one. **Right-click the cell with a circuit** to seat it. Sneak-right-click with an empty hand takes it out once the anode is out.
 
 - **Purer deposit.** A quiet circuit counts the foreign share of a deposit for less, so a batch more often clears the 95% line for ingots and a plated coat more often comes out sound. A noisy circuit helps little.
 - **Readable.** With a live circuit seated, an Input card on a [Controller](Controller.md) can read the cell's **Deposit**, **Purity** and **Condition**. Link the machine to the Controller with the [Data Connector](Data_Connector.md) and click the card's channel row to pick one (see [Programming](Programming.md#input-and-switch-cards)).

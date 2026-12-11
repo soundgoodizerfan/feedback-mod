@@ -21,7 +21,7 @@ The plates and the fine wire can be of any metals, in any arrangement, and a [Sy
 
 ## Circuit
 
-Right-click a port with a [circuit](Basic_Electronic_Circuit.md) to seat it; sneak and right-click with an empty hand takes it out. The port works without one.
+Right-click a port with a [circuit](Electronic_Circuit.md) to seat it; sneak and right-click with an empty hand takes it out. The port works without one.
 
 - **Bandwidth.** A circuit with a [Resonator](Resonator.md) raises the signals a minute the port carries, in proportion to the resonator's bandwidth. Only the circuit in the port that pays for a crossing counts.
 - **Channels.** The resonator's selectivity sets how many [channels](#channels) the port can be tuned to: 1 with no circuit, up to 16 with the best.
