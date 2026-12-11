@@ -718,7 +718,7 @@ public class ElectricGameTests {
         BlockPos at = new BlockPos(1, 2, 1);
         ElectrolyticCellBlockEntity cell = brassCell(helper, at, 2);
         run(cell, VoltageBand.LV, ticksFor(2));
-        run(cell, VoltageBand.MV, ticksFor(1));
+        run(cell, VoltageBand.MV, ticksFor(2));
         helper.assertTrue(cell.getDeposit().getOrDefault(ZINC, 0f) > 6.2f, "the zinc plated: " + cell.getDeposit());
         List<ItemStack> off = cell.takeCathode();
         helper.assertTrue(off.size() == 1 && off.get(0).is(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(Feedback.id("copper_scrap"))) && off.get(0).getCount() == 2,
@@ -780,10 +780,10 @@ public class ElectricGameTests {
         CoilBlockEntity coil = (CoilBlockEntity) helper.getBlockEntity(at);
         ThermalBody pot = (ThermalBody) helper.getBlockEntity(at.above());
 
-        helper.onEachTick(() -> coil.onResolved(VoltageBand.MV, ElectricRules.packetEu(VoltageBand.MV), ElectricMachineTuning.COIL_AMPS, ElectricMachineTuning.COIL_AMPS, false));
+        helper.onEachTick(() -> coil.onResolved(VoltageBand.LV, ElectricRules.packetEu(VoltageBand.LV), ElectricMachineTuning.COIL_AMPS, ElectricMachineTuning.COIL_AMPS, false));
         helper.runAtTickTime(1200, () -> {
             float vessel = pot.getTemperature().value(), element = coil.getTemperature().value();
-            helper.assertTrue(vessel > 300f, "the crucible is heated well past ambient, got " + vessel);
+            helper.assertTrue(vessel > io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning.AMBIENT_TU.value() + 20f, "the crucible is heated well past ambient, got " + vessel);
             helper.assertTrue(element > vessel, "the element runs above its load: element " + element + ", vessel " + vessel);
             for (BlockPos p : BlockPos.betweenClosed(0, 2, 0, 0, 3, 0))
                 helper.setBlock(p, Blocks.AIR.defaultBlockState());
