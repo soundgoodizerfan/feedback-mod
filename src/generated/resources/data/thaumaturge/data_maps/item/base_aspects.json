@@ -4644,16 +4644,6 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
-    "feedback:back_piece": [
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:vinculum"
-      },
-      {
-        "amount": 3,
-        "aspect": "thaumaturge:humanus"
-      }
-    ],
     "feedback:backpack": [
       {
         "amount": 3,
