@@ -1,7 +1,26 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "feedback:block/thresher"
+    },
+    "facing=east": {
+      "model": "feedback:block/thresher",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "feedback:block/thresher",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "feedback:block/thresher",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "feedback:block/thresher_horizontal"
+    },
+    "facing=down": {
+      "model": "feedback:block/thresher_horizontal",
+      "x": 180
     }
   }
 }

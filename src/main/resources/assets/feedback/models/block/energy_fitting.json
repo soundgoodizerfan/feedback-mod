@@ -1,8 +1,8 @@
 {
-  "parent": "feedback:block/tint_cube_ends",
+  "parent": "minecraft:block/cube_bottom_top",
   "textures": {
-    "top": "feedback:block/metal_tank_ends",
-    "bottom": "feedback:block/metal_tank_ends",
-    "side": "feedback:block/copper_coil_side"
+    "top": "feedback:block/energy_fitting_top",
+    "side": "feedback:block/energy_fitting_side",
+    "bottom": "feedback:block/energy_fitting_bottom"
   }
 }
