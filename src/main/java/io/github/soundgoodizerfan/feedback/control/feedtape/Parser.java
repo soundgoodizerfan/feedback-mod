@@ -20,8 +20,10 @@ public final class Parser {
     /** {@code function name(...) ... end}, after the keyword; {@code exported} for {@code global function}, a library function. */
     private FuncDecl funcDecl(At start, boolean exported) {
         Expr target = new Name(at(), name());
-        while (accept("."))
-            target = new Field(target.at().to(last()), target, name());
+        while (accept(".")) {
+            String field = name();
+            target = new Field(target.at().to(last()), target, field);
+        }
         String label = target instanceof Name n ? n.name() : ((Field) target).name();
         FuncLit fn = function(start, label);
         return new FuncDecl(start.to(last()), target, fn, exported);

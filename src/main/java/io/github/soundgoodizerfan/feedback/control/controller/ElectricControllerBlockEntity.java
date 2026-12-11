@@ -151,7 +151,7 @@ public class ElectricControllerBlockEntity extends ElectricNode implements Contr
     @Override
     protected void applyImplicitComponents(DataComponentInput input) {
         super.applyImplicitComponents(input);
-        core.circuitFromComponents(input.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.CIRCUIT_STACK.get()));
+        core.circuitFromComponents(io.github.soundgoodizerfan.feedback.process.BuiltCircuit.stackOf(input.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.CIRCUIT_STACK.get())));
     }
 
     @Override

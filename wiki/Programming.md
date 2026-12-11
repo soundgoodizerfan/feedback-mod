@@ -32,7 +32,17 @@ Close the Programmer only after printing. Unprinted edits are lost when it close
 
 ### Node view
 
-The node view draws `if` and `when` blocks, assignments and calls as nodes, with each expression as a tree of nodes. Loops, functions and tables appear as text blocks. Click a node to edit its text, then press **Apply** or **Ctrl+Enter** to accept it, or **Cancel**.
+The node view shows the same program as cards on a canvas. Changing a card changes the text, and changing the text changes the cards.
+
+- **Order wires** (white) run from one card to the next, and from the body pins of `if`, `when`, loops and functions into what they run. They start at the **start** card.
+- **Value wires** (coloured) run from a card into an input of another. Wiring `getTemp(x)` into `print` is the same as writing `print(getTemp(x))`.
+- **Add a card:** right-click the canvas, or drag a wire onto empty space. Type to search the list.
+- **Edit:** click an input or a card's title to type in it. Typing a sum or a call into an input makes cards for it. Click an operator's title to change the operator.
+- **Cut a link:** hold Alt and click a pin or a wire.
+- **Move around:** right-drag or middle-drag pans, the wheel zooms, **Home** fits the program.
+- **Select:** drag a box over empty canvas. **Delete** removes the picked cards; **Ctrl+C**, **Ctrl+V**, **Ctrl+Z** and **Ctrl+Y** copy, paste, undo and redo.
+
+A card with no wire from **start** stays on the canvas but is not part of the program. A text with an error has no cards to show until it is fixed in the text view.
 
 ## Media
 
@@ -67,7 +77,7 @@ A program's top-level variables are saved with the controller and survive a relo
 
 ## Messages
 
-`print` and the messages a stopped program leaves are kept, the last 8 lines per host. [Jade](Mod_Jade.md) on a controller shows the last line and any stop message. The [Computer's](Electric_Controller.md#built-in-apps) Monitor window shows the program's variables and all the messages.
+`print` and the messages a stopped program leaves are kept, the last 8 lines per host. [Jade](Mod_Jade.md) on a controller shows the last line and any stop message. The [Computer's](Electric_Controller.md#built-in-apps) Monitor window shows the program's variables and all the messages, and its Console window shows the messages after the Computer's own log.
 
 ## Function Cards
 

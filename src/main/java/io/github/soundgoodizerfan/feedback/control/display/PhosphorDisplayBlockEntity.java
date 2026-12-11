@@ -70,7 +70,11 @@ public class PhosphorDisplayBlockEntity extends BlockEntity implements DataNode 
 
     /** The screen the tile at {@code pos} belongs to; a tile outside a clean rectangle is a screen of its own. */
     public static Screen screenAt(Level level, BlockPos pos) {
-        Direction facing = level.getBlockState(pos).getValue(PhosphorDisplayBlock.FACING);
+        BlockState state = level.getBlockState(pos);
+        // A just-broken display can still be drawn for a frame, with air already in its place.
+        if (!(state.getBlock() instanceof PhosphorDisplayBlock))
+            return new Screen(pos, 1, 1, Direction.NORTH);
+        Direction facing = state.getValue(PhosphorDisplayBlock.FACING);
         Direction right = facing.getCounterClockWise(), left = right.getOpposite();
         BlockPos bottom = pos;
         for (int i = 0; i < MAX_TILES - 1 && tile(level, bottom.below(), facing); i++)

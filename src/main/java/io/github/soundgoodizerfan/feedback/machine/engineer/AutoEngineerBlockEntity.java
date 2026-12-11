@@ -491,7 +491,7 @@ public class AutoEngineerBlockEntity extends ElectricNode implements Wearing,
     @Override
     protected void applyImplicitComponents(DataComponentInput input) {
         super.applyImplicitComponents(input);
-        circuit.fromComponents(input.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.CIRCUIT_STACK.get()));
+        circuit.fromComponents(io.github.soundgoodizerfan.feedback.process.BuiltCircuit.stackOf(input.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.CIRCUIT_STACK.get())));
     }
 
     @Override
