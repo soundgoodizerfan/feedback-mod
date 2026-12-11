@@ -187,7 +187,7 @@ public class ControllerCore implements Container, Fittable {
     /** Puts the circuit on the dropped item so it travels with the host. */
     public void circuitToComponents(net.minecraft.core.component.DataComponentMap.Builder components) {
         if (!circuit.isEmpty())
-            components.set(FDataComponents.CIRCUIT_STACK.get(), circuit.copy());
+            components.set(FDataComponents.CIRCUIT_STACK.get(), new io.github.soundgoodizerfan.feedback.process.BuiltCircuit(circuit.copy()));
     }
 
     /** Lets this host take an endernet upgrade (an electric host: both ends of a pair need power). */

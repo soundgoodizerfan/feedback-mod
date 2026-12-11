@@ -111,7 +111,7 @@ public final class CircuitSlot {
     /** Puts the circuit back on the item the block drops, so it travels with the machine. */
     public void toComponents(net.minecraft.core.component.DataComponentMap.Builder components) {
         if (!stack.isEmpty())
-            components.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.CIRCUIT_STACK.get(), stack.copy());
+            components.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.CIRCUIT_STACK.get(), new io.github.soundgoodizerfan.feedback.process.BuiltCircuit(stack.copy()));
     }
 
     public void save(CompoundTag tag, HolderLookup.Provider registries) {

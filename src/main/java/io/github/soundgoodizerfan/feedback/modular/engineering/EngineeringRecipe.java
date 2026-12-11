@@ -217,7 +217,7 @@ public class EngineeringRecipe implements Recipe<EngineeringInput> {
                     && io.github.soundgoodizerfan.feedback.process.Circuit.of(stack).live())
                 here = stack;
             else {
-                ItemStack built = stack.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.CIRCUIT_STACK.get());
+                ItemStack built = io.github.soundgoodizerfan.feedback.process.BuiltCircuit.stackOf(stack.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.CIRCUIT_STACK.get()));
                 if (built != null && io.github.soundgoodizerfan.feedback.process.Circuit.of(built).live())
                     here = built;
             }
@@ -313,7 +313,7 @@ public class EngineeringRecipe implements Recipe<EngineeringInput> {
             made.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get(),
                     new io.github.soundgoodizerfan.feedback.process.MadeOf(stock, "rod", 1));
         if (!circuit.isEmpty())
-            made.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.CIRCUIT_STACK.get(), circuit.copyWithCount(1));
+            made.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.CIRCUIT_STACK.get(), new io.github.soundgoodizerfan.feedback.process.BuiltCircuit(circuit.copyWithCount(1)));
         if (carriesPart)
             for (ItemStack part : input.gridStacks())
                 if (part.has(io.github.soundgoodizerfan.feedback.registry.FModular.DESIGN.get())) {

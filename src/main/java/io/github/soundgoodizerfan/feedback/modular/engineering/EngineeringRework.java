@@ -178,7 +178,7 @@ public final class EngineeringRework {
      */
     private static Outcome refit(Container table, ServerPlayer server, ItemStack item) {
         var component = io.github.soundgoodizerfan.feedback.registry.FDataComponents.CIRCUIT_STACK.get();
-        ItemStack built = item.get(component);
+        ItemStack built = io.github.soundgoodizerfan.feedback.process.BuiltCircuit.stackOf(item.get(component));
         if (built == null || built.isEmpty())
             return Outcome.of(NOT_MODULAR);
         if (io.github.soundgoodizerfan.feedback.process.Circuit.of(built).live())
@@ -192,7 +192,7 @@ public final class EngineeringRework {
             if (!(s.getItem() instanceof io.github.soundgoodizerfan.feedback.item.CircuitItem)
                     || !io.github.soundgoodizerfan.feedback.process.Circuit.of(s).live())
                 continue;
-            item.set(component, s.copyWithCount(1));
+            item.set(component, new io.github.soundgoodizerfan.feedback.process.BuiltCircuit(s.copyWithCount(1)));
             s.shrink(1);
             table.setItem(slot, s.isEmpty() ? ItemStack.EMPTY : s);
             server.getInventory().placeItemBackInInventory(built.copy());
@@ -206,7 +206,7 @@ public final class EngineeringRework {
     public static Outcome takeApart(Container table, ServerPlayer server) {
         Level level = server.level();
         ItemStack item = table.getItem(EngineeringTableBlockEntity.REPAIR_ITEM);
-        ItemStack built = item.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.CIRCUIT_STACK.get());
+        ItemStack built = io.github.soundgoodizerfan.feedback.process.BuiltCircuit.stackOf(item.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.CIRCUIT_STACK.get()));
         if (built != null && !built.isEmpty() && typeOf(item, level) == null) {
             // a machine with a circuit built in: only the circuit comes back, the rest is lost in the taking apart
             int tool = hammer(table);

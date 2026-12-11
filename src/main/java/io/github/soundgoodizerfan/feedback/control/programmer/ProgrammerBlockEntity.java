@@ -38,9 +38,12 @@ public class ProgrammerBlockEntity extends BlockEntity implements Container, Men
 
     private static final String CARD = "Card";
     private static final String WORKING = "Working";
+    private static final String LAYOUT = "Layout";
 
     private ItemStack card = ItemStack.EMPTY;
     private String working = "";
+    /** The node view's card positions and unlinked cards; never part of the program. */
+    private String layout = "";
 
     public ProgrammerBlockEntity(BlockPos pos, BlockState state) {
         super(FBlockEntities.PROGRAMMER.get(), pos, state);
@@ -77,6 +80,11 @@ public class ProgrammerBlockEntity extends BlockEntity implements Container, Men
     /** Forgets the working copy: the next medium opened here starts from what it holds. */
     public void resetWorking() {
         working = "";
+        layout = "";
+    }
+
+    public String layout() {
+        return layout;
     }
 
     public boolean isPrinted() {
@@ -89,7 +97,7 @@ public class ProgrammerBlockEntity extends BlockEntity implements Container, Men
     }
 
     /** Replaces the working copy with what a Programmer screen edited, then prints if asked. Last commit wins if two players edit at once. */
-    public void commit(String source, boolean print, Player player) {
+    public void commit(String source, String cards, boolean print, Player player) {
         if (level == null || level.isClientSide || !stillValid(player))
             return;
         if (isPrinted()) {
@@ -98,6 +106,8 @@ public class ProgrammerBlockEntity extends BlockEntity implements Container, Men
         }
         working = source.length() > io.github.soundgoodizerfan.feedback.control.ControlTuning.FILE_TEXT_MAX
                 ? source.substring(0, io.github.soundgoodizerfan.feedback.control.ControlTuning.FILE_TEXT_MAX) : source;
+        if (cards.length() <= io.github.soundgoodizerfan.feedback.control.ControlTuning.FILE_TEXT_MAX * 2)
+            layout = cards;
         if (print)
             print(player);
         sync();
@@ -258,6 +268,7 @@ public class ProgrammerBlockEntity extends BlockEntity implements Container, Men
         if (!card.isEmpty())
             tag.put(CARD, card.save(registries, new CompoundTag()));
         tag.putString(WORKING, working);
+        tag.putString(LAYOUT, layout);
     }
 
     @Override
@@ -267,5 +278,6 @@ public class ProgrammerBlockEntity extends BlockEntity implements Container, Men
                 ? ItemStack.parse(registries, tag.getCompound(CARD)).orElse(ItemStack.EMPTY)
                 : ItemStack.EMPTY;
         working = tag.getString(WORKING);
+        layout = tag.getString(LAYOUT);
     }
 }

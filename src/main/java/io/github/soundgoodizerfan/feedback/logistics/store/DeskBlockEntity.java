@@ -178,7 +178,7 @@ public class DeskBlockEntity extends ElectricNode {
     @Override
     protected void applyImplicitComponents(DataComponentInput input) {
         super.applyImplicitComponents(input);
-        ItemStack built = input.get(FDataComponents.CIRCUIT_STACK.get());
+        ItemStack built = io.github.soundgoodizerfan.feedback.process.BuiltCircuit.stackOf(input.get(FDataComponents.CIRCUIT_STACK.get()));
         circuit = built == null ? ItemStack.EMPTY : built.copy();
         if (level != null && !level.isClientSide)
             ElectricPropagator.reconnect(level, worldPosition);
@@ -188,7 +188,7 @@ public class DeskBlockEntity extends ElectricNode {
     protected void collectImplicitComponents(DataComponentMap.Builder components) {
         super.collectImplicitComponents(components);
         if (!circuit.isEmpty())
-            components.set(FDataComponents.CIRCUIT_STACK.get(), circuit.copy());
+            components.set(FDataComponents.CIRCUIT_STACK.get(), new io.github.soundgoodizerfan.feedback.process.BuiltCircuit(circuit.copy()));
     }
 
     @Override

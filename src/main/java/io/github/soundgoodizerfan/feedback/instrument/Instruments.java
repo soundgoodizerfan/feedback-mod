@@ -134,7 +134,7 @@ public final class Instruments {
         Circuit circuit = level == null ? Circuit.of(stack) : Circuit.of(stack, level);
         if (!circuit.live()) {
             // An instrument built round a circuit carries it whole.
-            ItemStack built = stack.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.CIRCUIT_STACK.get());
+            ItemStack built = io.github.soundgoodizerfan.feedback.process.BuiltCircuit.stackOf(stack.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.CIRCUIT_STACK.get()));
             if (built != null)
                 circuit = Circuit.of(built);
         }

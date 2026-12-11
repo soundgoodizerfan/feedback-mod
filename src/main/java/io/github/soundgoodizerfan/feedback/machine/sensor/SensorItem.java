@@ -80,7 +80,7 @@ public class SensorItem extends MountedInstrumentItem {
 
     /** The bands a reading is cut into: {@code base}, or more when the stack carries a quiet circuit. */
     int bands(ItemStack stack, int base) {
-        ItemStack built = stack.get(FDataComponents.CIRCUIT_STACK.get());
+        ItemStack built = io.github.soundgoodizerfan.feedback.process.BuiltCircuit.stackOf(stack.get(FDataComponents.CIRCUIT_STACK.get()));
         return built == null ? base : Math.max(base, Math.round(base / Circuit.of(built).stepFactor()));
     }
 

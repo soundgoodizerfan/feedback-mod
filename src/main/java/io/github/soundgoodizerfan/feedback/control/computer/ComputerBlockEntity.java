@@ -703,7 +703,7 @@ public class ComputerBlockEntity extends ElectricNode implements ControllerHost,
     @Override
     protected void applyImplicitComponents(net.minecraft.world.level.block.entity.BlockEntity.DataComponentInput input) {
         super.applyImplicitComponents(input);
-        core.circuitFromComponents(input.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.CIRCUIT_STACK.get()));
+        core.circuitFromComponents(io.github.soundgoodizerfan.feedback.process.BuiltCircuit.stackOf(input.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.CIRCUIT_STACK.get())));
         java.util.UUID carried = input.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.COMPUTER_DISK.get());
         if (carried != null) {
             disk = carried;

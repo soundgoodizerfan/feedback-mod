@@ -12,10 +12,10 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /**
- * Client -> server: the edited program text from a Programmer screen, replacing the Programmer's working copy in one go; sent on
+ * Client -> server: the edited program text (and the node view's card positions) from a Programmer screen, replacing the Programmer's working copy in one go; sent on
  * Print and on close. {@code print} writes the medium straight after, so Print never races a separate commit.
  */
-public record ProgrammerCommitPayload(BlockPos pos, String source, boolean print) implements CustomPacketPayload {
+public record ProgrammerCommitPayload(BlockPos pos, String source, String layout, boolean print) implements CustomPacketPayload {
 
     public static final Type<ProgrammerCommitPayload> TYPE = new Type<>(Feedback.id("programmer_commit"));
 
@@ -23,6 +23,7 @@ public record ProgrammerCommitPayload(BlockPos pos, String source, boolean print
             StreamCodec.composite(
                     BlockPos.STREAM_CODEC, ProgrammerCommitPayload::pos,
                     ByteBufCodecs.stringUtf8(io.github.soundgoodizerfan.feedback.control.ControlTuning.FILE_TEXT_MAX), ProgrammerCommitPayload::source,
+                    ByteBufCodecs.stringUtf8(io.github.soundgoodizerfan.feedback.control.ControlTuning.FILE_TEXT_MAX * 2), ProgrammerCommitPayload::layout,
                     ByteBufCodecs.BOOL, ProgrammerCommitPayload::print,
                     ProgrammerCommitPayload::new);
 
@@ -37,7 +38,7 @@ public record ProgrammerCommitPayload(BlockPos pos, String source, boolean print
             // which would load that chunk.
             if (context.player().containerMenu instanceof ProgrammerAccess menu && menu.getPos().equals(payload.pos())
                     && menu.getProgrammer() != null)
-                menu.getProgrammer().commit(payload.source(), payload.print(), context.player());
+                menu.getProgrammer().commit(payload.source(), payload.layout(), payload.print(), context.player());
         });
     }
 }

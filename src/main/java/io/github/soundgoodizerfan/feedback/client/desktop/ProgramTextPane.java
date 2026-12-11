@@ -40,17 +40,10 @@ public final class ProgramTextPane {
     private List<String> suggestions = List.of();
     private int pick;
     private int areaW, areaH, gutter;
-    /** A fragment editor (one node's text): no compile, no findings, which belong to the whole program. */
-    private final boolean fragment;
 
     /** {@code top}: room left above the text for the host's buttons. */
     public ProgramTextPane(int top) {
-        this(top, false);
-    }
-
-    public ProgramTextPane(int top, boolean fragment) {
         this.top = top;
-        this.fragment = fragment;
         recompile();
     }
 
@@ -93,8 +86,7 @@ public final class ProgramTextPane {
     }
 
     private void recompile() {
-        result = fragment ? Compiler.compile("", Compiler.Limits.NONE)
-                : Compiler.compile(text, new Compiler.Limits(ControllerCore.MAX_PROGRAM_SIZE));
+        result = Compiler.compile(text, new Compiler.Limits(ControllerCore.MAX_PROGRAM_SIZE));
         suggest();
     }
 
@@ -148,7 +140,7 @@ public final class ProgramTextPane {
     }
 
     private int visible() {
-        return Math.max(1, (areaH - top - (fragment ? 0 : DIAG_LINES * LINE_H) - 8) / LINE_H);
+        return Math.max(1, (areaH - top - DIAG_LINES * LINE_H - 8) / LINE_H);
     }
 
     private void keepCaretVisible() {
@@ -195,8 +187,7 @@ public final class ProgramTextPane {
         ui.unclip();
         ui.scrollbar(areaW - 4, top - 2, textH, lines.size(), visible(), scroll);
         drawPopup(ui, skin, lines);
-        if (!fragment)
-            drawDiagnostics(ui, skin, top + textH + 2);
+        drawDiagnostics(ui, skin, top + textH + 2);
     }
 
     private void drawLine(Ui ui, GuiSkin skin, String line, int x, int y) {
