@@ -62,6 +62,11 @@ public class ModularGameTests {
                 io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials(), stock);
         if (located.isEmpty())
             helper.fail(stock + " is in no material file");
+        return part(helper, item, located.get().id(), located.get().form(), cells);
+    }
+
+    /** As above for a material and form named outright. */
+    static ItemStack part(GameTestHelper helper, net.neoforged.neoforge.registries.DeferredItem<?> item, net.minecraft.resources.ResourceLocation material, String form, int cells) {
         ItemStack out = new ItemStack(item.get());
         // The part item's own id and its material slots, as the hammer stamps them (the assembly looks the part up by this id).
         var id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item.get());
@@ -70,9 +75,9 @@ public class ModularGameTests {
         if (gp == null)
             helper.fail(id + " is no part in the gear data");
         else
-            gp.materials().forEach((n, m) -> slots.put(n, m.fixed().isEmpty() ? located.get().id() : net.minecraft.resources.ResourceLocation.parse(m.fixed())));
+            gp.materials().forEach((n, m) -> slots.put(n, m.fixed().isEmpty() ? material : net.minecraft.resources.ResourceLocation.parse(m.fixed())));
         String variant = gp == null || gp.variants().isEmpty() ? "" : gp.variants().get(0).name();
-        out.set(FModular.FILL.get(), new io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill(id, variant, slots, located.get().form(), cells,
+        out.set(FModular.FILL.get(), new io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill(id, variant, slots, form, cells,
                 java.util.Map.of(), 1f, 0));
         return out;
     }
@@ -180,9 +185,8 @@ public class ModularGameTests {
         helper.assertTrue(withAttuned != null && withAttuned.fill("ring_stone") != null, "an attuned gem should still be the ring's stone, got " + withAttuned);
         // the same band in ceramic steel, through the Engineering Table's second pass (a start, one type)
         for (String form : List.of("plate", "ingot", "sheet")) {
-            ItemStack ceramic = new ItemStack(FModular.PARTS.stream().filter(pt -> pt.getId().getPath().equals("ring_band")).findFirst().orElseThrow().get());
-            ceramic.set(FModular.FILL.get(),
-                    io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill.stock(io.github.soundgoodizerfan.feedback.Feedback.id("ceramic_steel_armour"), form, 1));
+            ItemStack ceramic = part(helper, FModular.PARTS.stream().filter(pt -> pt.getId().getPath().equals("ring_band")).findFirst().orElseThrow(),
+                    io.github.soundgoodizerfan.feedback.Feedback.id("ceramic_steel_armour"), form, 1);
             List<ItemStack> grid = new ArrayList<>(List.of(ceramic, new ItemStack(Items.DIAMOND)));
             while (grid.size() < ModularAssembly.GRID_SLOTS)
                 grid.add(ItemStack.EMPTY);
