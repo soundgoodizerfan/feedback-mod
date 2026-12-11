@@ -13,7 +13,7 @@ feedback:blueprint_table
 Right-click the table to open the board. The window is 496 by 338 pixels and has four areas:
 
 - The **spine** down the left lists the sockets of the drawing: the parts drawn, then the parts that could still be added as **+** rows.
-- The **canvas** in the centre shows the parts as an exploded drawing. Drag to pan and use the wheel to zoom.
+- The **canvas** in the centre shows the drawing ([The drawing](#the-drawing)). Drag to pan and use the wheel to zoom.
 - The **focus card** at the right opens while a part is selected.
 - The **figures strip** under the drawing is always visible ([Reading the figures](#reading-the-figures)).
 
@@ -49,15 +49,27 @@ Click a part on the canvas or a row on the spine to select it; click bare canvas
 
 You can also click a part while carrying a material item to paint it, or put an item in the **sample slot** to set the selected part's material once.
 
-### Assemble
+### The drawing
 
-The **Assemble** toggle at the top right of the canvas replaces the drawing with the finished item, spinning. Drag to turn it. Like the picture in a blueprint's tooltip, it shows armor and worn [accessories](Accessories.md) (including the [glove](Accessories.md#glove), [Respirator](Respirator.md), [Backpack](Backpack.md) and [Spellbook](Spellbook.md)) on a figure with your skin; for an accessory the view is framed on the part of the body that wears it. Turn it off to return to the drawing.
+Once every required part is drawn, the centre shows a **callout drawing**: the finished item large in the middle, a ringed mark on each part, and a line from each mark to that part's box, with boxes on both sides.
 
-Selecting, staging and rejecting a part play short sounds and small motions on the board.
+- Hafted tools and types whose item art is split by part show the item's sprite enlarged. Hover a part of the picture to light it and click it to select the part.
+- Guns (gun, flintlock) and worn pieces and curios show their 3D model. Drag to turn it and click a mark to select the part. Armor and worn [accessories](Accessories.md) (including the [glove](Accessories.md#glove), [Respirator](Respirator.md), [Backpack](Backpack.md) and [Spellbook](Spellbook.md)) appear on a figure with your skin.
+- Types whose art is not split by part, and drawings still missing a required part, show the parts as boxes joined by lines. Only this box view has the **Assemble** toggle at the top right of the canvas. It closes the boxes up into the finished item, spinning; drag to turn it.
 
-### Links
+### Joints and faults
 
-Parts that touch are joined by a link colored by how tight the joint is: thick and cool with margin, amber near the limit, **red and dashed** past it. Hover a link for the percent of its limit it carries. A drawing that cannot be made shows the reason beside the fault. A gun shows every failing link at once, along with clashes such as an action and feed that do not work together, a material that cannot be built into a gun, or two devices on one mounting.
+Parts that touch are joined by a **pin** on the drawing, colored by how near the joint is to its limit. A pin past its limit pulses and sounds a low tone, higher the further over. Hover a pin for the percent of its limit it carries.
+
+A fault shows as a pulsing mark on the drawing. Its reason opens on hover, and stays open while one of its parts is selected. A gun shows every failing joint at once, along with clashes such as an action and feed that do not work together, a material that cannot be built into a gun, or two devices on one mounting.
+
+### Inventory dock
+
+A tab beside the hotbar, or the `Tab` key, folds out the rest of the inventory above the hotbar. The dock folds in when the pointer leaves it. Clicking the tab or pressing `Tab` pins it open, and the same again unpins it.
+
+### Motion and sound
+
+A rejected part shakes, a fitted part slides in and a changed shape folds. The pitch of the click when a part is placed follows the part's material.
 
 ## Reading the figures
 
