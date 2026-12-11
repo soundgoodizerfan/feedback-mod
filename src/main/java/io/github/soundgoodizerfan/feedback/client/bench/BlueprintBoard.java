@@ -6,6 +6,7 @@ import io.github.soundgoodizerfan.feedback.core.unit.VoltageBand;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -27,6 +28,7 @@ import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularModifiers;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.trait.ModularTraits;
+import io.github.soundgoodizerfan.feedback.client.gun.GunPreview;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.FigureReach;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping;
@@ -297,6 +299,18 @@ public final class BlueprintBoard {
     private boolean assembled;
     private float asmEase, asmYaw = 90f, asmPitch = 10f, asmLast;
     private boolean spinning;
+    /** When a part last shook (rejected), slid in (fitted) or folded (changed shape), by role, in {@link GuiStyle#time()} ticks. */
+    private final Map<String, Float> shakeAt = new HashMap<>(), appearAt = new HashMap<>(), foldAt = new HashMap<>();
+    /** The joints that were past their limit on the last measure, so a new one sounds once. */
+    private final Set<String> overJoints = new HashSet<>();
+    /** The callout drawing of the design (the item big in the middle, each part pointed out), or null when only the schematic can be shown; and the turn of a 3D one. */
+    private ExplodedPlan plan;
+    private boolean hadPlan;
+    private float viewYaw = 90f, viewPitch = 10f;
+    /** Half the picture's side in drawing units, and the screen box of the picture and the point of each part last drawn (for hits). */
+    private static final float PIC = 56;
+    private final Map<String, float[]> spotScreen = new HashMap<>();
+    private float[] picBox = new float[4];
     /** When the picked part last changed, for the ring that closes on it. */
     private float selectAt = -100f;
     private final Map<String, Float> barShown = new HashMap<>();
@@ -412,6 +426,8 @@ public final class BlueprintBoard {
         width = w;
         height = h;
         arrange();
+        if (!nodes.isEmpty())
+            fitCamera(); // the sheet was framed for a canvas that was not laid out yet
         build();
     }
 
@@ -1135,6 +1151,15 @@ public final class BlueprintBoard {
         layout();
         Optional<GearBuild> design = design(null, null, 0);
         baked = design;
+        plan = design.isPresent() && t != null ? ExplodedPlan.of(t, design.get()) : null;
+        if (plan != null) {
+            assembled = false;
+            callouts();
+        }
+        if ((plan != null) != hadPlan) {
+            hadPlan = plan != null;
+            refit = true; // the picture and its boxes frame differently from the schematic
+        }
         designation = design.flatMap(d -> t != null && isGun(t)
                         ? GunSpec.of(d, t, ClientMaterials.get()).flatMap(spec -> GunDesignation.of(t, spec,
                                 ModularTraits.allOf(d, t).stream().map(ModularTraits.Active::id).collect(java.util.stream.Collectors.toSet())))
@@ -1145,6 +1170,7 @@ public final class BlueprintBoard {
                         : Optional.<Component>empty())
                 .orElse(Component.empty());
         measureLinks();
+        soundJoints();
         figures = design.flatMap(d -> ToolDesigns.predict(d, GearData.known(), ClientMaterials.get()));
         allUses = design.map(d -> BenchUses.of(d, t)).orElse(List.of());
         modifiers = design.isPresent() && figures.isPresent() ? ModularModifiers.of(design.get(), t, figures.get()) : List.of();
@@ -1488,6 +1514,93 @@ public final class BlueprintBoard {
         out.add(new Link(ia, ib, pairs));
     }
 
+    /**
+     * Seats the parts round the picture: each drawn part's box on the side its mark lies on, in the order of the marks down the picture,
+     * so no leader crosses another; a side of more than five parts takes a second column. Empty slots stay where the schematic put them
+     * (the spine offers them).
+     */
+    private void callouts() {
+        List<Node> drawn = new ArrayList<>();
+        for (Node n : nodes)
+            if (!n.ghost)
+                drawn.add(n);
+        List<float[]> at = new ArrayList<>();
+        for (Node n : drawn) {
+            float[] p = plan.project(n.role, viewYaw, viewPitch);
+            at.add(p == null ? new float[]{0, 0, 1} : new float[]{p[0], p[1], 0});
+        }
+        Map<String, float[]> seat = new HashMap<>();
+        float edge = PIC + NODE / 2 + 16, col = NODE + 12;
+        for (int side = 0; side < 2; side++) {
+            final int sd = side;
+            List<Integer> mine = new ArrayList<>();
+            for (int i = 0; i < drawn.size(); i++) {
+                float[] p = at.get(i);
+                boolean left = p[2] == 1 ? i % 2 == 0 : p[0] < 0;
+                if (left == (sd == 0))
+                    mine.add(i);
+            }
+            mine.sort(java.util.Comparator.comparingDouble(i -> at.get(i)[1]));
+            int perCol = 5, cols = Math.max(1, (mine.size() + perCol - 1) / perCol);
+            for (int c = 0; c < cols; c++) {
+                List<Integer> part = mine.subList(c * perCol, Math.min(mine.size(), (c + 1) * perCol));
+                float pitch = NODE + 14, last = -Float.MAX_VALUE;
+                float[] ys = new float[part.size()];
+                for (int k = 0; k < ys.length; k++) {
+                    ys[k] = Math.max(at.get(part.get(k))[1] * PIC, last + pitch);
+                    last = ys[k];
+                }
+                float want = 0, got = 0;
+                for (int k = 0; k < ys.length; k++) {
+                    want += at.get(part.get(k))[1] * PIC;
+                    got += ys[k];
+                }
+                float shift = ys.length == 0 ? 0 : (want - got) / ys.length;
+                for (int k = 0; k < ys.length; k++)
+                    seat.put(drawn.get(part.get(k)).role, new float[]{(sd == 0 ? -1 : 1) * (edge + c * col), ys[k] + shift});
+            }
+        }
+        List<Node> out = new ArrayList<>();
+        for (Node n : nodes) {
+            float[] s = seat.get(n.role);
+            out.add(n.ghost || s == null ? n : new Node(n.key, n.role, false, s[0], s[1], n.icon, n.faint));
+        }
+        nodes = List.copyOf(out);
+        boundsX0 = boundsY0 = Float.MAX_VALUE;
+        boundsX1 = boundsY1 = -Float.MAX_VALUE;
+        for (Node n : nodes)
+            if (!n.ghost) {
+                boundsX0 = Math.min(boundsX0, n.x - NODE / 2);
+                boundsY0 = Math.min(boundsY0, n.y - NODE / 2);
+                boundsX1 = Math.max(boundsX1, n.x + NODE / 2);
+                boundsY1 = Math.max(boundsY1, n.y + NODE / 2 + 10);
+            }
+        boundsX0 = Math.min(boundsX0, -PIC);
+        boundsX1 = Math.max(boundsX1, PIC);
+        boundsY0 = Math.min(boundsY0, -PIC);
+        boundsY1 = Math.max(boundsY1, PIC);
+    }
+
+    /** One low tone, higher the further over, when an edit pushes a joint past its limit; a joint already over stays quiet. */
+    private void soundJoints() {
+        Set<String> over = new HashSet<>();
+        float worst = 0;
+        boolean fresh = false;
+        for (int i = 0; i < links.size() && i < linkValue.length; i++)
+            if (linkValue[i] > 1f && linkWorst[i] != null) {
+                String id = linkWorst[i][0] + ">" + linkWorst[i][1];
+                over.add(id);
+                if (!overJoints.contains(id)) {
+                    fresh = true;
+                    worst = Math.max(worst, linkValue[i] - 1f);
+                }
+            }
+        overJoints.clear();
+        overJoints.addAll(over);
+        if (fresh && !this.fresh)
+            skin.cue(GuiSkin.Cue.REJECT, null, 1f + Math.min(0.5f, worst));
+    }
+
     /** The joint figure of every link, each from the two parts it joins ({@link ModularBake#joints}); a link of several pairs reads its worst. */
     private void measureLinks() {
         linkValue = new float[links.size()];
@@ -1522,6 +1635,12 @@ public final class BlueprintBoard {
             y0 = Math.min(y0, n.y - NODE / 2);
             x1 = Math.max(x1, n.x + NODE / 2);
             y1 = Math.max(y1, n.y + NODE / 2 + 10);
+        }
+        if (plan != null && x0 <= x1) {
+            x0 = Math.min(x0, -PIC);
+            x1 = Math.max(x1, PIC);
+            y0 = Math.min(y0, -PIC);
+            y1 = Math.max(y1, PIC);
         }
         if (x0 > x1) {
             camX = camY = 0;
@@ -1575,6 +1694,8 @@ public final class BlueprintBoard {
         float half = NODE * zoom / 2 + 1;
         for (int i = nodes.size() - 1; i >= 0; i--) {
             Node n = nodes.get(i);
+            if (plan != null && n.ghost)
+                continue; // the spine offers the empty slots when the picture has the room
             if (Math.abs(mx - screenX(n.x)) <= half && Math.abs(my - screenY(n.y)) <= half)
                 return i;
         }
@@ -1587,6 +1708,12 @@ public final class BlueprintBoard {
     private int linkAt(double mx, double my) {
         int best = -1;
         double bestD = 4;
+        if (plan != null) {
+            for (int i = 0; i < pinScreen.length; i++)
+                if (pinScreen[i] != null && Math.hypot(mx - pinScreen[i][0], my - pinScreen[i][1]) < 6)
+                    return i;
+            return -1;
+        }
         for (int i = 0; i < links.size(); i++) {
             Node a = nodes.get(links.get(i).a), b = nodes.get(links.get(i).b);
             double ax = screenX(a.x), ay = screenY(a.y), dx = screenX(b.x) - ax, dy = screenY(b.y) - ay, len2 = dx * dx + dy * dy;
@@ -1884,7 +2011,7 @@ public final class BlueprintBoard {
             build();
         }, ox + pinBtn.x(), oy + pinBtn.y(), pinBtn.w(), pinBtn.h()));
         // A pulse gun's beam colour: a swatch and a hex entry at the canvas's top right.
-        if (t != null)
+        if (t != null && plan == null)
             widgetAdd(GuiStyle.toggle(skin, Component.translatable("gui.feedback.blueprint_table.assemble"), () -> assembled, b -> {
                 assembled = !assembled;
                 skin.cue(GuiSkin.Cue.STAGE);
@@ -2292,6 +2419,15 @@ public final class BlueprintBoard {
                     clickNode(nodes.get(n), true);
                     return true;
                 }
+                String onPicture = button == 0 ? imageRoleAt(mx, my) : null;
+                if (onPicture != null && nodeOf.containsKey(onPicture)) {
+                    clickNode(nodes.get(nodeOf.get(onPicture)), true);
+                    return true;
+                }
+                if (plan != null && plan.kind == ExplodedPlan.Kind.MODEL && overPicture(mx, my)) {
+                    spinning = true; // a model is turned by hand; its marks follow
+                    return true;
+                }
                 panning = true;
                 dragged = false;
                 return true;
@@ -2324,8 +2460,15 @@ public final class BlueprintBoard {
             return true;
         }
         if (spinning) {
-            asmYaw += (float) dx * 0.7f;
-            asmPitch = Mth.clamp(asmPitch + (float) dy * 0.7f, -89f, 89f);
+            boolean model = plan != null && plan.kind == ExplodedPlan.Kind.MODEL && asmEase <= 0.5f;
+            float yaw = (model ? viewYaw : asmYaw) + (float) dx * 0.7f, pitch = Mth.clamp((model ? viewPitch : asmPitch) + (float) dy * 0.7f, -89f, 89f);
+            if (model) {
+                viewYaw = yaw;
+                viewPitch = pitch;
+            } else {
+                asmYaw = yaw;
+                asmPitch = pitch;
+            }
             return true;
         }
         if (panning) {
@@ -2357,8 +2500,10 @@ public final class BlueprintBoard {
         ItemStack carried = host.carried();
         if (node.ghost && node.faint) {
             skin.cue(GuiSkin.Cue.REJECT);
+            shakeAt.put(node.role, GuiStyle.time());
         } else if (node.ghost) {
-            GuiSkin.play(skin.click(), 1f);
+            skin.cue(GuiSkin.Cue.SEAT);
+            appearAt.put(node.role, GuiStyle.time());
             change(() -> {
                 Set<String> on = now();
                 on.add(node.key);
@@ -2370,8 +2515,10 @@ public final class BlueprintBoard {
             Optional<Material.Located> fit = named.flatMap(m -> materials(node.role).stream().filter(l -> l.id().equals(m.id())).findFirst());
             if (fit.isPresent())
                 paint(node.role, fit.get());
-            else
+            else {
                 skin.cue(GuiSkin.Cue.REJECT);
+                shakeAt.put(node.role, GuiStyle.time());
+            }
         } else if (hoverCorner && keyOf(node.role) != null && removable(keyOf(node.role))) {
             String key = keyOf(node.role);
             GuiSkin.play(skin.click(), 1f);
@@ -2381,7 +2528,8 @@ public final class BlueprintBoard {
                 set(rest);
             });
         } else {
-            GuiSkin.play(skin.click(), 1f);
+            // the click's pitch follows the part's material, so a wooden part knocks lower than a metal one rings
+            GuiSkin.play(skin.click(), GuiSkin.kindPitch(choice(node.role).flatMap(l -> l.material().kind()).orElse(null)));
             change(() -> {
                 selected = node.role;
                 fanFor = fan && fannable.contains(node.role) && !node.role.equals(fanFor) ? node.role : null;
@@ -2392,6 +2540,7 @@ public final class BlueprintBoard {
     /** Draws shape {@code pick} for {@code role}. */
     private void pickShape(String role, int pick) {
         GuiSkin.play(skin.click(), 1f);
+        foldAt.put(role, GuiStyle.time());
         change(() -> {
             if (forcedShape(baseOf(role)) < 0)
                 shape.put(role, pick);
@@ -2636,6 +2785,11 @@ public final class BlueprintBoard {
             }
             if (hoverNode < 0)
                 hoverLink = linkAt(mx, my);
+            if (hoverNode < 0 && hoverLink < 0) {
+                String r = imageRoleAt(mx, my);
+                if (r != null && nodeOf.containsKey(r))
+                    hoverNode = nodeOf.get(r);
+            }
             if (hoverNode < 0) {
                 int cy = oy + canvas.y() + canvas.h() - 13, x = ox + canvas.x() + 4;
                 for (int i = 0; i < chipText.size(); i++) {
@@ -2742,6 +2896,8 @@ public final class BlueprintBoard {
         if (hide != panelsHidden) {
             panelsHidden = hide;
             arrange();
+            if (plan != null)
+                fitCamera(); // the picture is framed whole in the room the card leaves
             build();
         }
         updateHover(mouseX, mouseY);
@@ -2774,6 +2930,27 @@ public final class BlueprintBoard {
     }
 
     /** The spine: the type's parts in a list, the picked one lit, and the parts still to be fitted dimmed at the foot. */
+    /** Sideways offset of a part that was just rejected: a few pixels, dying out over ten ticks. */
+    private float shakeDx(String role) {
+        Float at = shakeAt.get(role);
+        float age = at == null ? 99 : GuiStyle.time() - at;
+        return age >= 10 || ClientSettings.reduceMotion() ? 0 : Mth.sin(age * 1.9f) * 3f * (1f - age / 10f);
+    }
+
+    /** How far a part still has to slide in after being fitted, 1 at first and 0 once it sits. */
+    private float appearLeft(String role) {
+        Float at = appearAt.get(role);
+        float age = at == null ? 99 : GuiStyle.time() - at;
+        return age >= 8 || ClientSettings.reduceMotion() ? 0 : 1f - GuiStyle.easeOut(age / 8f);
+    }
+
+    /** Width factor of a part's icon while it folds to its new shape: 1, closing to 0 and opening again over six ticks. */
+    private float foldScale(String role) {
+        Float at = foldAt.get(role);
+        float age = at == null ? 99 : GuiStyle.time() - at;
+        return age >= 6 || ClientSettings.reduceMotion() ? 1f : Math.max(0.05f, Math.abs(Mth.cos(age / 6f * Mth.PI)));
+    }
+
     private void drawSpine(GuiGraphics g) {
         int x = ox + spine.x(), y = oy + spine.y(), vis = spineVisible();
         skin.inset(g, x, y, spine.w(), spine.h());
@@ -2784,6 +2961,8 @@ public final class BlueprintBoard {
             int idx = spineScroll + i;
             Node n = spineRows.get(idx);
             int ry = y + 2 + i * SPINE_ROW;
+            g.pose().pushPose();
+            g.pose().translate(shakeDx(n.role), 0, 0);
             boolean picked = !n.ghost && n.role.equals(sel()), hot = idx == hoverSpine;
             skin.row(g, x + 2, ry, rowW, SPINE_ROW - 1, picked, hot);
             ItemStack icon = n.ghost ? n.icon : icons.getOrDefault(n.role, ItemStack.EMPTY);
@@ -2806,6 +2985,7 @@ public final class BlueprintBoard {
                 g.drawString(font, "x", x + 2 + rowW - 8, ry + 6, hot && hoverCorner ? skin.warn() : skin.dim(), false);
             if (bad)
                 g.renderOutline(x + 2, ry, rowW, SPINE_ROW - 1, skin.warn());
+            g.pose().popPose();
         }
         if (scrolls)
             skin.scrollbar(g, x + spine.w() - 6, y + 2, vis * SPINE_ROW, spineRows.size(), vis, spineScroll);
@@ -2817,7 +2997,7 @@ public final class BlueprintBoard {
         g.enableScissor(x0 + 1, y0 + 1, x0 + canvas.w() - 1, y0 + canvas.h() - 1);
         // faint ruled grid that moves with the drawing
         float step = 40 * zoom;
-        int grid = alpha(skin.ink(), 0x12);
+        int grid = alpha(skin.ink(), 0x12 + (ClientSettings.reduceMotion() ? 0 : Math.round(Mth.sin(GuiStyle.time() * 0.04f) * 4f)));
         for (float gx = centreX() + (float) ((Math.floor(camX / 40) * 40 - camX) * zoom) - step * 20; gx < x0 + canvas.w(); gx += step)
             if (gx > x0)
                 g.fill((int) gx, y0 + 1, (int) gx + 1, y0 + canvas.h() - 1, grid);
@@ -2841,8 +3021,10 @@ public final class BlueprintBoard {
                     centreX(), centreY() + 4, size, asmYaw, asmPitch, 200f);
         } else
             asmLast = time;
+        if (plan != null && !item)
+            drawPicture(g, time, still);
         // links, under the nodes, each by its own joint figure
-        for (int i = 0; i < links.size() && !item; i++) {
+        for (int i = 0; i < links.size() && !item && plan == null; i++) {
             Link l = links.get(i);
             Node a = nodes.get(l.a), b = nodes.get(l.b);
             boolean bad = faults.stream().anyMatch(f -> f.roles().size() == 2 && l.pairs.stream().anyMatch(p -> f.roles().contains(p[0]) && f.roles().contains(p[1])));
@@ -2855,22 +3037,27 @@ public final class BlueprintBoard {
         }
         // a pair that does not work together: a red dashed link whether or not the pattern joins them
         for (Fault f : faults)
-            if (!item && f.roles().size() == 2 && nodeOf.containsKey(f.roles().get(0)) && nodeOf.containsKey(f.roles().get(1))
+            if (!item && plan == null && f.roles().size() == 2 && nodeOf.containsKey(f.roles().get(0)) && nodeOf.containsKey(f.roles().get(1))
                     && !nodeOf.get(f.roles().get(0)).equals(nodeOf.get(f.roles().get(1))))
                 segment(g, nodes.get(nodeOf.get(f.roles().get(0))), nodes.get(nodeOf.get(f.roles().get(1))), half + 2,
                         Math.max(2, Math.round(2 * zoom)), skin.warn(), true, time, still);
         for (int i = 0; i < nodes.size() && !item; i++)
             drawNode(g, i, half, time, still);
-        for (Fault f : faults) {
+        for (int fi = 0; fi < faults.size(); fi++) {
+            Fault f = faults.get(fi);
             int[] a = item ? null : faultAnchor(f);
             if (a == null)
                 continue;
-            String text = f.reason().getString();
-            int w = Math.min(font.width(text), 150) + 6;
-            skin.plaque(g, a[0] - w / 2, a[1] + 4, w, 11);
-            g.fill(a[0] - 3, a[1] - 1, a[0] + 4, a[1] + 1, skin.warn());
-            g.fill(a[0] - 1, a[1] - 3, a[0] + 2, a[1] + 4, skin.warn());
-            fit(g, text, a[0] - w / 2 + 3, a[1] + 6, w - 6, skin.warn());
+            // a pulsing mark on the drawing; the reason opens on hover, or while one of its parts is picked
+            int pulse = still ? 0 : Math.round(Mth.sin(time * 0.25f + fi));
+            g.fill(a[0] - 3 - pulse, a[1] - 1, a[0] + 4 + pulse, a[1] + 1, skin.warn());
+            g.fill(a[0] - 1, a[1] - 3 - pulse, a[0] + 2, a[1] + 4 + pulse, skin.warn());
+            if (fi == hoverFault || sel() != null && f.roles().contains(sel())) {
+                String text = f.reason().getString();
+                int w = Math.min(font.width(text), 150) + 6;
+                skin.plaque(g, a[0] - w / 2, a[1] + 6, w, 11);
+                fit(g, text, a[0] - w / 2 + 3, a[1] + 8, w - 6, skin.warn());
+            }
         }
         // the type's name as the drawing's title block, and the qualities as stamped chips
         Component title = titleBlock(type);
@@ -2891,10 +3078,120 @@ public final class BlueprintBoard {
         g.disableScissor();
     }
 
+    /** Joint pins' screen places, last drawn, by link; null where a link's two parts have no marks. */
+    private float[][] pinScreen = new float[0][];
+
+    /**
+     * The callout drawing: the finished item big in the middle, a mark where each part is, a line from each mark to the part's box,
+     * and a pin on each joint between two marked parts coloured by how near its limit it is.
+     */
+    private void drawPicture(GuiGraphics g, float time, boolean still) {
+        float cx = screenX(0), cy = screenY(0), side = PIC * 2 * zoom * spread();
+        picBox = new float[]{cx - side / 2, cy - side / 2, side};
+        spotScreen.clear();
+        String picked = sel();
+        g.renderOutline(Math.round(cx - side / 2) - 2, Math.round(cy - side / 2) - 2, Math.round(side) + 4, Math.round(side) + 4, alpha(skin.ink(), 0x28));
+        if (plan.kind == ExplodedPlan.Kind.FLAT) {
+            g.pose().pushPose();
+            g.pose().translate(cx - side / 2, cy - side / 2, 0);
+            g.pose().scale(side / 16f, side / 16f, 1);
+            g.renderItem(plan.stack, 0, 0);
+            g.pose().popPose();
+            // an item is drawn with depth, so everything laid over it goes well in front
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 400);
+            String hot = hoverNode >= 0 ? nodes.get(hoverNode).role : null;
+            for (String role : new String[]{picked, hot})
+                if (role != null)
+                    for (int[] c : plan.cellsOf(role)) {
+                        int px = Math.round(cx - side / 2 + c[0] * side / 16f), py = Math.round(cy - side / 2 + c[1] * side / 16f);
+                        g.fill(px, py, Math.round(cx - side / 2 + (c[0] + 1) * side / 16f), Math.round(cy - side / 2 + (c[1] + 1) * side / 16f),
+                                alpha(role.equals(picked) ? skin.accent() : skin.ink(), role.equals(picked) ? 0x50 : 0x30));
+                    }
+            g.pose().popPose();
+            for (var e : plan.spots.entrySet())
+                spotScreen.put(e.getKey(), new float[]{cx - side / 2 + e.getValue()[0] * side, cy - side / 2 + e.getValue()[1] * side});
+        } else {
+            GunPreview.drawStack(g, plan.stack, cx, cy, side, viewYaw, viewPitch, 200f);
+            var proj = GunPreview.projector(plan.stack, cx, cy, side, viewYaw, viewPitch);
+            if (proj != null)
+                for (var e : plan.spots.entrySet())
+                    spotScreen.put(e.getKey(), proj.apply(e.getValue()));
+        }
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 400);
+        int half = Math.round(NODE * zoom / 2);
+        for (Node n : nodes) {
+            if (n.ghost)
+                continue;
+            int sx = screenX(n.x), sy = screenY(n.y);
+            float[] spot = spotScreen.get(n.role);
+            boolean bad = faults.stream().anyMatch(f -> f.roles().contains(n.role));
+            boolean isPicked = n.role.equals(picked), isHot = hoverNode >= 0 && nodes.get(hoverNode).role.equals(n.role);
+            int colour = bad ? skin.warn() : isPicked ? skin.accent() : isHot ? skin.ink() : alpha(skin.ink(), 0x90);
+            int fromX = sx + (sx < cx ? half : -half);
+            float tx = spot != null ? spot[0] : Mth.clamp(sx, cx - side / 2, cx + side / 2), ty = spot != null ? spot[1] : Mth.clamp(sy, cy - side / 2, cy + side / 2);
+            GuiStyle.line(g, fromX, sy, Math.round(tx), Math.round(ty), colour);
+            if (spot != null) {
+                int r = 3 + (isPicked || isHot ? 1 : 0);
+                GuiStyle.ring(g, Math.round(tx), Math.round(ty), r + 1, 1, 0xD0081018); // a dark rim so the mark reads on a light part
+                GuiStyle.ring(g, Math.round(tx), Math.round(ty), r, 1, colour | 0xFF000000);
+                if (isPicked)
+                    g.fill(Math.round(tx) - 1, Math.round(ty) - 1, Math.round(tx) + 2, Math.round(ty) + 2, skin.accent());
+            }
+        }
+        pinScreen = new float[links.size()][];
+        for (int i = 0; i < links.size(); i++) {
+            String[] pair = linkWorst[i];
+            float[] a = pair == null ? null : spotScreen.get(pair[0]), b = pair == null ? null : spotScreen.get(pair[1]);
+            if (a == null || b == null)
+                continue;
+            float px = (a[0] + b[0]) / 2, py = (a[1] + b[1]) / 2;
+            pinScreen[i] = new float[]{px, py};
+            float joint = linkValue[i];
+            int colour = joint > 1f ? skin.warn() : joint > 0.7f ? skin.accent() : alpha(skin.ink(), 0xC0);
+            int r = i == hoverLink ? 4 : 3;
+            for (int d = -r; d <= r; d++) {
+                int w = r - Math.abs(d);
+                g.fill(Math.round(px) - w, Math.round(py) + d, Math.round(px) + w + 1, Math.round(py) + d + 1, colour);
+            }
+            if (joint > 1f && !still && (int) (time * 0.2f) % 2 == 0)
+                GuiStyle.ring(g, Math.round(px), Math.round(py), r + 2, 1, alpha(skin.warn(), 0x90));
+        }
+        g.pose().popPose();
+    }
+
+    /** The part the picture shows under the pointer: the one owning the sprite texel (a flat picture), or the nearest mark (a model). */
+    private String imageRoleAt(double mx, double my) {
+        if (plan == null || asmEase > 0.5f || picBox[2] <= 0)
+            return null;
+        if (plan.kind == ExplodedPlan.Kind.FLAT)
+            return plan.roleAt((float) ((mx - picBox[0]) / picBox[2]), (float) ((my - picBox[1]) / picBox[2]));
+        String best = null;
+        double bd = 100;
+        for (var e : spotScreen.entrySet()) {
+            double d = (mx - e.getValue()[0]) * (mx - e.getValue()[0]) + (my - e.getValue()[1]) * (my - e.getValue()[1]);
+            if (d < bd) {
+                bd = d;
+                best = e.getKey();
+            }
+        }
+        return best;
+    }
+
+    private boolean overPicture(double mx, double my) {
+        return plan != null && asmEase <= 0.5f && picBox[2] > 0 && mx >= picBox[0] && mx < picBox[0] + picBox[2] && my >= picBox[1] && my < picBox[1] + picBox[2];
+    }
+
     /** Where a fault's mark and reason go on screen, or null if it has no part on the canvas. */
     private int[] faultAnchor(Fault f) {
         if (f.roles().isEmpty())
             return null;
+        if (plan != null) {
+            float[] p = spotScreen.get(f.roles().get(0)), q = f.roles().size() > 1 ? spotScreen.get(f.roles().get(1)) : p;
+            if (p != null && q != null)
+                return new int[]{Math.round((p[0] + q[0]) / 2), Math.round((p[1] + q[1]) / 2)};
+        }
         Integer a = nodeOf.get(f.roles().get(0)), b = f.roles().size() > 1 ? nodeOf.get(f.roles().get(1)) : a;
         if (a == null || b == null)
             return null;
@@ -2957,7 +3254,8 @@ public final class BlueprintBoard {
 
     private void drawNodeBody(GuiGraphics g, int i, int half, float time, boolean still) {
         Node n = nodes.get(i);
-        int sx = screenX(n.x), sy = screenY(n.y) + (still ? 0 : Math.round(Mth.sin(time * 0.07f + i * 1.7f) * 1.2f * zoom));
+        int sx = screenX(n.x) + Math.round(shakeDx(n.role) * zoom + appearLeft(n.role) * (n.x < 0 ? -30 : 30) * zoom),
+                sy = screenY(n.y) + (still ? 0 : Math.round(Mth.sin(time * 0.07f + i * 1.7f) * 1.2f * zoom));
         if (sx < ox + canvas.x() - half - 20 || sx > ox + canvas.x() + canvas.w() + half + 20 || sy < oy + canvas.y() - half - 20 || sy > oy + canvas.y() + canvas.h() + half + 20)
             return;
         boolean hot = i == hoverNode, picked = !n.ghost && n.role.equals(sel());
@@ -2984,7 +3282,7 @@ public final class BlueprintBoard {
         if (icon.isEmpty())
             g.fill(sx - half + 3, sy - half + 3, sx + half - 3, sy + half - 5, 0xFF000000 | rgb);
         else
-            pose(g, icon, sx, sy - 1, half);
+            pose(g, icon, sx, sy - 1, half, foldScale(n.role));
         g.fill(sx - half + 2, sy + half - 3, sx + half - 2, sy + half - 1, 0xFF000000 | rgb);
         boolean bad = faults.stream().anyMatch(f -> f.roles().contains(n.role));
         if (bad)
@@ -3052,10 +3350,14 @@ public final class BlueprintBoard {
 
     /** {@code stack} filling a node of half-size {@code half} at (cx, cy). */
     private static void pose(GuiGraphics g, ItemStack stack, int cx, int cy, int half) {
+        pose(g, stack, cx, cy, half, 1f);
+    }
+
+    private static void pose(GuiGraphics g, ItemStack stack, int cx, int cy, int half, float width) {
         float s = Math.max(0.4f, (2 * half - 8) / 16f);
         g.pose().pushPose();
         g.pose().translate(cx, cy, 0);
-        g.pose().scale(s, s, 1);
+        g.pose().scale(s * width, s, 1);
         g.renderItem(stack, -8, -8);
         g.pose().popPose();
     }

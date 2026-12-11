@@ -62,6 +62,19 @@ public final class HaftedModel {
             event.getModels().put(key, new Layered(base));
     }
 
+    /**
+     * The icon of {@code design} as the model draws it, one texel per canvas position with the role that owns it (a head's letter, a
+     * part's letter), or empty when the build has no haft or lacks layer files: what the Blueprint Table's drawing reads to find where each part is.
+     */
+    public static List<HaftedLayers.Texel> iconTexels(GearBuild design, GearType type) {
+        HaftedLayers.Plan plan = HaftedLayers.plan(design, type);
+        if (plan == null)
+            return List.of();
+        HaftedLayers.Sprites known = new Resolver(null).known;
+        List<HaftedLayers.Placement> layers = HaftedLayers.of(plan, known);
+        return layers.isEmpty() ? List.of() : HaftedLayers.flatten(layers, known);
+    }
+
     static final class Layered extends BakedModelWrapper<BakedModel> {
         private final ItemOverrides overrides;
 

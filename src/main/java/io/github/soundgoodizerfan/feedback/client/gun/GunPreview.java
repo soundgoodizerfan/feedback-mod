@@ -242,9 +242,9 @@ public final class GunPreview {
         GearBuild design = ModularStacks.build(stack);
         GearType type = design == null ? null : GearData.known().types().get(design.type());
         Framing framing = type == null ? null : dress(stack, type);
+        lastFraming = framing;
         if (framing != null) {
-            var turn = new org.joml.Quaternionf().rotationZ((float) Math.PI)
-                    .rotateY((float) Math.toRadians(yaw - 90f + (framing.behind() ? 180f : 0f))).rotateX((float) Math.toRadians(-pitch));
+            var turn = turnOf(framing, yaw, pitch);
             // The vanilla call places the entity's feet at (cx, cy) moved by this vector: undoing the turned height pivots on the framed spot.
             var offset = turn.transform(new org.joml.Vector3f(0f, framing.height(), 0f)).negate();
             // The vanilla call scales its translate vector by the entity scale, so depth goes in the pose (it adds 50 itself).
@@ -299,5 +299,47 @@ public final class GunPreview {
         g.flush();
         Lighting.setupFor3DItems();
         pose.popPose();
+    }
+
+    /** How the last {@link #drawStack} dressed its stack (null when it was not worn), so {@link #projector} frames a point the same way. */
+    private static Framing lastFraming;
+
+    private static org.joml.Quaternionf turnOf(Framing framing, float yaw, float pitch) {
+        return new org.joml.Quaternionf().rotationZ((float) Math.PI)
+                .rotateY((float) Math.toRadians(yaw - 90f + (framing.behind() ? 180f : 0f))).rotateX((float) Math.toRadians(-pitch));
+    }
+
+    /**
+     * Where a point of the model lands on screen when {@link #drawStack} draws {@code stack} with the same arguments: a function from
+     * (x, y, z) to (screen x, screen y). A gun's point is in the box the gun is fitted to, each axis from -1 to 1 (z runs muzzle to
+     * butt, y up); a worn piece's is in blocks from the mannequin's feet (x to its left, y up, z forward); anything else is not
+     * placed here. Call it after the frame's drawStack so a worn piece's framing is known; null if the stack has no such model.
+     */
+    public static java.util.function.Function<float[], float[]> projector(ItemStack stack, float cx, float cy, float size, float yaw, float pitch) {
+        GearBuild design = stack.isEmpty() ? null : ModularStacks.build(stack);
+        GearType type = design == null ? null : GearData.known().types().get(design.type());
+        if (type == null)
+            return null;
+        if (lastFraming != null) {
+            Framing f = lastFraming;
+            var turn = turnOf(f, yaw, pitch);
+            var offset = turn.transform(new org.joml.Vector3f(0f, f.height(), 0f)).negate();
+            float k = size * f.scale();
+            return p -> {
+                var v = turn.transform(new org.joml.Vector3f(p[0], p[1], p[2])).add(offset);
+                return new float[]{cx + k * v.x, cy + k * v.y};
+            };
+        }
+        if (!type.behaviour().equals("ranged"))
+            return null;
+        GunView view = GunView.of(stack);
+        float front = -(view.muzzle() + view.muzzleReach()), back = view.rear();
+        float top = view.top() + (view.has("S") ? 1.75f : 0.5f), bottom = view.bottom();
+        float s = size * 0.9f / Math.max(back - front, top - bottom);
+        var turn = new org.joml.Quaternionf().rotateX((float) Math.toRadians(pitch)).rotateY((float) Math.toRadians(yaw));
+        return p -> {
+            var v = turn.transform(new org.joml.Vector3f(p[0] * 0.5f, p[1] * (top - bottom) / 2f, p[2] * (back - front) / 2f));
+            return new float[]{cx + s * v.x, cy - s * v.y};
+        };
     }
 }

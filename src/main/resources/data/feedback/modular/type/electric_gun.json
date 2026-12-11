@@ -355,7 +355,7 @@
           "is": {
             "seat": "recoil_dynamo",
             "frame": "long_gun",
-            "barrel_length": "long",
+            "length": "long",
             "sight": "fitted"
           }
         },
@@ -364,7 +364,7 @@
           "is": {
             "seat": "recoil_dynamo",
             "frame": "long_gun",
-            "barrel_length": "long"
+            "length": "long"
           }
         },
         {
@@ -372,7 +372,7 @@
           "is": {
             "seat": "recoil_dynamo",
             "frame": "long_gun",
-            "barrel_length": "short"
+            "length": "short"
           }
         },
         {
