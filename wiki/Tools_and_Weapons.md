@@ -39,8 +39,8 @@ The Crafting Table assembles the tools below except the crossbow. The Engineerin
 | Item | Parts |
 | --- | --- |
 | **Hafted tool** (pickaxe, axe, shovel, hoe, knife, sword, spear, sickle, hammer, mace, file, hand drill, screwdriver) | one to three faces on a haft of one to four sticks: see [Hafted Tool](Hafted_Tool.md). A mace, war hammer, butcher or bardiche head needs Weapons Treatise I ([Treatise](Treatise.md)) |
-| **Bow** | three limbs, three lengths of string |
-| **Crossbow** | a prod (two cells), string, three stock, a lock: a mechanism, put together at the Engineering Table only (below) |
+| **Bow** | three limbs, three lengths of string (three string in one grid slot fill it) |
+| **Crossbow** | a prod (two cells), string, three stock (three sticks in one grid slot fill it), a lock: a mechanism, put together at the Engineering Table only (below) |
 | **Shield** | six faces, a rim part (a grip makes it five faces) |
 | **Shears** | a shears blade (shaped as a part), with a pivot under it if the blade is a pivot scissor |
 

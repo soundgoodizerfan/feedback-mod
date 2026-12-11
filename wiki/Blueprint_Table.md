@@ -21,7 +21,7 @@ Pick a type (pickaxe, chestplate, bow and so on) from the row of icons across th
 - **Required parts.** A type prints only when every part it cannot be made without is drawn. A type lists its sockets: how many of each part it takes and which are optional. A gun needs a receiver, a barrel, a trigger and a grip; a hafted tool needs a head, a handle and a binding. A hammer head, which a machine takes, prints on its own. The list beside the figures names what is missing.
 - **Optional parts** are the dashed **+** slots (a tip, a guard). Click one to add the part, and use the **x** on a part's box to take it off. The parts drawn decide which others the type can take, and the number of handles sets how long the haft is ([Tools and Weapons](Tools_and_Weapons.md#what-the-parts-do)).
 - **Gun attachments** hang on the part they fit. A part that can take one wears a **+**: click it to fan the attachments out round the part, and click empty canvas to close the fan. An attachment that clashes with a fitted one is grayed out. Attachments can hang on other attachments, such as a reticle on a sight.
-- **Swapping.** Where another part could stand in for the selected one, the part's title row has a **To** button naming that part (a gun's slide shows **To bolt**). The chosen material carries over if the new part accepts it.
+- **Swapping.** Where another part could stand in for the selected one, the part's title row has a **To** button naming that part (a gun's slide shows **To bolt**). A shape a slot does not allow is not offered: the flintlock's lock offers only the flintlock lock. The chosen material carries over if the new part accepts it.
 
 ### Shape and material
 
