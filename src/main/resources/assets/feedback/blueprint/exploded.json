@@ -1,102 +1,439 @@
 {
-  "gun": {
-    "mode": "model",
-    "spots": {
-      "barrel": [
-        0,
-        0.1,
-        -0.7
-      ],
-      "receiver": [
-        0,
-        0.05,
-        -0.1
-      ],
-      "action": [
-        0,
-        0.15,
-        0.1
-      ],
-      "trigger": [
-        0,
-        -0.2,
-        0.15
-      ],
-      "grip": [
-        0,
-        -0.5,
-        0.3
-      ],
-      "feed": [
-        0,
-        -0.25,
-        -0.05
-      ],
-      "sight": [
-        0,
-        0.45,
-        -0.2
-      ],
-      "suppressor": [
-        0,
-        0.1,
-        -1.0
-      ],
-      "muzzle_brake": [
-        0,
-        0.1,
-        -0.95
-      ],
-      "counterweight": [
-        0,
-        0.05,
-        0.9
-      ],
-      "bipod": [
-        0,
-        -0.3,
-        -0.6
-      ]
-    }
-  },
-  "flintlock": {
-    "mode": "model",
-    "spots": {
-      "barrel": [
-        0,
-        0.1,
-        -0.7
-      ],
-      "receiver": [
-        0,
-        0.1,
-        0.0
-      ],
-      "action": [
-        0,
-        0.3,
-        0.3
-      ],
-      "trigger": [
-        0,
-        -0.25,
-        0.15
-      ],
-      "grip": [
-        0,
-        -0.6,
-        0.4
-      ],
-      "stock": [
-        0,
-        -0.2,
-        0.8
-      ],
-      "spell_core": [
-        0,
-        0.05,
-        -0.2
-      ]
-    }
+ "gun": {
+  "mode": "model",
+  "spots": {
+   "barrel": [
+    0,
+    0.1,
+    -0.7
+   ],
+   "receiver": [
+    0,
+    0.05,
+    -0.1
+   ],
+   "action": [
+    0,
+    0.15,
+    0.1
+   ],
+   "trigger": [
+    0,
+    -0.2,
+    0.15
+   ],
+   "grip": [
+    0,
+    -0.5,
+    0.3
+   ],
+   "feed": [
+    0,
+    -0.25,
+    -0.05
+   ],
+   "sight": [
+    0,
+    0.45,
+    -0.2
+   ],
+   "suppressor": [
+    0,
+    0.1,
+    -1.0
+   ],
+   "muzzle_brake": [
+    0,
+    0.1,
+    -0.95
+   ],
+   "counterweight": [
+    0,
+    0.05,
+    0.9
+   ],
+   "bipod": [
+    0,
+    -0.3,
+    -0.6
+   ]
   }
+ },
+ "flintlock": {
+  "mode": "model",
+  "spots": {
+   "barrel": [
+    0,
+    0.1,
+    -0.7
+   ],
+   "receiver": [
+    0,
+    0.1,
+    0.0
+   ],
+   "action": [
+    0,
+    0.3,
+    0.3
+   ],
+   "trigger": [
+    0,
+    -0.25,
+    0.15
+   ],
+   "grip": [
+    0,
+    -0.6,
+    0.4
+   ],
+   "stock": [
+    0,
+    -0.2,
+    0.8
+   ],
+   "spell_core": [
+    0,
+    0.05,
+    -0.2
+   ]
+  }
+ },
+ "_zones": {
+  "head": [
+   0,
+   1.65,
+   0
+  ],
+  "face": [
+   0,
+   1.62,
+   0.2
+  ],
+  "neck": [
+   0,
+   1.45,
+   0.1
+  ],
+  "chest": [
+   0,
+   1.25,
+   0.15
+  ],
+  "body": [
+   0,
+   1.1,
+   0.15
+  ],
+  "back": [
+   0,
+   1.2,
+   -0.2
+  ],
+  "belt": [
+   0,
+   0.9,
+   0.15
+  ],
+  "legs": [
+   0,
+   0.55,
+   0.1
+  ],
+  "feet": [
+   0,
+   0.08,
+   0.1
+  ],
+  "hand": [
+   -0.38,
+   0.85,
+   0.1
+  ],
+  "forearm": [
+   -0.38,
+   1.0,
+   0.1
+  ],
+  "finger": [
+   -0.38,
+   0.78,
+   0.1
+  ]
+ },
+ "helmet": {
+  "mode": "model",
+  "zone": "head"
+ },
+ "chestplate": {
+  "mode": "model",
+  "zone": "chest"
+ },
+ "leggings": {
+  "mode": "model",
+  "zone": "legs"
+ },
+ "boots": {
+  "mode": "model",
+  "zone": "feet"
+ },
+ "exo_helm": {
+  "mode": "model",
+  "zone": "head"
+ },
+ "exo_chest": {
+  "mode": "model",
+  "zone": "chest"
+ },
+ "exo_legs": {
+  "mode": "model",
+  "zone": "legs"
+ },
+ "exo_boots": {
+  "mode": "model",
+  "zone": "feet"
+ },
+ "exo_gloves": {
+  "mode": "model",
+  "zone": "hand"
+ },
+ "glove": {
+  "mode": "model",
+  "zone": "hand"
+ },
+ "amulet": {
+  "mode": "model",
+  "zone": "neck"
+ },
+ "pendant": {
+  "mode": "model",
+  "zone": "neck"
+ },
+ "bead_strand": {
+  "mode": "model",
+  "zone": "neck"
+ },
+ "ring": {
+  "mode": "model",
+  "zone": "finger"
+ },
+ "bangle": {
+  "mode": "model",
+  "zone": "forearm"
+ },
+ "bracer": {
+  "mode": "model",
+  "zone": "forearm"
+ },
+ "cloak": {
+  "mode": "model",
+  "zone": "back"
+ },
+ "cowl": {
+  "mode": "model",
+  "zone": "head"
+ },
+ "circlet": {
+  "mode": "model",
+  "zone": "head"
+ },
+ "head_ornament": {
+  "mode": "model",
+  "zone": "head"
+ },
+ "mask": {
+  "mode": "model",
+  "zone": "face"
+ },
+ "scarf": {
+  "mode": "model",
+  "zone": "neck"
+ },
+ "spectacles": {
+  "mode": "model",
+  "zone": "face"
+ },
+ "quiver": {
+  "mode": "model",
+  "zone": "back"
+ },
+ "back_plate": {
+  "mode": "model",
+  "zone": "back"
+ },
+ "back_ornament": {
+  "mode": "model",
+  "zone": "back"
+ },
+ "waist_belt": {
+  "mode": "model",
+  "zone": "belt"
+ },
+ "charm": {
+  "mode": "model",
+  "zone": "belt"
+ },
+ "overgarment": {
+  "mode": "model",
+  "zone": "body"
+ },
+ "respirator": {
+  "mode": "model",
+  "zone": "face"
+ },
+ "electric_gun": {
+  "mode": "model",
+  "spots": {
+   "barrel": [
+    0,
+    0.1,
+    -0.7
+   ],
+   "receiver": [
+    0,
+    0.1,
+    0.0
+   ],
+   "trigger": [
+    0,
+    -0.25,
+    0.15
+   ],
+   "grip": [
+    0,
+    -0.6,
+    0.4
+   ],
+   "stock": [
+    0,
+    -0.2,
+    0.8
+   ],
+   "sight": [
+    0,
+    0.45,
+    -0.2
+   ],
+   "suppressor": [
+    0,
+    0.1,
+    -1.0
+   ],
+   "muzzle_brake": [
+    0,
+    0.1,
+    -0.95
+   ],
+   "counterweight": [
+    0,
+    0.05,
+    0.9
+   ],
+   "bipod": [
+    0,
+    -0.3,
+    -0.6
+   ],
+   "thermal_sleeve": [
+    0,
+    0.1,
+    -0.45
+   ],
+   "shroud": [
+    0,
+    0.1,
+    -0.55
+   ],
+   "bayonet": [
+    0,
+    -0.05,
+    -1.0
+   ],
+   "lit_reticle": [
+    0,
+    0.45,
+    -0.1
+   ]
+  }
+ },
+ "launcher": {
+  "mode": "model",
+  "spots": {
+   "barrel": [
+    0,
+    0.1,
+    -0.65
+   ],
+   "receiver": [
+    0,
+    0.05,
+    0.0
+   ],
+   "piston": [
+    0,
+    0.05,
+    0.3
+   ],
+   "seat": [
+    0,
+    0.0,
+    0.15
+   ],
+   "fuse_control": [
+    0,
+    0.3,
+    0.1
+   ],
+   "spell_core": [
+    0,
+    0.2,
+    -0.2
+   ],
+   "grip": [
+    0,
+    -0.6,
+    0.3
+   ]
+  }
+ },
+ "caster": {
+  "mode": "model",
+  "spots": {
+   "tank": [
+    0,
+    0.1,
+    0.35
+   ],
+   "nozzle": [
+    0,
+    0.1,
+    -0.9
+   ],
+   "receiver": [
+    0,
+    0.05,
+    0.0
+   ],
+   "valve": [
+    0,
+    0.3,
+    -0.3
+   ],
+   "drive": [
+    0,
+    -0.1,
+    0.1
+   ],
+   "pilot": [
+    0,
+    0.3,
+    -0.6
+   ],
+   "grip": [
+    0,
+    -0.6,
+    0.2
+   ]
+  }
+ }
 }

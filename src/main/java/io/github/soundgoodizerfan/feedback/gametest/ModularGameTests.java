@@ -106,6 +106,51 @@ public class ModularGameTests {
         helper.succeed();
     }
 
+    /**
+     * The Blueprint Table's dock slots (the main inventory, after the shelf mirror) sit where the screen draws them and shift-click through
+     * them: paper from the inventory reaches the paper slot, paper from the table goes to the hotbar and then to the dock, and a shelf
+     * mirror slot never moves.
+     */
+    @GameTest(template = "empty")
+    public static void blueprintDockSlots(GameTestHelper helper) {
+        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        var inv = player.getInventory();
+        var menu = new io.github.soundgoodizerfan.feedback.modular.blueprint.BlueprintTableMenu(1, inv);
+        int hotbar = 4, main = hotbar + 9 + io.github.soundgoodizerfan.feedback.modular.blueprint.ShelfBlueprints.MAX;
+        for (int i = 0; i < 9; i++)
+            helper.assertTrue(menu.slots.get(hotbar + i).getContainerSlot() == i, "hotbar slot " + i + " is not inventory slot " + i);
+        for (int i = 0; i < 27; i++) {
+            var slot = menu.slots.get(main + i);
+            helper.assertTrue(slot.getContainerSlot() == 9 + i, "dock slot " + i + " is inventory slot " + slot.getContainerSlot());
+            helper.assertTrue(slot.x == io.github.soundgoodizerfan.feedback.modular.blueprint.BlueprintTableMenu.HOTBAR_X + i % 9 * 18
+                    && slot.y == io.github.soundgoodizerfan.feedback.modular.blueprint.BlueprintTableMenu.DOCK_Y + i / 9 * 18, "dock slot " + i + " is not on its grid place");
+            helper.assertTrue(!slot.isActive(), "a folded dock slot " + i + " is active");
+        }
+        // paper in the dock goes to the paper slot
+        inv.setItem(9, new ItemStack(Items.PAPER));
+        menu.quickMoveStack(player, main);
+        helper.assertTrue(menu.getSlot(0).getItem().is(Items.PAPER) && inv.getItem(9).isEmpty(), "paper in the dock did not reach the paper slot");
+        // paper from the table goes to the first free hotbar slot
+        menu.quickMoveStack(player, 0);
+        helper.assertTrue(menu.getSlot(0).getItem().isEmpty() && has(inv, 0, 9, Items.PAPER), "paper from the table did not go to the hotbar");
+        // with the hotbar full it goes on to the dock
+        for (int i = 0; i < 9; i++)
+            inv.setItem(i, new ItemStack(Items.DIRT));
+        menu.getSlot(0).set(new ItemStack(Items.PAPER));
+        menu.quickMoveStack(player, 0);
+        helper.assertTrue(menu.getSlot(0).getItem().isEmpty() && has(inv, 9, 36, Items.PAPER), "paper from the table did not go to the dock when the hotbar was full");
+        // a shelf mirror slot never moves
+        helper.assertTrue(menu.quickMoveStack(player, hotbar + 9).isEmpty(), "a shelf mirror slot moved");
+        helper.succeed();
+    }
+
+    private static boolean has(net.minecraft.world.entity.player.Inventory inv, int from, int to, Item item) {
+        for (int i = from; i < to; i++)
+            if (inv.getItem(i).is(item))
+                return true;
+        return false;
+    }
+
     /** A ring band and a gem make a ring with the gem as its stone (a gem once went to the accent, then to no ring at all). */
     @GameTest(template = "empty")
     public static void ringTakesGemAsStone(GameTestHelper helper) {
