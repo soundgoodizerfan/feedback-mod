@@ -77,7 +77,7 @@ A program's top-level variables are saved with the controller and survive a relo
 
 ## Messages
 
-`print` and the messages a stopped program leaves are kept, the last 8 lines per host. [Jade](Mod_Jade.md) on a controller shows the last line and any stop message. The [Computer's](Electric_Controller.md#built-in-apps) Monitor window shows the program's variables and all the messages, and its Console window shows the messages after the Computer's own log.
+`print` and the messages a stopped program leaves are kept, the last 8 lines per host. [Jade](Mod_Jade.md) on a controller shows the last line and any stop message. The [Computer's](Electric_Controller.md#built-in-apps) Monitor window shows the program's variables and all the messages, and its Terminal window shows the messages after the Computer's own log.
 
 ## Function Cards
 

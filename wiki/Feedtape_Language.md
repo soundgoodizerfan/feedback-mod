@@ -51,7 +51,7 @@ A number may carry a unit such as `Tu`, `Pu`, `Su`, `RPM`, `mB`, `Qu`, `A` or `m
 - **print:** `print("text", value)` adds a line to the controller's [messages](Programming.md#messages).
 - **assert and pcall:** `assert(cond, "message")` stops the program with the message. `pcall(f)` runs a function and catches its error.
 
-Operators, from loosest to tightest: `or`, `??`, `and`, comparisons (`< > <= >= == !=`), `..`, `+ -`, `* / // %`, `not` and unary `-`, `^`. `/` divides (`7 / 2` is 3.5), `//` rounds down (`7 // 2` is 3), `%` is the remainder and `^` the power. `and` and `or` stop early, so `s.present() and s.temperature() > 400Tu` does not read a lost device.
+Operators, from loosest to tightest: `or`, `??`, `and`, comparisons (`< > <= >= == !=`), `..`, `+ -`, `* / // %`, `not` (or `!`, so `!(ready())` is the same as `not ready()`) and unary `-`, `^`. `/` divides (`7 / 2` is 3.5), `//` rounds down (`7 // 2` is 3), `%` is the remainder and `^` the power. `and` and `or` stop early, so `s.present() and s.temperature() > 400Tu` does not read a lost device.
 
 ### Tables copy
 

@@ -624,6 +624,30 @@ public class ControllerCore implements Container, Fittable {
         return bound;
     }
 
+    /** One channel of a linked device as the shell shows it: its unit ("-" for none) and whether the shell may write it. */
+    public record DeviceChannel(String name, String unit, boolean writable) {
+    }
+
+    /** The devices linked to this host under the names its program uses, with their channels; for the shell's {@code /dev}. */
+    public Map<String, List<DeviceChannel>> devices() {
+        bindings();
+        return feedtape.devices();
+    }
+
+    /** A channel's reading as text, quantised to its instrument; null when the device is gone or reads nothing. */
+    @Nullable
+    public String readDevice(String device, String channel) {
+        bindings();
+        return feedtape.readChannel(device, channel);
+    }
+
+    /** Writes a channel; null when done, else a lang key tail saying why not. */
+    @Nullable
+    public String writeDevice(String device, String channel, String value) {
+        bindings();
+        return feedtape.writeChannel(device, channel, value);
+    }
+
     /** What the program calls each linked device (Feedtape spec §12); server only. */
     public Map<DataNodeRef, String> linkNames() {
         return feedtape.namesByRef();

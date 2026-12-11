@@ -149,6 +149,67 @@ final class FeedtapeHost implements Host, Publisher.Subscriber {
         return c == null || !c.node().isNodeValid() ? null : c;
     }
 
+    // --- the Computer's stash: devices as files -----------------------------------------------
+
+    /** The linked devices by the names this host gives them, each with the channels it reads (and the one it may be driven by). */
+    Map<String, List<ControllerCore.DeviceChannel>> devices() {
+        Map<String, List<ControllerCore.DeviceChannel>> out = new LinkedHashMap<>();
+        names().forEach((name, c) -> {
+            if (!c.node().isNodeValid())
+                return;
+            List<ControllerCore.DeviceChannel> channels = new ArrayList<>();
+            for (ResourceLocation s : c.spec().reads()) {
+                Dim dim = dimOf(Signals.quantity(s));
+                channels.add(new ControllerCore.DeviceChannel(s.getPath(), Signals.isBoolean(s) || dim.plain() ? "-" : dim.symbol(), false));
+            }
+            if (c.spec().writes() && c.node() instanceof Switchable)
+                channels.add(new ControllerCore.DeviceChannel("engaged", "-", true));
+            out.put(name, channels);
+        });
+        return out;
+    }
+
+    /** A channel as text through the instrument's resolution, or null for a device or reading that is not there. */
+    @Nullable
+    String readChannel(String device, String channel) {
+        DataRequest.Candidate c = live(device);
+        if (c == null)
+            return null;
+        if (channel.equals("engaged") && c.spec().writes() && c.node() instanceof Switchable sw)
+            return sw.isEngaged() ? "true" : "false";
+        ResourceLocation signal = signalNamed(c, channel);
+        if (signal == null)
+            return null;
+        int ch = c.node() instanceof io.github.soundgoodizerfan.feedback.control.ChannelSource source ? source.defaultChannel() : 0;
+        float v = core.readOne(c.node(), signal, ch);
+        if (Float.isNaN(v))
+            return null;
+        if (Signals.isBoolean(signal))
+            return v >= 0.5f ? "true" : "false";
+        return format(v, dimOf(Signals.quantity(signal)), resolution(c.node(), signal));
+    }
+
+    /** Drives the writable channel; null when done, else why not (a lang key tail). */
+    @Nullable
+    String writeChannel(String device, String channel, String value) {
+        DataRequest.Candidate c = live(device);
+        if (c == null)
+            return "device_gone";
+        if (!channel.equals("engaged") || !c.spec().writes() || !(c.node() instanceof Switchable))
+            return signalNamed(c, channel) != null ? "readonly_channel" : "no_such";
+        boolean on;
+        switch (value.toLowerCase(Locale.ROOT)) {
+            case "1", "on", "true" -> on = true;
+            case "0", "off", "false" -> on = false;
+            default -> {
+                return "bad_value";
+            }
+        }
+        if (c.node().writeSignal(0, on) != 0)
+            core.events.accept(on ? "switch_on" : "switch_off", device);
+        return null;
+    }
+
     // --- Host ---------------------------------------------------------------------------------
 
     @Override

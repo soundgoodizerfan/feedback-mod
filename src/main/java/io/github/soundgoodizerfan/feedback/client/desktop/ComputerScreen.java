@@ -80,7 +80,7 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
         desktop.register(new DesktopApp("links", Component.translatable("gui.feedback.computer.links"), Glyph.LINKS, true, () -> new LinksWindow(this)));
         desktop.register(new DesktopApp("editor", Component.translatable("gui.feedback.computer.editor"), Glyph.EDITOR, false, () -> new EditorWindow(this)));
         desktop.register(new DesktopApp("settings", Component.translatable("gui.feedback.computer.settings"), Glyph.SETTINGS, true, () -> new SettingsWindow(this)));
-        desktop.register(new DesktopApp("console", Component.translatable("gui.feedback.computer.console"), Glyph.CONSOLE, true, () -> new ConsoleWindow(this)));
+        desktop.register(new DesktopApp("terminal", Component.translatable("gui.feedback.computer.terminal"), Glyph.TERMINAL, true, () -> new TerminalWindow(this)));
         desktop.register(new DesktopApp("scope", Component.translatable("gui.feedback.computer.scope_app"), Glyph.SCOPE, true, () -> new ScopeWindow(this), () -> installed("scope")));
         desktop.register(new DesktopApp("linkmap", Component.translatable("gui.feedback.computer.linkmap"), Glyph.MAP, true, () -> new LinkMapWindow(this), () -> installed("linkmap")));
         desktop.register(new DesktopApp("notes", Component.translatable("gui.feedback.computer.notes"), Glyph.NOTES, true, () -> new NotesWindow(this), () -> installed("notes")));
@@ -246,7 +246,7 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
         var entries = computer == null ? java.util.List.<ComputerBlockEntity.LogEntry>of() : computer.logEntries();
         ComputerBlockEntity.LogEntry latest = entries.isEmpty() ? null : entries.get(entries.size() - 1);
         if (primed && latest != null && !latest.equals(lastLog) && !latest.key().startsWith("switch") && !latest.key().equals("edit"))
-            desktop.toast(ConsoleWindow.text(latest));
+            desktop.toast(TerminalWindow.text(latest));
         lastLog = latest;
         primed = true;
     }
@@ -582,6 +582,11 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
     @Override
     public boolean mouseScrolled(double mx, double my, double sx, double sy) {
         return settled() && desktop.mouseScrolled(mx, my, sy) || super.mouseScrolled(mx, my, sx, sy);
+    }
+
+    /** A Tab answer for the Terminal ({@code ComputerStashPayload.Completed}). */
+    public static void stashCompleted(String line, java.util.List<String> options) {
+        TerminalWindow.completed(line, options);
     }
 
     @Override

@@ -157,10 +157,26 @@ public final class PartBenchShaping {
         return options(data.types());
     }
 
-    public static List<Option> options(Map<ResourceLocation, GearType> types) {
+    // The scan is types x sockets x parts; the JEI plugin's template tools ask for it per socket, which took minutes on a server join.
+    private static Map<ResourceLocation, GearType> optionsFor;
+    private static GearData optionsData;
+    private static int optionsGeneration = -1;
+    private static List<Option> optionsKept = List.of();
+
+    public static synchronized List<Option> options(Map<ResourceLocation, GearType> types) {
+        GearData data = GearData.known();
+        if (optionsFor != types || optionsData != data || optionsGeneration != GearData.generation()) {
+            optionsKept = List.copyOf(scan(types, data));
+            optionsFor = types;
+            optionsData = data;
+            optionsGeneration = GearData.generation();
+        }
+        return optionsKept;
+    }
+
+    private static List<Option> scan(Map<ResourceLocation, GearType> types, GearData data) {
         List<Option> out = new ArrayList<>();
         Set<String> seen = new HashSet<>();
-        GearData data = GearData.known();
         for (Map.Entry<ResourceLocation, GearType> e : types.entrySet())
             for (GearType.Socket socket : e.getValue().sockets().values())
                 for (Map.Entry<ResourceLocation, GearPart> p : data.parts().entrySet()) {

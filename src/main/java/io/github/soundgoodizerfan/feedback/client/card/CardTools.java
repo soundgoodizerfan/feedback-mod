@@ -28,11 +28,18 @@ public final class CardTools {
      */
     private static final Map<Object, List<ItemStack>> LISTS = new java.util.HashMap<>();
     private static Map<ResourceLocation, Material> listsFor;
+    private static io.github.soundgoodizerfan.feedback.modular.schema.GearData listsData;
+    private static int listsGeneration = -1;
 
     private static List<ItemStack> kept(Object key, java.util.function.Supplier<List<ItemStack>> make) {
-        if (listsFor != ClientMaterials.get()) {
+        // the types and the materials arrive separately on a join: an empty list is kept too, until either changes, or every card rebuilds it
+        var data = io.github.soundgoodizerfan.feedback.modular.schema.GearData.known();
+        if (listsFor != ClientMaterials.get() || listsData != data
+                || listsGeneration != io.github.soundgoodizerfan.feedback.modular.schema.GearData.generation()) {
             LISTS.clear();
             listsFor = ClientMaterials.get();
+            listsData = data;
+            listsGeneration = io.github.soundgoodizerfan.feedback.modular.schema.GearData.generation();
         }
         List<ItemStack> list = LISTS.get(key);
         if (list == null) {
@@ -49,10 +56,7 @@ public final class CardTools {
     public static List<ItemStack> templateTools(Map<ResourceLocation, Material> materials) {
         if (materials != ClientMaterials.get())
             return buildTemplateTools(materials);
-        List<ItemStack> tools = kept("templates", () -> buildTemplateTools(materials));
-        if (tools.isEmpty())
-            LISTS.clear(); // the types have not arrived yet: nothing made without them is worth keeping
-        return tools;
+        return kept("templates", () -> buildTemplateTools(materials));
     }
 
     private static List<ItemStack> buildTemplateTools(Map<ResourceLocation, Material> materials) {

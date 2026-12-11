@@ -35,6 +35,6 @@ The Network app lists up to 12 other addressed Computers on your channel in the 
 
 A packet costs one signal for every 16 bytes, at least one. The signals use the channel's allowance, and the sender's pair partner [Data Port](Data_Port.md) pays teleportant and bandwidth for them over the distance. A Computer needs an address to send or to be listed.
 
-A packet is **lost** when the channel is saturated, the port cannot pay, the far inbox is full (16 mails), or a file finds no room on the internal disk. The sender's console says which. A lost packet is not refunded.
+A packet is **lost** when the channel is saturated, the port cannot pay, the far inbox is full (16 mails), or a file finds no room on the internal disk. The sender's Terminal log says which. A lost packet is not refunded.
 
-Every other Computer on the channel overhears: it receives the text of a message, marked as overheard, and notes a file's size. Mail is kept in the inbox; mail addressed to the Computer also lands in its console.
+Every other Computer on the channel overhears: it receives the text of a message, marked as overheard, and notes a file's size. Mail is kept in the inbox; mail addressed to the Computer also lands in its Terminal log.
