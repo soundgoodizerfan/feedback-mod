@@ -63,8 +63,17 @@ public class ModularGameTests {
         if (located.isEmpty())
             helper.fail(stock + " is in no material file");
         ItemStack out = new ItemStack(item.get());
-        out.set(FModular.FILL.get(),
-                io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill.stock(located.get().id(), located.get().form(), cells));
+        // The part item's own id and its material slots, as the hammer stamps them (the assembly looks the part up by this id).
+        var id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item.get());
+        var gp = GearData.get().parts().get(id);
+        java.util.Map<String, net.minecraft.resources.ResourceLocation> slots = new java.util.LinkedHashMap<>();
+        if (gp == null)
+            helper.fail(id + " is no part in the gear data");
+        else
+            gp.materials().forEach((n, m) -> slots.put(n, m.fixed().isEmpty() ? located.get().id() : net.minecraft.resources.ResourceLocation.parse(m.fixed())));
+        String variant = gp == null || gp.variants().isEmpty() ? "" : gp.variants().get(0).name();
+        out.set(FModular.FILL.get(), new io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill(id, variant, slots, located.get().form(), cells,
+                java.util.Map.of(), 1f, 0));
         return out;
     }
 
