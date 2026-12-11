@@ -297,4 +297,53 @@ public class ModularGameTests {
                 "a gold chestplate is heavier to carry");
         helper.succeed();
     }
+
+    /**
+     * What the testing commands stand on, run without a player: {@code /feedback build} and {@code build parts} (every type's starter and every
+     * pool gun builds and breaks into parts), {@code blueprint} (the figures a held item's design predicts), {@code learn attunement all} (a rite for
+     * every effect), {@code learn potion all}, {@code computers}, {@code audit materials} and {@code summon gunskeleton} (an early gun arms a skeleton).
+     * Bit once: the gun pool's files were in a retired format, so the pool loaded empty and the skeleton command always refused.
+     */
+    @GameTest(template = "empty")
+    public static void commandLogicHolds(GameTestHelper helper) {
+        var data = GearData.get();
+        var mats = io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials();
+        List<String> bad = new ArrayList<>();
+        for (var id : data.all().keySet()) {
+            var design = io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.starter(id, data, mats);
+            if (design.isEmpty() || data.all().get(id).behaviour().equals("dish"))
+                continue; // a dish is cooked, not built at the Tool Table
+            try {
+                ItemStack bp = new ItemStack(FModular.BLUEPRINT.get());
+                bp.set(FModular.BUILD.get(), design.get());
+                if (io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.predict(design.get(), data, mats).isEmpty())
+                    bad.add(id + ": blueprint predicts no figures");
+                if (io.github.soundgoodizerfan.feedback.command.FCommands.toolFor(bp).isEmpty())
+                    bad.add(id + ": build gives nothing");
+                if (io.github.soundgoodizerfan.feedback.command.FCommands.toolPartsFor(design.get()).isEmpty())
+                    bad.add(id + ": build parts gives nothing");
+            } catch (Throwable t) {
+                bad.add(id + ": " + t);
+            }
+        }
+        var pool = io.github.soundgoodizerfan.feedback.weapon.GunBlueprintPool.get();
+        helper.assertTrue(pool.earlyIds().size() > 0, "the gun pool has early guns for a skeleton");
+        var skeleton = net.minecraft.world.entity.EntityType.SKELETON.create(helper.getLevel());
+        helper.assertTrue(io.github.soundgoodizerfan.feedback.weapon.ArmedSkeletons.equip(skeleton, pool.drawEarly(helper.getLevel().random)),
+                "an early pool gun arms a skeleton");
+        for (var effect : io.github.soundgoodizerfan.feedback.modular.attunement.Attunements.get().effects().values())
+            if (io.github.soundgoodizerfan.feedback.modular.attunement.Rites.of(effect.id(), 1f).isEmpty())
+                bad.add(effect.id() + ": no rite item");
+        helper.assertTrue(!io.github.soundgoodizerfan.feedback.potion.PotionKnowledge.everything(
+                io.github.soundgoodizerfan.feedback.potion.PotionMap.get().on("water")).equals(io.github.soundgoodizerfan.feedback.potion.PotionKnowledge.EMPTY),
+                "learn potion all teaches something");
+        try {
+            io.github.soundgoodizerfan.feedback.control.computer.ComputerStore.get(helper.getLevel().getServer()).all();
+            io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.materialAudit(data.types(), mats);
+        } catch (Throwable t) {
+            bad.add("computers or audit: " + t);
+        }
+        helper.assertTrue(bad.isEmpty(), "command logic: " + bad);
+        helper.succeed();
+    }
 }

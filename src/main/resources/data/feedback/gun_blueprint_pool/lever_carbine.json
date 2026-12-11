@@ -1,66 +1,88 @@
 {
   "type": "feedback:gun",
-  "parts": [
-    {
-      "role": "R",
-      "material": "feedback:steel",
-      "form": "ingot",
-      "count": 2,
-      "kind": "receiver",
-      "variant": "long_gun"
-    },
-    {
-      "role": "B",
-      "material": "feedback:steel",
-      "form": "turned_rod",
-      "count": 1,
-      "kind": "gun_barrel",
-      "variant": "rifled",
-      "measures": {
+  "sockets": {
+    "receiver": [
+      {
+        "part": "feedback:receiver",
+        "materials": {
+          "main": "feedback:steel"
+        },
+        "form": "ingot",
+        "count": 1,
+        "variant": "long_gun"
+      }
+    ],
+    "barrel": [
+      {
+        "part": "feedback:gun_barrel",
+        "materials": {
+          "liner": "feedback:steel",
+          "jacket": "feedback:steel"
+        },
+        "form": "turned_rod",
+        "count": 1,
+        "variant": "rifled",
         "axes": {
-          "bore": 9,
-          "outer": 15,
+          "bore": 9.0,
+          "outer": 15.0,
           "length": 0.35
         }
       }
-    },
-    {
-      "role": "K",
-      "material": "feedback:steel",
-      "form": "rod",
-      "count": 2,
-      "kind": "bolt",
-      "variant": "lever"
-    },
-    {
-      "role": "T",
-      "material": "feedback:steel",
-      "form": "drilled_plate",
-      "count": 1,
-      "kind": "trigger_group"
-    },
-    {
-      "role": "G",
-      "material": "feedback:wood",
-      "form": "grip",
-      "count": 1,
-      "kind": "gun_grip",
-      "variant": "straight"
-    },
-    {
-      "role": "E",
-      "material": "feedback:steel",
-      "form": "rod",
-      "count": 1,
-      "kind": "magazine_tube"
-    },
-    {
-      "role": "i",
-      "material": "feedback:oak",
-      "form": "oak_planks",
-      "count": 2,
-      "kind": "gun_stock",
-      "variant": "fixed"
-    }
-  ]
+    ],
+    "action": [
+      {
+        "part": "feedback:bolt",
+        "materials": {
+          "main": "feedback:steel"
+        },
+        "form": "rod",
+        "count": 1,
+        "variant": "lever"
+      }
+    ],
+    "trigger": [
+      {
+        "part": "feedback:trigger_group",
+        "materials": {
+          "main": "feedback:steel"
+        },
+        "form": "drilled_plate",
+        "count": 1
+      }
+    ],
+    "grip": [
+      {
+        "part": "feedback:gun_grip",
+        "materials": {
+          "core": "feedback:wood",
+          "wrap": "feedback:wood"
+        },
+        "form": "grip",
+        "count": 1,
+        "variant": "straight"
+      }
+    ],
+    "feed": [
+      {
+        "part": "feedback:magazine_tube",
+        "materials": {
+          "main": "feedback:steel"
+        },
+        "form": "rod",
+        "count": 1
+      }
+    ],
+    "stock": [
+      {
+        "part": "feedback:gun_stock",
+        "materials": {
+          "core": "feedback:oak",
+          "pad": "feedback:oak"
+        },
+        "form": "oak_planks",
+        "count": 2,
+        "variant": "fixed"
+      }
+    ]
+  }
 }
