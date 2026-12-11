@@ -328,6 +328,7 @@ public class FeedbackJeiPlugin implements IModPlugin {
         }
         info(registration, FItems.WELD_TOOL.get(), "weld_tool");
         info(registration, FItems.SPRING_MOUNT.get(), "spring_mount");
+        info(registration, FItems.DRIVE_JOINT.get(), "drive_joint");
         info(registration, FItems.PHYSICS_WAND.get(), "physics_wand");
         registration.addIngredientInfo(FItems.HOPPER.get(), Component.translatable("feedback.jei.info.hopper"));
         registration.addIngredientInfo(FItems.FERTILISER.get(), Component.translatable("feedback.jei.info.fertiliser"));

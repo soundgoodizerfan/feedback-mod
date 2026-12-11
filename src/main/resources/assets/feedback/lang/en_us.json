@@ -13339,6 +13339,7 @@
   "message.feedback.shrink_fit.not_here": "Nothing here takes that as a hoop",
   "feedback.jei.info.hoop": "A metal ring heated and shrunk onto a gun, pressure shell or tool; it cools tight and strengthens the piece. Clamp the piece in a vice, heat the hoop in tongs, then use the tongs on it. Wiki: Hoop",
   "feedback.jei.info.weld_tool": "Welds everything between two corners into one group that joints and lifts move together. Right-click one corner, then the opposite one; sneak-use to cut a weld. Wiki: Weld Tool",
+  "feedback.jei.info.drive_joint": "One end of a drive shaft: a universal joint that carries rotation to another joint, between bodies, with no physical link. Use a metal rod on one joint, then another (8 blocks at most); an empty hand takes it back. Wiki: Drive Joint",
   "feedback.jei.info.spring_mount": "A plate that a suspension spring ends on, linking two bodies or a body and the world. Use a metal coil spring on one mount, then another; an empty hand takes it back. Wiki: Spring Mount",
   "feedback.jei.info.physics_wand": "A creative tool for carrying, turning and freezing physics bodies. Right-click a body to hold it, scroll to change distance, left-click to freeze it. Wiki: Creative Physics Wand",
   "item.feedback.glyph_invert": "Invert",
