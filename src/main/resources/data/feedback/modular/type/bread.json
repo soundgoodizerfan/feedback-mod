@@ -1,0 +1,67 @@
+{
+  "behaviour": "dish",
+  "sockets": {
+    "container": {
+      "wants": "dough",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "enrichment": {
+      "wants": "bread_enrichment",
+      "on": "container",
+      "count": [
+        0,
+        2
+      ],
+      "carry": {
+        "layer": 2
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "hunger",
+        "saturation",
+        "fat",
+        "fibre",
+        "charred",
+        "toxin",
+        "pathogen",
+        "litres",
+        "dish.buffs",
+        "dish.eat",
+        "dish.seal"
+      ],
+      "sort": [
+        "hunger",
+        "saturation",
+        "fat",
+        "fibre",
+        "charred",
+        "toxin",
+        "pathogen",
+        "litres",
+        "dish.eat",
+        "dish.seal"
+      ],
+      "roles": {
+        "container": [
+          "litres",
+          "dish.seal"
+        ],
+        "enrichment": [
+          "hunger",
+          "saturation"
+        ]
+      }
+    },
+    "primary": "container",
+    "bakes": true,
+    "defaults": {
+      "container": "feedback:dough"
+    }
+  }
+}

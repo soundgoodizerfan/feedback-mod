@@ -1,0 +1,25 @@
+{
+  "answers": [
+    "dish_finish"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "raw",
+        "cooked"
+      ],
+      "needs": [
+        "seasoning"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "raw",
+      "cooked"
+    ],
+    "count": 1
+  },
+  "litres": 0.15
+}

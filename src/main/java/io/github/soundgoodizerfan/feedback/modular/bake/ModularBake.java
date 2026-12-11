@@ -23,7 +23,6 @@ import io.github.soundgoodizerfan.feedback.weapon.GunFigures;
 import io.github.soundgoodizerfan.feedback.weapon.GunSpec;
 import io.github.soundgoodizerfan.feedback.modular.bench.Edge;
 import io.github.soundgoodizerfan.feedback.modular.prep.DishBake;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
@@ -31,7 +30,6 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearBehaviours;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularNest;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 
 import net.minecraft.resources.ResourceLocation;
 
@@ -612,11 +610,6 @@ public final class ModularBake {
         return step;
     }
 
-    /** The figures a dish makes at {@code step} of wear; dishes keep the old schema. Empty for any other type: a gear item bakes through {@code GearBehaviours.bake}. */
-    public static Optional<ModularFigures> bake(ModularDesign design, ModularType type, Map<ResourceLocation, Material> materials, int step) {
-        return type.family() == ModularType.Family.DISH ? dish(design, type, materials, step) : Optional.empty();
-    }
-
     /**
      * A hafted tool with no haft: only a hammer head stands alone (the head a machine takes); any other head with no
      * haft is a required part missing, not a tool.
@@ -698,22 +691,6 @@ public final class ModularBake {
                     * strength(m) * wraps;
         }
         return strength(m);
-    }
-
-    /** A dish: its hunger, saturation and hazards from {@link DishBake}. Empty with no food in it, so the table refuses an empty bowl. */
-    private static Optional<ModularFigures> dish(ModularDesign design, ModularType type, Map<ResourceLocation, Material> materials, int step) {
-        return DishBake.of(design, type, materials).map(d -> {
-            Map<Fig, Float> f = new EnumMap<>(Fig.class);
-            f.put(Fig.HUNGER, d.hunger());
-            f.put(Fig.SATURATION, d.saturation());
-            f.put(Fig.PATHOGEN, d.pathogen());
-            f.put(Fig.TOXIN, d.toxin());
-            f.put(Fig.CHARRED, d.charred());
-            f.put(Fig.FAT, d.fat());
-            f.put(Fig.FIBRE, d.fibre());
-            f.put(Fig.LITRES, d.litres());
-            return ModularFigures.of(f, step);
-        });
     }
 
     /**

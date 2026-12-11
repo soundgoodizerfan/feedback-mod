@@ -3,7 +3,6 @@
 package io.github.soundgoodizerfan.feedback.registry;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularItem;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
@@ -43,13 +42,6 @@ public final class FModular {
             COMPONENTS.register("gear_fill", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill>builder()
                     .persistent(io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill.CODEC)
                     .networkSynchronized(io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill.STREAM_CODEC)
-                    .build());
-
-    /** A dish's design on the old schema: dishes stay out of the modular refactor until gear works on the new model (ruled 2026-12-09). */
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<io.github.soundgoodizerfan.feedback.modular.type.ModularDesign>> DISH_DESIGN =
-            COMPONENTS.register("dish_design", () -> DataComponentType.<io.github.soundgoodizerfan.feedback.modular.type.ModularDesign>builder()
-                    .persistent(io.github.soundgoodizerfan.feedback.modular.type.ModularDesign.CODEC)
-                    .networkSynchronized(io.github.soundgoodizerfan.feedback.modular.type.ModularDesign.STREAM_CODEC)
                     .build());
 
     /** The other drafts pinned beside a blueprint's own build when it was printed (at most {@code BlueprintTableMenu.MAX_VARIANTS}); the Blueprint Table puts them back as pins. */

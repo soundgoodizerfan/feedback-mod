@@ -16,9 +16,11 @@ import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 
 import net.minecraft.resources.ResourceLocation;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 /**
- * Reads a type's {@link ModularType.Measures}: the one place that says which figures matter for a type (and for a part of it), in what
+ * Reads a type's {@link Listing}: the one place that says which figures matter for a type (and for a part of it), in what
  * order, and which of them the Blueprint Table's swatches may be sorted by. The table, its sort and a blueprint's tooltip read only this.
  * <p>
  * A measure id is a figure (the lower-case {@link Fig} name), a number a family's bake gives beside the figures (one of {@link #USES},
@@ -114,19 +116,19 @@ public final class ModularMeasures {
     }
 
     /** The measures a type declares (its {@code carry.measures}); none for a type that declares none. */
-    public static ModularType.Measures of(GearType type) {
+    public static Listing of(GearType type) {
         com.google.gson.JsonObject c = type.carried();
         if (!c.has("measures"))
-            return ModularType.Measures.NONE;
-        return ModularType.Measures.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, c.get("measures")).result().orElse(ModularType.Measures.NONE);
+            return Listing.NONE;
+        return Listing.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, c.get("measures")).result().orElse(Listing.NONE);
     }
 
     /**
      * What a built type shows: a hafted tool's own list with each live head's face measures merged in (a file head brings its cut, a
      * driver bit its fit); any other type's own list. A face's roles and addons are keyed by the plan's letters, read through {@code letters}.
      */
-    public static ModularType.Measures of(GearType type, GearBuild build) {
-        ModularType.Measures plan = of(type);
+    public static Listing of(GearType type, GearBuild build) {
+        Listing plan = of(type);
         if (build == null || type.heads().isEmpty())
             return plan;
         io.github.soundgoodizerfan.feedback.modular.schema.GearData data = io.github.soundgoodizerfan.feedback.modular.schema.GearData.known();
@@ -143,8 +145,8 @@ public final class ModularMeasures {
             var carry = io.github.soundgoodizerfan.feedback.modular.schema.GearBake.carry(part.carry());
             if (!carry.has("face") || !carry.getAsJsonObject("face").has("measures"))
                 continue;
-            ModularType.Measures own = ModularType.Measures.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE,
-                    carry.getAsJsonObject("face").get("measures")).result().orElse(ModularType.Measures.NONE);
+            Listing own = Listing.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE,
+                    carry.getAsJsonObject("face").get("measures")).result().orElse(Listing.NONE);
             if (own.show().isEmpty())
                 continue;
             any = true;
@@ -168,7 +170,7 @@ public final class ModularMeasures {
             both.addAll(b);
             return List.copyOf(both);
         }));
-        return new ModularType.Measures(List.copyOf(show), sort.isEmpty() ? plan.sort() : List.copyOf(sort), outRoles, addons, outVariants);
+        return new Listing(List.copyOf(show), sort.isEmpty() ? plan.sort() : List.copyOf(sort), outRoles, addons, outVariants);
     }
 
     /** The figure a second or third face's addon figure is the twin of: {@code dig_speed_off} is {@code dig_speed}, {@code durability_b} is {@code durability}. */
@@ -197,7 +199,7 @@ public final class ModularMeasures {
     public static List<String> show(GearType type, String socket, GearBuild build) {
         if (!declared(type))
             return List.of();
-        ModularType.Measures m = of(type, build);
+        Listing m = of(type, build);
         Set<String> out = new LinkedHashSet<>();
         if (socket != null)
             out.addAll(m.roles().getOrDefault(socket, List.of()));
@@ -211,7 +213,7 @@ public final class ModularMeasures {
     public static List<String> added(GearType type, GearBuild build) {
         if (type == null || build == null)
             return List.of();
-        ModularType.Measures m = of(type, build);
+        Listing m = of(type, build);
         List<String> out = new ArrayList<>();
         for (Map.Entry<String, List<GearBuild.Fill>> e : build.sockets().entrySet())
             for (GearBuild.Fill p : e.getValue()) {
@@ -233,7 +235,7 @@ public final class ModularMeasures {
     public static Set<String> sortKeys(GearType type, String socket, GearBuild build) {
         if (!declared(type))
             return null;
-        ModularType.Measures m = of(type, build);
+        Listing m = of(type, build);
         Set<String> out = new LinkedHashSet<>(added(type, build));
         List<String> own = socket == null ? List.of() : m.roles().getOrDefault(socket, List.of());
         if (!own.isEmpty())
@@ -266,37 +268,44 @@ public final class ModularMeasures {
     }
 
     /**
-     * Ids a type names that nothing can read, for the load log. A face definition's {@code roles} and {@code addons} are keyed by the
-     * letters of the hafted plan it is fitted to, and its (and the plan's) {@code variants} may name a head variant of any face.
+     * Ids a type names that nothing can read, for the load log: a socket its {@code roles} or {@code addons} name that the type lacks, a
+     * variant no part has, an id that is no figure, family number or axis. A head part's face measures are checked the same way.
      */
-    public static List<String> problems(Map<ResourceLocation, ModularType> types) {
+    public static List<String> problems(io.github.soundgoodizerfan.feedback.modular.schema.GearData data) {
         List<String> out = new ArrayList<>();
-        ModularType plan = types.get(io.github.soundgoodizerfan.feedback.Feedback.id("hafted_tool"));
-        Set<String> faceVariants = new java.util.HashSet<>();
-        for (ModularType f : types.values())
-            if (f.face())
-                faceVariants.addAll(variantNames(f));
-        types.forEach((id, t) -> {
-            // A face is fitted to the plan: its role letters are the plan's.
-            ModularType letters = t.face() && plan != null ? plan : t;
-            List<String> all = new ArrayList<>(t.measures().show());
-            all.addAll(t.measures().sort());
-            t.measures().roles().forEach((role, ids) -> {
-                if (!letters.roles().containsKey(role))
-                    out.add(id + " measures: role '" + role + "' is not a role of the type");
+        Set<String> variants = new java.util.HashSet<>();
+        data.parts().values().forEach(p -> p.variants().forEach(v -> variants.add(v.name())));
+        Map<String, Listing> lists = new java.util.LinkedHashMap<>();
+        Map<String, Set<String>> sockets = new java.util.HashMap<>();
+        data.all().forEach((id, t) -> {
+            lists.put(id.toString(), of(t));
+            sockets.put(id.toString(), t.sockets().keySet());
+        });
+        GearType plan = data.types().get(io.github.soundgoodizerfan.feedback.Feedback.id("hafted_tool"));
+        data.parts().forEach((id, part) -> {
+            var carry = io.github.soundgoodizerfan.feedback.modular.schema.GearBake.carry(part.carry());
+            if (carry.has("face") && carry.getAsJsonObject("face").has("measures") && plan != null) {
+                lists.put(id + " face", Listing.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, carry.getAsJsonObject("face").get("measures"))
+                        .result().orElse(Listing.NONE));
+                sockets.put(id + " face", plan.sockets().keySet());
+            }
+        });
+        lists.forEach((id, l) -> {
+            List<String> all = new ArrayList<>(l.show());
+            all.addAll(l.sort());
+            l.roles().forEach((socket, ids) -> {
+                if (!sockets.get(id).contains(socket) && !socket.matches("[A-Z]"))
+                    out.add(id + " measures: role '" + socket + "' is not a socket of the type");
                 all.addAll(ids);
             });
-            t.measures().addons().forEach((role, ids) -> {
-                if (!letters.roles().containsKey(role))
-                    out.add(id + " measures: addon '" + role + "' is not a role of the type");
+            l.addons().forEach((socket, ids) -> {
+                if (!sockets.get(id).contains(socket) && !socket.matches("[A-Z]"))
+                    out.add(id + " measures: addon '" + socket + "' is not a socket of the type");
                 all.addAll(ids);
             });
-            Set<String> names = variantNames(t);
-            if (t.face() || t.family() == ModularType.Family.HAFTED)
-                names.addAll(faceVariants);
-            t.measures().variants().forEach((name, ids) -> {
-                if (!names.contains(name))
-                    out.add(id + " measures: '" + name + "' is no variant of the type");
+            l.variants().forEach((name, ids) -> {
+                if (!variants.contains(name))
+                    out.add(id + " measures: '" + name + "' is no variant of any part");
                 all.addAll(ids);
             });
             for (String m : all)
@@ -306,10 +315,29 @@ public final class ModularMeasures {
         return out;
     }
 
-    /** The names of the variants of every part of {@code t}. */
-    private static Set<String> variantNames(ModularType t) {
-        Set<String> names = new java.util.HashSet<>();
-        t.roles().values().forEach(r -> r.part().ifPresent(sh -> sh.variants().forEach(v -> names.add(v.name()))));
-        return names;
+    /**
+     * Which figures matter for a type, in order: what the Blueprint Table's figure panel lists, what the material swatches can be
+     * sorted by, and what a blueprint's tooltip prints. An id is a figure ({@link ModularFigures.Fig}, lower case: {@code impact}),
+     * a number the type's bake gives beside the figures ({@code machine.frame}, {@code block.Capacity}: {@link ModularMeasures#USES})
+     * or a part's as-built axis ({@code axis.bore}). All optional: a type with none lists every figure it bakes and every number its
+     * family has, as before.
+     *
+     * @param show  the measures that matter, in the order they are listed.
+     * @param sort  the measures the swatches may be sorted by; empty means every one of {@code show}.
+     * @param roles per role letter, the measures that part moves, listed first while that part is the one picked and the only sort
+     *              keys offered for it; a part with no entry moves them all.
+     * @param addons   per role letter of an addon (an optional part), the measures it adds while it is fitted; they join the list and the sort keys.
+     * @param variants per variant name, the measures a part of that shape adds while the drawing holds one; they join the list and the sort keys.
+     */
+    public record Listing(List<String> show, List<String> sort, Map<String, List<String>> roles, Map<String, List<String>> addons,
+                           Map<String, List<String>> variants) {
+        public static final Listing NONE = new Listing(List.of(), List.of(), Map.of(), Map.of(), Map.of());
+        public static final Codec<Listing> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                Codec.STRING.listOf().optionalFieldOf("show", List.of()).forGetter(Listing::show),
+                Codec.STRING.listOf().optionalFieldOf("sort", List.of()).forGetter(Listing::sort),
+                Codec.unboundedMap(Codec.STRING, Codec.STRING.listOf()).optionalFieldOf("roles", Map.of()).forGetter(Listing::roles),
+                Codec.unboundedMap(Codec.STRING, Codec.STRING.listOf()).optionalFieldOf("addons", Map.of()).forGetter(Listing::addons),
+                Codec.unboundedMap(Codec.STRING, Codec.STRING.listOf()).optionalFieldOf("variants", Map.of()).forGetter(Listing::variants)
+        ).apply(instance, Listing::new));
     }
 }

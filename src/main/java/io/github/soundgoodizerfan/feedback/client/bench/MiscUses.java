@@ -48,8 +48,8 @@ final class MiscUses {
     }
 
     private static List<BenchUses.Use> family(GearBuild d, GearType t, Map<ResourceLocation, Material> mats) {
-        // shortcut: dishes stay on the old schema and have no Blueprint Table sheet, so the dish lines are gone; restore with the dish table.
         return switch (t.behaviour()) {
+            case GearType.DISH -> dish(d, t, mats);
             case "held_module" -> suit(d, t, mats);
             case "robot" -> robot(d, t, mats);
             case "respirator" -> respirator(d, t, mats);
@@ -262,6 +262,49 @@ final class MiscUses {
         out.add(line("bed.heal", heal, key("bed.heal", pct(heal), pct(heal * f.get(Fig.WARMTH))), List.of(tip("bed.heal.tip"))));
         float nights = f.get(Fig.DURABILITY) / ModularTuning.BED_WEAR;
         out.add(line("bed.nights", nights, key("bed.nights", Math.round(nights)), List.of()));
+        return out;
+    }
+
+    // --- dish -----------------------------------------------------------------------------------------------------------
+
+    private static List<BenchUses.Use> dish(GearBuild d, GearType t, Map<ResourceLocation, Material> mats) {
+        boolean was = ModularBake.drawing();
+        ModularBake.drawing(true);
+        Optional<io.github.soundgoodizerfan.feedback.modular.prep.DishBake.Dish> baked;
+        try {
+            baked = io.github.soundgoodizerfan.feedback.modular.prep.DishBake.of(d, GearData.known(), mats);
+        } finally {
+            ModularBake.drawing(was);
+        }
+        if (baked.isEmpty())
+            return List.of();
+        io.github.soundgoodizerfan.feedback.modular.prep.DishBake.Dish dish = baked.get();
+        List<BenchUses.Use> out = new ArrayList<>();
+        // each effect a compound gives, as BuffEvents doses it: how long, after how long (fat and fibre slow the absorbing)
+        float absorb = dish.fat() + dish.fibre();
+        for (Map.Entry<String, Float> e : new java.util.TreeMap<>(dish.compounds()).entrySet()) {
+            if (e.getValue() < io.github.soundgoodizerfan.feedback.process.ProcessTuning.FOOD_BUFF_MIN_STRENGTH || e.getKey().startsWith(io.github.soundgoodizerfan.feedback.process.FoodPerk.PREFIX))
+                continue;
+            io.github.soundgoodizerfan.feedback.process.Compound c = io.github.soundgoodizerfan.feedback.process.CompoundTable.get().find(e.getKey()).orElse(null);
+            if (c == null || c.effect().isEmpty())
+                continue;
+            var effect = net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT.getOptional(c.effect().get()).orElse(null);
+            if (effect == null)
+                continue;
+            float ticks = e.getValue() * c.ticksPerStrength() * (1f + absorb);
+            float delay = absorb * io.github.soundgoodizerfan.feedback.process.ProcessTuning.FOOD_BUFF_DELAY_TICKS;
+            MutableComponent name = effect.getDisplayName().copy();
+            if (c.amplifier() > 0)
+                name.append(" ").append(Component.translatable("potion.potency." + c.amplifier()));
+            out.add(line("dish.buffs", ticks, delay >= 20f
+                    ? Component.translatable("gui.feedback.blueprint_table.dish.buffs.late", name, time(ticks), time(delay)) : key("dish.buffs", name, time(ticks)),
+                    List.of(tip("dish.buffs.tip"))));
+        }
+        float seconds = (ModularTuning.DISH_EAT_BASE_SECONDS + ModularTuning.DISH_EAT_SECONDS_PER_LITRE * dish.litres()) * (1f - ModularTuning.DISH_EAT_CUT_SCALE * dish.cut());
+        out.add(line("dish.eat", seconds, key("dish.eat", n(seconds)), List.of()));
+        out.add(line("dish.seal", dish.seal(), key("dish.seal", tip("dish.seal." + Math.max(0, Math.min(2, dish.seal())))), List.of(tip("dish.seal.tip"))));
+        if (dish.overflow() > 0f)
+            out.add(line("dish.spill", dish.overflow(), key("dish.spill", Math.round(dish.overflow())), List.of(tip("dish.spill.tip"))));
         return out;
     }
 }

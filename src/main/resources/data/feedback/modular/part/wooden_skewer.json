@@ -1,0 +1,37 @@
+{
+  "answers": [
+    "housing",
+    "wooden_skewer"
+  ],
+  "item": "feedback:wooden_skewer",
+  "cells": 1,
+  "litres": 0.2,
+  "materials": {
+    "main": {
+      "takes": [
+        "stick",
+        "rod"
+      ],
+      "needs": [
+        "heat_limit>=moderate"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "shish_skewer",
+      "params": {
+        "holds": 1.0
+      }
+    },
+    {
+      "name": "satay_stick",
+      "params": {
+        "holds": 0.5
+      },
+      "carry": {
+        "adjective": true
+      }
+    }
+  ]
+}

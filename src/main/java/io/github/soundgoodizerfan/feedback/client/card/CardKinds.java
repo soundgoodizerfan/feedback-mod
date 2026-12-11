@@ -68,7 +68,7 @@ public final class CardKinds {
     /** One tool card per pattern of each modular type. */
     private static List<CardView> tools() {
         List<CardView> out = new java.util.ArrayList<>();
-        io.github.soundgoodizerfan.feedback.modular.schema.GearData.known().types().keySet().forEach(id -> out.add(new PartBenchToolCard(id)));
+        io.github.soundgoodizerfan.feedback.modular.schema.GearData.known().all().keySet().forEach(id -> out.add(new PartBenchToolCard(id)));
         return out;
     }
 

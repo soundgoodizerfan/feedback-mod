@@ -53,7 +53,7 @@ public record PartBenchPartCard(PartBenchShaping.Option option) implements CardV
 
     /** Whether the part belongs to a dish, which is shaped at the Prep Table: a knife where the other tables take a hammer. */
     private static boolean kitchen(PartBenchShaping.Option option) {
-        return false; // dishes stay on the old schema; the Prep Table's shapes are not part-bench options
+        return io.github.soundgoodizerfan.feedback.modular.schema.GearData.known().dishes().containsKey(option.type());
     }
 
     private static ItemStack first(List<ItemStack> list) {

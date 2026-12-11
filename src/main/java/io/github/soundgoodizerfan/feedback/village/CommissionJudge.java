@@ -94,10 +94,9 @@ public final class CommissionJudge {
         return null;
     }
 
-    /** Whether {@code item} answers an order for {@code type}: a dish (old schema) of that type, or a gear build {@link #forOrder} takes. */
+    /** Whether {@code item} answers an order for {@code type}: a build {@link #forOrder} takes (a dish of that type among them). */
     public static boolean answers(ItemStack item, ResourceLocation type, String variant) {
-        var dish = item.get(FModular.DISH_DESIGN.get());
-        return dish != null ? dish.type().equals(type) : forOrder(ModularStacks.build(item), type, variant) != null;
+        return forOrder(ModularStacks.build(item), type, variant) != null;
     }
 
     public static Result judge(Order order, ModularFigures figures, GearBuild design, Map<ResourceLocation, Material> materials) {

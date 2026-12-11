@@ -8,7 +8,6 @@ import java.util.Map;
 
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
 import io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign.Part;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.process.Cooking;
 import io.github.soundgoodizerfan.feedback.process.FoodState;
@@ -16,9 +15,9 @@ import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -76,9 +75,7 @@ public final class DishProfile {
 
     /** Whether this stack is a dish. */
     public static boolean is(ItemStack stack) {
-        ModularDesign design = DishBake.designOf(stack);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
-        return type != null && type.family() == ModularType.Family.DISH;
+        return DishBake.buildOf(stack) != null;
     }
 
     /** The stack's figures with a dish's live and composition axes filled in; any other stack's baked figures unchanged. Null if it has none. */
@@ -103,17 +100,19 @@ public final class DishProfile {
             out.put(Fig.TOXIN, Math.max(baked.get(Fig.TOXIN), s.toxin()));
         }
         out.put(Fig.DISH_WARMTH, ItemHeat.get(stack, level).value());
-        composition(DishBake.designOf(stack), out);
+        composition(DishBake.buildOf(stack), out);
         return ModularFigures.of(out, baked.step());
     }
 
     /** Volume shares by what each food part is, and the cuisine each votes for. A pot serving counts by its ingredients' shares where it carries them. */
-    private static void composition(ModularDesign design, Map<Fig, Float> out) {
-        ModularType type = ModularTypes.known(design.type());
+    private static void composition(GearBuild design, Map<Fig, Float> out) {
+        GearData data = GearData.known();
+        GearType type = data.dishes().get(design.type());
         float meat = 0, sea = 0, plant = 0, starch = 0, total = 0;
         float[] votes = new float[CUISINES.length];
-        for (Part p : design.parts()) {
-            if (p.role().equals(type.primary()) && !p.kind().isEmpty())
+        for (Map.Entry<String, List<GearBuild.Fill>> socket : design.sockets().entrySet())
+        for (GearBuild.Fill p : socket.getValue()) {
+            if (DishBake.shell(type, socket.getKey(), p, data))
                 continue; // a shaped container is no food
             Material m = MaterialTable.get().materials().get(p.material());
             if (m == null || m.food().isEmpty())

@@ -140,7 +140,13 @@ public final class ModularClient {
         return List.copyOf(type.sockets().keySet());
     }
 
-    /** The sprite layer a socket draws on; 9 for none. */
+    /** The sockets of {@code type} bottom layer first, as their sprites stack (a dish's foods lie in this order). */
+    public static List<String> layered(GearType type) {
+        return type.sockets().keySet().stream().sorted(java.util.Comparator.<String>comparingInt(k -> layer(type.sockets().get(k)))
+                .thenComparing(k -> k)).toList();
+    }
+
+        /** The sprite layer a socket draws on; 9 for none. */
     private static int layer(GearType.Socket socket) {
         var carry = socket.carry().filter(com.google.gson.JsonElement::isJsonObject).map(com.google.gson.JsonElement::getAsJsonObject);
         return carry.isPresent() && carry.get().has("layer") ? carry.get().get("layer").getAsInt() : 9;

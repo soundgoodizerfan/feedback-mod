@@ -1,0 +1,44 @@
+{
+  "answers": [
+    "housing",
+    "pastry_dough"
+  ],
+  "item": "feedback:pastry_dough",
+  "cells": 1,
+  "litres": 0.6,
+  "materials": {
+    "main": {
+      "takes": [
+        "raw",
+        "cooked"
+      ],
+      "needs": [
+        "pastry"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "raw",
+      "cooked"
+    ],
+    "count": 1
+  },
+  "variants": [
+    {
+      "name": "closed",
+      "params": {
+        "seal": 2,
+        "holds": 1.0
+      }
+    },
+    {
+      "name": "lattice",
+      "cells": 1,
+      "params": {
+        "seal": 0,
+        "holds": 1.0
+      }
+    }
+  ]
+}

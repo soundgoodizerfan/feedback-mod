@@ -28,13 +28,13 @@ import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularRework;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import io.github.soundgoodizerfan.feedback.process.FormShape;
 
 /**
  * Making a part at the Tool Table: the shapes it can make, and what stock makes each. This is what
@@ -43,8 +43,8 @@ import net.minecraft.world.level.Level;
  *
  * <ul>
  *   <li><b>Every shape of every type is on the list</b>: a shaped role's standard shape, each
- *       variant that lays cells ({@link ModularType.Shaping#laid}) and each variant that is forged
- *       ({@link ModularType.Shaping#forged}). The list is the player's choice; nothing infers it,
+ *       variant of a part a socket of the table's types wants, laid or forged
+ *       ({@link Option#forged}). The list is the player's choice; nothing infers it,
  *       because one stock makes any of several shapes.</li>
  *   <li><b>Stock is volume, and divides.</b> A cell is an ingot (144 mB, {@link ModularTuning#CELL_MB}); the pile
  *       must hold at least the shape's cells in volume, all of one material and one form the shape
@@ -207,7 +207,7 @@ public final class PartBenchShaping {
      */
     public static boolean takes(Station station, Option option, Material.Located what) {
         return (!option.forged() || station.forges()) && station.accepts(what.material())
-                && ModularType.fits(option.stock(), what.form())
+                && FormShape.fitsAny(option.stock(), what.form())
                 && option.admits(what.material())
                 && (option.main().kinds().isEmpty() || what.material().kind().map(k -> k.name().toLowerCase(java.util.Locale.ROOT)).filter(option.main().kinds()::contains).isPresent())
                 && holdsExperience(option, what);
@@ -274,7 +274,7 @@ public final class PartBenchShaping {
         return check(station, option, contents, materials, level, false, 1f);
     }
 
-    /** As above, for a part aimed at axes that scale its volume by {@code scale} ({@link ModularType.Role#volumeScaleOf}). */
+    /** As above, for a part aimed at axes that scale its volume by {@code scale} . */
     public static Optional<Stock> check(Station station, Option option, List<ItemStack> contents, Map<ResourceLocation, Material> materials, Level level,
                                         float scale) {
         return check(station, option, contents, materials, level, false, scale);
@@ -282,7 +282,7 @@ public final class PartBenchShaping {
 
     /** The socket of {@code option}'s type whose part is the one this option makes, if it has one. */
     public static Optional<String> socketOf(Option option) {
-        GearType type = GearData.known().types().get(option.type());
+        GearType type = GearData.known().any(option.type());
         if (type == null)
             return Optional.empty();
         return type.sockets().entrySet().stream().filter(e -> e.getValue().wants().answeredBy(option.part())).map(Map.Entry::getKey).findFirst();
@@ -347,7 +347,7 @@ public final class PartBenchShaping {
     /**
      * As above for a part of several slots: {@code extras} are the piles for the slots after the first, in order. A slot left empty is made of
      * the first slot's material, drawn from its pile; a filled one takes its share of the stock from its own pile, of one material and one form
-     * the slot accepts ({@link ModularType.PartSlot#accepts}), inside its hot-working window.
+     * the slot accepts ({@link GearPart.Material}), inside its hot-working window.
      */
     public static Optional<Stock> check(Station station, Option option, List<ItemStack> contents, List<ItemStack> extras,
                                         Map<ResourceLocation, Material> materials, Level level, float scale) {
@@ -389,7 +389,7 @@ public final class PartBenchShaping {
 
     /** Whether a slot of a part takes this stuff in this form: a form it is cut from, the traits it needs, the kind it is limited to. */
     private static boolean accepts(GearPart.Material slot, Material.Located l) {
-        return ModularType.fits(slot.takes(), l.form()) && MaterialNeeds.hasAll(l.material(), slot.needs())
+        return FormShape.fitsAny(slot.takes(), l.form()) && MaterialNeeds.hasAll(l.material(), slot.needs())
                 && (slot.anyNeeds().isEmpty() || slot.anyNeeds().stream().anyMatch(n -> MaterialNeeds.hasAll(l.material(), List.of(n))))
                 && (slot.kinds().isEmpty() || l.material().kind().map(k -> k.name().toLowerCase(java.util.Locale.ROOT)).filter(slot.kinds()::contains).isPresent());
     }
@@ -512,6 +512,31 @@ public final class PartBenchShaping {
         });
     }
 
+    /**
+     * A food shape (a dough part, noodles): the stock reshaped, one food per piece, so volume and the food's state
+     * (its {@code FoodState}, knead, heat) carry over -- dough rolled thin is the same dough, not a fresh one.
+     */
+    private static ItemStack food(Station station, Option option, List<ItemStack> contents, Map<ResourceLocation, Material> materials, Level level) {
+        if (check(station, option, contents, List.of(), materials, level, true, 1f).isEmpty())
+            return ItemStack.EMPTY;
+        // shortcut: the first piece's state stands for the pile; pieces of differing age would want the worst kept.
+        ItemStack first = contents.stream().filter(s -> !s.isEmpty()).findFirst().orElseThrow();
+        int count = contents.stream().mapToInt(ItemStack::getCount).sum();
+        ItemStack out = first.transmuteCopy(BuiltInRegistries.ITEM.get(option.item()), count);
+        // A named shape (loaf, flat, roll) rides the dough as a choice, not as another item: the dish reads it as the fill's variant.
+        int at = option.part().variants().indexOf(option.variant());
+        if (option.variant().name().isEmpty())
+            out.remove(FDataComponents.FOOD_SHAPE.get());
+        else
+            out.set(FDataComponents.FOOD_SHAPE.get(), option.variant().name());
+        // Each laid shape draws its own model: the item's custom_model_data is the variant's place among the part's (the first, the standard, has none).
+        if (at > 0)
+            out.set(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA, new net.minecraft.world.item.component.CustomModelData(at + 1));
+        else
+            out.remove(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA);
+        return out;
+    }
+
     /** The part {@code contents} makes in a shape that is not forged: no flaws, out as soon as the stock is in. */
     public static ItemStack make(Option option, List<ItemStack> contents, Map<ResourceLocation, Material> materials, Level level) {
         return make(Station.TOOL, option, contents, materials, level);
@@ -532,9 +557,8 @@ public final class PartBenchShaping {
                                  Level level, float scale, Map<String, Float> axes) {
         if (option.forged() && !station.instant())
             return ItemStack.EMPTY;
-        // shortcut: a food shape (dough, a loaf) is not an Option of the new model; the Prep Table shapes food itself. Move it here if the Tool Table should too.
         if (!(BuiltInRegistries.ITEM.get(option.item()) instanceof ModularPartItem))
-            return ItemStack.EMPTY;
+            return food(station, option, contents, materials, level);
         return check(station, option, contents, extras, materials, level, scale).flatMap(s -> part(option, s, 0, 1f, axes, level).map(p -> {
                     // A coat rolled onto the plate (roll cladding) rides onto the part.
                     contents.stream().map(c -> c.get(FDataComponents.PLATING.get())).filter(java.util.Objects::nonNull).findFirst()

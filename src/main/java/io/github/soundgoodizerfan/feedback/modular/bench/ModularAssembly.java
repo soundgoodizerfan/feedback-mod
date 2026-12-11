@@ -20,13 +20,10 @@ import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
 import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.modular.treatise.Treatises;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign.Part;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularFit;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularNest;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 import io.github.soundgoodizerfan.feedback.process.FormShape;
 import io.github.soundgoodizerfan.feedback.process.Material;
-import io.github.soundgoodizerfan.feedback.process.Measures;
 import io.github.soundgoodizerfan.feedback.process.MaterialNeeds;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
@@ -71,24 +68,14 @@ public final class ModularAssembly {
     /** Which table makes a type: dishes at the Prep Table, everything else (guns included) at the Engineering Table, its parts at the part benches. */
     public enum Kind { TOOL, DISH }
 
-    /** The table a dish type is made at (dishes stay on the old schema). */
-    public static Kind kindOf(ModularType type) {
-        return type.family() == ModularType.Family.DISH ? Kind.DISH : Kind.TOOL;
-    }
-
     /** The table {@code stack} is made at: the Prep Table for a dish, else the Engineering Table. */
     public static Kind kindOf(ItemStack stack) {
-        return DishBake.designOf(stack) != null ? Kind.DISH : Kind.TOOL;
+        return DishBake.buildOf(stack) != null ? Kind.DISH : Kind.TOOL;
     }
 
-    /** The old-schema (dish) types {@code kind} says: one table's filter. */
-    public static Map<ResourceLocation, ModularType> ofKind(Map<ResourceLocation, ModularType> types, Kind kind) {
-        Map<ResourceLocation, ModularType> out = new java.util.TreeMap<>();
-        types.forEach((id, t) -> {
-            if (kindOf(t) == kind)
-                out.put(id, t);
-        });
-        return out;
+    /** The types {@code kind}'s table makes: the dishes at the Prep Table, every other type at the Engineering Table. */
+    public static Map<ResourceLocation, GearType> ofKind(GearData data, Kind kind) {
+        return kind == Kind.DISH ? data.dishes() : data.types();
     }
 
     /**
@@ -410,10 +397,11 @@ public final class ModularAssembly {
         }
         for (Map.Entry<ResourceLocation, GearPart> p : data.parts().entrySet()) {
             GearPart gp = p.getValue();
-            if (gp.stockFills().isEmpty() || !socket.wants().answeredBy(gp) || !ModularType.fits(gp.stockFills().get().forms(), what.form()))
+            if (gp.stockFills().isEmpty() || !socket.wants().answeredBy(gp) || !FormShape.fitsAny(gp.stockFills().get().forms(), what.form()))
                 continue;
             GearPart.Material main = gp.materials().values().iterator().next();
-            if (!ModularType.fits(main.takes(), what.form()) && !main.takes().isEmpty() || !MaterialNeeds.hasAll(what.material(), main.needs()))
+            if (!FormShape.fitsAny(main.takes(), what.form()) && !main.takes().isEmpty() || !MaterialNeeds.hasAll(what.material(), main.needs())
+                    || !main.anyNeeds().isEmpty() && main.anyNeeds().stream().noneMatch(n -> MaterialNeeds.hasAll(what.material(), List.of(n))))
                 continue;
             int need = gp.stockFills().get().count();
             if (fine)
@@ -423,6 +411,10 @@ public final class ModularAssembly {
             String variant = gp.variants().isEmpty() ? "" : gp.variants().get(0).name();
             if (stamped != null && !stamped.variant().isEmpty())
                 variant = stamped.variant();
+            // a hand-laid food (a dough rolled, a crust latticed) is its shape's variant
+            String laid = stack.getOrDefault(FDataComponents.FOOD_SHAPE.get(), "");
+            if (!laid.isEmpty() && gp.variant(laid).isPresent())
+                variant = laid;
             if (!socket.variants().isEmpty() && !socket.variants().contains(variant))
                 continue;
             Map<String, ResourceLocation> slots = new LinkedHashMap<>();
@@ -430,6 +422,9 @@ public final class ModularAssembly {
             cost[0] = need;
             GearBuild.Fill fill = new GearBuild.Fill(p.getKey(), variant, slots, what.form(), fine ? gp.stockFills().get().count() : need, Map.of(), 1f,
                     stamped == null ? 0 : stamped.flaw());
+            Map<String, Float> food = dishState(stack, what);
+            if (!food.isEmpty())
+                fill = fill.withState(food);
             return stamped == null ? fill : fill.withAttuned(stamped.attuned());
         }
         return null;
@@ -440,16 +435,14 @@ public final class ModularAssembly {
         return stack.getItem() instanceof ModularPartItem || ModularNest.holdable(stack);
     }
 
-    /** The part a dish role gets from {@code stack} (dishes stay on the old schema): raw food as it lies, with the state the Prep Table gave it. */
-    public static Part part(String role, Material.Located what, ItemStack stack, int count) {
-        if (ModularNest.holdable(stack))
-            return Part.holding(role, what.id(), what.form(), stack);
-        // A pot serving is food already baked: its figures come off the stack, not a material block.
+    /**
+     * The state a food brings into a dish, as the Prep Table left it; empty for anything that is no food. A pot serving is food already
+     * baked: its figures come off the stack, not a material block.
+     */
+    private static Map<String, Float> dishState(ItemStack stack, Material.Located what) {
         if (what.material().traits().contains(Material.Trait.BROTH))
-            return new Part(role, what.id(), what.form(), count, "", "", 0, Measures.ofState(DishBake.servingState(stack)));
-        if (what.material().food().isPresent())
-            return new Part(role, what.id(), what.form(), count, "", stack.getOrDefault(FDataComponents.FOOD_SHAPE.get(), ""), 0, Measures.ofState(foodStateMap(stack, what)));
-        return new Part(role, what.id(), what.form(), count);
+            return DishBake.servingState(stack);
+        return what.material().food().isPresent() ? foodStateMap(stack, what) : Map.of();
     }
 
     /** A food's state plus what the Prep Table did to it: its cut level and evenness grade. */
@@ -475,41 +468,47 @@ public final class ModularAssembly {
     // --- what the slots could still become ------------------------------------------------------
 
     /**
-     * The types the non-empty slots could be on the way to (the Prep Table's fan reads this for a dish): every stack takes a distinct role of the
-     * type, whatever the counts. The screen names the roles of these so the player can see what is
-     * missing.
+     * The dish types the non-empty slots could be on the way to (the Prep Table's fan reads this): every stack takes a distinct socket of the
+     * type, whatever the counts, and none takes the finish, which is poured on after. The screen names the sockets of these so the player can
+     * see what is missing.
      */
-    public static List<ResourceLocation> candidates(List<ItemStack> slots, Map<ResourceLocation, Material> materials,
-                                                    Map<ResourceLocation, ModularType> types) {
+    public static List<ResourceLocation> candidates(List<ItemStack> slots, Map<ResourceLocation, Material> materials, GearData data,
+                                                    Map<ResourceLocation, GearType> types) {
+        List<ItemStack> stacks = new ArrayList<>();
         List<Material.Located> what = new ArrayList<>();
         for (ItemStack s : slots)
             if (!s.isEmpty()) {
                 Optional<Material.Located> l = Material.find(materials, s);
                 if (l.isEmpty())
                     return List.of();
+                stacks.add(s);
                 what.add(l.get());
             }
-        if (what.isEmpty())
+        if (stacks.isEmpty())
             return List.of();
         List<ResourceLocation> out = new ArrayList<>();
-        for (Map.Entry<ResourceLocation, ModularType> e : types.entrySet()) {
-            ModularType type = e.getValue();
-            if (type.face() || type.patterns().isEmpty())
-                continue;
-            if (reaches(new ArrayList<>(type.roles().values().stream().filter(r -> !r.after()).toList()), what, 0))
-                out.add(e.getKey());
-        }
+        types.forEach((id, type) -> {
+            String finish = DishBake.finish(type);
+            List<GearType.Socket> open = new ArrayList<>();
+            type.sockets().forEach((name, socket) -> {
+                if (!name.equals(finish))
+                    for (int i = 0; i < socket.max(); i++)
+                        open.add(socket);
+            });
+            if (reaches(open, data, stacks, what, 0))
+                out.add(id);
+        });
         return out;
     }
 
-    private static boolean reaches(List<ModularType.Role> roles, List<Material.Located> what, int i) {
-        if (i == what.size())
+    private static boolean reaches(List<GearType.Socket> open, GearData data, List<ItemStack> stacks, List<Material.Located> what, int i) {
+        if (i == stacks.size())
             return true;
-        for (int r = 0; r < roles.size(); r++) {
-            ModularType.Role role = roles.remove(r);
-            if (role.accepts(what.get(i)) && reaches(roles, what, i + 1))
+        for (int r = 0; r < open.size(); r++) {
+            GearType.Socket socket = open.remove(r);
+            if (fillFor(socket, data, stacks.get(i), what.get(i), true, false, new int[1]) != null && reaches(open, data, stacks, what, i + 1))
                 return true;
-            roles.add(r, role);
+            open.add(r, socket);
         }
         return false;
     }
@@ -518,42 +517,21 @@ public final class ModularAssembly {
     // --- the load-time check --------------------------------------------------------------------
 
     /**
-     * Problems in a set of dish types (old schema): any whose laid roles need more than the Prep Table's six slots.
-     */
-    public static List<String> audit(Map<ResourceLocation, ModularType> types) {
-        List<String> out = new ArrayList<>();
-        for (Map.Entry<ResourceLocation, ModularType> e : types.entrySet()) {
-            ModularType t = e.getValue();
-            if (t.face())
-                continue;
-            int slots = t.family() == ModularType.Family.DISH ? DISH_SLOTS : GRID_SLOTS;
-            for (Map<String, Integer> form : t.forms()) {
-                if (form.size() > slots)
-                    out.add(e.getKey() + " has " + form.size() + " required roles in " + form + ", more than the " + slots + " slots of its table");
-                if (form.values().stream().anyMatch(n -> n > CAPACITY))
-                    out.add(e.getKey() + " asks for more than " + CAPACITY + " of one role in " + form + ", more than a table slot holds");
-            }
-        }
-        return out;
-    }
-
-    /** {@link #audit(Map)} (dishes), the same for dishes with the materials known. */
-    public static List<String> audit(Map<ResourceLocation, ModularType> types, Map<ResourceLocation, Material> materials) {
-        return audit(types);
-    }
-
-    /**
-     * The gear types' check: any whose laid sockets need more than the Engineering Table's nine grid slots, and what the Blueprint Table can draw
+     * The types' check: any whose laid sockets need more than its table's slots (nine at the Engineering Table, six at the Prep Table), and what the Blueprint Table can draw
      * against what the table makes ({@link ToolDesigns#consistency}). Needs the materials, so it is run once both tables have loaded.
      * shortcut: the old pairwise check that two types never accept the same parts is not ported; two types that do are told apart by id order.
      */
-    public static List<String> auditGear(Map<ResourceLocation, GearType> types, Map<ResourceLocation, Material> materials) {
+    public static List<String> auditGear(GearData data, Map<ResourceLocation, Material> materials) {
         List<String> out = new ArrayList<>();
-        types.forEach((id, t) -> {
-            long laid = t.sockets().values().stream().filter(s -> !s.optional() && s.min() > 0).count();
-            if (laid > GRID_SLOTS)
-                out.add(id + " has " + laid + " required sockets, more than the " + GRID_SLOTS + " slots of its table");
-        });
+        for (Kind kind : Kind.values()) {
+            int slots = kind == Kind.DISH ? DISH_SLOTS : GRID_SLOTS;
+            ofKind(data, kind).forEach((id, t) -> {
+                long laid = t.sockets().values().stream().filter(s -> !s.optional() && s.min() > 0).count();
+                if (laid > slots)
+                    out.add(id + " has " + laid + " required sockets, more than the " + slots + " slots of its table");
+            });
+        }
+        Map<ResourceLocation, GearType> types = data.types();
         out.addAll(ToolDesigns.consistency(types, materials));
         return out;
     }

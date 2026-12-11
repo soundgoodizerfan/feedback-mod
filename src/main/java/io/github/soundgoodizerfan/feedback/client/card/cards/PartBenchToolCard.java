@@ -121,7 +121,7 @@ public record PartBenchToolCard(ResourceLocation type, int[] scroll) implements 
     /** The slot rows (and the two chips beside them), then the list's lines when there is one. */
     @Override
     public int contentHeight() {
-        GearType type = GearData.known().types().get(this.type);
+        GearType type = GearData.known().any(this.type);
         if (type == null)
             return HEIGHT_PX;
         Plan plan = plan(type);
@@ -157,7 +157,7 @@ public record PartBenchToolCard(ResourceLocation type, int[] scroll) implements 
     @Override
     public List<CardSlot> slots() {
         CardLayout builder = new CardLayout();
-        GearType type = GearData.known().types().get(this.type);
+        GearType type = GearData.known().any(this.type);
         if (type == null)
             return builder.slots();
         Map<ResourceLocation, Material> materials = ClientMaterials.get();
@@ -213,7 +213,7 @@ public record PartBenchToolCard(ResourceLocation type, int[] scroll) implements 
                     Component.translatable("modular.feedback.role." + r.name()).getString() + (count.isEmpty() ? "" : " " + count)));
         }
         int cx = WIDTH - 14;
-        boolean dish = false; // dishes stay on the old schema and have no card of their own
+        boolean dish = GearData.known().dishes().containsKey(this.type);
         out.add(CardChip.icon(CardChip.Glyph.TABLE, cx, 22, List.of(Component.translatable(dish ? "feedback.jei.tool_table_tool.dish" : "feedback.jei.tool_table_tool.slots"))));
         if (!dish)
             out.add(CardChip.icon(CardChip.Glyph.CELL, cx, 34, List.of(Component.translatable("feedback.jei.modular.coat"))));
@@ -222,13 +222,13 @@ public record PartBenchToolCard(ResourceLocation type, int[] scroll) implements 
 
     @Override
     public int[] scrollArea() {
-        GearType type = GearData.known().types().get(this.type);
+        GearType type = GearData.known().any(this.type);
         return type == null || plan(type).list().size() <= LIST_LINES ? null : new int[] {0, listY(plan(type)), WIDTH, LIST_LINES * LINE};
     }
 
     @Override
     public boolean scrolled(int direction) {
-        GearType type = GearData.known().types().get(this.type);
+        GearType type = GearData.known().any(this.type);
         if (type == null)
             return false;
         scroll[0] = Math.max(0, Math.min(plan(type).list().size() - LIST_LINES, scroll[0] + direction));
@@ -237,13 +237,13 @@ public record PartBenchToolCard(ResourceLocation type, int[] scroll) implements 
 
     @Override
     public List<Component> tooltipAt(int mouseX, int mouseY) {
-        GearType type = GearData.known().types().get(this.type);
+        GearType type = GearData.known().any(this.type);
         return type == null ? List.of() : CardChip.hover(chips(type, plan(type)), mouseX, mouseY);
     }
 
     @Override
     public void draw(GuiGraphics graphics, int mouseX, int mouseY) {
-        GearType type = GearData.known().types().get(this.type);
+        GearType type = GearData.known().any(this.type);
         if (type == null)
             return;
         Font font = Minecraft.getInstance().font;

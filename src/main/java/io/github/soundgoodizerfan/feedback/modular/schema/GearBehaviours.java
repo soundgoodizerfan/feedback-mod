@@ -35,10 +35,23 @@ public final class GearBehaviours {
      */
     public static Map<String, Float> bake(GearBuild build, GearData data, Map<ResourceLocation, Material> table, int step, Edge edge,
                                           boolean drawing) {
-        GearType type = data.types().get(build.type());
+        GearType type = data.any(build.type());
         if (type == null)
             return Map.of();
         return switch (type.behaviour()) {
+            // a dish's figures are its meal: empty with no food in it, so the table refuses an empty bowl
+            case GearType.DISH -> io.github.soundgoodizerfan.feedback.modular.prep.DishBake.of(build, data, table).map(d -> {
+                Map<String, Float> f = new LinkedHashMap<>();
+                f.put("hunger", d.hunger());
+                f.put("saturation", d.saturation());
+                f.put("pathogen", d.pathogen());
+                f.put("toxin", d.toxin());
+                f.put("charred", d.charred());
+                f.put("fat", d.fat());
+                f.put("fibre", d.fibre());
+                f.put("litres", d.litres());
+                return (Map<String, Float>) f;
+            }).orElse(Map.of());
             case "swung", "shears" -> GearSwung.bake(build, data, table, step, edge);
             case "armour" -> GearWorn.bake(build, data, table, step);
             // a powder gun's figures are all its physics' own; a launcher, caster or electric gun (a seat or a tank) wears like any tool too

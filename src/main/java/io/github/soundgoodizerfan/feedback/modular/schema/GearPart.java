@@ -9,7 +9,6 @@ import java.util.Optional;
 import com.google.gson.JsonElement;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 import net.minecraft.util.ExtraCodecs;
 
 /**

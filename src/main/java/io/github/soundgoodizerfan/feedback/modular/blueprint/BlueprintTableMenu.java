@@ -243,7 +243,9 @@ public class BlueprintTableMenu extends AbstractContainerMenu {
             send(player, Component.translatable("message.feedback.blueprint_table.no_paper"));
             return false;
         }
-        var figures = ToolDesigns.predict(design, GearData.known().types(), MaterialTable.get().materials());
+        // a dish's recipe is printed at the Prep Table, everything else here
+        var types = GearData.known().dishes().containsKey(design.type()) ? GearData.known().dishes() : GearData.known().types();
+        var figures = ToolDesigns.predict(design, types, MaterialTable.get().materials());
         if (figures.isEmpty()) {
             send(player, Component.translatable("message.feedback.blueprint_table.cannot_print"));
             return false;
@@ -254,7 +256,7 @@ public class BlueprintTableMenu extends AbstractContainerMenu {
         blueprint.set(FModular.CREDIT.get(), new BlueprintCredit(BlueprintCredit.clean(title), player.getGameProfile().getName(), java.util.Optional.empty()));
         // Pinned drafts ride on the paper when they are of the same type and make something here too.
         List<GearBuild> kept = variants.stream().limit(MAX_VARIANTS).filter(v -> v.type().equals(design.type())
-                && ToolDesigns.predict(v, GearData.known().types(), MaterialTable.get().materials()).isPresent()).toList();
+                && ToolDesigns.predict(v, types, MaterialTable.get().materials()).isPresent()).toList();
         if (!kept.isEmpty())
             blueprint.set(FModular.VARIANTS.get(), kept);
         paper.setItem(0, blueprint);

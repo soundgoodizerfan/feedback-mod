@@ -930,10 +930,10 @@ public class FeedbackJeiPlugin implements IModPlugin {
     private static void registerModular(IRecipeRegistration registration) {
         var types = io.github.soundgoodizerfan.feedback.modular.schema.GearData.known();
         List<PartBenchToolCard> tools = new ArrayList<>();
-        types.types().forEach((id, type) -> tools.add(new PartBenchToolCard(id)));
+        types.all().forEach((id, type) -> tools.add(new PartBenchToolCard(id)));
         registration.addRecipes(PartBenchToolCategory.TYPE, tools);
         registration.addRecipes(EngineeringCategory.TYPE, EngineeringCategory.generated(types.types()));
-        registration.addRecipes(PartBenchPartCategory.TYPE, io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping.options(types.types()));
+        registration.addRecipes(PartBenchPartCategory.TYPE, io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping.options(types.all()));
     }
 
             }

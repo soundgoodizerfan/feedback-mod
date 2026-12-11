@@ -22,9 +22,7 @@ import net.minecraft.util.profiling.ProfilerFiller;
 
 /**
  * Loads the new modular model from {@code data/<ns>/modular/}: {@code type/}, {@code part/} and {@code quantity/} in one listener, so
- * the audit sees all three at once. Nothing reads it yet: the old model ({@code modular_type/}, {@code ModularTypes}) runs the game until
- * the bake and stations are ported (spec {@code specs/modular_refactor.md}, private docs). The data is converted from the old folder by
- * {@code scripts/modular_convert.py}.
+ * the audit sees all three at once. Dish types load from the same folder and are kept apart ({@link #dishes}).
  */
 public class GearData extends SimpleJsonResourceReloadListener {
 
@@ -33,6 +31,8 @@ public class GearData extends SimpleJsonResourceReloadListener {
     private static final GearData INSTANCE = new GearData();
 
     private Map<ResourceLocation, GearType> types = Map.of();
+    private Map<ResourceLocation, GearType> dishes = Map.of();
+    private Map<ResourceLocation, GearType> all = Map.of();
     private Map<ResourceLocation, GearPart> parts = Map.of();
     private Map<String, Quantity> quantities = Map.of();
 
@@ -79,8 +79,24 @@ public class GearData extends SimpleJsonResourceReloadListener {
         client = copy;
     }
 
+    /** Every type but the dishes: what the Engineering Table, the Blueprint Table and every gear reader see. */
     public Map<ResourceLocation, GearType> types() {
         return types;
+    }
+
+    /** The dish types ({@link GearType#DISH} behaviour): made at the Prep Table only, so no gear reader ever meets one. */
+    public Map<ResourceLocation, GearType> dishes() {
+        return dishes;
+    }
+
+    /** Every type, dishes too: for what draws, prints or bakes any design by its own type. */
+    public Map<ResourceLocation, GearType> all() {
+        return all;
+    }
+
+    /** A type of either kind, by id. */
+    public GearType any(ResourceLocation id) {
+        return all.get(id);
     }
 
     public Map<ResourceLocation, GearPart> parts() {
@@ -130,13 +146,35 @@ public class GearData extends SimpleJsonResourceReloadListener {
                 default -> Feedback.LOGGER.error("Modular data {} is in no known folder (type, part, quantity)", id);
             }
         });
+        Map<ResourceLocation, GearType> d = new TreeMap<>();
+        t.forEach((id, type) -> {
+            if (type.behaviour().equals(GearType.DISH))
+                d.put(id, type);
+        });
+        t.keySet().removeAll(d.keySet());
         types = Map.copyOf(t);
+        dishes = Map.copyOf(d);
+        Map<ResourceLocation, GearType> both = new TreeMap<>(t);
+        both.putAll(d);
+        all = java.util.Collections.unmodifiableMap(both);
         parts = Map.copyOf(p);
         quantities = Map.copyOf(q);
         if (!server)
             return;
-        audit(types, parts, quantities).forEach(problem -> Feedback.LOGGER.error("Modular model: {}", problem));
-        Feedback.LOGGER.info("Loaded the new modular model: {} types, {} parts, {} quantities", types.size(), parts.size(), quantities.size());
+        audit(all, parts, quantities).forEach(problem -> Feedback.LOGGER.error("Modular model: {}", problem));
+        io.github.soundgoodizerfan.feedback.modular.attunement.AttunementField.clear();
+        io.github.soundgoodizerfan.feedback.modular.type.ModularMeasures.problems(this).forEach(problem -> Feedback.LOGGER.error("Modular measures: {}", problem));
+        // the tables' check needs the materials, which may load after this
+        var materials = io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials();
+        if (!materials.isEmpty())
+            io.github.soundgoodizerfan.feedback.modular.bench.ModularAssembly.auditGear(this, materials).forEach(problem -> Feedback.LOGGER.error("Modular types: {}", problem));
+        // the Blueprint Table's part list shows this line on hover; a socket without one shows nothing
+        var lang = net.minecraft.locale.Language.getInstance();
+        all.forEach((id, type) -> type.sockets().keySet().forEach(socket -> {
+            if (!lang.has("modular.feedback.role." + socket + ".tip"))
+                Feedback.LOGGER.warn("Modular type {}: socket '{}' has no modular.feedback.role.{}.tip description", id, socket, socket);
+        }));
+        Feedback.LOGGER.info("Loaded the new modular model: {} types, {} dishes, {} parts, {} quantities", types.size(), dishes.size(), parts.size(), quantities.size());
     }
 
     /** Every reference the files make that does not resolve: a word no part answers, a socket hung on nothing, a quantity not declared. */
