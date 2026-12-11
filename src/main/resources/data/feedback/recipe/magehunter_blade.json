@@ -28,10 +28,13 @@
     "count": 1,
     "id": "feedback:blade",
     "components": {
-      "feedback:made_of": {
-        "material": "feedback:magehunter",
-        "stock": "ingot",
-        "cells": 1
+      "feedback:gear_fill": {
+        "part": "feedback:ingot",
+        "materials": {
+          "body": "feedback:magehunter"
+        },
+        "form": "ingot",
+        "count": 1
       }
     }
   },
