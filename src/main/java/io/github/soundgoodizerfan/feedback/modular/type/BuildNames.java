@@ -106,7 +106,8 @@ public final class BuildNames {
             for (GearBuild.Fill p : e.getValue()) {
                 if (!type.sockets().containsKey(name))
                     continue;
-                if (!name.equals(type.wearing()))
+                // the haft of a headed tool is already read by its length above (short, long, pole), not as merely fitted
+                if (!name.equals(type.wearing()) && !(name.equals(HAFT) && facts.containsKey(HAFT)))
                     facts.put(name, FITTED);
                 GearBake.View v = GearBake.View.of(p, data);
                 // An exo helm's view is named by its shape (eyes, visor), as a pulse gun's seat is below.
