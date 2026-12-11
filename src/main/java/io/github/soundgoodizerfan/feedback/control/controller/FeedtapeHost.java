@@ -212,6 +212,10 @@ final class FeedtapeHost implements Host, Publisher.Subscriber {
         if (c == null)
             return; // a lost device answers none
         DataNode node = c.node();
+        if (node instanceof ControllerHost other && (method.equals("get") || method.equals("set"))) {
+            program(other, device.name(), method, args, out);
+            return;
+        }
         switch (method) {
             case "name" -> out.value(device.name());
             case "kind" -> out.value(kindOf(c));
@@ -259,6 +263,23 @@ final class FeedtapeHost implements Host, Publisher.Subscriber {
             }
             default -> read(c, device.name(), method, integer(args, 0), out);
         }
+    }
+
+    /**
+     * A linked controller's top-level variables (spec §12): {@code get(name)} copies one out, {@code set(name, value)} writes one.
+     * Only a controller with a Library Rack opens its variables; one with no program running reads none.
+     */
+    private void program(ControllerHost other, String device, String method, Args args, Out out) {
+        if (other.core().libraryRack() == null)
+            throw new Fault("no_library", device);
+        io.github.soundgoodizerfan.feedback.control.feedtape.Runtime run = other.core().runtime();
+        String name = text(args, 0);
+        if (run == null)
+            return;
+        boolean found = method.equals("get") ? run.readGlobal(name, out)
+                : args.count() > 1 && run.writeGlobal(name, args.num(1), args.tag(1), args.res(1));
+        if (!found && method.equals("set"))
+            throw new Fault("no_variable", device + "." + name);
     }
 
     /** A reading: the last value the publisher took, subscribing on first use. */

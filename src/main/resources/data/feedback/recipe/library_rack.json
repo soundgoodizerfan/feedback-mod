@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "I": {
+      "item": "feedback:wrought_iron_rod"
+    },
+    "W": {
+      "item": "feedback:copper_wire"
+    }
+  },
+  "pattern": [
+    "IWI",
+    "P P",
+    "IWI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "feedback:library_rack"
+  }
+}

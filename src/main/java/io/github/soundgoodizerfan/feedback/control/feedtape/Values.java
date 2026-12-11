@@ -190,6 +190,23 @@ public final class Values {
         }
     }
 
+    /**
+     * Whether a value may cross to another program (a linked controller's {@code get} and {@code set}): plain data only.
+     * A function names code in its own program, a share handle a table in its own memory, and {@code self} its own host.
+     */
+    public static boolean portable(Object v) {
+        if (v instanceof Table t) {
+            for (Object e : t.store.array)
+                if (!portable(e))
+                    return false;
+            for (Object e : t.store.hash.values())
+                if (!portable(e))
+                    return false;
+            return true;
+        }
+        return !(v instanceof Closure || v instanceof Builtin || v instanceof Shared || v instanceof Handle);
+    }
+
     /** What plain {@code =} does to a value: a table copies, everything else is itself. */
     public static Object copyOf(Object v) {
         return v instanceof Table t ? t.copy() : v;

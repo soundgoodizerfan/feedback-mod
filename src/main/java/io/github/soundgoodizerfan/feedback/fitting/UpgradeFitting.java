@@ -21,4 +21,9 @@ public interface UpgradeFitting extends Fitting {
     default ThermalMass addedThermalMass() {
         return new ThermalMass(0f);
     }
+
+    /** Items held in this upgrade (a Library Rack's cards), dropped beside it when it comes off. */
+    default java.util.List<net.minecraft.world.item.ItemStack> heldItems() {
+        return java.util.List.of();
+    }
 }
