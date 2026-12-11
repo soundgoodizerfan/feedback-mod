@@ -38,12 +38,18 @@ public final class ProgramEditor {
     }
 
     private static final int BAR = 18, BUTTON_W = 56;
-    private static final String[] BUTTONS = { "print", "erase", "save_function" };
 
     private final Source src;
     private final GuiSkin skin;
     private final Ui ui = new Ui(Minecraft.getInstance().font);
     private final ProgramTextPane pane = new ProgramTextPane(BAR + 4);
+    /** The node view of the same text (spec §8); a node being edited shows its own text in {@link #fragment}. */
+    private final io.github.soundgoodizerfan.feedback.client.desktop.ProgramNodePane nodes =
+            new io.github.soundgoodizerfan.feedback.client.desktop.ProgramNodePane(BAR + 4);
+    private final ProgramTextPane fragment = new ProgramTextPane(BAR + 4, true);
+    private boolean nodeView;
+    @Nullable
+    private io.github.soundgoodizerfan.feedback.client.desktop.ProgramNodePane.Box editing;
     private int x, y, w, h;
     private Component status = Component.empty();
     private long statusUntil;
@@ -114,39 +120,49 @@ public final class ProgramEditor {
         shown = pane.text();
     }
 
-    private void press(int i) {
-        switch (i) {
-            case 0 -> {
+    private void press(String action) {
+        switch (action) {
+            case "print" -> {
                 if (src.medium().isEmpty())
                     setStatus(Component.translatable("feedback.programmer.no_card"));
                 else if (!readOnly())
                     send(true);
             }
-            case 1 -> PacketDistributor.sendToServer(new ProgrammerActionPayload(src.pos(), ProgrammerActionPayload.ERASE, ""));
-            case 2 -> PacketDistributor.sendToServer(new ProgrammerActionPayload(src.pos(), ProgrammerActionPayload.SAVE_FUNCTION, pane.text()));
+            case "erase" -> PacketDistributor.sendToServer(new ProgrammerActionPayload(src.pos(), ProgrammerActionPayload.ERASE, ""));
+            case "save_function" -> PacketDistributor.sendToServer(new ProgrammerActionPayload(src.pos(), ProgrammerActionPayload.SAVE_FUNCTION, pane.text()));
+            case "nodes", "text" -> nodeView = !nodeView;
+            case "apply" -> {
+                pane.replace(editing.start(), editing.end(), fragment.text());
+                editing = null;
+            }
+            case "cancel" -> editing = null;
             default -> {
             }
         }
     }
 
-    private boolean shows(int i) {
-        return switch (i) {
-            case 0 -> !readOnly();
-            case 1 -> readOnly() && src.medium().is(FTags.SOFT_CARDS);
-            default -> true;
-        };
+    /** The buttons showing now, as action ids (each a {@code gui.feedback.feedtape.} key). */
+    private java.util.List<String> actions() {
+        if (editing != null)
+            return java.util.List.of("apply", "cancel");
+        java.util.List<String> out = new java.util.ArrayList<>();
+        if (!readOnly())
+            out.add("print");
+        if (readOnly() && src.medium().is(FTags.SOFT_CARDS))
+            out.add("erase");
+        out.add("save_function");
+        out.add(nodeView ? "text" : "nodes");
+        return out;
     }
 
     public void render(GuiGraphics g, int mx, int my, float partialTick) {
         ui.begin(g, skin, x, y, w, h);
         ui.plaque(0, 0, w, BAR + 2);
         int bx = 2;
-        for (int i = 0; i < BUTTONS.length; i++) {
-            if (!shows(i))
-                continue;
+        for (String action : actions()) {
             boolean over = mx - x >= bx && mx - x < bx + BUTTON_W && my - y >= 2 && my - y < BAR;
             ui.inset(bx, 2, BUTTON_W, BAR - 2);
-            ui.text(bx + 4, 6, Component.translatable("gui.feedback.feedtape." + BUTTONS[i]), over ? skin.accent() : skin.ink());
+            ui.text(bx + 4, 6, Component.translatable("gui.feedback.feedtape." + action), over ? skin.accent() : skin.ink());
             bx += BUTTON_W + 4;
         }
         Component line = net.minecraft.Util.getMillis() < statusUntil ? status
@@ -157,21 +173,35 @@ public final class ProgramEditor {
             ui.wrapped(4, BAR + 8, w - 8, Component.translatable("gui.feedback.feedtape.empty"), skin.dim());
             return;
         }
-        pane.render(ui, mx - x, my - y);
+        if (editing != null)
+            fragment.render(ui, mx - x, my - y);
+        else if (nodeView) {
+            nodes.load(pane.text());
+            nodes.render(ui, mx - x, my - y, !readOnly());
+        } else
+            pane.render(ui, mx - x, my - y);
     }
 
     public boolean mouseClicked(double mx, double my, int button) {
         double lx = mx - x, ly = my - y;
         if (ly >= 2 && ly < BAR) {
             int bx = 2;
-            for (int i = 0; i < BUTTONS.length; i++) {
-                if (!shows(i))
-                    continue;
+            for (String action : actions()) {
                 if (lx >= bx && lx < bx + BUTTON_W) {
-                    press(i);
+                    press(action);
                     return true;
                 }
                 bx += BUTTON_W + 4;
+            }
+            return true;
+        }
+        if (editing != null)
+            return fragment.mouseClicked(lx, ly);
+        if (nodeView) {
+            var box = readOnly() ? null : nodes.at(lx, ly);
+            if (box != null) {
+                editing = box;
+                fragment.load(pane.text().substring(box.start(), box.end()), false);
             }
             return true;
         }
@@ -179,7 +209,7 @@ public final class ProgramEditor {
     }
 
     public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
-        return false;
+        return nodeView && editing == null && nodes.mouseDragged(dx, dy);
     }
 
     public boolean mouseReleased(double mx, double my, int button) {
@@ -187,6 +217,10 @@ public final class ProgramEditor {
     }
 
     public boolean mouseScrolled(double mx, double my, double wheel) {
+        if (editing != null)
+            return fragment.mouseScrolled(wheel);
+        if (nodeView)
+            return nodes.mouseScrolled(wheel, net.minecraft.client.gui.screens.Screen.hasShiftDown());
         return pane.mouseScrolled(wheel);
     }
 
@@ -196,10 +230,19 @@ public final class ProgramEditor {
     }
 
     public boolean keyPressed(int key, int scan, int modifiers) {
-        return pane.keyPressed(key, scan, modifiers);
+        if (editing != null) {
+            if (key == org.lwjgl.glfw.GLFW.GLFW_KEY_ENTER && (modifiers & org.lwjgl.glfw.GLFW.GLFW_MOD_CONTROL) != 0) {
+                press("apply");
+                return true;
+            }
+            return fragment.keyPressed(key, scan, modifiers);
+        }
+        return !nodeView && pane.keyPressed(key, scan, modifiers);
     }
 
     public boolean charTyped(char c, int modifiers) {
-        return pane.charTyped(c);
+        if (editing != null)
+            return fragment.charTyped(c);
+        return !nodeView && pane.charTyped(c);
     }
 }

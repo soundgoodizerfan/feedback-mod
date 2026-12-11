@@ -40,11 +40,30 @@ public final class ProgramTextPane {
     private List<String> suggestions = List.of();
     private int pick;
     private int areaW, areaH, gutter;
+    /** A fragment editor (one node's text): no compile, no findings, which belong to the whole program. */
+    private final boolean fragment;
 
     /** {@code top}: room left above the text for the host's buttons. */
     public ProgramTextPane(int top) {
+        this(top, false);
+    }
+
+    public ProgramTextPane(int top, boolean fragment) {
         this.top = top;
+        this.fragment = fragment;
         recompile();
+    }
+
+    /** Replaces {@code start..end} of the text (a node edited in the node view); the edit is unsent like typing. */
+    public void replace(int start, int end, String with) {
+        if (readOnly)
+            return;
+        start = Math.max(0, Math.min(text.length(), start));
+        end = Math.max(start, Math.min(text.length(), end));
+        text = text.substring(0, start) + with + text.substring(end);
+        caret = start + with.length();
+        selectAll = false;
+        changed();
     }
 
     public void load(String source, boolean readOnly) {
@@ -74,7 +93,8 @@ public final class ProgramTextPane {
     }
 
     private void recompile() {
-        result = Compiler.compile(text, new Compiler.Limits(ControllerCore.MAX_PROGRAM_SIZE));
+        result = fragment ? Compiler.compile("", Compiler.Limits.NONE)
+                : Compiler.compile(text, new Compiler.Limits(ControllerCore.MAX_PROGRAM_SIZE));
         suggest();
     }
 
@@ -128,7 +148,7 @@ public final class ProgramTextPane {
     }
 
     private int visible() {
-        return Math.max(1, (areaH - top - DIAG_LINES * LINE_H - 8) / LINE_H);
+        return Math.max(1, (areaH - top - (fragment ? 0 : DIAG_LINES * LINE_H) - 8) / LINE_H);
     }
 
     private void keepCaretVisible() {
@@ -175,7 +195,8 @@ public final class ProgramTextPane {
         ui.unclip();
         ui.scrollbar(areaW - 4, top - 2, textH, lines.size(), visible(), scroll);
         drawPopup(ui, skin, lines);
-        drawDiagnostics(ui, skin, top + textH + 2);
+        if (!fragment)
+            drawDiagnostics(ui, skin, top + textH + 2);
     }
 
     private void drawLine(Ui ui, GuiSkin skin, String line, int x, int y) {
