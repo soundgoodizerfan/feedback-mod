@@ -5,8 +5,6 @@ package io.github.soundgoodizerfan.feedback.client.desktop;
 import io.github.soundgoodizerfan.feedback.control.computer.ComputerActionPayload;
 import io.github.soundgoodizerfan.feedback.control.computer.ComputerApps;
 import io.github.soundgoodizerfan.feedback.control.computer.ComputerBays;
-import io.github.soundgoodizerfan.feedback.control.program.ControllerLimits;
-import io.github.soundgoodizerfan.feedback.control.program.ProgramGraph;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiStyle;
@@ -85,16 +83,16 @@ final class DriveWindow extends DesktopWindow {
             ui.wrapped(0, 24, w, Component.translatable("gui.feedback.computer.app_hint"), skin.accent());
             return;
         }
-        ProgramGraph graph = medium.getOrDefault(FDataComponents.PROGRAM_GRAPH, ProgramGraph.EMPTY);
-        if (graph.nodes().isEmpty()) {
+        String text = medium.getOrDefault(FDataComponents.PROGRAM.get(), "");
+        if (text.isEmpty()) {
             ui.text(0, 24, Component.translatable("gui.feedback.computer.blank"), skin.dim());
             return;
         }
-        ui.wrapped(0, 24, w, Component.translatable("gui.feedback.computer.program", graph.nodes().size(), graph.variables().size()), skin.ink());
+        ui.wrapped(0, 24, w, Component.translatable("gui.feedback.computer.program", text.lines().count(), text.length()), skin.ink());
         ui.text(0, 35, Component.translatable(d == RUN ? "gui.feedback.computer.is_running" : "gui.feedback.computer.stored"),
                 d == RUN ? skin.accent() : skin.dim());
         ui.text(0, 47, Component.translatable("gui.feedback.computer.memory_use"), skin.dim());
-        ui.bar(0, 58, w, 5, graph.nodes().size() / (float) Math.max(1, ControllerLimits.MAX.nodes()));
+        ui.bar(0, 58, w, 5, text.length() / (float) io.github.soundgoodizerfan.feedback.control.ControlTuning.FILE_TEXT_MAX);
         if (editing)
             ui.text(0, 66, Component.translatable("gui.feedback.computer.editing"), skin.accent());
     }

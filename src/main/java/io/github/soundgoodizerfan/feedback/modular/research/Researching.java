@@ -314,7 +314,7 @@ public final class Researching {
     public static boolean blankDisk(ItemStack stack) {
         return stack.is(io.github.soundgoodizerfan.feedback.registry.FItems.FLOPPY_DISK.get())
                 && !stack.has(io.github.soundgoodizerfan.feedback.registry.FDataComponents.APP.get())
-                && !stack.has(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM_GRAPH.get());
+                && !stack.has(io.github.soundgoodizerfan.feedback.registry.FDataComponents.PROGRAM.get());
     }
 
     /** Whether the earlier volume a volume builds on is in hand and every volume its plan {@code requires} of other schools (a first volume and an attunement need no earlier one). */

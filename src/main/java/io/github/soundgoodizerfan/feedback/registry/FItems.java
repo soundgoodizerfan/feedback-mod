@@ -106,12 +106,8 @@ public class FItems {
     public static final DeferredItem<BlockItem> COMPUTER = ITEMS.registerSimpleBlockItem(FBlocks.COMPUTER);
 
     /**
-     * Blank until printed by a Programmer. No default {@code PROGRAM_GRAPH} component is set
-     * here -- setting one via {@code Item.Properties#component} would resolve
-     * {@code FDataComponents.PROGRAM_GRAPH.get()} while {@code FItems}'s own static fields are
-     * still initialising, before the data component registry has bound it. Every read site
-     * already uses {@code ItemStack#getOrDefault(..., ProgramGraph.EMPTY)}, so an absent
-     * component reads the same as an explicit empty one.
+     * Blank until printed by a Programmer: no {@code PROGRAM} component. Every read site uses
+     * {@code ItemStack#getOrDefault(..., "")}, so an absent component reads as a blank card.
      */
     public static final DeferredItem<Item> PUNCH_CARD =
             ITEMS.registerItem("punch_card", Item::new, new Item.Properties());

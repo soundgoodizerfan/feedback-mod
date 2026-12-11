@@ -11,10 +11,6 @@ import io.github.soundgoodizerfan.feedback.control.computer.ComputerBlockEntity;
 import io.github.soundgoodizerfan.feedback.control.computer.ComputerMenu;
 import io.github.soundgoodizerfan.feedback.control.computer.ComputerSettings;
 import io.github.soundgoodizerfan.feedback.control.computer.ComputerSettingsPayload;
-import io.github.soundgoodizerfan.feedback.control.program.ControllerLimits;
-import io.github.soundgoodizerfan.feedback.control.program.ProgramGraph;
-import io.github.soundgoodizerfan.feedback.control.program.ProgramNode;
-import io.github.soundgoodizerfan.feedback.control.program.SensorNode;
 import io.github.soundgoodizerfan.feedback.instrument.Quantity;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
@@ -168,8 +164,8 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
     }
 
     @Override
-    public ProgramGraph running() {
-        return menu.volume(RUN).getOrDefault(FDataComponents.PROGRAM_GRAPH, ProgramGraph.EMPTY);
+    public String running() {
+        return menu.volume(RUN).getOrDefault(FDataComponents.PROGRAM.get(), "");
     }
 
     @Override
@@ -230,8 +226,7 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
         desktop.tick();
         notices(computer);
         if (++ticks % 2 == 0) {
-            float[] seen = computer == null ? new float[0] : computer.readings();
-            trace[traceAt] = running().nodes().isEmpty() || seen.length == 0 ? 0f : seen[0];
+            trace[traceAt] = computer == null || computer.attached().isEmpty() ? 0f : computer.attached().get(0).value();
             traceAt = (traceAt + 1) % TRACE;
         }
     }
@@ -448,7 +443,7 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
     private void drawScope(GuiGraphics g, int x, int sy) {
         look.inset(g, x, sy, WIDGET_W, 46);
         Quantity q = firstQuantity();
-        boolean signal = !running().nodes().isEmpty() && q != null;
+        boolean signal = q != null;
         g.drawString(font, Component.translatable("gui.feedback.computer.scope"), x + 4, sy + 3, look.dim(), false);
         int px = x + 2, py = sy + 14, pw = WIDGET_W - 4, ph = 28;
         int grid = fade(look.ink(), 0x28);
@@ -484,12 +479,12 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
     private void drawMemory(GuiGraphics g, int x, int my) {
         look.plaque(g, x, my, WIDGET_W, 54);
         g.drawString(font, Component.translatable("gui.feedback.computer.memory"), x + 4, my + 3, look.dim(), false);
-        int limit = Math.max(1, ControllerLimits.MAX.nodes());
+        int limit = io.github.soundgoodizerfan.feedback.control.ControlTuning.FILE_TEXT_MAX;
         for (int i = 0; i <= RUN; i++) {
             int row = my + 13 + i * 8;
             g.drawString(font, i == RUN ? "R" : String.valueOf((char) ('A' + i)), x + 4, row, look.ink(), false);
-            ProgramGraph graph = menu.volume(i).getOrDefault(FDataComponents.PROGRAM_GRAPH, ProgramGraph.EMPTY);
-            look.bar(g, x + 16, row + 1, WIDGET_W - 22, 5, Math.min(1f, graph.nodes().size() / (float) limit), -1f);
+            String text = menu.volume(i).getOrDefault(FDataComponents.PROGRAM.get(), "");
+            look.bar(g, x + 16, row + 1, WIDGET_W - 22, 5, Math.min(1f, text.length() / (float) limit), -1f);
         }
     }
 
@@ -499,10 +494,8 @@ public class ComputerScreen extends SkinnedScreen<ComputerMenu> implements Compu
     }
 
     private Quantity firstQuantity() {
-        for (ProgramNode node : running().nodes())
-            if (node instanceof SensorNode sensor)
-                return sensor.quantity() == null ? Quantity.FIGURE : sensor.quantity();
-        return null;
+        var computer = menu.getComputer();
+        return computer == null || computer.attached().isEmpty() ? null : computer.attached().get(0).quantity();
     }
 
     /** The panel's tray: a lamp per bay and the running slot, the power lamp, the clock. */

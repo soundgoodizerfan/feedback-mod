@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class ElectricControllerBlockEntity extends ElectricNode implements ControllerHost, io.github.soundgoodizerfan.feedback.control.endernet.Endernet.End {
 
-    private final ControllerCore core = new ControllerCore(this, this::powered, stack -> stack.is(FTags.ELECTRIC_CARDS)).withCircuitSlot(true).builtInCircuit().withEndernet().cardCap(this::vehicleCap);
+    private final ControllerCore core = new ControllerCore(this, this::powered, stack -> stack.is(FTags.ELECTRIC_CARDS)).withCircuitSlot(true).builtInCircuit().withEndernet().sizeCap(this::vehicleCap);
 
     public ElectricControllerBlockEntity(BlockPos pos, BlockState state) {
         this(FBlockEntities.ELECTRIC_CONTROLLER.get(), pos, state);
@@ -67,7 +67,7 @@ public class ElectricControllerBlockEntity extends ElectricNode implements Contr
     }
 
     private int vehicleCap() {
-        return riding() ? core.vehicleCards() : -1;
+        return riding() ? core.vehicleSize() : -1;
     }
 
     // --- endernet: an upgrade makes this an end of a pair -------------------------------------

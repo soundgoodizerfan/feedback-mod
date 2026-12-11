@@ -8,8 +8,6 @@ import java.util.List;
 import io.github.soundgoodizerfan.feedback.client.diagram.DiagramPage;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiStyle;
-import io.github.soundgoodizerfan.feedback.control.program.ProgramNode;
-import io.github.soundgoodizerfan.feedback.control.program.SensorNode;
 import io.github.soundgoodizerfan.feedback.control.computer.ComputerBlockEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;

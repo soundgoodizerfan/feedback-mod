@@ -4,70 +4,102 @@ package io.github.soundgoodizerfan.feedback.client.desktop;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.TreeSet;
 
 import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
-import io.github.soundgoodizerfan.feedback.control.program.ControllerLimits;
-import io.github.soundgoodizerfan.feedback.control.program.text.Diag;
-import io.github.soundgoodizerfan.feedback.control.program.text.TextCompiler;
-import io.github.soundgoodizerfan.feedback.control.program.text.TextCompletion;
-import io.github.soundgoodizerfan.feedback.control.program.text.TextLexer;
-import io.github.soundgoodizerfan.feedback.control.program.text.TextParser;
+import io.github.soundgoodizerfan.feedback.control.controller.ControllerCore;
+import io.github.soundgoodizerfan.feedback.control.feedtape.Compiler;
+import io.github.soundgoodizerfan.feedback.control.feedtape.Diag;
+import io.github.soundgoodizerfan.feedback.control.feedtape.Lexer;
+import io.github.soundgoodizerfan.feedback.control.feedtape.Lib;
+import io.github.soundgoodizerfan.feedback.control.feedtape.Program;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.network.chat.Component;
 
 /**
- * The text view of a program, inside the Computer's Editor window: a small code editor (lines with numbers, a caret, keyword colouring, the
- * compiler's findings underlined and listed below, grammar-driven completion at the caret). It compiles on every edit with
- * {@link TextCompiler}; it never changes the program itself, the window applies a text that compiled. Nothing here names an item or a block.
+ * A Feedtape program as text: a small code editor (lines with numbers, a caret, keyword colouring, the compiler's findings
+ * underlined and listed below, completion at the caret). It compiles on every edit ({@code control/feedtape}); the screen holding
+ * it decides what to do with the text. The Programmer's screen and the Computer's Editor window both host one.
  *
- * <p>Keys: arrows, Home, End, Page Up and Down move; Enter, Backspace, Delete edit; Tab takes the highlighted completion (or inserts two
- * spaces); Ctrl+Space opens completion; Ctrl+A selects all, and Ctrl+C, Ctrl+X and Ctrl+V copy, cut and paste it or the clipboard.
+ * <p>Keys: arrows, Home, End, Page Up and Down move; Enter, Backspace, Delete edit; Tab takes the highlighted completion (or inserts
+ * two spaces); Ctrl+Space opens completion; Ctrl+A selects all, and Ctrl+C, Ctrl+X and Ctrl+V copy, cut and paste it or the clipboard.
  */
-final class ProgramTextPane {
+public final class ProgramTextPane {
 
-    private static final int LINE_H = 10, DIAG_LINES = 5, TOP = 24, MAX_ITEMS = 6, MAX_CHARS = 20000;
+    private static final int LINE_H = 10, DIAG_LINES = 4, MAX_ITEMS = 6;
 
     private final Font font = Minecraft.getInstance().font;
+    private final int top;
     private String text = "", loaded = "";
     private int caret, scroll, wantCol = -1;
-    private boolean selectAll, forced;
-    private TextCompiler.Result result;
-    private TextCompletion.Suggestions suggestions = new TextCompletion.Suggestions(0, "", List.of());
+    private boolean selectAll, forced, readOnly;
+    private Program result;
+    private int from;
+    private List<String> suggestions = List.of();
     private int pick;
     private int areaW, areaH, gutter;
 
-    void load(String printed) {
-        text = loaded = printed;
+    /** {@code top}: room left above the text for the host's buttons. */
+    public ProgramTextPane(int top) {
+        this.top = top;
+        recompile();
+    }
+
+    public void load(String source, boolean readOnly) {
+        text = loaded = source;
+        this.readOnly = readOnly;
         caret = Math.min(caret, text.length());
         scroll = 0;
         selectAll = false;
         recompile();
     }
 
-    String text() {
+    public String text() {
         return text;
     }
 
-    boolean dirty() {
+    public boolean dirty() {
         return !text.equals(loaded);
     }
 
-    TextCompiler.Result result() {
+    /** The text as it stands has been sent: it is the clean copy now. */
+    public void saved() {
+        loaded = text;
+    }
+
+    public Program result() {
         return result;
     }
 
     private void recompile() {
-        result = TextCompiler.compile(text, ControllerLimits.MAX);
+        result = Compiler.compile(text, new Compiler.Limits(ControllerCore.MAX_PROGRAM_SIZE));
         suggest();
     }
 
+    /** Words that complete the one at the caret: keywords, library functions and names already in the program. */
     private void suggest() {
-        suggestions = TextCompletion.at(text, caret);
         pick = 0;
-        if (suggestions.prefix().isEmpty() && !forced)
-            suggestions = new TextCompletion.Suggestions(suggestions.from(), "", List.of());
+        int start = caret;
+        while (start > 0 && (Character.isLetterOrDigit(text.charAt(start - 1)) || text.charAt(start - 1) == '_'))
+            start--;
+        from = start;
+        String prefix = text.substring(start, caret);
+        if (prefix.isEmpty() && !forced) {
+            suggestions = List.of();
+            return;
+        }
+        TreeSet<String> words = new TreeSet<>(Lexer.keywords());
+        words.addAll(Lib.names());
+        for (Lexer.Token t : Lexer.lex(text))
+            if (t.kind() == Lexer.Kind.IDENT && t.end() != caret)
+                words.add(t.text());
+        List<String> out = new ArrayList<>();
+        for (String w : words)
+            if (w.startsWith(prefix) && !w.equals(prefix))
+                out.add(w);
+        suggestions = out;
     }
 
     // --- geometry ---------------------------------------------------------------------------
@@ -96,7 +128,7 @@ final class ProgramTextPane {
     }
 
     private int visible() {
-        return Math.max(1, (areaH - TOP - DIAG_LINES * LINE_H - 8) / LINE_H);
+        return Math.max(1, (areaH - top - DIAG_LINES * LINE_H - 8) / LINE_H);
     }
 
     private void keepCaretVisible() {
@@ -109,60 +141,55 @@ final class ProgramTextPane {
 
     // --- rendering --------------------------------------------------------------------------
 
-    void render(Ui ui, int mx, int my) {
+    public void render(Ui ui, int mx, int my) {
         GuiSkin skin = ui.skin();
         areaW = ui.w();
         areaH = ui.h();
         gutter = font.width("000") + 6;
         int textH = visible() * LINE_H + 4;
-        ui.inset(0, TOP - 2, areaW, textH);
+        ui.inset(0, top - 2, areaW, textH);
         List<String> lines = lines();
-        ui.clip(1, TOP - 1, areaW - 2, textH - 2);
+        ui.clip(1, top - 1, areaW - 2, textH - 2);
         for (int i = 0; i < visible() && scroll + i < lines.size(); i++) {
-            int n = scroll + i, y = TOP + i * LINE_H;
+            int n = scroll + i, y = top + i * LINE_H;
+            String line = lines.get(n);
             ui.text(2, y, String.valueOf(n + 1), skin.dim());
-            drawLine(ui, skin, lines.get(n), gutter, y);
-            for (Diag d : result.diags())
-                if (d.line() == n + 1 && d.line() > 0 && (d.col() > 1 || d.severity() == Diag.Severity.ERROR || d.severity() == Diag.Severity.WARN)) {
-                    int x0 = gutter + font.width(lines.get(n).substring(0, Math.min(lines.get(n).length(), d.col() - 1)));
-                    int x1 = gutter + font.width(lines.get(n).substring(0, Math.min(lines.get(n).length(), d.col() - 1 + d.length())));
-                    ui.fill(x0, y + LINE_H - 2, Math.max(3, x1 - x0), 1, color(skin, d));
+            drawLine(ui, skin, line, gutter, y);
+            for (Diag d : result.diags)
+                if (d.line() == n + 1) {
+                    int c0 = Math.min(line.length(), Math.max(0, d.col() - 1));
+                    int c1 = Math.min(line.length(), c0 + d.length());
+                    int x0 = gutter + font.width(line.substring(0, c0));
+                    int x1 = gutter + font.width(line.substring(0, c1));
+                    ui.fill(x0, y + LINE_H - 2, Math.max(3, x1 - x0), 1, d.error() ? skin.warn() : skin.accent());
                 }
         }
         if (selectAll)
-            ui.fill(gutter, TOP, areaW - gutter - 2, Math.min(lines.size() - scroll, visible()) * LINE_H, 0x40FFFFFF);
+            ui.fill(gutter, top, areaW - gutter - 2, Math.min(lines.size() - scroll, visible()) * LINE_H, 0x40FFFFFF);
         int cl = lineOf(caret) - scroll;
-        if (cl >= 0 && cl < visible() && (System.currentTimeMillis() / 500) % 2 == 0) {
+        if (!readOnly && cl >= 0 && cl < visible() && (System.currentTimeMillis() / 500) % 2 == 0) {
             String line = lines.get(lineOf(caret));
             int col = caret - lineStart(lineOf(caret));
-            ui.fill(gutter + font.width(line.substring(0, Math.min(col, line.length()))), TOP + cl * LINE_H, 1, LINE_H - 1, skin.accent());
+            ui.fill(gutter + font.width(line.substring(0, Math.min(col, line.length()))), top + cl * LINE_H, 1, LINE_H - 1, skin.accent());
         }
         ui.unclip();
-        ui.scrollbar(areaW - 4, TOP - 2, textH, lines.size(), visible(), scroll);
+        ui.scrollbar(areaW - 4, top - 2, textH, lines.size(), visible(), scroll);
         drawPopup(ui, skin, lines);
-        drawDiagnostics(ui, skin, TOP + textH + 2);
-    }
-
-    private static int color(GuiSkin skin, Diag d) {
-        return switch (d.severity()) {
-            case ERROR -> skin.warn();
-            case PRINT -> skin.dim();
-            case WARN -> skin.accent();
-        };
+        drawDiagnostics(ui, skin, top + textH + 2);
     }
 
     private void drawLine(Ui ui, GuiSkin skin, String line, int x, int y) {
         int comment = commentAt(line);
         String code = comment >= 0 ? line.substring(0, comment) : line;
-        int drawn = 0;
-        for (TextLexer.Token t : TextLexer.lex(code)) {
-            if (t.kind() == TextLexer.Kind.NEWLINE || t.kind() == TextLexer.Kind.EOF)
+        for (Lexer.Token t : Lexer.lex(code)) {
+            if (t.kind() == Lexer.Kind.EOF)
                 continue;
-            int tx = x + font.width(code.substring(0, t.start()));
-            int c = t.kind() == TextLexer.Kind.IDENT && TextParser.isKeyword(t.text()) ? skin.accent()
-                    : t.kind() == TextLexer.Kind.BAD ? skin.warn() : skin.ink();
-            ui.text(tx, y, code.substring(t.start(), t.end()), c);
-            drawn = t.end();
+            int start = Math.min(code.length(), t.start()), end = Math.min(code.length(), t.end());
+            int tx = x + font.width(code.substring(0, start));
+            int c = t.kind() == Lexer.Kind.IDENT && Lexer.keyword(t.text()) ? skin.accent()
+                    : t.kind() == Lexer.Kind.BAD ? skin.warn()
+                    : t.kind() == Lexer.Kind.STRING || t.kind() == Lexer.Kind.NUMBER ? skin.accent() : skin.ink();
+            ui.text(tx, y, code.substring(start, end), c);
         }
         if (comment >= 0)
             ui.text(x + font.width(code), y, line.substring(comment), skin.dim());
@@ -170,52 +197,51 @@ final class ProgramTextPane {
 
     private static int commentAt(String line) {
         boolean quoted = false;
-        for (int i = 0; i + 1 < line.length(); i++) {
+        for (int i = 0; i < line.length(); i++) {
             char c = line.charAt(i);
             if (c == '"')
                 quoted = !quoted;
-            else if (!quoted && c == '-' && line.charAt(i + 1) == '-')
+            else if (!quoted && c == '#')
                 return i;
         }
         return -1;
     }
 
     private void drawPopup(Ui ui, GuiSkin skin, List<String> lines) {
-        if (suggestions.items().isEmpty())
+        if (suggestions.isEmpty() || readOnly)
             return;
         int cl = lineOf(caret) - scroll;
         if (cl < 0 || cl >= visible())
             return;
         String line = lines.get(lineOf(caret));
-        int from = Math.min(line.length(), suggestions.from() - lineStart(lineOf(caret)));
-        int x = gutter + font.width(line.substring(0, Math.max(0, from)));
-        int n = Math.min(MAX_ITEMS, suggestions.items().size()), w = 8;
-        for (String s : suggestions.items())
+        int at = Math.min(line.length(), from - lineStart(lineOf(caret)));
+        int x = gutter + font.width(line.substring(0, Math.max(0, at)));
+        int n = Math.min(MAX_ITEMS, suggestions.size()), w = 8;
+        for (String s : suggestions)
             w = Math.max(w, font.width(s) + 8);
-        int y = TOP + (cl + 1) * LINE_H + 1;
+        int y = top + (cl + 1) * LINE_H + 1;
         ui.plaque(x, y, w, n * LINE_H + 4);
-        int first = Math.max(0, Math.min(pick - MAX_ITEMS + 1, suggestions.items().size() - n));
+        int first = Math.max(0, Math.min(pick - MAX_ITEMS + 1, suggestions.size() - n));
         for (int i = 0; i < n; i++) {
             boolean on = first + i == pick;
             if (on)
                 ui.fill(x + 2, y + 2 + i * LINE_H, w - 4, LINE_H, skin.accent() & 0xFFFFFF | 0x50000000);
-            ui.text(x + 4, y + 2 + i * LINE_H + 1, suggestions.items().get(first + i), on ? skin.accent() : skin.ink());
+            ui.text(x + 4, y + 2 + i * LINE_H + 1, suggestions.get(first + i), on ? skin.accent() : skin.ink());
         }
     }
 
     private void drawDiagnostics(Ui ui, GuiSkin skin, int y) {
-        List<Diag> shown = new ArrayList<>(result.diags());
-        shown.sort(java.util.Comparator.comparingInt((Diag d) -> d.severity().ordinal()).thenComparingInt(Diag::line));
+        List<Diag> shown = new ArrayList<>(result.diags);
+        shown.sort(java.util.Comparator.comparing((Diag d) -> !d.error()).thenComparingInt(Diag::line));
         if (shown.isEmpty()) {
-            ui.text(2, y + 1, Component.translatable("gui.feedback.computer.text_ok", result.graph() == null ? 0 : result.graph().nodes().size()), skin.accent());
+            ui.text(2, y + 1, Component.translatable("gui.feedback.feedtape.ok", result.size, ControllerCore.MAX_PROGRAM_SIZE), skin.accent());
             return;
         }
         int more = Math.max(0, shown.size() - DIAG_LINES);
         for (int i = 0; i < Math.min(shown.size(), DIAG_LINES); i++) {
             Diag d = shown.get(i);
-            String msg = (d.arg() == null ? Component.translatable(d.key()) : Component.translatable(d.key(), d.arg())).getString();
-            String prefix = d.line() + ":" + d.col() + " ";
-            ui.clipped(2, y + i * LINE_H, areaW - 6, prefix + msg, color(skin, d));
+            String msg = Component.translatable(d.langKey(), d.arg()).getString();
+            ui.clipped(2, y + i * LINE_H, areaW - 6, d.line() + ":" + d.col() + " " + msg, d.error() ? skin.warn() : skin.accent());
         }
         if (more > 0)
             ui.text(areaW - 40, y + (DIAG_LINES - 1) * LINE_H, "+" + more, skin.dim());
@@ -224,12 +250,14 @@ final class ProgramTextPane {
     // --- input ------------------------------------------------------------------------------
 
     private void insert(String s) {
+        if (readOnly)
+            return;
         if (selectAll) {
             text = "";
             caret = 0;
             selectAll = false;
         }
-        if (text.length() + s.length() > MAX_CHARS)
+        if (text.length() + s.length() > io.github.soundgoodizerfan.feedback.control.ControlTuning.FILE_TEXT_MAX)
             return;
         text = text.substring(0, caret) + s + text.substring(caret);
         caret += s.length();
@@ -250,20 +278,15 @@ final class ProgramTextPane {
     }
 
     private void accept() {
-        String item = suggestions.items().get(pick);
-        text = text.substring(0, suggestions.from()) + item + text.substring(caret);
-        caret = suggestions.from() + item.length();
-        // a call is completed up to its bracket: the caret goes inside it
-        if (java.util.List.of("sensor", "read", "delay", "min", "max", "actuate", "write").contains(item) && !text.startsWith("(", caret)) {
-            text = text.substring(0, caret) + "()" + text.substring(caret);
-            caret++;
-        }
+        String item = suggestions.get(pick);
+        text = text.substring(0, from) + item + text.substring(caret);
+        caret = from + item.length();
         changed();
     }
 
-    boolean keyPressed(int key, int scan, int mods) {
+    public boolean keyPressed(int key, int scan, int mods) {
         boolean ctrl = (mods & 2) != 0;
-        boolean popup = !suggestions.items().isEmpty();
+        boolean popup = !suggestions.isEmpty() && !readOnly;
         if (ctrl && key == 32) {
             forced = true;
             suggest();
@@ -275,7 +298,7 @@ final class ProgramTextPane {
         }
         if (ctrl && (key == 67 || key == 88)) {
             Minecraft.getInstance().keyboardHandler.setClipboard(text);
-            if (key == 88) {
+            if (key == 88 && !readOnly) {
                 text = "";
                 caret = 0;
                 changed();
@@ -283,14 +306,14 @@ final class ProgramTextPane {
             return true;
         }
         if (ctrl && key == 86) {
-            insert(Minecraft.getInstance().keyboardHandler.getClipboard().replace("\r", ""));
+            insert(Minecraft.getInstance().keyboardHandler.getClipboard().replace("\r", "").replace("\t", "  "));
             return true;
         }
         switch (key) {
             case 256 -> {
                 if (popup) {
                     forced = false;
-                    suggestions = new TextCompletion.Suggestions(0, "", List.of());
+                    suggestions = List.of();
                     return true;
                 }
                 return false;
@@ -299,7 +322,7 @@ final class ProgramTextPane {
                 if (popup)
                     accept();
                 else
-                    insert("\n");
+                    insert("\n" + indentOf(lineOf(caret)));
                 return true;
             }
             case 258 -> {
@@ -310,6 +333,8 @@ final class ProgramTextPane {
                 return true;
             }
             case 259 -> {
+                if (readOnly)
+                    return true;
                 if (selectAll) {
                     text = "";
                     caret = 0;
@@ -322,7 +347,7 @@ final class ProgramTextPane {
                 return true;
             }
             case 261 -> {
-                if (caret < text.length()) {
+                if (!readOnly && caret < text.length()) {
                     text = text.substring(0, caret) + text.substring(caret + 1);
                     changed();
                 }
@@ -342,7 +367,7 @@ final class ProgramTextPane {
             }
             case 264, 265 -> {
                 if (popup) {
-                    int n = suggestions.items().size();
+                    int n = suggestions.size();
                     pick = (pick + (key == 264 ? 1 : n - 1)) % n;
                     return true;
                 }
@@ -372,30 +397,38 @@ final class ProgramTextPane {
         }
     }
 
+    /** The leading spaces of a line: Enter keeps the indent. */
+    private String indentOf(int line) {
+        String s = lines().get(line);
+        int i = 0;
+        while (i < s.length() && s.charAt(i) == ' ')
+            i++;
+        return s.substring(0, i);
+    }
+
     private void moveLine(int by) {
         int line = lineOf(caret);
         int col = wantCol >= 0 ? wantCol : caret - lineStart(line);
         wantCol = col;
         int to = Math.max(0, Math.min(lines().size() - 1, line + by));
-        int start = lineStart(to);
-        int len = lines().get(to).length();
-        caret = start + Math.min(col, len);
+        caret = lineStart(to) + Math.min(col, lines().get(to).length());
         selectAll = false;
         keepCaretVisible();
         suggest();
     }
 
-    boolean charTyped(char c) {
+    public boolean charTyped(char c) {
         if (c < 32 || c == 127)
             return false;
         insert(String.valueOf(c));
         return true;
     }
 
-    boolean mouseClicked(double lx, double ly) {
-        if (ly < TOP - 2 || ly > TOP + visible() * LINE_H)
+    /** {@code lx, ly} in the pane's own coordinates. */
+    public boolean mouseClicked(double lx, double ly) {
+        if (ly < top - 2 || ly > top + visible() * LINE_H)
             return false;
-        int line = Math.max(0, Math.min(lines().size() - 1, scroll + (int) ((ly - TOP) / LINE_H)));
+        int line = Math.max(0, Math.min(lines().size() - 1, scroll + (int) ((ly - top) / LINE_H)));
         String s = lines().get(line);
         int col = 0;
         while (col < s.length() && gutter + font.width(s.substring(0, col + 1)) <= lx + 2)
@@ -406,7 +439,7 @@ final class ProgramTextPane {
         return true;
     }
 
-    boolean mouseScrolled(double wheel) {
+    public boolean mouseScrolled(double wheel) {
         scroll = Math.max(0, Math.min(Math.max(0, lines().size() - visible()), scroll - (int) Math.signum(wheel) * 3));
         return true;
     }

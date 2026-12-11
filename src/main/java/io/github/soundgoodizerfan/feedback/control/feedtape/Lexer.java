@@ -34,6 +34,16 @@ public final class Lexer {
             "function", "return", "break", "continue", "when", "match", "case", "const", "global", "and", "or", "not",
             "true", "false", "none");
 
+    /** Whether a word is a keyword; the editor colours them. */
+    public static boolean keyword(String word) {
+        return KEYWORDS.contains(word);
+    }
+
+    /** Every keyword, for the editor's completion. */
+    public static java.util.Set<String> keywords() {
+        return KEYWORDS;
+    }
+
     private static final String[] SYMS = { "//", "..", "==", "!=", "<=", ">=", "+=", "-=", "*=", "??", "+", "-", "*",
             "/", "%", "^", "<", ">", "=", "(", ")", "{", "}", "[", "]", ",", ".", ":", ";" };
 

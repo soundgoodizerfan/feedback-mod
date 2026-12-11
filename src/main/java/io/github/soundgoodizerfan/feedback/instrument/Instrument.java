@@ -51,6 +51,18 @@ public interface Instrument {
         return 0f;
     }
 
+    /**
+     * How often, in ticks, this device publishes a fresh reading of that quantity to a program watching it (Feedtape): electrical
+     * figures settle fast, a temperature through a thermowell slowly. A device may answer for itself.
+     */
+    default int publishTicks(Quantity quantity) {
+        return switch (quantity) {
+            case CURRENT, BAND, STATE, CONTROL -> io.github.soundgoodizerfan.feedback.control.ControlTuning.PUBLISH_TICKS_FAST;
+            case TEMPERATURE -> io.github.soundgoodizerfan.feedback.control.ControlTuning.PUBLISH_TICKS_SLOW;
+            default -> io.github.soundgoodizerfan.feedback.control.ControlTuning.PUBLISH_TICKS;
+        };
+    }
+
     /** What this device shows for a true figure: quantised to the step. */
     default float shown(Quantity quantity, float truth) {
         return Instruments.quantise(truth, resolution(quantity));

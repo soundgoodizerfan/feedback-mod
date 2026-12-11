@@ -359,6 +359,9 @@ public class Feedback {
                 .playToServer(io.github.soundgoodizerfan.feedback.control.computer.ComputerActionPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.control.computer.ComputerActionPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.control.computer.ComputerActionPayload::handle)
+                .playToServer(io.github.soundgoodizerfan.feedback.control.computer.LinkRenamePayload.TYPE,
+                        io.github.soundgoodizerfan.feedback.control.computer.LinkRenamePayload.STREAM_CODEC,
+                        io.github.soundgoodizerfan.feedback.control.computer.LinkRenamePayload::handle)
                 .playToServer(io.github.soundgoodizerfan.feedback.control.computer.ComputerSettingsPayload.TYPE,
                         io.github.soundgoodizerfan.feedback.control.computer.ComputerSettingsPayload.STREAM_CODEC,
                         io.github.soundgoodizerfan.feedback.control.computer.ComputerSettingsPayload::handle)

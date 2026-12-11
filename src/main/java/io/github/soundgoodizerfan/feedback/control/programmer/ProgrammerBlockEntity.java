@@ -3,35 +3,13 @@
 package io.github.soundgoodizerfan.feedback.control.programmer;
 
 import io.github.soundgoodizerfan.feedback.registry.FTags;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Set;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Optional;
 
-import io.github.soundgoodizerfan.feedback.control.Analog;
-import io.github.soundgoodizerfan.feedback.control.ChannelSource;
-import io.github.soundgoodizerfan.feedback.control.Switchable;
-import io.github.soundgoodizerfan.feedback.control.data.DataLinkManager;
-import io.github.soundgoodizerfan.feedback.control.data.DataNode;
-import io.github.soundgoodizerfan.feedback.control.data.DataNodeRef;
-import io.github.soundgoodizerfan.feedback.control.program.ActuatorNode;
-import io.github.soundgoodizerfan.feedback.control.program.ControllerLimits;
-import io.github.soundgoodizerfan.feedback.control.program.ProgramGraph;
-import io.github.soundgoodizerfan.feedback.control.program.ProgramNode;
-import io.github.soundgoodizerfan.feedback.control.program.SensorNode;
-import io.github.soundgoodizerfan.feedback.fitting.SensorFitting;
-import io.github.soundgoodizerfan.feedback.instrument.Quantity;
 import io.github.soundgoodizerfan.feedback.registry.FBlockEntities;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.NbtOps;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -39,41 +17,30 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.Container;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Where a Punch Card's {@link ProgramGraph} is authored. Holds the card being worked on plus a
- * separate {@link #working} graph -- printing is the one moment they become the same thing.
+ * Where a medium's Feedtape program is written. Holds the medium being worked on plus a separate {@link #working} text; printing
+ * is the one moment they become the same thing.
  * <p>
- * A printed card (its own {@code PROGRAM_GRAPH} component non-empty) refuses every further
- * commit: spec §4's hard-rewrite tier is enforced here, not by the item. Edits and prints are
- * checked against {@link ControllerLimits#MAX}, a Controller with every upgrade fitted: the
- * Programmer cannot know which Controller the card will end up in, so the Controller refuses a
- * card its own fitted upgrades cannot run.
+ * A printed medium (its {@code PROGRAM} component set) refuses every further commit: the hard-rewrite tier is enforced here, not by
+ * the item; a soft medium can be erased first. A program with errors may still be printed (Feedtape spec §12: the host refuses to
+ * run it and shows the first error); one larger than a fully racked Controller holds may not. The Programmer cannot know which
+ * host the medium will end up in, so the host refuses one too big for its own Card Racks.
  */
 public class ProgrammerBlockEntity extends BlockEntity implements Container, MenuProvider {
 
     private static final String CARD = "Card";
     private static final String WORKING = "Working";
-    private static final String POSITIONS = "Positions";
 
     private ItemStack card = ItemStack.EMPTY;
-    private ProgramGraph working = ProgramGraph.EMPTY;
-
-    /**
-     * Where each card sits on the {@code ProgrammerScreen} canvas -- cosmetic only, never part
-     * of {@link ProgramGraph} (a printed card carries no layout, only wiring). Keyed by node id,
-     * same lifetime as {@link #working}.
-     */
-    private final Map<Integer, NodePos> positions = new HashMap<>();
+    private String working = "";
 
     public ProgrammerBlockEntity(BlockPos pos, BlockState state) {
         super(FBlockEntities.PROGRAMMER.get(), pos, state);
@@ -107,51 +74,30 @@ public class ProgrammerBlockEntity extends BlockEntity implements Container, Men
         loadAdditional(tag, registries);
     }
 
-    /** Forgets the working copy and its layout: the next medium opened here starts from what it holds. */
+    /** Forgets the working copy: the next medium opened here starts from what it holds. */
     public void resetWorking() {
-        working = ProgramGraph.EMPTY;
-        positions.clear();
+        working = "";
     }
 
     public boolean isPrinted() {
-        return !card.getOrDefault(FDataComponents.PROGRAM_GRAPH, ProgramGraph.EMPTY).nodes().isEmpty();
+        return card.has(FDataComponents.PROGRAM.get());
     }
 
-    public Map<Integer, NodePos> getPositions() {
-        return Collections.unmodifiableMap(positions);
+    /** What a screen should show: the printed program if there is one, else the working copy. */
+    public String getDisplayedSource() {
+        return card.getOrDefault(FDataComponents.PROGRAM.get(), working);
     }
 
-    /** What a screen should draw: the printed graph if there is one, else the working copy. */
-    public ProgramGraph getDisplayedGraph() {
-        ProgramGraph printed = card.getOrDefault(FDataComponents.PROGRAM_GRAPH, ProgramGraph.EMPTY);
-        return printed.nodes().isEmpty() ? working : printed;
-    }
-
-    /**
-     * Replaces the working copy with what a {@code ProgrammerScreen} edited locally, then prints
-     * if asked. The client is not trusted: {@link ProgramGraph#findEditError} refuses a graph whose
-     * wiring could never have been drawn. A card names a signal, a kind and a color, never a block, so
-     * a made-up one only ever matches nothing. Last commit wins if two players edit the same Programmer at once.
-     */
-    public void commit(ProgramGraph graph, Map<Integer, NodePos> newPositions, boolean print, Player player) {
+    /** Replaces the working copy with what a Programmer screen edited, then prints if asked. Last commit wins if two players edit at once. */
+    public void commit(String source, boolean print, Player player) {
         if (level == null || level.isClientSide || !stillValid(player))
             return;
         if (isPrinted()) {
             io.github.soundgoodizerfan.feedback.net.AimPayloads.screen(player, Component.translatable("feedback.programmer.already_printed"));
             return;
         }
-        Optional<String> error = graph.findEditError(ControllerLimits.MAX);
-        if (error.isPresent()) {
-            io.github.soundgoodizerfan.feedback.net.AimPayloads.screen(player, Component.translatable("feedback.programmer.error." + error.get()));
-            return;
-        }
-
-        working = graph;
-        positions.clear();
-        newPositions.forEach((id, pos) -> {
-            if (working.find(id).isPresent())
-                positions.put(id, pos);
-        });
+        working = source.length() > io.github.soundgoodizerfan.feedback.control.ControlTuning.FILE_TEXT_MAX
+                ? source.substring(0, io.github.soundgoodizerfan.feedback.control.ControlTuning.FILE_TEXT_MAX) : source;
         if (print)
             print(player);
         sync();
@@ -168,12 +114,11 @@ public class ProgrammerBlockEntity extends BlockEntity implements Container, Men
             io.github.soundgoodizerfan.feedback.net.AimPayloads.screen(player, Component.translatable("feedback.programmer.already_printed"));
             return;
         }
-        ProgramGraph printed = card.getOrDefault(FDataComponents.PROGRAM_GRAPH, ProgramGraph.EMPTY);
-        if (printed.nodes().isEmpty())
+        String printed = card.get(FDataComponents.PROGRAM.get());
+        if (printed == null)
             return;
         working = printed;
-        positions.clear();
-        card.remove(FDataComponents.PROGRAM_GRAPH);
+        card.remove(FDataComponents.PROGRAM.get());
         card.remove(net.minecraft.core.component.DataComponents.MAX_STACK_SIZE);
         setChanged();
         level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
@@ -188,12 +133,17 @@ public class ProgrammerBlockEntity extends BlockEntity implements Container, Men
             io.github.soundgoodizerfan.feedback.net.AimPayloads.screen(player, Component.translatable("feedback.programmer.no_card"));
             return;
         }
-        Optional<String> error = working.findError(ControllerLimits.ofMedium(card));
-        if (error.isPresent()) {
-            io.github.soundgoodizerfan.feedback.net.AimPayloads.screen(player, Component.translatable("feedback.programmer.error." + error.get()));
+        if (working.isBlank()) {
+            io.github.soundgoodizerfan.feedback.net.AimPayloads.screen(player, Component.translatable("feedback.programmer.error.empty"));
             return;
         }
-        card.set(FDataComponents.PROGRAM_GRAPH, working);
+        var program = io.github.soundgoodizerfan.feedback.control.feedtape.Compiler.compile(working,
+                new io.github.soundgoodizerfan.feedback.control.feedtape.Compiler.Limits(io.github.soundgoodizerfan.feedback.control.controller.ControllerCore.MAX_PROGRAM_SIZE));
+        if (program.size > io.github.soundgoodizerfan.feedback.control.controller.ControllerCore.MAX_PROGRAM_SIZE) {
+            io.github.soundgoodizerfan.feedback.net.AimPayloads.screen(player, Component.translatable("feedback.programmer.error.program_too_big_any"));
+            return;
+        }
+        card.set(FDataComponents.PROGRAM.get(), working);
         // Blank cards stack; a card holding a program is one of a kind (author, 2026-10-11).
         card.set(net.minecraft.core.component.DataComponents.MAX_STACK_SIZE, 1);
         io.github.soundgoodizerfan.feedback.net.AimPayloads.screen(player, Component.translatable("feedback.programmer.printed"));
@@ -282,7 +232,7 @@ public class ProgrammerBlockEntity extends BlockEntity implements Container, Men
 
     // --- client sync ------------------------------------------------------------------------
 
-    /** Also called from {@link ProgrammerBlock} right before opening the menu -- the screen reads {@link #working}/{@link #positions} straight off this block entity, not through a synced menu slot, so the opening player needs a fresh push rather than relying on whatever sync happened to fire during the last edit. */
+    /** Also called from {@link ProgrammerBlock} right before opening the menu -- the screen reads {@link #working} straight off this block entity, not through a synced menu slot, so the opening player needs a fresh push rather than relying on whatever sync happened to fire during the last edit. */
     public void sync() {
         setChanged();
         if (level != null && !level.isClientSide)
@@ -307,17 +257,7 @@ public class ProgrammerBlockEntity extends BlockEntity implements Container, Men
         super.saveAdditional(tag, registries);
         if (!card.isEmpty())
             tag.put(CARD, card.save(registries, new CompoundTag()));
-        tag.put(WORKING, ProgramGraph.CODEC.encodeStart(NbtOps.INSTANCE, working).getOrThrow());
-
-        ListTag positionList = new ListTag();
-        positions.forEach((id, pos) -> {
-            CompoundTag entry = new CompoundTag();
-            entry.putInt("Id", id);
-            entry.putInt("X", pos.x());
-            entry.putInt("Y", pos.y());
-            positionList.add(entry);
-        });
-        tag.put(POSITIONS, positionList);
+        tag.putString(WORKING, working);
     }
 
     @Override
@@ -326,14 +266,6 @@ public class ProgrammerBlockEntity extends BlockEntity implements Container, Men
         card = tag.contains(CARD)
                 ? ItemStack.parse(registries, tag.getCompound(CARD)).orElse(ItemStack.EMPTY)
                 : ItemStack.EMPTY;
-        working = tag.contains(WORKING)
-                ? ProgramGraph.CODEC.parse(NbtOps.INSTANCE, tag.get(WORKING)).result().orElse(ProgramGraph.EMPTY)
-                : ProgramGraph.EMPTY;
-
-        positions.clear();
-        for (Tag entry : tag.getList(POSITIONS, Tag.TAG_COMPOUND)) {
-            CompoundTag c = (CompoundTag) entry;
-            positions.put(c.getInt("Id"), new NodePos(c.getInt("X"), c.getInt("Y")));
-        }
+        working = tag.getString(WORKING);
     }
 }

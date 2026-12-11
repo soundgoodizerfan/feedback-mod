@@ -2,10 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.control.programmer;
 
-import java.util.Map;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
-import io.github.soundgoodizerfan.feedback.control.program.ProgramGraph;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -14,21 +12,17 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /**
- * Client -> server: the whole edited graph and layout from a {@code ProgrammerScreen}, replacing
- * the Programmer's working copy in one go -- the screen edits a local copy (which is what makes
- * undo and copy/paste cheap) and sends it on Print and on close. {@code print} burns the card
- * straight after, so Print never races a separate commit.
+ * Client -> server: the edited program text from a Programmer screen, replacing the Programmer's working copy in one go; sent on
+ * Print and on close. {@code print} writes the medium straight after, so Print never races a separate commit.
  */
-public record ProgrammerCommitPayload(BlockPos pos, ProgramGraph graph, Map<Integer, NodePos> positions,
-                                      boolean print) implements CustomPacketPayload {
+public record ProgrammerCommitPayload(BlockPos pos, String source, boolean print) implements CustomPacketPayload {
 
     public static final Type<ProgrammerCommitPayload> TYPE = new Type<>(Feedback.id("programmer_commit"));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, ProgrammerCommitPayload> STREAM_CODEC =
             StreamCodec.composite(
                     BlockPos.STREAM_CODEC, ProgrammerCommitPayload::pos,
-                    ProgramGraph.STREAM_CODEC.cast(), ProgrammerCommitPayload::graph,
-                    NodePos.MAP_STREAM_CODEC.cast(), ProgrammerCommitPayload::positions,
+                    ByteBufCodecs.stringUtf8(io.github.soundgoodizerfan.feedback.control.ControlTuning.FILE_TEXT_MAX), ProgrammerCommitPayload::source,
                     ByteBufCodecs.BOOL, ProgrammerCommitPayload::print,
                     ProgrammerCommitPayload::new);
 
@@ -43,7 +37,7 @@ public record ProgrammerCommitPayload(BlockPos pos, ProgramGraph graph, Map<Inte
             // which would load that chunk.
             if (context.player().containerMenu instanceof ProgrammerAccess menu && menu.getPos().equals(payload.pos())
                     && menu.getProgrammer() != null)
-                menu.getProgrammer().commit(payload.graph(), payload.positions(), payload.print(), context.player());
+                menu.getProgrammer().commit(payload.source(), payload.print(), context.player());
         });
     }
 }

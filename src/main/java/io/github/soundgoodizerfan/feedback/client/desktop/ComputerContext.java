@@ -5,7 +5,6 @@ package io.github.soundgoodizerfan.feedback.client.desktop;
 import io.github.soundgoodizerfan.feedback.control.computer.ComputerBlockEntity;
 import io.github.soundgoodizerfan.feedback.control.computer.ComputerMenu;
 import io.github.soundgoodizerfan.feedback.control.computer.ComputerSettings;
-import io.github.soundgoodizerfan.feedback.control.program.ProgramGraph;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -23,8 +22,8 @@ interface ComputerContext {
     /** Sends a {@link io.github.soundgoodizerfan.feedback.control.computer.ComputerFileActionPayload} op: a file on the internal disk (by {@code index}) or a bay ({@code drive}). */
     void sendFile(int op, int index, int drive);
 
-    /** The program in the RUN slot, or empty. */
-    ProgramGraph running();
+    /** The program text in the RUN slot, or empty. */
+    String running();
 
     /** The drive icon last opened (0 to 3, or {@code ComputerBays.SIZE} for RUN). */
     int drive();

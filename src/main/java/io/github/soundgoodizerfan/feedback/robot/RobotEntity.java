@@ -61,7 +61,7 @@ public class RobotEntity extends Entity implements ControllerCore.Locals, RobotW
     private final boolean[] on = new boolean[RobotChannel.values().length];
     private RobotSpec spec = RobotSpec.NONE;
     private final ControllerCore core = new ControllerCore(this::level, this::setChangedFlag, this, this::powered, s -> s.is(FTags.PUNCH_CARDS))
-            .cardCap(() -> spec.cards());
+            .sizeCap(() -> spec.programSize());
 
     /** Eu in the battery as of the last flush, and Eu drawn since: the battery stack is written once a step, not every tick. */
     private float chargeEu, pendingEu;

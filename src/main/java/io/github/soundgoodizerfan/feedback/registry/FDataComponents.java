@@ -7,7 +7,6 @@ import io.github.soundgoodizerfan.feedback.process.Operation;
 import com.mojang.serialization.Codec;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
-import io.github.soundgoodizerfan.feedback.control.program.ProgramGraph;
 
 import io.github.soundgoodizerfan.feedback.process.Plating;
 import net.minecraft.core.component.DataComponentType;
@@ -390,13 +389,13 @@ public class FDataComponents {
                     .build());
 
     /**
-     * A printed Punch Card's whole program -- see {@code control/program}. Empty on a blank
-     * card; printing writes the finished graph here once (spec's hard-rewrite tier).
+     * A medium's Feedtape program, as source text (spec §12: the stored form is the text only; a host compiles it).
+     * Absent on a blank medium.
      */
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<ProgramGraph>> PROGRAM_GRAPH =
-            COMPONENTS.register("program_graph", () -> DataComponentType.<ProgramGraph>builder()
-                    .persistent(ProgramGraph.CODEC)
-                    .networkSynchronized(ProgramGraph.STREAM_CODEC)
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> PROGRAM =
+            COMPONENTS.register("program", () -> DataComponentType.<String>builder()
+                    .persistent(com.mojang.serialization.Codec.STRING)
+                    .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.STRING_UTF8)
                     .build());
 
     /** The internal disk a Computer carries as an item: only the id, never the files ({@code control/computer/ComputerStore}). */

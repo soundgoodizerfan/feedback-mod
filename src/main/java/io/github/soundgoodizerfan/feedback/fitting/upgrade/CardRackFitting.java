@@ -9,8 +9,8 @@ import io.github.soundgoodizerfan.feedback.registry.FItems;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * A rack of card guides fitted to a Controller: {@code ControlTuning.CARD_RACK_NODES} more cards a
- * program may hold per rack, up to {@code ControlTuning.CARD_RACK_MAX}. Stateless; the holder persists a count.
+ * A rack of card guides fitted to a Controller: {@code ControlTuning.CARD_RACK_OPS} more instructions a
+ * program may hold per rack, and more links, up to {@code ControlTuning.CARD_RACK_MAX}. Stateless; the holder persists a count.
  */
 public class CardRackFitting implements UpgradeFitting {
 

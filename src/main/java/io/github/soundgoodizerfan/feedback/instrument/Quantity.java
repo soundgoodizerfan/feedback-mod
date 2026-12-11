@@ -20,9 +20,8 @@ import net.minecraft.util.StringRepresentable;
  * game.
  * <p>
  * {@link StringRepresentable} plus the two codecs below exist for
- * {@code control.program.SensorNode} -- a controller program has to know which quantity a wired
- * sensor reads, so a comparator can refuse to compare Su against Tu instead of silently mixing
- * them (controller spec §2.3's typed ports, one level more specific than Number/Boolean).
+ * a controller program: it has to know which quantity a wired sensor reads, so Feedtape can refuse
+ * to compare Su against Tu instead of silently mixing them ({@code control/feedtape} units).
  */
 public enum Quantity implements StringRepresentable {
 

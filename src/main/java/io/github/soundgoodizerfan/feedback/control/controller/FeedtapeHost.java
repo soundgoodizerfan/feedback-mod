@@ -1,0 +1,452 @@
+// Copyright (C) 2026 soundgoodizerfan
+// SPDX-License-Identifier: GPL-3.0-or-later
+package io.github.soundgoodizerfan.feedback.control.controller;
+
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+
+import io.github.soundgoodizerfan.feedback.control.Analog;
+import io.github.soundgoodizerfan.feedback.control.ControlTuning;
+import io.github.soundgoodizerfan.feedback.control.Steppable;
+import io.github.soundgoodizerfan.feedback.control.Switchable;
+import io.github.soundgoodizerfan.feedback.control.data.DataLinkStore;
+import io.github.soundgoodizerfan.feedback.control.data.DataNode;
+import io.github.soundgoodizerfan.feedback.control.data.DataNodeRef;
+import io.github.soundgoodizerfan.feedback.control.data.DataRequest;
+import io.github.soundgoodizerfan.feedback.control.data.DataSpec;
+import io.github.soundgoodizerfan.feedback.control.data.Publisher;
+import io.github.soundgoodizerfan.feedback.control.data.Signals;
+import io.github.soundgoodizerfan.feedback.control.feedtape.Dim;
+import io.github.soundgoodizerfan.feedback.control.feedtape.Host;
+import io.github.soundgoodizerfan.feedback.control.feedtape.Runtime;
+import io.github.soundgoodizerfan.feedback.control.feedtape.Values;
+import io.github.soundgoodizerfan.feedback.instrument.Instrument;
+import io.github.soundgoodizerfan.feedback.instrument.Instruments;
+import io.github.soundgoodizerfan.feedback.instrument.Quantity;
+import io.github.soundgoodizerfan.feedback.robot.RobotChannel;
+import io.github.soundgoodizerfan.feedback.suit.WearerChannel;
+
+import org.jetbrains.annotations.Nullable;
+
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+
+/**
+ * What a Feedtape program on a {@link ControllerCore} reaches (spec §12): its links by name, their readings through the
+ * {@link Publisher} (so a reading only wakes {@code when} conditions when it changes), the generic actuator verbs, and
+ * {@code self}. A reading is the last value the publisher took for it, at the instrument's publish rate; the first call
+ * subscribes and samples at once.
+ */
+final class FeedtapeHost implements Host, Publisher.Subscriber {
+
+    private final ControllerCore core;
+
+    /** The host's links by the names this controller gives them; rebuilt when the bindings change. */
+    private final Map<String, DataRequest.Candidate> byName = new LinkedHashMap<>();
+    private boolean stale = true;
+
+    /** One watched reading: its publisher subscription, what an adapting circuit learned of it, and the history sites it feeds. */
+    private static final class Watch {
+        final Publisher.Subscription sub;
+        final Dim dim;
+        float learned;
+        final List<Integer> sites = new ArrayList<>();
+
+        Watch(Publisher.Subscription sub, Dim dim) {
+            this.sub = sub;
+            this.dim = dim;
+        }
+    }
+
+    private final Map<String, Watch> watches = new HashMap<>();
+    private final Map<Publisher.Subscription, Watch> bySub = new HashMap<>();
+
+    FeedtapeHost(ControllerCore core) {
+        this.core = core;
+    }
+
+    // --- units --------------------------------------------------------------------------------
+
+    private static final Map<Quantity, Dim> DIMS = new EnumMap<>(Quantity.class);
+
+    static {
+        // shortcut: only quantities whose figure is already in a base unit carry it; rates (Tu/s, Ru·s) read plain until they need it.
+        put(Quantity.TEMPERATURE, "Tu");
+        put(Quantity.SPEED, "RPM");
+        put(Quantity.LOAD, "Su");
+        put(Quantity.WORK, "Wu");
+        put(Quantity.PRESSURE, "Pu");
+        put(Quantity.MASS, "Mu");
+        put(Quantity.FORCE, "Fu");
+        put(Quantity.CURRENT, "A");
+        put(Quantity.LENGTH, "mm");
+        put(Quantity.EXPERIENCE, "XPu");
+        put(Quantity.DEPOSIT, "Qu");
+        put(Quantity.RADIATION, "Ru");
+    }
+
+    private static void put(Quantity q, String symbol) {
+        DIMS.put(q, Dim.unit(symbol).dim());
+    }
+
+    static Dim dimOf(@Nullable Quantity q) {
+        return q == null ? Dim.NONE : DIMS.getOrDefault(q, Dim.NONE);
+    }
+
+    // --- lifecycle ----------------------------------------------------------------------------
+
+    /** The bindings changed (a link made, broken or renamed): names are looked up again on next use. */
+    void rebound() {
+        stale = true;
+    }
+
+    /** The program stopped or changed: every subscription ends. */
+    void reset() {
+        for (Watch w : watches.values())
+            w.sub.drop();
+        watches.clear();
+        bySub.clear();
+    }
+
+    /** After a load: the history the saved program kept is fed again. */
+    void resubscribe(Runtime runtime) {
+        runtime.historySites().forEach((site, watch) -> history(site, watch.getKey(), watch.getValue()));
+    }
+
+    private Map<String, DataRequest.Candidate> names() {
+        List<DataRequest.Candidate> bound = core.bindings();
+        if (stale && core.level() instanceof ServerLevel level && core.selfRef() != null) {
+            byName.clear();
+            for (DataRequest.Candidate c : bound)
+                byName.put(DataLinkStore.nameOf(level, core.selfRef(), c.ref(), kindOf(c)), c);
+            stale = false;
+        }
+        return byName;
+    }
+
+    /** What this host's program calls each of its links; for the Links window. */
+    Map<DataNodeRef, String> namesByRef() {
+        Map<DataNodeRef, String> out = new HashMap<>();
+        names().forEach((name, c) -> out.put(c.ref(), name));
+        return out;
+    }
+
+    private static String kindOf(DataRequest.Candidate c) {
+        for (ResourceLocation kind : c.spec().kinds())
+            return kind.getPath().substring(DataSpec.KIND_PREFIX.length());
+        return BuiltInRegistries.BLOCK.getKey(c.node().getNodeOwner().getBlockState().getBlock()).getPath();
+    }
+
+    @Nullable
+    private DataRequest.Candidate live(String name) {
+        DataRequest.Candidate c = names().get(name);
+        return c == null || !c.node().isNodeValid() ? null : c;
+    }
+
+    // --- Host ---------------------------------------------------------------------------------
+
+    @Override
+    public long now() {
+        return core.clock;
+    }
+
+    @Override
+    public double random() {
+        return core.level() == null ? Math.random() : core.level().random.nextDouble();
+    }
+
+    @Override
+    public String format(double value, Dim dim, double resolution) {
+        String figure = Instruments.format((float) value, (float) resolution);
+        return dim.plain() ? figure : figure + " " + dim.symbol();
+    }
+
+    @Override
+    public Values.Device link(String name) {
+        return names().containsKey(name) ? new Values.Device(name) : null;
+    }
+
+    @Override
+    public List<Values.Device> find(Values.Table filter) {
+        Object dimension = filter.get("dimension"), kind = filter.get("kind"), signal = filter.get("signal"), color = filter.get("color");
+        List<Values.Device> out = new ArrayList<>();
+        names().forEach((name, c) -> {
+            if (kind instanceof String k && !k.equals(kindOf(c)))
+                return;
+            if (color instanceof String col && !col.equalsIgnoreCase(colorName(c.color())))
+                return;
+            if (dimension != null || signal != null) {
+                boolean any = false;
+                for (ResourceLocation s : c.spec().reads()) {
+                    if (signal instanceof String sig && !sig.equals(s.getPath()))
+                        continue;
+                    if (dimension instanceof String d && (Dim.parse(d) == null || Dim.parse(d).dim() != dimOf(Signals.quantity(s))))
+                        continue;
+                    any = true;
+                }
+                if (!any)
+                    return;
+            }
+            out.add(new Values.Device(name));
+        });
+        return out;
+    }
+
+    private static String colorName(int color) {
+        return color < 0 || color > 15 ? "" : net.minecraft.world.item.DyeColor.byId(color).getName();
+    }
+
+    @Override
+    public void call(Values.Device device, String method, Args args, Out out) {
+        if (method.equals("present")) {
+            out.value(live(device.name()) != null);
+            return;
+        }
+        DataRequest.Candidate c = live(device.name());
+        if (c == null)
+            return; // a lost device answers none
+        DataNode node = c.node();
+        switch (method) {
+            case "name" -> out.value(device.name());
+            case "kind" -> out.value(kindOf(c));
+            case "signals" -> {
+                Values.Table t = new Values.Table();
+                c.spec().reads().forEach(s -> t.add(s.getPath()));
+                out.value(t);
+            }
+            case "on", "off", "set" -> {
+                if (!c.spec().writes() || !(node instanceof Switchable || node instanceof Analog))
+                    throw new Fault("no_method", device.name() + "." + method);
+                boolean on = method.equals("on") || (method.equals("set") && bool(args, 0, true));
+                int changed = node.writeSignal(0, on);
+                if (changed != 0)
+                    core.events.accept(on ? "switch_on" : "switch_off", device.name());
+            }
+            case "engaged" -> out.value(node instanceof Switchable sw && sw.isEngaged());
+            case "level" -> {
+                if (!(node instanceof Analog))
+                    throw new Fault("no_method", device.name() + "." + method);
+                node.writeSignal(integer(args, 0), (float) Math.max(0, Math.min(1, args.count() > 1 ? args.num(1) : 0)));
+            }
+            case "pulse" -> {
+                if (!(node instanceof Steppable))
+                    throw new Fault("no_method", device.name() + "." + method);
+                node.writeSignal(Math.max(1, integer(args, 0)), bool(args, 1, true));
+            }
+            case "channels" -> {
+                String[] keys = node instanceof Analog a ? a.channelKeys() : node instanceof Steppable s ? s.channelKeys() : new String[0];
+                Values.Table t = new Values.Table();
+                for (String k : keys)
+                    t.add(k);
+                out.value(t);
+            }
+            default -> read(c, device.name(), method, integer(args, 0), out);
+        }
+    }
+
+    /** A reading: the last value the publisher took, subscribing on first use. */
+    private void read(DataRequest.Candidate c, String name, String method, int channel, Out out) {
+        ResourceLocation signal = signalNamed(c, method);
+        if (signal == null)
+            throw new Fault("no_method", name + "." + method);
+        Watch w = watch(c, name, signal, channel);
+        if (w == null || Double.isNaN(w.sub.value))
+            return;
+        if (Signals.isBoolean(signal))
+            out.value(w.sub.value >= 0.5);
+        else
+            out.number(w.sub.value, w.dim, resolution(c.node(), signal));
+    }
+
+    @Nullable
+    private static ResourceLocation signalNamed(DataRequest.Candidate c, String method) {
+        for (ResourceLocation s : c.spec().reads())
+            if (s.getPath().equals(method))
+                return s;
+        return null;
+    }
+
+    @Nullable
+    private Watch watch(DataRequest.Candidate c, String name, ResourceLocation signal, int channel) {
+        if (!(core.level() instanceof ServerLevel level))
+            return null;
+        String key = name + "|" + signal + "|" + channel;
+        Watch w = watches.get(key);
+        if (w != null && w.sub.node.equals(c.ref()))
+            return w;
+        if (w != null) {
+            // The name now reaches another device: watch that one instead.
+            w.sub.drop();
+            bySub.remove(w.sub);
+        }
+        int rate = c.node() instanceof Instrument ins ? ins.publishTicks(Signals.quantity(signal)) : ControlTuning.PUBLISH_TICKS;
+        Publisher.Subscription sub = new Publisher.Subscription(this, c.ref(), signal, channel, rate);
+        Watch made = new Watch(sub, dimOf(Signals.quantity(signal)));
+        // In place before subscribing: the publisher samples at once.
+        watches.put(key, made);
+        bySub.put(sub, made);
+        Publisher.subscribe(level, sub);
+        return made;
+    }
+
+    private static double resolution(DataNode node, ResourceLocation signal) {
+        Quantity q = Signals.quantity(signal);
+        return q != null && node instanceof Instrument ins ? ins.resolution(q) : 0;
+    }
+
+    @Override
+    public void self(String method, Args args, Out out) {
+        Runtime rt = core.runtime();
+        switch (method) {
+            case "clock" -> {
+                out.number(core.clock, Dim.unit("t").dim(), 0);
+                return;
+            }
+            case "memory" -> {
+                out.number(rt == null ? 0 : core.limits().memory() - rt.memoryUsed(), Dim.NONE, 0);
+                return;
+            }
+            case "dropped" -> {
+                out.number(rt == null ? 0 : rt.dropped(), Dim.NONE, 0);
+                return;
+            }
+            default -> {
+            }
+        }
+        ControllerCore.Locals locals = core.locals;
+        if (locals == null)
+            throw new Fault("no_method", "self." + method);
+        String upper = method.toUpperCase(Locale.ROOT);
+        if (locals.wearer()) {
+            WearerChannel ch = channel(WearerChannel.values(), upper);
+            if (ch == null)
+                throw new Fault("no_method", "self." + method);
+            body(locals, ch.ordinal(), ch.actuator(), ch.bool(), null, args, out);
+        } else {
+            RobotChannel ch = channel(RobotChannel.values(), upper);
+            if (ch == null)
+                throw new Fault("no_method", "self." + method);
+            body(locals, ch.ordinal(), ch.actuator(), ch.bool(), ch.quantity(), args, out);
+        }
+    }
+
+    @Nullable
+    private static <E extends Enum<E>> E channel(E[] values, String name) {
+        for (E e : values)
+            if (e.name().equals(name))
+                return e;
+        return null;
+    }
+
+    private static void body(ControllerCore.Locals locals, int channel, boolean actuator, boolean bool, @Nullable Quantity q, Args args, Out out) {
+        if (actuator) {
+            locals.write(channel, bool(args, 0, true));
+            return;
+        }
+        float v = locals.read(channel, integer(args, 0));
+        if (Float.isNaN(v))
+            return;
+        if (bool)
+            out.value(v >= 0.5f);
+        else
+            out.number(v, dimOf(q), 0);
+    }
+
+    @Override
+    public int history(int site, Values.Device device, String method) {
+        DataRequest.Candidate c = live(device.name());
+        ResourceLocation signal = c == null ? null : signalNamed(c, method);
+        if (signal == null)
+            return -1;
+        Watch w = watch(c, device.name(), signal, 0);
+        if (w == null)
+            return -1;
+        if (!w.sites.contains(site))
+            w.sites.add(site);
+        Runtime rt = core.runtime();
+        if (rt != null && !Double.isNaN(w.sub.value))
+            rt.sample(site, core.clock, w.sub.value, w.dim, resolution(c.node(), signal));
+        return w.sub.rate;
+    }
+
+    private static boolean bool(Args args, int i, boolean otherwise) {
+        return args.count() > i && args.tag(i) instanceof Boolean b ? b : otherwise;
+    }
+
+    private static int integer(Args args, int i) {
+        return args.count() > i && args.tag(i) instanceof Dim ? (int) Math.round(args.num(i)) : 0;
+    }
+
+    // --- Publisher.Subscriber -----------------------------------------------------------------
+
+    @Override
+    public boolean live() {
+        return core.host == null || !core.host.isRemoved();
+    }
+
+    @Override
+    public double sample(Publisher.Subscription sub) {
+        Watch w = bySub.get(sub);
+        DataRequest.Candidate c = null;
+        for (DataRequest.Candidate b : core.bindings())
+            if (b.ref().equals(sub.node)) {
+                c = b;
+                break;
+            }
+        if (c == null)
+            return Double.NaN;
+        float v = core.readOne(c.node(), sub.signal, sub.channel);
+        if (Float.isNaN(v))
+            return Double.NaN;
+        if (Signals.isBoolean(sub.signal))
+            return v >= 0.5f ? 1 : 0;
+        if (w != null)
+            v = adapt(w, v);
+        return Instruments.quantise(v, (float) resolution(c.node(), sub.signal));
+    }
+
+    /**
+     * What an adapting circuit (a sculk lattice) makes of a reading: it holds the last one while the new stays within
+     * {@code CIRCUIT_ADAPT_BAND x adaptation x CONTROLLER_READ_JITTER} of it (relative), learning toward the new one, so noise the
+     * size of the read jitter is filtered and a real change passes at once.
+     */
+    private float adapt(Watch w, float v) {
+        float a = core.adaptation();
+        float held = w.learned;
+        if (a <= 0f || v == 0f || held == 0f) {
+            w.learned = v;
+            return v;
+        }
+        float band = io.github.soundgoodizerfan.feedback.process.ProcessTuning.CIRCUIT_ADAPT_BAND * a * ControlTuning.CONTROLLER_READ_JITTER * Math.abs(held);
+        if (Math.abs(v - held) <= band) {
+            w.learned = held + (v - held) * io.github.soundgoodizerfan.feedback.process.ProcessTuning.CIRCUIT_ADAPT_LEARN;
+            return w.learned;
+        }
+        w.learned = v;
+        return v;
+    }
+
+    @Override
+    public void published(Publisher.Subscription sub) {
+        Runtime rt = core.runtime();
+        if (rt == null)
+            return;
+        rt.readingsChanged();
+        Watch w = bySub.get(sub);
+        if (w == null || w.sites.isEmpty() || Double.isNaN(sub.value))
+            return;
+        DataRequest.Candidate c = null;
+        for (DataRequest.Candidate b : core.bindings())
+            if (b.ref().equals(sub.node))
+                c = b;
+        double res = c == null ? 0 : resolution(c.node(), sub.signal);
+        for (int site : w.sites)
+            rt.sample(site, core.clock, sub.value, w.dim, res);
+    }
+}

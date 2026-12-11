@@ -30,11 +30,11 @@ public final class Ui {
     private GuiSkin skin;
     private int ox, oy, w, h;
 
-    Ui(Font font) {
+    public Ui(Font font) {
         this.font = font;
     }
 
-    void begin(GuiGraphics g, GuiSkin skin, int ox, int oy, int w, int h) {
+    public void begin(GuiGraphics g, GuiSkin skin, int ox, int oy, int w, int h) {
         this.g = g;
         this.skin = skin;
         this.ox = ox;
