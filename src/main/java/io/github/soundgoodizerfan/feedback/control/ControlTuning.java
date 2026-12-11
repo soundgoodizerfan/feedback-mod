@@ -52,6 +52,17 @@ public final class ControlTuning {
     /** The most bytes (of a file's compressed saved form) one file may take on a medium: removable media carry files in an item component. Invented. */
     public static final int FILE_MAX_BYTES = 16384;
 
+    /** Folders a Computer's internal disk holds (they cost no file slot), the entries one folder holds and how deep folders nest. Invented. */
+    public static final int INTERNAL_DISK_FOLDERS = 16, FOLDER_ENTRIES_MAX = 16, FOLDER_DEPTH_MAX = 6;
+
+    /**
+     * The stash shell: the longest line it takes, the lines one command line may print, the lines the Terminal keeps, commands in one
+     * pipeline, names one glob may match, results of one {@code find}, lines of an rc file run on open, crontab lines, the shortest
+     * period a crontab line may have and how many lines a pass of the schedule runs, and how often a followed command is run again. Invented.
+     */
+    public static final int STASH_LINE_MAX = 240, STASH_OUT_LINES = 200, STASH_SCROLLBACK = 120, STASH_PIPE_MAX = 8, STASH_GLOB_MAX = 64,
+            STASH_FIND_MAX = 100, STASH_RC_LINES = 32, CRON_MAX_LINES = 8, CRON_MIN_TICKS = 20, CRON_PER_PASS = 2, STASH_FOLLOW_TICKS = 10;
+
     /** The longest name a file keeps. */
     public static final int FILE_NAME_MAX = 32;
 

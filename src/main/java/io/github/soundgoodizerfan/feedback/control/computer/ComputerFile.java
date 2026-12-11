@@ -24,10 +24,54 @@ public record ComputerFile(Kind kind, String name, CompoundTag data) {
         /** An app the desktop runs: the id of a {@code ComputerApps} app. */
         APP,
         /** Text. */
-        NOTE
+        NOTE,
+        /** A folder: its {@code data} holds a {@code Files} list of child files, saved as files are. */
+        FOLDER
     }
 
-    private static final String KIND = "K", NAME = "N", DATA = "D";
+    private static final String KIND = "K", NAME = "N", DATA = "D", FILES = "Files";
+
+    /** A folder holding {@code children}. */
+    public static ComputerFile folder(String name, java.util.List<ComputerFile> children) {
+        CompoundTag data = new CompoundTag();
+        net.minecraft.nbt.ListTag list = new net.minecraft.nbt.ListTag();
+        for (ComputerFile c : children)
+            list.add(c.save());
+        data.put(FILES, list);
+        return new ComputerFile(Kind.FOLDER, name, data);
+    }
+
+    /** The files in a folder (empty for any other kind). */
+    public java.util.List<ComputerFile> children() {
+        java.util.List<ComputerFile> out = new java.util.ArrayList<>();
+        if (kind == Kind.FOLDER)
+            for (net.minecraft.nbt.Tag t : data.getList(FILES, net.minecraft.nbt.Tag.TAG_COMPOUND)) {
+                ComputerFile f = load((CompoundTag) t, null);
+                if (f != null)
+                    out.add(f);
+            }
+        return out;
+    }
+
+    /** Files that are not folders, here and below: what a disk's capacity counts. */
+    public int fileCount() {
+        if (kind != Kind.FOLDER)
+            return 1;
+        int n = 0;
+        for (ComputerFile c : children())
+            n += c.fileCount();
+        return n;
+    }
+
+    /** Folders here and below, this one included if it is one. */
+    public int folderCount() {
+        if (kind != Kind.FOLDER)
+            return 0;
+        int n = 1;
+        for (ComputerFile c : children())
+            n += c.folderCount();
+        return n;
+    }
 
     public ComputerFile {
         if (name.length() > ControlTuning.FILE_NAME_MAX)
@@ -46,6 +90,12 @@ public record ComputerFile(Kind kind, String name, CompoundTag data) {
 
     /** Whether the file is small enough to be written to a medium at all. */
     public boolean fits() {
+        if (kind == Kind.FOLDER) {
+            for (ComputerFile c : children())
+                if (!c.fits())
+                    return false;
+            return true;
+        }
         return bytes() <= ControlTuning.FILE_MAX_BYTES;
     }
 

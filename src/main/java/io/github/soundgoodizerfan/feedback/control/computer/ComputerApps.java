@@ -15,7 +15,7 @@ import net.minecraft.world.item.ItemStack;
 /**
  * The apps that come on disks. A Floppy Disk with the {@code app} component carries one, and the app runs on a Computer exactly while
  * that disk sits in one of its four drive bays: pull the disk and the app's window closes, put it in another Computer and the app is
- * there. The core apps (Drive, Editor, Settings, Monitor, Links, Console) are built in. A disk with an app is not a program medium: the
+ * there. The core apps (Drive, Editor, Settings, Monitor, Links, Terminal) are built in. A disk with an app is not a program medium: the
  * Computer will not edit, run or copy onto it.
  */
 public final class ComputerApps {

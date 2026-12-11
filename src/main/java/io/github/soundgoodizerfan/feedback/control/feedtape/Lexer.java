@@ -44,7 +44,7 @@ public final class Lexer {
         return KEYWORDS;
     }
 
-    private static final String[] SYMS = { "//", "..", "==", "!=", "<=", ">=", "+=", "-=", "*=", "??", "+", "-", "*",
+    private static final String[] SYMS = { "//", "..", "==", "!=", "<=", ">=", "+=", "-=", "*=", "??", "+", "-", "*", "!",
             "/", "%", "^", "<", ">", "=", "(", ")", "{", "}", "[", "]", ",", ".", ":", ";" };
 
     private Lexer() {

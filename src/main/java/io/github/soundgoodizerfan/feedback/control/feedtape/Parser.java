@@ -392,7 +392,7 @@ public final class Parser {
 
     private Expr unary() {
         At start = at();
-        if (peek().word("not")) {
+        if (peek().word("not") || peek().sym("!")) {
             next();
             Expr e = unary();
             return new Unary(start.to(e.at()), "not", e);

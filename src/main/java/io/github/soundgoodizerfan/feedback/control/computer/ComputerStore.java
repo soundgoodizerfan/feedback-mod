@@ -63,6 +63,21 @@ public final class ComputerStore extends SavedData {
             return lastSeen;
         }
 
+        /** Files that are not folders, whole tree. */
+        public int fileCount() {
+            int n = 0;
+            for (ComputerFile f : files)
+                n += f.fileCount();
+            return n;
+        }
+
+        public int folderCount() {
+            int n = 0;
+            for (ComputerFile f : files)
+                n += f.folderCount();
+            return n;
+        }
+
         public int bytes() {
             int total = 0;
             for (ComputerFile f : files)
@@ -106,16 +121,42 @@ public final class ComputerStore extends SavedData {
     /** Whether {@code file} can be added to {@code id}'s internal disk: room, and the per-file cap. */
     public boolean put(UUID id, ComputerFile file) {
         Entry entry = entries.get(id);
-        if (entry == null || entry.files.size() >= ControlTuning.INTERNAL_DISK_FILES || !file.fits())
+        if (entry == null || entry.files.size() >= ControlTuning.FOLDER_ENTRIES_MAX || !fitsDisk(entry, file, null))
             return false;
         entry.files.add(file);
         setDirty();
         return true;
     }
 
+    /** Room for {@code file} on the disk, once {@code leaving} (the file it replaces, if any) is gone. */
+    private static boolean fitsDisk(Entry entry, ComputerFile file, @Nullable ComputerFile leaving) {
+        int files = entry.fileCount() - (leaving == null ? 0 : leaving.fileCount()) + file.fileCount();
+        int folders = entry.folderCount() - (leaving == null ? 0 : leaving.folderCount()) + file.folderCount();
+        return file.fits() && files <= ControlTuning.INTERNAL_DISK_FILES && folders <= ControlTuning.INTERNAL_DISK_FOLDERS;
+    }
+
+    /** Whether a whole tree of root files would fit the disk: for the shell, which edits a copy and writes it back. */
+    public static boolean fitsDisk(List<ComputerFile> root) {
+        Entry probe = new Entry();
+        probe.files.addAll(root);
+        return root.size() <= ControlTuning.FOLDER_ENTRIES_MAX && probe.fileCount() <= ControlTuning.INTERNAL_DISK_FILES
+                && probe.folderCount() <= ControlTuning.INTERNAL_DISK_FOLDERS && root.stream().allMatch(ComputerFile::fits);
+    }
+
+    /** Replaces the whole root of the disk; false (nothing changed) if the new tree does not fit. */
+    public boolean setRoot(UUID id, List<ComputerFile> root) {
+        Entry entry = entries.get(id);
+        if (entry == null || !fitsDisk(root))
+            return false;
+        entry.files.clear();
+        entry.files.addAll(root);
+        setDirty();
+        return true;
+    }
+
     public boolean replace(UUID id, int index, ComputerFile file) {
         Entry entry = entries.get(id);
-        if (entry == null || index < 0 || index >= entry.files.size() || !file.fits())
+        if (entry == null || index < 0 || index >= entry.files.size() || !fitsDisk(entry, file, entry.files.get(index)))
             return false;
         entry.files.set(index, file);
         setDirty();

@@ -89,8 +89,9 @@ final class InternalWindow extends DesktopWindow {
         delete.active = selected >= 0 && !editing;
 
         int w = ui.w();
-        ui.text(0, 0, Component.translatable("gui.feedback.computer.internal_count", files.size(), ControlTuning.INTERNAL_DISK_FILES), skin.dim());
-        ui.bar(0, 11, w, 4, files.size() / (float) ControlTuning.INTERNAL_DISK_FILES);
+        int held = files.stream().mapToInt(ComputerBlockEntity.FileInfo::count).sum();
+        ui.text(0, 0, Component.translatable("gui.feedback.computer.internal_count", held, ControlTuning.INTERNAL_DISK_FILES), skin.dim());
+        ui.bar(0, 11, w, 4, held / (float) ControlTuning.INTERNAL_DISK_FILES);
         if (files.isEmpty()) {
             ui.wrapped(0, 20, w, Component.translatable("gui.feedback.computer.internal_empty"), skin.dim());
             return;
@@ -116,6 +117,7 @@ final class InternalWindow extends DesktopWindow {
             case PROGRAM -> "P";
             case APP -> "A";
             case NOTE -> "N";
+            case FOLDER -> "D";
         };
     }
 
