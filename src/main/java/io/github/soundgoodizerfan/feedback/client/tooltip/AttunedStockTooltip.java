@@ -44,7 +44,9 @@ public class AttunedStockTooltip {
     /** One line per element side the part holds much of or has loaded; with Shift, all of them. */
     private static void capacities(GearBuild.Fill made, ItemTooltipEvent event) {
         var materials = MaterialIngredient.materialsNow();
-        Material material = materials.get(GearBake.main(made, GearData.known()));
+        var id = GearBake.main(made, GearData.known());
+        // a fill with no materials (creative-tab stack) names no main material; TreeMap rejects a null key
+        Material material = id == null ? null : materials.get(id);
         if (material == null)
             return;
         int[] load = AttunementField.single(made.attuned(), material, materials).load();
