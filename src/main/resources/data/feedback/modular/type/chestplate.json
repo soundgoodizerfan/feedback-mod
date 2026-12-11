@@ -244,13 +244,6 @@
           }
         },
         {
-          "name": "power_armour",
-          "is": {
-            "servo": "fitted",
-            "battery_bay": "fitted"
-          }
-        },
-        {
           "name": "lorica_segmentata",
           "is": {
             "variant": "segmented"
