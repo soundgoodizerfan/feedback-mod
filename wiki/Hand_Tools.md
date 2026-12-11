@@ -34,7 +34,7 @@ A piece clamped in a [Vice](Vice.md) is worked the same way with the tool in one
 
 ## Hand Drill
 
-A **Hand Drill** is a bit on a long haft. Shape a **Drill Tip** from a rod or an ingot at a bench (the [Smithing Table](Smithing_Table.md) for metal), then put it with a long haft and a tool binding in a crafting grid; it is a [hafted tool](Hafted_Tool.md) whose face is a drill tip. A harder piece can be set in the tip's edge slot. The bit's material sets how long the drill lasts.
+A **Hand Drill** is a bit on a long haft. Shape a **Drill Tip** from a rod or an ingot at a bench (the [Smithing Table](Smithing_Table.md) for metal), then put it with a long haft and a tool binding in a crafting grid; it is a [hafted tool](Hafted_Tool.md) whose face is a drill tip. A harder piece can be set in the tip's edge slot. The bit's material sets how long the drill lasts. The [Blueprint Table](Blueprint_Table.md) shows the drill's bite, in St.
 
 Hold the drill in one hand and **one plate** in the other, then **hold right-click**. Each stroke turns the bit into the plate, about every third of a second, until it is a **Drilled Plate**; a harder plate takes more strokes. Letting go hands the plate back as it is. The bit wears one point per stroke, and each stroke makes you a little hungrier.
 
