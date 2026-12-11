@@ -4,7 +4,7 @@ The electric gun, or **pulse gun**, fires a pulse of electrical energy from a ba
 
 ## Parts
 
-Shaped and assembled like a [gun](Gun_Parts.md), out of the same receiver, trigger, grip, stock and sight parts, plus the pulse barrel and a battery seat.
+Shaped and assembled like a [gun](Gun_Parts.md), out of the same barrel-side and handling parts a powder gun uses (receiver, trigger, grip, stock and sight; its machine gun receiver is open-bolt, its handgun receiver works in the off hand, and laser and rangefinder sights draw power from its battery), plus the pulse barrel and a battery seat.
 
 | Part | Takes | Does |
 | --- | --- | --- |
