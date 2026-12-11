@@ -45,8 +45,13 @@ final class GearModule {
             return false;
         float amps = wiring.body(table).ampacity().orElse(0f) * wiring.view().stock();
         float fed = GearBehaviours.clamp(amps / ModularTuning.MECHANISM_AMPS, ModularTuning.WIRING_FED_FLOOR, 1f);
-        // shortcut: a held support's grade is read off its item, which a GearBuild does not carry yet (the stack data step); a drawing reads the drawn grade.
+        // Each held support's grade comes off its item; a drawing holds none and reads the drawn grade.
         Map<String, Float> supports = new HashMap<>();
+        for (String need : new String[] {"controller", "cell", "motor"}) {
+            Placed held = at(placed, need);
+            if (held != null && !held.view().fill().held().isEmpty())
+                supports.put(need, supportGrade(need, held.view().fill().held()));
+        }
         float supported = 1f;
         for (String need : new String[] {"controller", "cell", "motor"})
             if (mech.view().part().answers().contains("needs_" + need)) {
@@ -97,6 +102,30 @@ final class GearModule {
         if (module == SuitModules.MOUNT)
             f.put("suit_xtr_1", (float) SuitMounts.kindOf(v.variant().map(GearPart.Variant::name).orElse("")));
         return true;
+    }
+
+    /**
+     * How good the held support {@code name} is, 0 to 1, from the item's own state: a controller is its circuit's speed times its quiet, a
+     * cell is the capacity its plates hold against {@code SUPPORT_CELL_HALF}, a motor the amps it is rated for against {@code SUPPORT_MOTOR_HALF}.
+     * The item is read, never named, so any circuit, cell or motor works.
+     */
+    private static float supportGrade(String name, net.minecraft.world.item.ItemStack held) {
+        switch (name) {
+            case "controller" -> {
+                io.github.soundgoodizerfan.feedback.process.Circuit c = io.github.soundgoodizerfan.feedback.process.Circuit.of(held);
+                return c.live() ? GearBehaviours.clamp(c.speed() * (1f - c.noise()), 0f, 1f) : 0f;
+            }
+            case "cell" -> {
+                net.minecraft.nbt.CompoundTag t = io.github.soundgoodizerfan.feedback.machine.battery.BatteryStack.state(held);
+                float cap = t == null ? 0f : io.github.soundgoodizerfan.feedback.machine.battery.BatteryStack.effectiveCapacity(t);
+                return cap / (cap + ModularTuning.SUPPORT_CELL_HALF);
+            }
+            default -> {
+                net.minecraft.nbt.CompoundTag t = held.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.DYNAMOTOR.get());
+                float amps = t == null ? 0f : t.getFloat("RatedAmps");
+                return amps / (amps + ModularTuning.SUPPORT_MOTOR_HALF);
+            }
+        }
     }
 
     private static Placed at(List<Placed> placed, String name) {

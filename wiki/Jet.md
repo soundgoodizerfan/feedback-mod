@@ -9,8 +9,8 @@ Draw the jet at the [Blueprint Table](Blueprint_Table.md) (pick *Jet* in the typ
 | Part | What it sets |
 | --- | --- |
 | **Compressor** (jet compressor) | Its **diameter**, 30 to 120 cm, is the intake: a wider intake swallows more air and burns more fuel. Three variants: 3, 6 or 9 stages. More stages push harder for the same fuel, but weigh more and spin the blade tips faster. Shaped from plate. |
-| **Combustor liner** | The wall of the flame. Plate. Its service temperature is held against the fuel's flame. |
-| **Turbine blades** | Sit in the hottest gas. Plate. Metals that stand more heat than iron (cobalt, tungsten, cermet) last longer here. |
+| **Combustor liner** | The wall of the flame. Two plates. Its service temperature is held against the fuel's flame. |
+| **Turbine blades** | Sit in the hottest gas. Two plates. Metals that stand more heat than iron (cobalt, tungsten, cermet) last longer here. |
 | **Nozzle** (jet nozzle) | **Converging** gives the same push at any speed. **Divergent** wastes push at rest and gains it as the craft speeds up. |
 | **Afterburner** (optional addon) | A plate reheat stage behind the turbine. Adds a second controller level. Its metal must stand the extra heat. |
 

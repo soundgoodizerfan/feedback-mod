@@ -52,7 +52,7 @@ The **barrel** sets how the bore is finished.
 
 ### Flintlock
 
-A **Flintlock** is a gun made from five parts: a **receiver** (handgun or long-gun frame), a **smoothbore barrel**, a **trigger**, a **grip** and a **lock** (shaped from a rod or an ingot). A **stock**, shaped and fitted as on a gun, gives it bracing. It takes no sights, feeds or fittings. It fires **one round at a time, loaded from the muzzle by hand**, and takes about **2.2 s** between shots. Roughly **one pull in eight flashes in the pan**: a click and a puff of smoke, the charge stays loaded and the pull still costs the cycle. A flintlock with a handgun frame is a **flintlock pistol**, with a long-gun frame a **flintlock musket**.
+A **Flintlock** is a gun made from five parts: a **receiver** (handgun or long-gun frame), a **smoothbore barrel**, a **trigger**, a **grip** and a **lock** (shaped from a rod or an ingot). A **stock**, shaped and fitted as on a gun, gives it bracing. It takes no sights, feeds or fittings. It fires **one round at a time, loaded from the muzzle by hand**, and takes about **2.2 s** between shots. Roughly **one pull in eight flashes in the pan**: a click and a puff of smoke, the charge stays loaded and the pull still costs the cycle. Parts that fit both a flintlock and a gun make a flintlock: a handgun or long-gun receiver, a smoothbore barrel and a flintlock lock, with nothing a flintlock lacks, is a flintlock. A flintlock with a handgun frame is a **flintlock pistol**, with a long-gun frame a **flintlock musket**.
 
 ### Traits
 
