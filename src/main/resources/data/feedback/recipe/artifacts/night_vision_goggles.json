@@ -10,9 +10,6 @@
     "L": {
       "item": "feedback:objective_lens"
     },
-    "P": {
-      "item": "feedback:phosphor_screen"
-    },
     "C": {
       "tag": "feedback:circuits"
     },
@@ -21,12 +18,18 @@
     },
     "G": {
       "tag": "c:leathers"
+    },
+    "Q": {
+      "tag": "c:glass_panes"
+    },
+    "D": {
+      "item": "minecraft:glowstone_dust"
     }
   },
   "pattern": [
     "LBL",
-    "PCP",
-    " G "
+    "DCD",
+    "QGQ"
   ],
   "result": {
     "count": 1,

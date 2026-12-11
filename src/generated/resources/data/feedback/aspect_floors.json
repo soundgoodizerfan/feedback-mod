@@ -5234,7 +5234,7 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
-    "feedback:phosphor_screen": [
+    "feedback:phosphor_display": [
       {
         "amount": 4,
         "aspect": "thaumaturge:lux"

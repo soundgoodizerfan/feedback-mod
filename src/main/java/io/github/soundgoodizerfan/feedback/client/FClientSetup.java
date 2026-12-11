@@ -127,6 +127,7 @@ public class FClientSetup {
         event.registerBlockEntityRenderer(FBlockEntities.BELLOWS.get(), io.github.soundgoodizerfan.feedback.client.render.BellowsRenderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.HAND_BELLOWS.get(), io.github.soundgoodizerfan.feedback.client.render.HandBellowsRenderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.OSCILLOSCOPE.get(), io.github.soundgoodizerfan.feedback.client.render.OscilloscopeTraceRenderer::new);
+        event.registerBlockEntityRenderer(FBlockEntities.PHOSPHOR_DISPLAY.get(), io.github.soundgoodizerfan.feedback.client.render.PhosphorDisplayRenderer::new);
         event.registerBlockEntityRenderer(FBlockEntities.PLANTED_PICK.get(), io.github.soundgoodizerfan.feedback.client.combat.PlantedPickRenderer::new);
         event.registerEntityRenderer(io.github.soundgoodizerfan.feedback.registry.FEntities.PLANTED_SHIELD.get(),
                 io.github.soundgoodizerfan.feedback.client.combat.PlantedShieldRenderer::new);

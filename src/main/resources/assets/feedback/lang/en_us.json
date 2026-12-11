@@ -2817,7 +2817,6 @@
   "feedback.jei.info.relay": "An electromagnet with contacts: a small current in the magnet's line switches a different line. Place it directly against an electromagnet and wire each into its own line. Wiki: Relay",
   "feedback.jei.info.component_tester": "Reads how a whisker, coherer, relay, trace board or circuit responds. Right-click a placed part, or right-click in the air with a board or circuit in your other hand. Wiki: Instruments (Component Tester)",
   "feedback.jei.info.oscilloscope": "Watches the current in a cable and draws it on its own screen. Put it against a cable; right-click it to read the latest samples. Wiki: Instruments (Oscilloscope)",
-  "feedback.jei.info.phosphor_screen": "A sealed glass screen, the face of an oscilloscope or computer. Set it on a firebox, heat it, then right-click empty-handed to seal it; a hotter seal gives a better vacuum. Wiki: Phosphor Screen",
   "feedback.jei.info.wick": "A braid of copper wire that soaks molten solder off a joint so a part can be lifted out. Hold a soldering iron in one hand and a finished circuit in the other, then right-click. Wiki: Soldering Iron (Wick)",
   "feedback.jei.info.reflow_oven": "A chamber that solders several pasted boards at once. Set it on a firebox, right-click with pasted boards to load them, and right-click empty-handed to take them out. Wiki: Reflow Oven",
   "feedback.jei.info.soldering_iron": "A hand tool that solders a pasted trace board without an oven. Heat it at a fire, then right-click with a pasted board in your other hand and drag the tip along the pads at an even pace. Wiki: Soldering Iron",
@@ -5151,7 +5150,6 @@
   "feedback.gloss.cut": "reads up to %1$s Qu, in steps of %2$s Qu",
   "feedback.readout.deposit": "%s Qu deposited",
   "block.feedback.reflow_oven": "Reflow Oven",
-  "block.feedback.phosphor_screen": "Phosphor Screen",
   "block.feedback.oscilloscope": "Oscilloscope",
   "item.feedback.trace_board": "Trace Board",
   "item.feedback.soldering_iron": "Soldering Iron",
@@ -14838,6 +14836,8 @@
   "modular.feedback.role.forearm_spike.tip": "A fixed spike out of the forearm: barehanded hits land a little harder.",
   "feedback.jei.info.exo_gloves": "The exosuit's hands. A gloves frame over an underglove, worn in the hands slot: it grips and hits like a plated glove, and its upgrade slots hold suit modules (a palm mount for a beam gun). Slim frames power two slots, gauntlet and claw one. Assemble at the Engineering Table. Wiki: Exosuit (Exo Gloves)",
   "feedback.feedtape.diag.unexpected": "Didn't expect '%s' here",
+  "feedback.feedtape.diag.global_needs_library": "global function %s needs a Library Rack in this controller",
+  "feedback.feedtape.diag.global_function_top_level": "A global function goes at the top level of the program",
   "feedback.feedtape.diag.expected": "Expected %s here",
   "feedback.feedtape.diag.bad_char": "'%s' is not part of the language",
   "feedback.feedtape.diag.unclosed_string": "This text has no closing quote: %s",
@@ -14910,5 +14910,8 @@
   "config.jade.plugin_feedback.program": "Controller program messages",
   "feedback.programmer.error.program_too_big_any": "This program is too big for any controller",
   "feedback.data.named": "Linked controllers now call this %s",
-  "feedback.data.unnamed": "Name cleared"
+  "feedback.data.unnamed": "Name cleared",
+  "block.feedback.phosphor_display": "Phosphor Display",
+  "feedback.jei.info.phosphor_display": "A text screen a controller program writes to. Place tiles side by side in a flat rectangle, all facing the same way, and they join into one screen of up to 8 by 8 tiles, 16 characters by 8 lines each. Link it to a controller; the program writes with screen.print(text), screen.write(line, text) and screen.clear(). A dye on any tile tints the text. Wiki: Phosphor Display",
+  "feedback.kind.feedback.display": "Display"
 }

@@ -575,31 +575,6 @@ public final class ElectricMachineTuning {
 
     public static final float RELAY_CONDITION_FLOOR = 0.2f;
 
-    public static final float ENVELOPE_ABSOLUTE_ZERO_TU = 273f;
-
-    public static final float ENVELOPE_AMBIENT_PU = 1f;
-
-    public static final ThermalMass ENVELOPE_MASS = new ThermalMass(20f);
-
-    public static final Conductance ENVELOPE_LEAK = new Conductance(0.05f);
-
-    /** Placeholder. Share of its heat above ambient a wet (rained on or water-side) hot envelope loses each tick. */
-    public static final float ENVELOPE_QUENCH_FRACTION = 0.08f;
-
-    /** Placeholder. Crazing a glass envelope gains per time its shock limit is overshot in one window; it shatters at 1. */
-    public static final float ENVELOPE_CRAZE_PER_OVERSHOOT = 0.35f;
-
-    /** Placeholder. A sealed envelope reheated past its seal: gauge Pu where it starts to let go, and where it certainly does. */
-    public static final Pu ENVELOPE_DANGER_PU = new Pu(0.1f);
-
-    public static final Pu ENVELOPE_CRITICAL_PU = new Pu(0.3f);
-
-    /** Placeholder. The screen glows only at or below this gauge pressure (negative is vacuum). */
-    public static final float SCREEN_MIN_VACUUM_PU = -0.3f;
-
-    /** Placeholder. Burn-in: burn added per tick held at full glow, and burn at which the next brightest level is lost (three levels: dead at 1). */
-    public static final float SCREEN_BURN_PER_TICK = 0.0001f;
-
     /** Placeholder. Oscilloscope: ticks between samples, samples kept, amps at the top of the screen (above it the reading pegs), finest step. */
     public static final int SCOPE_SAMPLE_TICKS = 2;
 

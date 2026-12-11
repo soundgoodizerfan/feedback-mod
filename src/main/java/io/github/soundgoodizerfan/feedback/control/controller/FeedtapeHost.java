@@ -246,6 +246,17 @@ final class FeedtapeHost implements Host, Publisher.Subscriber {
                     t.add(k);
                 out.value(t);
             }
+            case "print", "write", "clear", "width", "height" -> {
+                if (!(node instanceof io.github.soundgoodizerfan.feedback.control.display.PhosphorDisplayBlockEntity screen))
+                    throw new Fault("no_method", device.name() + "." + method);
+                switch (method) {
+                    case "print" -> screen.print(text(args, 0));
+                    case "write" -> screen.write(integer(args, 0), text(args, 1));
+                    case "clear" -> screen.clear();
+                    case "width" -> out.number(screen.screen().cols(), Dim.NONE, 0);
+                    default -> out.number(screen.screen().rows(), Dim.NONE, 0);
+                }
+            }
             default -> read(c, device.name(), method, integer(args, 0), out);
         }
     }
@@ -373,6 +384,20 @@ final class FeedtapeHost implements Host, Publisher.Subscriber {
         if (rt != null && !Double.isNaN(w.sub.value))
             rt.sample(site, core.clock, w.sub.value, w.dim, resolution(c.node(), signal));
         return w.sub.rate;
+    }
+
+    /** An argument as the screen shows it: text as written, a number with its unit (no finer than its instrument), a truth value as a word. */
+    private String text(Args args, int i) {
+        if (args.count() <= i)
+            return "";
+        Object tag = args.tag(i);
+        if (tag instanceof String s)
+            return s;
+        if (tag instanceof Dim d)
+            return args.res(i) > 0 ? format(args.num(i), d, args.res(i)) : Values.plain(args.num(i), d);
+        if (tag instanceof Boolean b)
+            return b ? "true" : "false";
+        return tag == Values.NONE ? "none" : Values.typeName(tag);
     }
 
     private static boolean bool(Args args, int i, boolean otherwise) {

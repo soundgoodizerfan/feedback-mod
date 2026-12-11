@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "feedback:block/phosphor_display" },
+    "facing=east": { "model": "feedback:block/phosphor_display", "y": 90 },
+    "facing=south": { "model": "feedback:block/phosphor_display", "y": 180 },
+    "facing=west": { "model": "feedback:block/phosphor_display", "y": 270 }
+  }
+}

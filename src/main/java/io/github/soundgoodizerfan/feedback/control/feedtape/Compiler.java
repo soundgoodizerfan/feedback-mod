@@ -63,13 +63,21 @@ public final class Compiler {
         }
     }
 
-    /** What a host lets a program be: its instruction cap ({@code Integer.MAX_VALUE} for none). */
-    public record Limits(int size) {
-        public static final Limits NONE = new Limits(Integer.MAX_VALUE);
+    /**
+     * What a host lets a program be: its instruction cap ({@code Integer.MAX_VALUE} for none), and whether it has a Library Rack,
+     * without which a {@code global function} is an error (spec §12).
+     */
+    public record Limits(int size, boolean library) {
+        public static final Limits NONE = new Limits(Integer.MAX_VALUE, true);
+
+        public Limits(int size) {
+            this(size, true);
+        }
     }
 
     private final List<Diag> diags = new ArrayList<>();
-    private final boolean checking;
+    private boolean checking;
+    private Limits limits = Limits.NONE;
     private final Map<Object, Map<String, Ty>> types;
     private final List<Program.Fn> fns = new ArrayList<>();
     private final List<Object> consts = new ArrayList<>();
@@ -79,7 +87,18 @@ public final class Compiler {
     private final Set<String> constGlobals = new HashSet<>();
     private final List<Program.When> whens = new ArrayList<>();
     private int historySites;
+    /** How many statements at the head of the body are library functions, compiled without findings. */
+    private int libraryCount;
     private int size;
+
+    /** The {@code global function} declarations of {@code source}, as their own text: what it offers linked controllers. */
+    public static List<String> exports(String source) {
+        List<String> out = new ArrayList<>();
+        for (Stmt s : Parser.parse(source, new ArrayList<>()))
+            if (s instanceof FuncDecl f && f.exported() && f.target() instanceof Name)
+                out.add(source.substring(f.at().start(), Math.min(source.length(), f.at().end())));
+        return out;
+    }
 
     private Compiler(boolean checking, Map<Object, Map<String, Ty>> types) {
         this.checking = checking;
@@ -88,11 +107,30 @@ public final class Compiler {
 
     /** Compiles {@code source}; the result carries its findings, and runs only if none is an error. */
     public static Program compile(String source, Limits limits) {
+        return compile(source, limits, List.of());
+    }
+
+    /**
+     * Compiles {@code source} with library functions ahead of it: each library text's top-level {@code function} declarations
+     * (Function Cards in a Library Rack, and the {@code global function}s of linked controllers' programs) are compiled first, so the
+     * program calls them by name. Library code was checked where it was written; its findings are not the program's.
+     */
+    public static Program compile(String source, Limits limits, List<String> library) {
         List<Diag> parseDiags = new ArrayList<>();
-        List<Stmt> body = Parser.parse(source, parseDiags);
+        List<Stmt> body = new ArrayList<>();
+        for (String text : library)
+            for (Stmt s : Parser.parse(text, new ArrayList<>()))
+                if (s instanceof FuncDecl f && f.target() instanceof Name)
+                    body.add(new FuncDecl(f.at(), f.target(), f.fn(), false));
+        int libraryCount = body.size();
+        body.addAll(Parser.parse(source, parseDiags));
         Map<Object, Map<String, Ty>> types = new IdentityHashMap<>();
-        new Compiler(false, types).run(body);
+        Compiler first = new Compiler(false, types);
+        first.libraryCount = libraryCount;
+        first.run(body);
         Compiler c = new Compiler(true, types);
+        c.limits = limits;
+        c.libraryCount = libraryCount;
         int main = c.run(body);
         List<Diag> all = new ArrayList<>(parseDiags);
         all.addAll(c.diags);
@@ -226,8 +264,12 @@ public final class Compiler {
         collectGlobals(body, true);
         // Reserve the main function's index first so the fn list stays stable between passes.
         scope = new Scope(null, Kind.MAIN, body, null);
-        for (Stmt s : body)
-            statement(s, true);
+        boolean check = checking;
+        for (int i = 0; i < body.size(); i++) {
+            checking = check && i >= libraryCount;
+            statement(body.get(i), true);
+        }
+        checking = check;
         emit(Program.CONST, constant(Values.NONE));
         emit(Program.RET);
         return finish(scope, "main", 0);
@@ -491,6 +533,10 @@ public final class Compiler {
     }
 
     private void funcDecl(FuncDecl f) {
+        if (f.exported() && !limits.library())
+            error(f.at(), "global_needs_library", f.target() instanceof Name n ? n.name() : "");
+        if (f.exported() && scope.kind != Kind.MAIN)
+            error(f.at(), "global_function_top_level", "");
         if (f.target() instanceof Name n) {
             boolean local = scope.kind == Kind.FUNCTION && !scope.declaredGlobal.contains(n.name());
             closure(f.fn(), local ? n.name() : null);

@@ -359,7 +359,7 @@ public class FItems {
     public static final DeferredItem<BlockItem> FUSE = ITEMS.registerSimpleBlockItem(FBlocks.FUSE);
     public static final DeferredItem<BlockItem> COHERER = ITEMS.registerSimpleBlockItem(FBlocks.COHERER);
     public static final DeferredItem<BlockItem> REFLOW_OVEN = ITEMS.registerSimpleBlockItem(FBlocks.REFLOW_OVEN);
-    public static final DeferredItem<BlockItem> PHOSPHOR_SCREEN = ITEMS.registerSimpleBlockItem(FBlocks.PHOSPHOR_SCREEN);
+    public static final DeferredItem<BlockItem> PHOSPHOR_DISPLAY = ITEMS.registerSimpleBlockItem(FBlocks.PHOSPHOR_DISPLAY);
     public static final DeferredItem<BlockItem> OSCILLOSCOPE = ITEMS.registerSimpleBlockItem(FBlocks.OSCILLOSCOPE);
     /** A substrate with traces and, once pasted, solder. See {@code process/Board}. */
     public static final DeferredItem<Item> TRACE_BOARD = ITEMS.registerItem("trace_board",

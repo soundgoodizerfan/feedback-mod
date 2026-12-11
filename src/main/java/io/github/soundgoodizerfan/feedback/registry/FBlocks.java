@@ -943,14 +943,14 @@ public class FBlocks {
                     .sound(SoundType.STONE)
                     .noOcclusion()));
 
-    /** Vacuum glass coated with glowstone phosphor. See {@code PhosphorScreenBlockEntity}. */
-    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.phosphor.PhosphorScreenBlock> PHOSPHOR_SCREEN = BLOCKS.register("phosphor_screen",
-            () -> new io.github.soundgoodizerfan.feedback.machine.phosphor.PhosphorScreenBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_YELLOW)
-                    .strength(0.5f)
+    /** A tile of a screen a Feedtape program writes text to. See {@code PhosphorDisplayBlockEntity}. */
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.control.display.PhosphorDisplayBlock> PHOSPHOR_DISPLAY = BLOCKS.register("phosphor_display",
+            () -> new io.github.soundgoodizerfan.feedback.control.display.PhosphorDisplayBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLACK)
+                    .strength(1.5f)
                     .sound(SoundType.GLASS)
-                    .noOcclusion()
-                    .lightLevel(state -> state.getValue(io.github.soundgoodizerfan.feedback.machine.phosphor.PhosphorScreenBlock.GLOW) * 5)));
+                    .requiresCorrectToolForDrops()
+                    .lightLevel(state -> 3)));
 
     /** Shows a cable's current on a phosphor screen. See {@code OscilloscopeBlockEntity}. */
     public static final DeferredBlock<io.github.soundgoodizerfan.feedback.machine.phosphor.OscilloscopeBlock> OSCILLOSCOPE = BLOCKS.register("oscilloscope",

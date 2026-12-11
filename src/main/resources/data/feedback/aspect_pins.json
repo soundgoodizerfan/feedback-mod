@@ -188,7 +188,7 @@
     "feedback:breaker": [{"aspect":"thaumaturge:potentia","amount":3},{"aspect":"thaumaturge:praemunio","amount":3},{"aspect":"thaumaturge:machina","amount":4}],
     "feedback:electrostatic_generator": [{"aspect":"thaumaturge:potentia","amount":8},{"aspect":"thaumaturge:machina","amount":5},{"aspect":"thaumaturge:motus","amount":3},{"aspect":"thaumaturge:vitreus","amount":2}],
     "feedback:lamp": [{"aspect":"thaumaturge:lux","amount":6},{"aspect":"thaumaturge:potentia","amount":2},{"aspect":"thaumaturge:vitreus","amount":2}],
-    "feedback:phosphor_screen": [{"aspect":"thaumaturge:lux","amount":4},{"aspect":"thaumaturge:sensus","amount":3},{"aspect":"thaumaturge:vitreus","amount":3}],
+    "feedback:phosphor_display": [{"aspect":"thaumaturge:lux","amount":4},{"aspect":"thaumaturge:sensus","amount":3},{"aspect":"thaumaturge:vitreus","amount":3}],
     "feedback:oscilloscope": [{"aspect":"thaumaturge:sensus","amount":6},{"aspect":"thaumaturge:instrumentum","amount":4},{"aspect":"thaumaturge:potentia","amount":3},{"aspect":"thaumaturge:lux","amount":2}],
     "feedback:heat_probe": [{"aspect":"thaumaturge:sensus","amount":4},{"aspect":"thaumaturge:instrumentum","amount":3},{"aspect":"thaumaturge:ignis","amount":2}],
     "feedback:coherer": [{"aspect":"thaumaturge:sensus","amount":3},{"aspect":"thaumaturge:potentia","amount":2},{"aspect":"thaumaturge:metallum","amount":2}],
