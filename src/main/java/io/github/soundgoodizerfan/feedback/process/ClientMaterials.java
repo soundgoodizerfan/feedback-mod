@@ -19,6 +19,7 @@ public final class ClientMaterials {
     public static void set(Map<ResourceLocation, Material> incoming) {
         materials = java.util.Collections.unmodifiableSortedMap(new TreeMap<>(incoming));
         io.github.soundgoodizerfan.feedback.modular.attunement.AttunementField.clear();
+        io.github.soundgoodizerfan.feedback.modular.blueprint.FigureReach.clear();
     }
 
     /** The table as last received, for a recipe browser; empty until the server has sent it. */
