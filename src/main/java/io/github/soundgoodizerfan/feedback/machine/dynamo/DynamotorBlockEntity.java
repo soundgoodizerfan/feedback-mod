@@ -21,7 +21,7 @@ import io.github.soundgoodizerfan.feedback.core.unit.ThermalMass;
 import io.github.soundgoodizerfan.feedback.core.unit.Tu;
 import io.github.soundgoodizerfan.feedback.core.unit.VoltageBand;
 import io.github.soundgoodizerfan.feedback.machine.Weldable;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.registry.FBlockEntities;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
@@ -252,10 +252,9 @@ public class DynamotorBlockEntity extends ElectricNode implements ThermalBody, W
     private boolean leftWound() {
         if (design == null)
             return false;
-        var type = io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known(design.type());
-        var role = type == null ? null : type.roles().get(io.github.soundgoodizerfan.feedback.modular.bake.ModularBake.MACHINE_WINDING);
-        var part = design.part(io.github.soundgoodizerfan.feedback.modular.bake.ModularBake.MACHINE_WINDING);
-        return role != null && part != null && role.variant(part).map(v -> v.params().getOrDefault("reverse", 0f) > 0.5f).orElse(false);
+        var part = design.fill("machine_winding");
+        var view = part == null ? null : io.github.soundgoodizerfan.feedback.modular.schema.GearBake.View.of(part, io.github.soundgoodizerfan.feedback.modular.schema.GearData.known());
+        return view != null && view.variant().map(v -> v.params().getOrDefault("reverse", 0f) > 0.5f).orElse(false);
     }
 
     /** The rotation node on the shaft face whose own axle points at this block, or null. */
@@ -384,7 +383,7 @@ public class DynamotorBlockEntity extends ElectricNode implements ThermalBody, W
     // --- persistence ----------------------------------------------------------------------------
 
     /** The design the machine was built from, kept so the broken block drops the same item. */
-    private ModularDesign design;
+    private GearBuild design;
     private ModularFigures figures;
 
     /** The figures and the state, as the item carries them ({@code FDataComponents.DYNAMOTOR}) and the block saves them. */
@@ -427,7 +426,7 @@ public class DynamotorBlockEntity extends ElectricNode implements ThermalBody, W
     }
 
     /** The design it was built as, or null: the client colours the frame and windings from it. */
-    public ModularDesign design() {
+    public GearBuild design() {
         return design;
     }
 
@@ -450,7 +449,7 @@ public class DynamotorBlockEntity extends ElectricNode implements ThermalBody, W
         // A machine fresh from the Engineering Table has no saved state: its start condition rides the item.
         else if (input.get(FDataComponents.TOOL_CONDITION.get()) != null)
             condition = input.get(FDataComponents.TOOL_CONDITION.get());
-        design = input.get(FModular.DESIGN.get());
+        design = input.get(FModular.BUILD.get());
         figures = input.get(FModular.FIGURES.get());
     }
 
@@ -459,7 +458,7 @@ public class DynamotorBlockEntity extends ElectricNode implements ThermalBody, W
         super.collectImplicitComponents(components);
         components.set(FDataComponents.DYNAMOTOR.get(), writeState(new CompoundTag()));
         if (design != null)
-            components.set(FModular.DESIGN.get(), design);
+            components.set(FModular.BUILD.get(), design);
         if (figures != null)
             components.set(FModular.FIGURES.get(), figures);
     }
@@ -470,7 +469,7 @@ public class DynamotorBlockEntity extends ElectricNode implements ThermalBody, W
         writeState(tag);
         RegistryOps<Tag> ops = registries.createSerializationContext(NbtOps.INSTANCE);
         if (design != null)
-            ModularDesign.CODEC.encodeStart(ops, design).result().ifPresent(t -> tag.put("Design", t));
+            GearBuild.CODEC.encodeStart(ops, design).result().ifPresent(t -> tag.put("Design", t));
         if (figures != null)
             ModularFigures.CODEC.encodeStart(ops, figures).result().ifPresent(t -> tag.put("Figures", t));
     }
@@ -480,7 +479,7 @@ public class DynamotorBlockEntity extends ElectricNode implements ThermalBody, W
         super.loadAdditional(tag, registries);
         readState(tag);
         RegistryOps<Tag> ops = registries.createSerializationContext(NbtOps.INSTANCE);
-        design = tag.contains("Design") ? ModularDesign.CODEC.parse(ops, tag.get("Design")).result().orElse(null) : null;
+        design = tag.contains("Design") ? GearBuild.CODEC.parse(ops, tag.get("Design")).result().orElse(null) : null;
         figures = tag.contains("Figures") ? ModularFigures.CODEC.parse(ops, tag.get("Figures")).result().orElse(null) : null;
     }
 }

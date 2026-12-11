@@ -17,7 +17,7 @@ import io.github.soundgoodizerfan.feedback.core.unit.VoltageBand;
 import io.github.soundgoodizerfan.feedback.item.RecordedAssembly;
 import io.github.soundgoodizerfan.feedback.machine.Wearing;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularFit;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.modular.bench.ModularAssembly;
 import io.github.soundgoodizerfan.feedback.modular.engineering.AssemblyRecording;
 import io.github.soundgoodizerfan.feedback.modular.engineering.EngineeringAssembly;
@@ -254,8 +254,8 @@ public class AutoEngineerBlockEntity extends ElectricNode implements Wearing,
                 classes.add(AssemblyRecording.stockClass(materials, s));
             }
         List<ItemStack> candidates = new ArrayList<>();
-        Map<ResourceLocation, ModularType> types = EngineeringAssembly.types(server);
-        for (Map.Entry<ResourceLocation, ModularType> t : types.entrySet())
+        Map<ResourceLocation, GearType> types = EngineeringAssembly.types(server);
+        for (Map.Entry<ResourceLocation, GearType> t : types.entrySet())
             ModularAssembly.infer(grid, ItemStack.EMPTY, materials, Map.of(t.getKey(), t.getValue()), AutoEngineerBlockEntity::plainBench, new ModularFit.Start(0, -1f))
                     .ifPresent(m -> candidates.add(m.tool()));
         if (candidates.isEmpty()) {
@@ -278,8 +278,11 @@ public class AutoEngineerBlockEntity extends ElectricNode implements Wearing,
     }
 
     /** What a plain crafting table could assemble: not a complex type, no school, no fasteners. */
-    private static boolean plainBench(ModularType type) {
-        return !type.blueprint() && type.school().isEmpty() && type.fasteners().count() == 0;
+    private static boolean plainBench(GearType type) {
+        var c = type.carried();
+        boolean blueprint = c.has("blueprint") && c.get("blueprint").getAsBoolean();
+        int fasteners = c.has("fasteners") && c.getAsJsonObject("fasteners").has("count") ? c.getAsJsonObject("fasteners").get("count").getAsInt() : 0;
+        return !blueprint && type.school().isEmpty() && fasteners == 0;
     }
 
     private static int seeded(ServerLevel level, List<String> classes, int size) {

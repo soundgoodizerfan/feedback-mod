@@ -1,0 +1,19 @@
+{
+  "answers": [
+    "eddy_sleeve",
+    "housing"
+  ],
+  "item": "feedback:eddy_sleeve",
+  "cells": 1,
+  "litres": 0.05,
+  "materials": {
+    "main": {
+      "takes": [
+        "magazine_tube"
+      ],
+      "needs": [
+        "hot_structural"
+      ]
+    }
+  }
+}

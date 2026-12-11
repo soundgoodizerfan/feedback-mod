@@ -1,0 +1,21 @@
+{
+  "answers": [
+    "housing",
+    "respirator_face"
+  ],
+  "item": "feedback:respirator_face",
+  "cells": 4,
+  "litres": 0.1,
+  "materials": {
+    "main": {
+      "takes": [
+        "@skin",
+        "@mat",
+        "@sheet"
+      ],
+      "needs": [
+        "shell_body"
+      ]
+    }
+  }
+}

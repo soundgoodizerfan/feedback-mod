@@ -140,7 +140,7 @@ public class GalvanicCellBlockEntity extends ElectricNode implements io.github.s
     @Override
     protected void applyImplicitComponents(DataComponentInput input) {
         super.applyImplicitComponents(input);
-        figures.set(input.get(FDataComponents.BLOCK_FIGURES.get()), input.get(io.github.soundgoodizerfan.feedback.registry.FModular.DESIGN.get()), input.get(io.github.soundgoodizerfan.feedback.registry.FModular.FIGURES.get()));
+        figures.set(input.get(FDataComponents.BLOCK_FIGURES.get()), input.get(io.github.soundgoodizerfan.feedback.registry.FModular.BUILD.get()), input.get(io.github.soundgoodizerfan.feedback.registry.FModular.FIGURES.get()));
         anode = input.getOrDefault(FDataComponents.ANODE_REMAINING.get(), 1f);
     }
 

@@ -2,12 +2,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.pyro;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalBody;
 import io.github.soundgoodizerfan.feedback.fitting.mount.Mount;
 import io.github.soundgoodizerfan.feedback.fitting.mount.MountedInstrumentItem;
 import io.github.soundgoodizerfan.feedback.instrument.Quantity;
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
+
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.registry.FItems;
@@ -20,7 +22,7 @@ import net.minecraft.world.item.ItemStack;
  * A plate of a pyroelectric crystal (tourmaline works best): it answers only to change. Mounted, it looks every
  * {@link PyroTuning#SAMPLE_INTERVAL_TICKS} ticks at the temperature of the block it is on and keeps how fast it moved since last
  * time (a steady hot body gives nothing), quantised to a step its crystal sets: coarser for a weaker pyroelectric. The material rides
- * on the stack as {@code MadeOf}. A held plate has no past to compare with, so it reads nothing in the hand.
+ * on the stack as {@code GearBuild.Fill}. A held plate has no past to compare with, so it reads nothing in the hand.
  */
 public class PyroPlateItem extends MountedInstrumentItem {
 
@@ -32,20 +34,20 @@ public class PyroPlateItem extends MountedInstrumentItem {
 
     public static ItemStack of(ResourceLocation material) {
         ItemStack stack = new ItemStack(FItems.PYRO_PLATE.get());
-        stack.set(FDataComponents.MADE_OF.get(), new MadeOf(material, FORM, 1));
+        stack.set(FModular.FILL.get(), GearBuild.Fill.stock(material, FORM, 1));
         return stack;
     }
 
     /** 0 to 1: the pyroelectric coupling of the plate's crystal. */
     public static float coupling(ItemStack stack) {
-        MadeOf made = stack.get(FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = stack.get(FModular.FILL.get());
         var material = made == null ? null : MaterialTable.get().materials().get(made.material());
         return material == null ? 0f : material.electrical().pyroCoupling().orElse(0f);
     }
 
     @Override
     public Component getName(ItemStack stack) {
-        MadeOf made = stack.get(FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = stack.get(FModular.FILL.get());
         return made == null ? super.getName(stack) : io.github.soundgoodizerfan.feedback.item.FormBlock.name(made.material(), FORM);
     }
 

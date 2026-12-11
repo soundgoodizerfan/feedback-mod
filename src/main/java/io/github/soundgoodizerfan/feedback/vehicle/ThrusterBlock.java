@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.vehicle;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
@@ -120,8 +121,8 @@ public class ThrusterBlock extends Block implements EntityBlock {
     /** Thrust is along the way the player looks the block, so placing it against a face pushes the body away from it; the nozzle is the one the item was built with. */
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        var design = context.getItemInHand().get(io.github.soundgoodizerfan.feedback.registry.FModular.DESIGN.get());
-        var nozzle = design == null ? null : design.part("S");
+        var design = context.getItemInHand().get(io.github.soundgoodizerfan.feedback.registry.FModular.BUILD.get());
+        var nozzle = design == null ? null : design.fill("thruster_nozzle");
         return defaultBlockState().setValue(FACING, context.getClickedFace().getOpposite())
                 .setValue(NOZZLE, Nozzle.of(nozzle == null ? "" : nozzle.variant()));
     }

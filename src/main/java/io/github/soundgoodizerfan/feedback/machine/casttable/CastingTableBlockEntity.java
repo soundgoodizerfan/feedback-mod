@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.casttable;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import java.util.Optional;
 
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
@@ -11,7 +13,7 @@ import io.github.soundgoodizerfan.feedback.core.unit.Tu;
 import io.github.soundgoodizerfan.feedback.item.MoldItem;
 import io.github.soundgoodizerfan.feedback.process.CastingTable;
 import io.github.soundgoodizerfan.feedback.process.Impression;
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
+
 import io.github.soundgoodizerfan.feedback.process.MeltReceiver;
 import io.github.soundgoodizerfan.feedback.process.MoltenVessel;
 import io.github.soundgoodizerfan.feedback.registry.FBlockEntities;
@@ -161,7 +163,7 @@ public class CastingTableBlockEntity extends BlockEntity implements MeltReceiver
                 || melt.get().material().kind().filter(k -> k == io.github.soundgoodizerfan.feedback.process.Material.Kind.METAL).isEmpty())
             return 0;
         ItemStack mold = new ItemStack(FItems.METAL_MOLD.get());
-        mold.set(FDataComponents.MADE_OF.get(), new MadeOf(melt.get().id(), "ingot", 1));
+        mold.set(FModular.FILL.get(), GearBuild.Fill.stock(melt.get().id(), "ingot", 1));
         mold.set(FDataComponents.MOLD_IMPRESSION.get(), impression.get().forming(true));
         MoldItem.Fill fill = MoldItem.fill(mold, offered, pourTu, level);
         if (fill.added() <= 0)

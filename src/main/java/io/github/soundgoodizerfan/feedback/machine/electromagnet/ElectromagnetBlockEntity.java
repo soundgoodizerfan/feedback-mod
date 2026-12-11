@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.electromagnet;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import io.github.soundgoodizerfan.feedback.machine.ElectricMachineTuning;
 import java.util.HashSet;
@@ -80,7 +81,7 @@ public class ElectromagnetBlockEntity extends ElectricNode implements ThermalBod
     @Override
     protected void applyImplicitComponents(DataComponentInput input) {
         super.applyImplicitComponents(input);
-        figures.set(input.get(FDataComponents.BLOCK_FIGURES.get()), input.get(FModular.DESIGN.get()), input.get(FModular.FIGURES.get()));
+        figures.set(input.get(FDataComponents.BLOCK_FIGURES.get()), input.get(FModular.BUILD.get()), input.get(FModular.FIGURES.get()));
     }
 
     @Override
@@ -282,16 +283,16 @@ public class ElectromagnetBlockEntity extends ElectricNode implements ThermalBod
 
     /** Whether a stack is hotter than its material's Curie point: a hot workpiece is not pulled (user ruling, 2026-10-23). */
     private boolean aboveCurie(net.minecraft.world.item.ItemStack stack) {
-        io.github.soundgoodizerfan.feedback.process.MadeOf made = stack.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = stack.get(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get());
         Material m = made != null ? MaterialTable.get().materials().get(made.material())
                 : Material.find(MaterialTable.get().materials(), stack).map(Material.Located::material).orElse(null);
         return m != null && m.separation().curieTemperature().filter(curie ->
                 io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat.get(stack, level).value() > curie.value()).isPresent();
     }
 
-    /** Whether a magnet pulls this stack: a shaped part by its {@code MadeOf}, anything else by its item. */
+    /** Whether a magnet pulls this stack: a shaped part by its {@code GearBuild.Fill}, anything else by its item. */
     public static boolean isMagnetic(net.minecraft.world.item.ItemStack stack) {
-        io.github.soundgoodizerfan.feedback.process.MadeOf made = stack.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = stack.get(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get());
         if (made == null)
             return isMagnetic(stack.getItem());
         Material m = MaterialTable.get().materials().get(made.material());
@@ -300,7 +301,7 @@ public class ElectromagnetBlockEntity extends ElectricNode implements ThermalBod
 
     /** 0 to 1: how strongly a magnet takes this stack, its material's {@code separation.magnetism}. */
     public static float magnetismOf(net.minecraft.world.item.ItemStack stack) {
-        io.github.soundgoodizerfan.feedback.process.MadeOf made = stack.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = stack.get(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get());
         Material m = made != null ? MaterialTable.get().materials().get(made.material())
                 : Material.find(MaterialTable.get().materials(), stack).map(Material.Located::material).orElse(null);
         return m == null ? 0f : m.separation().magnetism();

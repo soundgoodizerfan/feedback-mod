@@ -87,6 +87,7 @@ public class FItems {
             () -> new io.github.soundgoodizerfan.feedback.vehicle.micro.WeldToolItem(new Item.Properties().stacksTo(1)));
 
     public static final DeferredItem<BlockItem> SPRING_MOUNT = ITEMS.registerSimpleBlockItem(FBlocks.SPRING_MOUNT);
+    public static final DeferredItem<BlockItem> DRIVE_JOINT = ITEMS.registerSimpleBlockItem(FBlocks.DRIVE_JOINT);
 
     /** Creative only: carries, turns and freezes physics bodies -- see {@code PhysicsWand}. */
     public static final DeferredItem<Item> PHYSICS_WAND = ITEMS.register("physics_wand",

@@ -1,0 +1,151 @@
+{
+  "behaviour": "bow",
+  "sockets": {
+    "limbs": {
+      "wants": "bow_limbs",
+      "count": [
+        3,
+        3
+      ],
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "string": {
+      "wants": "string",
+      "on": "limbs",
+      "count": [
+        3,
+        3
+      ],
+      "carry": {
+        "layer": 1
+      }
+    },
+    "binding": {
+      "wants": "tool_binding",
+      "on": "limbs",
+      "optional": true,
+      "carry": {
+        "at": 0.3
+      }
+    },
+    "rest": {
+      "wants": "rest",
+      "on": "limbs",
+      "optional": true
+    },
+    "stabiliser": {
+      "wants": "stabiliser",
+      "on": "limbs",
+      "optional": true
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "bow.speed",
+        "bow.draw",
+        "bow.damage",
+        "bow.spread",
+        "bow.pierce",
+        "bow.slow",
+        "joint",
+        "mass",
+        "durability",
+        "corrosion",
+        "axis.limb_length"
+      ],
+      "roles": {
+        "limbs": [
+          "bow.speed",
+          "bow.draw",
+          "bow.damage",
+          "bow.pierce",
+          "joint",
+          "mass",
+          "durability"
+        ],
+        "string": [
+          "joint",
+          "bow.speed"
+        ],
+        "binding": [
+          "joint"
+        ],
+        "rest": [
+          "bow.spread",
+          "mass"
+        ],
+        "stabiliser": [
+          "bow.spread",
+          "bow.draw",
+          "mass"
+        ]
+      }
+    },
+    "minigame": "feedback:fitting",
+    "wear_litres": 3.3,
+    "primary": "limbs",
+    "defaults": {
+      "limbs": "feedback:wood",
+      "string": "feedback:wool"
+    },
+    "vanilla": {
+      "bow": "stick"
+    },
+    "names": {
+      "designations": [
+        {
+          "name": "yumi",
+          "is": {
+            "variant": "recurve",
+            "limb_length": "long",
+            "back": "fitted"
+          }
+        },
+        {
+          "name": "warbow",
+          "is": {
+            "limb_length": "long",
+            "back": "fitted"
+          }
+        },
+        {
+          "name": "horse_bow",
+          "is": {
+            "variant": "recurve",
+            "limb_length": "short"
+          }
+        },
+        {
+          "name": "olympic_bow",
+          "is": {
+            "stabiliser": "fitted",
+            "rest": "fitted"
+          }
+        },
+        {
+          "name": "shortbow",
+          "is": {
+            "limb_length": "short"
+          }
+        },
+        {
+          "name": "longbow",
+          "is": {
+            "limb_length": "long"
+          }
+        },
+        {
+          "name": "composite_bow",
+          "is": {
+            "variant": "recurve",
+            "limb_length": "normal|long"
+          }
+        }
+      ]
+    }
+  }
+}

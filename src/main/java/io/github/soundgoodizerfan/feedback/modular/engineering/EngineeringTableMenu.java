@@ -238,7 +238,7 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
 
     /** A modular item (the Fit, Repair and specimen slots): one with a design. */
     public static boolean isModular(ItemStack stack) {
-        return ModularStacks.design(stack) != null;
+        return ModularStacks.build(stack) != null;
     }
 
     private boolean isStock(ItemStack stack) {
@@ -326,8 +326,7 @@ public class EngineeringTableMenu extends AbstractContainerMenu {
             var found = ModularAssembly.infer(in.grid(), blueprint(), ClientMaterials.on(level), types);
             if (found.isPresent() && types.get(found.get().type()) != null) {
                 var t = types.get(found.get().type());
-                field = t.family() == io.github.soundgoodizerfan.feedback.modular.type.ModularType.Family.HAFTED
-                        ? io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.school(ModularStacks.design(found.get().tool()), t) : t.school();
+                field = EngineeringAssembly.gateOf(ModularStacks.build(found.get().tool()), t, io.github.soundgoodizerfan.feedback.modular.schema.GearData.on(level));
             }
         }
         School.Need lacking = School.missing(io.github.soundgoodizerfan.feedback.modular.treatise.Treatises.mask(in.binder()) | in.known(), field);

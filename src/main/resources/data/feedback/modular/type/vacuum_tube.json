@@ -1,0 +1,69 @@
+{
+  "behaviour": "tube",
+  "school": "electrical:3",
+  "sockets": {
+    "tube_envelope": {
+      "wants": "tube_envelope",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "tube_cathode": {
+      "wants": "tube_cathode",
+      "on": "tube_envelope",
+      "carry": {
+        "layer": 1
+      }
+    },
+    "tube_grid": {
+      "wants": "tube_grid",
+      "on": "tube_envelope",
+      "optional": true,
+      "carry": {
+        "layer": 2
+      }
+    },
+    "tube_plate": {
+      "wants": "tube_plate",
+      "on": "tube_envelope",
+      "carry": {
+        "layer": 3
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "mass"
+      ],
+      "roles": {
+        "tube_envelope": [
+          "axis.bulb"
+        ],
+        "tube_cathode": [
+          "axis.emitter"
+        ],
+        "tube_grid": [
+          "axis.grids",
+          "axis.pitch"
+        ],
+        "tube_plate": [
+          "axis.area"
+        ]
+      }
+    },
+    "wear_litres": 0.05,
+    "primary": "tube_envelope",
+    "defaults": {
+      "tube_envelope": "feedback:glass",
+      "tube_cathode": "feedback:tungsten",
+      "tube_grid": "feedback:nickel",
+      "tube_plate": "feedback:nickel"
+    },
+    "fasteners": {
+      "count": 0,
+      "floor": 1
+    }
+  }
+}

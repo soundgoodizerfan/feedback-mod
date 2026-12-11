@@ -1,0 +1,65 @@
+{
+  "answers": [
+    "cell_anode",
+    "working_face"
+  ],
+  "item": "feedback:cell_anode",
+  "cells": 6,
+  "litres": 0.5,
+  "materials": {
+    "anode": {
+      "takes": [
+        "@lump",
+        "@long",
+        "@sheet"
+      ],
+      "needs": [
+        "electric_conduction>=good"
+      ],
+      "share": 3
+    },
+    "cathode": {
+      "takes": [
+        "@lump",
+        "@long",
+        "@sheet"
+      ],
+      "share": 1,
+      "optional": true
+    }
+  },
+  "variants": [
+    {
+      "name": "anode_rod",
+      "params": {
+        "amps": 1.0,
+        "life": 1.0
+      }
+    },
+    {
+      "name": "anode_plate",
+      "cells": 4,
+      "params": {
+        "amps": 1.6,
+        "life": 0.7
+      }
+    },
+    {
+      "name": "anode_block",
+      "cells": 8,
+      "params": {
+        "amps": 0.8,
+        "life": 1.9
+      }
+    }
+  ],
+  "axes": {
+    "anode": {
+      "min": 20,
+      "max": 100,
+      "unit": "%",
+      "default": 50,
+      "step": 10
+    }
+  }
+}

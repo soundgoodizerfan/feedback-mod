@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.compat.irons.api;
 
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 
 import net.minecraft.world.item.ItemStack;
 
@@ -12,10 +12,10 @@ public final class IronsBuilds {
     private IronsBuilds() {
     }
 
-    public static void written(ItemStack stack, ModularDesign design) {
-        IronsRelics.imbue(stack, design);
+    public static void written(ItemStack stack, GearBuild build) {
+        IronsRelics.imbue(stack, build);
         IronsSpellGun.slot(stack);
         if (stack.getItem() instanceof IronsBook)
-            IronsBook.fit(stack, design);
+            IronsBook.fit(stack, build);
     }
 }

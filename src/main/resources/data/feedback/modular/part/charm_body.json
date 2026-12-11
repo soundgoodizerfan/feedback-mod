@@ -1,0 +1,53 @@
+{
+  "answers": [
+    "charm_body"
+  ],
+  "item": "feedback:charm_body",
+  "cells": 2,
+  "litres": 0.015,
+  "materials": {
+    "main": {
+      "takes": [
+        "@gem",
+        "@board",
+        "@lump"
+      ],
+      "needs": [
+        "trim"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "talisman"
+    },
+    {
+      "name": "lucky_foot",
+      "carry": {
+        "mass": 1.2
+      }
+    },
+    {
+      "name": "fang",
+      "carry": {
+        "mass": 0.8
+      }
+    },
+    {
+      "name": "knot",
+      "carry": {
+        "mass": 0.6
+      }
+    }
+  ],
+  "axes": {
+    "stone_size": {
+      "min": 5,
+      "max": 40,
+      "unit": "mm",
+      "default": 15,
+      "step": 1,
+      "scales": true
+    }
+  }
+}

@@ -16,10 +16,12 @@ import io.github.soundgoodizerfan.feedback.modular.item.ModularArmor;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularCurio;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularGlove;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularFaces;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearAxis;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -198,9 +200,9 @@ public final class ModularTraits {
      * The perks of the materials {@code design}'s parts are made of that are traits, as actives: a material grants a trait as a variant would
      * (author 2026-11-27). Each id once, with no numbers (a perk's sizes are {@code ModularTuning}'s).
      */
-    private static void perks(ModularDesign design, List<Active> out) {
-        for (ModularDesign.Part part : design.parts()) {
-            io.github.soundgoodizerfan.feedback.process.Material m = io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials().get(part.material());
+    private static void perks(GearBuild design, List<Active> out) {
+        for (GearBuild.Fill part : design.fills()) {
+            io.github.soundgoodizerfan.feedback.process.Material m = io.github.soundgoodizerfan.feedback.process.MaterialTable.get().materials().get(GearBake.main(part, GearData.known()));
             if (m == null)
                 continue;
             for (io.github.soundgoodizerfan.feedback.process.Material.Perk perk : m.perks().keySet())
@@ -241,17 +243,38 @@ public final class ModularTraits {
         return Optional.empty();
     }
 
+    private static Optional<String> firstId(List<String> ids) {
+        return firstId(String.join(",", ids));
+    }
+
+    private static GearData data() {
+        return GearData.known();
+    }
+
+    /** The sockets of {@code type} with the primary one first, then in the type's own order. */
+    private static List<String> primaryFirst(GearType type) {
+        List<String> order = new ArrayList<>(type.sockets().keySet());
+        order.remove(type.primary());
+        order.add(0, type.primary());
+        return order;
+    }
+
+    /** The view of the part filling {@code socket}, or null when it is empty or unknown. */
+    private static GearBake.View view(GearBuild design, String socket) {
+        GearBuild.Fill fill = design.fill(socket);
+        return fill == null ? null : GearBake.View.of(fill, data());
+    }
+
     /**
      * The variant that gives {@code design} its trait: the primary part's if it has one, else the
-     * first other part's in role order (a sword's guard can be a blocking one).
+     * first other part's in socket order (a sword's guard can be a blocking one).
      */
-    public static Optional<ModularType.Variant> traitVariant(ModularDesign design, ModularType type) {
+    public static Optional<GearPart.Variant> traitVariant(GearBuild design, GearType type) {
         for (String key : primaryFirst(type)) {
-            ModularDesign.Part part = design.part(key);
-            ModularType.Role role = type.roles().get(key);
-            if (part == null || role == null)
+            GearBake.View view = view(design, key);
+            if (view == null)
                 continue;
-            Optional<ModularType.Variant> v = role.variant(part).filter(x -> firstId(x.trait()).isPresent());
+            Optional<GearPart.Variant> v = view.variant().filter(x -> firstId(x.features()).isPresent());
             if (v.isPresent())
                 return v;
         }
@@ -259,47 +282,42 @@ public final class ModularTraits {
     }
 
     /**
-     * The addon traits {@code stack} has: the trait of each filled role that names one ({@link ModularType.Role#trait}), in role order.
+     * The addon traits {@code stack} has: the features each filled part brings itself, in socket order.
      * An addon adds to what the item does and never replaces what its parts' variants give, so these run beside {@link #of}.
      */
     public static List<Active> addons(ItemStack stack) {
-        ModularDesign design = ModularStacks.design(stack);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
+        GearBuild design = ModularStacks.build(stack);
+        GearType type = design == null ? null : data().types().get(design.type());
         return type == null ? List.of() : addons(design, type);
     }
 
-    /** As {@link #addons(ItemStack)} for a design and its type (the Blueprint Table reads a drawing through this). */
-    public static List<Active> addons(ModularDesign design, ModularType type) {
+    /** As {@link #addons(ItemStack)} for a build and its type (the Blueprint Table reads a drawing through this). */
+    public static List<Active> addons(GearBuild design, GearType type) {
         List<Active> out = new ArrayList<>(2);
-        for (String key : type.order()) {
-            ModularType.Role role = type.roles().get(key);
-            ModularDesign.Part part = role == null ? null : design.part(key);
-            if (part == null)
+        for (String key : type.sockets().keySet()) {
+            GearBake.View view = view(design, key);
+            if (view == null)
                 continue;
-            if (!role.trait().isEmpty()) {
-                Optional<String> id = firstId(role.trait());
-                if (id.isPresent())
-                    out.add(new Active(id.get(), REGISTRY.get(id.get()), id.get().equals("limb_handling")
-                            ? LimbHandling.derive(role, part) : new ModularTrait.Params(role.params())));
-            }
+            Optional<String> id = firstId(view.part().features());
+            if (id.isPresent())
+                out.add(new Active(id.get(), REGISTRY.get(id.get()), id.get().equals("limb_handling")
+                        ? LimbHandling.derive(view) : new ModularTrait.Params(view.part().params())));
         }
         return out;
     }
 
     /**
-     * The traits the bands of {@code design}'s axes grant, in role order: where physics has no model of a range (a closed face opening is a
-     * closed visor, a long blade swings overhead), the band names the trait and its numbers ({@link ModularType.Band}).
+     * The traits the bands of {@code design}'s axes grant, in socket order: where physics has no model of a range (a closed face opening is a
+     * closed visor, a long blade swings overhead), the band names the trait and its numbers ({@link GearAxis.Band}).
      */
-    public static List<Active> bands(ModularDesign design, ModularType type) {
+    public static List<Active> bands(GearBuild design, GearType type) {
         List<Active> out = new ArrayList<>(2);
-        for (String key : type.order()) {
-            ModularType.Role role = type.roles().get(key);
-            ModularDesign.Part part = role == null ? null : design.part(key);
-            if (part == null)
+        for (String key : type.sockets().keySet()) {
+            GearBake.View view = view(design, key);
+            if (view == null)
                 continue;
-            // A role's own axes grant traits, and a face's are its head kind's.
-            for (Map.Entry<String, ModularType.Axis> a : role.axesFor(part).entrySet()) {
-                ModularType.Band band = a.getValue().band(part.axis(a.getKey(), a.getValue().def()));
+            for (Map.Entry<String, GearAxis> a : view.axes().entrySet()) {
+                GearAxis.Band band = a.getValue().band(view.axis(a.getKey()));
                 Optional<String> id = band == null ? Optional.empty() : firstId(band.trait());
                 if (id.isPresent())
                     out.add(new Active(id.get(), REGISTRY.get(id.get()), new ModularTrait.Params(band.params())));
@@ -310,13 +328,13 @@ public final class ModularTraits {
 
     /** The traits that fire on {@code stack}'s hooks: the one its variants or type give, then its addons (each id once). */
     public static List<Active> actives(ItemStack stack) {
-        ModularDesign design = ModularStacks.design(stack);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
+        GearBuild design = ModularStacks.build(stack);
+        GearType type = design == null ? null : data().types().get(design.type());
         return type == null ? List.of() : actives(design, type);
     }
 
-    /** As {@link #actives(ItemStack)} for a design and its type: what the runtime asks of a stack, a drawing answers the same way. */
-    public static List<Active> actives(ModularDesign design, ModularType type) {
+    /** As {@link #actives(ItemStack)} for a build and its type: what the runtime asks of a stack, a drawing answers the same way. */
+    public static List<Active> actives(GearBuild design, GearType type) {
         List<Active> out = new ArrayList<>(2);
         of(design, type).ifPresent(out::add);
         List<Active> more = new ArrayList<>(variants(design, type));
@@ -330,26 +348,17 @@ public final class ModularTraits {
     }
 
     /**
-     * Every trait any part's variant names, each id of a comma-separated list, the primary part's first: a blade's shape and its
+     * Every trait any part's variant names, each id of its feature list, the primary part's first: a blade's shape and its
      * guard both act.
      */
-    private static List<Active> variants(ModularDesign design, ModularType type) {
-        ModularType view = ModularFaces.view(type, design);
+    private static List<Active> variants(GearBuild design, GearType type) {
         Map<String, Active> out = new java.util.LinkedHashMap<>();
-        for (String key : primaryFirst(view)) {
-            ModularDesign.Part part = design.part(key);
-            ModularType.Role role = view.roles().get(key);
-            if (part != null && role != null)
-                role.variant(part).ifPresent(v -> add(out, v.trait(), v.params()));
+        for (String key : primaryFirst(type)) {
+            GearBake.View view = view(design, key);
+            if (view != null)
+                view.variant().ifPresent(v -> add(out, String.join(",", v.features()), v.params()));
         }
         return List.copyOf(out.values());
-    }
-
-    private static List<String> primaryFirst(ModularType type) {
-        List<String> order = new ArrayList<>(type.order());
-        order.remove(type.primary());
-        order.add(0, type.primary());
-        return order;
     }
 
     /** The first of {@code stack}'s active traits that is a {@code kind}: ask this, never whether the primary trait is one. */
@@ -357,78 +366,83 @@ public final class ModularTraits {
         return actives(stack).stream().filter(a -> kind.isInstance(a.trait())).findFirst();
     }
 
-    /** The litres of the filled roles of {@code stack} that name the trait {@code id}: how much of an addon is fitted. */
+    /** The litres of the filled sockets of {@code stack} whose part brings the trait {@code id}: how much of an addon is fitted. */
     public static float addonVolume(ItemStack stack, String id) {
-        ModularDesign design = ModularStacks.design(stack);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
+        GearBuild design = ModularStacks.build(stack);
         float litres = 0f;
-        if (type != null)
-            for (Map.Entry<String, ModularType.Role> e : type.roles().entrySet())
-                if (id.equals(e.getValue().trait()) && design.part(e.getKey()) != null)
-                    litres += e.getValue().volume(design.part(e.getKey()));
+        if (design != null)
+            for (GearBuild.Fill fill : design.fills()) {
+                GearBake.View view = GearBake.View.of(fill, data());
+                if (view != null && view.part().features().contains(id))
+                    litres += view.volume();
+            }
         return litres;
     }
 
     /** The trait {@code stack} has, if it is a modular item and its variant or type names a known one. */
     public static Optional<Active> of(ItemStack stack) {
-        ModularDesign design = ModularStacks.design(stack);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
+        GearBuild design = ModularStacks.build(stack);
+        GearType type = design == null ? null : data().types().get(design.type());
         return type == null ? Optional.empty() : of(design, type);
     }
 
-    /** As {@link #of(ItemStack)} for a design and its type. */
-    public static Optional<Active> of(ModularDesign design, ModularType type) {
-        type = ModularFaces.view(type, design);
-        Optional<ModularType.Variant> variant = traitVariant(design, type);
+    /** As {@link #of(ItemStack)} for a build and its type. */
+    public static Optional<Active> of(GearBuild design, GearType type) {
+        Optional<GearPart.Variant> variant = traitVariant(design, type);
         if (variant.isPresent()) {
-            String id = firstId(variant.get().trait()).get();
+            String id = firstId(variant.get().features()).get();
             return Optional.of(new Active(id, REGISTRY.get(id), new ModularTrait.Params(variant.get().params())));
         }
         List<Active> banded = bands(design, type);
         if (!banded.isEmpty())
             return Optional.of(banded.get(0));
-        if (!type.trait().isEmpty() && REGISTRY.containsKey(type.trait()))
-            return Optional.of(new Active(type.trait(), REGISTRY.get(type.trait()), new ModularTrait.Params(type.traitParams())));
+        // shortcut: the type's own signature trait rides in carry.trait; no type has one yet, move it to a feature when one does.
+        var carried = type.carried();
+        String own = carried.has("trait") ? carried.get("trait").getAsString() : "";
+        if (!own.isEmpty() && REGISTRY.containsKey(own))
+            return Optional.of(new Active(own, REGISTRY.get(own), new ModularTrait.Params(Map.of())));
         return Optional.empty();
     }
 
     /**
-     * Every trait {@code stack} has, each id once: a gun has several, read off its parts (spec 8.4). In role
-     * order with the primary part first, a part's variant may name several ({@code trait} is a comma-separated
-     * list) and a fitted option adds its own ({@link io.github.soundgoodizerfan.feedback.weapon.GunOption#trait});
-     * the type's own comes last. The first part to name a trait gives the numbers it reads.
+     * Every trait {@code stack} has, each id once: a gun has several, read off its parts (spec 8.4). In socket
+     * order with the primary part first, a part's variant may name several and a fitted option adds its own
+     * ({@link io.github.soundgoodizerfan.feedback.weapon.GunOption#trait}); the first part to name a trait gives the numbers it reads.
      */
     public static List<Active> allOf(ItemStack stack) {
-        ModularDesign design = ModularStacks.design(stack);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
+        GearBuild design = ModularStacks.build(stack);
+        GearType type = design == null ? null : data().types().get(design.type());
         return type == null ? List.of() : allOf(design, type);
     }
 
-    private static void add(Map<String, Active> out, String ids, Map<String, Float> params) {
+    /** Adds each trait of {@code ids} (comma-separated) the registry knows, with {@code params}, unless {@code out} already holds it. */
+    public static void add(Map<String, Active> out, String ids, Map<String, Float> params) {
         for (String id : ids.split(","))
             if (REGISTRY.containsKey(id.trim()))
                 out.putIfAbsent(id.trim(), new Active(id.trim(), REGISTRY.get(id.trim()), new ModularTrait.Params(params)));
     }
 
-    /** As {@link #allOf(ItemStack)} for a design and its type: what the bake of a gun applies. */
-    public static List<Active> allOf(ModularDesign design, ModularType type) {
+    /** As {@link #allOf(ItemStack)} for a build and its type: what the bake of a gun applies. */
+    public static List<Active> allOf(GearBuild design, GearType type) {
         Map<String, Active> out = new java.util.LinkedHashMap<>();
+        boolean powder = !type.sockets().containsKey("tank") && !type.sockets().containsKey("piston") && !type.sockets().containsKey("seat");
         for (String key : primaryFirst(type)) {
-            ModularDesign.Part part = design.part(key);
-            ModularType.Role role = type.roles().get(key);
-            if (part == null || role == null)
+            GearBuild.Fill fill = design.fill(key);
+            GearBake.View view = fill == null ? null : GearBake.View.of(fill, data());
+            if (fill == null)
                 continue;
-            role.variant(part).ifPresent(v -> add(out, v.trait(), v.params()));
-            if (type.family() == ModularType.Family.GUN)
-                io.github.soundgoodizerfan.feedback.weapon.GunOptions.ofForm(part.kind()).ifPresent(o -> add(out, o.trait(), o.params()));
-            // A circuit clipped into a gun's fitting role (fire control) gives its trait through the role: the part is a finished item, so no option is machined for it.
-            if (role.forms().contains("circuit") && !role.trait().isEmpty())
-                add(out, role.trait(), role.params());
+            if (view != null) {
+                view.variant().ifPresent(v -> add(out, String.join(",", v.features()), v.params()));
+                if (type.behaviour().equals("ranged") && powder)
+                    io.github.soundgoodizerfan.feedback.weapon.GunOptions.ofForm(fill.part().getPath()).ifPresent(o -> add(out, o.trait(), o.params()));
+            }
+            // shortcut: a held circuit's trait is not in the converted data; the fire control's is named here, move it to the socket's data.
+            if (key.equals("fire_control") && !fill.held().isEmpty())
+                add(out, "gun_fire_control", Map.of());
             // A barrel with its jacket slot filled stores the barrel's vibration (the jacket material's damping).
-            if (part.measures().slots().containsKey("jacket"))
+            if (fill.materials().containsKey("jacket"))
                 add(out, "jacket_damping", Map.of());
         }
-        add(out, type.trait(), type.traitParams());
         // An open bolt holds no round in the chamber, whatever the action fitted to it says.
         if (out.containsKey("open_bolt"))
             out.remove("closed_bolt");
@@ -710,7 +724,7 @@ public final class ModularTraits {
         if (player.level().isClientSide)
             return;
         ItemStack weapon = player.getMainHandItem();
-        if (ModularStacks.design(weapon) != null)
+        if (ModularStacks.build(weapon) != null)
             actives(weapon).forEach(a -> a.trait().onHeldTick(player, weapon, a.params()));
     }
 

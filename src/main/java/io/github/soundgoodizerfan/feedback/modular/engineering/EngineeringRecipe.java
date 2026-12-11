@@ -310,13 +310,13 @@ public class EngineeringRecipe implements Recipe<EngineeringInput> {
         if (cutsMotes)
             made = io.github.soundgoodizerfan.feedback.vehicle.micro.MoteItem.of(cuttable(input), result.getCount());
         if (stock != null)
-            made.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get(),
-                    new io.github.soundgoodizerfan.feedback.process.MadeOf(stock, "rod", 1));
+            made.set(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get(),
+                    io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill.stock(stock, "rod", 1));
         if (!circuit.isEmpty())
             made.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.CIRCUIT_STACK.get(), new io.github.soundgoodizerfan.feedback.process.BuiltCircuit(circuit.copyWithCount(1)));
         if (carriesPart)
             for (ItemStack part : input.gridStacks())
-                if (part.has(io.github.soundgoodizerfan.feedback.registry.FModular.DESIGN.get())) {
+                if (part.has(io.github.soundgoodizerfan.feedback.registry.FModular.BUILD.get())) {
                     made.applyComponents(part.getComponentsPatch());
                     break;
                 }
@@ -388,7 +388,7 @@ public class EngineeringRecipe implements Recipe<EngineeringInput> {
 
         /** A minigame's score sets the start condition, which only a modular result has: a plain item with a minigame is a data error, not a score that does nothing. */
         private static com.mojang.serialization.DataResult<EngineeringRecipe> checked(EngineeringRecipe r) {
-            return r.minigame.isPresent() && r.result.get(io.github.soundgoodizerfan.feedback.registry.FModular.DESIGN.get()) == null
+            return r.minigame.isPresent() && r.result.get(io.github.soundgoodizerfan.feedback.registry.FModular.BUILD.get()) == null
                     ? com.mojang.serialization.DataResult.error(() -> "an engineering recipe with a minigame must make a modular item (its score sets the start condition); " + r.result)
                     : com.mojang.serialization.DataResult.success(r);
         }

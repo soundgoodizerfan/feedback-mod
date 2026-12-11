@@ -2,27 +2,26 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.item;
 
+import io.github.soundgoodizerfan.feedback.Feedback;
+import io.github.soundgoodizerfan.feedback.registry.FModular;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign.Part;
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
-import io.github.soundgoodizerfan.feedback.modular.bench.Edge;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns;
 import io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem;
 import io.github.soundgoodizerfan.feedback.modular.type.Modular;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularFaces;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -68,7 +67,7 @@ public final class ModularConvert {
     public static boolean convertible(ItemStack stack) {
         if (io.github.soundgoodizerfan.feedback.potion.VanillaPotions.convertible(stack))
             return true;
-        if (stack.isEmpty() || stack.getItem() instanceof Modular || ModularStacks.design(stack) != null)
+        if (stack.isEmpty() || stack.getItem() instanceof Modular || ModularStacks.build(stack) != null)
             return false;
         // A vanilla enchanted book is a rite, when an attunement names something it holds.
         if (io.github.soundgoodizerfan.feedback.modular.attunement.Rites.convertibleBook(stack))
@@ -88,20 +87,40 @@ public final class ModularConvert {
         return part instanceof ModularPartItem ? part : null;
     }
 
-    /** The cells of stock a part is shaped from, read off the first role that makes it: what its volume and size scale with. */
+    /** The cells of stock a part is shaped from, read off the part that has this item: what its volume and size scale with. */
     private static int cells(Item part) {
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(part);
-        for (ModularType t : ModularTypes.known().values())
-            for (ModularType.Role r : t.roles().values())
-                if (r.part().isPresent() && r.part().get().item().equals(id))
-                    return Math.max(1, (int) Math.ceil(r.part().get().cells()));
+        for (GearPart p : GearData.known().parts().values())
+            if (!p.item().isEmpty() && (p.item().contains(":") ? ResourceLocation.parse(p.item()) : Feedback.id(p.item())).equals(id))
+                return Math.max(1, (int) Math.ceil(p.cells()));
         return 1;
     }
 
-    private static Map.Entry<ResourceLocation, ModularType> typeFor(Material.Located located) {
-        for (Map.Entry<ResourceLocation, ModularType> e : ModularTypes.known().entrySet())
-            if (e.getValue().vanilla().containsKey(located.form()) && (e.getValue().face() || BuiltInRegistries.ITEM.containsKey(e.getKey())))
-                return e;
+    /**
+     * The type a vanilla form becomes: its id, the type, the hafted face's part path (null for a type of its own), the stock the primary
+     * part is, and the face's {@code carry.face} (its {@code defaults} and {@code vanilla_haft}; empty for a type of its own).
+     */
+    private record Hit(ResourceLocation id, GearType type, String face, String stock, com.google.gson.JsonObject faceCarry) {
+    }
+
+    private static Hit typeFor(Material.Located located) {
+        GearData data = GearData.known();
+        for (Map.Entry<ResourceLocation, GearType> e : data.types().entrySet()) {
+            com.google.gson.JsonObject vanilla = e.getValue().carried().has("vanilla") ? e.getValue().carried().getAsJsonObject("vanilla") : null;
+            if (vanilla != null && vanilla.has(located.form()) && BuiltInRegistries.ITEM.containsKey(e.getKey()))
+                return new Hit(e.getKey(), e.getValue(), null, vanilla.get(located.form()).getAsString(), new com.google.gson.JsonObject());
+        }
+        GearType hafted = data.types().get(Feedback.id("hafted_tool"));
+        if (hafted == null)
+            return null;
+        // A hafted head part names the vanilla forms it replaces in its own carry.face.vanilla.
+        for (Map.Entry<ResourceLocation, GearPart> p : data.parts().entrySet()) {
+            com.google.gson.JsonObject carry = io.github.soundgoodizerfan.feedback.modular.schema.GearBake.carry(p.getValue().carry());
+            com.google.gson.JsonObject face = carry.has("face") ? carry.getAsJsonObject("face") : null;
+            if (face != null && face.has("vanilla") && face.getAsJsonObject("vanilla").has(located.form()))
+                return new Hit(Feedback.id("hafted_tool"), hafted, p.getKey().getPath(),
+                        face.getAsJsonObject("vanilla").get(located.form()).getAsString(), face);
+        }
         return null;
     }
 
@@ -132,110 +151,119 @@ public final class ModularConvert {
         if (partItem != null) {
             ItemStack part = new ItemStack(partItem, vanilla.getCount());
             part.applyComponents(vanilla.getComponentsPatch());
-            part.set(FDataComponents.MADE_OF.get(), new MadeOf(located.id(), located.form(), cells(partItem), ""));
+            part.set(FModular.FILL.get(), GearBuild.Fill.stock(located.id(), located.form(), cells(partItem)));
             return part;
         }
-        Map.Entry<ResourceLocation, ModularType> hit = typeFor(located);
-        ModularType type = hit.getValue();
+        Hit hit = typeFor(located);
+        GearType type = hit.type();
+        GearData data = GearData.known();
+        Map<ResourceLocation, GearType> types = data.types();
         Map<ResourceLocation, Material> materials = io.github.soundgoodizerfan.feedback.process.MaterialIngredient.materialsNow();
-        Map<ResourceLocation, ModularType> types = ModularTypes.known();
-        List<Part> parts = new ArrayList<>();
+        Map<String, List<GearBuild.Fill>> parts = new java.util.LinkedHashMap<>();
         net.minecraft.util.RandomSource dice = net.minecraft.util.RandomSource.create(
                 31L * (31L * BuiltInRegistries.ITEM.getKey(vanilla.getItem()).hashCode() + vanilla.getComponentsPatch().hashCode()) + salt);
         // A crystal cannot be forged into a head or a plate (diamond is not a metal): what vanilla
         // made of it is the body of the type's default metal with the crystal set in it.
         boolean set = located.material().kind().filter(k -> k == Material.Kind.CRYSTAL).isPresent();
+        // The type's defaults, with the head's own on top (a sword's guard, a mace's breeze-rod haft).
+        com.google.gson.JsonObject defaults = type.carried().has("defaults") ? type.carried().getAsJsonObject("defaults").deepCopy() : new com.google.gson.JsonObject();
+        if (hit.faceCarry().has("defaults"))
+            hit.faceCarry().getAsJsonObject("defaults").entrySet().forEach(e -> defaults.add(e.getKey(), e.getValue()));
         java.util.Set<String> extras = new java.util.LinkedHashSet<>();
-        if (set)
-            type.extras().stream().filter(k -> type.roles().get(k).set()).forEach(extras::add);
-        type.defaults().forEach((k, v) -> {
+        if (set && type.sockets().containsKey("studs"))
+            extras.add("studs");
+        // A hafted tool's crystal is a tip set in the steel head.
+        if (set && hit.face() != null && type.sockets().containsKey("tip"))
+            extras.add("tip");
+        defaults.keySet().forEach(k -> {
             if (k.startsWith(located.form() + ":"))
                 extras.add(k.substring(k.indexOf(':') + 1));
         });
         // A trident is the type's long-hafted pattern (the one with two sticks) with a pommel.
         boolean trident = located.form().equals("trident");
-        int pattern = 0;
-        if (trident)
-            for (int i = type.patterns().size() - 1; i >= 0; i--)
-                if (String.join("", type.patterns().get(i)).chars().filter(ch -> ch == 'S').count() == 2)
-                    pattern = i;
-        if (trident)
-            extras.add("P");
-        Map<String, Integer> counts = new java.util.LinkedHashMap<>(ToolDesigns.counts(type, pattern, extras));
-        if (set && type.family() == ModularType.Family.ARMOUR)
-            type.order().stream().filter(k -> type.roles().get(k).set()).forEach(k -> counts.put(k, ModularTuning.CONVERT_STUDS));
+        if (trident && type.sockets().containsKey("pommel"))
+            extras.add("pommel");
+        Map<String, Integer> counts = new java.util.LinkedHashMap<>(ToolDesigns.counts(type, extras));
+        // Vanilla made these on two sticks: the face's vanilla_haft says how many lengths of haft the form has.
+        com.google.gson.JsonObject hafts = hit.faceCarry().has("vanilla_haft") ? hit.faceCarry().getAsJsonObject("vanilla_haft") : null;
+        if (hafts != null && hafts.has(located.form()) && counts.containsKey("haft"))
+            counts.put("haft", hafts.get(located.form()).getAsInt());
+        if (set && counts.containsKey("studs"))
+            counts.put("studs", Math.min(ModularTuning.CONVERT_STUDS, type.sockets().get("studs").max()));
+        float carried = vanilla.isDamageableItem() ? vanilla.getDamageValue() / (float) vanilla.getMaxDamage() : 0f;
         for (Map.Entry<String, Integer> c : counts.entrySet()) {
             String role = c.getKey();
-            ModularType.Role r = type.roles().get(role);
-            ResourceLocation material = r.set() ? located.id()
-                    : role.equals(type.primary()) ? (set ? located.material().setIn().orElse(ModularTuning.CRYSTAL_BODY) : located.id()) : type.defaults().getOrDefault(located.form() + ":" + role, type.defaults().get(role));
-            // A default keyed "<vanilla form>:<role>" (a mace's breeze-rod handle) beats the role's own. A variant named for the vanilla form (a trident, a mace) is the shape that form was; else the standard.
-            PartBenchShaping.Option shape = ToolDesigns.shapes(r, types).stream()
-                    .filter(o -> o.variant().name().equals(located.form())).findFirst().orElse(ToolDesigns.standard(r, types));
+            GearType.Socket r = type.sockets().get(role);
+            boolean primary = role.equals(type.primary());
+            boolean studs = set && (role.equals("studs") || role.equals("tip"));
+            String own = defaults.has(located.form() + ":" + role) ? defaults.get(located.form() + ":" + role).getAsString()
+                    : defaults.has(role) ? defaults.get(role).getAsString() : null;
+            // A default keyed "<vanilla form>:<socket>" beats the socket's own.
+            ResourceLocation material = studs ? located.id()
+                    : primary ? (set ? located.material().setIn().orElse(ModularTuning.CRYSTAL_BODY) : located.id()) : own == null ? null : ResourceLocation.parse(own);
+            // A variant named for the vanilla form (a trident, a mace) is the shape that form was; else the standard.
+            List<PartBenchShaping.Option> all = ToolDesigns.shapes(r, types);
+            final String face = primary ? hit.face() : null;
+            List<PartBenchShaping.Option> onFace = face == null ? all : all.stream().filter(o -> o.partId().getPath().equals(face)).toList();
+            PartBenchShaping.Option shape = onFace.stream().filter(o -> o.variant().name().equals(located.form())).findFirst()
+                    .orElse(onFace.isEmpty() ? ToolDesigns.standard(r, types) : onFace.get(0));
             // A role that follows the vanilla material is rolled like the primary one, and falls back to its own default if the stock does not take it.
             boolean same = SAME.equals(material);
             if (same)
                 material = set ? located.material().setIn().orElse(ModularTuning.CRYSTAL_BODY) : located.id();
             Material m = material == null ? null : materials.get(material);
-            if (m == null)
+            if (m == null) {
+                if (r.optional())
+                    continue;
                 return vanilla;
+            }
             PartBenchShaping.Option base = shape;
-            if (roll && shape != null && (same || role.equals(type.primary()))) {
-                List<PartBenchShaping.Option> family = ToolDesigns.shapes(r, types).stream()
-                        .filter(o -> o.shaping().item().equals(base.shaping().item())).toList();
+            if (roll && shape != null && (same || primary)) {
+                List<PartBenchShaping.Option> family = onFace.stream().filter(o -> o.item().equals(base.item())).toList();
                 if (!family.isEmpty())
                     shape = family.get(dice.nextInt(family.size()));
             }
             // The primary part is the form vanilla made it in (an ingot, a length of chain); the rest are standard stock.
-            Optional<Material.Located> l = role.equals(type.primary()) && !r.set() && !set
-                    ? Optional.of(new Material.Located(material, m, type.vanilla().get(located.form())))
+            Optional<Material.Located> l = primary && !set
+                    ? Optional.of(new Material.Located(material, m, hit.stock()))
                     : ToolDesigns.located(r, shape, material, materials);
             if (l.isEmpty() && shape != base) {
                 shape = base;
                 l = ToolDesigns.located(r, shape, material, materials);
             }
-            if (l.isEmpty() && same && type.defaults().get(role) != null)
-                l = ToolDesigns.located(r, shape, type.defaults().get(role), materials);
-            if (l.isEmpty())
+            if (l.isEmpty() && same && own != null && !SAME.toString().equals(own))
+                l = ToolDesigns.located(r, shape, ResourceLocation.parse(own), materials);
+            if (l.isEmpty()) {
+                // an extra the stock cannot make (a guard of a material that is no structure) is left off, not a reason to leave the item vanilla
+                if (r.optional())
+                    continue;
                 return vanilla;
-            Part made = ToolDesigns.part(role, l.get(), shape, c.getValue());
-            // A trident is three-tined and a thrown weapon: a short slim blade with three tines and a counterweight, so it balances for the hand.
-            if (trident && role.equals(type.primary()))
-                made = new Part(made.role(), made.material(), made.form(), made.count(), made.kind(), made.variant(), made.flaw(),
-                        made.measures().withAxis("tines", ModularTuning.TRIDENT_TINES).withAxis("length", ModularTuning.TRIDENT_LENGTH)
-                                .withAxis("width", ModularTuning.TRIDENT_WIDTH));
-            else if (trident && role.equals("P"))
-                made = new Part(made.role(), made.material(), made.form(), made.count(), made.kind(), made.variant(), made.flaw(),
-                        made.measures().withAxis("weight", ModularTuning.TRIDENT_WEIGHT));
-            parts.add(made);
-        }
-        ResourceLocation target = hit.getKey();
-        float carried = vanilla.isDamageableItem() ? vanilla.getDamageValue() / (float) vanilla.getMaxDamage() : 0f;
-        if (type.face()) {
-            // A face definition builds nothing itself: the vanilla tool is a haft with that face on it, each part in the plan's own letter.
-            target = ModularFaces.PLAN;
-            List<Part> mapped = new ArrayList<>();
-            for (Part p : parts) {
-                ModularType.Role r = type.roles().get(p.role());
-                // The face's own wear is what the bar follows (ModularFaces#wear), so the vanilla wear goes on the face that carries it.
-                boolean wearing = r.part().isPresent() && !r.rod();
-                mapped.add(new Part(ModularFaces.haftRole(r), p.material(), p.form(), p.count(), p.kind(), p.variant(), p.flaw(),
-                        wearing ? p.measures().withState(ModularFaces.WORN, Math.min(0.99f, carried)) : p.measures()));
             }
-            parts = mapped;
+            GearBuild.Fill made = ToolDesigns.part(role, r, l.get(), shape, c.getValue());
+            // A trident is three-tined and a thrown weapon: a short slim blade with three tines and a counterweight, so it balances for the hand.
+            if (trident && primary)
+                made = made.withAxis("tines", ModularTuning.TRIDENT_TINES).withAxis("length", ModularTuning.TRIDENT_LENGTH)
+                        .withAxis("width", ModularTuning.TRIDENT_WIDTH);
+            else if (trident && role.equals("pommel"))
+                made = made.withAxis("weight", ModularTuning.TRIDENT_WEIGHT);
+            // The face's own wear is what the bar follows, so the vanilla wear goes on the face that carries it.
+            if (hit.face() != null && primary)
+                made = made.withState("worn", Math.min(0.99f, carried));
+            parts.put(role, List.of(made));
         }
+        GearBuild build = new GearBuild(hit.id(), parts);
         // What vanilla enchanted it with becomes attunements on the parts that do most with them; the vanilla enchantments go, so nothing counts twice.
         net.minecraft.world.item.enchantment.ItemEnchantments enchants = vanilla.getOrDefault(net.minecraft.core.component.DataComponents.ENCHANTMENTS,
                 net.minecraft.world.item.enchantment.ItemEnchantments.EMPTY);
-        if (!enchants.isEmpty() && types.get(target) != null)
-            parts = io.github.soundgoodizerfan.feedback.modular.attunement.Rites.attuneConverted(parts, types.get(target), enchants, materials);
-        ItemStack out = new ItemStack(BuiltInRegistries.ITEM.get(target), vanilla.getCount());
+        if (!enchants.isEmpty())
+            build = io.github.soundgoodizerfan.feedback.modular.attunement.Rites.attuneConverted(build, type, enchants, materials);
+        ItemStack out = new ItemStack(BuiltInRegistries.ITEM.get(hit.id()), vanilla.getCount());
         out.applyComponents(vanilla.getComponentsPatch());
         out.remove(net.minecraft.core.component.DataComponents.ENCHANTMENTS);
         out.remove(net.minecraft.core.component.DataComponents.MAX_DAMAGE);
-        float worn = vanilla.isDamageableItem() ? vanilla.getDamageValue() / (float) vanilla.getMaxDamage() : 0f;
+        float worn = carried;
         out.remove(net.minecraft.core.component.DataComponents.DAMAGE);
-        if (!ModularStacks.assemble(out, new ModularDesign(target, parts, Edge.STANDARD), materials, ModularTypes.known()))
+        if (!ModularStacks.assemble(out, build, materials))
             return vanilla;
         out.setDamageValue(Math.min(out.getMaxDamage() - 1, Math.round(worn * out.getMaxDamage())));
         ModularStacks.refresh(out);

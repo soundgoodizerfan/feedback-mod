@@ -1,0 +1,19 @@
+{
+  "answers": [
+    "trigger_group"
+  ],
+  "item": "feedback:trigger_group",
+  "cells": 1,
+  "litres": 0.03,
+  "materials": {
+    "main": {
+      "takes": [
+        "drilled_plate",
+        "plate"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  }
+}

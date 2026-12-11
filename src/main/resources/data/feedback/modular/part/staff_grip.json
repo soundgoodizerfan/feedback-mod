@@ -1,0 +1,27 @@
+{
+  "answers": [
+    "staff_grip"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "stick",
+        "rod",
+        "bone"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "stick",
+      "rod",
+      "bone"
+    ],
+    "count": 1
+  },
+  "litres": 0.2
+}

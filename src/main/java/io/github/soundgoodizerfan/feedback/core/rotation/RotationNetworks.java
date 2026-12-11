@@ -38,19 +38,46 @@ public class RotationNetworks {
     }
 
     /**
-     * A joint between two nodes that do not touch -- a rod of the free-form drivetrain carrying
+     * A joint between two members that do not touch -- a rod of the free-form drivetrain carrying
      * rotation from one shaft to another. {@code ratio} is the speed of {@code b} over {@code a}
-     * (a rod is a rod: plus or minus one); it reads the same both ways.
+     * (a rod is a rod: plus or minus one); it reads the same both ways. An end is a block, or a
+     * voxel of the micro cell at that position ({@code ia}, {@code ib}: the voxel index; -1 for a block).
      */
-    public record Link(BlockPos a, BlockPos b, float ratio) {
+    public record Link(BlockPos a, BlockPos b, float ratio, int ia, int ib) {
+        public Link(BlockPos a, BlockPos b, float ratio) {
+            this(a, b, ratio, -1, -1);
+        }
+
         BlockPos other(BlockPos pos) {
             return a.equals(pos) ? b : a;
+        }
+
+        /** Whether member {@code index} of {@code pos} is one end of this link. */
+        boolean at(BlockPos pos, int index) {
+            return a.equals(pos) && ia == index || b.equals(pos) && ib == index;
+        }
+
+        private boolean first(BlockPos pos, int index) {
+            return a.equals(pos) && ia == index;
+        }
+
+        BlockPos farPos(BlockPos pos, int index) {
+            return first(pos, index) ? b : a;
+        }
+
+        int farIndex(BlockPos pos, int index) {
+            return first(pos, index) ? ib : ia;
+        }
+
+        /** Speed of the far end over member {@code index} of {@code pos}. */
+        float ratioFrom(BlockPos pos, int index) {
+            return first(pos, index) ? ratio : 1f / ratio;
         }
     }
 
     private final Map<Long, RotationNetwork> networks = new HashMap<>();
-    /** Links by whoever published them (a frame's block), so one owner's set is replaced whole. */
-    private final Map<BlockPos, Set<Link>> owned = new HashMap<>();
+    /** Links by whoever published them (a frame's block, or a micro voxel), so one owner's set is replaced whole. */
+    private final Map<Object, Set<Link>> owned = new HashMap<>();
     private final Map<BlockPos, List<Link>> byEnd = new HashMap<>();
     /** Nodes loaded or placed since the last tick -- see {@link RotationPropagator#onAdded}. */
     private Set<BlockPos> added = new LinkedHashSet<>();
@@ -77,7 +104,7 @@ public class RotationNetworks {
      * Replaces everything {@code owner} links. Returns the nodes the change touches, old ends and
      * new, for the caller to rebuild; empty when nothing changed.
      */
-    public Set<BlockPos> setLinks(BlockPos owner, List<Link> links) {
+    public Set<BlockPos> setLinks(Object owner, List<Link> links) {
         Set<Link> next = Set.copyOf(links);
         Set<Link> old = owned.getOrDefault(owner, Set.of());
         if (old.equals(next))

@@ -1,0 +1,23 @@
+{
+  "answers": [
+    "pad"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@board"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@board"
+    ],
+    "count": 2
+  },
+  "litres": 0.08
+}

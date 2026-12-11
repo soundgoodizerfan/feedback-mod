@@ -16,9 +16,6 @@ import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.compat.HostMaterials;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularArmor;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
@@ -39,6 +36,9 @@ import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
 
 /**
  * Iron's Spells 'n Spellbooks interop that names none of its types (it reads its attributes by registry id): the mana linings, the attributes a
@@ -146,19 +146,18 @@ public final class IronsCompat {
                 event.addModifier(e.attribute(), e.modifier(), e.slot());
         if (!(stack.getItem() instanceof ModularArmor armor))
             return;
-        ModularDesign design = ModularStacks.design(stack);
-        ModularType type = design == null ? null : ModularTypes.known().get(design.type());
-        if (type == null)
+        GearBuild build = ModularStacks.build(stack);
+        GearData data = GearData.known();
+        if (build == null || !data.types().containsKey(build.type()))
             return;
         double regen = 0;
         double resist = 0;
         double weave = 0;
-        for (ModularDesign.Part part : design.parts()) {
-            ModularType.Role role = type.roles().get(part.role());
-            Material m = MaterialTable.get().materials().get(part.material());
-            if (role != null && m != null && role.name().equals("underlayer"))
+        for (GearBuild.Fill part : build.sockets().getOrDefault("underlayer", java.util.List.of())) {
+            Material m = MaterialTable.get().materials().get(GearBake.main(part, data));
+            if (m != null)
                 weave += m.perks().getOrDefault(Material.Perk.NUCLEAR_WEAVE, 0) * Math.max(1, part.count());
-            if (role == null || m == null || !role.name().equals("underlayer") || m.conduit().isEmpty())
+            if (m == null || m.conduit().isEmpty())
                 continue;
             double c = m.conduit().get() * Math.max(1, part.count());
             if (c > 0)

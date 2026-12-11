@@ -1,0 +1,42 @@
+{
+  "answers": [
+    "jet_nozzle",
+    "working_face"
+  ],
+  "item": "feedback:jet_nozzle",
+  "cells": 4,
+  "litres": 0.3,
+  "materials": {
+    "core": {
+      "takes": [
+        "plate"
+      ],
+      "needs": [
+        "hot_structural"
+      ],
+      "share": 3
+    },
+    "surface": {
+      "takes": [
+        "plate"
+      ],
+      "share": 1,
+      "fixed": "feedback:iron"
+    }
+  },
+  "variants": [
+    {
+      "name": "nozzle_converging",
+      "params": {
+        "divergent": 0
+      }
+    },
+    {
+      "name": "nozzle_divergent",
+      "cells": 6,
+      "params": {
+        "divergent": 1
+      }
+    }
+  ]
+}

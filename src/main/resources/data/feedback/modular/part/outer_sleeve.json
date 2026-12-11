@@ -1,0 +1,24 @@
+{
+  "answers": [
+    "housing",
+    "outer_sleeve"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "tubing"
+      ],
+      "needs": [
+        "heat_conduction<=poor"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "tubing"
+    ],
+    "count": 1
+  },
+  "litres": 0.02
+}

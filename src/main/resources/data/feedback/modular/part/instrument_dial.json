@@ -1,0 +1,36 @@
+{
+  "answers": [
+    "instrument_dial"
+  ],
+  "item": "feedback:instrument_dial",
+  "cells": 1,
+  "litres": 0.008,
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "plate"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "clock_dial"
+    },
+    {
+      "name": "compass_dial",
+      "carry": {
+        "mass": 0.8
+      }
+    },
+    {
+      "name": "pressure_dial",
+      "carry": {
+        "mass": 1.3
+      }
+    }
+  ]
+}

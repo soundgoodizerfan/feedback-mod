@@ -2,6 +2,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.part;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -12,12 +16,7 @@ import io.github.soundgoodizerfan.feedback.modular.bench.Edge;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign.Part;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.process.Material;
-import io.github.soundgoodizerfan.feedback.process.Measures;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
 
 import net.minecraft.resources.ResourceLocation;
@@ -56,24 +55,24 @@ public final class BedPool {
     /** The stack of the bed drawn for the head at {@code headSeed} (a position hash) dyed {@code colour}, or empty when the tables cannot draw one yet. */
     public static ItemStack draw(long headSeed, DyeColor colour) {
         Map<ResourceLocation, Material> materials = io.github.soundgoodizerfan.feedback.process.MaterialIngredient.materialsNow();
-        Map<ResourceLocation, ModularType> types = ModularTypes.known();
+        Map<ResourceLocation, GearType> types = GearData.known().types();
         ResourceLocation id = Feedback.id("bed");
-        ModularType type = types.get(id);
+        GearType type = types.get(id);
         if (type == null || materials == null || materials.isEmpty())
             return ItemStack.EMPTY;
         RandomSource dice = RandomSource.create(headSeed);
-        Optional<Part> frame = frame(type, types, materials, dice);
-        Optional<Part> mattress = mattress(type, types, materials, dice);
+        Optional<GearBuild.Fill> frame = frame(type, types, materials, dice);
+        Optional<GearBuild.Fill> mattress = mattress(type, types, materials, dice);
         if (frame.isEmpty() || mattress.isEmpty())
             return ItemStack.EMPTY;
-        ModularDesign design = new ModularDesign(id, List.of(mattress.get(), frame.get()), Edge.STANDARD, dye(colour));
+        GearBuild design = new GearBuild(id, Map.of(ModularBed.MATTRESS, List.of(mattress.get()), ModularBed.FRAME, List.of(frame.get()))).withColour(dye(colour));
         ItemStack out = new ItemStack(FModular.BED.get());
-        return ModularStacks.assemble(out, design, materials, types) ? out : ItemStack.EMPTY;
+        return ModularStacks.assemble(out, design, materials) ? out : ItemStack.EMPTY;
     }
 
-    private static Optional<Part> frame(ModularType type, Map<ResourceLocation, ModularType> types, Map<ResourceLocation, Material> materials,
+    private static Optional<GearBuild.Fill> frame(GearType type, Map<ResourceLocation, GearType> types, Map<ResourceLocation, Material> materials,
                                         RandomSource dice) {
-        ModularType.Role role = type.roles().get(ModularBed.FRAME);
+        GearType.Socket role = type.sockets().get(ModularBed.FRAME);
         List<PartBenchShaping.Option> shapes = ToolDesigns.shapes(role, types);
         if (shapes.isEmpty())
             return Optional.empty();
@@ -83,14 +82,14 @@ public final class BedPool {
         for (ResourceLocation m : shuffled(FRAMES, dice)) {
             Optional<Material.Located> l = ToolDesigns.materials(type, ModularBed.FRAME, shape, materials).stream().filter(c -> c.id().equals(m)).findFirst();
             if (l.isPresent())
-                return Optional.of(ToolDesigns.part(ModularBed.FRAME, l.get(), shape, shape.cells()));
+                return Optional.of(ToolDesigns.part(ModularBed.FRAME, role, l.get(), shape, shape.cells()));
         }
         return Optional.empty();
     }
 
-    private static Optional<Part> mattress(ModularType type, Map<ResourceLocation, ModularType> types, Map<ResourceLocation, Material> materials,
+    private static Optional<GearBuild.Fill> mattress(GearType type, Map<ResourceLocation, GearType> types, Map<ResourceLocation, Material> materials,
                                            RandomSource dice) {
-        ModularType.Role role = type.roles().get(ModularBed.MATTRESS);
+        GearType.Socket role = type.sockets().get(ModularBed.MATTRESS);
         List<PartBenchShaping.Option> shapes = ToolDesigns.shapes(role, types);
         if (shapes.isEmpty())
             return Optional.empty();
@@ -105,14 +104,16 @@ public final class BedPool {
         }
         if (cover.isEmpty())
             return Optional.empty();
-        Part part = ToolDesigns.part(ModularBed.MATTRESS, cover.get(), shape, shape.cells());
-        ModularType.PartSlot padding = shape.shaping().slots().stream().filter(s -> s.name().equals("padding")).findFirst().orElse(null);
+        GearBuild.Fill part = ToolDesigns.part(ModularBed.MATTRESS, role, cover.get(), shape, shape.cells());
+        GearPart.Material padding = shape.part().materials().get("padding");
         if (padding != null) {
-            List<Material.Located> fits = ToolDesigns.slotMaterials(padding, shape.shaping(), materials);
+            List<Material.Located> fits = ToolDesigns.slotMaterials(padding, materials);
             for (ResourceLocation m : shuffled(PADDINGS, dice)) {
                 Optional<Material.Located> l = fits.stream().filter(c -> c.id().equals(m)).findFirst();
                 if (l.isPresent()) {
-                    part = part.withMeasures(part.measures().withSlots(Map.of("padding", new Measures.Slot(l.get().id(), l.get().form()))));
+                    Map<String, ResourceLocation> slots = new java.util.LinkedHashMap<>(part.materials());
+                    slots.put("padding", l.get().id());
+                    part = part.withMaterials(slots);
                     break;
                 }
             }

@@ -1,0 +1,98 @@
+{
+  "behaviour": "glove",
+  "sockets": {
+    "body": {
+      "wants": "glove_body",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "lining": {
+      "wants": "lining",
+      "on": "body",
+      "optional": true,
+      "carry": {
+        "layer": 1
+      }
+    },
+    "metacarpal": {
+      "wants": "metacarpal_plate",
+      "on": "body",
+      "optional": true,
+      "carry": {
+        "layer": 2
+      }
+    },
+    "cuff": {
+      "wants": "cuff",
+      "on": "body",
+      "optional": true,
+      "carry": {
+        "layer": 3
+      }
+    },
+    "glove_accent": {
+      "wants": "trim",
+      "on": "body",
+      "optional": true,
+      "carry": {
+        "layer": 4
+      }
+    }
+  },
+  "carry": {
+    "hide_absent": true,
+    "measures": {
+      "show": [
+        "fist",
+        "armour",
+        "grip",
+        "pad",
+        "swing_drag",
+        "durability",
+        "mass",
+        "corrosion",
+        "magic.capacity",
+        "magic.flow"
+      ],
+      "roles": {
+        "metacarpal": [
+          "fist",
+          "attune",
+          "armour",
+          "swing_drag",
+          "mass",
+          "corrosion"
+        ],
+        "body": [
+          "durability",
+          "grip",
+          "heat_leak",
+          "mass"
+        ],
+        "lining": [
+          "armour",
+          "grip",
+          "pad",
+          "mass"
+        ],
+        "cuff": [
+          "armour",
+          "swing_drag",
+          "mass"
+        ],
+        "glove_accent": [
+          "mass",
+          "magic.capacity",
+          "magic.flow"
+        ]
+      }
+    },
+    "wear_litres": 0.3,
+    "primary": "body",
+    "defaults": {
+      "body": "feedback:leather"
+    }
+  }
+}

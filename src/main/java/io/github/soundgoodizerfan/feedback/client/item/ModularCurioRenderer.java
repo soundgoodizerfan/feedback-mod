@@ -5,9 +5,6 @@ package io.github.soundgoodizerfan.feedback.client.item;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.HumanoidModel;
@@ -17,6 +14,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.client.ICurioRenderer;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 
 /**
  * The worn look of a modular curio: {@link CurioGeo} draws it from the type's line in {@code models/curio/worn.json},
@@ -31,8 +31,8 @@ final class ModularCurioRenderer implements ICurioRenderer {
             float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
         if (!(parent.getModel() instanceof HumanoidModel<?> m))
             return;
-        ModularDesign design = ModularStacks.design(stack);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
+        GearBuild design = ModularStacks.build(stack);
+        GearType type = design == null ? null : GearData.known().types().get(design.type());
         if (type != null && CurioGeo.draws(design.type()))
             CurioGeo.render(design, type, slot.entity(), m, pose, buffer, light, partialTicks, slot.index() % 2 == 0);
     }

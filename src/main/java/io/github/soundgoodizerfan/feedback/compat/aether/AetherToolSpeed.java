@@ -4,10 +4,6 @@ package io.github.soundgoodizerfan.feedback.compat.aether;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularHeads;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
@@ -16,6 +12,10 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearHead;
 
 /**
  * The Aether slows any tool that is not its own when it digs Aether blocks (its server config {@code tools_debuff}): it asks the item's
@@ -58,15 +58,15 @@ public final class AetherToolSpeed {
 
     /** Whether the head of {@code stack} that digs {@code state} (else its wearing part) is made of an Aether material. */
     static boolean aetherHead(ItemStack stack, BlockState state) {
-        ModularDesign design = ModularStacks.design(stack);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
+        GearBuild build = ModularStacks.build(stack);
+        GearData data = GearData.known();
+        GearType type = build == null ? null : data.types().get(build.type());
         if (type == null)
             return false;
-        ModularDesign.Part head = design.part(type.wearRole());
-        for (String role : type.strikers()) {
-            ModularDesign.Part p = design.part(role);
-            if (p != null && ModularHeads.of(ModularHeads.kindOf(p, type.roles().get(role))).map(h -> h.digs(state)).orElse(false)) {
-                head = p;
+        GearBuild.Fill head = build.fill(type.wearing());
+        for (GearHead h : GearHead.of(build, data)) {
+            if (h.digs(state)) {
+                head = build.fill(h.socket());
                 break;
             }
         }

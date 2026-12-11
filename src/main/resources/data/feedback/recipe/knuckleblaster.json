@@ -23,10 +23,13 @@
     "count": 1,
     "id": "feedback:bracer_shell",
     "components": {
-      "feedback:made_of": {
-        "material": "feedback:knuckleblaster",
-        "stock": "ingot",
-        "cells": 3
+      "feedback:gear_fill": {
+        "part": "feedback:ingot",
+        "materials": {
+          "body": "feedback:knuckleblaster"
+        },
+        "form": "ingot",
+        "count": 3
       }
     }
   },

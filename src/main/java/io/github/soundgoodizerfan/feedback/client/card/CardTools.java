@@ -56,16 +56,24 @@ public final class CardTools {
     }
 
     private static List<ItemStack> buildTemplateTools(Map<ResourceLocation, Material> materials) {
-        var types = io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known();
+        var data = io.github.soundgoodizerfan.feedback.modular.schema.GearData.known();
         ResourceLocation iron = ResourceLocation.fromNamespaceAndPath("feedback", "wrought_iron");
         List<ItemStack> tools = new ArrayList<>();
-        types.forEach((id, type) -> {
-            if (!type.face())
+        // one specimen of every type that takes a head, each head part in the first head socket
+        data.types().forEach((id, type) -> {
+            if (type.heads().isEmpty())
                 return;
-            io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.specimen(id, iron, types, materials)
-                    .map(d -> io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.toPlan(d, type))
-                    .flatMap(d -> io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.build(d, types, materials))
-                    .ifPresent(tools::add);
+            String socket = type.heads().get(0);
+            data.parts().forEach((partId, part) -> {
+                if (!part.answers().contains(type.sockets().get(socket).wants().word()) || part.materials().isEmpty())
+                    return;
+                io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.specimen(id, iron, data, materials)
+                        .map(d -> d.with(socket, List.of(new io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.Fill(partId,
+                                part.variants().isEmpty() ? "" : part.variants().getFirst().name(),
+                                java.util.Map.of(part.materials().keySet().iterator().next(), iron), "ingot", 1, java.util.Map.of(), 1f, 0))))
+                        .flatMap(d -> io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns.build(d, data, materials))
+                        .ifPresent(tools::add);
+            });
         });
         return tools;
     }

@@ -12,9 +12,6 @@ import io.github.soundgoodizerfan.feedback.modular.bake.MagicGear;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTooltip;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.type.Modular;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 
 import io.redspace.ironsspellbooks.api.spells.ISpellContainer;
@@ -31,6 +28,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import top.theillusivec4.curios.api.SlotContext;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 
 /**
  * Feedback's modular spellbook as an Iron's spellbook: bound from a cover and a block of pages, with an optional clasp, ribbon markers and
@@ -50,11 +49,11 @@ public final class IronsBook extends SpellBook implements Modular {
     }
 
     /** Gives a written book the slots its pages are bound with. */
-    static void fit(ItemStack stack, ModularDesign design) {
-        ModularType type = ModularTypes.known(design.type());
-        if (type == null)
+    static void fit(ItemStack stack, GearBuild build) {
+        GearData data = GearData.known();
+        if (!data.types().containsKey(build.type()))
             return;
-        int slots = MagicGear.slots(design, type, ClientMaterials.known());
+        int slots = MagicGear.slots(build, data, ClientMaterials.known());
         if (!ISpellContainer.isSpellContainer(stack)) {
             ISpellContainer.set(stack, ISpellContainer.create(slots, true, true));
             return;
@@ -73,20 +72,20 @@ public final class IronsBook extends SpellBook implements Modular {
 
     @Override
     public void initializeSpellContainer(ItemStack stack) {
-        ModularDesign design = ModularStacks.design(stack);
-        if (design != null && !ISpellContainer.isSpellContainer(stack))
-            fit(stack, design);
+        GearBuild build = ModularStacks.build(stack);
+        if (build != null && !ISpellContainer.isSpellContainer(stack))
+            fit(stack, build);
     }
 
     @Override
     public Multimap<Holder<Attribute>, AttributeModifier> getAttributeModifiers(SlotContext context, ResourceLocation id, ItemStack stack) {
         ImmutableMultimap.Builder<Holder<Attribute>, AttributeModifier> out = ImmutableMultimap.builder();
-        ModularDesign design = ModularStacks.design(stack);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
-        if (type == null || !context.identifier().equals("spellbook") || ModularStacks.broken(stack))
+        GearBuild build = ModularStacks.build(stack);
+        GearData data = GearData.known();
+        if (build == null || !data.types().containsKey(build.type()) || !context.identifier().equals("spellbook") || ModularStacks.broken(stack))
             return out.build();
         int held = ISpellContainer.isSpellContainer(stack) ? ISpellContainer.get(stack).getMaxSpellCount() : 0;
-        MagicGear.Stats stats = MagicGear.book(design, type, ClientMaterials.known(), held);
+        MagicGear.Stats stats = MagicGear.book(build, data, ClientMaterials.known(), held);
         ResourceLocation modifier = Feedback.id("book_" + id.getPath().replace('/', '_'));
         IronsFigures.each(stats.shares(), (attribute, amount) -> out.put(attribute,
                 new AttributeModifier(modifier, amount, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)));

@@ -1,0 +1,57 @@
+{
+  "answers": [
+    "housing",
+    "shield_rim"
+  ],
+  "item": "feedback:shield_rim",
+  "cells": 1,
+  "litres": 0.02,
+  "materials": {
+    "core": {
+      "takes": [
+        "ingot",
+        "block",
+        "rod",
+        "wire",
+        "nugget"
+      ],
+      "needs": [
+        "structural"
+      ],
+      "share": 3
+    },
+    "edging": {
+      "takes": [
+        "ingot",
+        "block",
+        "rod",
+        "wire",
+        "nugget"
+      ],
+      "share": 1,
+      "fixed": "feedback:iron"
+    }
+  },
+  "axes": {
+    "rim_width": {
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "step": 1,
+      "scales": true,
+      "bands": [
+        {
+          "name": "narrow",
+          "max": 1
+        },
+        {
+          "name": "normal",
+          "max": 2
+        },
+        {
+          "name": "wide"
+        }
+      ]
+    }
+  }
+}

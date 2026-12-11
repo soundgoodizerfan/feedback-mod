@@ -1,0 +1,82 @@
+{
+  "answers": [
+    "exo_helm_frame",
+    "housing"
+  ],
+  "item": "feedback:exo_helm_frame",
+  "cells": 5,
+  "litres": 0.125,
+  "materials": {
+    "main": {
+      "takes": [
+        "@lump",
+        "@sheet",
+        "@skin",
+        "chain",
+        "string",
+        "@gem",
+        "@board"
+      ],
+      "needs": [
+        "shell_body"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "exo_helm_full",
+      "cells": 6,
+      "features": [
+        "ender_mask"
+      ],
+      "params": {
+        "pierce": 1.0,
+        "seal": 1,
+        "upgrades": 2
+      },
+      "carry": {
+        "mass": 1.0,
+        "section": 1.1
+      }
+    },
+    {
+      "name": "exo_helm_half",
+      "cells": 4,
+      "params": {
+        "pierce": 0.6,
+        "upgrades": 2
+      },
+      "carry": {
+        "mass": 0.6,
+        "section": 0.7
+      }
+    },
+    {
+      "name": "exo_helm_fishbowl",
+      "cells": 8,
+      "params": {
+        "pierce": 0.3,
+        "seal": 1,
+        "glass_area": 80,
+        "upgrades": 1
+      },
+      "carry": {
+        "mass": 1.4,
+        "section": 1.0
+      }
+    },
+    {
+      "name": "exo_helm_trapezoid",
+      "cells": 9,
+      "params": {
+        "pierce": 1.5,
+        "armour_mult": 1.5,
+        "upgrades": 2
+      },
+      "carry": {
+        "mass": 1.8,
+        "section": 1.5
+      }
+    }
+  ]
+}

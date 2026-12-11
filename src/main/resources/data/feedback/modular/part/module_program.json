@@ -1,0 +1,26 @@
+{
+  "answers": [
+    "mechanism",
+    "module_program",
+    "needs_controller",
+    "takes_card"
+  ],
+  "item": "feedback:module_program",
+  "cells": 1,
+  "litres": 0.04,
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "plate",
+        "rod"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "params": {
+    "electric": 0.6
+  }
+}

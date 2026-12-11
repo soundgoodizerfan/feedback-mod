@@ -1,0 +1,59 @@
+{
+  "behaviour": "shears",
+  "sockets": {
+    "blade": {
+      "wants": "shears_blade",
+      "wears": true,
+      "carry": {
+        "at": 0.1,
+        "layer": 0
+      }
+    },
+    "pivot": {
+      "wants": "pivot",
+      "on": "blade",
+      "optional": true,
+      "carry": {
+        "at": 0.05,
+        "layer": 1
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "clip",
+        "clip_fine",
+        "reach",
+        "durability",
+        "edge_toughness",
+        "mass",
+        "corrosion",
+        "axis.length"
+      ],
+      "roles": {
+        "blade": [
+          "clip",
+          "clip_fine",
+          "reach",
+          "durability",
+          "edge_toughness",
+          "mass"
+        ],
+        "pivot": [
+          "durability"
+        ]
+      }
+    },
+    "strike": 0.3,
+    "wear_litres": 0.36,
+    "primary": "blade",
+    "defaults": {
+      "blade": "feedback:wrought_iron",
+      "pivot": "feedback:iron"
+    },
+    "vanilla": {
+      "shears": "ingot"
+    }
+  }
+}

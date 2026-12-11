@@ -1,0 +1,54 @@
+{
+  "behaviour": "accessory",
+  "sockets": {
+    "instrument_case": {
+      "wants": "instrument_case",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "instrument_dial": {
+      "wants": "instrument_dial",
+      "on": "instrument_case",
+      "carry": {
+        "layer": 1
+      }
+    },
+    "instrument_band": {
+      "wants": "instrument_band",
+      "on": "instrument_case",
+      "carry": {
+        "layer": 2
+      }
+    }
+  },
+  "carry": {
+    "hide_absent": true,
+    "measures": {
+      "show": [
+        "durability",
+        "mass"
+      ],
+      "roles": {
+        "instrument_case": [
+          "durability",
+          "mass"
+        ],
+        "instrument_dial": [
+          "mass"
+        ],
+        "instrument_band": [
+          "mass"
+        ]
+      }
+    },
+    "wear_litres": 0.2,
+    "primary": "instrument_case",
+    "defaults": {
+      "instrument_case": "feedback:copper",
+      "instrument_dial": "feedback:copper",
+      "instrument_band": "feedback:leather"
+    }
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "behaviour": "armour",
+  "equip": "head",
+  "sockets": {
+    "plate": {
+      "wants": "helmet_plate",
+      "wears": true,
+      "carry": {
+        "layer": 0,
+        "factor": {
+          "chain": 0.75
+        }
+      }
+    },
+    "underlayer": {
+      "wants": "lining",
+      "on": "plate",
+      "optional": true,
+      "carry": {
+        "layer": 1
+      }
+    },
+    "studs": {
+      "wants": "armour_studs",
+      "on": "plate",
+      "optional": true,
+      "count": [
+        1,
+        2
+      ],
+      "carry": {
+        "set": true
+      }
+    },
+    "gauge": {
+      "wants": "gauge",
+      "on": "plate",
+      "optional": true,
+      "school": "robotics:1",
+      "carry": {
+        "layer": 6
+      }
+    },
+    "upgrade": {
+      "wants": {
+        "item": "suit_module"
+      },
+      "on": "plate",
+      "optional": true,
+      "school": "robotics:1",
+      "carry": {
+        "layer": 9
+      }
+    },
+    "collar": {
+      "wants": "collar",
+      "on": "plate",
+      "optional": true
+    },
+    "underlayer_2": {
+      "wants": "underlayer",
+      "on": "plate",
+      "optional": true,
+      "carry": {
+        "layer": 1
+      }
+    },
+    "accent": {
+      "wants": "trim",
+      "on": "plate",
+      "optional": true,
+      "carry": {
+        "layer": 3
+      }
+    },
+    "module_plating": {
+      "wants": "module_plating",
+      "on": "plate",
+      "optional": true,
+      "school": "robotics:1",
+      "carry": {
+        "layer": 14
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "armour",
+        "armour_toughness",
+        "pierce_resist",
+        "durability",
+        "slow",
+        "knockback_resistance",
+        "mass",
+        "corrosion",
+        "fire_conduct",
+        "axis.face_opening",
+        "axis.crown"
+      ],
+      "roles": {
+        "plate": [
+          "armour",
+          "armour_toughness",
+          "pierce_resist",
+          "knockback_resistance",
+          "slow",
+          "mass",
+          "durability",
+          "corrosion",
+          "fire_conduct"
+        ],
+        "underlayer": [
+          "armour",
+          "mass"
+        ],
+        "underlayer_2": [
+          "armour",
+          "mass"
+        ],
+        "accent": [
+          "mass"
+        ],
+        "studs": [
+          "armour",
+          "durability"
+        ],
+        "collar": [
+          "pierce_resist"
+        ],
+        "module_plating": [
+          "mass"
+        ]
+      },
+      "addons": {
+        "G": [
+          "suit_gauge"
+        ]
+      }
+    },
+    "minigame": "feedback:fitting",
+    "fit_order": [
+      "underlayer",
+      "underlayer_2"
+    ],
+    "armour_max": 3,
+    "wear_litres": 0.2,
+    "primary": "plate",
+    "defaults": {
+      "plate": "feedback:wrought_iron"
+    },
+    "vanilla": {
+      "helmet": "ingot",
+      "chainmail_helmet": "chain"
+    },
+    "names": {
+      "designations": [
+        {
+          "name": "wizard_hat",
+          "is": {
+            "variant": "pointed_hat"
+          }
+        },
+        {
+          "name": "cervelliere",
+          "is": {
+            "variant": "round",
+            "face_opening": "open",
+            "crown": "low",
+            "underlayer": "fitted"
+          }
+        },
+        {
+          "name": "chapel_de_fer",
+          "is": {
+            "variant": "round",
+            "face_opening": "open",
+            "crown": "normal"
+          }
+        },
+        {
+          "name": "crusader_helm",
+          "is": {
+            "face_opening": "closed",
+            "crown": "tall"
+          }
+        },
+        {
+          "name": "frog_mouth_helm",
+          "is": {
+            "face_opening": "closed",
+            "crown": "low"
+          }
+        },
+        {
+          "name": "armet",
+          "is": {
+            "face_opening": "closed",
+            "collar": "fitted"
+          }
+        },
+        {
+          "name": "hud_helm",
+          "is": {
+            "sensor_head": "fitted"
+          }
+        },
+        {
+          "name": "bascinet",
+          "is": {
+            "variant": "pointed_face"
+          }
+        },
+        {
+          "name": "sallet",
+          "is": {
+            "variant": "tailed"
+          }
+        },
+        {
+          "name": "morion",
+          "is": {
+            "variant": "ridged"
+          }
+        },
+        {
+          "name": "spangenhelm",
+          "is": {
+            "variant": "conical"
+          }
+        },
+        {
+          "name": "great_helm",
+          "is": {
+            "face_opening": "closed"
+          }
+        },
+        {
+          "name": "kettle_hat",
+          "is": {
+            "variant": "round",
+            "face_opening": "open",
+            "crown": "low"
+          }
+        },
+        {
+          "name": "pot_helm",
+          "is": {
+            "variant": "round",
+            "face_opening": "normal",
+            "crown": "low"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "answers": [
+    "relief_vent"
+  ],
+  "item": "feedback:relief_vent",
+  "cells": 1,
+  "litres": 0.05,
+  "materials": {
+    "main": {
+      "takes": [
+        "nugget"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  }
+}

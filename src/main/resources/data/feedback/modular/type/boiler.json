@@ -1,0 +1,36 @@
+{
+  "behaviour": "block",
+  "school": "chemical:1",
+  "sockets": {
+    "boiler_shell": {
+      "wants": "boiler_shell",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "reinforcing_bands": {
+      "wants": "reinforcing_bands",
+      "on": "boiler_shell",
+      "optional": true,
+      "carry": {
+        "layer": 1
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "block.Steam",
+        "block.Water",
+        "block.Danger"
+      ]
+    },
+    "wear_litres": 0.5,
+    "primary": "boiler_shell",
+    "blueprint": true,
+    "defaults": {
+      "boiler_shell": "feedback:steel"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "answers": [
+    "ornament_frame"
+  ],
+  "item": "feedback:ornament_frame",
+  "cells": 3,
+  "litres": 0.1,
+  "materials": {
+    "main": {
+      "takes": [
+        "@board",
+        "ingot",
+        "@long"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "banner_pole"
+    },
+    {
+      "name": "wing_frame",
+      "cells": 5
+    },
+    {
+      "name": "tail",
+      "carry": {
+        "mass": 0.8
+      }
+    },
+    {
+      "name": "back_ring",
+      "cells": 4
+    }
+  ],
+  "axes": {
+    "span": {
+      "min": 20,
+      "max": 120,
+      "unit": "cm",
+      "default": 60,
+      "step": 5,
+      "scales": true
+    },
+    "ornament_length": {
+      "min": 20,
+      "max": 120,
+      "unit": "cm",
+      "default": 60,
+      "step": 5,
+      "scales": true
+    }
+  }
+}

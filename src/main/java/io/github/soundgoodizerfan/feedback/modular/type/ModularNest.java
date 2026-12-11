@@ -8,13 +8,17 @@ import java.util.Optional;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Modular items held in modular items. A family that declares a {@link ModularType.Family#nestForm} (a suit module) makes finished
- * items that a role listing that form takes whole: the Tool Table seats the stack, {@link ModularDesign.Part#sub} keeps it, and the
+ * Modular items held in modular items. A family that declares a {@link #nestForm} (a suit module) makes finished
+ * items that a role listing that form takes whole: the Tool Table seats the stack, {@link GearBuild.Fill#held} keeps it, and the
  * holder's bake reads the held item's own baked figures, so a held item's own held items count in turn. Nothing is flattened: the held
  * item keeps its design, wear and attunements and comes out whole when the holder is taken apart.
  *
@@ -42,13 +46,24 @@ public final class ModularNest {
         // a punch card is held for its printed program, read off the card itself
         if (stack.is(io.github.soundgoodizerfan.feedback.registry.FTags.PUNCH_CARDS))
             return "punch_card";
-        ModularDesign design = ModularStacks.design(stack);
-        if (design == null)
+        GearBuild build = ModularStacks.build(stack);
+        if (build == null)
             return "";
-        ModularType type = ModularTypes.known(design.type());
-        String form = type == null ? "" : type.family().nestForm();
+        GearType type = GearData.known().types().get(build.type());
+        String form = type == null ? "" : nestForm(type);
         // a gun is held only if it was built for a mount
         return form.equals("mounted_gun") && !io.github.soundgoodizerfan.feedback.suit.SuitMounts.gripped(stack) ? "" : form;
+    }
+
+    /** The form a finished item of {@code type} takes when held in another item's socket, or empty if it cannot be held. */
+    public static String nestForm(GearType type) {
+        return switch (type.behaviour()) {
+            case "held_module" -> "suit_module";
+            case "cell" -> "power_cell";
+            case "machine" -> "motor";
+            case "ranged" -> "mounted_gun";
+            default -> "";
+        };
     }
 
     public static boolean holdable(ItemStack stack) {
@@ -62,11 +77,13 @@ public final class ModularNest {
             return Optional.empty();
         if (form.equals("circuit") || form.equals("spell_core") || form.equals("punch_card"))
             return placeholder(materials).map(e -> new Material.Located(e.getKey(), e.getValue(), form));
-        ModularDesign design = ModularStacks.design(stack);
-        ModularType type = ModularTypes.known(design.type());
-        ModularDesign.Part wear = design.part(type.wearRole());
-        Material m = wear == null ? null : materials.get(wear.material());
-        return m == null ? Optional.empty() : Optional.of(new Material.Located(wear.material(), m, form));
+        GearBuild build = ModularStacks.build(stack);
+        GearData data = GearData.known();
+        GearType type = data.types().get(build.type());
+        GearBuild.Fill wear = build.fill(type.wearing());
+        ResourceLocation id = wear == null ? null : GearBake.main(wear, data);
+        Material m = id == null ? null : materials.get(id);
+        return m == null ? Optional.empty() : Optional.of(new Material.Located(id, m, form));
     }
 
     /**
@@ -81,7 +98,7 @@ public final class ModularNest {
     }
 
     /** The baked figures of a held item, or null if it is empty or spent. */
-    public static ModularFigures figures(ModularDesign.Part part) {
-        return part.sub().isEmpty() || ModularStacks.broken(part.sub()) ? null : ModularStacks.figures(part.sub());
+    public static ModularFigures figures(GearBuild.Fill part) {
+        return part.held().isEmpty() || ModularStacks.broken(part.held()) ? null : ModularStacks.figures(part.held());
     }
 }

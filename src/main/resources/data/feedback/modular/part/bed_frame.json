@@ -1,0 +1,39 @@
+{
+  "answers": [
+    "bed_frame",
+    "mount"
+  ],
+  "item": "feedback:bed_frame",
+  "cells": 4,
+  "litres": 0.1,
+  "materials": {
+    "main": {
+      "takes": [
+        "@board",
+        "rod",
+        "ingot"
+      ],
+      "needs": [
+        "strength>=fair"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "bedstead",
+      "params": {
+        "lift": 1.0
+      }
+    },
+    {
+      "name": "cot",
+      "cells": 3,
+      "params": {
+        "lift": 0.6
+      },
+      "carry": {
+        "adjective": true
+      }
+    }
+  ]
+}

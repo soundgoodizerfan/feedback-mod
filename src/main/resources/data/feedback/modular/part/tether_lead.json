@@ -1,0 +1,26 @@
+{
+  "answers": [
+    "tether_lead"
+  ],
+  "item": "feedback:tether_lead",
+  "cells": 1,
+  "litres": 0.05,
+  "materials": {
+    "sheath": {
+      "takes": [
+        "rod"
+      ],
+      "needs": [
+        "electric_conduction>=good"
+      ],
+      "share": 1
+    },
+    "cable": {
+      "takes": [
+        "wire"
+      ],
+      "share": 3,
+      "optional": true
+    }
+  }
+}

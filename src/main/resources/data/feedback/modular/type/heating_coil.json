@@ -1,0 +1,31 @@
+{
+  "behaviour": "block",
+  "school": "electrical:2",
+  "sockets": {
+    "coil_element": {
+      "wants": "coil_element",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "block.CoilPower",
+        "block.Rise",
+        "block.Amps",
+        "block.Ampacity",
+        "block.ServiceTu",
+        "block.Mass"
+      ]
+    },
+    "wear_litres": 0.2,
+    "primary": "coil_element",
+    "blueprint": true,
+    "defaults": {
+      "coil_element": "feedback:copper"
+    }
+  }
+}

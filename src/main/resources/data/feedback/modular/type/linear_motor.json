@@ -1,0 +1,28 @@
+{
+  "behaviour": "block",
+  "school": "electrical:2",
+  "sockets": {
+    "motor_winding": {
+      "wants": "motor_winding",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "block.Push",
+        "block.Amps",
+        "block.Ampacity"
+      ]
+    },
+    "wear_litres": 0.3,
+    "primary": "motor_winding",
+    "blueprint": true,
+    "defaults": {
+      "motor_winding": "feedback:copper"
+    }
+  }
+}

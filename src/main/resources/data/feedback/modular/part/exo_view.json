@@ -1,0 +1,62 @@
+{
+  "answers": [
+    "exo_view"
+  ],
+  "item": "feedback:exo_view",
+  "cells": 1,
+  "litres": 0.01,
+  "materials": {
+    "main": {
+      "takes": [
+        "pane",
+        "lens",
+        "@gem"
+      ],
+      "needs": [
+        "transparent"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "eyes",
+      "params": {
+        "glass_area": 10
+      }
+    },
+    {
+      "name": "goggles",
+      "cells": 2,
+      "params": {
+        "glass_area": 15
+      }
+    },
+    {
+      "name": "t_visor",
+      "cells": 3,
+      "params": {
+        "glass_area": 20
+      }
+    },
+    {
+      "name": "visor",
+      "cells": 4,
+      "params": {
+        "glass_area": 40
+      }
+    }
+  ],
+  "axes": {
+    "glass_area": {
+      "min": 10,
+      "max": 90,
+      "unit": "%",
+      "default": 40,
+      "step": 5,
+      "scales": false,
+      "variants": [
+        "visor"
+      ]
+    }
+  }
+}

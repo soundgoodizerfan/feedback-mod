@@ -1,0 +1,61 @@
+{
+  "answers": [
+    "bed_mattress"
+  ],
+  "item": "feedback:bed_mattress",
+  "cells": 2,
+  "litres": 0.1,
+  "materials": {
+    "cover": {
+      "takes": [
+        "@skin",
+        "@mat"
+      ],
+      "needs": [
+        "fabric"
+      ],
+      "share": 2
+    },
+    "padding": {
+      "takes": [
+        "@loose",
+        "@cord",
+        "@mat",
+        "@skin"
+      ],
+      "needs": [
+        "stuffing"
+      ],
+      "share": 3,
+      "optional": true
+    },
+    "shell": {
+      "takes": [
+        "@skin",
+        "@mat"
+      ],
+      "share": 1,
+      "fixed": "feedback:leather"
+    }
+  },
+  "variants": [
+    {
+      "name": "bedroll",
+      "params": {
+        "comfort": 0.8,
+        "thick": 1
+      }
+    },
+    {
+      "name": "mattress",
+      "cells": 3,
+      "params": {
+        "comfort": 1.0,
+        "thick": 1.5
+      },
+      "carry": {
+        "adjective": true
+      }
+    }
+  ]
+}

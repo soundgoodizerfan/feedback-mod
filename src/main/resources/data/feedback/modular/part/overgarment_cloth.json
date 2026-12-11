@@ -1,0 +1,46 @@
+{
+  "answers": [
+    "overgarment_cloth"
+  ],
+  "item": "feedback:overgarment_cloth",
+  "cells": 5,
+  "litres": 0.3,
+  "materials": {
+    "main": {
+      "takes": [
+        "@fabric",
+        "@skin",
+        "@mat",
+        "@cord"
+      ],
+      "needs": [
+        "woven"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "tabard"
+    },
+    {
+      "name": "surcoat",
+      "cells": 8,
+      "params": {
+        "cover": 1.4
+      },
+      "carry": {
+        "mass": 1.5
+      }
+    }
+  ],
+  "axes": {
+    "garment_length": {
+      "min": 40,
+      "max": 110,
+      "unit": "cm",
+      "default": 70,
+      "step": 5,
+      "scales": true
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "answers": [
+    "machine_frame",
+    "mount"
+  ],
+  "item": "feedback:machine_frame",
+  "cells": 2,
+  "litres": 0.125,
+  "materials": {
+    "core": {
+      "takes": [
+        "plate"
+      ],
+      "needs": [
+        "structural"
+      ],
+      "share": 3
+    },
+    "surface": {
+      "takes": [
+        "plate"
+      ],
+      "share": 1,
+      "fixed": "feedback:iron"
+    }
+  },
+  "axes": {
+    "size": {
+      "min": 2,
+      "max": 8,
+      "default": 2,
+      "step": 1,
+      "scales": true
+    }
+  }
+}

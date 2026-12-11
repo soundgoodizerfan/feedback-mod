@@ -1,0 +1,27 @@
+{
+  "answers": [
+    "wrap_main"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "raw",
+        "cooked",
+        "rod"
+      ],
+      "needs": [
+        "protein"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "raw",
+      "cooked",
+      "rod"
+    ],
+    "count": 1
+  },
+  "litres": 0.15
+}

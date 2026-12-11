@@ -1,0 +1,320 @@
+{
+  "behaviour": "armour",
+  "equip": "chest",
+  "sockets": {
+    "plate": {
+      "wants": "chestplate_plate",
+      "wears": true,
+      "carry": {
+        "layer": 0,
+        "factor": {
+          "chain": 0.75
+        }
+      }
+    },
+    "underlayer": {
+      "wants": "lining",
+      "on": "plate",
+      "optional": true,
+      "carry": {
+        "layer": 1
+      }
+    },
+    "studs": {
+      "wants": "armour_studs",
+      "on": "plate",
+      "optional": true,
+      "count": [
+        1,
+        2
+      ],
+      "carry": {
+        "set": true
+      }
+    },
+    "gauge": {
+      "wants": "gauge",
+      "on": "plate",
+      "optional": true,
+      "school": "robotics:1",
+      "carry": {
+        "layer": 6
+      }
+    },
+    "battery_bay": {
+      "wants": "battery_bay",
+      "on": "plate",
+      "optional": true,
+      "school": "robotics:1",
+      "carry": {
+        "layer": 8
+      }
+    },
+    "upgrade": {
+      "wants": {
+        "item": "suit_module"
+      },
+      "on": "plate",
+      "optional": true,
+      "school": "robotics:1",
+      "carry": {
+        "layer": 9
+      }
+    },
+    "collar": {
+      "wants": "collar",
+      "on": "plate",
+      "optional": true
+    },
+    "pauldron": {
+      "wants": "pauldron",
+      "on": "plate",
+      "optional": true
+    },
+    "underlayer_2": {
+      "wants": "underlayer",
+      "on": "plate",
+      "optional": true,
+      "carry": {
+        "layer": 1
+      }
+    },
+    "accent": {
+      "wants": "trim",
+      "on": "plate",
+      "optional": true,
+      "carry": {
+        "layer": 3
+      }
+    },
+    "module_plating": {
+      "wants": "module_plating",
+      "on": "plate",
+      "optional": true,
+      "school": "robotics:1",
+      "carry": {
+        "layer": 14
+      }
+    },
+    "module_thermal": {
+      "wants": "module_thermal",
+      "on": "plate",
+      "optional": true,
+      "school": "robotics:1",
+      "carry": {
+        "layer": 15
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "armour",
+        "armour_toughness",
+        "pierce_resist",
+        "durability",
+        "slow",
+        "knockback_resistance",
+        "mass",
+        "corrosion",
+        "fire_conduct",
+        "armour.slash",
+        "armour.blunt",
+        "armour.shock",
+        "axis.width",
+        "axis.torso_length"
+      ],
+      "roles": {
+        "plate": [
+          "armour",
+          "armour_toughness",
+          "pierce_resist",
+          "knockback_resistance",
+          "slow",
+          "mass",
+          "durability",
+          "corrosion",
+          "fire_conduct"
+        ],
+        "underlayer": [
+          "armour",
+          "mass"
+        ],
+        "underlayer_2": [
+          "armour",
+          "mass"
+        ],
+        "accent": [
+          "mass"
+        ],
+        "studs": [
+          "armour",
+          "durability"
+        ],
+        "collar": [
+          "pierce_resist"
+        ],
+        "pauldron": [
+          "armour_toughness"
+        ],
+        "module_plating": [
+          "mass"
+        ],
+        "module_thermal": [
+          "mass"
+        ]
+      },
+      "addons": {
+        "G": [
+          "suit_gauge"
+        ],
+        "B": [
+          "suit_bay"
+        ]
+      }
+    },
+    "minigame": "feedback:fitting",
+    "fit_order": [
+      "underlayer",
+      "underlayer_2"
+    ],
+    "armour_max": 8,
+    "wear_litres": 0.3,
+    "primary": "plate",
+    "defaults": {
+      "plate": "feedback:wrought_iron"
+    },
+    "vanilla": {
+      "chestplate": "ingot",
+      "chainmail_chestplate": "chain"
+    },
+    "names": {
+      "designations": [
+        {
+          "name": "officers_greatcoat",
+          "is": {
+            "torso_length": "long",
+            "width": "normal|wide",
+            "pauldron": "fitted"
+          }
+        },
+        {
+          "name": "trench_coat",
+          "is": {
+            "torso_length": "long",
+            "width": "normal|wide",
+            "collar": "fitted"
+          }
+        },
+        {
+          "name": "studded_jerkin",
+          "is": {
+            "width": "narrow",
+            "torso_length": "short",
+            "studs": "fitted"
+          }
+        },
+        {
+          "name": "arming_hauberk",
+          "is": {
+            "variant": "hauberk",
+            "underlayer": "fitted"
+          }
+        },
+        {
+          "name": "gorget_cuirass",
+          "is": {
+            "variant": "breastplate",
+            "collar": "fitted"
+          }
+        },
+        {
+          "name": "o_yoroi",
+          "is": {
+            "variant": "lamellar",
+            "pauldron": "fitted"
+          }
+        },
+        {
+          "name": "plate_harness",
+          "is": {
+            "variant": "breastplate",
+            "collar": "fitted",
+            "pauldron": "fitted"
+          }
+        },
+        {
+          "name": "power_armour",
+          "is": {
+            "servo": "fitted",
+            "battery_bay": "fitted"
+          }
+        },
+        {
+          "name": "lorica_segmentata",
+          "is": {
+            "variant": "segmented"
+          }
+        },
+        {
+          "name": "lamellar_cuirass",
+          "is": {
+            "variant": "lamellar"
+          }
+        },
+        {
+          "name": "scale_hauberk",
+          "is": {
+            "variant": "scale"
+          }
+        },
+        {
+          "name": "hauberk",
+          "is": {
+            "variant": "hauberk"
+          }
+        },
+        {
+          "name": "coat_of_plates",
+          "is": {
+            "variant": "brigandine",
+            "underlayer": "fitted"
+          }
+        },
+        {
+          "name": "brigandine",
+          "is": {
+            "variant": "brigandine"
+          }
+        },
+        {
+          "name": "cuirass",
+          "is": {
+            "variant": "breastplate"
+          }
+        },
+        {
+          "name": "jerkin",
+          "is": {
+            "width": "narrow",
+            "torso_length": "short"
+          }
+        },
+        {
+          "name": "greatcoat",
+          "is": {
+            "torso_length": "long",
+            "width": "normal|wide"
+          }
+        },
+        {
+          "name": "broad_cuirass",
+          "is": {
+            "width": "wide",
+            "torso_length": "normal"
+          }
+        }
+      ]
+    }
+  }
+}

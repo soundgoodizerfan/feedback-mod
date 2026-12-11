@@ -1,0 +1,77 @@
+{
+  "behaviour": "accessory",
+  "sockets": {
+    "overgarment_cloth": {
+      "wants": "overgarment_cloth",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "overgarment_belt": {
+      "wants": "overgarment_belt",
+      "on": "overgarment_cloth",
+      "carry": {
+        "layer": 1
+      }
+    },
+    "overgarment_lining": {
+      "wants": "overgarment_lining",
+      "on": "overgarment_cloth",
+      "optional": true,
+      "carry": {
+        "layer": 2
+      }
+    },
+    "overgarment_accent": {
+      "wants": "trim",
+      "on": "overgarment_cloth",
+      "optional": true,
+      "carry": {
+        "layer": 3
+      }
+    }
+  },
+  "carry": {
+    "hide_absent": true,
+    "measures": {
+      "show": [
+        "heat_kept",
+        "slow",
+        "durability",
+        "mass",
+        "magic.capacity",
+        "magic.flow"
+      ],
+      "roles": {
+        "overgarment_cloth": [
+          "heat_kept",
+          "slow",
+          "durability",
+          "mass"
+        ],
+        "overgarment_belt": [
+          "mass",
+          "slow"
+        ],
+        "overgarment_lining": [
+          "mass",
+          "heat_kept",
+          "slow"
+        ],
+        "overgarment_accent": [
+          "mass",
+          "slow",
+          "magic.capacity",
+          "magic.flow"
+        ]
+      }
+    },
+    "wear_litres": 0.18,
+    "primary": "overgarment_cloth",
+    "defaults": {
+      "overgarment_cloth": "feedback:wool",
+      "overgarment_belt": "feedback:leather"
+    }
+  }
+}

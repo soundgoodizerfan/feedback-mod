@@ -14,8 +14,6 @@ import io.github.soundgoodizerfan.feedback.combat.state.CombatPhase;
 import io.github.soundgoodizerfan.feedback.combat.state.CombatState;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.type.MaterialColors;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.net.OffhandStrikePayload;
 import io.github.soundgoodizerfan.feedback.net.SwingPlayPayload;
 import io.github.soundgoodizerfan.feedback.net.SwingStartPayload;
@@ -44,6 +42,8 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 
 /**
  * The melee swing's upswing, Better Combat's mechanic on our own backend. Better Combat's rendering is
@@ -310,10 +310,10 @@ public final class UpswingSwing {
             // The punch clip is drawn on the other arm than the hand name says, so a fist swaps it.
             return off && !fists ? null : new Swing("bettercombat:" + (right ? "one_handed_punch" : "one_handed_uppercut_right"),
                     fists ? (off ? AnimatedHand.MAIN_HAND : AnimatedHand.OFF_HAND) : hand, arm, delay, upswing(WINDUP_FIST, delay), "bettercombat:fist_punch");
-        var design = ModularStacks.design(held);
+        var design = ModularStacks.build(held);
         if (design == null || ModularStacks.broken(held))
             return null;
-        ModularType type = ModularTypes.known(design.type());
+        GearType type = GearData.known().types().get(design.type());
         if (type == null)
             return null;
         float h = Wielding.heaviness(held);
@@ -324,8 +324,8 @@ public final class UpswingSwing {
         if (two)
             hand = AnimatedHand.TWO_HANDED;
         String side = right ? "right" : "left";
-        return switch (io.github.soundgoodizerfan.feedback.modular.type.ModularFaces.shape(held)) {
-            case BLADE -> Strike.stabs(player, held)
+        return switch (WeaponPose.kind(design, type, true)) {
+            case "blade" -> Strike.stabs(player, held)
                     ? new Swing(two ? "bettercombat:two_handed_stab_" + side : "bettercombat:one_handed_stab", hand, arm, delay,
                             upswing(WINDUP_SPEAR, delay), "bettercombat:spear_stab")
                     : two
@@ -333,14 +333,14 @@ public final class UpswingSwing {
                             windup, "bettercombat:claymore_swing")
                     : new Swing("bettercombat:one_handed_slash_horizontal_" + side, hand, arm, delay,
                             windup, h < 0.25f ? "bettercombat:dagger_slash" : "bettercombat:sword_slash");
-            case HAMMER -> !off && !player.onGround() && player.fallDistance > 1.5f
+            case "hammer" -> !off && !player.onGround() && player.fallDistance > 1.5f
                     ? new Swing("bettercombat:two_handed_slam_heavy", AnimatedHand.TWO_HANDED, arm, delay, upswing(WINDUP_SLAM, delay), "bettercombat:hammer_slam")
                     : two
                     ? new Swing("bettercombat:two_handed_slam", hand, arm, delay, windup, "bettercombat:hammer_slam")
                     : new Swing("bettercombat:one_handed_slam", hand, arm, delay, windup, "bettercombat:mace_slash");
             // A staff is swung in both hands whatever the grip: a sweep each way, then a slam. The order and clips are the
             // ones Better Combat's own staff weapon attributes name; nothing is copied.
-            case STAFF -> off ? null : switch (next % 3) {
+            case "staff" -> off ? null : switch (next % 3) {
                 case 2 -> new Swing("bettercombat:two_handed_slam", AnimatedHand.TWO_HANDED, arm, delay,
                         upswing(WINDUP_HEAVY, delay), "bettercombat:staff_slam");
                 default -> new Swing("bettercombat:two_handed_slash_horizontal_" + (next % 3 == 0 ? "right" : "left"),
@@ -371,9 +371,9 @@ public final class UpswingSwing {
     private static void trail(Player player, PlayerAttackAnimatable animatable, String clip, AnimatedHand hand, int delay) {
         boolean off = hand == AnimatedHand.OFF_HAND;
         ItemStack held = off ? player.getOffhandItem() : player.getMainHandItem();
-        var design = ModularStacks.design(held);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
-        var part = type == null ? null : design.part(type.primary());
+        var design = ModularStacks.build(held);
+        GearType type = design == null ? null : GearData.known().types().get(design.type());
+        var part = type == null ? null : design.fill(type.primary());
         if (part == null)
             return;
         float roll = clip.endsWith("_left") ? 180f : 0f;
@@ -386,7 +386,7 @@ public final class UpswingSwing {
             placement = new ParticlePlacement("stab", 0f, -0.15f, 0f, 0f, 0f, 0f);
         else
             return;
-        long rgb = (MaterialColors.of(part.material()) & 0xFFFFFFL) << 8; // Better Combat's colour is 0xRRGGBBAA
+        long rgb = (MaterialColors.of(part) & 0xFFFFFFL) << 8; // Better Combat's colour is 0xRRGGBBAA
         var look = new TrailAppearance(new TrailAppearance.Part(rgb | 0xFFL, false),
                 new TrailAppearance.Part(rgb | 0x99L, false));
         animatable.playAttackParticles(off, (float) player.entityInteractionRange(), delay, List.of(placement), look);

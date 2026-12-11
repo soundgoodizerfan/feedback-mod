@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularModifiers;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.client.tooltip.Readout;
@@ -14,6 +13,8 @@ import io.github.soundgoodizerfan.feedback.client.tooltip.Readout;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
 
 /**
  * The figures of parts and results, written once ({@code docs/gui/gui_flow_information.md}): a shape's
@@ -42,8 +43,8 @@ final class PartPresenter {
         return Readout.figure(io.github.soundgoodizerfan.feedback.instrument.Quantity.FIGURE, value);
     }
 
-    static String roleName(ModularType type, String role) {
-        return Component.translatable("modular.feedback.role." + type.roles().get(role).name()).getString();
+    static String roleName(GearType type, String role) {
+        return Component.translatable("modular.feedback.role." + role).getString();
     }
 
     static Component name(ResourceLocation type) {
@@ -59,19 +60,20 @@ final class PartPresenter {
     static List<Component> describe(PartBenchShaping.Option o) {
         List<Component> lines = new ArrayList<>();
         lines.add(o.label());
-        String part = "modular.feedback.desc.part." + o.shaping().item().getPath();
+        String part = "modular.feedback.desc.part." + o.partId().getPath();
         if (net.minecraft.client.resources.language.I18n.exists(part))
             lines.add(Component.translatable(part).withStyle(net.minecraft.ChatFormatting.GRAY));
         String variant = "modular.feedback.desc.variant." + o.variant().name();
         if (!o.variant().name().isEmpty() && net.minecraft.client.resources.language.I18n.exists(variant))
             lines.add(Component.translatable(variant).withStyle(net.minecraft.ChatFormatting.YELLOW));
-        ModularType.Variant v = o.variant();
+        GearPart.Variant v = o.variant();
         if (!v.name().isEmpty()) {
-            diff(lines, "reach", v.reach() - 0f);
-            diff(lines, "bite", 1f - v.section());
-            diff(lines, "chip", v.section() - 1f);
-            diff(lines, "strike", v.strike() - 1f);
-            diff(lines, "weight", v.mass() - 1f);
+            float section = v.params().getOrDefault("section", 1f);
+            diff(lines, "reach", v.params().getOrDefault("reach", 0f));
+            diff(lines, "bite", 1f - section);
+            diff(lines, "chip", section - 1f);
+            diff(lines, "strike", v.params().getOrDefault("strike", 1f) - 1f);
+            diff(lines, "weight", v.params().getOrDefault("mass", 1f) - 1f);
         }
         for (ModularModifiers.Modifier m : ModularModifiers.forPart(o))
             if (m.kind() == ModularModifiers.Kind.TRAIT)

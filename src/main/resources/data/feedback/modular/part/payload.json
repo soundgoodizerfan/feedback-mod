@@ -1,0 +1,23 @@
+{
+  "answers": [
+    "payload",
+    "working_face"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "nugget",
+        "@loose"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "nugget",
+      "@loose"
+    ],
+    "count": 1
+  },
+  "litres": 0.01
+}

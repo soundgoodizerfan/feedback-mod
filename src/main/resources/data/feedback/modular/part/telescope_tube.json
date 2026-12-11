@@ -1,0 +1,29 @@
+{
+  "answers": [
+    "housing",
+    "telescope_tube"
+  ],
+  "item": "feedback:telescope_tube",
+  "cells": 4,
+  "litres": 0.1,
+  "materials": {
+    "main": {
+      "takes": [
+        "pipe",
+        "plate"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "axes": {
+    "length": {
+      "min": 110,
+      "max": 660,
+      "unit": "mm",
+      "default": 330,
+      "step": 10
+    }
+  }
+}

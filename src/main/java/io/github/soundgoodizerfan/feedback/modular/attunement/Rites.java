@@ -12,8 +12,12 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
@@ -329,8 +333,9 @@ public final class Rites {
      * level 1 fits within the part's capacity of its element,
      * lowered to what fits. An enchantment no attunement names, or no part fits, is dropped.
      */
-    public static List<ModularDesign.Part> attuneConverted(List<ModularDesign.Part> parts, ModularType type, ItemEnchantments enchantments, Map<ResourceLocation, Material> materials) {
-        List<ModularDesign.Part> out = new ArrayList<>(parts);
+    public static GearBuild attuneConverted(GearBuild build, GearType type, ItemEnchantments enchantments, Map<ResourceLocation, Material> materials) {
+        GearData data = GearData.known();
+        GearBuild out = build;
         for (var entry : enchantments.entrySet()) {
             ResourceLocation id = entry.getKey().unwrapKey().map(k -> k.location()).orElse(null);
             Attunements.Effect effect = id == null ? null : effectOf(id).orElse(null);
@@ -338,27 +343,35 @@ public final class Rites {
                 continue;
             // An enchantment the effect stands for on its mirror side is written reversed, on the parts the mirror acts on.
             boolean mirrored = effect.mirrorBooks().contains(id) && !effect.books().contains(id);
-            int best = -1, bestScore = Integer.MIN_VALUE;
-            for (int i = 0; i < out.size(); i++) {
-                ModularDesign.Part p = out.get(i);
-                ModularType.Role role = type.roles().get(p.role());
-                Material m = materials.get(p.material());
-                if (role == null || m == null)
-                    continue;
-                Attunements.Behaviour b = effect.on(role.name(), role.cls(), mirrored);
-                if (b == null || p.measures().attuned().containsKey(effect.key())
-                        || AttunementField.fit(p.measures().attuned(), effect, mirrored ? -1 : 1, m, materials, 0) == 0)
-                    continue;
-                int score = -10 * b.flaw() + ("working_face".equals(role.cls()) ? 5 : 0);
-                if (score > bestScore) {
-                    best = i;
-                    bestScore = score;
+            String best = null;
+            int bestIndex = -1, bestScore = Integer.MIN_VALUE;
+            for (String socket : type.sockets().keySet()) {
+                java.util.List<GearBuild.Fill> in = out.sockets().getOrDefault(socket, java.util.List.of());
+                for (int i = 0; i < in.size(); i++) {
+                    GearBuild.Fill p = in.get(i);
+                    GearPart part = data.parts().get(p.part());
+                    Material m = materials.get(GearBake.main(p, data));
+                    if (part == null || m == null)
+                        continue;
+                    String cls = Attunements.classOf(part);
+                    Attunements.Behaviour b = effect.on(socket, cls, mirrored);
+                    if (b == null || p.attuned().containsKey(effect.key())
+                            || AttunementField.fit(p.attuned(), effect, mirrored ? -1 : 1, m, materials, 0) == 0)
+                        continue;
+                    int score = -10 * b.flaw() + ("working_face".equals(cls) ? 5 : 0);
+                    if (score > bestScore) {
+                        best = socket;
+                        bestIndex = i;
+                        bestScore = score;
+                    }
                 }
             }
-            if (best >= 0) {
-                ModularDesign.Part p = out.get(best);
-                int level = AttunementField.fit(p.measures().attuned(), effect, mirrored ? -entry.getIntValue() : entry.getIntValue(), materials.get(p.material()), materials, 0);
-                out.set(best, p.withMeasures(p.measures().withAttuned(effect.key(), level)));
+            if (best != null) {
+                java.util.List<GearBuild.Fill> in = new ArrayList<>(out.sockets().get(best));
+                GearBuild.Fill p = in.get(bestIndex);
+                int level = AttunementField.fit(p.attuned(), effect, mirrored ? -entry.getIntValue() : entry.getIntValue(), materials.get(GearBake.main(p, data)), materials, 0);
+                in.set(bestIndex, p.withAttuned(effect.key(), level));
+                out = out.with(best, in);
             }
         }
         return out;

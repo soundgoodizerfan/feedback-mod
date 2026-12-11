@@ -130,6 +130,7 @@
     "feedback:differential",
     "feedback:dispenser",
     "feedback:drill_press",
+    "feedback:drive_joint",
     "feedback:driver_seat",
     "feedback:dropper",
     "feedback:drying_rack",

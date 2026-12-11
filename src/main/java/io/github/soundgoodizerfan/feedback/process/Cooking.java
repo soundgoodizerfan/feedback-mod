@@ -11,10 +11,7 @@ import java.util.Optional;
 
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
 import io.github.soundgoodizerfan.feedback.core.unit.Tu;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 
 import net.minecraft.core.component.DataComponents;
@@ -162,9 +159,9 @@ public final class Cooking {
         DishFigures figures = stack.get(FDataComponents.DISH_FIGURES.get());
         if (figures == null)
             return find(level, stack);
-        ModularDesign design = ModularStacks.design(stack);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
-        return type != null && type.bakes() && stack.has(FDataComponents.FOOD_STATE.get()) ? Optional.of(dishEntry(figures)) : Optional.empty();
+        var design = io.github.soundgoodizerfan.feedback.modular.prep.DishBake.buildOf(stack);
+        var type = design == null ? null : io.github.soundgoodizerfan.feedback.modular.schema.GearData.known().dishes().get(design.type());
+        return type != null && io.github.soundgoodizerfan.feedback.modular.prep.DishBake.bakes(type) && stack.has(FDataComponents.FOOD_STATE.get()) ? Optional.of(dishEntry(figures)) : Optional.empty();
     }
 
     /** The synthetic entry of a dish: no cooked form and nothing authored but the water it was baked at. */

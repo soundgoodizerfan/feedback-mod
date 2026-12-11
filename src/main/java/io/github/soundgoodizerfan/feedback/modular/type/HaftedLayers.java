@@ -8,7 +8,11 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign.Part;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearAxis;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 
 /**
@@ -71,8 +75,8 @@ public final class HaftedLayers {
      * The sprite variant of a fitting: its shape if it has one, else the step its axis is at (a binding's wraps, a pommel's weight, a tip's
      * thickness), so the same sprites draw it as when each was a variant.
      */
-    private static String artVariant(String role, Part p) {
-        return artVariant(role, p.variant(), p.measures());
+    private static String artVariant(String role, GearBuild.Fill p) {
+        return artVariant(role, p.variant(), p);
     }
 
     /**
@@ -80,7 +84,7 @@ public final class HaftedLayers {
      * pitchfork (two a trident too, for want of a forked sprite), a single hooked one a harpoon, a short one a socketed
      * point. A plain hammer with a small head draws small. Else the head's own variant.
      */
-    public static String faceVariant(String kind, String variant, io.github.soundgoodizerfan.feedback.process.Measures m) {
+    public static String faceVariant(String kind, String variant, GearBuild.Fill m) {
         if (!variant.isEmpty())
             return variant;
         if (kind.equals("hammer"))
@@ -98,7 +102,7 @@ public final class HaftedLayers {
     }
 
     /** The art variant of an addon part: its own variant, else the one its measures read as (wraps, weight, thickness). */
-    public static String artVariant(String role, String variant, io.github.soundgoodizerfan.feedback.process.Measures m) {
+    public static String artVariant(String role, String variant, GearBuild.Fill m) {
         if (!variant.isEmpty())
             return variant;
         return switch (role) {
@@ -181,42 +185,51 @@ public final class HaftedLayers {
     public record Plan(String haft, int sticks, List<Face> faces, Map<String, String> parts, String frontKind) {
     }
 
-    /** The plan of {@code design}, or null when it has no haft. */
-    public static Plan plan(ModularDesign design, ModularType type) {
-        Part haft = design.part("S");
+    /** The mount letters of the faces, front first. */
+    public static final List<String> LETTERS = List.of("H", "J", "K");
+
+    /** The socket of an old role letter: the type's {@code carry.letters}, else the letter. */
+    public static String socketOf(GearType type, String letter) {
+        com.google.gson.JsonObject c = type.carried();
+        com.google.gson.JsonObject letters = c.has("letters") ? c.getAsJsonObject("letters") : new com.google.gson.JsonObject();
+        return letters.has(letter) ? letters.get(letter).getAsString() : letter;
+    }
+
+    /** The plan of {@code build}, or null when it has no haft. */
+    public static Plan plan(GearBuild build, GearType type) {
+        GearBuild.Fill haft = build.fill("haft");
         if (haft == null)
             return null;
+        GearData data = GearData.known();
         List<Face> faces = new ArrayList<>();
         String front = null;
         boolean first = true;
-        for (String letter : ModularFaces.LETTERS) {
-            Part face = design.part(letter);
-            ModularType.Role role = type.roles().get(letter);
-            if (face == null || role == null)
+        for (String letter : LETTERS) {
+            GearBuild.Fill face = build.fill(socketOf(type, letter));
+            if (face == null || !type.sockets().containsKey(socketOf(type, letter)))
                 continue;
-            Optional<String> kind = kindFile(ModularHeads.kindOf(face, role));
+            Optional<String> kind = kindFile(face.part().getPath());
             if (first)
                 front = kind.orElse(null);
             first = false;
             if (kind.isPresent())
-                faces.add(new Face(letter, kind.get(), faceVariant(kind.get(), face.variant(), face.measures()), edgeSteps(face, role), face.material().getPath()));
+                faces.add(new Face(letter, kind.get(), faceVariant(kind.get(), face.variant(), face), edgeSteps(face, data), headMaterial(face, data)));
         }
         Map<String, String> parts = new java.util.HashMap<>();
         for (String r : List.of("Z", "Y", "R", "P", "G", "B", "T")) {
-            Part p = design.part(r);
+            GearBuild.Fill p = build.fill(socketOf(type, r));
             if (p != null)
                 parts.put(r, artVariant(r, p));
         }
         return new Plan(haft.form().isEmpty() ? "stick" : haft.form(), Math.max(1, Math.min(4, haft.count())), List.copyOf(faces), Map.copyOf(parts), front);
     }
 
-    /** The layers of {@code design}, bottom to top; empty when it cannot be drawn in layers. A haft too long for the canvas is drawn as long as fits. */
-    public static List<Placement> of(ModularDesign design, ModularType type, Sprites sprites) {
-        Plan plan = plan(design, type);
-        return plan == null ? List.of() : of(plan, sprites);
+    private static String headMaterial(GearBuild.Fill face, GearData data) {
+        net.minecraft.resources.ResourceLocation m = GearBake.main(face, data);
+        return m == null ? "" : m.getPath();
     }
 
-    /** As {@link #of(ModularDesign, ModularType, Sprites)}, from a plan. */
+    /** As {@link #of(GearBuild, GearType, Sprites)}, from a plan. */
     public static List<Placement> of(Plan plan, Sprites sprites) {
         List<Placement> last = List.of();
         for (int steps = STEPS_PER_STICK * (plan.sticks() - 1); steps >= 0; steps--) {
@@ -232,12 +245,12 @@ public final class HaftedLayers {
      * it. For the tool held or lying in the world, where a longer tool takes up more space at the same texel size; {@link #of} is the
      * inventory icon, which only has to fit its slot.
      */
-    public static List<Placement> full(ModularDesign design, ModularType type, Sprites sprites) {
+    public static List<Placement> full(GearBuild design, GearType type, Sprites sprites) {
         Plan plan = plan(design, type);
         return plan == null ? List.of() : full(plan, sprites);
     }
 
-    /** As {@link #full(ModularDesign, ModularType, Sprites)}, from a plan. */
+    /** As {@link #full(GearBuild, GearType, Sprites)}, from a plan. */
     public static List<Placement> full(Plan plan, Sprites sprites) {
         return shifted(place(plan, sprites, STEPS_PER_STICK * (plan.sticks() - 1), false));
     }
@@ -421,16 +434,17 @@ public final class HaftedLayers {
     }
 
     /** Extra middle slices the head's edge axis asks for: none at the default, {@link #MAX_EDGE_STEPS} at the top of the range. */
-    static int edgeSteps(Part face, ModularType.Role role) {
-        return edgeSteps(face.measures(), role.axesFor(face));
+    static int edgeSteps(GearBuild.Fill face, GearData data) {
+        GearBake.View v = GearBake.View.of(face, data);
+        return v == null ? 0 : edgeSteps(face, v.axes());
     }
 
-    /** As above, from a head's measures and the axes it is measured by (a head part on its own has no role to ask). */
-    public static int edgeSteps(io.github.soundgoodizerfan.feedback.process.Measures measures, Map<String, ModularType.Axis> axes) {
-        for (Map.Entry<String, ModularType.Axis> e : axes.entrySet()) {
+    /** As above, from a head's fill and the axes it is measured by (a head part on its own has no socket to ask). */
+    public static int edgeSteps(GearBuild.Fill measures, Map<String, GearAxis> axes) {
+        for (Map.Entry<String, GearAxis> e : axes.entrySet()) {
             if (!e.getKey().equals("edge_length") && !e.getKey().equals("length"))
                 continue;
-            ModularType.Axis axis = e.getValue();
+            GearAxis axis = e.getValue();
             float value = measures.axis(e.getKey(), axis.def());
             float span = axis.max() - axis.def();
             if (span <= 0 || value <= axis.def())

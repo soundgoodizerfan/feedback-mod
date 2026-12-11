@@ -1,0 +1,66 @@
+{
+  "answers": [
+    "staff_focus"
+  ],
+  "item": "feedback:staff_focus",
+  "cells": 2,
+  "litres": 0.1,
+  "materials": {
+    "frame": {
+      "takes": [
+        "@gem",
+        "block",
+        "ingot",
+        "lens"
+      ],
+      "needs": [
+        "stone_setting"
+      ],
+      "share": 1
+    },
+    "core": {
+      "takes": [
+        "@gem",
+        "block",
+        "ingot",
+        "lens"
+      ],
+      "share": 1,
+      "optional": true
+    }
+  },
+  "variants": [
+    {
+      "name": "block_head"
+    },
+    {
+      "name": "cage_head",
+      "params": {
+        "mana_regen": 0.15,
+        "school_scale": 0.75
+      }
+    },
+    {
+      "name": "braced_head",
+      "cells": 2.5,
+      "params": {
+        "school_scale": 1.25,
+        "mana_regen": -0.1
+      }
+    },
+    {
+      "name": "pronged_head",
+      "params": {
+        "damage": 2,
+        "mana": -30
+      }
+    },
+    {
+      "name": "fin_head",
+      "cells": 3.5,
+      "params": {
+        "cast_time": 0.12
+      }
+    }
+  ]
+}

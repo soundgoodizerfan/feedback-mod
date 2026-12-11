@@ -1,0 +1,265 @@
+{
+  "behaviour": "armour",
+  "equip": "legs",
+  "sockets": {
+    "plate": {
+      "wants": "leggings_plate",
+      "wears": true,
+      "carry": {
+        "layer": 0,
+        "factor": {
+          "chain": 0.75
+        }
+      }
+    },
+    "underlayer": {
+      "wants": "lining",
+      "on": "plate",
+      "optional": true,
+      "carry": {
+        "layer": 1
+      }
+    },
+    "studs": {
+      "wants": "armour_studs",
+      "on": "plate",
+      "optional": true,
+      "count": [
+        1,
+        2
+      ],
+      "carry": {
+        "set": true
+      }
+    },
+    "gauge": {
+      "wants": "gauge",
+      "on": "plate",
+      "optional": true,
+      "school": "robotics:1",
+      "carry": {
+        "layer": 6
+      }
+    },
+    "upgrade": {
+      "wants": {
+        "item": "suit_module"
+      },
+      "on": "plate",
+      "optional": true,
+      "school": "robotics:1",
+      "carry": {
+        "layer": 9
+      }
+    },
+    "poleyn": {
+      "wants": "poleyn",
+      "on": "plate",
+      "optional": true
+    },
+    "underlayer_2": {
+      "wants": "underlayer",
+      "on": "plate",
+      "optional": true,
+      "carry": {
+        "layer": 1
+      }
+    },
+    "accent": {
+      "wants": "trim",
+      "on": "plate",
+      "optional": true,
+      "carry": {
+        "layer": 3
+      }
+    },
+    "module_plating": {
+      "wants": "module_plating",
+      "on": "plate",
+      "optional": true,
+      "school": "robotics:1",
+      "carry": {
+        "layer": 14
+      }
+    },
+    "module_thermal": {
+      "wants": "module_thermal",
+      "on": "plate",
+      "optional": true,
+      "school": "robotics:1",
+      "carry": {
+        "layer": 15
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "armour",
+        "armour_toughness",
+        "pierce_resist",
+        "durability",
+        "slow",
+        "knockback_resistance",
+        "mass",
+        "corrosion",
+        "fire_conduct",
+        "armour.slash",
+        "armour.blunt",
+        "axis.length",
+        "axis.width"
+      ],
+      "roles": {
+        "plate": [
+          "armour",
+          "armour_toughness",
+          "pierce_resist",
+          "knockback_resistance",
+          "slow",
+          "mass",
+          "durability",
+          "corrosion",
+          "fire_conduct"
+        ],
+        "underlayer": [
+          "armour",
+          "mass"
+        ],
+        "underlayer_2": [
+          "armour",
+          "mass"
+        ],
+        "accent": [
+          "mass"
+        ],
+        "studs": [
+          "armour",
+          "durability"
+        ],
+        "poleyn": [
+          "durability"
+        ],
+        "module_plating": [
+          "mass"
+        ],
+        "module_thermal": [
+          "mass"
+        ]
+      },
+      "addons": {
+        "G": [
+          "suit_gauge"
+        ]
+      }
+    },
+    "minigame": "feedback:fitting",
+    "fit_order": [
+      "underlayer",
+      "underlayer_2"
+    ],
+    "armour_max": 6,
+    "wear_litres": 0.28,
+    "primary": "plate",
+    "defaults": {
+      "plate": "feedback:wrought_iron"
+    },
+    "vanilla": {
+      "leggings": "ingot",
+      "chainmail_leggings": "chain"
+    },
+    "names": {
+      "designations": [
+        {
+          "name": "stirrup_hose",
+          "is": {
+            "width": "slim",
+            "length": "long",
+            "poleyn": "fitted"
+          }
+        },
+        {
+          "name": "short_shorts",
+          "is": {
+            "width": "slim",
+            "length": "short"
+          }
+        },
+        {
+          "name": "pantaloons",
+          "is": {
+            "width": "wide",
+            "length": "long"
+          }
+        },
+        {
+          "name": "kilt",
+          "is": {
+            "variant": "quilted",
+            "length": "short",
+            "width": "wide"
+          }
+        },
+        {
+          "name": "poleyned_cuisses",
+          "is": {
+            "variant": "plain_leggings",
+            "poleyn": "fitted"
+          }
+        },
+        {
+          "name": "leg_harness",
+          "is": {
+            "variant": "articulated",
+            "poleyn": "fitted"
+          }
+        },
+        {
+          "name": "chausses",
+          "is": {
+            "variant": "mail_chausses"
+          }
+        },
+        {
+          "name": "quilted_chausses",
+          "is": {
+            "variant": "quilted"
+          }
+        },
+        {
+          "name": "greaves",
+          "is": {
+            "variant": "articulated"
+          }
+        },
+        {
+          "name": "cuisses",
+          "is": {
+            "variant": "plain_leggings",
+            "length": "short"
+          }
+        },
+        {
+          "name": "hose",
+          "is": {
+            "width": "slim",
+            "length": "long"
+          }
+        },
+        {
+          "name": "breeches",
+          "is": {
+            "width": "wide",
+            "length": "short"
+          }
+        },
+        {
+          "name": "tights",
+          "is": {
+            "width": "slim",
+            "length": "normal"
+          }
+        }
+      ]
+    }
+  }
+}

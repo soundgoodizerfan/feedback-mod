@@ -7,8 +7,7 @@ import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.soundgoodizerfan.feedback.Feedback;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
@@ -32,7 +31,7 @@ import java.util.TreeMap;
 
 /**
  * The one pool of gun blueprints, from
- * {@code data/<namespace>/gun_blueprint_pool/*.json}: each file is one {@link ModularDesign}, the
+ * {@code data/<namespace>/gun_blueprint_pool/*.json}: each file is one {@link GearBuild}, the
  * same thing a held blueprint carries. A chest draws from all of it ({@link Loot}); a skeleton draws
  * from the entries that {@link #early} passes, so the line between them is a read of the design and
  * never a list of ids. An entry that is not a gun the Tool Table can make is logged and dropped.
@@ -44,14 +43,14 @@ public final class GunBlueprintPool extends SimpleJsonResourceReloadListener {
     private static final GunBlueprintPool INSTANCE = new GunBlueprintPool();
 
     /** @param round the round a skeleton carrying this gun is given, present only if the design is an early gun. */
-    public record Entry(ResourceLocation id, ModularDesign design, Optional<Cartridge> round) {
+    public record Entry(ResourceLocation id, GearBuild design, Optional<Cartridge> round) {
     }
 
     /** What a recipe browser needs of an entry: the design and whether a skeleton may carry it. */
-    public record Listing(ModularDesign design, boolean early) {
+    public record Listing(GearBuild design, boolean early) {
         public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, Listing> STREAM_CODEC =
                 net.minecraft.network.codec.StreamCodec.composite(
-                        ModularDesign.STREAM_CODEC, Listing::design,
+                        GearBuild.STREAM_CODEC, Listing::design,
                         net.minecraft.network.codec.ByteBufCodecs.BOOL, Listing::early,
                         Listing::new);
     }
@@ -68,13 +67,13 @@ public final class GunBlueprintPool extends SimpleJsonResourceReloadListener {
 
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> json, ResourceManager resources, ProfilerFiller profiler) {
-        var types = ModularTypes.get().types();
+        var types = io.github.soundgoodizerfan.feedback.modular.schema.GearData.known();
         var materials = MaterialTable.get().materials();
         List<Entry> loaded = new ArrayList<>();
-        new TreeMap<>(json).forEach((id, element) -> ModularDesign.CODEC.parse(JsonOps.INSTANCE, element)
+        new TreeMap<>(json).forEach((id, element) -> GearBuild.CODEC.parse(JsonOps.INSTANCE, element)
                 .resultOrPartial(error -> Feedback.LOGGER.error("Bad gun blueprint {}: {}", id, error))
                 .ifPresent(design -> {
-                    Optional<GunSpec> spec = GunSpec.of(design, types.get(design.type()), materials);
+                    Optional<GunSpec> spec = GunSpec.of(design, types.types().get(design.type()), materials);
                     if (spec.isEmpty() || ToolDesigns.make(design, types, materials).isEmpty())
                         Feedback.LOGGER.error("Gun blueprint {} is not a gun the Tool Table makes", id);
                     else
@@ -109,7 +108,7 @@ public final class GunBlueprintPool extends SimpleJsonResourceReloadListener {
     }
 
     /** The design of the pool entry called {@code id}, if there is one. */
-    public Optional<ModularDesign> design(ResourceLocation id) {
+    public Optional<GearBuild> design(ResourceLocation id) {
         return entries.stream().filter(e -> e.id().equals(id)).map(Entry::design).findFirst();
     }
 
@@ -134,9 +133,9 @@ public final class GunBlueprintPool extends SimpleJsonResourceReloadListener {
         return entries.stream().filter(e -> e.round().isPresent() && e.id().equals(id)).findFirst();
     }
 
-    public static ItemStack blueprint(ModularDesign design) {
+    public static ItemStack blueprint(GearBuild design) {
         ItemStack stack = new ItemStack(FModular.BLUEPRINT.get());
-        stack.set(FModular.DESIGN.get(), design);
+        stack.set(FModular.BUILD.get(), design);
         return stack;
     }
 

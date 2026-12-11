@@ -1,0 +1,20 @@
+{
+  "burst_pressure": {
+    "unit": "pu"
+  },
+  "conductive_loss": {
+    "unit": "share"
+  },
+  "grip_strength": {
+    "unit": "share"
+  },
+  "brace": {
+    "unit": "share"
+  },
+  "zoom": {
+    "unit": "x"
+  },
+  "shot_energy": {
+    "unit": "work"
+  }
+}

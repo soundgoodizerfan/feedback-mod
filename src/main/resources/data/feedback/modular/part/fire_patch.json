@@ -1,0 +1,23 @@
+{
+  "answers": [
+    "fire_patch"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "plate"
+      ],
+      "needs": [
+        "heat_limit>=moderate"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "plate"
+    ],
+    "count": 1
+  },
+  "litres": 0.02
+}

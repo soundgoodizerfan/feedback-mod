@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.enchant;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import java.util.List;
 import java.util.Optional;
@@ -9,7 +10,7 @@ import java.util.Optional;
 import io.github.soundgoodizerfan.feedback.core.thermal.ItemHeat;
 import io.github.soundgoodizerfan.feedback.machine.creative.CreativeXpBlockEntity;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
+
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
@@ -20,8 +21,10 @@ import io.github.soundgoodizerfan.feedback.modular.attunement.Rites;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.bench.ForgeRhythm;
 import io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -35,6 +38,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import io.github.soundgoodizerfan.feedback.process.FormShape;
 
 /**
  * The Enchanting Table's menu ({@code docs/specs/feedback_enchanting_spec.md} 4): one slot for a hot shaped part, the
@@ -211,13 +215,24 @@ public class EnchantMenu extends AbstractContainerMenu {
      */
     private boolean takes(ItemStack stack) {
         if (stack.getItem() instanceof io.github.soundgoodizerfan.feedback.machine.cutter.CutterHeadItem)
-            return stack.has(FDataComponents.MADE_OF.get());
+            return stack.has(FModular.FILL.get());
         if (stack.getItem() instanceof ModularPartItem)
-            return stack.has(FDataComponents.MADE_OF.get());
+            return stack.has(FModular.FILL.get());
         return Material.find(ClientMaterials.on(player.level()), stack)
-                .filter(l -> ModularTypes.known().values().stream()
-                        .anyMatch(t -> t.roles().values().stream().anyMatch(r -> r.part().isEmpty() && ModularType.fits(r.forms(), l.form()))))
+                .filter(l -> !stockParts(l.form()).isEmpty())
                 .isPresent();
+    }
+
+    /**
+     * The parts plain stock of {@code form} fills as it is, by part id.
+     */
+    private static java.util.List<net.minecraft.resources.ResourceLocation> stockParts(String form) {
+        java.util.List<net.minecraft.resources.ResourceLocation> out = new java.util.ArrayList<>();
+        GearData.known().parts().forEach((id, part) -> {
+            if (part.stockFills().isPresent() && io.github.soundgoodizerfan.feedback.process.FormShape.fitsAny(part.stockFills().get().forms(), form))
+                out.add(id);
+        });
+        return out;
     }
 
     private Material.Located located() {
@@ -229,7 +244,7 @@ public class EnchantMenu extends AbstractContainerMenu {
         }
         // A saw or plasma head is one item for every material, told by its stamp like a shaped part.
         if (part().getItem() instanceof io.github.soundgoodizerfan.feedback.machine.cutter.CutterHeadItem) {
-            MadeOf made = part().get(FDataComponents.MADE_OF.get());
+            GearBuild.Fill made = part().get(FModular.FILL.get());
             Material m = made == null ? null : ClientMaterials.on(player.level()).get(made.material());
             return m == null ? null : new Material.Located(made.material(), m, "cutter_head");
         }
@@ -242,16 +257,23 @@ public class EnchantMenu extends AbstractContainerMenu {
         if (stack.getItem() instanceof io.github.soundgoodizerfan.feedback.machine.cutter.CutterHeadItem)
             return java.util.Map.of(io.github.soundgoodizerfan.feedback.machine.cutter.CutterHeadItem.ROLE, "working_face");
         Material.Located l = located();
-        String form = stack.getItem() instanceof ModularPartItem
-                ? net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath()
-                : l == null ? null : l.form();
+        GearData data = GearData.known();
+        java.util.List<net.minecraft.resources.ResourceLocation> ids = new java.util.ArrayList<>();
+        if (stack.getItem() instanceof ModularPartItem) {
+            GearBuild.Fill made = stack.get(FModular.FILL.get());
+            if (made != null)
+                ids.add(made.part());
+        } else if (l != null)
+            ids.addAll(stockParts(l.form()));
         java.util.Map<String, String> out = new java.util.HashMap<>();
-        if (form != null)
-            for (ModularType t : ModularTypes.known().values())
-                t.roles().values().forEach(r -> {
-                    if (ModularType.fits(r.forms(), form))
-                        out.put(r.name(), r.cls());
-                });
+        for (GearType t : data.types().values())
+            t.sockets().forEach((name, socket) -> {
+                for (var id : ids) {
+                    GearPart part = data.parts().get(id);
+                    if (part != null && !socket.wants().held() && part.answers().contains(socket.wants().word()))
+                        out.put(name, io.github.soundgoodizerfan.feedback.modular.attunement.Attunements.classOf(part));
+                }
+            });
         return out;
     }
 
@@ -271,8 +293,8 @@ public class EnchantMenu extends AbstractContainerMenu {
 
     /** What the seated part already holds. */
     public java.util.Map<String, Float> held() {
-        MadeOf made = part().get(FDataComponents.MADE_OF.get());
-        return made == null ? java.util.Map.of() : made.measures().attuned();
+        GearBuild.Fill made = part().get(FModular.FILL.get());
+        return made == null ? java.util.Map.of() : made.attuned();
     }
 
     /**
@@ -494,11 +516,10 @@ public class EnchantMenu extends AbstractContainerMenu {
             return;
         }
         ItemStack stack = part();
-        MadeOf made = stack.get(FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = stack.get(FModular.FILL.get());
         if (made == null) // raw stock: the stamp carries the attunement, the item still says what it is
-            made = new MadeOf(located().id(), located().form(), 1);
-        stack.set(FDataComponents.MADE_OF.get(), new MadeOf(made.material(), made.stock(), made.cells(), made.variant(),
-                Math.min(ForgeRhythm.MAX_FLAW, made.flaw() + verdict.flaw()), made.measures().withAttuned(e.key(), level)));
+            made = GearBuild.Fill.stock(located().id(), located().form(), 1);
+        stack.set(FModular.FILL.get(), made.withFlaw(Math.min(ForgeRhythm.MAX_FLAW, made.flaw() + verdict.flaw())).withAttuned(e.key(), level));
         broadcastChanges();
         say(server, verdict.flaw() > 0 ? "flawed" : "clean");
     }

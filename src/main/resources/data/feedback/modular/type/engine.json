@@ -1,0 +1,65 @@
+{
+  "behaviour": "engine",
+  "school": "mechanical:1",
+  "sockets": {
+    "engine_block": {
+      "wants": "engine_block",
+      "carry": {
+        "layer": 0
+      }
+    },
+    "pistons": {
+      "wants": "piston_set",
+      "on": "engine_block",
+      "wears": true,
+      "carry": {
+        "layer": 1
+      }
+    },
+    "crankshaft": {
+      "wants": "crankshaft",
+      "on": "engine_block",
+      "carry": {
+        "layer": 2
+      }
+    },
+    "cylinder_head": {
+      "wants": "cylinder_head",
+      "on": "engine_block",
+      "carry": {
+        "layer": 3
+      }
+    },
+    "spark_plug": {
+      "wants": "spark_plug",
+      "on": "engine_block",
+      "carry": {
+        "layer": 4
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "engine.torque",
+        "engine.displacement",
+        "engine.redline",
+        "engine.cylinders",
+        "engine.fuels",
+        "engine.fuel",
+        "engine.plug",
+        "mass"
+      ]
+    },
+    "wear_litres": 0.25,
+    "primary": "engine_block",
+    "blueprint": true,
+    "defaults": {
+      "engine_block": "feedback:steel",
+      "pistons": "feedback:steel",
+      "crankshaft": "feedback:steel",
+      "cylinder_head": "feedback:steel",
+      "spark_plug": "feedback:steel"
+    }
+  }
+}

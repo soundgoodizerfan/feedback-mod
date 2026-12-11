@@ -1,0 +1,29 @@
+{
+  "answers": [
+    "centrifuge_rotor",
+    "working_face"
+  ],
+  "item": "feedback:centrifuge_rotor",
+  "cells": 4,
+  "litres": 0.5,
+  "materials": {
+    "main": {
+      "takes": [
+        "plate"
+      ],
+      "needs": [
+        "load_bearing"
+      ]
+    }
+  },
+  "axes": {
+    "radius": {
+      "min": 10,
+      "max": 50,
+      "unit": "cm",
+      "default": 25,
+      "step": 5,
+      "scales": true
+    }
+  }
+}

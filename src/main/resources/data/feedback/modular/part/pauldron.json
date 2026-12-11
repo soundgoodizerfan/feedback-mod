@@ -1,0 +1,37 @@
+{
+  "answers": [
+    "housing",
+    "pauldron"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "@sheet",
+        "@skin",
+        "@cord"
+      ],
+      "needs": [
+        "shell_body"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "ingot",
+      "@sheet",
+      "@skin",
+      "@cord"
+    ],
+    "count": 2
+  },
+  "litres": 0.03,
+  "features": [
+    "pauldron"
+  ],
+  "params": {
+    "overhead_mult": 0.7,
+    "falling_mult": 0.6
+  }
+}

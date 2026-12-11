@@ -1,0 +1,69 @@
+{
+  "answers": [
+    "scarf_cloth"
+  ],
+  "item": "feedback:scarf_cloth",
+  "cells": 3,
+  "litres": 0.08,
+  "materials": {
+    "main": {
+      "takes": [
+        "@fabric",
+        "@skin",
+        "@mat",
+        "@cord"
+      ],
+      "needs": [
+        "woven"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "wrapped_scarf"
+    },
+    {
+      "name": "long_scarf",
+      "cells": 5,
+      "carry": {
+        "mass": 1.4
+      }
+    },
+    {
+      "name": "neckerchief",
+      "cells": 2,
+      "carry": {
+        "mass": 0.6
+      }
+    },
+    {
+      "name": "fringed_scarf",
+      "cells": 4
+    },
+    {
+      "name": "draped_scarf",
+      "cells": 4,
+      "carry": {
+        "mass": 1.2
+      }
+    }
+  ],
+  "axes": {
+    "scarf_length": {
+      "min": 40,
+      "max": 240,
+      "unit": "cm",
+      "default": 120,
+      "step": 10,
+      "scales": true
+    },
+    "weave": {
+      "min": 1,
+      "max": 10,
+      "unit": "",
+      "default": 5,
+      "step": 1,
+      "scales": false
+    }
+  }
+}

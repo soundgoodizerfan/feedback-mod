@@ -14,7 +14,6 @@ import io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.core.hazard.Grip;
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
-import io.github.soundgoodizerfan.feedback.modular.bake.ModularBake;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
@@ -32,11 +31,7 @@ import io.github.soundgoodizerfan.feedback.weapon.BulletShape;
 import io.github.soundgoodizerfan.feedback.weapon.GunCondition;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularShield;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularSpoon;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularFaces;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularHeads;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularMeasures;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.weapon.Blast;
@@ -53,6 +48,11 @@ import io.github.soundgoodizerfan.feedback.modular.trait.GunObturator;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearHead;
 
 /**
  * The numbers the Blueprint Table reads for weapons, tools and hand types beside their figures: what a hafted build can harvest and
@@ -65,17 +65,17 @@ final class WeaponUses {
     private WeaponUses() {
     }
 
-    static List<Use> of(ModularDesign d, ModularType t) {
+    static List<Use> of(GearBuild d, GearType t) {
         Map<ResourceLocation, Material> mats = ClientMaterials.get();
-        return switch (t.family()) {
-            case HAFTED -> hafted(d, t, mats);
-            case GUN -> gun(d, t, mats);
-            case CHARGE -> charge(d, t, mats);
-            case SHIELD -> shield(d, t, mats);
-            case BOW, CROSSBOW -> bow(d, t, mats);
-            case ARMOUR -> armour(d, t);
-            case AIR_GUN -> spring(d, t, mats);
-            case HAND -> spoon(d, t, mats);
+        return switch (t.behaviour()) {
+            case "swung" -> hafted(d, t, mats);
+            case "ranged" -> t.sockets().containsKey("tank") || t.sockets().containsKey("seat") ? List.of()
+                    : t.sockets().containsKey("piston") ? spring(d, t, mats) : gun(d, t, mats);
+            case "charge" -> charge(d, t, mats);
+            case "shield" -> shield(d, t, mats);
+            case "bow", "crossbow" -> bow(d, t, mats);
+            case "armour" -> armour(d, t);
+            case "hand" -> spoon(d, t, mats);
             default -> List.of();
         };
     }
@@ -96,12 +96,11 @@ final class WeaponUses {
 
     // --- hafted: harvest class, hammer blow, throw speed -------------------------------------------------------
 
-    private static List<Use> hafted(ModularDesign d, ModularType plan, Map<ResourceLocation, Material> mats) {
-        Optional<ModularFigures> baked = ModularBake.bake(d, plan, mats, 0);
+    private static List<Use> hafted(GearBuild d, GearType plan, Map<ResourceLocation, Material> mats) {
+        Optional<ModularFigures> baked = BenchUses.bake(d, GearData.known(), mats, false);
         if (baked.isEmpty())
             return List.of();
         ModularFigures f = baked.get();
-        ModularType type = ModularFaces.view(plan, d);
         List<Use> out = new ArrayList<>();
         // What a blow of the head carries: a share of an ordinary hand-forging blow, capped at all of it (ModularHandTool.of).
         if (f.get(Fig.STRIKE_ST) > 0f)
@@ -109,7 +108,7 @@ final class WeaponUses {
         // What a thrown build leaves the hand at: one arm's throw over its mass (Throwing.launchSpeed).
         if (f.get(Fig.MASS) > 0f)
             out.add(fixed("throw.speed", Throwing.launchSpeed(f.get(Fig.MASS)), "%.2f"));
-        Harvest harvest = harvest(d, plan, type, f);
+        Harvest harvest = harvest(d, f);
         if (harvest.rank() >= 0)
             out.add(new Use("dig.class", Component.translatable(ModularMeasures.langKey("dig.class"),
                     Component.translatable(ModularMeasures.langKey("dig.class") + "." + harvest.rank())), harvest.rank()));
@@ -128,7 +127,7 @@ final class WeaponUses {
     }
 
     /** What a hafted build's file, bit or knife does at the bench, in words (a grain, a tip, a slide has no number worth a bar). */
-    private static List<Use> handWork(ModularDesign d, ModularType plan, Map<ResourceLocation, Material> mats, ModularFigures f) {
+    private static List<Use> handWork(GearBuild d, GearType plan, Map<ResourceLocation, Material> mats, ModularFigures f) {
         List<Use> out = new ArrayList<>();
         ToolAbilities.Face file = ToolAbilities.face(d, plan, "file_head");
         if (file != null) {
@@ -137,6 +136,10 @@ final class WeaponUses {
             out.add(word("file.cut", cut, new String[] {"coarse", "medium", "fine"}[cut]));
             out.add(word("file.finish", marks < 0f ? 1 : 0, marks < 0f ? "polishes" : "marks"));
         }
+        // a drill bites as hard as the arm bears on it, scaled by its flute
+        ToolAbilities.Face drill = ToolAbilities.face(d, plan, "drill_tip");
+        if (drill != null)
+            out.add(fixed("drill.feed", io.github.soundgoodizerfan.feedback.core.FTuning.HAND_DRILL_ST.value() * drill.param("bite", 1f), "%.1f St"));
         ToolAbilities.Face bit = ToolAbilities.face(d, plan, "driver_bit");
         if (bit != null) {
             String best = "none";
@@ -150,9 +153,8 @@ final class WeaponUses {
             boolean ratchet = ToolAbilities.ratchet(d, plan, mats) > 0f;
             out.add(word("driver.ratchet", ratchet ? 1 : 0, ratchet ? "yes" : "no"));
         }
-        for (ModularDesign.Part p : ModularFaces.faces(d)) {
-            ModularType.Role role = plan.roles().get(p.role());
-            if (role == null || ModularFaces.spent(p) || !ModularHeads.kindOf(p, role).equals("blade") || f.get(Fig.BENCH_KNIFE) <= 0f)
+        for (GearHead head : GearHead.of(d, GearData.known())) {
+            if (head.spent() || !head.kind().equals("blade") || f.get(Fig.BENCH_KNIFE) <= 0f)
                 continue;
             PrepWork.Edge edge = PrepWork.Edge.of(d, plan);
             String cut = edge.slide() >= 1.3f ? "slicing" : edge.grain() >= 1.1f ? "boning" : "plain";
@@ -171,23 +173,15 @@ final class WeaponUses {
      * What the build's faces can drop, 0 (soft blocks only) to 3 (diamond class), or -1 for a build that digs nothing: the same reading
      * as {@code ModularStacks.tool} (the head that digs stone sets it, an edge too brittle for its hardness is held back to stone).
      */
-    private static Harvest harvest(ModularDesign d, ModularType plan, ModularType type, ModularFigures f) {
-        List<ModularHeads> heads = new ArrayList<>();
-        for (String letter : ModularFaces.LETTERS) {
-            ModularDesign.Part p = d.part(letter);
-            ModularType.Role role = plan.roles().get(letter);
-            if (p == null || role == null)
-                continue;
-            ModularHeads.of(ModularHeads.kindOf(p, role)).ifPresent(h -> heads.add(ModularFaces.spent(p)
-                    ? new ModularHeads(List.of(), h.strike(), h.cells(), h.shaping(), h.combat(), h.wearLitres(), List.of(), h.role(), h.school(), h.trait(), h.traitParams()) : h));
-        }
+    private static Harvest harvest(GearBuild d, ModularFigures f) {
+        GearData data = GearData.known();
+        List<GearHead> heads = GearHead.of(d, data);
         float toughness = f.get(Fig.EDGE_TOUGHNESS);
         if (heads.isEmpty() || heads.stream().allMatch(h -> h.mines().isEmpty()))
             return new Harvest(-1, toughness);
         // A head shaped to dig nothing (a war pick) is a weapon, and no tool.
-        ModularDesign.Part wearing = d.part(type.wearRole());
-        if (heads.size() == 1 && wearing != null
-                && type.roles().get(type.wearRole()).variant(wearing).map(v -> v.params().getOrDefault("digs", 1f) <= 0f).orElse(false))
+        GearBuild.Fill wearing = heads.size() == 1 ? d.fill(heads.get(0).socket()) : null;
+        if (wearing != null && GearBake.View.of(wearing, data).variant().map(v -> v.params().getOrDefault("digs", 1f) <= 0f).orElse(false))
             return new Harvest(-1, toughness);
         float hardness = f.get(Fig.HARDNESS);
         for (int i = heads.size() - 1; i >= 0; i--)
@@ -220,7 +214,7 @@ final class WeaponUses {
 
     // --- gun: rounds, heat, aim ---------------------------------------------------------------------------------
 
-    private static List<Use> gun(ModularDesign d, ModularType t, Map<ResourceLocation, Material> mats) {
+    private static List<Use> gun(GearBuild d, GearType t, Map<ResourceLocation, Material> mats) {
         Optional<GunSpec> spec = GunSpec.of(d, t, mats);
         if (spec.isEmpty())
             return List.of();
@@ -247,7 +241,7 @@ final class WeaponUses {
     }
 
     /** What the add-ons that act only while aiming are worth on a cold gun, from the same material figures their traits read. */
-    private static void aimed(ModularDesign d, GunSpec spec, Map<ResourceLocation, Material> mats, List<Use> out) {
+    private static void aimed(GearBuild d, GunSpec spec, Map<ResourceLocation, Material> mats, List<Use> out) {
         for (ModularTraits.Active a : spec.traits()) {
             if (a.trait() instanceof GunObturator) {
                 Material m = fitted(d, mats, "obturator");
@@ -281,16 +275,16 @@ final class WeaponUses {
         return new Use(id, Component.translatable(ModularMeasures.langKey(id), first, second), value);
     }
 
-    private static Material fitted(ModularDesign d, Map<ResourceLocation, Material> mats, String kind) {
-        for (ModularDesign.Part p : d.parts())
-            if (p.kind().equals(kind))
-                return mats.get(p.material());
+    private static Material fitted(GearBuild d, Map<ResourceLocation, Material> mats, String kind) {
+        for (GearBuild.Fill p : d.fills())
+            if (p.part().getPath().equals(kind))
+                return mats.get(GearBake.main(p, GearData.known()));
         return null;
     }
 
     // --- charge: fragments, fuse --------------------------------------------------------------------------------
 
-    private static List<Use> charge(ModularDesign d, ModularType t, Map<ResourceLocation, Material> mats) {
+    private static List<Use> charge(GearBuild d, GearType t, Map<ResourceLocation, Material> mats) {
         Optional<Blast.Packed> read = Blast.read(d, t, mats);
         if (read.isEmpty())
             return List.of();
@@ -307,8 +301,8 @@ final class WeaponUses {
 
     // --- shield: slow, heat -------------------------------------------------------------------------------------
 
-    private static List<Use> shield(ModularDesign d, ModularType t, Map<ResourceLocation, Material> mats) {
-        Optional<ModularFigures> baked = ModularBake.bake(d, t, mats, 0);
+    private static List<Use> shield(GearBuild d, GearType t, Map<ResourceLocation, Material> mats) {
+        Optional<ModularFigures> baked = BenchUses.bake(d, GearData.known(), mats, false);
         if (baked.isEmpty())
             return List.of();
         List<Use> out = new ArrayList<>();
@@ -317,8 +311,8 @@ final class WeaponUses {
         // What the face's hardness and edge toughness do (ShieldHeat): hard takes less of a blow as wear, a brittle edge chips under a heavy one.
         out.add(pct("shield.wear", 1f / ShieldHeat.resist(sf.get(Fig.HARDNESS))));
         out.add(fixed("shield.chip", ShieldHeat.chipDamage(sf.get(Fig.EDGE_TOUGHNESS)), "%.3g"));
-        ModularDesign.Part facePart = d.part(t.primary());
-        Material face = facePart == null ? null : mats.get(facePart.material());
+        GearBuild.Fill facePart = d.fill(t.primary());
+        Material face = facePart == null ? null : mats.get(GearBake.main(facePart, GearData.known()));
         if (face != null) {
             Level level = BenchHost.get().level();
             float ambient = AmbientTable.at(level).value();
@@ -336,8 +330,8 @@ final class WeaponUses {
 
     // --- bow and crossbow: the shot as the traits shape it ------------------------------------------------------
 
-    private static List<Use> bow(ModularDesign d, ModularType t, Map<ResourceLocation, Material> mats) {
-        Optional<ModularFigures> baked = ModularBake.bake(d, t, mats, 0);
+    private static List<Use> bow(GearBuild d, GearType t, Map<ResourceLocation, Material> mats) {
+        Optional<ModularFigures> baked = BenchUses.bake(d, GearData.known(), mats, false);
         if (baked.isEmpty())
             return List.of();
         // Limb length, recurve, rest, stabiliser and magazine all act through the traits: the same fold the draw, launch and arrow read.
@@ -353,7 +347,7 @@ final class WeaponUses {
     }
 
     /** The share of a slash, a blunt blow and a fall or blast the plates turn, from the mail and rigid traits' own multiples. */
-    private static List<Use> armour(ModularDesign d, ModularType t) {
+    private static List<Use> armour(GearBuild d, GearType t) {
         List<Use> out = new ArrayList<>();
         for (ModularTraits.Active a : ModularTraits.actives(d, t)) {
             if (a.trait() instanceof Mail) {
@@ -367,7 +361,7 @@ final class WeaponUses {
 
     // --- spring gun: pellet -------------------------------------------------------------------------------------
 
-    private static List<Use> spring(ModularDesign d, ModularType t, Map<ResourceLocation, Material> mats) {
+    private static List<Use> spring(GearBuild d, GearType t, Map<ResourceLocation, Material> mats) {
         return LauncherSpec.of(d, t, mats)
                 .<List<Use>>map(s -> List.of(fixed("spring.damage", s.shot(ModularTuning.AIR_REF_DENSITY, 0f).damage(), "%.2f")))
                 .orElse(List.of());
@@ -375,13 +369,13 @@ final class WeaponUses {
 
     // --- spoon: stir, skim, hold --------------------------------------------------------------------------------
 
-    private static List<Use> spoon(ModularDesign d, ModularType t, Map<ResourceLocation, Material> mats) {
-        ModularType.Role bowl = t.roles().get("B");
-        ModularDesign.Part bowlPart = d.part("B");
-        if (bowl == null || !bowl.name().equals("bowl") || bowlPart == null)
+    private static List<Use> spoon(GearBuild d, GearType t, Map<ResourceLocation, Material> mats) {
+        GearData data = GearData.known();
+        GearBuild.Fill bowlPart = d.fill("bowl");
+        if (bowlPart == null)
             return List.of();
-        Optional<ModularFigures> baked = ModularBake.bake(d, t, mats, 0);
-        Material wear = mats.get(bowlPart.material());
+        Optional<ModularFigures> baked = BenchUses.bake(d, data, mats, false);
+        Material wear = mats.get(GearBake.main(bowlPart, data));
         if (baked.isEmpty() || wear == null || wear.density().muPerMb() <= 0f)
             return List.of();
         // The bowl's size as the stack reads it: the baked mass over the density of the wearing part (ModularStacks.volumeMb).
@@ -389,10 +383,10 @@ final class WeaponUses {
         List<Use> out = new ArrayList<>();
         out.add(fixed("spoon.stir", bowlSize * ModularSpoon.shape(d, "stir"), "%.2f"));
         out.add(fixed("spoon.skim", bowlSize * ModularSpoon.shape(d, "scoop"), "%.2f"));
-        ModularDesign.Part handle = d.part("S");
+        GearBuild.Fill handle = d.fill("handle");
         Level level = BenchHost.get().level();
         if (handle != null && level != null) {
-            float hold = ModularSpoon.holdsTo(level, handle.material(), ModularSpoon.shape(d, "reach"));
+            float hold = ModularSpoon.holdsTo(level, GearBake.main(handle, data), ModularSpoon.shape(d, "reach"));
             out.add(num("spoon.hold", hold, BenchHost.get().number(hold)));
         }
         return out;

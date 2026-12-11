@@ -9,8 +9,6 @@ import java.util.Optional;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.type.HaftedLayers;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularHeads;
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -25,6 +23,10 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ModelEvent;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 
 /**
  * A shaped part drawn as the layer it is on a tool: a head part is its head's cuts at the length its edge axis was made to, a guard or
@@ -69,25 +71,28 @@ public final class PartModel {
 
         @Override
         public BakedModel resolve(BakedModel model, ItemStack stack, ClientLevel level, LivingEntity entity, int seed) {
-            MadeOf made = stack.get(FDataComponents.MADE_OF.get());
+            GearBuild.Fill made = stack.get(FModular.FILL.get());
             if (made != null) {
-                var look = looks.computeIfAbsent(made.variant() + "|" + made.measures().axes(), k -> build(made));
+                var look = looks.computeIfAbsent(made.variant() + "|" + made.axes(), k -> build(made));
                 if (look.isPresent())
                     return look.get();
             }
             return base.getOverrides().resolve(base, stack, level, entity, seed);
         }
 
-        private Optional<BakedModel> build(MadeOf made) {
+        private Optional<BakedModel> build(GearBuild.Fill made) {
             List<HaftedLayers.Placement> slot, held;
+            // A stack whose fill names no part (raw stock on a part item) has no look of its own: the plain sprite stands.
+            if (GearData.known().parts().get(made.part()) == null)
+                return Optional.empty();
             var kind = HaftedLayers.kindFile(path);
             if (kind.isPresent()) {
-                int edge = HaftedLayers.edgeSteps(made.measures(), ModularHeads.axesOf(path));
-                slot = HaftedLayers.headAlone(kind.get(), HaftedLayers.faceVariant(kind.get(), made.variant(), made.measures()), edge, made.material().getPath(), baker.known, false);
-                held = HaftedLayers.headAlone(kind.get(), HaftedLayers.faceVariant(kind.get(), made.variant(), made.measures()), edge, made.material().getPath(), baker.known, true);
+                int edge = HaftedLayers.edgeSteps(made, GearBake.axes(GearData.known().parts().get(made.part()), GearBake.variant(GearData.known().parts().get(made.part()), made.variant()), made));
+                slot = HaftedLayers.headAlone(kind.get(), HaftedLayers.faceVariant(kind.get(), made.variant(), made), edge, GearBake.main(made, GearData.known()).getPath(), baker.known, false);
+                held = HaftedLayers.headAlone(kind.get(), HaftedLayers.faceVariant(kind.get(), made.variant(), made), edge, GearBake.main(made, GearData.known()).getPath(), baker.known, true);
             } else {
                 String[] addon = ADDONS.get(path);
-                slot = held = HaftedLayers.addonAlone(addon[0], addon[1], HaftedLayers.artVariant(addon[0], made.variant(), made.measures()), baker.known);
+                slot = held = HaftedLayers.addonAlone(addon[0], addon[1], HaftedLayers.artVariant(addon[0], made.variant(), made), baker.known);
             }
             if (slot.isEmpty() || held.isEmpty())
                 return Optional.empty();

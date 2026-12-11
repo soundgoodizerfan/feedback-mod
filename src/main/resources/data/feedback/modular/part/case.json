@@ -1,0 +1,23 @@
+{
+  "answers": [
+    "case",
+    "housing"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@sheet",
+        "@gem"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@sheet",
+      "@gem"
+    ],
+    "count": 1
+  },
+  "litres": 0.5
+}

@@ -2,11 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.weapon;
 
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.trait.ModularTraits;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.Locale;
@@ -14,10 +12,11 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
+import io.github.soundgoodizerfan.feedback.modular.type.Naming;
 
 /**
  * The real-world name of a gun (spec 8.4): the first of the type's ordered {@code designations}
- * ({@link ModularType.Designation}) whose conditions hold of the gun's variant, action, feed, sight, barrel,
+ * ({@link Naming.Designation}) whose conditions hold of the gun's variant, action, feed, sight, barrel,
  * calibre class and traits. A revolver is a handgun with a cylinder, a sawn-off a short double shotgun. Nothing in
  * play depends on it; it is how a player and the wiki call the thing, read by a rule exactly as an adjective is
  * read off a figure.
@@ -31,8 +30,8 @@ public final class GunDesignation {
     }
 
     public static Optional<String> of(ItemStack stack, GunSpec spec) {
-        var design = ModularStacks.design(stack);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
+        var design = ModularStacks.build(stack);
+        var type = design == null ? null : io.github.soundgoodizerfan.feedback.modular.schema.GearData.known().types().get(design.type());
         if (type == null)
             return Optional.empty();
         Set<String> traits = ModularTraits.allOf(stack).stream().map(ModularTraits.Active::id).collect(Collectors.toSet());
@@ -40,7 +39,7 @@ public final class GunDesignation {
     }
 
     /** As {@link #of(ItemStack, GunSpec)}, from the facts. */
-    public static Optional<String> of(ModularType type, GunSpec spec, Set<String> traits) {
+    public static Optional<String> of(io.github.soundgoodizerfan.feedback.modular.schema.GearType type, GunSpec spec, Set<String> traits) {
         int bore = Math.round(spec.barrel().boreMm());
         Map<String, String> facts = Map.of(
                 "variant", spec.layout().type().getSerializedName(),
@@ -55,10 +54,24 @@ public final class GunDesignation {
                 // How the bore is finished; and whether the bore is wide enough to take a shell.
                 "finish", traits.contains("gun_rifling") ? "rifled" : "smooth",
                 "gauge", bore >= WIDE_BORE_MM ? "wide" : "narrow");
-        for (ModularType.Designation d : type.names().designations()) {
-            boolean ok = d.holds(facts, traits);
+        // The designations ride in the type's carry (names.designations): every written condition must hold, a value may list alternatives with |.
+        var names = type.carried().has("names") ? type.carried().getAsJsonObject("names") : null;
+        if (names == null || !names.has("designations"))
+            return Optional.empty();
+        for (var element : names.getAsJsonArray("designations")) {
+            var d = element.getAsJsonObject();
+            boolean ok = true;
+            if (d.has("is"))
+                for (var e : d.getAsJsonObject("is").entrySet())
+                    ok &= java.util.Arrays.asList(e.getValue().getAsString().split("\\|")).contains(facts.getOrDefault(e.getKey(), ""));
+            if (d.has("traits"))
+                for (var t : d.getAsJsonArray("traits"))
+                    ok &= traits.contains(t.getAsString());
+            if (d.has("without"))
+                for (var t : d.getAsJsonArray("without"))
+                    ok &= !traits.contains(t.getAsString());
             if (ok)
-                return Optional.of(d.name());
+                return Optional.of(d.get("name").getAsString());
         }
         return Optional.empty();
     }

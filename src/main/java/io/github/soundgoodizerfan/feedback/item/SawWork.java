@@ -125,11 +125,10 @@ public final class SawWork {
 
     /** The blade's thickness as a multiple of the default kerf (a thinner blade cuts quicker and bends more); 1 when it has none. */
     private static float thickness(ItemStack saw) {
-        var design = ModularStacks.design(saw);
-        var type = design == null ? null : io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known(design.type());
-        var part = design == null ? null : design.part("B");
-        var role = type == null ? null : type.roles().get("B");
-        return part == null || role == null ? 1f : Math.max(0.5f, role.axis(part, "thickness"));
+        var design = ModularStacks.build(saw);
+        var part = design == null ? null : design.fill("blade");
+        var view = part == null ? null : io.github.soundgoodizerfan.feedback.modular.schema.GearBake.View.of(part, io.github.soundgoodizerfan.feedback.modular.schema.GearData.known());
+        return view == null ? 1f : Math.max(0.5f, view.axis("thickness"));
     }
 
     private static void saw(Level level, Player player, ItemStack saw, BlockPos pos, BlockState state) {

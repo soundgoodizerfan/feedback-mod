@@ -1,0 +1,30 @@
+{
+  "answers": [
+    "housing",
+    "tube_envelope"
+  ],
+  "item": "feedback:tube_envelope",
+  "cells": 3,
+  "litres": 0.0625,
+  "materials": {
+    "main": {
+      "takes": [
+        "tubing",
+        "ingot"
+      ],
+      "needs": [
+        "transparent"
+      ]
+    }
+  },
+  "axes": {
+    "bulb": {
+      "min": 15,
+      "max": 60,
+      "unit": "mm",
+      "default": 30,
+      "step": 5,
+      "scales": true
+    }
+  }
+}

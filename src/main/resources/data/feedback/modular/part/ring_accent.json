@@ -1,0 +1,29 @@
+{
+  "answers": [
+    "ring_accent"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@cord",
+        "@skin",
+        "nugget",
+        "ingot"
+      ],
+      "needs": [
+        "trim"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@cord",
+      "@skin",
+      "nugget",
+      "ingot"
+    ],
+    "count": 1
+  },
+  "litres": 0.006
+}

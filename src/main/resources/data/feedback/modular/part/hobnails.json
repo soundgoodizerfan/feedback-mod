@@ -1,0 +1,34 @@
+{
+  "answers": [
+    "hobnails"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "nugget",
+        "ingot",
+        "@gem"
+      ],
+      "needs": [
+        "trim"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "nugget",
+      "ingot",
+      "@gem"
+    ],
+    "count": 4
+  },
+  "litres": 0.01,
+  "features": [
+    "hobnails"
+  ],
+  "params": {
+    "grip_mult": 0.3,
+    "visibility_mult": 1.15
+  }
+}

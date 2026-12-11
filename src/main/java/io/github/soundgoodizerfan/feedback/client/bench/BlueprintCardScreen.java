@@ -9,14 +9,11 @@ import io.github.soundgoodizerfan.feedback.modular.blueprint.BlueprintCredit;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.ModularBlueprintItem;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularModifiers;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularMeasures;
 import io.github.soundgoodizerfan.feedback.weapon.GunFigures;
 import io.github.soundgoodizerfan.feedback.weapon.GunSpec;
 import io.github.soundgoodizerfan.feedback.weapon.GunTooltip;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiStyle;
@@ -27,6 +24,9 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 
 /**
  * A blueprint as a recipe card (a cooking recipe, not a crafting one): its title and credit, then the parts to make with their materials,
@@ -49,13 +49,13 @@ public class BlueprintCardScreen extends Screen {
     private int w, h, visibleRows;
     private final GuiStyle.RowList list = new GuiStyle.RowList(ROW_H, 1);
 
-    private BlueprintCardScreen(ItemStack sheet, ModularDesign design) {
+    private BlueprintCardScreen(ItemStack sheet, GearBuild design) {
         super(Component.translatable("screen.feedback.blueprint_card"));
         BlueprintCredit c = BlueprintCredit.of(sheet);
         Component typeName = Component.translatable("item." + design.type().getNamespace() + "." + design.type().getPath());
         heading = c != null && c.titleLine() != null ? c.titleLine() : typeName;
         credit = c == null ? null : c.line();
-        rows = BlueprintChecklist.rows(design, held(), ClientMaterials.get(), ModularTypes.known());
+        rows = BlueprintChecklist.rows(design, held(), ClientMaterials.get(), GearData.known());
         nominal = nominal(sheet, design);
     }
 
@@ -63,10 +63,10 @@ public class BlueprintCardScreen extends Screen {
     private record Line(net.minecraft.util.FormattedCharSequence text, int color, int indent, String mark, BlueprintChecklist.Row row) {}
 
     /** What the drawing comes to: its edge, its words, and the figures it bakes to if made exactly. */
-    private static List<Component> nominal(ItemStack sheet, ModularDesign design) {
+    private static List<Component> nominal(ItemStack sheet, GearBuild design) {
         List<Component> out = new java.util.ArrayList<>();
         out.add(Component.translatable("tooltip.feedback.modular.edge." + design.edge().getSerializedName()));
-        ModularType type = ModularTypes.known(design.type());
+        GearType type = GearData.known().types().get(design.type());
         ModularFigures figures = ModularStacks.figures(sheet);
         if (type == null)
             return out;
@@ -97,7 +97,7 @@ public class BlueprintCardScreen extends Screen {
 
     /** Opens the card of {@code sheet} if it holds a design. */
     public static void open(ItemStack sheet) {
-        ModularDesign design = ModularStacks.design(sheet);
+        GearBuild design = ModularStacks.build(sheet);
         if (design != null)
             Minecraft.getInstance().setScreen(new BlueprintCardScreen(sheet, design));
     }

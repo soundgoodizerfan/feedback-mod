@@ -72,6 +72,14 @@ public final class FormShape {
         return entry.equals(form);
     }
 
+    /** Whether {@code form} fits any of {@code entries} ({@link #fits}). */
+    public static boolean fitsAny(List<String> entries, String form) {
+        for (String e : entries)
+            if (fits(e, form))
+                return true;
+        return false;
+    }
+
     /** Whether two role entries can take one form: the audit's overlap test. */
     public static boolean meet(String a, String b) {
         if (a.equals("*") || b.equals("*"))

@@ -3,7 +3,6 @@
 package io.github.soundgoodizerfan.feedback.weapon;
 
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.process.Circuit;
 
 import net.minecraft.world.item.ItemStack;
@@ -30,16 +29,9 @@ public final class FireControl {
 
     /** The circuit held in the gun's fitting role named {@code role}, at the warmth it is at, or {@link Circuit#NONE}. */
     public static Circuit held(ItemStack gun, String role, Level level) {
-        var design = ModularStacks.design(gun);
-        var type = design == null ? null : ModularTypes.known(design.type());
-        if (type == null)
-            return Circuit.NONE;
-        for (var p : design.parts()) {
-            var r = type.roles().get(p.role());
-            if (r != null && r.name().equals(role) && !p.sub().isEmpty())
-                return Circuit.of(p.sub(), level);
-        }
-        return Circuit.NONE;
+        var design = ModularStacks.build(gun);
+        var fill = design == null ? null : design.fill(role);
+        return fill != null && !fill.held().isEmpty() ? Circuit.of(fill.held(), level) : Circuit.NONE;
     }
 
     /** The multiplier on a group's spread: 1 for none, down by {@code FIRE_CONTROL_CUT} for a silent circuit, less as noise rises. */

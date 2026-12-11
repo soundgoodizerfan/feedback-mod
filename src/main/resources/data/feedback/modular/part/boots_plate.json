@@ -1,0 +1,146 @@
+{
+  "answers": [
+    "boots_plate",
+    "housing"
+  ],
+  "item": "feedback:boots_plate",
+  "cells": 4,
+  "litres": 0.125,
+  "materials": {
+    "main": {
+      "takes": [
+        "@lump",
+        "@sheet",
+        "@skin",
+        "chain",
+        "string",
+        "@gem",
+        "@board"
+      ],
+      "needs": [
+        "shell_body"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "plain_boots"
+    },
+    {
+      "name": "sabatons",
+      "cells": 6,
+      "features": [
+        "trample"
+      ],
+      "params": {
+        "min_fall": 3,
+        "weight": 40,
+        "radius": 1.5,
+        "wear": 1
+      }
+    },
+    {
+      "name": "wrapped_boot",
+      "carry": {
+        "takes": {
+          "stock": [
+            "@fabric",
+            "@mat",
+            "@skin",
+            "@cord"
+          ],
+          "traits": [
+            "fibrous"
+          ]
+        },
+        "rhythm": "t.t..t.t..tt",
+        "mass": 0.7,
+        "section": 0.7
+      }
+    },
+    {
+      "name": "folded_boot",
+      "carry": {
+        "takes": {
+          "stock": [
+            "@fabric",
+            "@mat",
+            "@skin",
+            "@cord"
+          ],
+          "traits": [
+            "fibrous"
+          ]
+        },
+        "rhythm": "t.t.t..t..hh",
+        "mass": 0.8,
+        "section": 0.8
+      }
+    },
+    {
+      "name": "sandals",
+      "carry": {
+        "rhythm": "t....t....t.",
+        "mass": 0.45,
+        "section": 0.6
+      }
+    }
+  ],
+  "axes": {
+    "shaft": {
+      "min": 6,
+      "max": 40,
+      "unit": "cm",
+      "default": 14,
+      "step": 1,
+      "scales": true,
+      "bands": [
+        {
+          "name": "ankle",
+          "max": 12
+        },
+        {
+          "name": "normal",
+          "max": 24
+        },
+        {
+          "name": "high",
+          "trait": "shaft_seal",
+          "params": {
+            "water_mult": 0.9
+          }
+        }
+      ]
+    },
+    "sole": {
+      "min": 4,
+      "max": 30,
+      "unit": "mm",
+      "default": 10,
+      "step": 1,
+      "scales": true,
+      "variants": [
+        "plain_boots",
+        "sandals"
+      ],
+      "bands": [
+        {
+          "name": "thin",
+          "max": 7
+        },
+        {
+          "name": "normal",
+          "max": 16
+        },
+        {
+          "name": "thick",
+          "trait": "cushion_sole",
+          "params": {
+            "fall_mult": 0.6,
+            "stealth": 0.15
+          }
+        }
+      ]
+    }
+  }
+}

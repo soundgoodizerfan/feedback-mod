@@ -1,0 +1,26 @@
+{
+  "answers": [
+    "housing",
+    "piston_seal"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@skin",
+        "@sheet"
+      ],
+      "needs": [
+        "cushioning"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@skin",
+      "@sheet"
+    ],
+    "count": 1
+  },
+  "litres": 0.02
+}

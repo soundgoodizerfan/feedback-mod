@@ -1,0 +1,34 @@
+{
+  "behaviour": "block",
+  "school": "chemical:2",
+  "sockets": {
+    "exchanger_core": {
+      "wants": "exchanger_core",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "fin_stack": {
+      "wants": "fin_stack",
+      "on": "exchanger_core",
+      "optional": true,
+      "carry": {
+        "layer": 1
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "block.Conductance"
+      ]
+    },
+    "wear_litres": 0.5,
+    "primary": "exchanger_core",
+    "blueprint": true,
+    "defaults": {
+      "exchanger_core": "feedback:copper"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "answers": [
+    "staff_butt"
+  ],
+  "item": "feedback:staff_butt",
+  "cells": 1,
+  "litres": 0.04,
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "rod",
+        "@gem"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "ferrule",
+      "params": {
+        "damage": 1.5
+      }
+    },
+    {
+      "name": "butt_weight",
+      "cells": 3,
+      "params": {
+        "swing": 0.4
+      }
+    }
+  ]
+}

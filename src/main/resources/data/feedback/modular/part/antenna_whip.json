@@ -1,0 +1,29 @@
+{
+  "answers": [
+    "antenna_whip",
+    "working_face"
+  ],
+  "item": "feedback:antenna_whip",
+  "cells": 2,
+  "litres": 0.05,
+  "materials": {
+    "main": {
+      "takes": [
+        "rod",
+        "wire"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "axes": {
+    "length": {
+      "min": 100,
+      "max": 1500,
+      "unit": "mm",
+      "default": 600,
+      "step": 50
+    }
+  }
+}

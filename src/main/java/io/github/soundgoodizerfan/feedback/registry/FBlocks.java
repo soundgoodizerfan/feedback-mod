@@ -169,6 +169,10 @@ public class FBlocks {
             BLOCKS.register("spring_mount", () -> new io.github.soundgoodizerfan.feedback.vehicle.spring.SpringMountBlock(
                     BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0f).sound(SoundType.COPPER).noOcclusion()));
 
+    public static final DeferredBlock<io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveJointBlock> DRIVE_JOINT =
+            BLOCKS.register("drive_joint", () -> new io.github.soundgoodizerfan.feedback.vehicle.driveshaft.DriveJointBlock(
+                    BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0f).sound(SoundType.COPPER).noOcclusion()));
+
     /** Joints for micro builds (vehicles v2 spec): a ball inside a cone, a rigid lock, a spring slider, a servo piston. */
     public static final DeferredBlock<JointBlock> BALL_JOINT = BLOCKS.register("ball_joint",
             () -> new JointBlock(Joint.Kind.BALL, jointProperties()));

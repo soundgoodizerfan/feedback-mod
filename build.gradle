@@ -363,3 +363,5 @@ repositories {
         content { includeGroup 'maven.modrinth' }
     }
 }
+
+tasks.withType(JavaCompile).configureEach { options.compilerArgs += ["-Xmaxerrs", "20000"] }

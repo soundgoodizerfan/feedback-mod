@@ -1,0 +1,30 @@
+{
+  "answers": [
+    "backpack_shell",
+    "housing"
+  ],
+  "item": "feedback:backpack_shell",
+  "cells": 3,
+  "litres": 0.125,
+  "materials": {
+    "main": {
+      "takes": [
+        "@skin",
+        "@mat",
+        "@sheet"
+      ],
+      "needs": [
+        "shell_body"
+      ]
+    }
+  },
+  "axes": {
+    "capacity": {
+      "min": 1,
+      "max": 9,
+      "default": 3,
+      "step": 1,
+      "scales": true
+    }
+  }
+}

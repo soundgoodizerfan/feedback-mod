@@ -466,8 +466,8 @@ public final class GunShots {
             if (cookOff || !together && !clientShot && !cameraTurned)
                 io.github.soundgoodizerfan.feedback.net.GunKickPayload.send(server, hand == InteractionHand.OFF_HAND, figures);
             String designation = GunSpec.of(gun).flatMap(spec -> GunDesignation.of(gun, spec)).orElse("");
-            var built = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(gun);
-            var grip = built == null ? null : built.part("G");
+            var built = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.build(gun);
+            var grip = built == null ? null : built.fill("grip");
             if (GunSpec.of(gun).map(spec -> spec.layout().type().getSerializedName()).orElse("").equals("flintlock"))
                 io.github.soundgoodizerfan.feedback.core.Awards.give(server, "combat/remember_remember");
             String advancement = designation.equals("big_iron") ? "combat/big_iron"

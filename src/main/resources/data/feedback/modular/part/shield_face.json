@@ -1,0 +1,106 @@
+{
+  "answers": [
+    "shield_face",
+    "working_face"
+  ],
+  "item": "feedback:shield_face",
+  "cells": 6,
+  "litres": 0.125,
+  "materials": {
+    "core": {
+      "takes": [
+        "@board",
+        "@sheet",
+        "@lump",
+        "@gem"
+      ],
+      "needs": [
+        "structural"
+      ],
+      "share": 3
+    },
+    "facing": {
+      "takes": [
+        "@board",
+        "@sheet",
+        "@lump",
+        "@gem"
+      ],
+      "share": 1,
+      "fixed": "feedback:leather"
+    }
+  },
+  "variants": [
+    {
+      "name": "standard"
+    },
+    {
+      "name": "kite",
+      "cells": 5,
+      "features": [
+        "slope"
+      ],
+      "params": {
+        "glance": 25,
+        "keep": 0.7
+      }
+    },
+    {
+      "name": "heater",
+      "cells": 5,
+      "carry": {
+        "adjective": true
+      }
+    },
+    {
+      "name": "rectangular",
+      "cells": 8,
+      "features": [
+        "plant"
+      ],
+      "params": {
+        "capacity_mult": 1.2,
+        "min_size": 75.001
+      },
+      "carry": {
+        "adjective": true
+      }
+    }
+  ],
+  "axes": {
+    "face_size": {
+      "min": 30,
+      "max": 110,
+      "unit": "cm",
+      "default": 55,
+      "step": 1,
+      "scales": true,
+      "bands": [
+        {
+          "name": "small",
+          "max": 42,
+          "trait": "parry",
+          "params": {
+            "parry_ticks": 4,
+            "cone": 110,
+            "capacity_mult": 0.65,
+            "knock": 0.8
+          }
+        },
+        {
+          "name": "normal",
+          "max": 75
+        },
+        {
+          "name": "large",
+          "trait": "bulwark",
+          "params": {
+            "capacity_mult": 1.5,
+            "wear_mult": 1.5,
+            "slow": 0.25
+          }
+        }
+      ]
+    }
+  }
+}

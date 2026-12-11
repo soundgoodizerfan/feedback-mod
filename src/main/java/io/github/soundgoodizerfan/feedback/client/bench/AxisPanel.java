@@ -7,8 +7,6 @@ import java.util.Locale;
 import java.util.Map;
 
 import io.github.soundgoodizerfan.feedback.modular.type.MaterialColors;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchMenu;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping;
 import io.github.soundgoodizerfan.feedback.client.gui.GuiSkin;
@@ -20,6 +18,8 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearAxis;
 
 /**
  * The aim strip at the bench: when the shape picked makes a part whose role declares axes, one row per axis (its name, a
@@ -37,7 +37,7 @@ final class AxisPanel {
     private final BenchScreen host;
     private final GuiSkin skin;
     private final AbstractWidget[] steppers = new AbstractWidget[PartBenchMenu.MAX_AIM];
-    private List<Map.Entry<String, ModularType.Axis>> axes = List.of();
+    private List<Map.Entry<String, GearAxis>> axes = List.of();
     private PartBenchShaping.Option option;
     private int pick = -2, generation = -1;
     private final int[] raw = new int[PartBenchMenu.MAX_AIM];
@@ -104,9 +104,9 @@ final class AxisPanel {
         PartBenchMenu menu = host.menu();
         boolean on = level != null && menu.mode() == PartBenchMenu.MODE_PART && !menu.cutTab();
         int p = on ? menu.picked() : -1;
-        if (p != pick || generation != ModularTypes.generation()) {
+        if (p != pick || generation != GearData.generation()) {
             pick = p;
-            generation = ModularTypes.generation();
+            generation = GearData.generation();
             option = on ? menu.option(level).orElse(null) : null;
             axes = option == null ? List.of() : PartBenchShaping.aimable(option);
             if (axes.size() > PartBenchMenu.MAX_AIM)
@@ -129,11 +129,11 @@ final class AxisPanel {
                 continue;
             raw[i] = now;
             changed = true;
-            ModularType.Axis ax = axes.get(i).getValue();
+            GearAxis ax = axes.get(i).getValue();
             float v = now / 10f;
             String unit = ax.unit().isEmpty() ? "" : " " + (I18n.exists("modular.feedback.unit." + ax.unit()) ? I18n.get("modular.feedback.unit." + ax.unit()) : ax.unit());
             values[i] = (ax.grain() < 1f ? String.format(Locale.ROOT, "%.1f", v) : Integer.toString(Math.round(v))) + unit;
-            ModularType.Band band = ax.band(v);
+            GearAxis.Band band = ax.band(v);
             bands[i] = band == null ? "" : I18n.get("modular.feedback.band." + band.name());
         }
         if (changed || cost.isEmpty()) {
@@ -165,8 +165,8 @@ final class AxisPanel {
         int px = x + W + 4;
         skin.inset(g, px, y, PREV_W, h);
         int iw = PREV_W - 8, ih = h - 8;
-        ModularType.Axis v = axes.get(0).getValue();
-        ModularType.Axis hz = axes.size() > 1 ? axes.get(1).getValue() : null;
+        GearAxis v = axes.get(0).getValue();
+        GearAxis hz = axes.size() > 1 ? axes.get(1).getValue() : null;
         int cx = px + PREV_W / 2, cy = y + h / 2;
         // The default size, ghosted, so the aim reads against it; then the plate as aimed.
         box(g, cx, cy, iw, ih, frac(v, v.def()), hz == null ? 0.6f : frac(hz, hz.def()), 0x60000000 | skin.dim() & 0xFFFFFF, false);
@@ -174,7 +174,7 @@ final class AxisPanel {
         g.pose().popPose();
     }
 
-    private static float frac(ModularType.Axis a, float value) {
+    private static float frac(GearAxis a, float value) {
         return 0.25f + 0.75f * Mth.clamp((value - a.min()) / Math.max(1e-3f, a.max() - a.min()), 0f, 1f);
     }
 
@@ -211,7 +211,7 @@ final class AxisPanel {
     }
 
     private int gridOf(int a) {
-        ModularType.Axis ax = axes.get(a).getValue();
+        GearAxis ax = axes.get(a).getValue();
         return Math.round((raw[a] / 10f - ax.min()) / ax.grain());
     }
 
@@ -230,7 +230,7 @@ final class AxisPanel {
         if (!dragging || axes.isEmpty())
             return false;
         for (int a = 0; a < Math.min(2, axes.size()); a++) {
-            ModularType.Axis ax = axes.get(a).getValue();
+            GearAxis ax = axes.get(a).getValue();
             int top = Math.round((ax.max() - ax.min()) / ax.grain());
             // The first axis is the plate's height (up is more), the second its width; a pixel run the length of the box spans the range.
             float span = a == 0 ? height() - 8 : PREV_W - 8;

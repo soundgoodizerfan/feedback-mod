@@ -3,23 +3,21 @@
 package io.github.soundgoodizerfan.feedback.modular.item;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign.Part;
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.bench.ModularAssembly;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns;
-import io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularFaces;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularNest;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearHead;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -62,21 +60,32 @@ public final class ModularRework {
     }
 
     /** What {@code stock} does to {@code tool}: the changed item, or empty if nothing it does. */
+    public static Optional<ItemStack> rework(ItemStack tool, List<ItemStack> stock, Map<ResourceLocation, Material> materials, GearData data) {
+        return rework(tool, stock, materials, data, Mode.ALL);
+    }
+
     public static Optional<ItemStack> rework(ItemStack tool, List<ItemStack> stock, Map<ResourceLocation, Material> materials,
-                                             Map<ResourceLocation, ModularType> types) {
+                                             Map<ResourceLocation, GearType> types) {
         return rework(tool, stock, materials, types, Mode.ALL);
     }
 
-    /** As {@link #rework(ItemStack, List, Map, Map)}, doing only what {@code mode} allows (mend, swap and add never overlap). */
+    public static Optional<ItemStack> rework(ItemStack tool, List<ItemStack> stock, Map<ResourceLocation, Material> materials, GearData data, Mode mode) {
+        return rework(tool, stock, materials, data.types(), mode);
+    }
+
+    /** As {@link #rework(ItemStack, List, Map, GearData)}, doing only what {@code mode} allows (mend, swap and add never overlap). */
     public static Optional<ItemStack> rework(ItemStack tool, List<ItemStack> stock, Map<ResourceLocation, Material> materials,
-                                             Map<ResourceLocation, ModularType> types, Mode mode) {
-        ModularDesign design = ModularStacks.design(tool);
-        ModularType type = design == null ? null : types.get(design.type());
+                                             Map<ResourceLocation, GearType> types, Mode mode) {
+        GearBuild design = ModularStacks.build(tool);
+        GearType type = design == null ? null : types.get(design.type());
         if (type == null || stock.isEmpty())
             return Optional.empty();
+        GearData data = GearData.known();
+        String wearSocket = type.wearing();
+        GearBuild.Fill wearing = design.fill(wearSocket);
         // A relic is not made of stock: its own list of repair items puts back an eighth of the life each.
-        if (mode.mend && type.wearRole() != null && design.part(type.wearRole()) != null) {
-            Material wornMaterial = materials.get(design.part(type.wearRole()).material());
+        if (mode.mend && wearing != null) {
+            Material wornMaterial = materials.get(wearing.material());
             var relic = wornMaterial == null ? java.util.Optional.<Material.Relic>empty() : wornMaterial.relic();
             if (relic.isPresent() && !relic.get().repair().isEmpty()) {
                 if (tool.getDamageValue() == 0 || !stock.stream().allMatch(o -> relic.get().repair().contains(BuiltInRegistries.ITEM.getKey(o.getItem()))))
@@ -99,11 +108,12 @@ public final class ModularRework {
         }
         ItemStack out = tool.copy();
         out.setCount(1);
-        Part wearing = design.part(type.wearRole());
+        ItemStack lot = stock.get(0).copyWithCount(stock.size());
+        boolean wearTakes = wearing != null && type.sockets().containsKey(wearSocket)
+                && ModularAssembly.fillFor(type.sockets().get(wearSocket), data, lot, what, true, false, new int[1]) != null;
         // A gun mends its bore: stock of the barrel's own material takes wear off by its cells over the barrel's cells. Overpressure
         // damage ({@code GUN_DAMAGE}) is not wear and stock does not mend it; a new barrel (a swap) is what answers it.
-        if (mode.mend && type.family() == ModularType.Family.GUN && wearing != null && wearing.material().equals(what.id())
-                && type.roles().get(type.wearRole()).acceptsStock(what)) {
+        if (mode.mend && type.behaviour().equals("ranged") && wearing != null && wearing.material().equals(what.id()) && wearTakes) {
             float wear = io.github.soundgoodizerfan.feedback.weapon.GunCondition.wear(tool);
             if (wear <= 0f)
                 return Optional.empty();
@@ -115,13 +125,13 @@ public final class ModularRework {
             return Optional.of(out);
         }
         // A hafted tool mends face by face: stock of a face's own material puts that face's life back.
-        if (mode.mend && type.family() == ModularType.Family.HAFTED) {
-            Optional<ItemStack> mended = ModularFaces.mend(tool, stock, what, type);
+        if (mode.mend && type.behaviour().equals("swung")) {
+            Optional<ItemStack> mended = mendFace(tool, stock, what, type, data);
             if (mended.isPresent())
                 return mended;
         }
         // Repair: the stuff the wearing part is made of puts its share of the durability back.
-        if (mode.mend && type.family() != ModularType.Family.HAFTED && wearing != null && wearing.material().equals(what.id()) && type.roles().get(type.wearRole()).acceptsStock(what)) {
+        if (mode.mend && !type.behaviour().equals("swung") && wearing != null && wearing.material().equals(what.id()) && wearTakes) {
             if (tool.getDamageValue() == 0)
                 return Optional.empty();
             int share = tool.getMaxDamage() / Math.max(1, wearing.count());
@@ -133,22 +143,21 @@ public final class ModularRework {
             return Optional.of(out);
         }
         // Swap: a different material, in as many cells as the part has (or one shaped part), replaces that part.
-        // A held modular item is never a swap (its slot is taken out and refilled whole); it only goes into an empty role, below.
-        for (Map.Entry<String, ModularType.Role> r : type.roles().entrySet()) {
+        // A held modular item is never a swap (its slot is taken out and refilled whole); it only goes into an empty socket, below.
+        for (Map.Entry<String, GearType.Socket> r : type.sockets().entrySet()) {
             if (!mode.swap || ModularNest.holdable(stock.get(0)))
                 break;
-            Part part = design.part(r.getKey());
-            boolean shaped = r.getValue().part().isPresent() || r.getValue().striker();
-            int cells = shaped ? 1 : part == null ? -1 : part.count();
-            String kind = shaped ? BuiltInRegistries.ITEM.getKey(stock.get(0).getItem()).getPath() : "";
-            MadeOf madeOf = stock.get(0).get(FDataComponents.MADE_OF.get());
-            String variant = madeOf == null ? "" : madeOf.variant();
-            if (part == null || cells != stock.size() || (part.material().equals(what.id()) && part.kind().equals(kind) && part.variant().equals(variant))
-                    || !r.getValue().accepts(what))
+            GearBuild.Fill part = design.fill(r.getKey());
+            if (part == null)
                 continue;
-            if (r.getKey().equals(type.wearRole())) {
+            int[] cost = new int[1];
+            GearBuild.Fill fresh = ModularAssembly.fillFor(r.getValue(), data, lot, what, false, false, cost);
+            if (fresh == null || cost[0] != stock.size()
+                    || (fresh.material().equals(part.material()) && fresh.part().equals(part.part()) && fresh.variant().equals(part.variant())))
+                continue;
+            if (r.getKey().equals(wearSocket)) {
                 out.setDamageValue(0);
-                if (type.family() == ModularType.Family.GUN)
+                if (type.behaviour().equals("ranged"))
                     io.github.soundgoodizerfan.feedback.weapon.GunHazard.takeFrom(out, stock.get(0));
                 // The new wearing stock brings its own coat (roll cladding), or none.
                 if (stock.get(0).has(FDataComponents.PLATING.get()))
@@ -156,35 +165,77 @@ public final class ModularRework {
                 else
                     out.remove(FDataComponents.PLATING.get());
             }
-            return ModularStacks.assemble(out, design.withPart(ModularAssembly.part(r.getKey(), what, stock.get(0), part.count())), materials, types)
-                    ? Optional.of(out) : Optional.empty();
+            List<GearBuild.Fill> now = new ArrayList<>(design.sockets().get(r.getKey()));
+            now.set(0, fresh);
+            return ModularStacks.assemble(out, design.with(r.getKey(), now), materials) ? Optional.of(out) : Optional.empty();
         }
         // Add: an optional part (a tip, a binding, a gun's fitting or sight, an armour piece's lining or studs), as many pieces as
-        // its role asks, on a tool made without one. A part the type's patterns do not lay is optional, and so is everything on armour
-        // but its plate (the plate is the piece); a design the bake refuses (a second muzzle device on a gun) is refused here too.
-        // A finished module is held whole by a role that lists its nest form (never laid at assembly, so marked after).
+        // its socket asks, on a tool made without one; a build the bake refuses (a second muzzle device on a gun) is refused here too.
+        // A finished module is held whole by a socket that wants its nest form (never laid at assembly, so marked after).
         if (!mode.add)
             return Optional.empty();
-        List<String> optional = ModularNest.holdable(stock.get(0)) ? type.order()
-                : type.family() == ModularType.Family.ARMOUR
-                ? type.placed().stream().filter(k -> !k.equals(type.primary())).toList() : type.extras();
-        for (String key : optional) {
-            ModularType.Role role = type.roles().get(key);
-            boolean shaped = role.part().isPresent() || role.striker();
-            if (design.part(key) != null || stock.size() != (shaped ? 1 : role.bulk()) || !role.accepts(what))
+        for (Map.Entry<String, GearType.Socket> r : type.sockets().entrySet()) {
+            GearType.Socket socket = r.getValue();
+            if (!ModularNest.holdable(stock.get(0)) && !socket.optional() || design.fill(r.getKey()) != null)
                 continue;
-            if (shaped != (stock.get(0).getItem() instanceof ModularPartItem))
-                continue;
-            List<Part> parts = new ArrayList<>(design.parts());
-            parts.add(ModularAssembly.part(key, what, stock.get(0), shaped ? 1 : role.bulk()));
-            parts.sort(Comparator.comparingInt(p -> type.order().indexOf(p.role())));
             // An addon sits on a mount some part of the item offers (a suppressor on a muzzle, a sight on a rail), else there is nowhere to fit it.
-            if (!type.mounted(key, parts))
-                return Optional.empty();
-            return ModularStacks.assemble(out, design.withParts(parts), materials, types)
-                    ? Optional.of(out) : Optional.empty();
+            if (!socket.on().isEmpty() && design.fill(socket.on()) == null)
+                continue;
+            int[] cost = new int[1];
+            GearBuild.Fill fresh = ModularAssembly.fillFor(socket, data, lot, what, false, false, cost);
+            if (fresh == null || cost[0] != stock.size())
+                continue;
+            return ModularStacks.assemble(out, design.with(r.getKey(), List.of(fresh)), materials) ? Optional.of(out) : Optional.empty();
         }
         return Optional.empty();
+    }
+
+    /**
+     * Mending a hafted tool: stock of a face's own material puts that face's life back, a cell of it giving back its share of the
+     * part's cells. The most worn face that takes the stock is the one mended; a face that was spent works again once it has life.
+     * Empty when nothing is worn or no face is made of the stock.
+     */
+    private static Optional<ItemStack> mendFace(ItemStack tool, List<ItemStack> stock, Material.Located what, GearType type, GearData data) {
+        GearBuild d = ModularStacks.build(tool);
+        if (d == null)
+            return Optional.empty();
+        ItemStack lot = stock.get(0).copyWithCount(stock.size());
+        String bestSocket = null;
+        float bestWorn = 0f;
+        for (String socket : type.heads()) {
+            GearBuild.Fill p = d.fill(socket);
+            float worn = p == null ? 0f : p.state("worn", 0f);
+            if (p != null && p.material().equals(what.id()) && worn > bestWorn
+                    && ModularAssembly.fillFor(type.sockets().get(socket), data, lot, what, true, false, new int[1]) != null) {
+                bestSocket = socket;
+                bestWorn = worn;
+            }
+        }
+        if (bestSocket == null)
+            return Optional.empty();
+        GearBuild.Fill best = d.fill(bestSocket);
+        float cells = 0;
+        for (ItemStack o : stock)
+            cells += o.getCount() * (float) io.github.soundgoodizerfan.feedback.registry.FormItems.volume(what.form()) / ModularTuning.CELL_MB;
+        float worn = Math.max(0f, bestWorn - cells / Math.max(1, best.count()));
+        GearBuild next = d.with(bestSocket, List.of(best.withState("worn", worn).withState(GearHead.SPENT, 0f)));
+        ItemStack out = tool.copy();
+        out.setCount(1);
+        out.set(FModular.BUILD.get(), next);
+        float worst = 0f;
+        boolean allSpent = true;
+        for (String socket : type.heads()) {
+            GearBuild.Fill p = next.fill(socket);
+            if (p == null)
+                continue;
+            boolean spent = p.state(GearHead.SPENT, 0f) > 0f;
+            worst = Math.max(worst, spent ? 1f : p.state("worn", 0f));
+            allSpent &= spent;
+        }
+        int max = Math.max(1, out.getMaxDamage());
+        out.setDamageValue(allSpent ? max - 1 : Math.min(max - 2, Math.round(worst * max)));
+        ModularStacks.rebake(out);
+        return Optional.of(out);
     }
 
     /** The outcome of {@link #addAll}: the fitted item and the pieces each group used, or why it was refused ({@code failed} is the group that did not fit). */
@@ -194,14 +245,18 @@ public final class ModularRework {
         }
     }
 
+    public static Added addAll(ItemStack tool, List<List<ItemStack>> groups, Map<ResourceLocation, Material> materials, GearData data) {
+        return addAll(tool, groups, materials, data.types());
+    }
+
     /**
      * Fits several attachments at once. Each group is the stack of one attachment (its pieces, in order); the groups go on one after the
      * other, each onto the item the last made, so every addon is checked against the others fitted (a clashing extra, a second muzzle
      * device, is refused by the bake exactly as one at a time). A group takes the fewest pieces of its stack that fit (a shaped part one,
-     * stock as many as its role's bulk). All or nothing: when one group does not fit, nothing is fitted and {@code failed} names it.
+     * stock as many as its socket's bulk). All or nothing: when one group does not fit, nothing is fitted and {@code failed} names it.
      */
     public static Added addAll(ItemStack tool, List<List<ItemStack>> groups, Map<ResourceLocation, Material> materials,
-                               Map<ResourceLocation, ModularType> types) {
+                               Map<ResourceLocation, GearType> types) {
         ItemStack now = tool;
         int[] used = new int[groups.size()];
         for (int g = 0; g < groups.size(); g++) {
@@ -224,8 +279,16 @@ public final class ModularRework {
      * worn, comes back with the share the wear spent taken off, rounded down (a shaped part that is
      * short comes back as raw stock: the shape went with the metal).
      */
+    public static List<ItemStack> dismantle(ItemStack tool, Map<ResourceLocation, Material> materials, GearData data) {
+        return dismantle(tool, materials, data.types(), 0f);
+    }
+
+    public static List<ItemStack> dismantle(ItemStack tool, Map<ResourceLocation, Material> materials, GearData data, float relief) {
+        return dismantle(tool, materials, data.types(), relief);
+    }
+
     public static List<ItemStack> dismantle(ItemStack tool, Map<ResourceLocation, Material> materials,
-                                            Map<ResourceLocation, ModularType> types) {
+                                            Map<ResourceLocation, GearType> types) {
         return dismantle(tool, materials, types, 0f);
     }
 
@@ -234,32 +297,31 @@ public final class ModularRework {
         return Math.min(1f, 1f - ModularStacks.worn(tool) * Math.max(0f, 1f + relief));
     }
 
-    /** As {@link #dismantle(ItemStack, Map, Map)}, the wear held being lessened by {@code relief} (the Salvage skill). */
+    /** As {@link #dismantle(ItemStack, Map, GearData)}, the wear held being lessened by {@code relief} (the Salvage skill). */
     public static List<ItemStack> dismantle(ItemStack tool, Map<ResourceLocation, Material> materials,
-                                            Map<ResourceLocation, ModularType> types, float relief) {
-        ModularDesign design = ModularStacks.design(tool);
-        ModularType type = design == null ? null : types.get(design.type());
+                                            Map<ResourceLocation, GearType> types, float relief) {
+        GearBuild design = ModularStacks.build(tool);
+        GearType type = design == null ? null : types.get(design.type());
         List<ItemStack> out = new ArrayList<>();
         if (type == null)
             return out;
         float kept = kept(tool, relief);
-        for (Part part : design.parts()) {
-            ModularType.Role role = type.roles().get(part.role());
-            if (role == null)
-                continue;
-            if (!part.sub().isEmpty()) {
-                out.add(part.sub().copy());
-                continue;
+        for (Map.Entry<String, GearType.Socket> e : type.sockets().entrySet()) {
+            for (GearBuild.Fill part : design.sockets().getOrDefault(e.getKey(), List.of())) {
+                if (!part.held().isEmpty()) {
+                    out.add(part.held().copy());
+                    continue;
+                }
+                int count = e.getKey().equals(type.wearing()) ? (int) Math.floor(part.count() * kept) : part.count();
+                if (count <= 0)
+                    continue;
+                var back = ToolDesigns.items(part, e.getValue(), materials, count);
+                io.github.soundgoodizerfan.feedback.weapon.GunHazard.leaveWith(tool, e.getKey(), type, back);
+                // Rarity, affixes, sockets and socketed gems ride the primary part and come back with it (Apotheosis; nothing without it).
+                if (e.getKey().equals(type.primary()))
+                    back.forEach(b -> io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicCarry.leaveWith(tool, b));
+                out.addAll(back);
             }
-            int count = part.role().equals(type.wearRole()) ? (int) Math.floor(part.count() * kept) : part.count();
-            if (count <= 0)
-                continue;
-            var back = ToolDesigns.items(part, role, materials, count);
-            io.github.soundgoodizerfan.feedback.weapon.GunHazard.leaveWith(tool, part.role(), type, back);
-            // Rarity, affixes, sockets and socketed gems ride the primary part and come back with it (Apotheosis; nothing without it).
-            if (part.role().equals(type.primary()))
-                back.forEach(b -> io.github.soundgoodizerfan.feedback.compat.apotheosis.ApothicCarry.leaveWith(tool, b));
-            out.addAll(back);
         }
         // A soul channeler's focus is the player's own item: it comes out with the parts.
         ItemStack focus = io.github.soundgoodizerfan.feedback.weapon.spell.SpellGuns.focus(tool);

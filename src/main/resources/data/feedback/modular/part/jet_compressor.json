@@ -1,0 +1,60 @@
+{
+  "answers": [
+    "jet_compressor",
+    "working_face"
+  ],
+  "item": "feedback:jet_compressor",
+  "cells": 6,
+  "litres": 0.5,
+  "materials": {
+    "core": {
+      "takes": [
+        "plate"
+      ],
+      "needs": [
+        "load_bearing"
+      ],
+      "share": 3
+    },
+    "surface": {
+      "takes": [
+        "plate"
+      ],
+      "share": 1,
+      "fixed": "feedback:iron"
+    }
+  },
+  "variants": [
+    {
+      "name": "compressor_3",
+      "cells": 5,
+      "params": {
+        "stages": 3
+      }
+    },
+    {
+      "name": "compressor_6",
+      "cells": 8,
+      "params": {
+        "stages": 6
+      }
+    },
+    {
+      "name": "compressor_9",
+      "cells": 11,
+      "params": {
+        "stages": 9
+      }
+    }
+  ],
+  "axes": {
+    "diameter": {
+      "min": 30,
+      "max": 120,
+      "unit": "cm",
+      "default": 60,
+      "step": 5,
+      "scales": true
+    }
+  }
+}

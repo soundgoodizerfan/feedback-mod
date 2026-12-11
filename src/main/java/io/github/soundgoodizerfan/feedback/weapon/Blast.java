@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.weapon;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.process.Material;
 
@@ -48,12 +49,12 @@ public final class Blast {
         return blend.burned() < FTuning.DEMO_FIRE_BELOW_BURNED;
     }
 
-    /** The role letters of a charge's optional parts; the casing is the type's wear role. */
-    public static final String FUSE_ROLE = "W", PRIMER_ROLE = "R", PAYLOAD_ROLE = "P";
+    /** The sockets of a charge's optional parts; the casing is the type's wearing socket. */
+    public static final String FUSE_ROLE = "fuse", PRIMER_ROLE = "primer", PAYLOAD_ROLE = "payload";
 
     /** Whether {@code role} of a charge holds propellant filler (not the casing, fuse, primer or payload). */
-    public static boolean isFiller(io.github.soundgoodizerfan.feedback.modular.type.ModularType type, String role) {
-        return !role.equals(type.wearRole()) && !role.equals(FUSE_ROLE) && !role.equals(PRIMER_ROLE) && !role.equals(PAYLOAD_ROLE);
+    public static boolean isFiller(io.github.soundgoodizerfan.feedback.modular.schema.GearType type, String role) {
+        return !role.equals(type.wearing()) && !role.equals(FUSE_ROLE) && !role.equals(PRIMER_ROLE) && !role.equals(PAYLOAD_ROLE);
     }
 
     /**
@@ -67,8 +68,8 @@ public final class Blast {
 
     /** A charge item read as the placed block reads its contents. Empty for an item that is not a charge. */
     public static java.util.Optional<Packed> packed(net.minecraft.world.item.ItemStack made) {
-        var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(made);
-        var type = design == null ? null : io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known(design.type());
+        var design = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.build(made);
+        var type = design == null ? null : io.github.soundgoodizerfan.feedback.modular.schema.GearData.known().types().get(design.type());
         if (type == null)
             return java.util.Optional.empty();
         return read(design, type, io.github.soundgoodizerfan.feedback.process.ClientMaterials.known());
@@ -79,13 +80,44 @@ public final class Blast {
      * Options are the casing's scoring axis (cut deeper: less confinement, more fragments), the fuse ({@code ticks}, {@code impact}) and
      * the primer ({@code burn_add}, {@code fire}); the payload is raw stock counted by item.
      */
-    public static java.util.Optional<Packed> read(io.github.soundgoodizerfan.feedback.modular.type.ModularDesign design,
-                                                  io.github.soundgoodizerfan.feedback.modular.type.ModularType type,
+    public static java.util.Optional<Packed> read(io.github.soundgoodizerfan.feedback.modular.schema.GearBuild design,
+                                                  io.github.soundgoodizerfan.feedback.modular.schema.GearType type,
+                                                  java.util.Map<net.minecraft.resources.ResourceLocation, Material> materials) {
+        java.util.List<Piece> pieces = new java.util.ArrayList<>();
+        var data = io.github.soundgoodizerfan.feedback.modular.schema.GearData.known();
+        for (var socket : design.sockets().entrySet())
+            for (var part : socket.getValue()) {
+                var view = io.github.soundgoodizerfan.feedback.modular.schema.GearBake.View.of(part, data);
+                var params = view == null ? java.util.Map.<String, Float>of() : view.variant().map(io.github.soundgoodizerfan.feedback.modular.schema.GearPart.Variant::params).orElse(java.util.Map.of());
+                String name = socket.getKey();
+                String job = name.equals(type.wearing()) ? CASING : name.equals(FUSE_ROLE) ? FUSE : name.equals(PRIMER_ROLE) ? PRIMER
+                        : name.equals(PAYLOAD_ROLE) ? PAYLOAD : FILLER;
+                pieces.add(new Piece(job, io.github.soundgoodizerfan.feedback.modular.schema.GearBake.main(part, data), part.count(), params, view == null ? 50f : view.axis("scoring"),
+                        view == null ? GunTuning.DEMO_FUSE_TICKS : view.param("ticks", (float) GunTuning.DEMO_FUSE_TICKS)));
+            }
+        return read(pieces, io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks.attunements(design), materials);
+    }
+
+    /** What a charge's part does in it: the casing, the fuse, the primer, the payload, or filler. */
+    public static final String CASING = "casing", FUSE = "fuse", PRIMER = "primer", PAYLOAD = "payload", FILLER = "filler";
+
+    /**
+     * One part of a charge as {@link #read(java.util.List, java.util.List, java.util.Map)} reads it.
+     *
+     * @param job     what it does ({@link #CASING} and the rest).
+     * @param scoring the casing's scoring axis, percent.
+     * @param ticks   the fuse's ticks.
+     */
+    public record Piece(String job, net.minecraft.resources.ResourceLocation material, int count, java.util.Map<String, Float> params, float scoring, float ticks) {
+    }
+
+    /** As {@link #read(io.github.soundgoodizerfan.feedback.modular.schema.GearBuild, io.github.soundgoodizerfan.feedback.modular.schema.GearType, java.util.Map)} for pieces and the attunements on them. */
+    public static java.util.Optional<Packed> read(java.util.List<Piece> pieces, java.util.List<io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks.Attunement> attunements,
                                                   java.util.Map<net.minecraft.resources.ResourceLocation, Material> materials) {
         java.util.List<Cartridge.Charge> filler = new java.util.ArrayList<>();
         float shoved = 0f;
         int arcs = 0, holds = 0;
-        for (var a : io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks.attunements(design))
+        for (var a : attunements)
             if (a.kind().equals("blast_arc"))
                 arcs += a.level();
             else if (a.kind().equals("blast_dry"))
@@ -94,36 +126,40 @@ public final class Blast {
                 holds += a.level();
             else if (a.kind().equals("blast_vent"))
                 holds -= a.level();
-        for (var a : io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks.attunements(design))
+        for (var a : attunements)
             shoved += (a.kind().equals("blast_shove") ? 1 : a.kind().equals("blast_pull") ? -1 : 0) * a.level();
         float shove = shoved * GunTuning.BLAST_SHOVE_PER_LEVEL;
         Material casing = null;
         int ticks = GunTuning.DEMO_FUSE_TICKS;
         boolean impact = false, forceFire = false, flash = false, shapedCase = false;
         float confine = 1f, frag = 1f, burnAdd = 0f, payloadFrag = 0f;
-        for (var part : design.parts()) {
-            var role = type.roles().get(part.role());
-            var v = role == null ? java.util.Optional.<io.github.soundgoodizerfan.feedback.modular.type.ModularType.Variant>empty() : role.variant(part);
+        for (Piece part : pieces) {
+            var v = part.params();
             Material m = materials.get(part.material());
-            if (part.role().equals(type.wearRole())) {
-                casing = m;
-                float scored = role == null ? 0.5f : role.axis(part, "scoring") / 100f;
-                confine = GunTuning.CASING_CONFINE_UNSCORED - GunTuning.CASING_CONFINE_LOSS * scored;
-                frag = GunTuning.CASING_FRAG_UNSCORED + GunTuning.CASING_FRAG_GAIN * scored;
-                shapedCase = v.map(x -> x.params().getOrDefault("shaped", 0f) > 0f).orElse(false);
-            } else if (part.role().equals(FUSE_ROLE)) {
-                ticks = role == null ? ticks : Math.round(role.paramOf(part, "ticks", (float) GunTuning.DEMO_FUSE_TICKS));
-                impact = v.map(x -> x.params().getOrDefault("impact", 0f) > 0f).orElse(false);
-            } else if (part.role().equals(PRIMER_ROLE)) {
-                burnAdd = v.map(x -> x.params().getOrDefault("burn_add", 0f)).orElse(0f);
-                forceFire = v.map(x -> x.params().getOrDefault("fire", 0f) > 0f).orElse(false);
-            } else if (part.role().equals(PAYLOAD_ROLE)) {
-                if (m != null) {
-                    payloadFrag += m.hardness().value() * part.count() * GunTuning.GRENADE_PAYLOAD_FRAG;
-                    flash |= m.traits().contains(Material.Trait.LUMINOUS);
+            switch (part.job()) {
+                case CASING -> {
+                    casing = m;
+                    float scored = part.scoring() / 100f;
+                    confine = GunTuning.CASING_CONFINE_UNSCORED - GunTuning.CASING_CONFINE_LOSS * scored;
+                    frag = GunTuning.CASING_FRAG_UNSCORED + GunTuning.CASING_FRAG_GAIN * scored;
+                    shapedCase = v.getOrDefault("shaped", 0f) > 0f;
                 }
-            } else
-                filler.add(new Cartridge.Charge(part.material(), part.count()));
+                case FUSE -> {
+                    ticks = Math.round(part.ticks());
+                    impact = v.getOrDefault("impact", 0f) > 0f;
+                }
+                case PRIMER -> {
+                    burnAdd = v.getOrDefault("burn_add", 0f);
+                    forceFire = v.getOrDefault("fire", 0f) > 0f;
+                }
+                case PAYLOAD -> {
+                    if (m != null) {
+                        payloadFrag += m.hardness().value() * part.count() * GunTuning.GRENADE_PAYLOAD_FRAG;
+                        flash |= m.traits().contains(Material.Trait.LUMINOUS);
+                    }
+                }
+                default -> filler.add(new Cartridge.Charge(part.material(), part.count()));
+            }
         }
         Material cased = casing;
         // A dry casing carries no charge and quenches the charge other casings carry: never below none.

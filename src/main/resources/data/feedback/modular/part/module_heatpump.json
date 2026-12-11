@@ -1,0 +1,44 @@
+{
+  "answers": [
+    "mechanism",
+    "module_heatpump",
+    "needs_motor",
+    "working_face"
+  ],
+  "item": "feedback:module_heatpump",
+  "cells": 1,
+  "litres": 0.03,
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "plate",
+        "rod"
+      ],
+      "needs": [
+        "heat_conduction>=good"
+      ]
+    }
+  },
+  "axes": {
+    "flow": {
+      "min": 1,
+      "max": 10,
+      "unit": "cm",
+      "default": 4,
+      "step": 1,
+      "bands": [
+        {
+          "name": "slow_flow",
+          "max": 4
+        },
+        {
+          "name": "fast_flow"
+        }
+      ]
+    }
+  },
+  "params": {
+    "thermal": 0.08
+  }
+}

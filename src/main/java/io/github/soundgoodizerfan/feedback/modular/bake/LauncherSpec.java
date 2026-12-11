@@ -2,16 +2,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.bake;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
 import net.minecraft.resources.ResourceLocation;
 
 import io.github.soundgoodizerfan.feedback.process.Material;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 
 /**
  * The physics of a spring-piston air gun, read from its design. A spring stores energy (its volume times its stock's yield
@@ -60,38 +61,41 @@ public record LauncherSpec(float energy, float pistonMass, float boreMm, float l
     }
 
     /** The spec of {@code design}, or empty if it lacks a spring, a piston, a barrel or a receiver, or a material is unknown. */
-    public static Optional<LauncherSpec> of(ModularDesign design, ModularType type, Map<ResourceLocation, Material> materials) {
+    public static Optional<LauncherSpec> of(GearBuild design, GearType type, Map<ResourceLocation, Material> materials) {
+        List<SpecPart> parts = SpecPart.of(design, type, materials);
+        return parts == null ? Optional.empty() : of(parts, MaterialPerks.attunements(design));
+    }
+
+    /** As {@link #of(GearBuild, GearType, Map)} for parts and the attunements on them. */
+    public static Optional<LauncherSpec> of(List<SpecPart> parts, List<MaterialPerks.Attunement> attunements) {
         float energy = 0, rating = 0, piston = 0, bore = 0, length = 0;
         boolean spring = false, pist = false, barrel = false, receiver = false;
         Seat seat = Seat.SPRING;
-        for (ModularDesign.Part p : design.parts()) {
-            ModularType.Role role = type.roles().get(p.role());
-            Material m = materials.get(p.material());
-            if (role == null || m == null)
-                return Optional.empty();
-            switch (role.name()) {
+        for (SpecPart p : parts) {
+            Material m = p.material();
+            switch (p.name()) {
                 case SPRING -> {
-                    seat = Seat.of(role.variant(p).map(ModularType.Variant::name).orElse("spring_seat"));
+                    seat = Seat.of(p.variant().orElse("spring_seat"));
                     float perLs = switch (seat) {
                         case RESERVOIR -> ModularTuning.SEAT_RES_J_PER_LS;
                         case SOLENOID -> ModularTuning.SEAT_SOL_J_PER_LS;
                         case STEAM -> ModularTuning.SEAT_STEAM_J_PER_LS;
                         default -> ModularTuning.AIR_JOULES_PER_LS;
                     };
-                    energy += perLs * role.volume(p) * ModularBake.strength(m);
+                    energy += perLs * p.volume() * ModularBake.strength(m);
                     spring = true;
                 }
                 case PISTON -> {
-                    piston += ModularBake.mass(role, p, m);
+                    piston += p.mass();
                     pist = true;
                 }
                 case BARREL -> {
-                    bore = role.axis(p, "bore");
-                    length = role.axis(p, "barrel_length");
+                    bore = p.axis("bore");
+                    length = p.axis("barrel_length");
                     barrel = true;
                 }
                 case RECEIVER -> {
-                    rating += ModularTuning.AIR_RATING_PER_LS * role.volume(p) * ModularBake.strength(m);
+                    rating += ModularTuning.AIR_RATING_PER_LS * p.volume() * ModularBake.strength(m);
                     receiver = true;
                 }
                 default -> { }
@@ -99,7 +103,7 @@ public record LauncherSpec(float energy, float pistonMass, float boreMm, float l
         }
         // The mainspring's attunements: store packs more energy into the same spring, release lets go sooner.
         int store = 0, release = 0;
-        for (MaterialPerks.Attunement a : MaterialPerks.attunements(design))
+        for (MaterialPerks.Attunement a : attunements)
             if (a.kind().equals("store"))
                 store += a.level();
             else if (a.kind().equals("release"))

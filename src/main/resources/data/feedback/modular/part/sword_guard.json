@@ -1,0 +1,58 @@
+{
+  "answers": [
+    "guard",
+    "mount",
+    "sword_guard"
+  ],
+  "item": "feedback:sword_guard",
+  "cells": 1,
+  "litres": 0.03,
+  "materials": {
+    "metal": {
+      "takes": [
+        "@lump",
+        "@sheet",
+        "@board",
+        "@gem"
+      ],
+      "needs": [
+        "structural"
+      ],
+      "share": 3
+    },
+    "wrap": {
+      "takes": [
+        "@lump",
+        "@sheet",
+        "@board",
+        "@gem"
+      ],
+      "share": 1,
+      "fixed": "feedback:leather"
+    }
+  },
+  "variants": [
+    {
+      "name": "standard"
+    },
+    {
+      "name": "crossguard",
+      "cells": 3,
+      "features": [
+        "blocking"
+      ],
+      "params": {
+        "block_mult": 0.5,
+        "wear": 1
+      }
+    },
+    {
+      "name": "knuckle",
+      "carry": {
+        "rhythm": "t.t.h.t.t.h.",
+        "centre": -0.03,
+        "mass": 0.8
+      }
+    }
+  ]
+}

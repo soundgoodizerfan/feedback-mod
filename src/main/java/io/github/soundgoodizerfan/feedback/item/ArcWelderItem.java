@@ -7,10 +7,11 @@ import java.util.List;
 import java.util.function.Consumer;
 
 import io.github.soundgoodizerfan.feedback.machine.Weldable;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
@@ -66,25 +67,26 @@ public class ArcWelderItem extends Item {
 
     /** The material of the part that wears on a modular stack, if its design names one. */
     public static ResourceLocation wearMaterial(Level level, ItemStack stack) {
-        ModularDesign design = ModularStacks.design(stack);
-        ModularType type = design == null ? null : ModularTypes.find(level, design.type()).orElse(null);
-        ModularDesign.Part part = type == null ? null : design.part(type.wearRole());
-        return part == null ? null : part.material();
+        GearBuild design = ModularStacks.build(stack);
+        GearData data = GearData.on(level);
+        GearType type = design == null ? null : data.types().get(design.type());
+        GearBuild.Fill part = type == null ? null : design.fill(type.wearing());
+        return part == null || !part.held().isEmpty() ? null : GearBake.main(part, data);
     }
 
     private static Job jobOf(Level level, ItemStack stack) {
-        ModularDesign design = ModularStacks.design(stack);
-        ModularType type = design == null ? null : ModularTypes.find(level, design.type()).orElse(null);
+        GearBuild design = ModularStacks.build(stack);
+        GearType type = design == null ? null : GearData.on(level).types().get(design.type());
         if (type == null)
             return null;
         float max = stack.getOrDefault(FDataComponents.MAX_CONDITION.get(), 1f);
         ResourceLocation filler = wearMaterial(level, stack);
-        if (type.family() == ModularType.Family.GUN)
+        if (type.behaviour().equals("ranged") && !type.sockets().containsKey("tank") && !type.sockets().containsKey("piston") && !type.sockets().containsKey("seat"))
             return new Job(max, 1f - GunCondition.wear(stack) < max - EPS, filler, m -> {
                 stack.set(FWeapons.GUN_WEAR.get(), 1f - m);
                 stack.set(FDataComponents.MAX_CONDITION.get(), m);
             });
-        if (type.family() == ModularType.Family.HEAD)
+        if (type.behaviour().equals("head"))
             return new Job(max, stack.getOrDefault(FDataComponents.TOOL_CONDITION.get(), 1f) < max - EPS, filler, m -> {
                 stack.set(FDataComponents.TOOL_CONDITION.get(), m);
                 stack.set(FDataComponents.MAX_CONDITION.get(), m);

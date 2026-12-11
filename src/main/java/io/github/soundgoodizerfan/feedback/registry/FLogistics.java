@@ -14,9 +14,8 @@ import io.github.soundgoodizerfan.feedback.logistics.belt.BeltHeadBlock;
 import io.github.soundgoodizerfan.feedback.logistics.belt.BeltHeadBlockEntity;
 import io.github.soundgoodizerfan.feedback.logistics.belt.BeltModule;
 import io.github.soundgoodizerfan.feedback.logistics.belt.BeltModuleItem;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns;
 
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -98,8 +97,7 @@ public final class FLogistics {
         ResourceLocation type = Feedback.id("conveyor_belt");
         List<ItemStack> out = new ArrayList<>();
         var materials = FormItems.materials();
-        var types = ModularTypes.known();
-        var starter = ToolDesigns.starter(type, types, materials);
+        var starter = ToolDesigns.starter(type, io.github.soundgoodizerfan.feedback.modular.schema.GearData.known(), materials);
         if (starter.isEmpty())
             return out;
         materials.forEach((id, m) -> {
@@ -108,11 +106,14 @@ public final class FLogistics {
             String form = m.item(id, "plate").isPresent() ? "plate" : m.item(id, "leather").isPresent() ? "leather" : null;
             if (form == null)
                 return;
-            List<ModularDesign.Part> parts = new ArrayList<>();
-            for (ModularDesign.Part p : starter.get().parts())
-                parts.add(p.role().equals("B") ? new ModularDesign.Part(p.role(), id, form, p.count(), p.kind(), p.variant(), p.flaw(), p.measures()) : p);
+            GearBuild.Fill band = starter.get().fill("band");
+            if (band == null)
+                return;
+            GearBuild build = starter.get().with("band", List.of(new GearBuild.Fill(band.part(), band.variant(),
+                    java.util.stream.Stream.of(band.materials().keySet().toArray(String[]::new)).collect(java.util.stream.Collectors.toMap(k -> k, k -> id)),
+                    form, band.count(), band.axes(), band.aimed(), band.work(), band.flaw(), band.attuned(), band.state(), band.dye(), band.held())));
             ItemStack stack = new ItemStack(BuiltInRegistries.ITEM.get(type));
-            if (ModularStacks.assemble(stack, new ModularDesign(type, parts, starter.get().edge()), materials, types))
+            if (ModularStacks.assemble(stack, build, materials))
                 out.add(stack);
         });
         return out;

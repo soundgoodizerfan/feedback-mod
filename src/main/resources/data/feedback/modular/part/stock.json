@@ -1,0 +1,27 @@
+{
+  "answers": [
+    "mount",
+    "stock"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@long",
+        "@board"
+      ],
+      "needs": [
+        "toughness>=tough",
+        "strength>=fair"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@long",
+      "@board"
+    ],
+    "count": 1
+  },
+  "litres": 0.05
+}

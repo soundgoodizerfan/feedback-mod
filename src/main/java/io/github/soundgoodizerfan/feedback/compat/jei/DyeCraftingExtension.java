@@ -7,7 +7,6 @@ import java.util.List;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.part.DyeRecipe;
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
 
@@ -20,6 +19,7 @@ import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 
 /** A cloth part with a red and a blue dye, the part coming out purple: every part item cycles through, since any of them can be cloth. */
 public class DyeCraftingExtension implements ICraftingCategoryExtension<DyeRecipe> {
@@ -31,7 +31,7 @@ public class DyeCraftingExtension implements ICraftingCategoryExtension<DyeRecip
         List<DyeItem> dyes = List.of((DyeItem) Items.RED_DYE, (DyeItem) Items.BLUE_DYE);
         for (var item : FModular.PARTS) {
             ItemStack part = new ItemStack(item.get());
-            part.set(FDataComponents.MADE_OF.get(), new MadeOf(Feedback.id("wool"), "cloth", 1));
+            part.set(FModular.FILL.get(), GearBuild.Fill.stock(Feedback.id("wool"), "cloth", 1));
             parts.add(part);
             outputs.add(DyeRecipe.dyed(part, dyes));
         }

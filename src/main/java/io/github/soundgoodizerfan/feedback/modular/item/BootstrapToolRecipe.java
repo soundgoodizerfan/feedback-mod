@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.item;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -10,12 +13,8 @@ import java.util.Optional;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.registry.FRecipes;
-import io.github.soundgoodizerfan.feedback.modular.bench.Edge;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.ResourceLocation;
@@ -65,10 +64,10 @@ public class BootstrapToolRecipe extends CustomRecipe {
 
     /** The hand hammer {@link #hammerLayout} crafts, or empty before the types are known. */
     public static ItemStack hammer() {
-        Map<ResourceLocation, ModularType> types = ModularTypes.known();
+        GearData data = GearData.known();
         Map<ResourceLocation, Material> materials = io.github.soundgoodizerfan.feedback.process.MaterialIngredient.materialsNow();
-        return ToolDesigns.starter(io.github.soundgoodizerfan.feedback.Feedback.id("hammer"), types, materials)
-                .flatMap(d -> ModularStacks.blank(d.type()).filter(s -> ModularStacks.assemble(s, d, materials, types)))
+        return ToolDesigns.starter(io.github.soundgoodizerfan.feedback.Feedback.id("hammer"), data, materials)
+                .flatMap(d -> ModularStacks.blank(d.type()).filter(s -> ModularStacks.assemble(s, d, materials)))
                 .orElse(ItemStack.EMPTY);
     }
 
@@ -116,20 +115,20 @@ public class BootstrapToolRecipe extends CustomRecipe {
 
     public static ItemStack glove() {
         ResourceLocation id = FModular.GLOVE.getId();
-        Map<ResourceLocation, ModularType> types = ModularTypes.known();
+        Map<ResourceLocation, GearType> types = GearData.known().types();
         Map<ResourceLocation, Material> materials = io.github.soundgoodizerfan.feedback.process.MaterialIngredient.materialsNow();
-        ModularType type = types.get(id);
+        GearType type = types.get(id);
         if (type == null)
             return ItemStack.EMPTY;
         ResourceLocation leather = ResourceLocation.fromNamespaceAndPath("feedback", "leather");
-        ModularType.Role role = type.roles().get(type.primary());
+        GearType.Socket role = type.sockets().get(type.primary());
         PartBenchShaping.Option shape = ToolDesigns.standard(role, types);
         Optional<Material.Located> located = ToolDesigns.located(role, shape, leather, materials);
         if (located.isEmpty())
             return ItemStack.EMPTY;
         ItemStack out = new ItemStack(FModular.GLOVE.get());
-        ModularDesign design = new ModularDesign(id, List.of(ToolDesigns.part(type.primary(), located.get(), shape, 1)), Edge.STANDARD);
-        if (!ModularStacks.assemble(out, design, materials, types))
+        GearBuild design = new GearBuild(id, Map.of(type.primary(), List.of(ToolDesigns.part(type.primary(), role, located.get(), shape, 1))));
+        if (!ModularStacks.assemble(out, design, materials))
             return ItemStack.EMPTY;
         ModularStacks.refresh(out);
         return out;

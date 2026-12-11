@@ -2,6 +2,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.item;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearFaces;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import java.util.List;
 import java.util.Locale;
@@ -19,10 +24,6 @@ import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTooltip;
 import io.github.soundgoodizerfan.feedback.modular.type.Modular;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularFaces;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -98,17 +99,17 @@ public class ModularHandTool extends HandToolItem implements Modular {
     /** Whether this is a hand tool whose type strikes (the hammer): by what the type is, not whether this one is broken. */
     public static boolean strikes(ItemStack stack) {
         if (stack.getItem() instanceof ModularHafted)
-            return ModularFaces.handStrikes(stack);
+            return GearFaces.handStrikes(stack);
         if (!(stack.getItem() instanceof ModularHandTool))
             return false;
-        ModularDesign design = ModularStacks.design(stack);
-        ModularType type = ModularTypes.known(design != null ? design.type() : net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()));
-        return type != null && type.strike() > 0;
+        GearBuild design = ModularStacks.build(stack);
+        GearType type = GearData.known().types().get(design != null ? design.type() : net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()));
+        return type != null && GearBake.number(type.carried(), "strike", 0f) > 0f;
     }
 
     /** Whether {@code stack} is a hand tool of this mod: a handle-less saw, or a hafted tool with a bench tool's face. */
     public static boolean isHand(ItemStack stack) {
-        return stack.getItem() instanceof ModularHandTool || stack.getItem() instanceof ModularHafted && ModularFaces.hand(stack);
+        return stack.getItem() instanceof ModularHandTool || stack.getItem() instanceof ModularHafted && GearFaces.hand(stack);
     }
 
     /** What a swing of this stack lands: the one hand swing, as much of it as the head can carry. */

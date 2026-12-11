@@ -2,10 +2,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.xp;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.core.xp.XpNetwork;
 import io.github.soundgoodizerfan.feedback.core.xp.XpNetworks;
 import io.github.soundgoodizerfan.feedback.core.xp.XpNode;
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
+
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 import io.github.soundgoodizerfan.feedback.registry.FBlockEntities;
@@ -21,7 +23,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** One length of XP wire. Its material (on the item as {@link MadeOf}) sets conductance and leak. */
+/** One length of XP wire. Its material (on the item as {@link GearBuild.Fill}) sets conductance and leak. */
 public class XpWireBlockEntity extends BlockEntity implements XpNode {
 
     @Nullable
@@ -75,7 +77,7 @@ public class XpWireBlockEntity extends BlockEntity implements XpNode {
     @Override
     protected void applyImplicitComponents(DataComponentInput input) {
         super.applyImplicitComponents(input);
-        MadeOf made = input.get(FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = input.get(FModular.FILL.get());
         if (made != null)
             material = made.material();
         conductance = 0f;
@@ -85,7 +87,7 @@ public class XpWireBlockEntity extends BlockEntity implements XpNode {
     protected void collectImplicitComponents(DataComponentMap.Builder components) {
         super.collectImplicitComponents(components);
         if (material != null)
-            components.set(FDataComponents.MADE_OF.get(), new MadeOf(material, "wire", 1));
+            components.set(FModular.FILL.get(), GearBuild.Fill.stock(material, "wire", 1));
     }
 
     @Override

@@ -2,10 +2,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.hammer;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.registry.FormItems;
 
 import net.minecraft.resources.ResourceLocation;
@@ -51,14 +52,13 @@ public class TiltHammerBlock extends MechanicalHammerBlock {
 
     /** The head this hammer comes with: a loose hammer head part of {@link #HEAD_METAL}, or empty while the tables are not loaded. */
     static ItemStack castHead() {
-        var starter = ToolDesigns.starter(Feedback.id("hammer"), ModularTypes.known(), FormItems.materials());
-        var part = starter.map(d -> d.part("H"));
+        var starter = ToolDesigns.starter(Feedback.id("hafted_tool"), GearData.known(), FormItems.materials());
+        var part = starter.map(d -> d.fill("head"));
         if (part.isEmpty() || part.get() == null || !FormItems.materials().containsKey(HEAD_METAL))
             return ItemStack.EMPTY;
-        ModularDesign.Part p = part.get();
+        GearBuild.Fill p = part.get();
         ItemStack head = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(Feedback.id("hammer_head")));
-        head.set(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get(),
-                new io.github.soundgoodizerfan.feedback.process.MadeOf(HEAD_METAL, p.form(), p.count(), p.variant(), p.flaw(), p.measures()));
+        head.set(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get(), p.withMaterials(java.util.Map.of("body", HEAD_METAL)));
         return head;
     }
 }

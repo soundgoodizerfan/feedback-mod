@@ -1,0 +1,197 @@
+{
+  "behaviour": "backpack",
+  "sockets": {
+    "shell": {
+      "wants": "backpack_shell",
+      "carry": {
+        "layer": 0
+      }
+    },
+    "strap": {
+      "wants": "strap",
+      "on": "shell",
+      "wears": true,
+      "carry": {
+        "layer": 1
+      }
+    },
+    "pack_frame": {
+      "wants": "pack_frame",
+      "on": "shell",
+      "optional": true,
+      "carry": {
+        "layer": 2
+      }
+    },
+    "holster": {
+      "wants": "holster",
+      "on": "shell",
+      "optional": true,
+      "carry": {
+        "layer": 3
+      }
+    },
+    "bottle_loops": {
+      "wants": "bottle_loops",
+      "on": "shell",
+      "optional": true,
+      "carry": {
+        "layer": 4
+      }
+    },
+    "bandolier": {
+      "wants": "bandolier",
+      "on": "shell",
+      "optional": true,
+      "carry": {
+        "layer": 5
+      }
+    },
+    "hip_belt": {
+      "wants": "hip_belt",
+      "on": "shell",
+      "optional": true,
+      "carry": {
+        "layer": 6
+      }
+    },
+    "lashing": {
+      "wants": "lashing",
+      "on": "shell",
+      "optional": true,
+      "carry": {
+        "layer": 7
+      }
+    },
+    "panel": {
+      "wants": "panel",
+      "on": "shell",
+      "optional": true,
+      "carry": {
+        "layer": 8
+      }
+    },
+    "pad": {
+      "wants": "pad",
+      "on": "shell",
+      "optional": true,
+      "carry": {
+        "layer": 9
+      }
+    },
+    "hard_liner": {
+      "wants": "hard_liner",
+      "on": "shell",
+      "optional": true,
+      "carry": {
+        "layer": 10
+      }
+    },
+    "fire_patch": {
+      "wants": "fire_patch",
+      "on": "shell",
+      "optional": true,
+      "carry": {
+        "layer": 11
+      }
+    },
+    "oiled_coat": {
+      "wants": "oiled_coat",
+      "on": "shell",
+      "optional": true,
+      "carry": {
+        "layer": 12
+      }
+    },
+    "warm_liner": {
+      "wants": "warm_liner",
+      "on": "shell",
+      "optional": true,
+      "carry": {
+        "layer": 13
+      }
+    },
+    "buckle": {
+      "wants": "buckle",
+      "on": "shell",
+      "optional": true,
+      "carry": {
+        "layer": 14
+      }
+    },
+    "lamp_bracket": {
+      "wants": "lamp_bracket",
+      "on": "shell",
+      "optional": true,
+      "carry": {
+        "layer": 15
+      }
+    },
+    "battery_fitting": {
+      "wants": "battery_fitting",
+      "on": "shell",
+      "optional": true,
+      "carry": {
+        "layer": 16
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "pack.slots",
+        "pack.carry",
+        "pack.free",
+        "pack.stores",
+        "pack.points",
+        "durability",
+        "mass"
+      ],
+      "roles": {
+        "shell": [
+          "pack.slots",
+          "pack.points"
+        ],
+        "strap": [
+          "pack.carry",
+          "durability"
+        ],
+        "pack_frame": [
+          "pack.carry"
+        ],
+        "hip_belt": [
+          "pack.carry"
+        ],
+        "panel": [
+          "pack.carry"
+        ],
+        "pad": [
+          "pack.carry"
+        ],
+        "buckle": [
+          "pack.carry"
+        ]
+      },
+      "addons": {
+        "X": [
+          "pack.fire"
+        ],
+        "L": [
+          "durability"
+        ],
+        "V": [
+          "durability"
+        ],
+        "K": [
+          "durability"
+        ]
+      }
+    },
+    "wear_litres": 2.0,
+    "primary": "shell",
+    "defaults": {
+      "shell": "feedback:leather",
+      "strap": "feedback:leather"
+    }
+  }
+}

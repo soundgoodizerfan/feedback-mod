@@ -4,9 +4,9 @@ package io.github.soundgoodizerfan.feedback.modular.prep;
 
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign.Part;
 import io.github.soundgoodizerfan.feedback.process.DishFigures;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks;
@@ -14,9 +14,9 @@ import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchMenu;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularItem;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -47,19 +47,20 @@ public class DishItem extends ModularItem implements io.github.soundgoodizerfan.
         // A dish rule's name (FoodNames#stamp, written on the server) replaces the structural one.
         if (stack.has(net.minecraft.core.component.DataComponents.ITEM_NAME))
             return super.getName(stack);
-        ModularDesign design = ModularStacks.design(stack);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
+        GearBuild design = DishBake.buildOf(stack);
+        GearData data = GearData.known();
+        GearType type = design == null ? null : data.dishes().get(design.type());
         if (type == null)
             return super.getName(stack);
+        String finishSocket = DishBake.finish(type);
         Component container = Component.translatable("modular.feedback.container.default");
         Component main = null, base = null, other = null, finish = null, soup = null;
-        for (Part p : design.parts()) {
-            ModularType.Role role = type.roles().get(p.role());
-            if (role == null)
-                continue;
+        for (Map.Entry<String, List<GearBuild.Fill>> socket : design.sockets().entrySet())
+        for (GearBuild.Fill p : socket.getValue()) {
+            String role = socket.getKey().equals(type.primary()) ? "container" : socket.getKey().equals(finishSocket) ? "finish" : socket.getKey();
             Component material = Component.translatable("material." + p.material().getNamespace() + "." + p.material().getPath());
-            switch (role.name()) {
-                case "container" -> container = Component.translatable("modular.feedback.container." + (p.kind().isEmpty() ? p.material().getPath() : p.kind()));
+            switch (role) {
+                case "container" -> container = Component.translatable("modular.feedback.container." + DishBake.containerKind(type, p, data));
                 case "finish" -> finish = material;
                 case "main" -> main = material;
                 case "base" -> {
@@ -86,9 +87,10 @@ public class DishItem extends ModularItem implements io.github.soundgoodizerfan.
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, context, tooltip, flag);
         // How the finish was poured; the spoilage and the live-organism lines are the food tooltip's.
-        ModularDesign design = ModularStacks.design(stack);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
-        Part finish = type == null || type.afterRole() == null ? null : design.part(type.afterRole());
+        GearBuild design = DishBake.buildOf(stack);
+        GearType type = design == null ? null : GearData.known().dishes().get(design.type());
+        String finishSocket = type == null ? null : DishBake.finish(type);
+        GearBuild.Fill finish = finishSocket == null ? null : design.fill(finishSocket);
         if (finish != null)
             tooltip.add(PartBenchMenu.pourName(finish.state("pour", ModularTuning.POUR_AUTOMATION)).withStyle(ChatFormatting.GRAY));
         DishFigures figures = stack.get(FDataComponents.DISH_FIGURES.get());

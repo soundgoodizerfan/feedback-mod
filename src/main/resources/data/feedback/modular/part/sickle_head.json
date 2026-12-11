@@ -1,0 +1,204 @@
+{
+  "answers": [
+    "head",
+    "sickle_head",
+    "working_face"
+  ],
+  "item": "feedback:sickle_head",
+  "cells": 3,
+  "litres": 0.125,
+  "materials": {
+    "body": {
+      "takes": [
+        "@lump",
+        "@gem",
+        "@board"
+      ],
+      "needs": [
+        "structural"
+      ],
+      "share": 3
+    },
+    "edge": {
+      "takes": [
+        "@lump",
+        "@gem"
+      ],
+      "share": 1,
+      "optional": true
+    }
+  },
+  "variants": [
+    {
+      "name": "standard"
+    },
+    {
+      "name": "billhook",
+      "features": [
+        "billhook"
+      ],
+      "params": {
+        "bleed_damage": 1,
+        "bleed_seconds": 5,
+        "hit_mult": 0.8
+      },
+      "carry": {
+        "rhythm": "t.th.t.th.t.",
+        "centre": 0.02,
+        "strike": 1.1
+      }
+    },
+    {
+      "name": "reaping_hook",
+      "features": [
+        "reaping"
+      ],
+      "params": {
+        "sweep": 0,
+        "wear": 1
+      },
+      "carry": {
+        "rhythm": "t.t..t.t..tt",
+        "reach": -0.01,
+        "centre": -0.01,
+        "section": 0.9,
+        "strike": 0.9,
+        "mass": 0.9
+      }
+    },
+    {
+      "name": "kama",
+      "features": [
+        "kama"
+      ],
+      "params": {
+        "length": 2,
+        "cooldown_ticks": 20
+      },
+      "carry": {
+        "reach": 0.03,
+        "centre": 0.02,
+        "strike": 1.0,
+        "actions": [
+          "till"
+        ]
+      }
+    }
+  ],
+  "axes": {
+    "edge_length": {
+      "min": 12,
+      "max": 50,
+      "unit": "cm",
+      "default": 25,
+      "step": 1,
+      "scales": true,
+      "bands": [
+        {
+          "name": "short",
+          "max": 18.75
+        },
+        {
+          "name": "normal",
+          "max": 31.25
+        },
+        {
+          "name": "long",
+          "trait": "scythe",
+          "params": {
+            "per_wear": 3,
+            "mob_mult": 0.7
+          }
+        }
+      ]
+    },
+    "head_size": {
+      "min": 8,
+      "max": 24,
+      "unit": "cm",
+      "default": 14,
+      "step": 1,
+      "scales": true,
+      "bands": [
+        {
+          "name": "small",
+          "max": 10.5
+        },
+        {
+          "name": "normal",
+          "max": 17.5
+        },
+        {
+          "name": "large"
+        }
+      ]
+    }
+  },
+  "carry": {
+    "face": {
+      "family": "dig",
+      "strike": 0.4,
+      "wear_litres": 0.375,
+      "mines": [
+        {
+          "tag": "minecraft:mineable/hoe"
+        }
+      ],
+      "measures": {
+        "show": [
+          "damage",
+          "impact",
+          "bite",
+          "attack_speed",
+          "reach",
+          "dig_speed",
+          "hardness",
+          "chip.limit",
+          "durability",
+          "balance",
+          "joint",
+          "mass",
+          "corrosion",
+          "axis.edge_length",
+          "axis.head_size"
+        ]
+      },
+      "names": {
+        "designations": [
+          {
+            "name": "scythe",
+            "is": {
+              "edge_length": "long"
+            }
+          }
+        ]
+      },
+      "vanilla": {
+        "scythe": "ingot"
+      },
+      "defaults": {
+        "head": "feedback:wrought_iron",
+        "haft": "feedback:wood",
+        "binding": "feedback:leather"
+      },
+      "board": {
+        "layout": {
+          "T": [
+            1,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "quantities": {
+    "edge_hardness": {
+      "curve": "fn",
+      "fn": "edge_hardness"
+    },
+    "edge_toughness": {
+      "curve": "fn",
+      "fn": "edge_toughness"
+    }
+  }
+}

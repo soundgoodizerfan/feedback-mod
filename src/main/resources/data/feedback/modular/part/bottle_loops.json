@@ -1,0 +1,24 @@
+{
+  "answers": [
+    "bottle_loops"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "@cord"
+      ],
+      "needs": [
+        "cordage",
+        "fabric"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "@cord"
+    ],
+    "count": 1
+  },
+  "litres": 0.02
+}

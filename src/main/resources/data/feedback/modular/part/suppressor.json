@@ -1,0 +1,19 @@
+{
+  "answers": [
+    "housing",
+    "suppressor"
+  ],
+  "item": "feedback:suppressor",
+  "cells": 1,
+  "litres": 0.05,
+  "materials": {
+    "main": {
+      "takes": [
+        "cylinder"
+      ],
+      "needs": [
+        "hot_structural"
+      ]
+    }
+  }
+}

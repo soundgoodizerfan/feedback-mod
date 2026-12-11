@@ -14,8 +14,9 @@ import com.mojang.serialization.JsonOps;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.core.EventTrigger;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -101,21 +102,14 @@ public class Ages extends SimpleJsonResourceReloadListener {
     /** Every material a made part or built tool carries, main and extra slots; none for stock and found vanilla items. */
     static List<ResourceLocation> materialsOf(ItemStack stack) {
         List<ResourceLocation> out = new ArrayList<>();
-        MadeOf made = stack.get(FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = stack.get(FModular.FILL.get());
         if (made != null)
-            add(out, made);
-        ModularDesign design = ModularStacks.design(stack);
+            out.addAll(made.materials().values());
+        GearBuild design = ModularStacks.build(stack);
         if (design != null)
-            for (ModularDesign.Part p : design.parts()) {
-                out.add(p.material());
-                p.measures().slots().values().forEach(s -> out.add(s.material()));
-            }
+            for (GearBuild.Fill p : design.fills())
+                out.addAll(p.materials().values());
         return out;
-    }
-
-    private static void add(List<ResourceLocation> out, MadeOf made) {
-        out.add(made.material());
-        made.measures().slots().values().forEach(s -> out.add(s.material()));
     }
 
     @SubscribeEvent

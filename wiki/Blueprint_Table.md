@@ -10,7 +10,7 @@ feedback:blueprint_table
 
 ## Drawing
 
-Right-click the table to open the board. The item is drawn as a **diagram**: each part is a box placed where it sits in the finished piece. Drag to pan and use the wheel to zoom. The tab on the board's left edge opens a turning preview of the item, which, like the picture in a blueprint's tooltip, shows armor and worn [accessories](Accessories.md) (including the [glove](Accessories.md#glove), [Respirator](Respirator.md), [Backpack](Backpack.md) and [Spellbook](Spellbook.md)) on a figure with your skin; for an accessory the view is framed on the part of the body that wears it.
+Right-click the table to open the board. The item is drawn as a **diagram**: a tree of part boxes that starts at the item's main part, each part hanging off the part it attaches to. Drag to pan and use the wheel to zoom. The tab on the board's left edge opens a turning preview of the item, which, like the picture in a blueprint's tooltip, shows armor and worn [accessories](Accessories.md) (including the [glove](Accessories.md#glove), [Respirator](Respirator.md), [Backpack](Backpack.md) and [Spellbook](Spellbook.md)) on a figure with your skin; for an accessory the view is framed on the part of the body that wears it.
 
 ### Choosing a type
 
@@ -18,7 +18,7 @@ Pick a type (pickaxe, chestplate, bow and so on) from the row of icons across th
 
 ### Adding parts
 
-- **Required parts.** A type prints only when every part it cannot be made without is drawn: a gun needs a receiver, a barrel, a trigger and a grip; a hafted tool needs a head, a handle and a binding. A hammer head, which a machine takes, prints on its own. The list beside the figures names what is missing.
+- **Required parts.** A type prints only when every part it cannot be made without is drawn. A type lists its sockets: how many of each part it takes and which are optional. A gun needs a receiver, a barrel, a trigger and a grip; a hafted tool needs a head, a handle and a binding. A hammer head, which a machine takes, prints on its own. The list beside the figures names what is missing.
 - **Optional parts** are the dashed **+** slots (a tip, a guard). Click one to add the part, and use the **x** on a part's box to take it off. The parts drawn decide which others the type can take, and the number of handles sets how long the haft is ([Tools and Weapons](Tools_and_Weapons.md#what-the-parts-do)).
 - **Gun attachments** hang on the part they fit. A part that can take one wears a **+**: click it to fan the attachments out round the part, and click empty canvas to close the fan. An attachment that clashes with a fitted one is grayed out. Attachments can hang on other attachments, such as a reticle on a sight.
 - **Swapping.** Where another part could stand in for the selected one, the part's title row has a **To** button naming that part (a gun's slide shows **To bolt**). The chosen material carries over if the new part accepts it.
@@ -61,7 +61,6 @@ A name beside the type's name appears when the drawing is a recognized build, su
 | Hover a swatch, a variant, or a part while carrying a material | Preview of the change. A swatch also puts a ghost mark on each row. |
 | Click a row | Sorts the material swatches by that figure for the whole design: highest first, then lowest first, then off. Dimmed rows do not sort, and neither do part sizes. |
 | **Pin** | Keeps the draft, up to three, each with its own colored mark on every row. Click a pinned draft to open it; `Shift`-click to drop it. |
-| **Rig** | Loops a demonstration of the drawing in use (pick-like tools, sword, bow, shield, battery). |
 
 Drawn figures leave out heat and forging flaws and need no instrument. A finished piece's figures are [printed on it](Instruments.md#printing-a-reading) with instruments.
 

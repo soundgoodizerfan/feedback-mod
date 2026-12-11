@@ -15,11 +15,6 @@ import com.mojang.math.Axis;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.client.item.StaffSurface.Tile;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
-import io.github.soundgoodizerfan.feedback.process.Measures;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 
 import net.minecraft.client.Minecraft;
@@ -33,6 +28,12 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 
 /**
  * A modular staff, and its rod, focus and butt as loose parts, drawn as boxes in the world, the hand and the slot alike: a shaft as long as
@@ -89,9 +90,10 @@ public final class StaffRenderer extends BlockEntityWithoutLevelRenderer {
      */
     private record Piece(ResourceLocation material, String form, ResourceLocation core, String coreForm, String variant, float length) {
 
-        static Piece of(ResourceLocation material, String form, Measures measures, String variant, float length) {
-            Measures.Slot core = measures.slot("core").orElse(null);
-            return new Piece(material, form, core == null ? material : core.material(), core == null ? form : core.form(), variant, length);
+        static Piece of(ResourceLocation material, String form, @Nullable GearBuild.Fill fill, String variant, float length) {
+            ResourceLocation core = fill == null ? null : fill.materials().get("core");
+            // shortcut: a fill carries one form, so the core is cut in the frame's form; fix when a fill records a form per material.
+            return new Piece(material, form, core == null ? material : core, form, variant, length);
         }
     }
 
@@ -105,44 +107,53 @@ public final class StaffRenderer extends BlockEntityWithoutLevelRenderer {
             return;
         ResourceLocation item = BuiltInRegistries.ITEM.getKey(stack.getItem());
         Brush brush = new Brush(pose, buffers, light, overlay, stack.hasFoil());
-        ModularDesign design = ModularStacks.design(stack);
-        for (var entry : ModularTypes.known().entrySet()) {
-            ModularType type = entry.getValue();
-            if (type.family() != ModularType.Family.STAFF)
+        GearBuild design = ModularStacks.build(stack);
+        GearData data = GearData.known();
+        for (var entry : data.types().entrySet()) {
+            GearType type = entry.getValue();
+            if (!type.behaviour().equals("staff"))
                 continue;
             if (entry.getKey().equals(item)) {
                 whole(brush, context, type, design);
                 return;
             }
-            for (Map.Entry<String, ModularType.Role> role : type.roles().entrySet())
-                if (role.getValue().part().filter(p -> p.item().equals(item)).isPresent()) {
-                    loose(brush, context, type, role.getKey(), stack.get(FDataComponents.MADE_OF.get()));
+            for (var socket : type.sockets().entrySet()) {
+                GearPart part = data.parts().get(Feedback.id(socket.getValue().wants().word()));
+                if (part != null && part.item().equals(item.toString()) || part != null && part.item().equals(item.getPath())) {
+                    loose(brush, context, type, socket.getKey(), stack.get(FModular.FILL.get()));
                     return;
                 }
+            }
         }
     }
 
     /** The piece the design has in the role named {@code name}; the type's default for a bare staff's required role, else null. */
     @Nullable
-    private static Piece piece(ModularType type, @Nullable ModularDesign design, String name) {
-        for (var role : type.roles().entrySet()) {
-            if (!role.getValue().name().equals(name))
-                continue;
-            if (design == null) {
-                ResourceLocation material = type.defaults().get(role.getKey());
-                return material == null || !type.required().contains(role.getKey()) ? null
-                        : Piece.of(material, "", Measures.NONE, "", LENGTH_NOMINAL);
-            }
-            ModularDesign.Part part = design.part(role.getKey());
-            if (part == null)
-                return null;
-            float length = name.equals("rod") ? role.getValue().axis(part, "length") : LENGTH_NOMINAL;
-            return Piece.of(part.material(), part.form(), part.measures(), part.variant(), length);
+    private static Piece piece(GearType type, @Nullable GearBuild design, String name) {
+        GearType.Socket socket = type.sockets().get(name);
+        if (socket == null)
+            return null;
+        GearData data = GearData.known();
+        if (design == null) {
+            ResourceLocation material = defaultOf(type, name);
+            return material == null || socket.optional() ? null : Piece.of(material, "", null, "", LENGTH_NOMINAL);
         }
-        return null;
+        GearBuild.Fill part = design.fill(name);
+        if (part == null)
+            return null;
+        var view = GearBake.View.of(part, data);
+        float length = name.equals("rod") && view != null ? view.axis("length") : LENGTH_NOMINAL;
+        return Piece.of(GearBake.main(part, data), part.form(), part, part.variant(), length);
     }
 
-    private static void whole(Brush b, ItemDisplayContext context, ModularType type, @Nullable ModularDesign design) {
+    /** The material a bare staff's socket is drawn in: the type's {@code carry.defaults}. */
+    @Nullable
+    private static ResourceLocation defaultOf(GearType type, String socket) {
+        var defaults = type.carried().has("defaults") ? type.carried().getAsJsonObject("defaults") : null;
+        return defaults == null || !defaults.has(socket) ? null : ResourceLocation.parse(defaults.get(socket).getAsString());
+    }
+
+    private static void whole(Brush b, ItemDisplayContext context, GearType type, @Nullable GearBuild design) {
         Piece rod = piece(type, design, "rod"), focus = piece(type, design, "focus"), grip = piece(type, design, "grip"),
                 butt = piece(type, design, "butt");
         if (rod == null)
@@ -187,13 +198,12 @@ public final class StaffRenderer extends BlockEntityWithoutLevelRenderer {
     }
 
     /** A rod, focus or butt on its own, set about the shaft's middle so it sits where a staff would. */
-    private static void loose(Brush b, ItemDisplayContext context, ModularType type, String letter, @Nullable MadeOf made) {
-        String name = type.roles().get(letter).name();
-        ResourceLocation material = made != null ? made.material() : type.defaults().get(letter);
+    private static void loose(Brush b, ItemDisplayContext context, GearType type, String name, @Nullable GearBuild.Fill made) {
+        ResourceLocation material = made != null ? GearBake.main(made, GearData.known()) : defaultOf(type, name);
         if (material == null)
             return;
-        float length = made == null ? LENGTH_NOMINAL : made.measures().axes().getOrDefault("length", LENGTH_NOMINAL);
-        Piece piece = Piece.of(material, made == null ? "" : made.stock(), made == null ? Measures.NONE : made.measures(),
+        float length = made == null ? LENGTH_NOMINAL : made.axes().getOrDefault("length", LENGTH_NOMINAL);
+        Piece piece = Piece.of(material, made == null ? "" : made.form(), made,
                 made == null ? "" : made.variant(), length);
         float from, to;
         switch (name) {

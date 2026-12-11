@@ -1,0 +1,20 @@
+{
+  "answers": [
+    "strand_clasp"
+  ],
+  "item": "feedback:strand_clasp",
+  "cells": 1,
+  "litres": 0.006,
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "nugget",
+        "@board"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  }
+}

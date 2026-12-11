@@ -2,6 +2,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.item;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
@@ -11,11 +15,6 @@ import java.util.function.Predicate;
 
 import io.github.soundgoodizerfan.feedback.modular.attunement.Rites;
 import io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularFaces;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
 import io.github.soundgoodizerfan.feedback.process.MaterialIngredient;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
@@ -56,7 +55,7 @@ public final class ConvertedIngredients {
                 : -2 - System.identityHashCode(io.github.soundgoodizerfan.feedback.process.ClientMaterials.get());
         if (generation == built)
             return index;
-        if (MaterialIngredient.materialsNow().isEmpty() || ModularTypes.known().isEmpty())
+        if (MaterialIngredient.materialsNow().isEmpty() || GearData.known().types().isEmpty())
             return EMPTY;
         building = true;
         try {
@@ -86,23 +85,15 @@ public final class ConvertedIngredients {
 
     /** What a converted stack is, loosely: null for anything that is not a conversion product. */
     private static String key(ItemStack stack) {
-        MadeOf made = stack.get(FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = stack.get(FModular.FILL.get());
         if (made != null && stack.getItem() instanceof ModularPartItem)
             return "part|" + BuiltInRegistries.ITEM.getKey(stack.getItem()) + "|" + made.material() + "|" + made.stock();
-        ModularDesign design = ModularStacks.design(stack);
-        if (design == null)
+        GearBuild design = ModularStacks.build(stack);
+        GearType type = design == null ? null : GearData.known().types().get(design.type());
+        if (type == null)
             return null;
-        String primary = ModularFaces.PLAN.equals(design.type()) ? "H" : null;
-        if (primary == null) {
-            ModularType type = ModularTypes.known(design.type());
-            primary = type == null ? null : type.primary();
-        }
-        if (primary == null)
-            return null;
-        for (ModularDesign.Part p : design.parts())
-            if (p.role().equals(primary))
-                return "tool|" + design.type() + "|" + p.kind() + "|" + p.material();
-        return null;
+        GearBuild.Fill head = design.fill(type.primary());
+        return head == null ? null : "tool|" + design.type() + "|" + head.part().getPath() + "|" + head.material();
     }
 
     /**
@@ -119,7 +110,7 @@ public final class ConvertedIngredients {
         io.github.soundgoodizerfan.feedback.potion.PotionState brewed = stack.get(FDataComponents.POTION_STATE.get());
         if (brewed != null)
             return brewedAccepts(wanted, brewed);
-        if (!stack.has(FDataComponents.MADE_OF.get()) && ModularStacks.design(stack) == null)
+        if (!stack.has(FModular.FILL.get()) && ModularStacks.build(stack) == null)
             return false;
         String key = key(stack);
         if (key == null)

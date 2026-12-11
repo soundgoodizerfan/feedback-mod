@@ -1,0 +1,98 @@
+{
+  "behaviour": "dish",
+  "sockets": {
+    "container": {
+      "wants": "pastry_dough",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "main": {
+      "wants": "pie_main",
+      "on": "container",
+      "carry": {
+        "layer": 2
+      }
+    },
+    "side": {
+      "wants": "pie_side",
+      "on": "container",
+      "count": [
+        0,
+        1
+      ],
+      "carry": {
+        "layer": 3
+      }
+    },
+    "top": {
+      "wants": "pie_top",
+      "on": "container",
+      "count": [
+        0,
+        1
+      ],
+      "carry": {
+        "layer": 4
+      }
+    },
+    "finish": {
+      "wants": "dish_finish",
+      "on": "container",
+      "optional": true,
+      "carry": {
+        "layer": 5
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "hunger",
+        "saturation",
+        "fat",
+        "fibre",
+        "charred",
+        "toxin",
+        "pathogen",
+        "dish.buffs",
+        "dish.eat",
+        "dish.seal"
+      ],
+      "sort": [
+        "hunger",
+        "saturation",
+        "fat",
+        "fibre",
+        "charred",
+        "toxin",
+        "pathogen",
+        "dish.eat",
+        "dish.seal"
+      ],
+      "roles": {
+        "container": [
+          "dish.seal"
+        ],
+        "main": [
+          "hunger",
+          "saturation"
+        ],
+        "side": [
+          "hunger",
+          "saturation"
+        ],
+        "finish": [
+          "dish.buffs"
+        ]
+      }
+    },
+    "primary": "container",
+    "bakes": true,
+    "defaults": {
+      "container": "feedback:pastry",
+      "main": "feedback:pumpkin"
+    }
+  }
+}

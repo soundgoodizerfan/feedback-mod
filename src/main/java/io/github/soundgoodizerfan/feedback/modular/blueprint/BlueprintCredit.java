@@ -8,7 +8,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import io.github.soundgoodizerfan.feedback.registry.FModular;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -21,19 +21,19 @@ import net.minecraft.world.item.ItemStack;
  * The title a designer gave a blueprint and their name, written by the server when the blueprint is printed. An item made to a blueprint
  * carries the same record with {@code drawn} set to the drawing, so that a rework that departs from it can drop the credit.
  */
-public record BlueprintCredit(String title, String author, Optional<ModularDesign> drawn) {
+public record BlueprintCredit(String title, String author, Optional<GearBuild> drawn) {
 
     public static final int MAX_TITLE = 32;
 
     public static final Codec<BlueprintCredit> CODEC = RecordCodecBuilder.create(inst -> inst.group(
             Codec.STRING.fieldOf("title").forGetter(BlueprintCredit::title),
             Codec.STRING.fieldOf("author").forGetter(BlueprintCredit::author),
-            ModularDesign.CODEC.optionalFieldOf("drawn").forGetter(BlueprintCredit::drawn)).apply(inst, BlueprintCredit::new));
+            GearBuild.CODEC.optionalFieldOf("drawn").forGetter(BlueprintCredit::drawn)).apply(inst, BlueprintCredit::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, BlueprintCredit> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.STRING_UTF8, BlueprintCredit::title,
             ByteBufCodecs.STRING_UTF8, BlueprintCredit::author,
-            ByteBufCodecs.optional(ModularDesign.STREAM_CODEC), BlueprintCredit::drawn,
+            ByteBufCodecs.optional(GearBuild.STREAM_CODEC), BlueprintCredit::drawn,
             BlueprintCredit::new);
 
     /** A title cleaned for storing: trimmed and cut to {@link #MAX_TITLE}. */
@@ -48,7 +48,7 @@ public record BlueprintCredit(String title, String author, Optional<ModularDesig
     }
 
     /** This credit as it rides on an item made to {@code drawing}. */
-    public BlueprintCredit onItem(ModularDesign drawing) {
+    public BlueprintCredit onItem(GearBuild drawing) {
         return new BlueprintCredit(title, author, Optional.of(drawing));
     }
 

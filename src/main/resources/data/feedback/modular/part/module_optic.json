@@ -1,0 +1,54 @@
+{
+  "answers": [
+    "mechanism",
+    "module_optic"
+  ],
+  "item": "feedback:module_optic",
+  "cells": 1,
+  "litres": 0.03,
+  "materials": {
+    "body": {
+      "takes": [
+        "ingot",
+        "plate",
+        "rod"
+      ],
+      "needs": [
+        "structural"
+      ],
+      "share": 3
+    },
+    "lens": {
+      "takes": [
+        "lens",
+        "plate"
+      ],
+      "needs": [
+        "transparent"
+      ],
+      "share": 1,
+      "optional": true
+    }
+  },
+  "axes": {
+    "focal_length": {
+      "min": 5,
+      "max": 40,
+      "unit": "cm",
+      "default": 20,
+      "step": 5,
+      "bands": [
+        {
+          "name": "short_focus",
+          "max": 20
+        },
+        {
+          "name": "long_focus"
+        }
+      ]
+    }
+  },
+  "params": {
+    "optic": 1.0
+  }
+}

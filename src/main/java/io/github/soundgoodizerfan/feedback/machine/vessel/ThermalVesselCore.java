@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.vessel;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 import io.github.soundgoodizerfan.feedback.core.thermal.ThermalTuning;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -663,9 +664,9 @@ public abstract class ThermalVesselCore extends io.github.soundgoodizerfan.feedb
         float burnt = io.github.soundgoodizerfan.feedback.process.DustHazard.burnOff(first, temperature, airlessRun());
         int poured = process.resultFluid().getAmount();
         if (first.getItem() instanceof io.github.soundgoodizerfan.feedback.modular.part.ModularPartItem
-                && first.has(io.github.soundgoodizerfan.feedback.registry.FDataComponents.MADE_OF.get()))
+                && first.has(io.github.soundgoodizerfan.feedback.registry.FModular.FILL.get()))
             poured = Math.round(io.github.soundgoodizerfan.feedback.modular.bench.Filing.volumeMb(first, level == null
-                    ? java.util.Map.of() : io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.on(level))
+                    ? io.github.soundgoodizerfan.feedback.modular.schema.GearData.known() : io.github.soundgoodizerfan.feedback.modular.schema.GearData.on(level))
                     * (1f - io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.PART_REMELT_LOSS));
         return process.resultFluid().copyWithAmount(Math.round(poured * (1f - burnt)));
     }

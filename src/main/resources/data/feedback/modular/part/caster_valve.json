@@ -1,0 +1,20 @@
+{
+  "answers": [
+    "caster_valve",
+    "working_face"
+  ],
+  "item": "feedback:caster_valve",
+  "cells": 1,
+  "litres": 0.03,
+  "materials": {
+    "main": {
+      "takes": [
+        "rod",
+        "ingot"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  }
+}

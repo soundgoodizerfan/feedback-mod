@@ -9,7 +9,7 @@ import java.util.Optional;
 
 import io.github.soundgoodizerfan.feedback.modular.item.ModularRework;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.weapon.GunCondition;
 
@@ -50,7 +50,7 @@ final class AnvilRepair {
 
     /** {@code name} is what the box holds, or null if the player has not typed (the item keeps its name). */
     static Made make(ItemStack item, ItemStack material, String name, Map<ResourceLocation, Material> materials,
-                     Map<ResourceLocation, ModularType> types) {
+                     GearData types) {
         if (item.isEmpty())
             return Made.NONE;
         // A tome from Apothic Enchanting takes attunements off the part back into rites (scrapping and extraction).
@@ -60,7 +60,7 @@ final class AnvilRepair {
         ItemStack out = item.copy();
         int used = 0;
         if (!material.isEmpty() && item.getCount() == 1) {
-            Made m = ModularStacks.design(item) != null ? mendModular(item, material, materials, types)
+            Made m = ModularStacks.build(item) != null ? mendModular(item, material, materials, types)
                     : item.isDamaged() ? mendPlain(item, material) : Made.NONE;
             if (m.used() > 0) {
                 out = m.out();
@@ -82,7 +82,7 @@ final class AnvilRepair {
 
     /** Pieces of the material slot are laid on one at a time until the tool is whole; the fewest that do. */
     private static Made mendModular(ItemStack item, ItemStack material, Map<ResourceLocation, Material> materials,
-                                    Map<ResourceLocation, ModularType> types) {
+                                    GearData types) {
         List<ItemStack> pieces = new ArrayList<>();
         for (int k = 0; k < material.getCount() && k < MAX_PIECES; k++)
             pieces.add(material.copyWithCount(1));

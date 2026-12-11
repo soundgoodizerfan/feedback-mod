@@ -11,9 +11,7 @@ import java.util.TreeMap;
 import io.github.soundgoodizerfan.feedback.modular.attunement.Attunements;
 import io.github.soundgoodizerfan.feedback.modular.attunement.Rites;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
-import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
 
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -48,14 +46,14 @@ final class AnvilTomes {
         boolean extract = id.equals(EXTRACTION), scrap = SCRAPPING.contains(id);
         if (!extract && !scrap)
             return null;
-        MadeOf made = item.get(FDataComponents.MADE_OF.get());
-        ModularDesign design = made == null ? ModularStacks.design(item) : null;
+        GearBuild.Fill made = item.get(FModular.FILL.get());
+        GearBuild design = made == null ? ModularStacks.build(item) : null;
         Map<String, Float> held = new TreeMap<>();
         if (made != null)
-            held.putAll(made.measures().attuned());
+            held.putAll(made.attuned());
         else if (design != null)
-            for (ModularDesign.Part p : design.parts())
-                held.putAll(p.measures().attuned());
+            for (GearBuild.Fill p : design.fills())
+                held.putAll(p.attuned());
         if (held.isEmpty())
             return null;
         List<String> keys = new ArrayList<>(held.keySet());
@@ -74,13 +72,12 @@ final class AnvilTomes {
             return new AnvilRepair.Made(rites.get(0), 1, rites.subList(1, rites.size()));
         ItemStack stripped = item.copy();
         if (made != null)
-            stripped.set(FDataComponents.MADE_OF.get(), new MadeOf(made.material(), made.stock(), made.cells(), made.variant(), made.flaw(), made.measures().withAttuned(new HashMap<>())));
+            stripped.set(FModular.FILL.get(), made.withAttuned(new HashMap<>()));
         else {
-            ModularDesign out = design;
-            for (ModularDesign.Part p : design.parts())
-                if (!p.measures().attuned().isEmpty())
-                    out = out.withPart(p.withMeasures(p.measures().withAttuned(new HashMap<>())));
-            stripped.set(FModular.DESIGN.get(), out);
+            GearBuild out = design;
+            for (Map.Entry<String, List<GearBuild.Fill>> e : design.sockets().entrySet())
+                out = out.with(e.getKey(), e.getValue().stream().map(f -> f.withAttuned(new HashMap<>())).toList());
+            stripped.set(FModular.BUILD.get(), out);
             ModularStacks.rebake(stripped);
         }
         return new AnvilRepair.Made(stripped, 1, rites);

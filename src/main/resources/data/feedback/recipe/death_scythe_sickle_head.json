@@ -28,10 +28,13 @@
     "count": 1,
     "id": "feedback:sickle_head",
     "components": {
-      "feedback:made_of": {
-        "material": "feedback:death_scythe",
-        "stock": "ingot",
-        "cells": 1
+      "feedback:gear_fill": {
+        "part": "feedback:ingot",
+        "materials": {
+          "body": "feedback:death_scythe"
+        },
+        "form": "ingot",
+        "count": 1
       }
     }
   },

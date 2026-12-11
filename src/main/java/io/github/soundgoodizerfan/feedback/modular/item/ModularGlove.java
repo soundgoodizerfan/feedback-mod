@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.item;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.core.hazard.Grip;
@@ -9,9 +12,6 @@ import io.github.soundgoodizerfan.feedback.core.hazard.Insulator;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -39,9 +39,9 @@ import top.theillusivec4.curios.api.event.CurioAttributeModifierEvent;
 public class ModularGlove extends ModularItem implements Insulator {
 
     /** The body role's letter in the type file (an exo glove's underglove). */
-    public static final String BODY = "B";
+    public static final String BODY = "body";
     /** The metacarpal plate role's letter in the type file. */
-    public static final String PLATE = "M";
+    public static final String PLATE = "metacarpal";
 
     public ModularGlove(Properties properties) {
         super(properties);
@@ -57,12 +57,12 @@ public class ModularGlove extends ModularItem implements Insulator {
 
     /** The numbers the plate's variant names in the type file (claws: the bleed a barehanded hit opens); empty for a standard plate. */
     public static java.util.Map<String, Float> plateParams(ItemStack stack) {
-        ModularDesign d = ModularStacks.design(stack);
-        ModularType type = d == null ? null : ModularTypes.known(d.type());
-        ModularDesign.Part plate = d == null ? null : d.part(PLATE);
-        if (type == null || plate == null)
+        GearBuild d = ModularStacks.build(stack);
+        GearBuild.Fill plate = d == null ? null : d.fill(PLATE);
+        io.github.soundgoodizerfan.feedback.modular.schema.GearPart part = plate == null ? null : GearData.known().parts().get(plate.part());
+        if (part == null)
             return java.util.Map.of();
-        return type.roles().get(PLATE).variant(plate).map(ModularType.Variant::params).orElse(java.util.Map.of());
+        return GearBake.variant(part, plate.variant()).map(io.github.soundgoodizerfan.feedback.modular.schema.GearPart.Variant::params).orElse(java.util.Map.of());
     }
 
     /** Whether {@code stack} is a plated glove whose plate is the claw variant: its barehanded hits open a bleed. */
@@ -74,8 +74,8 @@ public class ModularGlove extends ModularItem implements Insulator {
     public static boolean plated(ItemStack stack) {
         if (!(stack.getItem() instanceof ModularGlove) || ModularStacks.broken(stack))
             return false;
-        ModularDesign d = ModularStacks.design(stack);
-        return d != null && d.part(PLATE) != null;
+        GearBuild d = ModularStacks.build(stack);
+        return d != null && d.fill(PLATE) != null;
     }
 
     @Override
@@ -103,8 +103,8 @@ public class ModularGlove extends ModularItem implements Insulator {
 
     @Nullable
     private static ResourceLocation material(ItemStack stack, String role) {
-        ModularDesign d = ModularStacks.design(stack);
-        ModularDesign.Part p = d == null ? null : d.part(role);
+        GearBuild d = ModularStacks.build(stack);
+        GearBuild.Fill p = d == null ? null : d.fill(role);
         return p == null ? null : p.material();
     }
 
@@ -124,7 +124,7 @@ public class ModularGlove extends ModularItem implements Insulator {
         ModularFigures figures = ModularStacks.figures(stack);
         float leak = figures == null || figures.get(Fig.HEAT_LEAK) <= 0f ? 1f : figures.get(Fig.HEAT_LEAK);
         float alone = Grip.safeUpTo(level, body, Math.min(1f, FTuning.GLOVE_EXPOSURE * leak));
-        ResourceLocation lining = material(stack, "L");
+        ResourceLocation lining = material(stack, "lining");
         if (lining == null || Grip.material(level, lining).filter(Grip::insulates).isEmpty())
             return alone;
         // The lining's own conductivity sets what reaches the hand through it: the reference lining leaves GLOVE_LINING_SHARE of the
@@ -154,7 +154,7 @@ public class ModularGlove extends ModularItem implements Insulator {
     public VoltageBand shockProofBand(ItemStack stack, Level level) {
         if (material(stack, BODY) == null || ModularStacks.broken(stack))
             return null;
-        VoltageBand body = layerBand(stack, level, material(stack, BODY)), lining = layerBand(stack, level, material(stack, "L"));
+        VoltageBand body = layerBand(stack, level, material(stack, BODY)), lining = layerBand(stack, level, material(stack, "lining"));
         return body == null ? lining : lining == null || body.compareTo(lining) > 0 ? body : lining;
     }
 }

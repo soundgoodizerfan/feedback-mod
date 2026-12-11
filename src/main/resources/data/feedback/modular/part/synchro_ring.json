@@ -1,0 +1,44 @@
+{
+  "answers": [
+    "synchro_ring",
+    "working_face"
+  ],
+  "item": "feedback:synchro_ring",
+  "cells": 1,
+  "litres": 0.125,
+  "materials": {
+    "core": {
+      "takes": [
+        "plate"
+      ],
+      "needs": [
+        "load_bearing"
+      ],
+      "share": 3
+    },
+    "surface": {
+      "takes": [
+        "plate"
+      ],
+      "share": 1,
+      "fixed": "feedback:iron"
+    }
+  },
+  "variants": [
+    {
+      "name": "dog_clutch",
+      "params": {
+        "wear": 1.0,
+        "mass": 1.0
+      }
+    },
+    {
+      "name": "synchromesh",
+      "cells": 2,
+      "params": {
+        "wear": 0.6,
+        "mass": 1.1
+      }
+    }
+  ]
+}

@@ -17,7 +17,7 @@ import io.github.soundgoodizerfan.feedback.core.unit.ThermalMass;
 import io.github.soundgoodizerfan.feedback.core.unit.Tu;
 import io.github.soundgoodizerfan.feedback.core.unit.VoltageBand;
 import io.github.soundgoodizerfan.feedback.machine.Weldable;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.registry.FBlockEntities;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
@@ -636,7 +636,7 @@ public class BatteryBlockEntity extends ElectricNode implements ThermalBody, Wel
     // --- persistence ----------------------------------------------------------------------------
 
     /** The design the battery was built from, kept so the broken block drops the same item. */
-    private ModularDesign design;
+    private GearBuild design;
     private ModularFigures figures;
 
     /** The physical state, as the item carries it ({@code FDataComponents.BATTERY}) and the block saves it. */
@@ -705,7 +705,7 @@ public class BatteryBlockEntity extends ElectricNode implements ThermalBody, Wel
         // A machine fresh from the Engineering Table has no saved state: its start condition rides the item.
         else if (input.get(FDataComponents.TOOL_CONDITION.get()) != null)
             condition = input.get(FDataComponents.TOOL_CONDITION.get());
-        design = input.get(FModular.DESIGN.get());
+        design = input.get(FModular.BUILD.get());
         figures = input.get(FModular.FIGURES.get());
     }
 
@@ -714,7 +714,7 @@ public class BatteryBlockEntity extends ElectricNode implements ThermalBody, Wel
         super.collectImplicitComponents(components);
         components.set(FDataComponents.BATTERY.get(), writeState(new CompoundTag()));
         if (design != null)
-            components.set(FModular.DESIGN.get(), design);
+            components.set(FModular.BUILD.get(), design);
         if (figures != null)
             components.set(FModular.FIGURES.get(), figures);
     }
@@ -725,7 +725,7 @@ public class BatteryBlockEntity extends ElectricNode implements ThermalBody, Wel
         writeState(tag);
         RegistryOps<Tag> ops = registries.createSerializationContext(NbtOps.INSTANCE);
         if (design != null)
-            ModularDesign.CODEC.encodeStart(ops, design).result().ifPresent(t -> tag.put("Design", t));
+            GearBuild.CODEC.encodeStart(ops, design).result().ifPresent(t -> tag.put("Design", t));
         if (figures != null)
             ModularFigures.CODEC.encodeStart(ops, figures).result().ifPresent(t -> tag.put("Figures", t));
     }
@@ -735,7 +735,7 @@ public class BatteryBlockEntity extends ElectricNode implements ThermalBody, Wel
         super.loadAdditional(tag, registries);
         readState(tag);
         RegistryOps<Tag> ops = registries.createSerializationContext(NbtOps.INSTANCE);
-        design = tag.contains("Design") ? ModularDesign.CODEC.parse(ops, tag.get("Design")).result().orElse(null) : null;
+        design = tag.contains("Design") ? GearBuild.CODEC.parse(ops, tag.get("Design")).result().orElse(null) : null;
         figures = tag.contains("Figures") ? ModularFigures.CODEC.parse(ops, tag.get("Figures")).result().orElse(null) : null;
     }
 }

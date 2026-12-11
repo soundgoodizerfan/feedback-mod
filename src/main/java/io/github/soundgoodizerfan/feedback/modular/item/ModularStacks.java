@@ -10,7 +10,6 @@ import java.util.Map;
 import java.util.Optional;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign.Part;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.item.Meal;
 import io.github.soundgoodizerfan.feedback.process.Cooking;
@@ -19,7 +18,6 @@ import io.github.soundgoodizerfan.feedback.process.Plating;
 import io.github.soundgoodizerfan.feedback.process.DishFigures;
 import io.github.soundgoodizerfan.feedback.process.FoodState;
 import io.github.soundgoodizerfan.feedback.process.Material;
-import io.github.soundgoodizerfan.feedback.process.Measures;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
@@ -35,12 +33,14 @@ import io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns;
 import io.github.soundgoodizerfan.feedback.modular.prep.DishBake;
 import io.github.soundgoodizerfan.feedback.modular.type.BuildNames;
 import io.github.soundgoodizerfan.feedback.modular.type.MaterialColors;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularFaces;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularFit;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularHeads;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBehaviours;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearHead;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -61,7 +61,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Everything a modular item does to its own stack: make one from a design, rebake it when it
+ * Everything a modular item does to its own stack: make one from a build, rebake it when it
  * wears a step, and answer the hooks every item class forwards here. The item classes differ only
  * in which vanilla behaviour they inherit (an axe strips logs, a hoe tills); what they all share
  * lives in one place, so two classes cannot end up with two different rules for breaking.
@@ -86,8 +86,8 @@ public final class ModularStacks {
     private static final ResourceLocation SPEED_ID = ResourceLocation.withDefaultNamespace("base_attack_speed");
     private static final ResourceLocation REACH_ID = Feedback.id("modular_reach");
 
-    public static ModularDesign design(ItemStack stack) {
-        return stack.get(FModular.DESIGN.get());
+    public static GearBuild build(ItemStack stack) {
+        return stack.get(FModular.BUILD.get());
     }
 
     public static ModularFigures figures(ItemStack stack) {
@@ -99,10 +99,11 @@ public final class ModularStacks {
         // a rigid or pliant cast holds a worn piece to its work for a while
         if (io.github.soundgoodizerfan.feedback.combat.cast.JewelCasts.marked(stack, "held"))
             return false;
-        // A hafted tool is spent only when every face is: the bar shows its most worn face, which may be one of several that still work.
-        ModularDesign d = design(stack);
-        if (d != null && ModularFaces.hafted(d))
-            return ModularFaces.allSpent(d);
+        // A hafted tool is spent only when every head is: the bar shows its most worn head, which may be one of several that still work.
+        GearBuild b = build(stack);
+        List<GearHead> heads = b == null ? List.of() : GearHead.of(b, GearData.known());
+        if (heads.size() > 1)
+            return heads.stream().allMatch(GearHead::spent);
         // A pliant part bends instead: it stays at its last point, heavily worn, and goes on working until repaired.
         return spent(stack) && bend(stack) >= 0;
     }
@@ -113,12 +114,12 @@ public final class ModularStacks {
 
     /** Written levels of Rigid across the parts (positive: wear never weakens it before it is spent) against Pliant (negative: it weakens early and bends rather than breaks). */
     public static int bend(ItemStack stack) {
-        ModularDesign d = design(stack);
-        if (d == null)
+        GearBuild b = build(stack);
+        if (b == null)
             return 0;
         float n = 0f;
-        for (ModularDesign.Part part : d.parts())
-            n += part.measures().attuned().getOrDefault("attuned.rigid", 0f);
+        for (GearBuild.Fill fill : b.fills())
+            n += fill.attuned().getOrDefault("attuned.rigid", 0f);
         return n > 0f ? 1 : n < 0f ? -1 : 0;
     }
 
@@ -151,79 +152,62 @@ public final class ModularStacks {
      * Set {@code design} on {@code stack} and bake it. Returns false, leaving the stack as it was,
      * if the table does not know a part's material or the type.
      */
-    public static boolean assemble(ItemStack stack, ModularDesign design, Map<ResourceLocation, Material> materials,
-                                   Map<ResourceLocation, ModularType> types) {
-        ModularType base = types.get(design.type());
-        if (base == null)
+    public static boolean assemble(ItemStack stack, GearBuild build, Map<ResourceLocation, Material> materials) {
+        GearData data = GearData.get();
+        GearType type = data.any(build.type());
+        if (type == null)
             return false;
-        ModularType type = ModularFaces.view(base, design);
         int step = stepOf(stack);
-        Optional<ModularFigures> baked = ModularBake.bake(design, type, materials, step, stack.get(FDataComponents.PLATING.get()));
-        if (baked.isEmpty())
+        // shortcut: the plating coat is not read by the new bake yet (GearBehaviours.base); add with its port.
+        Map<String, Float> stats = GearBehaviours.bake(build, data, materials, step, build.edge(), false);
+        if (stats.isEmpty())
             return false;
         // A swapped plug is a new one; the plug's wear stays while any other part is reworked.
-        ModularDesign before = design(stack);
-        if (type.family() == ModularType.Family.ENGINE && (before == null || !java.util.Objects.equals(before.part(ModularBake.ENGINE_PLUG), design.part(ModularBake.ENGINE_PLUG))))
+        GearBuild before = build(stack);
+        if (type.behaviour().equals("engine") && (before == null || !java.util.Objects.equals(before.fill("spark_plug"), build.fill("spark_plug"))))
             stack.remove(io.github.soundgoodizerfan.feedback.registry.FVehicles.PLUG_WEAR.get());
-        stack.set(FModular.DESIGN.get(), design);
-        // Fire resistant only if its lowest-melting part survives lava (the way a plain material's items are, FormItems).
-        if (!design.parts().isEmpty() && design.parts().stream().allMatch(p -> {
-            Material pm = materials.get(p.material());
-            return pm != null && pm.survivesLava();
-        }))
-            stack.set(net.minecraft.core.component.DataComponents.FIRE_RESISTANT, net.minecraft.util.Unit.INSTANCE);
-        else
-            stack.remove(net.minecraft.core.component.DataComponents.FIRE_RESISTANT);
-        baked = Optional.of(ModularFit.adjust(baked.get(), ModularFit.of(stack)));
-        stack.set(FModular.FIGURES.get(), baked.get());
-        ModularAssembly.keepCredit(stack, design, type, materials);
-        // A gun's wear is its bore's (GunCondition), not a bar of uses; a head's is TOOL_CONDITION, worn by the machine.
-        if (type.family() != ModularType.Family.GUN && type.family() != ModularType.Family.CHARGE
-                && type.family() != ModularType.Family.HEAD && type.family() != ModularType.Family.DISH
-                && type.family() != ModularType.Family.VESSEL && type.family() != ModularType.Family.CELL
-                && type.family() != ModularType.Family.MACHINE && type.family() != ModularType.Family.BELT
-                && type.family() != ModularType.Family.ENGINE && type.family() != ModularType.Family.GEARBOX
-                && type.family() != ModularType.Family.PROPELLER && type.family() != ModularType.Family.SUIT_MODULE
-                && type.family() != ModularType.Family.PRESSURE && type.family() != ModularType.Family.BLOCK
-                && type.family() != ModularType.Family.TUBE && type.family() != ModularType.Family.ELEMENT) {
-            stack.set(DataComponents.MAX_DAMAGE, (int) baked.get().get(Fig.DURABILITY));
+        stack.set(FModular.BUILD.get(), build);
+        ModularFigures baked = ModularFit.adjust(new ModularFigures(stats, step), ModularFit.of(stack));
+        stack.set(FModular.FIGURES.get(), baked);
+        ModularAssembly.keepCredit(stack, build, type, materials);
+        // A gun's wear is its bore's (GunCondition), not a bar of uses; a head's is TOOL_CONDITION, worn by the machine; a machine's is its own state.
+        if (barred(type)) {
+            stack.set(DataComponents.MAX_DAMAGE, (int) baked.get(Fig.DURABILITY));
             stack.set(DataComponents.DAMAGE, Math.min(stack.getDamageValue(), stack.getMaxDamage() - 1));
         }
-        write(stack, design, type, baked.get(), broken(stack));
+        write(stack, build, type, baked, broken(stack));
         // An assembly survives lava only as far as its lowest-melting part does.
-        boolean fireproof = !design.parts().isEmpty() && design.parts().stream().map(p -> materials.get(p.material()))
-                .filter(java.util.Objects::nonNull).allMatch(Material::survivesLava);
+        boolean fireproof = !build.fills().isEmpty() && build.fills().stream().map(f -> GearBake.main(f, data)).map(m -> m == null ? null : materials.get(m))
+                .allMatch(m -> m != null && m.survivesLava());
         if (fireproof)
             stack.set(DataComponents.FIRE_RESISTANT, net.minecraft.util.Unit.INSTANCE);
         else
             stack.remove(DataComponents.FIRE_RESISTANT);
-        if (type.family() == ModularType.Family.VESSEL)
-            ModularBake.xpStore(design, type, materials, stack.get(FDataComponents.XP_STORE.get()))
-                    .ifPresent(s -> stack.set(FDataComponents.XP_STORE.get(), s));
-        if (type.family() == ModularType.Family.CELL)
-            ModularBake.cell(design, type, materials).ifPresent(c -> batteryState(stack, c));
-        if (type.family() == ModularType.Family.MACHINE)
-            ModularBake.machine(design, type, materials).ifPresent(m -> machineState(stack, m));
-        if (type.family() == ModularType.Family.BLOCK)
-            BlockFigures.of(design, type, materials).ifPresent(t -> {
+        switch (type.behaviour()) {
+            case "vessel" -> ModularBake.xpStore(build, data, materials, stack.get(FDataComponents.XP_STORE.get()))
+                    .ifPresent(x -> stack.set(FDataComponents.XP_STORE.get(), x));
+            case "cell" -> ModularBake.cell(build, data, materials).ifPresent(c -> batteryState(stack, c));
+            case "machine" -> ModularBake.machine(build, data, materials).ifPresent(m -> machineState(stack, m));
+            case "block" -> BlockFigures.of(build, data, materials).ifPresent(t -> {
                 // A rebake keeps the wear a pressure shell has taken.
                 net.minecraft.nbt.CompoundTag old = stack.get(FDataComponents.BLOCK_FIGURES.get());
                 if (old != null && old.contains("Condition"))
                     t.putFloat("Condition", old.getFloat("Condition"));
                 stack.set(FDataComponents.BLOCK_FIGURES.get(), t);
             });
-        // A tube opened or rebuilt is no longer sealed: its figures were the old parts' and its vacuum is gone.
-        if (type.family() == ModularType.Family.TUBE && (before == null || !before.equals(design)))
-            stack.remove(FDataComponents.TUBE.get());
-        if (type.family() == ModularType.Family.ELEMENT) {
-            var element = io.github.soundgoodizerfan.feedback.modular.bake.ElementDesign.of(design, type, materials);
-            if (element.isPresent())
-                stack.set(FDataComponents.ELEMENT.get(), element.get());
-            else
-                stack.remove(FDataComponents.ELEMENT.get());
-        }
-        if (type.family() == ModularType.Family.PRESSURE)
-            ModularBake.tank(design, type, materials).ifPresent(v -> {
+            // A tube opened or rebuilt is no longer sealed: its figures were the old parts' and its vacuum is gone.
+            case "tube" -> {
+                if (before == null || !before.equals(build))
+                    stack.remove(FDataComponents.TUBE.get());
+            }
+            case "element" -> {
+                var element = io.github.soundgoodizerfan.feedback.modular.bake.ElementDesign.of(build, data, materials);
+                if (element.isPresent())
+                    stack.set(FDataComponents.ELEMENT.get(), element.get());
+                else
+                    stack.remove(FDataComponents.ELEMENT.get());
+            }
+            case "pressure" -> ModularBake.tank(build, data, materials).ifPresent(v -> {
                 net.minecraft.nbt.CompoundTag tag = stack.getOrDefault(FDataComponents.PRESSURE_VESSEL.get(), new net.minecraft.nbt.CompoundTag()).copy();
                 tag.putFloat("Volume", v.volumeMb());
                 tag.putFloat("Danger", v.dangerPu());
@@ -232,25 +216,32 @@ public final class ModularStacks {
                 tag.putFloat("Relief", v.reliefMb());
                 stack.set(FDataComponents.PRESSURE_VESSEL.get(), tag);
             });
-        if (type.family() == ModularType.Family.ENGINE)
-            ModularBake.engine(design, type, materials).ifPresent(e -> stack.set(io.github.soundgoodizerfan.feedback.registry.FVehicles.ENGINE_DESIGN.get(), e));
-        if (type.family() == ModularType.Family.PROPELLER)
-            ModularBake.propeller(design, type, materials).ifPresent(p -> stack.set(io.github.soundgoodizerfan.feedback.registry.FVehicles.PROP_DESIGN.get(), p));
-        if (type.family() == ModularType.Family.GEARBOX)
-            ModularBake.gearbox(design, type, materials).ifPresent(t -> stack.set(io.github.soundgoodizerfan.feedback.registry.FVehicles.TRANSMISSION_DESIGN.get(), t));
-        if (type.family() == ModularType.Family.BELT)
-            ModularBake.belt(design, type, materials).ifPresent(b -> {
+            case "engine" -> ModularBake.engine(build, data, materials).ifPresent(e -> stack.set(io.github.soundgoodizerfan.feedback.registry.FVehicles.ENGINE_DESIGN.get(), e));
+            case "propeller" -> ModularBake.propeller(build, data, materials).ifPresent(e -> stack.set(io.github.soundgoodizerfan.feedback.registry.FVehicles.PROP_DESIGN.get(), e));
+            case "gearbox" -> ModularBake.gearbox(build, data, materials).ifPresent(t -> stack.set(io.github.soundgoodizerfan.feedback.registry.FVehicles.TRANSMISSION_DESIGN.get(), t));
+            case "belt" -> ModularBake.belt(build, data, materials).ifPresent(b -> {
                 net.minecraft.nbt.CompoundTag tag = stack.getOrDefault(FDataComponents.BELT.get(), new net.minecraft.nbt.CompoundTag()).copy();
                 b.write(tag);
                 if (!tag.contains("Condition"))
                     tag.putFloat("Condition", 1f);
                 stack.set(FDataComponents.BELT.get(), tag);
             });
-        if (type.family() == ModularType.Family.DISH)
-            DishBake.of(design, type, materials).ifPresent(d -> eatable(stack, d));
+            case "dish" -> DishBake.of(build, data, materials).ifPresent(d -> eatable(stack, d));
+            default -> { }
+        }
         // What an attuned part does to a machine's figures (heat shed, flow, drag, charge held), after every bake above has written them.
-        io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.shape(stack, design);
+        io.github.soundgoodizerfan.feedback.modular.attunement.MachineKinds.shape(stack, build);
         return true;
+    }
+
+    /** Behaviours whose wear is a bar of uses: everything held or worn but a powder gun, a charge, a machine head, a dish and the placed machines. */
+    private static final java.util.Set<String> UNBARRED = java.util.Set.of("charge", "head", "dish", "vessel", "cell", "machine", "belt", "engine",
+            "gearbox", "propeller", "held_module", "pressure", "block", "tube", "element");
+
+    private static boolean barred(GearType type) {
+        if (type.behaviour().equals("ranged"))
+            return type.sockets().containsKey("seat") || type.sockets().containsKey("tank");
+        return !UNBARRED.contains(type.behaviour());
     }
 
     /** Writes a dynamotor's figures onto its stack, keeping the condition and temperature a rebake finds already there. */
@@ -297,39 +288,46 @@ public final class ModularStacks {
      * again from them. The old state goes first, or its raw pathogen would be kept as the worse.
      */
     public static void bakeThrough(ItemStack stack, FoodState after) {
-        ModularDesign design = design(stack);
+        GearBuild build = build(stack);
         DishFigures figures = stack.get(FDataComponents.DISH_FIGURES.get());
-        if (design == null || figures == null)
+        if (build == null || figures == null)
             return;
         Map<ResourceLocation, Material> materials = MaterialTable.get().materials();
+        GearData data = GearData.get();
         float load = 0f;
-        for (Part p : design.parts()) {
-            Material m = materials.get(p.material());
+        for (GearBuild.Fill f : build.fills()) {
+            Material m = materials.get(GearBake.main(f, data));
             if (m != null && m.food().isPresent())
-                load = Math.max(load, DishBake.stateOf(p, m.food().get()).pathogen());
+                load = Math.max(load, DishBake.stateOf(f, m.food().get()).pathogen());
         }
         float kept = load > 0f ? Math.min(1f, after.pathogen() / load) : 1f;
         float dry = Math.min(1f, after.moisture() / Math.max(0.01f, figures.moisture()));
-        ModularDesign cooked = design;
-        for (Part p : design.parts()) {
-            Material m = materials.get(p.material());
-            if (m == null || m.food().isEmpty())
-                continue;
-            FoodState s = DishBake.stateOf(p, m.food().get());
-            Map<String, Float> state = new java.util.HashMap<>(p.measures().state());
-            state.putAll(DishBake.stateOf(new FoodState(1f, s.moisture() * dry, s.pathogen() * kept, s.toxin(), Math.max(s.charred(), after.charred()),
-                    s.rot(), 0L, s.envTu(), s.smoke(), s.salt())));
-            cooked = cooked.withPart(new Part(p.role(), p.material(), p.form(), p.count(), p.kind(), p.variant(), p.flaw(), p.measures().withState(state)));
+        GearBuild cooked = build;
+        for (Map.Entry<String, List<GearBuild.Fill>> e : build.sockets().entrySet()) {
+            List<GearBuild.Fill> out = new ArrayList<>();
+            for (GearBuild.Fill f : e.getValue()) {
+                Material m = materials.get(GearBake.main(f, data));
+                if (m == null || m.food().isEmpty()) {
+                    out.add(f);
+                    continue;
+                }
+                FoodState st = DishBake.stateOf(f, m.food().get());
+                Map<String, Float> state = new java.util.HashMap<>(f.state());
+                state.putAll(DishBake.stateOf(new FoodState(1f, st.moisture() * dry, st.pathogen() * kept, st.toxin(), Math.max(st.charred(), after.charred()),
+                        st.rot(), 0L, st.envTu(), st.smoke(), st.salt())));
+                out.add(f.withState(state));
+            }
+            cooked = cooked.with(e.getKey(), out);
         }
         stack.remove(FDataComponents.FOOD_STATE.get());
-        assemble(stack, cooked, materials, ModularTypes.get().types());
+        assemble(stack, cooked, materials);
     }
 
     /** Bake again whatever the wear step: its coat changed. */
     public static void rebake(ItemStack stack) {
-        ModularDesign design = design(stack);
-        if (design != null)
-            assemble(stack, design, MaterialTable.get().materials(), ModularTypes.get().types());
+        GearBuild build = build(stack);
+        if (build != null)
+            assemble(stack, build, MaterialTable.get().materials());
     }
 
     /**
@@ -339,32 +337,37 @@ public final class ModularStacks {
     public static boolean platable(ItemStack stack) {
         if (stack.getItem() instanceof io.github.soundgoodizerfan.feedback.machine.breaker.BreakerItem)
             return true;
-        ModularDesign d = design(stack);
-        ModularType type = d == null ? null : ModularTypes.known(d.type());
-        Part wear = type == null ? null : d.part(type.wearRole());
-        Material m = wear == null ? null : MaterialTable.get().materials().get(wear.material());
+        Material m = wearMaterial(stack);
         return m != null && m.kind().filter(k -> k == Material.Kind.METAL).isPresent();
+    }
+
+    /** The main material of the stack's wearing part, or null. */
+    public static Material wearMaterial(ItemStack stack) {
+        GearBuild b = build(stack);
+        GearType type = b == null ? null : GearData.known().types().get(b.type());
+        GearBuild.Fill wear = type == null ? null : b.fill(type.wearing());
+        ResourceLocation id = wear == null ? null : GearBake.main(wear, GearData.known());
+        return id == null ? null : MaterialTable.get().materials().get(id);
     }
 
     /** Rebake at the stack's present wear if the step changed, or if it has no figures yet. */
     public static void refresh(ItemStack stack) {
-        ModularDesign design = design(stack);
+        GearBuild build = build(stack);
         ModularFigures now = figures(stack);
-        if (design == null || (now != null && now.step() == stepOf(stack)))
+        if (build == null || (now != null && now.step() == stepOf(stack)))
             return;
-        assemble(stack, design, MaterialTable.get().materials(), ModularTypes.get().types());
+        assemble(stack, build, MaterialTable.get().materials());
     }
 
     /** What a modular item does each tick in a player's pack: become something if it is nothing, and wear a step. */
     public static void tick(ItemStack stack, Level level) {
         if (level.isClientSide)
             return;
-        if (design(stack) == null) {
+        if (build(stack) == null) {
             ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
-            ModularType type = ModularTypes.get().types().get(id);
-            if (type != null)
-                ToolDesigns.starter(id, ModularTypes.get().types(), MaterialTable.get().materials()).ifPresent(d ->
-                        assemble(stack, d, MaterialTable.get().materials(), ModularTypes.get().types()));
+            if (GearData.get().all().containsKey(id))
+                ToolDesigns.starter(id, GearData.get(), MaterialTable.get().materials()).ifPresent(b ->
+                        assemble(stack, b, MaterialTable.get().materials()));
             return;
         }
         refresh(stack);
@@ -401,12 +404,13 @@ public final class ModularStacks {
     }
 
     /** Vanilla's components, from the figures. A broken item gets none of them: it is an empty hand. */
-    private static void write(ItemStack stack, ModularDesign design, ModularType type, ModularFigures f, boolean broken) {
+    private static void write(ItemStack stack, GearBuild build, GearType type, ModularFigures f, boolean broken) {
         ItemAttributeModifiers.Builder attrs = ItemAttributeModifiers.builder();
-        EquipmentSlotGroup group = EquipmentSlotGroup.bySlot(type.slot().equipment());
-        // A hafted tool whose front face is a bench tool still swings and hits as a tool does.
-        switch (type.family() == ModularType.Family.HAND && !type.strikers().isEmpty() ? ModularType.Family.DIG : type.family()) {
-            case DIG, BLADE, HAMMER -> {
+        EquipmentSlotGroup group = EquipmentSlotGroup.bySlot(type.slot());
+        // A tool with heads (a hafted tool, a bench tool with a face) swings and hits as a tool does.
+        String verb = !type.heads().isEmpty() ? "swung" : type.behaviour();
+        switch (verb) {
+            case "swung" -> {
                 float damage = broken ? 1f : f.get(Fig.DAMAGE);
                 float speed = broken ? 4f : f.get(Fig.ATTACK_SPEED);
                 attrs.add(Attributes.ATTACK_DAMAGE, new AttributeModifier(DAMAGE_ID, damage - 1, AttributeModifier.Operation.ADD_VALUE), group);
@@ -414,26 +418,26 @@ public final class ModularStacks {
                 if (!broken && f.get(Fig.REACH) > 0)
                     attrs.add(Attributes.ENTITY_INTERACTION_RANGE, new AttributeModifier(REACH_ID, f.get(Fig.REACH), AttributeModifier.Operation.ADD_VALUE), group);
             }
-            case SHEARS -> {
+            case "shears" -> {
                 if (!broken && f.get(Fig.REACH) > 0)
                     attrs.add(Attributes.ENTITY_INTERACTION_RANGE, new AttributeModifier(REACH_ID, f.get(Fig.REACH), AttributeModifier.Operation.ADD_VALUE), group);
             }
-            case ARMOUR -> {
-                ResourceLocation id = Feedback.id("modular_armour_" + type.slot().getSerializedName());
+            case "armour" -> {
+                ResourceLocation id = Feedback.id("modular_armour_" + type.slot().getName());
                 if (!broken) {
                     attrs.add(Attributes.ARMOR, new AttributeModifier(id, f.get(Fig.ARMOUR), AttributeModifier.Operation.ADD_VALUE), group);
                     attrs.add(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(id, f.get(Fig.ARMOUR_TOUGHNESS), AttributeModifier.Operation.ADD_VALUE), group);
                     attrs.add(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(id, f.get(Fig.KNOCKBACK_RESISTANCE), AttributeModifier.Operation.ADD_VALUE), group);
                     attrs.add(Attributes.MOVEMENT_SPEED, new AttributeModifier(id, -f.get(Fig.SLOW), AttributeModifier.Operation.ADD_MULTIPLIED_BASE), group);
                 }
-                Part plate = design.part(type.wearRole());
+                GearBuild.Fill plate = build.fill(type.wearing());
                 if (plate != null)
                     stack.set(DataComponents.DYED_COLOR, new net.minecraft.world.item.component.DyedItemColor(MaterialColors.of(plate), false));
             }
             default -> { }
         }
         stack.set(DataComponents.ATTRIBUTE_MODIFIERS, attrs.build());
-        if (type.family() == ModularType.Family.GLOVE && f.get(ModularFigures.Fig.SUIT_SLOTS) > 0f) {
+        if (type.behaviour().equals("glove") && f.get(ModularFigures.Fig.SUIT_SLOTS) > 0f) {
             // an exo glove grants the casts its modules give (the palm mount's volley and ripple)
             List<ResourceLocation> suit = broken ? List.of() : io.github.soundgoodizerfan.feedback.suit.SuitCasts.glove(f);
             if (suit.isEmpty())
@@ -441,37 +445,37 @@ public final class ModularStacks {
             else
                 stack.set(FDataComponents.GRANTS.get(), suit);
         }
-        if (type.family() == ModularType.Family.ARMOUR) {
+        if (type.behaviour().equals("armour")) {
             // an exo piece grants the casts its modules give, while whole
-            List<ResourceLocation> suit = broken ? List.of() : io.github.soundgoodizerfan.feedback.suit.SuitCasts.grantsOf(f, type.slot().equipment());
+            List<ResourceLocation> suit = broken ? List.of() : io.github.soundgoodizerfan.feedback.suit.SuitCasts.grantsOf(f, type.slot());
             if (suit.isEmpty())
                 stack.remove(FDataComponents.GRANTS.get());
             else
                 stack.set(FDataComponents.GRANTS.get(), suit);
         }
-        if (type.family() == ModularType.Family.ACCESSORY || type.family() == ModularType.Family.JEWEL || type.family() == ModularType.Family.ORNAMENT)
-            grants(stack, design);
-        Tool tool = broken ? null : tool(design, type, f);
+        if (List.of("accessory", "jewel", "ornament").contains(type.behaviour()))
+            grants(stack, build, type);
+        Tool tool = broken ? null : tool(build, type, f);
         if (tool == null)
             stack.remove(DataComponents.TOOL);
         else
             stack.set(DataComponents.TOOL, tool);
-        io.github.soundgoodizerfan.feedback.compat.occultism.OccultismGear.apply(stack, design, tool != null);
-        io.github.soundgoodizerfan.feedback.compat.irons.IronsGear.apply(stack, design);
+        io.github.soundgoodizerfan.feedback.compat.occultism.OccultismGear.apply(stack, build, tool != null);
+        io.github.soundgoodizerfan.feedback.compat.irons.IronsGear.apply(stack, build);
     }
 
     /** The techniques the relic parts in a curio grant. */
-    private static void grants(ItemStack stack, ModularDesign design) {
-        List<ResourceLocation> out = new ArrayList<>(design.parts().stream().map(p -> MaterialTable.get().materials().get(p.material()))
+    private static void grants(ItemStack stack, GearBuild build, GearType type) {
+        GearData data = GearData.known();
+        List<ResourceLocation> out = new ArrayList<>(build.fills().stream().map(f -> MaterialTable.get().materials().get(GearBake.main(f, data)))
                 .filter(java.util.Objects::nonNull).flatMap(m -> m.relic().stream()).flatMap(r -> r.grants().stream()).distinct().toList());
-        // a shell shaped as a deflector turns spells, whatever it is made of
         // a ring or bangle whose stone is attuned grants the cast of it
-        for (ResourceLocation cast : io.github.soundgoodizerfan.feedback.combat.cast.JewelCasts.grantsOf(design))
+        for (ResourceLocation cast : io.github.soundgoodizerfan.feedback.combat.cast.JewelCasts.grantsOf(build))
             if (!out.contains(cast))
                 out.add(cast);
-        ModularType type = ModularTypes.known(design.type());
-        ModularDesign.Part main = type == null ? null : design.part(type.primary());
-        if (main != null && type.roles().get(type.primary()).variant(main).map(v -> v.params().getOrDefault("deflect", 0f) > 0f).orElse(false)
+        // a shell shaped as a deflector turns spells, whatever it is made of
+        GearBuild.Fill main = build.fill(type.primary());
+        if (main != null && GearHead.params(main, data).getOrDefault("deflect", 0f) > 0f
                 && !out.contains(io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning.MAGIC_DEFLECT))
             out.add(io.github.soundgoodizerfan.feedback.combat.parry.ParryTuning.MAGIC_DEFLECT);
         if (out.isEmpty())
@@ -481,10 +485,8 @@ public final class ModularStacks {
     }
 
     /** What it digs: the class gates its edge fails, then the tags it mines at its figure. */
-    private static Tool tool(ModularDesign design, ModularType type, ModularFigures f) {
-        if (type.family() == ModularType.Family.BLADE && type.strikers().isEmpty())
-            return net.minecraft.world.item.SwordItem.createToolProperties();
-        if (type.family() == ModularType.Family.SHEARS) {
+    private static Tool tool(GearBuild build, GearType type, ModularFigures f) {
+        if (type.behaviour().equals("shears")) {
             // The vanilla rules' speeds, scaled by the pair: cobweb and vines (first and last rule) are fine work, wool and leaves coarse.
             List<Tool.Rule> vanilla = net.minecraft.world.item.ShearsItem.createToolProperties().rules();
             List<Tool.Rule> scaled = new ArrayList<>();
@@ -495,13 +497,13 @@ public final class ModularStacks {
             }
             return new Tool(scaled, 1f, 1);
         }
-        List<ModularHeads> heads = heads(design, type);
+        GearData data = GearData.known();
+        List<GearHead> heads = GearHead.of(build, data);
         if (heads.isEmpty())
             return null;
         // A head shaped to dig nothing (a war pick) is a weapon and no tool: it takes the hand's rules.
-        Part wearing = design.part(type.wearRole());
-        if (heads.size() == 1 && wearing != null
-                && type.roles().get(type.wearRole()).variant(wearing).map(v -> v.params().getOrDefault("digs", 1f) <= 0f).orElse(false))
+        GearBuild.Fill front = build.fill(heads.get(0).socket());
+        if (heads.size() == 1 && front != null && GearHead.params(front, data).getOrDefault("digs", 1f) <= 0f)
             return null;
         // Each head digs its own tags at its own speed (the better one where both dig a tag). What
         // drops is gated by the head that digs stone, the only blocks the classes name.
@@ -509,7 +511,7 @@ public final class ModularStacks {
         float hardness = f.get(Fig.HARDNESS);
         float toughness = f.get(Fig.EDGE_TOUGHNESS);
         for (int i = 0; i < heads.size(); i++)
-            for (ModularType.Mine m : heads.get(i).mines())
+            for (GearHead.Mine m : heads.get(i).mines())
                 speed.merge(m.tag(), headFigure(f, i, Fig.DIG_SPEED) * m.factor(), Math::max);
         for (int i = heads.size() - 1; i >= 0; i--)
             if (heads.get(i).mines().stream().anyMatch(m -> m.tag().getPath().equals("mineable/pickaxe"))) {
@@ -517,8 +519,8 @@ public final class ModularStacks {
                 toughness = headFigure(f, i, Fig.EDGE_TOUGHNESS);
             }
         // A versatile material's part digs every tool's blocks at the best speed the tool has anywhere; the classes below still gate what drops.
-        if (!speed.isEmpty() && design.parts().stream().anyMatch(p -> {
-            Material m = MaterialTable.get().materials().get(p.material());
+        if (!speed.isEmpty() && build.fills().stream().anyMatch(p -> {
+            Material m = MaterialTable.get().materials().get(GearBake.main(p, data));
             return m != null && m.perks().containsKey(Material.Perk.VERSATILE);
         })) {
             float best = speed.values().stream().max(Float::compare).get();
@@ -536,36 +538,16 @@ public final class ModularStacks {
         if (hardness < ModularTuning.STONE_CLASS_HARDNESS)
             rules.add(Tool.Rule.deniesDrops(blocks("minecraft:needs_stone_tool")));
         speed.forEach((tag, v) -> rules.add(Tool.Rule.minesAndDrops(TagKey.create(Registries.BLOCK, tag), v)));
-        // A blade face cuts webs and bamboo as a sword does, whatever else the tool has on its other faces.
-        if (heads.stream().anyMatch(h -> h.combat() == ModularType.Family.BLADE && !h.mines().isEmpty() || h.combat() == ModularType.Family.BLADE))
+        // A blade head cuts webs and bamboo as a sword does, whatever else the tool has on its other heads.
+        boolean blade = heads.stream().anyMatch(h -> h.family().equals("blade"));
+        if (blade)
             rules.addAll(net.minecraft.world.item.SwordItem.createToolProperties().rules());
         if (speed.isEmpty() && rules.stream().noneMatch(r -> r.speed().isPresent()))
-            return heads.stream().anyMatch(h -> h.combat() == ModularType.Family.BLADE) ? new Tool(rules, 1f, 1) : null;
+            return blade ? new Tool(rules, 1f, 1) : null;
         return new Tool(rules, 1f, 1);
     }
 
-    /** The heads of a design, first head first: a single-head type's own, or what each striking part is. */
-    private static List<ModularHeads> heads(ModularDesign design, ModularType type) {
-        List<String> strikers = type.strikers();
-        if (strikers.isEmpty()) {
-            // The shape the wearing part was made in may dig other tags than the type does (a serrated blade saws foliage).
-            Part wearing = design.part(type.wearRole());
-            ModularType.Role wearRole = type.roles().get(type.wearRole());
-            List<ModularType.Mine> mines = wearing == null || wearRole == null ? type.mines()
-                    : wearRole.variant(wearing).map(ModularType.Variant::mines).filter(m -> !m.isEmpty()).orElse(type.mines());
-            return mines.isEmpty() ? List.of() : List.of(new ModularHeads(mines, type.strike(), 0, null, type.family(), type.wearLitres(), type.actions(), null, type.school(), type.trait(), type.traitParams()));
-        }
-        List<ModularHeads> out = new ArrayList<>();
-        for (String role : strikers) {
-            Part p = design.part(role);
-            if (p != null)
-                ModularHeads.of(ModularHeads.kindOf(p, type.roles().get(role))).ifPresent(h -> out.add(ModularFaces.spent(p)
-                        ? new ModularHeads(List.of(), h.strike(), h.cells(), h.shaping(), h.combat(), h.wearLitres(), List.of(), h.role(), h.school(), h.trait(), h.traitParams()) : h));
-        }
-        return out;
-    }
-
-    /** A figure of head {@code index}: the second head's has a figure of its own. */
+    /** A figure of head {@code index}: the second and third heads have figures of their own. */
     private static float headFigure(ModularFigures f, int index, Fig fig) {
         if (index == 0)
             return f.get(fig);
@@ -594,10 +576,7 @@ public final class ModularStacks {
      */
     public static float volumeMb(ItemStack stack) {
         ModularFigures f = figures(stack);
-        ModularDesign d = design(stack);
-        ModularType type = d == null ? null : ModularTypes.known(d.type());
-        Part wear = type == null ? null : d.part(type.wearRole());
-        Material m = wear == null ? null : MaterialTable.get().materials().get(wear.material());
+        Material m = wearMaterial(stack);
         return f == null || m == null || m.density().muPerMb() <= 0f ? 0f : f.get(Fig.MASS) / m.density().muPerMb();
     }
 
@@ -647,23 +626,23 @@ public final class ModularStacks {
      * {@link ModularTuning#HOT_DIP_DISSOLVE_WORK} a dip until it is scrap. Returns what is left to hand back, rebaked.
      */
     public static ItemStack overrun(ItemStack piece, float over) {
-        ModularDesign d = design(piece);
-        ModularType type = d == null ? null : ModularTypes.known(d.type());
-        Part wear = type == null ? null : d.part(type.wearRole());
+        GearBuild b = build(piece);
+        GearType type = b == null ? null : GearData.get().types().get(b.type());
+        GearBuild.Fill wear = type == null ? null : b.fill(type.wearing());
         if (wear == null || over <= 0f)
             return piece;
         int flaw = Math.max(wear.flaw(), Math.min(ForgeRhythm.MAX_FLAW, (int) Math.ceil(over / ModularTuning.HOT_DIP_FLAW_PER_QU)));
-        float work = wear.measures().work();
+        float work = wear.work();
         if (over > ModularTuning.HOT_DIP_DISSOLVE_ABOVE_QU)
             work += ModularTuning.HOT_DIP_DISSOLVE_WORK;
         if (work >= ModularTuning.HOT_DIP_SCRAP_WORK) {
-            Material m = MaterialTable.get().materials().get(wear.material());
+            Material m = MaterialTable.get().materials().get(GearBake.main(wear, GearData.get()));
             return new ItemStack(io.github.soundgoodizerfan.feedback.process.Failure.item(
                     m == null ? Material.Kind.METAL : m.kind().orElse(Material.Kind.METAL)));
         }
-        Measures measured = wear.measures().withWork(work);
-        piece.set(FModular.DESIGN.get(), d.withPart(new Part(wear.role(), wear.material(), wear.form(), wear.count(),
-                wear.kind(), wear.variant(), flaw, measured)));
+        List<GearBuild.Fill> worn = new ArrayList<>(b.sockets().get(type.wearing()));
+        worn.set(0, wear.withFlaw(flaw).withWork(work));
+        piece.set(FModular.BUILD.get(), b.with(type.wearing(), worn));
         rebake(piece);
         return piece;
     }
@@ -690,20 +669,19 @@ public final class ModularStacks {
      */
     public static int misuse(ItemStack stack, Level level, BlockState state, net.minecraft.core.BlockPos pos) {
         ModularFigures f = figures(stack);
-        ModularDesign d = design(stack);
-        if (f == null || d == null)
+        GearBuild b = build(stack);
+        if (f == null || b == null)
             return 0;
-        ModularType type = ModularTypes.known(d.type());
         int extra = 0;
         float hardness = state.getDestroySpeed(level, pos);
-        List<ModularHeads> heads = type == null ? List.of() : heads(d, type);
+        List<GearHead> heads = GearHead.of(b, GearData.known());
         int index = 0;
         for (int i = 0; i < heads.size(); i++)
             if (heads.get(i).digs(state)) {
                 index = i;
                 break;
             }
-        float clean = cleanHardness(headFigure(f, index, Fig.EDGE_TOUGHNESS), d.edge());
+        float clean = cleanHardness(headFigure(f, index, Fig.EDGE_TOUGHNESS), b.edge());
         if (hardness > clean)
             extra += Math.min(ModularTuning.CHIP_MAX, (int) (hardness / clean));
         if (f.get(Fig.JOINT) > 1 && level.random.nextFloat() < f.get(Fig.JOINT) - 1)
@@ -743,8 +721,8 @@ public final class ModularStacks {
 
     /** Whether the stack has an edge to grind: a melee head or a blade. */
     public static boolean edged(ItemStack stack) {
-        ModularDesign d = design(stack);
-        ModularType type = d == null ? null : ModularTypes.known(d.type());
+        GearBuild b = build(stack);
+        GearType type = b == null ? null : GearData.known().types().get(b.type());
         return type != null && type.edged();
     }
 
@@ -756,11 +734,11 @@ public final class ModularStacks {
     public static Edge grind(ItemStack stack, LivingEntity grinder) {
         if (!edged(stack))
             return null;
-        ModularDesign d = design(stack).withEdge(design(stack).edge().step(1));
-        if (!assemble(stack, d, MaterialTable.get().materials(), ModularTypes.get().types()))
+        GearBuild b = build(stack).withEdge(build(stack).edge().step(1));
+        if (!assemble(stack, b, MaterialTable.get().materials()))
             return null;
         stack.hurtAndBreak(cap(stack, ModularTuning.GRIND_COST), grinder, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
-        return d.edge();
+        return b.edge();
     }
 
     /** A bow's or crossbow's launch speed, scaled by what its limbs and string make of it. */
@@ -785,75 +763,73 @@ public final class ModularStacks {
 
     /** "Iron Pickaxe": the main part's material and the type, as vanilla named its own. */
     public static Component name(ItemStack stack, Component typeName) {
-        ModularDesign d = design(stack);
-        if (d == null)
+        GearBuild b = build(stack);
+        if (b == null)
             return typeName;
-        ModularType type = ModularTypes.known(d.type());
-        if (type != null && type.family() == ModularType.Family.HAFTED)
-            return haftedName(d, type, typeName);
-        Part main = d.part(type != null ? type.primary() : d.parts().get(0).role());
+        GearData data = GearData.known();
+        GearType type = data.types().get(b.type());
+        if (type == null)
+            return typeName;
+        if (!type.heads().isEmpty())
+            return headedName(b, type, data, typeName);
+        GearBuild.Fill main = b.fill(type.primary());
         if (main == null)
             return typeName;
-        if (type != null && BuildNames.names(type)) {
-            Optional<Component> built = BuildNames.of(d, type, typeName);
+        if (BuildNames.names(type)) {
+            Optional<Component> built = BuildNames.of(b, type, typeName);
             if (built.isPresent())
                 return built.get();
         }
-        if (!main.variant().isEmpty() && type != null && type.strikers().isEmpty())
+        GearPart part = data.parts().get(main.part());
+        if (part != null && !main.variant().isEmpty() && !part.variants().isEmpty() && !main.variant().equals(part.variants().get(0).name()))
             typeName = Component.translatable("modular.feedback.archetype." + main.variant());
-        Component material = Component.translatable("material." + main.material().getNamespace() + "." + main.material().getPath());
-        if (type != null && !type.strikers().isEmpty())
-            typeName = twinName(d, type, typeName);
-        for (Part p : d.parts()) {
-            ModularType.Role r = type == null ? null : type.roles().get(p.role());
-            if (r != null && r.set())
-                return Component.translatable("item.feedback.modular_name." + r.name(),
-                        Component.translatable("material." + p.material().getNamespace() + "." + p.material().getPath()), material, typeName);
-        }
-        return Component.translatable("item.feedback.modular_name", material, typeName);
+        return materialName(b, type, data, GearBake.main(main, data), typeName);
     }
 
-    /**
-     * A hafted tool is named by what it does (spec 3): the player's own name is the blueprint's, else a designation whose rule holds of the front
-     * face (a hatchet, a claymore), else its material and the front face's noun; two or more faces are named by the pair ({@link #twinName}).
-     */
-    public static Component haftedName(ModularDesign d, ModularType base, Component typeName) {
-        List<Part> faces = ModularFaces.faces(d);
-        if (faces.isEmpty())
-            return typeName;
-        ModularType type = ModularFaces.view(base, d);
-        Part front = faces.get(0);
-        Component noun = Component.translatable("modular.feedback.head." + ModularHeads.kindOf(front, base.roles().get(front.role())));
-        if (faces.size() == 1) {
-            Optional<Component> built = BuildNames.of(d, type, noun);
-            if (built.isPresent())
-                return built.get();
-        } else
-            noun = twinName(d, type, noun);
-        Component material = Component.translatable("material." + front.material().getNamespace() + "." + front.material().getPath());
-        for (Part p : d.parts()) {
-            ModularType.Role r = type.roles().get(p.role());
-            if (r != null && r.set())
-                return Component.translatable("item.feedback.modular_name." + r.name(),
-                        Component.translatable("material." + p.material().getNamespace() + "." + p.material().getPath()), material, noun);
+    /** "Iron Sword", or with a set piece "Iron Sword with a Steel Tip". */
+    private static Component materialName(GearBuild b, GearType type, GearData data, ResourceLocation main, Component noun) {
+        Component material = main == null ? Component.empty() : Component.translatable("material." + main.getNamespace() + "." + main.getPath());
+        for (Map.Entry<String, GearType.Socket> e : type.sockets().entrySet()) {
+            GearBuild.Fill f = b.fill(e.getKey());
+            if (f != null && GearBake.carry(e.getValue().carry()).has("set")) {
+                ResourceLocation m = GearBake.main(f, data);
+                return Component.translatable("item.feedback.modular_name." + e.getKey(),
+                        Component.translatable("material." + m.getNamespace() + "." + m.getPath()), material, noun);
+            }
         }
         return Component.translatable("item.feedback.modular_name", material, noun);
     }
 
+    /**
+     * A tool with heads is named by what it does (spec 3): the player's own name is the blueprint's, else a designation whose rule holds of the front
+     * head (a hatchet, a claymore), else its material and the front head's noun; two or more heads are named by the pair ({@link #twinName}).
+     */
+    public static Component headedName(GearBuild b, GearType type, GearData data, Component typeName) {
+        List<GearHead> heads = GearHead.of(b, data);
+        if (heads.isEmpty())
+            return typeName;
+        GearBuild.Fill front = b.fill(heads.get(0).socket());
+        Component noun = Component.translatable("modular.feedback.head." + heads.get(0).kind());
+        if (heads.size() == 1) {
+            Optional<Component> built = BuildNames.of(b, type, noun);
+            if (built.isPresent())
+                return built.get();
+        } else
+            noun = twinName(heads, type, noun);
+        return materialName(b, type, data, GearBake.main(front, data), noun);
+    }
+
     /** A twin-headed tool by its pair of heads: the pair's own name if the type gives one (a mattock), else "Pick-Axe". */
-    private static Component twinName(ModularDesign d, ModularType type, Component fallback) {
-        List<String> kinds = new ArrayList<>();
-        for (String role : type.strikers()) {
-            Part p = d.part(role);
-            if (p != null)
-                kinds.add(ModularHeads.kindOf(p, type.roles().get(role)));
-        }
+    private static Component twinName(List<GearHead> heads, GearType type, Component fallback) {
+        List<String> kinds = heads.stream().map(GearHead::kind).toList();
         if (kinds.size() < 2)
             return fallback;
         List<String> sorted = kinds.stream().sorted().toList();
-        String named = type.combos().get(sorted.get(0) + "+" + sorted.get(1));
-        if (named != null)
-            return Component.translatable("modular.feedback.combo." + named);
+        com.google.gson.JsonObject names = type.carried().has("names") ? type.carried().getAsJsonObject("names") : new com.google.gson.JsonObject();
+        com.google.gson.JsonObject combos = names.has("combos") ? names.getAsJsonObject("combos") : new com.google.gson.JsonObject();
+        String key = sorted.get(0) + "+" + sorted.get(1);
+        if (combos.has(key))
+            return Component.translatable("modular.feedback.combo." + combos.get(key).getAsString());
         return Component.translatable("modular.feedback.combo.pair",
                 Component.translatable("modular.feedback.head." + kinds.get(0)),
                 Component.translatable("modular.feedback.head." + kinds.get(1)));

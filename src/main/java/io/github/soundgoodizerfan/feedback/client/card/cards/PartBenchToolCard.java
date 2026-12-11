@@ -8,10 +8,7 @@ import io.github.soundgoodizerfan.feedback.client.card.CardText;
 import io.github.soundgoodizerfan.feedback.client.card.CardView;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import java.util.ArrayList;
@@ -26,6 +23,11 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.registry.FModular;
 /**
  * The Tool Table's tool card: one per modular type. A role is a slot cycling through everything that fits it (a part of every material
  * for a shaped role, every item of a form it takes for stock) with its name and, under the name, a chip: the count ({@code x1-5}) or
@@ -34,7 +36,7 @@ import net.minecraft.world.item.ItemStack;
  * (the wheel scrolls it). The table has six slots and the roles may sit in any of them, which the table chip says on hover; the cell chip
  * says what plating gives. The build patterns of a type collapse into this one card: a role present in only some patterns is optional here.
  * <p>
- * Built from the client's copy of the {@link ModularType}s and the material table, so a pack's own
+ * Built from the client's copy of the {@link GearType}s and the material table, so a pack's own
  * type or material shows with no edit, and no item is named (philosophy 12).
  *
  * @param scroll the list's first visible line, held in a cell so the viewer can move it.
@@ -50,44 +52,23 @@ public record PartBenchToolCard(ResourceLocation type, int[] scroll) implements 
     private static final int TITLE_COLOUR = 0xFF3F3F3F, VALUE_COLOUR = 0xFF262626;
 
     /** One role as the card shows it: its least and most count over the patterns, and whether the type may go without it. */
-    private record Row(String name, ModularType.Role role, int low, int high, boolean optional) {
+    private record Row(String name, GearType.Socket role, int low, int high, boolean optional) {
     }
 
     private record Plan(List<Row> slots, List<Row> list) {
     }
 
-    private static List<Row> rows(ModularType type) {
-        Map<String, int[]> seen = new LinkedHashMap<>();
-        var bases = type.baseForms();
-        for (String r : type.order()) {
-            int lo = Integer.MAX_VALUE, hi = 0;
-            boolean absent = false;
-            for (var base : bases) {
-                Integer n = base.get(r);
-                if (n == null)
-                    absent = true;
-                else {
-                    lo = Math.min(lo, n);
-                    hi = Math.max(hi, n);
-                }
-            }
-            if (type.ranged(r)) {
-                lo = Math.max(1, type.ranges().get(r).get(0));
-                hi = type.ranges().get(r).get(1);
-                if (hi > 0)
-                    seen.put(r, new int[] {lo, hi, absent ? 1 : 0});
-            } else if (hi > 0)
-                seen.put(r, new int[] {lo, hi, absent ? 1 : 0});
-            else if (type.optionals().contains(r))
-                seen.put(r, new int[] {1, Math.max(1, type.roles().get(r).bulk()), 1});
-        }
+    private static List<Row> rows(GearType type) {
         List<Row> out = new ArrayList<>();
-        seen.forEach((r, v) -> out.add(new Row(r, type.roles().get(r), v[0], v[1], v[2] == 1 || type.optionals().contains(r))));
+        type.sockets().forEach((name, socket) -> {
+            if (socket.max() > 0)
+                out.add(new Row(name, socket, Math.max(1, socket.min()), socket.max(), socket.optional()));
+        });
         return out;
     }
 
     /** Which roles take a slot and which are named in the list. */
-    private static Plan plan(ModularType type) {
+    private static Plan plan(GearType type) {
         List<Row> required = new ArrayList<>(), optional = new ArrayList<>(), slots = new ArrayList<>(), list = new ArrayList<>();
         for (Row r : rows(type))
             (r.optional() ? optional : required).add(r);
@@ -104,20 +85,28 @@ public record PartBenchToolCard(ResourceLocation type, int[] scroll) implements 
      * What fits a role, from the shared model: the standard part of every material for a shaped
      * role (every kind of head for a twin's), {@code count} items of each fitting stock for a raw one.
      */
-    public static List<ItemStack> stacks(ModularType.Role role, int count, Map<ResourceLocation, Material> materials) {
+    public static List<ItemStack> stacks(GearType type, String socket, int count, Map<ResourceLocation, Material> materials) {
         List<ItemStack> out = new ArrayList<>();
-        if (ToolDesigns.shaped(role)) {
-            for (PartBenchShaping.Option o : ToolDesigns.shapes(role, ModularTypes.known()))
-                if (o.variant().name().isEmpty())
-                    for (Material.Located l : ToolDesigns.materials(role, o, materials)) {
-                        ItemStack part = new ItemStack(BuiltInRegistries.ITEM.get(o.shaping().item()));
-                        part.set(FDataComponents.MADE_OF.get(), new MadeOf(l.id(), l.form(), o.cells()));
-                        out.add(part);
-                    }
-            return out;
+        GearData data = GearData.known();
+        String word = type.sockets().get(socket).wants().word();
+        for (var e : data.parts().entrySet()) {
+            GearPart part = e.getValue();
+            if (part.item().isEmpty() || !part.answers().contains(word) || part.materials().isEmpty())
+                continue;
+            ResourceLocation item = ResourceLocation.tryParse(part.item());
+            if (item == null || !BuiltInRegistries.ITEM.containsKey(item))
+                continue;
+            String variant = part.variants().isEmpty() ? "" : part.variants().getFirst().name();
+            String first = part.materials().keySet().iterator().next();
+            for (Material.Located l : ToolDesigns.materials(type, socket, data, materials)) {
+                ItemStack stack = new ItemStack(BuiltInRegistries.ITEM.get(item));
+                stack.set(FModular.FILL.get(), new GearBuild.Fill(e.getKey(), variant, Map.of(first, l.id()), l.form(), 1, Map.of(), 1f, 0));
+                out.add(stack);
+            }
         }
-        for (Material.Located l : ToolDesigns.materials(role, null, materials))
-            l.material().stockStack(l.id(), l.form(), count).ifPresent(out::add);
+        if (out.isEmpty())
+            for (Material.Located l : ToolDesigns.materials(type, socket, data, materials))
+                l.material().stockStack(l.id(), l.form(), count).ifPresent(out::add);
         return out;
     }
 
@@ -132,7 +121,7 @@ public record PartBenchToolCard(ResourceLocation type, int[] scroll) implements 
     /** The slot rows (and the two chips beside them), then the list's lines when there is one. */
     @Override
     public int contentHeight() {
-        ModularType type = ModularTypes.known(this.type);
+        GearType type = GearData.known().any(this.type);
         if (type == null)
             return HEIGHT_PX;
         Plan plan = plan(type);
@@ -168,7 +157,7 @@ public record PartBenchToolCard(ResourceLocation type, int[] scroll) implements 
     @Override
     public List<CardSlot> slots() {
         CardLayout builder = new CardLayout();
-        ModularType type = ModularTypes.known(this.type);
+        GearType type = GearData.known().any(this.type);
         if (type == null)
             return builder.slots();
         Map<ResourceLocation, Material> materials = ClientMaterials.get();
@@ -176,8 +165,8 @@ public record PartBenchToolCard(ResourceLocation type, int[] scroll) implements 
         for (int i = 0; i < rows.size(); i++) {
             Row r = rows.get(i);
             builder.addInputSlot(colX(i), rowY(i)).setStandardSlotBackground()
-                    .addItemStacks(stacks(r.role(), r.high(), materials))
-                    .addTooltip(Component.translatable("modular.feedback.role." + r.role().name()).withStyle(net.minecraft.ChatFormatting.GOLD))
+                    .addItemStacks(stacks(type, r.name(), r.high(), materials))
+                    .addTooltip(Component.translatable("modular.feedback.role." + r.name()).withStyle(net.minecraft.ChatFormatting.GOLD))
                     .addTooltip(Component.translatable("feedback.jei.tool_table_tool.fits").withStyle(net.minecraft.ChatFormatting.GRAY));
         }
         var output = builder.addOutputSlot(WIDTH - 18, 1).setStandardSlotBackground()
@@ -185,20 +174,20 @@ public record PartBenchToolCard(ResourceLocation type, int[] scroll) implements 
         if (io.github.soundgoodizerfan.feedback.vehicle.micro.FineHosts.hostableType(this.type)) {
             String fine = io.github.soundgoodizerfan.feedback.vehicle.micro.FineHosts.fineCounts(rows(type).stream()
                     .collect(java.util.stream.Collectors.toMap(Row::name, Row::high, (a, b) -> a, LinkedHashMap::new))).entrySet().stream()
-                    .map(r -> Component.translatable("modular.feedback.role." + type.roles().get(r.getKey()).name()).getString()
-                            + (r.getValue() > 1 && !ToolDesigns.shaped(type.roles().get(r.getKey())) ? " x" + r.getValue() : ""))
+                    .map(r -> Component.translatable("modular.feedback.role." + r.getKey()).getString()
+                            + (r.getValue() > 1 && type.sockets().get(r.getKey()).wants().word().isEmpty() ? " x" + r.getValue() : ""))
                     .collect(java.util.stream.Collectors.joining(", "));
             output.addTooltip(Component.translatable("feedback.jei.tool_table_tool.fine", fine).withStyle(net.minecraft.ChatFormatting.GRAY));
         }
         return builder.slots();
     }
 
-    private static String count(ModularType type, Row r) {
-        return r.high() > 1 && (!ToolDesigns.shaped(r.role()) || type.ranged(r.name()))
+    private static String count(GearType type, Row r) {
+        return r.high() > 1 && (r.role().max() > r.role().min() || r.role().wants().word().isEmpty())
                 ? "x" + (r.low() == r.high() ? String.valueOf(r.high()) : r.low() + "-" + r.high()) : "";
     }
 
-    private static CardChip mark(ModularType type, Row r, int x, int y, String text) {
+    private static CardChip mark(GearType type, Row r, int x, int y, String text) {
         return r.optional()
                 ? CardChip.prefix(CardChip.Glyph.OPTIONAL, x, y, text, "", List.of(Component.translatable("feedback.jei.tool_table_tool.optional_chip")), List.of())
                 : CardChip.prefix(CardChip.Glyph.WEIGHT, x, y, text, "", List.of(Component.translatable("feedback.jei.tool_table_tool.count_chip")), List.of());
@@ -208,7 +197,7 @@ public record PartBenchToolCard(ResourceLocation type, int[] scroll) implements 
         return Math.max(0, Math.min(scroll[0], plan.list().size() - LIST_LINES));
     }
 
-    private List<CardChip> chips(ModularType type, Plan plan) {
+    private List<CardChip> chips(GearType type, Plan plan) {
         List<CardChip> out = new ArrayList<>();
         for (int i = 0; i < plan.slots().size(); i++) {
             Row r = plan.slots().get(i);
@@ -221,10 +210,10 @@ public record PartBenchToolCard(ResourceLocation type, int[] scroll) implements 
             Row r = plan.list().get(i);
             String count = count(type, r);
             out.add(mark(type, r, 1, listY(plan) + (i - first) * LINE,
-                    Component.translatable("modular.feedback.role." + r.role().name()).getString() + (count.isEmpty() ? "" : " " + count)));
+                    Component.translatable("modular.feedback.role." + r.name()).getString() + (count.isEmpty() ? "" : " " + count)));
         }
         int cx = WIDTH - 14;
-        boolean dish = type.family() == ModularType.Family.DISH;
+        boolean dish = GearData.known().dishes().containsKey(this.type);
         out.add(CardChip.icon(CardChip.Glyph.TABLE, cx, 22, List.of(Component.translatable(dish ? "feedback.jei.tool_table_tool.dish" : "feedback.jei.tool_table_tool.slots"))));
         if (!dish)
             out.add(CardChip.icon(CardChip.Glyph.CELL, cx, 34, List.of(Component.translatable("feedback.jei.modular.coat"))));
@@ -233,13 +222,13 @@ public record PartBenchToolCard(ResourceLocation type, int[] scroll) implements 
 
     @Override
     public int[] scrollArea() {
-        ModularType type = ModularTypes.known(this.type);
+        GearType type = GearData.known().any(this.type);
         return type == null || plan(type).list().size() <= LIST_LINES ? null : new int[] {0, listY(plan(type)), WIDTH, LIST_LINES * LINE};
     }
 
     @Override
     public boolean scrolled(int direction) {
-        ModularType type = ModularTypes.known(this.type);
+        GearType type = GearData.known().any(this.type);
         if (type == null)
             return false;
         scroll[0] = Math.max(0, Math.min(plan(type).list().size() - LIST_LINES, scroll[0] + direction));
@@ -248,13 +237,13 @@ public record PartBenchToolCard(ResourceLocation type, int[] scroll) implements 
 
     @Override
     public List<Component> tooltipAt(int mouseX, int mouseY) {
-        ModularType type = ModularTypes.known(this.type);
+        GearType type = GearData.known().any(this.type);
         return type == null ? List.of() : CardChip.hover(chips(type, plan(type)), mouseX, mouseY);
     }
 
     @Override
     public void draw(GuiGraphics graphics, int mouseX, int mouseY) {
-        ModularType type = ModularTypes.known(this.type);
+        GearType type = GearData.known().any(this.type);
         if (type == null)
             return;
         Font font = Minecraft.getInstance().font;
@@ -265,7 +254,7 @@ public record PartBenchToolCard(ResourceLocation type, int[] scroll) implements 
         for (int i = 0; i < plan.slots().size(); i++) {
             Row r = plan.slots().get(i);
             int x = colX(i), y = rowY(i);
-            CardText.title(graphics, font, Component.translatable("modular.feedback.role." + r.role().name()).getString(), x + 20, y + 1, TEXT_W, VALUE_COLOUR);
+            CardText.title(graphics, font, Component.translatable("modular.feedback.role." + r.name()).getString(), x + 20, y + 1, TEXT_W, VALUE_COLOUR);
         }
         if (!plan.list().isEmpty()) {
             int listY = listY(plan);

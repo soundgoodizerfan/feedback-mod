@@ -1,0 +1,35 @@
+{
+  "answers": [
+    "caster_tank",
+    "housing"
+  ],
+  "item": "feedback:caster_tank",
+  "cells": 4,
+  "litres": 0.3,
+  "materials": {
+    "main": {
+      "takes": [
+        "plate"
+      ],
+      "needs": [
+        "load_bearing"
+      ]
+    }
+  },
+  "axes": {
+    "wall": {
+      "min": 1,
+      "max": 8,
+      "unit": "mm",
+      "default": 3,
+      "step": 1
+    },
+    "length": {
+      "min": 10,
+      "max": 40,
+      "unit": "cm",
+      "default": 20,
+      "step": 5
+    }
+  }
+}

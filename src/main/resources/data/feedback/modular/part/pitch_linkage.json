@@ -1,0 +1,23 @@
+{
+  "answers": [
+    "pitch_linkage"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "rod"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "rod"
+    ],
+    "count": 1
+  },
+  "litres": 0.03
+}

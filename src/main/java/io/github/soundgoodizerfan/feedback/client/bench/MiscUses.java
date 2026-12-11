@@ -12,24 +12,21 @@ import io.github.soundgoodizerfan.feedback.modular.bake.ModularBake;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning;
-import io.github.soundgoodizerfan.feedback.modular.prep.DishBake;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularMeasures;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
-import io.github.soundgoodizerfan.feedback.process.Compound;
-import io.github.soundgoodizerfan.feedback.process.CompoundTable;
-import io.github.soundgoodizerfan.feedback.process.FoodPerk;
 import io.github.soundgoodizerfan.feedback.process.Material;
-import io.github.soundgoodizerfan.feedback.process.ProcessTuning;
 import io.github.soundgoodizerfan.feedback.robot.RobotSpec;
 import io.github.soundgoodizerfan.feedback.suit.Ability;
 import io.github.soundgoodizerfan.feedback.suit.SuitModules;
 
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearAxis;
 
 /**
  * The Blueprint Table's numbers for the misc modular types: a suit module (what each attachment buys, what the module costs, what the wheel
@@ -43,21 +40,21 @@ final class MiscUses {
     private MiscUses() {
     }
 
-    static List<BenchUses.Use> of(ModularDesign d, ModularType t) {
+    static List<BenchUses.Use> of(GearBuild d, GearType t) {
         Map<ResourceLocation, Material> mats = ClientMaterials.get();
         List<BenchUses.Use> out = new ArrayList<>(shaped(d, t));
         out.addAll(family(d, t, mats));
         return out;
     }
 
-    private static List<BenchUses.Use> family(ModularDesign d, ModularType t, Map<ResourceLocation, Material> mats) {
-        return switch (t.family()) {
-            case SUIT_MODULE -> suit(d, t, mats);
-            case ROBOT -> robot(d, t, mats);
-            case RESPIRATOR -> respirator(d, t, mats);
-            case BACKPACK -> pack(d, t, mats);
-            case BED -> bed(d, t, mats);
-            case DISH -> dish(d, t, mats);
+    private static List<BenchUses.Use> family(GearBuild d, GearType t, Map<ResourceLocation, Material> mats) {
+        return switch (t.behaviour()) {
+            case GearType.DISH -> dish(d, t, mats);
+            case "held_module" -> suit(d, t, mats);
+            case "robot" -> robot(d, t, mats);
+            case "respirator" -> respirator(d, t, mats);
+            case "backpack" -> pack(d, t, mats);
+            case "bed" -> bed(d, t, mats);
             default -> List.of();
         };
     }
@@ -65,42 +62,41 @@ final class MiscUses {
     // --- what a part's shape alone decides ---------------------------------------------------------------------
 
     /** The numbers and words a shape gives that no figure carries: a note block's voices, a slotted blade's drain. */
-    private static List<BenchUses.Use> shaped(ModularDesign d, ModularType t) {
+    private static List<BenchUses.Use> shaped(GearBuild d, GearType t) {
         List<BenchUses.Use> out = new ArrayList<>();
         MutableComponent voices = null;
         float rank = 0;
-        for (ModularDesign.Part p : d.parts()) {
-            ModularType.Role r = t.roles().get(p.role());
-            if (r == null || r.part().isEmpty())
-                continue;
-            if (r.name().endsWith("noisemaker")) {
-                String voice = p.variant().isEmpty() ? r.part().get().base() : p.variant();
-                Component name = Component.translatable("modular.feedback.variant." + voice);
-                voices = voices == null ? name.copy() : voices.append(", ").append(name);
-                rank = rank * 31 + r.paramOf(p, "instrument", 0f) + 1;
+        GearData data = GearData.known();
+        for (var socket : d.sockets().entrySet())
+            for (GearBuild.Fill p : socket.getValue()) {
+                if (socket.getKey().endsWith("noisemaker")) {
+                    // shortcut: the base shape's name is the part's id when the fill names no variant, until parts name their base.
+                    String voice = p.variant().isEmpty() ? p.part().getPath() : p.variant();
+                    Component name = Component.translatable("modular.feedback.variant." + voice);
+                    voices = voices == null ? name.copy() : voices.append(", ").append(name);
+                    rank = rank * 31 + GearBake.View.of(p, data).param("instrument", 0f) + 1;
+                }
             }
-        }
         // a shape whose whole effect is what it is: say it
         word(d, t, "charge_casing", "charge.shaped", out);
         word(d, t, "machine_winding", "machine.winding", out);
-        if (t.family() == ModularType.Family.ELECTRIC_GUN)
+        if (t.behaviour().equals("ranged") && t.sockets().containsKey("seat"))
             word(d, t, "sight", "egun.sight", out);
         if (voices != null)
             out.add(line("noise.voice", rank, key("noise.voice", voices), List.of()));
-        ModularDesign.Part blade = d.part("B");
-        if (blade != null && blade.kind().equals("spatula_blade")) {
-            float drain = t.roles().get("B").paramOf(blade, "drain", 0f);
+        GearBuild.Fill blade = d.fills().stream().filter(p -> p.part().getPath().equals("spatula_blade")).findFirst().orElse(null);
+        if (blade != null) {
+            float drain = GearBake.View.of(blade, data).param("drain", 0f);
             out.add(line("spatula.drain", drain, key("spatula.drain", pct(drain)), List.of()));
         }
         return out;
     }
 
-    private static void word(ModularDesign d, ModularType t, String kind, String id, List<BenchUses.Use> out) {
-        for (ModularDesign.Part p : d.parts()) {
-            ModularType.Role r = t.roles().get(p.role());
-            if (r == null || r.part().isEmpty() || !p.kind().equals(kind))
+    private static void word(GearBuild d, GearType t, String kind, String id, List<BenchUses.Use> out) {
+        for (GearBuild.Fill p : d.fills()) {
+            if (!p.part().getPath().equals(kind))
                 continue;
-            String shape = p.variant().isEmpty() ? r.part().get().base() : p.variant();
+            String shape = p.variant();
             Component name = shape.isEmpty() ? tip("shape.plain") : Component.translatable("modular.feedback.variant." + shape);
             out.add(line(id, shape.hashCode(), key(id, name), List.of()));
             return;
@@ -140,19 +136,13 @@ final class MiscUses {
     }
 
     /** The figures of {@code d} as a drawing: the table draws no components, so a held part reads at the middling grade the prediction does. */
-    private static Optional<ModularFigures> bake(ModularDesign d, ModularType t, Map<ResourceLocation, Material> mats) {
-        boolean was = ModularBake.drawing();
-        ModularBake.drawing(true);
-        try {
-            return ModularBake.bake(d, t, mats, 0);
-        } finally {
-            ModularBake.drawing(was);
-        }
+    private static Optional<ModularFigures> bake(GearBuild d, GearType t, Map<ResourceLocation, Material> mats) {
+        return BenchUses.bake(d, GearData.known(), mats, true);
     }
 
     // --- suit module --------------------------------------------------------------------------------------------
 
-    private static List<BenchUses.Use> suit(ModularDesign d, ModularType t, Map<ResourceLocation, Material> mats) {
+    private static List<BenchUses.Use> suit(GearBuild d, GearType t, Map<ResourceLocation, Material> mats) {
         Optional<ModularFigures> baked = bake(d, t, mats);
         if (baked.isEmpty())
             return List.of();
@@ -166,7 +156,7 @@ final class MiscUses {
                 continue;
             float p = f.get(Fig.pow(i)), a = f.get(Fig.arg(i));
             draw += SuitModules.draw(id, p);
-            out.add(attachment("suit." + name, id, p, a, t));
+            out.add(attachment("suit." + name, id, p, a, d));
         }
         float mass = f.get(Fig.MASS);
         out.add(line("suit.cost", draw, key("suit.cost", n(draw), n(mass)), List.of(tip("suit.cost.tip"))));
@@ -174,7 +164,7 @@ final class MiscUses {
     }
 
     /** One mechanism: its strength and the headline it buys at its tuned share {@code a}; what it draws on hover. What it does on each piece is the armour's. */
-    private static BenchUses.Use attachment(String uid, int id, float p, float a, ModularType t) {
+    private static BenchUses.Use attachment(String uid, int id, float p, float a, GearBuild d) {
         String strength = pct(p);
         Object headline = switch (id) {
             case SuitModules.OPTIC -> n(SuitModules.reach(p, a));
@@ -183,7 +173,7 @@ final class MiscUses {
             case SuitModules.COIL -> n(SuitModules.magnetRadius(p, a));
             case SuitModules.HEATPUMP -> n(SuitModules.flow(p, a));
             case SuitModules.DISPENSER -> {
-                ModularType.Axis dose = t.roles().values().stream().map(r -> r.axes().get("dose")).filter(java.util.Objects::nonNull).findFirst().orElse(null);
+                GearAxis dose = d.fills().stream().map(x -> GearBake.View.of(x, GearData.known()).axes().get("dose")).filter(java.util.Objects::nonNull).findFirst().orElse(null);
                 yield Math.round(dose == null ? 0f : dose.min() + a * (dose.max() - dose.min()));
             }
             default -> pct(a);
@@ -193,7 +183,7 @@ final class MiscUses {
 
     // --- robot --------------------------------------------------------------------------------------------------
 
-    private static List<BenchUses.Use> robot(ModularDesign d, ModularType t, Map<ResourceLocation, Material> mats) {
+    private static List<BenchUses.Use> robot(GearBuild d, GearType t, Map<ResourceLocation, Material> mats) {
         Optional<ModularFigures> baked = bake(d, t, mats);
         if (baked.isEmpty())
             return List.of();
@@ -224,7 +214,7 @@ final class MiscUses {
 
     // --- respirator -----------------------------------------------------------------------------------------------
 
-    private static List<BenchUses.Use> respirator(ModularDesign d, ModularType t, Map<ResourceLocation, Material> mats) {
+    private static List<BenchUses.Use> respirator(GearBuild d, GearType t, Map<ResourceLocation, Material> mats) {
         Optional<ModularFigures> baked = bake(d, t, mats);
         if (baked.isEmpty())
             return List.of();
@@ -243,7 +233,7 @@ final class MiscUses {
 
     // --- backpack ---------------------------------------------------------------------------------------------------
 
-    private static List<BenchUses.Use> pack(ModularDesign d, ModularType t, Map<ResourceLocation, Material> mats) {
+    private static List<BenchUses.Use> pack(GearBuild d, GearType t, Map<ResourceLocation, Material> mats) {
         Optional<ModularFigures> baked = bake(d, t, mats);
         if (baked.isEmpty())
             return List.of();
@@ -261,7 +251,7 @@ final class MiscUses {
 
     // --- bed ----------------------------------------------------------------------------------------------------------
 
-    private static List<BenchUses.Use> bed(ModularDesign d, ModularType t, Map<ResourceLocation, Material> mats) {
+    private static List<BenchUses.Use> bed(GearBuild d, GearType t, Map<ResourceLocation, Material> mats) {
         Optional<ModularFigures> baked = bake(d, t, mats);
         if (baked.isEmpty())
             return List.of();
@@ -277,32 +267,32 @@ final class MiscUses {
 
     // --- dish -----------------------------------------------------------------------------------------------------------
 
-    private static List<BenchUses.Use> dish(ModularDesign d, ModularType t, Map<ResourceLocation, Material> mats) {
+    private static List<BenchUses.Use> dish(GearBuild d, GearType t, Map<ResourceLocation, Material> mats) {
         boolean was = ModularBake.drawing();
         ModularBake.drawing(true);
-        Optional<DishBake.Dish> baked;
+        Optional<io.github.soundgoodizerfan.feedback.modular.prep.DishBake.Dish> baked;
         try {
-            baked = DishBake.of(d, t, mats);
+            baked = io.github.soundgoodizerfan.feedback.modular.prep.DishBake.of(d, GearData.known(), mats);
         } finally {
             ModularBake.drawing(was);
         }
         if (baked.isEmpty())
             return List.of();
-        DishBake.Dish dish = baked.get();
+        io.github.soundgoodizerfan.feedback.modular.prep.DishBake.Dish dish = baked.get();
         List<BenchUses.Use> out = new ArrayList<>();
         // each effect a compound gives, as BuffEvents doses it: how long, after how long (fat and fibre slow the absorbing)
         float absorb = dish.fat() + dish.fibre();
         for (Map.Entry<String, Float> e : new java.util.TreeMap<>(dish.compounds()).entrySet()) {
-            if (e.getValue() < ProcessTuning.FOOD_BUFF_MIN_STRENGTH || e.getKey().startsWith(FoodPerk.PREFIX))
+            if (e.getValue() < io.github.soundgoodizerfan.feedback.process.ProcessTuning.FOOD_BUFF_MIN_STRENGTH || e.getKey().startsWith(io.github.soundgoodizerfan.feedback.process.FoodPerk.PREFIX))
                 continue;
-            Compound c = CompoundTable.get().find(e.getKey()).orElse(null);
+            io.github.soundgoodizerfan.feedback.process.Compound c = io.github.soundgoodizerfan.feedback.process.CompoundTable.get().find(e.getKey()).orElse(null);
             if (c == null || c.effect().isEmpty())
                 continue;
-            var effect = BuiltInRegistries.MOB_EFFECT.getOptional(c.effect().get()).orElse(null);
+            var effect = net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT.getOptional(c.effect().get()).orElse(null);
             if (effect == null)
                 continue;
             float ticks = e.getValue() * c.ticksPerStrength() * (1f + absorb);
-            float delay = absorb * ProcessTuning.FOOD_BUFF_DELAY_TICKS;
+            float delay = absorb * io.github.soundgoodizerfan.feedback.process.ProcessTuning.FOOD_BUFF_DELAY_TICKS;
             MutableComponent name = effect.getDisplayName().copy();
             if (c.amplifier() > 0)
                 name.append(" ").append(Component.translatable("potion.potency." + c.amplifier()));

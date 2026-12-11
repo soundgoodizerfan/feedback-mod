@@ -1,0 +1,17 @@
+{
+  "edge_hardness": {
+    "unit": "hardness"
+  },
+  "edge_toughness": {
+    "unit": "share"
+  },
+  "joint_rating": {
+    "unit": "share"
+  },
+  "tip_hardness": {
+    "unit": "hardness"
+  },
+  "seat": {
+    "unit": "m"
+  }
+}

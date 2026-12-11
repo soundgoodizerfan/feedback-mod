@@ -1,0 +1,33 @@
+{
+  "behaviour": "head",
+  "school": "materials:1",
+  "sockets": {
+    "wheel": {
+      "wants": "wheel_blank",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "strike_st",
+        "hardness",
+        "head.wear",
+        "edge_toughness",
+        "durability",
+        "mass",
+        "corrosion"
+      ]
+    },
+    "strike": 2.5,
+    "wear_litres": 0.3,
+    "primary": "wheel",
+    "blueprint": true,
+    "defaults": {
+      "wheel": "feedback:iron"
+    }
+  }
+}

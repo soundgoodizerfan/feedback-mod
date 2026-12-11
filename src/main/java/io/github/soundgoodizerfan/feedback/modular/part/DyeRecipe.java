@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.part;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import java.util.ArrayList;
 import java.util.List;
 
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
 import io.github.soundgoodizerfan.feedback.process.Material;
-import io.github.soundgoodizerfan.feedback.process.Measures;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 import io.github.soundgoodizerfan.feedback.registry.FRecipes;
@@ -27,7 +27,7 @@ import net.minecraft.world.level.Level;
  * One part of a dyeable material ({@link Material#dyes}: cloth by default) and one or more dyes, in any arrangement -> that part dyed. The mix is
  * leather armour's: each dye pulls the colour toward its own, a part already dyed counts as one more input, so a second dip shifts the first
  * rather than replacing it. Taken from vanilla's {@link DyedItemColor#applyDyes} itself, run on a scratch stack, so the two can never disagree.
- * The result is {@link Measures#dye}, carried by every copy of the part into the tool it is built into.
+ * The result is {@link GearBuild.Fill#dye}, carried by every copy of the part into the tool it is built into.
  */
 public class DyeRecipe extends CustomRecipe {
 
@@ -37,7 +37,7 @@ public class DyeRecipe extends CustomRecipe {
 
     /** Whether {@code stack} is a shaped part whose material takes dye. */
     public static boolean dyeable(ItemStack stack) {
-        MadeOf made = stack.get(FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = stack.get(FModular.FILL.get());
         if (made == null)
             return false;
         Material m = MaterialTable.get().materials().get(made.material());
@@ -46,13 +46,13 @@ public class DyeRecipe extends CustomRecipe {
 
     /** {@code part} dyed by {@code dyes}, mixed as leather armour mixes them. */
     public static ItemStack dyed(ItemStack part, List<DyeItem> dyes) {
-        MadeOf made = part.get(FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = part.get(FModular.FILL.get());
         ItemStack scratch = new ItemStack(Items.LEATHER_HELMET);
-        if (made.measures().dye() != Measures.UNDYED)
-            scratch.set(net.minecraft.core.component.DataComponents.DYED_COLOR, new DyedItemColor(made.measures().dye(), false));
+        if (made.dye() != GearBuild.UNDYED)
+            scratch.set(net.minecraft.core.component.DataComponents.DYED_COLOR, new DyedItemColor(made.dye(), false));
         int rgb = DyedItemColor.applyDyes(scratch, dyes).get(net.minecraft.core.component.DataComponents.DYED_COLOR).rgb();
         ItemStack out = part.copyWithCount(1);
-        out.set(FDataComponents.MADE_OF.get(), made.withMeasures(made.measures().withDye(rgb)));
+        out.set(FModular.FILL.get(), made.withDye(rgb));
         return out;
     }
 

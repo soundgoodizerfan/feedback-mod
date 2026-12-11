@@ -1,0 +1,52 @@
+{
+  "answers": [
+    "gearbox_case",
+    "housing"
+  ],
+  "item": "feedback:gearbox_case",
+  "cells": 3,
+  "litres": 0.125,
+  "materials": {
+    "shell": {
+      "takes": [
+        "plate"
+      ],
+      "needs": [
+        "structural"
+      ],
+      "share": 3
+    },
+    "lining": {
+      "takes": [
+        "plate"
+      ],
+      "share": 1,
+      "fixed": "feedback:ceramic"
+    }
+  },
+  "variants": [
+    {
+      "name": "dry_case",
+      "params": {
+        "wear": 1.0,
+        "mass": 0.9
+      }
+    },
+    {
+      "name": "splash_case",
+      "cells": 4,
+      "params": {
+        "wear": 0.75,
+        "mass": 1.0
+      }
+    },
+    {
+      "name": "pressure_case",
+      "cells": 5,
+      "params": {
+        "wear": 0.5,
+        "mass": 1.2
+      }
+    }
+  ]
+}

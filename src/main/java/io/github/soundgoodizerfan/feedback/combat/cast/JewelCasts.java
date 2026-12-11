@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.combat.cast;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -15,9 +18,7 @@ import io.github.soundgoodizerfan.feedback.modular.attunement.ReservoirKinds;
 import io.github.soundgoodizerfan.feedback.modular.bake.MaterialPerks;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularCurio;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.chat.Component;
@@ -81,8 +82,8 @@ public final class JewelCasts {
     }
 
     /** The jewel techniques a design grants: the one cast kind of its stone at the highest acting level, ties to the first written. */
-    public static List<ResourceLocation> grantsOf(ModularDesign design) {
-        ModularType type = ModularTypes.known(design.type());
+    public static List<ResourceLocation> grantsOf(GearBuild design) {
+        GearType type = GearData.known().types().get(design.type());
         String delivery = design.type().getPath();
         if (type == null || !delivery.equals("ring") && !delivery.equals("bangle") && !delivery.equals("amulet"))
             return List.of();
@@ -185,12 +186,15 @@ public final class JewelCasts {
         Map<String, Pool> mine = POOLS.computeIfAbsent(p.getUUID(), k -> new HashMap<>());
         Pool pool = mine.getOrDefault(id, new Pool(0, 0, 0));
         ItemStack stack = curios.get(pool.next() % curios.size());
-        ModularDesign design = ModularStacks.design(stack);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
+        GearBuild design = ModularStacks.build(stack);
+        GearData data = GearData.known();
+        GearType type = design == null ? null : data.types().get(design.type());
         boolean charm = design != null && design.type().getPath().equals("charm");
-        ModularDesign.Part stone = type == null ? null : design.part(charm ? "B" : "G");
-        ModularType.Role stoneRole = type == null ? null : type.roles().get(charm ? "B" : "G");
-        if (stone == null || stoneRole == null) {
+        String kind = design == null ? "" : design.type().getPath();
+        // The stone sits in the charm's body, a bangle's inlay, else the ring's or amulet's own stone socket.
+        GearBuild.Fill stone = type == null ? null : design.fill(charm ? "charm_body" : kind.equals("bangle") ? "bangle_inlay" : kind + "_stone");
+        GearBake.View stoneView = stone == null ? null : GearBake.View.of(stone, data);
+        if (stone == null || stoneView == null) {
             deny(p, id, Component.translatable("gui.feedback.cast.fail.worn"));
             return false;
         }
@@ -203,9 +207,10 @@ public final class JewelCasts {
             return false;
         }
         level += bonus;
-        float size = stoneRole.axis(stone, "stone_size");
-        ModularType.Role band = charm ? null : type.roles().get("B");
-        float width = band == null ? 3f : Math.max(1f, band.axis(design.part("B"), design.type().getPath().equals("ring") ? "ring_width" : "thickness"));
+        float size = stoneView.axis("stone_size");
+        GearBuild.Fill bandFill = charm ? null : design.fill(kind + "_band");
+        GearBake.View band = bandFill == null ? null : GearBake.View.of(bandFill, data);
+        float width = band == null ? 3f : Math.max(1f, band.axis(kind.equals("ring") ? "ring_width" : "thickness"));
         float spread = Math.max(0f, Math.min(1f, (size - 2f) / 18f));
         List<JewelRiders.Rider> riders = JewelRiders.worn(p);
         int xp = Math.max(1, Math.round(effect.tier().xp * (1f + JewelTuning.XP_PER_LEVEL * (level - 1))
@@ -238,7 +243,7 @@ public final class JewelCasts {
         else if (rest > 0)
             p.giveExperiencePoints(-rest);
         // each overload flaw of the stone (load past its capacity) adds a point of wear per cast; three or more and a burst lands on the wearer too
-        int over = io.github.soundgoodizerfan.feedback.modular.attunement.AttunementField.of(design).part(design.parts().indexOf(stone)).overload();
+        int over = io.github.soundgoodizerfan.feedback.modular.attunement.AttunementField.of(design).part(design.fills().indexOf(stone)).overload();
         int wear = Math.max(1, Math.round(effect.tier().wear * level / Math.max(1f, width / 3f))) + over;
         if (over >= 3 && spec.burst())
             p.hurt(p.damageSources().magic(), Math.max(1f, ctx.damage() / 2f));

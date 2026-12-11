@@ -2,8 +2,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.trait;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 import io.github.soundgoodizerfan.feedback.combat.skill.Backstabs;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
@@ -21,15 +23,15 @@ import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
 public final class Collar implements ModularTrait {
 
     /** The collar role's letter in the helmet and chestplate type files. */
-    private static final String ROLE = "C";
+    private static final String ROLE = "collar";
 
     /** The share of the bonus the collar of {@code piece} takes: by its material, stiff or flexible. */
     static float share(ItemStack piece, Params params) {
-        ModularDesign design = ModularStacks.design(piece);
-        ModularDesign.Part collar = design == null ? null : design.part(ROLE);
+        GearBuild design = ModularStacks.build(piece);
+        GearBuild.Fill collar = design == null ? null : design.fill(ROLE);
         if (collar == null)
             return 0f;
-        Material m = MaterialTable.get().materials().get(collar.material());
+        Material m = MaterialTable.get().materials().get(GearBake.main(collar, GearData.known()));
         boolean flexible = collar.form().equals("chain") || collar.form().equals("fibre") || collar.form().equals("leather")
                 || (m != null && m.traits().contains(Material.Trait.FIBROUS));
         return params.get(flexible ? "flex_share" : "stiff_share", flexible ? 0.2f : 0.5f);

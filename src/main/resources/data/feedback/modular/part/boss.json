@@ -1,0 +1,32 @@
+{
+  "answers": [
+    "boss",
+    "housing"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "plate"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "plate"
+    ],
+    "count": 1
+  },
+  "litres": 0.04,
+  "features": [
+    "boss"
+  ],
+  "params": {
+    "bash": 3,
+    "shove": 0.5,
+    "capacity_mult": 0.9
+  }
+}

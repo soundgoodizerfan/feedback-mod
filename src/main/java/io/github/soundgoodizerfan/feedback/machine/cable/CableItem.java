@@ -2,13 +2,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.cable;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
 import io.github.soundgoodizerfan.feedback.core.unit.VoltageBand;
 import io.github.soundgoodizerfan.feedback.item.FormBlock;
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
+
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 
 import net.minecraft.ChatFormatting;
@@ -20,7 +22,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 
 /**
- * A length of cable in some metal: the material rides on the stack ({@link MadeOf}) and passes to
+ * A length of cable in some metal: the material rides on the stack ({@link GearBuild.Fill}) and passes to
  * the block entity when it is placed (with the {@code INSULATION} band it was crafted with, if any), so the name is a pattern over the material's
  * ({@code form.feedback.cable} = {@code %s Cable}) and the sprite is tinted by it.
  */
@@ -43,7 +45,7 @@ public class CableItem extends BlockItem {
     /** {@code count} cable of {@code material} and {@code gauge}; standard carries no component, so it stacks with every plain cable. */
     public static ItemStack of(ResourceLocation material, int count, @Nullable VoltageBand insulation, CableGauge gauge) {
         ItemStack stack = new ItemStack(io.github.soundgoodizerfan.feedback.registry.FItems.CABLE.get(), count);
-        stack.set(FDataComponents.MADE_OF.get(), new MadeOf(material, "wire", 1));
+        stack.set(FModular.FILL.get(), GearBuild.Fill.stock(material, "wire", 1));
         if (insulation != null)
             stack.set(FDataComponents.INSULATION.get(), insulation);
         if (gauge != CableGauge.STANDARD)
@@ -68,7 +70,7 @@ public class CableItem extends BlockItem {
 
     @Override
     public Component getName(ItemStack stack) {
-        MadeOf made = stack.get(FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = stack.get(FModular.FILL.get());
         if (made == null)
             return super.getName(stack);
         boolean bus = stack.get(FDataComponents.CABLE_GAUGE.get()) == CableGauge.BUS;

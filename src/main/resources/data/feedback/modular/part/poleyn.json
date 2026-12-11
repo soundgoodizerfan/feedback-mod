@@ -1,0 +1,37 @@
+{
+  "answers": [
+    "housing",
+    "poleyn"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "@sheet",
+        "@skin",
+        "@cord"
+      ],
+      "needs": [
+        "shell_body"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "ingot",
+      "@sheet",
+      "@skin",
+      "@cord"
+    ],
+    "count": 2
+  },
+  "litres": 0.03,
+  "features": [
+    "poleyn"
+  ],
+  "params": {
+    "fall_mult": 0.75,
+    "stagger_mult": 0.5
+  }
+}

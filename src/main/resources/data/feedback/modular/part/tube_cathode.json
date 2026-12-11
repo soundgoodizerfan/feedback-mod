@@ -1,0 +1,30 @@
+{
+  "answers": [
+    "tube_cathode",
+    "working_face"
+  ],
+  "item": "feedback:tube_cathode",
+  "cells": 1,
+  "litres": 0.015625,
+  "materials": {
+    "main": {
+      "takes": [
+        "wire",
+        "rod"
+      ],
+      "needs": [
+        "electric_conduction>=good"
+      ]
+    }
+  },
+  "axes": {
+    "emitter": {
+      "min": 5,
+      "max": 30,
+      "unit": "mm",
+      "default": 15,
+      "step": 1,
+      "scales": true
+    }
+  }
+}

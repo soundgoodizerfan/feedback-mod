@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.skillet;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.machine.vessel.VesselTuning;
 import io.github.soundgoodizerfan.feedback.core.thermal.AmbientTable;
@@ -9,7 +11,7 @@ import io.github.soundgoodizerfan.feedback.core.thermal.HeatSource;
 import io.github.soundgoodizerfan.feedback.core.unit.Tu;
 import io.github.soundgoodizerfan.feedback.process.Cooking;
 import io.github.soundgoodizerfan.feedback.process.FoodState;
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
+
 import io.github.soundgoodizerfan.feedback.registry.FBlockEntities;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
 
@@ -467,7 +469,7 @@ public class SkilletBlockEntity extends BlockEntity {
     @Override
     protected void applyImplicitComponents(DataComponentInput input) {
         super.applyImplicitComponents(input);
-        MadeOf made = input.get(FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = input.get(FModular.FILL.get());
         if (made != null)
             material = made.material();
         relax = 0f;
@@ -477,7 +479,7 @@ public class SkilletBlockEntity extends BlockEntity {
     protected void collectImplicitComponents(DataComponentMap.Builder components) {
         super.collectImplicitComponents(components);
         if (material != null)
-            components.set(FDataComponents.MADE_OF.get(), new MadeOf(material, "plate", 3));
+            components.set(FModular.FILL.get(), GearBuild.Fill.stock(material, "plate", 3));
     }
 
     /** Drop what is in the pan when the block goes. */

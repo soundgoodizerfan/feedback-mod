@@ -1,0 +1,26 @@
+{
+  "behaviour": "vessel",
+  "sockets": {
+    "vial": {
+      "wants": "vial_body",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "vessel.points",
+        "vessel.level",
+        "mass"
+      ]
+    },
+    "wear_litres": 0.125,
+    "primary": "vial",
+    "defaults": {
+      "vial": "feedback:quartz"
+    }
+  }
+}

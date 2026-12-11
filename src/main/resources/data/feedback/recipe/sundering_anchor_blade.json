@@ -30,10 +30,13 @@
     "count": 1,
     "id": "feedback:blade",
     "components": {
-      "feedback:made_of": {
-        "material": "feedback:sundering_anchor",
-        "stock": "ingot",
-        "cells": 1
+      "feedback:gear_fill": {
+        "part": "feedback:ingot",
+        "materials": {
+          "body": "feedback:sundering_anchor"
+        },
+        "form": "ingot",
+        "count": 1
       }
     }
   },

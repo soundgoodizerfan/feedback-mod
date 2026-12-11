@@ -1,0 +1,37 @@
+{
+  "answers": [
+    "lamp_filament",
+    "working_face"
+  ],
+  "item": "feedback:lamp_filament",
+  "cells": 6,
+  "litres": 0.5,
+  "materials": {
+    "core": {
+      "takes": [
+        "wire"
+      ],
+      "needs": [
+        "electric_conduction>=good",
+        "heat_limit>=high"
+      ],
+      "share": 3
+    },
+    "surface": {
+      "takes": [
+        "wire"
+      ],
+      "share": 1,
+      "fixed": "feedback:iron"
+    }
+  },
+  "axes": {
+    "gauge": {
+      "min": 20,
+      "max": 100,
+      "unit": "%",
+      "default": 50,
+      "step": 10
+    }
+  }
+}

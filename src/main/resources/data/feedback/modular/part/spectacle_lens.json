@@ -1,0 +1,43 @@
+{
+  "answers": [
+    "spectacle_lens"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "lens",
+        "@gem"
+      ],
+      "needs": [
+        "transparent"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "lens",
+      "@gem"
+    ],
+    "count": 1
+  },
+  "litres": 0.01,
+  "axes": {
+    "focal": {
+      "min": 10,
+      "max": 60,
+      "unit": "cm",
+      "default": 30,
+      "step": 5,
+      "scales": false
+    },
+    "tint": {
+      "min": 0,
+      "max": 10,
+      "unit": "",
+      "default": 0,
+      "step": 1,
+      "scales": false
+    }
+  }
+}

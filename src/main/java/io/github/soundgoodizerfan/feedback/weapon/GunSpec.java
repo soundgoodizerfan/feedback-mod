@@ -6,11 +6,13 @@ import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.core.unit.Mu;
 import io.github.soundgoodizerfan.feedback.core.unit.Pu;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
 import io.github.soundgoodizerfan.feedback.modular.trait.ModularTraits;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
@@ -25,7 +27,7 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * A built gun as the physics reads it: the {@link ModularDesign} of a gun, with the receiver's
+ * A built gun as the physics reads it: the {@link GearBuild} of a gun, with the receiver's
  * variant, the action and feed kinds, the barrel's real shape and the fitted options pulled out of
  * its parts. Not stored and not a second design:
  * the design on the stack is the only record, and this is what {@link #of} reads off it.
@@ -53,12 +55,53 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
 
     public static final int MIN_BORE_MM = 5, MAX_BORE_MM = 20;
 
-    /** The roles of the gun type, by the letters {@code modular_type/gun.json} gives them. */
-    private static final String BARREL = "B", SECOND = "D", RECEIVER = "R", SLIDE = "A", BOLT = "K", TRIGGER = "T", GRIP = "G",
-            CYLINDER = "F", TUBE = "E", BELT = "Y", BOX_FEED = "b", SIGHT = "S", STOCK = "i";
-    private static final List<String> FITTED = List.of("M", "N", "Q", "V", "H");
+    /** The sockets of the gun type ({@code modular/type/gun.json}). The action socket holds a slide or a bolt, the feed socket a cylinder, tube, belt or box. */
+    private static final String BARREL = "barrel", SECOND = "second_barrel", RECEIVER = "receiver", ACTION = "action", TRIGGER = "trigger",
+            GRIP = "grip", FEED = "feed", SIGHT = "sight", STOCK = "stock", FOREGRIP = "foregrip";
+    private static final List<String> FITTED = List.of("suppressor", "muzzle_brake", "eddy_sleeve", "vent", "shroud");
     /** Add-ons that are no fitting but still hang their metal on the gun: counterweight, bayonet, bipod, selector, resonance weight. */
-    private static final List<String> HUNG = List.of("C", "a", "I", "L", "P");
+    private static final List<String> HUNG = List.of("counterweight", "bayonet", "bipod", "selector", "resonance");
+
+    private static GearData data() {
+        return GearData.known();
+    }
+
+    /** The name of the fill's variant; empty when it has none. */
+    private static String variantOf(GearBuild.Fill fill) {
+        GearBake.View v = GearBake.View.of(fill, data());
+        return v == null ? "" : v.variant().map(GearPart.Variant::name).orElse("");
+    }
+
+    private static ResourceLocation metal(GearBuild.Fill fill) {
+        return GearBake.main(fill, data());
+    }
+
+    /** The metal of the fill's material slot {@code name}, or null. */
+    private static Material slotMaterial(GearBuild.Fill fill, String name, Map<ResourceLocation, Material> materials) {
+        GearPart part = data().parts().get(fill.part());
+        ResourceLocation id = part == null ? fill.materials().get(name) : GearBake.material(part, fill, name);
+        return id == null ? null : materials.get(id);
+    }
+
+    /** Whether the type is a powder gun: ranged, with no tank, piston or seat to make it a caster, launcher or electric gun. */
+    private static boolean powder(GearType type) {
+        return type != null && type.behaviour().equals("ranged") && !type.sockets().containsKey("tank")
+                && !type.sockets().containsKey("piston") && !type.sockets().containsKey("seat");
+    }
+
+    private static boolean isSlide(GearBuild.Fill action) {
+        return action.part().getPath().equals("slide");
+    }
+
+    /** The feed fill of the gun, or null; its part says whether it is a cylinder, tube, belt or box. */
+    private static GunLayout.Feed feedKind(GearBuild.Fill feed) {
+        return switch (feed.part().getPath()) {
+            case "cylinder" -> GunLayout.Feed.CYLINDER;
+            case "magazine_tube" -> GunLayout.Feed.TUBE;
+            case "box_feed" -> GunLayout.Feed.BOX;
+            default -> GunLayout.Feed.BELT;
+        };
+    }
 
     /** Whether the gun has the trait {@code id}. */
     public boolean has(String id) {
@@ -127,12 +170,12 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
     public record Hung(ResourceLocation material, float metalMb) {
     }
 
-    private static List<Hung> hung(ModularDesign design) {
+    private static List<Hung> hung(GearBuild design) {
         List<Hung> out = new ArrayList<>();
-        for (String letter : HUNG) {
-            ModularDesign.Part p = design.part(letter);
+        for (String socket : HUNG) {
+            GearBuild.Fill p = design.fill(socket);
             if (p != null)
-                out.add(new Hung(p.material(), GunOptions.ofForm(p.kind()).map(GunOption::metalMb).orElse(GunTuning.GUN_RESONANCE_METAL_MB)));
+                out.add(new Hung(metal(p), GunOptions.ofForm(p.part().getPath()).map(GunOption::metalMb).orElse(GunTuning.GUN_RESONANCE_METAL_MB)));
         }
         return out;
     }
@@ -168,19 +211,21 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
         }
     }
 
-    public static Hand hand(ModularDesign design, ModularType type, Map<ResourceLocation, Material> materials) {
-        ModularDesign.Part stock = design.part(STOCK), bipod = design.part("I"), fore = design.part("W");
+    public static Hand hand(GearBuild design, GearType type, Map<ResourceLocation, Material> materials) {
+        GearBuild.Fill stock = design.fill(STOCK), bipod = design.fill("bipod"), fore = design.fill(FOREGRIP);
         Material core = null, pad = null;
         float length = 1f, leverage = 1f;
         if (stock != null) {
-            ModularType.Role role = type.roles().get(STOCK);
-            core = io.github.soundgoodizerfan.feedback.modular.bake.ModularBake.slotMaterial(role, stock, "core", materials);
-            pad = io.github.soundgoodizerfan.feedback.modular.bake.ModularBake.slotMaterial(role, stock, "pad", materials);
-            length = role.variant(stock).map(v -> v.params().getOrDefault("length", 1f)).orElse(1f);
+            core = slotMaterial(stock, "core", materials);
+            pad = slotMaterial(stock, "pad", materials);
+            GearBake.View v = GearBake.View.of(stock, data());
+            length = v == null ? 1f : v.param("length", 1f);
         }
-        if (fore != null)
-            leverage = type.roles().get("W").variant(fore).map(v -> v.params().getOrDefault("leverage", 1f)).orElse(1f);
-        return new Hand(length, core, pad, bipod == null ? null : materials.get(bipod.material()), leverage, fore == null ? null : materials.get(fore.material()));
+        if (fore != null) {
+            GearBake.View v = GearBake.View.of(fore, data());
+            leverage = v == null ? 1f : v.param("leverage", 1f);
+        }
+        return new Hand(length, core, pad, bipod == null ? null : materials.get(metal(bipod)), leverage, fore == null ? null : materials.get(metal(fore)));
     }
 
     /** A double gun's other barrel: its metal, and its shape as machined. */
@@ -207,21 +252,21 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
 
     // --- reading a design -------------------------------------------------------------------------
 
-    private static final Map<ModularDesign, Optional<GunSpec>> CACHE = new HashMap<>();
+    private static final Map<GearBuild, Optional<GunSpec>> CACHE = new HashMap<>();
     private static int cachedFor = -1;
     private static Map<ResourceLocation, Material> cachedMaterials = Map.of();
 
     /**
      * The gun on {@code stack}, read off its design on whichever side this is; empty for anything else. A remote client has
      * no material table of its own, only the copy the server synced ({@link ClientMaterials}); the server's table is used
-     * where there is no such copy, as {@link ModularTypes#known()} does for the types.
+     * where there is no such copy, as {@link GearData#known()} does for the types.
      */
     public static Optional<GunSpec> of(ItemStack stack) {
-        ModularDesign design = ModularStacks.design(stack);
+        GearBuild design = ModularStacks.build(stack);
         if (design == null)
             return Optional.empty();
         Map<ResourceLocation, Material> materials = ClientMaterials.known();
-        int generation = MaterialTable.generation() * 31 + ModularTypes.generation();
+        int generation = MaterialTable.generation() * 31 + GearData.generation();
         synchronized (CACHE) {
             if (cachedFor != generation || cachedMaterials != materials || CACHE.size() > 64) {
                 CACHE.clear();
@@ -229,7 +274,7 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
                 cachedFor = generation;
                 cachedMaterials = materials;
             }
-            return CACHE.computeIfAbsent(design, d -> of(d, ModularTypes.known(d.type()), materials));
+            return CACHE.computeIfAbsent(design, d -> of(d, data().types().get(d.type()), materials));
         }
     }
 
@@ -238,171 +283,156 @@ public record GunSpec(ResourceLocation material, BarrelGeometry barrel, Sight si
      * the table lacks or that is no gun metal, the action and the feed do not work together, or a
      * second barrel sits on an action that is not a break.
      */
-    public static Optional<GunSpec> of(ModularDesign design, ModularType type, Map<ResourceLocation, Material> materials) {
-        if (type == null || type.family() != ModularType.Family.GUN)
+    public static Optional<GunSpec> of(GearBuild design, GearType type, Map<ResourceLocation, Material> materials) {
+        if (!powder(type))
             return Optional.empty();
-        ModularDesign.Part barrel = design.part(BARREL), receiver = design.part(RECEIVER), trigger = design.part(TRIGGER),
-                grip = design.part(GRIP), second = design.part(SECOND);
-        ModularDesign.Part action = design.part(SLIDE) != null ? design.part(SLIDE) : design.part(BOLT);
+        GearBuild.Fill barrel = design.fill(BARREL), receiver = design.fill(RECEIVER), trigger = design.fill(TRIGGER),
+                grip = design.fill(GRIP), second = design.fill(SECOND), action = design.fill(ACTION);
         if (barrel == null || receiver == null || trigger == null || grip == null || action == null)
             return Optional.empty();
-        String actionRole = design.part(SLIDE) != null ? SLIDE : BOLT;
-        GunLayout.Action act = GunLayout.Action.of(type.roles().get(actionRole).variant(action).map(ModularType.Variant::name).orElse(""));
-        GunLayout.Type kind = GunLayout.Type.of(type.roles().get(RECEIVER).variant(receiver).map(ModularType.Variant::name).orElse(""));
-        if (kind != GunLayout.Type.HANDGUN && design.part(STOCK) == null)
+        GunLayout.Action act = GunLayout.Action.of(variantOf(action));
+        GunLayout.Type kind = GunLayout.Type.of(variantOf(receiver));
+        if (kind != GunLayout.Type.HANDGUN && design.fill(STOCK) == null)
             return Optional.empty();
-        ModularDesign.Part feedPart = firstOf(design, CYLINDER, TUBE, BELT, BOX_FEED);
+        GearBuild.Fill feedPart = design.fill(FEED);
         GunLayout.Feed feed = feedPart == null ? (act == GunLayout.Action.BREAK ? GunLayout.Feed.BARRELS
                 : act == GunLayout.Action.BOLT || act == GunLayout.Action.LEVER || act == GunLayout.Action.FLINTLOCK ? GunLayout.Feed.SINGLE : GunLayout.Feed.BOX)
-                : design.part(CYLINDER) != null ? GunLayout.Feed.CYLINDER : design.part(TUBE) != null ? GunLayout.Feed.TUBE
-                : design.part(BOX_FEED) != null ? GunLayout.Feed.BOX : GunLayout.Feed.BELT;
+                : feedKind(feedPart);
         if (!feed.fits(act) || (second != null && (act != GunLayout.Action.BREAK || feed != GunLayout.Feed.BARRELS)))
             return Optional.empty();
-        if (design.parts().stream().filter(p -> List.of(CYLINDER, TUBE, BELT, BOX_FEED).contains(p.role())).count() > 1)
-            return Optional.empty();
-        Material metal = materials.get(barrel.material());
+        Material metal = materials.get(metal(barrel));
         if (metal == null || !buildable(metal))
             return Optional.empty();
-        for (ModularDesign.Part p : List.of(trigger, action))
-            if (materials.get(p.material()) == null || !buildable(materials.get(p.material())))
+        for (GearBuild.Fill p : List.of(trigger, action))
+            if (materials.get(metal(p)) == null || !buildable(materials.get(metal(p))))
                 return Optional.empty();
-        if (materials.get(receiver.material()) == null || !receiverMaterial(materials.get(receiver.material())))
+        if (materials.get(metal(receiver)) == null || !receiverMaterial(materials.get(metal(receiver))))
             return Optional.empty();
-        if (materials.get(grip.material()) == null || !gripMaterial(materials.get(grip.material())))
+        if (materials.get(metal(grip)) == null || !gripMaterial(materials.get(metal(grip))))
             return Optional.empty();
-        if (feedPart != null && (materials.get(feedPart.material()) == null || !buildable(materials.get(feedPart.material()))))
+        if (feedPart != null && (materials.get(metal(feedPart)) == null || !buildable(materials.get(metal(feedPart)))))
             return Optional.empty();
         Optional<Second> other = Optional.empty();
         if (second != null) {
-            Material sm = materials.get(second.material());
+            Material sm = materials.get(metal(second));
             if (sm == null || !buildable(sm))
                 return Optional.empty();
-            other = Optional.of(new Second(second.material(), geometry(type, SECOND, second)));
+            other = Optional.of(new Second(metal(second), geometry(second)));
         }
-        ModularDesign.Part sightPart = design.part(SIGHT);
-        Sight sight = sightPart == null ? Sight.IRON : sight(type, sightPart, materials);
+        GearBuild.Fill sightPart = design.fill(SIGHT);
+        Sight sight = sightPart == null ? Sight.IRON : sight(sightPart, materials);
         Map<ResourceLocation, ResourceLocation> fittings = new HashMap<>();
-        for (String letter : FITTED) {
-            ModularDesign.Part p = design.part(letter);
+        for (String socket : FITTED) {
+            GearBuild.Fill p = design.fill(socket);
             if (p == null)
                 continue;
-            Material fm = materials.get(p.material());
-            Optional<GunOption> option = GunOptions.ofForm(p.kind());
+            Material fm = materials.get(metal(p));
+            Optional<GunOption> option = GunOptions.ofForm(p.part().getPath());
             if (fm == null || option.isEmpty() || !FittingPhysics.suits(option.get(), fm))
                 return Optional.empty();
             // One device to a slot: a suppressor and a brake cannot both be on the muzzle.
             String slot = option.get().slot();
             if (fittings.keySet().stream().anyMatch(o -> GunOptions.find(o).map(x -> x.slot().equals(slot)).orElse(false)))
                 return Optional.empty();
-            fittings.put(option.get().id(), p.material());
+            fittings.put(option.get().id(), metal(p));
         }
-        Parts parts = new Parts(action.material(), trigger.material(), grip.material(), receiver.material(),
-                Optional.ofNullable(feedPart).map(ModularDesign.Part::material), other,
-                type.roles().get(GRIP).variant(grip).map(v -> v.params().getOrDefault("friction_mult", 1f)).orElse(1f) * wrapGrip(type, grip, materials),
-                design.part(SLIDE) != null, hung(design));
-        return Optional.of(new GunSpec(barrel.material(), geometry(type, BARREL, barrel), sight, parts,
+        GearBake.View gripView = GearBake.View.of(grip, data());
+        Parts parts = new Parts(metal(action), metal(trigger), metal(grip), metal(receiver),
+                Optional.ofNullable(feedPart).map(GunSpec::metal), other,
+                (gripView == null ? 1f : gripView.param("friction_mult", 1f)) * wrapGrip(grip, materials),
+                isSlide(action), hung(design));
+        return Optional.of(new GunSpec(metal(barrel), geometry(barrel), sight, parts,
                 new GunLayout(kind, act, feed), fittings, ModularTraits.allOf(design, type), hand(design, type, materials)));
     }
 
     /** What a grip's wrap does to the hold: its material's sliding friction against the reference (a leather wrap grips as a standard one). */
-    private static float wrapGrip(ModularType type, ModularDesign.Part grip, Map<ResourceLocation, Material> materials) {
-        if (grip.measures().slot("wrap").isEmpty())
+    private static float wrapGrip(GearBuild.Fill grip, Map<ResourceLocation, Material> materials) {
+        if (!grip.materials().containsKey("wrap"))
             return 1f;
-        Material wrap = io.github.soundgoodizerfan.feedback.modular.bake.ModularBake.slotMaterial(type.roles().get(GRIP), grip, "wrap", materials);
+        Material wrap = slotMaterial(grip, "wrap", materials);
         return wrap == null ? 1f : wrap.mechanical().friction().orElse(io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.GRIP_REF_FRICTION)
                 / io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.GRIP_REF_FRICTION;
     }
 
     /** The sight a sight part is: a reflex, or a scope whose zoom axis and lens give its field. */
-    private static Sight sight(ModularType type, ModularDesign.Part part, Map<ResourceLocation, Material> materials) {
-        ModularType.Role role = type.roles().get(SIGHT);
-        if (!"scope".equals(role.variant(part).map(ModularType.Variant::name).orElse("")))
+    private static Sight sight(GearBuild.Fill part, Map<ResourceLocation, Material> materials) {
+        GearBake.View v = GearBake.View.of(part, data());
+        if (v == null || !"scope".equals(variantOf(part)))
             return Sight.REFLEX;
-        Material lens = io.github.soundgoodizerfan.feedback.modular.bake.ModularBake.slotMaterial(role, part, "lens", materials);
+        Material lens = slotMaterial(part, "lens", materials);
         float loss = lens == null ? 0f : lens.separation().reflectivity().orElse(io.github.soundgoodizerfan.feedback.modular.bake.ModularTuning.LENS_DEFAULT_LOSS);
-        return Sight.scope(role.axis(part, "zoom"), 1f - loss, role.axis(part, "tube_diameter"), role.axis(part, "eye_relief"));
+        return Sight.scope(v.axis("zoom"), 1f - loss, v.axis("tube_diameter"), v.axis("eye_relief"));
     }
 
     /**
-     * Where a drawing fails to be a gun: the role letters at fault (two for a pair that do not work together, one for
+     * Where a drawing fails to be a gun: the socket names at fault (two for a pair that do not work together, one for
      * a part that cannot be built) and a lang key tail under {@code message.feedback.blueprint_table.fault.}. The
-     * Blueprint Table draws it on the failing link. Mirrors the checks of {@link #of(ModularDesign, ModularType, Map)}
+     * Blueprint Table draws it on the failing link. Mirrors the checks of {@link #of(GearBuild, GearType, Map)}
      * in order; empty when none of them is what failed.
      */
     public record Fault(List<String> roles, String reason) {
     }
 
-    public static Optional<Fault> fault(ModularDesign design, ModularType type, Map<ResourceLocation, Material> materials) {
+    public static Optional<Fault> fault(GearBuild design, GearType type, Map<ResourceLocation, Material> materials) {
         return faults(design, type, materials).stream().findFirst();
     }
 
     /** Every place the drawing fails, not only the first, so the Blueprint Table can mark each failing link. */
-    public static List<Fault> faults(ModularDesign design, ModularType type, Map<ResourceLocation, Material> materials) {
+    public static List<Fault> faults(GearBuild design, GearType type, Map<ResourceLocation, Material> materials) {
         List<Fault> out = new java.util.ArrayList<>();
-        if (type == null || type.family() != ModularType.Family.GUN)
+        if (!powder(type))
             return out;
-        String actionRole = design.part(SLIDE) != null ? SLIDE : BOLT;
-        ModularDesign.Part action = design.part(actionRole);
-        if (action == null || design.part(BARREL) == null)
+        GearBuild.Fill action = design.fill(ACTION);
+        if (action == null || design.fill(BARREL) == null)
             return out;
-        List<String> feeds = List.of(CYLINDER, TUBE, BELT, BOX_FEED).stream().filter(r -> design.part(r) != null).toList();
-        GunLayout.Action act = GunLayout.Action.of(type.roles().get(actionRole).variant(action).map(ModularType.Variant::name).orElse(""));
-        GunLayout.Feed feed = feeds.isEmpty() ? (act == GunLayout.Action.BREAK ? GunLayout.Feed.BARRELS
+        GearBuild.Fill feedPart = design.fill(FEED);
+        GunLayout.Action act = GunLayout.Action.of(variantOf(action));
+        GunLayout.Feed feed = feedPart == null ? (act == GunLayout.Action.BREAK ? GunLayout.Feed.BARRELS
                 : act == GunLayout.Action.BOLT || act == GunLayout.Action.LEVER || act == GunLayout.Action.FLINTLOCK ? GunLayout.Feed.SINGLE : GunLayout.Feed.BOX)
-                : design.part(CYLINDER) != null ? GunLayout.Feed.CYLINDER : design.part(TUBE) != null ? GunLayout.Feed.TUBE
-                : design.part(BOX_FEED) != null ? GunLayout.Feed.BOX : GunLayout.Feed.BELT;
-        boolean second = design.part(SECOND) != null;
-        ModularDesign.Part rec = design.part(RECEIVER);
-        if (rec != null && GunLayout.Type.of(type.roles().get(RECEIVER).variant(rec).map(ModularType.Variant::name).orElse("")) != GunLayout.Type.HANDGUN
-                && design.part(STOCK) == null)
+                : feedKind(feedPart);
+        boolean second = design.fill(SECOND) != null;
+        GearBuild.Fill rec = design.fill(RECEIVER);
+        if (rec != null && GunLayout.Type.of(variantOf(rec)) != GunLayout.Type.HANDGUN && design.fill(STOCK) == null)
             out.add(new Fault(List.of(RECEIVER), "stock"));
-        if (design.part("W") != null && rec != null
-                && GunLayout.Type.of(type.roles().get(RECEIVER).variant(rec).map(ModularType.Variant::name).orElse("")) == GunLayout.Type.HANDGUN)
-            out.add(new Fault(List.of("W"), "foregrip"));
+        if (design.fill(FOREGRIP) != null && rec != null && GunLayout.Type.of(variantOf(rec)) == GunLayout.Type.HANDGUN)
+            out.add(new Fault(List.of(FOREGRIP), "foregrip"));
         if (!feed.fits(act))
-            out.add(new Fault(List.of(actionRole, feeds.isEmpty() ? BARREL : feeds.get(0)), "feed"));
+            out.add(new Fault(List.of(ACTION, feedPart == null ? BARREL : FEED), "feed"));
         if (second && (act != GunLayout.Action.BREAK || feed != GunLayout.Feed.BARRELS))
-            out.add(new Fault(List.of(SECOND, actionRole), "second"));
-        if (feeds.size() > 1)
-            out.add(new Fault(List.of(feeds.get(0), feeds.get(1)), "feeds"));
-        for (String r : List.of(BARREL, RECEIVER, TRIGGER, actionRole, SECOND, CYLINDER, TUBE, BELT, BOX_FEED)) {
-            ModularDesign.Part p = design.part(r);
-            if (p != null && (materials.get(p.material()) == null
-                    || !(r.equals(RECEIVER) ? receiverMaterial(materials.get(p.material())) : buildable(materials.get(p.material())))))
+            out.add(new Fault(List.of(SECOND, ACTION), "second"));
+        for (String r : List.of(BARREL, RECEIVER, TRIGGER, ACTION, SECOND, FEED)) {
+            GearBuild.Fill p = design.fill(r);
+            if (p != null && (materials.get(metal(p)) == null
+                    || !(r.equals(RECEIVER) ? receiverMaterial(materials.get(metal(p))) : buildable(materials.get(metal(p))))))
                 out.add(new Fault(List.of(r), "material"));
         }
-        ModularDesign.Part grip = design.part(GRIP);
-        if (grip != null && (materials.get(grip.material()) == null || !gripMaterial(materials.get(grip.material()))))
+        GearBuild.Fill grip = design.fill(GRIP);
+        if (grip != null && (materials.get(metal(grip)) == null || !gripMaterial(materials.get(metal(grip)))))
             out.add(new Fault(List.of(GRIP), "grip"));
         Map<String, String> slots = new HashMap<>();
-        for (String letter : FITTED) {
-            ModularDesign.Part p = design.part(letter);
+        for (String socket : FITTED) {
+            GearBuild.Fill p = design.fill(socket);
             if (p == null)
                 continue;
-            Material fm = materials.get(p.material());
-            Optional<GunOption> option = GunOptions.ofForm(p.kind());
+            Material fm = materials.get(metal(p));
+            Optional<GunOption> option = GunOptions.ofForm(p.part().getPath());
             if (fm == null || option.isEmpty() || !FittingPhysics.suits(option.get(), fm)) {
-                out.add(new Fault(List.of(letter), "material"));
+                out.add(new Fault(List.of(socket), "material"));
                 continue;
             }
-            String clash = slots.put(option.get().slot(), letter);
+            String clash = slots.put(option.get().slot(), socket);
             if (clash != null)
-                out.add(new Fault(List.of(clash, letter), "slot"));
+                out.add(new Fault(List.of(clash, socket), "slot"));
         }
         return out;
     }
 
-    private static ModularDesign.Part firstOf(ModularDesign design, String... roles) {
-        for (String r : roles)
-            if (design.part(r) != null)
-                return design.part(r);
-        return null;
-    }
-
-    /** The barrel part's real shape: its {@code axes}, else what its calibre class and the role default to. */
-    private static BarrelGeometry geometry(ModularType type, String role, ModularDesign.Part barrel) {
-        ModularType.Role r = type.roles().get(role);
-        return new BarrelGeometry(r.axis(barrel, BarrelGeometry.BORE), r.axis(barrel, BarrelGeometry.OUTER), r.axis(barrel, BarrelGeometry.LENGTH));
+    /** The barrel part's real shape: its {@code axes}, else what its calibre class and the part default to. */
+    private static BarrelGeometry geometry(GearBuild.Fill barrel) {
+        GearBake.View v = GearBake.View.of(barrel, data());
+        if (v == null)
+            return new BarrelGeometry(0f, 0f, 0f);
+        return new BarrelGeometry(v.axis(BarrelGeometry.BORE), v.axis(BarrelGeometry.OUTER), v.axis(BarrelGeometry.LENGTH));
     }
 
     // --- what the design is, in words the rest of the gun code uses ---------------------------------

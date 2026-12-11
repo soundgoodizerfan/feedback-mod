@@ -18,8 +18,6 @@ import com.mojang.math.Axis;
 
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.type.MaterialColors;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -40,6 +38,12 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearAxis;
 
 /**
  * Worn modular curios drawn from geo files: {@code assets/feedback/models/curio/<extra>.geo.json} (the same Bedrock geometry
@@ -79,18 +83,17 @@ final class CurioGeo {
     private static final java.util.Set<String> UNDER_HOOD_SHOWS = java.util.Set.of("crest_horns", "crest_antlers", "crest_ears", "crest_feathers", "crest_accent_horns", "crest_accent_antlers", "crest_accent_animal_ears", "crest_accent_feather_crest");
 
     /** The cloak's hood addon role, folded away (not drawn) while a cowl is worn. */
-    private static final String CLOAK_HOOD = "H";
+    private static final String CLOAK_HOOD = "cloak_hood";
 
     /** The worn helmet's crown in cm over the default, read off its design; 0 for none. */
     private static float crownRise(LivingEntity wearer) {
         var stack = wearer.getItemBySlot(EquipmentSlot.HEAD);
-        ModularDesign hd = stack.isEmpty() ? null : io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(stack);
-        ModularType ht = hd == null ? null : io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known(hd.type());
-        if (ht == null || !hd.type().getPath().equals("helmet"))
+        GearBuild hd = stack.isEmpty() ? null : io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.build(stack);
+        if (hd == null || !hd.type().getPath().equals("helmet"))
             return 0f;
-        ModularDesign.Part plate = hd.part("P");
-        ModularType.Role role = ht.roles().get("P");
-        return plate == null || role == null ? 0f : Math.max(0f, role.axis(plate, "crown") - 14f);
+        GearBuild.Fill plate = hd.fill("plate");
+        var view = plate == null ? null : GearBake.View.of(plate, GearData.known());
+        return view == null ? 0f : Math.max(0f, view.axis("crown") - 14f);
     }
 
     private static final Map<String, net.minecraft.world.item.Item> CURIO_ITEMS = new HashMap<>();
@@ -108,6 +111,38 @@ final class CurioGeo {
 
     /** The middle of the head below its pivot, in model pixels. */
     private static final float HEAD_MIDDLE = -4f;
+
+    /**
+     * The sockets the worn table's role letters stand for, per type: worn.json keeps the letters of the roles it was drawn against.
+     * shortcut: the letters stay in the asset; fix when worn.json names sockets.
+     */
+    private static final Map<String, Map<String, String>> SOCKETS = Map.ofEntries(
+            Map.entry("spectacles", Map.of("A", "spectacles_accent", "F", "spectacle_frame", "L", "spectacle_lens")),
+            Map.entry("circlet", Map.of("A", "circlet_accent", "B", "circlet_band", "G", "circlet_stone")),
+            Map.entry("mask", Map.of("A", "mask_accent", "M", "mask_shell", "P", "mask_paint", "T", "mask_tie")),
+            Map.entry("head_ornament", Map.of("A", "head_ornament_accent", "M", "ornament_crest")),
+            Map.entry("back_plate", Map.of("A", "back_plate_accent", "H", "backplate_harness", "P", "backplate_slab")),
+            Map.entry("quiver", Map.of("A", "quiver_accent", "C", "quiver_case", "T", "quiver_strap")),
+            Map.entry("back_ornament", Map.of("A", "back_ornament_accent", "C", "ornament_cover", "F", "ornament_frame")),
+            Map.entry("scarf", Map.of("A", "scarf_accent", "C", "scarf_cloth")),
+            Map.entry("pendant", Map.of("A", "pendant_accent", "C", "pendant_chain", "G", "pendant_stone", "S", "pendant_setting")),
+            Map.entry("amulet", Map.of("A", "amulet_accent", "C", "amulet_chain", "G", "amulet_stone", "S", "amulet_setting")),
+            Map.entry("waist_belt", Map.of("A", "belt_accent", "B", "waist_band", "K", "waist_buckle")),
+            Map.entry("charm", Map.of("A", "charm_accent", "B", "charm_body", "C", "charm_cord")),
+            Map.entry("bracer", Map.of("A", "bracer_accent", "S", "bracer_shell", "T", "bracer_strap")),
+            Map.entry("instrument", Map.of("B", "instrument_band", "C", "instrument_case", "D", "instrument_dial")),
+            Map.entry("ring", Map.of("B", "ring_band", "G", "ring_stone")),
+            Map.entry("bangle", Map.of("A", "bangle_accent", "B", "bangle_band", "G", "bangle_inlay")),
+            Map.entry("bead_strand", Map.of("C", "strand_clasp", "R", "strand_cord", "V", "bead_1", "W", "bead_2", "X", "bead_3", "Y", "bead_4", "Z", "bead_5")),
+            Map.entry("glove", Map.of("A", "glove_accent", "B", "body", "C", "cuff", "M", "metacarpal")),
+            Map.entry("cloak", Map.of("A", "cloak_accent", "C", "cloak_cloth", "H", "cloak_hood", "K", "cloak_clasp", "L", "cloak_lining")),
+            Map.entry("cowl", Map.of("A", "cowl_accent", "C", "cowl_cloth", "K", "cowl_clasp", "L", "cowl_lining")),
+            Map.entry("overgarment", Map.of("A", "overgarment_accent", "B", "overgarment_belt", "C", "overgarment_cloth", "L", "overgarment_lining")),
+            Map.entry("exo_gloves", Map.of("A", "glove_accent", "B", "underglove", "C", "wrist_cuff", "F", "finger_plates", "K", "knuckle_plates", "M", "frame", "O", "palm_boss", "S", "forearm_spike", "U", "upgrade", "V", "upgrade_2")));
+
+    private static String socket(String type, String letter) {
+        return SOCKETS.getOrDefault(type, Map.of()).getOrDefault(letter, letter);
+    }
 
     /** One bone moved by one axis of a part: {@code from} at the axis's least, {@code to} at its most. */
     private record Op(List<String> path, String role, String axis, String kind, int dim, float from, float to) {}
@@ -140,7 +175,7 @@ final class CurioGeo {
                 for (JsonElement el : type.getValue().getAsJsonArray()) {
                     JsonObject entry = el.getAsJsonObject();
                     try {
-                        pieces.add(piece(rm, entry));
+                        pieces.add(piece(rm, type.getKey(), entry));
                     } catch (Exception e) {
                         Feedback.LOGGER.error("Curio model {} did not load, leaving it out", entry.get("extra"), e);
                     }
@@ -154,8 +189,8 @@ final class CurioGeo {
         found.forEach((type, pieces) -> Feedback.LOGGER.debug("Worn curio {}: {} pieces", type, pieces.size()));
     }
 
-    private static Piece piece(ResourceManager rm, JsonObject entry) throws java.io.IOException {
-        String name = entry.get("extra").getAsString(), role = entry.get("role").getAsString();
+    private static Piece piece(ResourceManager rm, String kind, JsonObject entry) throws java.io.IOException {
+        String name = entry.get("extra").getAsString(), role = socket(kind, entry.get("role").getAsString());
         GearGeo.Extra extra;
         try (Reader reader = rm.getResourceOrThrow(Feedback.id("models/curio/" + name + ".geo.json")).openAsReader()) {
             extra = GearGeo.parse(name, JsonParser.parseReader(reader).getAsJsonObject());
@@ -178,7 +213,7 @@ final class CurioGeo {
                 for (String step : path)
                     bone = bone.getChild(step);
                 bones.add(bone);
-                ops.add(new Op(path, o.has("of") ? o.get("of").getAsString() : role, o.get("axis").getAsString(),
+                ops.add(new Op(path, o.has("of") ? socket(kind, o.get("of").getAsString()) : role, o.get("axis").getAsString(),
                         o.get("op").getAsString(), o.get("dim").getAsInt(), o.get("from").getAsFloat(), o.get("to").getAsFloat()));
             }
         List<String> variants = new ArrayList<>();
@@ -189,10 +224,10 @@ final class CurioGeo {
         JsonObject fade = entry.has("fade") ? entry.getAsJsonObject("fade") : null;
         return new Piece(host, root, bones, role, entry.has("slot") ? entry.get("slot").getAsString() : "", variants, ops,around == null ? null : around.get("axis").getAsString(),
                 around == null ? 0f : around.get("radius").getAsFloat(),
-                fade == null ? null : new Fade(fade.get("of").getAsString(), fade.get("axis").getAsString(),
+                fade == null ? null : new Fade(socket(kind, fade.get("of").getAsString()), fade.get("axis").getAsString(),
                         fade.get("from").getAsFloat(), fade.get("to").getAsFloat()),
                 entry.has("translucent") && entry.get("translucent").getAsBoolean(),
-                entry.has("variant_of") ? entry.get("variant_of").getAsString() : "",
+                entry.has("variant_of") ? socket(kind, entry.get("variant_of").getAsString()) : "",
                 !entry.has("side") ? -1 : entry.get("side").getAsString().equals("first") ? 0 : 1, name,
                 entry.has("holds") ? entry.get("holds").getAsString() : "");
     }
@@ -218,7 +253,7 @@ final class CurioGeo {
         return types.containsKey(id.getPath());
     }
 
-    static void render(ModularDesign design, ModularType type, LivingEntity wearer, HumanoidModel<?> model, PoseStack pose,
+    static void render(GearBuild design, GearType type, LivingEntity wearer, HumanoidModel<?> model, PoseStack pose,
             MultiBufferSource buffer, int light, float partialTick, boolean first) {
         render(design, type, wearer, model, pose, buffer, light, partialTick, first, 0f);
     }
@@ -229,12 +264,11 @@ final class CurioGeo {
      * shortest tune, {@code to} at its longest, times {@code slide}; its {@code deploy} ops turn a bone from {@code from} degrees (in) to
      * {@code to} (out) with {@code slide}. A sliding piece with nothing out is not drawn (the mantis blades).
      */
-    static void render(ModularDesign design, ModularType type, LivingEntity wearer, HumanoidModel<?> model, PoseStack pose,
+    static void render(GearBuild design, GearType type, LivingEntity wearer, HumanoidModel<?> model, PoseStack pose,
             MultiBufferSource buffer, int light, float partialTick, boolean first, float slide) {
         List<Piece> pieces = types.get(design.type().getPath());
-        ModularDesign.Part main = design.part(type.primary());
-        ModularType.Role primary = type.roles().get(type.primary());
-        if (pieces == null || main == null || primary == null)
+        GearBuild.Fill main = design.fill(type.primary());
+        if (pieces == null || main == null)
             return;
         ResourceLocation sheet = Feedback.id("textures/models/curio/" + design.type().getPath() + ".png");
         boolean chest = wearer.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof ArmorItem;
@@ -250,7 +284,7 @@ final class CurioGeo {
                 && !io.github.soundgoodizerfan.feedback.modular.part.ModularBackpack.wornStack(pl).isEmpty();
         boolean overGarment = kind.equals("cloak") && !packed && wears(wearer, "overgarment");
         for (Piece p : pieces) {
-            ModularDesign.Part part = design.part(p.role());
+            GearBuild.Fill part = design.fill(p.role());
             if (part == null || p.side() >= 0 && p.side() != (first ? 0 : 1))
                 continue;
             float held = p.holds().isEmpty() ? 0f : heldShare(part, p.holds());
@@ -307,12 +341,12 @@ final class CurioGeo {
             pose(p, design, type, swing, held, slide);
             float alpha = p.fade() == null ? 1f
                     : lerp(design, type, p.fade().role(), p.fade().axis(), p.fade().from(), p.fade().to(), 1f);
-            var filled = part.measures().slots().get(p.slot());
+            var filled = p.slot().isEmpty() ? null : part.materials().get(p.slot());
             int colour = Mth.floor(Mth.clamp(alpha, 0f, 1f) * 255f) << 24
-                    | (filled == null ? MaterialColors.of(part) : MaterialColors.of(filled.material())) & 0xFFFFFF;
+                    | (filled == null ? MaterialColors.of(part) : MaterialColors.of(filled)) & 0xFFFFFF;
             // culled: a flat plane is a box of no depth, whose two faces would fight over the same pixels if both were drawn
             // a trim piece draws from the sheet stamped in its plate's pattern
-            ResourceLocation tex = p.role().equals("A") ? GearGeo.patterned(sheet, part.variant()) : sheet;
+            ResourceLocation tex = p.role().endsWith("accent") ? GearGeo.patterned(sheet, part.variant()) : sheet;
             var vc = buffer.getBuffer(p.translucent() ? RenderType.entityTranslucentCull(tex) : RenderType.entityCutout(tex));
             if (p.around() == null) {
                 p.root().render(pose, vc, light, OverlayTexture.NO_OVERLAY, colour);
@@ -320,8 +354,8 @@ final class CurioGeo {
                 continue;
             }
             // repeated round the head's square: evenly along its perimeter, each turned to face out of the side it stands on
-            ModularType.Role role = type.roles().get(p.role());
-            int count = Math.max(1, Math.round(role.axis(part, p.around())));
+            var view = GearBake.View.of(part, GearData.known());
+            int count = Math.max(1, Math.round(view == null ? 1f : view.axis(p.around())));
             float r = p.radius();
             for (int i = 0; i < count; i++) {
                 float at = (i * 8f * r / count + r) % (8f * r);
@@ -338,16 +372,8 @@ final class CurioGeo {
 
     /** Whether a worn chestplate carries pauldron plates, which stand further out than its sleeve. */
     private static boolean wearsPauldrons(net.minecraft.world.item.ItemStack chest) {
-        ModularDesign d = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.design(chest);
-        var t = d == null ? null : io.github.soundgoodizerfan.feedback.modular.type.ModularTypes.known(d.type());
-        if (t == null)
-            return false;
-        for (ModularDesign.Part part : d.parts()) {
-            var role = t.roles().get(part.role());
-            if (role != null && role.name().equals("pauldron"))
-                return true;
-        }
-        return false;
+        GearBuild d = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.build(chest);
+        return d != null && d.fill("pauldron") != null;
     }
 
     /**
@@ -378,9 +404,9 @@ final class CurioGeo {
      * The tuned share (0 to 1) of the module of mechanism {@code key} the part holds (a suit module in an upgrade role), or NaN when it holds
      * none: read from the held module's baked figures, so a drawn glove shows exactly what it carries.
      */
-    private static float heldShare(ModularDesign.Part part, String key) {
-        var f = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.figures(part.sub());
-        if (part.sub().isEmpty() || f == null)
+    private static float heldShare(GearBuild.Fill part, String key) {
+        var f = io.github.soundgoodizerfan.feedback.modular.item.ModularStacks.figures(part.held());
+        if (part.held().isEmpty() || f == null)
             return Float.NaN;
         for (int i = 0; i < io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig.ATTACHMENTS; i++)
             if (io.github.soundgoodizerfan.feedback.suit.SuitModules.key(Math.round(f.get(io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures.Fig.att(i)))).equals(key))
@@ -389,17 +415,16 @@ final class CurioGeo {
     }
 
     /** The name of the variant a role's part is, or the role's base shape with none chosen. */
-    private static String shapeOf(ModularDesign design, ModularType type, String key) {
-        ModularDesign.Part part = design.part(key);
-        ModularType.Role role = type.roles().get(key);
-        if (part == null || role == null)
+    private static String shapeOf(GearBuild design, GearType type, String key) {
+        GearBuild.Fill part = design.fill(key);
+        GearPart def = part == null ? null : GearData.known().parts().get(part.part());
+        if (def == null)
             return "";
-        return role.variant(part).map(ModularType.Variant::name).filter(n -> !n.isEmpty())
-                .orElseGet(() -> role.part().map(ModularType.Shaping::base).orElse(""));
+        return GearBake.variant(def, part.variant()).map(GearPart.Variant::name).filter(n -> !n.isEmpty()).orElse("");
     }
 
     /** Sets a piece's bones to where this design's axes put them; the baked parts are shared, so each is reset first. */
-    private static void pose(Piece p, ModularDesign design, ModularType type, float[] swing, float held, float slide) {
+    private static void pose(Piece p, GearBuild design, GearType type, float[] swing, float held, float slide) {
         for (ModelPart bone : p.bones()) {
             bone.resetPose();
             bone.xScale = bone.yScale = bone.zScale = 1f;
@@ -450,14 +475,14 @@ final class CurioGeo {
     }
 
     /** {@code from..to} read at where the part's axis stands in its range, or {@code otherwise} with no such part or axis. */
-    private static float lerp(ModularDesign design, ModularType type, String key, String name, float from, float to, float otherwise) {
-        ModularDesign.Part part = design.part(key);
-        ModularType.Role role = type.roles().get(key);
-        if (part == null || role == null)
+    private static float lerp(GearBuild design, GearType type, String key, String name, float from, float to, float otherwise) {
+        GearBuild.Fill part = design.fill(key);
+        var role = part == null ? null : GearBake.View.of(part, GearData.known());
+        if (role == null)
             return otherwise;
-        ModularType.Axis axis = role.axesFor(part).get(name);
+        GearAxis axis = role.axes().get(name);
         if (axis == null || axis.max() <= axis.min())
             return otherwise;
-        return Mth.lerp(Mth.clamp((role.axis(part, name) - axis.min()) / (axis.max() - axis.min()), 0f, 1f), from, to);
+        return Mth.lerp(Mth.clamp((role.axis(name) - axis.min()) / (axis.max() - axis.min()), 0f, 1f), from, to);
     }
 }

@@ -25,10 +25,13 @@
     "count": 1,
     "id": "feedback:blade",
     "components": {
-      "feedback:made_of": {
-        "material": "feedback:legionnaire_flamberge",
-        "stock": "ingot",
-        "cells": 1
+      "feedback:gear_fill": {
+        "part": "feedback:ingot",
+        "materials": {
+          "body": "feedback:legionnaire_flamberge"
+        },
+        "form": "ingot",
+        "count": 1
       }
     }
   },

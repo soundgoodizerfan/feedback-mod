@@ -1,0 +1,28 @@
+{
+  "behaviour": "block",
+  "school": "electrical:2",
+  "sockets": {
+    "thermo_leg": {
+      "wants": "thermo_leg",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "block.Gap",
+        "block.Supply",
+        "block.ServiceTu"
+      ]
+    },
+    "wear_litres": 0.4,
+    "primary": "thermo_leg",
+    "blueprint": true,
+    "defaults": {
+      "thermo_leg": "feedback:copper"
+    }
+  }
+}

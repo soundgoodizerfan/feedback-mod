@@ -1,0 +1,43 @@
+{
+  "behaviour": "element",
+  "school": "electrical:3",
+  "sockets": {
+    "resonator_crystal": {
+      "wants": "resonator_crystal",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "resonator_electrode": {
+      "wants": "resonator_electrode",
+      "on": "resonator_crystal",
+      "carry": {
+        "layer": 1
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "mass"
+      ],
+      "roles": {
+        "resonator_crystal": [
+          "axis.size",
+          "axis.cut"
+        ]
+      }
+    },
+    "wear_litres": 0.02,
+    "primary": "resonator_crystal",
+    "defaults": {
+      "resonator_crystal": "feedback:amethyst",
+      "resonator_electrode": "feedback:copper"
+    },
+    "fasteners": {
+      "count": 0,
+      "floor": 1
+    }
+  }
+}

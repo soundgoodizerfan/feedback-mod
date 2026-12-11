@@ -22,9 +22,9 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.BlueprintChecklist;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.ModularBlueprints;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
 
 /**
  * The Engineering Table: four folder tabs (Crafting, Fit, Repair, Treatise) over one panel. The menu owns the slots and which are live; this
@@ -47,7 +47,7 @@ public class EngineeringTableScreen extends SkinnedScreen<EngineeringTableMenu> 
     private ShelfStrip strip;
     private Button apply, repair, swap, apart, learn;
     /** The blueprint slot's design and its parts not yet in the grid, one per grid slot in order; refreshed every tick. */
-    private ModularDesign ghostDesign;
+    private GearBuild ghostDesign;
     private List<BlueprintChecklist.Row> ghostRows = List.of();
 
     public EngineeringTableScreen(EngineeringTableMenu menu, Inventory inventory, Component title) {
@@ -123,9 +123,9 @@ public class EngineeringTableScreen extends SkinnedScreen<EngineeringTableMenu> 
 
     private void refreshGhosts() {
         ItemStack sheet = menu.blueprint();
-        List<ModularDesign> designs = menu.tab() == EngineeringTableMenu.TAB_CRAFT && !sheet.isEmpty() ? ModularBlueprints.designs(sheet) : List.of();
+        List<GearBuild> designs = menu.tab() == EngineeringTableMenu.TAB_CRAFT && !sheet.isEmpty() ? ModularBlueprints.designs(sheet) : List.of();
         ghostDesign = designs.isEmpty() ? null : designs.get(0);
-        ghostRows = ghostDesign == null ? List.of() : BlueprintChecklist.rows(ghostDesign, grid(), ClientMaterials.get(), ModularTypes.known());
+        ghostRows = ghostDesign == null ? List.of() : BlueprintChecklist.rows(ghostDesign, grid(), ClientMaterials.get(), GearData.known());
     }
 
     private List<ItemStack> grid() {
@@ -180,7 +180,7 @@ public class EngineeringTableScreen extends SkinnedScreen<EngineeringTableMenu> 
         for (int from = 0; from < menu.slots.size(); from++) {
             Slot src = menu.slots.get(from);
             if (src.container != minecraft.player.getInventory() || src.getItem().getCount() < n
-                    || !BlueprintChecklist.rows(ghostDesign, List.of(src.getItem().copyWithCount(n)), ClientMaterials.get(), ModularTypes.known()).get(i).held())
+                    || !BlueprintChecklist.rows(ghostDesign, List.of(src.getItem().copyWithCount(n)), ClientMaterials.get(), GearData.known()).get(i).held())
                 continue;
             var gm = minecraft.gameMode;
             gm.handleInventoryMouseClick(menu.containerId, from, 0, ClickType.PICKUP, minecraft.player);

@@ -1,0 +1,24 @@
+{
+  "answers": [
+    "mount",
+    "ratchet"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "turned_rod"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "turned_rod"
+    ],
+    "count": 1
+  },
+  "litres": 0.02
+}

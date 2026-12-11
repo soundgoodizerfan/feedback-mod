@@ -11,20 +11,23 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
-import io.github.soundgoodizerfan.feedback.modular.bake.ModularBake;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularModifiers;
 import io.github.soundgoodizerfan.feedback.modular.bench.Edge;
 import io.github.soundgoodizerfan.feedback.modular.bench.PartBenchShaping;
 import io.github.soundgoodizerfan.feedback.modular.blueprint.ToolDesigns;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
 import io.github.soundgoodizerfan.feedback.modular.type.ModularMeasures;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.process.Material;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBehaviours;
 
 /**
  * Does the Blueprint Table's figure panel say anything about the part picked? Every part of every modular type is changed (material, slot,
@@ -32,9 +35,7 @@ import net.minecraft.world.level.Level;
  * lives here because the panel's numbers ({@link BenchUses}) do.
  * <ul>
  * <li>FAIL dead: nothing the part is changed by moves any listed row.</li>
- * <li>FAIL claim: a row the type's {@code measures} names for this part never moves with it.</li>
  * <li>FAIL variant: a shape of the part leaves every listed row where the standard shape has it.</li>
- * <li>FAIL idle: a row the type always shows that no part moves.</li>
  * <li>FAIL gem: a part cut from gem stock moves only its mass (a stone's magic figures must show).</li>
  * <li>WARN weight: the only listed row the part moves is its mass.</li>
  * </ul>
@@ -47,17 +48,13 @@ public final class PanelAudit {
     private static final int BUILDS = 60;
     /** Other materials each neighbouring part is tried in. */
     private static final int OTHERS = 8;
-    /** The state of a food part that went wrong. */
-    private static final Map<String, Float> SPOILT = Map.of("charred", 1f, "pathogen", 1f, "toxin", 1f, "fat", 1f, "fibre", 1f,
-            "hunger", 20f, "saturation", 20f,
-            "cut", 2f);
     /** The modifier chips under the rows: part of the panel, listed for every part. */
     private static final String CHIPS = "chips";
 
     private PanelAudit() {
     }
 
-    public static List<String> run(Map<ResourceLocation, ModularType> types, Map<ResourceLocation, Material> materials, Level level) {
+    public static List<String> run(GearData data, Map<ResourceLocation, Material> materials, Level level) {
         BenchHost.Holder.host = new BenchHost() {
             @Override
             public Level level() {
@@ -74,130 +71,95 @@ public final class PanelAudit {
                 return Float.toString(value);
             }
         };
-        // the board bakes drawings: no components, no ladled serving
-        ModularBake.drawing(true);
         ClientMaterials.set(materials);
         Map<ResourceLocation, Material> mats = ClientMaterials.get();
         List<String> out = new ArrayList<>();
-        for (ResourceLocation id : types.keySet().stream().sorted().toList()) {
-            ModularType type = types.get(id);
-            if (type.face() || type.patterns().isEmpty())
+        for (ResourceLocation id : data.types().keySet().stream().sorted().toList()) {
+            GearType type = data.types().get(id);
+            if (type.sockets().isEmpty() || !GearBehaviours.KNOWN.contains(type.behaviour()))
                 continue;
             try {
-                audit(id, type, types, mats, out);
+                audit(id, type, data, mats, out);
             } catch (RuntimeException | LinkageError e) {
-                out.add("FAIL " + id.getPath() + ": audit threw " + e );
+                out.add("FAIL " + id.getPath() + ": audit threw " + e);
             }
         }
-        ModularBake.drawing(false);
         return out;
     }
 
     /** What the builds tried so far say about one part. */
     private static final class Seen {
+        boolean gem;
         final Set<String> listed = new LinkedHashSet<>(), moved = new LinkedHashSet<>(), tried = new LinkedHashSet<>(), shaped = new LinkedHashSet<>();
     }
 
-    private static void audit(ResourceLocation id, ModularType type, Map<ResourceLocation, ModularType> types,
-                              Map<ResourceLocation, Material> mats, List<String> out) {
-        Set<String> shownEver = new LinkedHashSet<>(), movedEver = new LinkedHashSet<>();
-        List<ModularType.Assembly> assemblies = new ArrayList<>(type.assembliesUpTo(type.extras().size() > 4 ? 1 : type.extras().size()));
-        assemblies.removeIf(a -> a.counts().keySet().stream().anyMatch(k -> type.roles().get(k).component()));
-        // the plain forms of every pattern before their extras, so a part's other patterns are reached within its builds
-        assemblies.sort(Comparator.comparingInt(a -> a.counts().size()));
-        Map<Map<String, Integer>, Optional<ModularDesign>> drawn = new java.util.HashMap<>();
-        for (String key : type.order()) {
-            ModularType.Role role = type.roles().get(key);
-            if (role.component())
+    // shortcut: the claim and idle checks need the old per-part measures lists and the pattern assemblies, which types no longer carry; add when types list rows per socket.
+    private static void audit(ResourceLocation id, GearType type, GearData data, Map<ResourceLocation, Material> mats, List<String> out) {
+        Optional<GearBuild> start = draw(id, type, Map.of(), data, mats);
+        // some builds need one optional part to work at all (a belt shuts with a buckle unless it is a knotted sash)
+        for (String extra : ToolDesigns.optionals(type)) {
+            if (start.isPresent())
+                break;
+            start = draw(id, type, ToolDesigns.counts(type, Set.of(extra)), data, mats);
+        }
+        if (start.isEmpty()) {
+            out.add("WARN " + id.getPath() + ": no drawing bakes, not audited");
+            return;
+        }
+        for (String key : type.sockets().keySet()) {
+            if (start.get().fill(key) == null || type.sockets().get(key).wants().held())
                 continue;
             Seen seen = new Seen();
-            // a part laid on after the rest (a finish) is in no assembly: add it to each
-            boolean after = role.after();
-            // a meal is tried with its finish on, which is also the only way a container is ever overfull
-            List<String> finishes = type.family() != ModularType.Family.DISH ? List.of()
-                    : type.order().stream().filter(k -> type.roles().get(k).after()).toList();
             int builds = 0;
-            // one build does not show everything (a nozzle's reach needs a drive, a cap hides a collar): try others until nothing is left unmoved
-            for (ModularType.Assembly a : assemblies) {
-                if (!after && !a.counts().containsKey(key))
-                    continue;
-                Map<String, Integer> counts = new LinkedHashMap<>(a.counts());
-                if (after)
-                    counts.put(key, role.bulk());
-                finishes.forEach(k -> counts.put(k, type.roles().get(k).bulk()));
-                Optional<ModularDesign> base = drawn.computeIfAbsent(counts, c -> draw(id, type, c, types, mats));
-                if (base.isEmpty())
-                    continue;
-                for (ModularDesign d : builds == 0 ? varied(type, key, base.get(), types, mats) : List.of(base.get())) {
-                    part(type, d, key, types, mats, seen);
-                    builds++;
-                    if (builds >= BUILDS || settled(type, key, seen))
-                        break;
-                }
-                if (builds >= BUILDS || settled(type, key, seen))
+            for (GearBuild d : varied(type, key, start.get(), data, mats)) {
+                part(type, d, key, data, mats, seen);
+                builds++;
+                if (builds >= BUILDS || settled(seen))
                     break;
             }
-            if (builds == 0) {
-                out.add("WARN " + id.getPath() + " " + role.name() + ": no drawing bakes with it, not audited");
-                continue;
-            }
-            report(id.getPath() + " " + role.name(), type, key, seen, out);
-            shownEver.addAll(seen.listed);
-            movedEver.addAll(seen.moved);
+            report(id.getPath() + " " + key, type, key, seen, out);
         }
-        for (String m : type.measures().show())
-            // a component holds an item of its own (a robot's brain), which no material swap reaches
-            if (!m.startsWith(ModularMeasures.AXIS) && shownEver.contains(m) && !movedEver.contains(m) && !ofComponent(type, m))
-                out.add("FAIL " + id.getPath() + ": idle row '" + m + "', no part moves it");
     }
 
-    private static boolean ofComponent(ModularType type, String measure) {
-        return type.measures().roles().entrySet().stream().anyMatch(e -> type.roles().get(e.getKey()).component() && e.getValue().contains(measure));
-    }
-
-    /** {@code base}, then {@code base} with each other part in a few other shapes and materials: one build may sit on a cap or under a floor. */
-    private static List<ModularDesign> varied(ModularType type, String key, ModularDesign base, Map<ResourceLocation, ModularType> types,
-                                              Map<ResourceLocation, Material> mats) {
-        List<ModularDesign> out = new ArrayList<>(List.of(base));
-        for (ModularDesign.Part p : base.parts()) {
-            if (p.role().equals(key))
+    /** {@code base}, then {@code base} with each other socket's part in a few other materials: one build may sit on a cap or under a floor. */
+    public static List<GearBuild> varied(GearType type, String key, GearBuild base, GearData data, Map<ResourceLocation, Material> mats) {
+        List<GearBuild> out = new ArrayList<>(List.of(base));
+        for (var entry : base.sockets().entrySet()) {
+            String other = entry.getKey();
+            GearType.Socket socket = type.sockets().get(other);
+            if (other.equals(key) || entry.getValue().isEmpty() || socket == null || socket.wants().held())
                 continue;
-            ModularType.Role role = type.roles().get(p.role());
-            PartBenchShaping.Option standard = ToolDesigns.standard(role, types);
-            for (PartBenchShaping.Option shape : ToolDesigns.shapes(role, types))
-                ToolDesigns.materials(type, p.role(), shape, mats).stream()
-                        .sorted(Comparator.comparing((Material.Located c) -> !c.id().equals(p.material())))
-                        .map(l -> base.withPart(ToolDesigns.part(p.role(), l, shape, p.count())))
-                        .filter(d -> bake(d, type, mats).isPresent()).findFirst().ifPresent(out::add);
-            List<Material.Located> choices = sample(ToolDesigns.materials(type, p.role(), standard, mats));
+            GearBuild.Fill p = entry.getValue().get(0);
+            ResourceLocation was = GearBake.main(p, data);
+            PartBenchShaping.Option standard = ToolDesigns.shaped(socket) ? ToolDesigns.standard(socket, data.types()) : null;
+            // each other shape of the neighbour, in its own material where the shape takes it
+            for (PartBenchShaping.Option shape : ToolDesigns.shapes(socket, data.types()))
+                ToolDesigns.materials(type, other, shape, mats).stream()
+                        .sorted(Comparator.comparing((Material.Located c) -> !c.id().equals(was)))
+                        .map(l -> base.with(other, List.of(ToolDesigns.part(other, socket, l, shape, p.count()))))
+                        .filter(d -> bake(d, data, mats).isPresent()).findFirst().ifPresent(out::add);
+            List<Material.Located> choices = sample(ToolDesigns.materials(type, other, standard, mats));
             for (int i = 0; i < OTHERS && i < choices.size(); i++) {
-                ModularDesign d = base.withPart(ToolDesigns.part(p.role(), choices.get(i * choices.size() / Math.min(OTHERS, choices.size())), standard, p.count()));
-                if (bake(d, type, mats).isPresent())
+                GearBuild d = base.with(other, List.of(ToolDesigns.part(other, socket, choices.get(i * choices.size() / Math.min(OTHERS, choices.size())), standard, p.count())));
+                if (bake(d, data, mats).isPresent())
                     out.add(d);
             }
         }
         return out;
     }
 
-    private static List<String> claimed(ModularType type, String key) {
-        List<String> claimed = new ArrayList<>(type.measures().roles().getOrDefault(key, List.of()));
-        claimed.addAll(type.measures().addons().getOrDefault(key, List.of()));
-        claimed.removeIf(m -> m.startsWith(ModularMeasures.AXIS));
-        return claimed;
-    }
-
-    private static boolean settled(ModularType type, String key, Seen seen) {
-        return seen.moved.stream().anyMatch(m -> !m.startsWith(ModularMeasures.AXIS) && !m.equals("mass"))
-                && seen.shaped.containsAll(seen.tried) && claimed(type, key).stream().allMatch(m -> !seen.listed.contains(m) || seen.moved.contains(m));
+    private static boolean settled(Seen seen) {
+        return seen.moved.stream().anyMatch(m -> !m.startsWith(ModularMeasures.AXIS) && !m.equals("mass")) && seen.shaped.containsAll(seen.tried);
     }
 
     /** A part cut from gem stock holds a stone: its panel must say what the stone is to magic, not only what it weighs. */
-    private static boolean gemRole(ModularType type, String key) {
-        ModularType.Role r = type.roles().get(key);
-        return r != null && r.stockForms().contains("@gem");
+    private static boolean gemRole(GearType type, String key, GearData data, GearBuild d) {
+        GearBuild.Fill f = d == null ? null : d.fill(key);
+        GearPart part = f == null ? null : data.parts().get(f.part());
+        return part != null && part.materials().values().stream().anyMatch(m -> m.takes().contains("@gem"));
     }
 
-    private static void report(String where, ModularType type, String key, Seen seen, List<String> out) {
+    private static void report(String where, GearType type, String key, Seen seen, List<String> out) {
         for (String variant : seen.tried)
             if (!seen.shaped.contains(variant))
                 out.add("FAIL " + where + ": variant '" + variant + "' moves no listed row");
@@ -206,91 +168,96 @@ public final class PanelAudit {
         if (real.isEmpty())
             out.add("FAIL " + where + ": dead, moves none of " + seen.listed);
         else if (real.stream().allMatch(m -> m.equals("mass")))
-            out.add((gemRole(type, key) ? "FAIL gem " : "WARN ") + where + ": weight only, moves nothing listed but mass of " + seen.listed);
-        for (String m : claimed(type, key))
-            if (seen.listed.contains(m) && !seen.moved.contains(m))
-                out.add("FAIL " + where + ": claim '" + m + "' never moves with it");
+            out.add((gemRole(type, key, GearData.known(), null) || seen.gem ? "FAIL gem " : "WARN ") + where + ": weight only, moves nothing listed but mass of " + seen.listed);
     }
 
-    /** The assembly drawn plainly: each role its default material (else the first that bakes with the rest), standard shape. */
-    private static Optional<ModularDesign> draw(ResourceLocation id, ModularType type, Map<String, Integer> counts,
-                                                Map<ResourceLocation, ModularType> types, Map<ResourceLocation, Material> mats) {
-        List<ModularDesign.Part> parts = new ArrayList<>();
-        for (Map.Entry<String, Integer> r : counts.entrySet()) {
-            ModularType.Role role = type.roles().get(r.getKey());
-            PartBenchShaping.Option shape = ToolDesigns.standard(role, types);
-            if (ToolDesigns.shaped(role) && shape == null)
+    /** The type drawn plainly: its starter build (each socket its default part and material) that bakes. */
+    public static Optional<GearBuild> draw(ResourceLocation id, GearType type, Map<String, Integer> counts, GearData data, Map<ResourceLocation, Material> mats) {
+        Map<String, Integer> want = counts.isEmpty() ? ToolDesigns.counts(type, Set.of()) : counts;
+        com.google.gson.JsonObject carried = type.carried();
+        com.google.gson.JsonObject defaults = carried.has("defaults") ? carried.getAsJsonObject("defaults") : new com.google.gson.JsonObject();
+        Map<String, List<GearBuild.Fill>> sockets = new LinkedHashMap<>();
+        for (Map.Entry<String, Integer> r : want.entrySet()) {
+            GearType.Socket socket = type.sockets().get(r.getKey());
+            if (socket == null)
+                return Optional.empty();
+            if (socket.wants().held())
+                continue;
+            PartBenchShaping.Option shape = ToolDesigns.shaped(socket) ? ToolDesigns.standard(socket, data.types()) : null;
+            if (ToolDesigns.shaped(socket) && shape == null)
                 return Optional.empty();
             List<Material.Located> choices = ToolDesigns.materials(type, r.getKey(), shape, mats);
-            ResourceLocation wanted = type.defaults().get(r.getKey());
-            Optional<Material.Located> pick = choices.stream().filter(c -> c.id().equals(wanted)).findFirst()
-                    // a meal part is drawn as a food where it can be: a pinch of salt fills nothing
-                    .or(() -> choices.stream().filter(c -> type.family() == ModularType.Family.DISH && c.material().food().isPresent()).findFirst())
-                    .or(() -> choices.stream().findFirst());
+            String wanted = defaults.has(r.getKey()) ? defaults.get(r.getKey()).getAsString() : "";
+            // the type's default where it can be drawn, else the first material that fits: the audit needs a build, not the starter
+            Optional<Material.Located> pick = choices.stream().filter(c -> c.id().toString().equals(wanted)).findFirst().or(() -> choices.stream().findFirst());
             if (pick.isEmpty())
                 return Optional.empty();
-            parts.add(ToolDesigns.part(r.getKey(), pick.get(), shape, r.getValue()));
+            sockets.put(r.getKey(), List.of(ToolDesigns.part(r.getKey(), socket, pick.get(), shape, shape == null ? r.getValue() : 1)));
         }
-        ModularDesign d = new ModularDesign(id, parts, Edge.STANDARD);
-        return bake(d, type, mats).isPresent() ? Optional.of(d) : Optional.empty();
+        GearBuild d = new GearBuild(id, sockets);
+        return bake(d, data, mats).isPresent() ? Optional.of(d) : Optional.empty();
     }
 
-    private static void part(ModularType type, ModularDesign base, String key, Map<ResourceLocation, ModularType> types,
-                             Map<ResourceLocation, Material> mats, Seen seen) {
-        ModularType.Role role = type.roles().get(key);
-        ModularDesign.Part was = base.part(key);
-        PartBenchShaping.Option standard = ToolDesigns.standard(role, types);
+    private static void part(GearType type, GearBuild base, String key, GearData data, Map<ResourceLocation, Material> mats, Seen seen) {
+        GearBuild.Fill was = base.fill(key);
+        GearType.Socket socket = type.sockets().get(key);
+        PartBenchShaping.Option standard = ToolDesigns.shaped(socket) ? ToolDesigns.standard(socket, data.types()) : null;
         Set<String> listed = seen.listed, moved = seen.moved;
         listed.addAll(listed(type, key, base, mats));
-        List<ModularDesign> others = new ArrayList<>();
-        for (Material.Located l : sample(ToolDesigns.materials(type, key, standard, mats)))
-            others.add(base.withPart(ToolDesigns.part(key, l, standard, was.count()).withMeasures(was.measures())));
-        var shaping = role.shapingOf(was);
-        if (shaping.isPresent())
-            for (int i = 1; i < shaping.get().slots().size(); i++) {
-                ModularType.PartSlot slot = shaping.get().slots().get(i);
-                if (slot.standard().isPresent())
-                    continue;
-                for (Material.Located l : sample(ToolDesigns.slotMaterials(slot, shaping.get(), mats))) {
-                    var slots = new java.util.HashMap<>(was.measures().slots());
-                    slots.put(slot.name(), new io.github.soundgoodizerfan.feedback.process.Measures.Slot(l.id(), l.form()));
-                    others.add(base.withPart(was.withMeasures(was.measures().withSlots(slots))));
-                }
+        List<GearBuild> others = new ArrayList<>();
+        // the part in the other materials its standard shape takes, keeping what was done to it
+        for (Material.Located l : sample(ToolDesigns.materials(type, key, standard, mats))) {
+            GearBuild.Fill f = ToolDesigns.part(key, socket, l, standard, was.count());
+            others.add(base.with(key, List.of(f.withAxes(was.axes()).withAimed(was.aimed()).withWork(was.work()).withFlaw(was.flaw()))));
+        }
+        GearBake.View view = GearBake.View.of(was, data);
+        // each slot the builder picks after the main one, in the materials it takes
+        boolean first = true;
+        for (Map.Entry<String, GearPart.Material> slot : view.part().materials().entrySet()) {
+            if (first) {
+                first = false;
+                continue;
             }
-        role.axesFor(was).forEach((name, axis) -> {
-            for (float v : new float[] {axis.min(), axis.max()})
-                others.add(base.withPart(was.withMeasures(was.measures().withAxis(name, v))));
+            if (!slot.getValue().fixed().isEmpty())
+                continue;
+            for (Material.Located l : sample(ToolDesigns.slotMaterials(slot.getValue(), mats))) {
+                Map<String, ResourceLocation> m = new LinkedHashMap<>(was.materials());
+                m.put(slot.getKey(), l.id());
+                others.add(base.with(key, List.of(was.withMaterials(m))));
+            }
+        }
+        view.axes().forEach((name, axis) -> {
+            for (float v : new float[] {axis.min(), axis.max()}) {
+                Map<String, Float> axes = new java.util.HashMap<>(was.axes());
+                axes.put(name, v);
+                others.add(base.with(key, List.of(new GearBuild.Fill(was.part(), was.variant(), was.materials(), was.form(), was.count(), axes,
+                        was.aimed(), was.work(), was.flaw(), was.attuned(), was.state(), was.dye(), was.held()))));
+            }
         });
         // a part with a length (a handle) lengthens with its count: one more of it is a change the panel must show
-        if (role.length() > 0)
-            others.add(base.withPart(new ModularDesign.Part(key, was.material(), was.form(), was.count() + 1, was.kind(), was.variant(), was.flaw(),
-                    was.measures(), was.sub())));
-        // a part shaped by hand, not on the board (a dough), still comes off the bench in its shapes
-        if (!ToolDesigns.shaped(role))
-            for (ModularType.Shaping s : type.shapes())
-                for (ModularType.Variant v : s.variants())
-                    others.add(base.withPart(new ModularDesign.Part(key, was.material(), was.form(), was.count(), "", v.name(), 0)));
-        // a built meal carries what cooking did to its food, which the drawing's clean parts do not
-        if (type.family() == ModularType.Family.DISH)
-            others.add(base.withPart(was.withMeasures(was.measures().withState(SPOILT))));
-        for (ModularDesign other : others)
-            compare(type, key, base, other, mats, listed, moved);
-
-        for (PartBenchShaping.Option shape : ToolDesigns.shapes(role, types)) {
+        others.add(base.with(key, List.of(new GearBuild.Fill(was.part(), was.variant(), was.materials(), was.form(), was.count() + 1, was.axes(),
+                was.aimed(), was.work(), was.flaw(), was.attuned(), was.state(), was.dye(), was.held()))));
+        for (GearBuild other : others)
+            compare(type, key, base, other, data, mats, listed, moved);
+        ResourceLocation wasMaterial = GearBake.main(was, data);
+        List<PartBenchShaping.Option> shapes = ToolDesigns.shapes(socket, data.types());
+        for (PartBenchShaping.Option shape : shapes) {
             String name = shape.variant().name();
-            if (name.isEmpty())
+            // a shape is measured against its own part's first shape (a socket such as a haft's head takes many parts)
+            PartBenchShaping.Option own = shapes.stream().filter(s -> s.partId().equals(shape.partId())).findFirst().orElse(shape);
+            if (name.isEmpty() || PartBenchShaping.key(shape).equals(PartBenchShaping.key(own)))
                 continue;
             Set<String> shapeMoved = new LinkedHashSet<>();
             // the same material in both shapes where one takes it, so what differs is the shape
             for (Material.Located l : ToolDesigns.materials(type, key, shape, mats).stream()
-                    .sorted(Comparator.comparing((Material.Located c) -> !c.id().equals(was.material()))).limit(SAMPLE).toList()) {
-                ModularDesign other = base.withPart(ToolDesigns.part(key, l, shape, was.count()));
-                if (bake(other, type, mats).isEmpty())
+                    .sorted(Comparator.comparing((Material.Located c) -> !c.id().equals(wasMaterial))).limit(SAMPLE).toList()) {
+                GearBuild other = base.with(key, List.of(ToolDesigns.part(key, socket, l, shape, was.count())));
+                if (bake(other, data, mats).isEmpty())
                     continue;
-                ModularDesign from = ToolDesigns.located(role, standard, l.id(), mats)
-                        .map(s -> base.withPart(ToolDesigns.part(key, s, standard, was.count()))).orElse(base);
+                GearBuild from = ToolDesigns.located(socket, own, l.id(), mats)
+                        .map(s -> base.with(key, List.of(ToolDesigns.part(key, socket, s, own, was.count())))).orElse(base);
                 seen.tried.add(name);
-                compare(type, key, from, other, mats, listed, shapeMoved);
+                compare(type, key, from, other, data, mats, listed, shapeMoved);
                 // a shape can do nothing in one material (a ring too hard to seal): try on until it shows
                 if (!shapeMoved.isEmpty())
                     break;
@@ -299,22 +266,23 @@ public final class PanelAudit {
             if (!shapeMoved.isEmpty())
                 seen.shaped.add(name);
         }
-
+        if (gemRole(type, key, data, base))
+            seen.gem = true;
         // an optional part: fitting it counts as a change
-        if (type.optionals().contains(key)) {
-            ModularDesign without = base.withParts(base.parts().stream().filter(p -> !p.role().equals(key)).toList());
-            if (bake(without, type, mats).isPresent())
-                compare(type, key, without, base, mats, listed, moved);
+        if (type.sockets().get(key).optional()) {
+            GearBuild without = base.with(key, List.of());
+            if (bake(without, data, mats).isPresent())
+                compare(type, key, without, base, data, mats, listed, moved);
         }
     }
 
     /** The row ids the panel lists for {@code key} picked: what the type's measures name, else everything the build has. */
-    private static Set<String> listed(ModularType type, String key, ModularDesign d, Map<ResourceLocation, Material> mats) {
+    private static Set<String> listed(GearType type, String key, GearBuild d, Map<ResourceLocation, Material> mats) {
         List<String> ids = ModularMeasures.show(type, key, d);
         if (!ids.isEmpty())
             return new LinkedHashSet<>(ids);
         Set<String> all = new LinkedHashSet<>();
-        bake(d, type, mats).ifPresent(f -> {
+        bake(d, GearData.known(), mats).ifPresent(f -> {
             for (ModularFigures.Fig g : ModularFigures.Fig.values())
                 if (f.get(g) != 0)
                     all.add(ModularMeasures.id(g));
@@ -323,40 +291,40 @@ public final class PanelAudit {
         return all;
     }
 
-    private static void compare(ModularType type, String key, ModularDesign from, ModularDesign to, Map<ResourceLocation, Material> mats,
+    private static void compare(GearType type, String key, GearBuild from, GearBuild to, GearData data, Map<ResourceLocation, Material> mats,
                                 Set<String> listed, Set<String> moved) {
-        if (bake(from, type, mats).isEmpty() || bake(to, type, mats).isEmpty())
+        if (bake(from, data, mats).isEmpty() || bake(to, data, mats).isEmpty())
             return;
         Set<String> here = listed(type, key, to, mats);
         listed.addAll(here);
         Set<String> ids = new LinkedHashSet<>(here);
         ids.addAll(listed(type, key, from, mats));
         ids.add(CHIPS);
-        Map<String, String> a = values(type, from, mats), b = values(type, to, mats);
+        Map<String, String> a = values(type, from, data, mats), b = values(type, to, data, mats);
         for (String id : ids)
             if (!java.util.Objects.equals(a.get(id), b.get(id)))
                 moved.add(id);
     }
 
     /** Every row the panel could read off {@code d}, as it would print. */
-    private static Map<String, String> values(ModularType type, ModularDesign d, Map<ResourceLocation, Material> mats) {
+    private static Map<String, String> values(GearType type, GearBuild d, GearData data, Map<ResourceLocation, Material> mats) {
         Map<String, String> out = new LinkedHashMap<>();
-        bake(d, type, mats).ifPresent(f -> {
+        bake(d, data, mats).ifPresent(f -> {
             for (ModularFigures.Fig g : ModularFigures.Fig.values())
                 if (f.get(g) != 0)
                     out.put(ModularMeasures.id(g), Float.toString(f.get(g)));
         });
         for (BenchUses.Use u : BenchUses.of(d, type))
             out.put(u.id(), u.value() + " " + u.line().getString());
-        bake(d, type, mats).ifPresent(f -> out.put(CHIPS, ModularModifiers.of(d, type, f).stream()
+        bake(d, data, mats).ifPresent(f -> out.put(CHIPS, ModularModifiers.of(d, type, f).stream()
                 .map(m -> m.name().getString() + m.gloss()).collect(java.util.stream.Collectors.joining(";"))));
         return out;
     }
 
     /** A bake that throws for a material it cannot read counts as no bake. */
-    private static Optional<ModularFigures> bake(ModularDesign d, ModularType type, Map<ResourceLocation, Material> mats) {
+    private static Optional<ModularFigures> bake(GearBuild d, GearData data, Map<ResourceLocation, Material> mats) {
         try {
-            return ModularBake.bake(d, type, mats, 0);
+            return BenchUses.bake(d, data, mats, true);
         } catch (RuntimeException e) {
             return Optional.empty();
         }

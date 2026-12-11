@@ -1,0 +1,64 @@
+{
+  "answers": [
+    "backplate_slab"
+  ],
+  "item": "feedback:backplate_slab",
+  "cells": 6,
+  "litres": 0.4,
+  "materials": {
+    "main": {
+      "takes": [
+        "ingot",
+        "plate",
+        "@board"
+      ],
+      "needs": [
+        "structural"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "name": "round_slab"
+    },
+    {
+      "name": "kite_slab",
+      "cells": 5,
+      "carry": {
+        "mass": 0.85
+      }
+    },
+    {
+      "name": "segmented_slab",
+      "cells": 7,
+      "carry": {
+        "mass": 1.15
+      }
+    },
+    {
+      "name": "spine_slab",
+      "cells": 3,
+      "carry": {
+        "mass": 0.5
+      }
+    }
+  ],
+  "axes": {
+    "thickness": {
+      "min": 2,
+      "max": 30,
+      "unit": "mm",
+      "default": 8,
+      "step": 1,
+      "scales": true
+    },
+    "span": {
+      "min": 20,
+      "max": 45,
+      "unit": "cm",
+      "default": 32,
+      "step": 1,
+      "scales": true
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "answers": [
+    "housing",
+    "wrist_cuff"
+  ],
+  "item": "",
+  "materials": {
+    "main": {
+      "takes": [
+        "plate",
+        "@sheet"
+      ],
+      "needs": [
+        "shell_body"
+      ]
+    }
+  },
+  "stock_fills": {
+    "forms": [
+      "plate",
+      "@sheet"
+    ],
+    "count": 1
+  },
+  "litres": 0.06
+}

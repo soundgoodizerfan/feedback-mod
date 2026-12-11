@@ -1,0 +1,45 @@
+{
+  "behaviour": "block",
+  "school": "mechanical:1",
+  "sockets": {
+    "flywheel_disc": {
+      "wants": "flywheel_disc",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "rim_band": {
+      "wants": "rim_band",
+      "on": "flywheel_disc",
+      "optional": true,
+      "carry": {
+        "layer": 1
+      }
+    },
+    "flywheel_bearing": {
+      "wants": "flywheel_bearing",
+      "on": "flywheel_disc",
+      "optional": true,
+      "carry": {
+        "layer": 2
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "block.Inertia",
+        "block.RimRpm",
+        "block.Drag",
+        "block.Eaten"
+      ]
+    },
+    "wear_litres": 0.5,
+    "primary": "flywheel_disc",
+    "blueprint": true,
+    "defaults": {
+      "flywheel_disc": "feedback:cast_iron"
+    }
+  }
+}

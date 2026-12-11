@@ -11,7 +11,7 @@ import io.github.soundgoodizerfan.feedback.core.hazard.PressureBurst;
 import io.github.soundgoodizerfan.feedback.core.unit.Mb;
 import io.github.soundgoodizerfan.feedback.core.unit.Pu;
 import io.github.soundgoodizerfan.feedback.machine.bellows.Blown;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
 import io.github.soundgoodizerfan.feedback.registry.FBlockEntities;
 import io.github.soundgoodizerfan.feedback.registry.FModular;
@@ -78,7 +78,7 @@ public class PressureVesselBlockEntity extends BlockEntity implements Blown, io.
     /** How sound the shell is, 1 as built: it wears above the danger line and gives way at a lower pressure as it does ({@code MachineKinds#vessel}). */
     private float condition = 1f;
     /** The design it was built from, kept so the broken block drops the same item. */
-    private ModularDesign design;
+    private GearBuild design;
     private ModularFigures figures;
     /** One temperature for everything inside, relaxing toward the fire or the boiling point, whichever is lower. */
     private float temperature = ThermalTuning.AMBIENT_TU.value();
@@ -281,7 +281,7 @@ public class PressureVesselBlockEntity extends BlockEntity implements Blown, io.
         CompoundTag state = input.get(FDataComponents.PRESSURE_VESSEL.get());
         if (state != null)
             readFigures(state);
-        design = input.get(FModular.DESIGN.get());
+        design = input.get(FModular.BUILD.get());
         hoop.set(input.get(FDataComponents.SHRINK_FIT.get()), input.get(FDataComponents.HEAT_CYCLE.get()));
         figures = input.get(FModular.FIGURES.get());
     }
@@ -292,7 +292,7 @@ public class PressureVesselBlockEntity extends BlockEntity implements Blown, io.
         components.set(FDataComponents.PRESSURE_VESSEL.get(), writeFigures(new CompoundTag()));
         hoop.collect(components);
         if (design != null)
-            components.set(FModular.DESIGN.get(), design);
+            components.set(FModular.BUILD.get(), design);
         if (figures != null)
             components.set(FModular.FIGURES.get(), figures);
     }
@@ -305,7 +305,7 @@ public class PressureVesselBlockEntity extends BlockEntity implements Blown, io.
         hoop.save(tag);
         RegistryOps<Tag> ops = registries.createSerializationContext(NbtOps.INSTANCE);
         if (design != null)
-            ModularDesign.CODEC.encodeStart(ops, design).result().ifPresent(t -> tag.put("Design", t));
+            GearBuild.CODEC.encodeStart(ops, design).result().ifPresent(t -> tag.put("Design", t));
         if (figures != null)
             ModularFigures.CODEC.encodeStart(ops, figures).result().ifPresent(t -> tag.put("Figures", t));
         tag.putFloat(TEMPERATURE, temperature);
@@ -319,7 +319,7 @@ public class PressureVesselBlockEntity extends BlockEntity implements Blown, io.
         readFigures(tag);
         hoop.load(tag);
         RegistryOps<Tag> ops = registries.createSerializationContext(NbtOps.INSTANCE);
-        design = tag.contains("Design") ? ModularDesign.CODEC.parse(ops, tag.get("Design")).result().orElse(null) : null;
+        design = tag.contains("Design") ? GearBuild.CODEC.parse(ops, tag.get("Design")).result().orElse(null) : null;
         figures = tag.contains("Figures") ? ModularFigures.CODEC.parse(ops, tag.get("Figures")).result().orElse(null) : null;
         temperature = tag.contains(TEMPERATURE) ? tag.getFloat(TEMPERATURE) : ThermalTuning.AMBIENT_TU.value();
         jars.clear();

@@ -1,0 +1,39 @@
+{
+  "answers": [
+    "armour_studs",
+    "working_face"
+  ],
+  "item": "feedback:armour_studs",
+  "cells": 1,
+  "litres": 0.01,
+  "materials": {
+    "main": {
+      "takes": [
+        "nugget",
+        "@gem"
+      ],
+      "needs": [
+        "trim"
+      ]
+    }
+  },
+  "axes": {
+    "spacing": {
+      "min": 2,
+      "max": 8,
+      "unit": "cm",
+      "default": 4,
+      "step": 0.5,
+      "scales": true,
+      "inverse": true
+    }
+  },
+  "features": [
+    "studded"
+  ],
+  "params": {
+    "per_stud": 1,
+    "max": 3,
+    "wear": 1
+  }
+}

@@ -2,10 +2,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.machine.cutter;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.machine.MachineTuning;
 import java.util.List;
 
-import io.github.soundgoodizerfan.feedback.process.MadeOf;
+
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 import io.github.soundgoodizerfan.feedback.registry.FDataComponents;
@@ -40,7 +42,7 @@ public class CutterHeadItem extends Item {
 
     /** The head's material, or null if it carries none. */
     public static Material material(ItemStack head) {
-        MadeOf made = head.get(FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = head.get(FModular.FILL.get());
         return made == null ? null : MaterialTable.get().materials().get(made.material());
     }
 
@@ -52,7 +54,7 @@ public class CutterHeadItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        MadeOf made = stack.get(FDataComponents.MADE_OF.get());
+        GearBuild.Fill made = stack.get(FModular.FILL.get());
         if (made != null)
             tooltip.add(Component.translatable("material." + made.material().getNamespace() + "." + made.material().getPath()));
         tooltip.add(Component.translatable("tooltip.feedback.cutter_head", Math.round(hardness(stack)),

@@ -1,0 +1,112 @@
+{
+  "behaviour": "charge",
+  "school": "chemical:3",
+  "sockets": {
+    "casing": {
+      "wants": "charge_casing",
+      "wears": true,
+      "carry": {
+        "layer": 0
+      }
+    },
+    "filler": {
+      "wants": "filler",
+      "on": "casing",
+      "count": [
+        1,
+        8
+      ],
+      "carry": {
+        "layer": 1
+      }
+    },
+    "filler_b": {
+      "wants": "filler_b",
+      "on": "casing",
+      "count": [
+        0,
+        8
+      ],
+      "carry": {
+        "layer": 2,
+        "alt": "F"
+      }
+    },
+    "fuse": {
+      "wants": "charge_fuse",
+      "on": "casing",
+      "optional": true,
+      "carry": {
+        "layer": 3
+      }
+    },
+    "primer": {
+      "wants": "charge_primer",
+      "on": "casing",
+      "optional": true,
+      "carry": {
+        "layer": 4
+      }
+    },
+    "payload": {
+      "wants": "payload",
+      "on": "casing",
+      "optional": true,
+      "count": [
+        1,
+        4
+      ],
+      "carry": {
+        "layer": 5
+      }
+    }
+  },
+  "carry": {
+    "measures": {
+      "show": [
+        "blast",
+        "burned",
+        "packed",
+        "mass",
+        "charge.frag",
+        "charge.fuse",
+        "axis.scoring",
+        "axis.ticks",
+        "charge.shaped"
+      ],
+      "sort": [
+        "blast",
+        "burned",
+        "mass",
+        "charge.frag",
+        "charge.fuse"
+      ],
+      "roles": {
+        "casing": [
+          "charge.shaped",
+          "blast",
+          "charge.frag",
+          "mass"
+        ],
+        "filler": [
+          "blast",
+          "burned"
+        ],
+        "filler_b": [
+          "blast",
+          "burned"
+        ],
+        "fuse": [
+          "charge.fuse"
+        ],
+        "primer": [
+          "blast"
+        ],
+        "payload": [
+          "charge.frag"
+        ]
+      }
+    },
+    "primary": "casing"
+  }
+}

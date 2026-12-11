@@ -2,6 +2,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.bake;
 
+import net.minecraft.resources.ResourceLocation;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import java.util.Map;
 import java.util.Optional;
 
@@ -10,9 +14,6 @@ import net.minecraft.world.item.ItemStack;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
 import io.github.soundgoodizerfan.feedback.modular.item.ModularStacks;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 
 /**
  * The spring a weapon carries: the addon role that names the {@code spring} trait (maul, spear, sword). What it stores is its
@@ -29,20 +30,20 @@ public record SpringPart(float volume, float stiffness, Map<String, Float> param
     /** Id of the trait that marks the role. */
     public static final String TRAIT = "spring";
 
-    /** The spring on {@code stack}, if its design fills a role that names the spring trait. */
+    /** The spring on {@code stack}, if its build fills a socket with a part that brings the spring feature. */
     public static Optional<SpringPart> of(ItemStack stack) {
-        ModularDesign design = ModularStacks.design(stack);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
-        if (type == null)
+        GearBuild build = ModularStacks.build(stack);
+        if (build == null)
             return Optional.empty();
-        for (Map.Entry<String, ModularType.Role> e : type.roles().entrySet()) {
-            ModularType.Role role = e.getValue();
-            ModularDesign.Part part = design.part(e.getKey());
-            if (part == null || !TRAIT.equals(role.trait()))
+        GearData data = GearData.known();
+        for (GearBuild.Fill part : build.fills()) {
+            GearBake.View v = GearBake.View.of(part, data);
+            if (v == null || !v.part().features().contains(TRAIT))
                 continue;
-            Material m = MaterialTable.get().materials().get(part.material());
+            ResourceLocation id = GearBake.main(part, data);
+            Material m = id == null ? null : MaterialTable.get().materials().get(id);
             if (m != null)
-                return Optional.of(new SpringPart(role.volume(part), ModularBake.strength(m), role.params()));
+                return Optional.of(new SpringPart(v.volume(), ModularBake.strength(m), v.part().params()));
         }
         return Optional.empty();
     }

@@ -4,8 +4,9 @@ package io.github.soundgoodizerfan.feedback.item;
 
 import java.util.Map;
 
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBake;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearPart;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 import io.github.soundgoodizerfan.feedback.process.Material;
 import io.github.soundgoodizerfan.feedback.process.MaterialTable;
@@ -36,15 +37,15 @@ public class HammerCamRecipe extends CustomRecipe {
     }
 
     /** The forged shape's name in the grid (one forged part, one plate, nothing else), or null. */
-    private static String read(CraftingInput input, Map<ResourceLocation, Material> materials, Map<ResourceLocation, ModularType> types) {
+    private static String read(CraftingInput input, Map<ResourceLocation, Material> materials, GearData data) {
         String pattern = null;
         int plates = 0;
         for (int i = 0; i < input.size(); i++) {
             ItemStack stack = input.getItem(i);
             if (stack.isEmpty())
                 continue;
-            var made = stack.get(FDataComponents.MADE_OF.get());
-            if (made != null && !made.variant().isEmpty() && forged(made.variant(), types)) {
+            var made = stack.get(FModular.FILL.get());
+            if (made != null && !made.variant().isEmpty() && forged(made.variant(), data)) {
                 if (pattern != null)
                     return null;
                 pattern = made.variant();
@@ -59,26 +60,23 @@ public class HammerCamRecipe extends CustomRecipe {
         return plates == 1 ? pattern : null;
     }
 
-    private static boolean forged(String variant, Map<ResourceLocation, ModularType> types) {
-        for (ModularType t : types.values())
-            for (ModularType.Role r : t.roles().values())
-                if (r.part().isPresent())
-                    for (ModularType.Variant v : r.part().get().variants())
-                        if (v.name().equals(variant) && v.cells() <= 0f && !v.rhythm().isEmpty())
-                            return true;
+    private static boolean forged(String variant, GearData data) {
+        for (GearPart p : data.parts().values())
+            for (GearPart.Variant v : p.variants())
+                if (v.name().equals(variant) && v.cells() <= 0f && GearBake.carry(v.carry()).has("rhythm"))
+                    return true;
         return false;
     }
 
     @Override
     public boolean matches(CraftingInput input, Level level) {
-        return read(input, ClientMaterials.on(level), ModularTypes.on(level)) != null;
+        return read(input, ClientMaterials.on(level), GearData.on(level)) != null;
     }
 
     @Override
     public ItemStack assemble(CraftingInput input, HolderLookup.Provider registries) {
         var level = net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer();
-        Map<ResourceLocation, ModularType> types = level == null ? Map.of() : ModularTypes.on(level.overworld());
-        String pattern = read(input, MaterialTable.get().materials(), types);
+        String pattern = read(input, MaterialTable.get().materials(), level == null ? GearData.known() : GearData.on(level.overworld()));
         if (pattern == null)
             return ItemStack.EMPTY;
         ItemStack out = new ItemStack(FModular.HAMMER_CAM.get());
@@ -91,7 +89,7 @@ public class HammerCamRecipe extends CustomRecipe {
     public NonNullList<ItemStack> getRemainingItems(CraftingInput input) {
         NonNullList<ItemStack> out = NonNullList.withSize(input.size(), ItemStack.EMPTY);
         for (int i = 0; i < input.size(); i++)
-            if (input.getItem(i).has(FDataComponents.MADE_OF.get()))
+            if (input.getItem(i).has(FModular.FILL.get()))
                 out.set(i, input.getItem(i).copyWithCount(1));
         return out;
     }

@@ -1,0 +1,61 @@
+{
+  "answers": [
+    "magnet_core",
+    "working_face"
+  ],
+  "item": "feedback:magnet_core",
+  "cells": 6,
+  "litres": 0.5,
+  "materials": {
+    "core": {
+      "takes": [
+        "ingot"
+      ],
+      "needs": [
+        "magnetic"
+      ],
+      "share": 3
+    },
+    "surface": {
+      "takes": [
+        "ingot"
+      ],
+      "share": 1,
+      "fixed": "feedback:iron"
+    }
+  },
+  "variants": [
+    {
+      "name": "core_bar",
+      "params": {
+        "pull": 1.0,
+        "range": 1.0
+      }
+    },
+    {
+      "name": "core_horseshoe",
+      "cells": 8,
+      "params": {
+        "pull": 1.4,
+        "range": 0.7
+      }
+    },
+    {
+      "name": "core_pot",
+      "cells": 8,
+      "params": {
+        "pull": 1.8,
+        "range": 0.5
+      }
+    }
+  ],
+  "axes": {
+    "turns": {
+      "min": 50,
+      "max": 150,
+      "unit": "%",
+      "default": 100,
+      "step": 10
+    }
+  }
+}

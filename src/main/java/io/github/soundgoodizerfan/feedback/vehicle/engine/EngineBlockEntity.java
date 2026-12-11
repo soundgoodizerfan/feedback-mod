@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.vehicle.engine;
 
+import io.github.soundgoodizerfan.feedback.registry.FModular;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.core.FTuning;
 import io.github.soundgoodizerfan.feedback.vehicle.VehicleTuning;
 import io.github.soundgoodizerfan.feedback.control.Analog;
@@ -130,7 +132,7 @@ public class EngineBlockEntity extends RotationNode implements Switchable, Analo
     private int missTicks;
     /** The modular build this engine was made from, kept so it can be reworked at the Engineering Table after it is picked up. */
     @Nullable
-    private io.github.soundgoodizerfan.feedback.modular.type.ModularDesign build;
+    private io.github.soundgoodizerfan.feedback.modular.schema.GearBuild build;
     /** What the fuel gives this tick, as a share of a reference fuel; 0 when starved or misfiring. */
     private float power;
     private float fuelOwed;
@@ -509,7 +511,7 @@ public class EngineBlockEntity extends RotationNode implements Switchable, Analo
         super.applyImplicitComponents(input);
         design = input.get(FVehicles.ENGINE_DESIGN.get());
         serviceTu = Float.NaN;
-        build = input.get(io.github.soundgoodizerfan.feedback.registry.FModular.DESIGN.get());
+        build = input.get(io.github.soundgoodizerfan.feedback.registry.FModular.BUILD.get());
         joint.set(null, input.get(io.github.soundgoodizerfan.feedback.registry.FDataComponents.HEAT_CYCLE.get()));
         plugWear = input.getOrDefault(FVehicles.PLUG_WEAR.get(), 0f);
     }
@@ -520,7 +522,7 @@ public class EngineBlockEntity extends RotationNode implements Switchable, Analo
         if (design != null)
             components.set(FVehicles.ENGINE_DESIGN.get(), design);
         if (build != null)
-            components.set(io.github.soundgoodizerfan.feedback.registry.FModular.DESIGN.get(), build);
+            components.set(io.github.soundgoodizerfan.feedback.registry.FModular.BUILD.get(), build);
         joint.collect(components);
         if (plugWear > 0f)
             components.set(FVehicles.PLUG_WEAR.get(), plugWear);
@@ -532,7 +534,7 @@ public class EngineBlockEntity extends RotationNode implements Switchable, Analo
         if (design != null)
             EngineDesign.CODEC.encodeStart(NbtOps.INSTANCE, design).ifSuccess(t -> tag.put("Design", t));
         if (build != null)
-            io.github.soundgoodizerfan.feedback.modular.type.ModularDesign.CODEC.encodeStart(NbtOps.INSTANCE, build).ifSuccess(t -> tag.put("Build", t));
+            io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.CODEC.encodeStart(NbtOps.INSTANCE, build).ifSuccess(t -> tag.put("Build", t));
         tag.putFloat("PlugWear", plugWear);
         tag.putBoolean("Running", running);
         fittings.save(tag);
@@ -553,7 +555,7 @@ public class EngineBlockEntity extends RotationNode implements Switchable, Analo
         super.loadAdditional(tag, registries);
         design = tag.contains("Design") ? EngineDesign.CODEC.parse(NbtOps.INSTANCE, tag.get("Design")).result().orElse(null) : null;
         serviceTu = Float.NaN;
-        build = tag.contains("Build") ? io.github.soundgoodizerfan.feedback.modular.type.ModularDesign.CODEC.parse(NbtOps.INSTANCE, tag.get("Build")).result().orElse(null) : null;
+        build = tag.contains("Build") ? io.github.soundgoodizerfan.feedback.modular.schema.GearBuild.CODEC.parse(NbtOps.INSTANCE, tag.get("Build")).result().orElse(null) : null;
         plugWear = tag.getFloat("PlugWear");
         running = tag.getBoolean("Running");
         fittings.load(tag, this);

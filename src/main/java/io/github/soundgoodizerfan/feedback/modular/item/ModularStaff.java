@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.soundgoodizerfan.feedback.modular.item;
 
+import io.github.soundgoodizerfan.feedback.modular.schema.GearData;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearType;
+import io.github.soundgoodizerfan.feedback.modular.schema.GearBuild;
 import io.github.soundgoodizerfan.feedback.Feedback;
 import io.github.soundgoodizerfan.feedback.modular.bake.MagicGear;
 import io.github.soundgoodizerfan.feedback.modular.bake.ModularFigures;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularDesign;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularType;
-import io.github.soundgoodizerfan.feedback.modular.type.ModularTypes;
 import io.github.soundgoodizerfan.feedback.process.ClientMaterials;
 
 import net.minecraft.core.Holder;
@@ -42,12 +42,12 @@ public final class ModularStaff extends ModularItem {
     @SubscribeEvent
     public static void onAttributes(ItemAttributeModifierEvent event) {
         ItemStack stack = event.getItemStack();
-        ModularDesign design = ModularStacks.design(stack);
-        ModularType type = design == null ? null : ModularTypes.known(design.type());
-        if (type == null || type.family() != ModularType.Family.STAFF || ModularStacks.broken(stack))
+        GearBuild design = ModularStacks.build(stack);
+        GearType type = design == null ? null : GearData.known().types().get(design.type());
+        if (type == null || !type.behaviour().equals("staff") || ModularStacks.broken(stack))
             return;
         var figures = ModularStacks.figures(stack);
-        MagicGear.Stats stats = MagicGear.staff(design, type, ClientMaterials.known(), figures == null ? 0 : figures.get(ModularFigures.Fig.MASS));
+        MagicGear.Stats stats = MagicGear.staff(design, GearData.known(), ClientMaterials.known(), figures == null ? 0 : figures.get(ModularFigures.Fig.MASS));
         if (stats.reach() != 0)
             add(event, Attributes.ENTITY_INTERACTION_RANGE, Feedback.id("staff_reach"), stats.reach());
         add(event, Attributes.ATTACK_DAMAGE, Item.BASE_ATTACK_DAMAGE_ID, stats.damage());
